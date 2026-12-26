@@ -28,6 +28,9 @@ CFLAGS = -O
 PREFIX = /
 STRIP = strip
 
+# the name in crt0.list
+CRTNAME = sld
+
 COBJS = copyname.o dump.o ext.o ld.o ldm.o printname.o swap.o symbols.o
 LINKOBJS = scrt0.o $(COBJS)
 
@@ -58,6 +61,18 @@ vwinstall: sld
 	sh ../../src/mkdirs.sh $(PREFIX)/lib/vw
 	cp sld $(PREFIX)/lib/vw/sld
 
+# vx: the sld of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, built by sccvw with slibc-v16 as there; dir/lib/vx, after make vw
+vx/sld: FORCE
+	[ -d vx ] || mkdir vx
+	cp *.c ld.h vx
+	cd vx ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) -f ../Makefile SCC=sccvw LDBIN=sldvw CAS=casvw LIBC=../../lib/slibc-v16.a CFLAGS="-O -DOLD_VX" CRT=../$(CRT) CRTNAME=sldvx INC='-I../$(SRCTOP)/zeus/head -I../$(SRCTOP)/common/head' sld
+
+vxinstall: vx/sld
+	sh ../../src/mkdirs.sh $(PREFIX)/lib/vx
+	cp vx/sld $(PREFIX)/lib/vx/sld
+
+FORCE:
+
 oldinstall: sldo
 	sh ../../src/mkdirs.sh $(PREFIX)/bin
 	cp sldo $(PREFIX)/bin/sldo
@@ -87,13 +102,14 @@ symbols.o: symbols.c ld.h
 	$(SCC) $(CFLAGS) -c $(INC) symbols.c
 
 scrt0.s: $(CRT)/mkcrt0.sh $(CRT)/scrt0.s.in $(CRT)/crt0.list
-	sh $(CRT)/mkcrt0.sh sld > $@
+	sh $(CRT)/mkcrt0.sh $(CRTNAME) > $@
 
 scrt0.o: scrt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
 clean:
 	rm -f copyname.o dump.o ext.o ld.o ldm.o ldmo.o printname.o scrt0.o swap.o symbols.o scrt0.s sld sldo
+	rm -rf vx
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a /lib/slibc.a:

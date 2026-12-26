@@ -36,6 +36,11 @@ char	*sys_errlist[] = {
 	"Broken pipe",
 	"Argument too large",
 	"Result too large",
+#ifdef OLD_VX
+	"Deadlock imminent",
+	"No such segment",
+	"Profiling failed",
+#endif
 };
 int	sys_nerr = { sizeof sys_errlist/sizeof sys_errlist[0] };
 

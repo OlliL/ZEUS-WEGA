@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/scanner.c\t1.4  07/31/84 11:51:33 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]scanner.c\t1.2  07/18/83 13:26:36 Copr. 1981 87wega3.2.";
+#endif
 
 /*
  * scanner - the lexical analyser
@@ -18,6 +22,45 @@ struct optab {
 	char	o_str[4];
 	int	o_tok;
 } optab[] = {
+#ifdef OLD_VX
+	{ ",", 31 },
+	{ "+", 5 },
+	{ "-", 6 },
+	{ "/", 10 },
+	{ "*", 11 },
+	{ "|", 19 },
+	{ "@", 23 },
+	{ "{", 26 },
+	{ "}", 27 },
+	{ "(", 28 },
+	{ ")", 29 },
+	{ "=", 32 },
+	{ "::=", 33 },
+	{ "::", 21 },
+	{ ":=", 34 },
+	{ ":", 20 },
+	{ "^FS", 7 },
+	{ "^fs", 7 },
+	{ "^FD", 8 },
+	{ "^fd", 8 },
+	{ "^F", 9 },
+	{ "^f", 9 },
+	{ "^S", 24 },
+	{ "^s", 24 },
+	{ "^O", 25 },
+	{ "^o", 25 },
+	{ "^<", 12 },
+	{ "^>", 13 },
+	{ "^&", 14 },
+	{ "^|", 15 },
+	{ "^X", 16 },
+	{ "^x", 16 },
+	{ "^C", 1 },
+	{ "^c", 1 },
+	{ "#", 22 },
+	{ "<<", 17 },
+	{ ">>", 18 },
+#else
 	{ ",", 30 },
 	{ "+", 4 },
 	{ "-", 5 },
@@ -53,6 +96,7 @@ struct optab {
 	{ "#", 21 },
 	{ "<<", 16 },
 	{ ">>", 17 },
+#endif
 	{ "", 0 }
 };
 
@@ -82,7 +126,11 @@ yylex()
 
 again:
 	toolong = 0;
+#ifdef OLD_VX
+	tok = 0x23;
+#else
 	tok = 0x22;
+#endif
 	bp = tokbuf;
 	cnt = 0;
 	do
@@ -102,15 +150,30 @@ again:
 		case '*':
 			c1 = ' ';
 			c2 = ' ';
+#ifdef OLD_VX
+			for (;; ungetch(c2)) {
+				do {
+					c1 = getch();
+					if (c1 == 0xFF)
+						error(4, "End of file encountered within comment\n");
+#else
 			while (c1 != '*' || c2 != '/') {
 				c1 = getch();
+#endif
 				if (c1 == '\n' || c1 == '\r')
 					curline++;
+#ifdef OLD_VX
+				} while (c1 != '*');
+				c2 = getch();
+				if (c2 == '/')
+					break;
+#else
 				if (c1 == '*') {
 					c2 = getch();
 					if (c2 == '\n' || c2 == '\r')
 						curline++;
 				}
+#endif
 			}
 			goto again;
 		default:
@@ -130,11 +193,19 @@ again:
 			goto found;
 		if ((long)(unsigned)(idx = stlook(tokbuf, (unsigned char)0)) == 0) {
 			yylval.p = tokbuf;
+#ifdef OLD_VX
+			tok = 0x57;
+#else
 			tok = 0x56;
+#endif
 			goto done;
 		alias:
 			q = itabp(p->s_8);
+#ifdef OLD_VX
+			sym = (struct pst *)q->s_2;
+#else
 			sym = (struct pst *)(q->s_2 & 0x7F00FFFFL);
+#endif
 		found:
 			yylval.p = (char *)sym;
 			tok = sym->p_tok;
@@ -147,11 +218,20 @@ again:
 			goto symidx;
 	value:
 		yylval.l = symval(idx);
+#ifdef OLD_VX
+	number:
+		tok = 0x56;
+#else
 		tok = 0x55;
+#endif
 		goto done;
 	symidx:
 		yylval.i = idx;
+#ifdef OLD_VX
+		tok = 0x25;
+#else
 		tok = 0x24;
+#endif
 		goto done;
 	}
 	goto other;
@@ -176,7 +256,11 @@ tilde:
 		goto symidx;
 	}
 	yylval.p = tokbuf;
+#ifdef OLD_VX
+	tok = 0x58;
+#else
 	tok = 0x57;
+#endif
 	goto done;
 dot:
 	/* the location counter, a number .5 or a directive */
@@ -184,7 +268,11 @@ dot:
 	ADD(c);
 	if (isdigit(c)) {
 		UNGET();
+#ifdef OLD_VX
+		tok = 3;
+#else
 		tok = 2;
+#endif
 		goto fraction;
 	}
 	if (isalpha(c) || c == '?' || c == '_') {
@@ -197,16 +285,30 @@ dot:
 		sym = pstlook(tokbuf);
 		if (sym)
 			goto found;
+#ifdef OLD_VX
+		tok = 0x24;
+#else
 		tok = 0x23;
+#endif
 		goto done;
 	}
 	UNGET();
+#ifdef OLD_VX
+	tok = 4;
+#else
 	tok = 3;
+#endif
 done:
 	switch (tok) {
+#ifdef OLD_VX
+	case 0x23:
+		goto invalid;
+	case 0x24:
+#else
 	case 0x22:
 		goto invalid;
 	case 0x23:
+#endif
 		goto unknown;
 	}
 ret:
@@ -228,8 +330,12 @@ other:
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[1], 16);
+#ifdef OLD_VX
+			goto number;
+#else
 			tok = 0x55;
 			goto done;
+#endif
 		}
 		if (c != '(')
 			goto done;
@@ -248,8 +354,12 @@ other:
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[4], 2);
+#ifdef OLD_VX
+			goto number;
+#else
 			tok = 0x55;
 			goto done;
+#endif
 		case '8':
 			c = getch();
 			ADD(c);
@@ -262,8 +372,12 @@ other:
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[4], 8);
+#ifdef OLD_VX
+			goto number;
+#else
 			tok = 0x55;
 			goto done;
+#endif
 		default:
 			goto done;
 		}
@@ -275,7 +389,11 @@ other:
 		} while (isdigit(c));
 		if (c == '.' || c == 'e' || c == 'E') {
 			if (c == '.') {
+#ifdef OLD_VX
+				tok = 3;
+#else
 				tok = 2;
+#endif
 			fraction:
 				do {
 					c = getch();
@@ -301,17 +419,29 @@ other:
 				TERM();
 				goto done;
 			}
+#ifdef OLD_VX
+			tok = 0x23;
+#else
 			tok = 0x22;
+#endif
 			goto done;
 		}
 		UNGET();
 		TERM();
 		yylval.l = xtol(tokbuf, 10);
+#ifdef OLD_VX
+		goto number;
+#else
 		tok = 0x55;
 		goto done;
+#endif
 	}
 	if (c == '\n' || c == '\r') {
+#ifdef OLD_VX
+		tok = 0x1e;
+#else
 		tok = 0x1d;
+#endif
 		goto done;
 	}
 	if (c == 0xFF) {
@@ -327,7 +457,11 @@ other:
 		} while (c != c1);
 		TERM();
 		yylval.p = tokbuf;
+#ifdef OLD_VX
+		tok = 0x59;
+#else
 		tok = 0x58;
+#endif
 		goto done;
 	}
 	/* an operator: compare with the table, one character after the other */

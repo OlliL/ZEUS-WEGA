@@ -54,14 +54,18 @@ char	*fname = "basic";
 #if defined(OLD_V0) || defined(OLD_V0P) || defined(OLD_V1) || defined(OLD_V1C) || defined(OLD_V1J) || defined(OLD_V1L) || defined(OLD_V1M) || defined(OLD_V1P)
 #define OLDDRV
 #endif
-#if defined(OLD_VC) || defined(OLD_VK) || defined(OLD_VL) || defined(OLD_VM) || defined(OLD_VQ) || defined(OLD_VW) || defined(OLD_VZ)
+#if defined(OLD_VC) || defined(OLD_VK) || defined(OLD_VL) || defined(OLD_VM) || defined(OLD_VQ) || defined(OLD_VW) || defined(OLD_VX) || defined(OLD_VZ)
 #define OLDDRV
 #endif
 #ifndef OLDDRV
 #define SHIPDRV		/* cc, scc: the shipped drivers, not one of the old compilers */
 char	*cpp		= "/lib/cpp";
 #else
+#ifdef OLD_VX
+char	*cpp		= "/lib/vx/cpp";
+#else
 char	*cpp		= "/lib/vw/cpp";	/* the cpp of WEGA 3.1 (ZEUS 3.21 has another) */
+#endif
 #endif
 #ifdef OLD_V0Y
 /* ccv0y: the compiler of arithmetic (08/81), v0z with passes and a cas of its own in /lib/v0y */
@@ -196,10 +200,19 @@ char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= SEG("/lib/vw/codgen", "/lib/vw/scodgen");
 char	*popt		= SEG("/lib/vw/popt", "/lib/vw/spopt");
 #else
+#ifdef OLD_VX
+/* ccvx, sccvx (nonsegvx, segvx): the compiler of ZEUS 3.21 without its update as an old version (increment 282): its passes, cpp, cas, ld
+   and sld and its libc in /lib/vx (gopt: that of vw). Only the paths: the options the driver of 3.21 has new (-W, -g, -v, -Z) are not here */
+char	*cparse		= SEG("/lib/vx/cparse", "/lib/vx/scparse");
+char	*gopt		= "/lib/vw/gopt";
+char	*codgen		= SEG("/lib/vx/codgen", "/lib/vx/scodgen");
+char	*popt		= SEG("/lib/vx/popt", "/lib/vx/spopt");
+#else
 char	*cparse		= SEG("/lib/cparse", "/lib/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/codgen", "/lib/scodgen");
 char	*popt		= SEG("/lib/popt", "/lib/spopt");
+#endif
 #endif
 #endif
 #endif
@@ -227,14 +240,22 @@ char	*cas		= "/lib/v0y/cas";
 char	*cas		= "/lib/old/cas";
 #else
 #ifdef OLDDRV
+#ifdef OLD_VX
+char	*cas		= "/lib/vx/cas";
+#else
 char	*cas		= "/lib/vw/cas";
+#endif
 #else
 char	*cas		= "/bin/cas";
 #endif
 #endif
 #endif
 #ifdef OLDDRV
+#ifdef OLD_VX
+char	*ld		= SEG("/lib/vx/ld", "/lib/vx/sld");
+#else
 char	*ld		= SEG("/lib/vw/ld", "/lib/vw/sld");
+#endif
 #else
 char	*ld		= SEG("/bin/ld", "/bin/sld");
 #endif
@@ -400,7 +421,11 @@ char	**argv;
 	cpp = ownpass(cpp);
 	ld = ownpass(ld);
 	gopt = ownpass(gopt);
+#ifdef OLD_VX
+	libs[0] = ownpass(SEG("/lib/vx/libc.a", "/lib/vx/slibc.a"));	/* the libc of ZEUS 3.21 (libc-v26.a, slibc-v16.a) */
+#else
 	libs[0] = ownpass(SEG("/lib/vw/libc.a", "/lib/vw/slibc.a"));	/* the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a) */
+#endif
 #endif
 	av = (char **)alloc((argc + 20) * 2);
 	av[1] = "-X";

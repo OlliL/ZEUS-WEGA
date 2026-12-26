@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-26. Planned 2026-12-26 (owner). The list of the differences vw to 3.21 is made; no pass is changed before the owner agrees to the switches.
+active since 2026-12-26. Planned 2026-12-26 (owner). vx is built and proven; open: step 5.
 
 ## Goal
 
@@ -46,20 +46,20 @@ Read 2026-12-26 from the sources: `old/` with all switches off against `src/comm
 - ccvx cannot be byte-identical with `/bin/cc` in any case: it names `/lib/vx`. So only the passes, cas, ld and sld are proven by `cmp`.
 - yacc does not know `#ifdef` in its declarations: the token numbers (`%token`) of `cas/parser.y` and the types of `cparse/cgram1.y` cannot be switched by cpp alone.
 
-Proposed to the owner:
+Proposed to the owner, agreed 2026-12-27:
 
 - One switch, `OLD_VX`, for all of it, no D numbers: there is one version, one source that is known exactly, and `cmp` with the passes of 3.21 as the proof. No matrix of the switches (`oldcc.sh matrix`) for vx.
-- The two grammars go through cpp before yacc, for vx only; the other versions keep their rule. Whether the native cpp can do it is to be measured.
+- The two grammars go through cpp before yacc. Built so for every version, for `OLD_VX` alone: yacc sees the `#ifdef` in all of them.
 - The driver: a block of paths in `old/cc/cc.c`, as vw has; the new options of the 3.21 driver do not come along.
 
 ## Steps
 
-1. [ ] What 3.21 has other than vw (cc, cpp, cparse, codgen, popt, cas, ld, sld in `src/common/cmd`) as switches of `OLD_VX` in `old/`, the other versions unchanged (CC-7, CC-9); `ccvx`, `sccvx`, `casvx`, `ldvx`, `sldvx`; `cmp` with ZEUS 3.21.
-2. [ ] The libc of 3.21 into `old/lib`: `libc-v26.a`, `slibc-v16.a`; `libc-v22.a` from it. `cmp`.
-3. [ ] The headers: whether the update needs others than 3.21 (none is on the tape).
-4. [ ] The Makefiles of `src/common` and `src/zeus` to vx where they take `cas`, `ld`, `sld` or the libc of the system.
+1. [x] What 3.21 has other than vw (cc, cpp, cparse, codgen, popt, cas, ld, sld in `src/common/cmd`) as switches of `OLD_VX` in `old/`, the other versions unchanged (CC-7, CC-9); `ccvx`, `sccvx`, `casvx`, `ldvx`, `sldvx`; `cmp` with ZEUS 3.21.
+2. [x] The libc of 3.21 into `old/lib`: `libc-v26.a`, `slibc-v16.a`; `cmp`. `libc-v22.a` stays made from the libc of the system: it has the ctime of the system it is built for, and the update leaves its members as they are.
+3. [x] The headers: the update needs none (none is on the tape); vx is built with those of ZEUS.
+4. [x] The Makefiles of `src/common` and `src/zeus` to vx where they take `cas`, `ld`, `sld` or the libc of the system.
 5. [ ] Stage 1 of `old/`: which tools build it when the system's change; measured, then with the owner.
-6. [ ] `checkall.sh -b` with `NAME=update` against ZEUS 3.21 without the update; `old/OLDCC.md`, `old/cc/README.md`, `host/KNOWLEDGE.md`.
+6. [x] `checkall.sh -b` with `NAME=update` against ZEUS 3.21 without the update; `old/OLDCC.md`, `old/cc/README.md`, `host/KNOWLEDGE.md`.
 
 ## Decisions
 
@@ -77,3 +77,9 @@ Proposed to the owner:
 
 - 2026-12-26: planned (280 divided, owner).
 - 2026-12-26: begun (owner); the differences vw to 3.21 read and listed, nothing changed in `old/`. `coverage.py` is repaired by the owner on `zeus321` and comes by merge when the owner says so.
+- 2026-12-27: vx built (owner: one switch, no D numbers, no matrix; the driver only with paths). cpp, cparse, scparse, codgen, scodgen, popt, spopt, cas, ld, sld, libc-v26.a, slibc-v16.a byte-identical
+  with 3.21; ccvx and sccvx give the objects of its cc and scc for a test program. `src/zeus` takes casvx, ldvx, sldvx in seven Makefiles. Of the libc only the programs with crypt.o are moved to libc-v26 (su for ZEUS only:
+  localtime): WEGA must not get the tzset of ZEUS. Facts: `host/KNOWLEDGE.md`, `old/OLDCC.md`, "vx".
+- 2026-12-27: the first `checkall.sh -b` failed in stage1 (yacc saw the `#ifdef OLD_VX` in the grammars of the other versions); corrected. The second, `CHECK_ZEUS=3.21`, `NAME=update`: 1847 identical, 0 open, 0 failed.
+  On its trees: the 79 files of the old versions, the 38 old libraries and the 1817 files of WEGA have the bytes of before; against the root with the update 1826 identical, 35 open, 0 failed.
+  `coverage.py` names libc-v26 for su of WEGA too (it does not read the `if` of the rule); it is linked with the libc of WEGA.

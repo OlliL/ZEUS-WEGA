@@ -1,6 +1,10 @@
 #include <stdio.h>
 
+#ifdef OLD_VX
+static char sccsid[] = "@[$]symbols.c\t1.9  05/26/84 22:23:49 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]symbols.c\t1.8  03/11/83 10:29:38 - 87wega3.2";
+#endif
 
 #include "ld.h"
 
@@ -50,8 +54,13 @@ char c;
 		return;
 	if (sp->stype != 0x20 || sp->svalue != 0) {
 		if (put_name(sp->sname) < 8)
+#ifdef OLD_VX
+			putc('\t', stderr);
+		putc(' ', stderr);
+#else
 			(--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = 9) : _flsbuf((unsigned)9, stderr));
 		(--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = 0x20) : _flsbuf((unsigned)0x20, stderr));
+#endif
 		error(1, "-- Multiply defined");
 		return;
 	}
@@ -154,13 +163,23 @@ enter(hp)
 struct symbol **hp;
 {
 	register struct symbol *sp;
+#ifdef OLD_VX
+	register int n;
+#endif
 
 	if (*hp == 0) {
 		if (symindex >= 0x0923)
 			error(2, "Symbol table overflow");
 		symhash[symindex] = hp;
 		*hp = lastsym = sp = table16_entry(symindex++);
+#ifdef OLD_VX
+		for (n = unpack_run(cursym.sname, sp->sname); n; n--) {
+			symhash[symindex] = 0;
+			symindex++;
+		}
+#else
 		symindex = unpack_run(cursym.sname, sp->sname) + symindex;
+#endif
 		sp->stype = cursym.stype;
 		sp->svalue = cursym.svalue;
 		return 1;
@@ -262,8 +281,13 @@ struct symbol *a;
 			return;
 	}
 	if (put_name(a->sname) < 8)
+#ifdef OLD_VX
+		putc('\t', stderr);
+	putc(' ', stderr);
+#else
 		(--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = 9) : _flsbuf((unsigned)9, stderr));
 	(--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = 0x20) : _flsbuf((unsigned)0x20, stderr));
+#endif
 	error(0, "- warning: symbol redefined in archive");
 }
 
@@ -274,6 +298,9 @@ struct rlent *p;
 int n;
 {
 	register int r;
+#ifdef OLD_VX
+	int i;
+#endif
 	struct rlent *e;
 	char *q;
 	struct symbol *q2;
@@ -335,6 +362,9 @@ register struct symbol *p;
 {
 	register int b;
 	register char *e;
+#ifdef OLD_VX
+	int i, n;
+#endif
 
 	b = p->sname[0];
 	if (b & 0x80) {
@@ -373,7 +403,12 @@ unsigned long n;
 			if (rlbuf == (char *)-1)
 				error(2, "table of contents overflow");
 			rlsize = n;
+#ifdef OLD_VX
+			return rlbuf;
+		}
+#else
 		} else
+#endif
 			return grow_rlbuf(n);
 	}
 	return rlbuf;

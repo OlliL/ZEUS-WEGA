@@ -4,7 +4,11 @@
 
 #include "ld.h"
 
+#ifdef OLD_VX
+static char sccsid[] = "@[$]symbols.c\t3.5  08/07/84 21:31:39 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]symbols.c\t3.2  10/27/83 12:25:22 - 87wega3.2";
+#endif
 struct fsym fsym = {{0, 0, 0, 0, 0, 0, 0, 0}, 0, 0};
 int unused15d8 = 0;
 unsigned rlsize = 0;
@@ -19,7 +23,9 @@ read_entry_hdr()
 	char *end;
 	struct ssym r;
 	char *q;
+#ifndef OLD_VX
 	char *base;
+#endif
 
 	result = 0;
 	if (segobj) {
@@ -35,15 +41,21 @@ read_entry_hdr()
 			cnt = cursym.sname[0] & 0x7f;
 			cur = (char *) &r;
 			end = r.ssnam + cnt;
+#ifndef OLD_VX
 			base = lnbuf;
+#endif
 			q = lnbuf;
 			while ((cur += 14) < end) {
 				mget(q, 14);
 				q += 14;
 			}
+#ifdef OLD_VX
+			result = (cnt - 9) / 14 + 1;
+#else
 			result = ((int)q - (int)base) / 16;
 			if (((int)q - (int)base) % 16 != 0)
 				result++;
+#endif
 		}
 	} else {
 		mget(&fsym, 12);
@@ -232,13 +244,23 @@ enter(hp)
 struct symbol **hp;
 {
 	register struct symbol *sp;
+#ifdef OLD_VX
+	register int n;
+#endif
 
 	if (*hp == 0) {
 		if (symindex >= 0x0ffa)
 			error(2, "Symbol table overflow");
 		symhash[symindex] = hp;
 		*hp = lastsym = sp = table16_entry(symindex++);
+#ifdef OLD_VX
+		for (n = unpack_run(cursym.sname, sp->sname); n; n--) {
+			symhash[symindex] = 0;
+			symindex++;
+		}
+#else
 		symindex = unpack_run(cursym.sname, sp->sname) + symindex;
+#endif
 		sp->stype = cursym.stype;
 		sp->svalue = cursym.svalue;
 		sp->sseg = cursym.sseg;
@@ -429,6 +451,11 @@ struct symbol *next_entry(p)
 register struct symbol *p;
 {
 	register int b;
+#ifdef OLD_VX
+	b = p->sname[0];
+	if (b & 0x80)
+		p += ((b & 0x7f) - 9) / 14 + 1;
+#else
 	register char *e;
 
 	b = p->sname[0];
@@ -438,6 +465,7 @@ register struct symbol *p;
 		while (e > (char *)p)
 			p++;
 	} else
+#endif
 		p++;
 	if (p >= symtab && p < symtab + nsym)
 		return p;

@@ -1,5 +1,9 @@
 /* the table of scodgen (table3.c includes it): 174 entries, found at data offset 0x42e2 */
+#ifdef OLD_VX
+static char tabsccs[] = "@(#)table3.s.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char tabsccs[] = "@[$]table3.szcc.c\t2.4  10/06/83 11:03:17 Copr. 1981 87wega3.2.";
+#endif
 
 struct optab table[] = {
 	{ ASSIGN,	FOREFF|INAREG|INTAREG,		/* 0 */
@@ -233,10 +237,21 @@ struct optab table[] = {
 		NAREG,	0x13,	RESC1,
 		"/* 038 */\n\tsub\tA1,A1\n\tld\tU1,AL\n" },
 	{ SCONV,	INAREG|INTAREG,		/* 46 */
+#ifdef OLD_VX
+		STAREG|SNAME|SCON|SOREG,	TLONG|TPOINT|TULONG,
+		SANY,	TSHORT|TINT|TUSHORT|TUNSIGNED,
+		0,	0x0,	RLEFT,
+		"/* 039 */\nZT" },
+	{ SCONV,	INAREG|INTAREG,		/* 47 */
+#endif
 		SAREG|STAREG|SNAME|SCON|SOREG,	TLONG|TPOINT|TULONG,
 		SANY,	TSHORT|TINT|TUSHORT|TUNSIGNED,
 		0,	0x19,	RLEFT,
+#ifdef OLD_VX
+		"/* 039a */\nZT" },
+#else
 		"/* 039 */\nZT" },
+#endif
 	{ SCONV,	INAREG|INTAREG,		/* 47 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TLONG|TULONG,
 		SANY,	TPOINT,
@@ -368,7 +383,11 @@ struct optab table[] = {
 	{ OPLTYPE,	FOREFF|INAREG|INTAREG,		/* 71 */
 		SANY,	TFIT,
 		SBREG|STBREG,	TDOUBLE,
+#ifdef OLD_VX
+		0,	0x23,	RNULL,
+#else
 		0,	0x0,	RNULL,
+#endif
 		"/* 054d*/\n\tfldd\tr4,AR\n" },
 	{ OPLTYPE,	INTEMP,		/* 72 */
 		SAREG|STAREG,	TFIT,
@@ -423,17 +442,29 @@ struct optab table[] = {
 	{ OPLTYPE,	FORARG,		/* 82 */
 		SANY,	TANY,
 		SNAME|SCON|SOREG,	TDOUBLE,
+#ifdef OLD_VX
+		NPTEMP,	0x23,	RNULL,
+#else
 		NPTEMP,	0x0,	RNULL,
+#endif
 		"/* 058d*/\nZP\tldm\tr4,AR,#4\n\tldm\tA1,r4,#4\n" },
 	{ OPLTYPE,	INAREG|INTAREG,		/* 83 */
 		SANY,	TANY,
 		SNAME|SCON|SOREG,	TFLOAT,
+#ifdef OLD_VX
+		NBREG,	0x23,	RNULL,
+#else
 		NBREG,	0x0,	RNULL,
+#endif
 		"/* 058e*/\n\tflds\tA1,AR\n\tfldd\tr4,A1\n" },
 	{ OPLTYPE,	INAREG|INTAREG,		/* 84 */
 		SANY,	TANY,
 		SNAME|SCON|SOREG,	TDOUBLE,
+#ifdef OLD_VX
+		0,	0x23,	RNULL,
+#else
 		0,	0x0,	RNULL,
+#endif
 		"/* 058f*/\nZP\tldm\tr4,AR,#4\n" },
 	{ OPLTYPE,	INTAREG,		/* 85 */
 		SANY,	TANY,
@@ -665,6 +696,13 @@ struct optab table[] = {
 		SAREG|STAREG|SNAME|SCON|SOREG,	TSHORT|TINT|TUSHORT|TUNSIGNED,
 		NAREG,	0x13,	RLEFT,
 		"/* 103 */\n\tld\tU1,UL\n\tadd\tU1,AR\n\tld\tUL,U1\n" },
+#ifdef OLD_VX
+	{ ASG PLUS,	FOREFF|INAREG,		/* 132 */
+		SAREG|STAREG|SNAME|SCON|SOREG,	TSHORT|TINT|TUSHORT|TUNSIGNED,
+		SAREG|STAREG|SNAME|SCON|SOREG,	TPOINT,
+		2*NAREG,	0x13,	RESC1,
+		"/* 103a */\n\tldl\tVA1,AR\n\tadd\tU1,XAL\n" },
+#endif
 	{ ASG MINUS,	FOREFF|INAREG,		/* 131 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TPOINT,
 		SAREG|STAREG|SNAME|SCON|SOREG,	TSHORT|TINT|TUSHORT|TUNSIGNED,
@@ -733,7 +771,11 @@ struct optab table[] = {
 	{ ASG OPBIT,	FOREFF|INAREG,		/* 144 */
 		SAREG|STAREG,	TLONG|TPOINT|TULONG,
 		SADCON,	TLONG|TULONG,
+#ifdef OLD_VX
+		NAREG,	0x19,	RLEFT,
+#else
 		0,	0x19,	RLEFT,
+#endif
 		"/* 116a*/\n\tldl\tVA1,ARX\n\tOI\tAL,A1\n\tOI\tUL,U1\n" },
 	{ ASG OPBIT,	FOREFF|INAREG,		/* 145 */
 		SAREG|STAREG,	TLONG|TPOINT|TULONG,
@@ -757,22 +799,38 @@ struct optab table[] = {
 		"/* 118b*/\n\tldl\tVA1,ALX\n\tOI\tA1,Zr\n\tOI\tU1,UR\n\tldl\tVAL,A1\n" },
 	{ UNARY CALL,	INTAREG,		/* 149 */
 		SAREG|SOREG,	TANY,
+#ifdef OLD_VX
+		SANY,	TCHAR|TSHORT|TINT|TLONG|TPOINT|TUCHAR|TUSHORT|TUNSIGNED|TULONG,
+#else
 		SANY,	TCHAR|TSHORT|TINT|TLONG|TFLOAT|TPOINT|TUCHAR|TUSHORT|TUNSIGNED|TULONG,
+#endif
 		NAREG|NASL,	0x20,	RESC1,
 		"/* 119a*/\n\tcall\tCL\n" },
 	{ UNARY CALL,	INTAREG,		/* 150 */
 		SAREG|SOREG,	TANY,
+#ifdef OLD_VX
+		SANY,	TFLOAT|TDOUBLE,
+#else
 		SANY,	TDOUBLE,
+#endif
 		NBREG,	0x20,	RESC1,
 		"/* 119b*/\n\tcall\tCL\n" },
 	{ UNARY CALL,	INTAREG,		/* 151 */
 		SNAME|SCON,	TANY,
+#ifdef OLD_VX
+		SANY,	TCHAR|TSHORT|TINT|TLONG|TPOINT|TUCHAR|TUSHORT|TUNSIGNED|TULONG,
+#else
 		SANY,	TCHAR|TSHORT|TINT|TLONG|TFLOAT|TPOINT|TUCHAR|TUSHORT|TUNSIGNED|TULONG,
+#endif
 		NAREG|NASL,	0x20,	RESC1,
 		"/* 120a*/\n\tcallr\tCL\n" },
 	{ UNARY CALL,	INTAREG,		/* 152 */
 		SNAME|SCON,	TANY,
+#ifdef OLD_VX
+		SANY,	TFLOAT|TDOUBLE,
+#else
 		SANY,	TDOUBLE,
+#endif
 		NBREG,	0x20,	RESC1,
 		"/* 120b*/\n\tcallr\tCL\n" },
 	{ STASG,	FOREFF,		/* 153 */
@@ -810,6 +868,18 @@ struct optab table[] = {
 		SANY,	TLONG|TPOINT|TULONG,
 		0,	0x0,	RNOP,
 		"/* 127 */\n\tZWCL\n" },
+#ifdef OLD_VX
+	{ IF,	FOREFF,		/* 162 */
+		SAREG,	TANY,
+		SANY,	TANY,
+		0,	0x18,	RNULL,
+		"/* 129 */\n\tjpr\t@AL\n" },
+	{ IF,	FOREFF,		/* 163 */
+		SOREG,	TANY,
+		SANY,	TANY,
+		0,	0x18,	RNULL,
+		"/* 130 */\n\tjp\tAL\n" },
+#endif
 	{ UNARY MUL,	FORREW,		/* 160 */
 		SANY,	TANY,
 		SANY,	TANY,

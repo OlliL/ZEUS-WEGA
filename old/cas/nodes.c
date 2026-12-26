@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/nodes.c\t1.2  07/31/84 11:49:44 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]nodes.c\t1.1 03/16/83 19:03:25 - 87wega3.2";
+#endif
 
 /*
  * nodes - the node pool

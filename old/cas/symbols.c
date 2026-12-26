@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/symbols.c\t1.5  07/31/84 11:51:57 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]symbols.c\t1.3  07/18/83 13:31:43 Copr. 1981 87wega3.2.";
+#endif
 
 /*
  * symbols - define symbols and look at their values
@@ -58,7 +62,14 @@ NODE *val;
 		sp = stabp(np->n_u.pw.w);
 		sp->s_0 = lcaux[cursec][cursub].la_0;
 		ip = itabp(sp->s_8);
+#ifdef OLD_VX
+		if (redef != 0 && np->n_u.cc.c1 == 0) {
+			if ((unsigned long)val->n_u.l > ip->s_2)
+				ip->s_2 = val->n_u.l;
+		} else
+#else
 		if (redef == 0 || np->n_u.cc.c1 != 0 || (unsigned long)val->n_u.l > ip->s_2)
+#endif
 			ip->s_2 = val->n_u.l;
 		ip->s_0 = (cursec << 8) | cursub;
 		nfreed += 2;
@@ -175,9 +186,11 @@ int idx;
 		if ((sp->s_7 & 1) != 0) {
 			ip = itabp(sp->s_8);
 			switch (ip->s_0 & 0xFF) {
+#ifndef OLD_VX
 			default:
 				error(2, "Unknown area\n");
 				break;
+#endif
 			case 1:
 				v |= 4;
 				break;
@@ -186,6 +199,11 @@ int idx;
 				break;
 			case 2:
 				v |= 6;
+#ifdef OLD_VX
+				break;
+			default:
+				error(2, "Unknown area\n");
+#endif
 				break;
 			}
 		}

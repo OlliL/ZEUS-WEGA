@@ -8,9 +8,14 @@ int d2facopy;	/* OLD_D2FA: the assignment matched now copies a variable */
 int d2faltype;	/* OLD_D2FA: fixname of a name matched alone */
 #endif
 extern void memname();
+#ifdef OLD_VX
+extern struct tmpent tmptab[];
+static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
+#else
 extern void tmpdump();
 extern struct tmpent tmptab[];
 static char sccsid[] = "@[$]regs3.c\t2.5  10/06/83 10:55:19 Copr. 1981 87wega3.2.";
+#endif
 
 
 #define SUBST(from) \
@@ -20,6 +25,65 @@ static char sccsid[] = "@[$]regs3.c\t2.5  10/06/83 10:55:19 Copr. 1981 87wega3.2
 		p->in.right->tn.rval = r
 
 /* r4 and r5 hold values that are still needed: move them to other registers */
+#ifdef OLD_VX
+#define SAVEREGS(c) \
+	n = rfind(4, RCPAIR); \
+	if (n && n->busy > 0) { \
+		if ((r = getreg(RCPAIR, -1, RJAM, p->in.sname)) < 0) \
+			cerror(regerr, c, "rr4"); \
+		rmode++; \
+		savereg[nsave] = r; \
+		saveorig[nsave] = 4; \
+		savecls[nsave] = 3; \
+		nsave++; \
+		rfind(r, RCPAIR)->busy = 1; \
+		rmove(r, 4, LONG); \
+		SUBST(4); \
+	} else { \
+		n = rfind(4, RCWORD); \
+		if (n && n->busy > 0) { \
+			if ((r = getreg(RCWORD, -1, RJAM, p->in.sname)) < 0) \
+				cerror(regerr, c, "r4"); \
+			for (i = 0; r == 0 || r == 5; ) { \
+				if (i++ > 8) \
+					cerror(regerr, c, "r4"); \
+				t = r; \
+				if ((r = getreg(RCWORD, -1, RJAM, p->in.sname)) < 0) \
+					cerror(regerr, c, "r4"); \
+				rfree(t, SHORT); \
+			} \
+			savereg[nsave] = r; \
+			saveorig[nsave] = 4; \
+			savecls[nsave] = 2; \
+			nsave++; \
+			rfind(r, RCWORD)->busy = 1; \
+			rmove(r, 4, INT); \
+			SUBST(4); \
+		} \
+		n = rfind(5, RCWORD); \
+		if (n && n->busy > 0) { \
+			if ((r = getreg(RCWORD, -1, RJAM, p->in.sname)) < 0) \
+				cerror(regerr, c, "r5"); \
+			for (i = 0; r == 0 || r == 4; ) { \
+				if (i++ > 8) \
+					cerror(regerr, c, "r5"); \
+				t = r; \
+				if ((r = getreg(RCWORD, -1, RJAM, p->in.sname)) < 0) \
+					cerror(regerr, c, "r5"); \
+				rfree(t, SHORT); \
+			} \
+			savereg[nsave] = r; \
+			saveorig[nsave] = 5; \
+			savecls[nsave] = 2; \
+			nsave++; \
+			rfind(r, RCWORD)->busy = 1; \
+			rmove(r, 5, INT); \
+			SUBST(5); \
+		} \
+	} \
+	rmode = m; \
+	rlmode = l
+#else
 #define SAVEREGS \
 	n = rfind(4, RCPAIR); \
 	if (n && n->busy > 0) { \
@@ -70,6 +134,7 @@ static char sccsid[] = "@[$]regs3.c\t2.5  10/06/83 10:55:19 Copr. 1981 87wega3.2
 	} \
 	rmode = m; \
 	rlmode = l
+#endif
 
 #ifdef OLD_D3P
 /* the types of the size of a pointer; a cast between two of them leaves a name in its register (regforsym) */
@@ -117,7 +182,11 @@ tabfind(key)
 
 void
 tabclear(key)
+#ifdef OLD_VX
+	register int key;
+#else
 	int key;
+#endif
 {
 	register int i;
 
@@ -153,7 +222,11 @@ fixtemp(p)
 			cerror("TEMP table overflow\n");
 		tmptab[i].off = p->tn.rval;
 		if (p->tn.lval == -1) {
+#ifdef OLD_VX
+			tmptab[i].inreg = 1;
+#else
 			tmptab[i].flags |= TMPINREG;
+#endif
 			cls = rclass(p->in.type, -1);
 			tmptab[i].reg = j = getreg(cls, -1, RJAM, 0);
 			tmptab[i].cls = cls;
@@ -161,20 +234,32 @@ fixtemp(p)
 			n->kind = RKTEMP;
 			n->busy = 0;
 		} else {
+#ifdef OLD_VX
+			tmptab[i].inreg = 0;
+#else
 			tmptab[i].flags &= ~TMPINREG;
+#endif
 			tmptab[i].reg = (int)((long)(unsigned)p->stn.stsize + frame0);
 		}
 		if (i + 1 != 0x50)
 			tmptab[i + 1].off = -1;
 	}
 	tmptab[i].done = p->tn.lval;
+#ifdef OLD_VX
+	if (tmptab[i].inreg == 1) {
+#else
 	if ((tmptab[i].flags >> 15 & 1) == 1) {
+#endif
 		p->in.op = REG;
 		p->tn.lval = 0;
 		p->tn.rval = tmptab[i].reg;
 	} else {
 		p->in.op = OREG;
+#ifdef OLD_VX
+		p->tn.lval = (long)(unsigned)p->stn.stsize + frame0;
+#else
 		p->tn.lval = (long)(unsigned)tmptab[i].reg;
+#endif
 		p->tn.rval = FP;
 		p->stn.stsize = 0;
 #ifdef SEG
@@ -196,7 +281,11 @@ tmpcleanup()
 	for (i = 0; i <= 0x4f && tmptab[i].off >= 0; i++) {
 		if (tmptab[i].done)
 			continue;
+#ifdef OLD_VX
+		if (tmptab[i].inreg == 1) {
+#else
 		if ((tmptab[i].flags >> 15 & 1) == 1) {
+#endif
 			n = rfind(tmptab[i].reg, tmptab[i].cls);
 			if (n) {
 				n->kind = RKVAR;
@@ -216,6 +305,7 @@ tmpcleanup()
 				break;
 			}
 		}
+#ifndef OLD_VX
 	}
 }
 
@@ -229,6 +319,7 @@ tmpdump()
 		printf("\t%d\t%d\t%d\n", tmptab[i].off, tmptab[i].done, tmptab[i].reg);
 		if (++i >= 0x4f)
 			break;
+#endif
 	}
 }
 
@@ -468,7 +559,12 @@ mapregs(p)
 #endif
 	case UNARY AND:
 		m = p->in.left;
+#ifdef OLD_VX
+		if (m->in.op == NAME && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0 ||
+		    m->in.op == OREG && m->tn.lval >= 0) {
+#else
 		if (m->in.op == NAME && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0) {
+#endif
 			m = clocal(m);
 			if (m->in.op == UNARY MUL) {
 				m->in.op = FREE;
@@ -571,8 +667,13 @@ rfreeall(flag)
 /* the status node of the register reg of class cls on the use list */
 struct rs *
 rfind(reg, cls)
+#ifdef OLD_VX
+	register int reg;
+	register int cls;
+#else
 	int reg;
 	int cls;
+#endif
 {
 	register struct rs *n;
 
@@ -720,6 +821,9 @@ rnnull(reg, type)
 		n->kind = RKVAR;
 	}
 }
+#ifdef OLD_VX
+char *regerr = "regfile: case %s can't free %s";	/* ZEUS 3.21 (the name is a guess) */
+#endif
 
 void
 nxwork(p, nx)
@@ -727,7 +831,12 @@ nxwork(p, nx)
 	register int nx;
 {
 	register struct rs *n;
+#ifdef OLD_VX
+	register int r, t, i, m;
+	int l;
+#else
 	register int r, m, l;
+#endif
 
 	switch (nx) {
 	case 0:
@@ -829,8 +938,16 @@ nxwork(p, nx)
 			l = rlmode;
 			rmode = 0;
 			rlmode = 0;
+#ifdef OLD_VX
+			SAVEREGS("A4UW");
+		}
+		rnnullcall();
+		break;
+	case 35:		/* ZEUS 3.21 */
+#else
 			SAVEREGS;
 		}
+#endif
 		rnnullcall();
 		break;
 	case 34:
@@ -842,7 +959,11 @@ nxwork(p, nx)
 #ifdef OLD_D72
 		if (!usable(p, 'L', 4))	/* v1j: not when the left operand itself is in rr4 (acctdusg inblks) */
 #endif
+#ifdef OLD_VX
+		SAVEREGS("A4UL");
+#else
 		SAVEREGS;
+#endif
 		rnnullcall();
 		break;
 	default:
@@ -888,10 +1009,16 @@ symdrop(reg)
 
 /* the register that holds the symbol (and offset), marked busy; -1 if none */
 int
+#ifdef OLD_VX
+symreg(s, off)
+#else
 symreg(s, off, type)
+#endif
 	register struct sym *s;
 	long off;
+#ifndef OLD_VX
 	register int type;
+#endif
 {
 	register struct rs *n;
 	register struct sym *f1, *f2;
@@ -933,7 +1060,11 @@ regforsym(reg, s, type, off)
 		return -1;
 	}
 	if (s == fpsym1 || s == fpsym2)
+#ifdef OLD_VX
+		return symreg(s, off);
+#else
 		return symreg(s, off, type);
+#endif
 #ifdef OLD_D3P
 	/* also under a cast between types of the size of a pointer (D3PCAST) */
 	if (type != s->stype && !D3PCAST(type, s->stype))
@@ -946,7 +1077,11 @@ regforsym(reg, s, type, off)
 	if (reg != -1 && reg != s->sbyte5)
 		return -1;	/* (OLD_D3P: the register that holds it also when another one is wanted, a copy follows) */
 #endif
+#ifdef OLD_VX
+	return symreg(s, 0L);
+#else
 	return symreg(s, 0L, type);
+#endif
 }
 
 #ifdef OLD_D2FA
@@ -994,7 +1129,9 @@ void
 oregfix(p)
 	register NODE *p;
 {
+#ifndef OLD_VX
 	register int spare;
+#endif
 
 	if ((SFISGLOBAL(p->in.sname->sflags)) == 1)
 		return;
@@ -1013,10 +1150,16 @@ oregfix(p)
 /* command F: a register variable or a temporary is released */
 void
 fcmd(n)
+#ifdef OLD_VX
+	register int n;
+#else
 	int n;
+#endif
 {
 	register int i;
+#ifndef OLD_VX
 	register int spare;	/* unused: the original reserves this register */
+#endif
 	register struct sym *s;
 
 	if (n > 0) {
@@ -1250,7 +1393,9 @@ memname(s, off)
 	register struct sym *s;
 	long off;
 {
+#ifndef OLD_VX
 	int x;
+#endif
 
 	if (s && (SFISGLOBAL(s->sflags)))
 		printf("_%s", ascii + s->nameoff);

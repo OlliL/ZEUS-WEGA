@@ -14,7 +14,7 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 SHELL = /bin/sh
 
 SCCVL = sccvl
-CAS = cas
+CAS = casvx
 CFLAGS = -O
 PREFIX = /
 IDIR = $(PREFIX)/usr/sys/conf

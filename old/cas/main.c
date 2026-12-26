@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/main.c\t1.3  07/31/84 11:49:32 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]/as/as/main.c\t1.2 05/27/83 15:48:39 - 87wega3.2";
+#endif
 
 /*
  * main - options, the temporary files and the two passes
@@ -41,17 +45,32 @@ int lflag = 0;				/* -l: listing */
 int synerr = 0;				/* errors of pass 1 */
 int semerr = 0;				/* semantic errors */
 
+#ifdef OLD_VX
+char *srcname;
+FILE *relf;
+FILE *outf;
+FILE *osymf;
+FILE *listf;
+#else
 FILE *osymf;
 int (*oldterm)();
 int (*oldquit)();
+#endif
 FILE *tmpf;
 char errbuf[80];
+#ifdef OLD_VX
+char ibuf[14], rbuf[14], sbuf[14], obuf[14], lbuf[14], tbuf[14];
+int (*oldint)();
+int (*oldquit)();
+int (*oldterm)();
+#else
 FILE *outf;
 FILE *relf;
 FILE *listf;
 int (*oldint)();
 char *srcname;
 char ibuf[14], lbuf[14], rbuf[14], sbuf[14], tbuf[14], obuf[14];
+#endif
 
 main(argc, argv)
 int argc;
@@ -121,7 +140,11 @@ char **argv;
 		}
 	}
 	if (vflag)
+#ifdef OLD_VX
+		printf("Z8000 assembler\n");
+#else
 		printf("U8000 assembler\n");
+#endif
 
 	/* with a listing the source is read twice: from stdin it is copied to a temporary file first */
 	if (lflag && nfiles == 0) {

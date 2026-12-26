@@ -1,6 +1,10 @@
 # include "mfile1"
 
+#ifdef OLD_VX
+static char sccsid[] = "@(#)trees1.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]trees1.c\t2.8  08/24/83 15:07:35 Copr. 1981 87wega3.2.";
+#endif
 
 /*	some special actions, used in finding the type of nodes */
 # define NCVT 01
@@ -109,7 +113,11 @@ buildtree( o, l, r ) register NODE *l, *r; {
 	register opty;
 	register struct symtab *sp;
 	NODE *lr, *ll;
+#ifdef OLD_VX
+	struct symtab *i;
+#else
 	int i;
+#endif
 	TWORD t;
 	int n;
 
@@ -274,10 +282,17 @@ buildtree( o, l, r ) register NODE *l, *r; {
 		case NAME:
 			sp = idname;
 			if( sp->stype == UNDEF ){
+#ifdef OLD_VX
+				uerror2( "%s undefined", &ntab[sp->sname] );
+				/* make p look reasonable */
+				p->in.type = p->fn.cdim = p->fn.csiz = INT;
+				p->sn.rsym = (long) idname;
+#else
 				uerror( "%s undefined", &ntab[sp->sname] );
 				/* make p look reasonable */
 				p->in.type = p->fn.cdim = p->fn.csiz = INT;
 				p->tn.rval = (int) idname;
+#endif
 				p->tn.lval = 0;
 				defid( p, SNULL );
 				break;
@@ -286,10 +301,17 @@ buildtree( o, l, r ) register NODE *l, *r; {
 			p->fn.cdim = sp->dimoff;
 			p->fn.csiz = sp->sizoff;
 			p->tn.lval = 0;
+#ifdef OLD_VX
+			p->sn.rsym = (long) idname;
+			/* special case: MOETY is really an ICON... */
+			if( p->in.type == MOETY ){
+				p->sn.rsym = NONAME;
+#else
 			p->tn.rval = (int) idname;
 			/* special case: MOETY is really an ICON... */
 			if( p->in.type == MOETY ){
 				p->tn.rval = NONAME;
+#endif
 				p->tn.lval = sp->offset;
 				p->fn.cdim = 0;
 				p->in.type = ENUMTY;
@@ -333,7 +355,11 @@ buildtree( o, l, r ) register NODE *l, *r; {
 			p->in.type = INCREF( p->in.right->in.type );
 #endif
 
+#ifdef OLD_VX
+			sp = i = STP(r->sn.rsym);
+#else
 			sp = STP(i = r->tn.rval);
+#endif
 			if( sp->sclass != MOS && sp->sclass != MOU && !(sp->sclass&FIELD) ){
 				uerror( "member of structure or union required" );
 				}
@@ -341,6 +367,20 @@ buildtree( o, l, r ) register NODE *l, *r; {
 				/* WEGA: a member name of several structures: the member of this one */
 				char *cp2, *cp1;
 				int m;
+#ifdef OLD_VX
+				int j;
+				struct symtab *k;
+
+				for( j = dimtab[l->fn.csiz+1]; k = (struct symtab *) dimtab[j]; ++j ){
+					cp1 = &ntab[k->sname];
+					cp2 = &ntab[i->sname];
+					if( (k->sflags&SMEMB) && !strcmp( cp2, cp1 ) ){
+						i = k;
+						r->sn.rsym = (long) i;
+						r->in.type = k->stype;
+						p->in.type = INCREF( k->stype );
+						if( !k->slevel ) refid( k );
+#else
 				int j, k;
 
 				for( j = dimtab[l->fn.csiz+1]; k = dimtab[j]; ++j ){
@@ -351,12 +391,18 @@ buildtree( o, l, r ) register NODE *l, *r; {
 						r->in.type = STP(k)->stype;
 						p->in.type = INCREF( STP(k)->stype );
 						if( !STP(k)->slevel ) refid( STP(k) );
+#endif
 						break;
 						}
 					}
 				}
+#ifdef OLD_VX
+			else if( l->in.type != PTR+STRTY && l->in.type != PTR+UNIONTY && l->in.type != ARY+STRTY && l->in.type != ARY+UNIONTY ){
+				if( i->sflags&SMEMB ) uerror( "non-unique name demands struct/union or struct/union pointer" );
+#else
 			else if( l->in.type != PTR+STRTY && l->in.type != PTR+UNIONTY ){
 				if( STP(i)->sflags&SMEMB ) uerror( "non-unique name demands struct/union or struct/union pointer" );
+#endif
 				else if( tsize( l->in.type, l->fn.cdim, l->fn.csiz ) != SZPOINT ) uerror( "illegal type of struct/union pointer" );
 				else werror( "struct/union or struct/union pointer required" );
 				}
@@ -365,7 +411,11 @@ buildtree( o, l, r ) register NODE *l, *r; {
 
 				if( (j=l->fn.csiz+1)<0 ) cerror( "undefined structure or union" );
 				else if( !chkstr( i, (int)dimtab[j], DECREF(l->in.type) ) ){
+#ifdef OLD_VX
+					werror2( "illegal member use: %s", &ntab[i->sname] );
+#else
 					werror( "illegal member use: %s", &ntab[STP(i)->sname] );
+#endif
 					}
 				}
 
@@ -558,26 +608,48 @@ strargs( p ) register NODE *p;  { /* rewrite structure flavored arguments */
 	return( p );
 	}
 
+#ifdef OLD_VX
+chkstr( i, j, type ) struct symtab *i; TWORD type; {
+	/* is the MOS or MOU i OK for strict reference by a ptr */
+	/* i has been checked to contain a MOS or MOU */
+	/* j is the index in dimtab of the members... */
+	struct symtab *kk;
+	int k;
+#else
 chkstr( i, j, type ) TWORD type; {
 	/* is the MOS or MOU i OK for strict reference by a ptr */
 	/* i has been checked to contain a MOS or MOU */
 	/* j is the index in dimtab of the members... */
 	int k, kk;
+#endif
 
 	if( (k = j) < 0 ) uerror( "undefined structure or union" );
 	else {
+#ifdef OLD_VX
+		for( ; kk = (struct symtab *) dimtab[k]; ++k ){
+			if( k >= DIMTABSZ ){
+#else
 		for( ; kk = dimtab[k]; ++k ){
 			if( kk >= SYMTSZ ){
+#endif
 				cerror( "gummy structure" );
 				return(1);
 				}
 			if( kk == i ) return( 1 );
+#ifdef OLD_VX
+			switch( kk->stype ){
+#else
 			switch( STP(kk)->stype ){
+#endif
 
 			case STRTY:
 			case UNIONTY:
 				if( type == STRTY ) continue;  /* no recursive looking for strs */
+#ifdef OLD_VX
+				if( chkstr( i, (int)dimtab[kk->sizoff+1], kk->stype ) ) return(1);
+#else
 				if( chkstr( i, (int)dimtab[STP(kk)->sizoff+1], STP(kk)->stype ) ) return(1);
+#endif
 				}
 			}
 		}
@@ -607,9 +679,15 @@ chkpun(p) register NODE *p; {
 	if( t1==ENUMTY || t2==ENUMTY ) { /* check for enumerations */
 		if( t1==ENUMTY && t2==ENUMTY ){
 			if( p->in.left->fn.csiz != p->in.right->fn.csiz )
+#ifdef OLD_VX
+				werror2( "operands are from different enumerations, operator %s", opst[p->in.op] );
+			}
+		else if( t1 != INT && t2 != INT ) uerror2( "enumeration type clash, operator %s", opst[p->in.op] );
+#else
 				werror( "operands are from different enumerations, operator %s", opst[p->in.op] );
 			}
 		else if( t1 != INT && t2 != INT ) uerror( "enumeration type clash, operator %s", opst[p->in.op] );
+#endif
 		return;
 		}
 
@@ -673,7 +751,11 @@ stref( p ) register NODE *p; {
 	/* WEGA: the STREF node stays, codgen computes the offset */
 
 	ptr = 1;
+#ifdef OLD_VX
+	q = STP(p->in.right->sn.rsym);
+#else
 	q = STP(p->in.right->tn.rval);
+#endif
 	dsc = q->sclass;
 	t = INCREF( q->stype );
 	d = q->dimoff;
@@ -684,7 +766,12 @@ stref( p ) register NODE *p; {
 	if( !ISPTR(p->in.type) ) p->in.type = p->in.type + PTR;
 	if( !ISPTR(p->in.left->in.type) ){
 		ptr = 0;
+#ifdef OLD_VX
+		p->in.left->in.type = DECREF( p->in.left->in.type );
+		p->in.left->in.type = INCREF( p->in.left->in.type );
+#else
 		p->in.left->in.type = p->in.left->in.type + PTR;
+#endif
 		}
 
 	if( dsc & FIELD ){ /* build field info */
@@ -736,7 +823,11 @@ bcon( i ){ /* make a constant node with value i */
 
 	p = block( ICON, NIL, NIL, INT, 0, INT );
 	p->tn.lval = i;
+#ifdef OLD_VX
+	p->sn.rsym = NONAME;
+#else
 	p->tn.rval = NONAME;
+#endif
 	return( clocal(p) );
 	}
 
@@ -940,7 +1031,11 @@ tymatch(p)  register NODE *p; {
 
 	register o, u;
 	register TWORD t1, t2, t, tu;
+#ifdef OLD_VX
+	int cv;
+#else
 	register NODE *p1;
+#endif
 	int cvl;	/* the left operand may be converted */
 
 	o = p->in.op;
@@ -1052,7 +1147,11 @@ block( o, l, r, t, d, s ) register NODE *l, *r; TWORD t; {
 	register NODE *p;
 
 	p = talloc();
+#ifdef OLD_VX
+	p->sn.rsym = 0;	/* WEGA */
+#else
 	p->tn.rval = 0;	/* WEGA */
+#endif
 	p->in.op = o;
 	p->in.left = l;
 	p->in.right = r;
@@ -1237,7 +1336,11 @@ opact( p )  NODE *p; {
 		else if( (mt1&MINT) && (mt2&MPTR) ) return( TYPR+CVTL+OTHER );
 
 		}
+#ifdef OLD_VX
+	uerror2( "operands of %s have incompatible types ", opst[o] );
+#else
 	uerror( "operands of %s have incompatible types ", opst[o] );
+#endif
 	return( NCVT );
 	}
 
@@ -1276,7 +1379,9 @@ moditype( ty ) TWORD ty; {
 		}
 	}
 
+#ifndef OLD_VX
 int aregs = 0, afregs = 0;	/* the argument registers of a call that are still free (argregs) */
+#endif
 int afull;	/* the argument registers are used up */
 
 NODE *
@@ -1327,6 +1432,9 @@ ecomp( p ) register NODE *p; {
 	ecode( p );
 	tfree(p);
 	}
+#ifdef OLD_VX
+static int aregs, afregs;	/* the argument registers of a call that are still free (argregs) */
+#endif
 
 prtree(p) register NODE *p; {
 
@@ -1344,7 +1452,11 @@ prtree(p) register NODE *p; {
 		}
 	if( ty != BITYPE ) {
 		if( p->in.op == ICON ) fprintf( outfile, "0\t" );
+#ifdef OLD_VX
+		else if( p->in.op == NAME ) fprintf( outfile, "%d\t", STP(p->sn.rsym)->symno );
+#else
 		else if( p->in.op == NAME ) fprintf( outfile, "%d\t", STP(p->tn.rval)->symno );
+#endif
 		else fprintf( outfile, "%d\t", p->tn.rval );
 		}
 	if( p->in.op == TEMP ) fprintf( outfile, "%d\t", p->fn.csiz );
@@ -1427,6 +1539,14 @@ argregs( p ) register NODE *p; { /* the stack words of the arguments p of a call
 			}
 	case 1:
 		--aregs;
+#ifdef OLD_VX
+		return( 0 );
+	case 4:
+		if( aregs == 7 ){
+			aregs -= 4;
+			return( 0 );
+			}
+#else
 		break;
 	case 4:
 		if( aregs != 7 ){
@@ -1436,12 +1556,15 @@ argregs( p ) register NODE *p; { /* the stack words of the arguments p of a call
 			}
 		aregs -= 4;
 		break;
+#endif
 	default:
 		aregs = 1;
 		afull = 1;
 		return( n*2 );
 		}
+#ifndef OLD_VX
 	return( 0 );
+#endif
 	}
 
 NODE *

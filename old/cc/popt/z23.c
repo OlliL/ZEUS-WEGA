@@ -6,6 +6,9 @@
 #include "z2.h"
 
 /* the old libc sprintf returns its first argument, the shipped one a count (issue #72) */
+#ifdef OLD_VX
+static char sccsid[] = "@(#)z23.c\t1.2  8/27/84 - Zilog Inc";
+#else
 #ifdef SHIPPED
 #define SPRINTFV(b, f, n)	(sprintf(b, f, n), (b))
 #else
@@ -13,6 +16,7 @@
 #endif
 
 static char sccsid[] = "@[$]z23.c\t1.6  03/25/83 18:10:30 Copr.1981 87wega3.2.";
+#endif
 
 static void rename_regs();
 static void fixldm();
@@ -122,12 +126,22 @@ procopt()
 		if ((n & 1) && b[n - 1] && n <= 13) {
 			if ((r14 & 1) || r14 + 1 >= 8 || a[r14 + 1])
 				continue;
+#ifdef OLD_VX
+			t[k].len = sprintf(t[k].s1, "r%d", n - 1);
+			sprintf(t[k++].s2, "r%d", r14++);
+			t[k].len = sprintf(t[k].s1, "r%d", n);
+#else
 			t[k].len = strlen(SPRINTFV(t[k].s1, "r%d", n - 1));
 			sprintf(t[k++].s2, "r%d", r14++);
 			t[k].len = strlen(SPRINTFV(t[k].s1, "r%d", n));
+#endif
 			sprintf(t[k++].s2, "r%d", r14);
 		} else {
+#ifdef OLD_VX
+			t[k].len = sprintf(t[k].s1, "r%d", n);
+#else
 			t[k].len = strlen(SPRINTFV(t[k].s1, "r%d", n));
+#endif
 			sprintf(t[k++].s2, "r%d", r14);
 		}
 	}
@@ -370,7 +384,13 @@ register int reg;
 			}
 			if (p->subop != SLONG)
 				goto dflt;
+#ifdef OLD_VX
+			if (ovlap(RT1, str))
+				goto out1;
+			if (reg == r10 + 2 || reg == r10 + 3)
+#else
 			if (ovlap(RT1, str) || reg == r10 + 2 || reg == r10 + 3)
+#endif
 				goto out1;
 			if (reg != r10 && reg != r10 + 1) {
 			dflt:
@@ -406,13 +426,26 @@ register int reg;
 				continue;
 			goto out1;
 #else
+#ifdef OLD_VX
+			if (reg < 2) {
+#else
 			if (reg >= 2)
 				continue;
+#endif
 			if (p->code[0] != '@')
 				goto out0;
 			r10 = isreg(p->code + 1);
 			if (reg != r10)
 				goto out0;
+#ifdef OLD_VX
+				goto out1;
+			}
+			if (p->code[0] != '@')
+				continue;
+			r10 = isreg(p->code + 1);
+			if (reg != r10)
+				continue;
+#endif
 			goto out1;
 #endif
 		}
@@ -447,8 +480,12 @@ char *buf;
 	i = 0;
 	do {
 		buf[i++] = n % 10 + '0';
+#ifdef OLD_VX
+	} while ((n /= 10) > 0);
+#else
 		n /= 10;
 	} while (n > 0);
+#endif
 	buf[i] = 0;
 	reverse(buf);
 }

@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/p2loop.c\t1.5  07/31/84 11:50:30 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]p2loop.c\t1.2 05/17/83 17:30:47 - 87wega3.2";
+#endif
 
 /*
  * p2loop - the loop of pass 2

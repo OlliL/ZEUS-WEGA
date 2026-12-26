@@ -53,6 +53,7 @@ stage1:
 lib::
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) libc
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) OLDROOT=$(OLDROOT) vw
+	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) OLDROOT=$(OLDROOT) vx
 	cd common/lib ; $(MAKE) MAKEARGS=$(MAKEARGS) VDEF=$(VDEF) VARIANT=$(VARIANT)
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) librest
 

@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/optim.c\t1.2 07/31/84 11:50:16 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]optim.c\t1.2 05/02/83 10:41:19 - 87wega3.2";
+#endif
 
 /*
  * optim - the length of the jpr and callr instructions
@@ -18,12 +22,21 @@ struct jrec {				/* 6 bytes: a distance or an entry of a list */
 	struct jrec *jr_2;
 };
 
+#ifdef OLD_VX
+struct jrec *jtab;			/* jn records, then the room for the list entries */
+struct jrec *jfree;
+unsigned jn;				/* number of entries */
+unsigned jcap;
+struct jent *jlist;			/* the newest entry */
+int *jadj;
+#else
 struct jent *jlist;			/* the newest entry */
 unsigned jn;				/* number of entries */
 int *jadj;
 struct jrec *jtab;			/* jn records, then the room for the list entries */
 unsigned jcap;
 struct jrec *jfree;
+#endif
 
 unsigned jused = 0;			/* list entries in use */
 
@@ -42,8 +55,10 @@ int sec;
 	size += jcap * 6;
 	jtab = (struct jrec *)mkseg(0, size);
 	jfree = jtab + jn;
+#ifndef OLD_VX
 #if defined(OLD_CAS) || defined(SHIPPED)
 	jused = 0;		/* /bin/cas keeps the count of the section before: newrec writes behind the segment */
+#endif
 #endif
 	jinit();
 	jdeps();
@@ -184,14 +199,22 @@ int i;
 			d2 = v + ip->j_6 - (unsigned)(k + k) - (unsigned)ip->j_2;
 	}
 	switch (ip->j_13) {
+#ifdef OLD_VX
+	case 0x51:
+#else
 	case 0x50:
+#endif
 		if (d1 > 256 || d1 < -254) {
 			ip->j_12 = 1;
 			d1 = 0x1004;
 		} else if (d2 <= 256 && d2 >= -254)
 			d1 = 0;
 		break;
+#ifdef OLD_VX
+	case 0x52:
+#else
 	case 0x51:
+#endif
 		if (d1 > 4098 || d1 < -4092) {
 			ip->j_12 = 1;
 			d1 = 0x1004;
@@ -219,7 +242,11 @@ jiter()
 		q = jlist;
 		for (i = 0; i < jn; i++) {
 			if (q->j_12 == 0 || pass == 0) {
+#ifdef OLD_VX
+				if (q->j_13 == 0x51) {
+#else
 				if (q->j_13 == 0x50) {
+#endif
 					hi = 0x100;
 					lo = -254;
 				} else {
@@ -287,7 +314,11 @@ int sec;
 	unsigned i;
 
 	for (i = 2; i < stoff; ) {
+#ifdef OLD_VX
+		sp = (struct sym *)(stable + i);
+#else
 		sp = (struct sym *)TABADDR(0x87000030L, i);
+#endif
 		if (sp->s_type == 1 && (sp->s_7 & 1) == 1 && sp->s_0 != 0) {
 			ip = itabp(sp->s_8);
 			if (((unsigned)ip->s_0 >> 8) == sec && (ip->s_0 & 0xFF) == sub)

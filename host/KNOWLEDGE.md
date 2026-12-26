@@ -1628,6 +1628,14 @@ make lib of `src` runs: old `make libc` (libc-v21, oldlibc, oldslibc), old `make
 and oldscreen take of common/lib). Measured 2026-12-22: the ten parts and the two libraries byte-identical with WEGA 3.1; checkall
 ALL OK with src/common on vw.
 
+## The tool chain of ZEUS 3.21 as an old version (vx, increment 282)
+
+`old/OLDCC.md`, "vx". `make lib` of `src` runs old `make vx` behind `make vw`. What takes vx: `src/zeus/cmd/BOOT0`, `cmd/standalone`, `uts`, `uts/boot`,
+`uts/conf`, `uts/dev`, `uts/fpe` (casvx, ldvx, sldvx for the cas, ld, sld of the system), and the programs that link crypt.o, the only member of the libc the
+update changes: login, passwd, newgrp, gpasswd, makekey (`LIBC_VX`, libc-v26) and su (libc-v26 for ZEUS only: it uses localtime, and the tzset of ZEUS is
+not that of WEGA). All others link the libc of the system still, whose other members the update leaves as they are; so does libc-v22 (gets), which has
+the ctime of the system it is built for.
+
 ## oldlibc: libc versions and assembler sources of objects made by the old cc
 
 Objects that an older cc revision produced cannot be rebuilt from C with the shipped cc. For those

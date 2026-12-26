@@ -3,7 +3,11 @@
  */
 #include "mfile3"
 
+#ifdef OLD_VX
+static char sccsid[] = "@(#)tr3.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]tr3.c\t2.3  08/24/83 13:57:35 Copr. 1981 87wega3.2.";
+#endif
 
 #define SCONV	110
 
@@ -76,7 +80,9 @@ buildstar(op, l, r)
 	register NODE *l, *r;
 {
 	register NODE *n;
+#ifndef OLD_VX
 	register int spare1, spare2, spare3, spare4;	/* unused: the original reserves these registers */
+#endif
 
 	n = makeblock(op, l, r, 4);
 	switch (n->in.op) {
@@ -128,6 +134,29 @@ member(p)
 	register NODE *p;
 {
 	register int nt;
+#ifdef OLD_VX
+	register struct sym *m;
+	register NODE *l, *off;
+	long o;
+
+	m = p->in.right->in.sname;
+	l = p->in.left;
+#ifdef SEG
+	if (m && m != symtab0 && m != fpsym1 && m != fpsym2) {
+#else
+	if (m && m != fpsym1) {
+#endif
+		nt = l->in.type = INCREF(m->stype);
+		o = m->soffset;
+	} else {
+		/* ZEUS 3.21: no member symbol: the offset in the left side (bytes) */
+		nt = l->in.type = INCREF(l->in.type);
+		o = l->tn.lval << 3;
+	}
+	off = bcon(o);
+	if (p->in.right->in.op == OREG)
+		off->in.sname = p->in.right->in.sname;
+#else
 	register int spare;		/* unused: the original keeps a register here */
 	register int sz, cl;		/* set from the symbol and not used afterwards */
 	register struct sym *m;
@@ -136,8 +165,12 @@ member(p)
 
 	m = p->in.right->in.sname;
 	cl = m->sclass;
+#endif
 	p->in.right->in.op = FREE;
 	p->in.op = FREE;
+#ifdef OLD_VX
+	p = clocal(makeblock(PLUS, l, off, nt));
+#else
 	p = p->in.left;
 	nt = p->in.type = INCREF(m->stype);
 	sz = (int)m->ssize;
@@ -145,6 +178,7 @@ member(p)
 	off = bcon(o);
 	n = makeblock(PLUS, p, off, nt);
 	p = clocal(n);
+#endif
 	if (!ISPTR(p->in.type))
 		p->in.type = p->in.type + 16;
 	p = buildstar(UNARY MUL, p, 0);

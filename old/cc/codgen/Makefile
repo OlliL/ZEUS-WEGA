@@ -27,9 +27,12 @@ CRT = ../../../old/lib/libc/nonseg/crt
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
 
+CRT0O = ../../crt0.o
+
 NONSEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 SEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 ALL_TARGETS = build/nonseg/codgen build/seg/scodgen
+VX_TARGETS = build/nonsegvx/codgen build/segvx/scodgen
 OLD_TARGETS = build/nonsegv0/codgen build/nonsegv0a/codgen build/nonsegv0z/codgen build/nonsegv0y/codgen build/nonsegv0p/codgen build/nonsegv1/codgen build/nonsegv1l/codgen build/nonsegv1j/codgen build/segv1/scodgen build/nonsegv1c/codgen build/segv1c/scodgen build/segvk/scodgen build/segvc/scodgen build/nonsegvl/codgen build/segvl/scodgen build/segvz/scodgen build/nonsegvm/codgen build/nonsegvq/codgen build/nonsegvw/codgen build/segvw/scodgen
 
 all: $(ALL_TARGETS)
@@ -93,8 +96,15 @@ build/nonsegvw/codgen: crt0.o FORCE
 build/segvw/scodgen: crt0.o FORCE
 	cd build/segvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG"
 
+# vx: the codgen and scodgen of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, built by ccvz with libc-v15 as there; dir/lib/vx, after make vw
+VXFLAGS = LD=ldvw LIBC=../../../../lib/libc-v15.a INC='-I../../$(SRCTOP)/zeus/head -I../../$(SRCTOP)/common/head' CRT0O=../../../../lib/libc/build/nonseg/crt0.o
+build/nonsegvx/codgen: FORCE
+	cd build/nonsegvx ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC=ccvz CFLAGS="-O -DOLD_VX" $(VXFLAGS)
+build/segvx/scodgen: FORCE
+	cd build/segvx ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC=ccvz CFLAGS="-O -DSEG -DOLD_VX" $(VXFLAGS)
+
 clean:
-	for d in $(ALL_TARGETS) $(OLD_TARGETS) ; do\
+	for d in $(ALL_TARGETS) $(OLD_TARGETS) $(VX_TARGETS) ; do\
 		dir=`expr $$d : '\(.*\)/[^/]*'`;\
 		FILES="$$dir/codgen $$dir/scodgen";\
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
@@ -114,6 +124,11 @@ vwinstall: $(ALL_TARGETS)
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
 	cp build/nonseg/codgen $(PREFIX)/lib/vw/codgen
 	cp build/seg/scodgen $(PREFIX)/lib/vw/scodgen
+
+vxinstall: $(VX_TARGETS)
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vx
+	cp build/nonsegvx/codgen $(PREFIX)/lib/vx/codgen
+	cp build/segvx/scodgen $(PREFIX)/lib/vx/scodgen
 
 oldinstall: $(OLD_TARGETS)
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib/v1
@@ -155,12 +170,12 @@ crt0.o: crt0.s
 # bin targets
 ##################
 
-codgen: $(NONSEG_OBJS) ../../crt0.o
-	$(LD) -X -e start -i -o $@ ../../crt0.o $(NONSEG_OBJS) $(LIBC)
+codgen: $(NONSEG_OBJS) $(CRT0O)
+	$(LD) -X -e start -i -o $@ $(CRT0O) $(NONSEG_OBJS) $(LIBC)
 	@set +e ; x=`od -b $@ | sed -n 2p | tr -s ' ' | grep '^0000020 ... ... ... ... ... ... ... ... ... ... ... ... 000 000 '` ; if [ -n "$$x" ] ; then echo "$@: text over 64K (sg_code of the segment table wrapped to 0; ld says nothing)" ; rm -f $@ ; exit 1 ; fi
 
-scodgen: $(SEG_OBJS) ../../crt0.o
-	$(LD) -X -e start -i -o $@ ../../crt0.o $(SEG_OBJS)    $(LIBC)
+scodgen: $(SEG_OBJS) $(CRT0O)
+	$(LD) -X -e start -i -o $@ $(CRT0O) $(SEG_OBJS)    $(LIBC)
 	@set +e ; x=`od -b $@ | sed -n 2p | tr -s ' ' | grep '^0000020 ... ... ... ... ... ... ... ... ... ... ... ... 000 000 '` ; if [ -n "$$x" ] ; then echo "$@: text over 64K (sg_code of the segment table wrapped to 0; ld says nothing)" ; rm -f $@ ; exit 1 ; fi
 
 ###################

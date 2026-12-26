@@ -76,7 +76,7 @@ Economy (what costs context is the output of the tools, not the thinking):
 
 **How it is built**
 
-- **SRC-9** `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1) or an older version of `old/`; with the compiler of the system where
+- **SRC-9** `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1) or an older version of `old/` (vx: the tool chain of ZEUS 3.21 without its update; 282); with the compiler of the system where
   the ZEUS binary was built by it (measured: `host/recon/datemap.py $ZEUS_ROOT`, the crt0 stamps, the libc of 09/83, D12, D1). `src/wega` always builds with the compiler of the system;
   `make shipped` takes the shipped tools of the system.
 - **SRC-15** WEGA 3.1 is dead (owner 2026-12-26): no build takes a tool, a library or a file of `tmp/wega31_root` or `tmp/zeus321_root`, they are only compared with. The system that builds is 3.21: the C99

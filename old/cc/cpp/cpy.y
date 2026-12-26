@@ -77,5 +77,9 @@ term:
 	| number
 		={$$= $1;}
 %%
+#ifdef OLD_VX
+static char Sccsid[] = "@(#)cpy.y\t1.2  8/27/84 - Zilog Inc";
+#else
 static char Sccsid[] = "@[$]cpy.y\t1.2  10/13/82 18:47:37 Copr.1981 87wega3.2.";
+#endif
 # include "yylex.c"

@@ -96,6 +96,7 @@ static	char	KS[16][48];
  * Set up the key schedule from the key.
  */
 
+#ifndef OLD_VX
 setkey(key)
 char *key;
 {
@@ -140,6 +141,7 @@ char *key;
 		}
 	}
 }
+#endif
 
 /*
  * The E bit-selection table.
@@ -234,10 +236,18 @@ static	char	preS[48];
  * The payoff: encrypt a block.
  */
 
+#ifdef OLD_VX
+encrypt(block)
+#else
 encrypt(block, edflag)
+#endif
 char *block;
 {
+#ifdef OLD_VX
+	int i;
+#else
 	int i, ii;
+#endif
 	register t, j, k;
 
 	/*
@@ -248,6 +258,9 @@ char *block;
 	/*
 	 * Perform an encryption operation 16 times.
 	 */
+#ifdef OLD_VX
+	for (i=0; i<16; i++) {
+#else
 	for (ii=0; ii<16; ii++) {
 		/*
 		 * Set direction
@@ -256,6 +269,7 @@ char *block;
 			i = 15-ii;
 		else
 			i = ii;
+#endif
 		/*
 		 * Save the R array,
 		 * which will be the new L.
@@ -327,8 +341,13 @@ crypt(pw,salt)
 char *pw;
 char *salt;
 {
+#ifdef OLD_VX
+	register c, i, j, k;
+	int t, temp;
+#else
 	register i, j, c;
 	int temp;
+#endif
 	static char block[66], iobuf[16];
 	for(i=0; i<66; i++)
 		block[i] = 0;
@@ -338,13 +357,52 @@ char *salt;
 		i++;
 	}
 	
+#ifdef OLD_VX
+	for (i=0; i<28; i++) {
+		C[i] = block[PC1_C[i]-1];
+		D[i] = block[PC1_D[i]-1];
+	}
+	/*
+	 * To generate Ki, rotate C and D according
+	 * to schedule and pick up a permutation
+	 * using PC2.
+	 */
+	for (i=0; i<16; i++) {
+		/*
+		 * rotate.
+		 */
+		for (k=0; k<shifts[i]; k++) {
+			t = C[0];
+			for (j=0; j<28-1; j++)
+				C[j] = C[j+1];
+			C[27] = t;
+			t = D[0];
+			for (j=0; j<28-1; j++)
+				D[j] = D[j+1];
+			D[27] = t;
+		}
+		/*
+		 * get Ki. Note C and D are concatenated.
+		 */
+		for (j=0; j<24; j++) {
+			KS[i][j] = C[PC2_C[j]-1];
+			KS[i][j+24] = D[PC2_D[j]-28-1];
+		}
+	}
+
+	for(i=0;i<48;i++)
+		E[i] = e[i];
+#else
 	setkey(block);
+#endif
 	
 	for(i=0; i<66; i++)
 		block[i] = 0;
 
+#ifndef OLD_VX
 	for(i=0;i<48;i++)
 		E[i] = e[i];
+#endif
 
 	for(i=0;i<2;i++){
 		c = *salt++;
@@ -362,7 +420,11 @@ char *salt;
 		}
 	
 	for(i=0; i<25; i++)
+#ifdef OLD_VX
+		encrypt(block);
+#else
 		encrypt(block,0);
+#endif
 	
 	for(i=0; i<11; i++){
 		c = 0;

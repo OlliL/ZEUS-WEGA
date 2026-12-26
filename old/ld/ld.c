@@ -1,7 +1,11 @@
 #include <stdio.h>
 #include "ld.h"
 
+#ifdef OLD_VX
+static char sccsid[] = "@[$]ld.c\t1.18  05/26/84 22:15:38 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]ld.c\t1.18  06/27/83 16:44:24 - 87wega3.2";
+#endif
 
 char premeof[] = "Premature EOF";
 char symdef[] = "__.SYMDEF";
@@ -117,9 +121,14 @@ char **argv;
 {
 	register int c;
 	register int i;
+#ifdef OLD_VX
+	int num;
+#endif
 	register char *ap;
 	register char **p;
+#ifndef OLD_VX
 	int num;
+#endif
 	int found;
 	int vscan;
 	char save;
@@ -499,6 +508,27 @@ int ranlib_scan()
 
 /* add: sum of two words, error(1) with the message a when the sum is 0x10000 or more (sld
    add, Plexus add; 0x089a..0x08cc of /bin/ld) */
+#ifdef OLD_VX
+add(a, b, s)
+int a, b;
+char *s;
+{
+	long r;
+
+	r = (long)(unsigned)a + (long)(unsigned)b;
+	if (r >= 0x10000)
+		error(1, s);
+	return(r);
+}
+
+/* load1: pass one for one object (a = 1 for an archive member): read the header and the symbol table, enter the
+   symbols and add the sizes to the totals; 0 when an archive member defines nothing that is needed (its symbols are
+   removed again). (sld load1, Plexus load1; 0x08cc..0x0b6e
+   of /bin/ld) */
+load1(libflg, off)
+int libflg;
+long off;
+#else
 add(x, y, a)
 int x, y;
 char *a;
@@ -518,9 +548,19 @@ char *a;
 load1(libflg, c)
 int libflg;
 long c;
+#endif
 {
 	register struct symbol *sp;
 	int savindex;
+#ifdef OLD_VX
+	int ndef;
+	char type;
+	char mtype;
+	int nloc;
+	int n;
+
+	readhdr(off);
+#else
 	int cnt;
 	char ch;
 	char type;
@@ -528,20 +568,42 @@ long c;
 	int n;
 
 	readhdr(c);
+#endif
 	ctrel = tsize;
 	cdrel += dsize;
 	cbrel += bsize;
+#ifdef OLD_VX
+	ndef = 0;
+	nloc = 1;
+#else
 	cnt = 0;
 	k = 1;
+#endif
 	savindex = symindex;
 	if ((filhdr.relflg & 1) == 1) {
 		error(1, "No relocation bits");
+#ifdef OLD_VX
+		return 0;
+	}
+	off = ((unsigned long)((unsigned)(hdrsz + segtsz) >> 1) + filhdr.ftsize + filhdr.fdsize) + off;
+	dseek(&text, off, filhdr.ssize);
+#else
 		goto done;
 	}
 	c = ((unsigned long)((unsigned)(hdrsz + segtsz) >> 1) + filhdr.ftsize + filhdr.fdsize) + c;
 	dseek(&text, c, filhdr.ssize);
+#endif
 	while (text.size > 0) {
 		n = read_entry_hdr();
+#ifdef OLD_VX
+		type = cursym.stype;
+		mtype = type & 0x1f;
+		if (Sflag && (mtype == 1 || mtype > 4))
+			continue;
+		if (Xflag && mtype == 0x1e)
+			continue;
+		if ((type & 0x20) == 0) {
+#else
 		ch = cursym.stype;
 		type = ch & 0x1f;
 		if (Sflag && (type == 1 || type > 4))
@@ -549,9 +611,14 @@ long c;
 		if (Xflag && type == 0x1e)
 			continue;
 		if ((ch & 0x20) == 0) {
+#endif
 			if (Xflag && cursym.sname[0] == 'L')
 				continue;
+#ifdef OLD_VX
+			nloc += n + 1;
+#else
 			k += n + 1;
+#endif
 			continue;
 		}
 		symreloc();
@@ -572,32 +639,55 @@ long c;
 			if (libflg)
 				continue;
 			if (put_name(cursym.sname) < 8)
+#ifdef OLD_VX
+				putc('\t', stderr);
+			putc(' ', stderr);
+#else
 				--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\t') : _flsbuf(9, stderr);
 			--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = ' ') : _flsbuf(' ', stderr);
+#endif
 			error(0, "warning: external data item refers to text symbol");
 		}
+#ifdef OLD_VX
+		ndef++;
+#else
 		cnt++;
+#endif
 		sp->stype = cursym.stype;
 		sp->svalue = cursym.svalue;
 	}
+#ifdef OLD_VX
+	if (!libflg || ndef != 0) {
+#else
 	if (libflg && cnt == 0)
 		goto clean;
+#endif
 	tsize = add(tsize, filhdr.tsize, "text overflow");
 	dsize = add(dsize, filhdr.dsize, "data overflow");
 	bsize = add(bsize, filhdr.bsize, "bss overflow");
+#ifdef OLD_VX
+		ssize = add(ssize, nloc * 14, "symbol table overflow");
+#else
 	ssize = add(ssize, k * 14, "symbol table overflow");
+#endif
 	if (rflag) {
 		fttotal = add(fttotal, filhdr.ftsize, "file text overflow");
 		fdtotal = add(fdtotal, filhdr.fdsize, "file data overflow");
 	}
 	return 1;
+#ifdef OLD_VX
+	}
+#else
 clean:
+#endif
 	while (symindex > savindex) {
 		symindex--;
 		*symhash[symindex] = 0;
 		symhash[symindex] = 0;
 	}
+#ifndef OLD_VX
 done:
+#endif
 	return 0;
 }
 
@@ -607,31 +697,54 @@ done:
    0x0b6e..0x0d9c of /bin/ld) */
 middle()
 {
+#ifdef OLD_VX
+	register struct symbol *s;
+	register struct symbol *ep1;
+	register int t;
+#else
 	register struct symbol *ep;
 	register struct symbol *end;
 	register int i;
+#endif
 
 	p_etext = *slookup("_etext");
 	p_edata = *slookup("_edata");
 	p_end = *slookup("_end");
+#ifdef OLD_VX
+	ep1 = table16_entry(symindex);
+	if (!rflag) {
+		s = table16_entry(0);
+		while (s < ep1) {
+			if (s->stype == ' ' && s->svalue == 0 && s != p_end && s != p_edata && s != p_etext) {
+#else
 	end = table16_entry(symindex);
 	if (!rflag) {
 		ep = table16_entry(0);
 		while (ep < end) {
 			if (ep->stype == ' ' && ep->svalue == 0 && ep != p_end && ep != p_edata && ep != p_etext) {
+#endif
 				rflag++;
 				dflag = 0;
 				break;
 			}
+#ifdef OLD_VX
+			s = next_entry(s);
+#else
 			ep = next_entry(ep);
+#endif
 		}
 	}
 	if (rflag) {
 		oflag = 0;
 		sflag = 0;
 		secspec = 0;
+#ifdef OLD_VX
+		for (t = 0; t < 4; t++)
+			secflg[t] = 0;
+#else
 		for (i = 0; i < 4; i++)
 			secflg[i] = 0;
+#endif
 	}
 	comsize = 0;
 	if (dflag == 0 && rflag)
@@ -639,6 +752,18 @@ middle()
 	ldrsym(p_etext, (unsigned long)(unsigned)tsize, '"');
 	ldrsym(p_edata, (unsigned long)(unsigned)dsize, '#');
 	ldrsym(p_end, (unsigned long)(unsigned)bsize, '$');
+#ifdef OLD_VX
+	s = table16_entry(0);
+	while (s < ep1) {
+		if (s->stype == ' ') {
+			t = s->svalue;
+			if (t) {
+				if (!n8rel4 && !n8swap)
+					t = (t + 1) & ~1;
+				s->svalue = (unsigned)comsize;
+				s->stype = '%';
+				comsize = add(comsize, t, "bss overflow");
+#else
 	ep = table16_entry(0);
 	while (ep < end) {
 		if (ep->stype == ' ') {
@@ -649,43 +774,84 @@ middle()
 				ep->svalue = (unsigned)comsize;
 				ep->stype = '%';
 				comsize = add(comsize, i, "bss overflow");
+#endif
 			}
 		}
+#ifdef OLD_VX
+		s = next_entry(s);
+#else
 		ep = next_entry(ep);
+#endif
 	}
 dolayout:
 	place_sec();
 	nundef = 0;
+#ifdef OLD_VX
+	s = table16_entry(0);
+	while (s < ep1) {
+		switch (s->stype) {
+#else
 	ep = table16_entry(0);
 	while (ep < end) {
 		switch (ep->stype) {
+#endif
 		case ' ':
 			if (arflag == 0) {
 				errlev |= 1;
+#ifdef OLD_VX
+				if (s->svalue == 0) {
+#else
 				if (ep->svalue == 0) {
+#endif
 					if (nundef == 0)
 						fprintf(stderr, "Undefined:\n");
 					nundef++;
+#ifdef OLD_VX
+					put_name(s->sname);
+					putc('\n', stderr);
+#else
 					put_name(ep->sname);
 					--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\n') : _flsbuf(10, stderr);
+#endif
 				}
 			}
 			break;
 		case '"':
+#ifdef OLD_VX
+			s->svalue += (unsigned)torigin;
+#else
 			ep->svalue += (unsigned)torigin;
+#endif
 			break;
 		case '#':
+#ifdef OLD_VX
+			s->svalue += (unsigned)dorigin;
+#else
 			ep->svalue += (unsigned)dorigin;
+#endif
 			break;
 		case '$':
+#ifdef OLD_VX
+			s->svalue += (unsigned)borigin;
+#else
 			ep->svalue += (unsigned)borigin;
+#endif
 			break;
 		case '%':
+#ifdef OLD_VX
+			s->stype = '$';
+			s->svalue += (unsigned)corigin;
+#else
 			ep->stype = '$';
 			ep->svalue += (unsigned)corigin;
+#endif
 			break;
 		}
+#ifdef OLD_VX
+		s = next_entry(s);
+#else
 		ep = next_entry(ep);
+#endif
 	}
 	if (sflag || xflag)
 		ssize = 0;
@@ -697,9 +863,15 @@ dolayout:
    bytes, the wrap and overlap checks, then the relocation bases (sld place_sec; 0x0d9c..0x108e of /bin/ld) */
 place_sec()
 {
+#ifdef OLD_VX
+	register struct areas *ap;
+	register unsigned org;
+	register int n;
+#else
 	register struct areas *q;
 	register unsigned r8;
 	register int j;
+#endif
 	int i;
 
 	areas[1].kind = iflag ? 4 : 0;
@@ -718,6 +890,18 @@ place_sec()
 		areas[0].kind = 4;
 		areas[0].tsize = dsize + comsize + bsize + iflag ? 0 : tsize;
 	}
+#ifdef OLD_VX
+	for (n = secflg[0] ? 0 : 1; n < 4; n++) {
+		ap = &areas[n];
+		org = areas[ap->kind].tend;
+		switch (secflg[n]) {
+		case 't':
+			if ((unsigned)ap->tsize > (unsigned)secorg[n])
+				error(1, "-t%c: top address too low", *secnam[n]);
+			org = secorg[n] - ap->tsize;
+			org = org & 0xff00;
+			ap->tsize = (ap->tsize + 255) & 0xff00;
+#else
 	for (j = secflg[0] ? 0 : 1; j < 4; j++) {
 		q = &areas[j];
 		r8 = areas[q->kind].tend;
@@ -728,14 +912,35 @@ place_sec()
 			r8 = secorg[j] - q->tsize;
 			r8 = r8 & 0xff00;
 			q->tsize = (q->tsize + 255) & 0xff00;
+#endif
 			break;
 		case 'b':
+#ifdef OLD_VX
+			org = (secorg[n] + 255) & 0xff00;
+			if (org != (unsigned)secorg[n])
+				fprintf(stderr, "%s: -b%c:warning, %s top or bottom rounded to 0x%x\n", pname, *secnam[n], secnam[n], org);
+#else
 			r8 = (secorg[j] + 255) & 0xff00;
 			if (r8 != (unsigned)secorg[j])
 				fprintf(stderr, "%s: -b%c:warning, %s top or bottom rounded to 0x%x\n", pname, *secnam[j], secnam[j], r8);
+#endif
 			break;
 		}
 		areas[0].tsize = 0;
+#ifdef OLD_VX
+		ap->tend = org + ap->tsize;
+		if (secflg[n + 1]) {
+			if (n8rel4 == 0 && n8swap == 0)
+				ap->tend = (ap->tend + 255) & 0xff00;
+			ap->tsize = ap->tend - org;
+		}
+		if (org > (unsigned)ap->tend)
+			error(1, "%s area wrap around", secnam[n]);
+		if (n8rel4 == 0) {
+			for (i = iflag ? 2 : 1; i < n; i++) {
+				if (org < (unsigned)areas[i].tend && (unsigned)ap->tend > (unsigned)areas[i].tstart)
+					error(1, "%s and %s areas overlap", secnam[n], secnam[i]);
+#else
 		q->tend = r8 + q->tsize;
 		if (secflg[j + 1]) {
 			if (n8rel4 == 0 && n8swap == 0)
@@ -748,9 +953,14 @@ place_sec()
 			for (i = iflag ? 2 : 1; i < j; i++) {
 				if (r8 < (unsigned)areas[i].tend && (unsigned)q->tend > (unsigned)areas[i].tstart)
 					error(1, "%s and %s areas overlap", secnam[j], secnam[i]);
+#endif
 			}
 		}
+#ifdef OLD_VX
+		ap->tstart = org;
+#else
 		q->tstart = r8;
+#endif
 	}
 	if (comsize + bsize != areas[3].tsize)
 		bsize = areas[3].tsize - comsize;
@@ -805,7 +1015,11 @@ setupout()
 	init_entry(&hdr, &seg);
 	if (swapflg) {
 		swab(&hdr, &hdr, 0x18);
+#ifdef OLD_VX
+		swapsegt(&seg);
+#else
 		swap_quad(&seg);
+#endif
 	}
 	mput(&toutb, &hdr, 0x18);
 	mput(&toutb, &seg, 0x10);
@@ -817,8 +1031,13 @@ tcreat(buf, tempflg)
 struct buf *buf;
 int tempflg;
 {
+#ifdef OLD_VX
+	char *nam;
+	register int ufd;
+#else
 	register int ufd;
 	char *nam;
+#endif
 
 	nam = tempflg ? tfname : ofilename;
 	ufd = creat(nam, 0x1b6);
@@ -841,6 +1060,40 @@ int tempflg;
 
 /* init_entry: fill the header of the output (struct objhdr) and its segment record (struct fseg) from filhdr and the
    section options (sld init_entry; 0x12a8..0x13ca of /bin/ld) */
+#ifdef OLD_VX
+init_entry(objhdr, fseg)
+struct objhdr *objhdr;
+struct fseg *fseg;
+{
+	register char *cp;
+	register int i;
+
+	objhdr->hmagic = filhdr.fmagic;
+	objhdr->hx = (long)filhdr.tsize + filhdr.dsize;
+	objhdr->hbss = filhdr.bsize;
+	objhdr->hsegsz = 0x10;
+	objhdr->hrelflg = filhdr.relflg;
+	objhdr->hsymsz = filhdr.ssize;
+	objhdr->hentry = filhdr.entry;
+	if (n8rel4 || n8swap)
+		objhdr->hy = filhdr.ftsize;
+	else
+		objhdr->hy = 0;
+	objhdr->hz = 0;
+	cp = (char *)fseg;
+	i = 16;
+	do {
+		*cp++ = 0;
+		i--;
+	} while (i != 0);
+	fseg->s_code = filhdr.tsize;
+	fseg->atr = 7;
+	fseg->s_data = filhdr.dsize;
+	fseg->s_bss = filhdr.bsize;
+	if (secflg[1]) {
+		fseg->atr |= 0x10;
+		fseg->s_coff = high_byte(torigin);
+#else
 init_entry(hdr, seg)
 struct objhdr *hdr;
 struct fseg *seg;
@@ -873,14 +1126,25 @@ struct fseg *seg;
 	if (secflg[1]) {
 		seg->atr |= 0x10;
 		seg->s_coff = high_byte(torigin);
+#endif
 	}
 	if (secflg[2]) {
+#ifdef OLD_VX
+		fseg->atr |= 0x20;
+		fseg->s_doff = high_byte(dorigin);
+#else
 		seg->atr |= 0x20;
 		seg->s_doff = high_byte(dorigin);
+#endif
 	}
 	if (secflg[3]) {
+#ifdef OLD_VX
+		fseg->atr |= 0x40;
+		fseg->s_boff = high_byte(corigin);
+#else
 		seg->atr |= 0x40;
 		seg->s_boff = high_byte(corigin);
+#endif
 	}
 }
 
@@ -919,6 +1183,9 @@ char *acp;
 	}
 	close(infil);
 }
+#ifdef OLD_VX
+char *calloc();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
+#endif
 
 /* load2: pass two for one object: its local symbols into the local table, its global symbols checked against the
    table, then the text and the data with load2td. The putc forms with (char) casts: see warn_sym_redef (sld load2,
@@ -964,8 +1231,13 @@ long a;
 		sp = *lookup_name();
 		if (!sp) {
 			if (put_name(cursym.sname) < 8)
+#ifdef OLD_VX
+				putc('\t', stderr);
+			putc(' ', stderr);
+#else
 				--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\t') : _flsbuf(9, stderr);
 			--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = ' ') : _flsbuf(' ', stderr);
+#endif
 			error(2, "internal error: symbol not found");
 		}
 		if (cursym.stype == 0x20) {
@@ -979,8 +1251,13 @@ long a;
 		if (cursym.stype == sp->stype && cursym.svalue == sp->svalue)
 			continue;
 		if (put_name(cursym.sname) < 8)
+#ifdef OLD_VX
+			putc('\t', stderr);
+		putc(' ', stderr);
+#else
 			--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\t') : _flsbuf(9, stderr);
 		--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = ' ') : _flsbuf(' ', stderr);
+#endif
 		error(1, "- Multiply defined");
 	}
 	dseek(&text, a, filhdr.ftsize);
@@ -1154,8 +1431,13 @@ finishout()
 copy(buf)
 struct buf *buf;
 {
+#ifdef OLD_VX
+	register f, n;
+	int spare;
+#else
 	register f;
 	register n;
+#endif
 	unsigned char *q;
 
 	flush(buf);
@@ -1272,6 +1554,9 @@ int i;
 {
 	return((i >> 1) & 0x7fff);
 }
+#ifdef OLD_VX
+char *strchr();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
+#endif
 
 /* get: next word of the input stream p; "Premature EOF" when the stream is exhausted (sld get, Plexus get;
    0x1c6c..0x1ce2 of /bin/ld) */
@@ -1302,6 +1587,9 @@ struct stream *asp;
 static char pfx1[] = "/usr";
 char libname[] = "/lib/libxxxxxxxxxxx";
 static char pfx2[] = "/z/bin";
+#ifdef OLD_VX
+char *strrchr();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
+#endif
 
 /* getfile: open an input file; -lx searches /lib/libx.a (or .8), /usr/lib, /z/bin/lib; 0 for an object, 1 for an
    archive, 2 for an archive with a current __.SYMDEF, 3 for an outdated one (sld getfile, Plexus getfile;
@@ -1417,6 +1705,9 @@ int r;
 	}
 	error(2, "Local symbol botch");
 }
+#ifdef OLD_VX
+int atoi();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
+#endif
 
 /* readhdr: read the header of the object at word offset a and set filhdr (sizes, entry, symbols, relocation flag) from
    its segment records (sld readhdr, Plexus readhdr; 0x1f64..0x21f2 of /bin/ld) */
@@ -1446,9 +1737,15 @@ long a;
 		dseek(&text, a + (unsigned)(hdrsz >> 1), segtsz);
 		mget(rec, segtsz);
 		if (swapflg) {
+#ifdef OLD_VX
+			swapsegt(&rec[0]);
+			if (n > 1)
+				swapsegt(&rec[1]);
+#else
 			swap_quad(&rec[0]);
 			if (n > 1)
 				swap_quad(&rec[1]);
+#endif
 		}
 		c2 = 0;
 		c1 = 0;
@@ -1556,6 +1853,7 @@ register struct buf *b;
 }
 
 
+#ifndef OLD_VX
 #ifdef SHIPPED
 /* swap_quad of the old libc (oldlibc/swap/0_1.s): the words 2 to 5 of the structure, each swapped when not zero; the shipped libc.a has no swap_quad */
 swap_quad(p)
@@ -1567,4 +1865,5 @@ unsigned *p;
 		if (p[i])
 			p[i] = swap(p[i]);
 }
+#endif
 #endif

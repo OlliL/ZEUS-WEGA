@@ -53,7 +53,9 @@ extern void ffld();
 extern void fwalk();
 extern void init();
 extern int lmulflag;
+#ifndef OLD_VX
 extern char *malloc();
+#endif
 extern void markcall();
 extern int deli;
 extern int nerrors;
@@ -76,7 +78,14 @@ extern void stoarg();
 extern void store();
 extern void tcheck();
 extern void tinit();
+#ifdef OLD_VX
+static char sccsid[] = "@(#)reader3.c\t1.2  8/28/84 - Zilog Inc";
+int fflag = 0;			/* option -F: Fortran, functions with ENTRY points (ZEUS 3.21; the name is a guess) */
+char funcname[10] = { 0 };	/* the name of an ENTRY (command N), written by fbegin (the name is a guess) */
+char *ferrmsg = "intermediate file format error";	/* (the name is a guess) */
+#else
 static char sccsid[] = "@[$]reader3.c\t2.5  08/24/83 13:32:32 Copr. 1981 87wega3.2.";
+#endif
 int lmulflag = 0;
 int pflag = 0;
 int rflag = 0;
@@ -146,12 +155,18 @@ p2init(argc, argv)
 {
 	register int i;
 	register char *cp;
+#ifdef OLD_VX
+	char buf[50];
+	char *x;
+	extern char *strcpy(), *strcat();
+#else
 	register int err, r11, r10;
 	char buf[50];
 	char *x, *b;
 	extern char *strcpy(), *strcat();
 
 	err = 0;
+#endif
 	for (i = 1; i < argc; i++) {
 		cp = argv[i];
 		if (*cp == '-') {
@@ -163,6 +178,11 @@ p2init(argc, argv)
 				case 'e':
 					eflag++;
 					break;
+#ifdef OLD_VX
+				case 'F':
+					fflag++;
+					break;
+#endif
 				case 'O':
 					oflag++;
 					break;
@@ -170,11 +190,17 @@ p2init(argc, argv)
 					i++;
 					break;
 				case 'E':
+#ifdef OLD_VX
+					setbuf(stdin, ibuf);
+#endif
 					x = strcpy(buf, argv[++i]);
 					x = strcat(x, ".S");
 					stfile = fopen(x, "r");
 					if (!stfile)
 						printf("// error in opening symbol table file %s\n", argv[i - 1]);
+#ifdef OLD_VX
+					setbuf(stfile, sbuf);
+#endif
 					fread(&stg, 4, 1, stfile);
 					stpos = ftell(stfile);
 					x = strcpy(buf, argv[i]);
@@ -182,10 +208,15 @@ p2init(argc, argv)
 					dfile = fopen(x, "r");
 					if (!dfile)
 						printf("// error in opening data file %s\n", argv[i - 1]);
+#ifdef OLD_VX
+					else
+						setbuf(dfile, dbuf);
+#else
 					else {
 						b = malloc(0x200);
 						setbuf(dfile, b);
 					}
+#endif
 					break;
 				case 'p':
 					pflag++;
@@ -208,19 +239,29 @@ p2init(argc, argv)
 				}
 			}
 		} else
+#ifdef OLD_VX
+			cerror("invalid command line");
+#else
 			err = 1;
+#endif
 	}
 	hdrout();
 	mkdope();
 	setrew();
+#ifdef OLD_VX
+	return 0;
+#else
 	return err;
+#endif
 }
 
 /* the state of the run */
 void
 init()
 {
+#ifndef OLD_VX
 	register int spare;
+#endif
 
 	regD = 1;
 	fregs = 8;
@@ -247,6 +288,11 @@ init()
 	regtabinit();
 	rsinit();
 	rsbuild();
+#ifdef OLD_VX
+	nftab = 0;
+	ftab[0].a = -1;
+	ftab[0].b = -1;
+#endif
 }
 
 int
@@ -254,9 +300,21 @@ mainp2(argc, argv)
 	int argc;
 	char *argv[];
 {
+#ifndef OLD_VX
 	register int files;
+#endif
 	register int temp;
 	register int c;
+#ifdef OLD_VX
+	register NODE *p;
+	register int n;
+	register char *cp;
+	register int a, b;
+	char ch;
+
+	p2init(argc, argv);
+	tinit();
+#else
 	register char *cp;
 	register NODE *p;
 	register int a, b;
@@ -274,6 +332,7 @@ reread:
 			return nerrors;
 		freopen(argv[files], "r", stdin);
 	}
+#endif
 	for (; (c = getchar()) > 0; ) {
 #ifdef OLD_D3K
 		if (d3kpend) {		/* a label no jump has named: forgotten unless the function ends behind it */
@@ -308,14 +367,20 @@ reread:
 			tmpoff = frame0 << 3;	/* v1j: the temporaries lie behind the largest stack part of the arguments (acctmerg prtacct, acctprc1 main) */
 #endif
 			nlcheck();
+#ifdef OLD_VX
+			if (!rdsym())
+				cerror("error in reading symbol table file");
+#endif
 #ifdef OLD_D12K
 			if (!d12kdata())
 #else
 			if (!rddata())
 #endif
 				cerror("error in reading data file");
+#ifndef OLD_VX
 			if (!rdsym())
 				cerror("error in reading symbol table file");
+#endif
 			continue;
 		case '}':
 			SETOFF(parmax, ALSTACK);
@@ -352,12 +417,17 @@ reread:
 			continue;
 		case '.':
 			/* compile code for an expression */
+#ifdef OLD_VX
+			rdline();
+			endline(1);
+#else
 			lineno = rdin(10);
 			for (cp = ftitle; (*cp = getchar()) != '\n'; ++cp)
 				;
 			*cp = '\0';
 			if (lflag)
 				lineout(lineno, ftitle);
+#endif
 			paroff = baseoff;
 #ifndef OLD_D14Q
 			tmpoff = 0;
@@ -370,6 +440,18 @@ reread:
 			fwalk(p, d12kname, 0);	/* the double constants of the statement go out in front of its code */
 #endif
 			p2compile(p);
+#ifdef OLD_VX
+			continue;
+		case 'N':
+			/* the name of an ENTRY (ZEUS 3.21, Fortran) */
+			if ((ch = getchar()) != '\t')
+				cerror(ferrmsg);
+			for (cp = funcname; (*cp = getchar()) != '\t'; )
+				if (++cp > &funcname[8])
+					cerror(ferrmsg);
+			*cp = '\0';
+			nlcheck();
+#endif
 			continue;
 		case 'L':
 			temp = rdin(10);
@@ -475,7 +557,12 @@ reread:
 				printf("\t.addr\tL%d\n", n);
 			}
 #ifdef SEG
+#ifdef OLD_VX
+			printf("\t.psec\n");
+			printf("\t.code\n");
+#else
 			printf("\t.psec\n\t.code\n");
+#endif
 #else
 			printf("\t.code\n");
 #endif
@@ -486,7 +573,11 @@ reread:
 				;
 			continue;
 		default:
+#ifdef OLD_VX
+			cerror(ferrmsg);
+#else
 			cerror("intermediate file format error");
+#endif
 		}
 	}
 	/* EOF */
@@ -498,10 +589,25 @@ reread:
 		rddata();
 #endif
 	}
+#ifndef OLD_VX
 	if (files)
 		goto reread;
+#endif
 	endrun();
 	return nerrors;
+#ifdef OLD_VX
+}
+
+/* the line of the command `.`: the line number and the name of the file (ZEUS 3.21; the name is a guess) */
+rdline()
+{
+	register char *cp;
+
+	lineno = rdin(10);
+	for (cp = ftitle; (*cp = getchar()) != '\n'; ++cp)
+		;
+	*cp = '\0';
+#endif
 }
 
 #ifdef OLD_D3AC
@@ -732,7 +838,9 @@ delay(p)
 	/* look in all legal places for COMOP's and ++ and -- ops to delay */
 	register int i, ret, sz;
 	long off;
+#ifndef OLD_VX
 	int x;
+#endif
 
 	sz = ret = 0;
 	deli = 0;
@@ -1450,7 +1558,11 @@ store(p)
 		break;
 	case UNARY MUL:
 		if asgop(p->in.left->in.op)
+#ifdef OLD_VX
+			stoasg(p->in.left);
+#else
 			stoasg(p->in.left, UNARY MUL);
+#endif
 		break;
 	case CALL:
 	case FORTCALL:
@@ -1519,7 +1631,11 @@ store(p)
 		return;
 	}
 	if asgop(p->in.right->in.op)
+#ifdef OLD_VX
+		stoasg(p->in.right);
+#else
 		stoasg(p->in.right, o);
+#endif
 	if (p->in.su > fregs || p->in.fsu > ffregs)	/* must store */
 		mkadrs(p);	/* set up stotree and stocook to subtree that must be stored */
 	store(p->in.right);
@@ -2109,7 +2225,11 @@ ffld(p, down, down1, down2)
 	p->in.right->tn.rval = 0;
 	p->in.right->in.sname = 0;
 	p->in.right->tn.lval <<= s;
+#ifdef OLD_VX
+	p->in.right->tn.lval--;
+#else
 	p->in.right->tn.lval -= 1;
+#endif
 
 	/* now, if a shift is needed, do it */
 	if (o != 0) {
@@ -2135,7 +2255,9 @@ oreg2(p)
 	register NODE *p;
 {
 	register NODE *q;
+#ifndef OLD_VX
 	register int spare1;		/* unused: the original reserves this register */
+#endif
 	register int r;
 	register struct sym *cp;
 	register NODE *ql, *qr;
@@ -2192,7 +2314,11 @@ oreg2(p)
 		} else
 			return;
 	}
+#ifdef OLD_VX
+	if (notoff(r))
+#else
 	if (notoff(p->in.type, r, temp, cp))
+#endif
 		return;
 	p->in.op = OREG;
 	p->tn.rval = r;
@@ -2223,14 +2349,20 @@ argprep(p, cookie)
 {
 	register NODE *copy;
 	struct optab fake;
+#ifndef OLD_VX
 	NODE *n;
+#endif
 
 	if (p->in.op == STARG && cookie == INTEMP) {
 		copy = tcopy(p->in.left);
 		walkf(p->in.left, recl2);
 		tfree(p->in.left);
+#ifdef OLD_VX
+		ncopy(p->in.left = talloc(), p);
+#else
 		n = p->in.left = talloc();
 		ncopy(n, p);
+#endif
 		p->in.left->in.op = STASG;
 		p->in.left->in.type = INCREF(p->in.left->in.type);
 		p->in.left->in.right = copy;

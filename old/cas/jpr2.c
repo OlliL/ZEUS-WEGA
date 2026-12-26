@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/jpr2.c\t1.1 07/31/84 11:49:15 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]jpr2.c\t1.1 03/16/83 19:24:43 - 87wega3.2";
+#endif
 
 /*
  * jpr2 - jpr and callr in the second pass

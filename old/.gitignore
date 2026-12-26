@@ -27,3 +27,9 @@ scrt0.s
 /cc/gopt/gopt
 /ld/ld
 /sld/sld
+# vx (increment 282): the tools of ZEUS 3.21 built in old/
+/cas/oldvx/*
+!/cas/oldvx/.keep
+/cc/cpp/buildvx/
+/ld/vx/
+/sld/vx/

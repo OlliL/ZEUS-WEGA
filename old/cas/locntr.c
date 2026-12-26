@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/locntr.c\t1.3  07/31/84 11:49:22 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]locntr.c\t1.2 05/06/83 13:25:13 - 87wega3.2";
+#endif
 
 /*
  * locntr - the location counter, the sections and the subsections

@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/listing.c\t1.2  07/31/84 11:49:18 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]listing.c\t1.1 05/27/83 14:57:19 - 87wega3.2.";
+#endif
 
 /*
  * listing - the listing (option -l)
@@ -14,7 +18,11 @@ static char sccsid[] = "@[$]listing.c\t1.1 05/27/83 14:57:19 - 87wega3.2.";
 extern int errno;
 unsigned lcol = 1;
 unsigned lline = 1;
+#ifdef OLD_VX
+static int lnl;
+#else
 int lnl = 0;
+#endif
 
 
 /* copy the file src to dst; the names are for the messages */

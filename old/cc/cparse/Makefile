@@ -29,9 +29,14 @@ CRT = ../../../old/lib/libc/nonseg/crt
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
 
+CRT0O = ../../crt0.o
+LDFLAGS = -e start -i
+GDEF =
+
 NONSEG_OBJS = cgram1.o xdefs1.o scan1.o pftn1.o trees1.o optim1.o code1.o local1.o comm1.o vinit1.o sym1.o sym2.o
 SEG_OBJS = $(NONSEG_OBJS)
 ALL_TARGETS = build/nonseg/cparse build/seg/scparse
+VX_TARGETS = build/nonsegvx/cparse build/segvx/scparse
 OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0y/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segvz/scparse build/segv1/scparse build/segvc/scparse build/segvl/scparse build/nonsegvw/cparse build/segvw/scparse
 
 all: $(ALL_TARGETS)
@@ -88,10 +93,17 @@ build/nonsegvw/cparse: crt0.o FORCE
 build/segvw/scparse: crt0.o FORCE
 	cd build/segvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG"
 
+# vx: the cparse and scparse of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, both segmented programs, built by sccvz with slibc-v15 as there; dir/lib/vx, after make vw
+VXFLAGS = LD=sldvw LDFLAGS='-X -i -e start -z -Mt0 -Md1 -Mb1' LIBC=../../../../lib/slibc-v15.a CRT0O=../../../../lib/libc/build/seg/scrt0.o INC='-I../../$(SRCTOP)/zeus/head -I../../$(SRCTOP)/common/head' GDEF=-DOLD_VX
+build/nonsegvx/cparse: FORCE
+	cd build/nonsegvx ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC=sccvz CFLAGS="-O -DOLD_VX" $(VXFLAGS)
+build/segvx/scparse: FORCE
+	cd build/segvx ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC=sccvz CFLAGS="-O -DSEG -DOLD_VX" $(VXFLAGS)
+
 clean:
-	for d in $(ALL_TARGETS) $(OLD_TARGETS) build/segvk/scparse ; do\
+	for d in $(ALL_TARGETS) $(OLD_TARGETS) $(VX_TARGETS) build/segvk/scparse ; do\
 		dir=`expr $$d : '\(.*\)/[^/]*'`;\
-		FILES="$$dir/cparse $$dir/scparse $$dir/cgram1.c";\
+		FILES="$$dir/cparse $$dir/scparse $$dir/cgram1.c $$dir/gram.y";\
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
 	done
@@ -132,6 +144,11 @@ vwinstall: $(ALL_TARGETS)
 	cp build/nonseg/cparse $(PREFIX)/lib/vw/cparse
 	cp build/seg/scparse $(PREFIX)/lib/vw/scparse
 
+vxinstall: $(VX_TARGETS)
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vx
+	cp build/nonsegvx/cparse $(PREFIX)/lib/vx/cparse
+	cp build/segvx/scparse $(PREFIX)/lib/vx/scparse
+
 vkinstall: build/segvk/scparse
 	[ -d $(PREFIX)/lib/vk ] || mkdir $(PREFIX)/lib/vk
 	cp build/segvk/scparse $(PREFIX)/lib/vk/scparse
@@ -149,11 +166,11 @@ crt0.o: crt0.s
 # bin targets
 ##################
 
-cparse: $(NONSEG_OBJS) ../../crt0.o
-	$(LD) -e start -i -o $@ ../../crt0.o $(NONSEG_OBJS) $(LIBC)
+cparse: $(NONSEG_OBJS) $(CRT0O)
+	$(LD) $(LDFLAGS) -o $@ $(CRT0O) $(NONSEG_OBJS) $(LIBC)
 
-scparse: $(SEG_OBJS) ../../crt0.o
-	$(LD) -e start -i -o $@ ../../crt0.o $(SEG_OBJS)    $(LIBC)
+scparse: $(SEG_OBJS) $(CRT0O)
+	$(LD) $(LDFLAGS) -o $@ $(CRT0O) $(SEG_OBJS)    $(LIBC)
 
 ###################
 # obj targets
@@ -161,8 +178,15 @@ scparse: $(SEG_OBJS) ../../crt0.o
 
 $(NONSEG_OBJS): ../../mfile1 ../../../mip/manifest ../../../z8000/macdefs ../../../../head/oldv7/stdio.h
 
-cgram1.c: ../../cgram1.y
-	$(YACC) ../../cgram1.y
+# yacc knows no #ifdef: the grammar goes through cpp first, for OLD_VX alone (GDEF; the lines that name it); every other # line waits behind an @
+gram.y: ../../cgram1.y
+	sed -e '/OLD_VX/!s/^#/@#/' ../../cgram1.y > gram1.y
+	$(RUN) /lib/cpp -P $(GDEF) gram1.y gram2.y
+	sed -e 's/^@#/#/' gram2.y > gram.y
+	rm -f gram1.y gram2.y
+
+cgram1.c: gram.y
+	$(YACC) gram.y
 	mv y.tab.c cgram1.c
 cgram1.o: cgram1.c
 	$(CC) $(CFLAGS) -I../../ -c $(INC) cgram1.c

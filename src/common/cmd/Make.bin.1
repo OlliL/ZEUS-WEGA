@@ -178,8 +178,8 @@ login.o: login.c
 ttytype.o: ttytype.c
 	$(CCVZ) $(CFLAGS) -c $(INC) ttytype.c
 
-login: crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_SYS)
+login: crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_VX)
+	$(LD) -e start -o $@ crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_VX)
 
 sum.o: sum.c
 	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) sum.c

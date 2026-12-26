@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/instr.c\t1.2  07/31/84 11:49:01 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]instr.c\t1.1 03/16/83 18:59:17 - 87wega3.2";
+#endif
 
 /*
  * instr - choose the form of an instruction and write it to the intermediate file
@@ -25,19 +29,35 @@ NODE *args;
 		if (opmatch(op->p_rows[i].ir_cls, args) == 0) {
 			putrow(&op->p_rows[i], args);
 			switch (op->p_tok) {
+#ifdef OLD_VX
+			case 64:
+#else
 			case 63:
+#endif
 				iputb(1);
 				iputb(4);
 				break;
+#ifdef OLD_VX
+			case 65:
+#else
 			case 64:
+#endif
 				iputb(1);
 				iputb(3);
 				break;
+#ifdef OLD_VX
+			case 66:
+#else
 			case 65:
+#endif
 				iputb(1);
 				iputb(1);
 				break;
+#ifdef OLD_VX
+			case 63:
+#else
 			case 62:
+#endif
 				iputb(1);
 				iputb(0);
 				break;
@@ -62,7 +82,11 @@ NODE *q;
 	for (j = 0, p = q; p; j++, p = p->n_next) {
 		c = opcls[a + j];
 		if (clstype[c] != p->n_type)
+#ifdef OLD_VX
+			if (p->n_type != '5' || c != 0x14)
+#else
 			if (p->n_type != '4' || c != 0x14)
+#endif
 				return(-1);
 	}
 	if (opcls[a + j] == 0x12 || opcls[a + j] == 0x1c)

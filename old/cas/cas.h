@@ -63,7 +63,11 @@ extern struct ilen instlen[];
 #ifdef SCCVC
 #define TABADDR(t, off)	((char *)(t) + (off))
 #else
+#ifdef OLD_VX
+extern char stable[], itable[], ntable[];
+#else
 #define TABADDR(t, off)	((char *)((long)(t) + (unsigned)(off)))
+#endif
 #endif
 
 extern int segmode;			/* set by .seg, cleared by .nonseg */
@@ -104,7 +108,11 @@ struct sym {
 
 extern NODE *mknode1(), *mknode2(), *mknode6(), *mknode7(), *mkstring(), *mknode25();	/* nodes.c */
 extern NODE *opadd(), *opsub(), *opmul(), *opdiv(), *opshl(), *opshr();	/* expr.c */
+#ifdef OLD_VX
+extern NODE *opand(), *opor(), *opxor(), *opshort(), *opoff(), *opseg(), *opneg(), *opplus(), *opcom();
+#else
 extern NODE *opand(), *opor(), *opxor(), *opshort(), *opoff(), *opseg(), *opneg(), *opplus();
+#endif
 extern unsigned char exprtype();	/* expr.c: the type of an expression */
 extern int evalint();			/* its value as an int */
 extern long exprval(), exprreloc();	/* its value and relocation (pass 2) */

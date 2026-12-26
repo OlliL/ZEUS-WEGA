@@ -11,6 +11,7 @@
 #   make libc, make vw, make librest   the parts of lib as ../src/Makefile runs them: the libc of WEGA 3.1 and the old libc
 #                         versions; vw (the cpp, passes, cas, ld, sld, libc of WEGA 3.1, increment 205) below OLDROOT; the other
 #                         old libraries (after ../src/common/lib)
+#   make vx               the cpp, passes, cas, ld, sld and libc of ZEUS 3.21 without its update (increment 282) below OLDROOT, after make vw
 #   make stage2           what of the old compilers needs the libraries: the scparse of sccvk and sldo; installed below OLDROOT
 #   make clean
 
@@ -99,8 +100,27 @@ vw:
 	cp lib/slibc-v14.a $(OLDROOT)/lib/vw/slibc.a
 	$(MAKE) vwnames OLDROOT=$(OLDROOT)
 
+# vx: the tool chain of ZEUS 3.21 without its update as an old version (increment 282; the switch OLD_VX): its libc as lib/libc-v26.a, slibc-v16.a,
+# its cpp, passes, cas, ld, sld and libc in OLDROOT/lib/vx, cas, ld, sld also as OLDROOT/bin/casvx, ldvx, sldvx (the drivers ccvx, sccvx are made
+# by stage1; gopt: that of vw); built by vw, vz, vl, vm and the old libc, so after make vw; needs nothing of ../src/common/lib
+vx:
+	cd lib/oldlibcvx ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
+	cd cc/cpp    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vxinstall PREFIX=$(OLDROOT)
+	cd cc/cparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vxinstall PREFIX=$(OLDROOT)
+	cd cc/codgen ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vxinstall PREFIX=$(OLDROOT)
+	cd cc/popt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vxinstall PREFIX=$(OLDROOT)
+	cd cas       ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vxinstall PREFIX=$(OLDROOT)
+	cd ld        ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vxinstall PREFIX=$(OLDROOT)
+	cd sld       ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vxinstall PREFIX=$(OLDROOT)
+	cp lib/libc-v26.a $(OLDROOT)/lib/vx/libc.a
+	cp lib/slibc-v16.a $(OLDROOT)/lib/vx/slibc.a
+	cp $(OLDROOT)/lib/vx/cas $(OLDROOT)/bin/casvx
+	cp $(OLDROOT)/lib/vx/ld $(OLDROOT)/bin/ldvx
+	cp $(OLDROOT)/lib/vx/sld $(OLDROOT)/bin/sldvx
+
 clean::
 	rm -f lib/stage1lib.a
+	cd lib/oldlibcvx ; $(MAKE) clean
 	cd lib/libc ; $(MAKE) clean
 	cd ld ; $(MAKE) clean
 	cd lib/oldlibPW ; $(MAKE) clean
@@ -113,4 +133,4 @@ clean::
 	cd lib/oldscreen ; $(MAKE) clean
 	cd lib/oldslibc ; $(MAKE) clean
 
-.PHONY: all stage1 lib libc librest stage2 vw vwnames clean
+.PHONY: all stage1 lib libc librest stage2 vw vwnames vx clean

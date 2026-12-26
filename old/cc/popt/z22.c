@@ -12,18 +12,31 @@
 #include <ctype.h>
 #include "z2.h"
 
+#ifdef OLD_VX
+static char sccsid[] = "@(#)z22.c\t1.2  8/27/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]z22.c\t1.6  01/18/83 19:21:46 Copr.1981 87wega3.2.";
+#endif
 
 #define TB	0x00		/* byte */
 #define TW	0x10		/* word */
 #define TL	0x20		/* long */
 #define TQ	0x22		/* quad (only used for names) */
 
+#ifdef OLD_VX
+char conloc[64];		/* memory location known to hold conval */
+#else
 char conloc[20];		/* memory location known to hold conval */
+#endif
 int ndirect;
 int nbrbr;
+#ifdef OLD_VX
+char conval[64];
+char ccloc[64];		/* operand the condition codes describe */
+#else
 char conval[20];
 char ccloc[20];		/* operand the condition codes describe */
+#endif
 
 static int findreg();
 static int findbyte();
@@ -409,6 +422,10 @@ rmove()
 			r12 = isreg(RT2);
 			if (r12 < 0 || r12 >= 8)
 				goto disp;
+#ifdef OLD_VX
+			if (isjump(p->forw))
+				goto disp;
+#endif
 			p1 = (struct node *)alloc(14);
 			if (p->op == SRA) {
 				p1->code = copy(1, "rX");
@@ -454,6 +471,10 @@ rmove()
 				goto disp;
 			r12 = isreg(RT2);
 			if (r12 < 0 || r12 >= 8)
+#ifdef OLD_VX
+				goto disp;
+			if (isjump(p->forw))
+#endif
 				goto disp;
 			p->op = LD;
 			p->subop = SBYTE;
@@ -661,7 +682,11 @@ jumpsw()
 	register struct node *p, *p1;
 	register int n;
 	register struct node *t;
+#ifdef OLD_VX
+	int count;
+#else
 	int count, d1;
+#endif
 
 	n = 0;
 	count = 0;
@@ -670,8 +695,13 @@ jumpsw()
 	for (p = first.forw; p; p = p1) {
 		p1 = p->forw;
 		if (p->op == CJP && p1->op == JP && p->ref && p1->ref) {
+#ifdef OLD_VX
+			if (abs(p->refc - p->ref->refc) > abs(p1->refc - p1->ref->refc) &&
+			    p->ref != p1->ref) {
+#else
 			d1 = abs(p1->refc - p1->ref->refc);
 			if (abs(p->refc - p->ref->refc) > d1 && p->ref != p1->ref) {
+#endif
 				p->subop = revbr[p->subop];
 				t = p1->ref;
 				p1->ref = p->ref;
@@ -1088,10 +1118,15 @@ int size;
 		if (strncmp(s, regs[TL + i], len) != 0)
 			continue;
 		if (regs[TL + i][len] == '+')
+#ifdef OLD_VX
+			roff = atoi(&regs[TL + i][len + 1]);
+		if (off > roff + 3 || roff >= off + n)
+#else
 			roff = atoi(&regs[TL + i][len] + 1);
 		if (off > roff + 3)
 			continue;
 		if (roff >= off + n)
+#endif
 			continue;
 		return i + 0x200;
 	}
@@ -1101,10 +1136,15 @@ int size;
 		if (strncmp(s, regs[TW + i], len) != 0)
 			continue;
 		if (regs[TW + i][len] == '+')
+#ifdef OLD_VX
+			roff = atoi(&regs[TW + i][len + 1]);
+		if (off > roff + 1 || roff >= off + n)
+#else
 			roff = atoi(&regs[TW + i][len] + 1);
 		if (off > roff + 1)
 			continue;
 		if (roff >= off + n)
+#endif
 			continue;
 		return i + 0x100;
 	}
@@ -1114,10 +1154,15 @@ int size;
 		if (strncmp(s, regs[TB + i], len) != 0)
 			continue;
 		if (regs[TB + i][len] == '+')
+#ifdef OLD_VX
+			roff = atoi(&regs[TB + i][len + 1]);
+		if (off > roff || roff >= off + n)
+#else
 			roff = atoi(&regs[TB + i][len] + 1);
 		if (off > roff)
 			continue;
 		if (roff >= off + n)
+#endif
 			continue;
 		return i;
 	}
@@ -1664,7 +1709,11 @@ register struct node *p;
 	decref(p->ref);
 	p->ref = t->ref;
 	p->labno = t->labno;
+#ifdef OLD_VX
+	p->ref->refc++;
+#else
 	++p->ref->refc;
+#endif
 }
 
 /* known value of the operand held in regs[n] */
@@ -1699,9 +1748,13 @@ register char *b;
 {
 	register int va, vb;
 
+#ifdef OLD_VX
+	if (*a++ != '#' || *b++ != '#')
+#else
 	if (*a++ != '#')
 		return -1;
 	if (*b++ != '#')
+#endif
 		return -1;
 	va = 0;
 	while (*b >= '0' && *b <= '9') {
@@ -1748,7 +1801,11 @@ char *loc;
 
 	l = loc;
 	v = val;
+#ifdef OLD_VX
+	if (*v == '#' && natural(l)) {
+#else
 	if (*v == '#' && natural(loc)) {
+#endif
 		for (d = conloc; *d++ = *l++;)
 			;
 		for (d = conval; *d++ = *v++;)
@@ -1800,4 +1857,16 @@ register char *s;
 	}
 	return 1;
 }
+#ifdef OLD_VX
+isjump(p)
+struct node *p;
+{
+	char op;
+
+	op = p->op;
+	if (op == JP || op == JPX || op == CJP)
+		return 1;
+	return 0;
+}
+#endif
 

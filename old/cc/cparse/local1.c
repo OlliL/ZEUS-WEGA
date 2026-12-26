@@ -1,6 +1,10 @@
 # include "mfile1"
 
+#ifdef OLD_VX
+static char sccsid[] = "@(#)local1.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]local1.c\t2.7  08/24/83 14:27:54 Copr. 1981 87wega3.2.";
+#endif
 
 char *dignames[] = { "0", "1", "2" };	/* a name that starts with one of these gets $ (exname; name is a guess) */
 
@@ -29,10 +33,20 @@ clocal(p) NODE *p; {
 	register struct symtab *q;
 	register NODE *r, *l;
 	register x;
+#ifdef OLD_VX
+	int j, k, i;
+#else
 	int i;
+#endif
 
 	l = p->in.left;
 	r = p->in.right;
+#ifdef OLD_VX
+	switch( o = p->in.op ){
+
+	case NAME:
+		q = STP(p->sn.rsym);
+#else
 	o = p->in.op;
 
 #ifdef OLD_D19P
@@ -61,6 +75,7 @@ clocal(p) NODE *p; {
 
 	case NAME:
 		q = STP(p->tn.rval);
+#endif
 		switch( q->sclass ){
 
 		case LABEL:
@@ -90,6 +105,27 @@ clocal(p) NODE *p; {
 
 	case PCONV:
 		m = l->in.type;
+#ifdef OLD_VX
+#ifdef SEG
+		if( (m == CHAR || m == UCHAR || m == INT || m == UNSIGNED || m == SHORT || m == USHORT) && l->in.op != ICON ){
+			p->in.op = o = SCONV;
+			break;
+			}
+		if( l->in.op == ICON ) l->tn.lval &= 0x7f00ffffL;
+#else
+		if( (m == CHAR || m == UCHAR || m == LONG || m == ULONG) && l->in.op != ICON ){
+			p->in.op = o = SCONV;
+			break;
+			}
+#endif
+	retype:
+		l->in.type = p->in.type;
+		l->fn.cdim = p->fn.cdim;
+		l->fn.csiz = p->fn.csiz;
+		p->in.op = FREE;
+		p = l;
+		return( p );
+#else
 #ifdef SEG
 #ifdef OLD_D25
 		/* a cast of a long to a pointer stays a conversion (the code generator masks the address, OLD_D24) */
@@ -122,6 +158,7 @@ clocal(p) NODE *p; {
 		p->in.op = FREE;
 		p = l;
 		return( p );
+#endif
 #endif
 
 	case SCONV:
@@ -185,14 +222,22 @@ clocal(p) NODE *p; {
 #ifdef SEG
 		else if( ISPTR(ml) ) break;
 #endif
+#ifdef OLD_VX
+		if( tbytes( ml ) == tbytes( m ) ) goto retype;
+		else {
+#else
 		if( tbytes( ml ) == tbytes( m ) ){
 			l->in.type = p->in.type;
 			l->fn.cdim = p->fn.cdim;
 			l->fn.csiz = p->fn.csiz;
 			}
+#endif
 		p->in.op = FREE;
 		p = l;
 		return( p );
+#ifdef OLD_VX
+			}
+#endif
 
 	case ASSIGN:
 		if( r->in.op == SCONV ){
@@ -238,7 +283,12 @@ clocal(p) NODE *p; {
 		}
 
 	/* WEGA: a compare of a char with a constant that fits */
+#ifdef OLD_VX
+	if( logop( p->in.op ) && optype( p->in.op ) == BITYPE )
+	if( r->in.op == ICON && l->in.op == SCONV && (l->in.left->in.type == CHAR || l->in.left->in.type == UCHAR) &&
+#else
 	if( logop( p->in.op ) && r->in.op == ICON && l->in.op == SCONV && (l->in.left->in.type == CHAR || l->in.left->in.type == UCHAR) &&
+#endif
 			r->tn.lval >= -256 && r->tn.lval <= 255 ){
 		l->in.op = FREE;
 		l = p->in.left = l->in.left;
@@ -276,8 +326,13 @@ offcon( off, t, d, s ) OFFSZ off; TWORD t; register d, s; {
 
 	}
 
+#ifdef OLD_VX
+static int inwd;	/* current bit offsed in word */
+static int word;	/* word being built from fields */
+#else
 int inwd = 0;	/* current bit offsed in word */
 int word = 0;	/* word being built from fields */
+#endif
 
 incode( p, sz ) register NODE *p; register sz; {
 
@@ -330,7 +385,11 @@ cinit( p, sz ) register NODE *p; register sz; {
 		return;
 
 	case NAME:
+#ifdef OLD_VX
+		q = STP(p->in.left->sn.rsym);
+#else
 		q = STP(p->in.left->tn.rval);
+#endif
 		if( q->sclass == STATIC && q->slevel > 0 ) fprintf( dfile, "\t.addr\tL%ld\n", q->offset );
 		else {
 			s = exname( q->sname );
@@ -353,19 +412,33 @@ cinit( p, sz ) register NODE *p; register sz; {
 	}
 
 cprint( p ) register NODE *p; { /* print the constant expression p into the .D file (name is a guess) */
+#ifdef OLD_VX
+	register t, o;
+#else
 	register o;
+#endif
 	struct symtab *q;
 	char *s;
 
+#ifdef OLD_VX
+	o = p->in.op;
+	if( (t = optype(o)) == LTYPE ){
+		switch( o ){
+#else
 	if( (o = optype(p->in.op)) == LTYPE ){
 		switch( p->in.op ){
+#endif
 
 		case ICON:
 			fprintf( dfile, "%d", p->tn.lval );
 			break;
 
 		case NAME:
+#ifdef OLD_VX
+			q = STP(p->sn.rsym);
+#else
 			q = STP(p->tn.rval);
+#endif
 			if( q->sclass == STATIC && q->slevel > 0 ) fprintf( dfile, "L%ld", q->offset );
 			else if( q->sclass == MOS ) fprintf( dfile, "%d", q->offset/SZCHAR );
 			else {
@@ -380,22 +453,41 @@ cprint( p ) register NODE *p; { /* print the constant expression p into the .D f
 			}
 		return;
 		}
+#ifdef OLD_VX
+	if( t == UTYPE ){
+#else
 	if( o == UTYPE ){
+#endif
 		cprint( p->in.left );
 		return;
 		}
+#ifdef OLD_VX
+	switch( o ){
+#else
 	cprint( p->in.left );
 	switch( p->in.op ){
+#endif
 
 	case PLUS:
 	case STREF:
 	case SUBSR:
+#ifdef OLD_VX
+		if( p->in.left->in.op != STREF ) cprint( p->in.left );
+		else cprint( p->in.left->in.left );
+#endif
 		putc( '+', dfile );
 		break;
 
 	case MINUS:
+#ifdef OLD_VX
+		cprint( p->in.left );
+#endif
 		putc( '-', dfile );
 		break;
+#ifdef OLD_VX
+	default:
+		cprint( p->in.left );
+#endif
 		}
 	cprint( p->in.right );
 	}
@@ -419,7 +511,11 @@ vfdzero( n ) register n; { /* define n bits of zeros in a vfd */
 	word = 0;
 	}
 
+#ifdef OLD_VX
+static char extext[128];	/* the external name made by exname */
+#else
 char extext[128] = "";	/* the external name made by exname */
+#endif
 
 char *
 exname( s ){ /* make a name look like an external name in the local machine */
@@ -487,8 +583,15 @@ ecode( p ) NODE *p; {
 		p->in.right->in.op = FREE;
 		p->in.op = FREE;
 		}
+#ifdef OLD_VX
+	if( p->in.op != FREE ){
+#else
 	if( p->in.op == FREE ) return;
+#endif
 	putc( '.', outfile );
 	fprintf( outfile, "%d\t%s\n", lineno, ftitle );
 	prtree( p );
 	}
+#ifdef OLD_VX
+	}
+#endif

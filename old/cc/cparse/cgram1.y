@@ -106,7 +106,11 @@
 %left LB LP STROP
 %nonassoc error RP ELSE /* only the precedence, the conflicts resolve to shift as before */
 %{
+#ifdef OLD_VX
+static char sccsid[] = "@(#)cgram1.y\t1.2  8/28/84 - Zilog Inc";
+#else /* OLD_VX */
 static char sccsid[] = "@[$]cgram1.y\t2.5  10/06/83 12:58:30 Copr. 1981 87wega3.2.";
+#endif /* OLD_VX */
 # include "mfile1"
 %}
 
@@ -114,12 +118,23 @@ static char sccsid[] = "@[$]cgram1.y\t2.5  10/06/83 12:58:30 Copr. 1981 87wega3.
 %start ext_def_list
 
 %type <intval> con_e ifelprefix ifprefix whprefix forprefix doprefix switchpart
+#ifdef OLD_VX
+		enum_head str_head lcon_e name_lp moe moe_list
+#else /* OLD_VX */
 		enum_head str_head lcon_e name_lp
+#endif /* OLD_VX */
 %type <nodep> e .e term attributes oattributes type enum_dcl struct_dcl
 		cast_type null_decl funct_idn declarator fdeclarator nfdeclarator
+#ifdef OLD_VX
+		elist init_declarator xnfdeclarator init_dcl_list declarator_list
+
+%token <yylong> NAME
+%token <intval> CLASS STRUCT RELOP CM DIVOP PLUS MINUS SHIFTOP MUL AND OR ER ANDAND OROR
+#else /* OLD_VX */
 		elist
 
 %token <intval> CLASS NAME STRUCT RELOP CM DIVOP PLUS MINUS SHIFTOP MUL AND OR ER ANDAND OROR
+#endif /* OLD_VX */
 		ASSIGN STROP INCOP UNOP ICON
 %token <nodep> TYPE
 
@@ -127,8 +142,14 @@ static char sccsid[] = "@[$]cgram1.y\t2.5  10/06/83 12:58:30 Copr. 1981 87wega3.
 
 %{
 	CONSZ lcons();
+#ifdef OLD_VX
+	NODE *tempnode(), *argdebug();
+	static int fake = 0;
+	static char fakename[128];	/* WEGA: 128 bytes of data (0x3e of /lib/cparse) */
+#else /* OLD_VX */
 	static int fake = 0;
 	static char fakename[128] = "";	/* WEGA: 128 bytes of data (0x3e of /lib/cparse) */
+#endif /* OLD_VX */
 %}
 
 ext_def_list:	   ext_def_list external_def
@@ -145,11 +166,19 @@ data_def:
 			={  $1->in.op = FREE; }
 		|  oattributes init_dcl_list  SM
 			={  $1->in.op = FREE;
+#ifdef OLD_VX
+			    if( paramno ) uerror( "Inappropriate parameter(s)" );
+#else /* OLD_VX */
 			    if( paramno ) uerror( "Inappropriate parameter(s" );
+#endif /* OLD_VX */
 			    }
 		|  oattributes fdeclarator {
 				defid( tymerge($1,$2), curclass==STATIC?STATIC:EXTDEF );
+#ifdef OLD_VX
+				refid( STP($2->sn.rsym) );
+#else /* OLD_VX */
 				refid( STP($2->tn.rval) );
+#endif /* OLD_VX */
 				autooff = 0;
 				}  function_body
 			={  
@@ -168,7 +197,11 @@ arg_dcl_list:	   arg_dcl_list declaration
 
 stmt_list:	   stmt_list statement
 		|  /* empty */
+#ifdef OLD_VX
+			={  bccode( 0 );
+#else /* OLD_VX */
 			={  bccode();
+#endif /* OLD_VX */
 			    locctr(PROG);
 			    }
 		;
@@ -224,7 +257,11 @@ enum_dcl:	   enum_head LC moe_list optcomma RC
 		;
 
 enum_head:	   ENUM
+#ifdef OLD_VX
+			={  $$ = bstruct(NIL,0); }
+#else /* OLD_VX */
 			={  $$ = bstruct(0,0); }
+#endif /* OLD_VX */
 		|  ENUM NAME
 			={  $$ = bstruct($2,0); }
 		;
@@ -243,12 +280,20 @@ struct_dcl:	   str_head LC type_dcl_list optsemi RC
 			={ $$ = dclstruct($1);  }
 		|  STRUCT NAME
 			={  if( STP($2)->sclass != STNAME && STP($2)->sclass != UNAME )
+#ifdef OLD_VX
+				$2 = (long) lookup( &ntab[STP($2)->sname], SMOS, 1, 1 );
+#else /* OLD_VX */
 				$2 = (int) lookup( &ntab[STP($2)->sname], SMOS, 1, 1 );
+#endif /* OLD_VX */
 			    $$ = rstruct($2,$1); }
 		;
 
 str_head:	   STRUCT
+#ifdef OLD_VX
+			={  $$ = bstruct(NIL,$1);  stwart=0; }
+#else /* OLD_VX */
 			={  $$ = bstruct(0,$1);  stwart=0; }
+#endif /* OLD_VX */
 		|  STRUCT NAME
 			={  $$ = bstruct($2,$1);  stwart=0;  }
 		;
@@ -304,14 +349,26 @@ declarator:	   fdeclarator
 		/* int (a)();   is not a function --- sorry! */
 nfdeclarator:	   MUL nfdeclarator		
 			={  umul:
+#ifdef OLD_VX
+				$$ = bdty( UNARY MUL, $2, 0L ); }
+#else /* OLD_VX */
 				$$ = bdty( UNARY MUL, $2, 0 ); }
+#endif /* OLD_VX */
 		|  nfdeclarator  LP   RP		
 			={  uftn:
+#ifdef OLD_VX
+				$$ = bdty( UNARY CALL, $1, 0L );  }
+#else /* OLD_VX */
 				$$ = bdty( UNARY CALL, $1, 0 );  }
+#endif /* OLD_VX */
 		|  nfdeclarator LB RB		
 			={  uary:
 				if( $1->in.op == LB ) uerror( "illegal null dimension" );
+#ifdef OLD_VX
+				$$ = bdty( LB, $1, 0L );  }
+#else /* OLD_VX */
 				$$ = bdty( LB, $1, 0 );  }
+#endif /* OLD_VX */
 		|  nfdeclarator LB lcon_e RB	
 			={  bary:	/* WEGA: the dimension is a long (lcon_e) */
 				if( $<yylong>3 <= 0 ) uerror( "zero or negative subscript" );
@@ -322,7 +379,11 @@ nfdeclarator:	   MUL nfdeclarator
 				$$->in.right->fn.csiz = $$->in.right->in.type = ctype( LONG );
 				}
 		|  NAME %prec CM		
+#ifdef OLD_VX
+			={  $$ = bdty( NAME, NIL, $<yylong>1 );  }
+#else /* OLD_VX */
 			={  $$ = bdty( NAME, NIL, $1 );  }
+#endif /* OLD_VX */
 		|   LP  nfdeclarator  RP 		
 			={ $$=$2; }
 		;
@@ -339,12 +400,20 @@ fdeclarator:	   MUL fdeclarator
 		|  name_lp  name_list  RP
 			={
 				if( blevel!=0 ) uerror("fcn in bad context");
+#ifdef OLD_VX
+				$$ = bdty( UNARY CALL, bdty(NAME,NIL,$<yylong>1), 0L );
+#else /* OLD_VX */
 				$$ = bdty( UNARY CALL, bdty(NAME,NIL,$1), 0 );
+#endif /* OLD_VX */
 				stwart = 0;
 				}
 		|  name_lp RP
 			={
+#ifdef OLD_VX
+				$$ = bdty( UNARY CALL, bdty(NAME,NIL,$<yylong>1), 0L );
+#else /* OLD_VX */
 				$$ = bdty( UNARY CALL, bdty(NAME,NIL,$1), 0 );
+#endif /* OLD_VX */
 				stwart = 0;
 				}
 		;
@@ -369,9 +438,16 @@ init_dcl_list:	   init_declarator
 		/* always preceeded by attributes */
 xnfdeclarator:	   nfdeclarator %prec CM
 			={  defid( $1 = tymerge($<nodep>0,$1), curclass);
+#ifdef OLD_VX
+			    beginit($1->sn.rsym);
+#else /* OLD_VX */
 			    beginit($1->tn.rval);
+#endif /* OLD_VX */
 			    }
 		|  error
+#ifdef OLD_VX
+			={  $$ = $<nodep>0;  }
+#endif /* OLD_VX */
 		;
 		/* always preceeded by attributes */
 init_declarator:   nfdeclarator
@@ -514,11 +590,15 @@ statement:	   e   SM
 			={  register NODE *temp;
 			    idname = curftn;
 			    temp = buildtree( NAME, NIL, NIL );
+#ifdef OLD_VX
+			    if( temp->in.type == TVOID ) uerror2( "void function %s cannot return value", idname->sname );	/* (the offset of the name, not the name) */
+#else /* OLD_VX */
 #ifdef SHIPPED
 			    if( temp->in.type == TVOID ) uerror( "void function %s cannot return value", &ntab[STP(idname)->sname] );
 #else
 			    if( temp->in.type == TVOID ) uerror( "void function %s cannot return value", idname->sname );	/* (the offset of the name, not the name) */
 #endif
+#endif /* OLD_VX */
 			    temp->in.type = DECREF( temp->in.type );
 			    temp = buildtree( RETURN, temp, $2 );
 			    /* now, we have the type of the RHS correct */
@@ -532,9 +612,15 @@ statement:	   e   SM
 		|  GOTO NAME SM
 			={  register NODE *q;
 			    q = block( FREE, NIL, NIL, INT|ARY, 0, INT );
+#ifdef OLD_VX
+			    idname = (struct symtab *) $2;
+			    q->sn.rsym = (long) idname;
+			    defid( q, ULABEL );
+#else /* OLD_VX */
 			    q->tn.rval = (int) (idname = (struct symtab *) $2);
 			    defid( q, ULABEL );
 			    STP(idname)->suse = -lineno;
+#endif /* OLD_VX */
 			    branch( (int) STP(idname)->offset );
 			    goto rch;
 			    }
@@ -546,7 +632,11 @@ statement:	   e   SM
 label:		   NAME COLON
 			={  register NODE *q;
 			    q = block( FREE, NIL, NIL, INT|ARY, 0, LABEL );
+#ifdef OLD_VX
+			    q->sn.rsym = $1;
+#else /* OLD_VX */
 			    q->tn.rval = $1;
+#endif /* OLD_VX */
 			    defid( q, LABEL );
 			    reached = 1;
 			    }
@@ -630,10 +720,18 @@ switchpart:	   SWITCH  LP  e  RP
 				$3 = bcon( 0 );
 				}
 			    swx = swp - swtab;
+#ifdef OLD_VX
+			    *(NODE **)swp = tempnode( $3->in.type, 0 );
+#else /* OLD_VX */
 			    *(NODE **)swp = (NODE *) tempnode( $3->in.type, 0 );
+#endif /* OLD_VX */
 			    ncopy( t = talloc(), *(NODE **)swp );
 			    t->tn.lval = -1;
+#ifdef OLD_VX
+			    ecomp( block( ASSIGN, t, $3, $3->in.type, 0L, $3->fn.csiz ) );
+#else /* OLD_VX */
 			    ecomp( block( ASSIGN, t, $3, $3->in.type, 0, $3->fn.csiz ) );
+#endif /* OLD_VX */
 			    ++swp;
 			    branch( $$ = getlab() );
 			    swstart();
@@ -655,7 +753,11 @@ lcon_e:		   { $<intval>$=instruct; stwart=instruct=0; } e
 		;
 elist:		   e
 			%prec CM
+#ifdef OLD_VX
+			={  $$ = argdebug( $1 ); }
+#else /* OLD_VX */
 			={  $$ = (NODE *) argdebug( $1 ); }
+#endif /* OLD_VX */
 		|  elist  CM  e
 			={  $$ = buildtree( $2, $1, argdebug( $3 ) ); }
 		;
@@ -758,13 +860,21 @@ term:		   term INCOP
 			={  $$ = buildtree( UNARY MUL, buildtree( SUBSR, $1, $3 ), NIL ); }	/* WEGA: SUBSR */
 		|  funct_idn  RP
 			={  if( Fflag ){ /* WEGA: -F writes the names of the called functions */
+#ifdef OLD_VX
+				if( $1->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP($1->sn.rsym)->sname] );
+#else /* OLD_VX */
 				if( $1->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP($1->tn.rval)->sname] );
+#endif /* OLD_VX */
 				else fprintf( Ffile, "*???*\n" );
 				}
 			    $$=buildtree(UNARY CALL,$1,NIL); }
 		|  funct_idn elist  RP
 			={  if( Fflag ){
+#ifdef OLD_VX
+				if( $1->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP($1->sn.rsym)->sname] );
+#else /* OLD_VX */
 				if( $1->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP($1->tn.rval)->sname] );
+#endif /* OLD_VX */
 				else fprintf( Ffile, "*???*\n" );
 				}
 			    $$=buildtree(CALL,$1,$2); }
@@ -783,16 +893,26 @@ term:		   term INCOP
 				register NODE *q;
 				werror( "undeclared initializer name %s", &ntab[STP(idname)->sname] );
 				q = block( FREE, NIL, NIL, INT, 0, INT );
+#ifdef OLD_VX
+				q->sn.rsym = (long) idname;
+#else /* OLD_VX */
 				q->tn.rval = (int) idname;
+#endif /* OLD_VX */
 				defid( q, EXTERN );
 				}
 			    $$=buildtree(NAME,NIL,NIL);
+#ifndef OLD_VX
 			    STP($1)->suse = -lineno;
+#endif /* OLD_VX */
 			}
 		|  ICON
 			={  $$=bcon(0);
 			    $$->tn.lval = lastcon;
+#ifdef OLD_VX
+			    $$->sn.rsym = NONAME;
+#else /* OLD_VX */
 			    $$->tn.rval = NONAME;
+#endif /* OLD_VX */
 			    if( $1 ) $$->fn.csiz = $$->in.type = ctype(LONG);
 			    }
 		|  FCON
@@ -814,11 +934,19 @@ cast_type:	  type null_decl
 		;
 
 null_decl:	   /* empty */ %prec CM
+#ifdef OLD_VX
+			={ $$ = bdty( NAME, NIL, -1L ); }
+		|  LP RP
+			={ $$ = bdty( UNARY CALL, bdty(NAME,NIL,-1L),0L); }
+		|  LP null_decl RP LP RP
+			={  $$ = bdty( UNARY CALL, $2, 0L ); }
+#else /* OLD_VX */
 			={ $$ = bdty( NAME, NIL, -1 ); }
 		|  LP RP
 			={ $$ = bdty( UNARY CALL, bdty(NAME,NIL,-1),0); }
 		|  LP null_decl RP LP RP
 			={  $$ = bdty( UNARY CALL, $2, 0 ); }
+#endif /* OLD_VX */
 		|  MUL null_decl
 			={  goto umul; }
 		|  null_decl LB RB
@@ -833,12 +961,18 @@ funct_idn:	   NAME  LP
 			={  if( STP($1)->stype == UNDEF ){
 				register NODE *q;
 				q = block( FREE, NIL, NIL, FTN|INT, 0, INT );
+#ifdef OLD_VX
+				q->sn.rsym = $1;
+#else /* OLD_VX */
 				q->tn.rval = $1;
+#endif /* OLD_VX */
 				defid( q, EXTERN );
 				}
 			    idname = (struct symtab *) $1;
 			    $$=buildtree(NAME,NIL,NIL);
+#ifndef OLD_VX
 			    STP(idname)->suse = -lineno;
+#endif /* OLD_VX */
 			}
 		|  term  LP 
 		;
@@ -850,7 +984,11 @@ mkty( t, d, s ) unsigned t; {
 	}
 
 NODE *
+#ifdef OLD_VX
+bdty( op, p, v ) NODE *p; long v; {
+#else /* OLD_VX */
 bdty( op, p, v ) NODE *p; {
+#endif /* OLD_VX */
 	register NODE *q;
 
 	q = block( op, p, NIL, INT, 0, INT );
@@ -866,7 +1004,11 @@ bdty( op, p, v ) NODE *p; {
 		break;
 
 	case NAME:
+#ifdef OLD_VX
+		q->sn.rsym = v;
+#else /* OLD_VX */
 		q->tn.rval = v;
+#endif /* OLD_VX */
 		break;
 
 	default:

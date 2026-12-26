@@ -171,11 +171,19 @@ struct _iobuf *iop;
 		**(short **)ptr = lcval;
 		break;
 
+#ifdef OLD_VX
+	case REGULAR:
+#else
 	case (INT<<4) | REGULAR:
+#endif
 		**(int **)ptr = lcval;
 		break;
 
+#ifdef OLD_VX
+	case LONG:
+#else
 	case (INT<<4) | LONG:
+#endif
 		**(long **)ptr = lcval;
 		break;
 	}
