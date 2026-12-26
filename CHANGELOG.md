@@ -52,7 +52,7 @@ In preparation: changes against 3.3. The network is a package of its own: ZEUS h
 
 ##### New Features
 
-- A kernel can be made with TCP/IP (IP, ICMP, UDP, TCP of 2.11BSD), SLIP and CSLIP, 8 pseudo terminals, `select` and the signals of BSD. It needs a machine with 1 MB; a kernel made without the network is the same as before.
+- A kernel can be made with TCP/IP (IP, ICMP, UDP, TCP of 2.11BSD), SLIP and CSLIP, 8 pseudo terminals, `select` and the signals of BSD. It needs a machine with 1 MB; a kernel made without the network is the same as before. A line for SLIP can run at 19200 baud; on WEGA take tty4 to tty7 for it: on tty0 to tty3 characters are lost at this speed and packets are sent again, 9600 baud is right there.
 
 ### zeus: src/zeus, the sources only ZEUS has
 

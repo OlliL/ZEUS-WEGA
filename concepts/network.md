@@ -353,6 +353,7 @@ All of it stands under `#ifdef INET`. Without it the kernel is the same as befor
 | `trap.c`, `machdep.c` | System calls from 128 on go to the table in `netsys.c`; a handler of BSD finds the old mask on the stack | 35 |
 | `file.h`, `fio.c`, `sys2.c`, `sys3.c`, `lock.c` | `f_type`; a test for a socket in `read`, `write`, `seek`, `close`, `fstat`, `ioctl`, `fcntl` and the locks | 78 |
 | `conf.h`, `conf1.c` | Column `d_select` for all devices, two devices for the pseudo terminal, SLIP as line discipline 1 | 58 |
+| `bio.c` | The search for buffers to be written (`sync`) with interrupts on (8.4) | 8 |
 | `tty.c`, `tt0.c`, `sio.c`, `sys.c`, `tty.h`, `ioctl.h` | `select`, reading and writing without waiting, size of the window, changing the line discipline, `l_start` | 114 |
 | `pipe.c`, `rdwri.c` | `select` for pipes, reading and writing without waiting | 24 |
 | `slp.c`, `subr.c` | `selwakeup` wakes one process only; `untimeout` takes back a timer | 68 |
@@ -975,17 +976,15 @@ Also the escapes of SLIP are done there. Everything else goes the usual way in C
 | 9600 baud, sending | 51 % | 79 % | 45 % (`tty2`), 51 % (`tty4`) | 56 % (`tty2`), 72 % (`tty4`) |
 | 19200 baud, sending | 8 % | 61 % | 9 % (`tty2`), 7 % (`tty4`) | 24 % (`tty2`), 44 to 66 % (`tty4`) |
 
-So 19200 baud can be used now on both systems, but not without loss: once to a few times in such a file characters are lost, and TCP sends the packets again. At 9600 baud no loss was seen. With CSLIP one loss looks big in `netstat -s`: the heads of all packets on the way do not fit any more, so some 16 of them
-(one window of TCP) are counted as bad checksums. With SLIP the same loss is two packets. `netstat -i` does not count it at all. Where it happens on WEGA was measured with test kernels:
+So 19200 baud can be used now: on ZEUS and on `tty4` to `tty7` of WEGA without loss, on `tty0` to `tty3` of WEGA with some. At 9600 baud no loss was seen. At first characters were lost on all lines at 19200 baud, and TCP had to send packets again. With CSLIP one loss looks big in `netstat -s`: the heads of all packets on the way
+do not fit any more, so some 16 of them (one window of TCP) are counted as bad checksums; with SLIP the same loss is two packets. `netstat -i` does not count it at all. Test kernels showed two reasons (issue #759):
 
-| | `tty4` to `tty7` (16 bit board) | `tty0` to `tty3` (8 bit board) |
+| | ZEUS; WEGA `tty4` to `tty7` (16 bit board) | WEGA `tty0` to `tty3` (8 bit board) |
 |---|---|---|
 | Who takes the character from the SIO | The Z8000, by an interrupt; the SIO keeps 3 characters, 2 ms | The Z80, into a ring of 112 characters, 58 ms; from there it goes one by one over the coupling of the boards |
-| What loses it | The `sync` of `/etc/update` every 30 seconds: `bqflush` searches the list of free buffers with interrupts off, from the start again for each buffer it writes (issue #759). All 24 overruns looked at had this call on the stack | The way over the Z80 is a little too slow: it brings 91 % of what the line can carry. When characters come without a pause, the ring fills up |
+| What loses it | The `sync` of `/etc/update` every 30 seconds: `bflush` (WEGA: `bqflush`) searched the list of free buffers with interrupts off, from the start again for each buffer it writes. On WEGA all 24 overruns looked at had this call on the stack; on ZEUS all three losses fell into it | The way over the Z80 is a little too slow: it brings 91 % of what the line can carry. When characters come without a pause, the ring fills up |
 | What is missing | Single characters, some dozen times in a row | Always exactly 112 characters: the firmware does not notice that the ring is full, and all that is in it is gone |
-| Remedy | Search with interrupts on (tried in a test kernel: no overrun in two files, all packets whole) | None in the kernel, the program is in the ROM of the 8 bit board: take `tty4` to `tty7` for 19200 baud, 9600 baud for the others |
-
-Where ZEUS loses characters was not looked for.
+| Remedy | **Done:** the search runs with interrupts on (`bio.c`), as an interrupt only puts buffers into this list. No packet damaged since, in two files on each system | None in the kernel, the program is in the ROM of the 8 bit board: take `tty4` to `tty7` for 19200 baud, 9600 baud for the others |
 
 In a flood of small packets the input queue is full before `netproc` gets the CPU, and the rest is dropped, as intended. The real machine may differ.
 

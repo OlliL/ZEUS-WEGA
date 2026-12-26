@@ -26,7 +26,7 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 
 1. [ ] What the owner needs: disk or tape and floppies, a short list of the tests with their commands, the other end on Linux (`slattach`).
 2. [ ] The tests, by the owner.
-3. [ ] The ideas of 8.3, one after the other, each measured before and after: the loss at 19200 baud (WEGA: concept 8.4, issue #759; does the Z80 of the real 8 bit board keep up? On ZEUS the place is still to be found), two output queues, more output at once from the pseudo terminal.
+3. [ ] The ideas of 8.3, one after the other, each measured before and after: 19200 baud on `tty0` to `tty3` of WEGA (concept 8.4: does the Z80 of the real 8 bit board keep up?), two output queues, more output at once from the pseudo terminal.
 
 ## Decisions
 
