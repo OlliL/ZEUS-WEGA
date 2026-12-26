@@ -639,8 +639,23 @@ the 60 seconds `login` waits were over in 2). With an error in every 600 charact
 - `boot` of WEGA lay at 030000 and was overwritten by a kernel longer than 192 KB. It now goes to 070000 when there is memory.
 - `ping` showed a negative average from 32.8 ms on (an `int`; in 2.11BSD too).
 
-**The disk of ZEUS is too small:** 91 blocks are free on `/` of 3.21 (6000 blocks), 725 on `/usr`. The kernel with the network is 78 KB longer and the programs need about 150 blocks on `/` and 480 on `/usr`: some 200 blocks are missing on `/`, and there is no room for a second
-kernel. The test disk has `slibc.a` and `as` emptied. A release needs a larger `/` or other places for some files. WEGA has room (417 blocks free on `/` afterwards).
+**Larger file systems for ZEUS** (owner, 2026-12-26). In 3.21 `/` (6000 blocks) had 91 blocks free, too few for the kernel with the network (78 KB longer) and its programs; `/usr` (12000) had 725, and the network brings 1936: programs, servers and
+manual pages 674, libraries and headers 460, the modules of the kernel (`/usr/sys/inet`) 802. `sysgen` links in `/usr/sys/conf`, which takes 425 more for each kernel. A new installation of 4.0 on a disk of 26 MB or more has:
+
+| Disk | Name | Start | Blocks | 3.21 |
+|---|---|---|---|---|
+| smd0 | /usr | 0 | 16000 | 12000 |
+| smd1 | swap | 16000 | 3200 | at 12000 |
+| smd2 | / | 19200 | 10000 | 6000 at 15200 |
+| smd3 | /tmp | 29200 | 6000 | at 21200 |
+| smd4 | /z | 35200 | 226944 (the rest) | 234944 at 27200 |
+
+The same for md and zd with their own `/z` (18520 blocks on the smallest, md of 26 MB); the md of 14 and 15 MB stay as they were (their `/usr` of 5000 blocks never held all of 3.21). The kernel reads the table in block 0, the boot program the start of
+the root: neither is changed. By hand it is `smd(0,19200)zeus` now. The numbers stand in `sawbz.c`, `sarestor.c`, `makenewfs.sh`, `mkzeusdisk.py`, `mkexpected.py` and `zeus_install.py` (`netdisk.py` reads block 0).
+With the network and all that `sysgen` needs, 2621 blocks are free on `/usr` and about 3500 on `/` with two kernels. A disk already installed keeps its layout.
+Checked in MAME: the installation from a tape with the three changed programs onto an empty disk (1396 paths as on the disk of `mkzeusdisk.py`); on such a disk with the network `sysgen -n` made a kernel, which booted and answered over SLIP. md and zd are not
+tried. A zd of "24 MB" (zd(4); 43200 blocks if it has 3 heads where the large one has 4, a guess) is too small for the standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by hand. The expected list and the checksums of the tape
+(`expected-zeus321.csv`, `images-zeus321.sha256`) are still those of 3.21.
 
 **Faults found by running it.** An argument through a pointer to a function is checked by nobody: `PRU_CONTROL`, `PRU_SOCKADDR` and `PRU_PEERADDR` gave an `int` where a pointer of 32 bits is expected (every ioctl of an interface, `getsockname`,
 `getpeername`). `raw_init()` was called by nobody, as BSD has it in the table of the UNIX domain (ping would have stopped the kernel). In the ftp of 2.11BSD the second transfer of a session closed the local file.
@@ -652,7 +667,7 @@ kernel. The test disk has `slibc.a` and `as` emptied. A release needs a larger `
 - Commands of `ioctl` have 16 bits; size and direction are in a table of the library, not in the number.
 - A process has one group only, as in System III. There is no `vhangup`: telnetd ends the session by the hangup of the pseudo terminal.
 
-**Provisional, for the owner to decide:** the daemons in `/usr/lib/net`; no user is barred from telnet, ftp is closed to the super-user by `/etc/ftpusers`; the terminals of the ICP (ITTY) are not in a kernel with the network; the size of `/` of ZEUS.
+**Decided by the owner, 2026-12-26:** the daemons stay in `/usr/lib/net`; the super-user may log in by telnet, not by ftp (`/etc/ftpusers`); the terminals of the ICP (ITTY) may be missing in a kernel with the network for now; `/` and `/usr` of ZEUS grow (above).
 
 **Local help, to go with the better compiler after 3.3:** `netcpp`; the kernel with the network takes the `scc` of 3.21 (`scc321`, `src/common/uts/net/scc.sh`), as no compiler of the tree can.
 
@@ -687,6 +702,7 @@ kernel. The test disk has `slibc.a` and `as` emptied. A release needs a larger `
 
 ## Log
 
+- 2026-12-26: `/` of ZEUS has 10000 blocks and `/usr` 16000 in a new installation ("Larger file systems for ZEUS").
 - 2026-12-26: both systems have booted with the network in MAME; SLIP and CSLIP to Linux and to each other ("What has run in MAME").
 - 2026-12-26: both systems, CSLIP, `sysgen`, library, programs and start-up; TCP/IP has run under the emulator ("The first system").
 - 2026-12-26: the kernel with the network compiles and links ("The first kernel"); the concept is paused.

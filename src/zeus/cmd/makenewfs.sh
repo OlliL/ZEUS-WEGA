@@ -32,29 +32,29 @@ switch ($model)
 		breaksw
 
 	case 11P:
-		set dev = md; set tmpsize = 6000; set zsize = 26520
+		set dev = md; set tmpsize = 6000; set zsize = 18520
 		set interleave = 7; set sectcyl = 85
 		breaksw
 
 	case 21:
-		set dev = zd; set tmpsize = 6000; set zsize = 30400
+		set dev = zd; set tmpsize = 6000; set zsize = 22400
 		set interleave = 12; set sectcyl = 96
 		breaksw
 
 	case 21P:
 	case 22:
-		set dev = md; set tmpsize = 6000; set zsize = 57154
+		set dev = md; set tmpsize = 6000; set zsize = 49154
 		set interleave = 7; set sectcyl = 102
 		breaksw
 
 	case 31:
-		set dev = smd; set tmpsize = 6000; set zsize = 104736
+		set dev = smd; set tmpsize = 6000; set zsize = 96736
 		set interleave = 16; set sectcyl = 224
 		breaksw
 
 	case 31P:
 	case 32:
-		set dev = smd; set tmpsize = 6000; set zsize = 234944
+		set dev = smd; set tmpsize = 6000; set zsize = 226944
 		set interleave = 16; set sectcyl = 256
 		breaksw
 

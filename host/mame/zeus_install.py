@@ -17,7 +17,7 @@ import paths  # noqa: E402
 import zeus_boot  # noqa: E402
 
 BOOT = 'Boot\n: '
-FS = (('6000', 'smd(0,15200)'), ('12000', 'smd(0,0)'))		# the root, /usr: blocks and place, as sawbz and the kernel have them
+FS = (('10000', 'smd(0,19200)'), ('16000', 'smd(0,0)'))		# the root, /usr: blocks and place, as sawbz and the kernel have them
 BAD = ('disk write error', 'ape read error', "Can't open disk", 'I/O error', "Can't stat", 'cannot mount', 'Checksum error', 'Resynced',
        'Cannot determine model')
 
@@ -31,7 +31,7 @@ class Install(zeus_boot.Zeus):
         self.send(answer + '\r', parity=False)
 
     def install(self):
-        self.quiet = 300
+        self.quiet = 1800	# sarestor says nothing while it reads a dump: minutes on a busy host
         for text, answer in (
                 [('Press START to Load System', 'Z T'), (BOOT, 'ct(0,2)'), ('standard configuration', 'y')]
                 + [x for size, place in FS for x in ((BOOT, 'ct(0,3)'), ('file sys size: ', size), ('file system: ', place), ('(m n): ', '16 256'))]
@@ -41,7 +41,7 @@ class Install(zeus_boot.Zeus):
                 + [('Tape unit number? ', '0'), ('OK to restor', 'y')]):
             self.step(text, answer)
             print('zeus_install: %s' % (answer or 'RETURN'), flush=True)
-        self.step(BOOT, 'smd(0,15200)zeus')
+        self.step(BOOT, 'smd(0,19200)zeus')
         self.step('Single-User Mode', 'chmod 700 /etc/makenewfs; /etc/makenewfs')
         for text, answer in (('<cr>):', '11/20/84'), ('HH:MM):', '12:00'), ('MD disk drives', 'n'), ('ZD disk drives', 'n'), ('want to proceed', 'y'),
                              ('made non-executable', 'sync; sleep 5; sync; sleep 5; echo ALL-DONE')):

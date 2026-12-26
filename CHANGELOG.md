@@ -53,6 +53,10 @@ In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a ser
 
 - **sysgen**: asks whether the kernel is to have the network; `-n` answers yes. The terminals of an ICP are not available in such a kernel.
 
+##### Changed Behaviour
+
+- **sawbz**, **sarestor** (on the tape), **makenewfs**: a new installation on a disk of 26 MB or more gets a root of 10000 blocks (before: 6000) and a /usr of 16000 (before: 12000), room to make kernels with the network; /z is 8000 blocks smaller. The root begins at block 19200, not 15200: who types the kernel at the boot prompt types `smd(0,19200)zeus`. A disk already installed keeps its layout.
+
 ### wega: src/wega, the sources only WEGA has
 
 #### wega/cmd

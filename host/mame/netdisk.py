@@ -4,7 +4,7 @@
 BASE is a disk of the release (only read); KERNEL a kernel linked with the network; INSTALL the tree of make install. The kernel becomes
 /zeus or /wega, of INSTALL come the programs of the network and its files in /etc.
 -s sets a line of /etc/netstart (LINE=tty2: that line also loses its getty in /etc/inittab); -f puts one more file on the disk,
--e empties one to make room (/lib/slibc.a, /bin/as)."""
+-e empties one to make room (/lib/slibc.a, /bin/as); -a takes all of INSTALL below /usr and /etc/sysgen, what sysgen needs for a kernel with the network too."""
 import argparse
 import os
 import re
@@ -17,10 +17,20 @@ sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import paths  # noqa: E402
 import wegafs as W  # noqa: E402
 
-# block of /usr and of the root on the disk with their sizes (WEGA: md_sizes of the kernel, behind the first track); the geometries
-SYS = {'zeus': (0, (0, 12000), (15200, 6000)), 'wega': (1, (0, 13000), (16000, 7000))}
+# WEGA: block of /usr and of the root on the disk with their sizes (md_sizes of the kernel, behind the first track); ZEUS has them in block 0
+WEGA = (1, (0, 13000), (16000, 7000))
 GEO = {262144: (1024, 8, 32), 92160: (1024, 5, 18), 294912: (1024, 16, 18)}
 ETC = 'arp ftpusers hosts ifconfig inetd.conf netstart networks protocols rc_csh route services slattach'.split()
+
+
+def parts(raw):
+    """block and size of /usr and of the root, from the table of the virtual disks in block 0 of a disk of ZEUS (sys/block0.h)"""
+    with open(raw, 'rb') as f:
+        b = f.read(W.BSIZE)
+    if W.be(b, 0, 4) != 0xDEADBABE:
+        sys.exit('netdisk: no block 0 of ZEUS')
+    t = {b[o + 8:o + 16].rstrip(b'\0'): (W.be(b, o, 4), W.be(b, o + 4, 4)) for o in range(0x22, 0x22 + 16 * 5, 16)}
+    return t[b'usr'], t[b'root']
 
 
 def main():
@@ -30,13 +40,14 @@ def main():
     ap.add_argument('-s', dest='set', action='append', default=[])
     ap.add_argument('-f', dest='file', action='append', default=[])
     ap.add_argument('-e', dest='empty', action='append', default=[])
+    ap.add_argument('-a', dest='all', action='store_true')
     a = ap.parse_args()
     kern = a.system
-    track, usr, root = SYS[kern]
     rd = lambda p: open(p, 'rb').read()  # noqa: E731
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(a.out))) as tmp:
         raw = os.path.join(tmp, 'raw')
         subprocess.run([paths.CHDMAN, 'extracthd', '-i', a.base, '-o', raw], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        track, usr, root = WEGA if kern == 'wega' else (0, *parts(raw))
         geo = GEO[os.path.getsize(raw) // W.BSIZE]
         usr, root = ((o + track * geo[1] * geo[2], n) for o, n in (usr, root))
         fs = {}
@@ -76,6 +87,13 @@ def main():
             for n in sorted(os.listdir(os.path.join(a.install, d))):
                 p = os.path.join(a.install, d, n)
                 put('/%s/%s' % (d, n), rd(p), os.stat(p).st_mode & 0o7777)
+        if a.all:
+            for d, _, names in sorted(os.walk(os.path.join(a.install, 'usr'))):
+                for n in sorted(names):
+                    p = os.path.join(d, n)
+                    put('/' + os.path.relpath(p, a.install), rd(p), os.stat(p).st_mode & 0o7777)
+            p = os.path.join(a.install, 'etc', 'sysgen')
+            put('/etc/sysgen', rd(p), os.stat(p).st_mode & 0o7777)
         for s in a.file:
             k, p = s.split('=', 1)
             put(k, rd(p), os.stat(p).st_mode & 0o7777)

@@ -3,12 +3,17 @@
 # (host/tools/zeuscmp.py). What only WEGA has is not installed by the ZEUS build (VARIANT in the Makefiles).
 # ZEUS 4.0 (increment 400, the branch zeus40 only): what the network adds or changes; set up from trial installations, checkall has not seen it yet
 bin/login
+bin/ps
+bin/pstat
 etc/arp
+etc/crash
 etc/ftpusers
 etc/hosts
 etc/ifconfig
 etc/inetd.conf
+etc/killall
 etc/login
+etc/makenewfs
 etc/netstart
 etc/networks
 etc/protocols

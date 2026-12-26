@@ -180,7 +180,7 @@ def write_zeus(tapefile, root):
         if t in 'bc':
             rows[p].update(major=str(dev >> 8), minor=str(dev & 255))
     with tempfile.TemporaryDirectory() as tmp:
-        for name, size, dumps in (('root', 6000, (5, 6)), ('usr', 12000, (7, 8))):
+        for name, size, dumps in (('root', 10000, (5, 6)), ('usr', 16000, (7, 8))):
             f = os.path.join(tmp, name)
             W.format_fs(f, size, 0, M.INTERLEAVE, M.CYLINDER)
             fs = M.Fs(f)
