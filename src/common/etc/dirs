@@ -13,6 +13,11 @@
 775 usr/dict
 775 usr/doc
 775 usr/include
+775 usr/include/bsd
+775 usr/include/bsd/arpa
+775 usr/include/bsd/net
+775 usr/include/bsd/netinet
+775 usr/include/bsd/sys
 775 usr/include/local
 775 usr/include/sys
 777 usr/lib
@@ -23,6 +28,7 @@
 775 usr/lib/lex
 775 usr/lib/macros
 755 usr/lib/me
+775 usr/lib/net
 775 usr/lib/news
 777 usr/lib/problems
 775 usr/lib/screen

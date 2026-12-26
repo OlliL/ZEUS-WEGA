@@ -1,0 +1,5 @@
+# hosts: ADDRESS NAME [ALIAS ...], the names of the machines. There is no other source of names (no name server is asked).
+127.0.0.1	localhost
+# The two ends of the serial line of /etc/netstart, for example:
+#192.168.8.2	p8000
+#192.168.8.1	gateway

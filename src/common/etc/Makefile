@@ -3,6 +3,8 @@
 #
 #   make install PREFIX=dir    copy them below dir/etc with the modes of the originals
 #
+# The network (4.0; increment 400): hosts, networks, protocols, services (these two of 2.11BSD), ftpusers, inetd.conf, netstart (called by rc_csh).
+#
 # The list empty (mode, name): the files that are empty on the installation tape of ZEUS 3.21; made only where there are none.
 # A line of profile, cshprofile, rc, inittab, passwd, dot.cshrc that begins with @WEGA@ or @ZEUS@ belongs to that system only (TZ: WEGA MEZ-1MES,
 # ZEUS PST8PDT; root's name and password, the getty of tty3, the mount of rc); install keeps the lines of VARIANT (increment 178).
@@ -26,6 +28,10 @@ install:
 	cp termcap.others $(PREFIX)/etc/termcap.others ; chmod 644 $(PREFIX)/etc/termcap.others
 	cp rc_csh $(PREFIX)/etc/rc_csh ; chmod 744 $(PREFIX)/etc/rc_csh
 	sh sys.sh $(VARIANT) < dot.cshrc > $(PREFIX)/.cshrc ; chmod 640 $(PREFIX)/.cshrc
+	for f in hosts networks protocols services ; do cp $$f $(PREFIX)/etc/$$f ; chmod 644 $(PREFIX)/etc/$$f ; done
+	sh sys.sh $(VARIANT) < ftpusers > $(PREFIX)/etc/ftpusers ; chmod 644 $(PREFIX)/etc/ftpusers
+	sh sys.sh $(VARIANT) < inetd.conf > $(PREFIX)/etc/inetd.conf ; chmod 644 $(PREFIX)/etc/inetd.conf
+	sh sys.sh $(VARIANT) < netstart > $(PREFIX)/etc/netstart ; chmod 744 $(PREFIX)/etc/netstart
 	sh ../../mkdirs.sh $(PREFIX)/usr/adm $(PREFIX)/usr/lib
 	while read m f ; do \
 		if [ ! -f $(PREFIX)/$$f ] ; then cp /dev/null $(PREFIX)/$$f ; chmod $$m $(PREFIX)/$$f ; fi ; \

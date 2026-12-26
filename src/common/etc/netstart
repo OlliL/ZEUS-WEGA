@@ -1,0 +1,63 @@
+: "netstart: start the network (rc_csh calls it when the system goes multi-user); does nothing on a kernel without it"
+
+# ---- to be set for this machine --------------------------------------------------------------------------------------------
+# The serial line to the next machine: its terminal without /dev/, for example LINE=tty5; empty: no line.
+# The line must have no getty: put a : and k in place of the c of its lines "2:..." in /etc/inittab.
+LINE=
+SPEED=9600
+# SLIP or CSLIP (CSLIP: compressed heads, for telnet much faster on a slow line); both ends must have the same
+PROTOCOL=SLIP
+# The addresses, or their names in /etc/hosts: this machine, the other end
+LOCAL=192.168.8.2
+REMOTE=192.168.8.1
+# YES: everything that is not for a network known goes to the other end
+DEFAULTROUTE=YES
+# YES: start inetd, which waits for telnet and ftp (/etc/inetd.conf)
+SERVERS=YES
+# ------------------------------------------------------------------------------------------------------------------------------
+
+PATH=/bin:/usr/bin:/etc
+export PATH
+
+# a kernel without the network does not know the interface lo0
+if ( ifconfig lo0 ) > /dev/null 2>&1
+then :
+else exit 0
+fi
+echo 'Starting the network'
+
+# the pseudo terminals of telnetd
+@WEGA@PTY=16 TTY=17
+@ZEUS@PTY=33 TTY=34
+for i in 0 1 2 3 4 5 6 7
+do
+	if test ! -c /dev/ptyp$i
+	then	mknod /dev/ptyp$i c $PTY $i
+		chmod 600 /dev/ptyp$i
+	fi
+	if test ! -c /dev/ttyp$i
+	then	mknod /dev/ttyp$i c $TTY $i
+		chmod 622 /dev/ttyp$i
+	fi
+done
+
+ifconfig lo0 inet 127.0.0.1 up
+
+if test "$LINE" != ""
+then
+	case $PROTOCOL in
+	CSLIP)	slattach -c $LINE $SPEED ;;
+	*)	slattach $LINE $SPEED ;;
+	esac
+	ifconfig sl0 inet $LOCAL $REMOTE up
+	# what is sent to the own address of the line stays here
+	route add $LOCAL 127.0.0.1 0
+	if test "$DEFAULTROUTE" = YES
+	then	route add default $REMOTE 1
+	fi
+fi
+
+if test "$SERVERS" = YES
+then	/usr/lib/net/inetd
+fi
+exit 0

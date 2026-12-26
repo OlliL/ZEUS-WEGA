@@ -1,0 +1,2 @@
+# networks: NAME NUMBER [ALIAS ...], the names of the networks for route and netstat
+loopback	127

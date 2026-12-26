@@ -44,4 +44,9 @@
 # zero out utmp file
 	cat /dev/null > /etc/utmp
 
+# Start the network (nothing happens on a kernel without it)
+	if ( -x /etc/netstart ) then
+		/etc/netstart
+	endif
+
 	exit 0
