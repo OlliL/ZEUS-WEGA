@@ -203,6 +203,18 @@ cache, no block I/O), names searched with an i-node and a directory block for ea
   indent (SHOWLPR, SETLPR: kept for the run), CR before NL, blanks for tabs, a form feed at the last close; rlp (minor 67) as it is. WEGA has no
   driver for a typesetter (/dev/cat of troffv7): a case makes one by `mknod /dev/cat c 9 67`. The majors without a driver (mt, cpu2, rd, usr1..6) give ENXIO.
 
+### Network (ZEUS/WEGA 4.0)
+
+`net.c`: the system calls 128 to 153 of the kernel with the network (`src/common/uts/net/netsys.c`) on the sockets of the host: socket, bind,
+connect, accept, send, recv, select, the ioctl of 32 bits, wait3, and sigaction, sigprocmask, sigsuspend (`sig.c`: signals up to 26, a handler that
+stays, the old mask on the stack). The programs of `src/common/cmd/net` run with it on the machine at hand (inetd, telnetd, ftpd, telnet, ftp); a raw
+socket (ping) needs the rights for it on the host, the interfaces and routes (ifconfig, route, netstat) are not there: EADDRNOTAVAIL. It tests the
+programs and the library, not the stack of the kernel.
+
+`Z8K_NET=1` turns on what else belongs to it from the start (else the first of these calls does): /dev/ptyp0 to ptypf and /dev/ttyp0 to ttypf are a
+pseudo terminal of the host, the terminal calls (TIOCGETP ..., TCGETA ...) act on a terminal of the host, setpgrp makes a session, and /dev is
+the directory `dev` of Z8K_OVERLAY when it is there (with an empty file for each terminal, for ttyname).
+
 ### Console
 
 With `console` fds 0, 1, 2 are /dev/console: `isatty`, `ttyname` and the terminal ioctls (TIOCGETP, SETP, SETN,

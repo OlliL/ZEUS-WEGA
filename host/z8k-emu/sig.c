@@ -15,13 +15,14 @@ uint32_t sig_kernel[32];		/* u.u_signal: the handler of each WEGA signal (0 defa
  * the function of the program, and returns by sc 0 (sysiret: PC segment, PC, the flags of the FCW from the stack).
  * Default and ignore are the host's own (the host process dies by the signal; its parent maps the number back).
  * The numbers of WEGA (System III) are not those of the host: sig_host. */
-static const int sig_host_fixed[20] = { 0, SIGHUP, SIGINT, SIGQUIT, SIGILL, SIGTRAP, SIGABRT, 0, SIGFPE, SIGKILL,
-	SIGBUS, SIGSEGV, SIGSYS, SIGPIPE, SIGALRM, SIGTERM, SIGUSR1, SIGUSR2, SIGCHLD, SIGPWR };
-volatile sig_atomic_t sig_pend[20], sig_any;
+static const int sig_host_fixed[NSIGW] = { 0, SIGHUP, SIGINT, SIGQUIT, SIGILL, SIGTRAP, SIGABRT, 0, SIGFPE, SIGKILL,
+	SIGBUS, SIGSEGV, SIGSYS, SIGPIPE, SIGALRM, SIGTERM, SIGUSR1, SIGUSR2, SIGCHLD, SIGPWR,
+	SIGURG, SIGIO, SIGTSTP, SIGCONT, SIGTTIN, SIGTTOU, SIGWINCH };	/* from 20 on: the kernel with the network */
+volatile sig_atomic_t sig_pend[NSIGW], sig_any;
 
 int sig_host(int w)	/* WEGA number -> host number; SIGEMT (7) has none on the host: a real-time signal */
 {
-	if (w <= 0 || w >= 20) return 0;
+	if (w <= 0 || w >= NSIGW) return 0;
 #ifdef SIGRTMIN
 	return w == 7 ? SIGRTMIN + 7 : sig_host_fixed[w];
 #else
@@ -32,7 +33,7 @@ int sig_host(int w)	/* WEGA number -> host number; SIGEMT (7) has none on the ho
 static int sig_wega(int h)	/* host number -> WEGA number (0: none) */
 {
 	int w;
-	for (w = 1; w < 20; w++)
+	for (w = 1; w < NSIGW; w++)
 		if (sig_host(w) == h) return w;
 	return 0;
 }
@@ -69,7 +70,7 @@ void sig_start(void)	/* at the start: what the host process inherits as ignored 
 		rl.rlim_cur = 1;
 		setrlimit(RLIMIT_CORE, &rl);
 	}
-	for (w = 1; w < 20; w++) {
+	for (w = 1; w < NSIGW; w++) {
 		sig_pend[w] = 0;
 		sig_kernel[w] = sigaction(sig_host(w), NULL, &sa) == 0 && sa.sa_handler == SIG_IGN;
 	}
@@ -79,7 +80,7 @@ void sig_start(void)	/* at the start: what the host process inherits as ignored 
 void sig_exec(void)	/* exec: caught signals go back to the default, ignored ones stay (sys1.c setregs) */
 {
 	int w;
-	for (w = 1; w < 20; w++)
+	for (w = 1; w < NSIGW; w++)
 		if (sig_kernel[w] && !(sig_kernel[w] & 1)) { sig_kernel[w] = 0; sig_disp(w, 0); }
 }
 
@@ -122,9 +123,66 @@ int wstat(int st)	/* a host wait status with the WEGA number of the signal */
 	return st;
 }
 
-void sig_deliver(Z8K *c)	/* psig + sendsig: the lowest pending signal */
+/* sigaction, sigprocmask, sigsuspend of the kernel with the network. The mask is that of the host process too: a signal waits there */
+static uint32_t sig_bsd, sig_mask, sig_old, sig_bmask[NSIGW];
+static int sig_susp;
+
+static void sig_hostset(uint32_t m, sigset_t *s)
 {
 	int w;
+	sigemptyset(s);
+	for (w = 1; w < NSIGW; w++) if (m >> (w - 1) & 1) sigaddset(s, sig_host(w));
+}
+
+static void sig_setmask(uint32_t m)
+{
+	sigset_t s;
+	sig_mask = m & ~((uint32_t)1 << 8);
+	sig_hostset(sig_mask, &s);
+	sigprocmask(SIG_SETMASK, &s, NULL);
+	sig_any = 1;		/* one that waited here */
+}
+
+int sig_action(int w, int set, uint32_t h, uint32_t mask, uint32_t *oh, uint32_t *om)
+{
+	if (w <= 0 || w >= NSIGW || (w == 9 && set > 0)) return EINVAL;
+	*oh = sig_kernel[w];
+	*om = sig_bmask[w];
+	if (set < 0) return 0;
+	sig_kernel[w] = h;
+	sig_bmask[w] = mask & ~((uint32_t)1 << 8);
+	if (h & ~1u) sig_bsd |= (uint32_t)1 << (w - 1); else sig_bsd &= ~((uint32_t)1 << (w - 1));
+	sig_disp(w, w > 19 && h == 0 ? 1 : h);	/* without a handler nothing happens at those from 20 on */
+	return 0;
+}
+
+uint32_t sig_procmask(int how, uint32_t m)
+{
+	uint32_t old = sig_mask;
+	if (how) sig_setmask(how == 1 ? old | m : how == 2 ? old & ~m : m);
+	return old;
+}
+
+void sig_suspend(uint32_t m)
+{
+	sigset_t s;
+	int w;
+	sig_old = sig_mask;
+	sig_susp = 1;
+	sig_mask = m & ~((uint32_t)1 << 8);
+	sig_hostset(sig_mask, &s);
+	for (;;) {
+		for (w = 1; w < NSIGW; w++) if (sig_pend[w] && !(sig_mask >> (w - 1) & 1)) break;
+		if (w < NSIGW) break;
+		sigsuspend(&s);
+	}
+	sigprocmask(SIG_SETMASK, &s, NULL);
+	sig_any = 1;
+}
+
+void sig_deliver(Z8K *c)	/* psig + sendsig: the lowest pending signal */
+{
+	int w, k, bsd;
 	uint32_t h;
 	uint16_t fcw;
 	Ad sp;
@@ -133,13 +191,15 @@ void sig_deliver(Z8K *c)	/* psig + sendsig: the lowest pending signal */
 		if (!(w = tr_signal(c))) return;
 		sig_pend[w] = 1;
 	}
-	for (w = 1; w < 20; w++) {
-		if (!sig_pend[w]) continue;
+	for (w = 1; w < NSIGW; w++) {
+		if (!sig_pend[w] || (sig_mask >> (w - 1) & 1)) continue;
 		sig_pend[w] = 0;
 		h = sig_kernel[w];
 		if (h == 0 || (h & 1)) continue;	/* changed meanwhile: ssig clears what is pending */
-		if (w != 4 && w != 5) { sig_kernel[w] = 0; sig_disp(w, 0); }
-		for (; ++w < 20;) if (sig_pend[w]) sig_any = 1;	/* the rest after the next instruction */
+		bsd = sig_bsd >> (w - 1) & 1;
+		if (!bsd && w != 4 && w != 5) { sig_kernel[w] = 0; sig_disp(w, 0); }
+		k = w;
+		for (; ++w < NSIGW;) if (sig_pend[w]) sig_any = 1;	/* the rest after the next instruction */
 		sp.seg = c->segmode ? (c->r[14] >> 8) & 0x7F : 0;
 		sp.off = c->r[15] - 6;
 		fcw = (c->segmode ? 0x8000 : 0) | 0x1800 | c->fl;	/* the high byte: user mode, interrupts on (a guess:
@@ -149,6 +209,13 @@ void sig_deliver(Z8K *c)	/* psig + sendsig: the lowest pending signal */
 		sp.off += 2; gputw(c, sp, c->pc);
 		sp.off += 2; gputw(c, sp, fcw);
 		c->r[15] -= 6;
+		if (bsd) {	/* sigaction (sigbsd.c): the old mask on top of it, the library gives it back; the handler stays */
+			limit_grow(c, c->r[15] - 4);
+			sp.off = c->r[15] -= 4;
+			gputl(c, sp, sig_susp ? sig_old : sig_mask);
+			sig_susp = 0;
+			sig_setmask(sig_mask | sig_bmask[k] | (uint32_t)1 << (k - 1));
+		}
 		if (c->segmode) c->pcseg = (h >> 24) & 0x7F;
 		c->pc = h & 0xFFFF;
 		return;

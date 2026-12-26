@@ -423,6 +423,14 @@ static const char *hostpath1(const char *g, char *buf, size_t n)
 			snprintf(buf, n, "%s%s", df, g + 4);
 			return buf;
 		}
+		if (net_on && getenv("Z8K_OVERLAY")) {	/* the network (net.c): a dev in the layer, with files for ttyp0, console ... */
+			struct stat st;
+			snprintf(buf, n, "%s/dev", getenv("Z8K_OVERLAY"));
+			if (stat(buf, &st) == 0) {
+				snprintf(buf, n, "%s%s", getenv("Z8K_OVERLAY"), g);
+				return buf;
+			}
+		}
 		if (g[4] == '/') return g;
 	}
 	if (!strncmp(g, "/tmp", 4) && (g[4] == 0 || g[4] == '/')) {

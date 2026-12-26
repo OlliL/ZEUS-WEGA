@@ -306,6 +306,7 @@ static struct stat constat[2];
 void con_start(void)
 {
 	int i;
+	if (getenv("Z8K_NET")) net_on = 1;	/* from the start, not from the first call of the network on (net.c) */
 	if (!console_on()) return;
 	for (i = 0; i < 2; i++) {
 		conkeep[i] = fcntl(i, F_DUPFD_CLOEXEC, 500);

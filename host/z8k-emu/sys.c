@@ -150,7 +150,7 @@ static int sc_read(Z8K *c, int i, Ad p, int j)
 		if (k == -2) k = read(conhost(i, 0), buf, j);
 		else if (k < 0) { errno = -k; k = -1; }
 	}
-	if (k < 0) return sc_err(c, errno);
+	if (k < 0) return sc_err(c, net_errno(i, errno));
 	gwrite(c, p, buf, k);
 	kc_count(k);
 	rw_count(i, 0, k);
@@ -175,7 +175,7 @@ static int sc_write(Z8K *c, int i, Ad p, int j)
 	else if (k < 0) { errno = -k; k = -1; }
 	kc_count(k);
 	rw_count(i, 1, k);
-	return sc_res(c, k);
+	return k < 0 ? sc_err(c, net_errno(i, errno)) : sc_ok(c, k);
 }
 
 /* sread, swrite (ZEUS 3.21, src/common/uts/sys/srdwr.c): the write of (wfd, wbuf, wcount), then the read or write of the second file; two processes
@@ -211,6 +211,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	Dir *d;
 
 	ktab_count(KI_SYSCALL, 1);
+	if (n >= 128 && n < 154) return net_call(c, n);
 	if (n) name_count(c, n);
 	if ((k = fault_call(n))) {
 		if (n == 2) c->pc += 2;	/* fork: the caller is the parent */
@@ -265,7 +266,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			if (kc_pgrp()) pid_setgroup(0, kc_pgrp());
 			lk_fork();
 			ktab_fork();	/* an entry of its own in the process table of the machine */
-			for (i = 1; i < 20; i++) sig_pend[i] = 0;
+			for (i = 1; i < NSIGW; i++) sig_pend[i] = 0;
 			sig_any = 0;
 			memset(kids, 0, sizeof kids);
 			return sc_ok(c, gpid(getppid())); }	/* child runs the following jr */
@@ -286,6 +287,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 5:		/* open */
 		p = a_ptr(&a); i = a_int(&a);
 		gstr(c, p, gp, sizeof gp);
+		if (net_on && (k = net_open(gp)) != -2 && (sc_trace_open(gp, "pseudo terminal"), 1)) return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 		hp = hostpath(gp, hb, sizeof hb);
 		sc_trace_open(gp, hp);
 		if ((k = dev_open_file(hp, i)) != -2)	/* a special file: its device through the switch */
@@ -317,6 +319,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		i = a_int(&a);
 		dirclose(i);
 		devclose(i);
+		net_close(i);
 		if (i >= 0 && i <= 2) stdcon[i] = 0;
 		k = close(i);
 		{ int e = errno; lk_close(); errno = e; }
@@ -468,6 +471,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		{ struct stat st; p = a_ptr(&a); p2 = a_ptr(&a);
 		  gstr(c, p, gp, sizeof gp);
 		  hp = hostpath(gp, hb, sizeof hb);
+		  if (net_stat(gp, -1, &st)) { put_stat(c, p2, &st, NULL); return sc_ok(c, 0); }
 		  if (stat(hp, &st) < 0) return sc_err(c, errno);
 		  if (S_ISDIR(st.st_mode)) st.st_size = dirlen(hp);
 		  spec_stat(hp, &st);	/* before rootfix: the owners are found by the host's st_dev */
@@ -475,7 +479,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		  put_stat(c, p2, &st, hp); return sc_ok(c, 0); }
 	case 28:	/* fstat */
 		{ struct stat st; i = a_int(&a); p = a_ptr(&a);
-		  if (dev_fstat(i, &st)) { put_stat(c, p, &st, NULL); return sc_ok(c, 0); }
+		  if (dev_fstat(i, &st) || net_stat(NULL, i, &st)) { put_stat(c, p, &st, NULL); return sc_ok(c, 0); }
 		  if (fstat(i, &st) < 0) return sc_err(c, errno);
 		  if (S_ISDIR(st.st_mode) && (d = dirof(i)) != NULL) st.st_size = d->len;
 		  rootfix(fdpath(i, hb, sizeof hb), &st);
@@ -610,7 +614,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		pid_t hp;
 		i = a_int(&a); j = a_int(&a);
 		if ((int16_t)i < -1 || ((int16_t)i == 0 && kc_pgrp())) {	/* a process group (setpgrp) */
-			if (j < 0 || j >= 20) return sc_err(c, EINVAL);
+			if (j < 0 || j >= (net_on ? NSIGW : 20)) return sc_err(c, EINVAL);
 			if ((k = pid_group(i ? -(int16_t)i : kc_pgrp(), j ? sig_host(j) : 0)) != -2)
 				return k ? sc_err(c, k) : sc_ok(c, 0);
 		}
@@ -630,7 +634,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			}
 			return sc_err(c, ESRCH);
 		}
-		if (j < 0 || j >= 20) return sc_err(c, EINVAL);
+		if (j < 0 || j >= (net_on ? NSIGW : 20)) return sc_err(c, EINVAL);
 		return sc_res(c, kill(hp, j ? sig_host(j) : 0)); }
 	case 41:	/* dup */
 		i = a_int(&a); j = a_int(&a);
@@ -639,6 +643,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			if (src != j) dirclose(j);
 			devclose(j);
 			k = dup2(src, j);
+			net_dup(src, j);
 			lk_close();
 			if (k >= 0 && devof[src]) dev_dup(src, k);	/* a copy: only the opener ends a proc model */
 			else if (k > 2 && k < 256 && con) dev_setcon(k);	/* a copy of fd 0, 1, 2 as the console */
@@ -647,6 +652,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			return sc_res(c, k);
 		}
 		k = dup(i);
+		net_dup(i, k);
 		if (k >= 0 && k < 256 && i >= 0 && i < 256 && devof[i]) dev_dup(i, k);
 		else if (k > 2 && k < 256 && i >= 0 && i <= 2 && devfd(i) >= 0 && devfd(i) == console_ent()) dev_setcon(k);
 		else if (k >= 0 && k <= 2) {
@@ -713,6 +719,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		int fd = a_int(&a); unsigned cmd = (uint16_t)a_int(&a);
 		p = a_ptr(&a);
 		k = devioctl(c, fd, cmd, p);
+		if (k == -ENOTTY) k = net_ttyioctl(c, fd, cmd, p);
 		if (k == -ENOTTY && cmd == ('d' << 8) && run_board(2)) return sc_ok(c, run_board(2));	/* the type of the drive (model, ZEUS 3.21) */
 		return k < 0 ? sc_err(c, -k) : sc_ok(c, k); }	/* a tape: r_val1 */
 	case 49: case 50: {	/* lkdata, unlk: the start of the region (a long) */
@@ -754,7 +761,12 @@ static int sc_trace_on(void)
 	if (sc_tr < 0) {
 		const char *p = getenv("Z8K_SC_TRACE");
 		sc_tr = p != NULL && *p;
-		if (sc_tr) sc_tf = fopen(p, "a");	/* a host file: the guest may close fd 2 */
+		if (sc_tr) {	/* a host file: the guest may close fd 2; not on a low number, those it has for itself (inetd closes them) */
+			int fd = open(p, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0666);
+			int hi = fd < 0 ? -1 : fcntl(fd, F_DUPFD_CLOEXEC, 500);
+			if (fd >= 0) close(fd);
+			sc_tf = hi < 0 ? NULL : fdopen(hi, "a");
+		}
 		if (sc_tr && !sc_tf) sc_tr = 0;
 	}
 	return sc_tr;

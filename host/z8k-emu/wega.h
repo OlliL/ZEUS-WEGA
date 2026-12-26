@@ -100,7 +100,20 @@ extern Mnt mnts[16];
 extern int nmnt;
 extern char mntf[1100];
 extern uint32_t sig_kernel[32];
-extern volatile sig_atomic_t sig_pend[20], sig_any;
+#define NSIGW 27	/* the signals of the kernel with the network; 1 to 19 those of ZEUS and WEGA */
+extern volatile sig_atomic_t sig_pend[NSIGW], sig_any;
+/* net.c */
+extern int net_on;
+int net_call(Z8K *c, unsigned n);
+int net_errno(int fd, int e);
+void net_dup(int from, int to);
+void net_close(int fd);
+int net_open(const char *g);
+int net_stat(const char *g, int fd, struct stat *st);
+int net_ttyioctl(Z8K *c, int fd, unsigned cmd, Ad p);
+int sig_action(int w, int set, uint32_t h, uint32_t mask, uint32_t *oh, uint32_t *om);
+uint32_t sig_procmask(int how, uint32_t m);
+void sig_suspend(uint32_t m);
 extern int my_g, fork_k;
 extern pid_t kids[NKIDS];
 extern DevEnt devent[NDEV];
