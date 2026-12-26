@@ -44,4 +44,8 @@ typedef	unsigned int	memaddr;
 
 #include <sys/select.h>
 
+/* what does not give an int and stands in no header of ZEUS and WEGA */
+long	time(), lseek(), atol();
+char	*malloc(), *ctime();
+
 #endif
