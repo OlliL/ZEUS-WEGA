@@ -19,12 +19,12 @@ A change of the network, its library or its programs is checked by a run that ne
 
 ## Known
 
-- There is no original to compare with: the programs come from 2.11BSD. What the runner compares, and with what expectation, is the first question.
+- There is no original to compare with: the programs come from 2.11BSD. The run compares ZEUS with WEGA (Decisions). Both are made from one source: a fault of that source is the same on both sides and is not found here, only by 445.
 - Under `z8k-emu` the sockets are those of the host. `ping` needs a right of the host; `ifconfig`, `route`, `netstat`, `slattach` do not find what they ask for there.
 
 ## Steps
 
-1. [ ] How a corpus without an original is run and judged (expectation from the man page; ZEUS against WEGA); how ports and time do not disturb runs at the same time.
+1. [ ] How the runner compares ZEUS with WEGA instead of a program with its original; how ports and time do not disturb runs at the same time.
 2. [ ] The servers and clients: `inetd`, `telnetd`, `ftpd`, `ftp`, `telnet`.
 3. [ ] `netstack` as a corpus of the kernel's network, for both systems.
 4. [ ] The programs that look into the kernel: against `netstack`, or left out with the reason.
@@ -32,8 +32,11 @@ A change of the network, its library or its programs is checked by a run that ne
 
 ## Decisions
 
+- 2026-12-27 (owner): the first version compares ZEUS with WEGA. Expectations kept in git, and both systems against them, are an increment of their own: 445.
+- 2026-12-27 (owner): begun only when `checkall.sh -b` has passed on the merge of `zeus321update`.
+
 ## Not part of it
 
-Tests in MAME (410), the corpora of 3.21 and 3.3.
+Tests in MAME (410), the corpora of 3.21 and 3.3; expectations kept in git (445).
 
 ## Log

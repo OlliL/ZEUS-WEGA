@@ -75,6 +75,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 420 | [ZEUS/WEGA 4.0: corpora of the network programs](420-network-corpora.md) | open, next on `zeus40` |
 | 430 | [ZEUS/WEGA 4.0: the network on the real machine](430-network-real-machine.md) | open (waits for the machine) |
 | 440 | [ZEUS/WEGA 4.0: together with 3.3, and the release](440-network-merge-33.md) | open (after 310) |
+| 445 | [ZEUS/WEGA 4.0: the corpora of the network against expectations](445-network-expectations.md) | open (waits for the kept results of 3.3) |
 | 450 | [ZEUS/WEGA 4.0: Ethernet](450-network-ethernet.md) | open (later) |
 
 ## For the next session (written 2026-12-24; take out what is done)
