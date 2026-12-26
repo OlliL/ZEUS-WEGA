@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 8 done, in step 8 one decision open. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 9 done; next the concept document (step 10). Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -57,10 +57,8 @@ Expected, to be proved in the concept:
 5. [x] **Files that are no inodes.** Done 2026-12-26: "Files that are no inodes" below.
 6. [x] **select.** Done 2026-12-26: "select" below.
 7. [x] **Pseudo terminals.** Done 2026-12-26: "Pseudo terminals" below.
-8. [x] **Interrupts and time.** Done 2026-12-26: "Interrupts, time and the kernel stack" below; the owner decides on the size of the stack.
-9. [ ] **The interfaces.** The driver interface (`struct ifnet`) is laid out for SLIP and Ethernet. Ethernet: what an NE2000 compatible card (DP8390) asks of the kernel: its interrupt, its ports, the copy between its
-   memory and the mbufs, packets of 1514 bytes in clusters of 1 KB; the card itself and its driver get an increment of their own. SLIP: Where it hooks into the tty driver (ZEUS has a table of line disciplines, `linesw` in `conf1.c`, with one entry; `sio.c` calls it for every character received, `c_line` of
-   termio chooses the entry: SLIP could be the second); which serial line; the speed it reaches.
+8. [x] **Interrupts and time.** Done 2026-12-26: "Interrupts, time and the kernel stack" below.
+9. [x] **The interfaces.** Done 2026-12-26: "SLIP" and "Ethernet" below.
 10. [ ] **The concept document** (owner 2026-12-26). `concepts/network.md`, in a new directory at the top of the repository: for people and AI, in full, how the network part of the BSD kernel is joined to ours and why. In English, with UML
    diagrams in Mermaid (text in the Markdown, GitHub draws it): components, segments, structures (process, file, socket, protocol, mbuf), sequences (connect, `read` and `write`, a packet by interrupt, `select`, a login by telnet), the states
    of TCP. Written in one go when the technical steps 1 to 9 are done; steps 11 and 12 come in as short chapters; each increment of the implementation then keeps it true. This file stays the record of measurements and decisions.
@@ -420,7 +418,7 @@ under `#ifdef Z8000`:
 - `vhangup` is left out. What remains running of the user before has got `SIGHUP`; the modes of the device are set back by `telnetd`. A process that ignores `SIGHUP` and kept the file open could still read: the same is true for the serial
   lines today.
 
-**The modes.** The old calls `TIOCSETP`, `TIOCGETP`, `TIOCSETC`, `TIOCGETC` exist in our kernel, with the same bits as in BSD (`ttold.h`). The calls for local modes and further characters (`TIOCLSET`, `TIOCSLTC`, `TIOCSETD`) do not:
+**The modes.** The old calls `TIOCSETP`, `TIOCGETP`, `TIOCSETC`, `TIOCGETC` exist in our kernel, with the same bits as in BSD (`ttold.h`). The calls for local modes and further characters (`TIOCLSET`, `TIOCSLTC`) do not:
 they fail, and `telnetd` does not look at it. One place reads what it did not get (`TIOCGLTC` at "abort output"): a change of ours. The binary mode switches to `RAW`, which passes 8 bits here.
 
 **`login`** (`src/common/cmd/login.c`) needs, whatever the system:
@@ -458,6 +456,10 @@ function, also in the interrupts that come meanwhile. And 3E always shows the me
 | `splimp()`, `splhigh()` | `dvi()` |
 | `splx(s)` | `rvi(s)` |
 
+**When packets come faster than they are handled.** The checksums of received packets are computed by `netproc`, those of packets sent by the process that sends. The queue of BSD (`ipintrq`) holds 15 packets; when it or the pool of
+mbufs is full, the packet is dropped and counted, TCP sends it again later and slower. As `netproc` goes before all programs, a flood could keep them from running: after a certain number of packets it lets one of them run first
+(owner). The number is a constant and comes from a measurement.
+
 The BSD files stay as they are here; interrupts are only off for the short stretches under `splimp` (queues and mbufs), so no character of a serial line gets lost.
 
 **Time.** The four periodic functions (`pfslowtimo` 2 times, `pffasttimo` 5 times a second, `if_slowtimo` each second, `arptimer` each minute) hang on `timeout()`. That calls them inside the clock interrupt with interrupts off, and
@@ -478,20 +480,72 @@ So the stack must grow in any case:
 
 | | `USIZE` | free | to spare | cost |
 |---|---|---|---|---|
-| **with `netproc` (proposal)** | 14 clicks | about 1880 | about 340 | 512 bytes for each process, once 3584 for `netproc` |
+| **with `netproc` (taken, owner)** | 14 clicks | about 1880 | about 340 | 512 bytes for each process, once 3584 for `netproc` |
 | without, input as an interrupt | 16 clicks | about 2390 | about 220 | 1024 bytes for each process |
 
-With 20 processes the proposal costs about 14 KB of the 1 MB. `_u` moves from F400 to F200: `USIZE` and `UBASE` in `param.h`, four constants in `mch.s`. `adb`, `pstat`, `ps`, `crash` are compiled anew (they are anyway, for
+With 20 processes that costs about 14 KB of the 1 MB. `_u` moves from F400 to F200: `USIZE` and `UBASE` in `param.h`, four constants in `mch.s`. `adb`, `pstat`, `ps`, `crash` are compiled anew (they are anyway, for
 `struct user`); old core files do not fit the new `adb`.
 
 As these are estimates, a test kernel fills the stack of each process with a pattern at its start and reports how much was used. If the space is not enough, `sendit` can take its two mbufs from the pool instead of the stack.
 
 About 150 lines of our own (estimated).
 
+## SLIP
+
+Step 9, 2026-12-26. Read in the sources, nothing tried.
+
+`net/if_sl.c` is taken. It hangs in the terminal driver as the second line discipline (`linesw`, today one entry; `SLIPDISC` is 1 here, 4 in BSD). A small file of ours between the two adapts what differs:
+
+| Point | How |
+|---|---|
+| Receive | `sio_procin` hands each character to `l_input`; for SLIP that is `slinput` (its arguments are the other way round). A whole packet goes into `ipintrq` and wakes `netproc` |
+| Send | `slstart` puts the packet into the output queue of the terminal, the driver sends it as always. New: when the queue runs low, `sioproc` calls `l_start` of the discipline (an entry of the table nobody calls today), so the next packet follows. One line in `sio.c` |
+| Frame on the stack | `slstart` copies through 114 bytes on the stack, as the PDP-11 has two address spaces. Not needed here: goes under `#ifdef Z8000`, the deepest way in step 8 gets that much shorter |
+| Switch on | `slattach` uses `TIOCSETD`: the call comes into `ttiocom` (with `TIOCGETD`), over the way `TCSETA` already has for `c_line` |
+| `read`, `write` on such a line | an error; the last `close` gives the line back |
+| Terminal | `struct tty` gets a pointer for the discipline (`t_sc`), 4 bytes |
+
+**The line.** Any serial line without a `getty`; `slattach` in the start file, then `ifconfig` and a route. The driver takes at most 19200 baud (`EXTA` and `EXTB` have the same divisor for the SIOs). That is 1920 characters a second,
+each with an interrupt: how much of the CPU that takes is not known and must be measured; 9600 is the safe start.
+
+**The size of a packet.** BSD sends up to 1006 bytes: at 9600 baud a second, in which a key pressed in telnet waits. Proposal: `if_mtu` 296, usual for slow lines (a third of a second; 40 of 296 bytes are heads), while up to
+1006 are still received. TCP tells the other side, so it sends small packets too. It also needs fewer blocks of the terminals: about 1100 characters at most, 46 of 200 blocks.
+
+**SLIP has no checksum, no login and no address of its own:** the other side is a machine one trusts; errors on the line are found by the checksums of IP and TCP.
+
+## Ethernet
+
+The card and its driver get an increment of their own. Here: what is ready for it from the start, and what the card should look like. The facts on the NE2000 (DP8390) are from general knowledge, to be checked with the data sheet.
+
+**Ready in the stack:** `if_ether.c` (ARP), the Ethernet part of `if.c`, `struct arpcom`, room for the driver in segment 11. The driver `if_ne.c` is written after the pattern of `pdpif/if_de.c` (attach, init, start, interrupt, read, output,
+ioctl): about 500 lines (estimated).
+
+**The way of a packet.** The card has 16 KB of its own memory, a ring for received packets of about 13 KB, that is 8 of the largest. With `netproc` the driver becomes simple:
+
+- The interrupt only reads the cause, turns the interrupts of the card off and wakes `netproc`.
+- `netproc` fetches the packets out of the ring, turns the interrupts on again and hands them to IP or ARP. So the long copy does not block the serial lines, and in a flood the card itself drops the packets, without any work for the CPU.
+- Sending is done by the process that sends. The one data port of the card is never used by two at once, as nobody is interrupted inside the kernel by another process.
+
+**Memory.** A packet of 1514 bytes takes one cluster of 1 KB and about 5 mbufs. The 12 clusters of BSD are few for that: their number and that of the mbufs are constants; segment 13 has room up to 64 KB.
+
+**What the card should do** (for its design):
+
+| Point | Why |
+|---|---|
+| 16 bit data port with the two bytes crossed | The NE2000 has the first byte in the lower half, the Z8000 in the upper. Crossed on the card, whole packets can be read with one instruction (`inir`, about 10 clocks for 2 bytes); otherwise the CPU must turn each word |
+| The registers at odd addresses, two apart | bytes at odd port addresses go over the lower half of the bus, as with the other devices of the S8000 |
+| An interrupt with a vector | The DP8390 has only a line, the Z8000 wants a vector from the device. The kernel has six free ones (`f0` to `f5`, `usr1int` to `usr6int`) |
+| The address (MAC) in a PROM, as on the NE2000 | the driver reads it at the start |
+
+What the machine does when a port is read where no card is, is open: the driver must know that before it looks for the card.
+
+**Test without the card.** MAME has the DP8390 and an NE2000 for the ISA bus (`machine/dp8390.cpp`, `bus/isa/ne2000.cpp`): a card for the P8000 or S8000 in the owner's fork can be built from it before the real one exists.
+
 ## Decisions
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
 
+- 2026-12-26 (owner): the input of the network runs in a process of the kernel (`netproc`), limited so that programs still run; the kernel stack of each process grows by 512 bytes (`USIZE` 14).
 - 2026-12-26 (owner): 8 pseudo terminals.
 - 2026-12-26 (owner): the concept becomes a document of its own with UML diagrams, in `concepts/`, written as step 10; the former steps 10 to 12 are 11 to 13.
 - 2026-12-26 (owner): the base is 2.11BSD at patch level 500, not 431.
@@ -512,7 +566,8 @@ About 150 lines of our own (estimated).
 
 ## Log
 
-- 2026-12-26: step 8 done: the input of the network as a kernel process, as a stack of its own is not possible; the stack grows from 12 to 14 clicks (proposal).
+- 2026-12-26: step 9 done: SLIP as the second line discipline, the way of a packet from an NE2000 through `netproc`, wishes for the card.
+- 2026-12-26: step 8 done: the input of the network as a kernel process, as a stack of its own is not possible; the stack grows from 12 to 14 clicks.
 - 2026-12-26: step 7 done: the pty driver of BSD on our terminal code; what `login` and `telnetd` need.
 - 2026-12-26: step 6 done: `select` of BSD; new for it `untimeout`, `selwakeup`, a column in `cdevsw`.
 - 2026-12-26: the base changed from patch level 431 to 500 (owner): all units compile, 612 bytes of text less; steps 2 and 3 brought up to date.
