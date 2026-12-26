@@ -85,6 +85,8 @@ The Makefiles of `src/` and `old/` are written for the make of WEGA too (no `?=`
 511 characters). Disk 2 of the release holds `src` and `old` on `/z`; booted in MAME (`host/mame/wega_boot.lua` logs in and
 types a command):
 
+    set path=(. /bin /usr/bin /etc /z/oldroot/bin)
+    setenv PATH ":/bin:/usr/bin:/etc:/z/oldroot/bin"
     cd /z/src
     make OLDROOT=/z/oldroot PREFIX=/z/install all install
 
