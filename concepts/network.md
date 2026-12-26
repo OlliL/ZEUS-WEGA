@@ -105,13 +105,19 @@ Two more things are no blocks:
 
 ### 3.7 The three great differences
 
-**One kernel instead of two.** There are no gates and no copies between two address spaces. The price is that a fault in the network can hit any part of the kernel; in BSD the two modes keep them apart to some degree.
-
-**A process instead of a software interrupt.** All work on received packets and all timers of the protocols happen in `netproc`. It goes before every program, but it does not interrupt a system call: a packet waits until
-the running call ends or sleeps. In return the interrupts stay on meanwhile, so terminals and disks go on. In a flood of packets `netproc` steps back after a certain number and lets a program run.
-
-**No levels.** In BSD `splnet` keeps the network's input away while a system call changes the same data. Here that holds by itself: `netproc` can only run when the call has ended or sleeps, and there BSD opens the way too. Only
-the data an interrupt touches itself, queues and mbufs, still need `splimp`.
+| | 2.11BSD | ZEUS and WEGA 4.0 |
+|---|---|---|
+| **1. Where the network is** | **A program of its own**, `/netnix`, beside the kernel | **A part of the one kernel**, in segments of its own |
+| How the two sides call each other | Through the gates `KScall` and `SKcall`; data are copied between two address spaces | Directly |
+| A fault in the network | Is kept away from the kernel to some degree by the two modes of the CPU | Can hit any part of the kernel: the price of the simple way |
+| **2. Who handles received packets** | **A software interrupt**, `netintr` | **A process of the kernel**, `netproc` |
+| When it runs | At the end of an interrupt, when no other interrupt is open and the kernel is not protected by a level | Before every program, but a running system call first ends or sleeps |
+| Timers of the protocols | The clock calls them at low priority | `netproc` runs them too |
+| Terminals and disks meanwhile | Go on, their level is higher | Go on, the interrupts stay on |
+| In a flood of packets | The programs hardly run | After a certain number of packets `netproc` lets a program run |
+| **3. How shared data are protected** | **Priority levels** of the CPU | **Interrupts on or off**, nothing between |
+| Against the network's input: `splnet` | Raises the level, so `netintr` waits | Does nothing: `netproc` can only run when the system call has ended or sleeps, and there BSD opens the way too |
+| Against the devices: `splimp` | Raises the level further | Turns the interrupts off, for the short work on queues and mbufs |
 
 ### 3.8 What stays the same
 
