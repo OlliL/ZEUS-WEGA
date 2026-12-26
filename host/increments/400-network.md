@@ -515,6 +515,25 @@ each with an interrupt: how much of the CPU that takes is not known and must be 
 
 **SLIP has no checksum, no login and no address of its own:** the other side is a machine one trusts; errors on the line are found by the checksums of IP and TCP.
 
+## Where the time goes
+
+2026-12-26, question of the owner: what can be made faster, with assembler or otherwise? Counted from code compiled with `scc -O` and the clocks of the instructions, not measured; 4 MHz assumed.
+
+| What | in C | in assembler |
+|---|---|---|
+| Checksum, for each byte | 17.5 clocks (35 for each word: `ldk`, `ld`, `addl`, `inc`, `djnz`) | about 5.6 (`ldm` of 8 words, 8 times `adc`, `inc`, `djnz`: 90 for 16 bytes) |
+| Checksum of 296 bytes | 1.3 ms | 0.4 ms |
+| One character received by SLIP (`event.s`, `siorint`, `sio_procin`, `slinput`) | roughly 260 instructions, 2500 clocks, 0.6 ms (rough) | roughly 500 to 600 clocks, when a line with SLIP gets a short way of its own in the interrupt |
+
+- **The way of the characters is the largest part, not the checksum.** At 9600 baud 960 characters a second would take about 60 % of the CPU, at 19200 more than all of it (when the interrupts come late, one fetches up to 3 characters, which helps a little).
+  A short way in assembler for SLIP lines, straight into the buffer of the packet, brings 19200 baud to about a quarter. It stands in `sio.c` and `event.s`, no file of BSD changes.
+- **The heads.** One key in telnet is 1 byte of data and 40 of heads. Compressed heads (Van Jacobson, RFC 1144, "CSLIP") need 3 to 5 bytes instead; Linux can do it. 2.11BSD does not have it; the source is in later BSDs. It saves line and CPU alike.
+- **The processes.** One key changes the CPU to `netproc`, then `telnetd`, then perhaps the shell. BSD keeps `telnetd` as a program; a way inside the kernel would save the changes, but leaves BSD. Not proposed.
+- Copying is done by block instructions already (`bcopy`: `ldir`).
+- For Ethernet it is the other way round: there checksum and copying count, no characters.
+
+Order proposed: first all in C or as BSD has it, except the checksum (assembler there too); then measure; then the short way for SLIP, then compressed heads.
+
 ## Ethernet
 
 The card and its driver get an increment of their own. Here: what is ready for it from the start, and what the card should look like. The facts on the NE2000 (DP8390) are from general knowledge, to be checked with the data sheet.
