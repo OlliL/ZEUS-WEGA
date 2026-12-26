@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 255, before the release 270). Planned 2026-12-24 (owner) as 290, taken out of 250; 262 since 2026-12-25 (owner).
+done (2026-12-26): the full run of 2026-12-26 (05:51, `885bfb7a0`) green. Planned 2026-12-24 (owner) as 290, taken out of 250; 262 since 2026-12-25 (owner).
 
 ## Goal
 
@@ -12,7 +12,7 @@ ZEUS leads and stays byte-identical; the kernel of WEGA needs no byte identity.
 ## Done when
 
 - One `sys` serves both kernels; `/zeus` and `usr/sys` are still exact against ZEUS 3.21.
-- The WEGA kernel made from it boots in MAME (p8000, p8000_16), the corpora of WEGA pass.
+- The WEGA kernel made from it boots in MAME (p8000_16; the machine `p8000` is the 8-bit board alone, with UDOS, and cannot run it), the corpora of WEGA pass.
 - The kernel headers per system hold only what really differs by hardware.
 
 ## Read first
@@ -30,7 +30,7 @@ ZEUS leads and stays byte-identical; the kernel of WEGA needs no byte identity.
 
 1. [x] The differences of `src/zeus/uts/sys` and `src/wega/uts/sys`, file by file: newer in ZEUS, hardware, WEGA's own ("The differences" below; read from the sources, nothing built or tried).
 2. [x] One `sys` at its common place, ZEUS byte-identical.
-3. [ ] WEGA's `dev` and `conf` on it; MAME, the corpora.
+3. [x] WEGA's `dev` and `conf` on it; MAME, the corpora.
 
 ## The differences (step 1)
 
@@ -187,3 +187,6 @@ All differences of `sys` are decided (2026-12-25); what is built from them is st
     Raw floppy (`rfd196ds9`, read, written, read back; the block device read): only after a start from the start disk (180), after `X` the open fails, as in 3.1.
     Not tested: the card of the second CPU (needs a real machine).
   - The corpora of ps, pstat, killall, whodo, who, ff, kdb, fsdb, timex, ttyconfig, adb, sysgen, icheck, fsck, dcheck, ncheck, df, quot alone, shipped build: pass; marks for pstat, adb (the new structures and addresses, the registers 0) and fsdb (`lobyte`, #610).
+- 2026-12-26: the first full run (`6530533b1` and before) failed in two corpora, neither by a program of ours: `uucico` (case `debug` of ZEUS: the corpus knew the rest of an old packet by its first character, which changes with the
+  stack; repaired, 67 of 67 on both systems) and `sdiff` (case `interrupt` of WEGA: the original against itself was unstable once; 61 repeats alone, 53 of them under load, all the same: cause not found, nothing changed).
+  The repeated run (`885bfb7a0`): ALL OK, ZEUS 1847 identical, 0 open, 0 failed. Issues #727, #729, #730, #732, #737, #738, #739 closed.
