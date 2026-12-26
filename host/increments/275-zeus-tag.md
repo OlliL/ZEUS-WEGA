@@ -33,7 +33,10 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
    also without the four `/usr/lib/macros/cmp.*` (nroff/troff -cm) 782; a new kernel takes 191. Done 2026-12-25 (owner): WEGA does
    not install `cmp.*` and `ucmp.*`; without them `-cm` takes mmn and mmt by itself (same output, measured; mm and mmt call it so; 3.1 had none either). In reserve: packed manual pages (300, step 10).
    Then the installation from them in MAME (`host/release/installtest.py`): the floppies without the tables of 3.1 are not tested yet.
-4. [ ] The changelog, the full run, the tag, the release.
+4. [ ] Two disks of ZEUS, as for WEGA (180): one without and one with the sources (owner 2026-12-26), raw and `.chd`, made by `make -C host zeus-images`. Both smd (128 MB) with the package plzasm; the second has `src` (`common`, `zeus`) and
+   `old` on /z. Room (measured 2026-12-26, blocks): the sources 23383 and 7645, both after a whole build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit
+   of `zd` only (65536 blocks), `smd` counts in long. Then the native build on ZEUS in MAME: **the owner starts it himself**; prepare the disk, the way to boot it and the commands (for WEGA: 180, step 5).
+5. [ ] The changelog, the full run, the tag, the release.
 
 ## Known
 
