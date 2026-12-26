@@ -57,9 +57,9 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | done 2026-12-25 |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | done |
 | 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | open, next; step 1 (the analysis) done |
-| 270 | [ZEUS 3.21: the installation tape and the disk](270-zeus-release.md) | done |
+| 270 | [ZEUS and WEGA 3.21: `make release` (the tape, the disks, the expected lists)](270-zeus-release.md) | open (after 262); steps 1 to 3 (tape, disk, installation) done |
 | 272 | [ZEUS 3.21: the sources of what the tape still takes from the original](272-zeus-tape-sources.md) | done |
-| 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open (after 262) |
+| 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open (after 270) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 275) |
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | open (after 280) |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 300) |
@@ -69,10 +69,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
 1. 250 is done. **253**: the doubtful places of the German pages are to be read by the owner (list in its file).
-2. 255, 270 and 272 are done (2026-12-25). Then 262 (one `sys` for both kernels; four questions to
-   the owner at the end of "The differences"), 275 (release).
+2. 255 and 272 are done (2026-12-25). Then 262 (one `sys` for both kernels: made, the full run is left), 270 (`make release`, open again), 275 (the tag).
 
-Decisions of the owner that are due at the end of 3.21 (275): whether WEGA gets crash, frec and volcopy, and keeps its own tar, dump, dumpdir and restor.
 The changelog is checked against the commits up to `3840b242` (its head); the commits behind that are to be checked before the release.
 Not pushed: the commits of `zeus321` behind `origin/zeus321` (the owner pushes).
 

@@ -1,8 +1,8 @@
-# 270 ZEUS 3.21: the installation tape and the disk
+# 270 ZEUS and WEGA 3.21: `make release` (the tape, the disks, the expected lists)
 
 ## Status
 
-done (2026-12-25): the tape (byte-identical, made from the tree of the full run too), the disk, the installation and the boot in MAME; the full run is green. Planned 2026-12-22 (increment 200).
+open again (2026-12-26, owner), after 262: the release is made here, 275 holds the tag. Done 2026-12-25: the tape (byte-identical), the disk, the installation and the boot in MAME (steps 1 to 3). Planned 2026-12-22 (increment 200).
 
 ## Goal
 
@@ -16,6 +16,10 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 - `make -C host zeus-images-test`: ZEUS installs from that tape in MAME (tape controller of Mattis Lind, `MAME_ZEUS`); ours boots to the login. The comparison of the installed disk with ours only helps to find
   faults in our parts: no disk of ZEUS was ever delivered, there is no original, and the same bytes are no goal (GEN-14).
 
+- `make release` builds ZEUS 3.21 and WEGA 3.21 in one call, as 180 did for WEGA 3.1: without `tmp/`, each install tree against its expected list (a file missing, one too many, another size or checksum: it stops),
+  the media, a ZIP per kind, `SHA256SUMS`. ZEUS: the tape and the two disks; WEGA: the floppies, the start disk and the two disks of 180.
+- `host/OPEN_ZEUS` is empty (done 2026-12-26).
+
 ## Read first
 
 - `host/tapes/README.md`; `180-release.md` (how WEGA 3.1 was released); `host/mame/README.md`.
@@ -25,6 +29,14 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 1. [x] `host/tapes/extract_tape.py` (one time: the tables `install/`, the files `missing/`), `mktape.py`: the tape, `cmp` with the original.
 2. [x] `host/release/mkzeusdisk.py`: the disk, from the tape; `zeusdiskcmp.py` checks it.
 3. [x] MAME with the tape controller, `~/git/mame`; the installation (`host/mame/zeus_install.py`), the comparison, the boot.
+4. [ ] `host/release/expected-zeus321.csv`, the columns of `expected-wega31.csv` (path, type, mode, uid, gid, links, major, minor, size, sha256), written once by `mkexpected.py`: size and checksum from `tmp/zeus321_root`, mode, owner,
+   devices and links from `host/tapes/install/*.csv` (they have no checksums). The SHA-256 of the original tape in git: `zeus-images.sh` stops on another one; without the original it says "not compared" now and goes on.
+5. [ ] The list of WEGA 3.21, new (that of 3.1 stays with its tag): modes and owners by the decision under "Known: modes and owners".
+6. [ ] Two disks of ZEUS, as for WEGA (180): one without and one with the sources (owner 2026-12-26), raw and `.chd`, made by `make -C host zeus-images`. Both smd (128 MB) with the package plzasm; the second has `src` (`common`, `zeus`) and
+   `old` on /z. Room (measured 2026-12-26, blocks): the sources 23383 and 7645, both after a whole build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit
+   of `zd` only (65536 blocks), `smd` counts in long. Then the native build on ZEUS in MAME: **the owner starts it himself**; prepare the disk, the way to boot it and the commands (for WEGA: 180, step 5).
+7. [ ] `release.sh` for both systems: ZEUS too without `tmp/` (the pre-stage of 180, step 4), its media, ZIPs and `SHA256SUMS`; two runs give the same files.
+8. [ ] The test: `make release` on Linux, the images of both systems boot in MAME, ZEUS installs from the tape.
 
 ## Known: the installation tape (measured 2026-12-25)
 
@@ -50,7 +62,20 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 - MAME: `mame s8000 -slot_tape tcc -tape1 X.tap`, only in the branch `s8000-development` of the fork (commit d9cf926ff0b of Mattis Lind; not in MAME upstream 2026-12-25). It reads and writes `.tap` only, at the level of
   records. According to `docs/research/s8000-tcc.md` there, ZEUS was installed from the original `.tap` (`Z T`) onto an MWDC disk; by us from our tape onto an SMD disk (log).
 
+## Known: modes and owners
+
+- Found by the corpora (2026-12-23): the modes and owners of a release come from a list (`host/release/expected-wega31.csv` for 3.1), not from `make install`, which
+  leaves them to cp and the umask. ZEUS has modes of its own (755, 754, 4755 where WEGA has 751, 750, 4751): one list for both systems, ZEUS's (owner
+  2026-12-23), with entries of its own for the 158 paths only WEGA has. Compared on the 1119 common paths: 332 modes differ, nearly all by the read bit for others
+  (751/755, 4751/4755); nothing gets writable for all. The uucp programs must have ZEUS's 4115 (they are ZEUS's now, WEGA had 555). setuid new: kdb, dumpdir.
+  No exception for WEGA, also not for L.sys and USERFILE (604; owner 2026-12-23; CHANGELOG.md). `make install` gives the uucp programs 4555 so far, ZEUS has 4115.
+  With the list, one line for the changelog: programs can be read by all users (755 for 751), kdb and dumpdir are setuid.
+
 ## Decisions
+
+- 2026-12-26 (owner): the disk of ZEUS has the package plzasm (`mkzeusdisk.py --package`); the other eight stay on the tape (`/etc/package`). `/` has 89 blocks free with it.
+- 2026-12-26 (owner): `host/OPEN_ZEUS` is empty. It held no program of ZEUS: 30 files only WEGA has (UGETTY, crypt, plz, plzcg, plzsys, `usr/lib/me`, `usr/lib/termv7`), which the ZEUS build does not install any
+  more, and the 65 devices, which `zeuscmp.py` leaves out (made for the tape and the disk from `host/tapes/install`).
 
 ## Log
 
@@ -60,3 +85,4 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
   what differs is what the running system writes: times of used devices, mnttab, utmp, wtmp, and the label of the root (labelit writes it to the mounted disk, the next sync writes the super block of the
   kernel over it; ours has it). Our disk boots: fsck without errors, login, the 4 file systems mounted, `/etc/halt`.
 - 2026-12-25: the full run of 2026-12-25 (22:24, `beb799b08`): make, install, directories, ZEUS 1847 identical, 95 open, 0 failed; 53 emulator tests; all corpora green; `zeus-images` from its tree: the tape identical with the original.
+- 2026-12-26 (owner): `make release` with all that belongs to it moved here from 275; steps 4 to 8.
