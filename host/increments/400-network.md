@@ -675,7 +675,9 @@ telnet and ftp (6001 bytes there and back, equal) worked; without `/z` mounted `
 
 Checked in MAME, WEGA on a base system without the network: `sysgen` does not ask for it; both floppies installed, `sysgen` asks, the kernel (383 blocks) copied to `/wega`, after the restart SLIP, `ping`, telnet and ftp in both directions; `/` has 152 blocks
 free, `/usr` 1077. ZEUS: the same way with `/etc/package`: 105 files equal, `sysgen` asks only with the package, SLIP, `ping`, telnet and ftp after the restart; `/` 2206 blocks free, `/usr` 1039.
-Open: in the MAME of the S8000 `ls`, `wc` and `sum` print some numbers wrong (netstat 16524 for 32524, telnetd 18502 for 18662), every time the same; the files are right and the same `ls` is right under z8k-emu: a fault of the CPU model is suspected, not proven.
+The MAME of the S8000 with the tape controller (`MAME_ZEUS`) prints some numbers wrong (`ls`: netstat 16524 for 32524): its `DAB` lacks two corrections (436f255bd71, 6f93ea28194 of `p8k-clean`, github.com/OlliL/mame). With `MAME_BIN` the same disk shows them right.
+
+Open: the release scripts (`host/release/release.sh`, `zeus-images.sh`) do not make 4.0 yet: `packman.sh` after `make install`, `mktape.py --changed --net`, the floppies net1 and net2, new expected lists and checksums.
 The model of the tape controller in MAME rewinds at every open (`host/KNOWLEDGE.md`), so `/etc/package` finds only the first file of a tape there: the way to file 19 was tried under z8k-emu, whose tape keeps its place as the controller does, and in MAME the package
 from a tape with only this file.
 Open: md and zd are not tried. A zd of "24 MB" (zd(4); 43200 blocks if it has 3 heads where the large one has 4, a guess) is too small for the
