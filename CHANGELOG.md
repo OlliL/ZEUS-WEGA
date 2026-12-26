@@ -334,6 +334,12 @@ All programs here are new. tar, dump, restor and sysgen of WEGA are programs of 
 
 ### wega: src/wega, the sources only WEGA has
 
+#### wega/cmd
+
+##### Fixed Bugs
+
+- **sa.mkfs**: the count of free blocks of a new file system is right ([#757]): the first start after an installation no longer stops with "BOOT WEGA (NO SYNC!)" and need not be repeated.
+
 #### wega/man
 
 ##### New Features
@@ -413,3 +419,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#747]: https://github.com/OlliL/ZEUS-WEGA/issues/747
 [#754]: https://github.com/OlliL/ZEUS-WEGA/issues/754
 [#755]: https://github.com/OlliL/ZEUS-WEGA/issues/755
+[#757]: https://github.com/OlliL/ZEUS-WEGA/issues/757

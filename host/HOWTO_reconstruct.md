@@ -89,7 +89,7 @@ Economy (what costs context is the output of the tools, not the thinking):
 **The releases (owner 2026-12-23)**
 
 - **SRC-12** 3.21 is delivered without -DSHIPPED: ZEUS byte-identical, WEGA with the same faults as ZEUS 3.21. In WEGA 3.21 only that is repaired what the step to 3.21 itself breaks there
-  (the VMIN of getty with WEGA's kernel, `#ifdef WEGA`), not what was wrong in 3.1 already or is wrong in ZEUS 3.21 too.
+  (the VMIN of getty with WEGA's kernel, `#ifdef WEGA`), not what was wrong in 3.1 already or is wrong in ZEUS 3.21 too. Exception (owner 2026-12-26): sa.mkfs, issue #757.
 - **SRC-13** 3.3 (WEGA and ZEUS) delivers the shipped build; all bugs still open are fixed for it. The corpora test the shipped build so that its own faults do not pile up until then.
 
 ## 3 A program (REC)
