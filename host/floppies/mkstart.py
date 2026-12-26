@@ -16,6 +16,7 @@ length, entry point, records, bytes in the last record, dates with their two fil
 the file below start/files.  The row DIRECTORY holds the attributes of the directory itself.  start/system.bin holds the
 sectors of the UDOS system (boot sector, loader, GET/SAVE package: the sectors of UDOS 3.1 that belong to no file) at the
 sectors of start/system.csv.  The files are written the way UDOS does it (udosfs.py): records padded with FFH.
+A file the build makes (TREE, FLOPPIES) has the records and the length of what was built, start.csv those of WEGA 3.1.
 A file of start.csv that is missing in start/files is left out; at the end it is listed and the exit status is 1.
 """
 
@@ -39,6 +40,17 @@ TEXT = "20"	# the descriptor type of a text file: CR line ends
 
 def le2(v):
     return bytes([v & 0xFF, v >> 8])
+
+
+def lengths(size, old, rl, tail):
+    """bytes in the last record, records and tail of the descriptor for a file of size bytes: a program has its length and its last
+    address (16 bits each) in the tail, those of the old length are replaced"""
+    nrec = max((size + rl - 1) // rl, 1)
+    tail = bytearray(tail)
+    for o, d in ((2, 0), (len(tail) - 4, 1)):
+        if tail[o:o + 2] == le2(old - d & 0xFFFF):
+            tail[o:o + 2] = le2(size - d & 0xFFFF)
+    return size - (nrec - 1) * rl, nrec, bytes(tail)
 
 
 def run(args):
@@ -87,6 +99,9 @@ def run(args):
         data = open(path, "rb").read()
         if src == args.floppies and r["type"] == TEXT:
             data = data.replace(b"\n", b"\r")
+        count, tail = int(r["count"]), bytes.fromhex(r["tail"])
+        if src != files:	# made by the build: the length of today in place of that of start.csv (WEGA 3.1)
+            count, nrec, tail = lengths(len(data), (nrec - 1) * rl + count, rl, tail)
         if len(data) > nrec * rl:
             errors.append("%s: %d bytes are more than %d records of %d" % (r["name"], len(data), nrec, rl))
             continue
@@ -95,8 +110,8 @@ def run(args):
         desc_set[0x11] = le2(int(r["blen"], 16))
         desc_set[0x14] = le2(int(r["entry"], 16))
         try:
-            d.write_file(r["name"], int(r["type"], 16), rl, data, int(r["count"]), "000000", props=int(r["props"], 16),
-                         desc_tail=bytes.fromhex(r["tail"]), secret=bool(int(r["secret"])), desc_set=desc_set)
+            d.write_file(r["name"], int(r["type"], 16), rl, data, count, "000000", props=int(r["props"], 16),
+                         desc_tail=tail, secret=bool(int(r["secret"])), desc_set=desc_set)
         except OSError as e:
             errors.append("%s: %s" % (r["name"], e))
     d.save()
