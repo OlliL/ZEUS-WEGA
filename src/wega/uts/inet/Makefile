@@ -1,6 +1,6 @@
 # wega/uts/inet: the kernel of WEGA with the network (increment 400): what sysgen links when the network is wanted (usr/sys/inet),
 # and wega.net. The common part: ../../../common/uts/net/Makefile, which also tells about the segments.
-# Like a kernel of sysgen (and the one of the start disk), it has the siok.c and event.s of dev and conf, not those of dev/wega.
+# Like a kernel of sysgen (and the one of the start disk), it has the siok.c and event.s of dev and conf (changed for slfast.s), not those of dev/wega.
 #
 #   make                       build the objects and wega.net
 #   make install PREFIX=dir    install below dir (default /)
@@ -29,9 +29,9 @@ IDIR = $(PREFIX)/z/net
 DEVZ = mem.o sys.o tty.o tt0.o partab.o
 DEVW = bio.o siok.o cpu2.o dump.o fd.o lp.o md.o ud.o timer.o hwprobe.o
 # assembler: the objects of ../dev
-DEVO = ../dev/koppel.o ../dev/disk.o ../dev/rd.o ../dev/mt.o ../dev/udev1.o ../dev/udev2.o ../dev/udev3.o ../dev/udev4.o \
+DEVO = koppel.o ../dev/disk.o ../dev/rd.o ../dev/mt.o ../dev/udev1.o ../dev/udev2.o ../dev/udev3.o ../dev/udev4.o \
 	../dev/udev5.o ../dev/udev6.o ../dev/clist.o
-CONF = conf.o mch.o u.o
+CONF = conf.o mch.o u.o event.o
 NETO = LIB1 netinet.o netmbuf.o netsock.o
 IFILES = $(CONF) $(NETO) LIB2 make.net
 
@@ -45,9 +45,9 @@ common:
 wega.net: wpar.o $(CONF) LIB1 LIB2 netinet.o netmbuf.o netsock.o
 	$(SLD) -Ns -o wega.net -e start -X -i -Ms62 -Mt16 + netinet.o + -Mt17 + netmbuf.o netsock.o + \
 		-Md18 + netinet.o netmbuf.o netsock.o + -Mb19 + netmbuf.o + \
-		wpar.o ../conf/event.o mch.o u.o ../conf/ver.o ../conf/fpe.o conf.o LIB1 LIB2 netinet.o netmbuf.o netsock.o
+		wpar.o event.o mch.o u.o ../conf/ver.o ../conf/fpe.o conf.o LIB1 LIB2 netinet.o netmbuf.o netsock.o
 
-LIB2: $(DEVZ) $(DEVW)
+LIB2: $(DEVZ) $(DEVW) koppel.o
 	rm -f LIB2
 	$(AR) rc LIB2 $(DEVZ) $(DEVW) $(DEVO)
 
@@ -81,12 +81,25 @@ u.o:
 	sh ../conf/mku.sh u1.o u.o
 	rm -f u1.o uk.s
 
+# the receiver of the SIOs goes to slfast.s first, whose way to SIORINT is _siorin1
+event.o:
+	sed -e 's/SIOEINT SIORINT/SIOEINT _slrint/' -e 's/^event procedure/global _siorin1 label event procedure/' \
+		-e 's/^SIORINT:/_siorin1: SIORINT:/' ../conf/event.s > eventk.s
+	$(AS) -u -o event.o eventk.s
+	rm -f eventk.s
+
+# the same for the lines of the 8 bit board
+koppel.o:
+	sed 's/\[_rint,/[_slrin8,/' ../dev/koppel.s > koppelk.s
+	$(AS) -u -o koppel.o koppelk.s
+	rm -f koppelk.s
+
 install: all
 	sh ../../../mkdirs.sh $(IDIR)
 	for f in $(IFILES); do cp $$f $(IDIR)/$$f || exit 1; done
 
 clean:
-	rm -f wega.net LIB2 mchk.s uk.s wparn.c
+	rm -f wega.net LIB2 mchk.s uk.s wparn.c eventk.s koppelk.s
 	$(MAKE) -f $(NET)/Makefile clean
 
 .PHONY: all common install clean

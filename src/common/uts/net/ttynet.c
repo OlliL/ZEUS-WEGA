@@ -175,10 +175,87 @@ caddr_t arg;
 			/* every character as it is; speed and 8 bits come from slattach */
 			tp->t_iflag = tp->t_oflag = tp->t_lflag = 0;
 			tp->t_line = SLIPDISC;
+			slfast(tp, 1);
 		} else
 			slkend(tp);
 		break;
 	}
+}
+
+/*
+ * The short way of the received characters (slfast.s) for a line of the serial board, on or off.
+ */
+#define	NFAST	2		/* as NSL */
+
+struct slfast {
+	caddr_t	sf_sc;		/* sc_flags and what follows (if_sl.c); 0: free */
+	unsigned sf_ctl;
+	unsigned sf_data;
+	unsigned sf_reti;
+	struct	tty *sf_tp;
+} slfasts[NFAST];
+struct slfast *slfastv[32];	/* by the interrupt vector / 8 */
+int	slrgot;			/* a character slfast.s has fetched for siorint, + 0x100 */
+#ifdef WEGA
+struct slfast *slfast8[4];	/* the lines of the 8 bit board */
+int	slbusy;			/* slinput is at work */
+#define	NSLQ	64
+struct {
+	struct	tty *tp;
+	int	c;
+	int	pad;		/* 8 bytes each, for slfast.s */
+} slq[NSLQ];			/* the characters for it that come meanwhile */
+int	slqin, slqout;
+#else
+extern unsigned char hpcpu;
+#endif
+
+extern struct tty sio[];
+extern unsigned siovec;
+extern unsigned nsiochan;
+extern struct {
+	unsigned sio;
+	unsigned ctc;
+} sioaddrs[];
+caddr_t	slfields();
+
+slfast(tp, on)
+struct tty *tp;
+{
+	register struct slfast *sf, **fv;
+	register d;
+	register s;
+
+	if (tp < sio || tp >= &sio[nsiochan])
+		return;			/* a pseudo terminal, the ICP */
+	d = tp - sio;
+#ifdef WEGA
+	if (d < 4)
+		fv = &slfast8[d];
+	else
+		fv = &slfastv[((d - 4) ^ 1) + (siovec >> 3)];
+#else
+	if (hpcpu)
+		return;			/* other chips, other vectors: the usual way */
+	fv = &slfastv[(d ^ 1) + (siovec >> 3)];
+#endif
+	s = dvi();
+	if (on) {
+		for (sf = slfasts; sf < &slfasts[NFAST]; sf++)
+			if (sf->sf_sc == 0) {
+				sf->sf_sc = slfields(tp);
+				sf->sf_data = sioaddrs[d].sio;
+				sf->sf_ctl = sf->sf_data | 4;
+				sf->sf_reti = sf->sf_ctl & 0xfffd;
+				sf->sf_tp = tp;
+				*fv = sf;
+				break;
+			}
+	} else if (*fv) {
+		(*fv)->sf_sc = 0;
+		*fv = 0;
+	}
+	rvi(s);
 }
 
 /*
@@ -190,6 +267,7 @@ register struct tty *tp;
 	register s;
 
 	s = dvi();
+	slfast(tp, 0);
 	tp->t_line = 0;
 	rvi(s);
 	slclose(tp);
@@ -212,7 +290,39 @@ register struct tty *tp;
 long c;
 {
 
+#ifdef WEGA
+	register i;
+	int s;
+
+	/* interrupts on while slinput works on a packet, as the driver of ZEUS has it: else characters are lost at 19200 baud.
+	   What comes meanwhile waits in slq */
+	i = c;
+	s = dvi();
+	if (slbusy) {
+		if (((slqin + 1) & (NSLQ-1)) != slqout) {
+			slq[slqin].tp = tp;
+			slq[slqin].c = i;
+			slqin = (slqin + 1) & (NSLQ-1);
+		}
+		rvi(s);
+		return;
+	}
+	slbusy = 1;
+	for (;;) {
+		evi();
+		slinput(i, tp);
+		dvi();
+		if (slqout == slqin)
+			break;
+		tp = slq[slqout].tp;
+		i = slq[slqout].c;
+		slqout = (slqout + 1) & (NSLQ-1);
+	}
+	slbusy = 0;
+	rvi(s);
+#else
 	slinput((int)c, tp);
+#endif
 }
 
 /*

@@ -444,6 +444,19 @@ slrun()
 }
 
 #endif
+#ifdef Z8000
+/*
+ * Where slfast.s finds sc_flags, sc_ilen and sc_mp of this line.
+ */
+caddr_t
+slfields(tp)
+	struct tty *tp;
+{
+
+	return ((caddr_t)&((struct sl_softc *)tp->t_sc)->sc_flags);
+}
+
+#endif
 slinit(sc)
 	register struct sl_softc *sc;
 {

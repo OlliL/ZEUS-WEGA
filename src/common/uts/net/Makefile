@@ -38,7 +38,7 @@ YACC = yacc
 # the segmented compiler of 3.21 (scc.sh)
 SCC = `sh $(NET)/scc.sh`
 SCCVL = sccvl
-CAS = cas
+AS = as
 AR = ar
 SLD = sld
 CFLAGS = -O
@@ -58,9 +58,9 @@ NET2 = $(NETN) $(NETU) s_sys_socket.o z_netasm.o z_netsub.o
 
 all: LIB1 netinet.o netmbuf.o netsock.o
 
-LIB1: main.o sys1.o $(SYS1) $(SYS2) $(OURS)
+LIB1: main.o sys1.o $(SYS1) $(SYS2) $(OURS) slfast.o
 	rm -f LIB1
-	$(AR) rc LIB1 main.o $(SYS1) sys1.o $(SYS2) $(OURS)
+	$(AR) rc LIB1 main.o $(SYS1) sys1.o $(SYS2) $(OURS) slfast.o
 
 netinet.o: $(NET1)
 	$(SLD) -r -o netinet.o $(NET1)
@@ -107,7 +107,13 @@ z_netsub.o: netcpp
 	sh $(NET)/ncc.sh $(SCC) $(BSD) machine/netsub $@ "$(HEAD)" "$(RUN)"
 
 z_netasm.o:
-	$(CAS) -u -o z_netasm.o $(BSD)/machine/netasm.s
+	$(AS) -u -o z_netasm.o $(BSD)/machine/netasm.s
+
+# the constant WEGA in it chooses the system
+slfast.o:
+	if test $(VARIANT) = wega ; then sed 's/WEGA	:= 0/WEGA	:= 1/' $(NET)/slfast.s > slfastk.s ; else cp $(NET)/slfast.s slfastk.s ; fi
+	$(AS) -u -o slfast.o slfastk.s
+	rm -f slfastk.s
 
 clean:
 	rm -f LIB1 netcpp *.o *.i *.s ncpp.* ncpy.* yylex.c [insz]_*

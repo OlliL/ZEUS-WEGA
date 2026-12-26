@@ -20,13 +20,13 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 
 ## Known
 
-- Counted, not measured: about 0.6 ms of CPU for each received character, more than half of the CPU at 9600 baud, more than all of it at 19200.
+- Measured in MAME (concept 8.4): what is left of the CPU at 9600 and 19200 baud, receiving and sending.
 
 ## Steps
 
 1. [ ] What the owner needs: disk or tape and floppies, a short list of the tests with their commands, the other end on Linux (`slattach`).
 2. [ ] The tests, by the owner.
-3. [ ] The ideas of 8.3, one after the other, each measured before and after: the short way of the characters of a SLIP line, two output queues, more output at once from the pseudo terminal.
+3. [ ] The ideas of 8.3, one after the other, each measured before and after: the short way of the characters to be sent on a SLIP line (the one for received characters is done, 410), `clokint` and the disk interrupt with interrupts on earlier (loss at 19200 baud), two output queues, more output at once from the pseudo terminal.
 
 ## Decisions
 

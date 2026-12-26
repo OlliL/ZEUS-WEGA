@@ -375,10 +375,11 @@ In `src/common/uts/net`, for both systems, in the segments the kernel had before
 | File | What | Why not from BSD | Lines |
 |---|---|---|---|
 | `tty_pty.c` | Pseudo terminal | Our terminal code is that of System III | 514 |
-| `ttynet.c` | `select` and new `ioctl` commands for terminals; the piece between SLIP and terminal driver | Other order of the arguments, other names of the states | 285 |
+| `ttynet.c` | `select` and new `ioctl` commands for terminals; the piece between SLIP and terminal driver | Other order of the arguments, other names of the states | 395 |
 | `netsys.c` | The table of the new system calls; `ioctl`, `fstat` for a socket; `wait3`, `seteuid`, `setegid` | Our way of system calls | 275 |
 | `select.c` | `select`, with devices, pipes and sockets | Ours has no `Fops` | 210 |
 | `netproc.c` | `netproc`, timers, time | No software interrupt here | 154 |
+| `slfast.s` | The short way of a received character of a SLIP line, from the interrupt straight into the packet (8.4); PLZ/ASM | Belongs to our serial drivers | 217 |
 | `sigbsd.c` | `sigaction` and its relatives | The rest of the signals is that of System III | 134 |
 
 In `src/common/uts/bsd/machine`, beside the files of BSD:
@@ -386,7 +387,7 @@ In `src/common/uts/bsd/machine`, beside the files of BSD:
 | File | What | Why not from BSD | Lines |
 |---|---|---|---|
 | `netsub.c` | Start of the network; copying from and to programs; `read` and `write` of a socket | Stands in other places there, or in assembler | 188 |
-| `netasm.s` | Checksum of IP (`in_cksum`), looking for a character, `splnet` | Assembler of the PDP-11 | 148 |
+| `netasm.s` | Checksum of IP (`in_cksum`), looking for a character, `splnet` | Assembler of the PDP-11 | 184 |
 | `net_mac.h` | The macros of the edge | There gates between two programs, here direct calls | 47 |
 | `names.h` | Short names | Our linker tells names apart by 7 characters only | 41 |
 
@@ -900,6 +901,7 @@ Each table names what was decided, why, and what was rejected. "Owner" means tha
 | D33 | The super-user may log in **by telnet, not by ftp** (owner) | The administrator must be able to work from outside; files can be fetched by a normal user, and BSD keeps the super-user out of ftp too | Both, or neither |
 | D34 | **No terminals on an ICP card** in a kernel with the network, for now (owner) | The source of their driver is missing | To make them work with it: only a dummy of the driver is there |
 | D35 | Compiler and `cpp` stay as they are for now; the network has **local help** (owner; 9.2) | They are being worked on for 3.3 at the same time | To change them on this branch |
+| D36 | The assembler of the network is **PLZ/ASM**, translated by `as` (owner) | Reads better: names, procedures, `if` and `do`, `$IF` for the two systems | The syntax of `cas`, as the older files of ZEUS |
 
 ## 8 Performance
 
@@ -916,7 +918,7 @@ the instructions, for 4 MHz, not measured. The first measured values are in 8.4.
 
 | Work | Time | How often |
 |---|---|---|
-| One received character with SLIP, from the interrupt to the packet | about 0.6 ms | 960 times a second at 9600 baud: more than half of the CPU while the line is full |
+| One received character with SLIP, from the interrupt to the packet, all in C (8.4 has the short way) | about 0.6 ms | 960 times a second at 9600 baud: more than half of the CPU while the line is full |
 | Checksum of a packet of 296 bytes | 1.3 ms in C, 0.4 ms in assembler | about 3 times a second at 9600 baud |
 | The same packet on the line | 300 ms at 9600 baud | |
 | One key in a telnet session, there and back | 90 ms on the line; two packets, two or three changes of the process | each key |
@@ -929,7 +931,8 @@ So with SLIP the line and the single characters count, and the checksum hardly. 
 |---|---|---|
 | Checksum (`in_cksum`) in assembler | Three times as fast; matters with Ethernet | **Done.** One small function (`netasm.s`); BSD has it in assembler too |
 | CSLIP: compressed heads (RFC 1144) | One key: 90 ms on the line become about 15. Fewer characters are less work for the CPU too | **Done.** The administrator chooses it for each line, SLIP stays the normal case. The source comes from 4.4BSD; about 4 KB of memory for each line |
-| A shorter way for the characters of a SLIP line, in C | A test at the beginning of the receiver interrupt gives them to SLIP directly, without the buffer all terminals share. Saves perhaps a third | **After measuring.** A few lines in `sio.c` |
+| A shorter way for the received characters of a SLIP line | From the interrupt straight into the packet, past the driver of the terminals | **Done**, in assembler (`slfast.s`, owner), as what costs most is the way into the C code; 8.4 |
+| The same for sending | At 19200 baud sending takes nearly all of the CPU | **Open.** The next step, if it is wanted |
 | Better code from the compiler | Everything a little faster, without a change of the sources | **Later**, with the work on the compilers after 3.3 |
 | Two output queues for SLIP: short packets of telnet before those of ftp | A key does not wait behind a file transfer. 4.4BSD does it so | **After measuring.** A few lines in `if_sl.c` |
 | More characters of output at once from the pseudo terminal | Fewer packets and changes of the process for long output | **After measuring.** Only a number |
@@ -943,7 +946,7 @@ the connection is made: only packets of TCP are compressed, and the first ones o
 
 ### 8.4 What came of it
 
-Done are the checksum in assembler and CSLIP. All other ideas of 8.3 are open: they wait for values from a real machine, or for the compiler.
+Done are the checksum in assembler, CSLIP and the short way of the received characters. All other ideas of 8.3 are open: they wait for values from a real machine, or for the compiler.
 
 | Measured | SLIP | CSLIP | Where |
 |---|---|---|---|
@@ -953,17 +956,25 @@ Done are the checksum in assembler and CSLIP. All other ideas of 8.3 are open: t
 
 The line sets the pace, as expected: 960 characters a second is the most at 9600 baud. That CSLIP comes out above it is a mark of MAME, which does not keep exactly to the real time; so its speeds are only a first hint. Not measured is a key in a telnet session, and all of it on a real machine.
 
-**How much of the CPU a line takes.** A program that only counts was run for 10 seconds, first alone, then while the line was full. What was left for it, in MAME, with the normal kernel:
+**The short way of a received character.** The interrupt of the receiver goes first to `slfast.s`. It asks three things: is the line a SLIP line, is nobody else at work on it, is the character a part of a packet? Then it puts the character into the packet and is done.
+Also the escapes of SLIP are done there. Everything else goes the usual way in C, with the character already fetched: the end of a packet, a packet that is too long, errors. The driver of the terminals stays in C as it was, but for a few lines under `INET`.
 
-| The line | ZEUS | WEGA |
+| | ZEUS | WEGA |
 |---|---|---|
-| 9600 baud, receiving a file by ftp | 46 % | 56 % |
-| 9600 baud, sending a file by ftp | not measured | 45 % |
-| 19200 baud, receiving | 3 % | not measured |
-| 19200 baud, sending | 8 % | not measured |
+| Which lines | Those of the SIOs on the CPU board and the second serial board; not with an ICP kernel nor on the HPCPU, they keep the usual way | All: those of the 16 bit board (`tty4` on) by the interrupt, those of the 8 bit board (`tty0` to `tty3`) behind the coupling of the two boards |
+| Characters that come while a finished packet is worked on | Wait in the queue the driver always had | Wait in a queue of our own (`slq`, 64 characters). Without it interrupts would be off while a packet is worked on, about too long for 19200 baud |
 
-So 9600 baud takes about half of the machine, close to what was counted (8.1), and 19200 all of it. Nothing was lost at 19200 on one line. In a flood of small packets the input queue is full before `netproc` gets the CPU, and the rest is dropped, as intended.
-This speaks for the first idea of 8.3, the short way for the characters of a SLIP line. The real machine decides.
+**How much of the CPU a line takes.** A program that only counts was run for 10 seconds, first alone, then while a file of 60000 bytes went over the line by ftp (CSLIP). What was left for it, in MAME, with the normal kernel; every file came back equal:
+
+| The line | ZEUS before | ZEUS now | WEGA before | WEGA now |
+|---|---|---|---|---|
+| 9600 baud, receiving | 46 % | 83 % | 56 % (`tty2`), 46 % (`tty4`) | 72 % (`tty2`), 79 % (`tty4`) |
+| 19200 baud, receiving | 8 % | 63 % | characters lost, ftp stands still for long or breaks off | 46 % (`tty2`), 62 % (`tty4`) |
+| 9600 baud, sending | 51 % | the same | 45 % (`tty2`), 51 % (`tty4`) | the same |
+| 19200 baud, sending | 8 % | the same | 9 % | the same |
+
+So 19200 baud can be used now on both systems, but not without loss: of about 500 packets some 16 came damaged, on ZEUS and on WEGA alike. TCP sent them again. The SIO keeps three characters, 2 ms at 19200 baud, and now and then interrupts are off longer than that. A test kernel
+that notes where they come on again showed two places, both in the kernel as it always was: the interrupt of the clock (its part once a second) and that of the disk. `netstat -i` does not count this loss, `netstat -s` does (bad checksums). At 9600 baud there is twice the time, and no sign of a loss was seen. What costs most is now sending: there each character still goes through the driver of the terminals, and its short way is an idea for later. In a flood of small packets the input queue is full before `netproc` gets the CPU, and the rest is dropped, as intended. The real machine may differ.
 
 ## 9 Source tree, test, state
 

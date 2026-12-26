@@ -31,6 +31,11 @@ int	bad;
 /* the headers of the kernel name them */
 char	buffer1[2], buffer2[2], buffer3[2], buffer4[2], buffer5[2], canonb[2];
 int	ttlowat[16];
+/* the serial driver, for slfast() in ttynet.c: the terminals of the test are none of its lines */
+struct	tty sio[1];
+unsigned siovec, nsiochan;
+unsigned char hpcpu;
+struct { unsigned sio, ctc; } sioaddrs[1];
 
 /* ------------------------------------------------ the kernel */
 #define	NF	20

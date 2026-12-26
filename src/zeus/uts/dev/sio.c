@@ -111,8 +111,13 @@ int sio_outx;
 unsigned sio_buff[SIOBUF];
 int sio_inproc;
 static long brkflag = 0;
+#ifdef INET
+long ovrflag = 0;		/* slfast.s asks for them */
+long brkpend = 0;
+#else
 static long ovrflag = 0;
 static long brkpend = 0;
+#endif
 
 sioopen(dev, flag)
 dev_t dev;
@@ -244,6 +249,9 @@ caddr_t addr;
 }
 
 long siogcr;
+#ifdef INET
+extern int slrgot;
+#endif
 
 /*
  * receiver: the characters go into sio_buff, sio_procin hands them on
@@ -265,8 +273,17 @@ struct state *state;
 	sccflg = SCC(d);
 	mask = 1L << d;
 	if (panicstr == 0) {
+#ifdef INET
+		while ((c = slrgot) || (inb(addr|CTL) & RCVRDY)) {
+			if (c) {		/* slfast.s has fetched it */
+				slrgot = 0;
+				c &= 0xff;
+			} else
+				c = inb(addr);
+#else
 		while (inb(addr|CTL) & RCVRDY) {
 			c = inb(addr);
+#endif
 			if (!(tp->t_state & (WOPEN|ISOPEN)))
 				continue;
 			if (sio_cfree == 0) {

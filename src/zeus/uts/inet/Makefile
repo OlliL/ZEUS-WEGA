@@ -24,7 +24,7 @@ PREFIX = /
 IDIR = $(PREFIX)/z/net
 
 DEV = bio.o sio.o cio.o mem.o sys.o tty.o tt0.o clist.o partab.o udev1.o udev2.o udev3.o udev4.o udev5.o udev6.o ctdump.o
-CONF = conf1.o mch.o
+CONF = conf1.o mch.o event.o
 NETO = LIB1 netinet.o netmbuf.o netsock.o
 IFILES = $(CONF) $(NETO) LIB2
 
@@ -44,7 +44,7 @@ common:
 zeus.net: z.o $(CONF) LIB1 LIB2 netinet.o netmbuf.o netsock.o
 	$(SLD) -Ns -o zeus.net -e start -X -i -Ms62 -Mt16 + netinet.o + -Mt17 + netmbuf.o netsock.o + \
 		-Md18 + netinet.o netmbuf.o netsock.o + -Mb19 + netmbuf.o + \
-		$(CONFD)/event.nicp.o conf1.o $(CONFD)/conf2.nicp.o z.o mch.o $(CONFD)/ver.o ../fpe/fpe.o $(DEVD)/mt.o $(DEVD)/lpr.o \
+		event.o conf1.o $(CONFD)/conf2.nicp.o z.o mch.o $(CONFD)/ver.o ../fpe/fpe.o $(DEVD)/mt.o $(DEVD)/lpr.o \
 		$(DEVD)/ct.o $(ICPD) $(DEVD)/md.o $(DEVD)/zd.o $(DEVD)/smd.o LIB1 LIB2 netinet.o netmbuf.o netsock.o
 
 LIB2: $(DEV)
@@ -73,12 +73,19 @@ mch.o:
 	$(CAS) -u -o mch.o mchk.s
 	rm -f mchk.s
 
+# as event.nicp.o; the receiver of the SIOs goes to slfast.s first, whose way to SIORINT is _siorin1
+event.o:
+	sed -e 's/ICPSIO\([A-Z]INT\)/SIO\1/g' -e 's/SIOEINT, SIORINT/SIOEINT, _slrint/' -e 's/^SIORINT:/_siorin1::/' \
+		-e 's/^\.extern _sioxint/.extern _sioxint, _slrint/' $(CONFD)/event.s > eventk.s
+	$(CAS) -u -o event.o eventk.s
+	rm -f eventk.s
+
 install: all
 	sh ../../../mkdirs.sh $(IDIR)
 	for f in $(IFILES); do cp $$f $(IDIR)/$$f || exit 1; done
 
 clean:
-	rm -f zeus.net LIB2 mchk.s
+	rm -f zeus.net LIB2 mchk.s eventk.s
 	$(MAKE) -f $(NET)/Makefile clean
 
 .PHONY: all common install clean

@@ -133,6 +133,7 @@ z/bin/telnetd
 z/net/LIB1
 z/net/LIB2
 z/net/conf1.o
+z/net/event.o
 z/net/mch.o
 z/net/netinet.o
 z/net/netinst

@@ -41,6 +41,9 @@ extern ttrstrt();
 extern int last_int_serv;
 extern char *panicstr;
 extern udos;
+#ifdef INET
+extern int slrgot;
+#endif
 
 sioproc();
 mdmchk();
@@ -188,6 +191,15 @@ struct state *state;
 	tp = &sio[d];
 	addr = sioaddrs[d].sio;
 	caddr = addr | ctl;
+#ifdef INET
+	if (c = slrgot) {		/* slfast.s has fetched it, a line of SLIP: slkinput lets the next one in */
+		slrgot = 0;
+		outb(caddr & ca, sreti);
+		if (panicstr == 0)
+			(*linesw[tp->t_line].l_input)(tp, (long)(c & 0xff), 0);
+		return;
+	}
+#endif
 	if (panicstr == 0) {
 		while (inb(caddr) & rcv_rdy) {
 			c = inb(addr);

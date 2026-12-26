@@ -24,7 +24,7 @@ set packages = (acct gopt learn sccs zmenu voldump plzasm games crash net)
 
 set szroot = (53  296 0    0   0   151 390 0   97 20)
 set szusr =  (331 0   1337 537 107 11  0  529 0  590)
-set szz =    (0   0   0    0   0   0   0   0   0  1450)
+set szz =    (0   0   0    0   0   0   0   0   0  1470)
 
 # First insure that the user has placed the release tape in the drive.
 

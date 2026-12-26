@@ -51,4 +51,7 @@ Speed on the real machine (430), corpora (420), Ethernet (450).
 ## Log
 
 - 2026-12-26: all steps done. Found and corrected: `telnetd` threw away the prompt of `login` when `login` was faster than the process that calls it (BSD has the same race); `ping -f` never saw an answer (mask for `select` in an `int`), and its numbers came twice when printing took long.
-- 2026-12-26: not tried: a ninth login, forwarding and 19200 baud on WEGA.
+- 2026-12-26: not tried: a ninth login and forwarding on WEGA.
+- 2026-12-26 (owner): the short way of the received characters (concept 8.3) in assembler, now and not after the real machine; `src/common/uts/net/slfast.s`. All assembler of the network is PLZ/ASM (owner): `netasm.s` rewritten too, the same instructions as before. Measured on both systems, values in concept 8.4. Left: at 19200 baud 3 of 100 packets are damaged on both systems, as `clokint` and the disk interrupt keep interrupts off for more than 2 ms now and then (measured on WEGA); TCP repairs it.
+  Learned: at 19200 baud the old way loses characters on WEGA without a word
+  (an overrun behind the first character of the SIO is not seen by the loop of `siorint`); one escape sent through C was enough to never catch up again, so the escapes and the queue of WEGA are in the assembler too. The network has an `event.o` (and on WEGA a `koppel.o`) of its own, made by `sed` from the usual source.

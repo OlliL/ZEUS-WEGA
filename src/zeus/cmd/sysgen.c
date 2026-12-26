@@ -271,7 +271,7 @@ configure()
 			protocol(aptt, apto, aptd);
 			protocol(bs3t, bs3o, bs3d);
 		} else {
-			strcat(command, net ? "event.nicp.o /z/net/conf1.o conf2.nicp.o " : "event.nicp.o conf1.o conf2.nicp.o ");
+			strcat(command, net ? "/z/net/event.o /z/net/conf1.o conf2.nicp.o " : "event.nicp.o conf1.o conf2.nicp.o ");
 			noicp();
 		}
 		printf("\nDo you wish to add any ");
@@ -299,7 +299,7 @@ configure()
 			while (getchar() != '\n')
 				;
 	} else {
-		strcat(command, "event.nicp.o ");
+		strcat(command, net ? "/z/net/event.o " : "event.nicp.o ");
 		strcat(objs, "../dev/mt.d.o ../dev/lpr.o ../dev/ct.o ");
 		strcat(objs, net ? "/z/net/conf1.o conf2.nicp.o " : "conf1.o conf2.nicp.o ");
 		noicp();

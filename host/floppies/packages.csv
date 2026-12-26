@@ -52,6 +52,7 @@ net1,usr/man/manM/telnetd.M,usr/man/manM/telnetd.M
 net2,z/net/LIB1,z/net/LIB1
 net2,z/net/LIB2,z/net/LIB2
 net2,z/net/conf.o,z/net/conf.o
+net2,z/net/event.o,z/net/event.o
 net2,z/net/make.net,z/net/make.net
 net2,z/net/mch.o,z/net/mch.o
 net2,z/net/netinet.o,z/net/netinet.o
