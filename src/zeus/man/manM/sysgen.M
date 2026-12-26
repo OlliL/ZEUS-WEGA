@@ -8,7 +8,7 @@
 sysgen  \-  generate a ZEUS kernel                 
 .SH SYNOPSIS
 .B sysgen 
-[\fB-f\fR
+[\fB-n\fR] [\fB-f\fR
 .I file] [
 .B -d
 .I {11 11P 21 21P 31 31P}]
@@ -26,6 +26,16 @@ more detail in the ZEUS Administrator Manual.
 The resulting kernel file is named zeus unless the 
 .B -f
 option is used.
+.PP
+The question about the network (TCP/IP) decides whether the kernel gets it:
+the kernel is then linked with the modules of /usr/sys/inet and is about 110 Kbytes larger.
+With the
+.B -n
+option the network is taken without the question, also together with
+.B -d ,
+which leaves it out otherwise.
+The Intelligent TTY protocol of the ICP 8/02 does not go together with the network;
+your own device drivers for terminals must be compiled with -DINET for such a kernel.
 .PP
 The
 .B -d
@@ -53,6 +63,8 @@ is for the Model 31 Plus.
 /usr/sys/conf/ver.c+
 .br
 /usr/sys/h/sysparm.h
+.br
+/usr/sys/inet
 .SH DIAGNOSTICS  
 The user must have write permission in /usr/sys/conf.
 .SH SEE ALSO

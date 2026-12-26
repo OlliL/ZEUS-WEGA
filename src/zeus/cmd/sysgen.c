@@ -13,6 +13,7 @@ char	zd = 0;
 char	md = 0;
 char	vermade = 0;		/* ver.o was not there: made and removed */
 char	zmade = 0;		/* the same for z.o */
+char	net = 0;		/* the network is wanted (ZEUS 4.0): the modules of ../inet */
 char	machine[] = "ZEUS8000";	/* not used */
 char	name[80] = "zeus";
 
@@ -48,9 +49,13 @@ char	*bs3t = "Bisynchronous 3270";
 char	*bs3o = "../icp/zpd/bs3/bs3.o";
 char	*bs3d = "../icp/zpd/bs3/bs3.d.o ";
 
-char	command[800];		/* the call of sld */
-char	objs[800];		/* its modules */
+char	command[1600];		/* the call of sld */
+char	objs[1200];		/* its modules */
 char	type[4];
+
+/* the segments of the network: code 16 and 17, data 18, mbufs 19 */
+char	*netseg = "-Mt16 + ../inet/netinet.o + -Mt17 + ../inet/netmbuf.o ../inet/netsock.o + -Md18 + ../inet/netinet.o ../inet/netmbuf.o ../inet/netsock.o + -Mb19 + ../inet/netmbuf.o + ";
+char	*netlib = " ../inet/LIB1 ../inet/LIB2 ../inet/netinet.o ../inet/netmbuf.o ../inet/netsock.o ";
 
 int	clean();
 
@@ -60,13 +65,17 @@ char **argv;
 {
 	argc--;
 	argv++;
-	if (argc == 1 || argc > 4) {
+	if (argc > 5) {
 usage:
-		printf("Usage: sysgen [-f filename] [-d {11,11P,21,21P,22,31,31P,32}]\n");
+		printf("Usage: sysgen [-n] [-f filename] [-d {11,11P,21,21P,22,31,31P,32}]\n");
 		exit(-1);
 	}
 	while (argc > 0) {
-		if (strcmp(*argv, "-f") == 0) {
+		if (strcmp(*argv, "-n") == 0) {
+			net = 1;
+		} else if (argc < 2) {
+			goto usage;
+		} else if (strcmp(*argv, "-f") == 0) {
 			argv++;
 			argc--;
 			strcpy(name, *argv);
@@ -101,6 +110,12 @@ usage:
 			while (getchar() != '\n')
 				;
 		disks();
+		if (net == 0)
+			network();
+	}
+	if (net && access("../inet/LIB1", 4) == -1) {
+		printf("sysgen: the modules of the network are not in ../inet\n");
+		exit(1);
 	}
 	configure();
 }
@@ -139,6 +154,25 @@ disks()
 	}
 }
 
+network()
+{
+	char c;
+
+	for (;;) {
+		printf("\nDo you want to support the network (TCP/IP) ? (y or n): ");
+		c = getchar();
+		while (getchar() != '\n')
+			;
+		if (c == 'y') {
+			net = 1;
+			break;
+		} else if (c == 'n')
+			break;
+		else
+			printf("please answer: (y or n)\n");
+	}
+}
+
 /* the modules by the answers */
 configure()
 {
@@ -150,7 +184,9 @@ configure()
 	strcpy(command, "sld -Ns -o ");
 	strcat(command, name);
 	strcat(command, " -e start -X -i -Ms62 ");
-	strcat(objs, "z.o mch.o ver.o ../fpe/fpe.o ");
+	if (net)
+		strcat(command, netseg);
+	strcat(objs, net ? "z.o ../inet/mch.o ver.o ../fpe/fpe.o " : "z.o mch.o ver.o ../fpe/fpe.o ");
 	if (dflag == 0) {
 		for (;;) {
 			printf("\nDo you have a nine track ");
@@ -216,9 +252,14 @@ configure()
 			}
 		}
 		if (icp) {
-			strcat(command, "event.icp.o conf1.o conf2.icp.o ");
+			strcat(command, net ? "event.icp.o ../inet/conf1.o conf2.icp.o " : "event.icp.o conf1.o conf2.icp.o ");
 			strcat(objs, "../icp/zpd/icp.o ");
-			protocol(ittyt, ittyo, ittyd);
+			if (net) {
+				/* itty.o is compiled for the terminals of a kernel without the network */
+				printf("\n%s: not together with the network\n", ittyt);
+				strcat(objs, ittyd);
+			} else
+				protocol(ittyt, ittyo, ittyd);
 			protocol(ilpt, ilpo, ilpd);
 			protocol(x25t, x25o, x25d);
 			protocol(bsct, bsco, bscd);
@@ -228,7 +269,7 @@ configure()
 			protocol(aptt, apto, aptd);
 			protocol(bs3t, bs3o, bs3d);
 		} else {
-			strcat(command, "event.nicp.o conf1.o conf2.nicp.o ");
+			strcat(command, net ? "event.nicp.o ../inet/conf1.o conf2.nicp.o " : "event.nicp.o conf1.o conf2.nicp.o ");
 			noicp();
 		}
 		printf("\nDo you wish to add any ");
@@ -258,7 +299,7 @@ configure()
 	} else {
 		strcat(command, "event.nicp.o ");
 		strcat(objs, "../dev/mt.d.o ../dev/lpr.o ../dev/ct.o ");
-		strcat(objs, "conf1.o conf2.nicp.o ");
+		strcat(objs, net ? "../inet/conf1.o conf2.nicp.o " : "conf1.o conf2.nicp.o ");
 		noicp();
 	}
 	if (md)
@@ -273,7 +314,7 @@ configure()
 		strcat(objs, "../dev/smd.o ");
 	else
 		strcat(objs, "../dev/smd.d.o ");
-	strcat(objs, " ../sys/LIB1 ../dev/LIB2 ");
+	strcat(objs, net ? netlib : " ../sys/LIB1 ../dev/LIB2 ");
 	build();
 }
 
@@ -285,7 +326,7 @@ build()
 	printf("making %s\n", name);
 	if (access("ver.o", 4) == -1)
 		vermade = 1;
-	if (access("z.o", 4) == -1)
+	if (net || access("z.o", 4) == -1)
 		zmade = 1;
 	signal(2, clean);
 	signal(3, clean);
@@ -301,8 +342,8 @@ build()
 		unlink("ver.c");
 	}
 	if (zmade) {
-		printf("%s\n", "scc -c z.c");
-		if (system("scc -c z.c ")) {
+		printf("%s\n", net ? "scc -c -DINET z.c" : "scc -c z.c");
+		if (system(net ? "scc -c -DINET z.c " : "scc -c z.c ")) {
 			printf("sysgen: compile failed\n");
 			clean();
 			return;

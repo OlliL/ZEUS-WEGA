@@ -200,9 +200,16 @@ d1:
 	endif
 endif
 
+set mk=make.wega
+if ( -e ../inet/make.net ) then
+	echo -n "Do you want to support the network (TCP/IP) ? : "
+	set i=`gets`
+	if ($i == 'y') set mk=../inet/make.net
+endif
+
 echo New wega is building now !  Wait a minute !
 
-make -i -f make.wega
+make -i -f $mk
 if ($status == 0) then
 	echo New wega : `pwd`/wega
 endif
