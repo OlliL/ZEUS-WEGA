@@ -52,13 +52,13 @@ $nonsegmented
   constant
  
 	SEGMENT_00 := %0000
-	SEGMENT_03 := %0003
 	SEGMENT_62 := %003E
 	SEGMENT_63 := %003F
  
 	BREAK := %00
 	STACK := %F800
 	MEMBOOT:= %0300		!030000 Beginn boot im RAM!
+	MEMHIGH:= %0700		!070000 the same with 512 KB and more: the kernel with the network is longer than 192 KB!
  
   constant	!System Calls!
  
@@ -72,6 +72,7 @@ $nonsegmented
   global
  
 	_codemmu word := CODE_MMU
+	_membas word := MEMBOOT	!where boot is: MEMBOOT or MEMHIGH!
 	_datammu word := DATA_MMU
 	_stakmmu word := STACK_MMU
 	_myseg word   := SEGMENT_63	!Segm Nr boot Progr!
@@ -227,7 +228,24 @@ sys5:	ld	r0, #%C000
 	ld	r5, r15		!Adr Daten im Stack!
 	calr	init_mmus	!Ausgabe an alle 3 MMU'S!
  
-	ld	@r15, #MEMBOOT	!Basisadr 030000, Laenge,Attribute wie vor!
+!is there memory at 070000? write and read back, as the monitor does (the MMUs are still off)!
+	ld	r4, #MEMHIGH
+	ld	r6, r4		!the segment in the high byte!
+	ld	r7, #%8000
+	ld	r0, #%C000
+	ldctl	FCW, r0		!segmented & system mode!
+!$segmented!
+	ld	@r6, r4
+	ld	r5, @r6
+	ld	r0, #%4000
+	ldctl	FCW, r0
+!$nonsegmented!
+	cp	r5, r4
+	jr	z, memhi
+	ld	r4, #MEMBOOT
+memhi:	ld	_membas, r4
+ 
+	ld	@r15, r4	!Basisadr 030000 or 070000, Laenge,Attribute wie vor!
 				!Beginn der echten MEM Adr fuer boot!
 	ld	r6, #SEGMENT_63
 	ld	r5, r15
@@ -236,7 +254,9 @@ sys5:	ld	r0, #%C000
 	inc	r15, #%04
  
 !Monitor und Boot programm von segment 0 nach 03!
-	ld	r7, #SEGMENT_03
+	ld	r7, _membas
+	exb	rh7, rl7
+	and	r7, #%00FF	!segment 3 or 7!
 	ldk	r6, #%0
 	ld	r5, r6
 	ld	r4, r6
@@ -326,7 +346,7 @@ start4:
 	ld	_numterm, r5
 	ld	_manboot, r4	!0=autom. boot!
 	ldk	r0, #%0
-	ld	r1, #MEMBOOT
+	ld	r1, _membas
 	slll	rr0, #%08	!*256 030000 = Beginn boot!
 	ldl	_bsbase, rr0
     end start1	!Programm lauft nach __ret weiter!

@@ -17,8 +17,9 @@ sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import paths  # noqa: E402
 import wegafs as W  # noqa: E402
 
-# name of the kernel, block of /usr and of the root on the disk with their sizes, the geometry; None: from the kernel's table
-SYS = {'zeus': ('zeus', (0, 12000), (15200, 6000), '1024,8,32')}
+# block of /usr and of the root on the disk with their sizes (WEGA: md_sizes of the kernel, behind the first track); the geometries
+SYS = {'zeus': (0, (0, 12000), (15200, 6000)), 'wega': (1, (0, 13000), (16000, 7000))}
+GEO = {262144: (1024, 8, 32), 92160: (1024, 5, 18), 294912: (1024, 16, 18)}
 ETC = 'arp ftpusers hosts ifconfig inetd.conf netstart networks protocols rc_csh route services slattach'.split()
 
 
@@ -30,14 +31,14 @@ def main():
     ap.add_argument('-f', dest='file', action='append', default=[])
     ap.add_argument('-e', dest='empty', action='append', default=[])
     a = ap.parse_args()
-    if a.system == 'wega':
-        import mkdisk_wega_parts as P
-        SYS['wega'] = P.PARTS
-    kern, usr, root, geo = SYS[a.system]
+    kern = a.system
+    track, usr, root = SYS[kern]
     rd = lambda p: open(p, 'rb').read()  # noqa: E731
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(a.out))) as tmp:
         raw = os.path.join(tmp, 'raw')
         subprocess.run([paths.CHDMAN, 'extracthd', '-i', a.base, '-o', raw], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        geo = GEO[os.path.getsize(raw) // W.BSIZE]
+        usr, root = ((o + track * geo[1] * geo[2], n) for o, n in (usr, root))
         fs = {}
         with open(raw, 'rb') as f:
             for name, (off, size) in (('usr', usr), ('root', root)):
@@ -83,7 +84,7 @@ def main():
                 fs[name].save()
                 f.seek(off * W.BSIZE)
                 f.write(rd(os.path.join(tmp, name))[:size * W.BSIZE])
-        subprocess.run([paths.CHDMAN, 'createhd', '-f', '-i', raw, '-o', a.out, '-chs', geo, '-ss', '512', '-c', 'none'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([paths.CHDMAN, 'createhd', '-f', '-i', raw, '-o', a.out, '-chs', '%d,%d,%d' % geo, '-ss', '512', '-c', 'none'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print('netdisk: %s, free blocks: / %d, /usr %d' % (a.out, *(W.be(fs[x].sb, W.SB_TFREE, 4) for x in ('root', 'usr'))))
 
 

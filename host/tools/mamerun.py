@@ -102,7 +102,7 @@ class Session:
         self.srv.listen(1)
         port = self.srv.getsockname()[1]
         args = [MAME, machine, '-rompath', os.path.join(work, 'roms') + ';' + ROMS, '-video', 'none', '-sound', 'none', '-seconds_to_run', str(seconds),
-                '-rs232', 'null_modem', '-bitb', 'socket.127.0.0.1:%d' % port, '-autoboot_script', lua, '-nothrottle']
+                '-rs232', 'null_modem', self.console_bitb(extra), 'socket.127.0.0.1:%d' % port, '-autoboot_script', lua, '-nothrottle']
         for n, mfi in self.flop.items():
             args += ['-flop%d' % n, mfi]
         if hard:
@@ -116,6 +116,11 @@ class Session:
         self.conn.settimeout(0.2)
         self.buf = b''
         self.console = open(os.path.join(work, 'console.log'), 'wb', buffering=0)
+
+    @staticmethod
+    def console_bitb(extra):
+        """the option of the console's socket: with a second null_modem in EXTRA (-tty2 null_modem -bitb1 SOCKET) they are numbered"""
+        return '-bitb2' if '-bitb1' in extra else '-bitb1' if '-bitb2' in extra else '-bitb'
 
     def _pump(self):
         try:

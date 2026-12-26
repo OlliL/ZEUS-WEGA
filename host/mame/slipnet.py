@@ -19,7 +19,9 @@ import time
 END, ESC, ESC_END, ESC_ESC = 0o300, 0o333, 0o334, 0o335
 FIN, SYN, RST, PSH, ACK, URG = 1, 2, 4, 8, 16, 32
 NEW_C, NEW_I, TCP_PUSH, NEW_S, NEW_A, NEW_W, NEW_U = 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01
-SPECIAL = NEW_S | NEW_A | NEW_W | NEW_U
+ECHOED = NEW_S | NEW_W | NEW_U			# SPECIAL_I of the RFC: a typed character and its echo, S and A by the last length
+ONEWAY = NEW_S | NEW_A | NEW_W | NEW_U		# SPECIAL_D: data in one direction, S by the last length
+SPECIAL = ONEWAY
 
 
 def cksum(b):
@@ -91,12 +93,12 @@ class Vj:
             # nothing changed: a sent-again packet or a window probe, unless the last one was an ACK without data and this one has data
             if not (len(data) and olen == 0):
                 return self.uncompressed(slot, key, ip, th, data)
-        elif ch in (SPECIAL, SPECIAL & ~NEW_U):
+        elif ch in (ECHOED, ONEWAY):
             return self.uncompressed(slot, key, ip, th, data)
         elif ch == NEW_S | NEW_A and ds == da == olen:
-            ch, out = SPECIAL, b''
+            ch, out = ECHOED, b''
         elif ch == NEW_S and ds == olen:
-            ch, out = SPECIAL & ~NEW_U, b''
+            ch, out = ONEWAY, b''
         di = be(ip, 4, 2) - be(oi, 4, 2) & 0xffff
         if di != 1:
             out += enc(di)
@@ -171,10 +173,10 @@ class Vj:
         def add(b, o, n, v):
             b[o:o + n] = (int.from_bytes(b[o:o + n], 'big') + v & (1 << 8 * n) - 1).to_bytes(n, 'big')
         try:
-            if t & SPECIAL == SPECIAL:
+            if t & SPECIAL == ECHOED:
                 add(th, 8, 4, olen)
                 add(th, 4, 4, olen)
-            elif t & SPECIAL == SPECIAL & ~NEW_U:
+            elif t & SPECIAL == ONEWAY:
                 add(th, 4, 4, olen)
             else:
                 if t & NEW_U:
