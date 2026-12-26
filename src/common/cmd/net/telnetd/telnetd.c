@@ -1158,11 +1158,25 @@ mode(on, off)
 	int on, off;
 {
 	struct sgttyb b;
+#ifdef Z8000
+	int old;
+#endif
 
 	ptyflush();
 	ioctl(pty, TIOCGETP, &b);
+#ifdef Z8000
+	old = b.sg_flags;
+#endif
 	b.sg_flags |= on;
 	b.sg_flags &= ~off;
+#ifdef Z8000
+	/*
+	 * TIOCSETP throws away what waits for output. At the start the modes are right already; on a busy machine
+	 * login has written its prompt before this process comes here, and the prompt was lost.
+	 */
+	if (b.sg_flags == old)
+		return;
+#endif
 	ioctl(pty, TIOCSETP, &b);
 }
 
