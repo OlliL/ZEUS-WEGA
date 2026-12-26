@@ -31,9 +31,9 @@ Floppies of WEGA 3.21 (facts: Known):
 
 Release:
 
-7. [x] The changelog checked against all commits, its head moved on (ISS-9). Done 2026-12-26, up to `0495851a8`.
-8. [x] The full run (CHECK-4), repeated after a repair until it is green (owner 2026-12-26). Green 2026-12-26 on `f49d20bcc`.
-9. [x] The images of the release from that commit: `make release`; both systems boot in MAME. Done 2026-12-26: 18 ZIPs, the two disks of WEGA and the two of ZEUS boot.
+7. [x] The changelog checked against all commits, its head moved on (ISS-9). Done 2026-12-26, up to `570168b9e`.
+8. [x] The full run (CHECK-4), repeated after a repair until it is green (owner 2026-12-26). Green 2026-12-26 on `570168b9e`.
+9. [x] The images of the release from that commit: `make release`; both systems boot in MAME. Done 2026-12-26: 18 ZIPs from `570168b9e`. All four disks booted in MAME as built from `f49d20bcc`; since then only the version texts of the kernel of WEGA changed, those disks the owner boots.
 
 Acceptance, by the owner alone, before the merge (each takes more than 12 hours, also with `-nothrottle`; Claude never starts them, owner 2026-12-26); from a copy of the disk, MAME writes into it:
 
@@ -68,3 +68,4 @@ The end:
 - 2026-12-25: planned.
 - 2026-12-26 (owner): `make release`, the expected lists, the two disks of ZEUS and `OPEN_ZEUS` moved to 270.
 - 2026-12-26: steps 5 to 9 done; what is left is the owner's: the native builds (10 to 12), then the merge, the tag, the push.
+- 2026-12-26 (owner): the kernel of WEGA said Release 3.2, Version 3.1 4/5; now 3.21 and SYS III, as ZEUS. Steps 8 and 9 again, without MAME (the owner boots the disks himself).
