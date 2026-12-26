@@ -15,11 +15,11 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | [lib](#lib) | 30 | 8 | 22 | 0 | 0 | 0 |
 | [usr/bin](#usr-bin) | 145 | 3 | 141 | 0 | 1 | 0 |
 | [usr/lib](#usr-lib) | 197 | 99 | 97 | 0 | 0 | 1 |
-| [usr/sys](#usr-sys) | 28 | 17 | 11 | 0 | 0 | 0 |
+| [usr/sys](#usr-sys) | 28 | 15 | 13 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 12 | 3 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 11 | 75 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 467 | 39 | 0 | 0 | 0 |
-| **all** | 1197 | 641 | 554 | 0 | 1 | 1 |
+| **all** | 1197 | 639 | 556 | 0 | 1 | 1 |
 
 <a id="root"></a>
 ## root
@@ -634,7 +634,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/sys/conf/make.wega` | text | `src/wega/uts/conf` | partial | - | - |
 | `usr/sys/conf/mch.o` | binary E607 | `src/wega/uts/conf` | partial | as | n/a (object) |
 | `usr/sys/conf/u.o` | binary E607 | `src/wega/uts/conf` | partial | as | n/a (object) |
-| `usr/sys/conf/ver.c+` | text | `src/wega/uts/conf` | exact | - | - |
+| `usr/sys/conf/ver.c+` | text | `src/wega/uts/conf` | partial | - | - |
 | `usr/sys/conf/wpar.c` | text | `src/wega/uts/conf` | partial | - | - |
 | `usr/sys/conf/wpar.o` | binary E607 | `src/wega/uts/conf` | partial | scc | n/a (object) |
 | `usr/sys/dev/LIB2` | archive | `src/wega/uts/dev` | partial | scc, as, sccvk, cas | n/a (archive) |
@@ -650,7 +650,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/sys/dev/udev6.c` | text | `src/wega/uts/dev` | exact | - | - |
 | `usr/sys/h/mdsize.h` | text | `src/wega/uts/h` | exact | - | - |
 | `usr/sys/h/sysparm.h` | text | `src/wega/uts/h` | partial | - | - |
-| `usr/sys/h/ver.h` | text | `src/wega/uts/h` | exact | - | - |
+| `usr/sys/h/ver.h` | text | `src/wega/uts/h` | partial | - | - |
 | `usr/sys/sys/LIB1` | archive | `src/common/uts/sys` | partial | sccvl | n/a (archive) |
 
 <a id="usr-other"></a>

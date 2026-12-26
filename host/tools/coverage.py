@@ -62,7 +62,7 @@ SOURCE = {'bin/cc': 'cmd/cc', 'bin/scc': 'cmd/cc', 'bin/cas': 'cmd/cas', 'bin/ld
           'lib/libc.a': 'lib/libc', 'lib/crt0.o': 'lib/libc/nonseg/csu', 'lib/slibc.a': 'lib/libc', 'lib/scrt0.o': 'lib/libc/seg/csu', 'etc/dump': 'cmd/dump.c', 'etc/dumpdir': 'cmd/dumpdir.c',
           'etc/restor': 'cmd/restor.c', 'etc/umfs': 'cmd/mfs.sh', 'etc/mlf': 'cmd/mlf.sh',
           'etc/makelost+found': 'cmd/mlf.sh',
-          'usr/lib/spell': 'cmd/spell'}
+          'usr/lib/spell': 'cmd/spell', 'usr/lib/learn/tee': 'cmd/learn/tee.c'}
 
 
 def files(root):
@@ -172,7 +172,11 @@ def find_source(rel):
 
 
 def data_source(rel):
-    """data that a loop of the Makefile installs by whole directories: the lessons of learn (some by system), the lists of quiz"""
+    """data that a loop of the Makefile installs by whole directories: the lessons of learn (some by system), the lists of quiz;
+    the empty files"""
+    with open(os.path.join(SRC, 'common/etc/empty')) as f:	# the files made empty: a list, "MODE PATH" a line
+        if rel in [l.split()[1] for l in f if l.strip()]:
+            return 'common/etc/empty'
     for pre, dirs in (('usr/lib/learn/', ('zeus/cmd/learn/lessons/' if ZEUS else 'wega/cmd/learn/lessons/', 'common/cmd/learn/lessons/')),
                       ('usr/games/', ('common/cmd/games/',))):
         for d in dirs if rel.startswith(pre) else ():
