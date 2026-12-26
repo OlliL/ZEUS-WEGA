@@ -15,7 +15,7 @@ has too those of its tape, owner 2026-12-23), what lies in the packages for /z a
 floppy (NAME.z) and unpacked in TREE and in the list. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
 i-node in the column links as `=PATH` on every further name.
 ZEUS: everything comes from the tape: the four dumps restored one over the other, then the nine packages; every file is held against ROOT
-(ZEUS_ROOT) as well, whose modes are not those of ZEUS: it was unpacked with the right to read for all (0751 is 0755 there, 366 files). check leaves out the devices and the lists .contents, which make install does not make (host/tools/zeuscmp.py), and lost+found. A directory without mode and owner: only a package needs it, tar makes it."""
+(ZEUS321_ROOT) as well, whose modes are not those of ZEUS: it was unpacked with the right to read for all (0751 is 0755 there, 366 files). check leaves out the devices and the lists .contents, which make install does not make (host/tools/zeuscmp.py), and lost+found. A directory without mode and owner: only a package needs it, tar makes it."""
 import csv
 import hashlib
 import io
@@ -273,7 +273,7 @@ def main():
     a = sys.argv[1:]
     if a[:1] == ['--zeus']:
         if a[1:2] == ['write'] and len(a) <= 4:
-            return write_zeus(a[2] if len(a) > 2 else os.path.join(paths.MAME_S8000, 'tapes/images/zeus-3.21-install.tap'), a[3] if len(a) > 3 else paths.ZEUS_ROOT)
+            return write_zeus(a[2] if len(a) > 2 else os.path.join(paths.MAME_S8000, 'tapes/images/zeus-3.21-install.tap'), a[3] if len(a) > 3 else paths.ZEUS321_ROOT)
         if a[1:2] == ['check'] and len(a) == 3:
             return check(a[2], LISTZ)
         if a[1:2] == ['tape'] and len(a) == 3:

@@ -2,7 +2,7 @@
 
 ## Status
 
-open, active on the branch `zeus321update` (275 goes on at the same time on `zeus321`). Planned 2026-12-22 (increment 200), divided into 280 to 292 on 2026-12-26 (owner).
+done 2026-12-26 on the branch `zeus321update` (275 goes on at the same time on `zeus321`). Planned 2026-12-22 (increment 200), divided into 280 to 292 on 2026-12-26 (owner).
 
 ## Goal
 
@@ -50,9 +50,9 @@ Measured 2026-12-26: the originals of the update against `tmp/zeus321_root`, cod
 
 ## Steps
 
-1. [ ] A script makes `tmp/zeus321update_root` from `tmp/zeus321_root` and the tar of the update; its path in `paths.sh`, `paths.py`. `tmp/zeus321_root` stays as it is.
-2. [ ] checkall, coverage and `host/OPEN_ZEUS` can use it; 3.21 without the update stays possible until 282 is done (its proof).
-3. [ ] `checkall.sh -b` with `NAME=update`.
+1. [x] A script makes `tmp/zeus321update_root` from `tmp/zeus321_root` and the tar of the update; its path in `paths.sh`, `paths.py`. `tmp/zeus321_root` stays as it is.
+2. [x] checkall, coverage and `host/OPEN_ZEUS` can use it; 3.21 without the update stays possible until 282 is done (its proof).
+3. [x] `checkall.sh -b` with `NAME=update`.
 
 The increments: [282](282-zeus321-toolchain-old.md) the tool chain of 3.21 into `old/`, [284](284-update-libraries.md) the libraries, [286](286-update-compiler.md) the compiler, [288](288-update-programs.md) the programs,
 [290](290-update-kernel.md) the kernel, [292](292-update-release.md) the tapes, the release, the tag.
@@ -72,3 +72,7 @@ The increments: [282](282-zeus321-toolchain-old.md) the tool chain of 3.21 into 
 
 - 2026-12-22: planned.
 - 2026-12-26: the inventory (Known); divided into 280 to 292 (owner).
+- 2026-12-26: `host/tools/zeusupdate.py` makes `tmp/zeus321update_root` (`ZEUS_ROOT` now; 3.21 without the update is `ZEUS321_ROOT`). Its `ar r` into `LIB1` and `slibc.a` was compared with the `ar` of ZEUS under the emulator: the same but for uid and gid of the test files.
+  `checkall.sh -b` (`NAME=update`): 1826 identical, 35 open, 0 failed. The same install tree against 3.21 without the update: 1847 identical, 0 open, 0 failed; as a check of its own `CHECK_ZEUS=3.21 checkall.sh -b` (for 282; this mode has not run yet).
+  No corpora have run with the new root.
+  Open: `coverage.py --zeus` stops with "compiler or source not found" (36 lines, `usr/games`, `usr/lib/learn` and others), the same with the root of 3.21 and with the new one, so not caused by it; cause not looked for. `host/COVERAGE_ZEUS.md` is not renewed; needed at the next END-2.

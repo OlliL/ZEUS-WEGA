@@ -61,7 +61,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 270 | [ZEUS and WEGA 3.21: `make release` (the tape, the disks, the expected lists)](270-zeus-release.md) | done 2026-12-26 |
 | 272 | [ZEUS 3.21: the sources of what the tape still takes from the original](272-zeus-tape-sources.md) | done |
 | 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open, active; steps 1 to 9 done |
-| 280 | [ZEUS 3.21 UPDATE: the frame, and the plan of its increments](280-zeus-update.md) | open, active on the branch `zeus321update` |
+| 280 | [ZEUS 3.21 UPDATE: the frame, and the plan of its increments](280-zeus-update.md) | done (branch `zeus321update`) |
 | 282 | [The tool chain of ZEUS 3.21 as an old version (vx)](282-zeus321-toolchain-old.md) | open (after 280) |
 | 284 | [ZEUS 3.21 UPDATE: the libraries](284-update-libraries.md) | open (after 282) |
 | 286 | [ZEUS 3.21 UPDATE: the compiler, cas and sld](286-update-compiler.md) | open (after 284) |

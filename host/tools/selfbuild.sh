@@ -1,6 +1,6 @@
 #!/bin/sh
 # selfbuild.sh: the build of src with nothing but the sources of the repository (increments 180, 265), for checkall.sh and release.sh. No tool, library or
-# file of tmp/wega31_root or tmp/zeus321_root: the tools of the system are those of 3.21, the C99 tools of host/ (hbin.sh); under the emulator run only the
+# file of tmp/wega31_root, tmp/zeus321_root or tmp/zeus321update_root: the tools of the system are those of 3.21, the C99 tools of host/ (hbin.sh); under the emulator run only the
 # old compilers, made from old/ in stage1, and what a Makefile starts itself.
 #
 #   selfbuild.sh tools DIR TREE EMU          TREE: a copy of src, old and host in which nothing is built yet (host/PLZ is added when it is empty). Makes
@@ -22,7 +22,7 @@ what=$1
 B=`mkdir -p "$2" && cd "$2" && pwd -P` || exit 1
 shift 2
 # nothing of the originals: whoever calls may have them in the environment
-unset WEGA ZEUS_ROOT OLDROOT Z8K_OVERLAY
+unset WEGA ZEUS_ROOT ZEUS321_ROOT OLDROOT Z8K_OVERLAY
 WEGA_ROOT=$B/boot
 RUN=hrun	# hbin.sh: cpp, lint1, cp and the generators of the host, the rest by wrun
 export WEGA_ROOT RUN

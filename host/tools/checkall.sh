@@ -10,7 +10,7 @@
 #   2. make install PREFIX=CHECK_TMP/install: the WEGA build (not compared byte by byte since increment 210); every file
 #      host/COVERAGE.md has as exact or partial must be there
 #      (host/tools/covcheck.py; a file not listed yet is no error); then cas compiled by vc (sccvc of OLDROOT) against /bin/cas;
-#      the ZEUS build (make install VARIANT=zeus) against the root of ZEUS 3.21 (ZEUS_ROOT, host/tools/zeuscmp.py): every file
+#      the ZEUS build (make install VARIANT=zeus) against the root of ZEUS 3.21 with its update (ZEUS_ROOT, host/tools/zeuscmp.py): every file
 #      byte-identical or in host/OPEN_ZEUS (kept by hand; one in it that is identical now fails);
 #   3. the corpora of compare/CORPORA (host/tools/corpus.sh, side by side; host/recon/corpusrun.py: the prepared inputs and the
 #      results are kept in the store .corpus of the working tree, by keys of their contents), every candidate: the WEGA program
@@ -27,6 +27,8 @@
 # its keys are by content). A second run in a directory that a living run uses stops with exit status 2.
 #
 # Environment: WEGA (the WEGA 3.1 tree), CHECK_TMP (default /tmp/wega_check, or /tmp/wega_check.NAME, a local disk),
+# CHECK_ZEUS=3.21 (-b only: the ZEUS build against ZEUS 3.21 without the update, ZEUS321_ROOT, and no file may differ, host/OPEN_ZEUS is not read: the
+# proof of increment 282, before the sources take the update),
 # CHECK_NAME, CHECK_PATCH, MAKEJOBS (default -j<cores>), CHECK_CORPORA (how many corpora run at a time, default half the cores), CHECK_JOBS (jobs of each corpus: 2 up to 8 cores, else 4), CORPUS_NOCACHE=1 (the corpora ignore the store: make checkall-nocache),
 # CORPUS_DB (the store of the corpora, default .corpus; on a case-sensitive file system), CHECK_KEEP=1 (keep CHECK_TMP after a run that passed; it is removed then, and kept after a failure or with -b).
 
@@ -38,6 +40,15 @@ if [ "$1" != -b ] && [ -z "$CHECK_FULL" ]; then
 	echo "checkall: nothing run. checkall.sh -b, or CHECK_FULL='REASON' checkall.sh for all corpora: host/HOWTO_reconstruct.md, chapter 8 (CHECK)" >&2
 	exit 2
 fi
+ZOPEN=host/OPEN_ZEUS
+case "$CHECK_ZEUS" in
+'') ;;
+3.21)
+	[ "$1" = -b ] || { echo "checkall: CHECK_ZEUS=3.21 is for -b only: the corpora compare with the update" >&2; exit 2; }
+	ZEUS_ROOT=$ZEUS321_ROOT
+	ZOPEN= ;;
+*)	echo "checkall: CHECK_ZEUS=$CHECK_ZEUS: only 3.21" >&2; exit 2 ;;
+esac
 WEGA=${WEGA:-$WEGA_ROOT}
 WEGA=`cd $WEGA && pwd`
 # the umask of the owner's shell: z8k-emu tests/openflags.out expects a created file with mode 664
@@ -267,7 +278,7 @@ else
 fi
 stamp '2 the install root of WEGA'
 
-# ZEUS 3.21 (increment 207): the ZEUS build (src/common and src/zeus, make install VARIANT=zeus) against the root of ZEUS, the
+# ZEUS 3.21 (increments 207, 280): the ZEUS build (src/common and src/zeus, make install VARIANT=zeus) against the root of ZEUS, the
 # files not yet byte-identical in host/OPEN_ZEUS (kept by hand). The objects of src/common are those of the build above; those
 # whose source differs by system (#ifdef ZEUS) depend on vdef (src/vdef.sh) and are made again for ZEUS here.
 IZ=$T/install.zeus
@@ -277,7 +288,7 @@ if build make -C $B/src install VARIANT=zeus VDEF=-DZEUS PREFIX=$IZ MAKEARGS="$J
 	ZR=`sh $HERE/wegaroot.sh zeus` || ZR=
 	if [ -z "$ZR" ]; then
 		result 'ZEUS root' fail 'root of ZEUS (wegaroot.sh zeus)'
-	elif python3 $HERE/zeuscmp.py $IZ $ZR $T/tree/WEGA/host/OPEN_ZEUS > $T/zeuscmp.txt; then
+	elif if [ -n "$ZOPEN" ]; then cp $T/tree/WEGA/$ZOPEN $T/zeus.open; else : > $T/zeus.open; fi; python3 $HERE/zeuscmp.py $IZ $ZR $T/zeus.open > $T/zeuscmp.txt; then
 		result 'ZEUS 3.21' ok "`tail -1 $T/zeuscmp.txt | sed 's/^zeuscmp: //'`"
 	else
 		result 'ZEUS 3.21' fail "`grep -v '^zeuscmp:' $T/zeuscmp.txt | head -4 | tr '\n' ' '`(all: $T/zeuscmp.txt)"

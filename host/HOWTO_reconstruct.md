@@ -25,7 +25,7 @@ Marks: **[script]** a script enforces it; **[could]** a script could, none does 
 
 ## 1 General (GEN)
 
-- **GEN-1** The goal: `make install` of the ZEUS build gives the original of ZEUS 3.21 (`ZEUS_ROOT`); `cmp` is the only proof. Files not yet identical stand in
+- **GEN-1** The goal: `make install` of the ZEUS build gives the original of ZEUS 3.21, on `zeus321update` with its update installed (`ZEUS_ROOT`, made by `host/tools/zeusupdate.py`; 280); `cmp` is the only proof. Files not yet identical stand in
   `host/OPEN_ZEUS`; the plan: `host/increments/README.md`, the work list: `host/ZEUSPKG.md`.
 - **GEN-14** Of the media only the official ones are byte-identical with their original (ZEUS 3.21: the installation tape). A disk has no original: comparing disks is a means to find faults in our
   parts, never a goal or a condition of an increment (owner 2026-12-25).
