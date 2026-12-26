@@ -63,7 +63,12 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 275) |
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | open (after 280) |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 300) |
-| 400 | [ZEUS/WEGA 4.0: the network of 2.11BSD](400-network.md) | active on the branch `zeus40` (the concept; kernel, programs and sysgen written, not booted) |
+| 400 | [ZEUS/WEGA 4.0: the network of 2.11BSD](400-network.md) | done 2026-12-26 (branch `zeus40`: the concept, and the network itself; it has run in MAME) |
+| 410 | [ZEUS/WEGA 4.0: the network measured and tried hard in MAME](410-network-measure.md) | active on the branch `zeus40` |
+| 420 | [ZEUS/WEGA 4.0: corpora of the network programs](420-network-corpora.md) | open (after 410) |
+| 430 | [ZEUS/WEGA 4.0: the network on the real machine](430-network-real-machine.md) | open (waits for the machine) |
+| 440 | [ZEUS/WEGA 4.0: together with 3.3, and the release](440-network-merge-33.md) | open (after 310) |
+| 450 | [ZEUS/WEGA 4.0: Ethernet](450-network-ethernet.md) | open (later) |
 
 ## For the next session (written 2026-12-24; take out what is done)
 

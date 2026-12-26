@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2). Steps 1 to 12 done; the concept, `concepts/network.md`, is accepted (owner, 2026-12-26). The network is built for ZEUS and WEGA and has run in MAME on both, not on a real machine ("The first system"). Left: step 13, cutting what is open (`concepts/network.md` 9.5) into increments. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+done 2026-12-26, on the branch `zeus40` (worktree of its own, GIT-2). The concept, `concepts/network.md`, is accepted (owner). The network is built for ZEUS and WEGA and has run in MAME on both, not on a real machine ("The first system"). What is open is cut into 410 to 450. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -66,7 +66,7 @@ Expected, to be proved in the concept:
    This file stays the record of measurements and decisions.
 11. [x] **How it is tested.** Done 2026-12-26: `concepts/network.md` 9.4. The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
 12. [x] **Where it stands in the tree.** Done 2026-12-26: `concepts/network.md` 9.1 to 9.3. Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.
-13. [ ] **The increments of the implementation.** Nearly all is built already; what is left stands in `concepts/network.md` 9.5, to be cut into increments with the owner. Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
+13. [x] **The increments of the implementation.** Done 2026-12-26: nearly all is built already; what is left (`concepts/network.md` 9.5) is in 410 to 450 (owner). Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
 
 ## Segments and memory
 
@@ -725,6 +725,7 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 
 ## Log
 
+- 2026-12-26: step 13 done, the increments 410 to 450; this one is done.
 - 2026-12-26: the concept document is complete (parts 7 and 9 added) and accepted by the owner.
 - 2026-12-26: `concepts/network.md` and its pictures compared with the sources and corrected; found: `adb` does not know the longer core file.
 - 2026-12-26: the network is a package of its own on both systems (ZEUS: `net` of `/etc/package`; WEGA: floppies net1, net2); without it `rc_csh` and `sysgen` know nothing of it. `mktape.py --changed` kept the rest of the last block of 3.21 for a file of another size: mended.
