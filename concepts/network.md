@@ -285,9 +285,15 @@ The code of the network has no life of its own; there are three occasions on whi
 
 System call and `netproc` never run at the same time, as the kernel takes the CPU from no process inside the kernel. So only the interrupts need protection (`splimp`): input queue, output queues and the list of free mbufs.
 
-All three use the kernel stack of the process that runs. It is larger than today by 512 bytes:
+All three use the kernel stack of the process that runs. It lies behind `struct user` in the same piece of memory, and this piece grows by 512 bytes for each process:
 
-![Memory map: struct user and kernel stack](network/stack.svg)
+![Memory map: struct user and kernel stack, today and with the network](network/stack.svg)
+
+- `struct user` grows by the signals of BSD, about 200 bytes.
+- The deepest system call needs more than twice as much stack, as `sendto` goes through all blocks down to the line.
+- Interrupts need as much as today: the handling of packets is not on top of them, it is in `netproc`.
+
+Without the 512 bytes more, about 170 bytes would be missing.
 
 ### 4.4 How the blocks talk to each other
 

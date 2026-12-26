@@ -46,15 +46,15 @@
 <text x="98" y="315" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">11</text>
 <rect x="110" y="296" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
 <rect x="110" y="296" width="39" height="28" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="157" y="314" font-size="11.5" fill="#1f2933" text-anchor="start">code of the network, the rest</text>
 <text x="764" y="314" font-size="11" fill="#1f2933" text-anchor="start">about 4 KB</text>
-<text x="860" y="307" font-size="10.5" fill="#5f6b78" text-anchor="start">the rest of the code; room for the driver of</text>
-<text x="860" y="320" font-size="10.5" fill="#5f6b78" text-anchor="start">the Ethernet card</text>
+<text x="860" y="314" font-size="10.5" fill="#5f6b78" text-anchor="start">room for the driver of the Ethernet card</text>
 <text x="98" y="351" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">12</text>
 <rect x="110" y="332" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
 <rect x="110" y="332" width="59" height="28" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="177" y="350" font-size="11.5" fill="#1f2933" text-anchor="start">data and variables of the network</text>
 <text x="764" y="350" font-size="11" fill="#1f2933" text-anchor="start">about 6 KB</text>
-<text x="860" y="343" font-size="10.5" fill="#5f6b78" text-anchor="start">data of the network, tables of the pseudo</text>
-<text x="860" y="356" font-size="10.5" fill="#5f6b78" text-anchor="start">terminals</text>
+<text x="860" y="350" font-size="10.5" fill="#5f6b78" text-anchor="start">also the tables of the pseudo terminals</text>
 <text x="98" y="387" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">13</text>
 <rect x="110" y="368" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
 <rect x="110" y="368" width="349" height="28" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
@@ -63,17 +63,19 @@
 <text x="860" y="386" font-size="10.5" fill="#5f6b78" text-anchor="start">room for more mbufs</text>
 <text x="98" y="443" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">3E</text>
 <rect x="110" y="424" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
-<rect x="715" y="424" width="35" height="28" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="715" y="424" width="35" height="28" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="715" y="424" width="5" height="28" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="707" y="442" font-size="11.5" fill="#1f2933" text-anchor="end">struct user and kernel stack</text>
 <text x="764" y="442" font-size="11" fill="#1f2933" text-anchor="start">3584 bytes</text>
-<text x="860" y="435" font-size="10.5" fill="#5f6b78" text-anchor="start">struct user and kernel stack of the process</text>
-<text x="860" y="448" font-size="10.5" fill="#5f6b78" text-anchor="start">that runs, at the end of the segment</text>
+<text x="860" y="435" font-size="10.5" fill="#5f6b78" text-anchor="start">of the process that runs; at the end of the</text>
+<text x="860" y="448" font-size="10.5" fill="#5f6b78" text-anchor="start">segment, 512 bytes more than today</text>
 <text x="98" y="45" font-size="10.5" fill="#5f6b78" text-anchor="end">segment</text>
 <rect x="20" y="557" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
 <text x="47" y="569" font-size="11" fill="#1f2933" text-anchor="start">kernel of today (size of ZEUS 3.21)</text>
 <rect x="270" y="557" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
 <text x="297" y="569" font-size="11" fill="#1f2933" text-anchor="start">network</text>
 <rect x="375" y="557" width="20" height="15" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
-<text x="402" y="569" font-size="11" fill="#1f2933" text-anchor="start">larger than today (3072)</text>
-<rect x="560" y="557" width="20" height="15" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
-<text x="587" y="569" font-size="11" fill="#1f2933" text-anchor="start">free</text>
+<text x="402" y="569" font-size="11" fill="#1f2933" text-anchor="start">grows by this</text>
+<rect x="490" y="557" width="20" height="15" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="517" y="569" font-size="11" fill="#1f2933" text-anchor="start">free</text>
 </svg>

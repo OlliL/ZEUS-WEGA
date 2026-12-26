@@ -522,9 +522,9 @@ def inside():
 def segments():
     rows = [('0', 65534, KERN, 'code', ''), ('1', 16640, KERN, 'data', ''), ('2', 38400, KERN, 'code', 'room for the additions: netproc, pseudo terminals, select ...'),
             ('3', 65024, KERN, 'variables, buffers of the disks', ''), ('4', 64512, KERN, 'variables', ''), None,
-            ('10', 65536, NET, 'code of the network', ''), ('11', 4000, NET, '', 'the rest of the code; room for the driver of the Ethernet card'),
-            ('12', 6000, NET, '', 'data of the network, tables of the pseudo terminals'), ('13', 35772, NET, 'mbufs', 'room for more mbufs'), None,
-            ('3E', 3584, NEW, '', 'struct user and kernel stack of the process that runs, at the end of the segment')]
+            ('10', 65536, NET, 'code of the network', ''), ('11', 4000, NET, 'code of the network, the rest', 'room for the driver of the Ethernet card'),
+            ('12', 6000, NET, 'data and variables of the network', 'also the tables of the pseudo terminals'), ('13', 35772, NET, 'mbufs', 'room for more mbufs'), None,
+            ('3E', 3584, KERN, 'struct user and kernel stack', 'of the process that runs; at the end of the segment, 512 bytes more than today')]
     g = Svg(1180, 600, 'Segments of the kernel')
     X, W, y = 110, 640, 60
     for k in range(5):
@@ -539,8 +539,11 @@ def segments():
         g.text(X - 12, y + 19, n, 13, anchor='end', bold=True)
         g.rect(X, y, W, 28, '#ffffff', '#9aa5b1', 1)
         g.rect(X + W - w if n == '3E' else X, y, w, 28, c)
-        if t:
-            g.text(X + 8, y + 18, t, 11.5)
+        if n == '3E':                               # the new part in front of the part of today
+            g.rect(X + W - w, y, 5, 28, NEW)
+            g.text(X + W - w - 8, y + 18, t, 11.5, anchor='end')
+        elif t:                                     # beside the bar when it is too short
+            g.text(X + (8 if w > 120 else w + 8), y + 18, t, 11.5)
         g.text(X + W + 14, y + 18, f'{size} bytes' if c == KERN or n == '3E' or n == '13' else ('full' if n == '10' else f'about {size // 1000} KB'), 11, INK)
         if note:
             g.text(X + W + 110, y + 18 if len(note) < 48 else y + 11, note if len(note) < 48 else note[:note.rfind(' ', 0, 48)], 10.5, SOFT)
@@ -549,29 +552,39 @@ def segments():
         y += 36
     g.text(X - 12, 45, 'segment', 10.5, SOFT, 'end')
     y = 565
-    for x, c, t in ((20, KERN, 'kernel of today (size of ZEUS 3.21)'), (270, NET, 'network'), (375, NEW, 'larger than today (3072)'), (560, '#ffffff', 'free')):
+    for x, c, t in ((20, KERN, 'kernel of today (size of ZEUS 3.21)'), (270, NET, 'network'), (375, NEW, 'grows by this'), (490, '#ffffff', 'free')):
         g.rect(x, y - 8, 20, 15, c)
         g.text(x + 27, y + 4, t, 11)
     g.save('segments.svg')
 
 
 def stack():
-    g = Svg(1180, 250, 'struct user and kernel stack of a process: 3584 bytes, segment 3E from F200 to FFFF')
-    X, W, y = 20, 1140, 70
-    x = X
-    for n, c, t, u in ((1700, KERN, 'struct user', 'about 1700, of it 200 for the signals of BSD'), (340, '#ffffff', 'to spare', 'about 340'),
-                       (560, OUT, 'interrupts', 'about 560: clock, terminal, one more'), (984, NET, 'deepest system call', 'about 980: sendto down to SLIP')):
-        w = W * n / 3584
-        g.rect(round(x), y, round(w), 60, c)
-        g.text(x + w / 2, y + 35, t, 12.5, anchor='middle', bold=True)
-        k = {'to spare': 0, 'interrupts': 1}.get(t, 0)
-        g.text(x + w / 2, y + 80 + 18 * k, u, 11, anchor='middle')
-        x += w
-    g.line([(X + W, 190), (X + W * 1700 / 3584, 190)])
-    g.text(X + W * 0.74, 208, 'the stack grows in this direction', 11, SOFT, 'middle')
-    g.text(X, 60, 'F200', 11, SOFT)
-    g.text(X + W, 60, 'FFFF', 11, SOFT, 'end')
-    g.text(20, 238, 'Estimated from the frames of the compiled code; a test kernel measures it.', 11, SOFT)
+    g = Svg(1240, 400, 'struct user and kernel stack of a process, segment 3E: today and with the network')
+    X, W = 80, 1140                                 # 3584 bytes, up to FFFF
+    rows = ((90, 'Today', 'F400', '3072 bytes', ((1500, KERN, 'struct user', '1500'), (612, '#ffffff', 'to spare', 'about 610'),
+                                                  (560, OUT, 'interrupts', 'about 560'), (400, CORE, 'system call', 'about 400'))),
+            (220, '4.0', 'F200', '3584 bytes', ((1500, KERN, 'struct user', '1500'), (200, NEW, 'signals', 'about 200'), (340, '#ffffff', 'to spare', 'about 340'),
+                                                (560, OUT, 'interrupts', 'about 560'), (984, CORE, 'system call', 'about 980'))))
+    for y, name, a, size, parts in rows:
+        g.text(20, y + 28, name, 14, bold=True)
+        g.text(20, y + 45, size, 10, SOFT)
+        x = X + W * (1 - sum(q[0] for q in parts) / 3584)
+        g.text(x, y - 8, a, 11, SOFT)
+        g.text(X + W, y - 8, 'FFFF', 11, SOFT, 'end')
+        for n, c, t, u in parts:
+            w = W * n / 3584
+            g.rect(round(x), y, round(w), 50, c)
+            g.text(x + w / 2, y + 23, t, 12, anchor='middle', bold=True)
+            g.text(x + w / 2, y + 40, u, 10.5, anchor='middle')
+            x += w
+    x = X + W * 512 / 3584                          # where the memory of today begins
+    g.o.append(f'<path d="M{x:.0f} 140V270" stroke="{SOFT}" stroke-dasharray="4 3"/>')
+    g.line([(X + W, 300), (X + W * 1700 / 3584, 300)])
+    g.text(X + W * 0.74, 318, 'the stack grows in this direction', 11, SOFT, 'middle')
+    g.text(X, 300, '512 bytes more', 11, SOFT)
+    g.line([(X, 283), (round(x), 283)], start=True)
+    g.text(20, 350, 'system call: the deepest one, today open, then sendto down to SLIP.   interrupts: clock, terminal and one more device on top of each other.', 11)
+    g.text(20, 372, 'The use of the stack is estimated from the frames of the compiled code; a test kernel measures it.', 11, SOFT)
     g.save('stack.svg')
 
 
