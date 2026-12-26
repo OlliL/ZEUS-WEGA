@@ -12,11 +12,11 @@ VARIANT = wega
 WEGADIRS = roffv7.d
 
 all:
-	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) all ; cd .. ; done
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) all) || exit 1 ; done
 	if [ $(VARIANT) = wega ]; then for d in $(WEGADIRS) ; do (cd $$d ; $(MAKE) all) || exit 1 ; done ; fi
 
 install:
-	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) install PREFIX=$(PREFIX) ; cd .. ; done
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) install PREFIX=$(PREFIX)) || exit 1 ; done
 	if [ $(VARIANT) = wega ]; then for d in $(WEGADIRS) ; do (cd $$d ; $(MAKE) install PREFIX=$(PREFIX)) || exit 1 ; done ; fi
 
 clean:
