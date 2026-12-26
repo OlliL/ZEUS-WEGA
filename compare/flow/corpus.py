@@ -35,4 +35,4 @@ def after_step(argv, rc, out, err, dir):
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'flow t.c', prefix=('machine: pids',))
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'flow t.c', prefix=('machine: pids', 'machine: time 600000000'))	# the date in the tables

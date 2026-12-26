@@ -256,6 +256,9 @@ CHARSTAR file;
 	a((b))	is entry point  _b  in object archive a
 */
 
+#ifdef SHIPPED
+static char align[2];	/* issue #755: the cparse of 3.21 loses the alignment behind a static char of odd size; this one sets it right (only with the shipped compilers: SRC-7 b) */
+#endif
 static struct ar_hdr arhead;
 FILE *arfd;
 long int arpos, arlen;

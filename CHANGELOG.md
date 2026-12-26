@@ -183,6 +183,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation and makes no file ([#640]). Make the file first, then `admin -aNAME s.FILE`.
 - **admin**, **cdc**, **prs**, **rmchg**, **rmdel**: when the names of the files come from the standard input (`-`), an empty line ends the list: the files behind it are left out without a message ([#621]).
 - **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596]). With the passes named it works (`-Bdir/ -ap0` for cpp and cparse).
+- **cc**, **scc**: a static `int`, `long` or pointer without a value, declared behind a static `char` (or an array of `char` with an odd number of elements), can overlap the variable in front of it: setting one changes the other ([#755]). Declare the `char` variables last, or give them an even number of elements.
 - **man** `-w`: the path is printed without the `/` behind the directory (`/usr/manman1/ls.1`; [#617]).
 - **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault ([#679]).
 - **su** `-`: for a user whose shell has a path of 14 characters or more, the environment is damaged and the shell may not run ([#613]).
@@ -411,3 +412,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#739]: https://github.com/OlliL/ZEUS-WEGA/issues/739
 [#747]: https://github.com/OlliL/ZEUS-WEGA/issues/747
 [#754]: https://github.com/OlliL/ZEUS-WEGA/issues/754
+[#755]: https://github.com/OlliL/ZEUS-WEGA/issues/755

@@ -39,6 +39,9 @@ static struct acfhdr *acf;
 static int dfd;
 static long x68;
 static char optc;
+#ifdef SHIPPED
+static char align[2];	/* issue #755: the cparse of 3.21 loses the alignment behind a static char of odd size; this one sets it right (only with the shipped compilers: SRC-7 b) */
+#endif
 static struct qd *qdlist;
 static int x72;
 static struct seq *seqlist;

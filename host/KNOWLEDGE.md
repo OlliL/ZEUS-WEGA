@@ -513,6 +513,12 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   (`old/lib/oldslibc`, `slibc-v9.a`; README.md there).
 - Sources of the cut use the names of `host/tools/link_libc_seg.py` (module starts by module name, others `f<addr>`).
 
+## cparse of 3.21: the alignment of the .bss (issue #755)
+
+`bsscode` of cparse and scparse 3.21 counts one byte too many for every static `char` without a value: the next `int`, `long` or pointer behind a `char` (or an odd array of it) can stand
+at an odd address and overlaps the variable in front of it. WEGA 3.1 and the older versions do not. The sources of this tree that the shipped build hits have a filler `align[2]` under
+SHIPPED (csh/sh.set.c, make/files.c, queuer/xq.c, libPW/username.c, libz8000/disasm.c); symptom: a value that changes although nobody sets it, `.even` missing in front of a word of `cc -S`.
+
 ## codgen / scodgen (`/lib/codgen`, `/lib/scodgen`): reconstruction status
 
 Second pass of a Portable C Compiler (PCC) derivation: `cparse` (pass 1) writes three files, `codgen` reads them and prints cas source.
