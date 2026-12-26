@@ -447,6 +447,7 @@ function, also in the interrupts that come meanwhile. And 3E always shows the me
 **So the input of the network is a process of the kernel**, `netproc`, like process 0 (`sched`) without a program:
 
 - `main()` makes it with a second `newproc()` after `init` (so `init` stays process 1). It is never swapped (`SSYS`) and sleeps with a priority at which signals do not count.
+- Its loop stands in the text of the kernel as it was (segment 2 has room, 10 is full with the BSD code) and calls `ipintr` and the others in segments 10 and 11. Its stack is, as for every process, in its own `_u` (segment 3E).
 - `schednetisr` of BSD stays; only `setsoftnet` in `netisr.h` becomes a `wakeup`. `netproc` runs the loop of `net_trap.s`: `ipintr`, `rawintr`, until `netisr` is empty.
 - Its priority is above that of every program. When a packet comes while a program runs, the end of the interrupt switches to it at once (`runrun`); when the kernel works for a process, at the end of the call or when that sleeps.
 - Our kernel never takes the processor from a process inside the kernel. So `netproc` and a system call never meet in the data of the network, except where BSD sleeps too.

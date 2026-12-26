@@ -104,10 +104,13 @@ def overview(bsd):
         g.text(x, y + 4, n, 11, '#ffffff', 'middle', bold=True)
 
     g.rect(220, 50, 1220, 760, 'none', SOFT, 1.5, dash='7 4')
-    g.text(232, 70, 'Kernel /unix, kernel mode' if bsd else 'Kernel, system mode', 13, SOFT, bold=True)
-    g.rect(470, 100, 760, 450, 'none', SOFT, 2.2 if bsd else 1.2, dash='' if bsd else '2 4')
+    g.text(232, 70, 'Kernel /unix, kernel mode' if bsd else 'Kernel, system mode: the segments it has today', 13, SOFT, bold=True)
+    if bsd:
+        g.rect(470, 100, 760, 450, 'none', SOFT, 2.2)
+    else:                                           # netproc is outside: it belongs to the kernel as it was
+        g.o.append(f'<path d="M470 100H1230V550H990V412H470Z" fill="none" stroke="{SOFT}" stroke-width="1.5" stroke-dasharray="2 4"/>')
     g.text(482, 120, 'Network /netnix: a program of its own, supervisor mode, own memory, own stack' if bsd
-           else 'Network: segments 10 to 13 of the same kernel', 13, SOFT, bold=True)
+           else 'Network: new segments 10 to 13 of the same kernel', 13, SOFT, bold=True)
     # programs
     data([(170, 240), (260, 240)], 0, 0, '', True)
     data([(170, 420), (260, 420)], 0, 0, '', True)
@@ -124,9 +127,9 @@ def overview(bsd):
     # in
     data([(1170, 222), (1200, 222), (1200, 480), (1170, 480)], 0, 0, '')
     data([(1090, 375), (1090, 440)], 0, 0, '')
-    data([(1010, 465), (920, 465)], 965, 453, 'packets')
+    data([(1010, 465), (920, 465)], 950, 453, 'packets')
     data([(840, 440), (840, 350)], 0, 0, '')
-    label(850, 400, 'received packets' if bsd else 'received packets, timers', DATA, 'start')
+    label(850, 384, 'received packets' if bsd else 'received packets, timers', DATA, 'start')
     # devices
     data([(1170, 185), (1260, 185)], 0, 0, '', True, halo=True)
     label(1218, 173, 'characters', DATA)
@@ -146,7 +149,7 @@ def overview(bsd):
         g.line([(800, 620), (800, 520)])
         label(792, 590, 'wake up for timers', anchor='end')
         g.line([(1010, 500), (920, 500)])
-        label(965, 515, 'wake up')
+        label(950, 515, 'wake up')
     # blocks
     g.block(20, 170, 150, 140, OUT, 'Network programs', ['telnet, ftp, ping', 'servers: inetd, ftpd'], '')
     g.block(20, 370, 150, 100, OUT, 'telnetd', ['one for each user', 'who comes from outside'], '')
@@ -180,7 +183,7 @@ def overview(bsd):
         g.text(476, 290, 'KScall', 10, SOFT, 'middle', back=True)
         g.text(1232, 210, 'SKcall, KScall', 10, SOFT, 'middle', back=True)
     # steps
-    for x, y, n in ((1450, 222, '1'), (1200, 400, '2'), (995, 440, '3'), (822, 400, '4'), (710, 285, '5'), (422, 285, '6')):
+    for x, y, n in ((1450, 222, '1'), (1200, 400, '2'), (950, 431, '3'), (822, 380, '4'), (710, 285, '5'), (422, 285, '6')):
         step(x, y, n)
     for x, y, n in ((195, 218, 'A'), (486, 242, 'B'), (740, 240, 'C'), (940, 215, 'D'), (1450, 175, 'E')):
         step(x, y, n, True)

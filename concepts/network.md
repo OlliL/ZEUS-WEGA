@@ -43,8 +43,11 @@ On the left the programs, on the right the lines to other machines, between them
 
 What to look at:
 
-- **The frame of the network.** In BSD it is closed, and every way through it is a gate (black square). Here it only shows which segments the network has; the calls go straight through.
+- **The frame of the network.** In BSD it is closed, and every way through it is a gate (black square). Here it only shows which code stands in the new segments;
+  the calls go straight through. (Only the tables of the pseudo terminals lie in segment 12 too, their code does not.)
 - **Who handles received packets.** In BSD `netintr`, started at the end of an interrupt. Here `netproc`, a process of the kernel. Clock and Ethernet card only wake it.
+  `netproc` itself is not part of the network: its small loop stands in the kernel as it was, which also makes it and gives it the CPU. From there it calls the functions of the network in segments 10 and 11. As every process it has
+  a stack of its own.
 - **Queues.** Received packets wait in one input queue for IP, whatever interface they come from. Packets to send wait in the output queue of their interface; with SLIP the characters then wait once more in the terminal driver.
   Each socket has a send and a receive buffer.
 - **The pseudo terminal** has no tie to the network. Its two users are `telnetd` and the session of the user from outside: what comes from the socket, `telnetd` writes to the pseudo terminal, and the other way round.
