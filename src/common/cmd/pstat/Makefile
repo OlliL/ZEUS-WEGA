@@ -49,7 +49,7 @@ scrt0.o: scrt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
 pstat.o: pstat.c vdef
-	$(SCC) $(NOOPT) $(VDEF) -c $(INC) pstat.c
+	$(SCC) $(NOOPT) $(VDEF) -DNETKERN -c $(INC) pstat.c
 
 kva.o: ../ps/kva.c
 	cp ../ps/kva.c kva.c ; $(SCCVK) $(CFLAGS) -c $(INC) kva.c ; rm -f kva.c

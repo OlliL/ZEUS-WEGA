@@ -28,7 +28,7 @@ prtty(c, md, all)
 		printf("%s%2d out of range\n", ttytype, c);
 		return;
 	}
-	if(KSEEK(kmem, Tty + c * sizeof tbuf) == -1)
+	if(KSEEK(kmem, Tty + c * TTYSZ) == -1)
 		printf("bad seek of tty structure\n");
 	if(read(kmem, &tbuf, sizeof tbuf) != sizeof tbuf) {
 		printf("%s%2d read error on tty structure\n", ttytype, c);

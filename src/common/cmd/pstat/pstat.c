@@ -46,8 +46,24 @@ struct nlist setup[] = {
 	{ "_file" },
 #define	SNFIL	9
 	{ "_Nfile" },
+#ifdef NETKERN
+#define	SNET	10
+	{ "_netoff" },		/* only in a kernel with the network: its tables have longer entries */
+#endif
 	{ "" },
 };
+
+#ifdef NETKERN
+/* what an entry is longer: p_sigmask; f_type; t_rsel to t_winsize */
+#define	XPROC	(setup[SNET].nl_value ? 4 : 0)
+#define	XFILE	(setup[SNET].nl_value ? 2 : 0)
+#define	XTTY	(setup[SNET].nl_value ? 20 : 0)
+#define	RDTAB(buf, n, size, extra)	rdtab((char *)(buf), n, size, extra, loc)
+#else
+#define	XPROC	0
+#define	XFILE	0
+#define	RDTAB(buf, n, size, extra)	read(fc, (char *)(buf), (n) * (size))
+#endif
 
 #define	SEEK(a)	if (kflg) kvseek(fc, (a)); else lseek(fc, (a), 0)
 
@@ -160,6 +176,28 @@ long l;
 	return(u.l);
 }
 
+#ifdef NETKERN
+/* n entries of a table at loc: size bytes of each, extra more follow in the kernel */
+rdtab(buf, n, size, extra, loc)
+register char *buf;
+int n;
+register unsigned size;
+int extra;
+register long loc;
+{
+	if (extra == 0) {
+		read(fc, buf, n * size);
+		return;
+	}
+	while (--n >= 0) {
+		SEEK(loc);
+		read(fc, buf, size);
+		buf += size;
+		loc += size + extra;
+	}
+}
+
+#endif
 getnum(i)
 register i;
 {
@@ -299,13 +337,13 @@ doproc()
 	}
 	loc = setup[SPROC].nl_value;
 	SEEK(loc);
-	read(fc, (char *)xproc, nproc * sizeof(struct proc));
+	RDTAB(xproc, nproc, sizeof(struct proc), XPROC);
 	for (pp=xproc; pp < &xproc[nproc]; pp++)
 		if (pp->p_stat)
 			np++;
 	printf("%d processes\n", np);
 	printf("     LOC S  F  PR SG UID TIM CPU NI  PGRP   PID  PPID ADDR SZE     WCHN    LINK   TEXTP  CLKT\n");
-	for (loc=setup[SPROC].nl_value,pp=xproc; pp<&xproc[nproc]; pp++,loc+=sizeof(xproc[0])) {
+	for (loc=setup[SPROC].nl_value,pp=xproc; pp<&xproc[nproc]; pp++,loc+=sizeof(xproc[0])+XPROC) {
 		if (pp->p_stat==0 && allflg==0)
 			continue;
 		printf("%8x", loc);
@@ -348,7 +386,7 @@ dotty()
 	xsio = (struct tty *)calloc(nsio, sizeof(struct tty));
 	loc = setup[SSIO].nl_value;
 	SEEK(loc);
-	read(fc, (char *)xsio, nsio * sizeof(struct tty));
+	RDTAB(xsio, nsio, sizeof(struct tty), XTTY);
 	printf("%d sio lines\n", nsio);
 	printf(" # RAW CAN OUT  IMODE   OMODE   CMODE  LDMODE  DEL COL  STATE  PGRP\n");
 	for (tp = xsio, i = 0; tp < &xsio[nsio]; tp++, i++) {
@@ -470,13 +508,13 @@ dofil()
 	}
 	loc = setup[SFIL].nl_value;
 	SEEK(loc);
-	read(fc, (char *)xfile, nfile * sizeof(struct file));
+	RDTAB(xfile, nfile, sizeof(struct file), XFILE);
 	for (fp=xfile; fp < &xfile[nfile]; fp++)
 		if (fp->f_count)
 			nf++;
 	printf("%d open files\n", nf);
 	printf("  LOC   FLG CNT   IPTR   OFFS\n");
-	for (fp=xfile,loc=setup[SFIL].nl_value; fp < &xfile[nfile]; fp++,loc+=sizeof(xfile[0])) {
+	for (fp=xfile,loc=setup[SFIL].nl_value; fp < &xfile[nfile]; fp++,loc+=sizeof(xfile[0])+XFILE) {
 		if (fp->f_count==0)
 			continue;
 		printf("%5x    ", loc);

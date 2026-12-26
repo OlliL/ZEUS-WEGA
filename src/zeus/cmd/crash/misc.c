@@ -93,6 +93,9 @@ init()
 	if(read(nmfd, stbl, abuf.s_syms) != abuf.s_syms)
 		fatal("cannot read namelist");
 	close(nmfd);
+#ifdef NETKERN
+	Xnet = symsrch("_netoff") != 0;
+#endif
 	U = symsrch("_u")->sn_value;
 	Ustk = U + sizeof (struct user);
 	File = symsrch("_file")->sn_value;
@@ -178,7 +181,7 @@ rduarea(c)
 			return(-1);
 		return(0);
 	}
-	KSEEK(kmem, Proc + c * sizeof pbuf);
+	KSEEK(kmem, Proc + c * PROCSZ);
 	if(read(kmem, &pbuf, sizeof pbuf) != sizeof pbuf) {
 		printf("read error on proc table\n");
 		return(-1);

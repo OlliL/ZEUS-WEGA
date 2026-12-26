@@ -30,6 +30,9 @@ struct nlist nl[] = {
 	{ "_proc" },
 	{ "_swplo" },
 	{ "_Nproc" },
+#ifdef NETKERN
+	{ "_netoff" },		/* only in a kernel with the network: its tables have longer entries */
+#endif
 	{ "" },
 };
 
@@ -267,6 +270,10 @@ char **argv;
 	/* determine which processes to print info about */
 	for (i=0; i<Nproc; i++) {
 		found = 0;
+#ifdef NETKERN
+		if (nl[3].nl_value)		/* p_sigmask at the end of struct proc */
+			l_lseek(mem, nl[0].nl_value + (long)i * (int)(sizeof(mproc) + sizeof(long)), 0);
+#endif
 		r_read(mem, (char *)&mproc, sizeof(mproc));
 		if (mproc.p_stat == 0)	
 			continue;
@@ -518,10 +525,18 @@ gotu:
 	septxt = u.u_sep;
 	datmap.b1 = (septxt ? 0 : round(txtsiz,TXTRNDSIZ));
 	datmap.e1=datmap.b1+datsiz;
+#ifdef NETKERN
+	datmap.f1 = ctob((long)(nl[3].nl_value ? 14 : USIZE))+addr;
+#else
 	datmap.f1 = ctob((long)(char *)USIZE)+addr;
+#endif
 	datmap.b2 = stackbas(stksiz);
 	datmap.e2 = stacktop(stksiz);
+#ifdef NETKERN
+	datmap.f2 = ctob((long)(nl[3].nl_value ? 14 : USIZE))+(datmap.e1-datmap.b1)+addr;
+#else
 	datmap.f2 = ctob((long)(char *)USIZE)+(datmap.e1-datmap.b1)+addr;
+#endif
 	/* the arguments: the user stack holds a pointer to them in its last word */
 	addr += ctob((long)mproc.p_size) - BSIZE;
 	if (kflg)

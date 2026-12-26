@@ -212,7 +212,7 @@ crt0-ff.o: crt0-ff.s
 # killall: System V as ZEUS 3.21 has it (3.1 05/28/84): segmented code in one segment (sld -z) for the addresses of /dev/kmem, scc, the slibc of the
 # system; its start-up as that of ps and pstat (_environ a common)
 killall.o: killall.c vdef
-	$(SCC) $(CFLAGS) $(VDEF) -c $(INC) killall.c
+	$(SCC) $(CFLAGS) $(VDEF) -DNETKERN -c $(INC) killall.c
 
 killall: crt0-killall.o killall.o $(SLIBC_SYS)
 	$(SLD) -z -e start -o $@ crt0-killall.o killall.o $(SLIBC_SYS)

@@ -81,7 +81,7 @@ prinode(c, md, all)
 			}
 			printf("start:%ld, end:%ld ", lbuf.ll_start, lbuf.ll_end);
 			if(lbuf.ll_proc)
-				printf("proc:%d ", (int)((long)lbuf.ll_proc - Proc) / sizeof (struct proc));
+				printf("proc:%d ", (int)((long)lbuf.ll_proc - Proc) / PROCSZ);
 			else
 				printf("proc:- ");
 			if(lbuf.ll_link)
@@ -114,7 +114,7 @@ prlock(c, all)
 		return;
 	printf("%4d %8ld %8ld", c, lbuf.ll_start, lbuf.ll_end);
 	if(lbuf.ll_proc)
-		printf(" %4d", (int)((long)lbuf.ll_proc - Proc) / sizeof (struct proc));
+		printf(" %4d", (int)((long)lbuf.ll_proc - Proc) / PROCSZ);
 	else
 		printf("    -");
 	if(lbuf.ll_link)

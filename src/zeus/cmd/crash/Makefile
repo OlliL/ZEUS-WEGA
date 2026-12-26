@@ -11,7 +11,7 @@ include ../../../common/cmd/Make.vars
 
 VARIANT = zeus
 SRCTOP = ../../..
-INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+INC = -DNETKERN -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 VDEF = -DZEUS
 SLIBC_SYS = ../../../common/lib/libc/build/seg/slibc.a
 SCCVW = sccvw

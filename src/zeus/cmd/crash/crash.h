@@ -32,6 +32,18 @@ extern	int	kmem;
 extern	int	mem;
 extern	int	virt;
 
+/* the entries of the tables of the kernel; with the network they are longer (Xnet: there is a _netoff) */
+#ifdef NETKERN
+extern	int	Xnet;
+#define	PROCSZ	(sizeof (struct proc) + (Xnet ? 4 : 0))
+#define	FILESZ	(sizeof (struct file) + (Xnet ? 2 : 0))
+#define	TTYSZ	(sizeof (struct tty) + (Xnet ? 20 : 0))
+#else
+#define	PROCSZ	sizeof (struct proc)
+#define	FILESZ	sizeof (struct file)
+#define	TTYSZ	sizeof (struct tty)
+#endif
+
 extern	long	Buf, Hbuf, Callout, File, Inode, Locklist, Proc,
 		Mount, Swap, Core, Sys, Time, Panic, Etext, Text,
 		End, Lbolt, U, Ustk, Clist, Tty;

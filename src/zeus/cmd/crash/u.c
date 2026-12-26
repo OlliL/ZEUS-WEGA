@@ -47,7 +47,7 @@ pruarea(c)
 	for(i = 0; i < NOFILE; i++)
 		if(x.u.u_ofile[i] != 0)
 			printf(" %3d", ((long)x.u.u_ofile[i] -
-				File) / sizeof (struct file));
+				File) / FILESZ);
 	printf("\n");
 	printf("\nPROCESS STATE:\n");
 	sp = (struct state *)((char *)&x + (int)((long)x.u.u_state - U));

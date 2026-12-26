@@ -15,7 +15,7 @@ prfile(c, all)
 		printf("%4d  out of range\n", c);
 		return;
 	}
-	KSEEK(kmem, File + c * sizeof fbuf);
+	KSEEK(kmem, File + c * FILESZ);
 	if(read(kmem, &fbuf, sizeof fbuf) != sizeof fbuf) {
 		printf("read error on file table\n", c);
 		return;

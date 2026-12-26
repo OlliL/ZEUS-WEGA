@@ -19,7 +19,7 @@ prproc(c, md, run, all)
 		printf("%3d  out of range\n", c);
 		return;
 	}
-	KSEEK(kmem, Proc + c * sizeof pbuf);
+	KSEEK(kmem, Proc + c * PROCSZ);
 	if(read(kmem, &pbuf, sizeof pbuf) != sizeof pbuf) {
 		printf("%3d  read error on proc table\n", c);
 		return;
@@ -84,7 +84,7 @@ prproc(c, md, run, all)
 		pbuf.p_size, pbuf.p_sig, pbuf.p_time, pbuf.p_nice,
 		pbuf.p_clktim);
 	if(pbuf.p_link)
-		printf("link:%3d ", (int)((long)pbuf.p_link - Proc) / sizeof pbuf);
+		printf("link:%3d ", (int)((long)pbuf.p_link - Proc) / PROCSZ);
 	if(pbuf.p_textp)
 		printf("tx:%3d", (int)((long)pbuf.p_textp - Text) / sizeof (struct text));
 	printf("\n");

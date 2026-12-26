@@ -15,6 +15,9 @@ int	virt;
 long	Ustk, Nfilea, Ninodea, Mount, Nmounta, Swap, Core, Nproca, Sys, Time,
 	Panic, Etext, Ntexta, Text, Nbuf1a, Nbuf2a, Nbuf3a, Nbuf4a, Nbuf5a,
 	Nhbufa, End, Lbolt, U, Maxupa, Nclista, Clist, Nflocka, Tty, Numta;
+#ifdef NETKERN
+int	Xnet;
+#endif
 long	Buf, Hbuf, Callout, File, Inode, Locklist, Proc;
 int	Nmount, Nproc, Maxuprc, Nclist, Ntext, Numterms;
 int	Nbuf, Nhbuf, Nfile, Ninode, Nflock;

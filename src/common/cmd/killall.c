@@ -23,6 +23,9 @@ static char Zid[] = "@[$]killall.c	3.1  05/28/84 18:46:58 - Zilog Inc";
 struct nlist nl[] = {
 	{ "_proc" },
 	{ "_Nproc" },
+#ifdef NETKERN
+	{ "_netoff" },		/* only in a kernel with the network: its tables have longer entries */
+#endif
 	{ "" },
 };
 
@@ -91,6 +94,15 @@ char *argv[];
 		exit(1);
 	}
 	sleep(1);
+#ifdef NETKERN
+	if(nl[2].nl_value) {			/* p_sigmask at the end of struct proc */
+		for(i=0; i < nproc; i++) {
+			lseek(fd, Proc + (long)i * (int)(sizeof(struct proc) + sizeof(long)), 0);
+			if(read(fd, &p[i], sizeof(struct proc)) != sizeof(struct proc))
+				exit(1);
+		}
+	} else
+#endif
 	if(read(fd, p, size) == ERR)
 		exit(1);
 	sleep(1);

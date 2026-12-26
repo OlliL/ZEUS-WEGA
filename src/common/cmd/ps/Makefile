@@ -48,7 +48,7 @@ scrt0.o: scrt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
 ps.o: ps.c vdef
-	$(SCC) $(CFLAGS) $(VDEF) -c $(INC) ps.c
+	$(SCC) $(CFLAGS) $(VDEF) -DNETKERN -c $(INC) ps.c
 
 kva.o: kva.c
 	$(SCCVK) $(CFLAGS) -c $(INC) kva.c
