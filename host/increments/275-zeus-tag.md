@@ -40,8 +40,9 @@ Release:
 9. [ ] The changelog checked against all commits, its head moved on (ISS-9).
 10. [ ] The full run (CHECK-4).
 11. [ ] The images of the release from the final commit: `make release`; both systems boot in MAME.
-12. [ ] The tag `v3.21`.
-13. [ ] The push and the release on GitHub with the ZIPs and `SHA256SUMS` (the push: the owner).
+12. [ ] The one squashed merge of `zeus321` into `master` (`git merge --squash`, one commit); `git diff zeus321 master` is empty. `zeus321` stays as it is, with the whole history.
+13. [ ] The tag `v3.21` on that commit of `master`.
+14. [ ] The push (`master`, `zeus321`, the tag) and the release on GitHub with the ZIPs and `SHA256SUMS` (the push: the owner).
 
 ## Known: the floppies of WEGA 3.21
 
@@ -57,6 +58,7 @@ Release:
 ## Decisions
 
 - 2026-12-26 (owner): WEGA gets no program of `src/zeus` (crash, frec, volcopy) and keeps its own tar, dump, dumpdir, restor.
+- 2026-12-26 (owner): the tag is set on `master`, after a single squashed merge of `zeus321`; the branch `zeus321` is kept for the whole history of the commits.
 
 ## Log
 
