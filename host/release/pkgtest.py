@@ -52,7 +52,8 @@ def main():
         ask(m, 'Press RETURN', '', 120)
         m.expect('Press NMI', 300)
         m.control('nmi')
-        m.expect('login:', 1800)
+        if wait_any(m, ['NO SYNC!', 'login:'], 1800) == 0:	# issue #757: the count of sa.mkfs was one too high
+            sys.exit('pkgtest: fsck has repaired the root at the first start after the installation')
         m.send('wega\r', parity=True)
         m.expect('assword:', 60)
         m.send('root\r', parity=True)
@@ -76,7 +77,7 @@ def main():
                     m.expect(text, 120)
                     time.sleep(1)
                     m.send(answer + ('' if answer == '\x7f' else '\r'), parity=True)
-                out = m.expect('\n=END=', 120)
+                m.expect('#' if dialogue and dialogue[-1][1] == '\x7f' else '\n=END=', 120)	# DEL ends the rest of the line of the csh too
                 print('ok   %s' % prog, flush=True)
             except TimeoutError as e:
                 bad += 1
