@@ -227,6 +227,10 @@ int ncode;
 				tttimeo(tp);
 		}
 	}
+#ifdef INET
+	if (tp->t_rsel && (tp->t_delct || !(tp->t_lflag&ICANON)))
+		ttrwake(tp);
+#endif
 	if (tp->t_delct && (tp->t_state&IASLP)) {
 		tp->t_state &= ~IASLP;
 		wakeup(tp);

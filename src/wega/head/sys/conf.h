@@ -25,6 +25,9 @@ extern struct cdevsw
 	int		(*d_ioctl)();
 	int		(*d_stop)();
 	struct tty 	*d_ttys;
+#ifdef INET
+	int		(*d_select)();
+#endif
 } cdevsw[];
 
 

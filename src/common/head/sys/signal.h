@@ -46,6 +46,7 @@
 # define SIGNOOP	((1L<<(SIGURG-1))|(1L<<(SIGIO-1))|(1L<<(SIGTSTP-1))|\
 			(1L<<(SIGCONT-1))|(1L<<(SIGTTIN-1))|(1L<<(SIGTTOU-1))|(1L<<(SIGWINCH-1)))
 
+# ifndef SIG_BLOCK		/* sys/param.h of WEGA includes this file too */
 	/* sigaction, sigprocmask */
 typedef	unsigned long	sigset_t;
 struct	sigaction
@@ -58,6 +59,7 @@ struct	sigaction
 # define SIG_BLOCK	1
 # define SIG_UNBLOCK	2
 # define SIG_SETMASK	3
+# endif
 #endif
 
 #if RT

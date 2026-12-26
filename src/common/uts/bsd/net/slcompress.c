@@ -44,6 +44,24 @@
  * "$Header: slcompress.c,v 1.19 89/12/31 08:52:59 van Exp $";
  */
 
+#ifdef Z8000
+#include "param.h"
+#include "mbuf.h"
+#include "../netinet/in.h"
+#include "../netinet/in_systm.h"
+#include "../netinet/ip.h"
+#include "../netinet/tcp.h"
+#include "slcompress.h"
+
+/*
+ * An int has 16 bits here: LINT is what the code takes for 32 bits of the packet. Two bytes together must not become negative.
+ */
+#define	LINT	long
+#define	m_data	m_off
+#define	void
+#define	ovbcopy	bcopy
+#define	SHORT2(hi, lo)	((u_short)(((hi) << 8) | (lo)))
+#else
 #include <sys/param.h>
 #include <sys/mbuf.h>
 
@@ -53,6 +71,9 @@
 #include <netinet/tcp.h>
 
 #include <net/slcompress.h>
+#define	LINT	int
+#define	SHORT2(hi, lo)	(((hi) << 8) | (lo))
+#endif
 
 #ifndef SL_NO_STATS
 #define INCR(counter) ++comp->counter;
@@ -113,7 +134,7 @@ sl_compress_init(comp)
 
 #define DECODEL(f) { \
 	if (*cp == 0) {\
-		(f) = htonl(ntohl(f) + ((cp[1] << 8) | cp[2])); \
+		(f) = htonl(ntohl(f) + SHORT2(cp[1], cp[2])); \
 		cp += 3; \
 	} else { \
 		(f) = htonl(ntohl(f) + (u_long)*cp++); \
@@ -122,7 +143,7 @@ sl_compress_init(comp)
 
 #define DECODES(f) { \
 	if (*cp == 0) {\
-		(f) = htons(ntohs(f) + ((cp[1] << 8) | cp[2])); \
+		(f) = htons(ntohs(f) + SHORT2(cp[1], cp[2])); \
 		cp += 3; \
 	} else { \
 		(f) = htons(ntohs(f) + (u_long)*cp++); \
@@ -131,7 +152,7 @@ sl_compress_init(comp)
 
 #define DECODEU(f) { \
 	if (*cp == 0) {\
-		(f) = htons((cp[1] << 8) | cp[2]); \
+		(f) = htons(SHORT2(cp[1], cp[2])); \
 		cp += 3; \
 	} else { \
 		(f) = htons((u_long)*cp++); \
@@ -149,7 +170,11 @@ sl_compress_tcp(m, ip, comp, compress_cid)
 	register u_int hlen = ip->ip_hl;
 	register struct tcphdr *oth;
 	register struct tcphdr *th;
+#ifdef Z8000
+	u_long deltaS, deltaA;
+#else
 	register u_int deltaS, deltaA;
+#endif
 	register u_int changes = 0;
 	u_char new_seq[16];
 	register u_char *cp = new_seq;
@@ -163,7 +188,7 @@ sl_compress_tcp(m, ip, comp, compress_cid)
 	if ((ip->ip_off & htons(0x3fff)) || m->m_len < 40)
 		return (TYPE_IP);
 
-	th = (struct tcphdr *)&((int *)ip)[hlen];
+	th = (struct tcphdr *)&((LINT *)ip)[hlen];
 	if ((th->th_flags & (TH_SYN|TH_FIN|TH_RST|TH_ACK)) != TH_ACK)
 		return (TYPE_IP);
 	/*
@@ -176,7 +201,7 @@ sl_compress_tcp(m, ip, comp, compress_cid)
 	INCR(sls_packets)
 	if (ip->ip_src.s_addr != cs->cs_ip.ip_src.s_addr ||
 	    ip->ip_dst.s_addr != cs->cs_ip.ip_dst.s_addr ||
-	    *(int *)th != ((int *)&cs->cs_ip)[cs->cs_ip.ip_hl]) {
+	    *(LINT *)th != ((LINT *)&cs->cs_ip)[cs->cs_ip.ip_hl]) {
 		/*
 		 * Wasn't the first -- search for it.
 		 *
@@ -197,7 +222,7 @@ sl_compress_tcp(m, ip, comp, compress_cid)
 			INCR(sls_searches)
 			if (ip->ip_src.s_addr == cs->cs_ip.ip_src.s_addr
 			    && ip->ip_dst.s_addr == cs->cs_ip.ip_dst.s_addr
-			    && *(int *)th == ((int *)&cs->cs_ip)[cs->cs_ip.ip_hl])
+			    && *(LINT *)th == ((LINT *)&cs->cs_ip)[cs->cs_ip.ip_hl])
 				goto found;
 		} while (cs != lastcs);
 
@@ -239,7 +264,7 @@ sl_compress_tcp(m, ip, comp, compress_cid)
 	 * different between the previous & current datagram, we send the
 	 * current datagram `uncompressed'.
 	 */
-	oth = (struct tcphdr *)&((int *)&cs->cs_ip)[hlen];
+	oth = (struct tcphdr *)&((LINT *)&cs->cs_ip)[hlen];
 	deltaS = hlen;
 	hlen += th->th_off;
 	hlen <<= 2;
@@ -413,7 +438,7 @@ sl_uncompress_tcp(bufp, len, type, comp)
 		comp->flags &=~ SLF_TOSS;
 		ip->ip_p = IPPROTO_TCP;
 		hlen = ip->ip_hl;
-		hlen += ((struct tcphdr *)&((int *)ip)[hlen])->th_off;
+		hlen += ((struct tcphdr *)&((LINT *)ip)[hlen])->th_off;
 		hlen <<= 2;
 		BCOPY(ip, &cs->cs_ip, hlen);
 		cs->cs_ip.ip_sum = 0;
@@ -451,7 +476,7 @@ sl_uncompress_tcp(bufp, len, type, comp)
 	cs = &comp->rstate[comp->last_recv];
 	hlen = cs->cs_ip.ip_hl << 2;
 	th = (struct tcphdr *)&((u_char *)&cs->cs_ip)[hlen];
-	th->th_sum = htons((*cp << 8) | cp[1]);
+	th->th_sum = htons(SHORT2(*cp, cp[1]));
 	cp += 2;
 	if (changes & TCP_PUSH_BIT)
 		th->th_flags |= TH_PUSH;
@@ -506,11 +531,19 @@ sl_uncompress_tcp(bufp, len, type, comp)
 		 * this but the old slip framing won't) */
 		goto bad;
 
+#ifdef Z8000
+	if ((long)cp & 1) {			/* an even address is enough */
+		if (len > 0)
+			ovbcopy((caddr_t)cp, (caddr_t)cp - 1, len);
+		cp--;
+	}
+#else
 	if ((int)cp & 3) {
 		if (len > 0)
 			(void) ovbcopy(cp, (caddr_t)((int)cp &~ 3), len);
 		cp = (u_char *)((int)cp &~ 3);
 	}
+#endif
 	cp -= cs->cs_hlen;
 	len += cs->cs_hlen;
 	cs->cs_ip.ip_len = htons(len);
@@ -520,11 +553,21 @@ sl_uncompress_tcp(bufp, len, type, comp)
 	/* recompute the ip header checksum */
 	{
 		register u_short *bp = (u_short *)cp;
+#ifdef Z8000
+		u_long sum;
+
+		for (sum = 0; hlen > 0; hlen -= 2)
+			sum += *bp++;
+		sum = (sum & 0xffff) + (sum >> 16);
+		sum = (sum & 0xffff) + (sum >> 16);
+		((struct ip *)cp)->ip_sum = ~ (u_short)sum;
+#else
 		for (changes = 0; hlen > 0; hlen -= 2)
 			changes += *bp++;
 		changes = (changes & 0xffff) + (changes >> 16);
 		changes = (changes & 0xffff) + (changes >> 16);
 		((struct ip *)cp)->ip_sum = ~ changes;
+#endif
 	}
 	return (len);
 bad:

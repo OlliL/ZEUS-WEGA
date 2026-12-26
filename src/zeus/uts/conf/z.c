@@ -7,6 +7,13 @@
 
 # include	"../h/sysparm.h"
 
+# ifdef INET
+# if NCLIST < 200		/* SLIP and the pseudo terminals */
+# undef NCLIST
+# define NCLIST 200
+# endif
+# endif
+
 # define	BUF_SIZEOF	42	/* sizeof(struct buf) - segmented
 					   WARNING:  must match ../h/buf.h */
 # define	BASF		0
@@ -87,12 +94,20 @@ struct 	hbuf
 
 struct	file 
 	{
+# ifdef INET
+	char	boop[14];
+# else
 	char	boop[12];
+# endif
 	}	file[NFILE];
 
 struct	proc 
 	{
+# ifdef INET
+	char	doop[48];
+# else
 	char	doop[44];
+# endif
 	}	proc[NPROC];
 
 struct rq

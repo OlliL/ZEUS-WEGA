@@ -59,6 +59,9 @@
 #include "../netinet/in_var.h"
 #include "../netinet/ip.h"
 #endif
+#ifdef Z8000
+#include "slcompress.h"
+#endif
 
 /*
  * N.B.: SLMTU is now a hard limit on input packet size.
@@ -75,6 +78,9 @@ struct sl_softc {
 	struct	tty *sc_ttyp;	/* pointer to tty structure */
 	char	*sc_mp;		/* pointer to next available buf char */
 	char	*sc_buf;	/* input buffer */
+#ifdef Z8000
+	char	*sc_beg;	/* where a packet begins in it: with IFF_LINK0 there is room for a head in front */
+#endif
 } sl_softc[NSL];
 
 /* flags */
@@ -87,6 +93,11 @@ struct sl_softc {
 
 #ifdef Z8000
 #define	TS_CARR_ON	CARR_ON
+#define	SLHEAD		128	/* the largest head of IP and TCP, MAX_HDR */
+#define	SLSTART(sc)	((sc)->sc_buf + sizeof(struct ifnet *) + ((sc)->sc_if.if_flags&IFF_LINK0 ? SLHEAD : 0))
+
+static struct slcompress sl_comp[NSL];	/* CSLIP; 4 KB each */
+
 #define	SLIPMTU		296	/* the largest we send: a third of a second at 9600 baud */
 #else
 #define t_sc T_LINEP
@@ -143,6 +154,10 @@ slopen(dev, tp)
 			sc->sc_ilen = 0;
 			if (slinit(sc) == 0)
 				return (ENOBUFS);
+#ifdef Z8000
+			sc->sc_mp = sc->sc_beg = SLSTART(sc);
+			sl_compress_init(&sl_comp[nsl]);
+#endif
 #ifdef Z8000
 			tp->t_sc = (caddr_t)sc;
 #else
@@ -323,6 +338,12 @@ slstart(tp)
 		splx(s);
 		if (m == NULL)
 			return;
+#ifdef Z8000
+		if ((sc->sc_if.if_flags & IFF_LINK0) && mtod(m, struct ip *)->ip_p == IPPROTO_TCP) {
+			t = sl_compress_tcp(m, mtod(m, struct ip *), &sl_comp[sc - sl_softc], 1);
+			*mtod(m, u_char *) |= t;
+		}
+#endif
 
 		/*
 		 * The extra FRAME_END will start up a new packet, and thus
@@ -456,7 +477,11 @@ sl_btom(sc, len, ifp)
 	register unsigned count;
 	struct mbuf *top = NULL;
 
+#ifdef Z8000
+	cp = sc->sc_mp;			/* slinput has put it to the begin of the packet */
+#else
 	cp = sc->sc_buf + sizeof(struct ifnet *);
+#endif
 	mp = &top;
 	while (len > 0) {
 		MGET(m, M_DONTWAIT, MT_DATA);
@@ -508,6 +533,31 @@ nocopy:
 	return (top);
 }
 
+#ifdef Z8000
+/*
+ * A packet that does not begin like one of IP: with compressed heads make a normal one of it (as slinput of 4.4BSD).
+ * Its length then; 0: nothing to use.
+ */
+slhead(sc)
+	register struct sl_softc *sc;
+{
+	register int c;
+
+	/* sc_beg: IFF_LINK0 has just been set, no room for the head yet */
+	if ((sc->sc_if.if_flags & IFF_LINK0) == 0 || sc->sc_ilen < 3 || sc->sc_beg != SLSTART(sc))
+		return (0);
+	c = *sc->sc_mp & 0xf0;
+	if (c & 0x80)
+		c = TYPE_COMPRESSED_TCP;
+	else if (c == TYPE_UNCOMPRESSED_TCP) {
+		*sc->sc_mp &= 0x4f;
+		if (sc->sc_ilen < 40)
+			return (0);
+	}
+	return (sl_uncompress_tcp((u_char **)&sc->sc_mp, sc->sc_ilen, c, &sl_comp[sc - sl_softc]));
+}
+
+#endif
 /*
  * tty interface receiver interrupt.
  */
@@ -541,9 +591,14 @@ slinput(c, tp)
 
 		default:
 			sc->sc_if.if_ierrors++;
+#ifdef Z8000
+			sl_comp[sc - sl_softc].flags |= SLF_TOSS;
+			goto newpack;
+#else
 			sc->sc_mp = sc->sc_buf + sizeof(struct ifnet *);
 			sc->sc_ilen = 0;
 			return;
+#endif
 		}
 	} else {
 		switch (c) {
@@ -551,13 +606,26 @@ slinput(c, tp)
 		case FRAME_END:
 			if (sc->sc_ilen == 0)	/* ignore */
 				return;
+#ifdef Z8000
+			sc->sc_mp = sc->sc_beg;
+			if ((*sc->sc_mp & 0xf0) != TYPE_IP && (sc->sc_ilen = slhead(sc)) <= 0) {
+				sc->sc_if.if_ierrors++;
+				goto newpack;
+			}
+#endif
 			m = sl_btom(sc, sc->sc_ilen, &sc->sc_if);
 			if (m == NULL) {
 				sc->sc_if.if_ierrors++;
+#ifdef Z8000
+				goto newpack;	/* the next one does not go behind it */
+#else
 				return;
+#endif
 			}
+#ifndef Z8000
 			sc->sc_mp = sc->sc_buf + sizeof(struct ifnet *);
 			sc->sc_ilen = 0;
+#endif
 			sc->sc_if.if_ipackets++;
 			s = splimp();
 			if (IF_QFULL(&ipintrq)) {
@@ -569,6 +637,11 @@ slinput(c, tp)
 				schednetisr(NETISR_IP);
 			}
 			splx(s);
+#ifdef Z8000
+		newpack:
+			sc->sc_mp = sc->sc_beg = SLSTART(sc);
+			sc->sc_ilen = 0;
+#endif
 			return;
 
 		case FRAME_ESCAPE:
@@ -576,9 +649,16 @@ slinput(c, tp)
 			return;
 		}
 	}
+#ifdef Z8000
+	if (++sc->sc_ilen > SLMTU || sc->sc_mp >= sc->sc_buf + CLBYTES) {
+		sc->sc_if.if_ierrors++;
+		sl_comp[sc - sl_softc].flags |= SLF_TOSS;
+		sc->sc_mp = sc->sc_beg = SLSTART(sc);
+#else
 	if (++sc->sc_ilen > SLMTU) {
 		sc->sc_if.if_ierrors++;
 		sc->sc_mp = sc->sc_buf + sizeof(struct ifnet *);
+#endif
 		sc->sc_ilen = 0;
 		return;
 	}

@@ -6,12 +6,13 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and the results
 #
-# Order: sys and dev first (LIB1, LIB2), then conf links wega with them.
+# Order: sys and dev first (LIB1, LIB2), then conf links wega with them; inet (the modules of a kernel with the network, for sysgen; WEGA 4.0)
+# takes objects of both.
 
 SHELL = /bin/sh
 
 PREFIX = /
-SUBDIRS = dev conf h
+SUBDIRS = dev conf h inet
 
 # the common part
 SYS = ../../common/uts/sys

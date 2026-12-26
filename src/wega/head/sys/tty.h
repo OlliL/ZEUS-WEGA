@@ -36,6 +36,18 @@ struct tty
 	char		t_col;		/* current column		*/
 	char		t_row;		/* current row			*/
 	unsigned char	t_cc[NCC];	/* settable cntrol chars	*/
+#ifdef INET
+	struct proc	*t_rsel;	/* in select, waits for input	*/
+	struct proc	*t_wsel;	/* in select, waits for output	*/
+	char		*t_sc;		/* of the line discipline (SLIP)*/
+	struct winsize
+	{
+		ushort	ws_row;		/* size of the window		*/
+		ushort	ws_col;
+		ushort	ws_xpixel;
+		ushort	ws_ypixel;
+	}		t_winsize;
+#endif
 };
 
 /*
@@ -250,6 +262,10 @@ extern int 	ttlowat[], tthiwat[];
 # define XCLUSE		0x00020000L	/* Exclusive use mode		*/
 # define IEXTPROC	0x00040000L	/* Input Externel Processing	*/
 # define WCLOSE		0x00080000L	/* wait for close 		*/
+#ifdef INET
+# define TS_RCOLL	0x00100000L	/* two in select for input	*/
+# define TS_WCOLL	0x00200000L	/* two in select for output	*/
+#endif
 # define LP		0x80000000L	/* lp driver aktiv		*/
 	
 

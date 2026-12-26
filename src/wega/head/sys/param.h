@@ -94,8 +94,13 @@
 # define NMASK		0177		/* NINDIR-1 			      */
 # define NSHIFT		7		/* LOG2(NINDIR) 		      */
 
+#ifdef INET
+# define USIZE		14		/* size of PPDA (user struct)(clicks) */
+# define UBASE		0x3E00F200	/* kernel virtual addr of user struct */
+#else
 # define USIZE		12		/* size of PPDA (user struct)(clicks) */
 # define UBASE		0x3E00F400	/* kernel virtual addr of user struct */
+#endif
 
 # define CMASK		0		/* default file creation mask 	      */
 # define NODEV		(dev_t)(-1)
@@ -110,6 +115,9 @@
 # define INDSCID	0		/* indirect system call id value      */
 # define MAXSCID	67		/* max number of system calls 	      */
 # define BADSCID	63		/* bad system call id value 	      */
+#ifdef INET
+# define NETSCID	128		/* first system call of the network   */
+#endif
 # define NSUSER		0x3F00		/* SEG non-seg user segment nbr       */
 
 /*

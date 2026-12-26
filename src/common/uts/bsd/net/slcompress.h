@@ -40,7 +40,11 @@
  */
 
 #define MAX_STATES 16		/* must be > 2 and < 256 */
+#ifdef Z8000
+#define MAX_HDR 120		/* the largest heads of IP and TCP, 60 each */
+#else
 #define MAX_HDR MLEN		/* XXX 4bsd-ism: should really be 128 */
+#endif
 
 /*
  * Compressed packet format:
@@ -151,7 +155,11 @@ struct slcompress {
 /* flag values */
 #define SLF_TOSS 1		/* tossing rcvd frames because of input err */
 
+#ifdef Z8000
+u_int	 sl_compress_tcp();
+#else
 void	 sl_compress_init __P((struct slcompress *));
 u_int	 sl_compress_tcp __P((struct mbuf *,
 	    struct ip *, struct slcompress *, int));
 int	 sl_uncompress_tcp __P((u_char **, int, u_int, struct slcompress *));
+#endif

@@ -31,6 +31,9 @@
 #define	soconnect2		socon2
 #define	soisconnecting		soconing
 #define	soisdisconnecting	sodising
+#define	sl_compress_init	slcinit
+#define	sl_compress_tcp		slcxmit
+#define	sl_uncompress_tcp	slcrecv
 #define	tcp_ctloutput		tcp_cto
 #define	tcp_debx		tcpdebx
 #define	tcp_initopt		tcpiopt

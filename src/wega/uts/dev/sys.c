@@ -49,6 +49,17 @@ sywrite(dev)
 	(*cdevsw[major(u.u_ttyd)].d_write)(u.u_ttyd);
 }
 
+#ifdef INET
+syselect(dev, rw)
+dev_t dev;
+{
+
+	if (!(u.u_ttyp))
+		return(rw != 0);
+	return((*cdevsw[major(u.u_ttyd)].d_select)(u.u_ttyd, rw));
+}
+#endif
+
 sysioctl(dev, cmd, addr, flag)
 caddr_t addr;
 {

@@ -22,6 +22,13 @@
 # include	"../h/mdsize.h"
 # include	"../h/ver.h"
 
+#ifdef INET
+#if NCLIST < 200		/* SLIP and the pseudo terminals */
+#undef NCLIST
+#define NCLIST 200
+#endif
+#endif
+
 #define  O_SWAP	USR
 #define  O_ROOT	USR+SWAP
 #define  O_TMP	USR+SWAP+ROOT
@@ -119,12 +126,20 @@ struct 	hbuf
 
 struct	file 
 	{
+#ifdef INET
+	char	boop[14];
+#else
 	char	boop[12];
+#endif
 	}	file[NFILE];
 
 struct	proc 
 	{
+#ifdef INET
+	char	doop[48];
+#else
 	char	doop[44];
+#endif
 	}	proc[NPROC];
 
 struct rq
@@ -200,7 +215,11 @@ struct vd_size md_sizes[NMD] = {
 
 int nswap = SWAP-1;
 
+#ifdef INET
+int  linecnt = 2;	/* 1: SLIP */
+#else
 int  linecnt = 1; 
+#endif
 
 int  rootdev = makedev(0,2);
 int  swapdev = makedev(0,1);

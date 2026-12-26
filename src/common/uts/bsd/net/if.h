@@ -84,6 +84,9 @@ struct ifnet {
 /* next two not supported now, but reserved: */
 #define	IFF_PROMISC	0x100		/* receive all packets */
 #define	IFF_ALLMULTI	0x200		/* receive all multicast packets */
+#ifdef Z8000
+#define	IFF_LINK0	0x1000		/* SLIP: compressed heads (CSLIP); the bit of 4.4BSD */
+#endif
 /* flags set internally only: */
 #define	IFF_CANTCHANGE	(IFF_BROADCAST | IFF_POINTOPOINT | IFF_RUNNING)
 

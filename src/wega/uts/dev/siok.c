@@ -126,6 +126,15 @@ dev_t dev;
 	(*linesw[tp->t_line].l_write)(tp);
 }
 
+#ifdef INET
+/*----------------------------------------------------------------*/
+sioselect(dev, rw)
+dev_t dev;
+{
+	return(ttselect(&sio[minor(dev)], rw));
+}
+#endif
+
 /*----------------------------------------------------------------*/
 /* Uebergabe des Kommandos zur Veraenderung der Terminalbehandlung
  * an den Handler (tty.c)
@@ -465,6 +474,14 @@ register unsigned addr;
 		tp->t_state &= ~OASLP;
 		wakeup(&tp->t_outq);
 	}
+#ifdef INET
+	if (tp->t_outq.c_cc <= ttlowat[tp->t_cflag & CBAUD]) {
+		if (tp->t_wsel)
+			ttwwake(tp);
+		if (tp->t_line && (tp->t_outq.c_cc == 0 || tp->t_outq.c_cc == ttlowat[tp->t_cflag & CBAUD]))
+			(*linesw[tp->t_line].l_start)(tp);
+	}
+#endif
 }
 
 /*----------------------------------------------------------------*/

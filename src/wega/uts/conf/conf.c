@@ -78,32 +78,51 @@ int u4open(), u4close(), u4read(), u4write(), u4ioctl();
 int u5open(), u5close(), u5read(), u5write(), u5ioctl();
 int u6open(), u6close(), u6read(), u6write(), u6ioctl();
  
+#ifdef INET
+int seltrue(), syselect(), sioselect(), ptcselect(), ptsselect();
+int ptcopen(), ptcclose(), ptcread(), ptcwrite(), ptcioctl();	/* pseudo terminal: the side of telnetd */
+int ptsopen(), ptsclose(), ptsread(), ptswrite(), ptsioctl();	/* the side of the session */
+#define SEL(f)	f,
+#else
+#define SEL(f)
+#endif
+
 struct cdevsw cdevsw[]=
 {
-nulldev,  nulldev,   mdread,   mdwrite,   nodev,    nulldev, 0,
-fdopen,   fdclose,   fdread,   fdwrite,   fdioctl,  nulldev, 0,
-udopen,   udclose,   udread,   udwrite,   nulldev,  nulldev, 0,
-mtopen,	  mtclose,   mtread,   mtwrite,   mtioctl,  nulldev, 0,	
-cpu2open, cpu2close, cpu2read, cpu2write, nulldev,  nulldev, 0,
-rdopen,   rdclose,   rdread,   rdwrite,   nulldev,  nulldev, 0,
-nulldev,  nulldev,   mmread,   mmwrite,   nodev,    nulldev, 0,
-syopen,   nulldev,   syread,   sywrite,   sysioctl, nulldev, 0,
-sioopen,  sioclose,  sioread,  siowrite,  sioioctl, nulldev, 0,
-lpopen,   lpclose,   nodev,    lpwrite,   lpioctl,  nulldev, 0,
-u1open,   u1close,   u1read,   u1write,   u1ioctl,  nulldev, 0,
-u2open,   u2close,   u2read,   u2write,   u2ioctl,  nulldev, 0,
-u3open,   u3close,   u3read,   u3write,   u3ioctl,  nulldev, 0,
-u4open,   u4close,   u4read,   u4write,   u4ioctl,  nulldev, 0,
-u5open,   u5close,   u5read,   u5write,   u5ioctl,  nulldev, 0,
-u6open,   u6close,   u6read,   u6write,   u6ioctl,  nulldev, 0,
-0,	  0,	     0,	       0,	  0,	    0,	     0,
+nulldev,  nulldev,   mdread,   mdwrite,   nodev,    nulldev, 0, SEL(seltrue)
+fdopen,   fdclose,   fdread,   fdwrite,   fdioctl,  nulldev, 0, SEL(seltrue)
+udopen,   udclose,   udread,   udwrite,   nulldev,  nulldev, 0, SEL(seltrue)
+mtopen,	  mtclose,   mtread,   mtwrite,   mtioctl,  nulldev, 0, SEL(seltrue)
+cpu2open, cpu2close, cpu2read, cpu2write, nulldev,  nulldev, 0, SEL(seltrue)
+rdopen,   rdclose,   rdread,   rdwrite,   nulldev,  nulldev, 0, SEL(seltrue)
+nulldev,  nulldev,   mmread,   mmwrite,   nodev,    nulldev, 0, SEL(seltrue)
+syopen,   nulldev,   syread,   sywrite,   sysioctl, nulldev, 0, SEL(syselect)
+sioopen,  sioclose,  sioread,  siowrite,  sioioctl, nulldev, 0, SEL(sioselect)
+lpopen,   lpclose,   nodev,    lpwrite,   lpioctl,  nulldev, 0, SEL(seltrue)
+u1open,   u1close,   u1read,   u1write,   u1ioctl,  nulldev, 0, SEL(seltrue)
+u2open,   u2close,   u2read,   u2write,   u2ioctl,  nulldev, 0, SEL(seltrue)
+u3open,   u3close,   u3read,   u3write,   u3ioctl,  nulldev, 0, SEL(seltrue)
+u4open,   u4close,   u4read,   u4write,   u4ioctl,  nulldev, 0, SEL(seltrue)
+u5open,   u5close,   u5read,   u5write,   u5ioctl,  nulldev, 0, SEL(seltrue)
+u6open,   u6close,   u6read,   u6write,   u6ioctl,  nulldev, 0, SEL(seltrue)
+#ifdef INET
+ptcopen,  ptcclose,  ptcread,  ptcwrite,  ptcioctl, nulldev, 0, SEL(ptcselect)	/* 16 */
+ptsopen,  ptsclose,  ptsread,  ptswrite,  ptsioctl, nulldev, 0, SEL(ptsselect)	/* 17 */
+#endif
+0,	  0,	     0,	       0,	  0,	    0,	     0, SEL(0)
 };
  
 int ttopen(), ttclose(), ttread(), ttwrite(), ttin(), ttout();
+#ifdef INET
+int slkclose(), slkinput(), slkstart();
+#endif
  
 struct linesw linesw[]=
 {
 ttopen, ttclose, ttread, ttwrite, nulldev, ttin, ttout, nulldev, nulldev,
+#ifdef INET
+nodev, slkclose, nodev, nodev, nulldev, slkinput, ttout, slkstart, nulldev,
+#endif
 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
