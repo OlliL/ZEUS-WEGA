@@ -82,8 +82,8 @@ class Update:
         self.new = {}			# file system: {path: i-node} of what 3.21 does not have
         self.gone = {}			# file system: i-nodes that are free now
         self.found, self.inos = set(), {}
-        # what INSTALL changes by "ar r": only the date; the kernel of the sysgen after it
-        self.date = {'usr/sys/sys/LIB1': self.files['usr/sys/sys/sys1.o'][3], 'lib/slibc.a': self.files['lib/malloc.o'][3], 'zeus': self.last}
+        # what INSTALL changed by "ar r": only the date, that of the new member (sys1.o, malloc.o; they are not on the tape); the kernel of the sysgen after it
+        self.date = {'usr/sys/sys/LIB1': 483643564, 'lib/slibc.a': 468718218, 'zeus': self.last}
         # the dumps: moved by whole days, the first is made after the last file
         first = min(int(t['date']) for t in table('tape') if t['date'])
         self.shift = (self.last - first) // 86400 * 86400 + 86400

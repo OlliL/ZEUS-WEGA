@@ -1659,7 +1659,7 @@ the ctime of the system it is built for. The segmented programs of 3.21 (ps, pst
 
 - `crypt.o` is that of WEGA 3.1 (setkey and encrypt(block, edflag) are back), built 05/84 as the rest of libc, by ccvl and sccvl.
 - `malloc.o` (segmented, 11/84): the malloc.c of 3.21 by sccvz (sccvx the same): allocp, alloct, grown with the value 0 (`.data`), the grown arena ends at `alloct + n`, not one
-  unit before it, calloc with `unsigned size`. INSTALL puts it into slibc.a and leaves it in `/lib/malloc.o` (ZEUS only here).
+  unit before it, calloc with `unsigned size`. INSTALL puts it into slibc.a and leaves it in `/lib/malloc.o` (not installed any more since 3.3, as `sys1.o` beside LIB1).
 - The slibc.a on the tape still has the malloc of 3.21: `make tape` in `src/common/lib/libc` makes it (`build/seg/slibc-tape.a`, byte-identical).
 - libscreen: only `io.c` changed (`h` in getkey), compiled anew: `compare/libscreen`.
 

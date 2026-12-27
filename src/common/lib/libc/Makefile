@@ -24,7 +24,7 @@ CAS = cas
 AS = as
 AR = ar
 SHIP = -DSHIPPED
-# malloc of slibc.a: the one of the update of ZEUS 3.21 (malloc.o of its tape)
+# malloc of slibc.a: the one of the update of ZEUS 3.21
 ZH = -I../../../../../zeus/head
 # the system (../../../Makefile: -DWEGA, -DZEUS) for what differs in function (ctime: the tzset of ZEUS takes ftime without TZ); the file
 # vdef in the build directory holds it, a change of the system makes those members again; set +e there: make of WEGA and ZEUS runs
@@ -46,7 +46,6 @@ install: $(ALL_TARGETS)
 	cp build/nonseg/libc.a $(PREFIX)/lib/libc.a
 	cp build/nonseg/crt0.o $(PREFIX)/lib/crt0.o
 	cp build/seg/slibc.a $(PREFIX)/lib/slibc.a
-	case '$(VDEF)' in *ZEUS*) cp build/seg/malloc.o $(PREFIX)/lib/malloc.o ;; esac
 	cp build/seg/scrt0.o $(PREFIX)/lib/scrt0.o
 
 CLEAN_OBJECTS_1 = syscon.o __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o atof.o atoi.o atol.o brk.o \

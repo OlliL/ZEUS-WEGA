@@ -1,6 +1,5 @@
 # uts/sys: the kernel proper, library LIB1 (usr/sys/sys/LIB1), one source for ZEUS and WEGA (increment 262). What differs by system stands under #ifdef ZEUS, #ifdef WEGA. Made and installed by the
 # Makefile of the uts of the system (src/zeus/uts, src/wega/uts), which links the kernel with it.
-# sys1.o alone is installed for ZEUS too: the update of 3.21 leaves it beside LIB1 (increment 290).
 #
 #   make VARIANT=zeus VDEF=-DZEUS     build LIB1; default: WEGA
 #   make install PREFIX=dir           install below dir (default /)
@@ -52,7 +51,6 @@ LIB1: $(OBJ)
 install: LIB1
 	sh ../../../mkdirs.sh $(IDIR)
 	cp LIB1 $(IDIR)/LIB1
-	if [ $(VARIANT) = zeus ] ; then cp sys1.o $(IDIR)/sys1.o ; fi
 
 clean:
 	for f in $(OBJ); do rm -f $$f `basename $$f .o`.s `basename $$f .o`.i.s; done
