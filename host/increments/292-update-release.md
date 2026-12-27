@@ -26,9 +26,9 @@ a) The update tape; b) the full release with the update in it: the installation 
 ## Steps
 
 1. [x] The update tape: `host/tapes/mkupdate.py`, byte-identical with the original.
-2. [ ] Its installation on ZEUS 3.21 in MAME.
-3. [ ] The full installation tape and the hard disks with the update; the expected lists of both systems.
-4. [ ] `make release` for all; the boots in MAME.
+2. [x] Its installation on ZEUS 3.21 in MAME.
+3. [x] The full installation tape and the hard disks with the update; the expected lists of both systems.
+4. [x] `make release` for all; the boots in MAME.
 5. [ ] The full run, the head of the changelog, the tag.
 
 ## Decisions
@@ -46,3 +46,10 @@ a) The update tape; b) the full release with the update in it: the installation 
 ## Log
 
 - 2026-12-26: planned (280 divided, owner).
+- 2026-12-27: the update tape byte-identical. `host/mame/zeus_update.py`: installed on 3.21 in MAME, 1220 files compared with `ZEUS_ROOT`, 0 errors. tar of 3.21 does not restore the owners: the files belong to root then.
+- 2026-12-27: the installation tape with the update (`mktape.py --update`); `expected-zeus321.csv` comes from it, held against `ZEUS_ROOT`. `make release`: 19 ZIPs; WEGA 1817 and ZEUS 1861 files as expected.
+- 2026-12-27: MAME: both disks of WEGA boot (11 of 11 commands), the installation from the 14 floppies (1431 entries) and of the packages (533 entries) as expected; disk 2 of ZEUS boots with the new kernel.
+- 2026-12-27: `MAME_ZEUS` prints some decimal numbers wrong (tar of ZEUS: `cas, 75724 bytes` for 91724, `delta` 38868 for 39028, `popt` 10366 for 26366; 16000 or 160 too few). The files are right, and the same tar under z8k-emu
+  prints the right numbers: a fault of the CPU of that MAME is guessed, not looked for.
+- 2026-12-27: MAME: the installation from the new tape is complete, its disk like that of `mkzeusdisk.py` but for the package plzasm (and what the system writes); disk 1 boots too. `zeus_install.py` waits longer for
+  the lost+found of makenewfs: on a busy host 300 seconds were too short, with the original tape as well.
