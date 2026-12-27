@@ -35,6 +35,7 @@ jumper "Support Segmented OS" (`s8000.cfg`; without it the segmented kernel does
 |---|---|
 | `zeus_boot.py` | boots ZEUS on a copy of the disk without picture, the console on a socket; logs in, types the commands given, halts the system. |
 | `zeus_install.py` | installs ZEUS from its tape onto an empty disk (needs `MAME_ZEUS`). |
+| `zeus_update.py` | installs the update tape on a disk with ZEUS 3.21 and compares the disk with `ZEUS_ROOT` (needs `MAME_ZEUS`). |
 
     python3 host/mame/zeus_boot.py 'uname -a' 'sum /zeus'          # -d DISK.chd: another disk; -w DIR: the work directory
 

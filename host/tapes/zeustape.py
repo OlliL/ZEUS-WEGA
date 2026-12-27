@@ -177,17 +177,17 @@ class Dump:
 
 
 class Tar:
-    """the output of tar(1), NTREC blocks in a record"""
+    """the output of tar(1), ntrec blocks in a record"""
 
-    def __init__(self):
-        self.buf = [b'\0' * TBLOCK] * NTREC
+    def __init__(self, ntrec=NTREC):
+        self.buf = [b'\0' * TBLOCK] * ntrec
         self.n, self.out = 0, []
         self.sizes = {}
 
     def put(self, b):
         self.buf[self.n] = b
         self.n += 1
-        if self.n == NTREC:
+        if self.n == len(self.buf):
             self.out += self.buf
             self.n = 0
 

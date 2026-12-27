@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 290). Planned 2026-12-26 (owner).
+active since 2026-12-27. Planned 2026-12-26 (owner).
 
 ## Goal
 
@@ -25,7 +25,7 @@ a) The update tape; b) the full release with the update in it: the installation 
 
 ## Steps
 
-1. [ ] The update tape: the tar with modes, owners, dates and the rest of the buffer at its end, `INSTALL`; `cmp`.
+1. [x] The update tape: `host/tapes/mkupdate.py`, byte-identical with the original.
 2. [ ] Its installation on ZEUS 3.21 in MAME.
 3. [ ] The full installation tape and the hard disks with the update; the expected lists of both systems.
 4. [ ] `make release` for all; the boots in MAME.
@@ -35,7 +35,9 @@ a) The update tape; b) the full release with the update in it: the installation 
 
 - 2026-12-26 (owner): the full release carries a new kernel, generated with `sys1.o` and `md.o` of the update. It is the one meant difference to "3.21 with the update installed", where the kernel is the old one until a sysgen: the list of
   files left out of the comparison holds the kernel and nothing else.
-- Open: the dates and labels of the full tape; the version the release names itself; how the branch gets into `master`.
+- 2026-12-27 (Claude, for the owner to confirm): the release still names itself 3.21. The full tape is the file `zeus-3.21-update-install.tap`, not to be taken for the original; the labels of its dumps are the old ones, their dates
+  are moved by whole days behind the last file of the update; the kernel has the date of `md.o`. Modes, owners and dates of the files are those of the update tape; `/usr/lib/me` is 755, root.
+- Open (the owner): how the branch gets into `master`, the tag.
 
 ## Not part of it
 
