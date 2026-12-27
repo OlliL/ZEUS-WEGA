@@ -46,6 +46,8 @@ their passes they find themselves): `set path=(/bin /usr/bin /etc /z/oldroot/bin
     Found by it 2026-12-27, before the disks came there: both systems, `old/lib/oldlibPW/build` and `src/common/cmd/text/roff.d/nobj`, `tobj` must exist before `make` ("Directory build/: Cannot open"), now in git with `.keep`;
     ZEUS, `libp.a` needs plz, plzsys and plzcg ("Cannot load plz"), now in `/usr/bin` of the disk with the sources (270). A disk made before needs both by hand.
     ZEUS, `make -e`: the native make hands the macros of its command line down only with `-e` (GNU make always does); without it VARIANT and VDEF are lost below and the build stops in `learn` ("Directory ../../../wega/cmd/learn/").
+    Both systems, names over 14 characters: the kernel cuts them without an error, so `crt0-backgammon.s` and `.o` were one file on the disk (also learntee, learncount, learnfetch, icpcntrl of ZEUS); now short names in
+    `mkcrt0.sh`, and `z8k-emu-native` cuts names as the kernel does.
     WEGA under the emulator 2026-12-27: `make all install` through, 1810 of 1817 files as in the list, the other 7 no fault (`host/release/nativecmp.py`: dates in archives and kernel, the saved memory of adventure).
 12. [ ] Their install trees out of the images, against `expected-wega321.csv` and `expected-zeus321.csv` (`host/release/nativecmp.py`). A fault found here: repaired, then 8 and 9 again.
 

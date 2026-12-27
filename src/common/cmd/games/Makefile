@@ -49,8 +49,8 @@ all: $(GAMES)
 craps: crt0-craps.o craps.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-craps.o craps.o $(LIBC_V1)
 
-backgammon: crt0-backgammon.o backgammon.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-backgammon.o backgammon.o $(LIBC_V1)
+backgammon: crt0-backgam.o backgammon.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-backgam.o backgammon.o $(LIBC_V1)
 
 hangman: crt0-hangman.o hangman.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-hangman.o hangman.o $(LIBC_V1)
@@ -115,17 +115,17 @@ vhm.strings.o: vhm.strings.c
 codesz: codesz.c
 	$(CC) -O -o $@ $(INC) codesz.c
 
-crt0-craps.s crt0-backgammon.s crt0-hangman.s crt0-fortune.s crt0-quiz.s crt0-vhm.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-craps.s crt0-backgam.s crt0-hangman.s crt0-fortune.s crt0-quiz.s crt0-vhm.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
 crt0-craps.o: crt0-craps.s
-crt0-backgammon.o: crt0-backgammon.s
+crt0-backgam.o: crt0-backgam.s
 crt0-hangman.o: crt0-hangman.s
 crt0-fortune.o: crt0-fortune.s
 crt0-quiz.o: crt0-quiz.s
 crt0-vhm.o: crt0-vhm.s
 
-crt0-craps.o crt0-backgammon.o crt0-hangman.o crt0-fortune.o crt0-quiz.o crt0-vhm.o:
+crt0-craps.o crt0-backgam.o crt0-hangman.o crt0-fortune.o crt0-quiz.o crt0-vhm.o:
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 /lib/libc.a /usr/lib/libcurses.a /usr/lib/libtermlib.a:
@@ -139,7 +139,7 @@ install: all
 
 clean:
 	rm -f $(GAMES) vdef codesz arithmetic.o backgammon.o craps.o fortune.o hangman.o quiz.o vhm.init.o vhm.o vhm.strings.o wump.o \
-		crt0-backgammon.o crt0-backgammon.s crt0-craps.o crt0-craps.s crt0-fortune.o crt0-fortune.s crt0-hangman.o crt0-hangman.s \
+		crt0-backgam.o crt0-backgam.s crt0-craps.o crt0-craps.s crt0-fortune.o crt0-fortune.s crt0-hangman.o crt0-hangman.s \
 		crt0-quiz.o crt0-quiz.s crt0-vhm.o crt0-vhm.s wump.s wump.t hangman.s hangman.t
 
 # vdef is made new when the system changes: the paths differ (/usr/games, WEGA: /z/games)

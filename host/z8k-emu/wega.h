@@ -137,6 +137,7 @@ void limit_trap(Z8K *c);
 void limit_note(Z8K *c, unsigned n);
 int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp);
 void txt_exec(const char *hp, const Exec *x);	/* txtbsy.c: only with -DTXTBSY */
+const char *txt_name(const char *g, char *buf, size_t n);
 int txt_busy(const char *hp);
 const char *guesttmp(void);
 const char *realroot(void);

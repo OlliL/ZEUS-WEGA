@@ -6,6 +6,9 @@ static const char *dotdot(const char *g, char *buf, size_t n);
 static void wh_name(const char *lp, char *out, size_t n);
 static const char *hostpath_rel(const char *g, char *buf, size_t n);
 static const char *hostpath1(const char *g, char *buf, size_t n);
+#ifdef TXTBSY
+static const char *hostpath0(const char *g, char *buf, size_t n);
+#endif
 static unsigned ino16(ino_t ino);
 
 const char *root = "";
@@ -384,6 +387,15 @@ static const char *updir(const char *g, char *out, size_t n)
 
 const char *hostpath(const char *g, char *buf, size_t n)	/* the root of the process (chroot), then the mapping */
 {
+#ifdef TXTBSY
+	char cut[1100];
+	g = txt_name(g, cut, sizeof cut);
+	if (g == cut) { const char *h = hostpath0(g, buf, n); if (h == cut) { snprintf(buf, n, "%s", cut); h = buf; } return h; }
+	return hostpath0(g, buf, n);
+}
+static const char *hostpath0(const char *g, char *buf, size_t n)
+{
+#endif
 	char out[2300], up[1100];
 	int host;
 	const char *r = kc_path(g, out, sizeof out, &host), *u;

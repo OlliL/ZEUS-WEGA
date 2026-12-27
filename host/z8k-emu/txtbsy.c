@@ -4,6 +4,7 @@
    A process holds a shared lock (flock) on the file it runs; a forked child has it too, until its own exec or its end. Shared text: 0xE611 and
    0xE711 (separate I and D) and 0xE607; for 0xE707 the kernel takes the text for data (sys1.c). Not modelled: an exec of a file that
    another process has open (ETXTBSY too). */
+/* And a name has at most 14 characters (DIRSIZ, nami.c: the rest is dropped without an error): crt0-backgammon.s and .o are one file. */
 #include <sys/file.h>
 #include "wega.h"
 
@@ -30,4 +31,20 @@ int txt_busy(const char *hp)
 	r = flock(fd, LOCK_EX | LOCK_NB) < 0 && errno == EWOULDBLOCK;
 	close(fd);
 	return r;
+}
+
+/* g with every name in it cut to 14 characters: buf, or g itself when none is longer */
+const char *txt_name(const char *g, char *buf, size_t n)
+{
+	size_t o = 0;
+	int len = 0, cut = 0;
+	const char *p;
+	for (p = g; *p; p++) {
+		len = *p == '/' ? 0 : len + 1;
+		if (len > 14) { cut = 1; continue; }
+		if (o + 1 >= n) return g;
+		buf[o++] = *p;
+	}
+	buf[o] = 0;
+	return cut ? buf : g;
 }

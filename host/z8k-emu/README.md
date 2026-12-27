@@ -309,6 +309,7 @@ the later steps: kill reaches it, no new process gets it.
 `make z8k-emu-native`: the same emulator with `-DTXTBSY` (`txtbsy.c`): a program with shared text cannot be opened for writing, created anew or removed
 while it runs (ETXTBSY), as in the kernel. For `host/tools/nativebuild.sh`. A binary of its own, so that `z8k-emu` keeps its bytes: they are in the keys of
 the corpora.
+And a name in a path is cut to 14 characters, without an error, as the kernel does (DIRSIZ): two longer names can be one file.
 
 ## Limitations
 
