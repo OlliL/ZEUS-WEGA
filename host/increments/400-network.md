@@ -556,7 +556,7 @@ ioctl): about 500 lines (estimated).
 |---|---|
 | 16 bit data port with the two bytes crossed | The NE2000 has the first byte in the lower half, the Z8000 in the upper. Crossed on the card, whole packets can be read with one instruction (`inir`, about 10 clocks for 2 bytes); otherwise the CPU must turn each word |
 | The registers at odd addresses, two apart | bytes at odd port addresses go over the lower half of the bus, as with the other devices of the S8000 |
-| An interrupt with a vector | The DP8390 has only a line, the Z8000 wants a vector from the device. The kernel has six free ones (`f0` to `f5`, `usr1int` to `usr6int`) |
+| An interrupt with a vector | The DP8390 has only a line, the Z8000 wants a vector from the device. The kernel has six free ones (`f0`, `f2` to `fa`, always even; `usr1int` to `usr6int`) |
 | The address (MAC) in a PROM, as on the NE2000 | the driver reads it at the start |
 
 What the machine does when a port is read where no card is, is open: the driver must know that before it looks for the card.
