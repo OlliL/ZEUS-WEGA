@@ -69,7 +69,7 @@ plzdriver:
 release:
 	sh release/release.sh
 
-# the update tape, the installation tape with the update and the disks of ZEUS 3.21 (increments 270, 292) from an install tree of the ZEUS build (install.zeus of checkall.sh -b):
+# the installation tape with the update and the disks of ZEUS 3.21 (increments 270, 292) from an install tree of the ZEUS build (install.zeus of checkall.sh -b):
 # make -C host zeus-images TREE=/abs/install.zeus; build/out/zeus: .tap, .img (raw), .chd
 zeus-images:
 	sh release/zeus-images.sh "$(TREE)"

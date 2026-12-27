@@ -48,7 +48,7 @@ The paths of a machine are set in one place, `host/tools/paths.sh` (every variab
 `make release` (`host/release/release.sh`) checks the tools first, copies the files of git to `build/wega/tree`, builds the
 system there (`make all`, `make install`), compares the installed tree with `host/release/expected-wega321.csv` and writes
 the 14 installation floppies, those of the packages, the start disk and two hard disks (raw, `.cqm`, `.td0`, `.chd`), then the same for ZEUS
-(`expected-zeus321.csv`; the update tape, the installation tape with the update in it, two hard disks), each kind as a ZIP in `build/out/release`, with `SHA256SUMS`. It needs
+(`expected-zeus321.csv`; the installation tape with the update in it, two hard disks), each kind as a ZIP in `build/out/release`, with `SHA256SUMS`. It needs
 nothing of `tmp/`: the files of the system that the build reads (the headers, the libraries, the passes the old compilers
 run) come from a pre-stage made from `src` (`build/wega/boot`). `RELEASE_WBIN=1` builds with the originals of
 `tmp/wega31_root` under the emulator instead, as `checkall` does.

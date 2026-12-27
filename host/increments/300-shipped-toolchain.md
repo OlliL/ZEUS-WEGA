@@ -71,7 +71,8 @@ Beside it, at any time:
 - 2026-12-27: steps 1 and 2: `300-inventory.md`. The shipped build needs `old/` only for the two kernels.
 - 2026-12-27: step 3a. The commands of the new build are those of the old `make shipinstall` (`make -n`, both systems); really built so far: all libraries and both kernels, by scc. The archives are made by `ar`:
   every `mkar.sh`, `shipar.sh` and `arhdr*.s` of `src/` is gone (owner). For LIB1 and LIB2 of ZEUS that was needed: with the member headers of the originals their sizes were wrong and the kernel did not link.
-  scc stops at `canon` in `tty.c` of both kernels (issue #760): written with a pointer that is no register variable. The update tape takes the slibc.a of the tree (`make tape` of libc is gone).
+  scc stops at `canon` in `tty.c` of both kernels (issue #760): written with a pointer that is no register variable.
+  The update tape is not built on this branch any more (owner): `mkupdate.py`, `make tape` of libc and `host/mame/zeus_update.py` are gone; the installation tape stays and still takes `update/update.csv`.
   Not adapted yet, so broken until 3b: checkall, selfbuild.sh, nativebuild.sh, release.sh, `old/`. Comments in the C sources still name old compilers (3f).
 
 - 2026-12-22 (owner, from 270): old versions without users are deleted. 2026-12-25 (owner): all of `old/`, as the end of this increment, which begins with the change to the shipped tools (planned as 290 and

@@ -7,7 +7,7 @@
                                too many, another size or checksum; exit status 1 then
   mkexpected.py --zeus write TAPE [ROOT]     the same for ZEUS 3.21 with its update: from the installation tape mktape.py --update made
   mkexpected.py --zeus check TREE            (make install VARIANT=zeus PREFIX=TREE)
-  mkexpected.py --zeus tape TAPE             a tape against its checksum (images-zeus321.sha256, by the name of the file): the update tape
+  mkexpected.py --zeus tape TAPE             a tape against its checksum (images-zeus321.sha256, by the name of the file)
                                              that of the original, the installation tape with the update that of the release
 
 Columns: path, type (f d b c), mode (octal, with the set-user-id bits), uid, gid, links, major, minor, size, sha256.

@@ -1,23 +1,20 @@
 # The tapes of ZEUS 3.21 (increments 270, 292)
 
-    python3 mkupdate.py --tree INSTALL.zeus --out zeus-3.21-upgrade.tap [--compare ORIGINAL.tap]
     python3 mktape.py --tree INSTALL.zeus --built DIR --update --out zeus-3.21-update-install.tap
     python3 mktape.py --tree ZEUS321_ROOT --built DIR --out zeus-3.21-install.tap --compare ORIGINAL.tap
 
-1. The tape "ZEUS 3.21 UPDATE" with the files of the tree.
-2. The installation tape of 3.21 with the update in it. It never existed and has no original (GEN-14); its checksum in `host/release/images-zeus321.sha256` is that of the release. The tables stay those of the original tape;
+1. The installation tape of 3.21 with the update in it. It never existed and has no original (GEN-14); its checksum in `host/release/images-zeus321.sha256` is that of the release. The tables stay those of the original tape;
    `--update` lays over them what INSTALL of the update does (`class Update`). Against the original tape only the files of the update, `LIB1`, `slibc.a`, the kernel, the directories with new names, their lists `.contents`
    and the dates of the dumps differ.
-3. The original installation tape, from the root of ZEUS 3.21: the proof that the tool and its tables are still right (the tree of this branch no longer has the files of 3.21; the tape from the sources: the tag `v3.21`).
+2. The original installation tape, from the root of ZEUS 3.21: the proof that the tool and its tables are still right (the tree of this branch no longer has the files of 3.21; the tape from the sources: the tag `v3.21`).
 
-`INSTALL.zeus`: the install tree of the ZEUS build (`make install VARIANT=zeus`, `install.zeus` of `host/tools/checkall.sh -b`). The third is byte-identical with the original
+`INSTALL.zeus`: the install tree of the ZEUS build (`make install VARIANT=zeus`, `install.zeus` of `host/tools/checkall.sh -b`). The second is byte-identical with the original
 (`tapes/images/zeus-3.21-install.tap` of github.com/tpaxia/Zilog_S8000, below `MAME_S8000`), which is needed for `--compare` only.
 
 | File | Purpose |
 |---|---|
 | `mktape.py` | Makes the tape. |
-| `mkupdate.py` | Makes the update tape. |
-| `update/` | `update.csv`: the members of the update tape in their order, with mode, owner, date, the rest behind the end of the file and the place in the tree; `INSTALL`: its script. |
+| `update/update.csv` | What the update of ZEUS 3.21 brought, for `--update`: its files with mode, owner, date and the place in the tree. |
 | `zeustape.py` | The formats: SIMH `.tap`, the output of `dump` and of `tar`, with what they leave of their buffers in the unused parts. |
 | `install/tape.csv` | The 18 files of the tape in their order, the size of their records, the dates and labels of the dumps. |
 | `install/NAME.csv` | A dump: a line per inode (mode, owner, times, block addresses, path). A package: a line per member of the tar file. |

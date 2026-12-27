@@ -10,10 +10,10 @@
 #   6. the two hard disks (mkdisk.py): disk1 (ROB K5504.50, the kernel and the tree as released, /z empty), disk2 (1024/16/18,
 #      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src and old on /z), raw and .chd (chdman createhd)
 #   7. ZEUS: make install VARIANT=zeus PREFIX=build/wega/root.zeus in the same tree with the same tools, as checkall does; zeus-images.sh:
-#      the install tree against expected-zeus321.csv, the update tape (stops unless it has the checksum of the original), the
+#      the install tree against expected-zeus321.csv, the
 #      installation tape with the update in it (its checksum: images-zeus321.sha256), the two disks (disk1 as released, disk2 with the sources on /z) in build/wega/images/zeus
 #   8. build/out/release: a ZIP per kind (wega321-floppies-raw.zip, -cqm, -td0; -packages and -start likewise; wega321-disk1-raw.zip,
-#      -chd; wega321-disk2-raw.zip, -chd; zeus321-tape.zip, zeus321-update-tape.zip, zeus321-disk1-raw.zip, -chd, zeus321-disk2-raw.zip, -chd), the times of the
+#      -chd; wega321-disk2-raw.zip, -chd; zeus321-tape.zip, zeus321-disk1-raw.zip, -chd, zeus321-disk2-raw.zip, -chd), the times of the
 #      files fixed (SOURCE_DATE_EPOCH, default 600000000), so that two runs give the same ZIP; SHA256SUMS of them
 # The boot test of the disks in MAME: make -C host release-test (boottest.py; after this).
 # The logs: build/wega/make.log, install.log. macOS: build/ is a link to the case-sensitive volume (getty and GETTY).
@@ -133,8 +133,8 @@ fi
 Z=$B/images/zeus
 ZEUS_OUT=$Z ZEUS_SRC=$B/tree/src ZEUS_PATH=$P sh $HERE/zeus-images.sh $B/root.zeus > $B/zeus-images.log 2>&1 ||
 	{ echo "release: the tape and the disks of ZEUS, see $B/zeus-images.log" >&2; exit 1; }
-mkdir -p $Z/zeus-tape $Z/zeus-update-tape $Z/zeus-disk1 $Z/zeus-disk2
-mv $Z/zeus-3.21-update-install.tap $Z/zeus-tape && mv $Z/zeus-3.21-upgrade.tap $Z/zeus-update-tape && mv $Z/zeus-3.21.img $Z/zeus-disk1/zeus-3.21.raw && mv $Z/zeus-3.21.chd $Z/zeus-disk1 &&
+mkdir -p $Z/zeus-tape $Z/zeus-disk1 $Z/zeus-disk2
+mv $Z/zeus-3.21-update-install.tap $Z/zeus-tape && mv $Z/zeus-3.21.img $Z/zeus-disk1/zeus-3.21.raw && mv $Z/zeus-3.21.chd $Z/zeus-disk1 &&
 mv $Z/zeus-3.21-src.img $Z/zeus-disk2/zeus-3.21-src.raw && mv $Z/zeus-3.21-src.chd $Z/zeus-disk2 || exit 1
 echo "release: `grep 'as expected' $B/zeus-images.log | tr '\n' ';'` 2 disks of ZEUS"
 
@@ -147,7 +147,7 @@ for k in floppies:raw floppies:cqm floppies:td0 packages:raw packages:cqm packag
 	e=${k#*:} k=${k%%:*}
 	(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega321-$k-$e.zip `ls *.$e | LC_ALL=C sort`) || exit 1	# C: the same order on every host
 done
-for k in tape:tap: update-tape:tap: disk1:raw:-raw disk1:chd:-chd disk2:raw:-raw disk2:chd:-chd; do
+for k in tape:tap: disk1:raw:-raw disk1:chd:-chd disk2:raw:-raw disk2:chd:-chd; do
 	n=${k##*:} k=${k%:*} e=${k#*:} k=${k%%:*}
 	(cd $Z/zeus-$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/zeus321-$k$n.zip *.$e) || exit 1
 done
