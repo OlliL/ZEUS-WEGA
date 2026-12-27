@@ -3,8 +3,8 @@
 # System III's uucp.mk copies. The programs only WEGA has (uusend, uusetty) and its files L-cmds and SQFILE are in
 # ../../../wega/cmd/uucp.
 #
-# ZEUS built the modules three times: on 07/29/83 (uuname, uuclean: ccv1, libc-v9), on 05/26/84 (uulog, uustat, uusub, uucp,
-# uux: ccvm, the libc of the system) and on 05/31/84 (uuxqt, uucico: the same, with a DEBUG macro that flushes stderr,
+# ZEUS built the modules three times: on 07/29/83 (uuname, uuclean), on 05/26/84 (uulog, uustat, uusub, uucp,
+# uux) and on 05/31/84 (uuxqt, uucico: the same, with a DEBUG macro that flushes stderr,
 # -DDBFLUSH). The sources are the same in all three, only the SCCS stamps differ: the file stands and stand.sh, which makes the
 # objects of the first and the last build in s83 and s31.
 #
@@ -12,7 +12,7 @@
 #                              the owner of a tree must be able to read the programs)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -22,23 +22,21 @@ CPPFLAGS = $(INC)
 INCS = -I.. -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head
 
 SHELL = /bin/sh
-CCV1 = ccv1
-CCVM = ccvm
-CAS = casvw
-LD = ldvw
-CFLAGS = -O
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 # the system (../../../Makefile: -DWEGA, -DZEUS): the ZEUS programs empty TZ, their libc then takes the zone of the kernel; the libc of
 # WEGA would take EST, so the build for WEGA leaves TZ as it is
 VDEF = -DWEGA
 PREFIX = /
 STRIP = strip
 # the libc of the system
-LIBC = ../../lib/libc/build/nonseg/libc.a
-LIBC_V9 = ../../../../old/lib/libc-v9.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 
 PROGS = uuname uuclean uulog uustat uusub uucp uux uuxqt uucico
 
@@ -77,7 +75,7 @@ SRC31 = uucpdefs.c uuxqt.c cico.c conn.c cntrl.c pk0.c pk1.c gio.c anyread.c anl
 all: $(PROGS)
 
 .c.o:
-	$(CCVM) $(CFLAGS) -c $(INC) $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 $(UULOGO) uustat.o lastpart.o cpmv.o us_open.o getpwinfo.o uusub.o uidset.o $(UUCPO) uux.o anyread.o getprm.o: $(HDR)
 
@@ -87,18 +85,18 @@ vdef: FORCE
 FORCE:
 
 s83/done: $(SRC83) $(HDR) stands stand.sh
-	sh stand.sh s83 "$(CCV1)" "$(CFLAGS)" "$(INCS)" $(M83)
+	sh stand.sh s83 "$(CC)" "$(CFLAGS)" "$(INCS)" $(M83)
 	echo done > $@
 
 s31/done: $(SRC31) $(HDR) stands stand.sh
-	sh stand.sh s31 "$(CCVM)" "$(CFLAGS) -DDBFLUSH" "$(INCS)" $(M31)
+	sh stand.sh s31 "$(CC)" "$(CFLAGS) -DDBFLUSH" "$(INCS)" $(M31)
 	echo done > $@
 
-uuname: crt0-uuname.o s83/done $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-uuname.o $(UUNAMEO) $(LIBC_V9)
+uuname: crt0-uuname.o s83/done $(LIBC)
+	$(LD) -e start -o $@ crt0-uuname.o $(UUNAMEO) $(LIBC)
 
-uuclean: crt0-uuclean.o s83/done $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-uuclean.o $(UUCLEANO) $(LIBC_V9)
+uuclean: crt0-uuclean.o s83/done $(LIBC)
+	$(LD) -e start -o $@ crt0-uuclean.o $(UUCLEANO) $(LIBC)
 
 uulog: crt0-uulog.o $(UULOGO) $(LIBC)
 	$(LD) -e start -o $@ crt0-uulog.o $(UULOGO) $(LIBC)
@@ -200,7 +198,7 @@ install: $(PROGS)
 	sh ../../etc/sys.sh $(VARIANT) < remotelines > $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
 	cp /dev/null $(PREFIX)/usr/spool/uucp/LOGFILE ; chmod 666 $(PREFIX)/usr/spool/uucp/LOGFILE
 
-# make shipped: LIBC=/lib/libc.a, the library of the guest
+# the library of the system
 /lib/libc.a:
 
 clean:

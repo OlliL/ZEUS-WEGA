@@ -4,14 +4,14 @@
 #   lp       chrtab.c               text     -DTEXT
 #   lp_ban   -DBANNER, chrtab.c     text_nf  -DTEXT -DNF
 #   lp_nf    -DNF, chrtab.c; ZEUS: text_nf under this name, as the update ships it (issue #762)
-# ccvz -O (2.8: ccvw -O), the libc of the system, split I/D. They are not stripped: ld -X, and the names of the objects are in the symbol
+# Split I/D. They are not stripped: ld -X, and the names of the objects are in the symbol
 # table (crt0.o, NAME.o, chrtab.o).
 #
 #   make                       build the five programs here
 #   make install PREFIX=dir    install them to dir/usr/lib (mode 755)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -22,17 +22,16 @@ CPPFLAGS = $(INC)
 VDEF = -DWEGA
 
 SHELL = /bin/sh
-CCVZ = ccvz
-CC = ccvw
-CAS = casvw
-LD = ldvw
-CFLAGS = -O
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 PREFIX = /
-LIBC = ../../lib/libc/build/nonseg/libc.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 
 PROGS = lp lp_ban lp_nf text text_nf
 
@@ -54,22 +53,22 @@ text_nf: nf.t/crt0.o text_nf.o $(LIBC)
 	$(LD) -X -i -e start -o $@ nf.t/crt0.o text_nf.o $(LIBC)
 
 lp.o: backend.c vdef
-	cp backend.c lp.c ; $(CCVZ) $(CFLAGS) $(VDEF) -c $(INC) lp.c ; rm -f lp.c
+	cp backend.c lp.c ; $(CC) $(CFLAGS) $(VDEF) -c $(INC) lp.c ; rm -f lp.c
 
 lp_ban.o: backend.c vdef
-	cp backend.c lp_ban.c ; $(CCVZ) $(CFLAGS) $(VDEF) -DBANNER -c $(INC) lp_ban.c ; rm -f lp_ban.c
+	cp backend.c lp_ban.c ; $(CC) $(CFLAGS) $(VDEF) -DBANNER -c $(INC) lp_ban.c ; rm -f lp_ban.c
 
 lp_nf.o: backend.c vdef
 	cp backend.c lp_nf.c ; $(CC) $(CFLAGS) $(VDEF) -DNF -c $(INC) lp_nf.c ; rm -f lp_nf.c
 
 text.o: backend.c vdef
-	cp backend.c text.c ; $(CCVZ) $(CFLAGS) $(VDEF) -DTEXT -c $(INC) text.c ; rm -f text.c
+	cp backend.c text.c ; $(CC) $(CFLAGS) $(VDEF) -DTEXT -c $(INC) text.c ; rm -f text.c
 
 text_nf.o: backend.c vdef
 	cp backend.c text_nf.c ; $(CC) $(CFLAGS) $(VDEF) -DTEXT -DNF -c $(INC) text_nf.c ; rm -f text_nf.c
 
 chrtab.o: chrtab.c
-	$(CCVZ) $(CFLAGS) -c $(INC) chrtab.c
+	$(CC) $(CFLAGS) -c $(INC) chrtab.c
 
 # one start-up file for all (the same stamp)
 crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
@@ -95,7 +94,7 @@ install: $(PROGS)
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
 	for p in $(PROGS) ; do cp $$p $(PREFIX)/usr/lib/$$p ; chmod 755 $(PREFIX)/usr/lib/$$p ; done
 
-# make shipped: LIBC=/lib/libc.a, the library of the guest
+# the library of the system
 /lib/libc.a:
 
 clean:

@@ -1,13 +1,13 @@
 # ed: /bin/ed of ZEUS 3.21 (ed.nocrypt.c 1.1): ed.c of System V without its encryption, made from ed.c of Ultrix 3.1 (System V, 1.23) without
-# what DEC changed, and from System III (fspec, the hooks of the encryption); ccvz -DPWB (fspec), the libc of the system.
-# DEFS stays in a shipped build. ed.mk and edfun are the System III build files (not used).
+# what DEC changed, and from System III (fspec, the hooks of the encryption); -DPWB: fspec.
+# ed.mk and edfun are the System III build files (not used).
 #
 #   make              build ./ed
 #   make install PREFIX=dir
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -16,20 +16,20 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvz
-CAS = casvw
-LD = ldvw
-CFLAGS = -O
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 DEFS = -DPWB
 # the system (-DWEGA, -DZEUS; ../../../Makefile): -x and X only in WEGA; ed.o depends on vdef (vdef.sh)
 VDEF = -DWEGA
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc/build/nonseg/libc.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 
 all: ed
 
@@ -60,5 +60,5 @@ clean:
 
 .PHONY: all install clean
 
-# the library of /lib is not made here (the shipped build)
+# the library of /lib is not made here
 /lib/libc.a:

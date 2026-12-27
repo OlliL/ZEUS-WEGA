@@ -1,11 +1,11 @@
-# ld: the nonsegmented loader of ZEUS 3.21 (/bin/ld, E711, SCCS ld.c 1.18 05/26/84), byte-identical.
+# ld: the nonsegmented loader of ZEUS 3.21 (/bin/ld, E711, SCCS ld.c 1.18 05/26/84).
 #
 #   make link        ld, linked with the libc of the system (../../lib/libc)
 #   make install PREFIX=dir
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -14,15 +14,15 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvm
+CC = cc
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
-LDBIN = ldvw
-CAS = casvw
-LIBC = ../../lib/libc/build/nonseg/libc.a
-CFLAGS = -O
+CRT0MODE = 1
+LDBIN = ld
+CAS = cas
+LIBC = /lib/libc.a
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 
@@ -62,5 +62,5 @@ install: ld
 clean:
 	rm -f copyname.o crt0.o ld.o printname.o symbols.o crt0.s ld
 
-# the library of /lib is not made here (make shipped)
+# the library of /lib is not made here
 /lib/libc.a /lib/slibc.a:

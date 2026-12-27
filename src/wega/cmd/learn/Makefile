@@ -11,8 +11,8 @@ SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 
 PREFIX = /
-CC = ccvw
-CFLAGS = -O
+CC = cc
+CFLAGS = -O -DSHIPPED
 STRIP = strip
 COURSES = C editor files morefiles
 

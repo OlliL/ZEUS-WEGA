@@ -1,13 +1,12 @@
 # popt, spopt: the peephole optimizer of cc and scc, reconstructed from /lib/popt. spopt is the same source with -DSPOPT, the objects in
-# seg. As ZEUS 3.21 has them (increment 210): WEGA's source with ZEUS's changes and SCCS strings (z2?.c 1.2 8/27/84), built by
-# ccvz (the cparse of ZEUS; ZEUS's own cc gives the same) with ZEUS's headers, linked with the crt0.o of the libc (ZEUS's) and libc-v15.
+# seg. As ZEUS 3.21 has them (increment 210): WEGA's source with ZEUS's changes and SCCS strings (z2?.c 1.2 8/27/84).
 #
 #   make              build/nonseg/popt, build/seg/spopt
 #   make install PREFIX=dir
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -16,13 +15,13 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvz
-LD = ldvw
-CFLAGS = -O
+CC = cc
+LD = ld
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../../../../old/lib/libc-v15.a
-CRT0 = ../../../../../lib/libc/build/nonseg/crt0.o
+LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 
 NONSEG_OBJS = z20.o z21.o z22.o z23.o
 SEG_OBJS = $(NONSEG_OBJS)

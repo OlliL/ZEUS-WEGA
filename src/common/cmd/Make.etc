@@ -1,7 +1,7 @@
 # Make.etc: the single-file commands installed to /etc (Makefile: "The parts"): unlink link chroot devnm dcheck clri setmnt update cron umount wall mknod labelit ncheck mount getty mkfs init fsdb fsck icheck setlp kdb ttyconfig chmog datem UGETTY shut upkeep.
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../..
@@ -16,192 +16,192 @@ PROGS = unlink link chroot devnm dcheck clri setmnt update cron umount wall mkno
 all: $(PROGS)
 
 unlink.o: unlink.c
-	$(CCV0) $(CFLAGS) -c $(INC) unlink.c
+	$(CC) $(CFLAGS) -c $(INC) unlink.c
 
-unlink: crt0-unlink.o unlink.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-unlink.o unlink.o $(LIBC_V1)
+unlink: crt0-unlink.o unlink.o $(LIBC)
+	$(LD) -e start -o $@ crt0-unlink.o unlink.o $(LIBC)
 
 link.o: link.c
-	$(CCV0) $(CFLAGS) -c $(INC) link.c
+	$(CC) $(CFLAGS) -c $(INC) link.c
 
-link: crt0-link.o link.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-link.o link.o $(LIBC_V1)
+link: crt0-link.o link.o $(LIBC)
+	$(LD) -e start -o $@ crt0-link.o link.o $(LIBC)
 
 chroot.o: chroot.c
-	$(CCV1) $(CFLAGS) -c $(INC) chroot.c
+	$(CC) $(CFLAGS) -c $(INC) chroot.c
 
-chroot: crt0-chroot.o chroot.o $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-chroot.o chroot.o $(LIBC_V4)
+chroot: crt0-chroot.o chroot.o $(LIBC)
+	$(LD) -e start -o $@ crt0-chroot.o chroot.o $(LIBC)
 
 devnm.o: devnm.c
-	$(CCV1) $(CFLAGS) -c $(INC) devnm.c
+	$(CC) $(CFLAGS) -c $(INC) devnm.c
 
-devnm: crt0-devnm.o devnm.o $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-devnm.o devnm.o $(LIBC_V4)
+devnm: crt0-devnm.o devnm.o $(LIBC)
+	$(LD) -e start -o $@ crt0-devnm.o devnm.o $(LIBC)
 
 dcheck.o: dcheck.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) dcheck.c
+	$(CC) $(CFLAGS) -c $(INC) dcheck.c
 
-dcheck: crt0-dcheck.o dcheck.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-dcheck.o dcheck.o $(LIBC_V1)
+dcheck: crt0-dcheck.o dcheck.o $(LIBC)
+	$(LD) -e start -o $@ crt0-dcheck.o dcheck.o $(LIBC)
 
 # setmnt: System III setmnt.c (2.2 03/03/83)
 setmnt.o: setmnt.c
-	$(CCVM) $(CFLAGS) -c $(INC) setmnt.c
+	$(CC) $(CFLAGS) -c $(INC) setmnt.c
 
-setmnt: crt0-setmnt.o setmnt.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-setmnt.o setmnt.o $(LIBC_SYS)
+setmnt: crt0-setmnt.o setmnt.o $(LIBC)
+	$(LD) -e start -o $@ crt0-setmnt.o setmnt.o $(LIBC)
 
 # umount: System III umount.c (2.2 03/03/83)
 umount.o: umount.c
-	$(CCVM) $(CFLAGS) -c $(INC) umount.c
+	$(CC) $(CFLAGS) -c $(INC) umount.c
 
-umount: crt0-umount.o umount.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-umount.o umount.o $(LIBC_SYS)
+umount: crt0-umount.o umount.o $(LIBC)
+	$(LD) -e start -o $@ crt0-umount.o umount.o $(LIBC)
 
 # wall: V7 wall.c (1.1 07/23/82)
 wall.o: wall.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) wall.c
+	$(CC) $(CFLAGS) -c $(INC) wall.c
 
-wall: crt0-wall.o wall.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-wall.o wall.o $(LIBC_V1)
+wall: crt0-wall.o wall.o $(LIBC)
+	$(LD) -e start -o $@ crt0-wall.o wall.o $(LIBC)
 
 # mknod: System III mknod.c (2.2 02/24/83)
 mknod.o: mknod.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) mknod.c
+	$(CC) $(CFLAGS) -c $(INC) mknod.c
 
-mknod: crt0-mknod.o mknod.o $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-mknod.o mknod.o $(LIBC_V9)
+mknod: crt0-mknod.o mknod.o $(LIBC)
+	$(LD) -e start -o $@ crt0-mknod.o mknod.o $(LIBC)
 
 # labelit: System III labelit.c as ZEUS 3.21 has it (3.4 06/12/84)
 labelit.o: labelit.c
-	$(CCVM) $(CFLAGS) -c $(INC) labelit.c
+	$(CC) $(CFLAGS) -c $(INC) labelit.c
 
-labelit: crt0-labelit.o labelit.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-labelit.o labelit.o $(LIBC_SYS)
+labelit: crt0-labelit.o labelit.o $(LIBC)
+	$(LD) -e start -o $@ crt0-labelit.o labelit.o $(LIBC)
 
-# ncheck: System III ncheck.c with the WEGA sccsid (2.1 11/18/83), the shipped cc (ccvm adds a frame word to pname, lookup, getline) and libc, split I/D
+# ncheck: System III ncheck.c with the WEGA sccsid (2.1 11/18/83), split I/D
 ncheck.o: ncheck.c
 	$(CC) $(CFLAGS) -c $(INC) ncheck.c
 
 ncheck: crt0-ncheck.o ncheck.o
 	$(LD) -i -e start -o $@ crt0-ncheck.o ncheck.o $(LIBC)
 
-# mount: System III mount.c as WEGA changed it (2.3 03/03/83), ccv1, libc-v6
+# mount: System III mount.c as WEGA changed it (2.3 03/03/83)
 mount.o: mount.c
-	$(CCVM) $(CFLAGS) -c $(INC) mount.c
+	$(CC) $(CFLAGS) -c $(INC) mount.c
 
-mount: crt0-mount.o mount.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-mount.o mount.o $(LIBC_SYS)
+mount: crt0-mount.o mount.o $(LIBC)
+	$(LD) -e start -o $@ crt0-mount.o mount.o $(LIBC)
 
-# getty: Plexus getty.c as ZEUS 3.21 has it (2.9 05/16/84) and ttytype.c (gttytype.o: ccvm, the one of login is ccvz), termcap of libtermlib, split I/D; GETTY a link
+# getty: Plexus getty.c as ZEUS 3.21 has it (2.9 05/16/84) and ttytype.c (gttytype.o), termcap of libtermlib, split I/D; GETTY a link
 getty.o: getty.c vdef
-	$(CCVM) $(CFLAGS) $(VDEF) -c $(INC) getty.c
+	$(CC) $(CFLAGS) $(VDEF) -c $(INC) getty.c
 
 gttytype.o: ttytype.c
-	cp ttytype.c gttytype.c ; $(CCVM) $(CFLAGS) -c $(INC) gttytype.c ; rm -f gttytype.c
+	cp ttytype.c gttytype.c ; $(CC) $(CFLAGS) -c $(INC) gttytype.c ; rm -f gttytype.c
 
-getty: crt0-getty.o getty.o gttytype.o $(TERMLIB) $(LIBC_SYS)
-	$(LD) -i -e start -o $@ crt0-getty.o getty.o gttytype.o $(TERMLIB) $(LIBC_SYS)
+getty: crt0-getty.o getty.o gttytype.o $(TERMLIB) $(LIBC)
+	$(LD) -i -e start -o $@ crt0-getty.o getty.o gttytype.o $(TERMLIB) $(LIBC)
 
 # UGETTY: getty without its output (prompt, echo): getty.c with -DUGETTY. Only WEGA has it; its binary was the getty of WEGA 3.1 with
 # the 8 calls of puts and putchr patched to nop
-UGETTY: getty.c vdef crt0-getty.o gttytype.o $(TERMLIB) $(LIBC_SYS)
-	cp getty.c ugetty.c ; $(CCVM) $(CFLAGS) $(VDEF) -DUGETTY -c $(INC) ugetty.c ; rm -f ugetty.c
-	$(LD) -i -e start -o $@ crt0-getty.o ugetty.o gttytype.o $(TERMLIB) $(LIBC_SYS)
+UGETTY: getty.c vdef crt0-getty.o gttytype.o $(TERMLIB) $(LIBC)
+	cp getty.c ugetty.c ; $(CC) $(CFLAGS) $(VDEF) -DUGETTY -c $(INC) ugetty.c ; rm -f ugetty.c
+	$(LD) -i -e start -o $@ crt0-getty.o ugetty.o gttytype.o $(TERMLIB) $(LIBC)
 
-# mkfs: System III mkfs.c as WEGA changed it (1.5 12/12/83), the shipped cc and libc
+# mkfs: System III mkfs.c as WEGA changed it (1.5 12/12/83)
 mkfs.o: mkfs.c
-	$(CCVM) $(CFLAGS) -c $(INC) mkfs.c
+	$(CC) $(CFLAGS) -c $(INC) mkfs.c
 
-mkfs: crt0-mkfs.o mkfs.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-mkfs.o mkfs.o $(LIBC_SYS)
+mkfs: crt0-mkfs.o mkfs.o $(LIBC)
+	$(LD) -e start -o $@ crt0-mkfs.o mkfs.o $(LIBC)
 
 # init: System III init.c as ZEUS 3.21 has it (2.6 08/20/84; strchr as System III, 2026-12-08) and ttytype.c (as getty),
 # termcap of libtermlib; INIT a link
 init.o: init.c vdef
-	$(CCVM) $(CFLAGS) $(VDEF) -c $(INC) init.c
+	$(CC) $(CFLAGS) $(VDEF) -c $(INC) init.c
 
-init: crt0-init.o init.o gttytype.o $(TERMLIB) $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-init.o init.o gttytype.o $(TERMLIB) $(LIBC_SYS)
+init: crt0-init.o init.o gttytype.o $(TERMLIB) $(LIBC)
+	$(LD) -e start -o $@ crt0-init.o init.o gttytype.o $(TERMLIB) $(LIBC)
 
-# fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83), ccvm, libc-v8; the lobyte of param.h of the time (OLDLOBYTE)
+# fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83)
 fsdb.o: fsdb.c vdef
-	$(CCVM) $(CFLAGS) $(OLDLOBYTE) $(VDEF) -c $(INC) fsdb.c
+	$(CC) $(CFLAGS) $(VDEF) -c $(INC) fsdb.c
 
-fsdb: crt0-fsdb.o fsdb.o $(LIBC_V8)
-	$(LD) -e start -o $@ crt0-fsdb.o fsdb.o $(LIBC_V8)
+fsdb: crt0-fsdb.o fsdb.o $(LIBC)
+	$(LD) -e start -o $@ crt0-fsdb.o fsdb.o $(LIBC)
 
-# fsck: the Plexus fsck.c as WEGA changed it (1.6 11/18/83), ccvm (the shipped cc misses its frame words), libc.a
+# fsck: the Plexus fsck.c as WEGA changed it (1.6 11/18/83)
 fsck.o: fsck.c vdef
-	$(CCVZ) $(CFLAGS) $(VDEF) -c $(INC) fsck.c
+	$(CC) $(CFLAGS) $(VDEF) -c $(INC) fsck.c
 
-fsck: crt0-fsck.o fsck.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-fsck.o fsck.o $(LIBC_SYS)
+fsck: crt0-fsck.o fsck.o $(LIBC)
+	$(LD) -e start -o $@ crt0-fsck.o fsck.o $(LIBC)
 
-# icheck: V7 icheck.c as WEGA changed it (1.2 03/11/83), ccv1, libc-v6 (atol 0_1, l3 0_2 added for it)
+# icheck: V7 icheck.c as WEGA changed it (1.2 03/11/83)
 icheck.o: icheck.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) icheck.c
+	$(CC) $(CFLAGS) -c $(INC) icheck.c
 
-icheck: crt0-icheck.o icheck.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-icheck.o icheck.o $(LIBC_V6)
+icheck: crt0-icheck.o icheck.o $(LIBC)
+	$(LD) -e start -o $@ crt0-icheck.o icheck.o $(LIBC)
 
-# setlp: no source known, written from the binary (1.3 10/25/83), the shipped cc, libc-v12
+# setlp: no source known, written from the binary (1.3 10/25/83)
 setlp.o: setlp.c
 	$(CC) $(CFLAGS) -c $(INC) setlp.c
 
-setlp: crt0-setlp.o setlp.o $(LIBC_V12)
-	$(LD) -e start -o $@ crt0-setlp.o setlp.o $(LIBC_V12)
+setlp: crt0-setlp.o setlp.o $(LIBC)
+	$(LD) -e start -o $@ crt0-setlp.o setlp.o $(LIBC)
 
-# kdb: no source known, written from the binary (1.1 08/31/83), ccvm, libc-v8 (perror, errlst, nlist, strncmp added for it)
+# kdb: no source known, written from the binary (1.1 08/31/83)
 kdb.o: kdb.c vdef
-	$(CCVM) $(CFLAGS) $(VDEF) -c $(INC) kdb.c
+	$(CC) $(CFLAGS) $(VDEF) -c $(INC) kdb.c
 
-kdb: crt0-kdb.o kdb.o $(LIBC_V8)
-	$(LD) -e start -o $@ crt0-kdb.o kdb.o $(LIBC_V8)
+kdb: crt0-kdb.o kdb.o $(LIBC)
+	$(LD) -e start -o $@ crt0-kdb.o kdb.o $(LIBC)
 
-# ttyconfig: no source known, written from the binary (1.7 11/18/83), ccvm, libc.a
+# ttyconfig: no source known, written from the binary (1.7 11/18/83)
 ttyconfig.o: ttyconfig.c
-	$(CCVM) $(CFLAGS) -c $(INC) ttyconfig.c
+	$(CC) $(CFLAGS) -c $(INC) ttyconfig.c
 
 ttyconfig: crt0-ttycfg.o ttyconfig.o 
 	$(LD) -e start -o $@ crt0-ttycfg.o ttyconfig.o $(LIBC)
 
-# chmog: no source known, written from the binary (1.3 03/25/83), ccv1, libc-v6; chog a link
+# chmog: no source known, written from the binary (1.3 03/25/83); chog a link
 chmog.o: chmog.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) chmog.c
+	$(CC) $(CFLAGS) -c $(INC) chmog.c
 
-chmog: crt0-chmog.o chmog.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-chmog.o chmog.o $(LIBC_V6)
+chmog: crt0-chmog.o chmog.o $(LIBC)
+	$(LD) -e start -o $@ crt0-chmog.o chmog.o $(LIBC)
 
-# datem: no source known, written from the binary (1.6 03/03/83), ccv1
+# datem: no source known, written from the binary (1.6 03/03/83)
 datem.o: datem.c
-	$(CCVM) $(CFLAGS) -c $(INC) datem.c
+	$(CC) $(CFLAGS) -c $(INC) datem.c
 
-datem: crt0-datem.o datem.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-datem.o datem.o $(LIBC_SYS)
+datem: crt0-datem.o datem.o $(LIBC)
+	$(LD) -e start -o $@ crt0-datem.o datem.o $(LIBC)
 
-# shut: no source known, written from the binary (1.6 11/24/82), ccv1, libc-v13
+# shut: no source known, written from the binary (1.6 11/24/82)
 shut.o: shut.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) shut.c
+	$(CC) $(CFLAGS) -c $(INC) shut.c
 
-shut: crt0-shut.o shut.o $(LIBC_V13)
-	$(LD) -e start -o $@ crt0-shut.o shut.o $(LIBC_V13)
+shut: crt0-shut.o shut.o $(LIBC)
+	$(LD) -e start -o $@ crt0-shut.o shut.o $(LIBC)
 
-# upkeep: no source known, written from the binary (1.6 11/22/83), ccv0p with the shipped headers, libc-v7
+# upkeep: no source known, written from the binary (1.6 11/22/83)
 upkeep.o: upkeep.c
-	$(CCV0P) $(CFLAGS) -c $(INC) upkeep.c
+	$(CC) $(CFLAGS) -c $(INC) upkeep.c
 
-upkeep: crt0-upkeep.o upkeep.o $(LIBC_V7)
-	$(LD) -e start -o $@ crt0-upkeep.o upkeep.o $(LIBC_V7)
+upkeep: crt0-upkeep.o upkeep.o $(LIBC)
+	$(LD) -e start -o $@ crt0-upkeep.o upkeep.o $(LIBC)
 
-# ff: ff.c 1.2 of 05/28/84, System V with the tables of Zilog in pieces of a segment; sccvl, the start-up file with the common _environ;
+# ff: ff.c 1.2 of 05/28/84, System V with the tables of Zilog in pieces of a segment, the start-up file with the common _environ;
 # vdef: the headers of the two systems differ, so it is compiled again for the other one
 ff.o: ff.c vdef
-	$(SCCVL) $(CFLAGS) -c $(INC) ff.c
+	$(SCC) $(CFLAGS) -c $(INC) ff.c
 
-ff: crt0-ff.o ff.o $(SLIBC_VX)
-	$(SLD) -i -z -e start -o $@ crt0-ff.o ff.o $(SLIBC_VX)
+ff: crt0-ff.o ff.o $(SLIBC)
+	$(SLD) -i -z -e start -o $@ crt0-ff.o ff.o $(SLIBC)
 
 crt0-ff.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` | sed -e 's/^	ldl	<<[0-9]>>%0000,rr2$$/	ldl	_environ,rr2/' | awk '{ print } /^	.extern	__callex$$/ { print "	.comm	4,_environ" }' > $@
@@ -214,8 +214,8 @@ crt0-ff.o: crt0-ff.s
 killall.o: killall.c vdef
 	$(SCC) $(CFLAGS) $(VDEF) -c $(INC) killall.c
 
-killall: crt0-killall.o killall.o $(SLIBC_VX)
-	$(SLD) -z -e start -o $@ crt0-killall.o killall.o $(SLIBC_VX)
+killall: crt0-killall.o killall.o $(SLIBC)
+	$(SLD) -z -e start -o $@ crt0-killall.o killall.o $(SLIBC)
 
 crt0-killall.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh killall | sed -e 's/^	ldl	<<0>>%0000,rr2$$/	ldl	_environ,rr2/' | awk '{ print } /^	.extern	__callex$$/ { print "	.comm	4,_environ" }' > $@
@@ -225,23 +225,23 @@ crt0-killall.o: crt0-killall.s
 
 # update: no source known, written from the binary (1.2 03/31/83)
 update.o: update.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) update.c
+	$(CC) $(CFLAGS) -c $(INC) update.c
 
-update: crt0-update.o update.o $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-update.o update.o $(LIBC_V9)
+update: crt0-update.o update.o $(LIBC)
+	$(LD) -e start -o $@ crt0-update.o update.o $(LIBC)
 
 # cron: System III cron.c (2.1 07/23/82)
 cron.o: cron.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) cron.c
+	$(CC) $(CFLAGS) -c $(INC) cron.c
 
-cron: crt0-cron.o cron.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-cron.o cron.o $(LIBC_V1)
+cron: crt0-cron.o cron.o $(LIBC)
+	$(LD) -e start -o $@ crt0-cron.o cron.o $(LIBC)
 
 clri.o: clri.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) clri.c
+	$(CC) $(CFLAGS) -c $(INC) clri.c
 
-clri: crt0-clri.o clri.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-clri.o clri.o $(LIBC_V1)
+clri: crt0-clri.o clri.o $(LIBC)
+	$(LD) -e start -o $@ crt0-clri.o clri.o $(LIBC)
 
 crt0-unlink.s crt0-link.s crt0-chroot.s crt0-devnm.s crt0-dcheck.s crt0-clri.s crt0-setmnt.s crt0-update.s crt0-cron.s \
 	crt0-umount.s crt0-wall.s crt0-mknod.s crt0-labelit.s crt0-ncheck.s crt0-mount.s crt0-getty.s crt0-mkfs.s crt0-init.s \

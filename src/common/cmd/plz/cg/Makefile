@@ -2,7 +2,7 @@
 # plzcg2d, plzcg3, plzcg3d: overlays, the code and the data of each in a file of its own), and its error messages
 # /usr/lib/plzcg.errs (the file of the WEGA root); increment 170, steps 4.2 to 4.4. The modules are those of the SCCS
 # lines, in the order of the link (README.md): the start-up of the Zilog programs (crt0.list: kind zilog), the resident
-# part cg0 with the overlay loader scgov.c (ccv0z without -O), libc-v20.a, END.RES.p, then the overlay: cg1 (pass 1) for
+# part cg0 with the overlay loader scgov.c, libc.a, END.RES.p, then the overlay: cg1 (pass 1) for
 # plzcg, cg2 and cg3 for the files of the passes. ld -i (separate I and D) with the bss at 0xa600 (-bb 0xa600: behind the
 # data of the overlays). The passes are linked as overlays (ld -O -i, entry _main) and split by plz/asm/ovsplit.c (a
 # tool of this build, not of WEGA); the resident part of all is the same.
@@ -13,7 +13,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -27,17 +27,16 @@ SHELL = /bin/sh
 PLZDRV = plz
 # BSS: the start of the bss, behind the data of the overlays (END.OVL.p)
 BSS = 0xa600
-# SHIP: -DSHIPPED in make shipped of src/cmd (the bugs of the original fixed; plz runs cpp)
-SHIP =
+# SHIP: -DSHIPPED (the bugs of the original fixed; plz runs cpp)
+SHIP = -DSHIPPED
 AS = as
-CC = ccv0z
-OVCC = ccvw
-CFLAGS =
-CAS = casvw
-LD = ldvw
+CC = cc
+CFLAGS = -O -DSHIPPED
+CAS = cas
+LD = ld
 STRIP = strip
 PREFIX = /
-LIBC = ../../../../../../old/lib/libc-v20.a
+LIBC = /lib/libc.a
 CRT = ../../../../lib/libc/nonseg/crt
 
 RES1 = cg0/ovrlay1.o cg0/scgov.o cg0/AddrMath.o cg0/CloseFiles.o cg0/DateCode.o cg0/Driver.u.o cg0/Flags.o \
@@ -94,7 +93,7 @@ plzcg3: plzcg3.ov ovsplit
 	$(RUN) ./ovsplit plzcg3.ov plzcg3 plzcg3d 256
 
 ovsplit: ../../asm/ovsplit.c
-	cp ../../asm/ovsplit.c . ; $(OVCC) -o $@ $(INC) ovsplit.c
+	cp ../../asm/ovsplit.c . ; $(CC) -o $@ $(INC) ovsplit.c
 
 crt0-plzcg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh plzcg > $@
@@ -102,7 +101,6 @@ crt0-plzcg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-plzcg.o: crt0-plzcg.s
 	$(CAS) -u -o $@ crt0-plzcg.s
 
-# make shipped links with the library of the guest: nothing to make on the host
 /lib/libc.a:
 
 cg0/scgov.o: ../cg0/scgov.c

@@ -1,5 +1,5 @@
-# crash: /etc/crash of ZEUS 3.21 (modules 1.1 and 1.4 of 05/27/84), segmented; base: crash of the Plexus (System III). sccvw, the segmented
-# libc of the system, sld -z; the start-up file from crt0.list with the common _environ
+# crash: /etc/crash of ZEUS 3.21 (modules 1.1 and 1.4 of 05/27/84), segmented; base: crash of the Plexus (System III). Linked by
+# sld -z; the start-up file from crt0.list with the common _environ
 #
 #   make
 #   make install PREFIX=dir
@@ -13,8 +13,8 @@ VARIANT = zeus
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 VDEF = -DZEUS
-SLIBC_SYS = ../../../../old/lib/slibc-v16.a
-SCCVW = sccvw
+SLIBC = /lib/slibc.a
+SCC = scc
 CRT = ../../../common/lib/libc/nonseg/crt
 
 OBJS = buf.o callout.o file.o inode.o main.o misc.o mount.o proc.o search.o stat.o text.o tty.o u.o seek.o
@@ -25,10 +25,10 @@ all: crash
 .SUFFIXES: .c .o
 
 .c.o:
-	$(SCCVW) $(CFLAGS) -c $(INC) $<
+	$(SCC) $(CFLAGS) -c $(INC) $<
 
-crash: scrt0.o $(OBJS) $(SLIBC_SYS)
-	$(SLD) -z -e start -o $@ scrt0.o $(OBJS) $(SLIBC_SYS)
+crash: scrt0.o $(OBJS) $(SLIBC)
+	$(SLD) -z -e start -o $@ scrt0.o $(OBJS) $(SLIBC)
 
 $(OBJS): crash.h
 

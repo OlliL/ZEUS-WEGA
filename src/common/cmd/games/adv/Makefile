@@ -4,8 +4,7 @@
 #   advent                 lib/adventure: a.out has read the text (glorkz) and written itself with its data; the messages stand behind
 #   advheader              the first 40 bytes of such a file: the header of a suspended game. It was cut from another build of the program,
 #                          with 2 more bytes of data (advhdr.c)
-# Compiler: ccv0 (okplay.c), ccv0z without -O (the game), 08/81, with a libc of that time (libc-v25, which holds the start-up). All
-# byte-identical with ZEUS 3.21: compare/adventure/COMPILER.md.
+# See compare/adventure/COMPILER.md.
 #
 #   make                       build the four files
 #   make install PREFIX=dir    install them in dir/usr/games (WEGA: dir/z/games)
@@ -15,28 +14,22 @@
 VARIANT = wega
 SRCTOP = ../../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
-# the stdio.h of the time
-OLDV7 = -I../../../../../old/head/oldv7
 
 SHELL = /bin/sh
 
-CC = ccvw
-CCV0 = ccv0
-CCV0Z = ccv0z
-LD = ldvw
+CC = cc
+LD = ld
 STRIP = strip
-CFLAGS = -O
-# the symbol order of the PLZ assembler (the old cas)
-PLZ = -:a-H
-SHIP =
-OPT =
+CFLAGS = -O -DSHIPPED
+SHIP = -DSHIPPED
+OPT = -O
 PREFIX = /
 # where they go: ZEUS /usr/games, WEGA /z/games, a package of its own (owner 2026-12-25; src/wega/pkg)
 GDIR = $(PREFIX)/`if [ $(VARIANT) = wega ]; then echo z; else echo usr; fi`/games
-LIBC_V25 = ../../../../../old/lib/libc-v25.a
-# make shipped: CRT0MODE=1, CRTLIB=crt0.o, the start-up file of the system (/lib/crt0.o); empty: in the library
-CRT0MODE =
-CRTLIB =
+LIBC = /lib/libc.a
+# CRT0MODE=1, CRTLIB=crt0.o: the start-up file of the system (/lib/crt0.o)
+CRT0MODE = 1
+CRTLIB = crt0.o
 # advbss.o: the order of the commons, first
 ADV = advbss.o done.o init.o io.o main.o save.o subr.o vocab.o wizard.o savegame.o
 
@@ -46,18 +39,18 @@ ENVIRON = -e SHELL=/bin/csh -e MAIL=/usr/spool/mail/daemon
 
 all: adventure advsaver advent advheader
 
-adventure: okplay.o crt0.o codesz $(LIBC_V25)
-	$(LD) -e start -o $@ $(CRTLIB) okplay.o $(LIBC_V25)
+adventure: okplay.o crt0.o codesz $(LIBC)
+	$(LD) -e start -o $@ $(CRTLIB) okplay.o $(LIBC)
 	$(STRIP) $@
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz $@ 739 ; fi
 
-advsaver: advsaver.o crt0.o codesz $(LIBC_V25)
-	$(LD) -e start -o $@ $(CRTLIB) advsaver.o $(LIBC_V25)
+advsaver: advsaver.o crt0.o codesz $(LIBC)
+	$(LD) -e start -o $@ $(CRTLIB) advsaver.o $(LIBC)
 	$(STRIP) $@
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz $@ 731 ; fi
 
-a.out: $(ADV) crt0.o codesz $(LIBC_V25)
-	$(LD) -i -e start -o $@ $(CRTLIB) $(ADV) $(LIBC_V25)
+a.out: $(ADV) crt0.o codesz $(LIBC)
+	$(LD) -i -e start -o $@ $(CRTLIB) $(ADV) $(LIBC)
 	$(STRIP) $@
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz $@ 731 ; fi
 
@@ -72,7 +65,7 @@ advent: a.out glorkz
 
 advheader: advent advhdr.o
 	mv advent advent.sav ; mv a.out a.sav
-	$(LD) -i -e start -o a.out $(CRTLIB) $(ADV) advhdr.o $(LIBC_V25)
+	$(LD) -i -e start -o a.out $(CRTLIB) $(ADV) advhdr.o $(LIBC)
 	$(STRIP) a.out
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz a.out 731 ; fi
 	mkdir machine ; echo console > machine/machine
@@ -82,19 +75,19 @@ advheader: advent advhdr.o
 	mv advent.sav advent ; mv a.sav a.out
 
 okplay.o: okplay.c vdef
-	$(CCV0) $(PLZ) $(CFLAGS) $(VDEF) $(OLDV7) -c $(INC) okplay.c
+	$(CC) $(CFLAGS) $(VDEF) -c $(INC) okplay.c
 
 advsaver.o: advsaver.c vdef
-	$(CCV0) $(PLZ) $(VDEF) $(SHIP) $(OLDV7) -c $(INC) advsaver.c
+	$(CC) $(VDEF) $(SHIP) -c $(INC) advsaver.c
 
-# without the optimizer save() works only below 32 KiB of code: make shipped has OPT=-O
+# without the optimizer save() works only below 32 KiB of code
 $(ADV): hdr.h vdef
 
 .c.o:
-	$(CCV0Z) $(PLZ) $(OPT) $(VDEF) $(SHIP) $(OLDV7) -c $(INC) $*.c
+	$(CC) $(OPT) $(VDEF) $(SHIP) -c $(INC) $*.c
 
 advbss.o: advbss.c
-	$(CCV0Z) $(OPT) $(SHIP) $(OLDV7) -c $(INC) advbss.c
+	$(CC) $(OPT) $(SHIP) -c $(INC) advbss.c
 
 codesz: ../codesz.c
 	$(CC) -O -o $@ $(INC) ../codesz.c

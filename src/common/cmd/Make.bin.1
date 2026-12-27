@@ -1,7 +1,7 @@
 # Make.bin.1: the single-file commands installed to /bin (a part of 2: the make of WEGA runs out of memory with all of them) (Makefile: "The parts"): ar sync mv rm rmdir write size cat echo cmp chmod chgrp chown pwd kill sleep tail uname file test tr nice od login sum tee du env nohup.
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../..
@@ -16,201 +16,195 @@ PROGS = ar sync mv rm rmdir write size cat echo cmp chmod chgrp chown pwd kill s
 all: $(PROGS)
 
 
-# ccvm (CCVM): the cparse of the programs of 11/18/83 (OLD_D1S, old/OLDCC.md vm): ar (05/84 in ZEUS 3.21, the same code), cmp, cpio, diff, du, grep,
-# mail, nl, pr, who (and make and remote in their directories)
 ar.o: ar.c
-	$(CCVM) $(CFLAGS) -c $(INC) ar.c
+	$(CC) $(CFLAGS) -c $(INC) ar.c
 
 # the library is a prerequisite: that of the other system has another ctime.o
-ar: ar.o crt0-ar.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-ar.o ar.o $(LIBC_SYS)
+ar: ar.o crt0-ar.o $(LIBC)
+	$(LD) -e start -o $@ crt0-ar.o ar.o $(LIBC)
 
-# sync: ccv0, libc-v1 (byte-identical with cc; make shipped: CCV0=cc)
 sync.o: sync.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) sync.c
+	$(CC) $(CFLAGS) -c $(INC) sync.c
 
-sync: crt0-sync.o sync.o $(LIBC_V1)
-	$(LD) -o $@ -e start crt0-sync.o sync.o $(LIBC_V1)
+sync: crt0-sync.o sync.o $(LIBC)
+	$(LD) -o $@ -e start crt0-sync.o sync.o $(LIBC)
 
-# The single-file commands: each with its own compiler (as before in their own Makefiles), its own libc
-# and its own start-up file crt0-NAME.o. -I../../../old/head/oldv7: the stdio.h of the time.
-# mv: also cp and ln (hard links), byte-identical with the originals
+# The single-file commands.
+# mv: also cp and ln (hard links)
 mv.o: mv.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) mv.c
+	$(CC) $(CFLAGS) -c $(INC) mv.c
 
-mv: crt0-mv.o mv.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-mv.o mv.o $(LIBC_V6)
+mv: crt0-mv.o mv.o $(LIBC)
+	$(LD) -e start -o $@ crt0-mv.o mv.o $(LIBC)
 
 rm.o: rm.c
-	$(CCVM) $(CFLAGS) -c $(INC) rm.c
+	$(CC) $(CFLAGS) -c $(INC) rm.c
 
-rm: crt0-rm.o rm.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-rm.o rm.o $(LIBC_SYS)
+rm: crt0-rm.o rm.o $(LIBC)
+	$(LD) -e start -o $@ crt0-rm.o rm.o $(LIBC)
 
 rmdir.o: rmdir.c
-	$(CCV1J) $(CFLAGS) $(OLDV7) -c $(INC) rmdir.c
+	$(CC) $(CFLAGS) -c $(INC) rmdir.c
 
-rmdir: crt0-rmdir.o rmdir.o $(LIBC_V10)
-	$(LD) -e start -o $@ crt0-rmdir.o rmdir.o $(LIBC_V10)
+rmdir: crt0-rmdir.o rmdir.o $(LIBC)
+	$(LD) -e start -o $@ crt0-rmdir.o rmdir.o $(LIBC)
 
 write.o: write.c
-	$(CCV1J) $(CFLAGS) $(OLDV7) -c $(INC) write.c
+	$(CC) $(CFLAGS) -c $(INC) write.c
 
-write: crt0-write.o write.o $(LIBC_V10)
-	$(LD) -e start -o $@ crt0-write.o write.o $(LIBC_V10)
+write: crt0-write.o write.o $(LIBC)
+	$(LD) -e start -o $@ crt0-write.o write.o $(LIBC)
 
 size.o: size.c
-	$(CCV1L) $(CFLAGS) -c $(INC) size.c
+	$(CC) $(CFLAGS) -c $(INC) size.c
 
-size: crt0-size.o size.o $(LIBC_V3)
-	$(LD) -e start -o $@ crt0-size.o size.o $(LIBC_V3)
+size: crt0-size.o size.o $(LIBC)
+	$(LD) -e start -o $@ crt0-size.o size.o $(LIBC)
 
-# cat: ccv0p (byte-identical with ccv0 too; 10/82, 11/82 next to lp, lp_ban 11/22/82); mkstr: ccv0 (main)
 cat.o: cat.c
-	$(CCV0P) $(CFLAGS) $(OLDV7) -c $(INC) cat.c
+	$(CC) $(CFLAGS) -c $(INC) cat.c
 
-cat: crt0-cat.o cat.o $(LIBC_V11)
-	$(LD) -e start -o $@ crt0-cat.o cat.o $(LIBC_V11)
+cat: crt0-cat.o cat.o $(LIBC)
+	$(LD) -e start -o $@ crt0-cat.o cat.o $(LIBC)
 
 echo.o: echo.c
-	$(CCV0) $(CFLAGS) -c $(INC) echo.c
+	$(CC) $(CFLAGS) -c $(INC) echo.c
 
-echo: crt0-echo.o echo.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-echo.o echo.o $(LIBC_V1)
+echo: crt0-echo.o echo.o $(LIBC)
+	$(LD) -e start -o $@ crt0-echo.o echo.o $(LIBC)
 
 cmp.o: cmp.c
-	$(CCVM) $(CFLAGS) -c $(INC) cmp.c
+	$(CC) $(CFLAGS) -c $(INC) cmp.c
 
 cmp: crt0-cmp.o cmp.o
 	$(LD) -e start -o $@ crt0-cmp.o cmp.o $(LIBC)
 
 chmod.o: chmod.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) chmod.c
+	$(CC) $(CFLAGS) -c $(INC) chmod.c
 
-chmod: crt0-chmod.o chmod.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-chmod.o chmod.o $(LIBC_V1)
+chmod: crt0-chmod.o chmod.o $(LIBC)
+	$(LD) -e start -o $@ crt0-chmod.o chmod.o $(LIBC)
 
 chgrp.o: chgrp.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) chgrp.c
+	$(CC) $(CFLAGS) -c $(INC) chgrp.c
 
-chgrp: crt0-chgrp.o chgrp.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-chgrp.o chgrp.o $(LIBC_V6)
+chgrp: crt0-chgrp.o chgrp.o $(LIBC)
+	$(LD) -e start -o $@ crt0-chgrp.o chgrp.o $(LIBC)
 
 chown.o: chown.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) chown.c
+	$(CC) $(CFLAGS) -c $(INC) chown.c
 
-chown: crt0-chown.o chown.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-chown.o chown.o $(LIBC_V6)
+chown: crt0-chown.o chown.o $(LIBC)
+	$(LD) -e start -o $@ crt0-chown.o chown.o $(LIBC)
 
 pwd.o: pwd.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) pwd.c
+	$(CC) $(CFLAGS) -c $(INC) pwd.c
 
-pwd: crt0-pwd.o pwd.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-pwd.o pwd.o $(LIBC_V1)
+pwd: crt0-pwd.o pwd.o $(LIBC)
+	$(LD) -e start -o $@ crt0-pwd.o pwd.o $(LIBC)
 
 kill.o: kill.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) kill.c
+	$(CC) $(CFLAGS) -c $(INC) kill.c
 
-kill: crt0-kill.o kill.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-kill.o kill.o $(LIBC_V1)
+kill: crt0-kill.o kill.o $(LIBC)
+	$(LD) -e start -o $@ crt0-kill.o kill.o $(LIBC)
 
 sleep.o: sleep.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) sleep.c
+	$(CC) $(CFLAGS) -c $(INC) sleep.c
 
-sleep: crt0-sleep.o sleep.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-sleep.o sleep.o $(LIBC_V1)
+sleep: crt0-sleep.o sleep.o $(LIBC)
+	$(LD) -e start -o $@ crt0-sleep.o sleep.o $(LIBC)
 
 tail.o: tail.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) tail.c
+	$(CC) $(CFLAGS) -c $(INC) tail.c
 
-tail: crt0-tail.o tail.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-tail.o tail.o $(LIBC_V1)
+tail: crt0-tail.o tail.o $(LIBC)
+	$(LD) -e start -o $@ crt0-tail.o tail.o $(LIBC)
 
 uname.o: uname.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) uname.c
+	$(CC) $(CFLAGS) -c $(INC) uname.c
 
-uname: crt0-uname.o uname.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-uname.o uname.o $(LIBC_V6)
+uname: crt0-uname.o uname.o $(LIBC)
+	$(LD) -e start -o $@ crt0-uname.o uname.o $(LIBC)
 
-# file: file.c of System III rewritten by WEGA (file.c 1.2 07/24/82: Z8000, PLZ, s.out); ccv0, libc-v1
+# file: file.c of System III rewritten by WEGA (file.c 1.2 07/24/82: Z8000, PLZ, s.out)
 file.o: file.c
-	$(CCVM) $(CFLAGS) -c $(INC) file.c
+	$(CC) $(CFLAGS) -c $(INC) file.c
 
-file: crt0-file.o file.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-file.o file.o $(LIBC_SYS)
+file: crt0-file.o file.o $(LIBC)
+	$(LD) -e start -o $@ crt0-file.o file.o $(LIBC)
 
 # test: V7 test.c with the operators of System III (sh/test.c: -x -c -b -u -g -k, access)
 test.o: test.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) test.c
+	$(CC) $(CFLAGS) -c $(INC) test.c
 
-test: crt0-test.o test.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-test.o test.o $(LIBC_V6)
+test: crt0-test.o test.o $(LIBC)
+	$(LD) -e start -o $@ crt0-test.o test.o $(LIBC)
 
 # tr: System III tr.c with the usage message of WEGA (fprintf), the WEGA sccsid
 tr.o: tr.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) tr.c
+	$(CC) $(CFLAGS) -c $(INC) tr.c
 
-tr: crt0-tr.o tr.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-tr.o tr.o $(LIBC_V6)
+tr: crt0-tr.o tr.o $(LIBC)
+	$(LD) -e start -o $@ crt0-tr.o tr.o $(LIBC)
 
-# nice: V7 nice.c with exit(2) and the WEGA sccsid (libc-v4.a: fputs 0_2, execvp 0_2, sleep 0_3)
+# nice: V7 nice.c with exit(2) and the WEGA sccsid
 nice.o: nice.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) nice.c
+	$(CC) $(CFLAGS) -c $(INC) nice.c
 
-nice: crt0-nice.o nice.o $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-nice.o nice.o $(LIBC_V4)
+nice: crt0-nice.o nice.o $(LIBC)
+	$(LD) -e start -o $@ crt0-nice.o nice.o $(LIBC)
 
-# od: System III od.c with the main of WEGA (hd by argv[0], the name in the message, base per option, exit(1)), putn of base in cput; ccv1l (the compiler of 01/14/83, as lex and size)
+# od: System III od.c with the main of WEGA (hd by argv[0], the name in the message, base per option, exit(1)), putn of base in cput
 od.o: od.c
-	$(CCV1L) $(CFLAGS) $(OLDV7) -c $(INC) od.c
+	$(CC) $(CFLAGS) -c $(INC) od.c
 
-od: crt0-od.o od.o $(LIBC_V3)
-	$(LD) -e start -o $@ crt0-od.o od.o $(LIBC_V3)
+od: crt0-od.o od.o $(LIBC)
+	$(LD) -e start -o $@ crt0-od.o od.o $(LIBC)
 
 # login: System III login.c as ZEUS 3.21 has it (2.4 11/13/84) (the node name in the prompt, -name and a leading - for no motd, /bin/csh,
 # HOME SHELL PATH LOGNAME TERM put into the environment of getty, motd by fgets, mail in /usr/spool/mail) and ttytype.c
-# (the type from /etc/ttytype; getcl, not called, brings in termcap); ccvz, termcap of libtermlib.
+# (the type from /etc/ttytype; getcl, not called, brings in termcap), termcap of libtermlib.
 # utscan: the lseek offset as -(long)(char *)sizeof(wtmp): the pointer cast keeps the constant from cparse's folding,
 # so the original negates 20L at run time (compare/login/findings.json).
 login.o: login.c
-	$(CCVZ) $(CFLAGS) -c $(INC) login.c
+	$(CC) $(CFLAGS) -c $(INC) login.c
 
 ttytype.o: ttytype.c
-	$(CCVZ) $(CFLAGS) -c $(INC) ttytype.c
+	$(CC) $(CFLAGS) -c $(INC) ttytype.c
 
-login: crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_VX)
-	$(LD) -e start -o $@ crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_VX)
+login: crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC)
+	$(LD) -e start -o $@ crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC)
 
 sum.o: sum.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) sum.c
+	$(CC) $(CFLAGS) -c $(INC) sum.c
 
-sum: crt0-sum.o sum.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-sum.o sum.o $(LIBC_V1)
+sum: crt0-sum.o sum.o $(LIBC)
+	$(LD) -e start -o $@ crt0-sum.o sum.o $(LIBC)
 
-# tee: libc-v4 (01/83, as the programs of its time; the shipped libc.a fits too)
 tee.o: tee.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) tee.c
+	$(CC) $(CFLAGS) -c $(INC) tee.c
 
-tee: crt0-tee.o tee.o $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-tee.o tee.o $(LIBC_V4)
+tee: crt0-tee.o tee.o $(LIBC)
+	$(LD) -e start -o $@ crt0-tee.o tee.o $(LIBC)
 
 du.o: du.c
-	$(CCVM) $(CFLAGS) -c $(INC) du.c
+	$(CC) $(CFLAGS) -c $(INC) du.c
 
 du: crt0-du.o du.o
 	$(LD) -e start -o $@ crt0-du.o du.o $(LIBC)
 
 env.o: env.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) env.c
+	$(CC) $(CFLAGS) -c $(INC) env.c
 
-env: crt0-env.o env.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-env.o env.o $(LIBC_V1)
+env: crt0-env.o env.o $(LIBC)
+	$(LD) -e start -o $@ crt0-env.o env.o $(LIBC)
 
 nohup.o: nohup.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) nohup.c
+	$(CC) $(CFLAGS) -c $(INC) nohup.c
 
-nohup: crt0-nohup.o nohup.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-nohup.o nohup.o $(LIBC_V1)
+nohup: crt0-nohup.o nohup.o $(LIBC)
+	$(LD) -e start -o $@ crt0-nohup.o nohup.o $(LIBC)
 
 crt0-ar.s crt0-sync.s crt0-mv.s crt0-rm.s crt0-rmdir.s crt0-write.s crt0-size.s crt0-cat.s crt0-echo.s crt0-cmp.s \
 	crt0-chmod.s crt0-chgrp.s crt0-chown.s crt0-pwd.s crt0-kill.s crt0-sleep.s crt0-tail.s crt0-uname.s crt0-file.s \

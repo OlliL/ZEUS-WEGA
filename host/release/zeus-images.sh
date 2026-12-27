@@ -19,12 +19,7 @@ mkdir -p $O/tape || exit 1
 [ -x ${ZPATH%%:*}/cas ] || { echo "zeus-images: no tools in $ZPATH: make -C host wbin" >&2; exit 1; }
 (PATH=$ZPATH:$PATH; export PATH; make -s -C $ZSRC/zeus/cmd tape TAPE=$O/tape) || exit 1
 python3 $REPO/host/release/mkexpected.py --zeus check "$1" || exit 1
-# the update tape: slibc.a as it is before INSTALL
-(PATH=$ZPATH:$PATH; export PATH; make -s -C $ZSRC/common/lib/libc tape VARIANT=zeus VDEF=-DZEUS) || exit 1
-ORIG=$MAME_S8000/tapes/images/zeus-3.21-upgrade.tap
-C=
-[ -f "$ORIG" ] && C="--compare $ORIG"
-python3 $REPO/host/tapes/mkupdate.py --tree "$1" --slibc $ZSRC/common/lib/libc/build/seg/slibc-tape.a --out $O/zeus-3.21-upgrade.tap $C || exit 1
+python3 $REPO/host/tapes/mkupdate.py --tree "$1" --out $O/zeus-3.21-upgrade.tap || exit 1
 python3 $REPO/host/tapes/mktape.py --tree "$1" --built $O/tape --update --out $O/zeus-3.21-update-install.tap || exit 1
 for t in upgrade update-install; do python3 $REPO/host/release/mkexpected.py --zeus tape $O/zeus-3.21-$t.tap || exit 1; done
 # the PLZ/SYS compiler for the disk with the sources: ZEUS does not have it, its libp.a and plzcg2, plzcg3 are made with it (owner 2026-12-27)

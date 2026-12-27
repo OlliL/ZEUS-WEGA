@@ -6,7 +6,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -15,22 +15,20 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvm
-CAS = casvw
-LD = ldvw
-CFLAGS = -O
-# nroff, the allocation list of 511 blocks with long offsets (tdef.h); not in CFLAGS: make shipped sets those
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
+# nroff, the allocation list of 511 blocks with long offsets (tdef.h)
 DEFS = -DNROFF -DBIG=511
 PREFIX = /
 STRIP = strip
-# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
-LIBC = ../../../../../old/lib/libc-v21.a
-# troffv7 (09/09/83) has the library of that time: libc-v9.a (ttyname, mktemp, strcat, strcpy differ)
-LIBC_V9 = ../../../../../old/lib/libc-v9.a
+# the libc of the system
+LIBC = /lib/libc.a
 CRT = ../../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 NOBJS = n1.o n2.o n3.o n4.o n5.o n6.o n7.o n8.o n9.o n10.o ni.o nii.o ntab.o hytab.o suftab.o
 # troff: the shared sources are compiled a second time under the names tn1.c ... (without NROFF and without BIG:
 # the allocation list of TEMP blocks with unsigned offsets)
@@ -51,7 +49,7 @@ crt0-nroffv7.o: crt0-nroffv7.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-nroffv7.s; fi
 
 troffv7: crt0-troffv7.o tobjs
-	$(LD) -i -e start -o $@ crt0-troffv7.o $(TOBJS) $(LIBC_V9)
+	$(LD) -i -e start -o $@ crt0-troffv7.o $(TOBJS) $(LIBC)
 
 crt0-troffv7.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh troffv7 > $@
@@ -81,5 +79,5 @@ clean:
 
 .PHONY: all install clean
 
-# the library of /lib is not made here (make shipped)
+# the library of /lib is not made here
 /lib/libc.a:

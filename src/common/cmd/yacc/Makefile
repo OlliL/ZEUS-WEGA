@@ -1,33 +1,30 @@
 # yacc: the parser generator (usr/bin/yacc, segmented) and its skeleton yaccpar (/usr/lib/yaccpar, the file of the WEGA
-# root). yacc: y1.c .. y4.c, dextern, files of System III with the WEGA sccsids; sccv1 -O with the old headers (oldv7),
-# scrt0 of 07/21/83; the library slibc-v13.a (slibc-v11 with malloc 0_4, owner 2026-12-08). Linked by sldo (src/cmd/sld:
-# make old, OLD_SLDP): the old sld pads the segment that the bss block of the commons does not fit behind (segment 1:
-# 0xD100; the sld of WEGA 3.1 leaves 0xD0A6).
+# root). yacc: y1.c .. y4.c, dextern, files of System III with the WEGA sccsids.
 #
 #   make                       build ./yacc
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
-# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the make rules (.c.o) and $(CC): the cc of the system
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-CC = ccvw
+CC = cc
 SHELL = /bin/sh
 
-SCCV1 = sccv1
-SCCFLAGS = -O -I../../../../old/head/oldv7
-CAS = casvw
-SLD = sldo
+SCC = scc
+SCCFLAGS = -O -DSHIPPED
+CAS = cas
+SLD = sld
 SLDFLAGS = -i -z -e start
-SLIBC = ../../../../old/lib/slibc-v13.a
+SLIBC = /lib/slibc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/scrt0.o), copied by the cp of the guest
-CRT0MODE =
+# CRT0MODE=1: the start-up file is the one of the system (/lib/scrt0.o), copied by the cp of the guest
+CRT0MODE = 1
 PREFIX = /
 STRIP = strip
 OBJS = y1.o y2.o y3.o y4.o
@@ -44,7 +41,7 @@ scrt0.o: scrt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
 .c.o:
-	$(SCCV1) $(SCCFLAGS) -c $(INC) $<
+	$(SCC) $(SCCFLAGS) -c $(INC) $<
 
 $(OBJS): dextern files
 
@@ -53,7 +50,7 @@ install: yacc
 	rm -f $(PREFIX)/usr/bin/yacc ; cp yacc $(PREFIX)/usr/bin/yacc ; $(STRIP) $(PREFIX)/usr/bin/yacc ; chmod 751 $(PREFIX)/usr/bin/yacc
 	rm -f $(PREFIX)/usr/lib/yaccpar ; cp yaccpar $(PREFIX)/usr/lib/yaccpar ; chmod 644 $(PREFIX)/usr/lib/yaccpar
 
-# make shipped: SLIBC=/lib/slibc.a, the library of the guest
+# the library of the system
 /lib/slibc.a:
 
 clean:

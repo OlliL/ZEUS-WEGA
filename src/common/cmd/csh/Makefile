@@ -1,7 +1,7 @@
 # csh: /bin/csh from Plexus' cmd/plx/csh (the Berkeley csh of 2.7BSD) as ZEUS 3.21 has it (SCCS lines 05/27/84):
 # variables from the environment, cshprofile before .cshrc, script type by its first line (#!), echo with escapes and -n,
 # time -v, unsetenv, if( and while(, the ESC-B builtin; a limit for the environment (setenv);
-# printf.c is the small printf of ls. ccvm -DSYS3 (no TELL, BUFSIZ 512), the libc of the system,
+# printf.c is the small printf of ls. -DSYS3 (no TELL, BUFSIZ 512),
 # separate I and D (-i), the files in alphabetical order (cc *.o).
 #
 #   make              build ./csh
@@ -9,7 +9,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -18,18 +18,18 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvm
-CAS = casvw
-LD = ldvw
-CFLAGS = -O
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 DEFS = -DSYS3
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc/build/nonseg/libc.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 
 OBJECTS = alloc.o getpwent.o getpwnam.o getpwuid.o printf.o sh.o sh.dol.o sh.err.o sh.exec.o sh.exp.o sh.func.o \
 	sh.glob.o sh.hist.o sh.init.o sh.lex.o sh.misc.o sh.parse.o sh.print.o sh.sem.o sh.set.o sh.wait.o
@@ -61,5 +61,5 @@ clean:
 .PHONY: all install clean
 
 
-# the library of /lib is not made here (the shipped build)
+# the library of /lib is not made here
 /lib/libc.a:

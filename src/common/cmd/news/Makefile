@@ -1,4 +1,4 @@
-# news: the program /usr/bin/news (news.c of System III with the WEGA changes, the shipped cc and libc.a) and the items of
+# news: the program /usr/bin/news (news.c of System III with the WEGA changes) and the items of
 # /usr/lib/news (items/: the files of the WEGA root; no source in System III, Plexus or 4.4BSD).
 #
 #   make                       build ./news
@@ -6,7 +6,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -15,18 +15,18 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvw
-CAS = casvw
-LD = ldvw
-CFLAGS = -O
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
-LIBC = ../../../../old/lib/libc-v21.a
+# the libc of the system
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 
 all: news
 

@@ -2,14 +2,13 @@
 # ../../cmd/Makefile, "The parts").
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-OLDH = -I../../../../../../old/head/oldv7
 
 NONSEG = read.o readsym.o rew.o rindex.o scanf.o setbuf.o setgid.o setpgrp.o setret.o setuid.o signal.o sleep.o \
 	sptrace.o ssignal.o stat.o stfl.o stime.o strcat.o strchr.o strcmp.o strcpy.o strcspn.o strlen.o strncat.o strncmp.o \

@@ -1,14 +1,14 @@
 # sh: /bin/sh (and its link /bin/rsh) from the Bourne shell of System III (usr/src/cmd/sh) as ZEUS 3.21 has it (SCCS lines
 # 05/27/84): the builtins unset (a name leaves the tree of names) and ESC B (empty), a script is run by the
 # shell its first line names (#!), a login flag of argv[0], setret/longret for setjmp; profile.c (monitor) of Zilog.
-# ccvm, the libc of the system, separate I and D (-i), the files in alphabetical order with test.c last (sh.mk).
+# Separate I and D (-i), the files in alphabetical order with test.c last (sh.mk).
 #
 #   make              build ./sh
 #   make install PREFIX=dir    (bin/sh and its link bin/rsh)
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -17,17 +17,17 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvm
-CAS = casvw
-LD = ldvw
-CFLAGS = -O
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc/build/nonseg/libc.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 
 OBJECTS = args.o blok.o builtin.o cmd.o ctype.o error.o expand.o fault.o io.o macro.o main.o msg.o name.o print.o \
 	profile.o service.o setbrk.o stak.o string.o word.o xec.o test.o
@@ -61,5 +61,5 @@ clean:
 .PHONY: all install clean
 
 
-# the library of /lib is not made here (the shipped build)
+# the library of /lib is not made here
 /lib/libc.a:

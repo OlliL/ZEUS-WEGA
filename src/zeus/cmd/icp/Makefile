@@ -1,6 +1,6 @@
 # icp: /etc/icpcntrl (starts and stops the protocols of the ICP 8/01 and 8/02) and /etc/icpload (loads its kernel and its protocols) of ZEUS
-# 3.21; no source known, written from the binaries. Both have the tables of icptab.c. icpcntrl: icpcntrl.c 2.1 of 07/29/83, ccv1, libc-v9
-# (as uuclean, uuname); icpload: icpload.c 2.9 of 05/27/84, ccvq, the libc of the system
+# 3.21; no source known, written from the binaries. Both have the tables of icptab.c. icpcntrl: icpcntrl.c 2.1 of 07/29/83;
+# icpload: icpload.c 2.9 of 05/27/84
 #
 #   make
 #   make install PREFIX=dir
@@ -14,9 +14,7 @@ VARIANT = zeus
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 VDEF = -DZEUS
-OLDV7 = -I$(SRCTOP)/../old/head/oldv7
-LIBC_SYS = $(SRCTOP)/common/lib/libc/build/nonseg/libc.a
-LIBC_V9 = $(SRCTOP)/../old/lib/libc-v9.a
+LIBC = /lib/libc.a
 CRT = $(SRCTOP)/common/lib/libc/nonseg/crt
 
 PROGS = icpcntrl icpload
@@ -26,25 +24,25 @@ all: $(PROGS)
 .SUFFIXES:
 
 icpcntrl.o: icpcntrl.c icptab.h
-	$(CCV1) $(CFLAGS) -c $(OLDV7) $(INC) icpcntrl.c
+	$(CC) $(CFLAGS) -c $(INC) icpcntrl.c
 
 icpload.o: icpload.c icptab.h
-	$(CCVQ) $(CFLAGS) -c $(INC) icpload.c
+	$(CC) $(CFLAGS) -c $(INC) icpload.c
 
-# the tables, each time by the compiler of the program: ccv1 puts the strings behind them, ccvq in front
+# the tables, compiled for each of the two programs
 icptab.o: icptab.c icptab.h
-	$(CCVQ) $(CFLAGS) -c $(INC) icptab.c
+	$(CC) $(CFLAGS) -c $(INC) icptab.c
 
 icptab1.o: icptab.c icptab.h
 	cp icptab.c icptab1.c
-	$(CCV1) $(CFLAGS) -c $(OLDV7) $(INC) icptab1.c
+	$(CC) $(CFLAGS) -c $(INC) icptab1.c
 	rm -f icptab1.c
 
-icpcntrl: crt0-icpcntl.o icpcntrl.o icptab1.o $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-icpcntl.o icpcntrl.o icptab1.o $(LIBC_V9)
+icpcntrl: crt0-icpcntl.o icpcntrl.o icptab1.o $(LIBC)
+	$(LD) -e start -o $@ crt0-icpcntl.o icpcntrl.o icptab1.o $(LIBC)
 
-icpload: crt0-icpload.o icpload.o icptab.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-icpload.o icpload.o icptab.o $(LIBC_SYS)
+icpload: crt0-icpload.o icpload.o icptab.o $(LIBC)
+	$(LD) -e start -o $@ crt0-icpload.o icpload.o icptab.o $(LIBC)
 
 crt0-icpcntl.s crt0-icpload.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@

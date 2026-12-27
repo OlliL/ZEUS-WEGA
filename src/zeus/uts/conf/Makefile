@@ -13,8 +13,8 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 
 SHELL = /bin/sh
 
-SCCVL = sccvl
-CAS = casvx
+SCC = scc
+CAS = cas
 CFLAGS = -O
 PREFIX = /
 IDIR = $(PREFIX)/usr/sys/conf
@@ -29,17 +29,17 @@ KOBJ = z.o ver.o
 all: $(OBJ) $(KOBJ)
 
 conf1.o: conf1.c
-	$(SCCVL) $(CFLAGS) -c $(INC) conf1.c
+	$(SCC) $(CFLAGS) -c $(INC) conf1.c
 
 conf2.icp.o: conf2.c
 	cp conf2.c conf2i.c
-	$(SCCVL) $(CFLAGS) -c -DICP $(INC) conf2i.c
+	$(SCC) $(CFLAGS) -c -DICP $(INC) conf2i.c
 	mv conf2i.o conf2.icp.o
 	rm -f conf2i.c
 
 conf2.nicp.o: conf2.c
 	cp conf2.c conf2n.c
-	$(SCCVL) $(CFLAGS) -c $(INC) conf2n.c
+	$(SCC) $(CFLAGS) -c $(INC) conf2n.c
 	mv conf2n.o conf2.nicp.o
 	rm -f conf2n.c
 
@@ -58,12 +58,12 @@ mch.o: mch.s
 
 z.o: z.c
 	sed 's;"../h/sysparm.h";<sys/sysparm.h>;' z.c > zk.c
-	$(SCCVL) -c $(INC) zk.c
+	$(SCC) -c $(INC) zk.c
 	mv zk.o z.o
 	rm -f zk.c
 
 ver.o: ver.c
-	$(SCCVL) -c ver.c
+	$(SCC) -c ver.c
 
 install: all
 	sh ../../../mkdirs.sh $(IDIR) $(HDIR)

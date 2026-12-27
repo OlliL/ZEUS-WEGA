@@ -7,7 +7,7 @@
 #   make install PREFIX=dir    install below dir/usr/lib/term (mode 644)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../../..
@@ -15,8 +15,9 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
+SHIP = -DSHIPPED
 
-CC = ccvw
+CC = cc
 PREFIX = /
 FILES = tab2631 tab2631-e tab300 tab300-12 tab300s tab300s-12 tab37 tab382 tab4000A tab450 tab450-12 tab832 taba1 tablp tabtn300 tabX
 

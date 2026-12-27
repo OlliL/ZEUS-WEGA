@@ -1,7 +1,7 @@
 # plz/asm: /bin/as, the PLZ/ASM assembler of Zilog (plzasm 1.6), and its pass 2 /lib/as2, /lib/as2d (a.out) and
 # /lib/asz2, /lib/asz2d (zobj, -z); increment 170, steps 3.1 and 3.2. The modules in the order of the link: the start-up
-# of the Zilog programs (crt0.list: kind zilog), extlib.s, smain.s, the overlay loader dsasov.c (ccv0z without -O),
-# libc-v20.a, the resident part (zdriver.p ... endres.s), then the overlay: of pass 1 (p1main.p ... end.one.p) for
+# of the Zilog programs (crt0.list: kind zilog), extlib.s, smain.s, the overlay loader dsasov.c,
+# libc.a, the resident part (zdriver.p ... endres.s), then the overlay: of pass 1 (p1main.p ... end.one.p) for
 # /bin/as, of pass 2 (p2main.p ... end.two.p) for the files of pass 2; the modules and their names are those of u8as
 # (README.md). ld -i (separate I and D) with the bss at 0x6d00 (-bb 0x6d00: behind the data of the overlays). Pass 2 is linked as an overlay (ld -O -i, entry _main) and split by
 # ovsplit (a tool of this build, not of WEGA) into the code file and the data file the loader reads.
@@ -12,7 +12,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -22,21 +22,19 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 PLZDRV = plz
-# BSS: the start of the bss, behind the largest data of the overlays (make shipped: its cc and libc make the data larger,
-# src/cmd/Makefile gives another value)
-BSS = 0x6d00
-# SHIP: -DSHIPPED in make shipped of src/cmd (the bugs of the original fixed, host/increments/170-plz.md 3.5)
+# BSS: the start of the bss, behind the largest data of the overlays
+BSS = 0x6f00
+# SHIP: -DSHIPPED (the bugs of the original fixed, host/increments/170-plz.md 3.5)
 # (PLZ/SYS: plz runs cpp; PLZ/ASM: /lib/cpp -P into build/, it leaves the sources unchanged without -DSHIPPED)
-SHIP =
+SHIP = -DSHIPPED
 AS = as
-CC = ccv0z
-OVCC = ccvw
-CFLAGS =
-CAS = casvw
-LD = ldvw
+CC = cc
+CFLAGS = -O -DSHIPPED
+CAS = cas
+LD = ld
 STRIP = strip
 PREFIX = /
-LIBC = ../../../../../../old/lib/libc-v20.a
+LIBC = /lib/libc.a
 CRT = ../../../../lib/libc/nonseg/crt
 
 RES = extlib.o smain.o dsasov.o
@@ -82,7 +80,7 @@ asz2 asz2d: asz2.ov ovsplit
 	$(RUN) ./ovsplit asz2.ov asz2 asz2d
 
 ovsplit: ../ovsplit.c
-	cp ../ovsplit.c . ; $(OVCC) -o $@ $(INC) ovsplit.c
+	cp ../ovsplit.c . ; $(CC) -o $@ $(INC) ovsplit.c
 
 crt0-as.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh as > $@
@@ -90,7 +88,6 @@ crt0-as.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-as.o: crt0-as.s
 	$(CAS) -u -o $@ crt0-as.s
 
-# make shipped links with the library of the guest: nothing to make on the host
 /lib/libc.a:
 
 dsasov.o: ../dsasov.c

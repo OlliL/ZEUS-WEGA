@@ -1,12 +1,12 @@
 # mmchek: /usr/bin/mmchek, the mm and eqn checker of the text subsystem (System III usr/src/cmd/text/mmchek: chekl.l,
-# chekmain.c; mmchek.src 1.1, chekmain.c 1.1 08/19/83); lex, the shipped cc, libl, libc-v8; compare/mmchek/findings.json.
+# chekmain.c; mmchek.src 1.1, chekmain.c 1.1 08/19/83); lex, libl; compare/mmchek/findings.json.
 #
 #   make                       build ./mmchek
 #   make install PREFIX=dir    install dir/usr/bin/mmchek (751, stripped)
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -15,18 +15,18 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvw
-CAS = casvw
-LD = ldvw
+CC = cc
+CAS = cas
+LD = ld
 LEX = lex
-CFLAGS = -O
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../../old/lib/libc-v8.a
-LIBL = ../../../lib/libl/build/nonseg/libl.a
+LIBC = /lib/libc.a
+LIBL = /lib/libl.a
 CRT = ../../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o)
-CRT0MODE =
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o)
+CRT0MODE = 1
 OBJS = chekl.o chekmain.o
 
 all: mmchek
@@ -47,8 +47,6 @@ chekl.c: chekl.l
 .c.o:
 	$(CC) $(CFLAGS) -c $(INC) $<
 
-# make shipped links with LIBC=/lib/libc.a and LIBL=/lib/libl.a of the guest (the layer of the shipped libraries: libl of
-# ../../../lib/libl, made as the shipped one): nothing to make on the host
 /lib/libc.a /lib/libl.a:
 
 install: mmchek

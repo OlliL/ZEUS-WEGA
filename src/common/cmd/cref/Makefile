@@ -1,13 +1,13 @@
 # cref: the cross reference of System III (usr/src/cmd/cref). So far the three tables of /usr/lib/cref that the WEGA root has, made the way
 # System III makes them: ctab by mtab from ctable, cign by mign from csym, eign is a copy of esym (System III makes atab, etab and aign
 # as well, and links /usr/lib/eign: the WEGA root has neither). mtab and mign are programs of the WEGA system that make runs itself
-# (RUN: "wrun" under the emulator, empty on WEGA). Programs: upost, crpost (07/26/82: System III's upost.c, crpost.c with the WEGA sccsid and two source forms, ccv0,
-# libc-v1, the old crt0); cref (11/18/83: dr.c, put.c, acts.c, the shipped cc and libc.a).
+# (RUN: "wrun" under the emulator, empty on WEGA). Programs: upost, crpost (07/26/82: System III's upost.c, crpost.c with the WEGA sccsid and two source forms);
+# cref (11/18/83: dr.c, put.c, acts.c).
 #
 #   make install PREFIX=dir    install the tables below dir/usr/lib/cref
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -15,29 +15,27 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
+SHIP = -DSHIPPED
 
-CC = ccvw
-CCV0 = ccv0
-CAS = casvw
-LD = ldvw
+CC = cc
+CAS = cas
+LD = ld
 STRIP = strip
-PLZ = -:a-H
-CFLAGS = -O
-LIBC_V1 = ../../../../old/lib/libc-v1.a
-# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
-LIBC = ../../../../old/lib/libc-v21.a
+CFLAGS = -O -DSHIPPED
+LIBC = /lib/libc.a
+# the libc of the system
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
-CRT0MODE =
+# CRT0MODE=1: the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
+CRT0MODE = 1
 PREFIX = /
 
 all: ctab cign eign upost crpost cref
 
-upost: crt0-upost.o upost.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-upost.o upost.o $(LIBC_V1)
+upost: crt0-upost.o upost.o $(LIBC)
+	$(LD) -e start -o $@ crt0-upost.o upost.o $(LIBC)
 
 upost.o: upost.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) upost.c
+	$(CC) $(CFLAGS) -c $(INC) upost.c
 
 crt0-upost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh upost > $@
@@ -45,11 +43,11 @@ crt0-upost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-upost.o: crt0-upost.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-upost.s; fi
 
-crpost: crt0-crpost.o crpost.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-crpost.o crpost.o $(LIBC_V1)
+crpost: crt0-crpost.o crpost.o $(LIBC)
+	$(LD) -e start -o $@ crt0-crpost.o crpost.o $(LIBC)
 
 crpost.o: crpost.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) crpost.c
+	$(CC) $(CFLAGS) -c $(INC) crpost.c
 
 crt0-crpost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh crpost > $@
@@ -57,7 +55,7 @@ crt0-crpost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-crpost.o: crt0-crpost.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-crpost.s; fi
 
-# make shipped: LIBC_V1=/lib/libc.a, the library of the guest
+# the library of the system
 /lib/libc.a:
 
 mtab: mtab.c econs.h
@@ -83,7 +81,7 @@ install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	cp cref $(PREFIX)/usr/bin/cref ; $(STRIP) $(PREFIX)/usr/bin/cref ; chmod 751 $(PREFIX)/usr/bin/cref
 
-# cref (11/18/83): dr.c, put.c, acts.c of System III with the WEGA changes, the shipped cc and libc.a
+# cref (11/18/83): dr.c, put.c, acts.c of System III with the WEGA changes
 cref: crt0-cref.o dr.o put.o acts.o
 	$(LD) -e start -o $@ crt0-cref.o dr.o put.o acts.o $(LIBC)
 

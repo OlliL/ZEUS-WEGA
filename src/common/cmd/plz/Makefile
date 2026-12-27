@@ -1,6 +1,6 @@
 # plz: the driver of PLZ/SYS (/usr/bin/plz), a program of Zilog (patched in its strings for WEGA). No source known:
-# written from the binary in nplz.c (its SCCS line: /z/joseph/u/nplz.c 1.2 12/10/81). ccv0z without -O and the stdio.h
-# of oldv7, the start-up file of the Zilog programs (crt0.list: kind zilog), libc-v19.a; compare/plz/findings.json.
+# written from the binary in nplz.c (its SCCS line: /z/joseph/u/nplz.c 1.2 12/10/81). See
+# compare/plz/findings.json.
 # The parts of the PLZ family are in the directories below (README.md); src/cmd/Makefile makes each of them.
 #
 #   make                       build plz
@@ -8,7 +8,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -17,16 +17,16 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv0z
-CAS = casvw
-LD = ldvw
-CFLAGS = -I../../../../old/head/oldv7
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../old/lib/libc-v19.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-CRT0MODE =
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
+CRT0MODE = 1
 
 all: plz
 
@@ -42,7 +42,6 @@ crt0-plz.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-plz.o: crt0-plz.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-plz.s; fi
 
-# make shipped links with the library of the guest: nothing to make on the host
 /lib/libc.a:
 
 install: plz

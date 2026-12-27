@@ -6,7 +6,7 @@
 #   make clean                 remove the objects and the program
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -14,10 +14,11 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SCC = scc
+SHIP = -DSHIPPED
 GLD = gld
 # the slibc.a and scrt0.o of the system (3.21), not those of the root the tools run in
-SCRT0 = ../../../../common/lib/libc/build/seg/scrt0.o
-SLIBC = ../../../../common/lib/libc/build/seg/slibc.a
+SCRT0 = /lib/scrt0.o
+SLIBC = /lib/slibc.a
 PREFIX = /
 
 OBJECTS = pb.o pb.command.o pb.cmdline.o pb.file.o pb.buf.o pb.devud.o

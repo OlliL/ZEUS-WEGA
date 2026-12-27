@@ -1,10 +1,10 @@
 # The tapes of ZEUS 3.21 (increments 270, 292)
 
-    python3 mkupdate.py --tree INSTALL.zeus --slibc slibc-tape.a --out zeus-3.21-upgrade.tap [--compare ORIGINAL.tap]
+    python3 mkupdate.py --tree INSTALL.zeus --out zeus-3.21-upgrade.tap [--compare ORIGINAL.tap]
     python3 mktape.py --tree INSTALL.zeus --built DIR --update --out zeus-3.21-update-install.tap
     python3 mktape.py --tree ZEUS321_ROOT --built DIR --out zeus-3.21-install.tap --compare ORIGINAL.tap
 
-1. The tape "ZEUS 3.21 UPDATE", byte-identical with the original (`tapes/images/zeus-3.21-upgrade.tap`).
+1. The tape "ZEUS 3.21 UPDATE" with the files of the tree.
 2. The installation tape of 3.21 with the update in it. It never existed and has no original (GEN-14); its checksum in `host/release/images-zeus321.sha256` is that of the release. The tables stay those of the original tape;
    `--update` lays over them what INSTALL of the update does (`class Update`). Against the original tape only the files of the update, `LIB1`, `slibc.a`, the kernel, the directories with new names, their lists `.contents`
    and the dates of the dumps differ.

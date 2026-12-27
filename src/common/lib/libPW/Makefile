@@ -1,15 +1,15 @@
 # libPW: /usr/lib/libPW.a and /usr/lib/slibPW.a (the PWB library of SCCS, nonsegmented and segmented), from the System III
 # sources (tmp/sys3/usr/src/lib/libPW; move.c after its pdp11/move.c). Both libraries are made from the same sources
-# (Library.SC 05/26/84, ZEUS 3.21) by vl (ccvl, sccvl from OLDROOT); the segmented one with -DSEG. WEGA passes the first
+# (Library.SC 05/26/84, ZEUS 3.21); the segmented one with -DSEG. WEGA passes the first
 # arguments in registers: cat, regcmp and regex copy them into an array (as printf does); xalloc grows a segment of
-# its own with ssgbrk in slibPW (compare/libPW/SYSIII.md). Headers: arhdr.s, sarhdr.s, mkar.sh.
+# its own with ssgbrk in slibPW (compare/libPW/SYSIII.md).
 #
 #   make        libPW.a slibPW.a
 #   make install PREFIX=dir   dir/usr/lib/libPW.a, dir/usr/lib/slibPW.a
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -18,15 +18,12 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvl
-SCC = sccvl
-CAS = casvw
+CC = cc
+SCC = scc
 PREFIX = /
 CFLAGS = -O $(SHIP)
-# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
-BUILDDIR =
-SHIP =
-MKAR = sh ../../mkar.sh
+SHIP = -DSHIPPED
+AR = ar
 OBJS = anystr.o bal.o curdir.o fdfopen.o giveup.o imatch.o index.o lockit.o logname.o move.o patoi.o patol.o \
 	regcmp.o regex.o rename.o repeat.o repl.o satoi.o setsig.o sname.o strend.o substr.o trnslat.o userdir.o \
 	username.o verify.o any.o xcreat.o xlink.o xopen.o xpipe.o xunlink.o xwrite.o xmsg.o cat.o dname.o xalloc.o \
@@ -35,33 +32,33 @@ OBJS = anystr.o bal.o curdir.o fdfopen.o giveup.o imatch.o index.o lockit.o logn
 all: build/nonseg/libPW.a build/seg/slibPW.a
 
 build/nonseg/libPW.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libPW.a
+	test -d build/nonseg || mkdir build/nonseg ; cd build/nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libPW.a
 
 build/seg/slibPW.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="$(CFLAGS) -DSEG" -f ../../Makefile slibPW.a
+	test -d build/seg || mkdir build/seg ; cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="$(CFLAGS) -DSEG" -f ../../Makefile slibPW.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
-	cp build/$(BUILDDIR)nonseg/libPW.a $(PREFIX)/usr/lib/libPW.a
-	cp build/$(BUILDDIR)seg/slibPW.a $(PREFIX)/usr/lib/slibPW.a
+	cp build/nonseg/libPW.a $(PREFIX)/usr/lib/libPW.a
+	cp build/seg/slibPW.a $(PREFIX)/usr/lib/slibPW.a
 
 clean:
-	cd build/nonseg ; rm -f libPW.a  arhdr.o $(OBJS) Library.SC
-	cd build/seg    ; rm -f slibPW.a arhdr.o $(OBJS) Library.SC
+	cd build/nonseg ; rm -f libPW.a  $(OBJS) Library.SC
+	cd build/seg    ; rm -f slibPW.a $(OBJS) Library.SC
 
 ##################
 # bin targets
 ##################
 
-libPW.a: $(OBJS) ../../arhdr.s ../../mkar.sh ../../Library.SC
+libPW.a: $(OBJS) ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr.s
-	$(MKAR) libPW.a arhdr.o $(OBJS) Library.SC
+	rm -f libPW.a
+	$(AR) r libPW.a $(OBJS) Library.SC
 
-slibPW.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
+slibPW.a: $(OBJS) ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../sarhdr.s
-	$(MKAR) slibPW.a arhdr.o $(OBJS) Library.SC
+	rm -f slibPW.a
+	$(AR) r slibPW.a $(OBJS) Library.SC
 
 ###################
 # obj targets

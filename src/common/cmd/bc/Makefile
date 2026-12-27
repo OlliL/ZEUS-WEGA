@@ -1,5 +1,5 @@
-# bc: /bin/bc from bc.y (System III, the WEGA sccsid), as :mkcmd of System III: yacc bc.y, y.tab.c -> bc.c, ccv0;
-# libc-v1.a (07/82). The library of bc (/usr/lib/lib.b): copied by the build of Plexus (build/everything.sh: cp lib.b.sh
+# bc: /bin/bc from bc.y (System III, the WEGA sccsid), as :mkcmd of System III: yacc bc.y, y.tab.c -> bc.c (07/82).
+# The library of bc (/usr/lib/lib.b): copied by the build of Plexus (build/everything.sh: cp lib.b.sh
 # lib.b; install -n /usr/lib lib.b); the file is the one of the WEGA root.
 #
 #   make              build ./bc
@@ -7,7 +7,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -16,20 +16,18 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv0
-CAS = casvw
-LD = ldvw
+CC = cc
+CAS = cas
+LD = ld
 YACC = yacc
-CFLAGS = -O -I../../../../old/head/oldv7
-# the symbols in the order of the PLZ assembler (the old cas -H, old/OLDCC.md D17); make shipped: empty
-PLZ = -:a-H
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../old/lib/libc-v1.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 
 all: bc
 
@@ -46,7 +44,7 @@ bc.c: bc.y
 	$(YACC) bc.y ; mv y.tab.c bc.c
 
 bc.o: bc.c
-	$(CC) $(PLZ) $(CFLAGS) -c $(INC) bc.c
+	$(CC) $(CFLAGS) -c $(INC) bc.c
 
 install: bc
 	sh ../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/lib
@@ -58,5 +56,5 @@ clean:
 
 .PHONY: all install clean
 
-# the library of /lib is not made here (make shipped)
+# the library of /lib is not made here
 /lib/libc.a /lib/slibc.a:

@@ -1,6 +1,5 @@
 # error: /usr/bin/error from the error of 4BSD (System III has none; WEGA's has the SCCS lines of the six files of
-# 02/04/83), the WEGA sccsids in place of the Berkeley ones; ccv1p (the popt without OLD_D20: the loop of substitute keeps
-# its test at the top), oldv7; libc-v16. The files are linked in the order of
+# 02/04/83), the WEGA sccsids in place of the Berkeley ones. The files are linked in the order of
 # their names (the SCCS strings of the data). WEGA's own: richieccom of 4.1cBSD behind ccom, unquote in eaterrors.
 #
 #   make              build ./error
@@ -8,7 +7,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -17,17 +16,17 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1p
-CAS = casvw
-LD = ldvw
-CFLAGS = -O -I../../../../old/head/oldv7
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../old/lib/libc-v16.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 OBJS = errorfilter.o errorinput.o errormain.o errorpi.o errorsubr.o errortouch.o
 
 all: error
@@ -55,5 +54,5 @@ clean:
 
 .PHONY: all install clean
 
-# the library of /lib is not made here (make shipped)
+# the library of /lib is not made here
 /lib/libc.a /lib/slibc.a:

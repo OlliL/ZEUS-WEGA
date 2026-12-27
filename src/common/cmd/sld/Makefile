@@ -1,31 +1,30 @@
-# sld: the segmented loader of ZEUS 3.21, byte-identical with /bin/sld.
+# sld: the segmented loader of ZEUS 3.21 (/bin/sld).
 #
 #   make link        sld, linked with the slibc.a of the system (../../lib/libc)
-#   (sldo, the old sld of the old compilers, is in ../../../../old/sld)
 #   make install PREFIX=dir
 #   make clean
 
-# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the make rules (.c.o) and $(CC): the cc of the system
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-CC = ccvw
+CC = cc
 SHELL = /bin/sh
 
-SCC = sccvz
+SCC = scc
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
-LDBIN = sldvw
-CAS = casvw
-LIBC = ../../lib/libc/build/seg/slibc.a
-CFLAGS = -O
+CRT0MODE = 1
+LDBIN = sld
+CAS = cas
+LIBC = /lib/slibc.a
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 
@@ -77,5 +76,5 @@ scrt0.o: scrt0.s
 clean:
 	rm -f copyname.o dump.o ext.o ld.o ldm.o printname.o scrt0.o swap.o symbols.o scrt0.s sld
 
-# the library of /lib is not made here (make shipped)
+# the library of /lib is not made here
 /lib/libc.a /lib/slibc.a:

@@ -1,6 +1,6 @@
 # uimage: zobj (t.out of plzcg) to an a.out object (/usr/bin/uimage), a program of Zilog (ZEUS 3.21, patched in its
 # strings for WEGA). No source known: written from the binary in ztoc.1.c (the name of its SCCS line, 1.5 11/09/81).
-# ccv0z without -O, the start-up file of the Zilog programs (crt0.list: kind zilog, no __callex), libc-v19.a;
+# See
 # compare/uimage/findings.json.
 #
 #   make                       build uimage
@@ -8,7 +8,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -17,16 +17,16 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv0z
-CAS = casvw
-LD = ldvw
-CFLAGS =
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../../old/lib/libc-v19.a
+LIBC = /lib/libc.a
 CRT = ../../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-CRT0MODE =
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
+CRT0MODE = 1
 
 all: uimage
 
@@ -42,7 +42,6 @@ crt0-uimage.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-uimage.o: crt0-uimage.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uimage.s; fi
 
-# make shipped links with the library of the guest: nothing to make on the host
 /lib/libc.a:
 
 install: uimage

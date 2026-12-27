@@ -1,6 +1,5 @@
 # uts/dev: the device drivers, library LIB2 (usr/sys/dev/LIB2), and the sources shipped beside it.
-# The modules of Zilog (with a version string) by sccvk, the compiler of the kernel (../../../old/OLDCC.md), those of
-# WEGA by scc. The drivers of the optional devices (mt, rd, udev1 ... udev6) are dummy objects from *.d.s,
+# The modules of Zilog have a version string, those of WEGA none. The drivers of the optional devices (mt, rd, udev1 ... udev6) are dummy objects from *.d.s,
 # as in the shipped LIB2. koppel.s, disk.s, the dummies: original assembler (as -u); clist.s: assembler for cas (cas -u).
 #
 #   make                       build LIB2
@@ -8,7 +7,7 @@
 #   make clean                 remove the objects and LIB2
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -20,7 +19,7 @@ SHELL = /bin/sh
 AS = as
 AR = ar
 CAS = cas
-SCCVK = sccvk
+SCC = scc
 CC = scc
 CFLAGS = -O
 PREFIX = /
@@ -42,9 +41,9 @@ LIB2: $(OBJ)
 	$(AR) rc LIB2 $(OBJ)
 
 .c.o:
-	$(SCCVK) $(CFLAGS) -c $(INC) $<
+	$(SCC) $(CFLAGS) -c $(INC) $<
 
-# the modules of WEGA (no version string): the shipped scc
+# the modules of WEGA (no version string)
 bio.o: bio.c
 	$(CC) $(CFLAGS) -c $(INC) bio.c
 

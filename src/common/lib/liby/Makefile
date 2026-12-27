@@ -1,7 +1,6 @@
 # liby: /lib/liby.a and /lib/sliby.a (the yacc library, nonsegmented and segmented), from the System III sources
 # (tmp/sys3/usr/src/lib/liby: libmai.c is main.c, libzer.c is yyerror.c). Both libraries are made from the same sources
-# (their Library.SC are equal, 02/10/83) by the compiler of that time, v1 (ccv1, sccv1 from OLDROOT); the archives are
-# byte-identical (headers: arhdr.s, sarhdr.s, mkar.sh). WEGA changed main.c: return(yyparse()) (host/KNOWLEDGE.md,
+# (their Library.SC are equal, 02/10/83). WEGA changed main.c: return(yyparse()) (host/KNOWLEDGE.md,
 # "liby.a, sliby.a").
 #
 #   make        liby.a sliby.a
@@ -9,7 +8,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -18,48 +17,45 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1
-SCC = sccv1
-CAS = casvw
+CC = cc
+SCC = scc
 PREFIX = /
 CFLAGS = -O $(SHIP)
-# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
-BUILDDIR =
-SHIP =
-MKAR = sh ../../mkar.sh
+SHIP = -DSHIPPED
+AR = ar
 LOBJS = main.o yyerror.o
 SOBJS = main.s.o yyerror.s.o
 
 all: build/nonseg/liby.a build/seg/sliby.a
 
 build/nonseg/liby.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile liby.a
+	test -d build/nonseg || mkdir build/nonseg ; cd build/nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile liby.a
 
 build/seg/sliby.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile sliby.a
+	test -d build/seg || mkdir build/seg ; cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile sliby.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/lib
-	cp build/$(BUILDDIR)nonseg/liby.a $(PREFIX)/lib/liby.a
-	cp build/$(BUILDDIR)seg/sliby.a $(PREFIX)/lib/sliby.a
+	cp build/nonseg/liby.a $(PREFIX)/lib/liby.a
+	cp build/seg/sliby.a $(PREFIX)/lib/sliby.a
 
 clean:
-	-cd build/nonseg ; rm -f liby.a  arhdr.o $(LOBJS) Library.SC
-	-cd build/seg    ; rm -f sliby.a arhdr.o $(SOBJS) Library.SC
+	-cd build/nonseg ; rm -f liby.a  $(LOBJS) Library.SC
+	-cd build/seg    ; rm -f sliby.a $(SOBJS) Library.SC
 
 ##################
 # bin targets
 ##################
 
-liby.a: $(LOBJS) ../../arhdr.s ../../mkar.sh ../../Library.SC
+liby.a: $(LOBJS) ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr.s
-	$(MKAR) liby.a arhdr.o $(LOBJS) Library.SC
+	rm -f liby.a
+	$(AR) r liby.a $(LOBJS) Library.SC
 
-sliby.a: $(SOBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
+sliby.a: $(SOBJS) ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../sarhdr.s
-	$(MKAR) sliby.a arhdr.o $(SOBJS) Library.SC
+	rm -f sliby.a
+	$(AR) r sliby.a $(SOBJS) Library.SC
 
 ###################
 # obj targets

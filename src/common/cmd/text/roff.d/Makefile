@@ -20,19 +20,18 @@ OINC = -I.. -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head
 
 SHELL = /bin/sh
 
-CC = ccvw
-CAS = casvw
-LD = ldvw
-CFLAGS = -O
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 STRIP = strip
 PREFIX = /
-LIBC_SYS = ../../../lib/libc/build/nonseg/libc.a
+LIBC = /lib/libc.a
 CRT = ../../../lib/libc/nonseg/crt
 # CCS: the programs of the build (suftabmake, bldtab: the tables of the names of the requests and registers)
-CCS = ccvw
 SUBDIRS = terms.d termv7.d fonts.d
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o)
-CRT0MODE =
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o)
+CRT0MODE = 1
 NOBJS = nobj/n1.o nobj/n2.o nobj/n3.o nobj/n4.o nobj/n5.o nobj/n6.o nobj/n7.o nobj/n8.o nobj/n9.o nobj/n10.o nobj/ni.o nobj/nii.o nobj/ntab.o nobj/hytab.o nobj/suftab.o
 TOBJS = tobj/n1.o tobj/n2.o tobj/n3.o tobj/n4.o tobj/n5.o tobj/t6.o tobj/n7.o tobj/n8.o tobj/n9.o tobj/t10.o tobj/ni.o tobj/nii.o tobj/tab3.o tobj/hytab.o tobj/suftab.o
 HDRS = tdef.hd strs.hd tw.hd uns.hd
@@ -42,21 +41,21 @@ FONTS = fonts/ftR.c fonts/ftI.c fonts/ftB.c fonts/ftS.c
 # build makes its own. the file machine: the time for the emulator, the registers of the date are in the file (ZEUS: 08/13/84)
 MACROS = ../macros.d
 CMP = cmp.n.d.m cmp.n.t.m cmp.t.d.m cmp.t.t.m
-SHIP =
+SHIP = -DSHIPPED
 
 all: nroff troff cmp.n.d.m cmp.t.d.m suftab
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) all) || exit 1 ; done
 
 suftab: suftabmake.c suftab.c
-	$(CCS) $(SHIP) -o suftabmake $(INC) suftabmake.c
+	$(CC) $(SHIP) -o suftabmake $(INC) suftabmake.c
 	$(RUN) ./suftabmake
 	rm -f suftabmake
 
-nroff: crt0-nroff.o $(NOBJS) $(LIBC_SYS)
-	$(LD) -i -e start -o $@ crt0-nroff.o $(NOBJS) $(LIBC_SYS)
+nroff: crt0-nroff.o $(NOBJS) $(LIBC)
+	$(LD) -i -e start -o $@ crt0-nroff.o $(NOBJS) $(LIBC)
 
-troff: crt0-troff.o $(TOBJS) $(LIBC_SYS)
-	$(LD) -i -e start -o $@ crt0-troff.o $(TOBJS) $(LIBC_SYS)
+troff: crt0-troff.o $(TOBJS) $(LIBC)
+	$(LD) -i -e start -o $@ crt0-troff.o $(TOBJS) $(LIBC)
 
 crt0-nroff.s crt0-troff.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
@@ -196,7 +195,7 @@ rqtab.dt: bldtab def.rq.names
 	$(RUN) ./bldtab 350 def.rq.names > $@
 
 bldtab: bldtab.c tdef.hd
-	$(CCS) $(SHIP) $(CFLAGS) -o bldtab $(INC) bldtab.c
+	$(CC) $(SHIP) $(CFLAGS) -o bldtab $(INC) bldtab.c
 
 ntar: $(MACROS)/ntar.c
 	$(CC) $(CFLAGS) -o ntar $(INC) $(MACROS)/ntar.c
@@ -208,7 +207,7 @@ cmp.n.d.m: nroff ntar $(MACROS)/mmn.src $(MACROS)/macrunch
 	cp mac.n/cmp.n.t.m cmp.n.t.m ; cp mac.n/cmp.n.d.m $@
 	rm -rf mac.n
 
-# the data file of ZEUS 3.21 is that of another troff (issue #682): kept as it is; the shipped build makes its own, and WEGA, whose mmt works
+# the data file of ZEUS 3.21 is that of another troff (issue #682): kept as it is; -DSHIPPED makes its own, and WEGA, whose mmt works
 cmp.t.d.m: troff ntar $(MACROS)/mmt.src $(MACROS)/macrunch
 	rm -rf mac.t ; mkdir mac.t ; echo "time 461264400" > mac.t/machine
 	cp $(MACROS)/mmt.src $(MACROS)/macrunch troff ntar mac.t
@@ -233,7 +232,7 @@ clean:
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) clean ; cd .. ; done
 	rm -f suftabmake suftab a.out $(CMP) ntar nroff troff bldtab nrtab.dt rqtab.dt crt0-nroff.o crt0-nroff.s crt0-troff.o crt0-troff.s
 
-# the library of /lib is not made here (make shipped)
+# the library of /lib is not made here
 /lib/libc.a:
 
 .PHONY: all install clean

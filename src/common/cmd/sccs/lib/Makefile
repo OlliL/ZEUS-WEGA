@@ -1,6 +1,5 @@
 # sccs/lib: comobj.a, the modules the SCCS commands share (System III lib/comobj.mk: the same members in the same order),
-# those of 05/84 by ccvm (admin, get, prs, rmchg, val of ZEUS 3.21); the commands of 01/83 have ../../../../../old/lib/comobj-v1.a, the
-# same sources by v1 with another rdmod.c. The changes against System III (compare/<command>/SYSIII.md name them per command):
+# those of 05/84. The changes against System III (compare/<command>/SYSIII.md name them per command):
 #   - no SCCSID line in any module (as in libPW);
 #   - dodelt.c doixg, pf_ab.c: alloc (the USXALLOC wrapper of each command) for alloca, which the libc has not, and
 #     free() where alloca freed by itself: doixg frees v behind the move; pf_ab frees xp in front of the return test and
@@ -11,16 +10,16 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-CC = ccvm
+CC = cc
 AR = ar
-CFLAGS = -O
+CFLAGS = -O -DSHIPPED
 
 OBJ1 = chkid.o chksid.o del_ba.o date_ba.o dodelt.o
 OBJ2 = del_ab.o dofile.o dohist.o doie.o dolist.o eqsid.o flushto.o newstats.o

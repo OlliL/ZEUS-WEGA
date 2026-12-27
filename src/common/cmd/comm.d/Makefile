@@ -2,19 +2,17 @@
 # emulator over V.24 in the standard T format. LOAD (an s.out file into the emulator) and SEND (the memory of the U8000
 # emulator as an s.out file, send.1); U8SEND of the book (the U881/882 emulator) is not in WEGA 3.1. Both are binaries
 # of Zilog (ZEUS 3.21 has them with "Zilog Inc" in the SCCS lines; WEGA patched those lines).
-# LOAD: no source anywhere: written from the binary. LOAD.c 1.3 11/18/83 (blanked in WEGA), ccvm,
-# the shipped libc.a; crt0 of kind blank (crt0.list). The sccsid of malloc.c in the libc part is blanked too: patched
-# into the linked program (dd, as putud in ../Makefile), not in make shipped.
+# LOAD: no source anywhere: written from the binary. LOAD.c 1.3 11/18/83 (blanked in WEGA).
 # SEND: no source in WEGA 3.1, System III, Plexus or the unix-history-archive: written from the binary. SEND.c 1.2
 # 07/23/82 and a second module without an SCCS line (getch.c, the name a guess: getch and the two buffers lie behind the
-# strings of SEND.c); ccv0; libc-v1.a (07/82).
+# strings of SEND.c).
 #
 #   make              build ./SEND and ./LOAD
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -25,22 +23,20 @@ CPPFLAGS = $(INC)
 VDEF = -DWEGA
 SHELL = /bin/sh
 
-CC = ccv0
-# LOAD: ccvm and the shipped libc.a; SHIP: -DSHIPPED in make shipped
-CCVM = ccvm
-SHIP =
-# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
-LIBCS = ../../../../old/lib/libc-v21.a
-CAS = casvw
-LD = ldvw
-CFLAGS = -O -I../../../../old/head/oldv7
+CC = cc
+SHIP = -DSHIPPED
+# the libc of the system
+LIBCS = /lib/libc.a
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../old/lib/libc-v1.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 
 all: SEND LOAD
 
@@ -72,7 +68,7 @@ getch.o: getch.c
 	$(CC) $(CFLAGS) -c $(INC) getch.c
 
 LOAD.o: LOAD.c vdef
-	$(CCVM) -O $(VDEF) $(SHIP) -c $(INC) LOAD.c
+	$(CC) -O $(VDEF) $(SHIP) -c $(INC) LOAD.c
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
@@ -84,7 +80,7 @@ clean:
 
 .PHONY: all install clean
 
-# the library of /lib is not made here (make shipped)
+# the library of /lib is not made here
 /lib/libc.a:
 
 vdef: FORCE

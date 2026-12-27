@@ -1,7 +1,7 @@
 # adb: /bin/adb of ZEUS 3.21 (no source known; WEGA 3.1 has the one of ZEUS 3.2): written from the binary on the base of Plexus'
 # cmd/adb/z8000 (the System III adb for the Z8000). Segmented and nonsegmented s.out files, the user block of a segmented
 # kernel (suser.h), crash dumps and /dev/mem with -k (kva.c and kpa.c of ps), the disassembler disasm(3) of libz8000.
-# ccvm -O, the libc of the system, separate I and D (-i); the objects in alphabetical order, fpcvt.s last; libz8000 and kva.o, kpa.o
+# Separate I and D (-i); the objects in alphabetical order, fpcvt.s last; libz8000 and kva.o, kpa.o
 # behind them.
 #
 #   make              build ./adb
@@ -9,7 +9,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -21,18 +21,18 @@ SHELL = /bin/sh
 # the system (-DWEGA, -DZEUS; ../../../Makefile): the objects depend on vdef (vdef.sh)
 VDEF = -DWEGA
 
-CC = ccvm
-CAS = casvw
-LD = ldvw
-CFLAGS = -O
+CC = cc
+CAS = cas
+LD = ld
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc/build/nonseg/libc.a
-LIBU = ../../lib/libz8000/build/nonseg/libz8000.a
+LIBC = /lib/libc.a
+LIBU = /usr/lib/libz8000.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 
 OBJECTS = access.o command.o expr.o findfn.o format.o init.o input.o main.o message.o opset.o output.o pcs.o \
 	print.o runpcs.o setup.o sym.o version.o fpcvt.o
@@ -79,5 +79,5 @@ clean:
 .PHONY: all install clean
 
 
-# the libraries are not made here (the shipped build: /lib/libc.a, /usr/lib/libz8000.a)
+# the libraries are not made here
 /lib/libc.a /usr/lib/libz8000.a:

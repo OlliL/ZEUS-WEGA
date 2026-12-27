@@ -1,4 +1,4 @@
-# lex: the lexical analyzer generator, System III lex (cmd/lex, main.c as lmain.c), built by ccv1l, the compiler of lex (01/14/83; old/OLDCC.md, v1l).
+# lex: the lexical analyzer generator, System III lex (cmd/lex, main.c as lmain.c) (01/14/83).
 # See compare/lex/findings.json.
 #
 #   make              build ./lex
@@ -6,7 +6,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -15,19 +15,19 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1l
-CAS = casvw
-LD = ldvw
+CC = cc
+CAS = cas
+LD = ld
 YACC = yacc
-CFLAGS = -O -I../../../../old/head/oldv7
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBY = ../../lib/liby/build/nonseg/liby.a
-LIBC = ../../../../old/lib/libc-v3.a
+LIBY = /lib/liby.a
+LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+CRT0MODE = 1
 OBJS = lmain.o y.tab.o sub1.o sub2.o header.o
 
 all: lex

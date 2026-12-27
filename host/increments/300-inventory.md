@@ -57,7 +57,7 @@ Outside of `src`, `old/` is used by: `host/tools` (selfbuild.sh, wbin.sh, oldroo
 | ex `ex_re.c`; more `regex.c`; eqn, neqn `e.h`, `glob.c` | cc folds the difference of two arrays to 0 | #556 |
 | gopt `dom2.c` | scodgen, `a[i] = x ? -1 : y` | #557 |
 | acctdusg | cc, `?:` with a long division | #693 |
-| sld `ld.c` (2) | scc stops at a structure from a register pointer | #760 |
+| sld `ld.c` (2); without SHIPPED `tty.c` of both kernels | scc stops at a structure from a register pointer | #760 |
 | roffv7 `t6.c` | cparse never ends (union member and structure tag) | #761 |
 | acctmerg | printf with more than five doubles | #539 |
 | delta | sprintf returns a count | #538 |

@@ -9,7 +9,7 @@ SHELL = /bin/sh
 
 PREFIX = /
 SUBDIRS = dev icp conf fpe boot
-SLD = sldvx
+SLD = sld
 
 # the common part
 SYS = ../../common/uts/sys

@@ -1,34 +1,34 @@
 # plz/sys: /usr/bin/plzsys, the PLZ/SYS compiler of Zilog (plzsys 4.2, 820422): source to Z code (increment 170, step 4.1).
 # The modules are those of its SCCS lines, in the order of the link: the start-up of the Zilog programs (crt0.list: kind
 # zilog), Main.asm.s, the code generation (GEN), the tables, the files, the scanner (UTIL), the declarations (PARD), the
-# statements and expressions (PARP), libc-v19.a. Zilog joined each group with ld -r first, which rounded its code up to a
+# statements and expressions (PARP), libc.a. Zilog joined each group with ld -r first, which rounded its code up to a
 # multiple of 256 bytes; the ld of WEGA does not round there, so pad.s gives the zero bytes behind each group (README.md).
 #
 #   make                       build build/plzsys
 #   make install PREFIX=dir    install below dir/usr/bin (mode 751, stripped)
 #   make clean
 
-# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the make rules (.c.o) and $(CC): the cc of the system
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-CC = ccvw
+CC = cc
 SHELL = /bin/sh
 
 PLZDRV = plz
-# SHIP: -DSHIPPED in make shipped of src/cmd (the bugs of the original fixed; plz runs cpp)
-SHIP =
+# SHIP: -DSHIPPED (the bugs of the original fixed; plz runs cpp)
+SHIP = -DSHIPPED
 AS = as
-CAS = casvw
-LD = ldvw
+CAS = cas
+LD = ld
 STRIP = strip
 PREFIX = /
-LIBC = ../../../../../../old/lib/libc-v19.a
+LIBC = /lib/libc.a
 CRT = ../../../../lib/libc/nonseg/crt
 
 GEN = P.GEND1.o P.GEND2.o P.GENP0.o P.GENP1.o P.GENP2.o P.GENP3.o P.GENP4.o P.GENP5.o P.GENP6.o
@@ -62,7 +62,6 @@ crt0-plzsys.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-plzsys.o: crt0-plzsys.s
 	$(CAS) -u -o $@ crt0-plzsys.s
 
-# make shipped links with the library of the guest: nothing to make on the host
 /lib/libc.a:
 
 # PLZ/SYS: plz names the object after the path of the source (plz -c ../x.p writes ../x.o), so it runs on a copy here

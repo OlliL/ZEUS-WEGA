@@ -8,32 +8,29 @@
 # and bss to segment 5 and the three tables of the symbol table (stable, itable, ntable) to
 # the segments 7, 8 and 9.
 
-# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the make rules (.c.o) and $(CC): the cc of the system
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-CC = ccvw
+CC = cc
 SHELL = /bin/sh
 
-# the scc of ZEUS 3.21 (sccvz, old/OLDCC.md; the cas of the old compilers is in ../../../../old/cas)
-SCC = sccvz
-SCCFLAGS = -O
-# the flags of parser.c and assemble.c, compiled without -O (make shipped: -DSHIPPED)
-NOOPT =
+SCC = scc
+SCCFLAGS = -O -DSHIPPED
+# the flags of parser.c and assemble.c, compiled without -O
+NOOPT = -DSHIPPED
 YACC = yacc
-SLD = sldvw
+SLD = sld
 SLDFLAGS = -i -e start -z -Mt4 -Md5 -Mb5
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/scrt0.o), copied by the cp of the guest
+# CRT0MODE=1: the start-up file is the one of the system (/lib/scrt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
-# the scrt0.o of the libc; empty in make shipped, which does not build the libc in its place
-LIBCRT0 = ../../../lib/libc/build/seg/scrt0.o
-SLIBC = ../../../lib/libc/build/seg/slibc.a
+CRT0MODE = 1
+SLIBC = /lib/slibc.a
 PREFIX = /
 STRIP = strip
 ALL_OBJS = ifile.o instr.o scanner.o main.o nodes.o parser.o pst.o subr.o symbols.o ssymtab.o table1.o table2.o locntr.o expr.o p2loop.o ofile.o gen.o assemble.o getops.o error.o pstab.o jpr.o jpr2.o optim.o listing.o
@@ -67,8 +64,8 @@ cas: scrt0.o $(ALL_OBJS) stable.o itable.o ntable.o
 ###################
 
 # the scrt0.o of the libc (ZEUS's /lib/scrt0.o)
-scrt0.o: $(LIBCRT0)
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else cp $(LIBCRT0) $@; fi
+scrt0.o:
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else cp $@; fi
 
 $(ALL_OBJS) stable.o itable.o ntable.o: ../cas.h
 pst.o: ../pstdata.h

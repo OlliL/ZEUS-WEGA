@@ -11,7 +11,7 @@
 #   make install PREFIX=dir    install fse, fsc and fc below dir/bin and the documentation below dir/usr/doc (mode 644)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -19,14 +19,15 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
+SHIP = -DSHIPPED
 
 CC = scc
 # the libraries and the scrt0.o of the system (3.21), not those of the root the tools run in
 SLD = sld
-SLIBC = ../../../common/lib/libc/build/seg/slibc.a
-SCRT0 = ../../../common/lib/libc/build/seg/scrt0.o
-STERMLIB = ../../../common/lib/libtermlib/build/seg/slibtermlib.a
-CFLAGS = -O
+SLIBC = /lib/slibc.a
+SCRT0 = /lib/scrt0.o
+STERMLIB = /usr/lib/slibtermlib.a
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 OBJS = fsetty.o fseglob.o fsedmp.o fsetxt0.o fsetxt1.o fsetxt2.o fsemain.o
 

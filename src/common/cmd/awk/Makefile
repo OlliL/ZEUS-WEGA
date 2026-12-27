@@ -1,7 +1,7 @@
 # awk: /usr/bin/awk, the awk of V7 (usr/src/cmd/awk; System III has a later one) with the WEGA sccsids 1.1 03/11/83
-# (token.c 1.2); ccv1, libm, libc-v6; compare/awk/findings.json. awk.h is the y.tab.h of awk.g.y and token.c was made
+# (token.c 1.2); compare/awk/findings.json. awk.h is the y.tab.h of awk.g.y and token.c was made
 # from it by tokenscript (V7 makefile): both kept as sources, not made again here. proctab.c is written by proc (proc.c
-# and a copy of token.c by cc (not token.o: that is ccv1's), run by $(RUN): "wrun" under the emulator, empty on WEGA itself; its status is ignored as in the
+# and a copy of token.c by cc, run by $(RUN): "wrun" under the emulator, empty on WEGA itself; its status is ignored as in the
 # makefile of System III: main ends without exit).
 #
 #   make                       build ./awk
@@ -9,7 +9,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -17,21 +17,21 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
+SHIP = -DSHIPPED
 
-CC = ccv1
-CCS = ccvw
-CAS = casvw
-LD = ldvw
+CC = cc
+CAS = cas
+LD = ld
 LEX = lex
 YACC = yacc
-CFLAGS = -O -I../../../../old/head/oldv7
+CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../old/lib/libc-v6.a
-LIBM = ../../lib/libm/build/nonseg/libm.a
+LIBC = /lib/libc.a
+LIBM = /lib/libm.a
 CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o)
-CRT0MODE =
+# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o)
+CRT0MODE = 1
 OBJS = awk.lx.o b.o main.o token.o tran.o lib.o run.o parse.o proctab.o awk.g.o
 
 all: awk
@@ -56,7 +56,7 @@ awk.lx.c: awk.lx.l
 
 proctab.c: proc.c token.c awk.h
 	cp token.c proctok.c
-	$(CCS) $(SHIP) -o proc $(INC) proc.c proctok.c
+	$(CC) $(SHIP) -o proc $(INC) proc.c proctok.c
 	-$(RUN) ./proc > proctab.c
 	rm -f proc proc.o proctok.c proctok.o
 
@@ -65,7 +65,6 @@ $(OBJS): awk.h awk.def
 .c.o:
 	$(CC) $(CFLAGS) -c $(INC) $<
 
-# make shipped (../Makefile) links with LIBC=/lib/libc.a, the library of the guest: nothing to make on the host
 /lib/libc.a /lib/libm.a:
 
 install: awk
