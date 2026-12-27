@@ -25,7 +25,7 @@ VDEF = -DWEGA
 
 SCC = scc
 SLD = sld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
 LIBC = /lib/slibc.a

@@ -21,14 +21,13 @@ SCC = scc
 LD  = ld
 SLD = sld
 STRIP = strip
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 SLIBC = /lib/slibc.a
 SCRT0 = /lib/scrt0.o
 # the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
 LIBC = /lib/libc.a
 CRT0 = /lib/crt0.o
-SHIP = -DSHIPPED
 
 PROGS = getud putud bcmp bd dump dumpdir restor tar gld dfilter
 
@@ -71,22 +70,22 @@ clean:
 
 # getud, putud, bcmp, bd: WEGA programs (no System III source), not stripped (ld -X as cc calls it: no section names in the symbol table); bcmp with separate I and D (-i)
 getud.o: getud.c
-	$(CC) $(SHIP) -c $(INC) getud.c
+	$(CC) -c $(INC) getud.c
 getud: getud.o $(CRT0) $(LIBC)
 	$(LD) -X -e start -o $@ $(CRT0) getud.o $(LIBC)
 
 putud.o: putud.c
-	$(CC) $(SHIP) -c $(INC) putud.c
+	$(CC) -c $(INC) putud.c
 putud: putud.o $(CRT0) $(LIBC)
 	$(LD) -X -e start -o $@ $(CRT0) putud.o $(LIBC)
 
 bcmp.o: bcmp.c
-	$(CC) -O $(SHIP) -c $(INC) bcmp.c
+	$(CC) -O -c $(INC) bcmp.c
 bcmp: bcmp.o $(CRT0) $(LIBC)
 	$(LD) -X -i -e start -o $@ $(CRT0) bcmp.o $(LIBC)
 
 bd.o: bd.c
-	$(CC) -O $(SHIP) -c $(INC) bd.c
+	$(CC) -O -c $(INC) bd.c
 bd: bd.o $(CRT0) $(LIBC)
 	$(LD) -X -e start -o $@ $(CRT0) bd.o $(LIBC)
 
@@ -120,12 +119,12 @@ gld: gld.o $(SCRT0) $(SLIBC)
 	$(SLD) -z -e start -o $@ $(SCRT0) gld.o $(SLIBC)
 
 gld.o: gld.c
-	$(SCC) $(SHIP) -c $(INC) gld.c
+	$(SCC) -c $(INC) gld.c
 
 # dfilter: no source in WEGA 3.1 (the printer filter of dfilter.1): written from the binary, the names from its symbol
 # table (not stripped); without -O
 dfilter.o: dfilter.c
-	$(CC) $(SHIP) -c $(INC) dfilter.c
+	$(CC) -c $(INC) dfilter.c
 dfilter: dfilter.o $(CRT0) $(LIBC)
 	$(LD) -X -e start -o $@ $(CRT0) dfilter.o $(LIBC)
 

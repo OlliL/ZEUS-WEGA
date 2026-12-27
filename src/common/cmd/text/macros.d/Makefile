@@ -16,7 +16,7 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 MACROS = mmn mmt vmca
 MACROS4 = osdd ptx

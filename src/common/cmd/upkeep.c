@@ -44,17 +44,11 @@ struct entry *start;
 struct direct dbuf;
 
 /*
- * The entries of .contents lie behind the break (sbrk), the end is sbrk(0), modify reserves NADD entries behind it.
- * The malloc of the shipped libc takes that memory too (getline's calloc cleared entries): there they are malloc'ed
- * with the room for NADD, and readc keeps their end (issue #541).
+ * The entries of .contents are malloc'ed with the room for NADD more, which modify adds, and readc keeps their end. The
+ * original has them behind the break (sbrk), which malloc takes too: getline's calloc cleared entries (issue #541).
  */
-#ifdef SHIPPED
 struct entry *endc;
-#define ENDC	endc
 char *malloc();
-#else
-#define ENDC	((struct entry *)sbrk(0))
-#endif
 struct entry *readc();
 struct entry *find();
 char *calloc();
@@ -157,7 +151,7 @@ char *file;
 	int n;
 
 	ep = readc(file);
-	last = ENDC;
+	last = endc;
 	n = (last - ep) / sizeof(struct entry);
 	qsort(ep, n, sizeof(struct entry), cmp);
 	for (; ep < last; ep++) {
@@ -213,10 +207,7 @@ char *dir, *file;
 	if (chdir(dir) == -1)
 		fatal("cannot make '%s' the current directory", dir);
 	start = readc(file);
-	last = ENDC;
-#ifndef SHIPPED
-	sbrk(NADD * sizeof(struct entry));
-#endif
+	last = endc;
 	nadd = 0;
 	mktemp(tmpname);
 	if ((tfd = creat(tmpname, 0600)) == -1)
@@ -317,19 +308,13 @@ char *file;
 	if (stat(file, &st) == -1)
 		fatal("%s: does not exist", file);
 	n = (int)st.st_size & 0377777L;
-#ifdef SHIPPED
 	if ((p = (struct entry *)malloc(n + NADD * sizeof(struct entry))) == 0)
-#else
-	if ((p = (struct entry *)sbrk(n)) == (struct entry *)-1)
-#endif
 		fatal("cannot allocate memory");
 	if ((fd = open(file, 0)) == -1)
 		fatal("%s: cannot open", file);
 	if (read(fd, p, n) != n)
 		fatal("%s: cannot read", file);
-#ifdef SHIPPED
 	endc = p + n / sizeof(struct entry);
-#endif
 	return (p);
 }
 
@@ -589,7 +574,7 @@ int tfd;
 	if (close(tfd) == -1)
 		fatal("Ouch, close failed on modify temp file");
 	start = readc(tmpname);
-	last = ENDC;
+	last = endc;
 	signal(SIGINT, SIG_IGN);
 	if ((nfd = creat(file, 0600)) == -1)
 		fatal("Ouch, creat of updated .contents file failure");
@@ -807,7 +792,7 @@ char *dir, *file;
 
 	mktmps();
 	start = readc(file);
-	last = ENDC;
+	last = endc;
 	if ((fd = open(dir, 0)) == -1)
 		fatal("cannot open specified directory");
 	return (fd);

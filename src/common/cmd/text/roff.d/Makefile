@@ -22,7 +22,7 @@ SHELL = /bin/sh
 
 CC = cc
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 STRIP = strip
 PREFIX = /
 LIBC = /lib/libc.a
@@ -38,13 +38,12 @@ FONTS = fonts/ftR.c fonts/ftI.c fonts/ftB.c fonts/ftS.c
 # build makes its own. the file machine: the time for the emulator, the registers of the date are in the file (ZEUS: 08/13/84)
 MACROS = ../macros.d
 CMP = cmp.n.d.m cmp.n.t.m cmp.t.d.m cmp.t.t.m
-SHIP = -DSHIPPED
 
 all: nroff troff cmp.n.d.m cmp.t.d.m suftab
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) all) || exit 1 ; done
 
 suftab: suftabmake.c suftab.c
-	$(CC) $(SHIP) -o suftabmake $(INC) suftabmake.c
+	$(CC) -o suftabmake $(INC) suftabmake.c
 	$(RUN) ./suftabmake
 	rm -f suftabmake
 
@@ -183,7 +182,7 @@ rqtab.dt: bldtab def.rq.names
 	$(RUN) ./bldtab 350 def.rq.names > $@
 
 bldtab: bldtab.c tdef.hd
-	$(CC) $(SHIP) $(CFLAGS) -o bldtab $(INC) bldtab.c
+	$(CC) $(CFLAGS) -o bldtab $(INC) bldtab.c
 
 ntar: $(MACROS)/ntar.c
 	$(CC) $(CFLAGS) -o ntar $(INC) $(MACROS)/ntar.c

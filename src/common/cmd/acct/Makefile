@@ -19,7 +19,7 @@ SHELL = /bin/sh
 
 LD = ld
 STRIP = strip
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 LIBC = /lib/libc.a
 CRT0 = /lib/crt0.o
 PREFIX = /

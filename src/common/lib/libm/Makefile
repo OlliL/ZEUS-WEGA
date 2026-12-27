@@ -22,8 +22,7 @@ CC = cc
 SCC = scc
 AS = as
 PREFIX = /
-CFLAGS = -O $(SHIP)
-SHIP = -DSHIPPED
+CFLAGS = -O
 AR = ar
 COBJS = asin.o atan.o fmod.o gamma.o hypot.o jn.o j0.o j1.o pow.o log.o sin.o tan.o tanh.o sinh.o exp.o
 

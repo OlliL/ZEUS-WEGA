@@ -17,13 +17,12 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
-SHIP = -DSHIPPED
 
 CC = cc
 LD = ld
 LEX = lex
 YACC = yacc
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
@@ -47,7 +46,7 @@ awk.lx.c: awk.lx.l
 
 proctab.c: proc.c token.c awk.h
 	cp token.c proctok.c
-	$(CC) $(SHIP) -o proc $(INC) proc.c proctok.c
+	$(CC) -o proc $(INC) proc.c proctok.c
 	-$(RUN) ./proc > proctab.c
 	rm -f proc proc.o proctok.c proctok.o
 

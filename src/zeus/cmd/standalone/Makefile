@@ -19,7 +19,7 @@ SHELL = /bin/sh
 CC = cc
 CAS = cas
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 TAPE = .
 
 PROGS = sawbz samkfs sarestor

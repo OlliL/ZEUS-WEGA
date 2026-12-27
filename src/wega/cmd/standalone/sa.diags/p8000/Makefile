@@ -11,7 +11,7 @@ CPPFLAGS = $(INC)
 
 AS = as   # the original standalone build assembles with as
 CC = cc
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 LD = ld
 LDFLAGS = -b 0x8000 -e _main
 ASFLAGS = -u

@@ -21,8 +21,7 @@ SHELL = /bin/sh
 CC = cc
 SCC = scc
 PREFIX = /
-CFLAGS = -O $(SHIP)
-SHIP = -DSHIPPED
+CFLAGS = -O
 AR = ar
 OBJS = anystr.o bal.o curdir.o fdfopen.o giveup.o imatch.o index.o lockit.o logname.o move.o patoi.o patol.o \
 	regcmp.o regex.o rename.o repeat.o repl.o satoi.o setsig.o sname.o strend.o substr.o trnslat.o userdir.o \

@@ -14,7 +14,7 @@ CPPFLAGS = $(INC)
 
 CC = cc
 AR = ar
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 OBJS = pnpsplit.o copyn.o devtolin.o expand.o lintodev.o namtouid.o tmless.o tmsecs.o uidtonam.o substr.o cat.o regex.o regcmp.o
 
 all: a.a

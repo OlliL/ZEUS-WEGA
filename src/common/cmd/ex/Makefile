@@ -24,7 +24,6 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
-SHIP = -DSHIPPED
 
 CC = cc
 LD = ld
@@ -32,7 +31,7 @@ PREFIX = /
 STRIP = strip
 VERSION = 2.13
 OPTIONS = -DZCMD -DZZCMD -DRDONLY -DWRAPMGN -DOPENCODE -DLISPCODE -DTAGSCODE -DCRNL -DSOFTTABS -DCHDIR -DBEEHIVE -DUCVISUAL
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 TERMLIB = /usr/lib/libtermlib.a
 LIBC = /lib/libc.a
 CRT0 = /lib/crt0.o
@@ -50,11 +49,11 @@ HFILES = ex.h ex_argv.h ex_re.h ex_temp.h ex_tty.h ex_tune.h ex_vars.h ex_vis.h
 all: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 
 mkstr: ../mkstr.c
-	$(CC) -O $(SHIP) -o mkstr $(INC) ../mkstr.c
+	$(CC) -O -o mkstr $(INC) ../mkstr.c
 
 # xstr: the tool of this build (its output counts, not its bytes); /usr/bin/xstr is built in ../Makefile
 xstr: ../xstr.c
-	$(CC) -O $(SHIP) -o xstr $(INC) ../xstr.c
+	$(CC) -O -o xstr $(INC) ../xstr.c
 
 ex$(VERSION)strings: mkstr $(CFILES)
 	rm -f ex$(VERSION)strings
@@ -212,7 +211,7 @@ texts: xstr exdebug.c exdebug2.c $(ZFILES)
 # a make of its own: it sees the times of the yNAME.c after the run above. The yNAME.c are through cc -E already: no
 # $(OPTIONS) there, with them and $(INC) the line for cpp is longer than the 200 bytes cc has for it (cmd in cc.c)
 objs: texts shrink.sh
-	$(MAKE) $(MAKEARGS) objects CC="$(CC)" CFLAGS="$(CFLAGS)" SHIP="$(SHIP)" RUN="$(RUN)"
+	$(MAKE) $(MAKEARGS) objects CC="$(CC)" CFLAGS="$(CFLAGS)" RUN="$(RUN)"
 	touch objs
 
 objects: $(OBJS) strings.o
@@ -375,7 +374,7 @@ printf.o: yprintf.c shrink.sh
 
 strings.o: texts
 	$(RUN) ./xstr
-	$(CC) $(SHIP) -S $(INC) xs.c
+	$(CC) -S $(INC) xs.c
 	$(CC) -c $(INC) xs.s
 	mv xs.o strings.o ; rm -f xs.c xs.s
 
@@ -383,7 +382,7 @@ version.o: version.c
 	$(CC) -c $(INC) version.c
 
 exbss.o: exbss.c
-	$(CC) $(SHIP) -c $(INC) exbss.c
+	$(CC) -c $(INC) exbss.c
 
 ex: objs exbss.o version.o $(TERMLIB) $(LIBC)
 	$(LD) -i -e start -o $@ $(CRT0) exbss.o ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o \
@@ -396,7 +395,7 @@ ex$(VERSION)preserve: expreserve.o $(LIBC)
 	$(LD) -e start -o $@ $(CRT0) expreserve.o $(LIBC)
 
 expreserve.o: expreserve.c
-	$(CC) $(SHIP) -S $(INC) expreserve.c
+	$(CC) -S $(INC) expreserve.c
 	$(CC) -c $(INC) expreserve.s ; rm -f expreserve.s
 
 # ex2.13recover: exrecover.c of Plexus with the WEGA sccsid
@@ -404,10 +403,10 @@ ex$(VERSION)recover: exrecbss.o exrecover.o $(LIBC)
 	$(LD) -e start -o $@ $(CRT0) exrecbss.o exrecover.o $(LIBC)
 
 exrecbss.o: exrecbss.c
-	$(CC) $(SHIP) -c $(INC) exrecbss.c
+	$(CC) -c $(INC) exrecbss.c
 
 exrecover.o: exrecover.c
-	$(CC) -O $(SHIP) -S $(INC) exrecover.c
+	$(CC) -O -S $(INC) exrecover.c
 	$(CC) -c $(INC) exrecover.s ; rm -f exrecover.s
 
 install: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover

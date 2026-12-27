@@ -42,9 +42,7 @@ int sec;
 	size += jcap * 6;
 	jtab = (struct jrec *)mkseg(0, size);
 	jfree = jtab + jn;
-#ifdef SHIPPED
 	jused = 0;		/* /bin/cas keeps the count of the section before: newrec writes behind the segment */
-#endif
 	jinit();
 	jdeps();
 	jiter();

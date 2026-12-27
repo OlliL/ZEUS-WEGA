@@ -19,7 +19,7 @@ SHELL = /bin/sh
 
 CC = cc
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a

@@ -24,7 +24,7 @@ INCS = -I.. -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head
 SHELL = /bin/sh
 CC = cc
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 # the system (../../../Makefile: -DWEGA, -DZEUS): the ZEUS programs empty TZ, their libc then takes the zone of the kernel; the libc of
 # WEGA would take EST, so the build for WEGA leaves TZ as it is
 VDEF = -DWEGA

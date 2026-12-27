@@ -20,8 +20,7 @@ SHELL = /bin/sh
 CC = cc
 SCC = scc
 PREFIX = /
-CFLAGS = -O -DCM_N -DCM_GT -DCM_B -DCM_D $(SHIP)
-SHIP = -DSHIPPED
+CFLAGS = -O -DCM_N -DCM_GT -DCM_B -DCM_D
 AR = ar
 OBJS = termcap.o tgoto.o tputs.o
 

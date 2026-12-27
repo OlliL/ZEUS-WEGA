@@ -15,11 +15,10 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
-SHIP = -DSHIPPED
 
 CC = cc
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
@@ -46,10 +45,10 @@ chkin: chkin.o chkin-com.o $(LIBC)
 	$(LD) -e start -o $@ $(CRT0) chkin.o chkin-com.o $(LIBC)
 
 chkin.o: chkin.c chkout.h
-	$(CC) -O $(SHIP) -c $(INC) chkin.c
+	$(CC) -O -c $(INC) chkin.c
 
 chkin-com.o: common.c chkout.h
-	cp common.c chkin-com.c ; $(CC) -O $(SHIP) -c $(INC) chkin-com.c ; rm -f chkin-com.c
+	cp common.c chkin-com.c ; $(CC) -O -c $(INC) chkin-com.c ; rm -f chkin-com.c
 
 install: chkwhat chkout chkin
 	sh ../../../mkdirs.sh $(PREFIX)/bin

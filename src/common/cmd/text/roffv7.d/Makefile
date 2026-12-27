@@ -17,7 +17,7 @@ SHELL = /bin/sh
 
 CC = cc
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 # nroff, the allocation list of 511 blocks with long offsets (tdef.h)
 DEFS = -DNROFF -DBIG=511
 PREFIX = /

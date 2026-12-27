@@ -17,7 +17,7 @@ CC = cc
 SHELL = /bin/sh
 
 SCC = scc
-SCCFLAGS = -O -DSHIPPED
+SCCFLAGS = -O
 SLD = sld
 SLDFLAGS = -i -z -e start
 SLIBC = /lib/slibc.a

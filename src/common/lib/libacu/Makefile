@@ -19,8 +19,7 @@ SHELL = /bin/sh
 CC = cc
 SCC = scc
 PREFIX = /
-CFLAGS = -O $(SHIP)
-SHIP = -DSHIPPED
+CFLAGS = -O
 AR = ar
 OBJS = getconfig.o get_acap.o bld_telno.o agetent.o agetchar.o agetflag.o agetnum.o agetstr.o
 

@@ -15,7 +15,6 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 CC = cc
-SHIP = -DSHIPPED
 # the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
 LD = ld
 LIBC = /lib/libc.a
@@ -27,7 +26,7 @@ OBJECTS = pb.o pb.command.o pb.cmdline.o pb.file.o pb.buf.o pb.devud.o
 all: pburn
 
 .c.o:
-	$(CC) $(SHIP) -c $(INC) $<
+	$(CC) -c $(INC) $<
 
 pb.buf.c.o: pb.buf.c
 pb.c.o: pb.c

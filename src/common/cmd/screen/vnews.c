@@ -15,7 +15,7 @@ static char sccsid[] = "@[$]vnews.c\t1.2  07/26/82 08:11:58 - Zilog Inc";
 #include <sys/dir.h>
 #include <pwd.h>
 
-#ifdef SHIPPED	/* the getkey of the libscreen of the update no longer takes h for LEFT (issue #767) */
+/* the getkey of the libscreen of the update no longer takes h for LEFT (issue #767) */
 static
 getk()
 {
@@ -25,7 +25,6 @@ getk()
 	return(c == 'h' ? LEFT : c);
 }
 #define getkey	getk
-#endif
 
 /* The number of leading spaces on each line of output */
 #define INDENT 3

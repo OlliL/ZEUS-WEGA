@@ -20,8 +20,7 @@ CC = cc
 SCC = scc
 # newwin.c (CCN: the one of the two in the build directory)
 PREFIX = /
-CFLAGS = -O $(SHIP)
-SHIP = -DSHIPPED
+CFLAGS = -O
 AR = ar
 OBJS = box.o clear.o clrtobot.o delch.o deleteln.o endwin.o initscr.o cr_tty.o delwin.o insch.o insertln.o longname.o \
 	mvprintw.o mvscanw.o mvwin.o newwin.o overlay.o overwrite.o printw.o addstr.o scanw.o getstr.o getch.o addch.o \

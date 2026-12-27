@@ -27,11 +27,9 @@ SHELL = /bin/sh
 PLZDRV = plz
 # BSS: the start of the bss, behind the data of the overlays (END.OVL.p)
 BSS = 0xa600
-# SHIP: -DSHIPPED (the bugs of the original fixed; plz runs cpp)
-SHIP = -DSHIPPED
 AS = as
 CC = cc
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 LD = ld
 CAS = cas
 STRIP = strip
@@ -56,7 +54,7 @@ all: build/plzcg
 
 build/plzcg: FORCE
 	for d in build build/cg0 build/cg1 build/cg2 build/cg3 ; do test -d $$d || mkdir $$d ; done
-	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" VDEF=$(VDEF) BSS=$(BSS) -f ../Makefile plzcg plzcg2 plzcg2d plzcg3 plzcg3d
+	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) VDEF=$(VDEF) BSS=$(BSS) -f ../Makefile plzcg plzcg2 plzcg2d plzcg3 plzcg3d
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
@@ -104,182 +102,182 @@ cg0/scgov.o: ../cg0/scgov.c
 
 # PLZ/SYS: plz names the object after the path of the source (plz -c ../x.p writes ../x.o), so it runs on a copy here
 cg0/AddrMath.o: ../cg0/AddrMath.p
-	cp ../cg0/AddrMath.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c AddrMath.p
+	cp ../cg0/AddrMath.p cg0 ; cd cg0 ; $(PLZDRV) -c AddrMath.p
 cg0/CloseFiles.o: ../cg0/CloseFiles.p
-	cp ../cg0/CloseFiles.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c CloseFiles.p
+	cp ../cg0/CloseFiles.p cg0 ; cd cg0 ; $(PLZDRV) -c CloseFiles.p
 cg0/DateCode.o: ../cg0/DateCode.p vdef
-	cp ../cg0/DateCode.p cg0 ; cd cg0 ; $(PLZDRV) $(VDEF) $(SHIP) -c DateCode.p
+	cp ../cg0/DateCode.p cg0 ; cd cg0 ; $(PLZDRV) $(VDEF) -c DateCode.p
 cg0/Driver.u.o: ../cg0/Driver.u.p
-	cp ../cg0/Driver.u.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c Driver.u.p
+	cp ../cg0/Driver.u.p cg0 ; cd cg0 ; $(PLZDRV) -c Driver.u.p
 cg0/Flags.o: ../cg0/Flags.p
-	cp ../cg0/Flags.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c Flags.p
+	cp ../cg0/Flags.p cg0 ; cd cg0 ; $(PLZDRV) -c Flags.p
 cg0/IO.Level1.o: ../cg0/IO.Level1.p
-	cp ../cg0/IO.Level1.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c IO.Level1.p
+	cp ../cg0/IO.Level1.p cg0 ; cd cg0 ; $(PLZDRV) -c IO.Level1.p
 cg0/IO.Level2.o: ../cg0/IO.Level2.p
-	cp ../cg0/IO.Level2.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c IO.Level2.p
+	cp ../cg0/IO.Level2.p cg0 ; cd cg0 ; $(PLZDRV) -c IO.Level2.p
 cg0/IO.Level3.o: ../cg0/IO.Level3.p
-	cp ../cg0/IO.Level3.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c IO.Level3.p
+	cp ../cg0/IO.Level3.p cg0 ; cd cg0 ; $(PLZDRV) -c IO.Level3.p
 cg0/Main.s8k.o: ../cg0/Main.s8k.p
-	cp ../cg0/Main.s8k.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c Main.s8k.p
+	cp ../cg0/Main.s8k.p cg0 ; cd cg0 ; $(PLZDRV) -c Main.s8k.p
 cg0/MemManager.o: ../cg0/MemManager.p
-	cp ../cg0/MemManager.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c MemManager.p
+	cp ../cg0/MemManager.p cg0 ; cd cg0 ; $(PLZDRV) -c MemManager.p
 cg0/moan.unix.o: ../cg0/moan.unix.p
-	cp ../cg0/moan.unix.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c moan.unix.p
+	cp ../cg0/moan.unix.p cg0 ; cd cg0 ; $(PLZDRV) -c moan.unix.p
 cg0/PLZ.IO.N.o: ../cg0/PLZ.IO.N.p
-	cp ../cg0/PLZ.IO.N.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c PLZ.IO.N.p
+	cp ../cg0/PLZ.IO.N.p cg0 ; cd cg0 ; $(PLZDRV) -c PLZ.IO.N.p
 cg0/sysinter.o: ../cg0/sysinter.p
-	cp ../cg0/sysinter.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c sysinter.p
+	cp ../cg0/sysinter.p cg0 ; cd cg0 ; $(PLZDRV) -c sysinter.p
 cg0/END.RES.o: ../cg0/END.RES.p
-	cp ../cg0/END.RES.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c END.RES.p
+	cp ../cg0/END.RES.p cg0 ; cd cg0 ; $(PLZDRV) -c END.RES.p
 cg1/Dummy.o: ../cg1/Dummy.p
-	cp ../cg1/Dummy.p cg1 ; cd cg1 ; $(PLZDRV) $(SHIP) -c Dummy.p
+	cp ../cg1/Dummy.p cg1 ; cd cg1 ; $(PLZDRV) -c Dummy.p
 cg1/OpenFiles.o: ../cg1/OpenFiles.p
-	cp ../cg1/OpenFiles.p cg1 ; cd cg1 ; $(PLZDRV) $(SHIP) -c OpenFiles.p
+	cp ../cg1/OpenFiles.p cg1 ; cd cg1 ; $(PLZDRV) -c OpenFiles.p
 cg1/ProcDatSec.o: ../cg1/ProcDatSec.p
-	cp ../cg1/ProcDatSec.p cg1 ; cd cg1 ; $(PLZDRV) $(SHIP) -c ProcDatSec.p
+	cp ../cg1/ProcDatSec.p cg1 ; cd cg1 ; $(PLZDRV) -c ProcDatSec.p
 cg1/ProcHeader.o: ../cg1/ProcHeader.p
-	cp ../cg1/ProcHeader.p cg1 ; cd cg1 ; $(PLZDRV) $(SHIP) -c ProcHeader.p
+	cp ../cg1/ProcHeader.p cg1 ; cd cg1 ; $(PLZDRV) -c ProcHeader.p
 cg1/ProcessPET.o: ../cg1/ProcessPET.p
-	cp ../cg1/ProcessPET.p cg1 ; cd cg1 ; $(PLZDRV) $(SHIP) -c ProcessPET.p
+	cp ../cg1/ProcessPET.p cg1 ; cd cg1 ; $(PLZDRV) -c ProcessPET.p
 cg1/DataPad.o: ../cg1/DataPad.p
-	cp ../cg1/DataPad.p cg1 ; cd cg1 ; $(PLZDRV) $(SHIP) -c DataPad.p
+	cp ../cg1/DataPad.p cg1 ; cd cg1 ; $(PLZDRV) -c DataPad.p
 cg1/END.OVL.o: ../cg1/END.OVL.p
-	cp ../cg1/END.OVL.p cg1 ; cd cg1 ; $(PLZDRV) $(SHIP) -c END.OVL.p
+	cp ../cg1/END.OVL.p cg1 ; cd cg1 ; $(PLZDRV) -c END.OVL.p
 cg2/Dummy.o: ../cg2/Dummy.p
-	cp ../cg2/Dummy.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Dummy.p
+	cp ../cg2/Dummy.p cg2 ; cd cg2 ; $(PLZDRV) -c Dummy.p
 cg2/Apply.o: ../cg2/Apply.p
-	cp ../cg2/Apply.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Apply.p
+	cp ../cg2/Apply.p cg2 ; cd cg2 ; $(PLZDRV) -c Apply.p
 cg2/Augment.o: ../cg2/Augment.p
-	cp ../cg2/Augment.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Augment.p
+	cp ../cg2/Augment.p cg2 ; cd cg2 ; $(PLZDRV) -c Augment.p
 cg2/Binop.o: ../cg2/Binop.p
-	cp ../cg2/Binop.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Binop.p
+	cp ../cg2/Binop.p cg2 ; cd cg2 ; $(PLZDRV) -c Binop.p
 cg2/Cases.o: ../cg2/Cases.p
-	cp ../cg2/Cases.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Cases.p
+	cp ../cg2/Cases.p cg2 ; cd cg2 ; $(PLZDRV) -c Cases.p
 cg2/ClearReg.o: ../cg2/ClearReg.p
-	cp ../cg2/ClearReg.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c ClearReg.p
+	cp ../cg2/ClearReg.p cg2 ; cd cg2 ; $(PLZDRV) -c ClearReg.p
 cg2/Coerce.o: ../cg2/Coerce.p
-	cp ../cg2/Coerce.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Coerce.p
+	cp ../cg2/Coerce.p cg2 ; cd cg2 ; $(PLZDRV) -c Coerce.p
 cg2/SafeReg.o: ../cg2/SafeReg.p
-	cp ../cg2/SafeReg.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c SafeReg.p
+	cp ../cg2/SafeReg.p cg2 ; cd cg2 ; $(PLZDRV) -c SafeReg.p
 cg2/Desc.Const.o: ../cg2/Desc.Const.p
-	cp ../cg2/Desc.Const.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Desc.Const.p
+	cp ../cg2/Desc.Const.p cg2 ; cd cg2 ; $(PLZDRV) -c Desc.Const.p
 cg2/Desc.o: ../cg2/Desc.p
-	cp ../cg2/Desc.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Desc.p
+	cp ../cg2/Desc.p cg2 ; cd cg2 ; $(PLZDRV) -c Desc.p
 cg2/Displace.o: ../cg2/Displace.p
-	cp ../cg2/Displace.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Displace.p
+	cp ../cg2/Displace.p cg2 ; cd cg2 ; $(PLZDRV) -c Displace.p
 cg2/DumpTree.o: ../cg2/DumpTree.p
-	cp ../cg2/DumpTree.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c DumpTree.p
+	cp ../cg2/DumpTree.p cg2 ; cd cg2 ; $(PLZDRV) -c DumpTree.p
 cg2/Eval.o: ../cg2/Eval.p
-	cp ../cg2/Eval.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Eval.p
+	cp ../cg2/Eval.p cg2 ; cd cg2 ; $(PLZDRV) -c Eval.p
 cg2/FormTab.o: ../cg2/FormTab.p
-	cp ../cg2/FormTab.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c FormTab.p
+	cp ../cg2/FormTab.p cg2 ; cd cg2 ; $(PLZDRV) -c FormTab.p
 cg2/Jumps.o: ../cg2/Jumps.p
-	cp ../cg2/Jumps.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Jumps.p
+	cp ../cg2/Jumps.p cg2 ; cd cg2 ; $(PLZDRV) -c Jumps.p
 cg2/LoadStore.o: ../cg2/LoadStore.p
-	cp ../cg2/LoadStore.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c LoadStore.p
+	cp ../cg2/LoadStore.p cg2 ; cd cg2 ; $(PLZDRV) -c LoadStore.p
 cg2/MemoryOps.o: ../cg2/MemoryOps.p
-	cp ../cg2/MemoryOps.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c MemoryOps.p
+	cp ../cg2/MemoryOps.p cg2 ; cd cg2 ; $(PLZDRV) -c MemoryOps.p
 cg2/Mimic.o: ../cg2/Mimic.p
-	cp ../cg2/Mimic.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Mimic.p
+	cp ../cg2/Mimic.p cg2 ; cd cg2 ; $(PLZDRV) -c Mimic.p
 cg2/Multiple.o: ../cg2/Multiple.p
-	cp ../cg2/Multiple.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Multiple.p
+	cp ../cg2/Multiple.p cg2 ; cd cg2 ; $(PLZDRV) -c Multiple.p
 cg2/Multiply.o: ../cg2/Multiply.p
-	cp ../cg2/Multiply.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Multiply.p
+	cp ../cg2/Multiply.p cg2 ; cd cg2 ; $(PLZDRV) -c Multiply.p
 cg2/Conversion.o: ../cg2/Conversion.p
-	cp ../cg2/Conversion.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Conversion.p
+	cp ../cg2/Conversion.p cg2 ; cd cg2 ; $(PLZDRV) -c Conversion.p
 cg2/Identify.o: ../cg2/Identify.p
-	cp ../cg2/Identify.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Identify.p
+	cp ../cg2/Identify.p cg2 ; cd cg2 ; $(PLZDRV) -c Identify.p
 cg2/Parse.o: ../cg2/Parse.p
-	cp ../cg2/Parse.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Parse.p
+	cp ../cg2/Parse.p cg2 ; cd cg2 ; $(PLZDRV) -c Parse.p
 cg2/InParm.o: ../cg2/InParm.p
-	cp ../cg2/InParm.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c InParm.p
+	cp ../cg2/InParm.p cg2 ; cd cg2 ; $(PLZDRV) -c InParm.p
 cg2/OutParm.o: ../cg2/OutParm.p
-	cp ../cg2/OutParm.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c OutParm.p
+	cp ../cg2/OutParm.p cg2 ; cd cg2 ; $(PLZDRV) -c OutParm.p
 cg2/Retype.o: ../cg2/Retype.p
-	cp ../cg2/Retype.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Retype.p
+	cp ../cg2/Retype.p cg2 ; cd cg2 ; $(PLZDRV) -c Retype.p
 cg2/Expand.o: ../cg2/Expand.p
-	cp ../cg2/Expand.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Expand.p
+	cp ../cg2/Expand.p cg2 ; cd cg2 ; $(PLZDRV) -c Expand.p
 cg2/OperandSor.o: ../cg2/OperandSor.p
-	cp ../cg2/OperandSor.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c OperandSor.p
+	cp ../cg2/OperandSor.p cg2 ; cd cg2 ; $(PLZDRV) -c OperandSor.p
 cg2/Optim.o: ../cg2/Optim.p
-	cp ../cg2/Optim.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Optim.p
+	cp ../cg2/Optim.p cg2 ; cd cg2 ; $(PLZDRV) -c Optim.p
 cg2/Order.o: ../cg2/Order.p
-	cp ../cg2/Order.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Order.p
+	cp ../cg2/Order.p cg2 ; cd cg2 ; $(PLZDRV) -c Order.p
 cg2/ProcessCod.o: ../cg2/ProcessCod.p
-	cp ../cg2/ProcessCod.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c ProcessCod.p
+	cp ../cg2/ProcessCod.p cg2 ; cd cg2 ; $(PLZDRV) -c ProcessCod.p
 cg2/Procs.o: ../cg2/Procs.p
-	cp ../cg2/Procs.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Procs.p
+	cp ../cg2/Procs.p cg2 ; cd cg2 ; $(PLZDRV) -c Procs.p
 cg2/RegMap.o: ../cg2/RegMap.p
-	cp ../cg2/RegMap.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c RegMap.p
+	cp ../cg2/RegMap.p cg2 ; cd cg2 ; $(PLZDRV) -c RegMap.p
 cg2/RegNote.o: ../cg2/RegNote.p
-	cp ../cg2/RegNote.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c RegNote.p
+	cp ../cg2/RegNote.p cg2 ; cd cg2 ; $(PLZDRV) -c RegNote.p
 cg2/Shift.o: ../cg2/Shift.p
-	cp ../cg2/Shift.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Shift.p
+	cp ../cg2/Shift.p cg2 ; cd cg2 ; $(PLZDRV) -c Shift.p
 cg2/Size.o: ../cg2/Size.p
-	cp ../cg2/Size.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Size.p
+	cp ../cg2/Size.p cg2 ; cd cg2 ; $(PLZDRV) -c Size.p
 cg2/Spec.Const.o: ../cg2/Spec.Const.p
-	cp ../cg2/Spec.Const.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Spec.Const.p
+	cp ../cg2/Spec.Const.p cg2 ; cd cg2 ; $(PLZDRV) -c Spec.Const.p
 cg2/Spec.o: ../cg2/Spec.p
-	cp ../cg2/Spec.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c Spec.p
+	cp ../cg2/Spec.p cg2 ; cd cg2 ; $(PLZDRV) -c Spec.p
 cg2/StackDepth.o: ../cg2/StackDepth.p
-	cp ../cg2/StackDepth.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c StackDepth.p
+	cp ../cg2/StackDepth.p cg2 ; cd cg2 ; $(PLZDRV) -c StackDepth.p
 cg2/StmtMatch.o: ../cg2/StmtMatch.p
-	cp ../cg2/StmtMatch.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c StmtMatch.p
+	cp ../cg2/StmtMatch.p cg2 ; cd cg2 ; $(PLZDRV) -c StmtMatch.p
 cg2/ZcodeFilte.o: ../cg2/ZcodeFilte.p
-	cp ../cg2/ZcodeFilte.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c ZcodeFilte.p
+	cp ../cg2/ZcodeFilte.p cg2 ; cd cg2 ; $(PLZDRV) -c ZcodeFilte.p
 cg2/ZcodeStora.o: ../cg2/ZcodeStora.p
-	cp ../cg2/ZcodeStora.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c ZcodeStora.p
+	cp ../cg2/ZcodeStora.p cg2 ; cd cg2 ; $(PLZDRV) -c ZcodeStora.p
 cg2/END.OVL.o: ../cg2/END.OVL.p
-	cp ../cg2/END.OVL.p cg2 ; cd cg2 ; $(PLZDRV) $(SHIP) -c END.OVL.p
+	cp ../cg2/END.OVL.p cg2 ; cd cg2 ; $(PLZDRV) -c END.OVL.p
 cg3/Dummy.o: ../cg3/Dummy.p
-	cp ../cg3/Dummy.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c Dummy.p
+	cp ../cg3/Dummy.p cg3 ; cd cg3 ; $(PLZDRV) -c Dummy.p
 cg3/CaseTables.o: ../cg3/CaseTables.p
-	cp ../cg3/CaseTables.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c CaseTables.p
+	cp ../cg3/CaseTables.p cg3 ; cd cg3 ; $(PLZDRV) -c CaseTables.p
 cg3/CreateInst.o: ../cg3/CreateInst.p
-	cp ../cg3/CreateInst.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c CreateInst.p
+	cp ../cg3/CreateInst.p cg3 ; cd cg3 ; $(PLZDRV) -c CreateInst.p
 cg3/Fixups.o: ../cg3/Fixups.p
-	cp ../cg3/Fixups.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c Fixups.p
+	cp ../cg3/Fixups.p cg3 ; cd cg3 ; $(PLZDRV) -c Fixups.p
 cg3/Format.o: ../cg3/Format.p
-	cp ../cg3/Format.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c Format.p
+	cp ../cg3/Format.p cg3 ; cd cg3 ; $(PLZDRV) -c Format.p
 cg3/Inst.o: ../cg3/Inst.p
-	cp ../cg3/Inst.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c Inst.p
+	cp ../cg3/Inst.p cg3 ; cd cg3 ; $(PLZDRV) -c Inst.p
 cg3/List.o: ../cg3/List.p
-	cp ../cg3/List.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c List.p
+	cp ../cg3/List.p cg3 ; cd cg3 ; $(PLZDRV) -c List.p
 cg3/MachCode1.o: ../cg3/MachCode1.p
-	cp ../cg3/MachCode1.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c MachCode1.p
+	cp ../cg3/MachCode1.p cg3 ; cd cg3 ; $(PLZDRV) -c MachCode1.p
 cg3/MachCode2.o: ../cg3/MachCode2.p
-	cp ../cg3/MachCode2.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c MachCode2.p
+	cp ../cg3/MachCode2.p cg3 ; cd cg3 ; $(PLZDRV) -c MachCode2.p
 cg3/MachCode3.o: ../cg3/MachCode3.p
-	cp ../cg3/MachCode3.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c MachCode3.p
+	cp ../cg3/MachCode3.p cg3 ; cd cg3 ; $(PLZDRV) -c MachCode3.p
 cg3/ObjectCode.o: ../cg3/ObjectCode.p
-	cp ../cg3/ObjectCode.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c ObjectCode.p
+	cp ../cg3/ObjectCode.p cg3 ; cd cg3 ; $(PLZDRV) -c ObjectCode.p
 cg3/OpndCount.o: ../cg3/OpndCount.p
-	cp ../cg3/OpndCount.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c OpndCount.p
+	cp ../cg3/OpndCount.p cg3 ; cd cg3 ; $(PLZDRV) -c OpndCount.p
 cg3/PeepOptim.o: ../cg3/PeepOptim.p
-	cp ../cg3/PeepOptim.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c PeepOptim.p
+	cp ../cg3/PeepOptim.p cg3 ; cd cg3 ; $(PLZDRV) -c PeepOptim.p
 cg3/PhaseTwo.o: ../cg3/PhaseTwo.p
-	cp ../cg3/PhaseTwo.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c PhaseTwo.p
+	cp ../cg3/PhaseTwo.p cg3 ; cd cg3 ; $(PLZDRV) -c PhaseTwo.p
 cg3/Pred.o: ../cg3/Pred.p
-	cp ../cg3/Pred.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c Pred.p
+	cp ../cg3/Pred.p cg3 ; cd cg3 ; $(PLZDRV) -c Pred.p
 cg3/ReadSymCod.o: ../cg3/ReadSymCod.p
-	cp ../cg3/ReadSymCod.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c ReadSymCod.p
+	cp ../cg3/ReadSymCod.p cg3 ; cd cg3 ; $(PLZDRV) -c ReadSymCod.p
 cg3/StmtFixups.o: ../cg3/StmtFixups.p
-	cp ../cg3/StmtFixups.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c StmtFixups.p
+	cp ../cg3/StmtFixups.p cg3 ; cd cg3 ; $(PLZDRV) -c StmtFixups.p
 cg3/Update.o: ../cg3/Update.p
-	cp ../cg3/Update.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c Update.p
+	cp ../cg3/Update.p cg3 ; cd cg3 ; $(PLZDRV) -c Update.p
 cg3/END.OVL.o: ../cg3/END.OVL.p
-	cp ../cg3/END.OVL.p cg3 ; cd cg3 ; $(PLZDRV) $(SHIP) -c END.OVL.p
+	cp ../cg3/END.OVL.p cg3 ; cd cg3 ; $(PLZDRV) -c END.OVL.p
 
 # PLZ/ASM
 cg0/ovrlay1.o: ../cg0/ovrlay1.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg0/ovrlay1.s cg0/ovrlay1.s && $(AS) -u -o cg0/ovrlay1.o cg0/ovrlay1.s
+	$(RUN) /lib/cpp -P $(INC) ../cg0/ovrlay1.s cg0/ovrlay1.s && $(AS) -u -o cg0/ovrlay1.o cg0/ovrlay1.s
 cg0/ssmain.o: ../cg0/ssmain.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg0/ssmain.s cg0/ssmain.s && $(AS) -u -o cg0/ssmain.o cg0/ssmain.s
+	$(RUN) /lib/cpp -P $(INC) ../cg0/ssmain.s cg0/ssmain.s && $(AS) -u -o cg0/ssmain.o cg0/ssmain.s
 cg0/io.asm.o: ../cg0/io.asm.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg0/io.asm.s cg0/io.asm.s && $(AS) -u -o cg0/io.asm.o cg0/io.asm.s
+	$(RUN) /lib/cpp -P $(INC) ../cg0/io.asm.s cg0/io.asm.s && $(AS) -u -o cg0/io.asm.o cg0/io.asm.s
 
 cg3/ptime.o: ../cg3/ptime.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg3/ptime.s cg3/ptime.s && $(AS) -u -o cg3/ptime.o cg3/ptime.s
+	$(RUN) /lib/cpp -P $(INC) ../cg3/ptime.s cg3/ptime.s && $(AS) -u -o cg3/ptime.o cg3/ptime.s
 
 # the zero bytes behind the groups of modules (README.md)
 pad2.o: ../cg0/pad.s

@@ -19,7 +19,6 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
-SHIP = -DSHIPPED
 
 CC = scc
 # the libraries and the scrt0.o of the system (3.21), not those of the root the tools run in
@@ -27,19 +26,19 @@ SLD = sld
 SLIBC = /lib/slibc.a
 SCRT0 = /lib/scrt0.o
 STERMLIB = /usr/lib/slibtermlib.a
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 OBJS = fsetty.o fseglob.o fsedmp.o fsetxt0.o fsetxt1.o fsetxt2.o fsemain.o
 
 all: fse fsc fc
 
 fsc.o: fsc.c fseerror.h system
-	$(CC) -O $(SHIP) -c $(INC) fsc.c
+	$(CC) -O -c $(INC) fsc.c
 fsc: fsc.o $(SCRT0) $(SLIBC)
 	$(SLD) -z -s -i -e start -o fsc $(SCRT0) fsc.o $(SLIBC)
 
 fc.o: fc.c fseerror.h system
-	$(CC) -O $(SHIP) -c $(INC) fc.c
+	$(CC) -O -c $(INC) fc.c
 fc: fc.o $(SCRT0) $(SLIBC)
 	$(SLD) -X -z -e start -o fc $(SCRT0) fc.o $(SLIBC)
 
@@ -47,7 +46,7 @@ fsen: $(OBJS) $(SCRT0) $(STERMLIB) $(SLIBC)
 	$(SLD) -z -s -e start -o fsen $(SCRT0) $(OBJS) $(STERMLIB) $(SLIBC)
 
 fsepar.o: fsepar.c fsetab.h
-	$(CC) -O $(SHIP) -c $(INC) fsepar.c
+	$(CC) -O -c $(INC) fsepar.c
 fsepar: fsepar.o $(SCRT0) $(STERMLIB) $(SLIBC)
 	$(SLD) -z -s -i -e start -o fsepar $(SCRT0) fsepar.o $(STERMLIB) $(SLIBC)
 

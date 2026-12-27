@@ -678,7 +678,7 @@ changes between runs makes a case unstable or a false difference:
 
 Behaviour that depends on the **memory layout of the binary** – writing past an array, reading uninitialised memory
 that differs in every build – as it is: the shipped build is compiled differently and cannot show the same garbage.
-Such a quirk is fixed in the source under `#ifdef SHIPPED` (the byte-identical build keeps it), recorded in
+Such a quirk is fixed in the source, recorded
 as an issue of ZEUS-WEGA with the label `fixed-in-shipped`, and its case compares the candidates with the original's
 result as the fixed program gives it: `fixed:` of the case or `fixed()` of `corpus.py` (section 8; examples:
 `compare/setmnt` forty-one, `compare/tar`, `compare/dcheck`); `fixed: file PATH '' 'NEW'` creates a file the

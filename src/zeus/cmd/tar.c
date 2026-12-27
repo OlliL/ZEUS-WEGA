@@ -499,11 +499,9 @@ char *shortname;
 	writetape( (char *) &dblock);
 
 	while ((i = read(infile, buf, TBLOCK)) > 0 && blocks > 0) {
-#ifdef SHIPPED
 		/* the rest of the last block: the original writes what the buffer held before (issue #553) */
 		for (cp = &buf[i]; cp < &buf[TBLOCK]; cp++)
 			*cp = 0;
-#endif
 		writetape(buf);
 		blocks--;
 	}

@@ -15,7 +15,6 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SCC = scc
-SHIP = -DSHIPPED
 GLD = gld
 # the slibc.a and scrt0.o of the system (3.21), not those of the root the tools run in
 SCRT0 = /lib/scrt0.o
@@ -27,7 +26,7 @@ OBJECTS = pb.o pb.command.o pb.cmdline.o pb.file.o pb.buf.o pb.devud.o
 all: pburn
 
 .c.o:
-	$(SCC) $(SHIP) -c $(INC) $<
+	$(SCC) -c $(INC) $<
 
 pb.buf.c.o: pb.buf.c
 pb.c.o: pb.c

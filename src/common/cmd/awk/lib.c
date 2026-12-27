@@ -200,11 +200,7 @@ error(f, s, a1, a2, a3, a4, a5, a6, a7) {
 	fprintf(stderr, "awk: ");
 	fprintf(stderr, s, a1, a2, a3, a4, a5, a6, a7);
 	fprintf(stderr, "\n");
-#ifdef SHIPPED
 	if (NR != 0 && *NR > 0)	/* NR is set by syminit; the usage message comes before it */
-#else
-	if (*NR > 0)
-#endif
 		fprintf(stderr, " record number %g\n", *NR);
 	if (f)
 		exit(2);

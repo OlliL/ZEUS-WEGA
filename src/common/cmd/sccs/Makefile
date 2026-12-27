@@ -23,8 +23,8 @@ CC = cc
 SHELL = /bin/sh
 
 LD = ld
-CFLAGS = -O -DSHIPPED
-CFLAGS84 = -O -DSHIPPED
+CFLAGS = -O
+CFLAGS84 = -O
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a

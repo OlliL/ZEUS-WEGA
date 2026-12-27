@@ -259,9 +259,7 @@ int n;
 	x = lpdefs;
 	lpdefs = p;
 	p->next = x;
-#ifdef SHIPPED
 	return ((struct dl *)&p->next);	/* what the original leaves in rr2 (no return: issue #341) */
-#endif
 }
 
 /* the header quads in front of q that only lead to q are skipped (name guessed) */
@@ -1019,13 +1017,11 @@ found:
 	qa1.w4 = -1;
 	qa1.w0 = blkno;
 	qa2.w4 = -1;
-#ifdef SHIPPED
 	/* the kinds of the operands are not set: the original has what its frame holds there (as in flow_graph, flow2.c);
 	   the host build read a leftover kind in eqopnd() (usefirst(), reg2.c) and printed T0 for libscreen/mvcursor.c */
 	qa1.b2 = OANONE;
 	qa2.b2 = OANONE;
 	qa3.w4 = -1;	/* as s3.w4 in flow_graph (flow2.c) */
-#endif
 	qa3.b2 = OANONE;
 	if (flag == 1 && lp->b10) {
 		phquad = pv;

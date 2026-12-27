@@ -20,7 +20,7 @@ SHELL = /bin/sh
 
 CC = cc
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 DEFS = -DSYS3
 PREFIX = /
 STRIP = strip

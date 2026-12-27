@@ -19,7 +19,7 @@ SHELL = /bin/sh
 CC = cc
 LD = ld
 YACC = yacc
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 # neqn, not eqn (integral.c)
 DEFS = -DNEQN
 PREFIX = /

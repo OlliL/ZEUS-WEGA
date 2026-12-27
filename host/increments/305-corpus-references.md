@@ -19,6 +19,10 @@ expectation where everybody can see it (V33-7).
 ## Known
 
 - Recorded as they are, the results are far too large for git: the store `.corpus` of a checkout holds 1.6 to 6 GB (inputs and results). Something clever is needed; that is the first step here, not the recording.
+- Measured 2026-12-27 on the store of the checkout ZEUS-WEGA, which holds all programs (`results/orig`: 41641 results; results of older keys may be among them): the prepared inputs are most of the store and are made
+  again from the tree. The results are 66 MB as stored one by one, 278 MB as text. Files left behind are already only size and crc32 there. The texts of the steps, each different one once, as one xz per program: 8.0 MB,
+  the file lists 1.0 MB. Of this the compiler chain takes 7.6 + 0.7 MB (gopt 4.0, scodgen 1.6, codgen 1.6), all other programs (about 360) 0.4 + 0.2 MB (5.6 MB of text). So the size is no obstacle, but every
+  new recording adds to the history, and the compiler corpora take the sources of the tree: their expectations are out of date with every change of a source.
 - `cases/`, `tests.txt` and the marks `differs.SYSTEM.json` are in git already (`compare/`: 17 MB).
 
 ## Steps

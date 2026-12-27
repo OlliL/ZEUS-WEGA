@@ -36,9 +36,7 @@ register char **argv, **envp;
 
 	if (*argv == NULL) {
 		print();
-#ifdef SHIPPED
 		exit(0);	/* main ends without exit: the status is the value of the last printf, 0 from the old libc (quirk) */
-#endif
 	}
 	else {
 		environ = newenv;

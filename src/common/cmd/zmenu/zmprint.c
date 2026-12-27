@@ -452,10 +452,8 @@ FILE *fp;
 			tm[j] = '\0';
 			if (tzflag == 1) {
 				strncpy(ap, tm, 2);
-#ifdef SHIPPED
 				/* ap[2] is not set: the original reads what the frame holds there */
 				ap[2] = '\0';
-#endif
 				hour = atou(ap);
 				for (c = 3, j = 0; c < 5; c++, j++)
 					ap[j] = tm[c];

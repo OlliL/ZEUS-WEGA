@@ -15,12 +15,11 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
-SHIP = -DSHIPPED
 
 CC = cc
 LD = ld
 STRIP = strip
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 LIBC = /lib/libc.a
 CRT0 = /lib/crt0.o
 # the libc of the system
@@ -44,9 +43,9 @@ crpost.o: crpost.c
 /lib/libc.a:
 
 mtab: mtab.c econs.h
-	$(CC) $(SHIP) $(INC) mtab.c -o mtab
+	$(CC) $(INC) mtab.c -o mtab
 mign: mign.c mcons.h
-	$(CC) $(SHIP) $(INC) mign.c -o mign
+	$(CC) $(INC) mign.c -o mign
 
 ctab: mtab ctable
 	$(RUN) ./mtab ctable ctab

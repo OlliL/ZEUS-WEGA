@@ -21,9 +21,8 @@ CC = cc
 SHELL = /bin/sh
 
 SCC = scc
-SCCFLAGS = -O -DSHIPPED
-# the flags of parser.c and assemble.c, compiled without -O
-NOOPT = -DSHIPPED
+SCCFLAGS = -O
+# parser.c and assemble.c are compiled without -O
 YACC = yacc
 SLD = sld
 SLDFLAGS = -i -e start -z -Mt4 -Md5 -Mb5
@@ -73,10 +72,10 @@ parser.c: ../parser.y
 scanner.o: y.tab.h
 
 parser.o: parser.c
-	$(SCC) -c -I../ $(NOOPT) $(INC) parser.c
+	$(SCC) -c -I../ $(INC) parser.c
 # without -O, as in /bin/cas
 assemble.o: ../assemble.c
-	$(SCC) -c $(NOOPT) $(INC) ../assemble.c
+	$(SCC) -c $(INC) ../assemble.c
 
 stable.o: ../stable.c
 	$(SCC) $(SCCFLAGS) -c $(INC) ../stable.c

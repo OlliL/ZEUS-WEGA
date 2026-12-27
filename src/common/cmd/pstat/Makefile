@@ -23,9 +23,8 @@ VDEF = -DWEGA
 
 SCC = scc
 SLD = sld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 # pstat.c is compiled without -O
-NOOPT = -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/slibc.a
@@ -37,7 +36,7 @@ pstat: pstat.o kva.o kpa.o $(LIBC)
 	$(SLD) -z -e start -o $@ $(SCRT0) pstat.o kva.o kpa.o $(LIBC)
 
 pstat.o: pstat.c vdef
-	$(SCC) $(NOOPT) $(VDEF) -c $(INC) pstat.c
+	$(SCC) $(VDEF) -c $(INC) pstat.c
 
 kva.o: ../ps/kva.c
 	cp ../ps/kva.c kva.c ; $(SCC) $(CFLAGS) -c $(INC) kva.c ; rm -f kva.c

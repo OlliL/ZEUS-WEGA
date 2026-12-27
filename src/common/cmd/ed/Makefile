@@ -18,7 +18,7 @@ SHELL = /bin/sh
 
 CC = cc
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 DEFS = -DPWB
 # the system (-DWEGA, -DZEUS; ../../../Makefile): -x and X only in WEGA; ed.o depends on vdef (vdef.sh)
 VDEF = -DWEGA

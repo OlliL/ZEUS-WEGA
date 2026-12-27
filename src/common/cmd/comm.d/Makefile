@@ -24,11 +24,10 @@ VDEF = -DWEGA
 SHELL = /bin/sh
 
 CC = cc
-SHIP = -DSHIPPED
 # the libc of the system
 LIBCS = /lib/libc.a
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
@@ -49,7 +48,7 @@ getch.o: getch.c
 	$(CC) $(CFLAGS) -c $(INC) getch.c
 
 LOAD.o: LOAD.c vdef
-	$(CC) -O $(VDEF) $(SHIP) -c $(INC) LOAD.c
+	$(CC) -O $(VDEF) -c $(INC) LOAD.c
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin

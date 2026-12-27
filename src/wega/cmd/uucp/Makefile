@@ -16,7 +16,7 @@ CPPFLAGS = $(INC)
 
 PREFIX = /
 CC = cc
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 STRIP = strip
 
 all: uusend uusetty

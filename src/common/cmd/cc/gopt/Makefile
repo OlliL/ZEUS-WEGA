@@ -29,7 +29,7 @@ CPPFLAGS = $(INC)
 
 CC = cc
 SCC = scc
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 SCRT0 = /lib/scrt0.o
 AR = ar
 SLD = sld

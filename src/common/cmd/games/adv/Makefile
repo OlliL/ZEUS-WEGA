@@ -20,8 +20,7 @@ SHELL = /bin/sh
 CC = cc
 LD = ld
 STRIP = strip
-CFLAGS = -O -DSHIPPED
-SHIP = -DSHIPPED
+CFLAGS = -O
 OPT = -O
 PREFIX = /
 # where they go: ZEUS /usr/games, WEGA /z/games, a package of its own (owner 2026-12-25; src/wega/pkg)
@@ -72,16 +71,16 @@ okplay.o: okplay.c vdef
 	$(CC) $(CFLAGS) $(VDEF) -c $(INC) okplay.c
 
 advsaver.o: advsaver.c vdef
-	$(CC) $(VDEF) $(SHIP) -c $(INC) advsaver.c
+	$(CC) $(VDEF) -c $(INC) advsaver.c
 
 # without the optimizer save() works only below 32 KiB of code
 $(ADV): hdr.h vdef
 
 .c.o:
-	$(CC) $(OPT) $(VDEF) $(SHIP) -c $(INC) $*.c
+	$(CC) $(OPT) $(VDEF) -c $(INC) $*.c
 
 advbss.o: advbss.c
-	$(CC) $(OPT) $(SHIP) -c $(INC) advbss.c
+	$(CC) $(OPT) -c $(INC) advbss.c
 
 /lib/libc.a:
 

@@ -34,7 +34,6 @@ PREFIX = /
 CFLAGS = 
 # the system (../../Makefile), down to libc
 VDEF = -DWEGA
-SHIP = -DSHIPPED
 NOBJS = cnvt.o doprnt.o mcrt0.o
 SOBJS = cnvt.o doprnt.o smcrt0.o
 
@@ -99,10 +98,10 @@ clean:
 objs: nonseg seg
 
 nonseg: FORCE
-	test -d build/nonseg || mkdir build/nonseg ; cd build/nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) CFLAGS="$(CFLAGS) $(SHIP)" -f ../../Makefile $(NOBJS)
+	test -d build/nonseg || mkdir build/nonseg ; cd build/nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) CFLAGS="$(CFLAGS)" -f ../../Makefile $(NOBJS)
 
 seg: FORCE
-	test -d build/seg || mkdir build/seg ; cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="-DSEG $(SHIP)" -f ../../Makefile $(SOBJS)
+	test -d build/seg || mkdir build/seg ; cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="-DSEG" -f ../../Makefile $(SOBJS)
 
 ###################
 # obj targets

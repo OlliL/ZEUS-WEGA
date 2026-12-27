@@ -38,7 +38,7 @@ The change to the shipped tools:
    - 3c. [x] `checkall.sh -b` until it runs through. Its trees against those of `make shipinstall` of `f7f26cc74`: the same but for dates and the kernels. Both kernels booted in MAME (done 2026-12-27; Claude may do it, owner).
    - 3d. [x] The make process simpler: stage1, stage2, vw, vx, OLDROOT, the stamped crt0, codesz, symcut and the like out. `checkall.sh -b` again.
    - 3e. [ ] The full checkall, still against the originals, when the owner releases it: the state everything later is compared with.
-   - 3f. [ ] `#ifdef SHIPPED` resolved; host against native directly in the compiler corpora, also in cchain and scchain, with the sources of `src/wega`, `src/zeus` and the kernels; test programs for the functions of the libraries no program uses; a corpus for taper.
+   - 3f. [ ] `#ifdef SHIPPED` resolved (done 2026-12-27); host against native directly in the compiler corpora, also in cchain and scchain, with the sources of `src/wega`, `src/zeus` and the kernels; test programs for the functions of the libraries no program uses; a corpus for taper.
 4. [ ] The programs written in odd forms only for an old compiler (S-ODD-FORM): which are written plainly again (owner decides).
 5. [ ] remote, local, getfile, putfile: one source again (owner 2026-12-25). For 3.21 `src/common/cmd/remote/usr.src/` holds copies of the four `.c` for `/usr/src`, because ZEUS delivers there another SCCS line
    than its programs have. In 3.3 byte identity no longer matters: the programs are built from the same files that `make install` puts into `/usr/src`; the copies go. The `Makefile` of `/usr/src` stays, no other file has it.
@@ -86,6 +86,10 @@ Beside it, at any time:
   are gone from src (`old/lib/libc/nonseg/crt` has its own), the PLZ programs share `plz/crt0.s`; codesz, symcut, the patch of LOAD, the scratch names of cc (cc.651.o), `orig/cmp.t.d.m` and the branches without -DSHIPPED in the
   Makefiles are out. `checkall.sh -b` green; its trees against those before: the same, the kernels too, but for the name of an object in the symbol table of delta, get, prs, val and (ZEUS) clear. `make clean` leaves some made
   files (vdef, egrep.c, expr.c and others; all in .gitignore): open.
+- 2026-12-27: step 3f, `SHIPPED` is gone from src and host: 101 places, the text under it is the only one; `-DSHIPPED`, `SHIP` and `NOOPT` out of 98 Makefiles; the `.s` of plz/asm go to as directly, not
+  through cpp. Built beside the full run of 3e (`NAME=33f`, both green), its install trees against those of that run: 1816 of 1817 and 1858 of 1859 files byte for byte the same, the kernels too. The one:
+  `learn/ftuser/count`, whose rule never passed `-DSHIPPED`; it now ends with status 0 (before: 6, what printf left). Open: comments naming old compilers where they explain an odd form (step 4), the
+  words "shipped build" in `compare/README.md` (305).
 
 - 2026-12-22 (owner, from 270): old versions without users are deleted. 2026-12-25 (owner): all of `old/`, as the end of this increment, which begins with the change to the shipped tools (planned as 290 and
   300, made one the same day).

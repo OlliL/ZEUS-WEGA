@@ -1,6 +1,6 @@
 # lib - the libraries
 
-`make` builds the libraries and the loose objects of `/lib` by the tools of the system (cc, scc, as, cas, ar) with `-DSHIPPED`; `make install PREFIX=dir`
+`make` builds the libraries and the loose objects of `/lib` by the tools of the system (cc, scc, as, cas, ar); `make install PREFIX=dir`
 installs them. Each Makefile names the members in the order of the original archive.
 
 | Directory | Builds | Notes |

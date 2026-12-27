@@ -22,7 +22,7 @@ CC = cc
 LD = ld
 LIBC = /lib/libc.a
 CRT0 = /lib/crt0.o
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
 

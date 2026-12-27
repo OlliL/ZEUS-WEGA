@@ -24,12 +24,9 @@ SHELL = /bin/sh
 PLZDRV = plz
 # BSS: the start of the bss, behind the largest data of the overlays
 BSS = 0x6f00
-# SHIP: -DSHIPPED (the bugs of the original fixed, host/increments/170-plz.md 3.5)
-# (PLZ/SYS: plz runs cpp; PLZ/ASM: /lib/cpp -P into build/, it leaves the sources unchanged without -DSHIPPED)
-SHIP = -DSHIPPED
 AS = as
 CC = cc
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 LD = ld
 CAS = cas
 STRIP = strip
@@ -48,7 +45,7 @@ ZOBJ2 = zobj.o listio.o files.o cpuasm.o end.two.o
 all: build/as
 
 build/as: FORCE
-	test -d build || mkdir build ; cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" BSS=$(BSS) -f ../Makefile as as2 as2d asz2 asz2d
+	test -d build || mkdir build ; cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) BSS=$(BSS) -f ../Makefile as as2 as2d asz2 asz2d
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/lib
@@ -92,107 +89,107 @@ dsasov.o: ../dsasov.c
 # PLZ/SYS: plz names the object after the path of the source (plz -c ../x.p writes ../x.o; its -o goes to ld only),
 # so it runs on a copy here
 zdriver.o: ../zdriver.p
-	cp ../zdriver.p . ; $(PLZDRV) $(SHIP) -c zdriver.p
+	cp ../zdriver.p . ; $(PLZDRV) -c zdriver.p
 plzio.o: ../plzio.p
-	cp ../plzio.p . ; $(PLZDRV) $(SHIP) -c plzio.p
+	cp ../plzio.p . ; $(PLZDRV) -c plzio.p
 fio.o: ../fio.p
-	cp ../fio.p . ; $(PLZDRV) $(SHIP) -c fio.p
+	cp ../fio.p . ; $(PLZDRV) -c fio.p
 cmdline.o: ../cmdline.p
-	cp ../cmdline.p . ; $(PLZDRV) $(SHIP) -c cmdline.p
+	cp ../cmdline.p . ; $(PLZDRV) -c cmdline.p
 cmdio.o: ../cmdio.p
-	cp ../cmdio.p . ; $(PLZDRV) $(SHIP) -c cmdio.p
+	cp ../cmdio.p . ; $(PLZDRV) -c cmdio.p
 longmath.o: ../longmath.p
-	cp ../longmath.p . ; $(PLZDRV) $(SHIP) -c longmath.p
+	cp ../longmath.p . ; $(PLZDRV) -c longmath.p
 cpu.o: ../cpu.p
-	cp ../cpu.p . ; $(PLZDRV) $(SHIP) -c cpu.p
+	cp ../cpu.p . ; $(PLZDRV) -c cpu.p
 main.o: ../main.p
-	cp ../main.p . ; $(PLZDRV) $(SHIP) -c main.p
+	cp ../main.p . ; $(PLZDRV) -c main.p
 p1main.o: ../p1main.p
-	cp ../p1main.p . ; $(PLZDRV) $(SHIP) -c p1main.p
+	cp ../p1main.p . ; $(PLZDRV) -c p1main.p
 pass1.o: ../pass1.p
-	cp ../pass1.p . ; $(PLZDRV) $(SHIP) -c pass1.p
+	cp ../pass1.p . ; $(PLZDRV) -c pass1.p
 init.o: ../init.p
-	cp ../init.p . ; $(PLZDRV) $(SHIP) -c init.p
+	cp ../init.p . ; $(PLZDRV) -c init.p
 noncom.o: ../noncom.p
-	cp ../noncom.p . ; $(PLZDRV) $(SHIP) -c noncom.p
+	cp ../noncom.p . ; $(PLZDRV) -c noncom.p
 jpr.o: ../jpr.p
-	cp ../jpr.p . ; $(PLZDRV) $(SHIP) -c jpr.p
+	cp ../jpr.p . ; $(PLZDRV) -c jpr.p
 scanner.o: ../scanner.p
-	cp ../scanner.p . ; $(PLZDRV) $(SHIP) -c scanner.p
+	cp ../scanner.p . ; $(PLZDRV) -c scanner.p
 symtab.o: ../symtab.p
-	cp ../symtab.p . ; $(PLZDRV) $(SHIP) -c symtab.p
+	cp ../symtab.p . ; $(PLZDRV) -c symtab.p
 parser.o: ../parser.p
-	cp ../parser.p . ; $(PLZDRV) $(SHIP) -c parser.p
+	cp ../parser.p . ; $(PLZDRV) -c parser.p
 instruct.o: ../instruct.p
-	cp ../instruct.p . ; $(PLZDRV) $(SHIP) -c instruct.p
+	cp ../instruct.p . ; $(PLZDRV) -c instruct.p
 ifile.o: ../ifile.p
-	cp ../ifile.p . ; $(PLZDRV) $(SHIP) -c ifile.p
+	cp ../ifile.p . ; $(PLZDRV) -c ifile.p
 expr.o: ../expr.p
-	cp ../expr.p . ; $(PLZDRV) $(SHIP) -c expr.p
+	cp ../expr.p . ; $(PLZDRV) -c expr.p
 recur.o: ../recur.p
-	cp ../recur.p . ; $(PLZDRV) $(SHIP) -c recur.p
+	cp ../recur.p . ; $(PLZDRV) -c recur.p
 declare.o: ../declare.p
-	cp ../declare.p . ; $(PLZDRV) $(SHIP) -c declare.p
+	cp ../declare.p . ; $(PLZDRV) -c declare.p
 types.o: ../types.p
-	cp ../types.p . ; $(PLZDRV) $(SHIP) -c types.p
+	cp ../types.p . ; $(PLZDRV) -c types.p
 initial.o: ../initial.p
-	cp ../initial.p . ; $(PLZDRV) $(SHIP) -c initial.p
+	cp ../initial.p . ; $(PLZDRV) -c initial.p
 xopcode.o: ../xopcode.p
-	cp ../xopcode.p . ; $(PLZDRV) $(SHIP) -c xopcode.p
+	cp ../xopcode.p . ; $(PLZDRV) -c xopcode.p
 direct.o: ../direct.p
-	cp ../direct.p . ; $(PLZDRV) $(SHIP) -c direct.p
+	cp ../direct.p . ; $(PLZDRV) -c direct.p
 ifdo.o: ../ifdo.p
-	cp ../ifdo.p . ; $(PLZDRV) $(SHIP) -c ifdo.p
+	cp ../ifdo.p . ; $(PLZDRV) -c ifdo.p
 end.one.o: ../end.one.p
-	cp ../end.one.p . ; $(PLZDRV) $(SHIP) -c end.one.p
+	cp ../end.one.p . ; $(PLZDRV) -c end.one.p
 p2main.o: ../p2main.p
-	cp ../p2main.p . ; $(PLZDRV) $(SHIP) -c p2main.p
+	cp ../p2main.p . ; $(PLZDRV) -c p2main.p
 p2vars.o: ../p2vars.p
-	cp ../p2vars.p . ; $(PLZDRV) $(SHIP) -c p2vars.p
+	cp ../p2vars.p . ; $(PLZDRV) -c p2vars.p
 format.o: ../format.p
-	cp ../format.p . ; $(PLZDRV) $(SHIP) -c format.p
+	cp ../format.p . ; $(PLZDRV) -c format.p
 pass2.o: ../pass2.p
-	cp ../pass2.p . ; $(PLZDRV) $(SHIP) -c pass2.p
+	cp ../pass2.p . ; $(PLZDRV) -c pass2.p
 p2jpr.o: ../p2jpr.p
-	cp ../p2jpr.p . ; $(PLZDRV) $(SHIP) -c p2jpr.p
+	cp ../p2jpr.p . ; $(PLZDRV) -c p2jpr.p
 getops.o: ../getops.p
-	cp ../getops.p . ; $(PLZDRV) $(SHIP) -c getops.p
+	cp ../getops.p . ; $(PLZDRV) -c getops.p
 ofile.o: ../ofile.p
-	cp ../ofile.p . ; $(PLZDRV) $(SHIP) -c ofile.p
+	cp ../ofile.p . ; $(PLZDRV) -c ofile.p
 sout.o: ../sout.p
-	cp ../sout.p . ; $(PLZDRV) $(SHIP) -c sout.p
+	cp ../sout.p . ; $(PLZDRV) -c sout.p
 listio.o: ../listio.p
-	cp ../listio.p . ; $(PLZDRV) $(SHIP) -c listio.p
+	cp ../listio.p . ; $(PLZDRV) -c listio.p
 files.o: ../files.p
-	cp ../files.p . ; $(PLZDRV) $(SHIP) -c files.p
+	cp ../files.p . ; $(PLZDRV) -c files.p
 cpuasm.o: ../cpuasm.p
-	cp ../cpuasm.p . ; $(PLZDRV) $(SHIP) -c cpuasm.p
+	cp ../cpuasm.p . ; $(PLZDRV) -c cpuasm.p
 end.two.o: ../end.two.p
-	cp ../end.two.p . ; $(PLZDRV) $(SHIP) -c end.two.p
+	cp ../end.two.p . ; $(PLZDRV) -c end.two.p
 zobj.o: ../zobj.p
-	cp ../zobj.p . ; $(PLZDRV) $(SHIP) -c zobj.p
+	cp ../zobj.p . ; $(PLZDRV) -c zobj.p
 
 # PLZ/ASM
 extlib.o: ../extlib.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../extlib.s extlib.s && $(AS) -u -o extlib.o extlib.s
+	$(AS) -u -o extlib.o ../extlib.s
 smain.o: ../smain.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../smain.s smain.s && $(AS) -u -o smain.o smain.s
+	$(AS) -u -o smain.o ../smain.s
 unixio.o: ../unixio.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../unixio.s unixio.s && $(AS) -u -o unixio.o unixio.s
+	$(AS) -u -o unixio.o ../unixio.s
 sstpage.o: ../sstpage.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../sstpage.s sstpage.s && $(AS) -u -o sstpage.o sstpage.s
+	$(AS) -u -o sstpage.o ../sstpage.s
 soverlay.o: ../soverlay.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../soverlay.s soverlay.s && $(AS) -u -o soverlay.o soverlay.s
+	$(AS) -u -o soverlay.o ../soverlay.s
 version.o: ../version.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../version.s version.s && $(AS) -u -o version.o version.s
+	$(AS) -u -o version.o ../version.s
 pst.o: ../pst.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../pst.s pst.s && $(AS) -u -o pst.o pst.s
+	$(AS) -u -o pst.o ../pst.s
 symstore.o: ../symstore.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../symstore.s symstore.s && $(AS) -u -o symstore.o symstore.s
+	$(AS) -u -o symstore.o ../symstore.s
 tables.o: ../tables.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../tables.s tables.s && $(AS) -u -o tables.o tables.s
+	$(AS) -u -o tables.o ../tables.s
 endres.o: ../endres.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../endres.s endres.s && $(AS) -u -o endres.o endres.s
+	$(AS) -u -o endres.o ../endres.s
 
 FORCE:
 

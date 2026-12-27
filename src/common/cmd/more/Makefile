@@ -19,7 +19,7 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CFLAGS = -O -DSHIPPED -I.
+CFLAGS = -O -I.
 LD = ld
 STRIP = strip
 PREFIX = /

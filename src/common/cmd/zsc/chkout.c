@@ -125,12 +125,8 @@ char *name;
 		if (stat(lockname, &st) != -1 && eflag) {
 			pw = getpwuid(st.st_uid);
 			date = ctime(&st.st_mtime);
-#ifdef SHIPPED
 			/* an owner not in /etc/passwd: the original reads the name through the null pointer (issue #548) */
 			fprintf(stderr, "%s: %s already checked out by %s on %s", progname, name, pw ? pw->pw_name : "", date);
-#else
-			fprintf(stderr, "%s: %s already checked out by %s on %s", progname, name, pw->pw_name, date);
-#endif
 			errors++;
 			return;
 		}

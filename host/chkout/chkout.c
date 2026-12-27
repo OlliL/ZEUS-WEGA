@@ -125,13 +125,8 @@ void doit(char *name, int rel, int lev)
 		if (stat(lockname, &st) != -1 && eflag) {
 			pw = getpwuid(st.st_uid);
 			date = wega_ctime(st.st_mtime);	/* host: the ctime of the libc of WEGA (wtime.c) */
-#ifdef SHIPPED
 			/* an owner not in /etc/passwd: the original reads the name through the null pointer (issue #548) */
 			fprintf(stderr, "%s: %s already checked out by %s on %s", progname, name, pw ? pw->pw_name : "", date);
-#else
-			/* host: the original reads the name through the null pointer and gets an empty one (issue #548) */
-			fprintf(stderr, "%s: %s already checked out by %s on %s", progname, name, pw ? pw->pw_name : "", date);
-#endif
 			errors++;
 			return;
 		}

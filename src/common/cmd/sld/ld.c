@@ -924,16 +924,13 @@ int setupout()
 	filhdr.relflg = rflag ? 0 : 1;
 	n = 0;
 	for (p = p2head; p; p = p->nxt) {
-#ifdef SHIPPED		/* issue #760: the shipped scc stops at a structure from a register pointer to a computed address (SRC-7 b) */
+		/* issue #760: scc stops at a structure from a register pointer to a computed address */
 		{
 			struct fseg *q;
 
 			q = (struct fseg *)p;
 			*(struct fseg *)(arr + (n << 4)) = *q;
 		}
-#else
-		*(struct fseg *)(arr + (n << 4)) = *(struct fseg *)p;
-#endif
 		if (swapflg)
 			swap_quad(arr + (n << 4));
 		n++;
@@ -1704,14 +1701,11 @@ register int kind;
 		if (nblk >= maxblk)
 			error(2, "pass one segment table overflow --Try -Ap option");
 		if (kind == 1) {
-#ifdef SHIPPED		/* issue #760 (SRC-7 b) */
+			/* issue #760 */
 			struct fseg *q;
 
 			q = src++;
 			*(struct fseg *)blk = *q;
-#else
-			*(struct fseg *)blk = *src++;
-#endif
 			if (filhdr.fmagic != 0xe707 && filhdr.fmagic != 0xe607)
 				error(0, "warning: nonsegmented object");
 			if (filhdr.fmagic == 0xe707 || filhdr.fmagic == 0xe607) {

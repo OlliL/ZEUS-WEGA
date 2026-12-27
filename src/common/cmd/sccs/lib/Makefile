@@ -20,7 +20,7 @@ CPPFLAGS = $(INC)
 
 CC = cc
 AR = ar
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 
 OBJ1 = chkid.o chksid.o del_ba.o date_ba.o dodelt.o
 OBJ2 = del_ab.o dofile.o dohist.o doie.o dolist.o eqsid.o flushto.o newstats.o

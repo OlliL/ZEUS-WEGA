@@ -21,8 +21,7 @@ SHELL = /bin/sh
 CC = cc
 SCC = scc
 PREFIX = /
-CFLAGS = $(SHIP)
-SHIP = -DSHIPPED
+CFLAGS =
 AR = ar
 OBJS = disasm.o
 

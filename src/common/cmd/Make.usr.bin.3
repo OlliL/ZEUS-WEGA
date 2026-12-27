@@ -36,7 +36,7 @@ all: $(PROGS)
 
 # clear: Berkeley 4.1, as Plexus has it (cmd/plx/clear.c) (05/83). ZEUS has it with its symbols (-X), WEGA strips it (owner 2026-12-26)
 clear.o: clear.c
-	$(CC) $(NOOPT) -c $(INC) clear.c
+	$(CC) -c $(INC) clear.c
 
 clear: clear.o $(TERMLIB) $(LIBC)
 	$(LD) -X -e start -o $@ $(CRT0) clear.o $(TERMLIB) $(LIBC)

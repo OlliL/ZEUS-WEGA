@@ -20,8 +20,7 @@ SHELL = /bin/sh
 CC = cc
 SCC = scc
 PREFIX = /
-CFLAGS = -O -I../.. $(SHIP)
-SHIP = -DSHIPPED
+CFLAGS = -O -I../..
 AR = ar
 OBJS = build.o open.o read.o audit.o btree.o node.o item.o key.o lock.o supp.o buf.o util.o isdef.o isperror.o
 

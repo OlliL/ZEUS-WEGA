@@ -115,7 +115,7 @@ register unsigned nbytes;
 		p = q;
 		q = clearbusy(p->ptr);
 	} while(p != allocp);
-#if defined(SHIPPED) && !defined(SEG)
+#ifndef SEG
 	/* another user of the break (sbrk of libPW xalloc) left a gap behind alloct: the new memory is not
 	   added to the top block but noted as on the first growth (the gap stays a busy block) */
 	if(!first && (union store *)sbrk(0) != alloct + 1) {

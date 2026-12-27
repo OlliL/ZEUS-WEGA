@@ -17,7 +17,7 @@ SHELL = /bin/sh
 CC = cc
 LD = ld
 STRIP = strip
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 # where they go: ZEUS /usr/games, WEGA /z/games, a package of its own (owner 2026-12-25; src/wega/pkg)
 GDIR = $(PREFIX)/`if [ $(VARIANT) = wega ]; then echo z; else echo usr; fi`/games

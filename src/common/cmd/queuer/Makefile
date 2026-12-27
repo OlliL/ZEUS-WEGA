@@ -24,7 +24,7 @@ SHELL = /bin/sh
 # the system (-DWEGA, -DZEUS; ../../../Makefile): the objects depend on vdef (vdef.sh)
 VDEF = -DWEGA
 LD = ld
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
 

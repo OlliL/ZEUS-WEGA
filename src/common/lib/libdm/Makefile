@@ -22,8 +22,7 @@ SCC = scc
 AS = as
 PREFIX = /
 SEGDEF =
-CFLAGS = -O $(SEGDEF) $(SHIP)
-SHIP = -DSHIPPED
+CFLAGS = -O $(SEGDEF)
 AR = ar
 OBJS = abs.o close.o getc.o getchar.o goodmagic.o lseek.o opencreat.o printf.o atoi.o cnvt.o length.o putc.o \
 	putchar.o read.o startup.o swab.o swap.o symscan.o readsym.o write.o defs.o drivers.o proto.o exit.o \

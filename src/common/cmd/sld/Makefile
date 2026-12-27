@@ -20,7 +20,7 @@ SCC = scc
 LDBIN = sld
 LIBC = /lib/slibc.a
 SCRT0 = /lib/scrt0.o
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
 
