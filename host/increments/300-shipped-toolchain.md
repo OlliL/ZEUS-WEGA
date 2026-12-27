@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 292). Planned 2026-12-25 (owner). With this the work on ZEUS/WEGA 3.3 begins; 310 follows.
+active since 2026-12-27 on the branch `zeus33`, before 275, 280 and 292 are closed (owner); they go on in their own checkouts. Planned 2026-12-25 (owner). 310 follows. The rules: HOWTO_reconstruct.md, chapter 13.
 
 ## Background (owner 2026-12-25)
 
@@ -19,6 +19,8 @@ whole directory `old/`: every old compiler (`ccvN`, `sccvN`, vw, their passes an
 
 - `make` in `src/` uses no tool, library or header of `old/`, on both systems; `make install` takes the shipped build.
 - Every bug that appears only with the shipped compilers is fixed (the second reason of SRC-7: a variable not set, another layout), in the source without `#ifdef SHIPPED`, its issue closed (ISS-3), its line in the changelog.
+- No original binary is needed to build or to test: the corpora compare with recorded references, in a root made from the programs of 3.3 (owner 2026-12-27).
+- checkall: one build per system, then the corpora on it; no shipped build, no `cmp`.
 - All corpora pass on both systems; both boot in MAME and build themselves there.
 - `old/` is gone; nothing in `src/`, `host/` and the Makefiles names it, `OLDROOT` or an old version; checkall without them is green.
 - `/usr/src` gets the sources remote, local, getfile and putfile are built from, no copies.
@@ -30,11 +32,15 @@ The change to the shipped tools:
 
 1. [ ] The list: what still builds with `old/` (compiler, libc, crt0, headers such as `old/head/oldv7`), and every `#ifdef SHIPPED` with its reason.
 2. [ ] The proof that replaces `cmp`: the corpora against the originals; which program has none or a thin one (`255-emulator-and-corpora.md`).
+2a. [ ] The references: the results of the originals recorded while they are still there, small enough for git (mostly checksums); the inputs of the compiler corpora that go with them are frozen. The root of the corpora from our `make install`.
+2b. [ ] The compiler corpora: host against native directly, also in cchain and scchain; the sources of `src/wega`, `src/zeus` and the kernels as inputs too.
+2c. [ ] checkall rebuilt (V33-4).
+2d. [ ] Small test programs for the functions of the libraries no program uses.
 3. [ ] The Makefiles to the shipped tools, the fixes under SHIPPED made the only text, package by package.
 4. [ ] The programs written in odd forms only for an old compiler (S-ODD-FORM): which are written plainly again (owner decides).
 5. [ ] remote, local, getfile, putfile: one source again (owner 2026-12-25). For 3.21 `src/common/cmd/remote/usr.src/` holds copies of the four `.c` for `/usr/src`, because ZEUS delivers there another SCCS line
    than its programs have. In 3.3 byte identity no longer matters: the programs are built from the same files that `make install` puts into `/usr/src`; the copies go. The `Makefile` of `/usr/src` stays, no other file has it.
-6. [ ] HOWTO_reconstruct.md for 3.3: GEN-1, GEN-3, SRC-5, SRC-7 to SRC-9, SRC-12, SRC-13, CHECK-1, CHECK-2 speak of byte identity and of the old compilers.
+6. [x] (2026-12-27, as chapter 13; into the other chapters at the end) HOWTO_reconstruct.md for 3.3: GEN-1, GEN-3, SRC-5, SRC-7 to SRC-9, SRC-12, SRC-13, CHECK-1, CHECK-2 speak of byte identity and of the old compilers.
 
 The end, only when 1 to 6 are done:
 
@@ -49,7 +55,16 @@ Beside it, at any time:
     (measured with 3.21; the partitions stay as they are). Measure how much longer the first call of a page takes (short, middle, long page; on the P8000 in MAME, not only in the emulator); later calls take the formatted page in
     `/tmp/man`. See who else reads `/usr/man`: makewhatis, whereis, the script `text`. ZEUS delivers its pages unpacked: the same `man` must read both.
 
+## Decisions
+
+- 2026-12-27 (owner): begins before 275 and 292 are closed. Order: steps 1 and 2 as an inventory, then the owner's word before step 3; `old/` is deleted at the very end.
+- 2026-12-27 (owner): checkall compares no bytes any more and builds nothing twice; no `SHIPPED` builds; `-b` only builds.
+- 2026-12-27 (owner): the aim is to need no original binaries. `tmp/zeus321update_root` was made here for the transition only.
+- 2026-12-27 (owner): the libraries need no proof of their own beside the programs that use them.
+
 ## Log
+
+- 2026-12-27: begun; the rules (HOWTO chapter 13, GIT-2).
 
 - 2026-12-22 (owner, from 270): old versions without users are deleted. 2026-12-25 (owner): all of `old/`, as the end of this increment, which begins with the change to the shipped tools (planned as 290 and
   300, made one the same day).

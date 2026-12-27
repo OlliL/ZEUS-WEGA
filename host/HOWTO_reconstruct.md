@@ -8,6 +8,7 @@ document or a script needs it; never copy its text.
 | I am about to ... | Read |
 |---|---|
 | do anything | [1 General](#1-general-gen) |
+| work on the branch `zeus33` (ZEUS/WEGA 3.3) | [13 Release 3.3](#13-release-33-v33), it replaces rules of the other chapters |
 | put a new or changed source somewhere, use `#ifdef WEGA`, `ZEUS`, `SHIPPED` | [2 Source and systems](#2-source-and-systems-src) |
 | reconstruct a program | [3 A program](#3-a-program-rec), then 5, 7 |
 | reconstruct a library, or choose the libc of a program | [4 Libraries](#4-libraries-lib) |
@@ -272,7 +273,7 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 ## 11 Commits (GIT)
 
 - **GIT-1** Commits are allowed, pushes are not.
-- **GIT-2** Work only on the branch `zeus321`; increment 280 (ZEUS 3.21 UPDATE) on `zeus321update`, which takes the corrections of `zeus321` by merge (owner 2026-12-26). `wega31` and `master` are not changed; the one exception: the squashed merge of `zeus321` into `master` for the release (owner 2026-12-26; 275). **[could]**
+- **GIT-2** Work only on the branch `zeus321`; increment 280 (ZEUS 3.21 UPDATE) on `zeus321update`, which takes the corrections of `zeus321` by merge (owner 2026-12-26). Increment 300 (ZEUS/WEGA 3.3) on `zeus33`, which takes the corrections by merge from `zeus321update`; these merges the owner makes (owner 2026-12-27). `wega31` and `master` are not changed; the one exception: the squashed merge of `zeus321` into `master` for the release (owner 2026-12-26; 275). **[could]**
 - **GIT-3** One commit per change (a module step, a program, a switch), after its own proof: `cmp` and, for a program, its corpus alone (CHECK-2, CHECK-3). A switch: after the steps of chapter 6.
 - **GIT-4** What is built does not go into git (REC step 4).
 
@@ -288,3 +289,20 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
   `--zeus` and `install.zeus` (`host/COVERAGE.md`, `COVERAGE_ZEUS.md`), `host/recon/libc.py table` (`host/LIBC_MEMBERS.md`, `LIBC_MEMBERS_ZEUS.md`: one table per system), one commit; not after each program.
   The plan names what the next session finds.
 - **END-3 An increment.** The full run (CHECK-4; the increments of the update, 280 to 290: only `checkall.sh -b`, one full run at the very end, in 292; owner 2026-12-27) is green, "Done when" of its file holds, status and table of `increments/README.md` are updated. A program is at version 3.21 only then (`host/VERSIONS.md`).
+
+## 13 Release 3.3 (V33)
+
+Only on the branch `zeus33` (increment 300); there these rules come before those they name. They stand in a chapter of their own as long as `zeus321` and `zeus321update` are worked on, so that the merges stay
+without conflicts; at the end of 300 they go into the other chapters and what they replace goes. What is not named here holds as before.
+
+- **V33-1** Byte identity with ZEUS 3.21 is no goal any more, `cmp` with an original no proof (owner 2026-12-27; replaces GEN-1, GEN-3, CHECK-2, `host/OPEN_ZEUS`). The proof is the corpora. 3.21 stays buildable from its tag.
+- **V33-2** One build only: the compiler, libraries, headers and start-up files of the system itself, by the C99 tools of `host/` or natively (replaces SRC-9). There is no shipped build beside it and no `SHIPPED`: what stood under it becomes the
+  only text or goes (replaces SRC-7, SRC-8, SRC-12, SRC-13, ISS-4). No new use of `old/`; `old/` itself is deleted at the very end (300, step 8). Chapters 3, 4 and 6 are for 3.21.
+- **V33-3** The aim: no original binary is needed, neither to build nor to test (owner 2026-12-27). A root that a tool or a corpus needs is made from the programs of 3.3. Until the references are recorded (300) the corpora still run the originals.
+- **V33-4** checkall builds, each system once, then the corpora run on that very build; nothing is built again in between, nothing compared by `cmp`. `-b`: only the build (owner 2026-12-27; replaces CHECK-1 to CHECK-3).
+  A changed program: its corpus alone (CORP-6). Until checkall is rebuilt it still does the old comparisons.
+- **V33-5** The compiler chain: the host programs against the native ones on the same inputs, directly (every C source of the tree), and against the recorded references, which show a fault both have; the native build (CHECK-11) before a release.
+- **V33-6** The libraries are proven by the corpora of the programs that use them; a function no program uses gets a small test program with a corpus. The kernels: the owner boots them in MAME.
+- **V33-7** A recorded reference is changed only for a change that is meant, with its reason and its issue in the commit (replaces the marks of CORP-4 once the references are there).
+- **V33-8** checkall always with `NAME=33`: `/tmp/wega_check` is shared by all checkouts. Never two large runs at the same time; a full run and `nativebuild` only when the owner has released it (owner 2026-12-27; replaces the full run of CHECK-4, END-3).
+  Processes that are not ours are left alone; native builds in MAME: the owner alone.
