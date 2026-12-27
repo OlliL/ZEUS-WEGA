@@ -158,10 +158,12 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 	c->halted = 0;
 }
 
+#define NCARGS 5120	/* sys/param.h of WEGA and ZEUS: characters in the arguments and the environment of an exec */
+
 /* Fetch string number n of a guest pointer array (argv/envp); returns NULL at the terminator. */
 static char *gptr_str(Z8K *c, Ad base, int n)
 {
-	char s[2048];
+	char s[NCARGS + 1];	/* a string cut here is over the limit of exec by itself */
 	Ad p = base;
 	if (c->segmode) {
 		uint32_t v;
@@ -197,6 +199,22 @@ static char **gvec(Z8K *c, Ad base, int *count)
 	return v;
 }
 
+/* the characters of a vector, each string with its null byte, as exece (sys1.c) counts them */
+static size_t veclen(char **v)
+{
+	size_t n = 0;
+	while (*v)
+		n += strlen(*v++) + 1;
+	return n;
+}
+
+static void vfree(char **v)
+{
+	for (char **p = v; *p; p++)
+		free(*p);
+	free(v);
+}
+
 int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 {
 	char gp[1024], hb[1100], **av, **ev;
@@ -209,7 +227,16 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 	if (piddir()) pidlog("exec %d %s", gpid(getpid()), gp);
 	if ((e = um_execok(hp)) != 0) return sc_err(c, e);
 	e = exec_open(hp, &x);
-	av = NULL;
+	if (e && e != ENOEXEC) return sc_err(c, e);
+	/* copy argument and environment strings out of the old image */
+	av = gvec(c, argvp, &na);
+	ev = haveenv ? gvec(c, envp, &ne) : envv;
+	if (veclen(av) + (haveenv ? veclen(ev) : 0) > NCARGS - 1) {	/* before the kernel looks at the file (exec has no environment to count) */
+		if (!e) free(x.file);
+		vfree(av);
+		if (haveenv) vfree(ev);
+		return sc_err(c, E2BIG);
+	}
 	for (i = 0; e == ENOEXEC && i < 4; i++) {	/* a text file that starts with #!: the kernel runs the program named there, with the file as its argument */
 		char l[256], ip[300], *q, *arg = NULL, **nv;
 		size_t n;
@@ -232,7 +259,6 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 			snprintf(ip, sizeof ip, "%s", t);
 		} else
 			snprintf(ip, sizeof ip, "%s", q);
-		if (!av) av = gvec(c, argvp, &na);
 		nv = malloc((na + 4) * sizeof *nv);
 		nv[0] = strdup(ip);
 		{ int k = 1; if (arg) nv[k++] = strdup(arg); nv[k++] = strdup(gp); for (int j = 1; j < na; j++) nv[k++] = av[j]; free(av[0]); free(av); nv[k] = NULL; av = nv; na = k; }
@@ -241,15 +267,16 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 		if ((e = um_execok(hp)) != 0) break;
 		e = exec_open(hp, &x);
 	}
-	if (e) return sc_err(c, e);
-	/* copy argument and environment strings out of the old image */
-	if (!av) av = gvec(c, argvp, &na);
+	if (e) {
+		vfree(av);
+		if (haveenv) vfree(ev);
+		return sc_err(c, e);
+	}
 	if (getenv("Z8K_EXEC_TRACE")) {
 		fprintf(stderr, "exec %s", gp);
 		for (i = 0; i < na; i++) fprintf(stderr, " %s", av[i]);
 		fprintf(stderr, "\n");
 	}
-	ev = haveenv ? gvec(c, envp, &ne) : envv;
 	if (c->cover) { cover_flush(c, 0); cover_start(c, gp); }
 	if (x.overlay) {
 		/* overlay (N_MAGIC4): replace the code of the running separate I&D
@@ -264,9 +291,8 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 			c->halted = 0;
 		}
 		free(x.file);
-		for (i = 0; i < na; i++) free(av[i]);
-		free(av);
-		if (haveenv) { for (i = 0; i < ne; i++) free(ev[i]); free(ev); }
+		vfree(av);
+		if (haveenv) vfree(ev);
 		return 0;
 	}
 	if (!tr_on) um_exec(hp);
@@ -281,8 +307,7 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 	sig_exec();
 	tr_exec();
 	free(x.file);
-	for (i = 0; i < na; i++) free(av[i]);
-	free(av);
-	if (haveenv) { for (i = 0; i < ne; i++) free(ev[i]); free(ev); }
+	vfree(av);
+	if (haveenv) vfree(ev);
 	return 0;
 }
