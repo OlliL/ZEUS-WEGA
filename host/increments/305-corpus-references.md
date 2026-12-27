@@ -78,3 +78,11 @@ expectation where everybody can see it (V33-7).
   The kernel of `adb -k` (`machine: use kernel`) stays the one of the system built: the whole machine of z8k-emu is made from it. Also from the system built: what a program reads as its own (the skeletons of lex and yacc, the manual pages of
   makewhatis, usr/sys of sysgen).
   Open: each corpus moved to these files.
+- 2026-12-27 (owner): the kernel the cases of adb, ps and the like work on comes from `src/`, never a frozen one: they must fit the kernel built here, not any kernel (V33-3). What follows from it:
+  - The memory of the machine (`mkmachine.py`) takes the symbols and the data from the kernel built, but the places of the members of `struct proc`, `user`, `inode` ... from a table in git (`kernel_layout.zeus.json`), measured once with
+    a compiler of `old/`. Measured again with the scc and the headers of 3.3: the same for ZEUS and WEGA, today. To do: checkall measures it after the build with the scc of the system (`mklayout.py` without `old/`), and the table
+    goes; else a changed header would be tested against the old places.
+  - The core files of adb are not frozen: `mkcore.c` is compiled in the case with the scc and the headers of the system (scc, not cc as now). The programs adb looks at stay frozen.
+  - prof and sprof: the cases with `cc -p` stay (start-up code, mcount and monitor of the libc built); the frozen ptest and its mon.out are only for the cases of the listing.
+  - Values that move with every kernel (addresses) are no part of a recorded result: the case takes them from the name list, or they are masked by name; the values the case itself put into the tables are compared in full.
+  - The emulator is no kernel: that a real kernel and these programs fit is shown only by a boot in MAME (ps, pstat, adb -k there).
