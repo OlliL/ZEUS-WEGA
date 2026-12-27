@@ -40,6 +40,8 @@ LIBPW = ../../../../old/lib/libPW-v2.a
 # get, delta, prs, val of the update (old/lib/oldlibc84, oldlibPW)
 LIBC_V27 = ../../../../old/lib/libc-v27.a
 LIBPW_V3 = ../../../../old/lib/libPW-v3.a
+# libc-v27.a is not the same for ZEUS and WEGA (issue 763): linked anew when it changes; make shipped: empty, its libraries are paths of the guest
+DEP_V27 = $(LIBC_V27) $(LIBPW_V3)
 LIBPW_V1 = ../../../../old/lib/libPW-v1.a
 LIBPW_SYS = ../../lib/libPW/build/nonseg/libPW.a
 COMOBJ_V1 = ../../../../old/lib/comobj-v1.a
@@ -97,7 +99,7 @@ crt0-comb.o: crt0-comb.s
 comb.o: src/comb.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/comb.c
 
-delta: crt0-delta.o delta.o lib/comobj.a
+delta: crt0-delta.o delta.o lib/comobj.a $(DEP_V27)
 	if [ -d delta.t ]; then : ; else mkdir delta.t; fi ; cp crt0-delta.o delta.t/crt0.o ; cp delta.o delta.t/cc.651.o
 	$(LD) -X -e start -o $@ delta.t/crt0.o delta.t/cc.651.o lib/comobj.a $(LIBPW_V3) $(LIBC_V27)
 
@@ -110,7 +112,7 @@ crt0-delta.o: crt0-delta.s
 delta.o: src/delta.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS84) -c $(INC) src/delta.c
 
-get: crt0-get.o get.o lib/comobj.a
+get: crt0-get.o get.o lib/comobj.a $(DEP_V27)
 	if [ -d get.t ]; then : ; else mkdir get.t; fi ; cp crt0-get.o get.t/crt0.o ; cp get.o get.t/cc.151.o
 	$(LD) -X -e start -o $@ get.t/crt0.o get.t/cc.151.o lib/comobj.a $(LIBPW_V3) $(LIBC_V27)
 
@@ -135,7 +137,7 @@ crt0-help.o: crt0-help.s
 help.o: src/help.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/help.c
 
-prs: crt0-prs.o prs.o lib/comobj.a
+prs: crt0-prs.o prs.o lib/comobj.a $(DEP_V27)
 	if [ -d prs.t ]; then : ; else mkdir prs.t; fi ; cp crt0-prs.o prs.t/crt0.o ; cp prs.o prs.t/cc.489.o
 	$(LD) -X -e start -o $@ prs.t/crt0.o prs.t/cc.489.o lib/comobj.a $(LIBPW_V3) $(LIBC_V27)
 
@@ -172,7 +174,7 @@ crt0-unget.o: crt0-unget.s
 unget.o: src/unget.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/unget.c
 
-val: crt0-val.o val.o lib/comobj.a
+val: crt0-val.o val.o lib/comobj.a $(DEP_V27)
 	if [ -d val.t ]; then : ; else mkdir val.t; fi ; cp crt0-val.o val.t/crt0.o ; cp val.o val.t/cc.193.o
 	$(LD) -X -e start -o $@ val.t/crt0.o val.t/cc.193.o lib/comobj.a $(LIBPW_V3) $(LIBC_V27)
 
