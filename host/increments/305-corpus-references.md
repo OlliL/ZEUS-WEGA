@@ -26,6 +26,11 @@ expectation where everybody can see it (V33-7).
 - A frozen set of inputs for the compiler chain is worth what it covers of the passes (owner 2026-12-27). Measured with gcov on the host passes, cc plain, -O, -O3 and scc -O, -O3, lines / branches reached:
   by the 51 sources of `compare/cparse/cases` cparse 83/70 %, codgen 80/70, popt 86/76, gopt 67/59; with all 1286 C sources of the tree 87/77, 83/74, 90/81, 68/62. The tree adds little: the gaps need sources written
   or generated for them. Not in these numbers: the own cases of the corpora of cas (58/41 here), cpp (64/62) and gopt (its levels 1, 2, 4), and runs that were stopped at 30 s (18 of 6685).
+- Where the 382 corpora take their inputs from (2026-12-27, read from their corpus.py). Own cases (`cases/`, `tests.txt`, text made by the corpus itself): all but 13. From the sources of the tree: as, cas, cpp,
+  cparse, scparse, gopt, codgen, scodgen, popt, spopt, cchain, scchain, plzcg (besides own cases); learn reads its `messages.h`.
+- A second way in: files of the system root. 37 corpora name some (INPUT_FILES, ROOT_FILES): `libc.a` and `slibc.a` (ld, sld, gld, ar, lorder, objsu, prof, slink ...), programs as test objects (`bin/sync`, `bin/echo`: objdu,
+  objhdr, prom, strings ...), `/usr/include` (cpp, cparse), `tmac.an` (nroff, troff), the compiler (adb, fc, fsc). Others may read such files without naming them (the rootlog of a result shows it). With our own root in place of the
+  original these change with every repair of 310, and the expectations with them: such a file has to become a fixed one of the case.
 - `cases/`, `tests.txt` and the marks `differs.SYSTEM.json` are in git already (`compare/`: 17 MB).
 
 ## Steps
