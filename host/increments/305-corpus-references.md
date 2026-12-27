@@ -57,10 +57,15 @@ expectation where everybody can see it (V33-7).
 
   | cpp | cparse | scparse | gopt | codgen | scodgen | popt | spopt | cas | as | plzsys | plzcg |
   |---|---|---|---|---|---|---|---|---|---|---|---|
-  | 88.3 (91.0) | 82.4 (92.2) | 82.1 (92.0) | 85.9 (90.9) | 79.6 (86.3) | 78.2 (85.7) | 80.1 (88.5) | 79.7 (88.3) | 78.0 (89.2) | 85.6 (91.9) | 89.4 (95.2) | 82.2 (91.7) |
+  | 88.3 (91.0) | 82.4 (92.2) | 82.1 (92.0) | 77.5 (82.2) | 79.6 (86.3) | 78.2 (85.7) | 80.1 (88.5) | 79.7 (88.3) | 78.0 (89.2) | 85.6 (91.9) | 89.4 (95.2) | 82.2 (91.7) |
 
   How they came about: random programs and changed ones (`tools/gen.py`, `tools/genplz.py`), and for PLZ those of `asgen.py` and `plzgen.py`; a file is kept when it reaches a branch no other does.
   Each run was made with the host program and with the native one of 3.3; where the two differ it does not count (`tools/skip.PASS`), except plzcg and the messages of plzsys: there the differences are the kinds `plzhost.py`
-  names, and the addresses of the tree in the listing of plzcg `-t`. They differ nearly always on rejected input: #62 (cas), #503 (codgen `-R`), #507 (plzsys, LONG for the Z80).
+  names, and the addresses of the tree in the listing of plzcg `-t`. They differ nearly always on rejected input: #62 (cas), #503 (codgen `-R`), #507 (plzsys, LONG for the Z80), #506 (gopt, a floating constant as a condition);
+  gopt also with those of its debug switches that print addresses.
+- 2026-12-27 (owner): the recorded results are kept in full, no checksums in their place: a difference must be seen as what it is. That holds for the files a case makes too (the store `.corpus` has only size and checksum of them).
+  Measured on the generated inputs, output, messages and files of all 3048 runs: 37 MB as text, 3.4 MB as git packs it (zlib), 1.4 MB as xz; most of it gopt (17 MB of traces) and the listings of plzcg (7 MB).
+  The other corpora, from a sample of the store: about 12000 results, 21 MB of output and messages, 5.4 MB packed one by one; the contents of their files are not measured yet.
+  Form: one text file per corpus, sorted by case, so that `git diff` shows what a repair changes; what is the same on both systems stands once; a binary file as a hex dump.
 
 ## Log
