@@ -5,10 +5,10 @@
                                host/floppies/manifest.csv, packages.csv; a later release writes it again on purpose, never by the way
   mkexpected.py check TREE     compares an install tree (make install PREFIX=TREE) with the list: a file missing, one
                                too many, another size or checksum; exit status 1 then
+  mkexpected.py names TREE     only the names: no file or directory missing, no file too many (checkall)
   mkexpected.py --zeus write TAPE [ROOT]     the same for ZEUS 3.21 with its update: from the installation tape mktape.py --update made
-  mkexpected.py --zeus check TREE            (make install VARIANT=zeus PREFIX=TREE)
+  mkexpected.py --zeus check|names TREE      (make install VARIANT=zeus PREFIX=TREE)
   mkexpected.py --zeus tape TAPE             a tape against its checksum (images-zeus321.sha256, by the name of the file)
-                                             that of the original, the installation tape with the update that of the release
 
 Columns: path, type (f d b c), mode (octal, with the set-user-id bits), uid, gid, links, major, minor, size, sha256.
 WEGA: contents (size, checksum) from TREE; mode, owner, devices and links from the manifest (the CONTENTS of the floppies; for what ZEUS
@@ -273,6 +273,19 @@ def check(top, name=LIST):
     return 1 if bad else 0
 
 
+def names(top, name=LIST):
+    """only the names: every file and directory of the list is there, and no other file (checkall, V33-4)"""
+    exp = {r['path']: r['type'] for r in csv.DictReader(open(name)) if os.path.basename(r['path']) not in ('.contents', 'lost+found')}
+    files, dirs = tree(top)
+    files = {p for p in files if os.path.basename(p) != '.contents'}
+    bad = ['missing: %s' % p for p, t in sorted(exp.items()) if t == 'f' and p not in files or t == 'd' and p not in dirs and p not in ('/tmp', '/tmp/man')]
+    bad += ['not in %s: %s' % (os.path.basename(name), p) for p in sorted(files - set(exp))]
+    for b in bad:
+        print(b)
+    print('names: %d files, %d not as in %s' % (len(files), len(bad), os.path.basename(name)))
+    return 1 if bad else 0
+
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ['--zeus']:
@@ -280,6 +293,8 @@ def main():
             return write_zeus(a[2], a[3] if len(a) > 3 else paths.ZEUS_ROOT)
         if a[1:2] == ['check'] and len(a) == 3:
             return check(a[2], LISTZ)
+        if a[1:2] == ['names'] and len(a) == 3:
+            return names(a[2], LISTZ)
         if a[1:2] == ['tape'] and len(a) == 3:
             sums = {n: s for s, n in (l.split() for l in open(os.path.join(HERE, 'images-zeus321.sha256')))}
             ok = sha(a[2]) == sums.get(os.path.basename(a[2]))
@@ -287,6 +302,8 @@ def main():
             return 0 if ok else 1
     if a[:1] == ['write'] and len(a) == 2:
         return write(a[1])
+    if a[:1] == ['names'] and len(a) == 2:
+        return names(a[1])
     if a[:1] == ['check'] and len(a) == 2:
         return check(a[1])
     sys.exit(__doc__.split('\n\n')[1])

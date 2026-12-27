@@ -16,15 +16,13 @@
 #
 # The WEGA programs themselves are built from ../src (make -C ../src/common/cmd);
 # here they are built with the tools of the repository alone (tools/selfbuild.sh: the C99 tools of this
-# directory, the old compilers under z8k-emu) and compared with the originals:
+# directory):
 #
-#   make checkall [NAME=n] [PATCH=file|ref]  everything that is byte-identical (a variant: increment 105), each program with its compiler, on a copy of the
-#                        files in git, and the corpora (tools/checkall.sh): the check to run before a commit
+#   make checkall [NAME=n] [PATCH=file|ref]  the build of both systems on a copy of the files in git (tools/checkall.sh -b; a variant: increment 105)
+#   make checkall-full WHY='REASON'  the same and all corpora on that build
 #   make checkall-nocache  the same, the corpora without their store (now and then: checks the cache itself)
-#   make wbin            the tools and the root of the build in SELF (tools/selfbuild.sh tools): SELF/hbin (all tools, for the PATH), SELF/boot
-#   make oldroot         the old compilers and libraries from the sources, into SELF/oldroot (bin/ccvN, lib/vN/{cparse,codgen,popt}), and src/common/lib:
-#                        stage1 lib stage2 of ../src/Makefile, in the working tree; then: z8k-emu -r OLDROOT /bin/ccv1 -c -O foo.c
-#   make src             the same and ../src/common/cmd
+#   make wbin [SYS=zeus]  the tools and the root of the build in SELF (tools/selfbuild.sh): SELF/hbin (all tools, for the PATH), SELF/boot.SYS
+#   make src [SYS=zeus]   the same, then ../src in the working tree
 #
 
 # WEGA: the original WEGA 3.1 file tree (ROOT of the emulator); default: WEGA_ROOT of tools/paths.sh
@@ -33,12 +31,8 @@ WEGA := $(shell PATHS_MODE=print sh tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
 WEGAABS = $(shell WEGA_ROOT=$(abspath $(WEGA)) sh tools/wegaroot.sh)
 EMU  = $(abspath z8k-emu/z8k-emu)
 
-# the tools and roots of the build, the old compilers in SELF/oldroot (not in git)
+# the tools and roots of the build (not in git)
 SELF = $(abspath ../tmp/self)
-OLDROOTABS = $(SELF)/oldroot
-
-# a command with the tools of the build in the PATH; the Makefiles of src use the plain names
-RUNSELF = sh tools/selfbuild.sh run $(SELF)
 
 all: cc popt codgen gopt cparse ar binutils cas ld cpp pack yacc lex plzdriver chkout lint1 gen
 
@@ -97,7 +91,7 @@ release-test:
 	python3 mame/zeus_boot.py -d $(ZI)/zeus-disk2/zeus-3.21-src.chd -w ../build/zeus/boottest2 'uname -a' 'df' 'ls /z/src'
 
 # the native build of 3.21 under the emulator (increment 275): the make and sh of the install tree SYS=wega|zeus of the checkall NAME=n (it keeps
-# its trees with CHECK_KEEP=1) build src and old as on the machine, twice; about an hour per system. Before a release and after larger changes of Makefiles.
+# its trees with CHECK_KEEP=1) build src as on the machine, twice; about an hour per system. Before a release and after larger changes of Makefiles.
 nativebuild:
 	i=install ; [ "$(SYS)" = zeus ] && i=install.zeus ; sh tools/nativebuild.sh "$(SYS)" /tmp/wega_check$(if $(NAME),.$(NAME))/$$i
 
@@ -113,26 +107,18 @@ checkall-nocache:
 
 # the host builds with the sanitizers of clang on their corpora (tools/sanitize.sh; PROGS=...: only these corpora)
 sanitize:
-	WEGA=$(WEGAABS) OLDROOT=$(OLDROOTABS) sh tools/sanitize.sh $(PROGS)
+	WEGA=$(WEGAABS) sh tools/sanitize.sh $(PROGS)
+
+# the system of wbin and src: wega or zeus
+SYS = wega
 
 wbin:
 	rm -rf $(SELF)/tree && mkdir -p $(SELF)/tree
-	(cd .. && git ls-files -co --exclude-standard -- src old host | tar cf - -T -) | (cd $(SELF)/tree && tar xf -)
-	sh tools/selfbuild.sh tools $(SELF) $(SELF)/tree $(EMU) > $(SELF)/tools.log 2>&1 || { tail -5 $(SELF)/tools.log; exit 1; }
-	for t in $(SELF)/bin/*; do [ -e $(SELF)/hbin/$${t##*/} ] || ln -s $$t $(SELF)/hbin/; done
+	(cd .. && git ls-files -co --exclude-standard -- src host | tar cf - -T -) | (cd $(SELF)/tree && tar xf -)
+	{ sh tools/selfbuild.sh tools $(SELF) $(SELF)/tree $(EMU) && sh tools/selfbuild.sh boot $(SELF) $(SYS) $(SELF)/tree ; } > $(SELF)/tools.log 2>&1 || { tail -5 $(SELF)/tools.log; exit 1; }
 
-oldroot: wbin
-	$(RUNSELF) $(MAKE) -C ../src MAKEARGS="-j8" stage1 OLDROOT=$(OLDROOTABS)
-	sh tools/selfbuild.sh lib $(SELF) ..
-	$(RUNSELF) $(MAKE) -C ../src MAKEARGS="-j8" stage2 OLDROOT=$(OLDROOTABS)
-
-# host/LIBC_MEMBERS.md, host/LIBC_MEMBERS_ZEUS.md: checkall.sh -b with its build log, then the tables (recon/libc.py table)
-libmembers:
-	CHECK_KEEP=1 sh recon/oldcc.sh matrix log
-	python3 recon/libc.py table
-
-src: oldroot
-	$(RUNSELF) $(MAKE) -C ../src MAKEARGS="-j8" cmds uts OLDROOT=$(OLDROOTABS)
+src: wbin
+	sh tools/selfbuild.sh make $(SELF) $(SYS) .. lib cmds uts
 
 clean:
 	$(MAKE) -C cc clean
@@ -146,4 +132,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: nativebuild release zeus-images zeus-images-test plz plzdriver yacc lex chkout lint1 gen release-test libmembers all checkall checkall-full checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: nativebuild release zeus-images zeus-images-test plz plzdriver yacc lex chkout lint1 gen release-test all checkall checkall-full checkall-nocache sanitize wbin src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack

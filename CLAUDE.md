@@ -41,24 +41,19 @@ macOS: `host/tools/checkall.sh` makes and mounts a case-sensitive, noatime APFS 
 image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mounted after a failed one).
 
     make -C host/z8k-emu            # builds z8k-emu
-    make -C host checkall WEGA=<WEGA_ROOT>   # checkall.sh -b: 1 and 2 of the full run, no corpora (which check when: HOWTO_reconstruct.md, CHECK-1 to CHECK-4)
-    make -C host checkall-full WHY='REASON' WEGA=<WEGA_ROOT>   # the full run: on a copy of the git files: make in src, make install into an empty root,
-                                                  # every file there against WEGA; the corpora; check (about 20 min; in /tmp/wega_check)
-    make -C host checkall WEGA=<WEGA_ROOT> NAME=x                        # the same in /tmp/wega_check.x: runs with other
-                                                  # names (and with the unnamed run) at the same time; same as CHECK_NAME=x
-    make -C host checkall WEGA=<WEGA_ROOT> NAME=x PATCH=/abs/file.diff   # a variant: the git files plus a patch, or a git
+    make -C host checkall NAME=33                 # checkall.sh -b: both systems built and installed once, on a copy of the git files, by the tools of the
+                                                  # repository alone, in /tmp/wega_check.33; no corpora, no comparison of bytes. The NAME always (V33-8)
+    make -C host checkall-full NAME=33 WHY='REASON'   # the full run: the same, then all corpora on that very build (still against the originals, until 305)
+    make -C host checkall-nocache NAME=33 WHY='REASON'   # the same, the corpora without their store (.corpus)
+    make -C host checkall NAME=x PATCH=/abs/file.diff   # a variant: the git files plus a patch, or a git
                                                   # ref (e.g. from "git stash create"); same as CHECK_PATCH=...; the
                                                   # working tree is copied once at the start and may change during the run
                                                   # Calling host/tools/checkall.sh directly: WEGA=, CHECK_NAME=, CHECK_PATCH=.
                                                   # One run per directory (a second one in it stops with exit status 2).
                                                   # A run that passed removes its directory; a failed one keeps it with the
-                                                  # logs (CHECK_KEEP=1 keeps it always; -b keeps the install tree for coverage.py)
+                                                  # logs (CHECK_KEEP=1 keeps it always; -b keeps it: install, install.zeus)
                                                   # A run that passed prunes the corpus store .corpus: what its
                                                   # corpora did not use goes (host/tools/corpus_prune.py)
-    make -C host checkall-nocache WHY='REASON' WEGA=<WEGA_ROOT>   # the same, the corpora without their store (.corpus)
-                                                  # ZEUS 3.21 (increment 207): checkall also installs the ZEUS build (VARIANT=zeus) and
-                                                  # compares it with ZEUS_ROOT; what is not identical yet stands in host/OPEN_ZEUS
-                                                  # (kept by hand: take a file out when it is identical, checkall says so)
     host/tools/corpus.sh [--wega|--host] [PROG ...]   # the corpus of a program (compare/PROG/corpus.py, host/recon/corpusrun.py): the original against every candidate
     host/tools/coverage.py                            # host/COVERAGE.md: every file of the WEGA root, its source in src/, status (exact, partial, source, sys3, todo; checkall fails when an exact or partial file is not installed), compiler, libc (needs the install tree of checkall.sh -b)
 
@@ -83,9 +78,8 @@ Examples (run in the directory of the source, `E="z8k-emu -r <WEGA_ROOT>"`):
     $E /usr/bin/strip foo
     $E /usr/bin/pcat /usr/man/man1/gld.1    # read a man page
 
-checkall and the release build without any original (`host/tools/selfbuild.sh`, SRC-15). Whole tree: `make -C host src`: `make` in `src/` with the tools of `tmp/self/hbin` in the PATH (`make -C host wbin`); the Makefiles
-use the plain names. Make itself runs on the host, not in the emulator. The old compilers go to `OLDROOT` (`make -C host oldroot`,
-then `z8k-emu -r <OLDROOT> /bin/ccv1 ...`); `make install PREFIX=DIR` in `src/` installs the shipped programs and libraries, stripped as the originals.
+checkall and the release build without any original (`host/tools/selfbuild.sh`). `make -C host wbin [SYS=zeus]`: the tools in `tmp/self/hbin`, the root they read in `tmp/self/boot.wega` (`boot.zeus`);
+`make -C host src [SYS=zeus]`: also `make` in `src/` with them; the Makefiles use the plain names. Make itself runs on the host, not in the emulator. `make install PREFIX=DIR` in `src/` installs the whole system.
 
 Limits: EPU (floating point) instructions run through a C port of the kernel's `fpe.s`
 (`host/z8k-emu/README.md`); a floating point trap (SIGFPE) without a handler stops the emulator. Guest

@@ -10,8 +10,7 @@
   --drive   the drive type of sector 0 (sa.format.c, typ[]): K5504 ROB K5504.50, 1024 cylinders, 5 heads, 18 sectors
             (disk 1); MAME151 1024/16/18 (disk 2: the disk of the owner in MAME, "MAME 151MB")
   --z DIR   the files of DIR into the file system /z (owner root, modes 755 for a program, 644 else; default: empty)
-  --zgit    src and old of the repository into /z, the files git knows with their changes (host/tools/mkzfs.py: without the
-            documents old/*.md; the native build: make OLDROOT=/z/oldroot PREFIX=/z/install all install in /z/src)
+  --zgit    src of the repository into /z, the files git knows with their changes (host/tools/mkzfs.py; the native build: make PREFIX=/z/install all install in /z/src)
   --time    the time of everything (default: SOURCE_DATE_EPOCH, else 600000000 = 01/05/89): two runs give the same image
 
 The disk (measured on an installed disk of the owner in MAME, 2026-12-21, and p8k_wdc.cpp of MAME):
@@ -260,7 +259,7 @@ def main():
                 fs[4].add(os.path.normpath(os.path.join('/', rel, n)),
                           dict(kind='f', mode=0o755 if os.access(q, os.X_OK) else 0o644, uid=0, gid=0, data=open(q, 'rb').read()))
     if a.zgit:
-        for p, (ex, data) in sorted(mkzfs.build_only(mkzfs.sources(True)).items()):
+        for p, (ex, data) in sorted(mkzfs.sources(True).items()):
             fs[4].node(os.path.dirname(p), True)
             fs[4].add('/' + p, dict(kind='f', mode=0o755 if ex else 0o644, uid=0, gid=0, data=data))
     if bad:

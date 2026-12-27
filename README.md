@@ -49,9 +49,8 @@ The paths of a machine are set in one place, `host/tools/paths.sh` (every variab
 system there (`make all`, `make install`), compares the installed tree with `host/release/expected-wega321.csv` and writes
 the 14 installation floppies, those of the packages, the start disk and two hard disks (raw, `.cqm`, `.td0`, `.chd`), then the same for ZEUS
 (`expected-zeus321.csv`; the installation tape with the update in it, two hard disks), each kind as a ZIP in `build/out/release`, with `SHA256SUMS`. It needs
-nothing of `tmp/`: the files of the system that the build reads (the headers, the libraries, the passes the old compilers
-run) come from a pre-stage made from `src` (`build/wega/boot`). `RELEASE_WBIN=1` builds with the originals of
-`tmp/wega31_root` under the emulator instead, as `checkall` does.
+nothing of `tmp/`: the files of the system that the build reads (the headers, the libraries)
+are made from `src` first (`build/wega/boot.wega`, `boot.zeus`).
 
 ### The host tools
 
@@ -59,36 +58,33 @@ The Makefiles of `src/` call the tools by their WEGA names (`cc`, `scc`, `as`, `
 system as WEGA does (`/lib/libc.a`, `/lib/crt0.o`, `/usr/include`): they run unchanged under WEGA. On the host the PATH of
 make decides what these names are:
 
-- `host/release/hbin.sh` (the release): the C99 tools of `host/` under the WEGA names: `cc` and `scc` (`host/cc`, with their
+- `host/release/hbin.sh` (checkall and the release): the C99 tools of `host/` under the WEGA names: `cc` and `scc` (`host/cc`, with their
   passes `cpp`, `cparse`, `codgen`, `popt`, `gopt`), `cas`, `ld`, `sld`, `gld`, `ar`, `ranlib`, `strip`, `size`, `yacc`,
   `lex`, `chkout`, the PLZ tools (`host/plzdriver`, the submodule `host/PLZ`) and the `sh` of the host; `hrun`, the `$(RUN)`
   of the Makefiles (a program of the system a Makefile runs itself): `cpp`, `lint1` (`host/lint1`), `cp` and the generators
-  of the build (`host/gen`: `mkstr`, `xstr`, `maketerms`, ...);
-- `host/tools/wbin.sh`: the original programs of the WEGA tree under the emulator `z8k-emu` (`checkall` and
-  `RELEASE_WBIN=1`: `tmp/wega31_root`; the release: only the old compilers, in the root of the pre-stage).
+  of the build (`host/gen`: `mkstr`, `xstr`, `maketerms`, ...); every other program it starts runs under the emulator `z8k-emu` (`wrun`).
 
 A host tool needs no configuration: it finds what belongs to `host/` next to its own executable (the driver `cc` its passes),
 and the files of the WEGA system below `WEGA_ROOT` (`crt0`, `libc`, the headers, an absolute name such as `/lib/libc.a`).
 Each host tool is checked against its original by its corpus (`host/tools/corpus.sh --host NAME`).
 
-The old compilers (`ccv0`, `ccv1`, `sccvl`, ...) run under the emulator; they build the programs of 3.1 that were made with
-them and go away with ZEUS 3.21.
 
 ### Checks
 
-    make -C host checkall WEGA=tmp/wega31_root    # the whole tree from git, every installed file against the original, all corpora
+    make -C host checkall NAME=x                  # both systems built and installed from the files of git
+    make -C host checkall-full NAME=x WHY=REASON  # the same, then all corpora on that build
     host/tools/corpus.sh [--wega|--host] NAME     # the corpus of one program
 
 ## Building under WEGA
 
-The Makefiles of `src/` and `old/` are written for the make of WEGA too (no `?=`, `cd dir ; $(MAKE)`, no line of more than
-511 characters). Disk 2 of the release holds `src` and `old` on `/z`; booted in MAME (`host/mame/wega_boot.lua` logs in and
+The Makefiles of `src/` are written for the make of WEGA too (no `?=`, `cd dir ; $(MAKE)`, no line of more than
+511 characters). Disk 2 of the release holds `src` on `/z`; booted in MAME (`host/mame/wega_boot.lua` logs in and
 types a command):
 
-    set path=(. /bin /usr/bin /etc /z/oldroot/bin)
-    setenv PATH ":/bin:/usr/bin:/etc:/z/oldroot/bin"
+    set path=(. /bin /usr/bin /etc)
+    setenv PATH ":/bin:/usr/bin:/etc"
     cd /z/src
-    make OLDROOT=/z/oldroot PREFIX=/z/install all install
+    make PREFIX=/z/install all install
 
 This takes about 12 hours in MAME without throttle. The installed tree can be read from the disk image with
 `host/tools/wegafs.py extract` and compared with the same list as on the host.

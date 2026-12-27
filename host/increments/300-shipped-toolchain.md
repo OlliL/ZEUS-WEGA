@@ -34,7 +34,7 @@ The change to the shipped tools:
 2. [x] (2026-12-27, `300-inventory.md`) The proof that replaces `cmp`: the corpora against the originals; which program has none or a thin one (`255-emulator-and-corpora.md`).
 3. [ ] The change of the build (order of the owner, 2026-12-27; the numbers 3a to 3f are the order of the work):
    - 3a. [x] The Makefiles: only cc, scc, cas, ld, sld, as and the libraries of `/lib` and `/usr/lib`; no name of an old compiler, library or header; no SHIPCC. `-DSHIPPED` is set for all, the sources stay as they are. The kernels too, by scc.
-   - 3b. [ ] checkall: one build per system, the corpora on that very build; no `cmp` with an original, no second tree (V33-4).
+   - 3b. [x] checkall: one build per system, the corpora on that very build; no `cmp` with an original, no second tree (V33-4).
    - 3c. [ ] `checkall.sh -b` until it runs through. Its trees against those of `make shipinstall` of `f7f26cc74`: the same but for dates and the kernels. The owner boots both kernels in MAME.
    - 3d. [ ] The make process simpler: stage1, stage2, vw, vx, OLDROOT, the stamped crt0, codesz, symcut and the like out. `checkall.sh -b` again.
    - 3e. [ ] The full checkall, still against the originals, when the owner releases it: the state everything later is compared with.
@@ -75,6 +75,9 @@ Beside it, at any time:
   The update tape is not built on this branch any more (owner): `mkupdate.py`, `make tape` of libc and `host/mame/zeus_update.py` are gone; the installation tape stays and still takes `update/update.csv`. `/lib/malloc.o` and `/usr/sys/sys/sys1.o`, which the update left beside their libraries, are not installed any more (owner).
   `expected-zeus321.csv` and `images-zeus321.sha256` still hold 3.21: to be written anew with the first build of 3.3.
   Not adapted yet, so broken until 3b: checkall, selfbuild.sh, nativebuild.sh, release.sh, `old/`. Comments in the C sources still name old compilers (3f).
+- 2026-12-27: step 3b. checkall builds each system once in a tree of its own, side by side (`selfbuild.sh tools`, `boot`, `make`), and checks only the names of what is installed (`mkexpected.py names`); the corpora of
+  the full run take that build. selfbuild.sh, hbin.sh (now with `wrun` and `emu`; wbin.sh is only for `old/`), release.sh, zeus-images.sh, nativebuild.sh and the disk with the sources follow; of these only selfbuild.sh and hbin.sh have run.
+  The first `checkall.sh -b` was green: 1817 and 1859 files, no name missing, none too many; 3.5 minutes for both systems.
 
 - 2026-12-22 (owner, from 270): old versions without users are deleted. 2026-12-25 (owner): all of `old/`, as the end of this increment, which begins with the change to the shipped tools (planned as 290 and
   300, made one the same day).

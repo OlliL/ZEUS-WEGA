@@ -11,8 +11,8 @@ ZEUS there (host/mame/zeus_install.py runs them in MAME), in their order:
   makenewfs  the devices of other disks out of /dev, the links usr, swap, root, tmp, z; the labels; /tmp and /z with lost+found;
              its own mode 000
 --package: a package of the tape (/etc/package: acct, gopt, learn ...), its tar file unpacked over the disk.
---src: the sources on /z: src and old of the repository as mkdisk.py --zgit puts them on the disk of WEGA, without src/wega but for
-  its head, which old/ and lint read (the files git knows, with their changes; root, 755 and 644), for the native build: make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install in /z/src.
+--src: the sources on /z: src of the repository as mkdisk.py --zgit puts them on the disk of WEGA, without src/wega but for
+  its head, which lint reads (the files git knows, with their changes; root, 755 and 644), for the native build: make VARIANT=zeus VDEF=-DZEUS PREFIX=/z/install all install in /z/src.
 --plz: plz, plzsys and plzcg of DIR into /usr/bin (0751, owner 3, group 0 as on WEGA): ZEUS 3.21 has libp.a and the passes plzcg2, plzcg3 but not these
   three, and libp and plzcg are written in PLZ/SYS: the native build cannot do without them (owner 2026-12-27). plzcg must be the one of the ZEUS build, as its passes.
 --time: the time of what is made here (default: the date of the last dump), so that two runs give the same image."""
@@ -152,9 +152,9 @@ def package(fs, root, data):
 
 
 def sources(fs, t):
-    """src and old into /z"""
+    """src into /z"""
     made = {''}
-    for p, (ex, data) in sorted(mkzfs.build_only(mkzfs.sources(True)).items()):
+    for p, (ex, data) in sorted(mkzfs.sources(True).items()):
         if p.startswith('src/wega/') and not p.startswith('src/wega/head/'):
             continue
         parts = p.split('/')

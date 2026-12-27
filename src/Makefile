@@ -38,8 +38,8 @@ lib::
 	cd common/lib ; $(MAKE) MAKEARGS=$(MAKEARGS) VDEF=$(VDEF) VARIANT=$(VARIANT)
 
 cmds::
-	cd common/cmd ; $(MAKE) all VDEF=$(VDEF) VARIANT=$(VARIANT)
-	cd $(VARIANT)/cmd ; $(MAKE) all VDEF=$(VDEF) VARIANT=$(VARIANT)
+	cd common/cmd ; $(MAKE) MAKEARGS=$(MAKEARGS) all VDEF=$(VDEF) VARIANT=$(VARIANT)
+	cd $(VARIANT)/cmd ; $(MAKE) MAKEARGS=$(MAKEARGS) all VDEF=$(VDEF) VARIANT=$(VARIANT)
 
 uts::
 	cd $(VARIANT)/uts ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
