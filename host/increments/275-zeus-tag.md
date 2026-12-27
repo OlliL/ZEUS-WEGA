@@ -32,8 +32,8 @@ Floppies of WEGA 3.21 (facts: Known):
 Release:
 
 7. [x] The changelog checked against all commits, its head moved on (ISS-9). Done 2026-12-26, up to `570168b9e`.
-8. [x] The full run (CHECK-4), repeated after a repair until it is green (owner 2026-12-26). Green 2026-12-26 on `570168b9e`.
-9. [x] The images of the release from that commit: `make release`; both systems boot in MAME. Done 2026-12-26: 18 ZIPs from `570168b9e`. All four disks booted in MAME as built from `f49d20bcc`; since then only the version texts of the kernel of WEGA changed, those disks the owner boots.
+8. [x] The full run (CHECK-4), repeated after a repair until it is green (owner 2026-12-26). Green 2026-12-26 on `570168b9e`, again 2026-12-27 on `08b2f4354`.
+9. [x] The images of the release from that commit: `make release`; both systems boot in MAME. Done 2026-12-26: 18 ZIPs from `570168b9e`, again 2026-12-27 from `08b2f4354` (not booted in MAME). All four disks booted in MAME as built from `f49d20bcc`; since then only the version texts of the kernel of WEGA changed, those disks the owner boots.
 
 Acceptance, by the owner alone, before the merge (each takes more than 12 hours, also with `-nothrottle`; Claude never starts them, owner 2026-12-26); from a copy of the disk, MAME writes into it. Before `make`, in the csh (the old compilers are called by name,
 their passes they find themselves): `set path=(/bin /usr/bin /etc /z/oldroot/bin)` and `setenv PATH "/bin:/usr/bin:/etc:/z/oldroot/bin"` (without the directory itself: in `old/sld` a `make` that goes on after a stop links `sld` anew, would start `./sld` and stop with "sld is write protected"; owner's build 2026-12-27):
