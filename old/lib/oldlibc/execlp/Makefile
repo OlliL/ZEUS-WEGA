@@ -1,5 +1,6 @@
 # oldlibc/execlp: the modules of the libraries, made by ../Makefile (target objs); 0_1.s is execlp.s of
 # ../libc before 2.2: it pops 10 bytes (inc r15,#10), 2.2 pops 12 (script 07/82)
+SHELL = /bin/sh
 
 # the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
 # then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the

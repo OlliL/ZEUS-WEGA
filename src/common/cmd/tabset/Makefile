@@ -1,6 +1,7 @@
 # tabset: the tab settings of /usr/lib/tabset (read by tabs): 4.4BSD-Lite's share/tabset/Makefile copies them; the files are those of the root of ZEUS 3.21 (std, vt100: of WEGA too).
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
+SHELL = /bin/sh
 
 PREFIX = /
 

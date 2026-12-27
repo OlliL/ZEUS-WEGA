@@ -1,4 +1,5 @@
 # p8000 is the version on WEGA 3.1
+SHELL = /bin/sh
 
 SA_DIAGS_VERSION = p8000
 PREFIX = /
