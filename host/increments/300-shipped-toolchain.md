@@ -35,7 +35,7 @@ The change to the shipped tools:
 3. [ ] The change of the build (order of the owner, 2026-12-27; the numbers 3a to 3f are the order of the work):
    - 3a. [x] The Makefiles: only cc, scc, cas, ld, sld, as and the libraries of `/lib` and `/usr/lib`; no name of an old compiler, library or header; no SHIPCC. `-DSHIPPED` is set for all, the sources stay as they are. The kernels too, by scc.
    - 3b. [x] checkall: one build per system, the corpora on that very build; no `cmp` with an original, no second tree (V33-4).
-   - 3c. [ ] `checkall.sh -b` until it runs through. Its trees against those of `make shipinstall` of `f7f26cc74`: the same but for dates and the kernels. The owner boots both kernels in MAME.
+   - 3c. [ ] `checkall.sh -b` until it runs through. Its trees against those of `make shipinstall` of `f7f26cc74`: the same but for dates and the kernels. Both kernels booted in MAME (done 2026-12-27; Claude may do it, owner).
    - 3d. [ ] The make process simpler: stage1, stage2, vw, vx, OLDROOT, the stamped crt0, codesz, symcut and the like out. `checkall.sh -b` again.
    - 3e. [ ] The full checkall, still against the originals, when the owner releases it: the state everything later is compared with.
    - 3f. [ ] `#ifdef SHIPPED` resolved; host against native directly in the compiler corpora, also in cchain and scchain, with the sources of `src/wega`, `src/zeus` and the kernels; test programs for the functions of the libraries no program uses; a corpus for taper.
@@ -78,6 +78,8 @@ Beside it, at any time:
 - 2026-12-27: step 3b. checkall builds each system once in a tree of its own, side by side (`selfbuild.sh tools`, `boot`, `make`), and checks only the names of what is installed (`mkexpected.py names`); the corpora of
   the full run take that build. selfbuild.sh, hbin.sh (now with `wrun` and `emu`; wbin.sh is only for `old/`), release.sh, zeus-images.sh, nativebuild.sh and the disk with the sources follow; of these only selfbuild.sh and hbin.sh have run.
   The first `checkall.sh -b` was green: 1817 and 1859 files, no name missing, none too many; 3.5 minutes for both systems.
+- 2026-12-27: step 3c, both systems of that checkall booted in MAME from disks made of its install trees (mkdisk.py; mktape.py and mkzeusdisk.py), multi-user, login, commands, cc and scc with a program each: WEGA
+  `boottest.py` 11 of 11, ZEUS `zeus_boot.py` all commands and halt. zeus_boot.py: `-q` now holds for the boot too (on a busy host fsck of /z was silent for longer than 90 s). Open: the trees against `f7f26cc74`.
 
 - 2026-12-22 (owner, from 270): old versions without users are deleted. 2026-12-25 (owner): all of `old/`, as the end of this increment, which begins with the change to the shipped tools (planned as 290 and
   300, made one the same day).
