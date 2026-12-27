@@ -16,7 +16,9 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-SCC = scc
+# not the scc of the system: that of ZEUS 3.21 UPDATE ends in ld.c with "rbusy: register to be made busy not found" (286);
+# sccvz gives the bytes the scc of 3.21 gave
+SCC = sccvz
 CRT = ../../old/lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)

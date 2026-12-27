@@ -1,7 +1,7 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact: the program is byte-identical, checked by host/tools/checkall.sh), note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "sccvw",
- "binary": "/bin/sld (ZEUS 3.21)",
+ "compiler": "sccvz (sccvx the same), the slibc.a of the libc",
+ "binary": "/bin/sld (ZEUS 3.21 UPDATE)",
  "functions": {
   "delexit": {
    "file": "ld.c",

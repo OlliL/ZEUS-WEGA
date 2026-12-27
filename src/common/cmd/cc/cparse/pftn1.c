@@ -1,7 +1,7 @@
 # include "mfile1"
 
 
-static char sccsid[] = "@(#)pftn1.c\t1.2  8/28/84 - Zilog Inc";
+static char sccsid[] = "@(#)pftn1.c\t1.3  9/24/84 - Zilog Inc";
 
 	/* defines used for getting things off of the initialization stack */
 

@@ -1,6 +1,6 @@
 # include "mfile1"
 
-static char sccsid[] = "@(#)sym1.c\t1.2  8/28/84 - Zilog Inc";
+static char sccsid[] = "@(#)sym1.c\t1.3  11/28/84 - Zilog Inc";
 
 extern int ddebug;
 extern FILE *sfile;	/* the .S file: the symbols for the debugger */
@@ -627,7 +627,8 @@ unhide( p, prev ) register struct symtab *p, *prev; {
 refid( p ) struct symtab *p; { /* note that the symbol p is used: it goes into the .S file */
 	int i, j;
 
-	if( (p->stype&BTMASK) == STRTY && p->sclass != STNAME && (struct symtab *) dimtab[p->sizoff+3] )
+	if( ( ((p->stype&BTMASK) == STRTY && p->sclass != STNAME) || ((p->stype&BTMASK) == UNIONTY && p->sclass != UNAME) ||
+		((p->stype&BTMASK) == ENUMTY && p->sclass != ENAME) ) && (struct symtab *) dimtab[p->sizoff+3] )
 		refid( (struct symtab *) dimtab[p->sizoff+3] );
 	if( !(p->sflags & SREF) ){
 		p->sflags |= SREF;

@@ -110,7 +110,7 @@ int16_t bseg;
 int16_t maxseg;
 struct rlent *rltab;
 int16_t rlcnt;
-char liblist[2048];
+char liblist[4096];
 struct areas areas[5];
 char secspec;
 char secflg[128][5];

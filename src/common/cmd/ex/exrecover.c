@@ -74,11 +74,7 @@ main(argc, argv)
 	/*
 	 * If given only a -r argument, then list the saved files.
 	 */
-#ifdef SHIPPED		/* the shipped cc takes a string constant as a condition for 0 */
-	if (argc == 2 && strcmp(argv[1], "-r") == 0) {
-#else
 	if (argc == 2 && eq(argv[1], "-r")) {
-#endif
 		listfiles(mydir);
 		exit(0);
 	}

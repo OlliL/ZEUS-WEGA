@@ -1,5 +1,5 @@
 /*
- * cc, scc - the C compiler drivers (Zilog's driver.c 1.4)
+ * cc, scc - the C compiler drivers (Zilog's driver.c 1.5)
  *
  * Reconstructed from /bin/cc of ZEUS 3.21, byte-identical; /bin/scc is the same file. Called by a name that ends in scc,
  * or with -Z, it runs the segmented passes (seg(): scparse, scodgen, spopt, sld, slibc.a, scrt0.o, ...).
@@ -16,7 +16,7 @@
  *  - several functions and variables are never used (closeout, nonempty, cantopen, any, cbuf, xflags, libp, ...); they are
  *    kept because they are part of the binary. error1/error2 and fatal1/fatal2 are two identical pairs of functions.
  */
-static char sccsid[] = "@(#)driver.c\t1.4  8/31/84 - Zilog Inc";
+static char sccsid[] = "@(#)driver.c\t1.5  10/19/84 - Zilog Inc";
 
 #include <stdio.h>
 #include <ctype.h>

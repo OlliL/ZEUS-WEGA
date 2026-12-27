@@ -151,7 +151,7 @@ extern char ftitle[];
 extern FILE *strfile;	/* the .T file: the string constants until the data are written (vinit1 putstrs) */
 extern char *tmperr;
 # define HASHSZ 64	/* WEGA: the hash chains of the symbol table */
-# define NTABSZ 6500	/* WEGA: the name table */
+# define NTABSZ 20000	/* WEGA: the name table */
 extern FILE *outfile;	/* WEGA: the .I file (for codgen) */
 extern FILE *dfile;	/* WEGA: the .D file (data and strings) */
 extern FILE *sfile;	/* WEGA: the .S file (symbols for the debugger) */
@@ -250,7 +250,7 @@ extern int asavbc[], *psavbc;
 
 # define BCSZ 150 /* size of the table to save break and continue labels */
 # define SYMTSZ 500 /* WEGA: only the limit of chkstr */
-# define DIMTABSZ 950 /* size of the dimension/size table (WEGA: the bss of /lib/cparse) */
+# define DIMTABSZ 5000 /* size of the dimension/size table (WEGA: the bss of /lib/cparse) */
 # define PARAMSZ 175 /* size of the parameter stack */
 # define SWITSZ 300 /* size of switch table (WEGA: the bss of /lib/cparse) */
 
@@ -300,7 +300,7 @@ struct ref { long r_id; char r_flag; };
 GLOBAL struct symtab *curftn;
 GLOBAL int asavbc[BCSZ];
 GLOBAL int instruct;
-/* extern char ntab[6500]; (WEGA): host: ntab is defined above */
+/* extern char ntab[NTABSZ]; (WEGA): host: ntab is defined above */
 GLOBAL int brklab;
 GLOBAL int stwart;
 GLOBAL int contlab;

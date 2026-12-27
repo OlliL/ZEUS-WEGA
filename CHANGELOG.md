@@ -30,9 +30,9 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **clear** (new): clears the screen of the terminal.
 - **code**: the option `-o` shows the codes in octal.
 - **codgen**, **scodgen**: Fortran functions with several entries (`-F`); functions with up to 119 parameters (WEGA 3.1: 10); more room for the names of a source file.
-- **cparse**, **scparse**: string constants of up to 800 bytes (WEGA 3.1: 512); more parameters, local variables and nested loops in a function; `-f` names the source file for the messages.
+- **cparse**, **scparse**: string constants of up to 800 bytes (WEGA 3.1: 512); three times the room for the names of a source file (20000 bytes) and 5000 entries for arrays and structures (WEGA 3.1: 1000); more parameters, local variables and nested loops in a function; `-f` names the source file for the messages.
 - **cpio**: the option `-h` reads an archive with binary headers from a machine with the other byte order.
-- **cpp**: names differ up to the 64th character (WEGA 3.1: the 8th).
+- **cpp**: names differ up to the 64th character (WEGA 3.1: the 8th). Up to 3000 names can be defined (WEGA 3.1: 1000), with 32000 bytes for their texts (WEGA 3.1: 16000).
 - **ct**: the option `-V` for a Vadic dialer.
 - **cu**: a telephone number may hold the letter `V`, as in `ATDV...`.
 - **datem**: accepts the years from 1970 on (WEGA 3.1: from 1981 on).
@@ -97,8 +97,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - (WEGA only) **cc**, **scc**: the option `-F` is gone, the P8000 has no floating point processor. (ZEUS: it runs `/z/bin/lib/fas` and links libfpc.a and libfp.a.)
 - **ckpacct**: starts a new `/usr/adm/pacct` when the file has 1000 blocks (WEGA 3.1: 800).
 - **codgen**, **scodgen**: a file name as argument is an error; after a fatal error the exit status is 3 (WEGA 3.1: 64).
-- **cparse**, **scparse**: a static variable without an initial value takes no room in the object file any more (it goes to `.bss`); the table for
-  arrays and structures has 950 entries (WEGA 3.1: 1000).
+- **cparse**, **scparse**: a static variable without an initial value takes no room in the object file any more (it goes to `.bss`).
 - **csh**: `setenv` refuses more than 4000 bytes of environment ("Would exceed string limit"); control characters are written as they are (WEGA 3.1: `^X`); a special character in a
   variable of the environment does not end the shell at its start.
 - **cu**: a telephone number is ended with a carriage return (WEGA 3.1: `<`).
@@ -147,6 +146,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **cas**: r0 as index or base register and rr0 as base or indirect register are refused, the processor cannot do this; a comment without an end gives an error (WEGA 3.1 ran for ever);
   an operator with operands of the wrong type no longer crashes the assembler behind its message ([#513]); `^O` of a constant gives the constant ([#554]); a long name of certain lengths
   took one entry too many in the symbol table.
+- **cc**, **scc**: a string constant used as a condition is true (`if (p && "abc")`; WEGA 3.1: false; [#555]); `f() >= 0` and `f() < 0` with an unsigned `f` call the function (WEGA 3.1: the call was left out).
 - **codgen**, **scodgen**: two values were missing when the end of a function was generated ([#190]); a test that could never be true is gone, without a visible effect ([#189]).
 - **cparse**, **scparse**: `typedef void NAME;` and `->` behind an array of structures are accepted; an octal constant too large for 16 bits is always a long; a structure that is used
   but never defined no longer gets members in the symbol table ([#178]); `!` no longer looks at a second operand it does not have ([#153]).
@@ -173,7 +173,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **ranlib**: long names are entered in the table of an archive ([#64]).
 - **rm** `-i` without a file: the question for a directory names it ([#65], [#223]).
 - **rmchg**, **rmdel**, **cdc**: the owner of the file or of the directory may change the delta of another user (WEGA 3.1: only who owns both).
-- **sld**: long symbol names are counted as in the object file; the list of archive members has 512 entries (WEGA 3.1: 256), and one too many is an error; a link that gives no segment at all no longer ends with a memory fault.
+- **sld**: long symbol names are counted as in the object file; the list of archive members has 1024 entries (WEGA 3.1: 256), and one too many is an error; a link that gives no segment at all no longer ends with a memory fault.
 - **uucp**, **uux**, **uucico**: a copy into a directory no longer takes away the right to enter the directory ([#403]).
 - **uuname**: the usage message gives its right name (WEGA 3.1: uunames).
 - **whois**: the message about a wrong field name shows the name ([#562]).
@@ -183,7 +183,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation and makes no file ([#640]). Make the file first, then `admin -aNAME s.FILE`.
 - **admin**, **cdc**, **prs**, **rmchg**, **rmdel**: when the names of the files come from the standard input (`-`), an empty line ends the list: the files behind it are left out without a message ([#621]).
 - **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596]). With the passes named it works (`-Bdir/ -ap0` for cpp and cparse).
-- **cc**, **scc**: a static `int`, `long` or pointer without a value, declared behind a static `char` (or an array of `char` with an odd number of elements), can overlap the variable in front of it: setting one changes the other ([#755]). Declare the `char` variables last, or give them an even number of elements.
+- **cc**, **scc**: `t[n] = *p` with structures stops the compiler with "rbusy: register to be made busy not found on rslist" when `p` is a register variable; in rare cases `*q = *p++` does so too ([#760]). Declare `p` without `register`.
+- **cc**, **scc**: the compiler never ends when a structure has a union or enum member with the name of a structure declared behind it (`struct a { union { int q; } v; }; struct v { ... } v;`), as `v` in `<s.out.h>` ([#761]). Give one of them another name.
 - **man** `-w`: the path is printed without the `/` behind the directory (`/usr/manman1/ls.1`; [#617]).
 - **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault ([#679]).
 - **su** `-`: for a user whose shell has a path of 14 characters or more, the environment is damaged and the shell may not run ([#613]).
@@ -395,6 +396,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#449]: https://github.com/OlliL/ZEUS-WEGA/issues/449
 [#513]: https://github.com/OlliL/ZEUS-WEGA/issues/513
 [#554]: https://github.com/OlliL/ZEUS-WEGA/issues/554
+[#555]: https://github.com/OlliL/ZEUS-WEGA/issues/555
 [#560]: https://github.com/OlliL/ZEUS-WEGA/issues/560
 [#562]: https://github.com/OlliL/ZEUS-WEGA/issues/562
 [#563]: https://github.com/OlliL/ZEUS-WEGA/issues/563
@@ -422,5 +424,6 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#739]: https://github.com/OlliL/ZEUS-WEGA/issues/739
 [#747]: https://github.com/OlliL/ZEUS-WEGA/issues/747
 [#754]: https://github.com/OlliL/ZEUS-WEGA/issues/754
-[#755]: https://github.com/OlliL/ZEUS-WEGA/issues/755
 [#757]: https://github.com/OlliL/ZEUS-WEGA/issues/757
+[#760]: https://github.com/OlliL/ZEUS-WEGA/issues/760
+[#761]: https://github.com/OlliL/ZEUS-WEGA/issues/761

@@ -342,7 +342,7 @@ void middle(void)
 			if (t8 != 0) {
 				t8 = (t8 + 1) & 0xfffe;
 				t4 = comsize + t8;
-				if (t4 > 0x10000L || flg == 0) {
+				if (t4 > 0xfffeL || flg == 0) {
 					if (nblk >= maxblk)
 						error(2, "pass one segment table overflow -- Try -Ap option");
 					comsize = 0;

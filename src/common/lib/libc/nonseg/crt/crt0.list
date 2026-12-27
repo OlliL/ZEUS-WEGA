@@ -281,7 +281,7 @@ plzsys	-			usr/bin/plzsys	zilog
 plzcg	-			usr/bin/plzcg	zilog
 as	-			bin/as	zilog
 # segmented start-up code (scrt0.s.in): name, pad, revision, stamp, path, template, segment of _environ
-sld	COPR. 1981 ZILOG INC.	3.21	08/07/84 00:05:19	bin/sld	scrt0	2
+sld	COPR. 1981 ZILOG INC.	3.21	01/21/85 00:05:21	bin/sld	scrt0	2
 ps	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:19	bin/ps	scrt0	0
 pstat	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:19	bin/pstat	scrt0	0
 xstr	COPR. 1981 ZILOG INC.	3.1	11/01/82 00:05:05	usr/bin/xstr	stamp1

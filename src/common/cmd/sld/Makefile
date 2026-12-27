@@ -1,6 +1,6 @@
 # sld: the segmented loader of ZEUS 3.21, byte-identical with /bin/sld.
 #
-#   make link        sld, linked with the slibc.a of ZEUS 3.21 (old/lib/slibc-v16.a)
+#   make link        sld, linked with the slibc.a of the system (../../lib/libc)
 #   (sldo, the old sld of the old compilers, is in ../../../../old/sld)
 #   make install PREFIX=dir
 #   make clean
@@ -17,14 +17,14 @@ CPPFLAGS = $(INC)
 CC = ccvw
 SHELL = /bin/sh
 
-SCC = sccvw
+SCC = sccvz
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
 LDBIN = sldvw
 CAS = casvw
-LIBC = ../../../../old/lib/slibc-v16.a
+LIBC = ../../lib/libc/build/seg/slibc.a
 CFLAGS = -O
 PREFIX = /
 STRIP = strip

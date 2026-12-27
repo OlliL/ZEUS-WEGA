@@ -2,15 +2,6 @@
 # fails on a file in here that is identical now, and on one not in here that is not. Without the devices and the lists .contents (host/tools/zeuscmp.py).
 # What only WEGA has is not installed by the ZEUS build (VARIANT in the Makefiles).
 # Since 280: what the update changes or adds (host/tools/zeusupdate.py -c); 3.21 itself had none since 2026-12-26 (checkall.sh -b with CHECK_ZEUS=3.21).
-bin/cas
-bin/cc
-bin/scc
-bin/sld
-lib/codgen
-lib/cparse
-lib/cpp
-lib/scodgen
-lib/scparse
 usr/bin/delta
 usr/bin/get
 usr/bin/prs

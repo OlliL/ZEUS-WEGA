@@ -1,7 +1,7 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand).",
  "compiler": "ccvz",
- "binary": "/lib/cpp (ZEUS 3.21)",
+ "binary": "/lib/cpp (ZEUS 3.21 UPDATE)",
  "functions": {
   "sayline": {
    "file": "cpp.c",
@@ -214,7 +214,7 @@
    "status": "exact"
   }
  },
- "measured_at": "increment 210, 2026-12-22: cmp equal with ZEUS_ROOT/lib/cpp",
+ "measured_at": "increment 286, 2026-12-27: cmp equal with ZEUS_ROOT/lib/cpp",
  "coverage": {
   "measured": "2026-12-25",
   "reached": 2721,

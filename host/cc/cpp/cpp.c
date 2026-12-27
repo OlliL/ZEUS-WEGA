@@ -1,4 +1,4 @@
-static char sccsid[] __attribute__((unused)) = "@(#)cpp.c\t1.2  8/27/84 - Zilog Inc";
+static char sccsid[] __attribute__((unused)) = "@[$]cpp.c\t1.7  02/11/85 12:00:50 Copr. 1981 Zilog Inc.";
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -101,7 +101,7 @@ char t21[ALFSIZ],t22[ALFSIZ],t23[ALFSIZ+8];
 #define bob(a) (pbeg>=(a))
 
 
-# define SBSIZE 16000
+# define SBSIZE 32000
 extern char sbf[];
 char	*savch	= sbf;
 
@@ -125,8 +125,8 @@ int tgpscan;	/* flag for dump(); */
 STATIC	int	fin	= STDIN;
 STATIC	FILE	*fout;		/* = stdout, set in main */
 STATIC	int	nd	= 1;
-STATIC	int	sayflag	= 0;	/* WEGA: an escaped newline in a quotation: sayline at the next line */
-STATIC	int	bflag	= 0;	/* WEGA: the lines in the form of LINE */
+STATIC	int	needsay	= 0;	/* WEGA: an escaped newline in a quotation: sayline at the next line */
+STATIC	int	basicflag	= 0;	/* WEGA: the lines in the form of LINE */
 # define NPREDEF 20
 extern char *prespc[];
 STATIC	char **predef = prespc;
@@ -173,7 +173,7 @@ static jmp_buf env;
 # define LINEFORM	"# %d %s\n"
 # define ERRFORM	"*%c*   %s, line "
 # else
-# define symsiz 1000
+# define symsiz 3000
 # define LINEFORM	"# %d \"%s\"\n"
 # define ERRFORM	"*%c*   \"%s\", line "
 # endif
@@ -234,7 +234,7 @@ int flslvl;
 static void
 sayline(void) {
 	if (pflag==0) {
-		if (bflag==0) fprintf(fout, LINEFORM, lineno[ifno], fnames[ifno]);
+		if (basicflag==0) fprintf(fout, LINEFORM, lineno[ifno], fnames[ifno]);
 		else fprintf(fout, "\tLINE %d \"%s\"\n", lineno[ifno], fnames[ifno]);
 	}
 }
@@ -459,7 +459,7 @@ again:
 			if (p[-1]==quoc) break;
 			if (p[-1]=='\n') {--p; break;} /* bare \n terminates quotation */
 			if (p[-1]=='\\') for (;;) {
-				if (*p++=='\n') {++lineno[ifno]; sayflag=1; break;} /* escaped \n ignored */
+				if (*p++=='\n') {++lineno[ifno]; needsay=1; break;} /* escaped \n ignored */
 				if (eob(--p)) p=refill(p);
 				else {++p; break;}
 			} else if (eob(--p)) p=refill(p);
@@ -470,7 +470,7 @@ again:
 		++lineno[ifno]; if (isslo) {state=LF; return(p);}
 prevlf:
 		state=BEG;
-		if (sayflag) {inp=p; dump(); sayline(); sayflag=0;}
+		if (needsay) {inp=p; dump(); sayline(); needsay=0;}
 		for (;;) {
 			if (*p++=='#') return(p);
 			if (eob(inp= --p)) p=refill(p);
@@ -1090,7 +1090,7 @@ main(int argc, char **argv)
 				case 'P': pflag++;
 				case 'E': continue;
 				case 'R': ++rflag; continue;
-				case 'B': ++bflag; continue;
+				case 'B': ++basicflag; continue;
 				case 'C': passcom++; continue;
 				case 'D':
 					if (predef>prespc+NPREDEF) {
