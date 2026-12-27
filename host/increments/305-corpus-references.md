@@ -23,6 +23,9 @@ expectation where everybody can see it (V33-7).
   again from the tree. The results are 66 MB as stored one by one, 278 MB as text. Files left behind are already only size and crc32 there. The texts of the steps, each different one once, as one xz per program: 8.0 MB,
   the file lists 1.0 MB. Of this the compiler chain takes 7.6 + 0.7 MB (gopt 4.0, scodgen 1.6, codgen 1.6), all other programs (about 360) 0.4 + 0.2 MB (5.6 MB of text). So the size is no obstacle, but every
   new recording adds to the history, and the compiler corpora take the sources of the tree: their expectations are out of date with every change of a source.
+- A frozen set of inputs for the compiler chain is worth what it covers of the passes (owner 2026-12-27). Measured with gcov on the host passes, cc plain, -O, -O3 and scc -O, -O3, lines / branches reached:
+  by the 51 sources of `compare/cparse/cases` cparse 83/70 %, codgen 80/70, popt 86/76, gopt 67/59; with all 1286 C sources of the tree 87/77, 83/74, 90/81, 68/62. The tree adds little: the gaps need sources written
+  or generated for them. Not in these numbers: the own cases of the corpora of cas (58/41 here), cpp (64/62) and gopt (its levels 1, 2, 4), and runs that were stopped at 30 s (18 of 6685).
 - `cases/`, `tests.txt` and the marks `differs.SYSTEM.json` are in git already (`compare/`: 17 MB).
 
 ## Steps
