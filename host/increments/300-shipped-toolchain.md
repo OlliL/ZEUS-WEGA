@@ -37,7 +37,7 @@ The change to the shipped tools:
    - 3b. [x] checkall: one build per system, the corpora on that very build; no `cmp` with an original, no second tree (V33-4).
    - 3c. [x] `checkall.sh -b` until it runs through. Its trees against those of `make shipinstall` of `f7f26cc74`: the same but for dates and the kernels. Both kernels booted in MAME (done 2026-12-27; Claude may do it, owner).
    - 3d. [x] The make process simpler: stage1, stage2, vw, vx, OLDROOT, the stamped crt0, codesz, symcut and the like out. `checkall.sh -b` again.
-   - 3e. [ ] The full checkall, still against the originals, when the owner releases it: the state everything later is compared with.
+   - 3e. [x] (2026-12-27) The full checkall, still against the originals, when the owner releases it: the state everything later is compared with.
    - 3f. [ ] `#ifdef SHIPPED` resolved (done 2026-12-27); host against native directly in the compiler corpora, also in cchain and scchain, with the sources of `src/wega`, `src/zeus` and the kernels; test programs for the functions of the libraries no program uses; a corpus for taper.
 4. [ ] The programs written in odd forms only for an old compiler (S-ODD-FORM): which are written plainly again (owner decides).
 5. [ ] remote, local, getfile, putfile: one source again (owner 2026-12-25). For 3.21 `src/common/cmd/remote/usr.src/` holds copies of the four `.c` for `/usr/src`, because ZEUS delivers there another SCCS line
@@ -90,6 +90,9 @@ Beside it, at any time:
   through cpp. Built beside the full run of 3e (`NAME=33f`, both green), its install trees against those of that run: 1816 of 1817 and 1858 of 1859 files byte for byte the same, the kernels too. The one:
   `learn/ftuser/count`, whose rule never passed `-DSHIPPED`; it now ends with status 0 (before: 6, what printf left). Open: comments naming old compilers where they explain an odd form (step 4), the
   words "shipped build" in `compare/README.md` (305).
+- 2026-12-27: step 3e, the full checkall against the originals: both systems built, the installed files as expected, all 382 corpora run, 379 of them without a difference. Five cases differed: csh tty-mail, cu debug-session and
+  no-answer, uucico called-debug (the original itself not the same twice) and called-callback. The machine was under a load of 40 then. Each run alone three times on the same build, without the store: identical on both systems
+  every time. So all corpora hold; the run itself ended as FAILED.
 
 - 2026-12-22 (owner, from 270): old versions without users are deleted. 2026-12-25 (owner): all of `old/`, as the end of this increment, which begins with the change to the shipped tools (planned as 290 and
   300, made one the same day).
