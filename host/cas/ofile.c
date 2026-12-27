@@ -331,18 +331,18 @@ osymout(void)
 	hdr.s_syms = n * NLISTSZ;
 }
 
-/* append a file to the object file */
+/* append a file to the object file: word by word, as the native cas does, so an odd last byte is left out */
 static void
 append(FILE *f, const char *name)
 {
-	int c;
+	char w[2];
 
 	if (fseek(f, 0L, SEEK_SET) == -1) {
 		perror(name);
 		done(-1);
 	}
-	while ((c = getc(f)) != EOF) {
-		if (putc(c, outf) == EOF) {
+	while (fread(w, 2, 1, f) == 1) {
+		if (fwrite(w, 2, 1, outf) != 1) {
 			perror(outname);
 			done(-1);
 		}
