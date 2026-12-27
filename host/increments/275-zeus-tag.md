@@ -36,7 +36,7 @@ Release:
 9. [x] The images of the release from that commit: `make release`; both systems boot in MAME. Done 2026-12-26: 18 ZIPs from `570168b9e`. All four disks booted in MAME as built from `f49d20bcc`; since then only the version texts of the kernel of WEGA changed, those disks the owner boots.
 
 Acceptance, by the owner alone, before the merge (each takes more than 12 hours, also with `-nothrottle`; Claude never starts them, owner 2026-12-26); from a copy of the disk, MAME writes into it. Before `make`, in the csh (the old compilers are called by name,
-their passes they find themselves): `set path=(. /bin /usr/bin /etc /z/oldroot/bin)` and `setenv PATH ":/bin:/usr/bin:/etc:/z/oldroot/bin"`:
+their passes they find themselves): `set path=(/bin /usr/bin /etc /z/oldroot/bin)` and `setenv PATH "/bin:/usr/bin:/etc:/z/oldroot/bin"` (without the directory itself: in `old/sld` a `make` that goes on after a stop links `sld` anew, would start `./sld` and stop with "sld is write protected"; owner's build 2026-12-27):
 
 10. [ ] The native build of WEGA in MAME, from disk 2 of the release, in `/z/src`: `make OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
 11. [ ] The native build of ZEUS in MAME, from the disk `zeus-3.21-src`, in `/z/src`: `make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
