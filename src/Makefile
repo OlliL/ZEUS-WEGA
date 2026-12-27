@@ -28,6 +28,7 @@
 #
 # OLDROOT: where the old compilers go (bin/ccvN, lib/vN/, lib/old/cas); with OLDROOT=dir dir/bin must be in PATH, the drivers find
 # their passes relative to their own directory. PREFIX: the root of make install.
+SHELL = /bin/sh
 
 VARIANT = wega
 VDEF = -DWEGA

@@ -3,6 +3,7 @@
 # source in System III, Plexus or 4.4BSD: they are the files of the WEGA root.
 #
 #   make install PREFIX=dir    install below dir/usr/pub (mode 644)
+SHELL = /bin/sh
 
 PREFIX = /
 

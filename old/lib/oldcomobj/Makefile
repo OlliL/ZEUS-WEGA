@@ -7,6 +7,7 @@
 #
 #   make              ../comobj-v1.a
 #   make clean
+SHELL = /bin/sh
 
 # the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
 # then the common ones, behind the old headers; SRCTOP: the way to src

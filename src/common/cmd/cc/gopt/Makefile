@@ -18,6 +18,7 @@
 # with a table entry, -z 127 and the flag 0x21. So gopt is linked by sldo (src/cmd/sld: make old, an old sld whose stack segment of
 # -Ms without contents gets no table entry), installed to OLDROOT/bin/sldo by stage2 of src/Makefile.
 # The compiler is sccvc by measurement (compare/gopt/findings.json), not the one of the date (v1).
+SHELL = /bin/sh
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,

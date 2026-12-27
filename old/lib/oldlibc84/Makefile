@@ -6,6 +6,7 @@
 #
 #   make        ../libc-v22.a
 #   make clean
+SHELL = /bin/sh
 
 # the headers of src, never those of the system that builds (increment 210); SRCTOP: the way to src
 SRCTOP = ../../../src

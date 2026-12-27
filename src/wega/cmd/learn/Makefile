@@ -4,6 +4,7 @@
 # before each text: does nothing, a place for a command that clears the screen).
 #
 #   make install PREFIX=dir    install below dir/z/learn
+SHELL = /bin/sh
 
 # the headers of src, never those of the system that builds (increment 210)
 VARIANT = wega

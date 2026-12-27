@@ -2,6 +2,7 @@
 # ../../../common/cmd/learn with the other courses. WEGA has them in German: ../../../wega/cmd/learn
 #
 #   make install PREFIX=dir    install below dir/usr/lib/learn
+SHELL = /bin/sh
 
 PREFIX = /
 COURSES = C editor files morefiles

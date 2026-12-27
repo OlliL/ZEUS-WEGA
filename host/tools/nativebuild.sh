@@ -10,6 +10,8 @@
 # 2. make ... all install in /z/src, the call of increment 275 (LOG: DIR/make.log)
 #    -e: the native make hands the macros of its command line down to the makes it starts only so; GNU make always does. Without it VARIANT and VDEF
 #    of ZEUS are lost in the directories below. SHELL: with -e that of the environment (csh) would hold.
+#    The environment has SHELL=/bin/csh, as at the login of the owner; WEGA is made without -e: a Makefile without SHELL = /bin/sh is run by csh
+#    then, whose || and && are the wrong way round.
 # 3. /z/install against host/release/expected-*321.csv (nativecmp.py, DIR/check.txt)
 # 4. the same make once more: a build that goes on after a stop (DIR/again.log), and the list again
 # GOALS="check stage1": other targets, then without 3. Exit status 0 when all of it holds.
@@ -18,7 +20,7 @@ HERE=`cd "\`dirname "$0"\`" && pwd`
 sys=$1 tree=$2 d=${3:-/tmp/wega_native.$1}
 case $sys in
 wega)	vars= ;;
-zeus)	vars='VARIANT=zeus VDEF=-DZEUS' ;;
+zeus)	vars='-e SHELL=/bin/sh VARIANT=zeus VDEF=-DZEUS' ;;
 *)	sed -n 6,14p "$0" >&2; exit 2 ;;
 esac
 [ -x "$tree/bin/make" ] || { echo "nativebuild: $tree is no install tree (make -C host checkall NAME=x CHECK_KEEP=1)" >&2; exit 2; }
@@ -52,8 +54,8 @@ fi
 run()	# run LOG: the make of the owner
 {
 	chmod -R u+w "$R/z/install"	# root writes over a file of mode 400 (pb.image), the user of the emulator does not
-	(cd "$R" && "$d/emu" -r "$R" -e PATH=/bin:/usr/bin:/etc:/z/oldroot/bin -e HOME=/ /bin/sh -c \
-		"cd /z/src ; exec make -e SHELL=/bin/sh $vars OLDROOT=/z/oldroot PREFIX=/z/install ${GOALS:-all install}") > "$1" 2>&1 < /dev/null
+	(cd "$R" && "$d/emu" -r "$R" -e PATH=/bin:/usr/bin:/etc:/z/oldroot/bin -e HOME=/ -e SHELL=/bin/csh /bin/sh -c \
+		"cd /z/src ; exec make $vars OLDROOT=/z/oldroot PREFIX=/z/install ${GOALS:-all install}") > "$1" 2>&1 < /dev/null
 	rc=$?
 	[ $rc = 0 ] || { echo "nativebuild $sys: make stopped ($rc), see $1:"; tail -12 "$1" | cut -c1-300; return 1; }
 }
