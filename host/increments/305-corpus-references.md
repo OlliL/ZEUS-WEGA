@@ -26,8 +26,8 @@ expectation where everybody can see it (V33-7).
 - A frozen set of inputs for the compiler chain is worth what it covers of the passes (owner 2026-12-27). Measured with gcov on the host passes, cc plain, -O, -O3 and scc -O, -O3, lines / branches reached:
   by the 51 sources of `compare/cparse/cases` cparse 83/70 %, codgen 80/70, popt 86/76, gopt 67/59; with all 1286 C sources of the tree 87/77, 83/74, 90/81, 68/62. The tree adds little: the gaps need sources written
   or generated for them. Not in these numbers: the own cases of the corpora of cas (58/41 here), cpp (64/62) and gopt (its levels 1, 2, 4), and runs that were stopped at 30 s (18 of 6685).
-- Where the 382 corpora take their inputs from (2026-12-27, read from their corpus.py). Own cases (`cases/`, `tests.txt`, text made by the corpus itself): all but 13. From the sources of the tree: as, cas, cpp,
-  cparse, scparse, gopt, codgen, scodgen, popt, spopt, cchain, scchain, plzcg (besides own cases); learn reads its `messages.h`.
+- Where the 382 corpora take their inputs from (2026-12-27, read from their corpus.py). Own cases (`cases/`, `tests.txt`, text made by the corpus itself): all but 14. From the sources of the tree: as, cas, cpp,
+  cparse, scparse, gopt, codgen, scodgen, popt, spopt, cchain, scchain, plzsys, plzcg (the last two besides own cases); learn reads its `messages.h`.
 - A second way in: files of the system root. 37 corpora name some (INPUT_FILES, ROOT_FILES): `libc.a` and `slibc.a` (ld, sld, gld, ar, lorder, objsu, prof, slink ...), programs as test objects (`bin/sync`, `bin/echo`: objdu,
   objhdr, prom, strings ...), `/usr/include` (cpp, cparse), `tmac.an` (nroff, troff), the compiler (adb, fc, fsc). Others may read such files without naming them (the rootlog of a result shows it). With our own root in place of the
   original these change with every repair of 310, and the expectations with them: such a file has to become a fixed one of the case.
@@ -51,5 +51,16 @@ expectation where everybody can see it (V33-7).
 
 - 2026-12-27 (owner): the expectations against ZEUS and WEGA 3.21 end; they are checked into git, in a form that does not make it huge.
 - 2026-12-27 (owner): the frozen inputs of the compiler chain are taken with the coverage they have now (about 80 % of the branches); 305 fixes no issues; the coverage is raised again in 315, when the faults are fixed (310).
+- 2026-12-27 (owner): no corpus uses a file of a root or a source of the tree. The compiler chain, as and plzcg get generated inputs, collected in `tmp/compiler-set` first; the programs, objects and libraries the cases
+  work on are made once by us and checked in with the cases. Until the full run of 300 (3e) is through, with what has to be repeated of it, they stay in `tmp/` and nothing in `compare/` changes.
+- 2026-12-27, the generated inputs, measured (`tmp/compiler-set`, not in git yet; 853 files, 4.7 MB on the disk, 230 KB as one tar.xz). No source of the tree, no file of a root. Branches (lines) of the host programs reached, gcov:
+
+  | cpp | cparse | scparse | gopt | codgen | scodgen | popt | spopt | cas | as | plzsys | plzcg |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | 88.3 (91.0) | 82.4 (92.2) | 82.1 (92.0) | 85.9 (90.9) | 79.6 (86.3) | 78.2 (85.7) | 80.1 (88.5) | 79.7 (88.3) | 78.0 (89.2) | 85.6 (91.9) | 89.4 (95.2) | 82.2 (91.7) |
+
+  How they came about: random programs and changed ones (`tools/gen.py`, `tools/genplz.py`), and for PLZ those of `asgen.py` and `plzgen.py`; a file is kept when it reaches a branch no other does.
+  Each run was made with the host program and with the native one of 3.3; where the two differ it does not count (`tools/skip.PASS`), except plzcg and the messages of plzsys: there the differences are the kinds `plzhost.py`
+  names, and the addresses of the tree in the listing of plzcg `-t`. They differ nearly always on rejected input: #62 (cas), #503 (codgen `-R`), #507 (plzsys, LONG for the Z80).
 
 ## Log
