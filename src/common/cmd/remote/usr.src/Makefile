@@ -65,7 +65,7 @@ SUIDB = and must be setuid bin
 INCL = /usr/include
 
 # Cflags
-CFLAGS = -O -DSHIPPED
+CFLAGS = -O -s
 
 #
 # the following definitions are local to this Makefile
