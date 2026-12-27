@@ -74,6 +74,6 @@ tape: $(PROGS)
 install:
 
 clean:
-	rm -f $(PROGS) *.o
+	rm -f $(PROGS) conf.o ct.o cvt.o md.o misc.o mt.o samkfs.o sarestor.o sawbz.o sio.o smd.o srt0.o str.o SYS.o zd.o
 
 .PHONY: all tape install clean

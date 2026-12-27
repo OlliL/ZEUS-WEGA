@@ -78,6 +78,6 @@ fdfopen/0_1.o: ../../../src/common/lib/libPW/fdfopen.c
 
 clean:
 	rm -f ../libPW-v1.a ../libPW-v2.a xalloc/0_1.o regcmp/0_1.o fdfopen/0_1.o cat/0_1.o regex/0_1.o repl/0_1.o
-	rm -f build/*.o build/*.c
+	for f in $(MODS) ; do rm -f build/$$f.o build/$$f.c ; done
 
 .PHONY: all clean

@@ -134,11 +134,13 @@ install: all
 	sh ../../../mkdirs.sh $(GDIR)/quiz.k $(GDIR)/lib
 	chmod 755 $(GDIR) $(GDIR)/quiz.k $(GDIR)/lib
 	for g in $(GAMES) ; do rm -f $(GDIR)/$$g ; cp $$g $(GDIR)/$$g ; $(STRIP) $(GDIR)/$$g ; chmod 755 $(GDIR)/$$g ; done
-	cp quiz.k/* $(GDIR)/quiz.k ; if [ $(VARIANT) = wega ]; then sed 's;/usr/games;/z/games;' quiz.k/index > $(GDIR)/quiz.k/index ; fi ; chmod 644 $(GDIR)/quiz.k/*
+	for n in `ls quiz.k` ; do cp quiz.k/$$n $(GDIR)/quiz.k/$$n ; done ; if [ $(VARIANT) = wega ]; then sed 's;/usr/games;/z/games;' quiz.k/index > $(GDIR)/quiz.k/index ; fi ; for n in `ls quiz.k` ; do chmod 644 $(GDIR)/quiz.k/$$n ; done
 	cp lib/fortunes $(GDIR)/lib/fortunes ; chmod 664 $(GDIR)/lib/fortunes
 
 clean:
-	rm -f $(GAMES) vdef codesz *.o crt0-*.s wump.s wump.t hangman.s hangman.t
+	rm -f $(GAMES) vdef codesz arithmetic.o backgammon.o craps.o fortune.o hangman.o quiz.o vhm.init.o vhm.o vhm.strings.o wump.o \
+		crt0-backgammon.o crt0-backgammon.s crt0-craps.o crt0-craps.s crt0-fortune.o crt0-fortune.s crt0-hangman.o crt0-hangman.s \
+		crt0-quiz.o crt0-quiz.s crt0-vhm.o crt0-vhm.s wump.s wump.t hangman.s hangman.t
 
 # vdef is made new when the system changes: the paths differ (/usr/games, WEGA: /z/games)
 vdef: FORCE

@@ -463,6 +463,9 @@ clean:
 		exrecover.s
 	rm -f yex.c yex_addr.c yex_cmds.c yex_cmds2.c yex_cmdsub.c yex_data.c yex_get.c yex_io.c yex_put.c yex_re.c yex_set.c yex_subr.c yex_temp.c \
 		yex_tty.c yex_unix.c yex_v.c yex_vadj.c yex_vget.c yex_vmain.c yex_voper.c yex_vops.c yex_vops2.c yex_vops3.c yex_vput.c yex_vwind.c yprintf.c
-	rm -f $(ZFILES) x*.i
+	rm -f $(ZFILES)
+	rm -f xex.i xex_addr.i xex_cmds.i xex_cmds2.i xex_cmdsub.i xex_data.i xex_get.i xex_io.i xex_put.i xex_re.i \
+		xex_set.i xex_subr.i xex_temp.i xex_tty.i xex_unix.i xex_v.i xex_vadj.i xex_vget.i xex_vmain.i xex_voper.i \
+		xex_vops.i xex_vops2.i xex_vops3.i xex_vput.i xex_vwind.i xprintf.i
 
 .PHONY: all objects install clean
