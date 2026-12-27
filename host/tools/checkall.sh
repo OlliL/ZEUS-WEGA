@@ -235,6 +235,12 @@ for v in wega zeus; do
 		result "installed files $v" fail "`grep -v '^names:' $T/names.$v.txt | head -5 | tr '\n' ' '`(all: $T/names.$v.txt)"
 	fi
 done
+# the memory of the machine and the user block of z8k-emu have the layout of the kernel built (V33-3)
+if EMU=$EMU python3 $T/tree/WEGA/host/tools/mklayout.py check $I $IZ > $T/layout.txt 2>&1; then
+	result 'kernel layouts' ok "`tail -1 $T/layout.txt | sed 's/^mklayout: //'`"
+else
+	result 'kernel layouts' fail "`head -3 $T/layout.txt | tr '\n' ' '`(all: $T/layout.txt)"
+fi
 # the cases of the corpora that wait for a text of the terminal have an expectation (CORP-7)
 if python3 $T/tree/WEGA/host/tools/casecheck.py > $T/casecheck.txt; then
 	result 'terminal cases' ok "`tail -1 $T/casecheck.txt | sed 's/^casecheck: //'`"
