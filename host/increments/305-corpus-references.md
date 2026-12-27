@@ -96,3 +96,18 @@ expectation where everybody can see it (V33-7).
   - A root for the corpora without an original: the installed tree with the modes of `host/release/expected-SYSTEM321.csv` (`mkroot.py`). `make install` into an empty root does not set them all (set-user-id of mv ...).
   - `expect:` lines written for WEGA 3.1 now fail on WEGA (killall, 5 cases): they are to be brought to 3.3 when a corpus is moved.
   - The case two-points of dc never ends (a bug of the original) and costs 30 s a run: to be repaired in 310 or run once.
+- 2026-12-27, the templates (all in `tmp/`, made by scripts from `compare/`, which is only read; to take the place of the directories in `compare/` when 3e is through). `tmp/corpus-new/README.md` has the table of the
+  scripts; `sh tmp/corpus-ref/new.sh record|check NAME ...` runs a changed corpus, `all.sh` those that need no change.
+  - Changed so that no case takes a file of a root or a source of the tree: about 60 corpora. The compiler passes, cas, as, plzsys and plzcg run over `compiler-set`, cchain and scchain compile and link small programs, adb has
+    its own programs. `casefile.py` got `-- FILE < OBJECT`, `== object FILE < OBJECT` and the class Tree. The kernel link of the corpus of sld is dropped.
+  - `corpus-set/make.sh ROOT` makes all test files, the prepared directories of ld, sld, gld and binutils too, in 22 s: made a second time in an empty directory they are the same bytes.
+  - What repeats is written once (`short.py`: a line, a group of lines, a long run of one character); the way back is checked for every block when recorded files are converted. All recorded so far: 39 MB before, 24 MB after,
+    3.5 MB as gzip packs it file by file.
+  - The kernel sysgen makes is told in words (names new and missing, the version, which members of LIB2), not as bytes: else every change of the kernel changed the result.
+  - A host line of a case got WEGA's root as `$WEGA_ROOT` on ZEUS too (`corpusrun.py`): nq and xq took the configuration, xq also the dqueuer, of WEGA into the run of ZEUS. In the recorder it is the root of the system of the run;
+    to be done in corpusrun.py too.
+  - Not stable: the exit status of a pipeline is that of the process that fails first (#768; diffmk, error, uusend): such cases do without it. The order of processes in the background (uuto): the log sorted.
+  - Endless: `gopt` on 8 of the generated files, from level 1 or 3 on (#505, there also without a goto): `compiler-set/PASS/loops` names them. pm-loop of nroffv7 and two-points of dc cost their whole time limit in every run:
+    a short limit of their own would do.
+  - Expectations of 3.21 that no longer hold: bc src-no-file, m4 wega, dosdir (its `fixed:` lines), killall (5, WEGA).
+  - ZEUS and WEGA run in different time zones (PST8PDT, EST5EDT): with one for both more results would be the same and stand once.
