@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-27. Planned 2026-12-26 (owner).
+everything of it done 2026-12-27 but the tag and the merge into `master` (the owner). Planned 2026-12-26 (owner).
 
 ## Goal
 
@@ -29,7 +29,7 @@ a) The update tape; b) the full release with the update in it: the installation 
 2. [x] Its installation on ZEUS 3.21 in MAME.
 3. [x] The full installation tape and the hard disks with the update; the expected lists of both systems.
 4. [x] `make release` for all; the boots in MAME.
-5. [ ] The full run, the head of the changelog, the tag.
+5. [x] The full run, the head of the changelog. The tag and the merge: the owner.
 
 ## Decisions
 
@@ -53,3 +53,6 @@ a) The update tape; b) the full release with the update in it: the installation 
   prints the right numbers: a fault of the CPU of that MAME is guessed, not looked for.
 - 2026-12-27: MAME: the installation from the new tape is complete, its disk like that of `mkzeusdisk.py` but for the package plzasm (and what the system writes); disk 1 boots too. `zeus_install.py` waits longer for
   the lost+found of makenewfs: on a busy host 300 seconds were too short, with the original tape as well.
+- 2026-12-27: the full run (CHECK-4, NAME=update): 1859 identical, 0 open, 0 failed; both shipped trees complete; all corpora green but five results in four programs, each cleared and repeated alone, green (no second full run after them):
+  cchain, scchain: `t6.c`, on which the compiler of the update never ends (#761), left out as in cparse; vls: `h` with the new libscreen in the shipped build (#767, `#ifdef SHIPPED` in vls.c and vnews.c, the normal build
+  stays byte-identical); makewhatis: a result in the copied store `.corpus` held the paths of the other checkout. Before it two runs stopped early: `make shipped` of sccs had been broken since 288 (DEP_V27).

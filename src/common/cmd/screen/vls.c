@@ -15,6 +15,18 @@ static char sccsid[] = " @[$]vls.c\t1.2 07/26/82 08:32:28 - Zilog Inc ";
 #include <signal.h>
 #include <pwd.h>
 
+#ifdef SHIPPED	/* the getkey of the libscreen of the update no longer takes h for LEFT (issue #767) */
+static
+getk()
+{
+	int c;
+
+	c = getkey();
+	return(c == 'h' ? LEFT : c);
+}
+#define getkey	getk
+#endif
+
 #define	NFILES	1024
 /* as sys/param.h (it clashes with the left and right of screen.h) */
 # define major(x)	(int)(((unsigned)(x)>>8))

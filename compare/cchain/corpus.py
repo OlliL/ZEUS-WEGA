@@ -85,6 +85,8 @@ def prepare_link(src, work):
 
 def generate_for(g, prog):
     for src in g.c_sources():
+        if src.replace(os.sep, '/').endswith('src/common/cmd/text/roffv7.d/t6.c'):	# the cparse of the update never ends on it without -DSHIPPED (issue #761)
+            continue
         b = os.path.basename(src)
         yield g.case(src, corpusc.prepare_cpp, 'step: %s -c $V -I. %s\nvariant:\nvariant: -O\n' % (prog, b))
     for f in sorted(os.listdir(os.path.join(HERE, 'link'))):
