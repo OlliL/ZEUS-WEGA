@@ -40,6 +40,8 @@ their passes they find themselves): `set path=(. /bin /usr/bin /etc /z/oldroot/b
 
 10. [ ] The native build of WEGA in MAME, from disk 2 of the release, in `/z/src`: `make OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
 11. [ ] The native build of ZEUS in MAME, from the disk `zeus-3.21-src`, in `/z/src`: `make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
+    Found 2026-12-27 by the owner in step 10: `make` stopped in `src/common/lib/libc` (`cmp -s vdef.n vdef || mv ...`, no `vdef` yet: make runs `sh -ce`, whose `-e` ends also at the left side of `||`; GNU make has no `-e`).
+    Repaired in the Makefile (`set +e`), by hand on the disks being built, the build went on. After it both systems built on the host with `make .SHELLFLAGS=-ec` (no other command fails inside a line), install trees as before.
 12. [ ] Their install trees out of the images, against `expected-wega321.csv` and `expected-zeus321.csv`. A fault found here: repaired, then 8 and 9 again.
 
 The end:
