@@ -304,6 +304,12 @@ unlk and with its last close of the file. Not modelled: EDEADLOCK (two processes
 the lock table. Test: `tests/lock.c`. With `pids` a number of a process that an earlier step has left running (a daemon) is known to
 the later steps: kill reaches it, no new process gets it.
 
+## z8k-emu-native
+
+`make z8k-emu-native`: the same emulator with `-DTXTBSY` (`txtbsy.c`): a program with shared text cannot be opened for writing, created anew or removed
+while it runs (ETXTBSY), as in the kernel. For `host/tools/nativebuild.sh`. A binary of its own, so that `z8k-emu` keeps its bytes: they are in the keys of
+the corpora.
+
 ## Limitations
 
 - `console` and `console keep` do not act on their settings (`console tty` does).

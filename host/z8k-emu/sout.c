@@ -270,6 +270,9 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 		return 0;
 	}
 	if (!tr_on) um_exec(hp);
+#ifdef TXTBSY
+	txt_exec(hp, &x);
+#endif
 	exec_map(c, &x, av, ev);
 	ktab_exec(gp, av);
 	kc_exec(gp);

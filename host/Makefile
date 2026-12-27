@@ -96,6 +96,11 @@ release-test:
 	$(MAKE) zeus-images-test ZTAP=$(ZI)/zeus-tape/zeus-3.21-update-install.tap ZRAW=$(ZI)/zeus-disk1/zeus-3.21.raw ZCHD=$(ZI)/zeus-disk1/zeus-3.21.chd
 	python3 mame/zeus_boot.py -d $(ZI)/zeus-disk2/zeus-3.21-src.chd -w ../build/zeus/boottest2 'uname -a' 'df' 'ls /z/src'
 
+# the native build of 3.21 under the emulator (increment 275): the make and sh of the install tree SYS=wega|zeus of the checkall NAME=n (it keeps
+# its trees with CHECK_KEEP=1) build src and old as on the machine, twice; about an hour per system. Before a release and after larger changes of Makefiles.
+nativebuild:
+	i=install ; [ "$(SYS)" = zeus ] && i=install.zeus ; sh tools/nativebuild.sh "$(SYS)" /tmp/wega_check$(if $(NAME),.$(NAME))/$$i
+
 # checkall: the build check (-b), the normal case; checkall-full WHY='...': with all corpora (which one when: HOWTO_reconstruct.md, chapter 8)
 checkall:
 	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh -b
@@ -141,4 +146,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: release zeus-images zeus-images-test plz plzdriver yacc lex chkout lint1 gen release-test libmembers all checkall checkall-full checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: nativebuild release zeus-images zeus-images-test plz plzdriver yacc lex chkout lint1 gen release-test libmembers all checkall checkall-full checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
