@@ -69,3 +69,7 @@ expectation where everybody can see it (V33-7).
   Form: one text file per corpus, sorted by case, so that `git diff` shows what a repair changes; what is the same on both systems stands once; a binary file as a hex dump.
 
 ## Log
+- 2026-12-27, the files in place of those of a root, made (`tmp/corpus-set`, its README.md has the table; `make.sh ROOT` makes them with the native tools of 3.3, the same bytes at every run; 80 KB): a small library of our own (31 modules, with
+  the names the cases ask for), nonsegmented and segmented, with its start-up code; small programs E707, E711, E607, E611, with symbols and without; a program with its profile (prof); macros for -man.
+  ld, sld, gld, lorder, objsu and prof work on them. What only runs beside a case (sh, ar, get, bdiff, cmp, the compiler of fc and fsc) is no such file: it comes from the system built.
+  Open: the programs adb looks at (with the copy of the kernel), the inputs of news, tar (etc/group), acct (etc/passwd) and prom (etc/link, ftB); then each corpus moved to them.
