@@ -86,3 +86,10 @@ expectation where everybody can see it (V33-7).
   - prof and sprof: the cases with `cc -p` stay (start-up code, mcount and monitor of the libc built); the frozen ptest and its mon.out are only for the cases of the listing.
   - Values that move with every kernel (addresses) are no part of a recorded result: the case takes them from the name list, or they are masked by name; the values the case itself put into the tables are compared in full.
   - The emulator is no kernel: that a real kernel and these programs fit is shown only by a boot in MAME (ps, pstat, adb -k there).
+- 2026-12-27, recording and comparing tried (`tmp/corpus-ref/refrun.py record|check CORPUS ...`, over the functions of `corpusrun.py`, which is not changed): 24 corpora recorded with the programs of 3.3 in roots made of the build alone, no
+  original; 22 of them run again (strip on ZEUS only; not yet dc, nm): every result as recorded. 6.5 MB as text, 0.8 MB packed file by file; most of it tar, strip and nm. Most results are the same on both systems and stand once.
+  - The form holds: the steps with their output, the files with their contents, text as text, a binary file as a hex dump; a difference is shown as a diff. A file the case was given, one written above in the same block, or one of the system
+    (`as /lib/libc.a`) is named, not written out: smaller, and the last kind does not change with every build. The programs a case compiles stand in full until the frozen ones are in.
+  - A root for the corpora without an original: the installed tree with the modes of `host/release/expected-SYSTEM321.csv` (`mkroot.py`). `make install` into an empty root does not set them all (set-user-id of mv ...).
+  - `expect:` lines written for WEGA 3.1 now fail on WEGA (killall, 5 cases): they are to be brought to 3.3 when a corpus is moved.
+  - The case two-points of dc never ends (a bug of the original) and costs 30 s a run: to be repaired in 310 or run once.
