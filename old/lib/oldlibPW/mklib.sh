@@ -9,7 +9,7 @@ mkdir $d
 names=
 for o in "$@"; do
 	case $o in
-	build/*) n=`expr $o : '.*/\(.*\)'` ;;
+	build/*|build3/*) n=`expr $o : '.*/\(.*\)'` ;;
 	*) n=`expr $o : '\(.*\)/[^/]*'`.o ;;
 	esac
 	cp $o $d/$n || exit 1

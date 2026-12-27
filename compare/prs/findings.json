@@ -1,12 +1,12 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccvm",
+ "compiler": "ccvw",
  "binary": "/usr/bin/prs",
  "functions": {
   "start": {
    "file": "crt0.s",
    "orig": "0x0000",
-   "size_orig": 16,
+   "size_orig": 66,
    "status": "crt0",
    "kind": "proven",
    "callers": []
@@ -60,7 +60,7 @@
   "main": {
    "file": "src/prs.c",
    "orig": "0x007a",
-   "size_orig": 334,
+   "size_orig": 336,
    "status": "exact",
    "kind": "proven",
    "callers": [
@@ -69,7 +69,7 @@
   },
   "process": {
    "file": "src/prs.c",
-   "orig": "0x01c8",
+   "orig": "0x01ca",
    "size_orig": 226,
    "status": "exact",
    "kind": "candidate",
@@ -83,7 +83,7 @@
   },
   "dodeltbl": {
    "file": "src/prs.c",
-   "orig": "0x02aa",
+   "orig": "0x02ac",
    "size_orig": 372,
    "status": "exact",
    "kind": "proven",
@@ -91,25 +91,25 @@
   },
   "scanspec": {
    "file": "src/prs.c",
-   "orig": "0x041e",
-   "size_orig": 2058,
+   "orig": "0x0420",
+   "size_orig": 2048,
    "status": "exact",
    "kind": "proven",
    "callers": []
   },
   "clean_up": {
    "file": "src/prs.c",
-   "orig": "0x0c28",
+   "orig": "0x0c20",
    "size_orig": 64,
    "status": "exact",
    "kind": "proven",
    "callers": [
-    "0x3034"
+    "0x2fd2"
    ]
   },
   "invalid": {
    "file": "src/prs.c",
-   "orig": "0x0c68",
+   "orig": "0x0c60",
    "size_orig": 98,
    "status": "exact",
    "kind": "proven",
@@ -117,7 +117,7 @@
   },
   "deltblchk": {
    "file": "src/prs.c",
-   "orig": "0x0cca",
+   "orig": "0x0cc2",
    "size_orig": 260,
    "status": "exact",
    "kind": "proven",
@@ -125,7 +125,7 @@
   },
   "getstats": {
    "file": "src/prs.c",
-   "orig": "0x0dce",
+   "orig": "0x0dc6",
    "size_orig": 118,
    "status": "exact",
    "kind": "proven",
@@ -133,7 +133,7 @@
   },
   "getadel": {
    "file": "src/prs.c",
-   "orig": "0x0e44",
+   "orig": "0x0e3c",
    "size_orig": 62,
    "status": "exact",
    "kind": "proven",
@@ -141,7 +141,7 @@
   },
   "maket": {
    "file": "src/prs.c",
-   "orig": "0x0e82",
+   "orig": "0x0e7a",
    "size_orig": 56,
    "status": "exact",
    "kind": "proven",
@@ -149,7 +149,7 @@
   },
   "printfile": {
    "file": "src/prs.c",
-   "orig": "0x0eba",
+   "orig": "0x0eb2",
    "size_orig": 84,
    "status": "exact",
    "kind": "proven",
@@ -157,8 +157,8 @@
   },
   "read_mod": {
    "file": "src/prs.c",
-   "orig": "0x0f0e",
-   "size_orig": 270,
+   "orig": "0x0f06",
+   "size_orig": 266,
    "status": "exact",
    "kind": "proven",
    "callers": [],
@@ -169,7 +169,7 @@
   },
   "getbody": {
    "file": "src/prs.c",
-   "orig": "0x101c",
+   "orig": "0x1010",
    "size_orig": 148,
    "status": "exact",
    "kind": "proven",
@@ -177,7 +177,7 @@
   },
   "getit": {
    "file": "src/prs.c",
-   "orig": "0x10b0",
+   "orig": "0x10a4",
    "size_orig": 64,
    "status": "exact",
    "kind": "proven",
@@ -185,7 +185,7 @@
   },
   "aux_create": {
    "file": "src/prs.c",
-   "orig": "0x10f0",
+   "orig": "0x10e4",
    "size_orig": 126,
    "status": "exact",
    "kind": "proven",
@@ -193,7 +193,7 @@
   },
   "idsetup": {
    "file": "src/prs.c",
-   "orig": "0x116e",
+   "orig": "0x1162",
    "size_orig": 156,
    "status": "exact",
    "kind": "proven",
@@ -201,7 +201,7 @@
   },
   "putmr": {
    "file": "src/prs.c",
-   "orig": "0x120a",
+   "orig": "0x11fe",
    "size_orig": 56,
    "status": "exact",
    "kind": "proven",
@@ -209,7 +209,7 @@
   },
   "putcom": {
    "file": "src/prs.c",
-   "orig": "0x1242",
+   "orig": "0x1236",
    "size_orig": 28,
    "status": "exact",
    "kind": "proven",
@@ -217,7 +217,7 @@
   },
   "read_to": {
    "file": "src/prs.c",
-   "orig": "0x125e",
+   "orig": "0x1252",
    "size_orig": 58,
    "status": "exact",
    "kind": "proven",
@@ -225,8 +225,8 @@
   },
   "printflags": {
    "file": "src/prs.c",
-   "orig": "0x1298",
-   "size_orig": 270,
+   "orig": "0x128c",
+   "size_orig": 266,
    "status": "exact",
    "kind": "proven",
    "callers": [],
@@ -237,7 +237,7 @@
   },
   "ck_spec": {
    "file": "src/prs.c",
-   "orig": "0x13a6",
+   "orig": "0x1396",
    "size_orig": 124,
    "status": "exact",
    "kind": "proven",
@@ -247,7 +247,7 @@
   },
   "date_ba": {
    "file": "lib/date_ba.c",
-   "orig": "0x1422",
+   "orig": "0x1412",
    "size_orig": 290,
    "status": "exact",
    "kind": "proven",
@@ -255,7 +255,7 @@
   },
   "del_ab": {
    "file": "lib/del_ab.c",
-   "orig": "0x1544",
+   "orig": "0x1534",
    "size_orig": 292,
    "status": "exact",
    "kind": "proven",
@@ -263,7 +263,7 @@
   },
   "do_file": {
    "file": "lib/dofile.c",
-   "orig": "0x1668",
+   "orig": "0x1658",
    "size_orig": 358,
    "status": "exact",
    "kind": "proven",
@@ -273,7 +273,7 @@
   },
   "eqsid": {
    "file": "lib/eqsid.c",
-   "orig": "0x17ce",
+   "orig": "0x17be",
    "size_orig": 52,
    "status": "exact",
    "kind": "proven",
@@ -281,7 +281,7 @@
   },
   "finduser": {
    "file": "lib/permiss.c",
-   "orig": "0x1802",
+   "orig": "0x17f2",
    "size_orig": 174,
    "status": "exact",
    "kind": "candidate",
@@ -289,7 +289,7 @@
   },
   "doflags": {
    "file": "lib/permiss.c",
-   "orig": "0x18b0",
+   "orig": "0x18a0",
    "size_orig": 184,
    "status": "exact",
    "kind": "proven",
@@ -297,7 +297,7 @@
   },
   "permiss": {
    "file": "lib/permiss.c",
-   "orig": "0x1968",
+   "orig": "0x1958",
    "size_orig": 144,
    "status": "exact",
    "kind": "candidate",
@@ -305,7 +305,7 @@
   },
   "ck_lock": {
    "file": "lib/permiss.c",
-   "orig": "0x19f8",
+   "orig": "0x19e8",
    "size_orig": 106,
    "status": "exact",
    "kind": "proven",
@@ -313,7 +313,7 @@
   },
   "logname": {
    "file": "lib/logname.c",
-   "orig": "0x1a62",
+   "orig": "0x1a52",
    "size_orig": 48,
    "status": "exact",
    "kind": "proven",
@@ -321,7 +321,7 @@
   },
   "date_ab": {
    "file": "lib/date_ab.c",
-   "orig": "0x1a92",
+   "orig": "0x1a82",
    "size_orig": 480,
    "status": "exact",
    "kind": "proven",
@@ -329,7 +329,7 @@
   },
   "mosize": {
    "file": "lib/date_ab.c",
-   "orig": "0x1c72",
+   "orig": "0x1c62",
    "size_orig": 46,
    "status": "exact",
    "kind": "proven",
@@ -337,7 +337,7 @@
   },
   "g2": {
    "file": "lib/date_ab.c",
-   "orig": "0x1ca0",
+   "orig": "0x1c90",
    "size_orig": 86,
    "status": "exact",
    "kind": "proven",
@@ -345,16 +345,16 @@
   },
   "readmod": {
    "file": "lib/rdmod.c",
-   "orig": "0x1cf6",
-   "size_orig": 354,
+   "orig": "0x1ce6",
+   "size_orig": 350,
    "status": "exact",
    "kind": "candidate",
    "callers": []
   },
   "addq": {
    "file": "lib/rdmod.c",
-   "orig": "0x1e58",
-   "size_orig": 194,
+   "orig": "0x1e44",
+   "size_orig": 156,
    "status": "exact",
    "kind": "proven",
    "callers": [],
@@ -367,8 +367,8 @@
   },
   "remq": {
    "file": "lib/rdmod.c",
-   "orig": "0x1f1a",
-   "size_orig": 98,
+   "orig": "0x1ee0",
+   "size_orig": 82,
    "status": "exact",
    "kind": "proven",
    "callers": [],
@@ -381,8 +381,8 @@
   },
   "setkeep": {
    "file": "lib/rdmod.c",
-   "orig": "0x1f7c",
-   "size_orig": 94,
+   "orig": "0x1f32",
+   "size_orig": 92,
    "status": "exact",
    "kind": "proven",
    "callers": [],
@@ -395,8 +395,8 @@
   },
   "chkix": {
    "file": "lib/rdmod.c",
-   "orig": "0x1fda",
-   "size_orig": 226,
+   "orig": "0x1f8e",
+   "size_orig": 206,
    "status": "exact",
    "kind": "proven",
    "callers": [],
@@ -409,7 +409,7 @@
   },
   "sid_ab": {
    "file": "lib/sid_ab.c",
-   "orig": "0x20bc",
+   "orig": "0x205c",
    "size_orig": 86,
    "status": "exact",
    "kind": "proven",
@@ -417,7 +417,7 @@
   },
   "sid_ba": {
    "file": "lib/sid_ba.c",
-   "orig": "0x2112",
+   "orig": "0x20b2",
    "size_orig": 84,
    "status": "exact",
    "kind": "proven",
@@ -425,7 +425,7 @@
   },
   "sinit": {
    "file": "lib/sinit.c",
-   "orig": "0x2166",
+   "orig": "0x2106",
    "size_orig": 262,
    "status": "exact",
    "kind": "proven",
@@ -433,7 +433,7 @@
   },
   "fmterr": {
    "file": "lib/fmterr.c",
-   "orig": "0x226c",
+   "orig": "0x220c",
    "size_orig": 48,
    "status": "exact",
    "kind": "proven",
@@ -441,7 +441,7 @@
   },
   "getline": {
    "file": "lib/getline.c",
-   "orig": "0x229c",
+   "orig": "0x223c",
    "size_orig": 196,
    "status": "exact",
    "kind": "proven",
@@ -449,7 +449,7 @@
   },
   "putline": {
    "file": "lib/putline.c",
-   "orig": "0x2360",
+   "orig": "0x2300",
    "size_orig": 188,
    "status": "exact",
    "kind": "proven",
@@ -457,7 +457,7 @@
   },
   "flushline": {
    "file": "lib/putline.c",
-   "orig": "0x241c",
+   "orig": "0x23bc",
    "size_orig": 274,
    "status": "exact",
    "kind": "candidate",
@@ -465,12 +465,12 @@
   },
   "xrm": {
    "file": "lib/putline.c",
-   "orig": "0x252e",
+   "orig": "0x24ce",
    "size_orig": 30,
    "status": "exact",
    "kind": "proven",
    "callers": [
-    "0x0c28"
+    "0x0c20"
    ],
    "deviations": [
     {
@@ -481,7 +481,7 @@
   },
   "auxf": {
    "file": "lib/auxf.c",
-   "orig": "0x254c",
+   "orig": "0x24ec",
    "size_orig": 126,
    "status": "exact",
    "kind": "proven",
@@ -489,7 +489,7 @@
   },
   "curdir": {
    "file": "../../lib/libPW/curdir.c",
-   "orig": "0x25ca",
+   "orig": "0x256a",
    "size_orig": 54,
    "status": "exact",
    "kind": "proven",
@@ -497,7 +497,7 @@
   },
   "findir": {
    "file": "../../lib/libPW/curdir.c",
-   "orig": "0x2600",
+   "orig": "0x25a0",
    "size_orig": 548,
    "status": "exact",
    "kind": "proven",
@@ -505,7 +505,7 @@
   },
   "fdfopen": {
    "file": "../../lib/libPW/fdfopen.c",
-   "orig": "0x2824",
+   "orig": "0x27c4",
    "size_orig": 100,
    "status": "exact",
    "kind": "proven",
@@ -513,36 +513,36 @@
   },
   "imatch": {
    "file": "../../lib/libPW/imatch.c",
-   "orig": "0x2888",
+   "orig": "0x2828",
    "size_orig": 36,
    "status": "exact",
    "kind": "proven",
    "callers": [
-    "0x1668"
+    "0x1658"
    ]
   },
   "index": {
    "file": "../../lib/libPW/index.c",
-   "orig": "0x28ac",
-   "size_orig": 112,
+   "orig": "0x284c",
+   "size_orig": 108,
    "status": "exact",
    "kind": "proven",
    "callers": [
-    "0x13a6",
+    "0x1396",
     "0x4672"
    ]
   },
   "move": {
    "file": "../../lib/libPW/move.c",
-   "orig": "0x291c",
-   "size_orig": 120,
+   "orig": "0x28b8",
+   "size_orig": 116,
    "status": "exact",
    "kind": "proven",
    "callers": []
   },
   "patoi": {
    "file": "../../lib/libPW/patoi.c",
-   "orig": "0x2994",
+   "orig": "0x292c",
    "size_orig": 56,
    "status": "exact",
    "kind": "proven",
@@ -550,15 +550,15 @@
   },
   "repl": {
    "file": "../../lib/libPW/repl.c",
-   "orig": "0x29cc",
-   "size_orig": 26,
+   "orig": "0x2964",
+   "size_orig": 42,
    "status": "exact",
    "kind": "proven",
    "callers": []
   },
   "satoi": {
    "file": "../../lib/libPW/satoi.c",
-   "orig": "0x29e6",
+   "orig": "0x298e",
    "size_orig": 50,
    "status": "exact",
    "kind": "proven",
@@ -566,8 +566,8 @@
   },
   "setsig": {
    "file": "../../lib/libPW/setsig.c",
-   "orig": "0x2a18",
-   "size_orig": 52,
+   "orig": "0x29c0",
+   "size_orig": 48,
    "status": "exact",
    "kind": "proven",
    "callers": [
@@ -576,7 +576,7 @@
   },
   "setsig1": {
    "file": "../../lib/libPW/setsig.c",
-   "orig": "0x2a4c",
+   "orig": "0x29f0",
    "size_orig": 164,
    "status": "exact",
    "kind": "candidate",
@@ -584,17 +584,17 @@
   },
   "sname": {
    "file": "../../lib/libPW/sname.c",
-   "orig": "0x2af0",
+   "orig": "0x2a94",
    "size_orig": 106,
    "status": "exact",
    "kind": "proven",
    "callers": [
-    "0x1668"
+    "0x1658"
    ]
   },
   "strend": {
    "file": "../../lib/libPW/strend.c",
-   "orig": "0x2b5a",
+   "orig": "0x2afe",
    "size_orig": 28,
    "status": "exact",
    "kind": "proven",
@@ -602,15 +602,15 @@
   },
   "trnslat": {
    "file": "../../lib/libPW/trnslat.c",
-   "orig": "0x2b76",
-   "size_orig": 74,
+   "orig": "0x2b1a",
+   "size_orig": 70,
    "status": "exact",
    "kind": "proven",
    "callers": []
   },
   "xcreat": {
    "file": "../../lib/libPW/xcreat.c",
-   "orig": "0x2bc0",
+   "orig": "0x2b60",
    "size_orig": 152,
    "status": "exact",
    "kind": "proven",
@@ -618,7 +618,7 @@
   },
   "xopen": {
    "file": "../../lib/libPW/xopen.c",
-   "orig": "0x2c58",
+   "orig": "0x2bf8",
    "size_orig": 116,
    "status": "exact",
    "kind": "proven",
@@ -626,7 +626,7 @@
   },
   "xmsg": {
    "file": "../../lib/libPW/xmsg.c",
-   "orig": "0x2ccc",
+   "orig": "0x2c6c",
    "size_orig": 170,
    "status": "exact",
    "kind": "proven",
@@ -634,7 +634,7 @@
   },
   "cat": {
    "file": "../../lib/libPW/cat.c",
-   "orig": "0x2d76",
+   "orig": "0x2d16",
    "size_orig": 48,
    "status": "exact",
    "kind": "proven",
@@ -642,15 +642,15 @@
   },
   "_cat": {
    "file": "../../lib/libPW/cat.c",
-   "orig": "0x2da6",
-   "size_orig": 104,
+   "orig": "0x2d46",
+   "size_orig": 100,
    "status": "exact",
    "kind": "proven",
    "callers": []
   },
   "dname": {
    "file": "../../lib/libPW/dname.c",
-   "orig": "0x2e0e",
+   "orig": "0x2daa",
    "size_orig": 86,
    "status": "exact",
    "kind": "proven",
@@ -658,8 +658,8 @@
   },
   "xalloc": {
    "file": "../../lib/oldlibPW/xalloc/0_1.c",
-   "orig": "0x2e64",
-   "size_orig": 336,
+   "orig": "0x2e00",
+   "size_orig": 338,
    "status": "exact",
    "kind": "proven",
    "callers": [
@@ -669,18 +669,18 @@
   },
   "xfree": {
    "file": "../../lib/oldlibPW/xalloc/0_1.c",
-   "orig": "0x2fb4",
+   "orig": "0x2f52",
    "size_orig": 100,
    "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0052",
-    "0x2e64"
+    "0x2e00"
    ]
   },
   "xfreeall": {
    "file": "../../lib/oldlibPW/xalloc/0_1.c",
-   "orig": "0x3018",
+   "orig": "0x2fb6",
    "size_orig": 28,
    "status": "exact",
    "kind": "candidate",
@@ -688,18 +688,18 @@
   },
   "fatal": {
    "file": "../../lib/libPW/fatal.c",
-   "orig": "0x3034",
+   "orig": "0x2fd2",
    "size_orig": 230,
    "status": "exact",
    "kind": "proven",
    "callers": [
     "0x007a",
-    "0x2e64"
+    "0x2e00"
    ]
   },
   "userexit": {
    "file": "../../lib/libPW/userexit.c",
-   "orig": "0x311a",
+   "orig": "0x30b8",
    "size_orig": 12,
    "status": "exact",
    "kind": "proven",
@@ -707,7 +707,7 @@
   },
   "zero": {
    "file": "../../lib/libPW/zero.c",
-   "orig": "0x3126",
+   "orig": "0x30c4",
    "size_orig": 32,
    "status": "exact",
    "kind": "proven",
@@ -715,7 +715,7 @@
   },
   "zeropad": {
    "file": "../../lib/libPW/zeropad.c",
-   "orig": "0x3146",
+   "orig": "0x30e4",
    "size_orig": 36,
    "status": "exact",
    "kind": "proven",

@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccvz",
+ "compiler": "ccvw",
  "binary": "/usr/lib/text_nf",
  "functions": {
   "f0000": {
@@ -141,7 +141,7 @@
   }
  },
  "libc": "the libc of the system (ZEUS 3.21)",
- "note": "The source is backend.c 2.10 10/02/84 of ZEUS 3.21, one for lp, lp_ban, lp_nf, text and text_nf; byte-identical for ZEUS (-DZEUS: the name of the system on the title page) with the symbol table: ccvz, ld -X, not stripped; crt0 with the externs in the order of ZEUS's /lib/crt0.o (kind old of crt0.list). The addresses of the functions are those of WEGA 3.1.",
+ "note": "The source is backend.c 2.8 07/23/84 of the update of ZEUS 3.21 (-DNF; pr1 and pr2 are in it but not called, bsopt has a word more in its frame), one with 2.10 for lp, lp_ban, text; byte-identical for ZEUS (-DZEUS: the name of the system on the title page) with the symbol table: ccvw, ld -X, not stripped; crt0 with the externs in the order of ZEUS's /lib/crt0.o (kind old of crt0.list). The addresses of the functions are those of WEGA 3.1.",
  "coverage": {
   "measured": "2026-12-25",
   "reached": 965,

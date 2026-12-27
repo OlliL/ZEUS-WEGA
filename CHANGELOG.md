@@ -106,6 +106,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **file**: writes ", not stripped" with a blank behind the comma.
 - **fsck**: when the super block does not name the spacing of the free list, 7 and 102 are taken (WEGA 3.1: 9 and 72); up to 256 blocks in a cylinder.
 - (ZEUS only) **fsdb**, **kdb**, **quot**, **timex**, **ps**, **pstat**, **fsck**, **init**, **xq**, **plzcg**, **LOAD**: name ZEUS, `/zeus` and Z8000 in messages and as default.
+- **get**, **delta**, **prs**: the warning "Inex conflict" names `co25` and `co26` (WEGA 3.1: `co12` and `co13`, the help texts of other messages); `help` has no text for them yet ([#764]).
 - **getty**: with the speeds 0 and 1 the line stays at 300 or 1200 baud for the whole login (WEGA 3.1 changed the speed after the name).
 - **init**: gives no message when a file or program cannot be opened.
 - **lint**: calls its description of the standard library `unix` (WEGA 3.1: `wega`).
@@ -181,7 +182,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### Known Limitations
 
 - **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation and makes no file ([#640]). Make the file first, then `admin -aNAME s.FILE`.
-- **admin**, **cdc**, **prs**, **rmchg**, **rmdel**: when the names of the files come from the standard input (`-`), an empty line ends the list: the files behind it are left out without a message ([#621]).
+- **admin**, **cdc**, **delta**, **get**, **prs**, **rmchg**, **rmdel**: when the names of the files come from the standard input (`-`), an empty line ends the list: the files behind it are left out without a message ([#621]).
 - **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596]). With the passes named it works (`-Bdir/ -ap0` for cpp and cparse).
 - **cc**, **scc**: `t[n] = *p` with structures stops the compiler with "rbusy: register to be made busy not found on rslist" when `p` is a register variable; in rare cases `*q = *p++` does so too ([#760]). Declare `p` without `register`.
 - **cc**, **scc**: the compiler never ends when a structure has a union or enum member with the name of a structure declared behind it (`struct a { union { int q; } v; }; struct v { ... } v;`), as `v` in `<s.out.h>` ([#761]). Give one of them another name.
@@ -427,3 +428,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#757]: https://github.com/OlliL/ZEUS-WEGA/issues/757
 [#760]: https://github.com/OlliL/ZEUS-WEGA/issues/760
 [#761]: https://github.com/OlliL/ZEUS-WEGA/issues/761
+[#764]: https://github.com/OlliL/ZEUS-WEGA/issues/764

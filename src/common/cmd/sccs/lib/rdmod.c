@@ -3,6 +3,7 @@
 
 
 
+static char sccsid[] = "@(#)rdmod.c	5.5";
 static char msgstr[]  =  "Inex conflict %s at line %u (%s)\n";
 
 readmod(pkt)
@@ -23,10 +24,10 @@ register struct packet *pkt;
 				pkt->p_glnno++;
 				if (pkt->p_verbose) {
 					if (pkt->p_ixmsg && oldixmsg == 0) {
-						msg("begins","co12");
+						msg("begins","co25");
 					}
 					else if (pkt->p_ixmsg == 0 && oldixmsg) {
-						msg("ends","co13");
+						msg("ends","co26");
 					}
 				}
 				return(1);

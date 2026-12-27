@@ -513,6 +513,13 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   (`old/lib/oldslibc`, `slibc-v9.a`; README.md there).
 - Sources of the cut use the names of `host/tools/link_libc_seg.py` (module starts by module name, others `f<addr>`).
 
+## SCCS and the backends of the update of ZEUS 3.21 (increment 288)
+
+- get, delta, prs, val (05/84): sources as in 3.21 but `rdmod.c` 5.5, linked anew by ccvw with a libc of before 05/23/84: `libc-v27.a` (`old/lib/oldlibc84`: `_NFILE` 20 in data and filbuf, the gets of
+  libc-v22, for ZEUS a `tzset` without `daylight = tb.dstflag`) and `libPW-v3.a` (`old/lib/oldlibPW`). admin, rmchg keep a comobj.a by ccvm (`comobjm.t`).
+- `text_nf` is `backend.c` 2.8, older than the 2.10 of lp, lp_ban, text, by ccvw (its uninitialised statics lie in the data); `lp_nf` is a copy of it on the tape (issue #762), WEGA has its own.
+- The 12 files of -me are those of WEGA.
+
 ## The compiler, cas and sld of the update of ZEUS 3.21 (increment 286)
 
 - cc, scc: only the SCCS line (driver.c 1.5). cas: only the slibc.a of the update (malloc). popt, spopt, gopt: as in 3.21.

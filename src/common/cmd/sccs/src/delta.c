@@ -1,7 +1,7 @@
 # include	"../hdr/defines.h"
 # include	"../hdr/had.h"
 
-static char sccsid[] = "@[$]delta.c	2.3  01/26/83 17:02:34 - Zilog Inc";
+static char sccsid[] = "@[$]delta.c	2.3  05/19/84 14:45:27 - Zilog Inc";
 USXALLOC();
 
 char	Diffpgm[]   =   "/usr/bin/bdiff";
@@ -554,7 +554,7 @@ register int *plinenum;
 		case 'd':
 			num_lines = highline - lowline + 1;
 			*type = DEL;
-			skiplines(line,num_lines);
+			skipline(line,num_lines);
 			break;
 
 		case 'a':
@@ -569,7 +569,7 @@ register int *plinenum;
 			linerange(p,&lowline,&highline);
 			chg_num = highline - lowline + 1;
 			*type = DEL;
-			skiplines(line,num_lines);
+			skipline(line,num_lines);
 			break;
 		}
 	}
@@ -650,7 +650,7 @@ register int *low, *high;
 }
 
 
-skiplines(lp,num)
+skipline(lp,num)
 register char *lp;
 register int num;
 {

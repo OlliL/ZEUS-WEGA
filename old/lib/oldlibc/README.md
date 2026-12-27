@@ -40,4 +40,4 @@ The 13 `.s`, waiting for a compiler or a source form (`host/recon/libc.py fit`, 
   libc-v1, 2026-12-06); `crypt` 0_2 (makekey: setkey 218 bytes, no compiler gives the sizes; libc-v1, 2026-12-02);
   `popen` 0_3 (awk: 0_1 with frames of 22 and 26 bytes for 14; libc-v6, 2026-12-07).
 
-`libc-v26.a` and `../slibc-v16.a`, the libc of ZEUS 3.21 without its update (vx, increment 282), are made in `../oldlibcvx`.
+`libc-v26.a` and `../slibc-v16.a`, the libc of ZEUS 3.21 without its update (vx, increment 282), are made in `../oldlibcvx`; `libc-v22.a` and `libc-v27.a` (05/84, from the libc of the system) in `../oldlibc84`.
