@@ -32,11 +32,14 @@ The change to the shipped tools:
 
 1. [x] (2026-12-27, `300-inventory.md`) The list: what still builds with `old/` (compiler, libc, crt0, headers such as `old/head/oldv7`), and every `#ifdef SHIPPED` with its reason.
 2. [x] (2026-12-27, `300-inventory.md`) The proof that replaces `cmp`: the corpora against the originals; which program has none or a thin one (`255-emulator-and-corpora.md`).
-2a. [ ] The references: the results of the originals recorded while they are still there, small enough for git (mostly checksums); the inputs of the compiler corpora that go with them are frozen. The root of the corpora from our `make install`.
-2b. [ ] The compiler corpora: host against native directly, also in cchain and scchain; the sources of `src/wega`, `src/zeus` and the kernels as inputs too.
-2c. [ ] checkall rebuilt (V33-4).
-2d. [ ] Small test programs for the functions of the libraries no program uses.
-3. [ ] The Makefiles to the shipped tools, the fixes under SHIPPED made the only text, package by package.
+3. [ ] The change of the build (order of the owner, 2026-12-27; the numbers 3a to 3f are the order of the work):
+   - 3a. [ ] The Makefiles: only cc, scc, cas, ld, sld, as and the libraries of `/lib` and `/usr/lib`; no name of an old compiler, library or header; no SHIPCC. `-DSHIPPED` is set for all, the sources stay as they are. The kernels too, by scc.
+   - 3b. [ ] checkall: one build per system, the corpora on that very build; no `cmp` with an original, no second tree (V33-4).
+   - 3c. [ ] `checkall.sh -b` until it runs through. Its trees against those of `make shipinstall` of `f7f26cc74`: the same but for dates and the kernels. The owner boots both kernels in MAME.
+   - 3d. [ ] The make process simpler: stage1, stage2, vw, vx, OLDROOT, the stamped crt0, the member headers (mkar.sh, arhdr), codesz, symcut and the like out. `checkall.sh -b` again.
+   - 3e. [ ] The full checkall, still against the originals, when the owner releases it: the state everything later is compared with.
+   - 3f. [ ] `#ifdef SHIPPED` resolved; the references recorded (small enough for git, mostly checksums; the inputs of the compiler corpora that go with them frozen), the root of the corpora from our `make install`, no originals any more;
+     host against native directly in the compiler corpora, also in cchain and scchain, with the sources of `src/wega`, `src/zeus` and the kernels; test programs for the functions of the libraries no program uses; a corpus for taper.
 4. [ ] The programs written in odd forms only for an old compiler (S-ODD-FORM): which are written plainly again (owner decides).
 5. [ ] remote, local, getfile, putfile: one source again (owner 2026-12-25). For 3.21 `src/common/cmd/remote/usr.src/` holds copies of the four `.c` for `/usr/src`, because ZEUS delivers there another SCCS line
    than its programs have. In 3.3 byte identity no longer matters: the programs are built from the same files that `make install` puts into `/usr/src`; the copies go. The `Makefile` of `/usr/src` stays, no other file has it.
