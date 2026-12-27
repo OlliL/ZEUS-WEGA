@@ -16,28 +16,18 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 # the libc of the system
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 all: news
 
-news: crt0.o news.o
-	$(LD) -e start -o $@ crt0.o news.o $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh news > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+news: news.o
+	$(LD) -e start -o $@ $(CRT0) news.o $(LIBC)
 
 news.o: news.c
 	$(CC) $(CFLAGS) -c $(INC) news.c
@@ -48,6 +38,6 @@ install: news
 	for f in news $(VARIANT) ; do sh ../../etc/sys.sh $(VARIANT) < items/$$f > $(PREFIX)/usr/lib/news/$$f ; chmod 664 $(PREFIX)/usr/lib/news/$$f ; done
 
 clean:
-	rm -f crt0.o news.o crt0.s news
+	rm -f news.o news
 
 .PHONY: all install clean

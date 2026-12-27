@@ -39,9 +39,9 @@ chmod +x "$1/chkout"
 # hrun PROGRAM [ARG ...]: the $(RUN) of the Makefiles (a program of the WEGA system that a Makefile runs itself) on the host
 # tools: /lib/cpp the cpp of host/cc/cpp, /usr/lib/lint1 the lint1 of host/lint1, /bin/cp the cp of the host with the
 # absolute names of WEGA below $WEGA_ROOT (cp /lib/crt0.o NAME); ./NAME a program of the build of host/gen (the generators,
-# gen/Makefile: proc, spellin, symcut, mkstr, xstr, ovsplit, mtab, mign, suftabmake, bldtab, maketerms, fsepar); every other
+# gen/Makefile: proc, spellin, mkstr, xstr, ovsplit, mtab, mign, suftabmake, bldtab, maketerms, fsepar); every other
 # program by wrun
-for t in cc/cpp/cpp lint1/lint1 gen/proc gen/spellin gen/symcut gen/mkstr gen/xstr gen/ovsplit gen/mtab gen/mign gen/suftabmake gen/bldtab gen/maketerms gen/fsepar; do
+for t in cc/cpp/cpp lint1/lint1 gen/proc gen/spellin gen/mkstr gen/xstr gen/ovsplit gen/mtab gen/mign gen/suftabmake gen/bldtab gen/maketerms gen/fsepar; do
 	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }
 done
 cat > "$1/hrun" <<EOF2
@@ -51,7 +51,7 @@ shift
 case \$p in
 /lib/cpp)	exec $H/cc/cpp/cpp "\$@" ;;
 /usr/lib/lint1)	exec $H/lint1/lint1 "\$@" ;;
-./proc|./spellin|./symcut|./mkstr|./xstr|./ovsplit|./mtab|./mign|./suftabmake|./bldtab|./maketerms|./fsepar)
+./proc|./spellin|./mkstr|./xstr|./ovsplit|./mtab|./mign|./suftabmake|./bldtab|./maketerms|./fsepar)
 	exec $H/gen/\${p#./} "\$@" ;;
 /bin/cp)
 	for a in "\$@"; do

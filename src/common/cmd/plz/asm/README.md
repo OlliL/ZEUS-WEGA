@@ -13,7 +13,7 @@ the code and of the data).
 
 | Code | Data | Source | State |
 |---|---|---|---|
-| 0x0000..0x002a | 0x0000 | start-up, crt0 kind zilog (src/lib/libc/nonseg/crt) | as for uimage, plz |
+| 0x0000..0x002a | 0x0000 | start-up, ../crt0.s | as for uimage, plz |
 | 0x002a..0x0036 | - | extlib.s (extlib.o) | equal |
 | 0x0036..0x0052 | - | smain.s (smain.o: _main) | equal |
 | 0x0052..0x01de | 0x0002..0x00aa | dsasov.c (dsasov.o: the overlay loader, sasov and saszov) | equal (ccv0z: `ld r7,r7; ld r6,r6`) |

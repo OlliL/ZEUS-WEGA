@@ -20,28 +20,18 @@ SHELL = /bin/sh
 VDEF = -DWEGA
 
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 OBJS = str.o getfield.o
 
 all: str
 
-str: crt0-str.o $(OBJS) $(LIBC)
-	$(LD) -e start -o $@ crt0-str.o $(OBJS) $(LIBC)
-
-crt0-str.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh str > $@
-
-crt0-str.o: crt0-str.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-str.s; fi
+str: $(OBJS) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) $(OBJS) $(LIBC)
 
 str.o: str.c vdef
 	$(CC) $(CFLAGS) $(VDEF) -c $(INC) str.c
@@ -65,6 +55,6 @@ install: str
 	cp strfile $(PREFIX)/usr/lib/problems/strfile ; chmod 666 $(PREFIX)/usr/lib/problems/strfile
 
 clean:
-	rm -f str $(OBJS) crt0-str.s crt0-str.o
+	rm -f str $(OBJS)
 
 .PHONY: all install clean

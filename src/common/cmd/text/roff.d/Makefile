@@ -21,17 +21,14 @@ OINC = -I.. -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 STRIP = strip
 PREFIX = /
 LIBC = /lib/libc.a
-CRT = ../../../lib/libc/nonseg/crt
+CRT0 = /lib/crt0.o
 # CCS: the programs of the build (suftabmake, bldtab: the tables of the names of the requests and registers)
 SUBDIRS = terms.d termv7.d fonts.d
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o)
-CRT0MODE = 1
 NOBJS = nobj/n1.o nobj/n2.o nobj/n3.o nobj/n4.o nobj/n5.o nobj/n6.o nobj/n7.o nobj/n8.o nobj/n9.o nobj/n10.o nobj/ni.o nobj/nii.o nobj/ntab.o nobj/hytab.o nobj/suftab.o
 TOBJS = tobj/n1.o tobj/n2.o tobj/n3.o tobj/n4.o tobj/n5.o tobj/t6.o tobj/n7.o tobj/n8.o tobj/n9.o tobj/t10.o tobj/ni.o tobj/nii.o tobj/tab3.o tobj/hytab.o tobj/suftab.o
 HDRS = tdef.hd strs.hd tw.hd uns.hd
@@ -51,20 +48,11 @@ suftab: suftabmake.c suftab.c
 	$(RUN) ./suftabmake
 	rm -f suftabmake
 
-nroff: crt0-nroff.o $(NOBJS) $(LIBC)
-	$(LD) -i -e start -o $@ crt0-nroff.o $(NOBJS) $(LIBC)
+nroff: $(NOBJS) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(NOBJS) $(LIBC)
 
-troff: crt0-troff.o $(TOBJS) $(LIBC)
-	$(LD) -i -e start -o $@ crt0-troff.o $(TOBJS) $(LIBC)
-
-crt0-nroff.s crt0-troff.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
-
-crt0-nroff.o: crt0-nroff.s
-crt0-troff.o: crt0-troff.s
-
-crt0-nroff.o crt0-troff.o:
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+troff: $(TOBJS) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(TOBJS) $(LIBC)
 
 # nobj, tobj stand in git (.keep): make of WEGA and ZEUS reads the directory of a target before its rule
 nobj/n1.o: n1.c $(HDRS)
@@ -207,13 +195,12 @@ cmp.n.d.m: nroff ntar $(MACROS)/mmn.src $(MACROS)/macrunch
 	cp mac.n/cmp.n.t.m cmp.n.t.m ; cp mac.n/cmp.n.d.m $@
 	rm -rf mac.n
 
-# the data file of ZEUS 3.21 is that of another troff (issue #682): kept as it is; -DSHIPPED makes its own, and WEGA, whose mmt works
 cmp.t.d.m: troff ntar $(MACROS)/mmt.src $(MACROS)/macrunch
 	rm -rf mac.t ; mkdir mac.t ; echo "time 461264400" > mac.t/machine
 	cp $(MACROS)/mmt.src $(MACROS)/macrunch troff ntar mac.t
 	cd mac.t ; Z8K_MACHINE=. ROFF="$(RUN) ./" RUN="$(RUN)" sh ./macrunch -t m mmt
 	cp mac.t/cmp.t.t.m cmp.t.t.m
-	if [ -n "$(SHIP)" ] || [ $(VARIANT) = wega ]; then cp mac.t/cmp.t.d.m $@ ; else cp orig/cmp.t.d.m $@ ; fi
+	cp mac.t/cmp.t.d.m $@
 	rm -rf mac.t
 
 install: all
@@ -230,7 +217,7 @@ clean:
 	for f in n1 n2 n3 n4 n5 n7 n8 n9 ni nii t6 t10 tab3 hytab suftab ; do rm -f tobj/$$f.o ; done
 	rm -rf mac.n mac.t
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) clean ; cd .. ; done
-	rm -f suftabmake suftab a.out $(CMP) ntar nroff troff bldtab nrtab.dt rqtab.dt crt0-nroff.o crt0-nroff.s crt0-troff.o crt0-troff.s
+	rm -f suftabmake suftab a.out $(CMP) ntar nroff troff bldtab nrtab.dt rqtab.dt
 
 # the library of /lib is not made here
 /lib/libc.a:

@@ -18,45 +18,28 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
-SHIP = -DSHIPPED
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 LIBSCREEN = /usr/lib/libscreen.a
 LIBCURSES = /usr/lib/libcurses.a
 TERMLIB = /usr/lib/libtermlib.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
 
 all: vnews vls
 
-vnews: crt0-vnews.o vnews.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
-	$(LD) -e start -o $@ crt0-vnews.o vnews.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
+vnews: vnews.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) vnews.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
 	$(STRIP) $@
-
-crt0-vnews.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh vnews > $@
-
-crt0-vnews.o: crt0-vnews.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-vnews.s; fi
 
 vnews.o: vnews.c
 	$(CC) $(CFLAGS) -c $(INC) vnews.c
 
-vls: crt0-vls.o vls.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
-	$(LD) -e start -o $@ crt0-vls.o vls.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
+vls: vls.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) vls.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
 	$(STRIP) $@
-
-crt0-vls.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh vls > $@
-
-crt0-vls.o: crt0-vls.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-vls.s; fi
 
 vls.o: vls.c
 	$(CC) $(CFLAGS) -c $(INC) vls.c
@@ -71,6 +54,6 @@ install: all
 	cp vnewshelp $(PREFIX)/usr/lib/screen/vnewshelp ; chmod 644 $(PREFIX)/usr/lib/screen/vnewshelp
 
 clean:
-	rm -f vnews vnews.o crt0-vnews.s crt0-vnews.o vls vls.o crt0-vls.s crt0-vls.o
+	rm -f vnews vnews.o vls vls.o
 
 .PHONY: all install clean

@@ -18,28 +18,18 @@ VDEF = -DWEGA
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 YACC = yacc
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 all: m4
 
-m4: crt0.o m4.o m4y.o $(LIBC)
-	$(LD) -e start -o $@ crt0.o m4.o m4y.o $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh m4 > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+m4: m4.o m4y.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) m4.o m4y.o $(LIBC)
 
 m4.o: m4.c vdef
 	$(CC) $(CFLAGS) $(VDEF) -c $(INC) m4.c
@@ -55,7 +45,7 @@ install: m4
 	rm -f $(PREFIX)/usr/bin/m4 ; cp m4 $(PREFIX)/usr/bin/m4 ; $(STRIP) $(PREFIX)/usr/bin/m4 ; chmod 751 $(PREFIX)/usr/bin/m4
 
 clean:
-	rm -f m4 m4.o m4y.c m4y.o crt0.s crt0.o y.tab.c
+	rm -f m4 m4.o m4y.c m4y.o y.tab.c
 
 .PHONY: all install clean
 

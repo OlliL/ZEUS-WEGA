@@ -298,7 +298,8 @@ without conflicts; at the end of 300 they go into the other chapters and what th
 
 - **V33-1** Byte identity with ZEUS 3.21 is no goal any more, `cmp` with an original no proof (owner 2026-12-27; replaces GEN-1, GEN-3, CHECK-2, `host/OPEN_ZEUS`). The proof is the corpora. 3.21 stays buildable from its tag.
 - **V33-2** One build only: the compiler, libraries, headers and start-up files of the system itself, by the C99 tools of `host/` or natively (replaces SRC-9). There is no shipped build beside it and no `SHIPPED`: what stood under it becomes the
-  only text or goes (replaces SRC-7, SRC-8, SRC-12, SRC-13, ISS-4). No new use of `old/`; `old/` itself is deleted at the very end (300, step 8). Chapters 3, 4 and 6 are for 3.21.
+  only text or goes (replaces SRC-7, SRC-8, SRC-12, SRC-13, ISS-4). A program is linked with the start-up file of the system (`$(CRT0)`, `$(SCRT0)`): no `crt0-NAME`, no
+  `crt0.list`, no tool that patches a program after the link. No new use of `old/`; `old/` itself is deleted at the very end (300, step 8). Chapters 3, 4 and 6 are for 3.21.
 - **V33-3** The aim: no original binary is needed, neither to build nor to test (owner 2026-12-27). A root that a tool or a corpus needs is made from the programs of 3.3. Until the references are recorded (300) the corpora still run the originals.
 - **V33-4** checkall builds, each system once, then the corpora run on that very build; nothing is built again in between, nothing compared by `cmp`. `-b`: only the build (owner 2026-12-27; replaces CHECK-1 to CHECK-3).
   A changed program: its corpus alone (CORP-6). Until checkall is rebuilt it still does the old comparisons.

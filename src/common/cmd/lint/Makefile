@@ -35,15 +35,12 @@ PREFIX = /
 HEAD = ../../head
 # WEGA's version of the headers ZEUS 3.21 changes in content (stdio.h, sgtty.h, ...; increment 210): taken from here when it is here
 HEADW = ../../../wega/head
-CAS = cas
 LD = ld
 STRIP = strip
 CFLAGS = -O -DSHIPPED
 LINTFLAGS = -DLINT -Imip -I. -DBUG4
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 OFILES1 = trees.o pftn.o scan.o comm1.o messages.o optim.o xdefs.o cgram.o lerror.o msgbuf.o lint.o
 OFILES2 = lpass2.o lerror2.o messages.o msgbuf2.o
 YACC = yacc
@@ -54,8 +51,8 @@ B2 = grp.h nlist.h pwd.h sgtty.h s.out.h stdio.h sys/lockblk.h sys/stat.h time.h
 NBJ = sys/timeb.h sys/utsname.h
 all: lint1 lint2 llib-lc.ln llib-port.ln
 
-lint1: crt0-lint1.o $(OFILES1) $(LIBC)
-	$(LD) -i -e start -o $@ crt0-lint1.o $(OFILES1) $(LIBC)
+lint1: $(OFILES1) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(OFILES1) $(LIBC)
 
 trees.o: mip/trees.c mip/messages.h $(MFILES)
 	$(CC) $(CFLAGS) $(LINTFLAGS) -c $(INC) mip/trees.c
@@ -80,14 +77,8 @@ msgbuf.o: msgbuf.c lerror.h mip/messages.h
 lint.o: lint.c lerror.h lmanifest mip/messages.h $(MFILES)
 	$(CC) $(CFLAGS) $(LINTFLAGS) -c $(INC) lint.c
 
-crt0-lint1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh lint1 > $@
-
-crt0-lint1.o: crt0-lint1.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-lint1.s; fi
-
-lint2: crt0-lint2.o $(OFILES2) $(LIBC)
-	$(LD) -i -e start -o $@ crt0-lint2.o $(OFILES2) $(LIBC)
+lint2: $(OFILES2) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(OFILES2) $(LIBC)
 
 lpass2.o: lpass2.c lerror.h lmanifest lpass2.h mip/manifest
 	$(CC) $(CFLAGS) $(LINTFLAGS) -c $(INC) lpass2.c
@@ -97,12 +88,6 @@ messages.o: mip/messages.c mip/messages.h
 	$(CC) $(CFLAGS) $(LINTFLAGS) -c $(INC) mip/messages.c
 msgbuf2.o: msgbuf2.c lerror.h
 	$(CC) $(CFLAGS) $(LINTFLAGS) -c $(INC) msgbuf2.c
-
-crt0-lint2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh lint2 > $@
-
-crt0-lint2.o: crt0-lint2.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-lint2.s; fi
 
 # the library of the system
 /lib/libc.a:
@@ -135,6 +120,6 @@ install: all
 	cp lint2 $(PREFIX)/usr/lib/lint2 ; $(STRIP) $(PREFIX)/usr/lib/lint2 ; chmod 755 $(PREFIX)/usr/lib/lint2
 
 clean:
-	rm -rf include ln hlint headers llib-lc.ln llib-port.ln lint1 lint2 cgram.o comm1.o crt0-lint1.o crt0-lint2.o lerror.o lerror2.o lint.o lpass2.o messages.o msgbuf.o msgbuf2.o optim.o pftn.o scan.o trees.o xdefs.o crt0-lint1.s crt0-lint2.s cgram.c y.tab.c
+	rm -rf include ln hlint headers llib-lc.ln llib-port.ln lint1 lint2 cgram.o comm1.o lerror.o lerror2.o lint.o lpass2.o messages.o msgbuf.o msgbuf2.o optim.o pftn.o scan.o trees.o xdefs.o cgram.c y.tab.c
 
 .PHONY: all install clean

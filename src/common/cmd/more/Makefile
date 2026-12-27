@@ -20,27 +20,17 @@ SHELL = /bin/sh
 
 CC = cc
 CFLAGS = -O -DSHIPPED -I.
-CAS = cas
 LD = ld
 STRIP = strip
 PREFIX = /
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 TERMLIB = /usr/lib/libtermlib.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
 
 all: more
 
-more: crt0.o more.o regex.o $(TERMLIB) $(LIBC)
-	$(LD) -e start -o $@ crt0.o more.o regex.o $(TERMLIB) $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh more > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+more: more.o regex.o $(TERMLIB) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) more.o regex.o $(TERMLIB) $(LIBC)
 
 more.o: more.c whoami.h
 	$(CC) $(CFLAGS) -c $(INC) more.c
@@ -55,7 +45,7 @@ install: more
 	rm -f $(PREFIX)/usr/lib/more.help ; sh ../../etc/sys.sh $(VARIANT) < more.help > $(PREFIX)/usr/lib/more.help ; chmod 444 $(PREFIX)/usr/lib/more.help
 
 clean:
-	rm -f crt0.o more.o regex.o crt0.s more
+	rm -f more.o regex.o more
 
 .PHONY: all install clean
 

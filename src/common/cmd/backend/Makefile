@@ -23,34 +23,30 @@ VDEF = -DWEGA
 
 SHELL = /bin/sh
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 PROGS = lp lp_ban lp_nf text text_nf
 
 all: $(PROGS)
 
-lp: crt0.o lp.o chrtab.o $(LIBC)
-	$(LD) -X -i -e start -o $@ crt0.o lp.o chrtab.o $(LIBC)
+lp: lp.o chrtab.o $(LIBC)
+	$(LD) -X -i -e start -o $@ $(CRT0) lp.o chrtab.o $(LIBC)
 
-lp_ban: crt0.o lp_ban.o chrtab.o $(LIBC)
-	$(LD) -X -i -e start -o $@ crt0.o lp_ban.o chrtab.o $(LIBC)
+lp_ban: lp_ban.o chrtab.o $(LIBC)
+	$(LD) -X -i -e start -o $@ $(CRT0) lp_ban.o chrtab.o $(LIBC)
 
-lp_nf: nf.t/crt0.o lp_nf.o chrtab.o text_nf $(LIBC)
-	if [ $(VARIANT) = zeus ]; then rm -f $@ ; cp text_nf $@; else $(LD) -X -i -e start -o $@ nf.t/crt0.o lp_nf.o chrtab.o $(LIBC); fi
+lp_nf: lp_nf.o chrtab.o text_nf $(LIBC)
+	if [ $(VARIANT) = zeus ]; then rm -f $@ ; cp text_nf $@; else $(LD) -X -i -e start -o $@ $(CRT0) lp_nf.o chrtab.o $(LIBC); fi
 
-text: crt0.o text.o $(LIBC)
-	$(LD) -X -i -e start -o $@ crt0.o text.o $(LIBC)
+text: text.o $(LIBC)
+	$(LD) -X -i -e start -o $@ $(CRT0) text.o $(LIBC)
 
-text_nf: nf.t/crt0.o text_nf.o $(LIBC)
-	$(LD) -X -i -e start -o $@ nf.t/crt0.o text_nf.o $(LIBC)
+text_nf: text_nf.o $(LIBC)
+	$(LD) -X -i -e start -o $@ $(CRT0) text_nf.o $(LIBC)
 
 lp.o: backend.c vdef
 	cp backend.c lp.c ; $(CC) $(CFLAGS) $(VDEF) -c $(INC) lp.c ; rm -f lp.c
@@ -70,21 +66,6 @@ text_nf.o: backend.c vdef
 chrtab.o: chrtab.c
 	$(CC) $(CFLAGS) -c $(INC) chrtab.c
 
-# one start-up file for all (the same stamp)
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh lp > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
-
-# the start-up file of lp_nf and text_nf has another stamp; its name in the symbol table is crt0.o too
-crt0-nf.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh text_nf > $@
-
-# nf.t stands in git (.keep): make of WEGA and ZEUS reads the directory of a target before its rule
-nf.t/crt0.o: crt0-nf.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-nf.s; fi
-
 vdef: FORCE
 	sh ../../../vdef.sh '$(VDEF)'
 
@@ -98,8 +79,7 @@ install: $(PROGS)
 /lib/libc.a:
 
 clean:
-	rm -f chrtab.o lp_ban.o lp_nf.o lp.o text_nf.o text.o crt0.o crt0.s crt0-nf.s vdef
-	rm -f nf.t/crt0.o
+	rm -f chrtab.o lp_ban.o lp_nf.o lp.o text_nf.o text.o vdef
 	rm -f $(PROGS)
 
 .PHONY: all install clean

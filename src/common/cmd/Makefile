@@ -1,8 +1,7 @@
 # cmd: WEGA system commands, in the V7 layout: a command with a single source
 # file is a file here (ar.c, mv.c, size.c, ...); a command with several files, several versions or its own
 # libc has its own subdirectory with its own Makefile (dc, cc, cas, cc/cpp, cc/cparse, cc/codgen, cc/popt, ld, sld, ...).
-# The commands only of WEGA are in ../../wega/cmd (increment 178). Start-up variants of the commands live in
-# ../lib/libc/nonseg/crt (crt0.s.in + crt0.list, made into crt0-<command>.s by mkcrt0.sh).
+# The commands only of WEGA are in ../../wega/cmd (increment 178).
 # cc/cc.c is the source of the driver cc; scc is the same program under another name.
 #
 #   make                       build everything (with the WEGA cc/scc/cas/as/ld/sld/gld/yacc)
@@ -15,7 +14,7 @@
 # A part must also run through for real: make grows with every command and every file of the directory, and when it is full it
 # starts the commands with an empty environment (issue #571). The test: WEGA's make under z8k-emu, make -f Make.PART all, the parts in
 # their order (host/increments/180-release.md, step 5).
-# A new command goes into one of the parts (its name into PROGS there and into SIMPLE here), its crt0-NAME to the two lists at the end.
+# A new command goes into one of the parts (its name into PROGS there and into SIMPLE here).
 # make NAME or make NAME.o finds its part (.DEFAULT).
 
 SHELL = /bin/sh

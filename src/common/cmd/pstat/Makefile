@@ -1,6 +1,6 @@
 # pstat: /bin/pstat (segmented), pstat.c 3.2 11/18/83 (no source known: rebuilt from the binary on the frame of V7's
 # pstat.c; the table sizes from the kernel (_Ninode ...), calloc, the sio lines, -u with the WEGA user structure, a crash
-# dump through kva.c and kpa.c of ps) (../ps). The start-up file from crt0.list (scrt0, _environ in segment 0) with _environ as a common of its own, as ps.
+# dump through kva.c and kpa.c of ps) (../ps). The start-up file of the system with _environ as a common of its own, as ps.
 #
 #   make              build ./pstat
 #   make install PREFIX=dir
@@ -22,7 +22,6 @@ SHELL = /bin/sh
 VDEF = -DWEGA
 
 SCC = scc
-CAS = cas
 SLD = sld
 CFLAGS = -O -DSHIPPED
 # pstat.c is compiled without -O
@@ -30,21 +29,12 @@ NOOPT = -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/slibc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+SCRT0 = /lib/scrt0.o
 
 all: pstat
 
-pstat: scrt0.o pstat.o kva.o kpa.o $(LIBC)
-	$(SLD) -z -e start -o $@ scrt0.o pstat.o kva.o kpa.o $(LIBC)
-
-scrt0.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh pstat | sed -e 's/^	ldl	<<0>>%0000,rr2$$/	ldl	_environ,rr2/' | awk '{ print } /^	.extern	__callex$$/ { print "	.comm	4,_environ" }' > $@
-
-scrt0.o: scrt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
+pstat: pstat.o kva.o kpa.o $(LIBC)
+	$(SLD) -z -e start -o $@ $(SCRT0) pstat.o kva.o kpa.o $(LIBC)
 
 pstat.o: pstat.c vdef
 	$(SCC) $(NOOPT) $(VDEF) -c $(INC) pstat.c
@@ -66,7 +56,7 @@ install: pstat
 	$(STRIP) $(PREFIX)/bin/pstat
 
 clean:
-	rm -f kpa.o kva.o pstat.o scrt0.o scrt0.s vdef pstat
+	rm -f kpa.o kva.o pstat.o vdef pstat
 
 # the library of /lib is not made here
 /lib/slibc.a:

@@ -12,7 +12,7 @@
 #                macOS: its complete copy on the volume (host/tools/wegaroot.sh zeus), as WEGA_ROOT
 #   ZEUS321_ROOT the file tree of ZEUS 3.21 as its installation tape has it (increment 207)
 #   OLDROOT      the tree of the old compilers (make -C host oldroot)
-#   WBIN         the tools of the build for the PATH of make (make -C host wbin: selfbuild.sh; they read WEGA_ROOT=tmp/self/boot)
+#   WBIN         the tools of the build for the PATH of make (make -C host wbin: selfbuild.sh; they read WEGA_ROOT=tmp/self/boot.wega)
 #   EMU          the emulator
 #   WORK         where large scratch data goes: Linux /tmp, macOS the case-sensitive volume (host/tools/macvol.sh, mounted here)
 #   RECON_TMP    scratch of the recon tools

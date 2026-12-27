@@ -33,12 +33,9 @@ STRIP = strip
 VERSION = 2.13
 OPTIONS = -DZCMD -DZZCMD -DRDONLY -DWRAPMGN -DOPENCODE -DLISPCODE -DTAGSCODE -DCRNL -DSOFTTABS -DCHDIR -DBEEHIVE -DUCVISUAL
 CFLAGS = -O -DSHIPPED
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
 TERMLIB = /usr/lib/libtermlib.a
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 SRCS = ex ex_addr ex_cmds ex_cmds2 ex_cmdsub ex_data ex_get ex_io ex_put ex_re ex_set ex_subr ex_temp ex_tty ex_unix ex_v ex_vadj ex_vget \
 	ex_vmain ex_voper ex_vops ex_vops2 ex_vops3 ex_vput ex_vwind printf
 CFILES = ex.c ex_addr.c ex_cmds.c ex_cmds2.c ex_cmdsub.c ex_data.c ex_get.c ex_io.c ex_put.c ex_re.c ex_set.c ex_subr.c \
@@ -382,41 +379,29 @@ strings.o: texts
 	$(CC) -c $(INC) xs.s
 	mv xs.o strings.o ; rm -f xs.c xs.s
 
-crt0-ex.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh ex > $@
-
-crt0-ex.o: crt0-ex.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CC) -c $(INC) crt0-ex.s; fi
-
 version.o: version.c
 	$(CC) -c $(INC) version.c
 
 exbss.o: exbss.c
 	$(CC) $(SHIP) -c $(INC) exbss.c
 
-ex: objs crt0-ex.o exbss.o version.o $(TERMLIB) $(LIBC)
-	$(LD) -i -e start -o $@ crt0-ex.o exbss.o ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o \
+ex: objs exbss.o version.o $(TERMLIB) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) exbss.o ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o \
 		ex_set.o ex_subr.o ex_temp.o ex_tty.o ex_unix.o ex_v.o ex_vadj.o ex_vget.o ex_vmain.o ex_voper.o ex_vops.o ex_vops2.o \
 		ex_vops3.o ex_vput.o ex_vwind.o printf.o strings.o version.o $(TERMLIB) $(LIBC)
 
 /lib/libc.a /usr/lib/libtermlib.a:
 
-ex$(VERSION)preserve: crt0-expre.o expreserve.o $(LIBC)
-	$(LD) -e start -o $@ crt0-expre.o expreserve.o $(LIBC)
+ex$(VERSION)preserve: expreserve.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) expreserve.o $(LIBC)
 
 expreserve.o: expreserve.c
 	$(CC) $(SHIP) -S $(INC) expreserve.c
 	$(CC) -c $(INC) expreserve.s ; rm -f expreserve.s
 
-crt0-expre.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh ex$(VERSION)preserve > $@
-
-crt0-expre.o: crt0-expre.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CC) -c $(INC) crt0-expre.s; fi
-
 # ex2.13recover: exrecover.c of Plexus with the WEGA sccsid
-ex$(VERSION)recover: crt0-exrec.o exrecbss.o exrecover.o $(LIBC)
-	$(LD) -e start -o $@ crt0-exrec.o exrecbss.o exrecover.o $(LIBC)
+ex$(VERSION)recover: exrecbss.o exrecover.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) exrecbss.o exrecover.o $(LIBC)
 
 exrecbss.o: exrecbss.c
 	$(CC) $(SHIP) -c $(INC) exrecbss.c
@@ -424,12 +409,6 @@ exrecbss.o: exrecbss.c
 exrecover.o: exrecover.c
 	$(CC) -O $(SHIP) -S $(INC) exrecover.c
 	$(CC) -c $(INC) exrecover.s ; rm -f exrecover.s
-
-crt0-exrec.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh ex$(VERSION)recover > $@
-
-crt0-exrec.o: crt0-exrec.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CC) -c $(INC) crt0-exrec.s; fi
 
 install: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 	sh ../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/lib
@@ -445,11 +424,10 @@ clean:
 	rm -f mkstr xstr ex ex$(VERSION)strings x.c xex.c xex_addr.c xex_cmds.c xex_cmds2.c xex_cmdsub.c xex_data.c \
 		xex_get.c xex_io.c xex_put.c xex_re.c xex_set.c xex_subr.c xex_temp.c xex_tty.c xex_unix.c xex_v.c \
 		xex_vadj.c xex_vget.c xex_vmain.c xex_voper.c xex_vops.c xex_vops2.c xex_vops3.c xex_vput.c \
-		xex_vwind.c xprintf.c xs.c xs.s strings texts objs crt0-ex.o crt0-expre.o crt0-exrec.o ex.o ex_addr.o \
+		xex_vwind.c xprintf.c xs.c xs.s strings texts objs ex.o ex_addr.o \
 		ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o ex_set.o ex_subr.o \
 		ex_temp.o ex_tty.o ex_unix.o ex_v.o ex_vadj.o ex_vget.o ex_vmain.o ex_voper.o ex_vops.o ex_vops2.o \
-		ex_vops3.o ex_vput.o ex_vwind.o exbss.o version.o expreserve.o exrecbss.o exrecover.o printf.o strings.o \
-		crt0-ex.s ex$(VERSION)preserve crt0-expre.s expreserve.s ex$(VERSION)recover crt0-exrec.s \
+		ex_vops3.o ex_vput.o ex_vwind.o exbss.o version.o expreserve.o exrecbss.o exrecover.o printf.o strings.o ex$(VERSION)preserve expreserve.s ex$(VERSION)recover \
 		exrecover.s
 	rm -f yex.c yex_addr.c yex_cmds.c yex_cmds2.c yex_cmdsub.c yex_data.c yex_get.c yex_io.c yex_put.c yex_re.c yex_set.c yex_subr.c yex_temp.c \
 		yex_tty.c yex_unix.c yex_v.c yex_vadj.c yex_vget.c yex_vmain.c yex_voper.c yex_vops.c yex_vops2.c yex_vops3.c yex_vput.c yex_vwind.c yprintf.c

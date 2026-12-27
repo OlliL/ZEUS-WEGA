@@ -1,7 +1,3 @@
-# crt0 startup files
-**/crt0-*.s
-**/crt0.s
-**/scrt0.s
 
 # files in cmd itself
 /ar
@@ -133,14 +129,12 @@
 /cref/crpost
 /cref/cref
 /cref/*.o
-/cref/crt0-*.s
 /ex/ex2.13strings
 /ex/mkstr
 /ex/ex
 /ex/objs
 /ex/strings
 /ex/xstr
-/ex/crt0-ex.s
 /lint/headers
 /lint/include/
 /lint/llib-lc.ln
@@ -191,20 +185,16 @@
 /sccs/bdiff
 /sccs/comb
 /sccs/delta
-/sccs/delta.t
 /sccs/comobjm.t/lib/*
 !/sccs/comobjm.t/lib/.keep
 /sccs/comobjm.t/hdr/*
 !/sccs/comobjm.t/hdr/.keep
 /sccs/get
-/sccs/get.t
 /sccs/help
 /sccs/prs
-/sccs/prs.t
 /sccs/rmchg
 /sccs/unget
 /sccs/val
-/sccs/val.t
 /sccs/lib/comobj.a
 /remote/getfile
 /remote/local
@@ -213,12 +203,10 @@
 /lex/lex
 /lex/lexs
 /lex/y.tab.c
-/lex/crt0.s
 /uucp/uuname
 /uucp/uulog
 /uucp/uux
 /ed/ed
-/ed/crt0.s
 /login
 /ps/ps
 /pstat/pstat
@@ -270,7 +258,6 @@
 /upkeep
 /upkeep
 /spell/spellprog
-/spell/crt0.s
 /text/roff.d/fonts.d/ft*
 !/text/roff.d/fonts.d/ft*.c
 /text/roff.d/termv7.d/tab*
@@ -290,18 +277,13 @@
 /acct/lib/a1.a
 /acct/acctcon1
 /acct/acctcom
-/backend/crt0-nf.s
-/backend/nf.t/*
-!/backend/nf.t/.keep
 /backend/lp
 /backend/lp_ban
 /backend/lp_nf
 /backend/text
 /backend/text_nf
 /ex/ex2.13preserve
-/ex/crt0-expre.s
 /ex/ex2.13recover
-/ex/crt0-exrec.s
 /reset
 /line
 /tabs
@@ -372,12 +354,10 @@
 /zmenu/zmenu
 /plz/plz
 /plz/uimage/uimage
-/zmenu/symcut
 /zmenu/zmprint
 /screen/vnews
 /screen/vls
 /problems/str
-/problems/crt0-str.s
 /queuer/xqmod/*.o
 /acct/lib/o1/*.o
 
@@ -402,7 +382,6 @@
 /learn/learntee
 /learn/count
 /learn/fetch
-/learn/symcut
 /learn/vdef
 /text/roff.d/ntar
 /text/roff.d/cmp.*.m
@@ -415,15 +394,12 @@
 /games/quiz
 /games/vhm
 /games/wump
-/games/codesz
 /games/*.o
-/games/crt0-*.s
 /games/adv/adventure
 /games/adv/advsaver
 /games/adv/advent
 /games/adv/advheader
 /games/adv/a.out
-/games/adv/codesz
 /games/adv/tmp.foo.baz
 /games/adv/machine/
 /games/adv/*.o

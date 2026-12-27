@@ -42,7 +42,6 @@ clean:
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
 	done
-	rm -f crt0.o crt0.s
 
 install: $(ALL_TARGETS)
 	sh ../../../../mkdirs.sh $(PREFIX)/lib

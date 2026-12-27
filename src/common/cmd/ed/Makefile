@@ -17,7 +17,6 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 DEFS = -DPWB
@@ -26,21 +25,12 @@ VDEF = -DWEGA
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 all: ed
 
-ed: crt0.o ed.o $(LIBC)
-	$(LD) -e start -o $@ crt0.o ed.o $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh ed > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+ed: ed.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) ed.o $(LIBC)
 
 ed.o: ed.c vdef
 	$(CC) $(CFLAGS) $(DEFS) $(VDEF) -c $(INC) ed.c
@@ -56,7 +46,7 @@ install: ed
 	$(STRIP) $(PREFIX)/bin/ed
 
 clean:
-	rm -f crt0.o ed.o crt0.s vdef ed
+	rm -f ed.o vdef ed
 
 .PHONY: all install clean
 

@@ -1,7 +1,7 @@
 # plz/cg: the code generator of PLZ/SYS (Z code to s.out), /usr/bin/plzcg with its passes 2 and 3 (/usr/lib/plzcg2,
 # plzcg2d, plzcg3, plzcg3d: overlays, the code and the data of each in a file of its own), and its error messages
 # /usr/lib/plzcg.errs (the file of the WEGA root); increment 170, steps 4.2 to 4.4. The modules are those of the SCCS
-# lines, in the order of the link (README.md): the start-up of the Zilog programs (crt0.list: kind zilog), the resident
+# lines, in the order of the link (README.md): the start-up of the Zilog programs (../crt0.s), the resident
 # part cg0 with the overlay loader scgov.c, libc.a, END.RES.p, then the overlay: cg1 (pass 1) for
 # plzcg, cg2 and cg3 for the files of the passes. ld -i (separate I and D) with the bss at 0xa600 (-bb 0xa600: behind the
 # data of the overlays). The passes are linked as overlays (ld -O -i, entry _main) and split by plz/asm/ovsplit.c (a
@@ -32,12 +32,11 @@ SHIP = -DSHIPPED
 AS = as
 CC = cc
 CFLAGS = -O -DSHIPPED
-CAS = cas
 LD = ld
+CAS = cas
 STRIP = strip
 PREFIX = /
 LIBC = /lib/libc.a
-CRT = ../../../../lib/libc/nonseg/crt
 
 RES1 = cg0/ovrlay1.o cg0/scgov.o cg0/AddrMath.o cg0/CloseFiles.o cg0/DateCode.o cg0/Driver.u.o cg0/Flags.o \
 	cg0/IO.Level1.o cg0/IO.Level2.o cg0/IO.Level3.o cg0/ssmain.o cg0/Main.s8k.o cg0/MemManager.o
@@ -73,19 +72,22 @@ clean:
 # targets in build/
 ##################
 
-plzcg: crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL1)
-	$(LD) -X -i -e start -bb $(BSS) -o $@ crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL1)
+plzcg: crt0.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL1)
+	$(LD) -X -i -e start -bb $(BSS) -o $@ crt0.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL1)
 
-plzcg2.ov: crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
-	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
+plzcg2.ov: crt0.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
+	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
 
 plzcg2d: plzcg2
 
 plzcg2: plzcg2.ov ovsplit
 	$(RUN) ./ovsplit plzcg2.ov plzcg2 plzcg2d 256
 
-plzcg3.ov: crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o pad74.o $(OVL3) cg3/ptime.o pad20.o
-	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o pad74.o $(OVL3) cg3/ptime.o pad20.o $(LIBC)
+plzcg3.ov: crt0.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o pad74.o $(OVL3) cg3/ptime.o pad20.o
+	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o pad74.o $(OVL3) cg3/ptime.o pad20.o $(LIBC)
+
+crt0.o: $(SRCTOP)/common/cmd/plz/crt0.s
+	$(CAS) -u -o $@ $(SRCTOP)/common/cmd/plz/crt0.s
 
 plzcg3d: plzcg3
 
@@ -94,12 +96,6 @@ plzcg3: plzcg3.ov ovsplit
 
 ovsplit: ../../asm/ovsplit.c
 	cp ../../asm/ovsplit.c . ; $(CC) -o $@ $(INC) ovsplit.c
-
-crt0-plzcg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh plzcg > $@
-
-crt0-plzcg.o: crt0-plzcg.s
-	$(CAS) -u -o $@ crt0-plzcg.s
 
 /lib/libc.a:
 

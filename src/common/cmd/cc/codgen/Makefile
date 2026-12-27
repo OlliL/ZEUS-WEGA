@@ -16,15 +16,12 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 NONSEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 SEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
@@ -32,10 +29,10 @@ ALL_TARGETS = build/nonseg/codgen build/seg/scodgen
 
 all: $(ALL_TARGETS)
 
-build/nonseg/codgen: crt0.o FORCE
+build/nonseg/codgen: FORCE
 	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen
 
-build/seg/scodgen: crt0.o FORCE
+build/seg/scodgen: FORCE
 	cd build/seg   ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CFLAGS="$(CFLAGS) -DSEG"
 
 clean:
@@ -45,7 +42,6 @@ clean:
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
 	done
-	rm -f crt0.o crt0.s
 
 install: $(ALL_TARGETS)
 	sh ../../../../mkdirs.sh $(PREFIX)/lib
@@ -54,23 +50,16 @@ install: $(ALL_TARGETS)
 	cp build/seg/scodgen   $(PREFIX)/lib/scodgen
 	$(STRIP) $(PREFIX)/lib/scodgen
 
-#################
-# CRT0 Target
-##################
-# the crt0.o of the libc (ZEUS's /lib/crt0.o)
-crt0.o:
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else cp $@; fi
-
 ##################
 # bin targets
 ##################
 
-codgen: $(NONSEG_OBJS) ../../crt0.o
-	$(LD) -X -e start -i -o $@ ../../crt0.o $(NONSEG_OBJS) $(LIBC)
+codgen: $(NONSEG_OBJS)
+	$(LD) -X -e start -i -o $@ $(CRT0) $(NONSEG_OBJS) $(LIBC)
 	@set +e ; x=`od -b $@ | sed -n 2p | tr -s ' ' | grep '^0000020 ... ... ... ... ... ... ... ... ... ... ... ... 000 000 '` ; if [ -n "$$x" ] ; then echo "$@: text over 64K (sg_code of the segment table wrapped to 0; ld says nothing)" ; rm -f $@ ; exit 1 ; fi
 
-scodgen: $(SEG_OBJS) ../../crt0.o
-	$(LD) -X -e start -i -o $@ ../../crt0.o $(SEG_OBJS)    $(LIBC)
+scodgen: $(SEG_OBJS)
+	$(LD) -X -e start -i -o $@ $(CRT0) $(SEG_OBJS)    $(LIBC)
 	@set +e ; x=`od -b $@ | sed -n 2p | tr -s ' ' | grep '^0000020 ... ... ... ... ... ... ... ... ... ... ... ... 000 000 '` ; if [ -n "$$x" ] ; then echo "$@: text over 64K (sg_code of the segment table wrapped to 0; ld says nothing)" ; rm -f $@ ; exit 1 ; fi
 
 ###################

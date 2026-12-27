@@ -1,11 +1,9 @@
-	.extern	__callex, _exit, _main
+// crt0.s: the start-up of the programs of Zilog written in PLZ (as, plzcg, plzsys): main returns into _exit itself, no __callex
+	.extern	_exit, _main
 	.comm	2, _environ
 	.psec
 	.code
 start::
-	jr	L1
-	.byte	"PADTEXT",%00
-L1:
 	ld	r7,@r15
 	lda	r6,%0002(r15)
 	ld	r2,@r6
@@ -20,9 +18,8 @@ L2:
 	ld	_environ,r5
 	call	_main
 	ld	r7,r2
-	call	__callex
+	call	_exit
 	sc	#%01
 	.psec
 	.data
 	.word	%0000
-	.byte	"@[$]crt0.s",%09,%09,"Rev : REVNUM",%09,"STAMPTIME",%00

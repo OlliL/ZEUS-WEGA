@@ -19,27 +19,17 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 all: units
 
-units: crt0.o units.o $(LIBC)
-	$(LD) -e start -o $@ crt0.o units.o $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh units > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+units: units.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) units.o $(LIBC)
 
 units.o: units.c
 	$(CC) $(CFLAGS) -c $(INC) units.c
@@ -50,7 +40,7 @@ install: units
 	sh ../../etc/sys.sh $(VARIANT) < unittab.sh > $(PREFIX)/usr/lib/units ; chmod 664 $(PREFIX)/usr/lib/units
 
 clean:
-	rm -f crt0.o units.o crt0.s units
+	rm -f units.o units
 
 .PHONY: all install clean
 

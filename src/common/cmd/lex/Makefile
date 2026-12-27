@@ -16,7 +16,6 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 YACC = yacc
 CFLAGS = -O -DSHIPPED
@@ -24,22 +23,13 @@ PREFIX = /
 STRIP = strip
 LIBY = /lib/liby.a
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 OBJS = lmain.o y.tab.o sub1.o sub2.o header.o
 
 all: lex
 
-lex: crt0.o $(OBJS)
-	$(LD) -i -e start -o $@ crt0.o $(OBJS) $(LIBY) $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh lex > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+lex: $(OBJS)
+	$(LD) -i -e start -o $@ $(CRT0) $(OBJS) $(LIBY) $(LIBC)
 
 y.tab.c: parser.y
 	$(YACC) parser.y
@@ -60,6 +50,6 @@ install: lex
 	cp lex $(PREFIX)/usr/bin/lex ; $(STRIP) $(PREFIX)/usr/bin/lex
 
 clean:
-	rm -f lex crt0.o header.o lmain.o sub1.o sub2.o y.tab.o y.tab.c crt0.s
+	rm -f lex header.o lmain.o sub1.o sub2.o y.tab.o y.tab.c
 
 .PHONY: all install clean

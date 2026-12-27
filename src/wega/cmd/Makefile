@@ -16,7 +16,6 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CAS = cas
 CC  = cc
 SCC = scc
 LD  = ld
@@ -29,9 +28,6 @@ SCRT0 = /lib/scrt0.o
 # the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
 LIBC = /lib/libc.a
 CRT0 = /lib/crt0.o
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest ($(RUN):
-# the emulator; empty on WEGA itself); SHIP: -DSHIPPED for the rules that do not take CFLAGS
-CRT0MODE = 1
 SHIP = -DSHIPPED
 
 PROGS = getud putud bcmp bd dump dumpdir restor tar gld dfilter
@@ -72,7 +68,6 @@ clean:
 	rm -f bcmp bd dfilter dump dumpdir getud gld putud restor tar
 	rm -f bcmp.o bd.o dfilter.o dump.o dumpdir.o getud.o gld.o putud.o restor.o tar.o
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean) ; done
-
 
 # getud, putud, bcmp, bd: WEGA programs (no System III source), not stripped (ld -X as cc calls it: no section names in the symbol table); bcmp with separate I and D (-i)
 getud.o: getud.c
@@ -126,7 +121,6 @@ gld: gld.o $(SCRT0) $(SLIBC)
 
 gld.o: gld.c
 	$(SCC) $(SHIP) -c $(INC) gld.c
-
 
 # dfilter: no source in WEGA 3.1 (the printer filter of dfilter.1): written from the binary, the names from its symbol
 # table (not stripped); without -O

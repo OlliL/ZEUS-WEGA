@@ -25,9 +25,7 @@ CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/slibc.a
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+SCRT0 = /lib/scrt0.o
 
 NONSEG_OBJS = cgram1.o xdefs1.o scan1.o pftn1.o trees1.o optim1.o code1.o local1.o comm1.o vinit1.o sym1.o sym2.o
 SEG_OBJS = $(NONSEG_OBJS)
@@ -35,10 +33,10 @@ ALL_TARGETS = build/nonseg/cparse build/seg/scparse
 
 all: $(ALL_TARGETS)
 
-build/nonseg/cparse: scrt0.o FORCE
+build/nonseg/cparse: FORCE
 	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse
 
-build/seg/scparse: scrt0.o FORCE
+build/seg/scparse: FORCE
 	cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CFLAGS="$(CFLAGS) -DSEG"
 
 clean:
@@ -48,7 +46,6 @@ clean:
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
 	done
-	rm -f scrt0.o
 
 install: $(ALL_TARGETS)
 	sh ../../../../mkdirs.sh $(PREFIX)/lib
@@ -57,22 +54,15 @@ install: $(ALL_TARGETS)
 	cp build/seg/scparse   $(PREFIX)/lib/scparse
 	$(STRIP) $(PREFIX)/lib/scparse
 
-#################
-# SCRT0 Target
-##################
-# the scrt0.o of the libc (ZEUS's /lib/scrt0.o)
-scrt0.o:
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else cp $@; fi
-
 ##################
 # bin targets
 ##################
 
-cparse: $(NONSEG_OBJS) ../../scrt0.o
-	$(SLD) $(SLDFLAGS) -o $@ ../../scrt0.o $(NONSEG_OBJS) $(LIBC)
+cparse: $(NONSEG_OBJS)
+	$(SLD) $(SLDFLAGS) -o $@ $(SCRT0) $(NONSEG_OBJS) $(LIBC)
 
-scparse: $(SEG_OBJS) ../../scrt0.o
-	$(SLD) $(SLDFLAGS) -o $@ ../../scrt0.o $(SEG_OBJS)    $(LIBC)
+scparse: $(SEG_OBJS)
+	$(SLD) $(SLDFLAGS) -o $@ $(SCRT0) $(SEG_OBJS)    $(LIBC)
 
 ###################
 # obj targets

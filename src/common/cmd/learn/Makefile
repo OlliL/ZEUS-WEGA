@@ -19,29 +19,22 @@ MSG = -I$(SRCTOP)/$(VARIANT)/cmd/learn
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
-SHIP = -DSHIPPED
 PREFIX = /
 # where it goes: ZEUS /usr/lib/learn and /usr/bin, WEGA /z/learn and /z/bin, packages of their own (owner 2026-12-25; src/wega/pkg)
 LDIR = $(PREFIX)/`if [ $(VARIANT) = wega ]; then echo z; else echo usr/lib; fi`/learn
 BDIR = $(PREFIX)/`if [ $(VARIANT) = wega ]; then echo z; else echo usr; fi`/bin
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-ZMENU = ../zmenu
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 OBJS = copy.o dounit.o learn.o list.o makpipe.o maktee.o mem.o mysys.o selsub.o selunit.o start.o whatnow.o wrapup.o
 COURSES = eqn ftuser macros
 
 all: learn learntee count fetch
 
-# linked as cc links (-X), with the start-up file as crt0.o (its name is in the symbol table)
-learn: crt0-learn.o $(OBJS) $(LIBC)
-	[ -d learn.t ] || mkdir learn.t ; cp crt0-learn.o learn.t/crt0.o
-	$(LD) -X -i -e start -o $@ learn.t/crt0.o $(OBJS) $(LIBC)
-	rm -rf learn.t
+# linked as cc links (-X)
+learn: $(OBJS) $(LIBC)
+	$(LD) -X -i -e start -o $@ $(CRT0) $(OBJS) $(LIBC)
 
 $(OBJS): lrnref $(SRCTOP)/$(VARIANT)/cmd/learn/messages.h vdef
 
@@ -50,23 +43,14 @@ learn.o: lrndef
 .c.o:
 	$(CC) $(CFLAGS) $(VDEF) -c $(MSG) $(INC) $<
 
-learntee: crt0-lrntee.o tee.o symcut $(LIBC)
-	[ -d tee.t ] || mkdir tee.t ; cp crt0-lrntee.o tee.t/crt0.o
-	$(LD) -X -e start -o $@ tee.t/crt0.o tee.o $(LIBC)
-	rm -rf tee.t
-	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
+learntee: tee.o $(LIBC)
+	$(LD) -X -e start -o $@ $(CRT0) tee.o $(LIBC)
 
-count: crt0-lrncnt.o count.o symcut $(LIBC)
-	[ -d count.t ] || mkdir count.t ; cp crt0-lrncnt.o count.t/crt0.o
-	$(LD) -X -e start -o $@ count.t/crt0.o count.o $(LIBC)
-	rm -rf count.t
-	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
+count: count.o $(LIBC)
+	$(LD) -X -e start -o $@ $(CRT0) count.o $(LIBC)
 
-fetch: crt0-lrnfet.o fetch.o symcut $(LIBC)
-	[ -d fetch.t ] || mkdir fetch.t ; cp crt0-lrnfet.o fetch.t/crt0.o
-	$(LD) -X -e start -o $@ fetch.t/crt0.o fetch.o $(LIBC)
-	rm -rf fetch.t
-	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
+fetch: fetch.o $(LIBC)
+	$(LD) -X -e start -o $@ $(CRT0) fetch.o $(LIBC)
 
 tee.o: tee.c
 	$(CC) -c $(INC) tee.c
@@ -76,20 +60,6 @@ count.o: count.c
 
 fetch.o: fetch.c
 	$(CC) -c $(INC) fetch.c
-
-symcut: $(ZMENU)/symcut.c
-	$(CC) -O -o $@ $(INC) $(ZMENU)/symcut.c
-
-crt0-learn.s crt0-lrntee.s crt0-lrncnt.s crt0-lrnfet.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
-
-crt0-learn.o: crt0-learn.s
-crt0-lrntee.o: crt0-lrntee.s
-crt0-lrncnt.o: crt0-lrncnt.s
-crt0-lrnfet.o: crt0-lrnfet.s
-
-crt0-learn.o crt0-lrntee.o crt0-lrncnt.o crt0-lrnfet.o:
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 /lib/libc.a:
 
@@ -104,8 +74,7 @@ install: all
 	cd $(LDIR) ; chmod 755 . play $(COURSES)
 
 clean:
-	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o vdef crt0-learn.o crt0-learn.s crt0-lrntee.o crt0-lrntee.s \
-		crt0-lrncnt.o crt0-lrncnt.s crt0-lrnfet.o crt0-lrnfet.s
+	rm -f learn learntee count fetch $(OBJS) tee.o count.o fetch.o vdef
 	rm -rf learn.t tee.t count.t fetch.t
 
 # vdef is made new when the system changes: learn is compiled again with the messages of the other one

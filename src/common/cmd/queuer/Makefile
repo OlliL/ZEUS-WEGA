@@ -18,19 +18,15 @@ CPPFLAGS = $(INC)
 CC = cc
 # the libc of the system
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 SHELL = /bin/sh
 
 # the system (-DWEGA, -DZEUS; ../../../Makefile): the objects depend on vdef (vdef.sh)
 VDEF = -DWEGA
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
 
 # the modules shared with nq and xq: acfdigest icom misc
 DQOBJ = dqueuer.o qparse.o backmgr.o summary.o acfdigest.o icom.o misc.o
@@ -43,37 +39,19 @@ NQOBJ = nq.o acfdigest.o icom.o misc.o
 
 all: dqueuer xq nq
 
-dqueuer: crt0.o $(DQOBJ) $(LIBC)
-	$(LD) -i -e start -o $@ crt0.o $(DQOBJ) $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh dqueuer > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+dqueuer: $(DQOBJ) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(DQOBJ) $(LIBC)
 
 .c.o:
 	$(CC) $(CFLAGS) $(VDEF) -c $(INC) $<
 
 $(DQOBJ) xq.o nq.o: queuer.h vdef
 
-xq: crt0-xq.o $(XQOBJ)
-	$(LD) -i -e start -o $@ crt0-xq.o $(XQOBJ) $(LIBC)
+xq: $(XQOBJ)
+	$(LD) -i -e start -o $@ $(CRT0) $(XQOBJ) $(LIBC)
 
-crt0-xq.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh xq > $@
-
-crt0-xq.o: crt0-xq.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-xq.s; fi
-
-nq: crt0-nq.o $(NQOBJ)
-	$(LD) -i -e start -o $@ crt0-nq.o $(NQOBJ) $(LIBC)
-
-crt0-nq.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh nq > $@
-
-crt0-nq.o: crt0-nq.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-nq.s; fi
+nq: $(NQOBJ)
+	$(LD) -i -e start -o $@ $(CRT0) $(NQOBJ) $(LIBC)
 
 vdef: FORCE
 	sh ../../../vdef.sh '$(VDEF)'
@@ -95,6 +73,6 @@ install: dqueuer xq nq
 /lib/libc.a:
 
 clean:
-	rm -f acfdigest.o backmgr.o crt0-nq.o crt0-xq.o crt0.o dqueuer.o icom.o misc.o nq.o qparse.o summary.o xq.o crt0.s crt0-xq.s crt0-nq.s dqueuer xq nq vdef
+	rm -f acfdigest.o backmgr.o dqueuer.o icom.o misc.o nq.o qparse.o summary.o xq.o dqueuer xq nq vdef
 
 .PHONY: all install clean

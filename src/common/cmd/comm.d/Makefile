@@ -27,39 +27,20 @@ CC = cc
 SHIP = -DSHIPPED
 # the libc of the system
 LIBCS = /lib/libc.a
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 all: SEND LOAD
 
-SEND: crt0-SEND.o SEND.o getch.o $(LIBC)
-	$(LD) -e start -o $@ crt0-SEND.o SEND.o getch.o $(LIBC)
+SEND: SEND.o getch.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) SEND.o getch.o $(LIBC)
 
-LOAD: crt0-LOAD.o LOAD.o $(LIBCS)
-	$(LD) -e start -o $@ crt0-LOAD.o LOAD.o $(LIBCS)
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching LOAD: the sccsid of malloc.c as in the original of ZEUS (the old libc has the string of WEGA)" ; \
-		dd if=LOAD of=LOAD1 bs=1 count=8055 >/dev/null 2>&1 ; \
-		/bin/echo -n '3.3  09/12/83 10:32:30 - Zilog Inc' >>LOAD1 ; \
-		dd if=LOAD of=LOAD2 bs=1 skip=8089 >/dev/null 2>&1 ; \
-		cat LOAD2 >> LOAD1 ; \
-		mv LOAD1 LOAD ; \
-		rm LOAD2 ; \
-	fi
-
-crt0-SEND.s crt0-LOAD.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
-
-crt0-SEND.o crt0-LOAD.o: crt0-SEND.s crt0-LOAD.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+LOAD: LOAD.o $(LIBCS)
+	$(LD) -e start -o $@ $(CRT0) LOAD.o $(LIBCS)
 
 SEND.o: SEND.c
 	$(CC) $(CFLAGS) -c $(INC) SEND.c
@@ -76,7 +57,7 @@ install: all
 	rm -f $(PREFIX)/usr/bin/LOAD ; cp LOAD $(PREFIX)/usr/bin/LOAD ; $(STRIP) $(PREFIX)/usr/bin/LOAD ; chmod 751 $(PREFIX)/usr/bin/LOAD
 
 clean:
-	rm -f SEND SEND.o getch.o LOAD LOAD.o LOAD1 LOAD2 crt0-SEND.s crt0-SEND.o crt0-LOAD.s crt0-LOAD.o
+	rm -f SEND SEND.o getch.o LOAD LOAD.o
 
 .PHONY: all install clean
 

@@ -28,25 +28,16 @@ CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 LIBU = /usr/lib/libz8000.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
 
 OBJECTS = access.o command.o expr.o findfn.o format.o init.o input.o main.o message.o opset.o output.o pcs.o \
 	print.o runpcs.o setup.o sym.o version.o fpcvt.o
 
 all: adb
 
-adb: crt0.o $(OBJECTS) $(LIBU) kva.o kpa.o $(LIBC)
-	$(LD) -i -e start -o $@ crt0.o $(OBJECTS) $(LIBU) kva.o kpa.o $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh adb > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+adb: $(OBJECTS) $(LIBU) kva.o kpa.o $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(OBJECTS) $(LIBU) kva.o kpa.o $(LIBC)
 
 fpcvt.o: fpcvt.s
 	$(CAS) -u -o $@ fpcvt.s
@@ -74,10 +65,9 @@ install: adb
 
 clean:
 	rm -f access.o command.o expr.o findfn.o format.o fpcvt.o init.o input.o kpa.o kva.o main.o message.o opset.o output.o pcs.o print.o runpcs.o setup.o sym.o version.o
-	rm -f crt0.o crt0.s vdef adb
+	rm -f vdef adb
 
 .PHONY: all install clean
-
 
 # the libraries are not made here
 /lib/libc.a /usr/lib/libz8000.a:

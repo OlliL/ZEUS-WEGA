@@ -16,29 +16,20 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 LEX = lex
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 LIBL = /lib/libl.a
-CRT = ../../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o)
-CRT0MODE = 1
 OBJS = chekl.o chekmain.o
 
 all: mmchek
 
-mmchek: crt0.o $(OBJS) $(LIBL) $(LIBC)
-	$(LD) -i -e start -o $@ crt0.o $(OBJS) $(LIBL) $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh mmchek > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+mmchek: $(OBJS) $(LIBL) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(OBJS) $(LIBL) $(LIBC)
 
 chekl.c: chekl.l
 	$(LEX) chekl.l
@@ -57,6 +48,6 @@ install: mmchek
 	chmod 751 $(PREFIX)/usr/bin/mmchek
 
 clean:
-	rm -f mmchek crt0.s crt0.o chekl.c $(OBJS)
+	rm -f mmchek chekl.c $(OBJS)
 
 .PHONY: all install clean

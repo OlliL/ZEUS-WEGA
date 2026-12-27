@@ -28,14 +28,11 @@ VDEF = -DWEGA
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 STRIP = strip
 CFLAGS = -O -DSHIPPED
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 # SPLIT=-i (separate I and D): the libc of the system would leave too little stack under the hash table
 # (bss) of 52 KB, printf of -x would run into it (Memory fault)
 SPLIT = -i
@@ -43,32 +40,22 @@ PREFIX = /
 
 all: hlista hlistb hstop spellprog spellin spellout
 
-spellprog: crt0.o spell.o $(LIBC)
-	$(LD) $(SPLIT) -e start -o $@ crt0.o spell.o $(LIBC)
+spellprog: spell.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ $(CRT0) spell.o $(LIBC)
 
 spell.o: spell.c spell.h
 	$(CC) $(CFLAGS) -c $(INC) spell.c
 
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh spell > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
-
 # spellin, spellout: /usr/bin/spellin, /usr/bin/spellout (07/82): System III's sources without the version strings
 # notusedVER, notusedVRS (not in the originals) and with the WEGA sccsid
-spellin: crt0-spellin.o spellin.o $(LIBC)
-	$(LD) $(SPLIT) -e start -o $@ crt0-spellin.o spellin.o $(LIBC)
+spellin: spellin.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ $(CRT0) spellin.o $(LIBC)
 spellin.o: spellin.c spell.h
 	$(CC) $(CFLAGS) -c $(INC) spellin.c
-spellout: crt0-spout.o spellout.o $(LIBC)
-	$(LD) $(SPLIT) -e start -o $@ crt0-spout.o spellout.o $(LIBC)
+spellout: spellout.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ $(CRT0) spellout.o $(LIBC)
 spellout.o: spellout.c spell.h
 	$(CC) $(CFLAGS) -c $(INC) spellout.c
-crt0-spellin.s crt0-spout.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
-crt0-spellin.o crt0-spout.o: crt0-spellin.s crt0-spout.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 hlist: spellin list
 	$(RUN) ./spellin < list > hlist
@@ -93,7 +80,7 @@ install: all
 /lib/libc.a:
 
 clean:
-	rm -f spellin spellout spellin.o spellout.o crt0-spellin.s crt0-spellin.o crt0-spout.s crt0-spout.o hlist hlista hlistb hstop spellprog spell.o crt0.s crt0.o
+	rm -f spellin spellout spellin.o spellout.o hlist hlista hlistb hstop spellprog spell.o
 
 .PHONY: all install clean
 

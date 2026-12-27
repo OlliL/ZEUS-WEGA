@@ -34,7 +34,6 @@ __pycache__/
 /lint1/cgram.c
 /gen/proc
 /gen/spellin
-/gen/symcut
 /gen/mkstr
 /gen/xstr
 /gen/ovsplit

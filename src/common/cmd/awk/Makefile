@@ -20,7 +20,6 @@ SHELL = /bin/sh
 SHIP = -DSHIPPED
 
 CC = cc
-CAS = cas
 LD = ld
 LEX = lex
 YACC = yacc
@@ -28,22 +27,14 @@ CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 LIBM = /lib/libm.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o)
-CRT0MODE = 1
 OBJS = awk.lx.o b.o main.o token.o tran.o lib.o run.o parse.o proctab.o awk.g.o
 
 all: awk
 
-awk: crt0.o $(OBJS) $(LIBC)
-	$(LD) -i -e start -o $@ crt0.o $(OBJS) $(LIBM) $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh awk > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+awk: $(OBJS) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(OBJS) $(LIBM) $(LIBC)
 
 awk.g.c: awk.g.y
 	$(YACC) -d awk.g.y
@@ -72,6 +63,6 @@ install: awk
 	cp awk $(PREFIX)/usr/bin/awk ; $(STRIP) $(PREFIX)/usr/bin/awk ; chmod 751 $(PREFIX)/usr/bin/awk
 
 clean:
-	rm -f awk $(OBJS) crt0.o crt0.s awk.g.c awk.lx.c proctab.c proc proctok.c
+	rm -f awk $(OBJS) awk.g.c awk.lx.c proctab.c proc proctok.c
 
 .PHONY: all install clean

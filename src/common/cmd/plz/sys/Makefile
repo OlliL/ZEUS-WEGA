@@ -1,6 +1,5 @@
 # plz/sys: /usr/bin/plzsys, the PLZ/SYS compiler of Zilog (plzsys 4.2, 820422): source to Z code (increment 170, step 4.1).
-# The modules are those of its SCCS lines, in the order of the link: the start-up of the Zilog programs (crt0.list: kind
-# zilog), Main.asm.s, the code generation (GEN), the tables, the files, the scanner (UTIL), the declarations (PARD), the
+# The modules are those of its SCCS lines, in the order of the link: the start-up of the Zilog programs (../crt0.s), Main.asm.s, the code generation (GEN), the tables, the files, the scanner (UTIL), the declarations (PARD), the
 # statements and expressions (PARP), libc.a. Zilog joined each group with ld -r first, which rounded its code up to a
 # multiple of 256 bytes; the ld of WEGA does not round there, so pad.s gives the zero bytes behind each group (README.md).
 #
@@ -24,12 +23,11 @@ PLZDRV = plz
 # SHIP: -DSHIPPED (the bugs of the original fixed; plz runs cpp)
 SHIP = -DSHIPPED
 AS = as
-CAS = cas
 LD = ld
+CAS = cas
 STRIP = strip
 PREFIX = /
 LIBC = /lib/libc.a
-CRT = ../../../../lib/libc/nonseg/crt
 
 GEN = P.GEND1.o P.GEND2.o P.GENP0.o P.GENP1.o P.GENP2.o P.GENP3.o P.GENP4.o P.GENP5.o P.GENP6.o
 UTIL = P.ERRU.o P.firstmod.o P.FLAGS.8K.o P.HASHLOOK.o P.inoutu.o P.INOUTZ.o P.LASTMOD.o P.mainu.o P.OBJTAB.o \
@@ -53,14 +51,11 @@ clean:
 # targets in build/
 ##################
 
-plzsys: crt0-plzsys.o Main.asm.o $(GEN) pad204.o $(UTIL) pad46.o $(PARD) pad20.o $(PARP) pad54.o $(LIBC)
-	$(LD) -X -i -e start -o $@ crt0-plzsys.o Main.asm.o $(GEN) pad204.o $(UTIL) pad46.o $(PARD) pad20.o $(PARP) pad54.o $(LIBC)
+plzsys: crt0.o Main.asm.o $(GEN) pad204.o $(UTIL) pad46.o $(PARD) pad20.o $(PARP) pad54.o $(LIBC)
+	$(LD) -X -i -e start -o $@ crt0.o Main.asm.o $(GEN) pad204.o $(UTIL) pad46.o $(PARD) pad20.o $(PARP) pad54.o $(LIBC)
 
-crt0-plzsys.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh plzsys > $@
-
-crt0-plzsys.o: crt0-plzsys.s
-	$(CAS) -u -o $@ crt0-plzsys.s
+crt0.o: $(SRCTOP)/common/cmd/plz/crt0.s
+	$(CAS) -u -o $@ $(SRCTOP)/common/cmd/plz/crt0.s
 
 /lib/libc.a:
 

@@ -1,7 +1,7 @@
 # ps: /bin/ps (segmented), ps.c 3.2 11/18/83: Plexus' ps.c (System III) as WEGA changed it (/wega with _proc, _swplo,
 # _Nproc; -k kcore for a crash dump; the arguments through the user stack);
 # kva.c and kpa.c
-# (08/25/83, a crash dump: the kernel and the physical addresses). The start-up file from crt0.list (scrt0, _environ in segment 0) with
+# (08/25/83, a crash dump: the kernel and the physical addresses). The start-up file of the system with
 # _environ as a common of its own: ps is linked in one segment (sld -z) and _environ is the first word of its bss.
 #
 #   make              build ./ps
@@ -24,29 +24,19 @@ SHELL = /bin/sh
 VDEF = -DWEGA
 
 SCC = scc
-CAS = cas
 SLD = sld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/slibc.a
+SCRT0 = /lib/scrt0.o
 # that of ZEUS 3.21 without its update (its malloc), for ZEUS; ps calls ctime: WEGA keeps the tzset of its own libc
 SLIBC = /lib/slibc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
 
 all: ps
 
-ps: scrt0.o ps.o kva.o kpa.o $(LIBC) $(SLIBC)
-	l=$(LIBC) ; if [ $(VARIANT) = zeus ] ; then l=$(SLIBC) ; fi ; $(SLD) -z -e start -o $@ scrt0.o ps.o kva.o kpa.o $$l
-
-scrt0.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh ps | sed -e 's/^	ldl	<<0>>%0000,rr2$$/	ldl	_environ,rr2/' | awk '{ print } /^	.extern	__callex$$/ { print "	.comm	4,_environ" }' > $@
-
-scrt0.o: scrt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
+ps: ps.o kva.o kpa.o $(LIBC) $(SLIBC)
+	l=$(LIBC) ; if [ $(VARIANT) = zeus ] ; then l=$(SLIBC) ; fi ; $(SLD) -z -e start -o $@ $(SCRT0) ps.o kva.o kpa.o $$l
 
 ps.o: ps.c vdef
 	$(SCC) $(CFLAGS) $(VDEF) -c $(INC) ps.c
@@ -68,7 +58,7 @@ install: ps
 	$(STRIP) $(PREFIX)/bin/ps
 
 clean:
-	rm -f kpa.o kva.o ps.o scrt0.o scrt0.s vdef ps
+	rm -f kpa.o kva.o ps.o vdef ps
 
 # the library of /lib is not made here
 /lib/slibc.a:

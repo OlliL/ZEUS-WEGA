@@ -6,7 +6,7 @@
 #   make clean
 #
 # The modules are linked in the order of the SCCS lines of the data of /lib/gopt (the order of MODULES in compare/gopt/progcfg.py), behind
-# the start-up code of the system without its jump and text (crt0.list: gopt). The code is 115966 bytes: more than one segment (0xFFFE bytes)
+# the start-up code of the system without its jump and text . The code is 115966 bytes: more than one segment (0xFFFE bytes)
 # holds. sld puts a text that does not fit into the lowest free segment number (measured: 0, not 5), so the second code
 # segment is named: -Mt4 for the first modules, -Mt5 from ebbo2 on (the first module that starts segment 5 in the original: anchored by
 # its strings). A later small module still goes by first fit into the free space of segment 4 when -Mt4 is given again (measured with
@@ -30,7 +30,6 @@ CPPFLAGS = $(INC)
 CC = cc
 SCC = scc
 CFLAGS = -O -DSHIPPED
-CAS = cas
 SCRT0 = /lib/scrt0.o
 AR = ar
 SLD = sld
@@ -52,7 +51,7 @@ HEADERS = mfile2.h gdata.h ../z8000/macdefs ../mip/manifest ../mip/rdr.h
 
 all: gopt
 
-# The start-up code is the one of the library (/lib/scrt0.o, Rev 3.2: it saves rr8 first), not a crt0.list template.
+# The start-up code is the one of the library (/lib/scrt0.o, Rev 3.2: it saves rr8 first).
 # The first five members of the library (fseek ftell rdwr fopen getw) fill the end of segment 4 in the original (from 4:fc3a
 # to 4:fffe), the others follow the modules in segment 5: they are linked by name with -Mt4 (a whole library behind -Mt4
 # puts what does not fit into segment 0). sld warns that the archive defines their symbols again.

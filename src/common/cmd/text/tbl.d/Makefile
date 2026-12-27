@@ -16,29 +16,19 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 # the libc of the system
 LIBC = /lib/libc.a
-CRT = ../../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 OBJS = t0.o t1.o t2.o t3.o t4.o t5.o t6.o t7.o t8.o t9.o tb.o tc.o te.o tf.o tg.o ti.o tm.o tr.o ts.o tt.o tu.o tv.o
 
 all: tbl
 
-tbl: crt0.o $(OBJS)
-	$(LD) -i -e start -o $@ crt0.o $(OBJS) $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh tbl > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+tbl: $(OBJS)
+	$(LD) -i -e start -o $@ $(CRT0) $(OBJS) $(LIBC)
 
 $(OBJS): t..c
 
@@ -50,7 +40,7 @@ install: tbl
 	cp tbl $(PREFIX)/usr/bin/tbl ; $(STRIP) $(PREFIX)/usr/bin/tbl ; chmod 751 $(PREFIX)/usr/bin/tbl
 
 clean:
-	rm -f tbl crt0.o t0.o t1.o t2.o t3.o t4.o t5.o t6.o t7.o t8.o t9.o tb.o tc.o te.o tf.o tg.o ti.o tm.o tr.o ts.o tt.o tu.o tv.o crt0.s
+	rm -f tbl t0.o t1.o t2.o t3.o t4.o t5.o t6.o t7.o t8.o t9.o tb.o tc.o te.o tf.o tg.o ti.o tm.o tr.o ts.o tt.o tu.o tv.o
 
 .PHONY: all install clean
 

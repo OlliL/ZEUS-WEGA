@@ -17,28 +17,18 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 LEX = lex
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 all: ctags
 
-ctags: crt0.o ctags.o ftags.o yywrap.o $(LIBC)
-	$(LD) -e start -o $@ crt0.o ctags.o ftags.o yywrap.o $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh ctags > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+ctags: ctags.o ftags.o yywrap.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) ctags.o ftags.o yywrap.o $(LIBC)
 
 ctags.o: ctags.c
 	$(CC) $(CFLAGS) -c $(INC) ctags.c
@@ -57,4 +47,4 @@ install: ctags
 	cp ctags $(PREFIX)/usr/bin/ctags ; $(STRIP) $(PREFIX)/usr/bin/ctags ; chmod 751 $(PREFIX)/usr/bin/ctags
 
 clean:
-	rm -f ctags ftags.c crt0.o ctags.o ftags.o yywrap.o crt0.s
+	rm -f ctags ftags.c ctags.o ftags.o yywrap.o

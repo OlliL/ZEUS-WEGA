@@ -22,154 +22,80 @@ CPPFLAGS = $(INC)
 CC = cc
 SHELL = /bin/sh
 
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 CFLAGS84 = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 # the libc of the system with the gets of 05/84
 LIBPW = /usr/lib/libPW.a
 COMOBJ = lib/comobj.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
 SUBDIRS = help.d
 
 all: what admin bdiff comb delta get help prs rmchg unget val
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) all ; cd .. ; done
 
-what: crt0-what.o what.o $(LIBC)
-	$(LD) -e start -o $@ crt0-what.o what.o $(LIBPW) $(LIBC)
+what: what.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) what.o $(LIBPW) $(LIBC)
 
-crt0-what.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh what > $@
-
-crt0-what.o: crt0-what.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-what.s; fi
-
-admin: crt0-admin.o admin.o comobjm.t/lib/comobj.a $(LIBC)
-	$(LD) -e start -o $@ crt0-admin.o admin.o comobjm.t/lib/comobj.a $(LIBPW) $(LIBC)
-
-crt0-admin.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh admin > $@
-
-crt0-admin.o: crt0-admin.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-admin.s; fi
+admin: admin.o comobjm.t/lib/comobj.a $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) admin.o comobjm.t/lib/comobj.a $(LIBPW) $(LIBC)
 
 admin.o: src/admin.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS84) -c $(INC) src/admin.c
 
-bdiff: crt0-bdiff.o bdiff.o $(COMOBJ) $(LIBC)
-	$(LD) -e start -o $@ crt0-bdiff.o bdiff.o $(COMOBJ) $(LIBPW) $(LIBC)
-
-crt0-bdiff.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh bdiff > $@
-
-crt0-bdiff.o: crt0-bdiff.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-bdiff.s; fi
+bdiff: bdiff.o $(COMOBJ) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) bdiff.o $(COMOBJ) $(LIBPW) $(LIBC)
 
 bdiff.o: src/bdiff.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS) -I../../head -c $(INC) src/bdiff.c
 
-comb: crt0-comb.o comb.o $(COMOBJ) $(LIBC)
-	$(LD) -e start -o $@ crt0-comb.o comb.o $(COMOBJ) $(LIBPW) $(LIBC)
-
-crt0-comb.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh comb > $@
-
-crt0-comb.o: crt0-comb.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-comb.s; fi
+comb: comb.o $(COMOBJ) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) comb.o $(COMOBJ) $(LIBPW) $(LIBC)
 
 comb.o: src/comb.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS) -I../../head -c $(INC) src/comb.c
 
-delta: crt0-delta.o delta.o lib/comobj.a $(LIBC)
-	if [ -d delta.t ]; then : ; else mkdir delta.t; fi ; cp crt0-delta.o delta.t/crt0.o ; cp delta.o delta.t/cc.651.o
-	$(LD) -X -e start -o $@ delta.t/crt0.o delta.t/cc.651.o lib/comobj.a $(LIBPW) $(LIBC)
-
-crt0-delta.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh delta > $@
-
-crt0-delta.o: crt0-delta.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-delta.s; fi
+delta: delta.o lib/comobj.a $(LIBC)
+	$(LD) -X -e start -o $@ $(CRT0) delta.o lib/comobj.a $(LIBPW) $(LIBC)
 
 delta.o: src/delta.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS84) -c $(INC) src/delta.c
 
-get: crt0-get.o get.o lib/comobj.a $(LIBC)
-	if [ -d get.t ]; then : ; else mkdir get.t; fi ; cp crt0-get.o get.t/crt0.o ; cp get.o get.t/cc.151.o
-	$(LD) -X -e start -o $@ get.t/crt0.o get.t/cc.151.o lib/comobj.a $(LIBPW) $(LIBC)
-
-crt0-get.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh get > $@
-
-crt0-get.o: crt0-get.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-get.s; fi
+get: get.o lib/comobj.a $(LIBC)
+	$(LD) -X -e start -o $@ $(CRT0) get.o lib/comobj.a $(LIBPW) $(LIBC)
 
 get.o: src/get.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS84) -c $(INC) src/get.c
 
-help: crt0-help.o help.o $(COMOBJ) $(LIBC)
-	$(LD) -e start -o $@ crt0-help.o help.o $(COMOBJ) $(LIBPW) $(LIBC)
-
-crt0-help.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh help > $@
-
-crt0-help.o: crt0-help.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-help.s; fi
+help: help.o $(COMOBJ) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) help.o $(COMOBJ) $(LIBPW) $(LIBC)
 
 help.o: src/help.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS) -I../../head -c $(INC) src/help.c
 
-prs: crt0-prs.o prs.o lib/comobj.a $(LIBC)
-	if [ -d prs.t ]; then : ; else mkdir prs.t; fi ; cp crt0-prs.o prs.t/crt0.o ; cp prs.o prs.t/cc.489.o
-	$(LD) -X -e start -o $@ prs.t/crt0.o prs.t/cc.489.o lib/comobj.a $(LIBPW) $(LIBC)
-
-crt0-prs.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh prs > $@
-
-crt0-prs.o: crt0-prs.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-prs.s; fi
+prs: prs.o lib/comobj.a $(LIBC)
+	$(LD) -X -e start -o $@ $(CRT0) prs.o lib/comobj.a $(LIBPW) $(LIBC)
 
 prs.o: src/prs.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS84) -c $(INC) src/prs.c
 
-rmchg: crt0-rmchg.o rmchg.o comobjm.t/lib/comobj.a $(LIBC)
-	$(LD) -e start -o $@ crt0-rmchg.o rmchg.o comobjm.t/lib/comobj.a $(LIBPW) $(LIBC)
-
-crt0-rmchg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh rmchg > $@
-
-crt0-rmchg.o: crt0-rmchg.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-rmchg.s; fi
+rmchg: rmchg.o comobjm.t/lib/comobj.a $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) rmchg.o comobjm.t/lib/comobj.a $(LIBPW) $(LIBC)
 
 rmchg.o: src/rmchg.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS84) -c $(INC) src/rmchg.c
 
-unget: crt0-unget.o unget.o $(COMOBJ) $(LIBC)
-	$(LD) -e start -o $@ crt0-unget.o unget.o $(COMOBJ) $(LIBPW) $(LIBC)
-
-crt0-unget.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh unget > $@
-
-crt0-unget.o: crt0-unget.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-unget.s; fi
+unget: unget.o $(COMOBJ) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) unget.o $(COMOBJ) $(LIBPW) $(LIBC)
 
 unget.o: src/unget.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS) -I../../head -c $(INC) src/unget.c
 
-val: crt0-val.o val.o lib/comobj.a $(LIBC)
-	if [ -d val.t ]; then : ; else mkdir val.t; fi ; cp crt0-val.o val.t/crt0.o ; cp val.o val.t/cc.193.o
-	$(LD) -X -e start -o $@ val.t/crt0.o val.t/cc.193.o lib/comobj.a $(LIBPW) $(LIBC)
-
-crt0-val.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh val > $@
-
-crt0-val.o: crt0-val.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-val.s; fi
+val: val.o lib/comobj.a $(LIBC)
+	$(LD) -X -e start -o $@ $(CRT0) val.o lib/comobj.a $(LIBPW) $(LIBC)
 
 val.o: src/val.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS84) -c $(INC) src/val.c
@@ -214,8 +140,8 @@ install: what admin bdiff comb delta get help prs rmchg unget val
 clean:
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) clean ; cd .. ; done
 	cd lib ; $(MAKE) clean
-	rm -f what what.o crt0-what.s crt0-what.o
-	for p in admin bdiff comb delta get help prs rmchg unget val ; do rm -f $$p $$p.o crt0-$$p.s crt0-$$p.o ; rm -rf $$p.t ; done
+	rm -f what what.o
+	for p in admin bdiff comb delta get help prs rmchg unget val ; do rm -f $$p $$p.o ; done
 	for f in $(COMODS) ; do rm -f comobjm.t/lib/$$f.c comobjm.t/lib/$$f.o ; done
 	rm -f comobjm.t/lib/Makefile comobjm.t/lib/comobj.a comobjm.t/hdr/defines.h comobjm.t/hdr/had.h
 

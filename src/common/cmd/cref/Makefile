@@ -18,42 +18,27 @@ SHELL = /bin/sh
 SHIP = -DSHIPPED
 
 CC = cc
-CAS = cas
 LD = ld
 STRIP = strip
 CFLAGS = -O -DSHIPPED
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 # the libc of the system
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
-CRT0MODE = 1
 PREFIX = /
 
 all: ctab cign eign upost crpost cref
 
-upost: crt0-upost.o upost.o $(LIBC)
-	$(LD) -e start -o $@ crt0-upost.o upost.o $(LIBC)
+upost: upost.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) upost.o $(LIBC)
 
 upost.o: upost.c
 	$(CC) $(CFLAGS) -c $(INC) upost.c
 
-crt0-upost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh upost > $@
-
-crt0-upost.o: crt0-upost.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-upost.s; fi
-
-crpost: crt0-crpost.o crpost.o $(LIBC)
-	$(LD) -e start -o $@ crt0-crpost.o crpost.o $(LIBC)
+crpost: crpost.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) crpost.o $(LIBC)
 
 crpost.o: crpost.c
 	$(CC) $(CFLAGS) -c $(INC) crpost.c
-
-crt0-crpost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh crpost > $@
-
-crt0-crpost.o: crt0-crpost.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-crpost.s; fi
 
 # the library of the system
 /lib/libc.a:
@@ -82,8 +67,8 @@ install: all
 	cp cref $(PREFIX)/usr/bin/cref ; $(STRIP) $(PREFIX)/usr/bin/cref ; chmod 751 $(PREFIX)/usr/bin/cref
 
 # cref (11/18/83): dr.c, put.c, acts.c of System III with the WEGA changes
-cref: crt0-cref.o dr.o put.o acts.o
-	$(LD) -e start -o $@ crt0-cref.o dr.o put.o acts.o $(LIBC)
+cref: dr.o put.o acts.o
+	$(LD) -e start -o $@ $(CRT0) dr.o put.o acts.o $(LIBC)
 
 dr.o: dr.c ccmn.h mcons.h
 	$(CC) $(CFLAGS) -c $(INC) dr.c
@@ -94,13 +79,7 @@ put.o: put.c ccmn.h
 acts.o: acts.c ccmn.h mcons.h
 	$(CC) $(CFLAGS) -c $(INC) acts.c
 
-crt0-cref.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh cref > $@
-
-crt0-cref.o: crt0-cref.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-cref.s; fi
-
 clean:
-	rm -f mtab mign ctab cign eign upost crpost cref acts.o crpost.o crt0-cref.o crt0-crpost.o crt0-upost.o dr.o put.o upost.o crt0-cref.s crt0-crpost.s crt0-upost.s
+	rm -f mtab mign ctab cign eign upost crpost cref acts.o crpost.o dr.o put.o upost.o
 
 .PHONY: all install clean

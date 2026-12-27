@@ -36,7 +36,7 @@ The change to the shipped tools:
    - 3a. [x] The Makefiles: only cc, scc, cas, ld, sld, as and the libraries of `/lib` and `/usr/lib`; no name of an old compiler, library or header; no SHIPCC. `-DSHIPPED` is set for all, the sources stay as they are. The kernels too, by scc.
    - 3b. [x] checkall: one build per system, the corpora on that very build; no `cmp` with an original, no second tree (V33-4).
    - 3c. [x] `checkall.sh -b` until it runs through. Its trees against those of `make shipinstall` of `f7f26cc74`: the same but for dates and the kernels. Both kernels booted in MAME (done 2026-12-27; Claude may do it, owner).
-   - 3d. [ ] The make process simpler: stage1, stage2, vw, vx, OLDROOT, the stamped crt0, codesz, symcut and the like out. `checkall.sh -b` again.
+   - 3d. [x] The make process simpler: stage1, stage2, vw, vx, OLDROOT, the stamped crt0, codesz, symcut and the like out. `checkall.sh -b` again.
    - 3e. [ ] The full checkall, still against the originals, when the owner releases it: the state everything later is compared with.
    - 3f. [ ] `#ifdef SHIPPED` resolved; host against native directly in the compiler corpora, also in cchain and scchain, with the sources of `src/wega`, `src/zeus` and the kernels; test programs for the functions of the libraries no program uses; a corpus for taper.
 4. [ ] The programs written in odd forms only for an old compiler (S-ODD-FORM): which are written plainly again (owner decides).
@@ -82,6 +82,10 @@ Beside it, at any time:
   `boottest.py` 11 of 11, ZEUS `zeus_boot.py` all commands and halt. zeus_boot.py: `-q` now holds for the boot too (on a busy host fsck of /z was silent for longer than 90 s).
 - 2026-12-27: step 3c, the trees of the checkall against `make shipinstall` of `f7f26cc74`: byte for byte the same, WEGA 1785 files, ZEUS 1811, the libraries too, but for one: `/usr/src/Makefile` had got `-DSHIPPED` for `-s` in
   step 3a (put back). `make shipinstall` was run without the kernels there (they needed the old compilers): against the lists of 3.21 only compiled objects, the boot programs and the kernels differ, no text and no header.
+- 2026-12-27: zeus321update merged (owner asked for it). Step 3d: every program is linked with `$(CRT0)` or `$(SCRT0)`, the start-up file of the system: `crt0.list`, `mkcrt0.sh`, the templates and the copies `crt0-NAME.o`
+  are gone from src (`old/lib/libc/nonseg/crt` has its own), the PLZ programs share `plz/crt0.s`; codesz, symcut, the patch of LOAD, the scratch names of cc (cc.651.o), `orig/cmp.t.d.m` and the branches without -DSHIPPED in the
+  Makefiles are out. `checkall.sh -b` green; its trees against those before: the same, the kernels too, but for the name of an object in the symbol table of delta, get, prs, val and (ZEUS) clear. `make clean` leaves some made
+  files (vdef, egrep.c, expr.c and others; all in .gitignore): open.
 
 - 2026-12-22 (owner, from 270): old versions without users are deleted. 2026-12-25 (owner): all of `old/`, as the end of this increment, which begins with the change to the shipped tools (planned as 290 and
   300, made one the same day).

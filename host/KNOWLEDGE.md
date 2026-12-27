@@ -16,7 +16,7 @@ split, link) read `host/HOWTO_reconstruct.md` first. This file holds the facts.
   `copydisk`, `format`, `verify` 1.5/1.6, `standalone/sa.diags` p8000/p8000c),
   every version has its own subdirectory and the Makefile one level up builds
   the version shipped with WEGA 3.1. Start-up variants are in
-  `src/common/lib/libc/nonseg/crt/`, libc.a and slibc.a in `src/common/lib/libc` (`src/common/lib/README.md`), the other libc versions (libc states inside
+  `old/lib/libc/nonseg/crt/`, libc.a and slibc.a in `src/common/lib/libc` (`src/common/lib/README.md`), the other libc versions (libc states inside
   size, strip, ranlib, cc) in `old/lib/oldlibc`, headers in `src/common/head`, kernel in `src/wega/uts`. Objects
   and programs are built next to the sources. `make` there needs the tool
   variables (`CC SCC CAS AS LD GLD AR STRIP`; `src/common/cmd/cas` also `SLD`,
@@ -454,7 +454,7 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
 - `/bin/sld` (E611, stripped): segment 0 code 38912 bytes, segment 1 data 7090, bss 31054 (segment 1) and 63488 (segment 2).
   Data offsets in segment 0 addresses: `off & 0x7fff` (the `%8000` form). Stack segment 127 is `_stkseg`.
 - Own code 0x0018..0x8680 (34408 bytes) assembles byte-identical as one block (`src/common/cmd/sld/sld_own.s`, `host/recon/libc.py cut -s`).
-  Since 2026-10-27 the start 0x18..0x55 is `scrt0.o` (template `src/common/lib/libc/nonseg/crt/scrt0.s.in`); `sld_own.s` is 0x56..0x8680 (34346 bytes, verified from 0x56).
+  Since 2026-10-27 the start 0x18..0x55 is `scrt0.o` (template `old/lib/libc/nonseg/crt/scrt0.s.in`); `sld_own.s` is 0x56..0x8680 (34346 bytes, verified from 0x56).
 - Data references of the own code (decoded with the segmented flag, as the cut does): 348 direct and 58 indexed references
   into segment 1 (data), 442 direct into segment 2 (bss), 1816 stack references (segment 127). Data references do not say
   which module owns the code: a global of one module is used by code of another. The SCCS modules of the data (scrt0.s,
@@ -465,7 +465,7 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   the start of `/bin/ps`, `/bin/pstat` and `/usr/bin/yacc` (stamp `@[$]scrt0.s`, revision 3.2). They differ only in the segment of
   `_environ` (sld and yacc: segment 2, byte 0x82; ps and pstat: segment 0, byte 0x80) and in the relocated words. The code takes
   argc and argv from the stack and sets `_environ` to argv + 4 * (argc + 1); it calls `_main` and then `__callex`, exit by `sc #1`.
-  Template `src/common/lib/libc/nonseg/crt/scrt0.s.in` (ENVSEG, REVNUM, STAMPTIME); it assembles to these 62 bytes, and the stamp line equals
+  Template `old/lib/libc/nonseg/crt/scrt0.s.in` (ENVSEG, REVNUM, STAMPTIME); it assembles to these 62 bytes, and the stamp line equals
   the one in the program (sld and ps checked). Rows in `crt0.list` with template `scrt0`; `host/tools/crt0list.py` finds them.
   The SCCS list of the library (`Library.SC` in `lib/slibc.a`) carries the stamp 09/12/83 00:05:11 for scrt0.s (not a program).
   `_environ` (2026-12-05): `/lib/scrt0.o` declares it as a common of 4 bytes (`nm`: `0004 C _environ`), and sld allocates the
@@ -1030,7 +1030,7 @@ the history of this file (git log).
 
 ## ar (reconstructed, byte-identical)
 
-`src/common/cmd/ar.c` + `src/common/lib/libc/nonseg/crt/crt0-ar.s` (made from `crt0.s.in`) rebuild `/bin/ar` byte for byte (`make -C host checkall`).
+`src/common/cmd/ar.c` + `old/lib/libc/nonseg/crt/crt0-ar.s` (made from `crt0.s.in`) rebuild `/bin/ar` byte for byte (`make -C host checkall`).
 
 - Source is the System III/V7 ar, version string `@[$]ar.c 2.2 11/18/83 - 87wega3.2`;
   WEGA additions: `-l` (local temp files `vXXXXX`), `av0 = trim(argv[0])` in all
@@ -1093,7 +1093,7 @@ the history of this file (git log).
 - `src/common/lib/libc/nonseg/csu/crt0.s` (PLZ/ASM, Rev 3.2 09/12/83) matches the shipped
   `/lib/crt0.o` (42 bytes text, data `.word 0`). The ar/ranlib binaries use a
   later crt0 variant (version string in the text; ar also has the SCCS stamp in the data,
-  ranlib not), made from `src/common/lib/libc/nonseg/crt/crt0.s.in` (see "Start-up files").
+  ranlib not), made from `old/lib/libc/nonseg/crt/crt0.s.in` (see "Start-up files").
 
 ### sld: limits of the old compiler for the work file (2026-10-28)
 
@@ -1601,7 +1601,7 @@ Consequence: not a cause of the length, nlist, swap, malloc differences.
 ## size and strip (reconstructed, byte-identical with the old compiler v1)
 
 - `src/common/cmd/size.c` + `crt0-size.s` and `src/common/cmd/strip.c` + `crt0-strip.s` (both made from
-  `src/common/lib/libc/nonseg/crt/crt0.s.in`) are byte-identical with `/bin/size` and `/usr/bin/strip` when built with the old
+  `old/lib/libc/nonseg/crt/crt0.s.in`) are byte-identical with `/bin/size` and `/usr/bin/strip` when built with the old
   compiler v1 (`make CC=ccv1`, OLDCC.md; `checkall`).
 - size: `size.c 2.1 01/14/83`; strip: `strip.c 1.2 11/19/82`, crt0 3.1 01/24/83.
 - The libc parts inside these binaries are an OLDER libc revision (Jan 1983): `printf`,
@@ -1778,8 +1778,8 @@ Results (nonsegmented programs of `src/common/cmd`):
 
 - `crt0` of the system programs is one piece of code. It differs only in the 21 characters behind the first jump (`COPR. 1981
   87wega3.2.`, `......1981 87wega3.2.`, ...), the revision (3.1, 3.2) and the SCCS stamp in the data (`@[$]crt0.s <tab><tab>Rev :
-  x <tab> date time`), which is the build time of the program (about 60 different stamps). `src/common/lib/libc/nonseg/crt/crt0.s.in` is the
-  template, `crt0.list` the table (made by `tools/crt0list.py` from the original tree: 240 programs have this form, 169 of them with a stamp and 71 without
+  x <tab> date time`), which is the build time of the program (about 60 different stamps). `old/lib/libc/nonseg/crt/crt0.s.in` is the
+  template, (3.3 has none of this: every program is linked with `/lib/crt0.o`, `$(CRT0)`, the PLZ programs with `plz/crt0.s`), `crt0.list` the table (made by `tools/crt0list.py` from the original tree: 240 programs have this form, 169 of them with a stamp and 71 without
   (empty stamp, the data starts with the program's own strings, ranlib is one); 16 have the stamp elsewhere, 60 have another start-up), `mkcrt0.sh NAME` writes `crt0-NAME.s`. The Makefiles of `src/common/cmd` (ar), `src/common/cmd/size`, `src/common/cmd/strip` and `src/common/cmd/ranlib` build the
   start-up files that way (same bytes as the files that were kept before).
 - `recon/libc.py cut` cuts the libc part of a linked program into assembler modules (idea: a "Baukasten" of objects per libc

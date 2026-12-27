@@ -17,16 +17,8 @@ all: $(PROGS)
 clist.o: clist.c
 	$(CC) $(CFLAGS) -c $(INC) clist.c
 
-clist: crt0-clist.o clist.o $(LIBC)
-	$(LD) -e start -o $@ crt0-clist.o clist.o $(LIBC)
-
-crt0-clist.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
-
-crt0-clist.o: crt0-clist.s
-
-crt0-clist.o:
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+clist: clist.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) clist.o $(LIBC)
 
 /lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
 
@@ -37,6 +29,5 @@ install: $(PROGS)
 clean:
 	rm -f $(PROGS)
 	rm -f clist.o
-	rm -f crt0-clist.o crt0-clist.s
 
 .PHONY: all install clean

@@ -18,27 +18,18 @@ SHELL = /bin/sh
 
 SCC = scc
 SCCFLAGS = -O -DSHIPPED
-CAS = cas
 SLD = sld
 SLDFLAGS = -i -z -e start
 SLIBC = /lib/slibc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/scrt0.o), copied by the cp of the guest
-CRT0MODE = 1
+SCRT0 = /lib/scrt0.o
 PREFIX = /
 STRIP = strip
 OBJS = y1.o y2.o y3.o y4.o
 
 all: yacc
 
-yacc: scrt0.o $(OBJS) $(SLIBC)
-	$(SLD) $(SLDFLAGS) scrt0.o $(OBJS) $(SLIBC) -o $@
-
-scrt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh yacc > $@
-
-scrt0.o: scrt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
+yacc: $(OBJS) $(SLIBC)
+	$(SLD) $(SLDFLAGS) $(SCRT0) $(OBJS) $(SLIBC) -o $@
 
 .c.o:
 	$(SCC) $(SCCFLAGS) -c $(INC) $<
@@ -54,6 +45,6 @@ install: yacc
 /lib/slibc.a:
 
 clean:
-	rm -f scrt0.o y1.o y2.o y3.o y4.o scrt0.s yacc
+	rm -f y1.o y2.o y3.o y4.o yacc
 
 .PHONY: all install clean

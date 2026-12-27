@@ -17,26 +17,21 @@ CC = cc
 SHELL = /bin/sh
 
 SCC = scc
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
 LDBIN = sld
-CAS = cas
 LIBC = /lib/slibc.a
+SCRT0 = /lib/scrt0.o
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 
 COBJS = copyname.o dump.o ext.o ld.o ldm.o printname.o swap.o symbols.o
-LINKOBJS = scrt0.o $(COBJS)
 
 all: sld
 
 link: sld
 
-sld: $(LINKOBJS) $(LIBC)
-	$(LDBIN) -i -z -e start $(LINKOBJS) $(LIBC) -o $@
+sld: $(COBJS) $(LIBC)
+	$(LDBIN) -i -z -e start $(SCRT0) $(COBJS) $(LIBC) -o $@
 
 install: sld
 	sh ../../../mkdirs.sh $(PREFIX)/bin
@@ -67,14 +62,8 @@ swap.o: swap.c ld.h
 symbols.o: symbols.c ld.h
 	$(SCC) $(CFLAGS) -c $(INC) symbols.c
 
-scrt0.s: $(CRT)/mkcrt0.sh $(CRT)/scrt0.s.in $(CRT)/crt0.list
-	sh $(CRT)/mkcrt0.sh sld > $@
-
-scrt0.o: scrt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
-
 clean:
-	rm -f copyname.o dump.o ext.o ld.o ldm.o printname.o scrt0.o swap.o symbols.o scrt0.s sld
+	rm -f copyname.o dump.o ext.o ld.o ldm.o printname.o swap.o symbols.o sld
 
 # the library of /lib is not made here
 /lib/libc.a /lib/slibc.a:

@@ -18,22 +18,19 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 YACC = yacc
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
 LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 COBJS = cpp.s8k.o cpy.s8k.o
 
 all: cpp
 
-cpp: crt0.o $(COBJS) $(LIBC)
-	$(LD) -i -X -e start crt0.o $(COBJS) $(LIBC) -o $@
+cpp: $(COBJS) $(LIBC)
+	$(LD) -i -X -e start $(CRT0) $(COBJS) $(LIBC) -o $@
 
 cpp.s8k.o: cpp.c
 	$(CC) $(CFLAGS) -c $(INC) cpp.c
@@ -48,16 +45,12 @@ cpy.c: cpy.y
 	$(YACC) cpy.y
 	mv y.tab.c cpy.c
 
-# the crt0.o of the libc (ZEUS's /lib/crt0.o)
-crt0.o:
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else cp $@; fi
-
 install: cpp
 	sh ../../../../mkdirs.sh $(PREFIX)/lib
 	cp cpp $(PREFIX)/lib/cpp
 
 clean:
-	rm -f crt0.s cpy.c cpp cpp.s8k.o cpy.s8k.o crt0.o
+	rm -f cpy.c cpp cpp.s8k.o cpy.s8k.o
 
 .PHONY: all install clean
 

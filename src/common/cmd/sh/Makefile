@@ -18,30 +18,20 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 OBJECTS = args.o blok.o builtin.o cmd.o ctype.o error.o expand.o fault.o io.o macro.o main.o msg.o name.o print.o \
 	profile.o service.o setbrk.o stak.o string.o word.o xec.o test.o
 
 all: sh
 
-sh: crt0.o $(OBJECTS) $(LIBC)
-	$(LD) -i -e start -o $@ crt0.o $(OBJECTS) $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh sh > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+sh: $(OBJECTS) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(OBJECTS) $(LIBC)
 
 $(OBJECTS): defs.h mac.h mode.h name.h stak.h brkincr.h ctype.h
 
@@ -56,10 +46,9 @@ install: sh
 	ln $(PREFIX)/bin/sh $(PREFIX)/bin/rsh
 
 clean:
-	rm -f args.o blok.o builtin.o cmd.o crt0.o ctype.o error.o expand.o fault.o io.o macro.o main.o msg.o name.o print.o profile.o service.o setbrk.o stak.o string.o test.o word.o xec.o crt0.s sh
+	rm -f args.o blok.o builtin.o cmd.o ctype.o error.o expand.o fault.o io.o macro.o main.o msg.o name.o print.o profile.o service.o setbrk.o stak.o string.o test.o word.o xec.o sh
 
 .PHONY: all install clean
-
 
 # the library of /lib is not made here
 /lib/libc.a:

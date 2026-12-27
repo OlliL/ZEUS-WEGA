@@ -1,6 +1,6 @@
 # plz/asm: /bin/as, the PLZ/ASM assembler of Zilog (plzasm 1.6), and its pass 2 /lib/as2, /lib/as2d (a.out) and
 # /lib/asz2, /lib/asz2d (zobj, -z); increment 170, steps 3.1 and 3.2. The modules in the order of the link: the start-up
-# of the Zilog programs (crt0.list: kind zilog), extlib.s, smain.s, the overlay loader dsasov.c,
+# of the Zilog programs (../crt0.s), extlib.s, smain.s, the overlay loader dsasov.c,
 # libc.a, the resident part (zdriver.p ... endres.s), then the overlay: of pass 1 (p1main.p ... end.one.p) for
 # /bin/as, of pass 2 (p2main.p ... end.two.p) for the files of pass 2; the modules and their names are those of u8as
 # (README.md). ld -i (separate I and D) with the bss at 0x6d00 (-bb 0x6d00: behind the data of the overlays). Pass 2 is linked as an overlay (ld -O -i, entry _main) and split by
@@ -30,12 +30,11 @@ SHIP = -DSHIPPED
 AS = as
 CC = cc
 CFLAGS = -O -DSHIPPED
-CAS = cas
 LD = ld
+CAS = cas
 STRIP = strip
 PREFIX = /
 LIBC = /lib/libc.a
-CRT = ../../../../lib/libc/nonseg/crt
 
 RES = extlib.o smain.o dsasov.o
 MODS = zdriver.o plzio.o unixio.o sstpage.o soverlay.o version.o fio.o pst.o cmdline.o symstore.o cmdio.o tables.o longmath.o cpu.o \
@@ -64,14 +63,17 @@ clean:
 # targets in build/
 ##################
 
-as: crt0-as.o $(RES) $(LIBC) $(MODS)
-	$(LD) -X -i -e start -bb $(BSS) -o $@ crt0-as.o $(RES) $(LIBC) $(MODS)
+as: crt0.o $(RES) $(LIBC) $(MODS)
+	$(LD) -X -i -e start -bb $(BSS) -o $@ crt0.o $(RES) $(LIBC) $(MODS)
 
-as2.ov: crt0-as.o $(RES) $(LIBC) $(RES2) $(AOUT2)
-	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0-as.o $(RES) $(LIBC) $(RES2) $(AOUT2)
+as2.ov: crt0.o $(RES) $(LIBC) $(RES2) $(AOUT2)
+	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0.o $(RES) $(LIBC) $(RES2) $(AOUT2)
 
-asz2.ov: crt0-as.o $(RES) $(LIBC) $(RES2) $(ZOBJ2)
-	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0-as.o $(RES) $(LIBC) $(RES2) $(ZOBJ2)
+asz2.ov: crt0.o $(RES) $(LIBC) $(RES2) $(ZOBJ2)
+	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0.o $(RES) $(LIBC) $(RES2) $(ZOBJ2)
+
+crt0.o: $(SRCTOP)/common/cmd/plz/crt0.s
+	$(CAS) -u -o $@ $(SRCTOP)/common/cmd/plz/crt0.s
 
 as2 as2d: as2.ov ovsplit
 	$(RUN) ./ovsplit as2.ov as2 as2d
@@ -81,12 +83,6 @@ asz2 asz2d: asz2.ov ovsplit
 
 ovsplit: ../ovsplit.c
 	cp ../ovsplit.c . ; $(CC) -o $@ $(INC) ovsplit.c
-
-crt0-as.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh as > $@
-
-crt0-as.o: crt0-as.s
-	$(CAS) -u -o $@ crt0-as.s
 
 /lib/libc.a:
 

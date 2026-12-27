@@ -15,28 +15,18 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
-CAS = cas
 LD = ld
 CFLAGS = -O -DSHIPPED
 PREFIX = /
 STRIP = strip
 # the libc of the system
 LIBC = /lib/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# CRT0MODE=1: the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE = 1
+CRT0 = /lib/crt0.o
 
 all: sed
 
-sed: crt0.o sed0.o sed1.o
-	$(LD) -e start -o $@ crt0.o sed0.o sed1.o $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh sed > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+sed: sed0.o sed1.o
+	$(LD) -e start -o $@ $(CRT0) sed0.o sed1.o $(LIBC)
 
 sed0.o: sed0.c sed.h
 	$(CC) $(CFLAGS) -c $(INC) sed0.c
@@ -48,4 +38,4 @@ install: sed
 	cp sed $(PREFIX)/usr/bin/sed ; $(STRIP) $(PREFIX)/usr/bin/sed ; chmod 751 $(PREFIX)/usr/bin/sed
 
 clean:
-	rm -f sed crt0.o sed0.o sed1.o crt0.s
+	rm -f sed sed0.o sed1.o
