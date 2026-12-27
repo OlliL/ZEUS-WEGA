@@ -54,20 +54,20 @@ learn.o: lrndef
 .c.o:
 	$(CC) $(CFLAGS) $(VDEF) -c $(MSG) $(INC) $<
 
-learntee: crt0-learntee.o tee.o symcut $(LIBC_V1)
-	[ -d tee.t ] || mkdir tee.t ; cp crt0-learntee.o tee.t/crt0.o
+learntee: crt0-lrntee.o tee.o symcut $(LIBC_V1)
+	[ -d tee.t ] || mkdir tee.t ; cp crt0-lrntee.o tee.t/crt0.o
 	$(LD) -X -e start -o $@ tee.t/crt0.o tee.o $(LIBC_V1)
 	rm -rf tee.t
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
 
-count: crt0-learncount.o count.o symcut $(LIBC_V1)
-	[ -d count.t ] || mkdir count.t ; cp crt0-learncount.o count.t/crt0.o
+count: crt0-lrncnt.o count.o symcut $(LIBC_V1)
+	[ -d count.t ] || mkdir count.t ; cp crt0-lrncnt.o count.t/crt0.o
 	$(LD) -X -e start -o $@ count.t/crt0.o count.o $(LIBC_V1)
 	rm -rf count.t
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
 
-fetch: crt0-learnfetch.o fetch.o symcut $(LIBC_V1)
-	[ -d fetch.t ] || mkdir fetch.t ; cp crt0-learnfetch.o fetch.t/crt0.o
+fetch: crt0-lrnfet.o fetch.o symcut $(LIBC_V1)
+	[ -d fetch.t ] || mkdir fetch.t ; cp crt0-lrnfet.o fetch.t/crt0.o
 	$(LD) -X -e start -o $@ fetch.t/crt0.o fetch.o $(LIBC_V1)
 	rm -rf fetch.t
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
@@ -84,15 +84,15 @@ fetch.o: fetch.c
 symcut: $(ZMENU)/symcut.c
 	$(CC) -O -o $@ $(INC) $(ZMENU)/symcut.c
 
-crt0-learn.s crt0-learntee.s crt0-learncount.s crt0-learnfetch.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-learn.s crt0-lrntee.s crt0-lrncnt.s crt0-lrnfet.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
 crt0-learn.o: crt0-learn.s
-crt0-learntee.o: crt0-learntee.s
-crt0-learncount.o: crt0-learncount.s
-crt0-learnfetch.o: crt0-learnfetch.s
+crt0-lrntee.o: crt0-lrntee.s
+crt0-lrncnt.o: crt0-lrncnt.s
+crt0-lrnfet.o: crt0-lrnfet.s
 
-crt0-learn.o crt0-learntee.o crt0-learncount.o crt0-learnfetch.o:
+crt0-learn.o crt0-lrntee.o crt0-lrncnt.o crt0-lrnfet.o:
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 /lib/libc.a:
@@ -108,8 +108,8 @@ install: all
 	cd $(LDIR) ; chmod 755 . play $(COURSES)
 
 clean:
-	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o vdef crt0-learn.o crt0-learn.s crt0-learntee.o crt0-learntee.s \
-		crt0-learncount.o crt0-learncount.s crt0-learnfetch.o crt0-learnfetch.s
+	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o vdef crt0-learn.o crt0-learn.s crt0-lrntee.o crt0-lrntee.s \
+		crt0-lrncnt.o crt0-lrncnt.s crt0-lrnfet.o crt0-lrnfet.s
 	rm -rf learn.t tee.t count.t fetch.t
 
 # vdef is made new when the system changes: learn is compiled again with the messages of the other one

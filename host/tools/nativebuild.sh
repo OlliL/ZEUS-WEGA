@@ -8,15 +8,17 @@
 #   CONT=1 nativebuild.sh ...              go on in DIR after a stop: only the sources that have changed are written again
 # 1. DIR/root: a copy of TREE with src and old of the working tree (the files git knows) in /z, as on the disk of the release
 # 2. make ... all install in /z/src, the call of increment 275 (LOG: DIR/make.log)
-# 3. /z/install against host/release/expected-*321.csv (DIR/check.txt)
+#    -e: the native make hands the macros of its command line down to the makes it starts only so; GNU make always does. Without it VARIANT and VDEF
+#    of ZEUS are lost in the directories below. SHELL: with -e that of the environment (csh) would hold.
+# 3. /z/install against host/release/expected-*321.csv (nativecmp.py, DIR/check.txt)
 # 4. the same make once more: a build that goes on after a stop (DIR/again.log), and the list again
 # GOALS="check stage1": other targets, then without 3. Exit status 0 when all of it holds.
 HERE=`cd "\`dirname "$0"\`" && pwd`
 . "$HERE/paths.sh"
 sys=$1 tree=$2 d=${3:-/tmp/wega_native.$1}
 case $sys in
-wega)	vars= list= ;;
-zeus)	vars='VARIANT=zeus VDEF=-DZEUS' list=--zeus ;;
+wega)	vars= ;;
+zeus)	vars='VARIANT=zeus VDEF=-DZEUS' ;;
 *)	sed -n 6,14p "$0" >&2; exit 2 ;;
 esac
 [ -x "$tree/bin/make" ] || { echo "nativebuild: $tree is no install tree (make -C host checkall NAME=x CHECK_KEEP=1)" >&2; exit 2; }
@@ -49,8 +51,9 @@ if [ $sys = zeus ]; then	# plz, plzcg, plzsys, which ZEUS does not have, as on t
 fi
 run()	# run LOG: the make of the owner
 {
+	chmod -R u+w "$R/z/install"	# root writes over a file of mode 400 (pb.image), the user of the emulator does not
 	(cd "$R" && "$d/emu" -r "$R" -e PATH=/bin:/usr/bin:/etc:/z/oldroot/bin -e HOME=/ /bin/sh -c \
-		"cd /z/src ; exec make $vars OLDROOT=/z/oldroot PREFIX=/z/install ${GOALS:-all install}") > "$1" 2>&1 < /dev/null
+		"cd /z/src ; exec make -e SHELL=/bin/sh $vars OLDROOT=/z/oldroot PREFIX=/z/install ${GOALS:-all install}") > "$1" 2>&1 < /dev/null
 	rc=$?
 	[ $rc = 0 ] || { echo "nativebuild $sys: make stopped ($rc), see $1:"; tail -12 "$1" | cut -c1-300; return 1; }
 }
@@ -58,12 +61,12 @@ t0=`date +%s`
 run "$d/make.log" || exit 1
 echo "nativebuild $sys: make ${GOALS:-all install}: ok, $((`date +%s` - t0)) s"
 if [ -z "$GOALS" ]; then
-	python3 "$HERE/../release/mkexpected.py" $list check "$R/z/install" > "$d/check.txt"; c1=$?
+	python3 "$HERE/../release/nativecmp.py" $sys "$R/z/install" "$tree" > "$d/check.txt"; c1=$?
 	tail -1 "$d/check.txt"
 	t0=`date +%s`
 	run "$d/again.log" || exit 1
 	echo "nativebuild $sys: make once more: ok, $((`date +%s` - t0)) s"
-	python3 "$HERE/../release/mkexpected.py" $list check "$R/z/install" > "$d/check2.txt"; c2=$?
+	python3 "$HERE/../release/nativecmp.py" $sys "$R/z/install" "$tree" > "$d/check2.txt"; c2=$?
 	tail -1 "$d/check2.txt"
 	[ $c1 = 0 ] && [ $c2 = 0 ] || { head -20 "$d/check.txt"; echo "nativebuild $sys: the lists: $d/check.txt, check2.txt"; exit 1; }
 fi

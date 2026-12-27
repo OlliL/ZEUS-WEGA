@@ -40,19 +40,19 @@ icptab1.o: icptab.c icptab.h
 	$(CCV1) $(CFLAGS) -c $(OLDV7) $(INC) icptab1.c
 	rm -f icptab1.c
 
-icpcntrl: crt0-icpcntrl.o icpcntrl.o icptab1.o $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-icpcntrl.o icpcntrl.o icptab1.o $(LIBC_V9)
+icpcntrl: crt0-icpcntl.o icpcntrl.o icptab1.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-icpcntl.o icpcntrl.o icptab1.o $(LIBC_V9)
 
 icpload: crt0-icpload.o icpload.o icptab.o $(LIBC_SYS)
 	$(LD) -e start -o $@ crt0-icpload.o icpload.o icptab.o $(LIBC_SYS)
 
-crt0-icpcntrl.s crt0-icpload.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-icpcntl.s crt0-icpload.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
-crt0-icpcntrl.o: crt0-icpcntrl.s
+crt0-icpcntl.o: crt0-icpcntl.s
 crt0-icpload.o: crt0-icpload.s
 
-crt0-icpcntrl.o crt0-icpload.o:
+crt0-icpcntl.o crt0-icpload.o:
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 /lib/libc.a:
@@ -63,6 +63,6 @@ install: $(PROGS)
 	cp icpload $(PREFIX)/etc/icpload ; $(STRIP) $(PREFIX)/etc/icpload ; chmod 500 $(PREFIX)/etc/icpload
 
 clean:
-	rm -f $(PROGS) icpcntrl.o icpload.o icptab.o icptab1.o icptab1.c crt0-icpcntrl.o crt0-icpcntrl.s crt0-icpload.o crt0-icpload.s
+	rm -f $(PROGS) icpcntrl.o icpload.o icptab.o icptab1.o icptab1.c crt0-icpcntl.o crt0-icpcntl.s crt0-icpload.o crt0-icpload.s
 
 .PHONY: all install clean
