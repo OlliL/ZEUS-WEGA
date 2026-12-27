@@ -71,6 +71,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | active (branch `zeus33`) |
 | 305 | [ZEUS/WEGA 3.3: the expectations of the corpora in git](305-corpus-references.md) | open (after 300) |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 305) |
+| 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | open (after 310) |
 | 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (at the end) |
 
 ## For the next session (written 2026-12-24; take out what is done)

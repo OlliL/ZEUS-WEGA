@@ -21,3 +21,4 @@ As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed f
 ## Log
 
 - 2026-12-25: planned.
+- 2026-12-27 (owner): the corpora are gone over once more behind the fixes, in an increment of its own (315).

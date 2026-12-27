@@ -45,5 +45,6 @@ expectation where everybody can see it (V33-7).
 ## Decisions
 
 - 2026-12-27 (owner): the expectations against ZEUS and WEGA 3.21 end; they are checked into git, in a form that does not make it huge.
+- 2026-12-27 (owner): the frozen inputs of the compiler chain are taken with the coverage they have now (about 80 % of the branches); 305 fixes no issues; the coverage is raised again in 315, when the faults are fixed (310).
 
 ## Log
