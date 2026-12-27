@@ -43,8 +43,9 @@ filbuf.o: $(L)/common/stdio/filbuf.c
 	$(CC) -O -I../../head/wega31 -c $(INC) $(L)/common/stdio/filbuf.c
 
 # vdef: the system the libc is built for (-DWEGA, -DZEUS)
+# set +e: make of WEGA and ZEUS runs sh -ce, whose -e also ends at the grep in the if
 ctime.o: $(SYSLIBC) $(L)/common/gen/ctime.c
-	if grep ZEUS $(L)/build/nonseg/vdef >/dev/null; then sed '/daylight = tb.dstflag/d' $(L)/common/gen/ctime.c > ctime.c; else cp $(L)/common/gen/ctime.c ctime.c; fi
+	set +e ; if grep ZEUS $(L)/build/nonseg/vdef >/dev/null; then sed '/daylight = tb.dstflag/d' $(L)/common/gen/ctime.c > ctime.c; else cp $(L)/common/gen/ctime.c ctime.c; fi
 	$(CC) -O `cat $(L)/build/nonseg/vdef` -c $(INC) ctime.c ; rm -f ctime.c
 
 gets.o: gets.c
