@@ -204,7 +204,9 @@ def main():
             elif name != 'usr':
                 fs.lost_found(t)
             if name == 'z' and a.src:
-                sources(fs, t)
+                # a day before: the first boot offers the date of the super block, in the time zone some hours before t, and make
+                # takes what it builds then for older than the sources (measured by the owner's build, 2026-12-27)
+                sources(fs, t - 86400)
             if name in ('root', 'usr'):
                 for x in a.package:
                     package(fs, '/usr' if name == 'usr' else '/', tape[9 + PACKAGES.index(x)])
