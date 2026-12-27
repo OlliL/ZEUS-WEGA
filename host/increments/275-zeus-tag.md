@@ -51,7 +51,7 @@ their passes they find themselves): `set path=(/bin /usr/bin /etc /z/oldroot/bin
     WEGA, found in MAME 2026-12-27: 131 Makefiles had no `SHELL = /bin/sh`; make took csh from the environment, `test -d build || mkdir build` ran mkdir because build was there. The runs below had SHELL=/bin/sh and could not
     see it; `nativebuild.sh` has csh in the environment now.
     WEGA, `src/wega/cmd/learn`, `make install`: `chmod 644 /z/install/z/learn/editor/*`: "arg list too long" (the kernel takes 5120 bytes, owner, in MAME 2026-12-27). The disk was older than
-    `fc98d5a20`, which had taken the glob out; the emulator does not know the limit (it comes with `zeus321update`); with it built in for a trial `make install` of both systems went through, no fault.
+    `fc98d5a20`, which had taken the glob out; the emulator did not know the limit, it does now (`sout.c`, `tests/ncargs.c`): `make install` of both systems goes through with it, no fault.
     ZEUS, in MAME: the clock of the first boot was 5 hours before the time of the sources, make built things again and again; `date 0601120089` before make, the next images have the sources a day earlier (`mkzeusdisk.py`).
     With csh in the environment (`24c37e8dc`), 2026-12-27: both systems through from nothing and once more, no fault.
     Still to do before 13: the release anew (its disks are of `08b2f4354`, without the SHELL lines and the time above): 8 and 9 again.
