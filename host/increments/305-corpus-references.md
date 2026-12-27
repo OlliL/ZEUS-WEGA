@@ -80,8 +80,11 @@ expectation where everybody can see it (V33-7).
   Open: each corpus moved to these files.
 - 2026-12-27 (owner): the kernel the cases of adb, ps and the like work on comes from `src/`, never a frozen one: they must fit the kernel built here, not any kernel (V33-3). What follows from it:
   - The memory of the machine (`mkmachine.py`) takes the symbols and the data from the kernel built, but the places of the members of `struct proc`, `user`, `inode` ... from a table in git (`kernel_layout.zeus.json`), measured once with
-    a compiler of `old/`. Measured again with the scc and the headers of 3.3: the same for ZEUS and WEGA, today. To do: checkall measures it after the build with the scc of the system (`mklayout.py` without `old/`), and the table
-    goes; else a changed header would be tested against the old places.
+    a compiler of `old/`. Measured again with the scc and the headers of 3.3: the same for ZEUS and WEGA, today. Ready as a patch
+    (`tmp/corpus-ref/layout.patch`, to be applied when the full run of 3e is through): `mklayout.py` measures with the installed tree (its scc, its headers, no `old/`), checkall does it after the build for both systems and fails when the table
+    is not as measured. The table stays in git, because z8k-emu is built before the system. trace.c of z8k-emu had 12 such places of `struct user` as numbers: they come from the same measurement now (`ulayout.h`).
+    Proven: the table is the same as before; an int added to `struct user` of a copy is found; the 53 tests of z8k-emu hold; adb, ps, pstat, killall and whodo as recorded.
+  - adb has a copy of `struct user` of its own (`src/common/cmd/adb/suser.h`, the pointers as long): today with the same members; the case with a core file made by the scc of the system shows it when they part.
   - The core files of adb are not frozen: `mkcore.c` is compiled in the case with the scc and the headers of the system (scc, not cc as now). The programs adb looks at stay frozen.
   - prof and sprof: the cases with `cc -p` stay (start-up code, mcount and monitor of the libc built); the frozen ptest and its mon.out are only for the cases of the listing.
   - Values that move with every kernel (addresses) are no part of a recorded result: the case takes them from the name list, or they are masked by name; the values the case itself put into the tables are compared in full.
