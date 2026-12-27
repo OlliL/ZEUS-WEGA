@@ -81,8 +81,8 @@ crt0.o: crt0.s
 crt0-nf.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh text_nf > $@
 
+# nf.t stands in git (.keep): make of WEGA and ZEUS reads the directory of a target before its rule
 nf.t/crt0.o: crt0-nf.s
-	if [ -d nf.t ]; then : ; else mkdir nf.t; fi
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-nf.s; fi
 
 vdef: FORCE
@@ -99,7 +99,7 @@ install: $(PROGS)
 
 clean:
 	rm -f chrtab.o lp_ban.o lp_nf.o lp.o text_nf.o text.o crt0.o crt0.s crt0-nf.s vdef
-	rm -rf nf.t
+	rm -f nf.t/crt0.o
 	rm -f $(PROGS)
 
 .PHONY: all install clean

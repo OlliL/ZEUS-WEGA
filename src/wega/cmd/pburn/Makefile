@@ -1,4 +1,5 @@
 # 2.1 is the version on WEGA 3.1
+SHELL = /bin/sh
 
 PBURN_VERSION = 2.1
 PREFIX = /

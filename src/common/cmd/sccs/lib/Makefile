@@ -8,6 +8,7 @@
 #
 #   make              comobj.a
 #   make clean
+SHELL = /bin/sh
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
 # behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build

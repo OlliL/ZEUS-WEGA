@@ -4,6 +4,7 @@
 # L-cmd under the name ZEUS's uuxqt reads) and SQFILE
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
+SHELL = /bin/sh
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
 # behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build

@@ -16,6 +16,7 @@
 # Stack segment: the original has no -z flag (relflg 0x01), no table entry for the stack and _stkseg = 63. sld gives
 # _stkseg = maxseg without a table entry only with at most one -M option (stksegn -3 in middle() of src/cmd/sld/ldm.c); -Ms63 gives 63
 # with a table entry, -z 127 and the flag 0x21.
+SHELL = /bin/sh
 
 # the make rules (.c.o) and $(CC): the cc of the system
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,

@@ -291,7 +291,8 @@
 /acct/acctcon1
 /acct/acctcom
 /backend/crt0-nf.s
-/backend/nf.t
+/backend/nf.t/*
+!/backend/nf.t/.keep
 /backend/lp
 /backend/lp_ban
 /backend/lp_nf

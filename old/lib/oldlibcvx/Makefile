@@ -25,11 +25,11 @@ all: ../libc-v26.a ../slibc-v16.a
 
 ../libc-v26.a: FORCE
 	for f in $(LIBC_MEMBERS) ; do if [ -f ../libc/build/nonseg/$$f ] ; then cp ../libc/build/nonseg/$$f build/nonseg/$$f ; fi ; done
-	cd build/nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Makefile V=nonseg CC=ccvl CCZ=ccvw CCW=ccvw CCZC=ccvz CFLAGS="$(CFLAGS)" CAS="$(CAS)" AS="$(AS)" libc.a
+	cd build/nonseg ; rm -f $(VX) $(VXN) ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Makefile V=nonseg CC=ccvl CCZ=ccvw CCW=ccvw CCZC=ccvz CFLAGS="$(CFLAGS)" CAS="$(CAS)" AS="$(AS)" libc.a
 	cp build/nonseg/libc.a $@
 ../slibc-v16.a: FORCE
 	for f in $(SLIBC_MEMBERS) ; do if [ -f ../libc/build/seg/$$f ] ; then cp ../libc/build/seg/$$f build/seg/$$f ; fi ; done
-	cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Makefile V=seg CC=sccvl CCZ=sccvl CCW=sccvw CCZC=sccvz CFLAGS="$(CFLAGS) -DSEG" CAS="$(CAS)" AS="$(AS)" slibc.a
+	cd build/seg ; rm -f $(VX) $(VXS) ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Makefile V=seg CC=sccvl CCZ=sccvl CCW=sccvw CCZC=sccvz CFLAGS="$(CFLAGS) -DSEG" CAS="$(CAS)" AS="$(AS)" slibc.a
 	cp build/seg/slibc.a $@
 
 clean:
@@ -75,6 +75,7 @@ SLIBC_MEMBERS =arhdr.o getgrgid.o getopt.o segmon.o ctermid.o cuserid.o getgrnam
 # the archives (made in build/V)
 ##################
 # the members of ZEUS 3.21: made in every run, as the copies of those of WEGA 3.1 bear their names
+# (removed before the make in build/V: for the make of WEGA and ZEUS a copy of the same second as FORCE is up to date)
 VX = crypt.o ctime.o data.o dial.o doprnt.o errlst.o filbuf.o malloc.o printf.o syscon.o ulimit.o arhdr.o
 VXN = doscan.o endopen.o getgrent.o qsort.o
 VXS = sprofil.o

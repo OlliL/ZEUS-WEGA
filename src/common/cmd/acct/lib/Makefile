@@ -1,6 +1,7 @@
 # acct/lib: a.a, the library of the accounting programs (System III acct/lib, its order of FILES) (05/84). cat.c, regex.c, regcmp.c,
 # substr.c are those of libPW (the Z8000 forms with _cat and _zregex; System III's acct/lib had copies of the older libPW), regex.c with two debug printf in
 # _zregex (measured in acctcom, the only accounting program that links them)
+SHELL = /bin/sh
 
 # the make rules (.c.o) and $(CC): the cc of the system
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,

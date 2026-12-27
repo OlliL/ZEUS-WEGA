@@ -11,6 +11,7 @@
 #
 #   make        (needs sccvc in OLDROOT for errlst, sccvl for doprnt 0_4)
 #   make clean
+SHELL = /bin/sh
 
 # the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
 # then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the

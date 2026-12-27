@@ -18,6 +18,7 @@
 #   make clean
 #
 # PREFIX: the root of make install.
+SHELL = /bin/sh
 
 VARIANT = wega
 VDEF = -DWEGA

@@ -1,4 +1,5 @@
 # oldlibc/pow10: the modules of the libraries, made by ../Makefile (target objs)
+SHELL = /bin/sh
 
 CAS = casvw
 
