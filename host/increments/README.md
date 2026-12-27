@@ -69,7 +69,9 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 290 | [ZEUS 3.21 UPDATE: the kernel](290-update-kernel.md) | done (branch `zeus321update`) |
 | 292 | [ZEUS 3.21 UPDATE: the tapes, the full release, the tag](292-update-release.md) | active (branch `zeus321update`) |
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | active (branch `zeus33`) |
-| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 300) |
+| 305 | [ZEUS/WEGA 3.3: the expectations of the corpora in git](305-corpus-references.md) | open (after 300) |
+| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 305) |
+| 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (at the end) |
 
 ## For the next session (written 2026-12-24; take out what is done)
 

@@ -19,7 +19,7 @@ whole directory `old/`: every old compiler (`ccvN`, `sccvN`, vw, their passes an
 
 - `make` in `src/` uses no tool, library or header of `old/`, on both systems; `make install` takes the shipped build.
 - Every bug that appears only with the shipped compilers is fixed (the second reason of SRC-7: a variable not set, another layout), in the source without `#ifdef SHIPPED`, its issue closed (ISS-3), its line in the changelog.
-- No original binary is needed to build or to test: the corpora compare with recorded references, in a root made from the programs of 3.3 (owner 2026-12-27).
+- No original binary is needed to build (to test: 305).
 - checkall: one build per system, then the corpora on it; no shipped build, no `cmp`.
 - All corpora pass on both systems; both boot in MAME and build themselves there.
 - `old/` is gone; nothing in `src/`, `host/` and the Makefiles names it, `OLDROOT` or an old version; checkall without them is green.
@@ -38,8 +38,7 @@ The change to the shipped tools:
    - 3c. [ ] `checkall.sh -b` until it runs through. Its trees against those of `make shipinstall` of `f7f26cc74`: the same but for dates and the kernels. The owner boots both kernels in MAME.
    - 3d. [ ] The make process simpler: stage1, stage2, vw, vx, OLDROOT, the stamped crt0, codesz, symcut and the like out. `checkall.sh -b` again.
    - 3e. [ ] The full checkall, still against the originals, when the owner releases it: the state everything later is compared with.
-   - 3f. [ ] `#ifdef SHIPPED` resolved; the references recorded (small enough for git, mostly checksums; the inputs of the compiler corpora that go with them frozen), the root of the corpora from our `make install`, no originals any more;
-     host against native directly in the compiler corpora, also in cchain and scchain, with the sources of `src/wega`, `src/zeus` and the kernels; test programs for the functions of the libraries no program uses; a corpus for taper.
+   - 3f. [ ] `#ifdef SHIPPED` resolved; host against native directly in the compiler corpora, also in cchain and scchain, with the sources of `src/wega`, `src/zeus` and the kernels; test programs for the functions of the libraries no program uses; a corpus for taper.
 4. [ ] The programs written in odd forms only for an old compiler (S-ODD-FORM): which are written plainly again (owner decides).
 5. [ ] remote, local, getfile, putfile: one source again (owner 2026-12-25). For 3.21 `src/common/cmd/remote/usr.src/` holds copies of the four `.c` for `/usr/src`, because ZEUS delivers there another SCCS line
    than its programs have. In 3.3 byte identity no longer matters: the programs are built from the same files that `make install` puts into `/usr/src`; the copies go. The `Makefile` of `/usr/src` stays, no other file has it.
@@ -63,6 +62,7 @@ Beside it, at any time:
 - 2026-12-27 (owner): begins before 275 and 292 are closed. Order: steps 1 and 2 as an inventory, then the owner's word before step 3; `old/` is deleted at the very end.
 - 2026-12-27 (owner): checkall compares no bytes any more and builds nothing twice; no `SHIPPED` builds; `-b` only builds.
 - 2026-12-27 (owner): the aim is to need no original binaries. `tmp/zeus321update_root` was made here for the transition only.
+- 2026-12-27 (owner): the expectations of the corpora go into git in an increment of their own (305); the tapes are talked over at the end (320).
 - 2026-12-27 (owner): the libraries need no proof of their own beside the programs that use them.
 
 ## Log
