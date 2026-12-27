@@ -69,7 +69,12 @@ expectation where everybody can see it (V33-7).
   Form: one text file per corpus, sorted by case, so that `git diff` shows what a repair changes; what is the same on both systems stands once; a binary file as a hex dump.
 
 ## Log
-- 2026-12-27, the files in place of those of a root, made (`tmp/corpus-set`, its README.md has the table; `make.sh ROOT` makes them with the native tools of 3.3, the same bytes at every run; 80 KB): a small library of our own (31 modules, with
+- 2026-12-27, the files in place of those of a root, made (`tmp/corpus-set`, its README.md has the table; `make.sh ROOT` makes them with the native tools of 3.3, the same bytes at every run): a small library of our own (31 modules, with
   the names the cases ask for), nonsegmented and segmented, with its start-up code; small programs E707, E711, E607, E611, with symbols and without; a program with its profile (prof); macros for -man.
   ld, sld, gld, lorder, objsu and prof work on them. What only runs beside a case (sh, ar, get, bdiff, cmp, the compiler of fc and fsc) is no such file: it comes from the system built.
-  Open: the programs adb looks at (with the copy of the kernel), the inputs of news, tar (etc/group), acct (etc/passwd) and prom (etc/link, ftB); then each corpus moved to them.
+  The sources (`lib/`, `prog/`, `prof/`, `man/`) and `make.sh` are checked in beside the objects (owner): when a format changes on purpose, the objects are made again from them, with the recorded results in the same commit.
+  Then the rest: the programs and core files of adb, an object with every instruction for its disassembler, passwd and group, items for news; prom takes two of the programs above. 130 KB together.
+  Found on the way: x-core of adb makes its core files with cc; adb expects the 4-byte pointers of the kernel, so it says "bad core magic number" and the case does not test the reading. The new ones are made by scc and are read rightly.
+  The kernel of `adb -k` (`machine: use kernel`) stays the one of the system built: the whole machine of z8k-emu is made from it. Also from the system built: what a program reads as its own (the skeletons of lex and yacc, the manual pages of
+  makewhatis, usr/sys of sysgen).
+  Open: each corpus moved to these files.
