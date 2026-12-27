@@ -1,6 +1,6 @@
 # Changelog
 
-**Last checked in detail: 2026-12-26, up to commit `570168b9e`** (branch `zeus321`, from the tag `v3.1-wega` = `d618be3e` on): the commit texts and changed sources, the installed files and their modes against
+**Last checked in detail: 2026-12-27, up to commit `489a56894`** (branch `zeus321update`, from the tag `v3.1-wega` = `d618be3e` on): the commit texts and changed sources, the installed files and their modes against
 WEGA 3.1, the cases of the corpora in which WEGA 3.21 behaves differently from 3.1, all issues. The next check begins behind this commit.
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
@@ -276,8 +276,8 @@ The kernel of WEGA is built from the sources of ZEUS 3.21 now; the devices of th
 
 ##### Fixed Bugs
 
-- **kernel**: a segmented program with separate code and data (`sld -i`) that is started while it already runs a second time gets its data into its own memory; before, the memory management still had the segments of the
-  program that made the call while the data was read.
+- **kernel**: a segmented program with separate code and data (`sld -i`) can be started while it is already running: its data now goes into its own memory. In WEGA 3.1
+  the data of the second start was read while the memory management still had the segments of the program that started it.
 - **kernel**: the accounting (`acctcom`) shows how long a command ran; in WEGA 3.1 it was always less than one second ([#727]).
 - **kernel**: idle time and the time of the kernel are no longer exchanged in the figures of `timex` ("cpu idle", "cpu sys") ([#739]).
 - **kernel**: a segmented program with several data segments gets all the memory it needs ([#730]).
