@@ -8,6 +8,8 @@
 #   CONT=1 nativebuild.sh ...              go on in DIR after a stop: only the sources that have changed are written again
 # 1. DIR/root: a copy of TREE with src and old of the working tree (the files git knows) in /z, as on the disk of the release
 # 2. make ... all install in /z/src, the call of increment 275 (LOG: DIR/make.log)
+#    -e: the native make hands the macros of its command line down to the makes it starts only so; GNU make always does. Without it VARIANT and VDEF
+#    of ZEUS are lost in the directories below. SHELL: with -e that of the environment (csh) would hold.
 # 3. /z/install against host/release/expected-*321.csv (DIR/check.txt)
 # 4. the same make once more: a build that goes on after a stop (DIR/again.log), and the list again
 # GOALS="check stage1": other targets, then without 3. Exit status 0 when all of it holds.
@@ -50,7 +52,7 @@ fi
 run()	# run LOG: the make of the owner
 {
 	(cd "$R" && "$d/emu" -r "$R" -e PATH=/bin:/usr/bin:/etc:/z/oldroot/bin -e HOME=/ /bin/sh -c \
-		"cd /z/src ; exec make $vars OLDROOT=/z/oldroot PREFIX=/z/install ${GOALS:-all install}") > "$1" 2>&1 < /dev/null
+		"cd /z/src ; exec make -e SHELL=/bin/sh $vars OLDROOT=/z/oldroot PREFIX=/z/install ${GOALS:-all install}") > "$1" 2>&1 < /dev/null
 	rc=$?
 	[ $rc = 0 ] || { echo "nativebuild $sys: make stopped ($rc), see $1:"; tail -12 "$1" | cut -c1-300; return 1; }
 }
