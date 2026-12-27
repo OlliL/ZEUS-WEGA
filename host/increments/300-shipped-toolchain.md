@@ -30,8 +30,8 @@ whole directory `old/`: every old compiler (`ccvN`, `sccvN`, vw, their passes an
 
 The change to the shipped tools:
 
-1. [ ] The list: what still builds with `old/` (compiler, libc, crt0, headers such as `old/head/oldv7`), and every `#ifdef SHIPPED` with its reason.
-2. [ ] The proof that replaces `cmp`: the corpora against the originals; which program has none or a thin one (`255-emulator-and-corpora.md`).
+1. [x] (2026-12-27, `300-inventory.md`) The list: what still builds with `old/` (compiler, libc, crt0, headers such as `old/head/oldv7`), and every `#ifdef SHIPPED` with its reason.
+2. [x] (2026-12-27, `300-inventory.md`) The proof that replaces `cmp`: the corpora against the originals; which program has none or a thin one (`255-emulator-and-corpora.md`).
 2a. [ ] The references: the results of the originals recorded while they are still there, small enough for git (mostly checksums); the inputs of the compiler corpora that go with them are frozen. The root of the corpora from our `make install`.
 2b. [ ] The compiler corpora: host against native directly, also in cchain and scchain; the sources of `src/wega`, `src/zeus` and the kernels as inputs too.
 2c. [ ] checkall rebuilt (V33-4).
@@ -65,6 +65,7 @@ Beside it, at any time:
 ## Log
 
 - 2026-12-27: begun; the rules (HOWTO chapter 13, GIT-2).
+- 2026-12-27: steps 1 and 2: `300-inventory.md`. The shipped build needs `old/` only for the two kernels.
 
 - 2026-12-22 (owner, from 270): old versions without users are deleted. 2026-12-25 (owner): all of `old/`, as the end of this increment, which begins with the change to the shipped tools (planned as 290 and
   300, made one the same day).
