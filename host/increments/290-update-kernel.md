@@ -32,7 +32,7 @@ done 2026-12-27 (branch `zeus321update`); the boot in MAME: with the disks of 29
 
 - 2026-12-26 (owner): what WEGA does with the change of `md.c` (`src/zeus`) is decided here, when it is reached; probably nothing, its `md.c` is another program.
 - 2026-12-27: `/zeus` and its link `zeus2_3.21` are left out of the comparison by `host/tools/zeuscmp.py` (KERNEL), not listed in `OPEN_ZEUS`, which is empty now.
-- 2026-12-27 (to be confirmed by the owner): WEGA gets `sys1.c` through `src/common`; its `md.c` is another driver and stays.
+- 2026-12-27 (owner): WEGA gets `sys1.c` through `src/common`; its `md.c` is another driver and stays.
 
 ## Not part of it
 

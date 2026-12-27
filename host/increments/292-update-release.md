@@ -35,9 +35,9 @@ a) The update tape; b) the full release with the update in it: the installation 
 
 - 2026-12-26 (owner): the full release carries a new kernel, generated with `sys1.o` and `md.o` of the update. It is the one meant difference to "3.21 with the update installed", where the kernel is the old one until a sysgen: the list of
   files left out of the comparison holds the kernel and nothing else.
-- 2026-12-27 (Claude, for the owner to confirm): the release still names itself 3.21. The full tape is the file `zeus-3.21-update-install.tap`, not to be taken for the original; the labels of its dumps are the old ones, their dates
+- 2026-12-27 (owner): the release still names itself 3.21. The full tape is the file `zeus-3.21-update-install.tap`, not to be taken for the original; the labels of its dumps are the old ones, their dates
   are moved by whole days behind the last file of the update; the kernel has the date of `md.o`. Modes, owners and dates of the files are those of the update tape; `/usr/lib/me` is 755, root.
-- Open (the owner): how the branch gets into `master`, the tag.
+- 2026-12-27 (owner): the branch goes into `master` when the owner has built everything natively on ZEUS and WEGA; then the tag.
 
 ## Not part of it
 
