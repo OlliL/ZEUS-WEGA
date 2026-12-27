@@ -21,6 +21,7 @@ __pycache__/
 /ld/sld
 /ld/gld
 /z8k-emu/z8k-emu
+/z8k-emu/z8k-emu-native
 /plzdriver/plz
 /plzdriver/uimage
 /yacc/yacc

@@ -232,6 +232,9 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 - **CHECK-9** While a run goes, `host/tools/checkall.sh` is not edited (the shell reads it piece by piece) and `host/OPEN_ZEUS` not changed.
 - **CHECK-10** checkall copies the tree with `git ls-files -co --exclude-standard`: what `.gitignore` names stays out, a file neither tracked nor ignored goes along (`git status` shows it); no `make clean` before it.
 
+- **CHECK-11** Before a release and after larger changes of Makefiles: `make -C host nativebuild SYS=wega NAME=n`, the same with `SYS=zeus` (owner 2026-12-27): the make and sh of 3.21 build
+  the tree under the emulator, from the install trees of a checkall kept with `CHECK_KEEP=1`. It finds what GNU make and the shell of the host hide (`sh -ce`: `-e` ends at the left side of `||` too).
+
 `make -C host checkall` is `-b`, `make -C host checkall-full WHY='REASON'` the full run.
 
 ## 9 Issues and changelog (ISS)
