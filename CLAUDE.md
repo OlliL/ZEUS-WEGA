@@ -5,7 +5,7 @@ originals. Branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squa
 Read `host/HANDOFF_wega_disasm.md` (inventory, decisions), then `host/increments/README.md` (the plan: the increments, which is
 active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) where that file points.
 
-**On the branch `zeus40`** (ZEUS/WEGA 4.0: 3.3 plus the network of 2.11BSD; the worktree `ZEUS-WEGA-40`) the active increment is `host/increments/410-network-measure.md` (after it 420 to 450; what came before: `400-network.md`), whatever the plan says for the other branches:
+**On the branch `zeus40`** (ZEUS/WEGA 4.0: 3.3 plus the network of 2.11BSD; the worktree `ZEUS-WEGA-40`) no increment is active until 3.3 is there: then `host/increments/440-network-merge-33.md`, after it 420, 430, 445, 450 (done: `400-network.md`, `410-network-measure.md`), whatever the plan says for the other branches:
 the increments below 400 are worked on by other sessions on `zeus321` and `zeus321update` and come in by a merge of `zeus321update` (GIT-2).
 
 - Work only in this worktree, never in those of `zeus321` and `zeus321update`. checkall always with a `NAME=` of its own (such as `NAME=z40`), as the other sessions use other directories.

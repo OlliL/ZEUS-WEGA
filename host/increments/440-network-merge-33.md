@@ -2,7 +2,7 @@
 
 ## Status
 
-open; waits for 3.3 (300 and 310 on `zeus321`).
+open, the next one on `zeus40`; waits for 3.3 (300 and 310 on `zeus321`). 420, 430 and the real card of 450 come after it (owner 2026-12-27).
 
 ## Goal
 
@@ -45,6 +45,7 @@ open; waits for 3.3 (300 and 310 on `zeus321`).
 - 2026-12-26 (owner): the release scripts wait, as 3.21 and 3.3 still change them. `adb` is mended only with 4.0.
 - 2026-12-27 (owner): the names shortened for the network are taken back, when the compiler of the update is there; not now.
 - 2026-12-27 (owner): after 3.3 everything is built with the shipped compiler, linker and libc only. A fault of `ld` or `sld` that shows then is mended there, not gone around in the network.
+- 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
 
 ## Not part of it
 

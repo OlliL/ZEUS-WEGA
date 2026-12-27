@@ -2,7 +2,7 @@
 
 ## Status
 
-open; waits for time of the owner at the machine. On the branch `zeus40`.
+open; after 440 (owner 2026-12-27): the machine gets the real 4.0, with 3.3 in it. Then it waits for time of the owner at the machine. On the branch `zeus40`.
 
 ## Goal
 
@@ -31,6 +31,7 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 ## Decisions
 
 - 2026-12-26 (owner): the terminal driver stays in C.
+- 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
 
 ## Not part of it
 

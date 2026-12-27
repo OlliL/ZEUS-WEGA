@@ -2,7 +2,7 @@
 
 ## Status
 
-open; later.
+open; what needs the real P8000 (steps 2 and 6) after 440 (owner 2026-12-27).
 
 ## Goal
 
@@ -39,6 +39,7 @@ The machine is on an Ethernet with a card of the owner's own, on it the module O
 - 2026-12-26 (owner): the aim is a card of their own, compatible with the NE2000.
 - 2026-12-27 (owner): a card for the P8000 only, none for the S8000 for now. It is a project of its own in the repository P8000; from here come the requirements of the software.
 - 2026-12-27 (owner): not bound to the NE2000 any more, as its chips are hardly to be had or need BUS WAIT-; a driver of our own for the ENC624J600.
+- 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
 
 ## Not part of it
 
