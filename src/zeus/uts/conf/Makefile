@@ -71,6 +71,6 @@ install: all
 	cp $(SRCTOP)/$(VARIANT)/head/sys/sysparm.h $(HDIR)/sysparm.h
 
 clean:
-	rm -f $(OBJ) $(KOBJ) zk.* conf2i.* conf2n.* event.i.s event.n.s
+	rm -f $(OBJ) $(KOBJ) zk.c zk.o conf2i.c conf2i.o conf2n.c conf2n.o event.i.s event.n.s
 
 .PHONY: all install clean

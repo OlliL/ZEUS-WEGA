@@ -34,6 +34,7 @@ STRIP = strip
 CRTNAME = sld
 
 COBJS = copyname.o dump.o ext.o ld.o ldm.o printname.o swap.o symbols.o
+SRCS = copyname.c dump.c ext.c ld.c ld.h ldm.c printname.c swap.c symbols.c
 LINKOBJS = scrt0.o $(COBJS)
 
 all: sld
@@ -65,8 +66,7 @@ vwinstall: sld
 
 # vx: the sld of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, built by sccvw with slibc-v16 as there; dir/lib/vx, after make vw
 vx/sld: FORCE
-	[ -d vx ] || mkdir vx
-	cp *.c ld.h vx
+	cp $(SRCS) vx
 	cd vx ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) -f ../Makefile SCC=sccvw LDBIN=sldvw CAS=casvw LIBC=../../lib/slibc-v16.a CFLAGS="-O -DOLD_VX" CRT=../$(CRT) CRTNAME=sldvx INC='-I../$(SRCTOP)/zeus/head -I../$(SRCTOP)/common/head' sld
 
 vxinstall: vx/sld
@@ -111,7 +111,7 @@ scrt0.o: scrt0.s
 
 clean:
 	rm -f copyname.o dump.o ext.o ld.o ldm.o ldmo.o printname.o scrt0.o swap.o symbols.o scrt0.s sld sldo
-	rm -rf vx
+	for f in $(SRCS) $(LINKOBJS) scrt0.s sld ; do rm -f vx/$$f ; done
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a /lib/slibc.a:

@@ -24,16 +24,18 @@ S = ../../../libc/common/stdio
 all: ../libc-v26.a ../slibc-v16.a
 
 ../libc-v26.a: FORCE
-	cd build/nonseg ; cp ../../../libc/build/nonseg/*.o . ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Makefile V=nonseg CC=ccvl CCZ=ccvw CCW=ccvw CCZC=ccvz CFLAGS="$(CFLAGS)" CAS="$(CAS)" AS="$(AS)" libc.a
+	for f in $(LIBC_MEMBERS) ; do if [ -f ../libc/build/nonseg/$$f ] ; then cp ../libc/build/nonseg/$$f build/nonseg/$$f ; fi ; done
+	cd build/nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Makefile V=nonseg CC=ccvl CCZ=ccvw CCW=ccvw CCZC=ccvz CFLAGS="$(CFLAGS)" CAS="$(CAS)" AS="$(AS)" libc.a
 	cp build/nonseg/libc.a $@
 ../slibc-v16.a: FORCE
-	cd build/seg ; cp ../../../libc/build/seg/*.o . ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Makefile V=seg CC=sccvl CCZ=sccvl CCW=sccvw CCZC=sccvz CFLAGS="$(CFLAGS) -DSEG" CAS="$(CAS)" AS="$(AS)" slibc.a
+	for f in $(SLIBC_MEMBERS) ; do if [ -f ../libc/build/seg/$$f ] ; then cp ../libc/build/seg/$$f build/seg/$$f ; fi ; done
+	cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Makefile V=seg CC=sccvl CCZ=sccvl CCW=sccvw CCZC=sccvz CFLAGS="$(CFLAGS) -DSEG" CAS="$(CAS)" AS="$(AS)" slibc.a
 	cp build/seg/slibc.a $@
 
 clean:
 	rm -f ../libc-v26.a ../slibc-v16.a
-	cd build/nonseg ; rm -f *.o libc.a Library.SC
-	cd build/seg ; rm -f *.o slibc.a Library.SC
+	cd build/nonseg ; rm -f $(LIBC_MEMBERS) libc.a Library.SC
+	cd build/seg ; rm -f $(SLIBC_MEMBERS) slibc.a Library.SC
 
 FORCE:
 

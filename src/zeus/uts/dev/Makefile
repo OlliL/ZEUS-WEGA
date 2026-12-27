@@ -108,6 +108,8 @@ install: all
 	for f in $(DRV) $(SRCS); do cp $$f $(IDIR)/$$f || exit 1; done
 
 clean:
-	rm -f $(OBJ) $(DRV) arhdr.o LIB2 *.t.c *.t.s
+	rm -f $(OBJ) $(DRV) arhdr.o LIB2 \
+		lpr.t.c lpr.t.s udev1.t.c udev1.t.s udev2.t.c udev2.t.s udev3.t.c udev3.t.s udev4.t.c udev4.t.s udev5.t.c \
+		udev5.t.s udev6.t.c udev6.t.s
 
 .PHONY: all install clean

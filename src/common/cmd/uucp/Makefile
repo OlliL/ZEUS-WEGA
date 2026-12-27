@@ -204,7 +204,12 @@ install: $(PROGS)
 /lib/libc.a:
 
 clean:
-	rm -f $(PROGS) *.o crt0-*.s vdef
+	rm -f $(PROGS) vdef anyread.o assert.o chkpth.o cpmv.o expfile.o gename.o getargs.o getprm.o getpwinfo.o gnamef.o gwd.o lastpart.o \
+		logent.o prefix.o shio.o uidset.o ulockf.o us_crs.o us_open.o uucpdefs.o uucpname.o uucp.o uulog.o uustat.o \
+		uusub.o uux.o versys.o xqt.o
+	rm -f crt0-uuname.o crt0-uuname.s crt0-uuclean.o crt0-uuclean.s crt0-uulog.o crt0-uulog.s crt0-uustat.o \
+		crt0-uustat.s crt0-uusub.o crt0-uusub.s crt0-uucp.o crt0-uucp.s crt0-uux.o crt0-uux.s crt0-uuxqt.o \
+		crt0-uuxqt.s crt0-uucico.o crt0-uucico.s
 	rm -rf s83 s31
 
 .PHONY: all install clean

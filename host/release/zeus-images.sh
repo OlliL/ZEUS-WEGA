@@ -27,6 +27,12 @@ C=
 python3 $REPO/host/tapes/mkupdate.py --tree "$1" --slibc $ZSRC/common/lib/libc/build/seg/slibc-tape.a --out $O/zeus-3.21-upgrade.tap $C || exit 1
 python3 $REPO/host/tapes/mktape.py --tree "$1" --built $O/tape --update --out $O/zeus-3.21-update-install.tap || exit 1
 for t in upgrade update-install; do python3 $REPO/host/release/mkexpected.py --zeus tape $O/zeus-3.21-$t.tap || exit 1; done
+# the PLZ/SYS compiler for the disk with the sources: ZEUS does not have it, its libp.a and plzcg2, plzcg3 are made with it (owner 2026-12-27)
+P=$O/plz
+rm -rf $P && mkdir -p $P || exit 1
+for f in plz cg/build/plzcg sys/build/plzsys; do
+	cp $ZSRC/common/cmd/plz/$f $P/${f##*/} && (PATH=$ZPATH:$PATH; strip $P/${f##*/}) || { echo "zeus-images: no $f in $ZSRC/common/cmd/plz" >&2; exit 1; }
+done
 # two disks: zeus-3.21 as released, zeus-3.21-src with the sources on /z (for the native build), made at the same time
 disk() {	# NAME [OPTION]
 	n=$1; shift
@@ -36,6 +42,6 @@ disk() {	# NAME [OPTION]
 		{ echo "zeus-images: the disk $n" >&2; return 1; }
 }
 disk zeus-3.21 & p=$!
-disk zeus-3.21-src --src || { wait $p; exit 1; }
+disk zeus-3.21-src --src --plz $P || { wait $p; exit 1; }
 wait $p || exit 1
 (cd $O && ls -l zeus-3.21*)

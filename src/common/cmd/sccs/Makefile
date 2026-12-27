@@ -187,9 +187,13 @@ crt0-val.o: crt0-val.s
 val.o: src/val.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS84) -c $(INC) src/val.c
 
+# the modules of lib
+COMODS = auxf chkid chksid date_ab date_ba del_ab del_ba dodelt dofile dohist doie dolist eqsid flushto fmterr getline logname \
+	newstats permiss pf_ab putline rdmod setup sid_ab sid_ba sidtoser sinit stats_ab
+
 comobjm.t/lib/comobj.a: FORCE
-	for d in comobjm.t comobjm.t/lib comobjm.t/hdr ; do if [ -d $$d ]; then : ; else mkdir $$d; fi ; done
-	cp lib/*.c lib/Makefile comobjm.t/lib ; cp hdr/*.h comobjm.t/hdr
+	for f in $(COMODS) ; do cp lib/$$f.c comobjm.t/lib/$$f.c ; done
+	cp lib/Makefile comobjm.t/lib ; cp hdr/defines.h hdr/had.h comobjm.t/hdr
 	cd comobjm.t/lib ; $(MAKE) SRCTOP=../../../../../.. VARIANT=$(VARIANT) CC=$(CCVM) comobj.a
 
 lib/comobj.a: FORCE
@@ -225,7 +229,8 @@ clean:
 	cd lib ; $(MAKE) clean
 	rm -f what what.o crt0-what.s crt0-what.o
 	for p in admin bdiff comb delta get help prs rmchg unget val ; do rm -f $$p $$p.o crt0-$$p.s crt0-$$p.o ; rm -rf $$p.t ; done
-	rm -rf comobjm.t
+	for f in $(COMODS) ; do rm -f comobjm.t/lib/$$f.c comobjm.t/lib/$$f.o ; done
+	rm -f comobjm.t/lib/Makefile comobjm.t/lib/comobj.a comobjm.t/hdr/defines.h comobjm.t/hdr/had.h
 
 .PHONY: all install clean FORCE
 

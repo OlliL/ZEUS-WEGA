@@ -67,6 +67,7 @@ crt0-troff.o: crt0-troff.s
 crt0-nroff.o crt0-troff.o:
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
+# nobj, tobj stand in git (.keep): make of WEGA and ZEUS reads the directory of a target before its rule
 nobj/n1.o: n1.c $(HDRS)
 	[ -d nobj ] || mkdir nobj || [ -d nobj ]
 	cd nobj ; $(CC) $(CFLAGS) -DNROFF -c $(OINC) ../n1.c
@@ -226,7 +227,9 @@ install: all
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) install PREFIX=$(PREFIX)) || exit 1 ; done
 
 clean:
-	rm -rf nobj tobj mac.n mac.t
+	for f in n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 ni nii hytab ntab suftab ; do rm -f nobj/$$f.o ; done
+	for f in n1 n2 n3 n4 n5 n7 n8 n9 ni nii t6 t10 tab3 hytab suftab ; do rm -f tobj/$$f.o ; done
+	rm -rf mac.n mac.t
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) clean ; cd .. ; done
 	rm -f suftabmake suftab a.out $(CMP) ntar nroff troff bldtab nrtab.dt rqtab.dt crt0-nroff.o crt0-nroff.s crt0-troff.o crt0-troff.s
 

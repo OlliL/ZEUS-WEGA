@@ -101,14 +101,15 @@ crt0-learn.o crt0-learntee.o crt0-learncount.o crt0-learnfetch.o:
 install: all
 	sh ../../../mkdirs.sh $(BDIR) $(LDIR)/play
 	cp learn $(BDIR)/learn ; chmod 755 $(BDIR)/learn
-	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(LDIR)/$$d ; cp lessons/$$d/* $(LDIR)/$$d ; chmod 644 $(LDIR)/$$d/* ; done
+	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(LDIR)/$$d ; for n in `ls lessons/$$d` ; do cp lessons/$$d/$$n $(LDIR)/$$d/$$n ; chmod 644 $(LDIR)/$$d/$$n ; done ; done
 	if [ $(VARIANT) = wega ]; then for f in L1b L2 ; do sed 's;/usr/lib/learn;/z/learn;' lessons/ftuser/$$f > $(LDIR)/ftuser/$$f ; done ; fi
 	cp learntee $(LDIR)/tee ; chmod 755 $(LDIR)/tee
 	for f in count fetch ; do cp $$f $(LDIR)/ftuser/$$f ; chmod 755 $(LDIR)/ftuser/$$f ; done
 	cd $(LDIR) ; chmod 755 . play $(COURSES)
 
 clean:
-	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o vdef crt0-learn*.o crt0-learn*.s
+	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o vdef crt0-learn.o crt0-learn.s crt0-learntee.o crt0-learntee.s \
+		crt0-learncount.o crt0-learncount.s crt0-learnfetch.o crt0-learnfetch.s
 	rm -rf learn.t tee.t count.t fetch.t
 
 # vdef is made new when the system changes: learn is compiled again with the messages of the other one

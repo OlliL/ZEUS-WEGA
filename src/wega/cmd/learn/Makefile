@@ -33,7 +33,7 @@ getnum.o: lessons/C/getnum.c
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/z/learn
-	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(PREFIX)/z/learn/$$d ; cp lessons/$$d/* $(PREFIX)/z/learn/$$d ; chmod 644 $(PREFIX)/z/learn/$$d/* ; done
+	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(PREFIX)/z/learn/$$d ; for n in `ls lessons/$$d` ; do cp lessons/$$d/$$n $(PREFIX)/z/learn/$$d/$$n ; chmod 644 $(PREFIX)/z/learn/$$d/$$n ; done ; done
 	for f in Linfo Xinfo ; do cp lessons/$$f $(PREFIX)/z/learn/$$f ; chmod 644 $(PREFIX)/z/learn/$$f ; done
 	for f in getline.o getnum.o ; do cp $$f $(PREFIX)/z/learn/C/$$f ; chmod 644 $(PREFIX)/z/learn/C/$$f ; done
 	cp lcount $(PREFIX)/z/learn/lcount ; $(STRIP) $(PREFIX)/z/learn/lcount ; chmod 755 $(PREFIX)/z/learn/lcount

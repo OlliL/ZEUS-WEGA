@@ -77,7 +77,7 @@ crt0-spellin.o crt0-spout.o: crt0-spellin.s crt0-spout.s
 hlist: spellin list
 	$(RUN) ./spellin < list > hlist
 hlista: hlist american local vdef
-	cat american local `ls *.$(VARIANT) 2>/dev/null` | $(RUN) ./spellin hlist > hlista
+	if [ $(VARIANT) = wega ]; then f="local.wega words.wega" ; else f= ; fi ; cat american local $$f | $(RUN) ./spellin hlist > hlista
 hlistb: hlist british local
 	cat british local | $(RUN) ./spellin hlist > hlistb
 hstop: spellin stop

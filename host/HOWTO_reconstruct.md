@@ -82,7 +82,8 @@ Economy (what costs context is the output of the tools, not the thinking):
 - **SRC-15** WEGA 3.1 is dead (owner 2026-12-26): no build takes a tool, a library or a file of `tmp/wega31_root` or `tmp/zeus321_root`, they are only compared with. The system that builds is 3.21: the C99
   tools of `host/`, or natively those of ZEUS or WEGA 3.21. What needs a part of 3.1 takes it from `old/`: every old compiler its passes, cpp, gopt, cas, ld and libc from `/lib/vN` or `/lib/vw`, never from the
   system; `old/lib` builds with ccvw and casvw. checkall and `make release` build by the same script, `host/tools/selfbuild.sh`. A `cc`, `cas`, `ld` in a Makefile of `src/common` or `old/lib` means the system: right only where its output is the same.
-- **SRC-10** Makefiles must also work with WEGA's native `make`: `=` not `?=`, `cd dir ; $(MAKE)`. A rule that does not take `CFLAGS` carries `$(SHIP)` (`-DSHIPPED` in `make shipped`). **[could]**
+- **SRC-10** Makefiles must also work with WEGA's native `make`: `=` not `?=`, `cd dir ; $(MAKE)`. **No globs** in a Makefile (`*`, `?`, `[a-z]` for file names), not in `clean` either (owner 2026-12-27, repaired many times): name
+  the files, `for f in $(LIST)`, or ``for f in `ls $$d` ``. The directory of a target stands in git (`.keep`): make reads it before the rule. A command that may end with an exit status other than 0 (cmp, grep) needs `set +e`. A rule that does not take `CFLAGS` carries `$(SHIP)` (`-DSHIPPED` in `make shipped`). **[could]**
 - **SRC-11** A program with a host port (`host/cc/*`, `host/cas`, ld, ar, ...): a change of its source goes into the host copy in the same commit; the host build without warnings with gcc and clang
   (`make -B`, `make -B HOSTCC=clang`), then `host/tools/corpus.sh --host NAME`.
 

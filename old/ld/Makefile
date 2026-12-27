@@ -32,6 +32,7 @@ STRIP = strip
 CRTNAME = ld
 
 COBJS = ld.o copyname.o printname.o symbols.o
+SRCS = copyname.c ld.c ld.h printname.c symbols.c
 LINKOBJS = crt0.o $(COBJS)
 
 all: ld
@@ -65,8 +66,7 @@ vwinstall: ld
 
 # vx: the ld of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, built by ccvm with libc-v26 as there; dir/lib/vx, after make vw
 vx/ld: FORCE
-	[ -d vx ] || mkdir vx
-	cp *.c ld.h vx
+	cp $(SRCS) vx
 	cd vx ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) -f ../Makefile CC=ccvm LDBIN=ldvw CAS=casvw LIBC=../../lib/libc-v26.a CFLAGS="-O -DOLD_VX" CRT=../$(CRT) CRTNAME=ldvx INC='-I../$(SRCTOP)/zeus/head -I../$(SRCTOP)/common/head' ld
 
 vxinstall: vx/ld
@@ -82,7 +82,7 @@ install: ld
 
 clean:
 	rm -f copyname.o crt0.o ld.o printname.o symbols.o crt0.s ld
-	rm -rf vx
+	for f in $(SRCS) $(LINKOBJS) crt0.s ld ; do rm -f vx/$$f ; done
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a /lib/slibc.a:

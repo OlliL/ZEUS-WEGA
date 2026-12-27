@@ -73,7 +73,6 @@ vwinstall: cpp
 # vx: the cpp of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, built by ccvz with libc-v15 as there; dir/lib/vx, after make vw
 VXINC = -I../$(SRCTOP)/zeus/head -I../$(SRCTOP)/common/head
 buildvx/cpp: FORCE
-	[ -d buildvx ] || mkdir buildvx
 	cp cpp.c cpy.y yylex.c buildvx
 	cd buildvx ; $(YACC) cpy.y ; mv y.tab.c cpy.c
 	cd buildvx ; ccvz -O -DOLD_VX -c $(VXINC) cpp.c
@@ -93,7 +92,8 @@ install: cpp
 
 clean:
 	rm -f crt0.s cpy.c cpp cpp.o cpy.o crt0.o
-	rm -rf build buildvx
+	rm -rf build
+	for f in cpp.c cpy.y cpy.c yylex.c y.tab.c cpp.o cpy.o cpp ; do rm -f buildvx/$$f ; done
 
 .PHONY: all install vxinstall clean
 

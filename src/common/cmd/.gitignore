@@ -193,7 +193,10 @@
 /sccs/comb
 /sccs/delta
 /sccs/delta.t
-/sccs/comobjm.t
+/sccs/comobjm.t/lib/*
+!/sccs/comobjm.t/lib/.keep
+/sccs/comobjm.t/hdr/*
+!/sccs/comobjm.t/hdr/.keep
 /sccs/get
 /sccs/get.t
 /sccs/help
@@ -391,8 +394,10 @@
 /text/roff.d/troff
 /text/roff.d/bldtab
 /text/roff.d/*.dt
-/text/roff.d/nobj/
-/text/roff.d/tobj/
+/text/roff.d/nobj/*
+!/text/roff.d/nobj/.keep
+/text/roff.d/tobj/*
+!/text/roff.d/tobj/.keep
 /learn/learn
 /learn/learntee
 /learn/count
