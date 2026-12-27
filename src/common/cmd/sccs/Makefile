@@ -97,7 +97,7 @@ crt0-comb.o: crt0-comb.s
 comb.o: src/comb.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/comb.c
 
-delta: crt0-delta.o delta.o lib/comobj.a $(LIBC_V27) $(LIBPW_V3)
+delta: crt0-delta.o delta.o lib/comobj.a
 	if [ -d delta.t ]; then : ; else mkdir delta.t; fi ; cp crt0-delta.o delta.t/crt0.o ; cp delta.o delta.t/cc.651.o
 	$(LD) -X -e start -o $@ delta.t/crt0.o delta.t/cc.651.o lib/comobj.a $(LIBPW_V3) $(LIBC_V27)
 
@@ -110,7 +110,7 @@ crt0-delta.o: crt0-delta.s
 delta.o: src/delta.c hdr/defines.h hdr/had.h
 	$(CC) $(CFLAGS84) -c $(INC) src/delta.c
 
-get: crt0-get.o get.o lib/comobj.a $(LIBC_V27) $(LIBPW_V3)
+get: crt0-get.o get.o lib/comobj.a
 	if [ -d get.t ]; then : ; else mkdir get.t; fi ; cp crt0-get.o get.t/crt0.o ; cp get.o get.t/cc.151.o
 	$(LD) -X -e start -o $@ get.t/crt0.o get.t/cc.151.o lib/comobj.a $(LIBPW_V3) $(LIBC_V27)
 
@@ -135,7 +135,7 @@ crt0-help.o: crt0-help.s
 help.o: src/help.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/help.c
 
-prs: crt0-prs.o prs.o lib/comobj.a $(LIBC_V27) $(LIBPW_V3)
+prs: crt0-prs.o prs.o lib/comobj.a
 	if [ -d prs.t ]; then : ; else mkdir prs.t; fi ; cp crt0-prs.o prs.t/crt0.o ; cp prs.o prs.t/cc.489.o
 	$(LD) -X -e start -o $@ prs.t/crt0.o prs.t/cc.489.o lib/comobj.a $(LIBPW_V3) $(LIBC_V27)
 
@@ -172,7 +172,7 @@ crt0-unget.o: crt0-unget.s
 unget.o: src/unget.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/unget.c
 
-val: crt0-val.o val.o lib/comobj.a $(LIBC_V27) $(LIBPW_V3)
+val: crt0-val.o val.o lib/comobj.a
 	if [ -d val.t ]; then : ; else mkdir val.t; fi ; cp crt0-val.o val.t/crt0.o ; cp val.o val.t/cc.193.o
 	$(LD) -X -e start -o $@ val.t/crt0.o val.t/cc.193.o lib/comobj.a $(LIBPW_V3) $(LIBC_V27)
 
