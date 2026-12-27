@@ -1,4 +1,4 @@
-char mdwstr[] = "$Z$$M$		Rev : $R$	$D$";
+char mdwstr[] = "@[$]md.c		Rev : 4.15	07/24/85 14:39:18";
 
 #include <sys/param.h>
 #include <sys/sysparm.h>
@@ -286,7 +286,7 @@ register struct buf *bp;
 		if (mdunit[i] == DSK_UNIT(bp->b_dev))
 			break;
 	if (i == nmd) {
-		bp->b_flags != B_ERROR;		/* sic: |= is meant, issue 714 */
+		bp->b_flags |= B_ERROR;
 		bp->b_error = ENODEV;
 		iodone(bp);
 		return;
@@ -312,15 +312,15 @@ register struct buf *bp;
 	if (mdq[unit].q_next == (struct buf *)&mdutab[unit])
 		mdq[unit].q_next = bp;
 	if (mdtab.b_active == 0)
-		mdstart();
+		mdstart(unit);
 	evi();
 }
 
-mdstart()
+mdstart(unit)
+register int unit;
 {
-	register struct buf *bp;
 	register int i;
-	register int unit;
+	register struct buf *bp;
 	register char *p;
 	int x1;			/* not used */
 	int s, rest;
@@ -328,8 +328,7 @@ mdstart()
 	if (mdtab.b_active)
 		return;
 	s = evi();
-	for (i = 0; i < nmd; i++) {
-		unit = mdunit[i];
+	for (i = 0; i < nmd; i++, unit = unit + 1 < nmd ? unit + 1 : 0) {
 		bp = mdq[unit].q_next;
 		if (bp != (struct buf *)&mdutab[unit]) {
 			mdq[unit].q_active = 1;
@@ -360,6 +359,7 @@ mdstart()
 				((struct npkt *)p)->p_cmd = (bp->b_flags & B_READ) ? READ : WRITE;
 			}
 			mdpkt.p_go |= 1 << (unit * 2);
+			break;
 		}
 	}
 	if (mdcount) {
@@ -379,19 +379,17 @@ register struct state *sp;
 	int cmd;
 	unsigned unit;
 
+	md_flag--;
+	mdcount--;
 	last_int_serv = MDINT;
-	if (version >= 0x204) {
+	if (version >= 0x204)
 		out(MDIACK, 0);
-		evi();
-	}
 	unit = (sp->s_eventid & UNIT) >> 13;
 	qp = &mdq[unit];
 	if (qp->q_active == 0) {
 		printf("md: unexpected intrpt 0x%x ignored\n", sp->s_eventid);
 		return;
 	}
-	md_flag--;
-	mdcount--;
 	if (mdcount == 0)
 		mdtab.b_active = 0;
 	bp = qp->q_next;
@@ -404,12 +402,11 @@ register struct state *sp;
 	else {
 		deverror(bp, sp->s_eventid, 0);
 		if (++mderr[unit] < 4) {
-			mdstart();
-			if (version >= 0x204) {
-				dvi();
+			if (version >= 0x204)
 				out(MDIEND, 0);
-			} else
+			else
 				out(MDIACK, 0);
+			mdstart(unit);
 			return;
 		}
 		bp->b_flags |= B_ERROR;
@@ -425,12 +422,11 @@ register struct state *sp;
 	mderr[unit] = 0;
 	qp->q_active = 0;
 	iodone(bp);
-	mdstart();
-	if (version >= 0x204) {
-		dvi();
+	if (version >= 0x204)
 		out(MDIEND, 0);
-	} else
+	else
 		out(MDIACK, 0);
+	mdstart(unit);
 }
 
 mdread(dev)

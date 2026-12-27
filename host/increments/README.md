@@ -66,8 +66,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 284 | [ZEUS 3.21 UPDATE: the libraries](284-update-libraries.md) | done (branch `zeus321update`) |
 | 286 | [ZEUS 3.21 UPDATE: the compiler, cas and sld](286-update-compiler.md) | done (branch `zeus321update`) |
 | 288 | [ZEUS 3.21 UPDATE: SCCS, the backends, -me](288-update-programs.md) | done (branch `zeus321update`) |
-| 290 | [ZEUS 3.21 UPDATE: the kernel](290-update-kernel.md) | open (after 288) |
-| 292 | [ZEUS 3.21 UPDATE: the tapes, the full release, the tag](292-update-release.md) | open (after 290) |
+| 290 | [ZEUS 3.21 UPDATE: the kernel](290-update-kernel.md) | done (branch `zeus321update`) |
+| 292 | [ZEUS 3.21 UPDATE: the tapes, the full release, the tag](292-update-release.md) | active (branch `zeus321update`) |
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | open (after 292) |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 300) |
 

@@ -276,6 +276,8 @@ The kernel of WEGA is built from the sources of ZEUS 3.21 now; the devices of th
 
 ##### Fixed Bugs
 
+- **kernel**: a segmented program with separate code and data (`sld -i`) that is started while it already runs a second time gets its data into its own memory; before, the memory management still had the segments of the
+  program that made the call while the data was read.
 - **kernel**: the accounting (`acctcom`) shows how long a command ran; in WEGA 3.1 it was always less than one second ([#727]).
 - **kernel**: idle time and the time of the kernel are no longer exchanged in the figures of `timex` ("cpu idle", "cpu sys") ([#739]).
 - **kernel**: a segmented program with several data segments gets all the memory it needs ([#730]).

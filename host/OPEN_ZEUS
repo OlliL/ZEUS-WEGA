@@ -2,6 +2,4 @@
 # fails on a file in here that is identical now, and on one not in here that is not. Without the devices and the lists .contents (host/tools/zeuscmp.py).
 # What only WEGA has is not installed by the ZEUS build (VARIANT in the Makefiles).
 # Since 280: what the update changes or adds (host/tools/zeusupdate.py -c); 3.21 itself had none since 2026-12-26 (checkall.sh -b with CHECK_ZEUS=3.21).
-usr/sys/dev/md.o
-usr/sys/sys/LIB1
-usr/sys/sys/sys1.o
+# Since 290: none is open. The kernel is not in here but left out by zeuscmp.py (KERNEL).

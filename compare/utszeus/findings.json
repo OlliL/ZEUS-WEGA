@@ -1,5 +1,5 @@
 {
- "schema": "functions: name -> file (below src/zeus/uts; sys: src/common/uts/sys, one source with WEGA), status, note (by hand: an odd source form, a guessed name, dead code, an issue), symptoms (the entries of host/SYMPTOMS.md). The whole kernel is byte-identical (/zeus, cmp). The names of the statics and locals of the drivers and of icp are guessed.",
+ "schema": "functions: name -> file (below src/zeus/uts; sys: src/common/uts/sys, one source with WEGA), status, note (by hand: an odd source form, a guessed name, dead code, an issue), symptoms (the entries of host/SYMPTOMS.md). The kernel of 3.21 was byte-identical (/zeus, cmp); since the update (sys1.c 4.14, md.c 4.15; increment 290) all objects and LIB1 are, a kernel linked with them has no original. The names of the statics and locals of the drivers and of icp are guessed.",
  "compiler": "sccvl -O with inline.sed (tty: sccvk; icp and conf without inline.sed); event, mch, clist: cas; fpe: as",
  "binary": "/zeus (ZEUS 3.21), LIB1, LIB2, the objects of usr/sys",
  "functions": {
@@ -910,13 +910,13 @@
   "mdstrategy": {
    "file": "dev/md.c",
    "status": "exact",
-   "note": "issue #714: b_flags != B_ERROR stands where |= is meant",
+   "note": "3.21 without the update: b_flags != B_ERROR stood where |= is meant (issue #714)",
    "symptoms": []
   },
   "mdstart": {
    "file": "dev/md.c",
    "status": "exact",
-   "note": "int x1: not used",
+   "note": "int x1: not used; the drives are gone through by number, not by mdunit[] (issue #766)",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -924,7 +924,7 @@
   "mdint": {
    "file": "dev/md.c",
    "status": "exact",
-   "note": "int x1, x2, x3, x4: not used",
+   "note": "int x1, x2, x3, x4: not used; the counts go down before the test for an unexpected interrupt (issue #766)",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -2968,7 +2968,7 @@
   "getxfile": {
    "file": "sys/sys1.c",
    "status": "exact",
-   "note": "",
+   "note": "update: u_stakseg set before the segments, the MMU loaded also when the text is already in memory (x_count > 1)",
    "symptoms": []
   },
   "setregs": {
