@@ -5,6 +5,7 @@
 #
 #   nativebuild.sh wega|zeus TREE [DIR]    TREE: the install tree of the system (/tmp/wega_check.NAME/install, install.zeus); DIR: the work directory
 #                                          (default /tmp/wega_native.SYSTEM; made anew, a run that passed removes it, KEEP=1 keeps it)
+#   CONT=1 nativebuild.sh ...              go on in DIR after a stop: only the sources that have changed are written again
 # 1. DIR/root: a copy of TREE with src and old of the working tree (the files git knows) in /z, as on the disk of the release
 # 2. make ... all install in /z/src, the call of increment 275 (LOG: DIR/make.log)
 # 3. /z/install against host/release/expected-*321.csv (DIR/check.txt)
@@ -22,7 +23,8 @@ esac
 make -C "$HERE/../z8k-emu" z8k-emu-native > /dev/null || exit 1
 E=`cd "$HERE/../z8k-emu" && pwd`/z8k-emu-native
 if [ -e "$d" ] && [ ! -e "$d/.nativebuild" ]; then echo "nativebuild: $d is not mine" >&2; exit 2; fi
-rm -rf "$d" && mkdir -p "$d" && : > "$d/.nativebuild" && cp -a "$tree" "$d/root" || exit 1
+if [ -n "$CONT" ]; then [ -d "$d/root/z/src" ] || { echo "nativebuild: nothing to go on with in $d" >&2; exit 2; }
+else rm -rf "$d" && mkdir -p "$d" && : > "$d/.nativebuild" && cp -a "$tree" "$d/root" || exit 1; fi
 R=`cd "$d/root" && pwd -P`
 mkdir -p "$R/tmp" "$R/usr/tmp" "$R/z/oldroot" "$R/z/install" && cp "$E" "$d/emu" || exit 1
 python3 - "$HERE" "$R/z" $sys <<'P' || exit 1
@@ -34,9 +36,17 @@ for p, (ex, data) in mkzfs.build_only(mkzfs.sources(True)).items():
         continue
     f = os.path.join(sys.argv[2], p)
     os.makedirs(os.path.dirname(f), exist_ok=True)
+    if os.path.isfile(f) and open(f, 'rb').read() == data:	# CONT=1
+        continue
     open(f, 'wb').write(data)
     os.chmod(f, 0o755 if ex else 0o644)
 P
+if [ $sys = zeus ]; then	# plz, plzcg, plzsys, which ZEUS does not have, as on the disk zeus-3.21-src (mkzeusdisk.py --plz): from the ZEUS build beside TREE
+	for f in plz cg/build/plzcg sys/build/plzsys; do
+		x=${f##*/}
+		rm -f "$R/usr/bin/$x" ; cp "$tree/../tree/WEGA/src/common/cmd/plz/$f" "$R/usr/bin/$x" && "$d/emu" -r "$R" /usr/bin/strip "/usr/bin/$x" && chmod 751 "$R/usr/bin/$x" || exit 1
+	done
+fi
 run()	# run LOG: the make of the owner
 {
 	(cd "$R" && "$d/emu" -r "$R" -e PATH=/bin:/usr/bin:/etc:/z/oldroot/bin -e HOME=/ /bin/sh -c \

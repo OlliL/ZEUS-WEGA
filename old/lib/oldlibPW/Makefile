@@ -52,6 +52,7 @@ all: ../libPW-v1.a ../libPW-v2.a
 ../libPW-v2.a: build/xalloc.o fdfopen/0_1.o cat/0_1.o regex/0_1.o repl/0_1.o
 	sh mklib.sh $@ $(AR) $(LIBPWv2)
 
+# build stands in git (.keep): make of WEGA and ZEUS reads the directory of a target before its rule, "Directory build/: Cannot open" without it
 build/xalloc.o: Makefile
 	test -d build || mkdir build
 	for f in $(MODS) ; do (cd build ; cp ../$(PWSRC)/$$f.c . && $(CCV1) -O -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head $$f.c && rm -f $$f.c) || exit 1 ; done
@@ -77,6 +78,6 @@ fdfopen/0_1.o: ../../../src/common/lib/libPW/fdfopen.c
 
 clean:
 	rm -f ../libPW-v1.a ../libPW-v2.a xalloc/0_1.o regcmp/0_1.o fdfopen/0_1.o cat/0_1.o regex/0_1.o repl/0_1.o
-	rm -rf build
+	rm -f build/*.o build/*.c
 
 .PHONY: all clean

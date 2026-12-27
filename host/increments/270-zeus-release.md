@@ -79,6 +79,8 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 ## Decisions
 
 - 2026-12-26 (owner): the disk of ZEUS has the package plzasm (`mkzeusdisk.py --package`); the other eight stay on the tape (`/etc/package`). `/` has 89 blocks free with it.
+- 2026-12-27 (owner): the disk with the sources has plz, plzsys and plzcg in `/usr/bin` (`mkzeusdisk.py --plz`): ZEUS 3.21 has no PLZ/SYS compiler, and `libp.a`, `plzcg2`, `plzcg3` are written in PLZ/SYS.
+  The disk without sources and the tape stay as they are.
 - 2026-12-26 (owner): `host/OPEN_ZEUS` is empty. It held no program of ZEUS: 30 files only WEGA has (UGETTY, crypt, plz, plzcg, plzsys, `usr/lib/me`, `usr/lib/termv7`), which the ZEUS build does not install any
   more, and the 65 devices, which `zeuscmp.py` leaves out (made for the tape and the disk from `host/tapes/install`).
 

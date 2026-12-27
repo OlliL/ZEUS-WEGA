@@ -384,8 +384,10 @@
 /text/roff.d/troff
 /text/roff.d/bldtab
 /text/roff.d/*.dt
-/text/roff.d/nobj/
-/text/roff.d/tobj/
+/text/roff.d/nobj/*
+!/text/roff.d/nobj/.keep
+/text/roff.d/tobj/*
+!/text/roff.d/tobj/.keep
 /learn/learn
 /learn/learntee
 /learn/count
