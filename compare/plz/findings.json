@@ -20,7 +20,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the counters nz and nt are summed into nfiles but never counted (.z and .t files do not print their names when they are the only PLZ/SYS files); five ints, two strings (\"nil\", \"u8000ns\") and one list (unused7) are never used; initargs runs before the options, so cpp always gets -P. `addobj(*pp); pp++;`: the increment after the call.",
+   "note": "five ints, two strings and one list of the original were never used and are gone; the lists take 99 entries each (issue #456).",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -52,7 +52,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "an empty function, called before the link.",
+   "note": "an empty function of the original, called before the link; gone.",
    "symptoms": []
   },
   "chkintr": {
@@ -165,7 +165,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "`*(v + n + 1)` for the address n*2+2 of the original (v[n + 1] gives (n+1)*2); `fprintf(\"%s: too many object files\\n\")` without the file (a bug of the original).",
+   "note": "the original wrote its message for too many files without a stream (issue #456); the lists are checked in addarg now.",
    "symptoms": [
     "S-EXPR-ORDER",
     "S-QUIRK"
@@ -254,7 +254,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "error(\"too many libraries\\n\"): error adds a second newline.",
+   "note": "the original built the names in one buffer of 128 bytes, checked behind the end; now one malloc each (issue #456).",
    "symptoms": []
   },
   "newsuf": {
@@ -290,7 +290,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "fprintf without stderr (the format as the FILE); never called.",
+   "note": "never called in the original; gone.",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -302,7 +302,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "fprintf without stderr (the format as the FILE).",
+   "note": "the original wrote its message without a stream (issue #456).",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -327,7 +327,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "done() without its argument (the exit status is what r7 holds).",
+   "note": "the original took 256 bytes at a time with sbrk, which malloc of stdio took too; now malloc (issue #456).",
    "symptoms": [
     "S-QUIRK"
    ]
