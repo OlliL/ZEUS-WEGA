@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `c670372d9`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `2a69307b2`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -31,6 +31,7 @@ Against the 3.21 update.
 - **as**: the message about a missing or damaged overlay names the right file ([#523](https://github.com/OlliL/ZEUS-WEGA/issues/523)), a read error of the source has its code ([#530](https://github.com/OlliL/ZEUS-WEGA/issues/530)), an option or a file name of more than 68 characters is cut in its message ([#527](https://github.com/OlliL/ZEUS-WEGA/issues/527)). Nothing changes in use: [#458](https://github.com/OlliL/ZEUS-WEGA/issues/458).
 - **as**: a listing with more than 9999 statements no longer writes outside the field of the number ([#532](https://github.com/OlliL/ZEUS-WEGA/issues/532)).
 - **awk**: a regular expression of 256 characters and more gives "regular expression too long" ([#591](https://github.com/OlliL/ZEUS-WEGA/issues/591)); the usage message has no senseless record number any more ([#440](https://github.com/OlliL/ZEUS-WEGA/issues/440)).
+- **backgammon**: the exit status behind a game is 0 ([#833](https://github.com/OlliL/ZEUS-WEGA/issues/833)).
 - **bc**: a file that cannot be opened ends the program ([#552](https://github.com/OlliL/ZEUS-WEGA/issues/552)).
 - **cas**: a big source with several sections no longer crashes it ([#54](https://github.com/OlliL/ZEUS-WEGA/issues/54)).
 - **cas**: `jpr` and `callr` to a label in another section or subsection take the long form, `djnz` and `ldr` to one are an error: they jumped to a wrong place ([#826](https://github.com/OlliL/ZEUS-WEGA/issues/826)). Any number of `jpr` and `callr` can jump to one label ([#53](https://github.com/OlliL/ZEUS-WEGA/issues/53)), the short form is
@@ -158,6 +159,7 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
+- **crash**: `buf` no longer shows "write" for buffers marked "delwri" ([#676](https://github.com/OlliL/ZEUS-WEGA/issues/676)).
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
 - **frec**: without `-f` it no longer depends on leftovers of the memory.
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
