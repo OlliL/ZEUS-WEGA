@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """mkdisk.py - a whole WEGA hard disk as a raw image (increment 180, step 2): what sa.format, sa.mkfs and sa.install leave on it.
 
-  mkdisk.py --tree PREFIX --out IMAGE [--drive K5504|MAME151] [--kernel FILE] [--z DIR] [--zgit] [--time SECONDS]
+  mkdisk.py --tree PREFIX --pack PACK --out IMAGE [--drive K5504|MAME151] [--kernel FILE] [--z DIR] [--zgit] [--time SECONDS]
 
   --tree    the install tree (make install PREFIX=...): every entry of host/release/expected-wega321.csv is taken from it
             (mode, owner, devices and links from the list; a file must have the size and checksum of the list)
+  --pack    the host pack (host/pack/pack): the manual pages the floppies hold packed (NAME.z in host/floppies/manifest.csv) are packed on the disk too
   --kernel  the kernel of the disk, /wega (default: PREFIX/wega). Its table md_sizes gives the partitions of the drive 0:
             the file systems are made as large as the kernel will use them, so a kernel with another Z needs its own disk
   --drive   the drive type of sector 0 (sa.format.c, typ[]): K5504 ROB K5504.50, 1024 cylinders, 5 heads, 18 sectors
@@ -35,6 +36,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import wegafs as W  # noqa: E402
 import mkzfs  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', 'floppies'))
+import mkfloppies  # noqa: E402
 
 LIST = os.path.join(HERE, 'expected-wega321.csv')
 BS = W.BSIZE
@@ -197,9 +200,32 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def packed(rows, tree, pack):
+    """the rows of the list as the disk has them: a manual page that is packed on the floppies is NAME.z; the packed data by path"""
+    names = {'/usr' + os.path.normpath('/' + os.path.join(r['dir'].lstrip('/'), r['name'][:-2]))
+             for r in csv.DictReader(open(os.path.join(HERE, '..', 'floppies', 'manifest.csv'))) if r['dir'].startswith('/man/') and r['name'].endswith('.z')}
+    out, data = [], {}
+    for r in rows:
+        r = dict(r)
+        first = r['links'][1:] if r['links'].startswith('=') else ''
+        if first in names:
+            r['links'] = '=' + first + '.z'
+        if r['path'] in names:
+            f = os.path.join(tree, r['path'].lstrip('/'))
+            r['path'] += '.z'
+            data[r['path']], why = mkfloppies.pack_file(pack, f)
+            if data[r['path']] is None:
+                die('pack %s: %s' % (f, why))
+        out.append(r)
+    if len(data) != len(names):
+        die('%d packed pages in the manifest, %d in the list' % (len(names), len(data)))
+    return out, data
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--tree', required=True)
+    ap.add_argument('--pack', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--drive', default='K5504', choices=sorted(DRIVES))
     ap.add_argument('--kernel')
@@ -216,7 +242,7 @@ def main():
         if n and o + n > usable:
             die('md%d (%d blocks from %d) does not fit the %d blocks of the drive %s: a kernel for another disk?' % (k, n, o, usable, a.drive))
     fs = {k: Fs(parts[k][1], a.time, k) for k in (0, 2, 3, 4)}
-    rows = list(csv.DictReader(open(LIST)))
+    rows, pages = packed(csv.DictReader(open(LIST)), a.tree, a.pack)
     byname, bad = {}, []
     for r in rows:
         p = r['path']
@@ -227,13 +253,14 @@ def main():
         if r['type'] in 'bc':
             node['dev'] = int(r['major']) << 8 | int(r['minor'])
         elif r['type'] == 'f':
-            f = kernel if p == '/wega' else os.path.join(a.tree, p.lstrip('/'))
+            f = kernel if p == '/wega' else os.path.join(a.tree, (p[:-2] if p in pages else p).lstrip('/'))
             if not os.path.isfile(f):
                 bad.append('missing %s' % p)
                 continue
             node['data'] = open(f, 'rb').read()
             if p != '/wega' and (len(node['data']) != int(r['size']) or sha(node['data']) != r['sha256']):
                 bad.append('differs %s' % p)
+            node['data'] = pages.get(p, node['data'])
         byname[p] = node
         if r['type'] == 'd' and p in MOUNT.values():
             fs[2].node(p, True).update(mode=node['mode'], uid=node['uid'], gid=node['gid'])
@@ -276,13 +303,13 @@ def main():
             img[o:o + f.blocks * BS] = open(p, 'rb').read()
     with open(a.out, 'wb') as h:
         h.write(img)
-    check(a.out, rows, parts, first, kernel, fs, a.tree)
+    check(a.out, rows, parts, first, kernel, fs, a.tree, pages)
     print('%s: drive %s, %d blocks; md0 /usr %d, md1 swap %d, md2 / %d, md3 /tmp %d, md4 /z %d blocks' %
           (a.out, a.drive, cyl * heads * sec, *[parts[k][1] for k in range(5)]))
 
 
-def check(out, rows, parts, first, kernel, fs, tree):
-    """read the image back: every entry of the list with its type, mode, owner, links, device, its data as in the install tree"""
+def check(out, rows, parts, first, kernel, fs, tree, pages):
+    """read the image back: every entry of the list with its type, mode, owner, links, device, its data as in the install tree (pages: the packed ones)"""
     img = open(out, 'rb').read()
     with tempfile.TemporaryDirectory() as t:
         im = {}
@@ -307,7 +334,7 @@ def check(out, rows, parts, first, kernel, fs, tree):
             if kind in 'bc' and ino.addr[0] != int(r['major']) << 8 | int(r['minor']):
                 bad.append('%s: device' % p)
             if kind == 'f':
-                want = sha(open(kernel if p == '/wega' else os.path.join(tree, p.lstrip('/')), 'rb').read())
+                want = sha(pages[p] if p in pages else open(kernel if p == '/wega' else os.path.join(tree, p.lstrip('/')), 'rb').read())
                 if sha(im[k].read(ino)) != want:
                     bad.append('%s: data' % p)
                 first_name = r['links'][1:] if r['links'].startswith('=') else p

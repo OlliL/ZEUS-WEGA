@@ -14,6 +14,7 @@
 #   make libinstall       the libraries alone below PREFIX. The commands are linked with the libraries of /lib and /usr/lib: to have the
 #                         new ones in them, install them between make lib and make cmds (under the emulator: Z8K_OVERLAY, a layer with them)
 #   make install          the whole system below PREFIX
+#   make packman          packs the manual pages below PREFIX (after make install)
 #   make floppies         what the installation floppies and the start disk need besides the install tree (boot0.*, the kernel of the start disk, the text variants), below FLOPPIES (host/floppies)
 #   make clean
 #
@@ -59,6 +60,10 @@ install::
 	cd $(VARIANT)/head ; $(MAKE) install PREFIX=$(PREFIX)
 	cd $(VARIANT)/uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
 	cd common/etc  ; $(MAKE) dirs PREFIX=$(PREFIX) VARIANT=$(VARIANT)
+
+# the manual pages packed (pack), about a third of /usr/man less; not part of install: the floppies of WEGA pack them, ZEUS is delivered with plain ones
+packman::
+	sh packman.sh $(PREFIX)/usr/man
 
 floppies:
 	sh mkdirs.sh $(PREFIX)$(FLOPPIES)

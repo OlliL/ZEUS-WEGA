@@ -32,6 +32,11 @@ muss kein Buchstabennachsatz folgen.
 Ist kein Kapitel
 angegeben, wird die ganze Dokumentation nach dem gewuenschten Titel
 durchsucht, jeder Eintrag dieses Namens wird ausgegeben.
+.PP
+Ein Abschnitt kann mit
+.IR pack (1)
+gepackt sein (\fItitle\fP.1.z); er wird nur zum Lesen entpackt.
+Ein Abschnitt, den andere mit \fB.so\fP einlesen, darf nicht gepackt sein.
 .SH OPTIONEN
 .TP
 .B \-e
@@ -110,7 +115,7 @@ die in anderen Kapiteln der Dokumentation existieren koennen (z.B.
 .sp
 reproduziert nur den vorliegenden Abschnitt.
 .SH DATEIEN
-/usr/man/man?/\(**
+/usr/man/man?/\(**	(NAME.z: gepackt)
 .br
 /usr/lib/man.paths	Directories, die an Stelle von /usr/man durchsucht
 .br

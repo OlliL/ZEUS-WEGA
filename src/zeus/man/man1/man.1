@@ -106,8 +106,13 @@ that can exist in other chapters of the manual, (
      \fBman 1 man\fR
 .sp
 reproduces only this section.
+.PP
+A section can be packed with
+.IR pack (1)
+(\fItitle\fP.1.z); it is unpacked only to be read.
+A section that others take in by \fB.so\fP must not be packed.
 .SH FILES
-/usr/man/man?/\(**
+/usr/man/man?/\(**	(NAME.z: packed)
 .br
 /usr/man/cat?/\(**
 .SH SEE ALSO

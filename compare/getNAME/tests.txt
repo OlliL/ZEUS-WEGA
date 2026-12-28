@@ -107,3 +107,46 @@ expect: exit 0
 # a page of the tree
 -- case
 step: getNAME /usr/man/man1/getname.1
+
+== packed
+# a page packed by pack comes through pcat, also beside a plain one
+-- zz.1
+.TH ZZ 1
+.SH NAME
+zz \- a page of the test
+.SH SYNOPSIS
+zz [ name ]
+.SH DESCRIPTION
+Line 1 of the text of this page, long enough to be worth packing it.
+Line 2 of the text of this page, long enough to be worth packing it.
+Line 3 of the text of this page, long enough to be worth packing it.
+Line 4 of the text of this page, long enough to be worth packing it.
+Line 5 of the text of this page, long enough to be worth packing it.
+Line 6 of the text of this page, long enough to be worth packing it.
+Line 7 of the text of this page, long enough to be worth packing it.
+Line 8 of the text of this page, long enough to be worth packing it.
+Line 9 of the text of this page, long enough to be worth packing it.
+Line 10 of the text of this page, long enough to be worth packing it.
+Line 11 of the text of this page, long enough to be worth packing it.
+Line 12 of the text of this page, long enough to be worth packing it.
+Line 13 of the text of this page, long enough to be worth packing it.
+Line 14 of the text of this page, long enough to be worth packing it.
+Line 15 of the text of this page, long enough to be worth packing it.
+Line 16 of the text of this page, long enough to be worth packing it.
+Line 17 of the text of this page, long enough to be worth packing it.
+Line 18 of the text of this page, long enough to be worth packing it.
+Line 19 of the text of this page, long enough to be worth packing it.
+Line 20 of the text of this page, long enough to be worth packing it.
+Line 21 of the text of this page, long enough to be worth packing it.
+Line 22 of the text of this page, long enough to be worth packing it.
+Line 23 of the text of this page, long enough to be worth packing it.
+Line 24 of the text of this page, long enough to be worth packing it.
+Line 25 of the text of this page, long enough to be worth packing it.
+Line 26 of the text of this page, long enough to be worth packing it.
+Line 27 of the text of this page, long enough to be worth packing it.
+Line 28 of the text of this page, long enough to be worth packing it.
+Line 29 of the text of this page, long enough to be worth packing it.
+Line 30 of the text of this page, long enough to be worth packing it.
+-- case
+step: /usr/bin/pack zz.1
+step: getNAME zz.1.z

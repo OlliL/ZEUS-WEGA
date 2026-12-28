@@ -12,7 +12,7 @@ ORIG = 'usr/bin/man'
 PROG = 'man'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-ROOT_WRITES = ['tmp/']	# the formatted pages in /tmp/man
+ROOT_WRITES = ['tmp/', 'usr/man/man1/']	# the formatted pages in /tmp/man; pages packed by a case
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit
 

@@ -13,7 +13,7 @@
 Columns: path, type (f d b c), mode (octal, with the set-user-id bits), uid, gid, links, major, minor, size, sha256.
 WEGA: contents (size, checksum) from TREE; mode, owner, devices and links from the manifest (the CONTENTS of the floppies; for what ZEUS
 has too those of its tape, owner 2026-12-23), what lies in the packages for /z as their INSTALL leaves it. A man page lies packed on the
-floppy (NAME.z) and unpacked in TREE and in the list. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
+floppy and on the disk (NAME.z; mkdisk.py) and unpacked in TREE and in the list. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
 i-node in the column links as `=PATH` on every further name.
 ZEUS: everything comes from the tape: the four dumps restored one over the other, then the nine packages; every file is held against ROOT
 (the install tree the tape was made from) as well. check leaves out the devices and the lists .contents, which make install does not make, and lost+found. A directory without mode and owner: only a package needs it, tar makes it."""
@@ -53,7 +53,7 @@ def manifest(files):
         pre = '/usr' if r['floppy'].startswith('usr') else ''
         p = os.path.normpath(pre + '/' + os.path.join(r['dir'].lstrip('/'), r['diskname'] or r['name']))
         if p.endswith('.z') and r['name'].endswith('.z') and not r['diskname'] and p not in files:
-            p = p[:-2]                  # packed on the floppy, unpacked in the release
+            p = p[:-2]                  # packed on the floppy and the disk, unpacked in the tree
         if r['mode'] == 'l':
             link[p] = link.get(prev, prev)
             continue

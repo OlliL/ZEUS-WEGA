@@ -1790,6 +1790,9 @@ the originals come out byte for byte.
   path). Everything else is kept: the `utime` on the `.z` name on an "already exists" path, a block device passes as a
   directory test (`st_mode & 040000`), the percentage `%.1f`.
 
+The manual pages (308): `man`, `getNAME` (for `makewhatis`) and `whereis` read a page packed as `NAME.z` through `/usr/bin/pcat`; a plain one of the same name comes first. A page that another one takes in by `.so` must stay plain: nroff opens it itself.
+WEGA has them packed on the floppies and on the disk (`host/floppies/manifest.csv`), ZEUS plain; `make install` installs plain ones, `make packman PREFIX=DIR` (`src/packman.sh`) packs them.
+
 ## The PLZ files of the root (increment 170, step 0.1, measured 2026-12-12)
 
 `host/recon/plzinv.py` gives every number of this section (`header`, `zeus`, `sccs`, `map`, `share A B`). PLZ (Programming

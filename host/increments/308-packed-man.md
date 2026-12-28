@@ -30,3 +30,9 @@ The manual pages stay packed on the disk, `man` unpacks them itself.
   It applies here but for `src/Makefile` and `compare/man/corpus.py` (one line each, by hand: the target `packman`, ROOT_WRITES with `usr/man/man1/`). The manifest: pages others take in by `.so` lie plain on the floppies.
   To do besides: the case packed-pages of `compare/newinstall` (new.install unpacks no more), record man, getNAME, whereis (ours, meant), CHANGELOG, `checkall -b`, the full run, then the lists of the release and the checksums anew
   (they also lack the four sources of `/usr/src` changed in 306). `mktape.py --changed` is only needed when ZEUS is to be delivered packed too: the plan says unpacked.
+- 2026-12-28: taken over from `zeus40` (`6fa937510`), and what it lacks: `host/release/mkdisk.py` (`--pack`) and `installtest.py` put the pages packed on the ready disk of WEGA, as an installation from the floppies leaves them; the list `expected-wega321.csv`
+  describes the install tree, whose pages are plain. `packman.sh` on that tree packs just the 407 pages the manifest has packed, and the 4 of the packages for /z, which are installed plain. /usr/man of WEGA: 3210 blocks plain, 2201 packed, 1009 less.
+  ZEUS is delivered with plain pages; `make packman PREFIX=` packs them.
+  Corpora: the new cases packed (man, getNAME, whereis) and packed-beside-plain (man) recorded, all others as before. newinstall recorded anew: no unpacking, and the script now runs to its end (csh stopped at the first `unpack` without a match, so umfs
+  and the last message were never tested).
+  The lists and the checksum of the tape are written anew: WEGA 9 files, ZEUS 8 (whereis, man, getNAME, man.1, new.install of WEGA, the four sources of `/usr/src` of 306).
