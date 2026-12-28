@@ -1,7 +1,7 @@
 #!/bin/sh
 # nativebuild.sh: the native build of 3.21 as the owner starts it on the machine, but under the emulator: the make, sh, cc ... of the install tree of a
 # checkall build src below /z. Finds what the build on the host cannot see: make runs sh -ce, whose -e also ends at the left side of ||; a program
-# cannot be written while it runs. Nothing of the original roots (SRC-15). Not seen: the space of the disk, the memory, faults of the kernel (MAME).
+# cannot be written while it runs. Nothing of the original roots (GEN-15). Not seen: the space of the disk, the memory, faults of the kernel (MAME).
 #
 #   nativebuild.sh wega|zeus TREE [DIR]    TREE: the install tree of the system (/tmp/wega_check.NAME/install, install.zeus); DIR: the work directory
 #                                          (default /tmp/wega_native.SYSTEM; made anew, a run that passed removes it, KEEP=1 keeps it)

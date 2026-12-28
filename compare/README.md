@@ -101,9 +101,9 @@ github.com/OlliL/ZEUS-WEGA.
 
 ## 3. `progcfg.py`: settings of the reconstruction tools
 
-The tools of the reconstruction took a program by name and read its `progcfg.py`: the path of the original, where its own code ends and the
-library begins, the modules in link order, the compiler. Those tools went in increment 302; `host/recon/basecmp.py` and `baserec.py` still read
-it (increment 306), then the files go too. The corpus does **not** use this file; it has its own `corpus.py`.
+The tools in `host/recon/` (disassembly, function-by-function comparison) take a program by name and read its `progcfg.py`: the path of the original,
+where its own code ends and the library begins, the modules in link order. `host/recon/README.md` lists them. A `CC` of an old compiler (`ccv1`) is
+history: it stands for the `cc` of today. The corpus does **not** use this file; it has its own `corpus.py`.
 
 ---
 
@@ -119,7 +119,7 @@ A run compares:
 - the **host** program (the C99 ports of the compiler chain, `host/`), where there is one, with the native one on the same case. A fault both have shows against the recording, a
   fault of one of them shows between the two.
 
-A recorded result is changed only for a change that is meant, with its reason and its issue in the commit (HOWTO_reconstruct.md, V33-7): `git diff` of `expected.txt` shows exactly what the user will see.
+A recorded result is changed only for a change that is meant, with its reason and its issue in the commit (HOWTO_reconstruct.md, CORP-4): `git diff` of `expected.txt` shows exactly what the user will see.
 
 ### A case
 

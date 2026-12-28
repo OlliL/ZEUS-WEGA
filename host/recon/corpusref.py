@@ -3,7 +3,7 @@
 
   corpusref.py check  [-s SYSTEM] [-f CASE] [-v] [-n] CORPUS ...   run the programs of 3.3 and compare with compare/CORPUS/expected.txt;
                       a corpus with a host program (CANDIDATES 'host'): that one against the native one, on the same inputs (-n: not)
-  corpusref.py record [-s SYSTEM] [-f CASE] CORPUS ...             write expected.txt (only for a change that is meant: V33-7); every case runs twice
+  corpusref.py record [-s SYSTEM] [-f CASE] CORPUS ...             write expected.txt (only for a change that is meant: CORP-4); every case runs twice
 
 The roots: SHIP_ZEUS and SHIP_WEGA (default tmp/root.zeus, tmp/root.wega), made by host/tools/mkroot.py from the installed trees. The cases, the
 starting files and one run of a case: corpusrun.py, whose functions do the work here; the case format: casefile.py.

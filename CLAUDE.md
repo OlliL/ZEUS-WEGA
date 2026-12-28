@@ -1,13 +1,13 @@
 # WEGA tool chain: instructions for Claude
 
 Project: the sources and the tool chain of WEGA and ZEUS (Z8000; P8000, System 8000), once rebuilt byte-identical to the
-originals. This checkout: branch `zeus33`, release 3.3 (increments 300 to 350; HOWTO_reconstruct.md, chapter 13). The project: branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squashed WEGA 3.1 `v3.1-wega`; the whole history up to it, with that of github.com/OlliL/P8000, is the branch `wega31`). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
+originals. This checkout: branch `zeus33`, release 3.3 (increments 300 to 350). The project: branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squashed WEGA 3.1 `v3.1-wega`; the whole history up to it, with that of github.com/OlliL/P8000, is the branch `wega31`). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
 Read `host/HANDOFF_wega_disasm.md` (inventory, decisions), then `host/increments/README.md` (the plan: the increments, which is
 active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) where that file points.
 
 ## Rules
 
-All rules stand in `host/HOWTO_reconstruct.md` and only there (numbered, e.g. CHECK-2). It is loaded with this file by the next line; if it is not in your context, read it first, in full:
+All rules stand in `host/HOWTO_reconstruct.md` and only there (numbered, e.g. CHECK-3). It is loaded with this file by the next line; if it is not in your context, read it first, in full:
 
 @host/HOWTO_reconstruct.md
 
@@ -20,7 +20,7 @@ No script spells a path of a machine or a user; a new script sources `paths.sh`.
 | Path                                             | Content                                              | Use                                                 |
 | ------------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------- |
 | `tmp/root.wega`, `tmp/root.zeus` | links to the roots of the last checkall: the systems built here | ROOT for `z8k-emu -r` (`WEGA_ROOT`, `ZEUS_ROOT`) |
-| `tmp/wega31_root`           | extracted WEGA 3.1 file tree (`bin/ etc/ lib/ usr/`) | lookup; no build and no test reads it (V33-3) |
+| `tmp/wega31_root`           | extracted WEGA 3.1 file tree (`bin/ etc/ lib/ usr/`) | lookup; no build and no test reads it (GEN-15) |
 | `host/z8k-emu/z8k-emu` | z8k Emulator                                         | run the programs of ZEUS and WEGA                   |
 | `tmp/wega31_root/usr/man`   | man pages                                            | read with `pcat` under the emulator                 |
 | `tmp/wega31_books`          | WEGA manuals and handbooks (scans, OCR text)         | lookup                                              |
@@ -43,7 +43,7 @@ image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mo
 
     make -C host/z8k-emu            # builds z8k-emu
     make -C host checkall NAME=33                 # checkall.sh -b: both systems built and installed once, on a copy of the git files, by the tools of the
-                                                  # repository alone, in /tmp/wega_check.33; no corpora, no comparison of bytes. The NAME always (V33-8). Leaves root.zeus and root.wega: link them as tmp/root.zeus, tmp/root.wega for corpus.sh
+                                                  # repository alone, in /tmp/wega_check.33; no corpora, no comparison of bytes. The NAME always (CHECK-12). Leaves root.zeus and root.wega: link them as tmp/root.zeus, tmp/root.wega for corpus.sh
     make -C host checkall-full NAME=33 WHY='REASON'   # the full run: the same, then all corpora on that very build, against the recorded results
     make -C host checkall NAME=x PATCH=/abs/file.diff   # a variant: the git files plus a patch, or a git
                                                   # ref (e.g. from "git stash create"); same as CHECK_PATCH=...; the
@@ -53,7 +53,7 @@ image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mo
                                                   # A run that passed removes its directory; a failed one keeps it with the
                                                   # logs (CHECK_KEEP=1 keeps it always; -b keeps it: install, install.zeus)
     host/tools/corpus.sh [-s zeus|wega] [-f CASE] [PROG ...]   # the corpus of a program against its recorded results (compare/PROG/corpus.py, expected.txt; host/recon/corpusref.py), the host program against the
-                                                  # native one; corpus.sh record PROG only for a change that is meant (V33-7). compare/README.md
+                                                  # native one; corpus.sh record PROG only for a change that is meant (CORP-4). compare/README.md
 ## Compile with the native tools (z8k-emu)
 
     z8k-emu [-r ROOT] [-t|-T] [-v] [-e NAME=VALUE] [-0 ARGV0] PROGRAM [ARG...]
@@ -84,6 +84,7 @@ signal handlers run (`host/z8k-emu/README.md`, "Signals"); no core file is writt
 
 ## Compare
 
+- A program that exists only as a binary: `host/recon/README.md`, HOWTO chapters 3 and 5 (`ORIG_ROOT`: the tree of the original).
 - `host/tools/cmpins.py` compares code instruction by instruction, `host/tools/sdis.py` disassembles,
   `host/tools/war.py` reads archives, `host/tools/epu.py` EPU formats.
 

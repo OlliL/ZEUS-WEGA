@@ -98,9 +98,9 @@ github.com/OlliL/ZEUS-WEGA.
 
 ## 3. `progcfg.py`: Einstellungen der Rekonstruktionswerkzeuge
 
-Die Werkzeuge der Rekonstruktion bekamen den Namen eines Programms und lasen seine `progcfg.py`: den Pfad des Originals, wo der eigene Code endet
-und die Bibliothek beginnt, die Module in Linkreihenfolge, den Compiler. Diese Werkzeuge sind mit Inkrement 302 weg; `host/recon/basecmp.py` und
-`baserec.py` lesen die Datei noch (Inkrement 306), danach geht auch sie. Der Corpus benutzt sie **nicht**, er hat seine eigene `corpus.py`.
+Die Werkzeuge in `host/recon/` (Disassembler, Vergleich Funktion für Funktion) bekommen den Namen eines Programms und lesen seine `progcfg.py`: den
+Pfad des Originals, wo der eigene Code endet und die Bibliothek beginnt, die Module in Linkreihenfolge. `host/recon/README.md` zählt sie auf. Ein `CC`
+eines alten Compilers (`ccv1`) ist Geschichte: es steht für den heutigen `cc`. Der Corpus benutzt sie **nicht**, er hat seine eigene `corpus.py`.
 
 ---
 
@@ -116,7 +116,7 @@ Ein Lauf vergleicht:
 - das **Host**-Programm (die C99-Portierungen der Compilerkette, `host/`), wo es eines gibt, mit dem nativen auf demselben Fall. Ein Fehler, den beide haben, zeigt sich gegen die Aufzeichnung, ein Fehler von
   einem der beiden zwischen ihnen.
 
-Ein aufgezeichnetes Ergebnis wird nur für eine gewollte Änderung geändert, mit ihrem Grund und ihrem Issue im Commit (HOWTO_reconstruct.md, V33-7): `git diff` von `expected.txt` zeigt genau, was der Benutzer sehen wird.
+Ein aufgezeichnetes Ergebnis wird nur für eine gewollte Änderung geändert, mit ihrem Grund und ihrem Issue im Commit (HOWTO_reconstruct.md, CORP-4): `git diff` von `expected.txt` zeigt genau, was der Benutzer sehen wird.
 
 `SYSTEMS` in `corpus.py` nennt die Systeme des Korpus (`('zeus', 'wega')` oder eines davon); `system: NAME ...` eines Falls wählt daraus. Was auf beiden gleich ist, steht einmal in `expected.txt` (`== FALL`), sonst
 je System (`== FALL (zeus)`).

@@ -6,7 +6,7 @@ open; after 302.
 
 ## Goal
 
-The functions of the libraries no program uses get small test programs with a corpus (V33-6), `taper` gets a corpus.
+The functions of the libraries no program uses get small test programs with a corpus (LIB-1), `taper` gets a corpus.
 
 ## Done when
 

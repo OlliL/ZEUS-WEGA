@@ -10,7 +10,7 @@ The test files of the corpora that stand in for files of a system root (incremen
 | out/ns/words, wordsi | usr/bin/whoami, neqn: texts for strings, E707 and E711 |
 | out/ns/ptest, ptest.mon | the programs cc -p makes and their mon.out (prof) |
 | out/ns/fac, sig, tab, tabi; out/seg/fac, tab, tabi | the programs the cases of adb compile (adb/) |
-| adb/mkcore.c (out/ns/core, corei, out/seg/cores: to try it only) | the core files of adb: compiled in the case with the scc and headers of the system, struct user is the kernel's (V33-3) |
+| adb/mkcore.c (out/ns/core, corei, out/seg/cores: to try it only) | the core files of adb: compiled in the case with the scc and headers of the system, struct user is the kernel's (GEN-15) |
 | out/ns/insns.o, out/seg/insns.o | bin/bd, bcmp, fc: every instruction at least once, for the disassembler |
 | etc/passwd, group, item1 to item3 | etc/passwd, etc/group (acct, tar), usr/lib/news (news) |
 | man/an | usr/lib/tmac/tmac.an |

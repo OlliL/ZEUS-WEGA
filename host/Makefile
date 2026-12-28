@@ -66,7 +66,7 @@ zeus-images:
 	sh release/zeus-images.sh "$(TREE)"
 
 # the installation of ZEUS from that tape in MAME (host/mame/README.md; MAME_ZEUS), and the disk of zeus-images checked and booted; the comparison of the
-# two disks is only a report (GEN-14)
+# two disks is only a report
 ZTAP = ../build/out/zeus/zeus-3.21-update-install.tap
 ZRAW = ../build/out/zeus/zeus-3.21.img
 ZCHD = ../build/out/zeus/zeus-3.21.chd

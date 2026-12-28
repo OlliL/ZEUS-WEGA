@@ -3,7 +3,7 @@
 For the procedure of reconstructing a binary (function starts, libc cut, own code, C work file, findings,
 split, link) read `host/HOWTO_reconstruct.md` first. This file holds the facts.
 
-The sections about the reconstruction and the old compilers (codgen fidelity, the layout of sld, the versions of libc, crt0, the analysis of cas, vw and vx) went in increment 302: `git show 99343be5c:host/KNOWLEDGE.md`.
+The sections about the reconstruction and the old compilers (the layout of sld, the versions of libc, crt0, the analysis of cas, vw and vx) went in increment 302: `git show 99343be5c:host/KNOWLEDGE.md`.
 
 ## Directory layout
 
@@ -580,6 +580,74 @@ Validation:
   must stop at the second entry (`host/recon/seglstcmp.py` does), else the data words overwrite the code (2026-12-05).
 - `host/recon/seglstcmp.py`: per-function masked comparison of a segmented program with one code segment (our build
   matched to the original's function starts by its first instructions); used for yacc.
+
+## How to read the code of the compiler (from the reconstruction of codgen and sld)
+
+- The original declares `register` variables in an order that determines the registers: declaration order from r14 downwards (a `long`
+  takes a pair); K&R parameters first, then the locals. A register parameter is copied from r7, r6, ... into its register at the entry.
+- Some original functions keep register variables that nothing uses (`offstar` without SEG: `l`; `rfree`: `prev`; `oreg2`, `eread`,
+  `fbegin`, `buildstar`, `rsbuild`). The source is shared with the SEG variant, so they are kept as `spareN` declarations.
+- The saved register sets (`ldm`) are equal for all non-leaf functions checked.
+- Static functions without a symbol (only reached by `calr`) are named by their caller (`static_<address>` until named).
+- Frame layout (segmented scodgen, measured on /lib/gopt 2026-11-21, `host/recon/framemap.py`): from 0 up the area for the stack
+  arguments of the calls (`~L1`), then the saved register parameters, then the locals in the order of their declaration (the
+  first declared has the lowest offset; a `char` takes the low byte of its word), then the locals of inner blocks (sibling
+  blocks share places), then the temporaries of the expressions (`paroff`, reset at each statement), then the saved
+  registers (`ldm`). An unused local still takes its place: a frame of the original larger than ours means an unused
+  local (or a register variable that is an auto in the original), smaller means one too many (or one variable used for two
+  purposes). `calr` reaches only a function of the same assembly file (the module boundary). A masked compare (fnc.py)
+  hides all of this, and the wrong global, member or constant too: the strict compare of the linked file finds it.
+
+### Source forms read off the code of sld (segmented)
+
+- **Argument registers.** The first argument is in rr6 (|4| in the spill), the second in rr4 (|0|), a word argument after them in r5/r3. A
+  wrong parameter order or type (`long` for `int`) shows as spilled offsets that differ (cvt_fsym, lookloc, seg_pad, eq, mput).
+  The callers show the order (mput(stream, data, n); warn_sym_redef(p, a) with p null-checked).
+- **Register variables.** The old compiler gives register variables from r13 downwards in the order of declaration, the pair of a pointer
+  takes two registers, a `register` parameter comes first (rr12). `ldm` saves exactly the used ones. A copy `ldl rr12,rr6` of a spilled
+  parameter means a local `register char *p; p = a;`; no spill of an argument means the parameter itself is `register`
+  (put_int_buf, next_entry). A register that is incremented (`inc r13,#1` on a pointer in rr12) is the pointer, not a counter
+  (warn_sym_redef, trunc_name). Unused local arrays give the frame bytes that the original has more (load2, load2arg, lookloc: `spare`).
+- **Loops.** The original loop of `while`/`for` tests at the bottom (`jr test; body; test: ...; jr cc,body`). Our compiler writes
+  `while` with the test on top (`jr ncc,end; body; jr top`), which is also what some original loops have (next_entry:
+  `p += 16; while (e > p) p += 16;`). Bottom tests are written with goto (`goto test; body: ...; test: if (c) goto body;`)
+  (get_block, chk_ranlib, cp8c, unpack_run, load2arg).
+- **Expressions.** `switch (ep[4])` with the case values 0x20.. instead of `switch (ep[4] - 0x20)` gives `ld r2,r3; sub r2,#0x20`
+  (middle). `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `bit` (chk_ranlib). `if ((ch = *s) & 0x80)` avoids a copy
+  (unpack_run). `x = n; x >>= 1;` gives `ld r9,r5; sra r9,#1` (mget). `return *(*(int **)(q + 6))++;` keeps the old value in a local (get);
+  `if (--*(int *)(q + 4) < 0)` is the pre-decrement test (get). `!c & 0x20` (precedence bug of the original) gives `ldk 1/0; bit` (warn_sym_redef).
+  `flag ? "a" : "b"` as argument gives one call (tcreat). A function without a `return` at the end leaves r2 as it is (put_pad).
+  `reslist[x].d` (8-byte rows) instead of `*(int *)(tabF338 + x * 8)` (alloc_resv, resv_seg). The offset of a field in a stack struct is
+  `(char *)&h.f - (char *)&h` (patch_hdr); a 14-byte record built on the stack is a struct (put_sym).
+- **Stack records.** A stack array accessed with constant offsets in the original (`|C|(r15)`) is a struct of words/bytes in the source,
+  not `char tmp[16]` with casts (load2seg: `struct { int tw0 ... tw7; } tmp`; put_sym, read_entry_hdr: the 14-byte symbol record).
+- **Stream pick-up (load2td).** The relocation loop is the inlined `get` of Plexus `load2td` (private reference): `if (--size <= 0) { if (size < 0)
+  break; size++; w = get(s); } else if (--nibuf < 0) { nibuf++; size++; w = get(s); } else w = *ptr++;` for the text stream (text,
+  size +10, nibuf +4, ptr +6) and the relocation stream (reloc; "Relocation error" when size < 0). `for (;;)` with the break at the top is
+  turned around by our compiler (test moved to the bottom); a `top:` label with `goto end` keeps the original order. `(w13 & 8) ? w13 :
+  (w13 >> 4)) & 7` is part of the external-symbol arithmetic as well; `cursym.sseg << 8` (no mask), `if ((w12 = ...) & 0xff00)` and
+  `if (!(a & b & c))` give the `and` forms of the original.
+- **Open layout (lay_out 0x4a16, ins_block 0x5a2c).** The original places the later arms of the section selection (`i = a / b / c`, `l1 = s2 / s3 / s4`)
+  behind the then-arm of the delta statement that follows (the selection arms share one store, popt tail merge, and jump back with
+  `jr 0x5002`), and the bodies of the cases 3 and 4 of the first `switch (kind)` of ins_block behind the dispatch of the second switch
+  (all three bodies end in the shared `ld |4|,r2`, `jr 0x5a96`). Our compiler writes the arms and bodies in source order, so 66
+  (lay_out) and 82 (ins_block) instructions stay different; case permutations in the source did not help (94 -> 82). Not solved.
+- **Call with a register copy.** `r = p; ... getfile(r)` (the copy, not the parameter) gives the call without the extra `ldl rr4,rr6`
+  (load1arg, load2arg). `for (n = 1; load_header(n); n = ((archdr.asize + 27) >> 1) + n) ;` per case reproduces the shared `n =` head of the
+  loop (load1arg). The 24-byte header in readhdr is a struct (mixed int/long fields), its record buffer 8198 bytes; `secflg[g][k]`-style
+  indexing with a variable row is `(tab42b4 + g * 5)[k]`.
+- **Cold blocks and the library call (main, endload).** The original puts the call for a non-option argument (`load1arg(s)`,
+  `load2arg(a)`) at the end of the loop body in front of the increment (`if (s[0] != '-') goto lib; ... lib: call; next: i++`), not in an
+  `if` block at the top; with that the loop head and the dispatch lie right behind the entry jump. The case bodies of a switch with shared tails
+  lie in the order of the code of the original (endload: f, b/t falling into the shared `k++; av++`, `default: j++; goto scan`, N, l, M, R);
+  the jump table sends several characters to one body. `saved_av++; av = saved_av;` is the `inc |10|,#4` of the restore.
+- **Moved error blocks (scan_m_opt).** popt moves an error block (call of error) into the gap behind an earlier `break` and shares the common
+  tail with the other error calls (`ldl rr2,s; call error`); a goto stub in the source reproduces the code (49 -> 7 differences)
+  but puts the string into the pool in the wrong place, so it is not used.
+- **Case order.** The cases of a switch lie in the code in the order of the source (resv_seg: 'r', 's', 'M').
+- Remaining differences are the old compiler's own: the optimizer moves non-register locals into scratch registers (split_seg: `e` stays in
+  rr2 in the original; ours keeps it on the stack), `and r2,#0xFFFE` becomes `res r2,#0` in the original (load2), `jr cc,a; jr b` is
+  merged by ours (cp8c).
 
 ## Observations from disassembly
 

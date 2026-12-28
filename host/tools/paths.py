@@ -1,5 +1,5 @@
 """The paths of the system for Python: the values of host/tools/paths.sh (the single point of truth; Linux and macOS, the
-environment wins), as module attributes: REPO, WEGA_ROOT, ZEUS_ROOT, WBIN, EMU, WORK, RECON_TMP, UNIX_ARCHIVE, MAME_ROMS8, MAME_S8000. A script puts host/tools on sys.path and says `import paths`."""
+environment wins), as module attributes: REPO, WEGA_ROOT, ZEUS_ROOT, ORIG_ROOT, WBIN, EMU, WORK, RECON_TMP, UNIX_ARCHIVE, MAME_ROMS8, MAME_S8000. A script puts host/tools on sys.path and says `import paths`."""
 import os
 import subprocess
 

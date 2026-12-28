@@ -1,6 +1,6 @@
 #!/bin/sh
 # checkall.sh -b: the build of both systems; CHECK_FULL='REASON' checkall.sh: the build, then all corpora on that very build.
-# Which one when: host/HOWTO_reconstruct.md, chapters 8 (CHECK) and 13 (V33). Without -b and without a reason nothing runs (exit status 2).
+# Which one when: host/HOWTO_reconstruct.md, chapter 8 (CHECK). Without -b and without a reason nothing runs (exit status 2).
 #
 # Works on copies of the files known to git (also changed and new ones, not the built ones) below CHECK_TMP, so that it proves the repository alone is
 # enough and leaves the working tree alone. Each system is built once, nothing is compared with an original:
@@ -9,7 +9,7 @@
 #   2. what is installed: every file and directory of host/release/expected-SYSTEM321.csv and no other (mkexpected.py names: only the names);
 #      the layouts of the kernel's structures (mklayout.py), the cases of the corpora (casecheck.py), the roots the corpora run in (mkroot.py: root.wega, root.zeus);
 #   3. the own tests of the emulator, then the corpora of compare/CORPORA (host/recon/corpusref.py, side by side): the programs of the build of 1 against the recorded
-#      results compare/NAME/expected.txt, and the host programs of 1 against the native ones. No original is read (V33-3), nothing kept from an earlier run.
+#      results compare/NAME/expected.txt, and the host programs of 1 against the native ones. No original is read (GEN-15), nothing kept from an earlier run.
 # When 1 or 2 fails the run ends there, without 3.
 # -b: only 1 and 2. Prints one line per check, the logs stay in CHECK_TMP; exit status 0 when all pass.
 # A program joins by its install target (src/common/cmd/Makefile).
@@ -211,7 +211,7 @@ for v in wega zeus; do
 		result "installed files $v" fail "`grep -v '^names:' $T/names.$v.txt | head -5 | tr '\n' ' '`(all: $T/names.$v.txt)"
 	fi
 done
-# the memory of the machine and the user block of z8k-emu have the layout of the kernel built (V33-3)
+# the memory of the machine and the user block of z8k-emu have the layout of the kernel built (GEN-15)
 if EMU=$EMU python3 $T/tree/WEGA/host/tools/mklayout.py check $I $IZ > $T/layout.txt 2>&1; then
 	result 'kernel layouts' ok "`tail -1 $T/layout.txt | sed 's/^mklayout: //'`"
 else

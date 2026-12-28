@@ -7,8 +7,9 @@
 # Every variable can be set in the environment before; that value wins.
 #   REPO         the top of the repository; tmp/ in it (not in git, a directory or a symbolic link) holds the roots built and the scratch
 #   WEGA_ROOT, ZEUS_ROOT  the file trees of the two systems (ROOT of z8k-emu -r; $WEGA is taken too): those built here, links to root.wega and root.zeus of a
-#                checkall (or host/tools/mkroot.py). No original is a default (HOWTO_reconstruct.md, V33-3): what reads one
+#                checkall (or host/tools/mkroot.py). No original is a default (HOWTO_reconstruct.md, GEN-15): what reads one
 #                (host/recon/basecmp.py: the sources of ZEUS 3.21) names it
+#   ORIG_ROOT    the file tree of the original programs that host/recon reconstructs (HOWTO_reconstruct.md, chapter 3): no build and no test reads it
 #   WBIN         the tools of the build for the PATH of make (make -C host wbin: selfbuild.sh; they read WEGA_ROOT=tmp/self/boot.wega)
 #   EMU          the emulator
 #   WORK         where large scratch data goes: Linux /tmp, macOS the case-sensitive volume (host/tools/macvol.sh, mounted here)
@@ -38,6 +39,7 @@ fi
 if [ -z "$ZEUS_ROOT" ]; then
 	ZEUS_ROOT=$REPO/tmp/root.zeus
 fi
+[ -n "$ORIG_ROOT" ] || ORIG_ROOT=$REPO/tmp/wega31_root
 [ -n "$WBIN" ] || WBIN=$REPO/tmp/self/hbin
 [ -n "$EMU" ] || EMU=$REPO/host/z8k-emu/z8k-emu
 [ -n "$UNIX_ARCHIVE" ] || UNIX_ARCHIVE=$HOME/git/unix-history-archive
@@ -50,11 +52,11 @@ if [ -z "$CHDMAN" ]; then
 	[ -x "$CHDMAN" ] || CHDMAN=chdman
 fi
 [ -n "$DSKCONV" ] || DSKCONV=dskconv
-export REPO WEGA_ROOT ZEUS_ROOT WBIN EMU WORK RECON_TMP UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN MAME_ZEUS CHDMAN DSKCONV
+export REPO WEGA_ROOT ZEUS_ROOT ORIG_ROOT WBIN EMU WORK RECON_TMP UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN MAME_ZEUS CHDMAN DSKCONV
 unset _pu _pm
 case "${PATHS_MODE-}" in
 print)
-	for _n in REPO WEGA_ROOT ZEUS_ROOT WBIN EMU WORK RECON_TMP UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN MAME_ZEUS CHDMAN DSKCONV; do
+	for _n in REPO WEGA_ROOT ZEUS_ROOT ORIG_ROOT WBIN EMU WORK RECON_TMP UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN MAME_ZEUS CHDMAN DSKCONV; do
 		eval "echo $_n=\$$_n"
 	done ;;
 esac

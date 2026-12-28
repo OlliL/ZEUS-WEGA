@@ -273,7 +273,7 @@ def check(top, name=LIST):
 
 
 def names(top, name=LIST):
-    """only the names: every file and directory of the list is there, and no other file (checkall, V33-4)"""
+    """only the names: every file and directory of the list is there, and no other file (checkall, CHECK-1)"""
     exp = {r['path']: r['type'] for r in csv.DictReader(open(name)) if os.path.basename(r['path']) not in ('.contents', 'lost+found')}
     files, dirs = tree(top)
     files = {p for p in files if os.path.basename(p) != '.contents'}

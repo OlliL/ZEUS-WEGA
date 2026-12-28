@@ -2,7 +2,7 @@
 # corpus.sh [-s zeus|wega] [-f CASE] [-v] [-n] [PROG ...]: the corpus of each program (compare/PROG/corpus.py) with the programs of 3.3 against the
 # recorded results compare/PROG/expected.txt; the host program of the compiler chain against the native one (-n: not). Without PROG: all of
 # compare/CORPORA, CORPORA at a time (default half the cores, each with JOBS jobs, default 2).
-# corpus.sh record [-s SYSTEM] [-f CASE] PROG ...: writes expected.txt, only for a change that is meant (HOWTO_reconstruct.md, V33-7).
+# corpus.sh record [-s SYSTEM] [-f CASE] PROG ...: writes expected.txt, only for a change that is meant (HOWTO_reconstruct.md, CORP-4).
 # The work is done by host/recon/corpusref.py, whose head describes the file, the options and the environment. The roots the programs run in are
 # SHIP_ZEUS and SHIP_WEGA, default tmp/root.zeus and tmp/root.wega: links to root.SYSTEM of a checkall -b, or made by host/tools/mkroot.py. A changed
 # program goes there by its install target (make install PREFIX=ROOT).
