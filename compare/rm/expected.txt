@@ -28,13 +28,13 @@ file 644 c as given
 step 0 rm: exit=0
 == interact-all
 step 0 rm: exit=0
- a:  [removed]
- answers:  [untouched]
- b:  [removed]
- c: 
+ answers:  [removed]
+ a:  [untouched]
+ c:  [removed]
+ b: 
 \ no newline
-file 644 answers as given
-file 644 c as given
+file 644 a as given
+file 644 b as given
 == interact-eof
 step 0 rm: exit=0
  a: b: 
@@ -50,11 +50,11 @@ file 644 b as given
 file 644 e as given
 == interactive-recursive
 step 0 rm: exit=0
- d/f: directory d/sub: d/sub/g: d/sub: d: 
+ directory d/sub: d/sub/g: d/sub: d/f: d: 
 \ no newline
 d 755 d
 file 644 answers as given
-d 755 d/sub
+file 644 d/f as given
 == interactive-unlink-error
 host 0: exit=0
 step 1 rm: exit=1

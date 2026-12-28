@@ -151,6 +151,7 @@ def render(r, indir):
     there = {}
     made = set()
     for dp, dn, fn in os.walk(indir) if indir else []:
+        dn.sort()
         for f in sorted(fn):
             p = os.path.join(dp, f)
             if os.path.isfile(p) and os.path.getsize(p):

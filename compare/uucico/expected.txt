@@ -321,7 +321,7 @@ file 644 two/root/usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L_stat
  WEGA	600000000	00
 file 644 /usr/spool/uucp/AUDIT
@@ -382,8 +382,8 @@ file 666 /usr/spool/uucp/LOGFILE
  hans WEGA (1/5-11:40-24051) OK (conversation complete)
 file 644 /usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
-file 666 /usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+file 666 /usr/spool/uucp/uucppublic/z as L/usr/spool/uucp/uucppublic/x given
 == called-executes
 host 0: exit=0
 step 1 sh: exit=0
@@ -474,11 +474,11 @@ file 644 two/root/usr/spool/uucp/uucppublic/secret as given
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 file 644 two/root/usr/work/d as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
-file 644 /usr/hans/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/x as L/usr/hans/x given
 file 644 /usr/lib/uucp/L_stat
  WEGA	600000000	00
-file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 644 /usr/spool/uucp/AUDIT
  imsg - SWEGA -Q0 
 file 666 /usr/spool/uucp/LOGFILE
@@ -486,9 +486,9 @@ file 666 /usr/spool/uucp/LOGFILE
  root WEGA (1/5-11:40-24051) /etc/passwd (XUUCP DENIED)
  root WEGA (1/5-11:40-24051) OK (conversation complete)
 file 644 /usr/spool/uucp/uucppublic/g1 as L/usr/spool/uucp/uucppublic/g1 given
-file 644 /usr/spool/uucp/uucppublic/glong as two/root/usr/spool/uucp/uucppublic/long given
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
-file 644 /usr/spool/uucp/uucppublic/ro/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/glong as L/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/hans/x given
+file 644 /usr/spool/uucp/uucppublic/ro/x as L/usr/hans/x given
 == called-hand-garbage
 host 0: exit=0
 step 1 sh: exit=0
@@ -919,11 +919,11 @@ file 644 two/root/usr/spool/uucp/uucppublic/secret as given
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 file 644 two/root/usr/work/d as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
-file 644 /usr/hans/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/x as L/usr/hans/x given
 file 644 /usr/lib/uucp/L_stat
  WEGA	600000000	00
-file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 644 /usr/spool/uucp/AUDIT
  imsg - SWEGA -Q0 
 file 666 /usr/spool/uucp/LOGFILE
@@ -951,13 +951,13 @@ file 644 /usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) received data 7 bytes 0 secs
 file 666 /usr/spool/uucp/uucppublic/empty empty
 file 644 /usr/spool/uucp/uucppublic/g1 as L/usr/spool/uucp/uucppublic/g1 given
-file 644 /usr/spool/uucp/uucppublic/glong as two/root/usr/spool/uucp/uucppublic/long given
-file 666 /usr/spool/uucp/uucppublic/sub as two/root/usr/spool/uucp/uucppublic/long given
+file 644 /usr/spool/uucp/uucppublic/glong as L/usr/spool/uucp/uucppublic/glong given
+file 666 /usr/spool/uucp/uucppublic/sub as L/usr/spool/uucp/uucppublic/glong given
 file 666 /usr/spool/uucp/uucppublic/t1 as two/root/usr/spool/uucp/uucppublic/f1 given
 file 666 /usr/spool/uucp/uucppublic/t4 as two/root/usr/spool/uucp/uucppublic/secret given
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/hans/x given
 file 666 /usr/spool/uucp/uucppublic/ro/f as two/root/usr/spool/uucp/uucppublic/f1 given
-file 644 /usr/spool/uucp/uucppublic/ro/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/ro/x as L/usr/hans/x given
 == called-requests
 host 0: exit=0
 step 1 sh: exit=0
@@ -1190,14 +1190,14 @@ file 666 two/root/usr/spool/uucp/uucppublic/r1 as L/usr/spool/uucp/uucppublic/g1
 file 644 two/root/usr/spool/uucp/uucppublic/secret as given
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 d 777 two/root/usr/spool/uucp/uucppublic/new/dir
-file 666 two/root/usr/spool/uucp/uucppublic/new/dir/r2 as two/root/usr/spool/uucp/uucppublic/long given
+file 666 two/root/usr/spool/uucp/uucppublic/new/dir/r2 as L/usr/spool/uucp/uucppublic/glong given
 file 644 two/root/usr/work/d as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
-file 644 /usr/hans/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/x as L/usr/hans/x given
 file 644 /usr/lib/uucp/L_stat
  WEGA	600000000	00
-file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 644 /usr/spool/uucp/AUDIT
  imsg - SWEGA -Q0 
 file 666 /usr/spool/uucp/LOGFILE
@@ -1221,9 +1221,9 @@ file 644 /usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
  hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
 file 644 /usr/spool/uucp/uucppublic/g1 as L/usr/spool/uucp/uucppublic/g1 given
-file 644 /usr/spool/uucp/uucppublic/glong as two/root/usr/spool/uucp/uucppublic/long given
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
-file 644 /usr/spool/uucp/uucppublic/ro/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/glong as L/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/hans/x given
+file 644 /usr/spool/uucp/uucppublic/ro/x as L/usr/hans/x given
 == called-sequence
 host 0: exit=0
 step 1 sh: exit=0
@@ -1287,7 +1287,7 @@ file 666 two/root/usr/spool/uucp/STST.other
  5 0 600000000 3300 BAD SEQUENCE other
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/SQFILE as L/usr/lib/uucp/SQFILE given
 file 644 /usr/spool/uucp/AUDIT
  imsg - SWEGA -Q10 
@@ -1295,7 +1295,7 @@ file 666 /usr/spool/uucp/LOGFILE
  root WEGA (1/5-11:40-24051) HANDSHAKE FAILED (BAD SEQ)
 file 666 /usr/spool/uucp/STST.WEGA
  5 0 600000000 0 BAD SEQUENCE WEGA
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 == called-signal-ill
 host 0: exit=0
 step 1 sh: exit=-6
@@ -1700,9 +1700,9 @@ file 666 two/root/usr/spool/uucp/LOGFILE
 file 644 two/root/usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
-file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+file 666 two/root/usr/spool/uucp/uucppublic/z as L/usr/spool/uucp/uucppublic/x given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
@@ -1716,7 +1716,7 @@ file 666 /usr/spool/uucp/LOGFILE
  hans other (1/5-11:40-100) OK (conversation complete)
 file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 == dial-codes
 host 0: exit=0
 step 1 /usr/lib/uucp/uucico: exit=0
@@ -2195,10 +2195,10 @@ file 666 two/root/usr/spool/uucp/LOGFILE
 file 644 two/root/usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
-file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+file 666 two/root/usr/spool/uucp/uucppublic/z as L/usr/spool/uucp/uucppublic/x given
 --- the tree (layer) ---
 file 644 /etc/inittab as L/etc/inittab given
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /etc/utmp as L/etc/utmp given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
@@ -2214,7 +2214,7 @@ file 666 /usr/spool/uucp/LOGFILE
  hans other (1/5-11:40-24209) OK (conversation complete)
 file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 == direct-every
 host 0: exit=0
 step 1 sh: exit=0
@@ -2291,10 +2291,10 @@ file 666 two/root/usr/spool/uucp/LOGFILE
 file 644 two/root/usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
-file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+file 666 two/root/usr/spool/uucp/uucppublic/z as L/usr/spool/uucp/uucppublic/x given
 --- the tree (layer) ---
 file 644 /etc/inittab as L/etc/inittab given
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /etc/utmp as L/etc/utmp given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
@@ -2310,7 +2310,7 @@ file 666 /usr/spool/uucp/LOGFILE
  hans other (1/5-11:40-24209) OK (conversation complete)
 file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 == direct-in-use
 host 0: exit=0
 step 1 /usr/lib/uucp/uucico: exit=0
@@ -2382,15 +2382,15 @@ step 3 sh: exit=2
  
  uucppublic:
  x
- root failed (1/5-11:40-100) NO CALL (MAX RECALLS)
  root nosys (1/5-11:40-100) BAD SYSTEM NAME (nosys)
+ root third (1/5-11:40-100) WRONG TIME TO CALL (third)
+ root third (1/5-11:40-100) FAILED (call to third )
+ root failed (1/5-11:40-100) NO CALL (MAX RECALLS)
  root other (1/5-11:40-100) SUCCEEDED (call to other )
  root other (1/5-11:40-100) OK (startup)
  hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
  hans other (1/5-11:40-100) REQUESTED (CY)
  hans other (1/5-11:40-100) OK (conversation complete)
- hans third (1/5-11:40-100) WRONG TIME TO CALL (third)
- hans third (1/5-11:40-100) FAILED (call to third )
  hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
  -- stderr
  cat: cannot open /usr/spool/mail/*
@@ -2447,32 +2447,32 @@ file 666 two/root/usr/spool/uucp/LOGFILE
 file 644 two/root/usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
-file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+file 666 two/root/usr/spool/uucp/uucppublic/z as L/usr/spool/uucp/uucppublic/x given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
- other	600000000	00
  third	600000000	02
+ other	600000000	00
 file 644 /usr/lib/uucp/L_sub empty
 file 644 /usr/spool/uucp/C.failedA0004 as L/usr/spool/uucp/C.failedA0004 given
 file 644 /usr/spool/uucp/C.nosysA0003 as L/usr/spool/uucp/C.failedA0004 given
 file 644 /usr/spool/uucp/C.thirdA0002 as L/usr/spool/uucp/C.failedA0004 given
 file 666 /usr/spool/uucp/LOGFILE
- root failed (1/5-11:40-100) NO CALL (MAX RECALLS)
  root nosys (1/5-11:40-100) BAD SYSTEM NAME (nosys)
+ root third (1/5-11:40-100) WRONG TIME TO CALL (third)
+ root third (1/5-11:40-100) FAILED (call to third )
+ root failed (1/5-11:40-100) NO CALL (MAX RECALLS)
  root other (1/5-11:40-100) SUCCEEDED (call to other )
  root other (1/5-11:40-100) OK (startup)
  hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
  hans other (1/5-11:40-100) REQUESTED (CY)
  hans other (1/5-11:40-100) OK (conversation complete)
- hans third (1/5-11:40-100) WRONG TIME TO CALL (third)
- hans third (1/5-11:40-100) FAILED (call to third )
 file 644 /usr/spool/uucp/STST.failed as L/usr/spool/uucp/STST.failed given
 file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 == execute
 host 0: exit=0
 step 1 /usr/lib/uucp/uucico: exit=0
@@ -2566,13 +2566,13 @@ file 644 two/root/usr/spool/uucp/uucppublic/glong as given
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
  other	600000000	00
 file 644 /usr/lib/uucp/L_sub empty
-file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 644 /usr/spool/uucp/D.otherA0009 as L/usr/spool/uucp/D.otherA0009 given
 file 666 /usr/spool/uucp/LOGFILE
  root other (1/5-11:40-100) SUCCEEDED (call to other )
@@ -2583,9 +2583,9 @@ file 666 /usr/spool/uucp/LOGFILE
  root other (1/5-11:40-100) OK (conversation complete)
 file 644 /usr/spool/uucp/uucppublic/empty empty
 file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
-file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/long as L/usr/spool/uucp/uucppublic/long given
 file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 file 644 /usr/work/d as L/usr/work/d given
 == flags
 host 0: exit=0
@@ -2677,9 +2677,9 @@ file 666 two/root/usr/spool/uucp/LOGFILE
 file 644 two/root/usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
-file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+file 666 two/root/usr/spool/uucp/uucppublic/z as L/usr/spool/uucp/uucppublic/x given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
@@ -2696,7 +2696,7 @@ file 666 /usr/spool/uucp/LOGFILE
  root other (1/5-11:40-100) OK (conversation complete)
 file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 == hand-callback
 host 0: exit=0
 step 1 /usr/lib/uucp/uucico: exit=0
@@ -3256,13 +3256,13 @@ file 644 two/root/usr/spool/uucp/uucppublic/glong as given
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
  other	600000000	00
 file 644 /usr/lib/uucp/L_sub empty
-file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 664 /usr/spool/mail/hans
  From root Thu Jan  5 11:40:00 1989
  file /usr/spool/uucp/uucppublic/r1, system other
@@ -3317,11 +3317,11 @@ file 644 /usr/spool/uucp/SYSLOG
 file 644 /usr/spool/uucp/uucppublic/empty empty
 file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
 file 666 /usr/spool/uucp/uucppublic/g1 as two/root/usr/spool/uucp/uucppublic/g1 given
-file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/long as L/usr/spool/uucp/uucppublic/long given
 file 666 /usr/spool/uucp/uucppublic/r1 as two/root/usr/spool/uucp/uucppublic/g1 given
 file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
-file 666 /usr/spool/uucp/uucppublic/new/dir/r2 as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+file 666 /usr/spool/uucp/uucppublic/new/dir/r2 as L/usr/spool/uucp/uucppublic/long given
 file 644 /usr/work/d as L/usr/work/d given
 == receive-directory (wega)
 host 0: exit=0
@@ -3442,13 +3442,13 @@ file 644 two/root/usr/spool/uucp/uucppublic/glong as given
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
  other	600000000	00
 file 644 /usr/lib/uucp/L_sub empty
-file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 664 /usr/spool/mail/hans
  From root Thu Jan  5 11:40:00 1989
  file /usr/work/ziel/g1, system other
@@ -3472,9 +3472,9 @@ file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
 file 644 /usr/spool/uucp/uucppublic/empty empty
 file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
-file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/long as L/usr/spool/uucp/uucppublic/long given
 file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 file 644 /usr/work/d as L/usr/work/d given
 file 644 /usr/work/ziel/g1/TM.00100.000 as two/root/usr/spool/uucp/uucppublic/g1 given
 file 644 /usr/work/ziel/g1/x as L/usr/work/ziel/g1/x given
@@ -3598,13 +3598,13 @@ file 644 two/root/usr/spool/uucp/uucppublic/glong as given
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
  other	600000000	00
 file 644 /usr/lib/uucp/L_sub empty
-file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 664 /usr/spool/mail/hans
  From root Thu Jan  5 11:40:00 1989
  file /usr/work/ziel/g1, system other
@@ -3628,9 +3628,9 @@ file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
 file 644 /usr/spool/uucp/uucppublic/empty empty
 file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
-file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/long as L/usr/spool/uucp/uucppublic/long given
 file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 file 644 /usr/work/d as L/usr/work/d given
 file 644 /usr/work/ziel/g1/TM.00100.000 as two/root/usr/spool/uucp/uucppublic/g1 given
 file 644 /usr/work/ziel/g1/x as L/usr/work/ziel/g1/x given
@@ -3809,7 +3809,7 @@ d 755 two/root/usr/spool/uucp/uucppublic/ro
 file 666 two/root/usr/spool/uucp/uucppublic/empty empty
 file 644 two/root/usr/spool/uucp/uucppublic/g1 as given
 file 644 two/root/usr/spool/uucp/uucppublic/glong as given
-file 666 two/root/usr/spool/uucp/uucppublic/sub as two/root/usr/spool/uucp/uucppublic/glong given
+file 666 two/root/usr/spool/uucp/uucppublic/sub as L/usr/spool/uucp/uucppublic/long given
 file 666 two/root/usr/spool/uucp/uucppublic/t1 as L/usr/spool/uucp/uucppublic/f1 given
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 d 755 two/root/usr/spool/uucp/uucppublic/ro/f
@@ -3818,13 +3818,13 @@ d 777 two/root/usr/spool/uucp/uucppublic/ro/f/f1
 file 644 two/root/usr/spool/uucp/uucppublic/ro/f/f1/TM.00100.003 as L/usr/spool/uucp/uucppublic/f1 given
 file 644 two/root/usr/spool/uucp/uucppublic/ro/f/f1/x empty
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
  other	600000000	00
 file 644 /usr/lib/uucp/L_sub empty
-file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 664 /usr/spool/mail/hans
  From root Thu Jan  5 11:40:00 1989
  file /usr/spool/uucp/uucppublic/empty, system other
@@ -3880,9 +3880,9 @@ file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
 file 644 /usr/spool/uucp/uucppublic/empty empty
 file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
-file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/long as L/usr/spool/uucp/uucppublic/long given
 file 600 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 file 644 /usr/work/d as L/usr/work/d given
 == sequence (wega)
 host 0: exit=0
@@ -3963,9 +3963,9 @@ file 666 two/root/usr/spool/uucp/LOGFILE
 file 644 two/root/usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
-file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+file 666 two/root/usr/spool/uucp/uucppublic/z as L/usr/spool/uucp/uucppublic/x given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 w /usr/lib/uucp/SQFILE
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
@@ -3984,7 +3984,7 @@ file 666 /usr/spool/uucp/LOGFILE
  hans other (1/5-11:40-100) OK (conversation complete)
 file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 == sequence (zeus)
 host 0: exit=0
 step 1 /usr/lib/uucp/uucico: exit=0
@@ -4063,9 +4063,9 @@ file 666 two/root/usr/spool/uucp/LOGFILE
 file 644 two/root/usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
-file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+file 666 two/root/usr/spool/uucp/uucppublic/z as L/usr/spool/uucp/uucppublic/x given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
@@ -4083,7 +4083,7 @@ file 666 /usr/spool/uucp/LOGFILE
  hans other (1/5-11:40-100) OK (conversation complete)
 file 644 /usr/spool/uucp/SYSLOG
  hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 == sequence-wrong
 host 0: exit=0
 step 1 /usr/lib/uucp/uucico: exit=0
@@ -4149,7 +4149,7 @@ file 666 two/root/usr/spool/uucp/STST.WEGA
  5 0 600000000 0 BAD SEQUENCE WEGA
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
@@ -4162,7 +4162,7 @@ file 666 /usr/spool/uucp/LOGFILE
  root other (1/5-11:40-100) HANDSHAKE FAILED (BAD SEQ)
 file 666 /usr/spool/uucp/STST.other
  5 0 600000000 3300 BAD SEQUENCE other
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 == status-0
 host 0: exit=0
 step 1 /usr/lib/uucp/uucico: exit=0
@@ -4760,17 +4760,17 @@ d 755 two/root/usr/spool/uucp/uucppublic/ro
 file 666 two/root/usr/spool/uucp/uucppublic/empty empty
 file 644 two/root/usr/spool/uucp/uucppublic/g1 as given
 file 644 two/root/usr/spool/uucp/uucppublic/glong as given
-file 666 two/root/usr/spool/uucp/uucppublic/sub as two/root/usr/spool/uucp/uucppublic/glong given
+file 666 two/root/usr/spool/uucp/uucppublic/sub as L/usr/spool/uucp/uucppublic/long given
 file 666 two/root/usr/spool/uucp/uucppublic/t1 as L/usr/spool/uucp/uucppublic/f1 given
 file 666 two/root/usr/spool/uucp/uucppublic/t4 as L/usr/spool/uucp/uucppublic/secret given
 file 644 two/root/usr/spool/uucp/uucppublic/x as given
 file 666 two/root/usr/spool/uucp/uucppublic/ro/f as L/usr/spool/uucp/uucppublic/f1 given
 file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
 --- the tree (layer) ---
-file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L_stat
  WEGA	600000000	00
-file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 664 /usr/spool/mail/hans
  From root Thu Jan  5 11:40:00 1989
  file /usr/spool/uucp/uucppublic/empty, system WEGA
@@ -4831,9 +4831,9 @@ file 644 /usr/spool/uucp/SYSLOG
  hans WEGA (1/5-11:40) (600000000) sent data 7 bytes 0 secs
 file 644 /usr/spool/uucp/uucppublic/empty empty
 file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
-file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/long as L/usr/spool/uucp/uucppublic/long given
 file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
-file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
 file 644 /usr/work/d as L/usr/work/d given
 == unknown-flag (wega)
 step 0 /usr/lib/uucp/uucico: exit=0

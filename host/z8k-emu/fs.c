@@ -594,6 +594,23 @@ static int devfs_entries(DIR *dp, DevfsEnt **out)
 	return n;
 }
 
+/* The order of the entries of a directory: that of readdir depends on the file system of the host (ext4, tmpfs, APFS), so one of its own, by a hash of
+   the name: the same on every host, and not the alphabet: a program that has to sort (ls) is seen when it does not. */
+static unsigned namehash(const uint8_t *s)
+{
+	unsigned h = 2166136261u;
+	int i;
+	for (i = 0; i < 14 && s[i]; i++) h = (h ^ s[i]) * 16777619u;
+	return h ^ h >> 15;
+}
+
+static int entcmp(const void *a, const void *b)
+{
+	const uint8_t *x = (const uint8_t *)a + 2, *y = (const uint8_t *)b + 2;
+	unsigned hx = namehash(x), hy = namehash(y);
+	return hx != hy ? hx < hy ? -1 : 1 : memcmp(x, y, 14);
+}
+
 /* the entries of the directory path (fd: open on it) as WEGA has them in the file; NULL: no directory */
 static Dir *dirscan(int fd, const char *path)
 {
@@ -707,6 +724,8 @@ static Dir *dirscan(int fd, const char *path)
 			}
 		}
 	}
+	if (ndv < 0 && d->len > 48)	/* behind . and .. */
+		qsort(d->buf + 32, (d->len - 32) / 16, 16, entcmp);
 	return d;
 }
 

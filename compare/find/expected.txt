@@ -40,9 +40,9 @@ step 2 sh: exit=0
  d
  d/empty
  d/big
- d/a
  d/e
  d/e/b
+ d/a
  -- stderr
  28 blocks
 step 3 sh: exit=0
@@ -1576,6 +1576,7 @@ step 3 find: exit=0
  Cannot read d/b
 step 4 sh: exit=2
  d
+ d/c
  d/b
  -- stderr
  Out of phase--get help
@@ -13162,7 +13163,6 @@ file 644 d/sub/deep/e.txt as given
 host 0: exit=0
 step 1 find: exit=0
  d
- d/z
  d/e0
  d/e0/e1
  d/e0/e1/e2
@@ -13178,6 +13178,7 @@ step 1 find: exit=0
  d/e0/e1/e2/e3/e4/e5/e6/e7/e8/e9/e10/e11/e12
  d/e0/e1/e2/e3/e4/e5/e6/e7/e8/e9/e10/e11/e12/e13
  d/e0/e1/e2/e3/e4/e5/e6/e7/e8/e9/e10/e11/e12/e13/f
+ d/z
 step 2 find: exit=2
  -- stderr
  Pathname too long
@@ -13362,27 +13363,27 @@ file 644 d/sub/deep/e.txt as given
 == large-directory
 host 0: exit=0
 step 1 find: exit=0
- d/99
- d/98
- d/97
- d/96
- d/95
  d/94
- d/93
- d/92
- d/91
+ d/95
+ d/96
+ d/97
  d/90
+ d/91
+ d/92
+ d/93
+ d/98
+ d/99
 step 2 find: exit=0
- e/1999
- e/1998
- e/1997
- e/1996
- e/1995
- e/1994
- e/1993
  e/1992
- e/1991
+ e/1993
  e/1990
+ e/1991
+ e/1996
+ e/1997
+ e/1994
+ e/1995
+ e/1998
+ e/1999
  -- stderr
  Huge directory e --call administrator
 host 3: exit=0
@@ -13499,9 +13500,9 @@ step 1 find: exit=0
  d
  d/empty
  d/big
- d/a
  d/e
  d/e/b
+ d/a
 host 2: exit=0
  16 ar
 d 755 d
@@ -15068,15 +15069,15 @@ file 644 d/sub/deep/e.txt as given
 step 0 find: exit=0
  d/a
  d/a
- d/c
- d/c
+ d/b
+ d/b
  -- stderr
- < echo ... d >?   < echo ... d/a >?   < echo ... d/b >?   < echo ... d/c >?   
+ < echo ... d >?   < echo ... d/a >?   < echo ... d/c >?   < echo ... d/b >?   
 \ no newline
 step 1 find: exit=2
  d/a
  -- stderr
- < echo ... d/a >?   < echo ... d/b >?   
+ < echo ... d/a >?   < echo ... d/c >?   
 \ no newline
 d 755 d
 file 644 in as given

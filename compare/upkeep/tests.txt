@@ -95,7 +95,7 @@ host: mkdir d d/s && : > d/.contents && : > d/a && : > d/b && chmod 644 d/a && c
 step: upkeep -i d
 host: chmod 600 d/a && rm d/b && : > d/new && mkdir d/x && : > d/x/y
 step: upkeep -f d
-host: ls -l d | awk '{print $1, $NF}'
+host: ls -l d | grep -v '^total' | awk '{print $1, $NF}'
 expect: exit 0
 expect: output contains 'new:	should not be in directory'
 expect: output contains 'new:	[removed]'
@@ -176,7 +176,7 @@ step: upkeep -i .
 step: upkeep -m .
 stdin: in
 step: upkeep -l .
-host: ls -l a | awk '{print $1}'
+host: ls -l a | grep -v '^total' | awk '{print $1}'
 expect: exit 0
 expect: output contains 'enter field(mode, uid, gid or done):'
 expect: output contains 'illegal mode'
@@ -197,7 +197,7 @@ step: upkeep -i .
 host: chmod 600 a
 step: upkeep -m .
 stdin: in
-host: ls -l a | awk '{print $1}'
+host: ls -l a | grep -v '^total' | awk '{print $1}'
 expect: exit 0
 expect: output contains 'make correction (yes or no) ?'
 expect: output contains 'b: same in both .contents and directory'

@@ -625,17 +625,17 @@ step 7 /usr/lib/ex2.13preserve: exit=0
 step 8 sh: exit=0
  == /usr/spool/mail/hans
  From root Thu Jan  5 05:40:00 1989
- A copy of an editor buffer of yours was saved when the system went down.
- No name was associated with this buffer so it has been named "LOST".
- This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
- This works for "edit" and "vi" also.
- 
- From root Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "one"
  was saved when the system went down.
  This buffer can be retrieved using the "recover" command of the editor.
  An easy way to do this is to give the command "ex -r one".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of yours was saved when the system went down.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
  This works for "edit" and "vi" also.
  
  == /usr/spool/mail/root
@@ -660,19 +660,19 @@ step 8 sh: exit=0
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 600 /usr/preserve/Exaaa00100
- 000000  23c3 1ef0 0032 0003 4c4f 5354 0000 0000  #....2..LOST....
+ 000000  23c3 1ef0 0032 0003 6f6e 6500 0000 0000  #....2..one.....
  000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
  000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
  000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
- 000200  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
- 000210  6620 6320 7465 7874 206f 6620 6320 7465  f c text of c te
- 000220  7874 206f 6620 6320 7465 7874 206f 6620  xt of c text of 
- 000230  6320 7465 7874 206f 6620 6320 7465 7874  c text of c text
- 000240  206f 6620 6320 7465 7874 206f 6620 6320   of c text of c 
- 000250  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
- 000260  6620 6320                                f c 
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
 file 600 /usr/preserve/Exaab00100
  000000  23c3 1ef0 0000 0003 7477 6f00 0000 0000  #.......two.....
  000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
@@ -688,32 +688,32 @@ file 600 /usr/preserve/Exaab00100
  000250  7465 7874 206f 6620 6220 7465 7874 206f  text of b text o
  000260  6620 6220                                f b 
 file 600 /usr/preserve/Exaac00100
- 000000  23c3 1ef0 0032 0003 6f6e 6500 0000 0000  #....2..one.....
+ 000000  23c3 1ef0 0032 0003 4c4f 5354 0000 0000  #....2..LOST....
  000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
  000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
  000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
- 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
- 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
- 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
- 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
- 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
- 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
- 000260  6620 6120                                f a 
+ 000200  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
+ 000210  6620 6320 7465 7874 206f 6620 6320 7465  f c text of c te
+ 000220  7874 206f 6620 6320 7465 7874 206f 6620  xt of c text of 
+ 000230  6320 7465 7874 206f 6620 6320 7465 7874  c text of c text
+ 000240  206f 6620 6320 7465 7874 206f 6620 6320   of c text of c 
+ 000250  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
+ 000260  6620 6320                                f c 
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 05:40:00 1989
- A copy of an editor buffer of yours was saved when the system went down.
- No name was associated with this buffer so it has been named "LOST".
- This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
- This works for "edit" and "vi" also.
- 
  From root Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "one"
  was saved when the system went down.
  This buffer can be retrieved using the "recover" command of the editor.
  An easy way to do this is to give the command "ex -r one".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of yours was saved when the system went down.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
  This works for "edit" and "vi" also.
  
 file 664 /usr/spool/mail/root
@@ -736,17 +736,17 @@ step 7 /usr/lib/ex2.13preserve: exit=0
 step 8 sh: exit=0
  == /usr/spool/mail/hans
  From root Thu Jan  5 02:40:00 1989
- A copy of an editor buffer of yours was saved when the system went down.
- No name was associated with this buffer so it has been named "LOST".
- This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
- This works for "edit" and "vi" also.
- 
- From root Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "one"
  was saved when the system went down.
  This buffer can be retrieved using the "recover" command of the editor.
  An easy way to do this is to give the command "ex -r one".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of yours was saved when the system went down.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
  This works for "edit" and "vi" also.
  
  == /usr/spool/mail/root
@@ -771,19 +771,19 @@ step 8 sh: exit=0
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 600 /usr/preserve/Exaaa00100
- 000000  23c3 1ef0 0032 0003 4c4f 5354 0000 0000  #....2..LOST....
+ 000000  23c3 1ef0 0032 0003 6f6e 6500 0000 0000  #....2..one.....
  000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
  000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
  000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
- 000200  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
- 000210  6620 6320 7465 7874 206f 6620 6320 7465  f c text of c te
- 000220  7874 206f 6620 6320 7465 7874 206f 6620  xt of c text of 
- 000230  6320 7465 7874 206f 6620 6320 7465 7874  c text of c text
- 000240  206f 6620 6320 7465 7874 206f 6620 6320   of c text of c 
- 000250  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
- 000260  6620 6320                                f c 
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
 file 600 /usr/preserve/Exaab00100
  000000  23c3 1ef0 0000 0003 7477 6f00 0000 0000  #.......two.....
  000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
@@ -799,32 +799,32 @@ file 600 /usr/preserve/Exaab00100
  000250  7465 7874 206f 6620 6220 7465 7874 206f  text of b text o
  000260  6620 6220                                f b 
 file 600 /usr/preserve/Exaac00100
- 000000  23c3 1ef0 0032 0003 6f6e 6500 0000 0000  #....2..one.....
+ 000000  23c3 1ef0 0032 0003 4c4f 5354 0000 0000  #....2..LOST....
  000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
  000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
  000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
- 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
- 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
- 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
- 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
- 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
- 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
- 000260  6620 6120                                f a 
+ 000200  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
+ 000210  6620 6320 7465 7874 206f 6620 6320 7465  f c text of c te
+ 000220  7874 206f 6620 6320 7465 7874 206f 6620  xt of c text of 
+ 000230  6320 7465 7874 206f 6620 6320 7465 7874  c text of c text
+ 000240  206f 6620 6320 7465 7874 206f 6620 6320   of c text of c 
+ 000250  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
+ 000260  6620 6320                                f c 
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 02:40:00 1989
- A copy of an editor buffer of yours was saved when the system went down.
- No name was associated with this buffer so it has been named "LOST".
- This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
- This works for "edit" and "vi" also.
- 
  From root Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "one"
  was saved when the system went down.
  This buffer can be retrieved using the "recover" command of the editor.
  An easy way to do this is to give the command "ex -r one".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of yours was saved when the system went down.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
  This works for "edit" and "vi" also.
  
 file 664 /usr/spool/mail/root

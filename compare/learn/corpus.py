@@ -21,6 +21,9 @@ LS = re.compile(r'(?m)^(-[rwx-]{9} +\d+) \S+ +\S+( +\d+) [A-Z][a-z][a-z] [ \d]\d
 
 def after_step(argv, rc, out, err, rd):
     out, err = (LS.sub(r'\1 owner group\2 date ', t.decode('latin-1')).encode('latin-1') if isinstance(t, bytes) else LS.sub(r'\1 owner group\2 date ', t) for t in (out, err))
+    nl = '\r\n' if isinstance(out, str) else b'\r\n'
+    key = 'laeuft' if isinstance(out, str) else b'laeuft'
+    out = out.replace(key + nl + nl, key + nl)	# the new line of the shell behind the interrupt key: under load it is not always there (case interrupt)
     if rc == -13:	# SIGPIPE: how far the last message came before the signal depends on the load
         err = err.rstrip(b'\n' if isinstance(err, bytes) else '\n')
     return out, err

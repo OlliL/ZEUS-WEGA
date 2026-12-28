@@ -165,7 +165,6 @@ file 440 /usr/spool/at/89.039.1000.00
 == mode (wega)
 step 0 at: exit=0
 host 1: exit=0
- total 4
  -r--r-----
 file 644 job as given
 --- the tree (layer) ---
@@ -181,7 +180,6 @@ file 440 /usr/spool/at/89.004.2300.00
 == mode (zeus)
 step 0 at: exit=0
 host 1: exit=0
- total 4
  -r--r-----
 file 644 job as given
 --- the tree (layer) ---

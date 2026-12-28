@@ -11,31 +11,31 @@ step 1 /usr/lib/uucp/uuxqt: exit=0
  process xfiles
  file - .
  file - ..
- file - LCK.XQT
+ file - remotelines
  file - uucppublic
- file - X.WEGAX0001
+ file - X.WEGAX0003
  U hans WEGA
  
- O /usr/work/out0 WEGA
+ O /usr/work/out2 WEGA
  
- C date +%y ; echo zwei
+ C ls /usr/work | cat
  
- xfile - X.WEGAX0001
+ xfile - X.WEGAX0003
  CHECK PATH:
   logname=()
   mchname=()
-  path=(/usr/work/out0)
+  path=(/usr/work/out2)
  rdpth
- fin - /dev/null, fout - /usr/work/out0, sysout - WEGA, user - hans
- cmd - date +%y ; echo zwei
+ fin - /dev/null, fout - /usr/work/out2, sysout - WEGA, user - hans
+ cmd - ls /usr/work | cat
  file - D.WEGAO0001
- argok - cmd (date)
- argok - cmd (echo)
- cmd PATH=/bin:/usr/bin;date +%y ; echo zwei 
- shio - PATH=/bin:/usr/bin;date +%y ; echo zwei 
+ argok - cmd (ls)
+ argok - cmd (cat)
+ cmd PATH=/bin:/usr/bin;ls /usr/work | cat 
+ shio - PATH=/bin:/usr/bin;ls /usr/work | cat 
  status 0
  exit cmd - 0
- full /usr/work/out0
+ full /usr/work/out2
  file - X.WEGAX0002
  U hans WEGA
  
@@ -57,30 +57,30 @@ step 1 /usr/lib/uucp/uuxqt: exit=0
  status 0
  exit cmd - 0
  full /usr/work/out1
- file - X.WEGAX0003
+ file - X.WEGAX0001
  U hans WEGA
  
- O /usr/work/out2 WEGA
+ O /usr/work/out0 WEGA
  
- C ls /usr/work | cat
+ C date +%y ; echo zwei
  
- xfile - X.WEGAX0003
+ xfile - X.WEGAX0001
  CHECK PATH:
   logname=()
   mchname=()
-  path=(/usr/work/out2)
- fin - /dev/null, fout - /usr/work/out2, sysout - WEGA, user - hans
- cmd - ls /usr/work | cat
+  path=(/usr/work/out0)
+ fin - /dev/null, fout - /usr/work/out0, sysout - WEGA, user - hans
+ cmd - date +%y ; echo zwei
  file - D.WEGAO0003
- argok - cmd (ls)
- argok - cmd (cat)
- cmd PATH=/bin:/usr/bin;ls /usr/work | cat 
- shio - PATH=/bin:/usr/bin;ls /usr/work | cat 
+ argok - cmd (date)
+ argok - cmd (echo)
+ cmd PATH=/bin:/usr/bin;date +%y ; echo zwei 
+ shio - PATH=/bin:/usr/bin;date +%y ; echo zwei 
  status 0
  exit cmd - 0
- full /usr/work/out2
- file - remotelines
+ full /usr/work/out0
  file - LOGFILE
+ file - LCK.XQT
 step 2 sh: exit=2
  -- stderr
  cat: cannot open /usr/work/out?
@@ -92,16 +92,16 @@ step 3 sh: exit=0
  remotelines
  uucppublic
  == D.WEGAO0001
- 89
- zwei
+ /usr/work not found
  == D.WEGAO0002
  drei
  == D.WEGAO0003
- /usr/work not found
+ 89
+ zwei
  == LOGFILE
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;date +%y ; echo zwei )
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo `echo drei` )
  root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;ls /usr/work | cat )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo `echo drei` )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;date +%y ; echo zwei )
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
@@ -111,16 +111,16 @@ file 666 /usr/lib/uucp/SEQF
 \ no newline
 file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 644 /usr/spool/uucp/D.WEGAO0001
- 89
- zwei
+ /usr/work not found
 file 644 /usr/spool/uucp/D.WEGAO0002
  drei
 file 644 /usr/spool/uucp/D.WEGAO0003
- /usr/work not found
+ 89
+ zwei
 file 666 /usr/spool/uucp/LOGFILE
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;date +%y ; echo zwei )
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo `echo drei` )
  root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;ls /usr/work | cat )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo `echo drei` )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;date +%y ; echo zwei )
 == debug
 host 0: exit=0
 step 1 /usr/lib/uucp/uuxqt: exit=0
@@ -132,9 +132,27 @@ step 1 /usr/lib/uucp/uuxqt: exit=0
  process xfiles
  file - .
  file - ..
- file - LCK.XQT
+ file - remotelines
  file - uucppublic
- file - D.WEGAA0002
+ file - X.WEGAX0002
+ C rm x
+ 
+ xfile - X.WEGAX0002
+ fin - /dev/null, fout - /dev/null, sysout - WEGA, user - root
+ cmd - rm x
+ argok - cmd (rm)
+  cptr = rmail
+  cptr = lpr
+  cptr = echo
+  cptr = pr
+  cptr = cat
+  cptr = ls
+  cptr = mail
+  cptr = uucp
+  cptr = uux
+  cptr = uusend
+ rm: Permission Denied (no match)
+ bad command rm
  file - X.WEGAX0001
  U hans WEGA
  
@@ -163,35 +181,17 @@ step 1 /usr/lib/uucp/uuxqt: exit=0
  shio - PATH=/bin:/usr/bin;cat name 
  status 0
  exit cmd - 0
- file - X.WEGAX0002
- C rm x
- 
- xfile - X.WEGAX0002
- fin - /dev/null, fout - /dev/null, sysout - WEGA, user - root
- cmd - rm x
- argok - cmd (rm)
-  cptr = rmail
-  cptr = lpr
-  cptr = echo
-  cptr = pr
-  cptr = cat
-  cptr = ls
-  cptr = mail
-  cptr = uucp
-  cptr = uux
-  cptr = uusend
- rm: Permission Denied (no match)
- bad command rm
- file - remotelines
  file - LOGFILE
+ file - LCK.XQT
+ file - D.WEGAA0002
 step 2 /usr/lib/uucp/uuxqt: exit=0
 step 3 sh: exit=0
  LOGFILE
  remotelines
  uucppublic
  == LOGFILE
+ root  (1/5-11:40-100) root XQT DENIED (rm x)
  root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;cat name )
- root WEGA (1/5-11:40-100) root XQT DENIED (rm x)
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/hans/h as L/usr/hans/h given
@@ -205,8 +205,8 @@ file 664 /usr/spool/mail/root
  From root Thu Jan  5 11:40:00 1989
  uuxqt cmd (rm x) status (DENIED)
 file 666 /usr/spool/uucp/LOGFILE
+ root  (1/5-11:40-100) root XQT DENIED (rm x)
  root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;cat name )
- root WEGA (1/5-11:40-100) root XQT DENIED (rm x)
 file 644 /usr/work/f as L/usr/work/f given
 file 644 /usr/work/g as L/usr/work/g given
 file 644 /usr/work/out as L/usr/spool/uucp/D.WEGAA0002 given
@@ -216,17 +216,17 @@ step 1 /usr/lib/uucp/uuxqt: exit=0
 step 2 sh: exit=0
  == hans
  From root Thu Jan  5 11:40:00 1989
- uuxqt cmd (rm -rf /) status (DENIED)
- From root Thu Jan  5 11:40:00 1989
  uuxqt cmd (echo a ; rm x) status (DENIED)
+ From root Thu Jan  5 11:40:00 1989
+ uuxqt cmd (rm -rf /) status (DENIED)
 step 3 sh: exit=0
  LOGFILE
  remotelines
  uucppublic
  == LOGFILE
- root WEGA (1/5-11:40-100) hans XQT DENIED (rm -rf /)
- root WEGA (1/5-11:40-100) hans XQT DENIED (echo a ; rm x)
  root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a | cat ^ pr )
+ root WEGA (1/5-11:40-100) hans XQT DENIED (echo a ; rm x)
+ root WEGA (1/5-11:40-100) hans XQT DENIED (rm -rf /)
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/hans/h as L/usr/hans/h given
@@ -235,13 +235,13 @@ file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 664 /usr/spool/mail/hans
  From root Thu Jan  5 11:40:00 1989
- uuxqt cmd (rm -rf /) status (DENIED)
- From root Thu Jan  5 11:40:00 1989
  uuxqt cmd (echo a ; rm x) status (DENIED)
+ From root Thu Jan  5 11:40:00 1989
+ uuxqt cmd (rm -rf /) status (DENIED)
 file 666 /usr/spool/uucp/LOGFILE
- root WEGA (1/5-11:40-100) hans XQT DENIED (rm -rf /)
- root WEGA (1/5-11:40-100) hans XQT DENIED (echo a ; rm x)
  root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a | cat ^ pr )
+ root WEGA (1/5-11:40-100) hans XQT DENIED (echo a ; rm x)
+ root WEGA (1/5-11:40-100) hans XQT DENIED (rm -rf /)
 file 644 /usr/work/f as L/usr/work/f given
 file 644 /usr/work/g as L/usr/work/g given
 == echo (wega)
@@ -280,7 +280,7 @@ step 1 /usr/lib/uucp/uuxqt: exit=0
  process xfiles
  file - .
  file - ..
- file - LCK.XQT
+ file - remotelines
  file - uucppublic
  file - X.WEGAX0001
  U hans WEGA
@@ -301,8 +301,8 @@ step 1 /usr/lib/uucp/uuxqt: exit=0
  argok - cmd (echo)
  Cannot read /usr/lib/uucp/L-cmds 
  bad command echo
- file - remotelines
  file - LOGFILE
+ file - LCK.XQT
 step 2 sh: exit=2
  -- stderr
  cat: cannot open /usr/work/out?
@@ -402,8 +402,8 @@ step 2 sh: exit=0
  remotelines
  uucppublic
  == LOGFILE
+ root  (1/5-11:40-100) root XQT (PATH=/bin:/usr/bin;)
  root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo b )
- root WEGA (1/5-11:40-100) root XQT (PATH=/bin:/usr/bin;echo b )
  == X.WEGAX0001
  U hans WEGA
  F D.no
@@ -417,8 +417,8 @@ file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 666 /usr/spool/uucp/LOGFILE
+ root  (1/5-11:40-100) root XQT (PATH=/bin:/usr/bin;)
  root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo b )
- root WEGA (1/5-11:40-100) root XQT (PATH=/bin:/usr/bin;echo b )
 file 644 /usr/spool/uucp/X.WEGAX0001 as L/usr/spool/uucp/X.WEGAX0001 given
 file 644 /usr/spool/uucp/Y as L/usr/spool/uucp/Y given
 file 644 /usr/work/g as L/usr/work/g given
@@ -511,105 +511,91 @@ step 1 /usr/lib/uucp/uuxqt: exit=0
  process xfiles
  file - .
  file - ..
- file - LCK.XQT
+ file - remotelines
  file - uucppublic
- file - X.WEGAX0001
+ file - X.WEGAX0009
  U hans WEGA
  
- O /usr/work/out0 WEGA
+ O /usr/work/out8 WEGA
  
- C echo a ; echo b
+ C (echo a)
  
- xfile - X.WEGAX0001
+ xfile - X.WEGAX0009
  CHECK PATH:
   logname=()
   mchname=()
-  path=(/usr/work/out0)
+  path=(/usr/work/out8)
  rdpth
- fin - /dev/null, fout - /usr/work/out0, sysout - WEGA, user - hans
- cmd - echo a ; echo b
+ fin - /dev/null, fout - /usr/work/out8, sysout - WEGA, user - hans
+ cmd - (echo a)
  file - D.WEGAO0001
- argok - cmd (echo)
-  cptr = echo
- argok - cmd (echo)
-  cptr = echo
- cmd PATH=/bin:/usr/bin;echo a ; echo b 
- shio - PATH=/bin:/usr/bin;echo a ; echo b 
- status 0
- exit cmd - 0
- full /usr/work/out0
- file - X.WEGAX0002
- U hans WEGA
- 
- O /usr/work/out1 WEGA
- 
- C echo a | cat
- 
- xfile - X.WEGAX0002
- CHECK PATH:
-  logname=()
-  mchname=()
-  path=(/usr/work/out1)
- fin - /dev/null, fout - /usr/work/out1, sysout - WEGA, user - hans
- cmd - echo a | cat
- file - D.WEGAO0002
- argok - cmd (echo)
-  cptr = echo
- argok - cmd (cat)
+ argok - cmd ((echo a))
   cptr = echo
   cptr = cat
- cmd PATH=/bin:/usr/bin;echo a | cat 
- shio - PATH=/bin:/usr/bin;echo a | cat 
- status 0
- exit cmd - 0
- full /usr/work/out1
- file - X.WEGAX0003
+ (echo a): Permission Denied (no match)
+ bad command (echo a)
+ file - X.WEGAX0008
  U hans WEGA
  
- O /usr/work/out2 WEGA
+ O /usr/work/out7 WEGA
  
- C echo a ^ cat
+ C `echo echo` a
  
- xfile - X.WEGAX0003
+ xfile - X.WEGAX0008
  CHECK PATH:
   logname=()
   mchname=()
-  path=(/usr/work/out2)
- fin - /dev/null, fout - /usr/work/out2, sysout - WEGA, user - hans
- cmd - echo a ^ cat
+  path=(/usr/work/out7)
+ fin - /dev/null, fout - /usr/work/out7, sysout - WEGA, user - hans
+ cmd - `echo echo` a
+ file - D.WEGAO0002
+ argok - cmd (`echo echo`)
+ `echo echo`: Permission Denied (cmd subst)
+ bad command `echo echo`
+ file - X.WEGAX0007
+ U hans WEGA
+ 
+ O /usr/work/out6 WEGA
+ 
+ C echo `pwd`
+ 
+ xfile - X.WEGAX0007
+ CHECK PATH:
+  logname=()
+  mchname=()
+  path=(/usr/work/out6)
+ fin - /dev/null, fout - /usr/work/out6, sysout - WEGA, user - hans
+ cmd - echo `pwd`
  file - D.WEGAO0003
  argok - cmd (echo)
   cptr = echo
- argok - cmd (cat)
-  cptr = echo
-  cptr = cat
- cmd PATH=/bin:/usr/bin;echo a ^ cat 
- shio - PATH=/bin:/usr/bin;echo a ^ cat 
+ cmd PATH=/bin:/usr/bin;echo `pwd` 
+ shio - PATH=/bin:/usr/bin;echo `pwd` 
  status 0
  exit cmd - 0
- full /usr/work/out2
- file - X.WEGAX0004
+ full /usr/work/out6
+ file - X.WEGAX0006
  U hans WEGA
  
- O /usr/work/out3 WEGA
+ O /usr/work/out5 WEGA
  
- C echo a & true
+ C echo a | date
  
- xfile - X.WEGAX0004
+ xfile - X.WEGAX0006
  CHECK PATH:
   logname=()
   mchname=()
-  path=(/usr/work/out3)
- fin - /dev/null, fout - /usr/work/out3, sysout - WEGA, user - hans
- cmd - echo a & true
+  path=(/usr/work/out5)
+ fin - /dev/null, fout - /usr/work/out5, sysout - WEGA, user - hans
+ cmd - echo a | date
  file - D.WEGAO0004
  argok - cmd (echo)
   cptr = echo
- argok - cmd (true)
+ argok - cmd (date)
   cptr = echo
   cptr = cat
- true: Permission Denied (no match)
- bad command true
+ date: Permission Denied (no match)
+ bad command date
  file - X.WEGAX0005
  U hans WEGA
  
@@ -632,120 +618,134 @@ step 1 /usr/lib/uucp/uuxqt: exit=0
   cptr = cat
  date: Permission Denied (no match)
  bad command date
- file - X.WEGAX0006
+ file - X.WEGAX0004
  U hans WEGA
  
- O /usr/work/out5 WEGA
+ O /usr/work/out3 WEGA
  
- C echo a | date
+ C echo a & true
  
- xfile - X.WEGAX0006
+ xfile - X.WEGAX0004
  CHECK PATH:
   logname=()
   mchname=()
-  path=(/usr/work/out5)
- fin - /dev/null, fout - /usr/work/out5, sysout - WEGA, user - hans
- cmd - echo a | date
+  path=(/usr/work/out3)
+ fin - /dev/null, fout - /usr/work/out3, sysout - WEGA, user - hans
+ cmd - echo a & true
  file - D.WEGAO0006
  argok - cmd (echo)
   cptr = echo
- argok - cmd (date)
+ argok - cmd (true)
   cptr = echo
   cptr = cat
- date: Permission Denied (no match)
- bad command date
- file - X.WEGAX0007
+ true: Permission Denied (no match)
+ bad command true
+ file - X.WEGAX0003
  U hans WEGA
  
- O /usr/work/out6 WEGA
+ O /usr/work/out2 WEGA
  
- C echo `pwd`
+ C echo a ^ cat
  
- xfile - X.WEGAX0007
+ xfile - X.WEGAX0003
  CHECK PATH:
   logname=()
   mchname=()
-  path=(/usr/work/out6)
- fin - /dev/null, fout - /usr/work/out6, sysout - WEGA, user - hans
- cmd - echo `pwd`
+  path=(/usr/work/out2)
+ fin - /dev/null, fout - /usr/work/out2, sysout - WEGA, user - hans
+ cmd - echo a ^ cat
  file - D.WEGAO0007
  argok - cmd (echo)
   cptr = echo
- cmd PATH=/bin:/usr/bin;echo `pwd` 
- shio - PATH=/bin:/usr/bin;echo `pwd` 
- status 0
- exit cmd - 0
- full /usr/work/out6
- file - X.WEGAX0008
- U hans WEGA
- 
- O /usr/work/out7 WEGA
- 
- C `echo echo` a
- 
- xfile - X.WEGAX0008
- CHECK PATH:
-  logname=()
-  mchname=()
-  path=(/usr/work/out7)
- fin - /dev/null, fout - /usr/work/out7, sysout - WEGA, user - hans
- cmd - `echo echo` a
- file - D.WEGAO0008
- argok - cmd (`echo echo`)
- `echo echo`: Permission Denied (cmd subst)
- bad command `echo echo`
- file - X.WEGAX0009
- U hans WEGA
- 
- O /usr/work/out8 WEGA
- 
- C (echo a)
- 
- xfile - X.WEGAX0009
- CHECK PATH:
-  logname=()
-  mchname=()
-  path=(/usr/work/out8)
- fin - /dev/null, fout - /usr/work/out8, sysout - WEGA, user - hans
- cmd - (echo a)
- file - D.WEGAO0009
- argok - cmd ((echo a))
+ argok - cmd (cat)
   cptr = echo
   cptr = cat
- (echo a): Permission Denied (no match)
- bad command (echo a)
- file - remotelines
+ cmd PATH=/bin:/usr/bin;echo a ^ cat 
+ shio - PATH=/bin:/usr/bin;echo a ^ cat 
+ status 0
+ exit cmd - 0
+ full /usr/work/out2
+ file - X.WEGAX0002
+ U hans WEGA
+ 
+ O /usr/work/out1 WEGA
+ 
+ C echo a | cat
+ 
+ xfile - X.WEGAX0002
+ CHECK PATH:
+  logname=()
+  mchname=()
+  path=(/usr/work/out1)
+ fin - /dev/null, fout - /usr/work/out1, sysout - WEGA, user - hans
+ cmd - echo a | cat
+ file - D.WEGAO0008
+ argok - cmd (echo)
+  cptr = echo
+ argok - cmd (cat)
+  cptr = echo
+  cptr = cat
+ cmd PATH=/bin:/usr/bin;echo a | cat 
+ shio - PATH=/bin:/usr/bin;echo a | cat 
+ status 0
+ exit cmd - 0
+ full /usr/work/out1
+ file - X.WEGAX0001
+ U hans WEGA
+ 
+ O /usr/work/out0 WEGA
+ 
+ C echo a ; echo b
+ 
+ xfile - X.WEGAX0001
+ CHECK PATH:
+  logname=()
+  mchname=()
+  path=(/usr/work/out0)
+ fin - /dev/null, fout - /usr/work/out0, sysout - WEGA, user - hans
+ cmd - echo a ; echo b
+ file - D.WEGAO0009
+ argok - cmd (echo)
+  cptr = echo
+ argok - cmd (echo)
+  cptr = echo
+ cmd PATH=/bin:/usr/bin;echo a ; echo b 
+ shio - PATH=/bin:/usr/bin;echo a ; echo b 
+ status 0
+ exit cmd - 0
+ full /usr/work/out0
  file - LOGFILE
+ file - LCK.XQT
 step 2 sh: exit=2
  -- stderr
  cat: cannot open /usr/work/out?
 step 3 sh: exit=0
- D.WEGAO0001
- D.WEGAO0002
  D.WEGAO0003
  D.WEGAO0007
+ D.WEGAO0008
+ D.WEGAO0009
  LOGFILE
  remotelines
  uucppublic
- == D.WEGAO0001
+ == D.WEGAO0003
+ /usr/lib/uucp/.XQTDIR
+ == D.WEGAO0007
+ a
+ == D.WEGAO0008
+ a
+ == D.WEGAO0009
  a
  b
- == D.WEGAO0002
- a
- == D.WEGAO0003
- a
- == D.WEGAO0007
- /usr/lib/uucp/.XQTDIR
  == LOGFILE
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a ; echo b )
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a | cat )
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a ^ cat )
- root WEGA (1/5-11:40-100) hans XQT DENIED (echo a & true)
- root WEGA (1/5-11:40-100) hans XQT DENIED (echo a ; date)
- root WEGA (1/5-11:40-100) hans XQT DENIED (echo a | date)
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo `pwd` )
- root WEGA (1/5-11:40-100) hans XQT DENIED (`echo echo` a)
  root WEGA (1/5-11:40-100) hans XQT DENIED ((echo a))
+ root WEGA (1/5-11:40-100) hans XQT DENIED (`echo echo` a)
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo `pwd` )
+ root WEGA (1/5-11:40-100) hans XQT DENIED (echo a | date)
+ root WEGA (1/5-11:40-100) hans XQT DENIED (echo a ; date)
+ root WEGA (1/5-11:40-100) hans XQT DENIED (echo a & true)
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a ^ cat )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a | cat )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a ; echo b )
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
@@ -756,33 +756,33 @@ file 666 /usr/lib/uucp/SEQF
 file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 664 /usr/spool/mail/hans
  From root Thu Jan  5 11:40:00 1989
- uuxqt cmd (echo a & true) status (DENIED)
- From root Thu Jan  5 11:40:00 1989
- uuxqt cmd (echo a ; date) status (DENIED)
- From root Thu Jan  5 11:40:00 1989
- uuxqt cmd (echo a | date) status (DENIED)
+ uuxqt cmd ((echo a)) status (DENIED)
  From root Thu Jan  5 11:40:00 1989
  uuxqt cmd (`echo echo` a) status (DENIED)
  From root Thu Jan  5 11:40:00 1989
- uuxqt cmd ((echo a)) status (DENIED)
-file 644 /usr/spool/uucp/D.WEGAO0001
+ uuxqt cmd (echo a | date) status (DENIED)
+ From root Thu Jan  5 11:40:00 1989
+ uuxqt cmd (echo a ; date) status (DENIED)
+ From root Thu Jan  5 11:40:00 1989
+ uuxqt cmd (echo a & true) status (DENIED)
+file 644 /usr/spool/uucp/D.WEGAO0003
+ /usr/lib/uucp/.XQTDIR
+file 644 /usr/spool/uucp/D.WEGAO0007
+ a
+file 644 /usr/spool/uucp/D.WEGAO0008 as /usr/spool/uucp/D.WEGAO0007
+file 644 /usr/spool/uucp/D.WEGAO0009
  a
  b
-file 644 /usr/spool/uucp/D.WEGAO0002
- a
-file 644 /usr/spool/uucp/D.WEGAO0003 as /usr/spool/uucp/D.WEGAO0002
-file 644 /usr/spool/uucp/D.WEGAO0007
- /usr/lib/uucp/.XQTDIR
 file 666 /usr/spool/uucp/LOGFILE
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a ; echo b )
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a | cat )
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a ^ cat )
- root WEGA (1/5-11:40-100) hans XQT DENIED (echo a & true)
- root WEGA (1/5-11:40-100) hans XQT DENIED (echo a ; date)
- root WEGA (1/5-11:40-100) hans XQT DENIED (echo a | date)
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo `pwd` )
- root WEGA (1/5-11:40-100) hans XQT DENIED (`echo echo` a)
  root WEGA (1/5-11:40-100) hans XQT DENIED ((echo a))
+ root WEGA (1/5-11:40-100) hans XQT DENIED (`echo echo` a)
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo `pwd` )
+ root WEGA (1/5-11:40-100) hans XQT DENIED (echo a | date)
+ root WEGA (1/5-11:40-100) hans XQT DENIED (echo a ; date)
+ root WEGA (1/5-11:40-100) hans XQT DENIED (echo a & true)
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a ^ cat )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a | cat )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo a ; echo b )
 == run
 host 0: exit=0
 step 1 /usr/lib/uucp/uuxqt: exit=0
@@ -825,64 +825,61 @@ step 2 sh: exit=0
  -- stderr
  cat: cannot open *
 step 3 sh: exit=0
- C.otherO0002
- C.thirdO0004
- D.otherO0001
- D.thirdO0003
+ C.otherO0004
+ C.thirdO0002
+ D.otherO0003
+ D.thirdO0001
  LOGFILE
  remotelines
  uucppublic
- == C.otherO0002
- S /usr/spool/uucp/D.otherO0001 /usr/work/result hans - D.otherO0001 0666
- == C.thirdO0004
- S /usr/spool/uucp/D.thirdO0003 /usr/spool/uucp/out hans - D.thirdO0003 0666
- == D.otherO0001
+ == C.otherO0004
+ S /usr/spool/uucp/D.otherO0003 /usr/work/result hans - D.otherO0003 0666
+ == C.thirdO0002
+ S /usr/spool/uucp/D.thirdO0001 /usr/spool/uucp/out hans - D.thirdO0001 0666
+ == D.otherO0003
  hello
- == D.thirdO0003
+ == D.thirdO0001
  to third
  == LOGFILE
- root other (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo hello )
  root other (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo to third )
- root third (1/5-11:40-24367) WRONG TIME TO CALL (third)
- root third (1/5-11:40-24367) FAILED (call to third )
+ root other (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo hello )
+ root other (1/5-11:40-24367) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-24367) FAILED (call to other )
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/hans/h as L/usr/hans/h given
 file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 644 /usr/lib/uucp/L_stat
- third	600000000	02
  other	600000000	02
+ third	600000000	02
 file 644 /usr/lib/uucp/L_sub empty
 file 666 /usr/lib/uucp/SEQF
  0004
 \ no newline
 file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
-file 644 /usr/spool/uucp/C.otherO0002
- S /usr/spool/uucp/D.otherO0001 /usr/work/result hans - D.otherO0001 0666
-file 644 /usr/spool/uucp/C.thirdO0004
- S /usr/spool/uucp/D.thirdO0003 /usr/spool/uucp/out hans - D.thirdO0003 0666
-file 644 /usr/spool/uucp/D.otherO0001
+file 644 /usr/spool/uucp/C.otherO0004
+ S /usr/spool/uucp/D.otherO0003 /usr/work/result hans - D.otherO0003 0666
+file 644 /usr/spool/uucp/C.thirdO0002
+ S /usr/spool/uucp/D.thirdO0001 /usr/spool/uucp/out hans - D.thirdO0001 0666
+file 644 /usr/spool/uucp/D.otherO0003
  hello
-file 644 /usr/spool/uucp/D.thirdO0003
+file 644 /usr/spool/uucp/D.thirdO0001
  to third
 file 666 /usr/spool/uucp/LOGFILE
- root other (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo hello )
  root other (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo to third )
- root third (1/5-11:40-24367) WRONG TIME TO CALL (third)
- root third (1/5-11:40-24367) FAILED (call to third )
+ root other (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo hello )
  root other (1/5-11:40-24367) WRONG TIME TO CALL (other)
  root other (1/5-11:40-24367) FAILED (call to other )
+ root third (1/5-11:40-24367) WRONG TIME TO CALL (third)
+ root third (1/5-11:40-24367) FAILED (call to third )
 file 644 /usr/work/f as L/usr/work/f given
 file 644 /usr/work/g as L/usr/work/g given
 == run-remote-tilde
 host 0: exit=0
 step 1 /usr/lib/uucp/uuxqt: exit=0
  Mail saved in dead.letter
- Mail saved in dead.letter
  -- stderr
- bad system name: other
- uux failed. code 101
  bad system name: other
  uux failed. code 101
 step 2 sh: exit=0
@@ -890,27 +887,39 @@ step 2 sh: exit=0
  -- stderr
  cat: cannot open *
 step 3 sh: exit=0
+ C.thirdO0002
+ D.thirdO0001
  LOGFILE
  dead.letter
  remotelines
  uucppublic
+ == C.thirdO0002
+ S /usr/spool/uucp/D.thirdO0001 /usr/spool/uucp/out hans - D.thirdO0001 0666
+ == D.thirdO0001
+ to third
  == LOGFILE
+ root other (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo to third )
  root other (1/5-11:40-100) hans XQT DENIED (echo hello)
- root other (1/5-11:40-100) hans XQT DENIED (echo to third)
+ root third (1/5-11:40-24367) BAD SYSTEM NAME (third)
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/hans/h as L/usr/hans/h given
 file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
 file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 666 /usr/lib/uucp/SEQF
- 0006
+ 0005
 \ no newline
 file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.thirdO0002
+ S /usr/spool/uucp/D.thirdO0001 /usr/spool/uucp/out hans - D.thirdO0001 0666
+file 644 /usr/spool/uucp/D.thirdO0001
+ to third
 file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;echo to third )
  root other (1/5-11:40-100) hans XQT DENIED (echo hello)
- root other (1/5-11:40-100) hans XQT DENIED (echo to third)
+ root third (1/5-11:40-24367) BAD SYSTEM NAME (third)
 file 644 /usr/spool/uucp/dead.letter
- uuxqt cmd (echo to third) status (DENIED)
+ uuxqt cmd (echo hello) status (DENIED)
 file 644 /usr/work/f as L/usr/work/f given
 file 644 /usr/work/g as L/usr/work/g given
 == status
@@ -930,9 +939,9 @@ step 4 sh: exit=0
  remotelines
  uucppublic
  == LOGFILE
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;cat nofile )
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;rmail nobody )
  root WEGA (1/5-11:40-100) nobody XQT (PATH=/bin:/usr/bin;mail nobody )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;rmail nobody )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;cat nofile )
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/hans/h as L/usr/hans/h given
@@ -946,9 +955,9 @@ file 664 /usr/spool/mail/hans
  From root Thu Jan  5 11:40:00 1989
  uuxqt cmd (cat nofile) status (signal 0, exit 2)
 file 666 /usr/spool/uucp/LOGFILE
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;cat nofile )
- root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;rmail nobody )
  root WEGA (1/5-11:40-100) nobody XQT (PATH=/bin:/usr/bin;mail nobody )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;rmail nobody )
+ root WEGA (1/5-11:40-100) hans XQT (PATH=/bin:/usr/bin;cat nofile )
 file 644 /usr/work/f as L/usr/work/f given
 file 644 /usr/work/g as L/usr/work/g given
 file 644 /usr/work/o1

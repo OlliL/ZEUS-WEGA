@@ -2867,10 +2867,9 @@ step 1 ex: exit=0
 step 2 ls: exit=0
  Exaaa24051	Exaab24051
 step 3 ex: exit=0
-~\x1b=7 "t.in" [Dated: Fri Mar 10 09:57:01, newest of 2 saved] 23 lines, 412 characters
+~\x1b=7 "t.in" [Dated: Fri Mar 10 09:57:01, newest of 2 saved] 23 lines, 333 characters
  :
- It goes on here, in line two; and two_words w0rds +-*/ more.
- 
+~ \x08
  .SH NAME
  A section begins [one [two] three] {four (five) six}.
  .PP
@@ -2879,6 +2878,7 @@ step 3 ex: exit=0
  	tab	in	it  and blanks
  .PP
  last paragraph(a(b)c)
+ 
  func()
  :
  {
@@ -2893,7 +2893,6 @@ step 3 ex: exit=0
  }
  /* end */
  :
-~ \x08
  .SH NAME
  A section begins [one [two] three] {four (five) six}.
  .PP
@@ -2902,6 +2901,7 @@ step 3 ex: exit=0
  	tab	in	it  and blanks
  .PP
  last paragraph(a(b)c)
+ 
  func()
  {
  :{
@@ -2962,10 +2962,9 @@ step 1 ex: exit=0
 step 2 ls: exit=0
  Exaaa24051	Exaab24051
 step 3 ex: exit=0
-~\x1b=7 "t.in" [Dated: Fri Mar 10 06:57:01, newest of 2 saved] 23 lines, 412 characters
+~\x1b=7 "t.in" [Dated: Fri Mar 10 06:57:01, newest of 2 saved] 23 lines, 333 characters
  :
- It goes on here, in line two; and two_words w0rds +-*/ more.
- 
+~ \x08
  .SH NAME
  A section begins [one [two] three] {four (five) six}.
  .PP
@@ -2974,6 +2973,7 @@ step 3 ex: exit=0
  	tab	in	it  and blanks
  .PP
  last paragraph(a(b)c)
+ 
  func()
  :
  {
@@ -2988,7 +2988,6 @@ step 3 ex: exit=0
  }
  /* end */
  :
-~ \x08
  .SH NAME
  A section begins [one [two] three] {four (five) six}.
  .PP
@@ -2997,6 +2996,7 @@ step 3 ex: exit=0
  	tab	in	it  and blanks
  .PP
  last paragraph(a(b)c)
+ 
  func()
  {
  :{

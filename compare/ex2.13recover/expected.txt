@@ -97,8 +97,7 @@ step 4 /usr/lib/ex2.13recover: exit=0
  On Thu Jan  5 at 05:40 saved 1 lines of file "f"
  On Thu Jan  5 at 05:40 saved 1 lines of file "g"
 step 5 /usr/lib/ex2.13recover: exit=0
- second version
- with two lines
+ first version
  -- stderr
   [Dated: Thu Jan  5 05:40:00, newest of 4 saved]
 \ no newline
@@ -109,7 +108,8 @@ step 7 /usr/lib/ex2.13recover: exit=0
   [Dated: Thu Jan  5 05:40:00]
 \ no newline
 step 8 /usr/lib/ex2.13recover: exit=0
- first version
+ second version
+ with two lines
  -- stderr
   [Dated: Thu Jan  5 05:40:00]
 \ no newline
@@ -157,8 +157,7 @@ step 4 /usr/lib/ex2.13recover: exit=0
  On Thu Jan  5 at 02:40 saved 1 lines of file "f"
  On Thu Jan  5 at 02:40 saved 1 lines of file "g"
 step 5 /usr/lib/ex2.13recover: exit=0
- second version
- with two lines
+ first version
  -- stderr
   [Dated: Thu Jan  5 02:40:00, newest of 4 saved]
 \ no newline
@@ -169,7 +168,8 @@ step 7 /usr/lib/ex2.13recover: exit=0
   [Dated: Thu Jan  5 02:40:00]
 \ no newline
 step 8 /usr/lib/ex2.13recover: exit=0
- first version
+ second version
+ with two lines
  -- stderr
   [Dated: Thu Jan  5 02:40:00]
 \ no newline

@@ -425,7 +425,6 @@ step 1 sh: exit=3
 ~Ein Text.\x0d
 ~$ cat -u f -\x0d
 ~laeuft\x0d
-~\x0d
 ~$ \x0d
 ~--Unterbrechung. Weiter (yes, no)?  y\x0d
 ~$ \x0d
@@ -443,7 +442,6 @@ step 1 sh: exit=3
 ~Ein Text.\x0d
 ~$ cat -u f -\x0d
 ~laeuft\x0d
-~\x0d
 ~$ \x0d
 ~--Interrupt. Want to go on?  y\x0d
 ~$ \x0d

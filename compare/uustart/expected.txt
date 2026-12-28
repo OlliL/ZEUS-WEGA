@@ -5,8 +5,8 @@ host 2: exit=0
 step 3 /usr/lib/uucp/uustart: exit=0
 step 4 sh: exit=0
  == LOGFILE
- hans other (1/5-11:41) two
  hans other (1/5-11:40) one
+ hans other (1/5-11:41) two
 --- the tree (layer) ---
 file 644 /etc/utmp
  000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
@@ -16,8 +16,8 @@ file 644 /usr/lib/uucp/L.sys
 file 644 /usr/lib/uucp/USERFILE
  , /
 file 666 /usr/spool/uucp/LOGFILE
- hans other (1/5-11:41) two
  hans other (1/5-11:40) one
+ hans other (1/5-11:41) two
 == nothing (zeus)
 host 0: exit=0
 host 1: exit=0

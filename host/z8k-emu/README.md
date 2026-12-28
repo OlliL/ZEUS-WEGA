@@ -171,6 +171,12 @@ text that another process uses. halt outside of adb goes to the program's SIGILL
   description, itself and its ancestors: the processes that run beside it (the other stages of a pipe) read as empty
   entries, since whether they are there when it looks depends on the host's timing.
 
+### Order of a directory
+
+The entries of a directory come in an order of their own, by a hash of the name (`dirscan`, fs.c): that of the host depends on its file system (ext4, tmpfs, APFS), and
+the recorded results of the corpora hold what `find`, `tar` or `du` print in it. Not the alphabet: a program that has to sort is seen when it does not. What is
+made while a program has the directory open takes a free place or one at the end, as in the kernel. /dev: the order of the table.
+
 ### Counters of the kernel
 
 `_sysinfo` in the memory of the machine (timex): system calls, bytes read and written, logical reads and writes (the blocks of files; all in the

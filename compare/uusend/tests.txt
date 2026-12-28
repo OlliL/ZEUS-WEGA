@@ -34,7 +34,7 @@ line two
 # src main: -m 640: the mode of the new file (chmod)
 -- case
 step: uusend -m 640 t.in out
-host: ls -l out | cut -c1-10 > modes
+host: ls -l out | grep -v "^total" | cut -c1-10 > modes
 expect: file modes contains '-rw-r-----'
 -- t.in
 data

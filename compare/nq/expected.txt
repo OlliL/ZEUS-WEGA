@@ -3498,18 +3498,18 @@ step 19 /usr/bin/xq: exit=undefined
  
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
- 12   wega     fifo           /usr/spo READY               1  1 05:40 
- 11   wega     fifo           /usr/spo READY               1  1 05:40 
- 10   wega     fifo           /usr/spo READY               2  1 05:40 
  9    wega     fifo           /usr/spo READY               1  1 05:40 
  8    wega     fifo           /usr/spo READY               1  1 05:40 
- 7    wega     fifo           /usr/spo READY               2  1 05:40 
  6    wega     size           /usr/spo READY               1  1 05:40 
- 5    wega     size           /usr/spo READY               1  1 05:40 
- 4    wega     size           /usr/spo READY               2  1 05:40 
+ 7    wega     fifo           /usr/spo READY               2  1 05:40 
  3    wega     size           /usr/spo READY               1  1 05:40 
  2    wega     size           /usr/spo READY               1  1 05:40 
  1    wega     size           /usr/spo READY               2  1 05:40 
+ 4    wega     size           /usr/spo READY               2  1 05:40 
+ 5    wega     size           /usr/spo READY               1  1 05:40 
+ 10   wega     fifo           /usr/spo READY               2  1 05:40 
+ 12   wega     fifo           /usr/spo READY               1  1 05:40 
+ 11   wega     fifo           /usr/spo READY               1  1 05:40 
 step 20 /usr/bin/xq: exit=undefined
 step 21 /usr/bin/xq: exit=undefined
  
@@ -3525,13 +3525,13 @@ step 21 /usr/bin/xq: exit=undefined
  
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
- 12   wega     fifo           /usr/spo READY               1  1 05:40 
- 11   wega     fifo           /usr/spo READY               1  1 05:40 
- 10   wega     fifo           /usr/spo READY               2  1 05:40 
  9    wega     fifo           /usr/spo READY               1  1 05:40 
  8    wega     fifo           /usr/spo READY               1  1 05:40 
- 7    wega     fifo           /usr/spo READY               2  1 05:40 
  6    wega     size           /usr/spo READY               1  1 05:40 
+ 7    wega     fifo           /usr/spo READY               2  1 05:40 
+ 10   wega     fifo           /usr/spo READY               2  1 05:40 
+ 12   wega     fifo           /usr/spo READY               1  1 05:40 
+ 11   wega     fifo           /usr/spo READY               1  1 05:40 
 step 22 /usr/bin/xq: exit=undefined
 step 23 /usr/bin/xq: exit=undefined
  
@@ -3562,10 +3562,20 @@ step 25 /bin/cat: exit=undefined
  zwei
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
 ~\{x*600}
-\ 5 lines more, as the 5 above over and over
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
  drei
-\ 7 lines more, as the 7 above over and over
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
 step 26 /bin/cat: exit=undefined
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
@@ -3603,10 +3613,20 @@ file 666 /usr/spool/queuer/out
  zwei
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
 ~\{x*600}
-\ 5 lines more, as the 5 above over and over
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
  drei
-\ 7 lines more, as the 7 above over and over
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
 file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
 file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
 file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
@@ -3665,18 +3685,18 @@ step 19 /usr/bin/xq: exit=undefined
  
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
- 12   zeus     fifo           /usr/spo READY               1  1 02:40 
- 11   zeus     fifo           /usr/spo READY               1  1 02:40 
- 10   zeus     fifo           /usr/spo READY               2  1 02:40 
  9    zeus     fifo           /usr/spo READY               1  1 02:40 
  8    zeus     fifo           /usr/spo READY               1  1 02:40 
- 7    zeus     fifo           /usr/spo READY               2  1 02:40 
  6    zeus     size           /usr/spo READY               1  1 02:40 
- 5    zeus     size           /usr/spo READY               1  1 02:40 
- 4    zeus     size           /usr/spo READY               2  1 02:40 
+ 7    zeus     fifo           /usr/spo READY               2  1 02:40 
  3    zeus     size           /usr/spo READY               1  1 02:40 
  2    zeus     size           /usr/spo READY               1  1 02:40 
  1    zeus     size           /usr/spo READY               2  1 02:40 
+ 4    zeus     size           /usr/spo READY               2  1 02:40 
+ 5    zeus     size           /usr/spo READY               1  1 02:40 
+ 10   zeus     fifo           /usr/spo READY               2  1 02:40 
+ 12   zeus     fifo           /usr/spo READY               1  1 02:40 
+ 11   zeus     fifo           /usr/spo READY               1  1 02:40 
 step 20 /usr/bin/xq: exit=undefined
 step 21 /usr/bin/xq: exit=undefined
  
@@ -3692,13 +3712,13 @@ step 21 /usr/bin/xq: exit=undefined
  
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
- 12   zeus     fifo           /usr/spo READY               1  1 02:40 
- 11   zeus     fifo           /usr/spo READY               1  1 02:40 
- 10   zeus     fifo           /usr/spo READY               2  1 02:40 
  9    zeus     fifo           /usr/spo READY               1  1 02:40 
  8    zeus     fifo           /usr/spo READY               1  1 02:40 
- 7    zeus     fifo           /usr/spo READY               2  1 02:40 
  6    zeus     size           /usr/spo READY               1  1 02:40 
+ 7    zeus     fifo           /usr/spo READY               2  1 02:40 
+ 10   zeus     fifo           /usr/spo READY               2  1 02:40 
+ 12   zeus     fifo           /usr/spo READY               1  1 02:40 
+ 11   zeus     fifo           /usr/spo READY               1  1 02:40 
 step 22 /usr/bin/xq: exit=undefined
 step 23 /usr/bin/xq: exit=undefined
  
@@ -3729,10 +3749,20 @@ step 25 /bin/cat: exit=undefined
  zwei
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
 ~\{x*600}
-\ 5 lines more, as the 5 above over and over
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
  drei
-\ 7 lines more, as the 7 above over and over
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
 step 26 /bin/cat: exit=undefined
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
@@ -3770,10 +3800,20 @@ file 666 /usr/spool/queuer/out
  zwei
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
 ~\{x*600}
-\ 5 lines more, as the 5 above over and over
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
  drei
-\ 7 lines more, as the 7 above over and over
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
 file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
 file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
 file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given

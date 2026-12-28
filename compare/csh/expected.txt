@@ -12,9 +12,9 @@ host 0: exit=0
 step 1 csh: exit=0
  abx acx ex
  f1 f2 f9 f3 f1x
- f3 f1 t3
+ t3 f1 f3
  f1 f2 f1x
- f1 f1x f2 f3
+ f1 f2 f3 f1x
  treffer
 step 2 csh: exit=1
  -- stderr

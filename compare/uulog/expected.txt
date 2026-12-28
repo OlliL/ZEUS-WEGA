@@ -21,15 +21,15 @@ step 1 sh: exit=0
  START
  file-.
  file-..
- file-LCK.LOG
- file-uucppublic
+ file-remotelines
  file-LOG.00100.0
  copy file LOG.00100.0
+ file-uucppublic
+ file-LOGFILE
+ file-LCK.LOG
+ file-LOGx
  file-LOG.00102.0
  copy file LOG.00102.0
- file-LOGFILE
- file-LOGx
- file-remotelines
  u s root other  root other (1/5-5:40-100) QUE'D (C.otherA0001)
  u s hans other  hans other (1/5-5:41-101) DONE (WORK HERE)
  u s hans third  hans third (1/5-5:42-101) DONE (WORK HERE)
@@ -73,15 +73,15 @@ step 1 sh: exit=0
  START
  file-.
  file-..
- file-LCK.LOG
- file-uucppublic
+ file-remotelines
  file-LOG.00100.0
  copy file LOG.00100.0
+ file-uucppublic
+ file-LOGFILE
+ file-LCK.LOG
+ file-LOGx
  file-LOG.00102.0
  copy file LOG.00102.0
- file-LOGFILE
- file-LOGx
- file-remotelines
  u s root other  root other (1/5-5:40-100) QUE'D (C.otherA0001)
  u s hans other  hans other (1/5-5:41-101) DONE (WORK HERE)
  u s hans third  hans third (1/5-5:42-101) DONE (WORK HERE)
