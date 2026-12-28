@@ -111,7 +111,6 @@ extern int pflag;
 extern int casecount;
 extern int chset;	/* 1 = char set modified */
 extern FILE *fin, *fout, *fother, *errorf;
-extern int fptr;
 extern char *ratname, *cname;
 extern int prev;	/* previous input character */
 extern int pres;	/* present input character */
