@@ -31,6 +31,26 @@ int try(line, acu, telno, baud) char *line, *acu, *telno; {
 #include <signal.h>
 late() { printf("no answer from the line: WRONG\n"); fflush(stdout); undial(-1); exit(1); }
 
+/* a call in debug mode, the answer of the dialer in the output (issue #588); one that a signal ends while the dialer is silent: it gets the abort string AB, in acu.log (issue #587) */
+extern int _debug;
+hit() { }
+interrupted() {
+	int fd, p, st;
+	char l[200];
+	FILE *f;
+
+	/* the other lines of the output hold addresses */
+	fflush(stderr); st = dup(2); close(2); creat("dbg", 0600);
+	_debug = 1; fd = try((char *)0, (char *)0, "555-1", 1200); _debug = 0;
+	fflush(stderr); close(2); dup(st); close(st);
+	f = fopen("dbg", "r"); while (fgets(l, 200, f)) if (l[0] == '`') printf("%s", l); fclose(f); unlink("dbg");
+	num("dial in debug mode", fd < 0 ? fd : 0, 0); if (fd > 2) undial(fd);
+	signal(SIGTERM, hit); fflush(stdout);
+	if ((p = fork()) == 0) { sleep(3); kill(getppid(), SIGTERM); _exit(0); }
+	num("interrupted", try((char *)0, (char *)0, "777", 1200), D_HUNG);
+	kill(p, SIGKILL); wait(&st);
+}
+
 talk(fd) {
 	char b[20];
 	int n;
@@ -59,6 +79,7 @@ main() {
 	num("lock gone", access("/usr/spool/uucp/LCK..tty2", 0), -1);
 	fd = try("tty2", (char *)0, (char *)0, 0); num("a direct line", fd < 0 ? fd : 0, 0); if (fd > 2) undial(fd);
 	num("an unknown line after a known one", try("tty5", (char *)0, (char *)0, 300), DV_NT_K);
+	interrupted();
 	noattr = 1; fd = try("tty2", (char *)0, (char *)0, 0); num("no attr", fd < 0 ? fd : 0, 0); if (fd > 2) undial(fd);
 	printf("result: %d wrong\n", bad);
 	return 0;

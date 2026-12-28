@@ -180,6 +180,10 @@ step 4 sh: exit=0
 ~lock gone -1\x0d
 ~a direct line 0\x0d
 ~an unknown line after a known one -9\x0d
+~`C' was returned\x0d
+~dial in debug mode 0\x0d
+~dial interrupted\x0d
+~interrupted -2\x0d
 ~no attr 0\x0d
 ~result: 0 wrong\x0d
 host 5: exit=0
@@ -192,6 +196,11 @@ file 644 acu
 file 644 acu.log
  == call 1
  \00275551?\003
+ == call 2
+ \00275551?\003
+ == call 3
+ \0027777?\003\004
+ not seen: 5551
 file 644 dial.c as given
 file 644 peer
  expect hello\r
@@ -202,6 +211,8 @@ file 644 peer.log
  == call 2
  not seen: hello\r
  == call 3
+ not seen: hello\r
+ == call 4
  not seen: hello\r
 --- the tree (layer) ---
 file 644 /usr/acu/acucap
@@ -234,6 +245,10 @@ step 4 sh: exit=0
 ~lock gone -1\x0d
 ~a direct line 0\x0d
 ~an unknown line after a known one -9\x0d
+~`C' was returned\x0d
+~dial in debug mode 0\x0d
+~dial interrupted\x0d
+~interrupted -2\x0d
 ~no attr 0\x0d
 ~result: 0 wrong\x0d
 host 5: exit=0
@@ -246,6 +261,11 @@ file 644 acu
 file 644 acu.log
  == call 1
  \00275551?\003
+ == call 2
+ \00275551?\003
+ == call 3
+ \0027777?\003\004
+ not seen: 5551
 file 644 dial.c as given
 file 644 peer
  expect hello\r
@@ -256,6 +276,8 @@ file 644 peer.log
  == call 2
  not seen: hello\r
  == call 3
+ not seen: hello\r
+ == call 4
  not seen: hello\r
 --- the tree (layer) ---
 file 644 /usr/acu/acucap
