@@ -403,7 +403,7 @@ ovflo:
 			error("Line overflow@in substitute - limit 512 chars");
 	}
 	lp = loc2;
-	loc2 = sp - genbuf + linebuf;	/* cc folds linebuf - genbuf to 0 (issue #556) */
+	loc2 = sp + (linebuf - genbuf);
 	while (*sp++ = *lp++)
 		if (sp >= &genbuf[LBSIZE])
 			goto ovflo;
