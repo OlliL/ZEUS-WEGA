@@ -346,6 +346,8 @@ libacu
 libm
 libmp
 libPW
+libl
+libcisam
 banner
 mesg
 pwck
