@@ -390,7 +390,7 @@ In `src/common/uts/bsd/machine`, beside the files of BSD:
 | `netsub.c` | Start of the network; copying from and to programs; `read` and `write` of a socket | Stands in other places there, or in assembler | 188 |
 | `netasm.s` | Checksum of IP (`in_cksum`), looking for a character, `splnet` | Assembler of the PDP-11 | 184 |
 | `net_mac.h` | The macros of the edge | There gates between two programs, here direct calls | 47 |
-| `names.h` | Short names | Our linker tells names apart by 7 characters only | 41 |
+| `names.h` | Other names | Our kernel has functions of the same name with other rules | 16 |
 
 The files of BSD themselves are nearly unchanged; what differs stands under `#ifdef Z8000`. `login` has one small change: for a user from outside it leaves the type of the terminal that `telnetd` has asked for.
 
@@ -585,7 +585,7 @@ Measured in MAME: 41 of 170 mbufs in use with 6 logins that all write, 51 in a f
 | Alive | Gives up after 75 seconds while connecting. Later only if the program wants it: after two hours of silence, asks whether the other side is still there |
 | End | Waits in TIME_WAIT and FIN_WAIT_2 |
 
-**Different from BSD:** the filler bytes for the PDP-11 in the heads (`ih_pad`), one cast between pointer and number, short names for the linker. The logic is not touched.
+**Different from BSD:** the filler bytes for the PDP-11 in the heads (`ih_pad`), one cast between pointer and number. The logic is not touched.
 
 ### 6.5 IP, ICMP, raw IP
 
@@ -841,7 +841,7 @@ The files of BSD call the rest of the kernel only through macros. In 2.11BSD eac
 | `SOCREATE`, `SOSEND`, `SORECEIVE` ... | The other direction: from the system calls to the sockets |
 | `splnet`, `splimp`, `splx` | Nothing, interrupts off, state as before (in `param.h`) |
 
-A second header (`names.h`) gives short names to the functions the linker would mix up, as it looks at 7 characters only. It also gives other names where our kernel has a function of the same name with other rules: `copyin`, `copyout`, `bcopy`, `bzero`, `mfree`.
+A second header (`names.h`) gives other names where our kernel has a function of the same name with other rules: `copyin`, `copyout`, `bcopy`, `bzero`, `mfree`.
 Behind them stand small functions of ours (`netsub.c`, `netasm.s`): `copyin` and `copyout` give back an error number and take also a pointer without a segment, `bcopy` and `bzero` may be called with 0 bytes.
 
 ## 7 Decisions
@@ -1032,7 +1032,7 @@ The first commit of each part holds the files as they are in BSD, unchanged. Eve
 1. Apply it to the files in `src/common/uts/bsd` (or `cmd/net`, `libnet`), in a commit of its own that names its number.
 2. Does it touch `sys_generic.c`, `tty_pty.c` or `kern_sig2.c`? These we have written anew: carry it over by hand to `select.c`, `tty_pty.c`, `sigbsd.c`.
 3. `host/tools/netlint.py` looks for calls whose arguments have another size than the function expects. This is the fault of the port: `int` and pointer have the same size on the PDP-11, not here, and the compiler says nothing.
-4. New names: do they differ from all others in the first 7 characters? If not, a line in `names.h`.
+4. New names: does our kernel have a function or variable of that name? If so, a line in `names.h`.
 5. The tests of 9.4.
 
 Our own changes of BSD files stand under `#ifdef Z8000`; nothing is moved or renamed only for its looks.

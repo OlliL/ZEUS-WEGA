@@ -24,7 +24,7 @@ typedef	int	(*sy_call)();
 int	nosys(), nulldev();
 int	socket(), bind(), listen(), accept(), connect(), shutdown(), socketpair();
 int	send(), sendto(), sendmsg(), recv(), recvfrom(), recvmsg();
-int	setsockopt(), gtsopt(), gtsname(), getpeername();	/* gtsopt, gtsname: machine/names.h */
+int	setsockopt(), getsockopt(), getsockname(), getpeername();
 int	select();
 int	sigaction(), sigprocmask(), sigpending(), sigsuspend();
 int	nioctl(), wait3(), seteuid(), setegid();
@@ -50,8 +50,8 @@ struct	netent {
 /* 139 */	recvfrom,	"ipiipp",
 /* 140 */	recvmsg,	"ipi",
 /* 141 */	setsockopt,	"iiipi",
-/* 142 */	gtsopt,		"iiipp",
-/* 143 */	gtsname,	"ipp",
+/* 142 */	getsockopt,	"iiipp",
+/* 143 */	getsockname,	"ipp",
 /* 144 */	getpeername,	"ipp",
 /* 145 */	select,		"ipppp",
 /* 146 */	sigaction,	"ipp",

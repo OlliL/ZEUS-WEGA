@@ -321,7 +321,7 @@ behind a long name are null and are skipped where the original stores 0 at addre
 - **Global symbol table** = array of 14 byte entries (`s_nlist`); a long name continues in the following entries (first name byte
   `0x80 | (length+1)`, the entry number of a symbol counts these slots, so a relocation index is the slot). Order = order of first
   mention (also a reference); the symbols are written in this order after the local ones. With `-Ns` the names are stored whole but
-  compared by their first 8 characters.
+  compared by their first 8 characters. The kernels are linked with it, those with the network without it: names of 2.11BSD such as `getsockname` and `getsockopt` differ only behind them (issue #834).
 - **Stale byte.** The `segt` byte (offset 5) of a global entry is never written: it keeps what the slot held before. The entries of an
   archive member that was dropped (it defined nothing that was undefined) stay in the array, so an entry that reuses their slots carries
   an old byte (for example `0x74` from a long name). `host/ld` keeps this byte per slot (`stale5`) to write identical files.

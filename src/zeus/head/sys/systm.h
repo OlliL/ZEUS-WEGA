@@ -46,7 +46,7 @@ dev_t		rootdev;		/* device of the root 		      */
 dev_t		swapdev;		/* swapping device 		      */
 dev_t		pipedev;		/* pipe device 			      */
 long		serial;			/* machine's serial number (not imp)  */
-int		numterm;		/* max number of allowable terminals  */
+int		numterms;		/* max number of allowable terminals  */
 int		manboot;		/* manual/auto boot flag 	      */
 int		blkacty;		/* III: active block devices	      */
 int		cputype;		/* III: 0: Z8001, 1: Z8003, 2: Z80000 */

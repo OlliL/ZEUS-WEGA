@@ -3,7 +3,6 @@
  */
 
 #include <sys/types.h>
-#include <netnames.h>
 
 #define	STDIN_FILENO	0
 #define	STDOUT_FILENO	1

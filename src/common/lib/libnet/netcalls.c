@@ -3,7 +3,6 @@
  * of C, packed (src/common/uts/net/netsys.c: netent).
  */
 
-#include <netnames.h>
 
 socket(af, type, protocol)
 int af;

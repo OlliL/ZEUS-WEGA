@@ -41,7 +41,7 @@ common:
 
 # the line of make.net
 wega.net: wpar.o $(CONF) LIB1 LIB2 netinet.o netmbuf.o netsock.o
-	$(SLD) -Ns -o wega.net -e start -X -i -Ms62 -Mt16 + netinet.o + -Mt17 + netmbuf.o netsock.o + \
+	$(SLD) -o wega.net -e start -X -i -Ms62 -Mt16 + netinet.o + -Mt17 + netmbuf.o netsock.o + \
 		-Md18 + netinet.o netmbuf.o netsock.o + -Mb19 + netmbuf.o + \
 		wpar.o event.o mch.o u.o ../conf/ver.o ../conf/fpe.o conf.o LIB1 LIB2 netinet.o netmbuf.o netsock.o
 

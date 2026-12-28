@@ -47,9 +47,9 @@ $segmented
       entry
     end _mtclose
 
-    _mtstrat procedure
+    _mtstrategy procedure
       entry
-    end _mtstrat
+    end _mtstrategy
 
     _mtread procedure
       entry

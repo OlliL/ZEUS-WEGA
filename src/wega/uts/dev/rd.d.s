@@ -47,9 +47,9 @@ $segmented
       entry
     end _rdclose
 
-    _rdstrat procedure
+    _rdstrategy procedure
       entry
-    end _rdstrat
+    end _rdstrategy
 
     _rdread procedure
       entry

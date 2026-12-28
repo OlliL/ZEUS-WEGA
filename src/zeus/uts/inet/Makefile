@@ -41,7 +41,7 @@ common:
 
 # the line of sysgen
 zeus.net: z.o $(CONF) LIB1 LIB2 netinet.o netmbuf.o netsock.o
-	$(SLD) -Ns -o zeus.net -e start -X -i -Ms62 -Mt16 + netinet.o + -Mt17 + netmbuf.o netsock.o + \
+	$(SLD) -o zeus.net -e start -X -i -Ms62 -Mt16 + netinet.o + -Mt17 + netmbuf.o netsock.o + \
 		-Md18 + netinet.o netmbuf.o netsock.o + -Mb19 + netmbuf.o + \
 		event.o conf1.o $(CONFD)/conf2.nicp.o z.o mch.o $(CONFD)/ver.o ../fpe/fpe.o $(DEVD)/mt.o $(DEVD)/lpr.o \
 		$(DEVD)/ct.o $(ICPD) $(DEVD)/md.o $(DEVD)/zd.o $(DEVD)/smd.o LIB1 LIB2 netinet.o netmbuf.o netsock.o

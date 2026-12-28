@@ -28,7 +28,7 @@ Segment %3F:	nichtsegmentierte User-Programme
   global
 
 _serial		long := %0	!Seriennummer!
-_numterm	word := %0	!Anzahl der Terminals!
+_numterms	word := %0	!Anzahl der Terminals!
 _udos		word := %0	!00-kein 8-Bit-Teil!
 				!01-BFOS verfuegbar!
 				!02-UDOS verfuegbar!
@@ -85,7 +85,7 @@ Input:	rr6 - Seriennummer
 start procedure
     entry
 	ldl	_serial, rr6	!Monitorparameter uebernehmen!
-	ldb	_numterm+1, rl5
+	ldb	_numterms+1, rl5
 	ldb	_udos+1, rh5
 	ld	_manboot, r4
 	ldb	rh1, #%3e	!Segmentnummer des Stacks!

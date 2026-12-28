@@ -41,17 +41,17 @@ $segmented
 	jp	_unexint
     end _usr6int
 
-    _usr6ope procedure
+    _usr6open procedure
       entry
-    end _usr6ope
+    end _usr6open
 
-    _usr6clo procedure
+    _usr6close procedure
       entry
-    end _usr6clo
+    end _usr6close
 
-    _usr6str procedure
+    _usr6strategy procedure
       entry
-    end _usr6str
+    end _usr6strategy
 
     _u6open procedure
       entry

@@ -41,17 +41,17 @@ $segmented
 	jp	_unexint
     end _usr3int
 
-    _usr3ope procedure
+    _usr3open procedure
       entry
-    end _usr3ope
+    end _usr3open
 
-    _usr3clo procedure
+    _usr3close procedure
       entry
-    end _usr3clo
+    end _usr3close
 
-    _usr3str procedure
+    _usr3strategy procedure
       entry
-    end _usr3str
+    end _usr3strategy
 
     _u3open procedure
       entry

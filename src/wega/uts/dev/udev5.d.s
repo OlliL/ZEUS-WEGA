@@ -41,17 +41,17 @@ $segmented
 	jp	_unexint
     end _usr5int
 
-    _usr5ope procedure
+    _usr5open procedure
       entry
-    end _usr5ope
+    end _usr5open
 
-    _usr5clo procedure
+    _usr5close procedure
       entry
-    end _usr5clo
+    end _usr5close
 
-    _usr5str procedure
+    _usr5strategy procedure
       entry
-    end _usr5str
+    end _usr5strategy
 
     _u5open procedure
       entry

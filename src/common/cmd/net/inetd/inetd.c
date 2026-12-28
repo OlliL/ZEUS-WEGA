@@ -112,17 +112,6 @@ static char sccsid[] = "@(#)inetd.c	8.4.3 (2.11BSD) 2026/9/13";
 #include <syslog.h>
 #include <unistd.h>
 
-#ifdef Z8000				/* the linker sees 7 characters */
-#define	chargen_dg	chardg
-#define	chargen_stream	charst
-#define	daytime_dg	daytdg
-#define	daytime_stream	daytst
-#define	discard_dg	discdg
-#define	discard_stream	discst
-#define	machtime_dg	machdg
-#define	machtime_stream	machst
-#endif
-
 #define _PATH_INETDCONF "/etc/inetd.conf"
 
 #define	TOOMANY		40		/* don't start more than TOOMANY */

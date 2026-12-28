@@ -15,7 +15,7 @@
 /*
  *  Die Routinen dieses Moduls realisieren in Verbindung mit dem Disk-
  *  Treiber (disk.s) den Verkehr mit den Disk-Devices.
- *  Die von mdstrat uebernommenen Puffer-Adressen werden als Auftraege
+ *  Die von mdstrategy uebernommenen Puffer-Adressen werden als Auftraege
  *  in einer solchen Reihenfolge realisiert, dass die Kopfbewegungen der
  *  Disk optimiert werden. Dazu werden die Puffer nach der Block-
  *  Nummer sortiert in die Auftrags-Warte-
@@ -76,7 +76,7 @@ mdopen()
 /*
  * Strategy-Routine
  */
-mdstrat(bp)
+mdstrategy(bp)
 register struct buf *bp;
 {
 	register struct buf *ptr;
@@ -261,7 +261,7 @@ int rw;
 mdread(dev)
 unsigned dev_t dev;
 {
-	physio(mdstrat, &rmdbuf, dev, B_READ);
+	physio(mdstrategy, &rmdbuf, dev, B_READ);
 }
 
 /*
@@ -270,5 +270,5 @@ unsigned dev_t dev;
 mdwrite(dev)
 unsigned dev_t dev;
 {
-	physio(mdstrat, &rmdbuf, dev, B_WRITE);
+	physio(mdstrategy, &rmdbuf, dev, B_WRITE);
 }

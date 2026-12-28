@@ -43,14 +43,14 @@ int	npty = NPTY;
 #define	PF_HUP		0x20		/* the slave was open and has closed */
 #define	PF_NOSTOP	0x40		/* ^S, ^Q do not stop the output */
 
-/* pt_send: TIOCPKT_DATA ... of 2.11BSD; the names there are alike in the first 8 characters, more the old cpp does not see */
-#define	PK_DATA		0x00
-#define	PK_FLR		0x01		/* input thrown away */
-#define	PK_FLW		0x02		/* output thrown away */
-#define	PK_STOP		0x04
-#define	PK_START	0x08
-#define	PK_NOSTOP	0x10
-#define	PK_DOSTOP	0x20
+/* pt_send: as in sys/ioctl.h of 2.11BSD */
+#define	TIOCPKT_DATA		0x00
+#define	TIOCPKT_FLUSHREAD	0x01		/* input thrown away */
+#define	TIOCPKT_FLUSHWRITE	0x02		/* output thrown away */
+#define	TIOCPKT_STOP		0x04
+#define	TIOCPKT_START		0x08
+#define	TIOCPKT_NOSTOP		0x10
+#define	TIOCPKT_DOSTOP		0x20
 
 int	ptsproc();
 
@@ -148,7 +148,7 @@ register struct tty *tp;
 		tp->t_state &= ~TIMEOUT;
 		goto start;
 	case T_WFLUSH:
-		pti->pt_send |= PK_FLW;
+		pti->pt_send |= TIOCPKT_FLUSHWRITE;
 		tp->t_state &= ~TTSTOP;
 		ptcwake(tp, FREAD);
 		break;
@@ -160,8 +160,8 @@ register struct tty *tp;
 			break;
 		if (pti->pt_flags&PF_STOPPED) {
 			pti->pt_flags &= ~PF_STOPPED;
-			pti->pt_send &= ~PK_STOP;
-			pti->pt_send |= PK_START;
+			pti->pt_send &= ~TIOCPKT_STOP;
+			pti->pt_send |= TIOCPKT_START;
 		}
 		if (tp->t_outq.c_cc || pti->pt_send)
 			ptcwake(tp, FREAD);
@@ -169,15 +169,15 @@ register struct tty *tp;
 	case T_SUSPEND:
 		tp->t_state |= TTSTOP;
 		pti->pt_flags |= PF_STOPPED;
-		pti->pt_send &= ~PK_START;
-		pti->pt_send |= PK_STOP;
+		pti->pt_send &= ~TIOCPKT_START;
+		pti->pt_send |= TIOCPKT_STOP;
 		ptcwake(tp, FREAD);
 		break;
 	case T_BLOCK:
 		tp->t_state |= TBLOCK;
 		break;
 	case T_RFLUSH:
-		pti->pt_send |= PK_FLR;
+		pti->pt_send |= TIOCPKT_FLUSHREAD;
 	case T_UNBLOCK:
 		tp->t_state &= ~TBLOCK;
 		ptcwake(tp, FWRITE);
@@ -297,7 +297,7 @@ dev_t dev;
 	}
 	evi();
 	if (pti->pt_flags&PF_PKT) {
-		buf[0] = PK_DATA;
+		buf[0] = TIOCPKT_DATA;
 		ptcout(buf, 1);
 	}
 	while (u.u_count && u.u_error == 0) {
@@ -500,14 +500,14 @@ caddr_t addr;
 	stop = tp->t_iflag&IXON;
 	if (pti->pt_flags&PF_NOSTOP) {
 		if (stop) {
-			pti->pt_send &= ~PK_NOSTOP;
-			pti->pt_send |= PK_DOSTOP;
+			pti->pt_send &= ~TIOCPKT_NOSTOP;
+			pti->pt_send |= TIOCPKT_DOSTOP;
 			pti->pt_flags &= ~PF_NOSTOP;
 			ptcwake(tp, FREAD);
 		}
 	} else if (!stop) {
-		pti->pt_send &= ~PK_DOSTOP;
-		pti->pt_send |= PK_NOSTOP;
+		pti->pt_send &= ~TIOCPKT_DOSTOP;
+		pti->pt_send |= TIOCPKT_NOSTOP;
 		pti->pt_flags |= PF_NOSTOP;
 		ptcwake(tp, FREAD);
 	}

@@ -19,7 +19,7 @@
 #undef	getc
 #undef	putc
 
-extern	int setsockopt(), gtsopt(), gtsname(), getpeername(), bind(), listen(), connect(), shutdown(), accept(), socket(), sendto(), recvfrom();
+extern	int setsockopt(), getsockopt(), getsockname(), getpeername(), bind(), listen(), connect(), shutdown(), accept(), socket(), sendto(), recvfrom();
 
 struct	user u;
 struct	proc proc[2];
@@ -414,7 +414,7 @@ xsockopt(s, name, v)
 		return(-1);
 	w = 0; z = sizeof(w);
 	b.v = (char *)&w; b.z = &z;
-	CALL(b, gtsopt);
+	CALL(b, getsockopt);
 	return(u.u_error || z != sizeof(w) ? -1 : w);
 }
 
@@ -510,7 +510,7 @@ long ad;
 	ck("tcp connect", xname(connect, c, ad, port) >= 0);
 	a = xaccept(l, &fr);
 	ck("tcp accept", a >= 0 && fr.fam == 2);
-	ck("getsockname", xaccept2(gtsname, a, &fr) >= 0 && fr.fam == 2 && fr.port == port && fr.addr == ad);
+	ck("getsockname", xaccept2(getsockname, a, &fr) >= 0 && fr.fam == 2 && fr.port == port && fr.addr == ad);
 	ck("getpeername", xaccept2(getpeername, c, &fr) >= 0 && fr.fam == 2 && fr.port == port && fr.addr == ad);
 	/* both ways, by turns, with parts of many lengths */
 	sent = got = 0;

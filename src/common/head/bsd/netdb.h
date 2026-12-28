@@ -12,8 +12,6 @@
  *	@(#)netdb.h	5.9.3 (2.11BSD) 99/5/25
  */
 
-#include <netnames.h>
-
 extern	int	h_errno;
 
 /*

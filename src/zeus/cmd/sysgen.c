@@ -181,7 +181,7 @@ configure()
 	char driver[6][10];
 	int icp, done;
 
-	strcpy(command, "sld -Ns -o ");
+	strcpy(command, net ? "sld -o " : "sld -Ns -o ");
 	strcat(command, name);
 	strcat(command, " -e start -X -i -Ms62 ");
 	if (net)

@@ -97,12 +97,12 @@ register dev_t dev;
  *
  *		DISK - Handler
  *
- *  Die Routine fdstrat ordnet die Reihenfolge der eingehenden Zugriffs-
+ *  Die Routine fdstrategy ordnet die Reihenfolge der eingehenden Zugriffs-
  *  Auftraege (Puffer) und initiiert den Zugriff auf die Floppy-Disk, wenn bis
  *  dahin kein Auftrag aktuell in Bearbeitung war.
  *-----------------------------------------------------------------------
  */
-fdstrat(bp)
+fdstrategy(bp)
 register struct buf *bp;
 {
 	register struct buf *ptr;
@@ -228,7 +228,7 @@ register r;		/* Rueckgabewert vom 8-Bit-Teil */
 fdread(dev)
 unsigned dev_t dev;
 {
-	physio(fdstrat, &rfdbuf, dev, B_READ);
+	physio(fdstrategy, &rfdbuf, dev, B_READ);
 }
 
 /*------------------------------------------------------
@@ -241,7 +241,7 @@ unsigned dev_t dev;
 fdwrite(dev)
 unsigned dev_t dev;
 {
-	physio(fdstrat, &rfdbuf, dev, B_WRITE);
+	physio(fdstrategy, &rfdbuf, dev, B_WRITE);
 }
  
 /*---------------------------------------------------------------------------*/

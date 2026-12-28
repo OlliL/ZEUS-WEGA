@@ -40,8 +40,6 @@ static char sccsid[] = "@(#)telnetd.c	5.24 (2.11BSD) 2026/9/22";
 #include <paths.h>
 #include <utmp.h>
 #define	LO	"/bin/login"
-#define	getterminaltype	getttype	/* the compiler sees 8 characters, the linker 7 */
-#define	terminalname	ttypname
 #else
 #include "../getty/gettytab.h"
 #endif

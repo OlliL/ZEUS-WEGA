@@ -5,8 +5,6 @@
 #ifndef _TTYDEV_
 #define	_TTYDEV_
 
-#include <netnames.h>
-
 #define	B0	0
 #define	B50	1
 #define	B75	2

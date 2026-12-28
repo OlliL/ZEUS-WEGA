@@ -41,17 +41,17 @@ $segmented
 	jp	_unexint
     end _usr4int
 
-    _usr4ope procedure
+    _usr4open procedure
       entry
-    end _usr4ope
+    end _usr4open
 
-    _usr4clo procedure
+    _usr4close procedure
       entry
-    end _usr4clo
+    end _usr4close
 
-    _usr4str procedure
+    _usr4strategy procedure
       entry
-    end _usr4str
+    end _usr4strategy
 
     _u4open procedure
       entry

@@ -3,7 +3,6 @@
  */
 
 #include <sys/utsname.h>
-#include <netnames.h>
 
 gethostname(name, len)
 char *name;

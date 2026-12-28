@@ -24,10 +24,10 @@ active since 2026-12-28 on `zeus40`; five merges of `zeus33` are made (302; 304,
 
 - The release scripts lack: `packman.sh` after `make install`, `mktape.py --changed --net`, the floppies net1 and net2, the lists (`expected-zeus321.csv`, `images-zeus321.sha256`, `expected-wega321.csv` are those of 3.21).
 - `adb` reads core files and registers at the wrong place on a kernel with the network: issue #758.
-- Names shortened for the tools that see only 8 characters (the linker 7 and the underscore), to be taken back:
+- Names shortened for the tools that see only 8 characters (the linker 7 and the underscore), taken back 2026-12-28:
   `uts/bsd/machine/names.h`, second part (22 names; the first part, `copyin`, `copyout`, `bcopy`, `bzero`, `mfree`, `time`, stays: our kernel has its own),
   `head/bsd/netnames.h`, `inetd.c` (`chargen_dg` ...), `telnetd.c` (`getterminaltype`, `terminalname`), `uts/net/tty_pty.c` (`PK_DATA` ... for `TIOCPKT_DATA` ...).
-  `tcp_kdle`, `tcp_kntv` (`tcp_timer.h`): look whether they are ours or of 2.11BSD.
+  `tcp_kdle`, `tcp_kntv` (`tcp_timer.h`) are of 2.11BSD and stay.
 - Measured 2026-12-27 with the original binaries: `cc` and `scc` of 3.21 and of its update keep `gethostbyname` and `gethostbyaddr` apart, in the object, in the link and as locals.
   What still holds the kernel back is `sld -Ns` (names of 8 characters) and the old compilers of its edge; these are gone since the merge of 302.
 
@@ -44,7 +44,7 @@ active since 2026-12-28 on `zeus40`; five merges of `zeus33` are made (302; 304,
    - [ ] in 310, after its step 5 (commands that can lose data)
    - [ ] in 310, after its step 6 (the other commands)
    - [ ] after 350: the last one; then steps 3 to 5
-2. [ ] After the first merge: the compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
+2. [x] (2026-12-28; the `sed` for `mch.s` stays: the assemblers know no `#ifdef`) After the first merge: the compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
 3. [ ] Issue #758.
 4. [ ] The release scripts; the disks md and zd.
 5. [ ] A `checkall` with a name of its own, then the full run.
@@ -86,3 +86,8 @@ New functions of the network.
   As recorded: login, su, crash, ps, pstat, killall, adb, man, whereis, getNAME; the test of the stack on both systems. That test crashed first: its `reorder.py` made up for a fault of `z8k-emu`, which is mended (#822); it is deleted. Both kernels with the network linked by the old and the new `sld`: 2 and 16 bytes differ, all in the symbol table (#81).
   `CHANGELOG.md`: the chapter 4.0 in the form of 3.3; its line "written and checked up to" stands in the chapter, not at the head, where that of 3.3 changes with every commit. Not booted in MAME.
   Step 2 can begin: nothing of 310 is awaited for it any more but what the kernel step brings.
+- 2026-12-28: step 2. The names of 2.11BSD are back: `netnames.h` is deleted (also from /usr/include/bsd), `names.h` has only the names our kernel uses itself. The kernels with the network are linked without `-Ns` (`sysgen` of ZEUS, `make.net` of WEGA); the others keep it. Without `-Ns` drivers of WEGA were missing and ZEUS had two variables
+  `numterm` and `numterms`: written in full now (issue #834; in `src/wega/uts`, `src/*/head/sys/systm.h`). Proof: code and data of all four kernels are byte for byte as before, only the symbols grow (266 bytes); ZEUS links with every answer of `sysgen` tried (8 sets of drivers, with and without ICP); the test of the stack is ok on both systems.
+  Found by the way: the corpora `sysgen`, `sysgenzeus`, `package`, `whodo` and `which` were still those of 3.3 and failed since the first merge. The cases answer the new question of `sysgen` for the network (n: the lines of 3.3), there are new ones with y and `-n`; `package` has ten packages; `ps` under `whodo` takes 0:01, as already recorded for `ps`; the path under `which` has /z/bin. Recorded again.
+  A full run has not been made on `zeus40` since the merges: others of this kind can still hide.
+

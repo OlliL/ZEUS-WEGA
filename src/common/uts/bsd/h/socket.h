@@ -17,7 +17,6 @@
 
 #ifndef	KERNEL
 #ifdef	Z8000
-#include <netnames.h>
 #endif
 #endif
 

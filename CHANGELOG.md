@@ -55,6 +55,10 @@ The network is a package of its own: ZEUS has it on the tape (`/etc/package`, ne
 
 - A kernel can be made with TCP/IP (IP, ICMP, UDP, TCP of 2.11BSD), SLIP and CSLIP, 8 pseudo terminals, `select` and the signals of BSD. It needs a machine with 1 MB; a kernel made without the network is the same as before. A line for SLIP can run at 19200 baud; on WEGA take tty4 to tty7 for it: on tty0 to tty3 characters are lost at this speed and packets are sent again, 9600 baud is right there.
 
+##### Fixed Bugs
+
+- **kernel**: variables and driver functions have the same name in all modules (`numterms`, `fdstrategy`, `usr1strategy` and others); nothing changes in use ([#834](https://github.com/OlliL/ZEUS-WEGA/issues/834)).
+
 ### zeus: src/zeus, the sources only ZEUS has
 
 #### zeus/cmd
@@ -75,7 +79,7 @@ The network is a package of its own: ZEUS has it on the tape (`/etc/package`, ne
 
 ##### New Features
 
-- **sysgen**: asks whether the kernel is to have the network, when the floppy net2 is installed. Such a kernel is made in /z/net and is called /z/net/wega.
+- **sysgen**: asks whether the kernel is to have the network, when the floppy net2 is installed. Such a kernel is made in /z/net and is called /z/net/wega. The names of a driver of one's own must be written in full there (`usr1strategy`, not `usr1str`).
 
 #### wega/uts
 
