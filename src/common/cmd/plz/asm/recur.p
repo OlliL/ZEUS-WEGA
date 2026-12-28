@@ -232,7 +232,6 @@ GLOBAL
     n WORD
     off WORD
     q WORD
-    unused LW
     v LW
     t WORD
   ENTRY

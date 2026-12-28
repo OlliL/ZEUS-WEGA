@@ -333,7 +333,6 @@ GLOBAL
     nx WORD
     dim WORD
     prev WORD
-    unused WORD
     p PSYM
     v LW
   ENTRY
@@ -539,7 +538,6 @@ GLOBAL
     f2v WORD
     n WORD
     f4v WORD
-    unused BYTE
     first BYTE
     f1v BYTE
     cur WORD
@@ -750,7 +748,6 @@ GLOBAL
   LOCAL
     p PSYM
     cur WORD
-    unused BYTE
     f1v BYTE
     n WORD
   ENTRY
@@ -790,7 +787,6 @@ GLOBAL
     type (vardecl), LABEL (labeldec) or PROCEDURE (procdef). !
   decls PROCEDURE
   LOCAL
-    unused WORD
     n WORD
   ENTRY
     DO

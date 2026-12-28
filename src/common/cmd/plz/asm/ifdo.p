@@ -268,8 +268,6 @@ GLOBAL
   ifstart PROCEDURE
   LOCAL
     n WORD
-    u1 WORD
-    u2 BYTE
     r BYTE
   ENTRY
     advance
