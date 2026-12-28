@@ -1,0 +1,16 @@
+t MODULE
+CONSTANT
+K := 7
+EXTERNAL
+ext WORD
+GLOBAL
+tproc PROCEDURE
+ENTRY
+	$FOO
+	$
+	$ABS ext
+	$SECTION
+	$REL fwd
+	fwd:
+END tproc
+END t

@@ -1,0 +1,15 @@
+r_37.c popt -l
+r_37.c popt -d
+r_37.c popt +
+r_37.c popt -d -l
+r_37.c popt + -d -l
+r_30.c popt -l
+r_30.c popt -d
+r_30.c popt +
+r_30.c popt -d -l
+r_30.c popt + -d -l
+r_19.c popt -l
+r_19.c popt -d
+r_19.c popt +
+r_19.c popt -d -l
+r_19.c popt + -d -l

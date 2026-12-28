@@ -1,0 +1,10 @@
+t MODULE
+GLOBAL
+tproc tproc PROCEDURE
+ENTRY
+	:= z 
+	ELSE
+	ELSE
+	FI
+END tproc
+END t

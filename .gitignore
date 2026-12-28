@@ -5,10 +5,8 @@
 **/__pycache__
 **/*.o
 **/a.out
-/.corpus/
 /.matrix/
 .DS_Store
-/compare/*/.lock
 /src/common/cmd/cc/cparse/cgram1.c
 /src/wega/uts/conf/BOOTLIB
 /src/wega/uts/conf/boot
@@ -25,3 +23,10 @@
 __pycache__/
 /build
 vdef
+
+# the test files of the corpora, made once (compare/objects/make.sh)
+!/compare/objects/out/**
+/compare/compiler/build/
+/compare/compiler/tools/.*.pickle
+/.corpus/
+/compare/*/fnc.last

@@ -1,0 +1,99 @@
+constaddr.c gopt -5X
+g_ptr.c gopt -5dfta
+g_ptr.c gopt -3ddffttaa
+g_ptr.c gopt -4dddfffffftttaaa
+g_ptr.c gopt -5b
+g_ptr.c gopt -5r
+g_ptr.c gopt -5s
+g_ptr.c gopt -2l
+g_ptr.c gopt -Z -5dfta
+g_ptr.c gopt -Z -3ddffttaa
+g_ptr.c gopt -Z -4dddfffffftttaaa
+g_ptr.c gopt -Z -5b
+g_ptr.c gopt -Z -5r
+g_ptr.c gopt -Z -5s
+g_ptr.c gopt -Z -2l
+g_stmt.c gopt -5dfta
+g_stmt.c gopt -3ddffttaa
+g_stmt.c gopt -4dddfffffftttaaa
+g_stmt.c gopt -5b
+g_stmt.c gopt -5r
+g_stmt.c gopt -5s
+g_stmt.c gopt -2l
+g_stmt.c gopt -Z -5dfta
+g_stmt.c gopt -Z -3ddffttaa
+g_stmt.c gopt -Z -4dddfffffftttaaa
+g_stmt.c gopt -Z -5b
+g_stmt.c gopt -Z -5r
+g_stmt.c gopt -Z -5s
+g_stmt.c gopt -Z -2l
+z1_1.c gopt -5dfta
+z1_1.c gopt -3ddffttaa
+z1_1.c gopt -4dddfffffftttaaa
+z1_1.c gopt -5b
+z1_1.c gopt -5r
+z1_1.c gopt -5s
+z1_1.c gopt -2l
+z1_1.c gopt -Z -5dfta
+z1_1.c gopt -Z -3ddffttaa
+z1_1.c gopt -Z -4dddfffffftttaaa
+z1_1.c gopt -Z -5b
+z1_1.c gopt -Z -5r
+z1_1.c gopt -Z -5s
+z1_1.c gopt -Z -2l
+z1_10.c gopt -5dfta
+z1_10.c gopt -3ddffttaa
+z1_10.c gopt -4dddfffffftttaaa
+z1_10.c gopt -5b
+z1_10.c gopt -5r
+z1_10.c gopt -5s
+z1_10.c gopt -2l
+z1_10.c gopt -Z -5dfta
+z1_10.c gopt -Z -3ddffttaa
+z1_10.c gopt -Z -4dddfffffftttaaa
+z1_10.c gopt -Z -5b
+z1_10.c gopt -Z -5r
+z1_10.c gopt -Z -5s
+z1_10.c gopt -Z -2l
+z1_11.c gopt -5dfta
+z1_11.c gopt -3ddffttaa
+z1_11.c gopt -4dddfffffftttaaa
+z1_11.c gopt -5b
+z1_11.c gopt -5r
+z1_11.c gopt -5s
+z1_11.c gopt -2l
+z1_11.c gopt -Z -5dfta
+z1_11.c gopt -Z -3ddffttaa
+z1_11.c gopt -Z -4dddfffffftttaaa
+z1_11.c gopt -Z -5b
+z1_11.c gopt -Z -5r
+z1_11.c gopt -Z -5s
+z1_11.c gopt -Z -2l
+z1_115.c gopt -5dfta
+z1_115.c gopt -3ddffttaa
+z1_115.c gopt -4dddfffffftttaaa
+z1_115.c gopt -5b
+z1_115.c gopt -5r
+z1_115.c gopt -5s
+z1_115.c gopt -2l
+z1_115.c gopt -Z -5dfta
+z1_115.c gopt -Z -3ddffttaa
+z1_115.c gopt -Z -4dddfffffftttaaa
+z1_115.c gopt -Z -5b
+z1_115.c gopt -Z -5r
+z1_115.c gopt -Z -5s
+z1_115.c gopt -Z -2l
+z1_121.c gopt -5dfta
+z1_121.c gopt -3ddffttaa
+z1_121.c gopt -4dddfffffftttaaa
+z1_121.c gopt -5b
+z1_121.c gopt -5r
+z1_121.c gopt -5s
+z1_121.c gopt -2l
+z1_121.c gopt -Z -5dfta
+z1_121.c gopt -Z -3ddffttaa
+z1_121.c gopt -Z -4dddfffffftttaaa
+z1_121.c gopt -Z -5b
+z1_121.c gopt -Z -5r
+z1_121.c gopt -Z -5s
+z1_121.c gopt -Z -2l

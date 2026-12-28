@@ -1,0 +1,9 @@
+t MODULE
+GLOBAL
+tproc PROCEDURE
+ENTRY
+	DO
+	EXIT FROM nolab
+	OD
+END tproc
+END t

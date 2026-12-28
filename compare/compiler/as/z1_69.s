@@ -1,0 +1,32 @@
+t MODULE
+CONSTANT
+  100 := 7
+TYPE
+  REC RECORD [a b BYTE w WORD]
+EXTERNAL
+  ext WORD
+GLOBAL
+  wv WORD
+  arr ARRAY [4 WORD]
+  arr2 ARRAY [2 3 BYTE]
+  rec REC
+  a1 ARRAY [4 WORD
+  a2 ARRAY [4 * WORD]
+  a3 ARRAY [* ARRAY [* BYTE]] := ['ab']
+  a4 RECORD [f ARRAY [* BYTE]] := ['ab']
+  a5 ARRAY [0 WORD]
+  a6 ARRAY [-1 WORD]
+  a7 ARRAY [ext WORD]
+  a8 ARRAY [4]
+  a9 RECORD [f WORD
+  a10 RECORD []
+  a11 ARRAY [* WORD]
+  a12 ARRAY [70000 WORD]
+  a13 ARRAY [2 2 2 2 2 2 2 2 2 BYTE]
+GLOBAL
+tproc PROCEDURE
+ENTRY
+
+  ret
+END tproc
+END t

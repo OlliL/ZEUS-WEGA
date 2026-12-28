@@ -1,0 +1,48 @@
+macros.c cpp macros.c
+macros.c cpp -P macros.c
+macros.c cpp -C macros.c
+macros.c cpp -B macros.c
+macros.c cpp -R macros.c out
+macros.c cpp 
+macro-bad.c cpp macro-bad.c
+cond.c cpp cond.c
+cond.c cpp -DA=0 -DB -Uunix cond.c
+cond-bad.c cpp cond-bad.c
+include.c cpp include.c
+include.c cpp -Isub include.c
+include.c cpp -Isub -I. include.c
+line.c cpp line.c
+line.c cpp -P line.c
+line.c cpp -C line.c
+line.c cpp -B line.c
+line.c cpp -R line.c out
+line.c cpp 
+text.c cpp text.c
+text.c cpp -P text.c
+text.c cpp -C text.c
+text.c cpp -B text.c
+text.c cpp -R text.c out
+text.c cpp 
+deep.c cpp deep.c
+options.c cpp -DA options.c
+options.c cpp -DA=2 -DB=A options.c
+options.c cpp -D options.c
+options.c cpp -UA -DA options.c
+options.c cpp -Uunix options.c
+options.c cpp -E options.c
+options.c cpp -x options.c
+options.c cpp - options.c
+options.c cpp nofile
+options.c cpp options.c /nodir/out
+options.c cpp options.c out extra
+options.c cpp -I1 -I2 -I3 -I4 -I5 -I6 -I7 -I8 -I9 -I10 options.c
+options.c cpp -DX0 -DX1 -DX2 -DX3 -DX4 -DX5 -DX6 -DX7 -DX8 -DX9 -DX10 -DX11 -DX12 -DX13 -DX14 -DX15 -DX16 -DX17 -DX18 -DX19 options.c
+options.c cpp -UX0 -UX1 -UX2 -UX3 -UX4 -UX5 -UX6 -UX7 -UX8 -UX9 -UX10 -UX11 -UX12 -UX13 -UX14 -UX15 -UX16 -UX17 -UX18 -UX19 options.c
+options.c cpp '-DF(x)=x+x' options.c
+options.c cpp '-DA b' options.c
+many.c cpp many.c
+arg.c cpp arg.c
+long.c cpp long.c
+params.c cpp params.c
+names.c cpp names.c
+grow.c cpp grow.c
