@@ -76,7 +76,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | done 2026-12-28 (the time of the first `man` in MAME open) |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | **active**: step 1, the issues sorted |
 | 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | open (after 310) |
-| 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 315) |
+| 318 | [ZEUS/WEGA 3.3: what 310 put off](318-collected.md) | open (after 315) |
+| 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 318) |
 | 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | open (the last one) |
 
 2026-12-28 (owner): 304, 306 and 308 one after the other, a full checkall released for each; then a pause before 310: the branch `zeus40` takes over the state of `zeus33` first.

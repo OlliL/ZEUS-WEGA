@@ -1,0 +1,24 @@
+# 318 ZEUS/WEGA 3.3: what 310 put off
+
+## Status
+
+open; after 315, before 320 (owner 2026-12-28).
+
+## Goal
+
+The faults found in 310 that are too large to be mended on the way are taken up here, together. 310 enters them in the list; nothing else is planned in advance.
+
+## Done when
+
+- Every entry of the list is mended (ISS-3), or the owner has decided that it stays, and `CHANGELOG.md` says so when a user can notice it.
+
+## The list
+
+1. [ ] **gopt, `-O3`, `-O4`, `-O5`: wrong results in ordinary programs with nested loops** (issue #818). Measured 2026-12-28 with 40 random programs against gcc: without `-O`, `-O1` and `-O2` all right, `-O3` 0 of cc and 4 of scc, `-O4` 24 and
+   25, `-O5` 1 and 1. The system is not built with these levels. Found so far: `propagate()` (reg2.c) leaves out the load of a register at the head of a loop. A pass over the edges between the blocks (load and save where the
+   way in does not bring the variable) mends that cause; it is a comment of the issue, not in the tree: with it 4 to 9 of the 40 programs stop with "cannot recreate tree". `-O4` has causes of its own (loops).
+   The generator is `compare/ccrun/mkrandom.py`. `NOLEVEL` in `compare/ccrun/corpus.py` names what is left out until then.
+
+## Log
+
+- 2026-12-28: planned (owner), with #818 as the first entry.
