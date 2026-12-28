@@ -119,5 +119,5 @@ Behaviour that is meant, or that of the program it comes from:
 
 Open until it is run on a Mac: #585 (`make -C host release`).
 
-Not for 3.3 but for ZEUS 4.0 (label `version:4.0`, owner 2026-12-28), left alone here: #758 (adb and the larger user structure of the network kernel), #759 (the search in the list of free buffers).
+Not for 3.3 but for ZEUS 4.0 (label `version:4.0`, owner 2026-12-28), left alone here: #834 (kernel: names that agree in their first 8 characters, mended in the branch `zeus40`), #758 (adb and the larger user structure of the network kernel), #759 (the search in the list of free buffers).
 
