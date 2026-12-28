@@ -1069,7 +1069,7 @@ prcgraph()
 	for (i = 0; i < nnodes; i++) {
 		printf("// node number = %d, ", GF(i, 0, int));
 		propnd(&GF(i, 2, struct quad *)->c);
-		printf("quadno = %X,", GF(i, 2, struct quad *));
+		printf("line = %d,", GF(i, 2, struct quad *)->pos.line);
 		printf("\n");
 	}
 	for (p = cgraph; p != 0; p = p->link) {

@@ -1000,7 +1000,7 @@ void prcgraph(void)
 	for (i = 0; i < nnodes; i++) {
 		printf("// node number = %d, ", gnodes[i].x0);
 		propnd(&gnodes[i].q->c);
-		printf("quadno = %X,", (unsigned)(uintptr_t)(gnodes[i].q));
+		printf("line = %d,", gnodes[i].q->pos.line);
 		printf("\n");
 	}
 	for (p = cgraph; p != 0; p = p->link) {

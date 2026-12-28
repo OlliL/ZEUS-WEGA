@@ -83,8 +83,10 @@ genquads(p)
 				addquad(QSPR, 0L, 0L, 0L);
 				if (p->in.right->in.op == STARG) {
 					*p1 = *operand(p->in.right->in.left);
+					p2->w0 = INT;
 					p2->b2 = OAICON;
 					p2->w4 = p->in.right->stn.stsize;
+					p3->w0 = INT;
 					p3->b2 = OAICON;
 					p3->w4 = p->in.right->stn.stalign;
 					q = addquad(QPARV, p1, p2, p3);
@@ -110,6 +112,7 @@ genquads(p)
 	switch (p->in.op) {
 	case CALL: case UNARY CALL: case STCALL: case UNARY STCALL:
 		p2 = &s2;
+		p2->w0 = 0;
 		p2->b2 = OANAME;
 		p2->w4 = 0;
 		if (nest != 1) {
@@ -421,8 +424,10 @@ cmwalk(p)
 			addquad(QSPR, 0L, 0L, 0L);
 			if (p->in.left->in.op == STARG) {
 				r = operand(p->in.left->in.left);
+				p1->w0 = INT;
 				p1->b2 = OAICON;
 				p1->w4 = p->in.left->stn.stsize;
+				p2->w0 = INT;
 				p2->b2 = OAICON;
 				p2->w4 = p->in.left->stn.stalign;
 				q = addquad(QPARV, r, p1, p2);
@@ -434,8 +439,10 @@ cmwalk(p)
 		}
 		if (p->in.right->in.op == STARG) {
 			r = operand(p->in.right->in.left);
+			p1->w0 = INT;
 			p1->b2 = OAICON;
 			p1->w4 = p->in.right->stn.stsize;
+			p2->w0 = INT;
 			p2->b2 = OAICON;
 			p2->w4 = p->in.right->stn.stalign;
 			q = addquad(QPARV, r, p1, p2);
@@ -633,18 +640,21 @@ addquad(op, a, b, c)
 	q->f6 = 0;
 	q->f5 = 0;
 	q->f0 = 0;
-	if (c == 0)
+	if (c == 0) {
 		q->c.b2 = OANONE;
-	else
+		q->c.w0 = 0;
+	} else
 		q->c = *c;
 	q->c.fl = 0;
-	if (a == 0)
+	if (a == 0) {
 		q->a.b2 = OANONE;
-	else
+		q->a.w0 = 0;
+	} else
 		q->a = *a;
-	if (b == 0)
+	if (b == 0) {
 		q->b.b2 = OANONE;
-	else
+		q->b.w0 = 0;
+	} else
 		q->b = *b;
 	q->pos = curpos;
 	q->next = 0;
@@ -685,18 +695,21 @@ insertquad(op, a, b, c, where)
 	q->f4 = 0;
 	q->f6 = 0;
 	q->f5 = 0;
-	if (c == 0)
+	if (c == 0) {
 		q->c.b2 = OANONE;
-	else
+		q->c.w0 = 0;
+	} else
 		q->c = *c;
 	q->c.fl = 0;
-	if (a == 0)
+	if (a == 0) {
 		q->a.b2 = OANONE;
-	else
+		q->a.w0 = 0;
+	} else
 		q->a = *a;
-	if (b == 0)
+	if (b == 0) {
 		q->b.b2 = OANONE;
-	else
+		q->b.w0 = 0;
+	} else
 		q->b = *b;
 	q->pos = curpos;
 	if (where) {

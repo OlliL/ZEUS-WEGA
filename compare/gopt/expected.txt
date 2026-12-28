@@ -6165,10 +6165,10 @@ step 3 gopt: exit=0
  //    STORE	T13(PTR strty)	noop(undef)	q(PTR strty)	(line 5)
  //      ADD	p(PTR strty)	18(int)	T15(PTR strty)	(line 5)
  //    STORE	T15(PTR strty)	noop(undef)	p(PTR strty)	(line 5)
- //     CALL	rs(FTN strty)	T16(PTR strty)	GLOBAL(int)	(line 5)
+ //     CALL	rs(FTN strty)	T16(PTR strty)	GLOBAL(undef)	(line 5)
  //     MOVE	T16(PTR strty)	2(PTR char)	x(PTR strty)	(line 5)
- //     CALL	rs(FTN strty)	T18(PTR strty)	GLOBAL(int)	(line 5)
- //     CALL	rp(FTN PTR strty)	T21(PTR strty)	GLOBAL(int)	(line 5)
+ //     CALL	rs(FTN strty)	T18(PTR strty)	GLOBAL(undef)	(line 5)
+ //     CALL	rp(FTN PTR strty)	T21(PTR strty)	GLOBAL(undef)	(line 5)
  //   ADDFLD	T21(PTR strty)	a(int)	T22(PTR int)	(line 5)
  //    STORE	1(int)	noop(undef)	T22(PTR int)	(line 5)
  //     ADDR	sa(strty)	noop(undef)	B7(PTR strty)	(line 5)
@@ -6876,7 +6876,7 @@ step 3 gopt: exit=0
  //     ADDR	g(FTN int)	noop(undef)	B1(PTR FTN int)	(line 7)
  //    STORE	B1(PTR FTN int)	noop(undef)	fp(PTR FTN int)	(line 7)
  //    STORE	B1(PTR FTN int)	noop(undef)	fp(PTR FTN int)	(line 7)
- //     CALL	fp(PTR FTN int)	T3(int)	GLOBAL(ARY ARY ARY ARY ARY ARY ulong)	(line 7)
+ //     CALL	fp(PTR FTN int)	T3(int)	GLOBAL(undef)	(line 7)
  //    STORE	T3(int)	noop(undef)	i(int)	(line 7)
  //     ADDR	g(FTN int)	noop(undef)	B3(PTR FTN int)	(line 7)
  //     ADDR	im(ARY int)	noop(undef)	B4(PTR ARY int)	(line 7)
@@ -6889,38 +6889,38 @@ step 3 gopt: exit=0
  //     PARV	2(long)	noop(undef)	noop(undef)	(line 7)
  //     PARV	99(int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T10(PTR char)	noop(undef)	noop(undef)	(line 7)
- //     PARV	B7(PTR strty)	18(?)	2(int)	(line 7)
+ //     PARV	B7(PTR strty)	18(int)	2(int)	(line 7)
  //     PARV	B7(PTR strty)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B6(PTR int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B5(PTR int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B3(PTR FTN int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	1.500000(double)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	fp(PTR FTN int)	T11(int)	GLOBAL(PTR FTN int)	(line 7)
+ //     CALL	fp(PTR FTN int)	T11(int)	GLOBAL(undef)	(line 7)
  //    STORE	T11(int)	noop(undef)	i(int)	(line 7)
- //     CALL	g(FTN int)	T12(int)	GLOBAL(farg)	(line 7)
- //     CALL	g(FTN int)	T13(int)	GLOBAL(farg)	(line 7)
+ //     CALL	g(FTN int)	T12(int)	GLOBAL(undef)	(line 7)
+ //     CALL	g(FTN int)	T13(int)	GLOBAL(undef)	(line 7)
  //      ADD	T12(int)	T13(int)	T14(int)	(line 7)
  //    STORE	T14(int)	noop(undef)	i(int)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	2(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	T15(int)	GLOBAL(FTN int)	(line 7)
+ //     CALL	g(FTN int)	T15(int)	GLOBAL(undef)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	1(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	T16(int)	GLOBAL(FTN int)	(line 7)
+ //     CALL	g(FTN int)	T16(int)	GLOBAL(undef)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T16(int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T15(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	noop(int)	GLOBAL(FTN int)	(line 7)
- //     CALL	h(FTN PTR int)	T17(PTR int)	GLOBAL(farg)	(line 7)
+ //     CALL	g(FTN int)	noop(int)	GLOBAL(undef)	(line 7)
+ //     CALL	h(FTN PTR int)	T17(PTR int)	GLOBAL(undef)	(line 7)
  //    STORE	T17(PTR int)	noop(undef)	ip(PTR int)	(line 7)
- //     CALL	h(FTN PTR int)	T18(PTR int)	GLOBAL(?)	(line 7)
+ //     CALL	h(FTN PTR int)	T18(PTR int)	GLOBAL(undef)	(line 7)
  //      IDR	T18(PTR int)	noop(undef)	T19(int)	(line 7)
  //    STORE	T19(int)	noop(undef)	i(int)	(line 7)
- //     CALL	h(FTN PTR int)	T20(PTR int)	GLOBAL(?)	(line 7)
+ //     CALL	h(FTN PTR int)	T20(PTR int)	GLOBAL(undef)	(line 7)
  //    INDEX	T20(PTR int)	4(int)	T21(PTR int)	(line 7)
  //      IDR	T21(PTR int)	noop(undef)	T22(int)	(line 7)
  //    STORE	T22(int)	noop(undef)	i(int)	(line 7)
@@ -6937,7 +6937,7 @@ step 3 gopt: exit=0
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	i(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	S0(PTR FTN int)	noop(int)	GLOBAL(PTR FTN int)	(line 7)
+ //     CALL	S0(PTR FTN int)	noop(int)	GLOBAL(undef)	(line 7)
  //    STORE	ip(int)	noop(undef)	i(int)	(line 7)
  //    STORE	i(PTR int)	noop(undef)	ip(PTR int)	(line 7)
  //    STORE	p(PTR char)	noop(undef)	cp(PTR char)	(line 7)
@@ -6949,7 +6949,7 @@ step 3 gopt: exit=0
  //    STORE	6(int)	noop(undef)	i(int)	(line 7)
  //    STORE	2(int)	noop(undef)	i(int)	(line 7)
  //    STORE	2(int)	noop(undef)	i(int)	(line 7)
- //     CALL	g(FTN int)	noop(undef)	GLOBAL(int)	(line 7)
+ //     CALL	g(FTN int)	noop(undef)	GLOBAL(undef)	(line 7)
  //   EBLOCK	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //   BBLOCK	4
  //    LABEL	52(farg)	noop(undef)	noop(undef)	(line 7)
@@ -7242,7 +7242,7 @@ step 3 gopt: exit=0
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 8)
  //     PARV	T34(PTR char)	noop(undef)	noop(undef)	(line 8)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 8)
- //     CALL	asm(FTN int)	noop(int)	GLOBAL(FTN int)	(line 8)
+ //     CALL	asm(FTN int)	noop(int)	GLOBAL(undef)	(line 8)
  //   ADDFLD	p(PTR strty)	a(int)	B31(PTR int)	(line 8)
  //      IDR	B31(PTR int)	noop(undef)	B32(int)	(line 8)
  //      RET	B32(int)	noop(undef)	noop(int)	(line 8)
@@ -9593,10 +9593,10 @@ step 6 gopt: exit=0
  //    STORE	T13(PTR strty)	noop(undef)	q(PTR strty)	(line 5)
  //      ADD	p(PTR strty)	18(int)	T15(PTR strty)	(line 5)
  //    STORE	T15(PTR strty)	noop(undef)	p(PTR strty)	(line 5)
- //     CALL	rs(FTN strty)	T16(PTR strty)	GLOBAL(int)	(line 5)
+ //     CALL	rs(FTN strty)	T16(PTR strty)	GLOBAL(undef)	(line 5)
  //     MOVE	T16(PTR strty)	2(PTR char)	x(PTR strty)	(line 5)
- //     CALL	rs(FTN strty)	T18(PTR strty)	GLOBAL(int)	(line 5)
- //     CALL	rp(FTN PTR strty)	T21(PTR strty)	GLOBAL(int)	(line 5)
+ //     CALL	rs(FTN strty)	T18(PTR strty)	GLOBAL(undef)	(line 5)
+ //     CALL	rp(FTN PTR strty)	T21(PTR strty)	GLOBAL(undef)	(line 5)
  //   ADDFLD	T21(PTR strty)	a(int)	T22(PTR int)	(line 5)
  //    STORE	1(int)	noop(undef)	T22(PTR int)	(line 5)
  //     ADDR	sa(strty)	noop(undef)	B7(PTR strty)	(line 5)
@@ -10286,7 +10286,7 @@ step 6 gopt: exit=0
  //     ADDR	g(FTN int)	noop(undef)	B1(PTR FTN int)	(line 7)
  //    STORE	B1(PTR FTN int)	noop(undef)	fp(PTR FTN int)	(line 7)
  //    STORE	B1(PTR FTN int)	noop(undef)	fp(PTR FTN int)	(line 7)
- //     CALL	fp(PTR FTN int)	T3(int)	GLOBAL(ARY ARY ARY ARY ARY ARY ulong)	(line 7)
+ //     CALL	fp(PTR FTN int)	T3(int)	GLOBAL(undef)	(line 7)
  //    STORE	T3(int)	noop(undef)	i(int)	(line 7)
  //     ADDR	g(FTN int)	noop(undef)	B3(PTR FTN int)	(line 7)
  //     ADDR	im(ARY int)	noop(undef)	B4(PTR ARY int)	(line 7)
@@ -10299,38 +10299,38 @@ step 6 gopt: exit=0
  //     PARV	2(long)	noop(undef)	noop(undef)	(line 7)
  //     PARV	99(int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T10(PTR char)	noop(undef)	noop(undef)	(line 7)
- //     PARV	B7(PTR strty)	18(?)	2(int)	(line 7)
+ //     PARV	B7(PTR strty)	18(int)	2(int)	(line 7)
  //     PARV	B7(PTR strty)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B6(PTR int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B5(PTR int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B3(PTR FTN int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	1.500000(double)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	fp(PTR FTN int)	T11(int)	GLOBAL(PTR FTN int)	(line 7)
+ //     CALL	fp(PTR FTN int)	T11(int)	GLOBAL(undef)	(line 7)
  //    STORE	T11(int)	noop(undef)	i(int)	(line 7)
- //     CALL	g(FTN int)	T12(int)	GLOBAL(farg)	(line 7)
- //     CALL	g(FTN int)	T13(int)	GLOBAL(farg)	(line 7)
+ //     CALL	g(FTN int)	T12(int)	GLOBAL(undef)	(line 7)
+ //     CALL	g(FTN int)	T13(int)	GLOBAL(undef)	(line 7)
  //      ADD	T12(int)	T13(int)	T14(int)	(line 7)
  //    STORE	T14(int)	noop(undef)	i(int)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	2(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	T15(int)	GLOBAL(FTN int)	(line 7)
+ //     CALL	g(FTN int)	T15(int)	GLOBAL(undef)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	1(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	T16(int)	GLOBAL(FTN int)	(line 7)
+ //     CALL	g(FTN int)	T16(int)	GLOBAL(undef)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T16(int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T15(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	noop(int)	GLOBAL(FTN int)	(line 7)
- //     CALL	h(FTN PTR int)	T17(PTR int)	GLOBAL(farg)	(line 7)
+ //     CALL	g(FTN int)	noop(int)	GLOBAL(undef)	(line 7)
+ //     CALL	h(FTN PTR int)	T17(PTR int)	GLOBAL(undef)	(line 7)
  //    STORE	T17(PTR int)	noop(undef)	ip(PTR int)	(line 7)
- //     CALL	h(FTN PTR int)	T18(PTR int)	GLOBAL(?)	(line 7)
+ //     CALL	h(FTN PTR int)	T18(PTR int)	GLOBAL(undef)	(line 7)
  //      IDR	T18(PTR int)	noop(undef)	T19(int)	(line 7)
  //    STORE	T19(int)	noop(undef)	i(int)	(line 7)
- //     CALL	h(FTN PTR int)	T20(PTR int)	GLOBAL(?)	(line 7)
+ //     CALL	h(FTN PTR int)	T20(PTR int)	GLOBAL(undef)	(line 7)
  //    INDEX	T20(PTR int)	4(int)	T21(PTR int)	(line 7)
  //      IDR	T21(PTR int)	noop(undef)	T22(int)	(line 7)
  //    STORE	T22(int)	noop(undef)	i(int)	(line 7)
@@ -10347,7 +10347,7 @@ step 6 gopt: exit=0
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	i(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	S0(PTR FTN int)	noop(int)	GLOBAL(PTR FTN int)	(line 7)
+ //     CALL	S0(PTR FTN int)	noop(int)	GLOBAL(undef)	(line 7)
  //    STORE	ip(int)	noop(undef)	i(int)	(line 7)
  //    STORE	i(PTR int)	noop(undef)	ip(PTR int)	(line 7)
  //    STORE	p(PTR char)	noop(undef)	cp(PTR char)	(line 7)
@@ -10359,7 +10359,7 @@ step 6 gopt: exit=0
  //    STORE	6(int)	noop(undef)	i(int)	(line 7)
  //    STORE	2(int)	noop(undef)	i(int)	(line 7)
  //    STORE	2(int)	noop(undef)	i(int)	(line 7)
- //     CALL	g(FTN int)	noop(undef)	GLOBAL(int)	(line 7)
+ //     CALL	g(FTN int)	noop(undef)	GLOBAL(undef)	(line 7)
  //   EBLOCK	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //   BBLOCK	4
  //    LABEL	52(farg)	noop(undef)	noop(undef)	(line 7)
@@ -10652,7 +10652,7 @@ step 6 gopt: exit=0
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 8)
  //     PARV	T34(PTR char)	noop(undef)	noop(undef)	(line 8)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 8)
- //     CALL	asm(FTN int)	noop(int)	GLOBAL(FTN int)	(line 8)
+ //     CALL	asm(FTN int)	noop(int)	GLOBAL(undef)	(line 8)
  //   ADDFLD	p(PTR strty)	a(int)	B31(PTR int)	(line 8)
  //      IDR	B31(PTR int)	noop(undef)	B32(int)	(line 8)
  //      RET	B32(int)	noop(undef)	noop(int)	(line 8)
@@ -18587,10 +18587,10 @@ step 3 gopt: exit=0
  //    STORE	T13(PTR strty)	noop(undef)	q(PTR strty)	(line 5)
  //      ADD	p(PTR strty)	20(int)	T15(PTR strty)	(line 5)
  //    STORE	T15(PTR strty)	noop(undef)	p(PTR strty)	(line 5)
- //     CALL	rs(FTN strty)	T16(PTR strty)	GLOBAL(int)	(line 5)
+ //     CALL	rs(FTN strty)	T16(PTR strty)	GLOBAL(undef)	(line 5)
  //     MOVE	T16(PTR strty)	2(PTR int)	x(PTR strty)	(line 5)
- //     CALL	rs(FTN strty)	T18(PTR strty)	GLOBAL(int)	(line 5)
- //     CALL	rp(FTN PTR strty)	T21(PTR strty)	GLOBAL(int)	(line 5)
+ //     CALL	rs(FTN strty)	T18(PTR strty)	GLOBAL(undef)	(line 5)
+ //     CALL	rp(FTN PTR strty)	T21(PTR strty)	GLOBAL(undef)	(line 5)
  //   ADDFLD	T21(PTR strty)	a(int)	T22(PTR int)	(line 5)
  //    STORE	1(int)	noop(undef)	T22(PTR int)	(line 5)
  //     ADDR	sa(strty)	noop(undef)	B7(PTR strty)	(line 5)
@@ -19298,7 +19298,7 @@ step 3 gopt: exit=0
  //     ADDR	g(FTN int)	noop(undef)	B1(PTR FTN int)	(line 7)
  //    STORE	B1(PTR FTN int)	noop(undef)	fp(PTR FTN int)	(line 7)
  //    STORE	B1(PTR FTN int)	noop(undef)	fp(PTR FTN int)	(line 7)
- //     CALL	fp(PTR FTN int)	T3(int)	GLOBAL(ARY ARY ARY ARY ARY ARY ulong)	(line 7)
+ //     CALL	fp(PTR FTN int)	T3(int)	GLOBAL(undef)	(line 7)
  //    STORE	T3(int)	noop(undef)	i(int)	(line 7)
  //     ADDR	g(FTN int)	noop(undef)	B3(PTR FTN int)	(line 7)
  //     ADDR	im(ARY int)	noop(undef)	B4(PTR ARY int)	(line 7)
@@ -19311,38 +19311,38 @@ step 3 gopt: exit=0
  //     PARV	2(long)	noop(undef)	noop(undef)	(line 7)
  //     PARV	99(int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T10(PTR char)	noop(undef)	noop(undef)	(line 7)
- //     PARV	B7(PTR strty)	20(?)	2(int)	(line 7)
+ //     PARV	B7(PTR strty)	20(int)	2(int)	(line 7)
  //     PARV	B7(PTR strty)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B6(PTR int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B5(PTR int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B3(PTR FTN int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	1.500000(double)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	fp(PTR FTN int)	T11(int)	GLOBAL(PTR FTN int)	(line 7)
+ //     CALL	fp(PTR FTN int)	T11(int)	GLOBAL(undef)	(line 7)
  //    STORE	T11(int)	noop(undef)	i(int)	(line 7)
- //     CALL	g(FTN int)	T12(int)	GLOBAL(farg)	(line 7)
- //     CALL	g(FTN int)	T13(int)	GLOBAL(farg)	(line 7)
+ //     CALL	g(FTN int)	T12(int)	GLOBAL(undef)	(line 7)
+ //     CALL	g(FTN int)	T13(int)	GLOBAL(undef)	(line 7)
  //      ADD	T12(int)	T13(int)	T14(int)	(line 7)
  //    STORE	T14(int)	noop(undef)	i(int)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	2(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	T15(int)	GLOBAL(FTN int)	(line 7)
+ //     CALL	g(FTN int)	T15(int)	GLOBAL(undef)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	1(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	T16(int)	GLOBAL(FTN int)	(line 7)
+ //     CALL	g(FTN int)	T16(int)	GLOBAL(undef)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T16(int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T15(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	noop(int)	GLOBAL(FTN int)	(line 7)
- //     CALL	h(FTN PTR int)	T17(PTR int)	GLOBAL(farg)	(line 7)
+ //     CALL	g(FTN int)	noop(int)	GLOBAL(undef)	(line 7)
+ //     CALL	h(FTN PTR int)	T17(PTR int)	GLOBAL(undef)	(line 7)
  //    STORE	T17(PTR int)	noop(undef)	ip(PTR int)	(line 7)
- //     CALL	h(FTN PTR int)	T18(PTR int)	GLOBAL(?)	(line 7)
+ //     CALL	h(FTN PTR int)	T18(PTR int)	GLOBAL(undef)	(line 7)
  //      IDR	T18(PTR int)	noop(undef)	T19(int)	(line 7)
  //    STORE	T19(int)	noop(undef)	i(int)	(line 7)
- //     CALL	h(FTN PTR int)	T20(PTR int)	GLOBAL(?)	(line 7)
+ //     CALL	h(FTN PTR int)	T20(PTR int)	GLOBAL(undef)	(line 7)
  //    INDEX	T20(PTR int)	4(int)	T21(PTR int)	(line 7)
  //      IDR	T21(PTR int)	noop(undef)	T22(int)	(line 7)
  //    STORE	T22(int)	noop(undef)	i(int)	(line 7)
@@ -19359,7 +19359,7 @@ step 3 gopt: exit=0
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	i(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	S0(PTR FTN int)	noop(int)	GLOBAL(PTR FTN int)	(line 7)
+ //     CALL	S0(PTR FTN int)	noop(int)	GLOBAL(undef)	(line 7)
  //     CONV	ip(PTR int)	noop(undef)	T24(int)	(line 7)
  //    STORE	T24(int)	noop(undef)	i(int)	(line 7)
  //     CONV	i(int)	noop(undef)	T25(PTR int)	(line 7)
@@ -19373,7 +19373,7 @@ step 3 gopt: exit=0
  //    STORE	12(int)	noop(undef)	i(int)	(line 7)
  //    STORE	4(int)	noop(undef)	i(int)	(line 7)
  //    STORE	4(int)	noop(undef)	i(int)	(line 7)
- //     CALL	g(FTN int)	noop(undef)	GLOBAL(int)	(line 7)
+ //     CALL	g(FTN int)	noop(undef)	GLOBAL(undef)	(line 7)
  //   EBLOCK	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //   BBLOCK	4
  //    LABEL	52(farg)	noop(undef)	noop(undef)	(line 7)
@@ -19668,7 +19668,7 @@ step 3 gopt: exit=0
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 8)
  //     PARV	T34(PTR char)	noop(undef)	noop(undef)	(line 8)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 8)
- //     CALL	asm(FTN int)	noop(int)	GLOBAL(FTN int)	(line 8)
+ //     CALL	asm(FTN int)	noop(int)	GLOBAL(undef)	(line 8)
  //   ADDFLD	p(PTR strty)	a(int)	B31(PTR int)	(line 8)
  //      IDR	B31(PTR int)	noop(undef)	B32(int)	(line 8)
  //      RET	B32(int)	noop(undef)	noop(int)	(line 8)
@@ -22033,10 +22033,10 @@ step 6 gopt: exit=0
  //    STORE	T13(PTR strty)	noop(undef)	q(PTR strty)	(line 5)
  //      ADD	p(PTR strty)	20(int)	T15(PTR strty)	(line 5)
  //    STORE	T15(PTR strty)	noop(undef)	p(PTR strty)	(line 5)
- //     CALL	rs(FTN strty)	T16(PTR strty)	GLOBAL(int)	(line 5)
+ //     CALL	rs(FTN strty)	T16(PTR strty)	GLOBAL(undef)	(line 5)
  //     MOVE	T16(PTR strty)	2(PTR int)	x(PTR strty)	(line 5)
- //     CALL	rs(FTN strty)	T18(PTR strty)	GLOBAL(int)	(line 5)
- //     CALL	rp(FTN PTR strty)	T21(PTR strty)	GLOBAL(int)	(line 5)
+ //     CALL	rs(FTN strty)	T18(PTR strty)	GLOBAL(undef)	(line 5)
+ //     CALL	rp(FTN PTR strty)	T21(PTR strty)	GLOBAL(undef)	(line 5)
  //   ADDFLD	T21(PTR strty)	a(int)	T22(PTR int)	(line 5)
  //    STORE	1(int)	noop(undef)	T22(PTR int)	(line 5)
  //     ADDR	sa(strty)	noop(undef)	B7(PTR strty)	(line 5)
@@ -22744,7 +22744,7 @@ step 6 gopt: exit=0
  //     ADDR	g(FTN int)	noop(undef)	B1(PTR FTN int)	(line 7)
  //    STORE	B1(PTR FTN int)	noop(undef)	fp(PTR FTN int)	(line 7)
  //    STORE	B1(PTR FTN int)	noop(undef)	fp(PTR FTN int)	(line 7)
- //     CALL	fp(PTR FTN int)	T3(int)	GLOBAL(ARY ARY ARY ARY ARY ARY ulong)	(line 7)
+ //     CALL	fp(PTR FTN int)	T3(int)	GLOBAL(undef)	(line 7)
  //    STORE	T3(int)	noop(undef)	i(int)	(line 7)
  //     ADDR	g(FTN int)	noop(undef)	B3(PTR FTN int)	(line 7)
  //     ADDR	im(ARY int)	noop(undef)	B4(PTR ARY int)	(line 7)
@@ -22757,38 +22757,38 @@ step 6 gopt: exit=0
  //     PARV	2(long)	noop(undef)	noop(undef)	(line 7)
  //     PARV	99(int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T10(PTR char)	noop(undef)	noop(undef)	(line 7)
- //     PARV	B7(PTR strty)	20(?)	2(int)	(line 7)
+ //     PARV	B7(PTR strty)	20(int)	2(int)	(line 7)
  //     PARV	B7(PTR strty)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B6(PTR int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B5(PTR int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	B3(PTR FTN int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	1.500000(double)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	fp(PTR FTN int)	T11(int)	GLOBAL(PTR FTN int)	(line 7)
+ //     CALL	fp(PTR FTN int)	T11(int)	GLOBAL(undef)	(line 7)
  //    STORE	T11(int)	noop(undef)	i(int)	(line 7)
- //     CALL	g(FTN int)	T12(int)	GLOBAL(farg)	(line 7)
- //     CALL	g(FTN int)	T13(int)	GLOBAL(farg)	(line 7)
+ //     CALL	g(FTN int)	T12(int)	GLOBAL(undef)	(line 7)
+ //     CALL	g(FTN int)	T13(int)	GLOBAL(undef)	(line 7)
  //      ADD	T12(int)	T13(int)	T14(int)	(line 7)
  //    STORE	T14(int)	noop(undef)	i(int)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	2(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	T15(int)	GLOBAL(FTN int)	(line 7)
+ //     CALL	g(FTN int)	T15(int)	GLOBAL(undef)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	1(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	T16(int)	GLOBAL(FTN int)	(line 7)
+ //     CALL	g(FTN int)	T16(int)	GLOBAL(undef)	(line 7)
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T16(int)	noop(undef)	noop(undef)	(line 7)
  //     PARV	T15(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	g(FTN int)	noop(int)	GLOBAL(FTN int)	(line 7)
- //     CALL	h(FTN PTR int)	T17(PTR int)	GLOBAL(farg)	(line 7)
+ //     CALL	g(FTN int)	noop(int)	GLOBAL(undef)	(line 7)
+ //     CALL	h(FTN PTR int)	T17(PTR int)	GLOBAL(undef)	(line 7)
  //    STORE	T17(PTR int)	noop(undef)	ip(PTR int)	(line 7)
- //     CALL	h(FTN PTR int)	T18(PTR int)	GLOBAL(?)	(line 7)
+ //     CALL	h(FTN PTR int)	T18(PTR int)	GLOBAL(undef)	(line 7)
  //      IDR	T18(PTR int)	noop(undef)	T19(int)	(line 7)
  //    STORE	T19(int)	noop(undef)	i(int)	(line 7)
- //     CALL	h(FTN PTR int)	T20(PTR int)	GLOBAL(?)	(line 7)
+ //     CALL	h(FTN PTR int)	T20(PTR int)	GLOBAL(undef)	(line 7)
  //    INDEX	T20(PTR int)	4(int)	T21(PTR int)	(line 7)
  //      IDR	T21(PTR int)	noop(undef)	T22(int)	(line 7)
  //    STORE	T22(int)	noop(undef)	i(int)	(line 7)
@@ -22805,7 +22805,7 @@ step 6 gopt: exit=0
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //     PARV	i(int)	noop(undef)	noop(undef)	(line 7)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 7)
- //     CALL	S0(PTR FTN int)	noop(int)	GLOBAL(PTR FTN int)	(line 7)
+ //     CALL	S0(PTR FTN int)	noop(int)	GLOBAL(undef)	(line 7)
  //     CONV	ip(PTR int)	noop(undef)	T24(int)	(line 7)
  //    STORE	T24(int)	noop(undef)	i(int)	(line 7)
  //     CONV	i(int)	noop(undef)	T25(PTR int)	(line 7)
@@ -22819,7 +22819,7 @@ step 6 gopt: exit=0
  //    STORE	12(int)	noop(undef)	i(int)	(line 7)
  //    STORE	4(int)	noop(undef)	i(int)	(line 7)
  //    STORE	4(int)	noop(undef)	i(int)	(line 7)
- //     CALL	g(FTN int)	noop(undef)	GLOBAL(int)	(line 7)
+ //     CALL	g(FTN int)	noop(undef)	GLOBAL(undef)	(line 7)
  //   EBLOCK	noop(undef)	noop(undef)	noop(undef)	(line 7)
  //   BBLOCK	4
  //    LABEL	52(farg)	noop(undef)	noop(undef)	(line 7)
@@ -23114,7 +23114,7 @@ step 6 gopt: exit=0
  //      SPR	noop(undef)	noop(undef)	noop(undef)	(line 8)
  //     PARV	T34(PTR char)	noop(undef)	noop(undef)	(line 8)
  //      EPR	noop(undef)	noop(undef)	noop(undef)	(line 8)
- //     CALL	asm(FTN int)	noop(int)	GLOBAL(FTN int)	(line 8)
+ //     CALL	asm(FTN int)	noop(int)	GLOBAL(undef)	(line 8)
  //   ADDFLD	p(PTR strty)	a(int)	B31(PTR int)	(line 8)
  //      IDR	B31(PTR int)	noop(undef)	B32(int)	(line 8)
  //      RET	B32(int)	noop(undef)	noop(int)	(line 8)
@@ -356007,18 +356007,18 @@ step 4 gopt: exit=0
  //    LABEL	49(short)	noop(undef)	1(undef)	(line 42)
  //      END	noop(undef)	noop(undef)	noop(undef)	(line 42)
  // graph before coloring
- // node number = 1, k(int)	quadno = a00005a,
- // node number = 2, B3(PTR strty)	quadno = a0001e0,
- // node number = 3, S8(int)	quadno = a00041a,
- // node number = 4, i(int)	quadno = a00014a,
- // node number = 5, S9(int)	quadno = a00021c,
- // node number = 6, S11(int)	quadno = a000258,
- // node number = 7, gi(int)	quadno = a0002ee,
- // node number = 4, i(int)	quadno = a000384,
- // node number = 5, S9(int)	quadno = a000726,
- // node number = 6, S11(int)	quadno = a000546,
- // node number = 1, k(int)	quadno = a000456,
- // node number = 7, gi(int)	quadno = a00050a,
+ // node number = 1, k(int)	line = 32,
+ // node number = 2, B3(PTR strty)	line = 35,
+ // node number = 3, S8(int)	line = 42,
+ // node number = 4, i(int)	line = 34,
+ // node number = 5, S9(int)	line = 35,
+ // node number = 6, S11(int)	line = 35,
+ // node number = 7, gi(int)	line = 35,
+ // node number = 4, i(int)	line = 36,
+ // node number = 5, S9(int)	line = 42,
+ // node number = 6, S11(int)	line = 42,
+ // node number = 1, k(int)	line = 37,
+ // node number = 7, gi(int)	line = 39,
  // node number = 7, color = -1, degree = 6, weight = 0
  //     edge = 3
  //     edge = 2
@@ -356058,18 +356058,18 @@ step 4 gopt: exit=0
  // 01111101
  // 01111110
  // graph after coloring
- // node number = 1, k(int)	quadno = a00005a,
- // node number = 2, B3(PTR strty)	quadno = a0001e0,
- // node number = 3, S8(int)	quadno = a00041a,
- // node number = 4, i(int)	quadno = a00014a,
- // node number = 5, S9(int)	quadno = a00021c,
- // node number = 6, S11(int)	quadno = a000258,
- // node number = 7, gi(int)	quadno = a0002ee,
- // node number = 4, i(int)	quadno = a000384,
- // node number = 5, S9(int)	quadno = a000726,
- // node number = 6, S11(int)	quadno = a000546,
- // node number = 1, k(int)	quadno = a000456,
- // node number = 7, gi(int)	quadno = a00050a,
+ // node number = 1, k(int)	line = 32,
+ // node number = 2, B3(PTR strty)	line = 35,
+ // node number = 3, S8(int)	line = 42,
+ // node number = 4, i(int)	line = 34,
+ // node number = 5, S9(int)	line = 35,
+ // node number = 6, S11(int)	line = 35,
+ // node number = 7, gi(int)	line = 35,
+ // node number = 4, i(int)	line = 36,
+ // node number = 5, S9(int)	line = 42,
+ // node number = 6, S11(int)	line = 42,
+ // node number = 1, k(int)	line = 37,
+ // node number = 7, gi(int)	line = 39,
  // node number = 7, color = 1, degree = 0, weight = 0
  //     edge = 3
  //     edge = 2
@@ -356109,13 +356109,10 @@ step 4 gopt: exit=0
  // 01111101
  // 01111110
  addreg : reg = 1 rslt = gi(int)	
- // addreg (2) returning : // REGISTER	1(int)	gi(int)	noop(int)	(line 42)
- // usefirst: regquad = // REGISTER	1(int)	gi(int)	noop(int)	(line 42)
- addrestore : reg = 1 rslt = gi(int)	
- addreg : reg = 1 rslt = gi(int)	
  // addreg (2) returning : // REGISTER	1(int)	gi(int)	noop(undef)	(line 42)
  // usefirst: regquad = // REGISTER	1(int)	gi(int)	noop(undef)	(line 42)
  addrestore : reg = 1 rslt = gi(int)	
+\ 4 lines more, as the 4 above over and over
  addreg : reg = 2 rslt = S11(int)	
  // addreg (2) returning : // REGISTER	2(int)	S11(int)	noop(undef)	(line 42)
  addreg : reg = 2 rslt = S11(int)	
@@ -356169,7 +356166,7 @@ step 4 gopt: exit=0
  // REGISTER	3(int)	S9(int)	noop(undef)	(line 42)
  // REGISTER	2(int)	S11(int)	noop(undef)	(line 42)
  //  RESTORE	2(int)	S11(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	gi(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	gi(int)	noop(undef)	(line 42)
  //  RESTORE	1(int)	gi(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
@@ -356269,7 +356266,7 @@ step 4 gopt: exit=0
  // REGISTER	4(int)	i(int)	noop(undef)	(line 42)
  // REGISTER	3(int)	S9(int)	noop(undef)	(line 42)
  // REGISTER	2(int)	S11(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	gi(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	gi(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -356380,7 +356377,7 @@ step 4 gopt: exit=0
  // REGISTER	4(int)	i(int)	noop(undef)	(line 42)
  // REGISTER	3(int)	S9(int)	noop(undef)	(line 42)
  // REGISTER	2(int)	S11(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	gi(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	gi(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -357305,18 +357302,18 @@ step 9 gopt: exit=0
  //    LABEL	49(short)	noop(undef)	1(undef)	(line 42)
  //      END	noop(undef)	noop(undef)	noop(undef)	(line 42)
  // graph before coloring
- // node number = 1, k(int)	quadno = a00005a,
- // node number = 2, B3(PTR strty)	quadno = a0001e0,
- // node number = 3, S8(int)	quadno = a00041a,
- // node number = 4, i(int)	quadno = a00014a,
- // node number = 5, S9(int)	quadno = a00021c,
- // node number = 6, S11(int)	quadno = a000258,
- // node number = 7, gi(int)	quadno = a0002ee,
- // node number = 4, i(int)	quadno = a000384,
- // node number = 5, S9(int)	quadno = a000726,
- // node number = 6, S11(int)	quadno = a000546,
- // node number = 1, k(int)	quadno = a000456,
- // node number = 7, gi(int)	quadno = a00050a,
+ // node number = 1, k(int)	line = 32,
+ // node number = 2, B3(PTR strty)	line = 35,
+ // node number = 3, S8(int)	line = 42,
+ // node number = 4, i(int)	line = 34,
+ // node number = 5, S9(int)	line = 35,
+ // node number = 6, S11(int)	line = 35,
+ // node number = 7, gi(int)	line = 35,
+ // node number = 4, i(int)	line = 36,
+ // node number = 5, S9(int)	line = 42,
+ // node number = 6, S11(int)	line = 42,
+ // node number = 1, k(int)	line = 37,
+ // node number = 7, gi(int)	line = 39,
  // node number = 7, color = -1, degree = 6, weight = 0
  //     edge = 3
  //     edge = 2
@@ -357357,18 +357354,18 @@ step 9 gopt: exit=0
  // 01111110
  // coloring failed
  // graph after coloring
- // node number = 1, k(int)	quadno = a00005a,
- // node number = 2, B3(PTR strty)	quadno = a0001e0,
- // node number = 3, S8(int)	quadno = a00041a,
- // node number = 4, i(int)	quadno = a00014a,
- // node number = 5, S9(int)	quadno = a00021c,
- // node number = 6, S11(int)	quadno = a000258,
- // node number = 7, gi(int)	quadno = a0002ee,
- // node number = 4, i(int)	quadno = a000384,
- // node number = 5, S9(int)	quadno = a000726,
- // node number = 6, S11(int)	quadno = a000546,
- // node number = 1, k(int)	quadno = a000456,
- // node number = 7, gi(int)	quadno = a00050a,
+ // node number = 1, k(int)	line = 32,
+ // node number = 2, B3(PTR strty)	line = 35,
+ // node number = 3, S8(int)	line = 42,
+ // node number = 4, i(int)	line = 34,
+ // node number = 5, S9(int)	line = 35,
+ // node number = 6, S11(int)	line = 35,
+ // node number = 7, gi(int)	line = 35,
+ // node number = 4, i(int)	line = 36,
+ // node number = 5, S9(int)	line = 42,
+ // node number = 6, S11(int)	line = 42,
+ // node number = 1, k(int)	line = 37,
+ // node number = 7, gi(int)	line = 39,
  // node number = 7, color = -1, degree = 0, weight = 0
  //     edge = 3
  //     edge = 2
@@ -357408,10 +357405,10 @@ step 9 gopt: exit=0
  // 01111101
  // 01111110
  addreg : reg = 1 rslt = S9(int)	
- // addreg (2) returning : // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // addreg (2) returning : // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  addreg : reg = 1 rslt = S9(int)	
- // addreg (1) returning : // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
- // usefirst: regquad = // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // addreg (1) returning : // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
+ // usefirst: regquad = // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  addreg : reg = 2 rslt = i(int)	
  // addreg (2) returning : // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
  addreg : reg = 2 rslt = i(int)	
@@ -357451,7 +357448,7 @@ step 9 gopt: exit=0
  //    LABEL	53(farg)	noop(undef)	1(undef)	(line 32)
  // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
  //  RESTORE	2(int)	i(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -357546,7 +357543,7 @@ step 9 gopt: exit=0
  // REGISTER	5(int)	S8(int)	noop(undef)	(line 42)
  // REGISTER	3(int)	B3(PTR strty)	noop(undef)	(line 42)
  // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -357647,7 +357644,7 @@ step 9 gopt: exit=0
  // REGISTER	5(int)	S8(int)	noop(undef)	(line 42)
  // REGISTER	3(int)	B3(PTR strty)	noop(undef)	(line 42)
  // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -359136,18 +359133,18 @@ step 4 gopt: exit=0
  //    LABEL	49(short)	noop(undef)	1(undef)	(line 42)
  //      END	noop(undef)	noop(undef)	noop(undef)	(line 42)
  // graph before coloring
- // node number = 1, k(int)	quadno = a00005a,
- // node number = 2, B3(PTR strty)	quadno = a0001e0,
- // node number = 3, S8(int)	quadno = a00041a,
- // node number = 4, i(int)	quadno = a00014a,
- // node number = 5, S9(int)	quadno = a00021c,
- // node number = 6, S11(int)	quadno = a000258,
- // node number = 7, gi(int)	quadno = a0002ee,
- // node number = 4, i(int)	quadno = a000384,
- // node number = 5, S9(int)	quadno = a000726,
- // node number = 6, S11(int)	quadno = a000546,
- // node number = 1, k(int)	quadno = a000456,
- // node number = 7, gi(int)	quadno = a00050a,
+ // node number = 1, k(int)	line = 32,
+ // node number = 2, B3(PTR strty)	line = 35,
+ // node number = 3, S8(int)	line = 42,
+ // node number = 4, i(int)	line = 34,
+ // node number = 5, S9(int)	line = 35,
+ // node number = 6, S11(int)	line = 35,
+ // node number = 7, gi(int)	line = 35,
+ // node number = 4, i(int)	line = 36,
+ // node number = 5, S9(int)	line = 42,
+ // node number = 6, S11(int)	line = 42,
+ // node number = 1, k(int)	line = 37,
+ // node number = 7, gi(int)	line = 39,
  // node number = 7, color = -1, degree = 6, weight = 0
  //     edge = 3
  //     edge = 2
@@ -359188,18 +359185,18 @@ step 4 gopt: exit=0
  // 01111110
  // coloring failed
  // graph after coloring
- // node number = 1, k(int)	quadno = a00005a,
- // node number = 2, B3(PTR strty)	quadno = a0001e0,
- // node number = 3, S8(int)	quadno = a00041a,
- // node number = 4, i(int)	quadno = a00014a,
- // node number = 5, S9(int)	quadno = a00021c,
- // node number = 6, S11(int)	quadno = a000258,
- // node number = 7, gi(int)	quadno = a0002ee,
- // node number = 4, i(int)	quadno = a000384,
- // node number = 5, S9(int)	quadno = a000726,
- // node number = 6, S11(int)	quadno = a000546,
- // node number = 1, k(int)	quadno = a000456,
- // node number = 7, gi(int)	quadno = a00050a,
+ // node number = 1, k(int)	line = 32,
+ // node number = 2, B3(PTR strty)	line = 35,
+ // node number = 3, S8(int)	line = 42,
+ // node number = 4, i(int)	line = 34,
+ // node number = 5, S9(int)	line = 35,
+ // node number = 6, S11(int)	line = 35,
+ // node number = 7, gi(int)	line = 35,
+ // node number = 4, i(int)	line = 36,
+ // node number = 5, S9(int)	line = 42,
+ // node number = 6, S11(int)	line = 42,
+ // node number = 1, k(int)	line = 37,
+ // node number = 7, gi(int)	line = 39,
  // node number = 7, color = -1, degree = 0, weight = 0
  //     edge = 3
  //     edge = 2
@@ -359239,10 +359236,10 @@ step 4 gopt: exit=0
  // 01111101
  // 01111110
  addreg : reg = 1 rslt = S9(int)	
- // addreg (2) returning : // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // addreg (2) returning : // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  addreg : reg = 1 rslt = S9(int)	
- // addreg (1) returning : // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
- // usefirst: regquad = // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // addreg (1) returning : // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
+ // usefirst: regquad = // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  addreg : reg = 2 rslt = i(int)	
  // addreg (2) returning : // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
  addreg : reg = 2 rslt = i(int)	
@@ -359282,7 +359279,7 @@ step 4 gopt: exit=0
  //    LABEL	53(farg)	noop(undef)	1(undef)	(line 32)
  // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
  //  RESTORE	2(int)	i(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -359377,7 +359374,7 @@ step 4 gopt: exit=0
  // REGISTER	5(int)	S8(int)	noop(undef)	(line 42)
  // REGISTER	3(int)	B3(PTR strty)	noop(undef)	(line 42)
  // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -359478,7 +359475,7 @@ step 4 gopt: exit=0
  // REGISTER	5(int)	S8(int)	noop(undef)	(line 42)
  // REGISTER	3(int)	B3(PTR strty)	noop(undef)	(line 42)
  // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -360373,18 +360370,18 @@ step 9 gopt: exit=0
  //    LABEL	49(short)	noop(undef)	1(undef)	(line 42)
  //      END	noop(undef)	noop(undef)	noop(undef)	(line 42)
  // graph before coloring
- // node number = 1, k(int)	quadno = a00005a,
- // node number = 2, B3(PTR strty)	quadno = a0001e0,
- // node number = 3, S8(int)	quadno = a00041a,
- // node number = 4, i(int)	quadno = a00014a,
- // node number = 5, S9(int)	quadno = a00021c,
- // node number = 6, S11(int)	quadno = a000258,
- // node number = 7, gi(int)	quadno = a0002ee,
- // node number = 4, i(int)	quadno = a000384,
- // node number = 5, S9(int)	quadno = a000726,
- // node number = 6, S11(int)	quadno = a000546,
- // node number = 1, k(int)	quadno = a000456,
- // node number = 7, gi(int)	quadno = a00050a,
+ // node number = 1, k(int)	line = 32,
+ // node number = 2, B3(PTR strty)	line = 35,
+ // node number = 3, S8(int)	line = 42,
+ // node number = 4, i(int)	line = 34,
+ // node number = 5, S9(int)	line = 35,
+ // node number = 6, S11(int)	line = 35,
+ // node number = 7, gi(int)	line = 35,
+ // node number = 4, i(int)	line = 36,
+ // node number = 5, S9(int)	line = 42,
+ // node number = 6, S11(int)	line = 42,
+ // node number = 1, k(int)	line = 37,
+ // node number = 7, gi(int)	line = 39,
  // node number = 7, color = -1, degree = 6, weight = 0
  //     edge = 3
  //     edge = 2
@@ -360425,18 +360422,18 @@ step 9 gopt: exit=0
  // 01111110
  // coloring failed
  // graph after coloring
- // node number = 1, k(int)	quadno = a00005a,
- // node number = 2, B3(PTR strty)	quadno = a0001e0,
- // node number = 3, S8(int)	quadno = a00041a,
- // node number = 4, i(int)	quadno = a00014a,
- // node number = 5, S9(int)	quadno = a00021c,
- // node number = 6, S11(int)	quadno = a000258,
- // node number = 7, gi(int)	quadno = a0002ee,
- // node number = 4, i(int)	quadno = a000384,
- // node number = 5, S9(int)	quadno = a000726,
- // node number = 6, S11(int)	quadno = a000546,
- // node number = 1, k(int)	quadno = a000456,
- // node number = 7, gi(int)	quadno = a00050a,
+ // node number = 1, k(int)	line = 32,
+ // node number = 2, B3(PTR strty)	line = 35,
+ // node number = 3, S8(int)	line = 42,
+ // node number = 4, i(int)	line = 34,
+ // node number = 5, S9(int)	line = 35,
+ // node number = 6, S11(int)	line = 35,
+ // node number = 7, gi(int)	line = 35,
+ // node number = 4, i(int)	line = 36,
+ // node number = 5, S9(int)	line = 42,
+ // node number = 6, S11(int)	line = 42,
+ // node number = 1, k(int)	line = 37,
+ // node number = 7, gi(int)	line = 39,
  // node number = 7, color = -1, degree = 0, weight = 0
  //     edge = 3
  //     edge = 2
@@ -360476,10 +360473,10 @@ step 9 gopt: exit=0
  // 01111101
  // 01111110
  addreg : reg = 1 rslt = S9(int)	
- // addreg (2) returning : // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // addreg (2) returning : // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  addreg : reg = 1 rslt = S9(int)	
- // addreg (1) returning : // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
- // usefirst: regquad = // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // addreg (1) returning : // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
+ // usefirst: regquad = // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  addreg : reg = 2 rslt = i(int)	
  // addreg (2) returning : // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
  addreg : reg = 2 rslt = i(int)	
@@ -360519,7 +360516,7 @@ step 9 gopt: exit=0
  //    LABEL	53(farg)	noop(undef)	1(undef)	(line 32)
  // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
  //  RESTORE	2(int)	i(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -360614,7 +360611,7 @@ step 9 gopt: exit=0
  // REGISTER	5(int)	S8(int)	noop(undef)	(line 42)
  // REGISTER	3(int)	B3(PTR strty)	noop(undef)	(line 42)
  // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -360715,7 +360712,7 @@ step 9 gopt: exit=0
  // REGISTER	5(int)	S8(int)	noop(undef)	(line 42)
  // REGISTER	3(int)	B3(PTR strty)	noop(undef)	(line 42)
  // REGISTER	2(int)	i(int)	noop(undef)	(line 42)
- // REGISTER	1(int)	S9(int)	noop(int)	(line 42)
+ // REGISTER	1(int)	S9(int)	noop(undef)	(line 42)
  //       GE	k(int)	u(unsigned)	T1(int)	(line 32)
  //      JPC	T1(int)	57(int)	noop(int)	(line 32)
  //    BLOCK	2
@@ -380200,15 +380197,15 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	-2	24	
  R3	107	
+ R2	-4	212	
  R1	-6	24	
- R2	105	
  #9	22	37	
  L67	
  R7	101	
  R6	0	20	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  R5	95	
  .68	"z1_36.c"
  115	4	
@@ -380233,7 +380230,7 @@ step 6 gopt: exit=0
  #35	11	
  .71	"z1_36.c"
  58	4	
- 121	3	16	16	4	
+ 121	3	18	18	4	
  110	0	4	
  11	5	
  2	0	105	4	
@@ -380242,11 +380239,11 @@ step 6 gopt: exit=0
  58	4	
  121	3	14	14	4	
  64	4	
- 121	3	16	16	4	
+ 121	3	18	18	4	
  4	1	0	4	
  .73	"z1_36.c"
  58	4	
- 121	3	18	18	4	
+ 121	3	16	16	4	
  110	0	4	
  11	17	
  2	0	105	16	
@@ -380274,8 +380271,8 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	95	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  .70	"z1_36.c"
  115	4	
  81	4	
@@ -380301,7 +380298,7 @@ step 6 gopt: exit=0
  69	24	
  120	30	
  2	0	96	30	
- 121	3	18	18	4	
+ 121	3	16	16	4	
  2	0	2	4	
  13	0	4	
  120	24	
@@ -380319,8 +380316,8 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	95	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  .74	"z1_36.c"
  7	5	
  2	0	95	5	
@@ -380340,7 +380337,7 @@ step 6 gopt: exit=0
  4	3	0	4	
  .99	"z1_36.c"
  9	4	
- 121	2	16	16	4	
+ 121	2	18	18	4	
  4	9	0	4	
  .99	"z1_36.c"
  9	4	
@@ -380348,7 +380345,7 @@ step 6 gopt: exit=0
  4	18	0	4	
  .99	"z1_36.c"
  9	4	
- 121	2	18	18	4	
+ 121	2	16	16	4	
  4	84	0	4	
  .99	"z1_36.c"
  9	4	
@@ -380361,8 +380358,8 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	95	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  .76	"z1_36.c"
  70	5	
  16	0	225	
@@ -380406,8 +380403,8 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	95	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  .77	"z1_36.c"
  58	24	
  121	1	26	26	24	
@@ -380494,8 +380491,8 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	95	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  R7	101	
  [1056	7	21	
  .84	"z1_36.c"
@@ -380536,8 +380533,8 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	95	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  R7	101	
  .88	"z1_36.c"
  58	24	
@@ -380549,8 +380546,8 @@ step 6 gopt: exit=0
  L68	
  R7	101	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  R6	109	
  T109	
  R5	26	
@@ -380580,8 +380577,8 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	95	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  .95	"z1_36.c"
  115	4	
  4	0	0	4	
@@ -380623,8 +380620,8 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	95	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  .99	"z1_36.c"
  114	0	4	
  14	4	
@@ -380643,8 +380640,8 @@ step 6 gopt: exit=0
  R6	0	20	
  R5	95	
  R3	107	
- R2	105	
- R1	-14	4	
+ R2	-14	4	
+ R1	-16	4	
  }
  0036
 \ no newline
@@ -384153,12 +384150,11 @@ step 6 gopt: exit=0
  R5	0	20	
  R3	101	
  R1	-4	24	
- R2	105	
  #9	22	37	
  L67	
  R3	101	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  R5	95	
  .68	"z1_36.c"
  115	4	
@@ -384183,7 +384179,7 @@ step 6 gopt: exit=0
  #35	11	
  .71	"z1_36.c"
  58	4	
- 121	3	30	30	4	
+ 121	3	32	32	4	
  110	0	4	
  11	5	
  2	0	105	4	
@@ -384192,11 +384188,11 @@ step 6 gopt: exit=0
  58	4	
  121	3	28	28	4	
  64	4	
- 121	3	30	30	4	
+ 121	3	32	32	4	
  4	1	0	4	
  .73	"z1_36.c"
  58	4	
- 121	3	32	32	4	
+ 121	3	30	30	4	
  110	0	4	
  11	17	
  2	0	105	16	
@@ -384222,8 +384218,8 @@ step 6 gopt: exit=0
  L72	
  R5	95	
  R3	101	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  .70	"z1_36.c"
  115	4	
  81	4	
@@ -384249,7 +384245,7 @@ step 6 gopt: exit=0
  69	24	
  120	30	
  2	0	96	30	
- 121	3	32	32	4	
+ 121	3	30	30	4	
  2	0	2	4	
  13	0	4	
  120	24	
@@ -384265,8 +384261,8 @@ step 6 gopt: exit=0
  L73	
  R5	95	
  R3	101	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  .74	"z1_36.c"
  7	5	
  2	0	95	5	
@@ -384286,7 +384282,7 @@ step 6 gopt: exit=0
  4	3	0	4	
  .99	"z1_36.c"
  9	4	
- 121	2	30	30	4	
+ 121	2	32	32	4	
  4	9	0	4	
  .99	"z1_36.c"
  9	4	
@@ -384294,7 +384290,7 @@ step 6 gopt: exit=0
  4	18	0	4	
  .99	"z1_36.c"
  9	4	
- 121	2	32	32	4	
+ 121	2	30	30	4	
  4	90	0	4	
  .99	"z1_36.c"
  9	4	
@@ -384305,8 +384301,8 @@ step 6 gopt: exit=0
  L71	
  R5	95	
  R3	101	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  .76	"z1_36.c"
  70	5	
  16	0	225	
@@ -384348,8 +384344,8 @@ step 6 gopt: exit=0
  L76	
  R5	95	
  R3	101	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  .77	"z1_36.c"
  58	24	
  121	1	44	44	24	
@@ -384436,8 +384432,8 @@ step 6 gopt: exit=0
  #25	10	
  L69	
  R5	95	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  R3	101	
  [1152	7	21	
  .84	"z1_36.c"
@@ -384476,8 +384472,8 @@ step 6 gopt: exit=0
  #26	18	
  L80	
  R5	95	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  R3	101	
  .88	"z1_36.c"
  58	24	
@@ -384488,8 +384484,8 @@ step 6 gopt: exit=0
  #27	9	
  L68	
  R3	101	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  R6	109	
  T109	
  R5	26	
@@ -384517,8 +384513,8 @@ step 6 gopt: exit=0
  R6	109	
  R5	95	
  R3	101	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  .95	"z1_36.c"
  115	4	
  4	0	0	4	
@@ -384559,8 +384555,8 @@ step 6 gopt: exit=0
  R6	109	
  R5	95	
  R3	101	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  .99	"z1_36.c"
  114	0	4	
  14	4	
@@ -384578,8 +384574,8 @@ step 6 gopt: exit=0
  R6	109	
  R5	95	
  R3	101	
- R2	105	
- R1	-28	4	
+ R2	-28	4	
+ R1	-30	4	
  }
  0062
 \ no newline
@@ -425030,8 +425026,8 @@ step 6 gopt: exit=0
  L90	
  R4	104	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  R5	101	
  R4	109	
  .81	"z4_110.c"
@@ -425053,8 +425049,8 @@ step 6 gopt: exit=0
  R5	101	
  R4	109	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  .82	"z4_110.c"
  115	4	
  87	4	
@@ -425094,8 +425090,8 @@ step 6 gopt: exit=0
  R5	101	
  R4	109	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  .84	"z4_110.c"
  58	4	
  2	0	109	4	
@@ -425103,14 +425099,14 @@ step 6 gopt: exit=0
  #40	25	
  .86	"z4_110.c"
  58	4	
- 121	3	62	62	4	
+ 121	3	60	60	4	
  110	0	4	
  11	17	
  2	0	109	16	
  4	30	0	4	
  .89	"z4_110.c"
  58	4	
- 121	3	60	60	4	
+ 121	3	62	62	4	
  110	0	4	
  11	5	
  2	0	109	4	
@@ -425121,8 +425117,8 @@ step 6 gopt: exit=0
  R5	101	
  R4	109	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  .84	"z4_110.c"
  115	4	
  85	4	
@@ -425164,7 +425160,7 @@ step 6 gopt: exit=0
  69	25	
  120	30	
  121	1	32	32	30	
- 121	3	62	62	4	
+ 121	3	60	60	4	
  2	0	3	5	
  .87	"z4_110.c"
  58	4	
@@ -425177,7 +425173,7 @@ step 6 gopt: exit=0
  69	24	
  120	30	
  121	0	32	32	30	
- 121	3	60	60	4	
+ 121	3	62	62	4	
  2	0	2	4	
  #28	29	39	
  L98	
@@ -425185,8 +425181,8 @@ step 6 gopt: exit=0
  R5	101	
  R4	109	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  .88	"z4_110.c"
  58	4	
  121	1	72	72	4	
@@ -425240,19 +425236,19 @@ step 6 gopt: exit=0
  R5	101	
  R4	109	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  .93	"z4_110.c"
  7	4	
  2	0	109	4	
  4	4	0	4	
  .102	"z4_110.c"
  7	4	
- 121	2	60	60	4	
+ 121	2	62	62	4	
  4	120	0	4	
  .102	"z4_110.c"
  7	4	
- 121	2	62	62	4	
+ 121	2	60	60	4	
  4	120	0	4	
  B97	
  #32	26	
@@ -425261,8 +425257,8 @@ step 6 gopt: exit=0
  R5	101	
  R4	109	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  .95	"z4_110.c"
  58	4	
  2	0	109	4	
@@ -425281,8 +425277,8 @@ step 6 gopt: exit=0
  R5	101	
  R4	109	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  .97	"z4_110.c"
  7	4	
  2	0	113	4	
@@ -425333,8 +425329,8 @@ step 6 gopt: exit=0
  R5	101	
  R4	109	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  .102	"z4_110.c"
  114	0	7	
  5	0	-101	7	
@@ -425346,8 +425342,8 @@ step 6 gopt: exit=0
  R5	101	
  R4	109	
  R3	-60	4	
- R2	107	
- R1	114	
+ R2	-62	4	
+ R1	107	
  S53	
  }
  0074
