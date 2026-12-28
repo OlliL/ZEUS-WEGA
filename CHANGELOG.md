@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `eff76fede`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `923b8d19c`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -33,6 +33,11 @@ Against the 3.21 update.
 - **awk**: a regular expression of 256 characters and more gives "regular expression too long" ([#591]); the usage message has no senseless record number any more ([#440]).
 - **bc**: a file that cannot be opened ends the program ([#552]).
 - **cas**: a big source with several sections no longer crashes it ([#54]).
+- **cas**: `jpr` and `callr` to a label in another section or subsection take the long form, `djnz` and `ldr` to one are an error: they jumped to a wrong place ([#826]). Any number of `jpr` and `callr` can jump to one label ([#53]), the short form is
+  taken where it reaches ([#52]), and a difference of labels has its value behind the jumps between them ([#55]). `x := lab - 2` is no longer lab + 2.
+- **cas**: it ends on an unclosed string or comment, on an error in a last line without newline and on an empty source, and goes on behind such an error with the next statement ([#58], [#59], [#61], [#62], [#498]). `.stabl` with one value, a `}` too many, `jpr cc`
+  without an address and `.addr` with three and more expressions are handled rightly ([#60], [#63], [#498], [#600]). When an error is found or the disk is full, no damaged object is left ([#496]). Nothing changes in use: [#197], [#198], [#199], [#200], [#201],
+  [#202].
 - **cc**, **scc**: "void function NAME cannot return value" names the function ([#501]); a pointer to a structure that is never defined no longer damages other data of the compiler ([#154]).
 - **cc**, **scc**: `t[i][(j = k)]`, an assignment inside the second index of an array, takes the right element ([#150]). The difference of an unsigned and an int constant is unsigned ([#187]); with `-O1` and more the constant 0x80000000L is no longer 0 ([#351]).
 - **cc**, **scc**: a structure can be assigned from a register pointer everywhere, as in `t[n] = *p`: no "rbusy: register to be made busy not found on rslist" any more ([#760]). `m = *m.p`, a structure assigned through its
@@ -65,9 +70,10 @@ Against the 3.21 update.
 - **cc**, **scc** with `-O`: names of more than 31 characters no longer stop the optimizer, and variables called `r8` to `r14` are no longer taken for registers ([#825]); `x & 0 ? a : b` takes the right branch ([#668]); long constants, conditions known at compile time and
   jumps behind them are treated rightly ([#71], [#76], [#160], [#161], [#162], [#163], [#164], [#165], [#166], [#167], [#168], [#169], [#175]). Nothing changes in use: [#77], [#120], [#176], [#177].
 - **cc**: behind `p = p->next` a char member is read through the new pointer, no longer through the old one ([#824]).
-- **cc**, **scc**: the quotient of two ints keeps its sign: `(long) (n / 8)` and `n / m < 0` were wrong for a negative quotient ([#74]).
-- **cpp**: `#if` calculates with 32 bits (`#if 70000 > 65535`, [#68]); a division by 0 there gives 0. Up to 32 directories with `-I` and 100 names with `-D` and `-U`. Macro calls with too many or too long arguments, long names and long file names give a message
+- **cc**, **scc**: the quotient of two ints keeps its sign: `(long) (n / 8)` and `n / m < 0` were wrong for a negative quotient ([#74]). The difference of two global arrays, `sp + (a - b)`, is no longer 0 ([#556]).
+- **cpp**: `#if` calculates with 32 bits (`#if 70000 > 65535`, [#68]) and knows the hexadecimal digits a to f ([#67]); a division by 0 there gives 0. Up to 32 directories with `-I` ([#578]) and 100 names with `-D` and `-U`. Macro calls with too many or too long arguments, long names and long file names give a message
   instead of damaging other data ([#515]).
+- **cc**, **scc** with `-O1` and more: the optimizer takes functions with as many names as the compiler without it.
 - **gopt**: its debug output prints what it says, and missing arguments and values never set are gone; nothing changes in use ([#342], [#343], [#347], [#348], [#349], [#350]).
 - **cc**, **scc** with `-O1` and more: the result no longer depends on values the optimizer had never set ([#341], [#558], [#559]).
 - **chkin**, **chkout**, **who -g**: a user or a group that is not in /etc/passwd or /etc/group no longer crashes them ([#510], [#547], [#548]).
@@ -602,10 +608,20 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#26]: https://github.com/OlliL/ZEUS-WEGA/issues/26
 [#32]: https://github.com/OlliL/ZEUS-WEGA/issues/32
 [#43]: https://github.com/OlliL/ZEUS-WEGA/issues/43
+[#52]: https://github.com/OlliL/ZEUS-WEGA/issues/52
+[#53]: https://github.com/OlliL/ZEUS-WEGA/issues/53
 [#54]: https://github.com/OlliL/ZEUS-WEGA/issues/54
+[#55]: https://github.com/OlliL/ZEUS-WEGA/issues/55
 [#57]: https://github.com/OlliL/ZEUS-WEGA/issues/57
+[#58]: https://github.com/OlliL/ZEUS-WEGA/issues/58
+[#59]: https://github.com/OlliL/ZEUS-WEGA/issues/59
+[#60]: https://github.com/OlliL/ZEUS-WEGA/issues/60
+[#61]: https://github.com/OlliL/ZEUS-WEGA/issues/61
+[#62]: https://github.com/OlliL/ZEUS-WEGA/issues/62
+[#63]: https://github.com/OlliL/ZEUS-WEGA/issues/63
 [#64]: https://github.com/OlliL/ZEUS-WEGA/issues/64
 [#65]: https://github.com/OlliL/ZEUS-WEGA/issues/65
+[#67]: https://github.com/OlliL/ZEUS-WEGA/issues/67
 [#68]: https://github.com/OlliL/ZEUS-WEGA/issues/68
 [#69]: https://github.com/OlliL/ZEUS-WEGA/issues/69
 [#71]: https://github.com/OlliL/ZEUS-WEGA/issues/71
@@ -675,6 +691,12 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#189]: https://github.com/OlliL/ZEUS-WEGA/issues/189
 [#190]: https://github.com/OlliL/ZEUS-WEGA/issues/190
 [#195]: https://github.com/OlliL/ZEUS-WEGA/issues/195
+[#197]: https://github.com/OlliL/ZEUS-WEGA/issues/197
+[#198]: https://github.com/OlliL/ZEUS-WEGA/issues/198
+[#199]: https://github.com/OlliL/ZEUS-WEGA/issues/199
+[#200]: https://github.com/OlliL/ZEUS-WEGA/issues/200
+[#201]: https://github.com/OlliL/ZEUS-WEGA/issues/201
+[#202]: https://github.com/OlliL/ZEUS-WEGA/issues/202
 [#203]: https://github.com/OlliL/ZEUS-WEGA/issues/203
 [#223]: https://github.com/OlliL/ZEUS-WEGA/issues/223
 [#244]: https://github.com/OlliL/ZEUS-WEGA/issues/244
@@ -708,7 +730,9 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#449]: https://github.com/OlliL/ZEUS-WEGA/issues/449
 [#451]: https://github.com/OlliL/ZEUS-WEGA/issues/451
 [#459]: https://github.com/OlliL/ZEUS-WEGA/issues/459
+[#496]: https://github.com/OlliL/ZEUS-WEGA/issues/496
 [#497]: https://github.com/OlliL/ZEUS-WEGA/issues/497
+[#498]: https://github.com/OlliL/ZEUS-WEGA/issues/498
 [#501]: https://github.com/OlliL/ZEUS-WEGA/issues/501
 [#502]: https://github.com/OlliL/ZEUS-WEGA/issues/502
 [#503]: https://github.com/OlliL/ZEUS-WEGA/issues/503
@@ -752,6 +776,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#553]: https://github.com/OlliL/ZEUS-WEGA/issues/553
 [#554]: https://github.com/OlliL/ZEUS-WEGA/issues/554
 [#555]: https://github.com/OlliL/ZEUS-WEGA/issues/555
+[#556]: https://github.com/OlliL/ZEUS-WEGA/issues/556
 [#557]: https://github.com/OlliL/ZEUS-WEGA/issues/557
 [#558]: https://github.com/OlliL/ZEUS-WEGA/issues/558
 [#559]: https://github.com/OlliL/ZEUS-WEGA/issues/559
@@ -762,6 +787,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#564]: https://github.com/OlliL/ZEUS-WEGA/issues/564
 [#565]: https://github.com/OlliL/ZEUS-WEGA/issues/565
 [#567]: https://github.com/OlliL/ZEUS-WEGA/issues/567
+[#578]: https://github.com/OlliL/ZEUS-WEGA/issues/578
 [#581]: https://github.com/OlliL/ZEUS-WEGA/issues/581
 [#582]: https://github.com/OlliL/ZEUS-WEGA/issues/582
 [#583]: https://github.com/OlliL/ZEUS-WEGA/issues/583
@@ -777,6 +803,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#596]: https://github.com/OlliL/ZEUS-WEGA/issues/596
 [#597]: https://github.com/OlliL/ZEUS-WEGA/issues/597
 [#598]: https://github.com/OlliL/ZEUS-WEGA/issues/598
+[#600]: https://github.com/OlliL/ZEUS-WEGA/issues/600
 [#601]: https://github.com/OlliL/ZEUS-WEGA/issues/601
 [#602]: https://github.com/OlliL/ZEUS-WEGA/issues/602
 [#603]: https://github.com/OlliL/ZEUS-WEGA/issues/603
@@ -857,3 +884,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#821]: https://github.com/OlliL/ZEUS-WEGA/issues/821
 [#824]: https://github.com/OlliL/ZEUS-WEGA/issues/824
 [#825]: https://github.com/OlliL/ZEUS-WEGA/issues/825
+[#826]: https://github.com/OlliL/ZEUS-WEGA/issues/826
