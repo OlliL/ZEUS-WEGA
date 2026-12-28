@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `0983c8412`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `cebbeee27`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -28,7 +28,7 @@ Against the 3.21 update.
   a number ([#529]), IF, DO or CASE nested deeply ([#524]). A line that is too long for one instruction gets its error 236 ([#536]).
 - **as**: constant expressions: the division by numbers of 2^31 and more ([#459]), shifts by 0 and by more than 31 ([#526]). `IF` with a register and no CASE jumps to its end ([#525]). SIZEOF of a label and an unknown field of a record give
   0 with their error ([#533], [#534]). Short segmented addresses of words ([#531]) and records of more than 256 bytes ([#528]) are written right.
-- **as**: the message about a missing or damaged overlay names the right file ([#523]), a read error of the source has its code ([#530]), an option or a file name of more than 68 characters is cut in its message ([#527]).
+- **as**: the message about a missing or damaged overlay names the right file ([#523]), a read error of the source has its code ([#530]), an option or a file name of more than 68 characters is cut in its message ([#527]). Nothing changes in use: [#458].
 - **as**: a listing with more than 9999 statements no longer writes outside the field of the number ([#532]).
 - **awk**: a regular expression of 256 characters and more gives "regular expression too long" ([#591]); the usage message has no senseless record number any more ([#440]).
 - **bc**: a file that cannot be opened ends the program ([#552]).
@@ -799,6 +799,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#451]: https://github.com/OlliL/ZEUS-WEGA/issues/451
 [#455]: https://github.com/OlliL/ZEUS-WEGA/issues/455
 [#456]: https://github.com/OlliL/ZEUS-WEGA/issues/456
+[#458]: https://github.com/OlliL/ZEUS-WEGA/issues/458
 [#459]: https://github.com/OlliL/ZEUS-WEGA/issues/459
 [#496]: https://github.com/OlliL/ZEUS-WEGA/issues/496
 [#497]: https://github.com/OlliL/ZEUS-WEGA/issues/497
