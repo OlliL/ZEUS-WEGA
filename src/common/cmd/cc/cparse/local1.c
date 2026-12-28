@@ -162,13 +162,6 @@ clocal(p) NODE *p; {
 			return( p );
 			}
 
-	case ASSIGN:
-		if( r->in.op == SCONV ){
-			ml = r->in.type;
-			m = r->in.left->in.type;
-			}
-		break;
-
 	case PVCONV:
 		if( nncon( r ) && (i = ispow2( r->tn.lval )) > 0 ){
 			p->in.op = FREE;

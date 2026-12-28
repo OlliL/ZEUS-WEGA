@@ -529,7 +529,7 @@ buildtree( o, l, r ) register NODE *l, *r; {
 #endif
 
 		default:
-			cerror( "other code %d [%%%0.2x]", o, o );
+			cerror( "other code %d [%%%02x]", o, o );
 			}
 
 		}
@@ -567,11 +567,12 @@ chkstr( i, j, type ) struct symtab *i; TWORD type; {
 
 	if( (k = j) < 0 ) uerror( "undefined structure or union" );
 	else {
-		for( ; kk = (struct symtab *) dimtab[k]; ++k ){
+		for( ;; ++k ){
 			if( k >= DIMTABSZ ){
 				cerror( "gummy structure" );
 				return(1);
 				}
+			if( (kk = (struct symtab *) dimtab[k]) == 0 ) break;
 			if( kk == i ) return( 1 );
 			switch( kk->stype ){
 
@@ -1339,7 +1340,7 @@ prtree(p) register NODE *p; {
 		}
 	if( p->in.op == TEMP ) fprintf( outfile, "%d\t", p->fn.csiz );
 
-	fprintf( outfile, "%0.2o\t", p->in.type );
+	fprintf( outfile, "%o\t", p->in.type );
 
 	/* handle special cases */
 

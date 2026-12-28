@@ -550,7 +550,7 @@
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
    ],
-   "note": "kk is declared before k. The test against DIMTABSZ comes after dimtab[k] has been read (issue #593).",
+   "note": "kk is declared before k.",
    "symptoms": [
     "S-FRAME-ORDER"
    ]
@@ -1090,7 +1090,7 @@
    "orig": "0x82f4",
    "size_orig": 324,
    "status": "exact",
-   "note": "The name is a guess (new in ZEUS 3.21: the static without a value goes to the .bss). ZEUS 3.21 UPDATE: a second .even behind the variable whose al is set, which brings the place in the .bss back to the count (issue #755).",
+   "note": "The name is a guess (new in ZEUS 3.21: the static without a value goes to the .bss). Ours: the .even stands in front of what needs it, the place in the .bss is counted with it (issue #755).",
    "symptoms": []
   },
   "efcode": {
@@ -2016,7 +2016,7 @@
      "reason": "not in the base"
     }
    ],
-   "note": "For a tag without members the original jumps over the else: x.s_tag stays undefined (issue #154).",
+   "note": "Ours: s_tag is 0 for a tag without members (issue #154); a symbol in refsym is not freed before it is written (issue #819).",
    "symptoms": [
     "S-IF-LAYOUT",
     "S-QUIRK"

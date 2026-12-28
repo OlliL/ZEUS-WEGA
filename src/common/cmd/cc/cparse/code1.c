@@ -66,8 +66,6 @@ main( argc, argv ) char *argv[]; {
 	fclose( outfile );
 	fclose( sfile );
 	fclose( dfile );
-	--lineno;
-	lineid();
 	return( i );
 	}
 
@@ -270,11 +268,7 @@ bsscode( p ) struct symtab *p; { /* an external without a value: its place in th
 	int al;
 	long size;
 
-	al = talign( p->stype, p->sizoff ) / SZCHAR;
-	if( al > 1 ){
-		if( sectsize[ADATA] & 1 ) al = 1;
-		else al = 0;
-		}
+	al = talign( p->stype, p->sizoff ) > SZCHAR && sectsize[ADATA] & 1;	/* a byte to skip */
 	size = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR;
 	if( size > 0xfffeL ) uerror2( "size of %s too large", &ntab[p->sname] );
 	if( ISARY(p->stype) && size == 0 ) uerror2( "warning: empty array declaration - no space reserved" );
@@ -289,7 +283,6 @@ bsscode( p ) struct symtab *p; { /* an external without a value: its place in th
 	sectadd( ADATA, size + al );
 	defnam( p );
 	fprintf( dfile, "\t.=.+%ld\n", size );
-	if( al ) fprintf( dfile, "    .even\n" );
 	fprintf( dfile, "\t.data\n" );
 	lineid();
 	}
@@ -307,14 +300,16 @@ efcode(){
 		i = getlab();
 		curftn->sfld8 = i;
 		size = tsize( DECREF(p->stype), p->dimoff, p->sizoff ) / SZCHAR;
-		if( sectfull( ADATA, size ) ) newsect( ADATA );
+		n = sectsize[ADATA] & 1;	/* a byte to skip */
+		if( sectfull( ADATA, size + n ) ) newsect( ADATA );
 		else {
 #ifdef SEG
 			fprintf( dfile, "\t.psec %s\n", sectname[ADATA] );
 #endif
 			fprintf( dfile, "\t.bss\n" );
 			}
-		sectadd( ADATA, size );
+		if( n ) fprintf( dfile, "    .even\n" );
+		sectadd( ADATA, size + n );
 		fprintf( dfile, "L%d:\t.=.+%ld\n", i, size );
 		fprintf( dfile, "\t.data\n" );
 		}

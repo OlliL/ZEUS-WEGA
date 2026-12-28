@@ -68,7 +68,6 @@ int main(int argc, char *argv[])
 	fclose( outfile );
 	fclose( sfile );
 	fclose( dfile );
-	/* the original calls lineid() here: with -l it writes to the .D file it has just closed, nothing comes of it */
 	return( i );
 	}
 
@@ -146,7 +145,7 @@ int fltlab(double d)
 		}
 	if( fcfail ) fcp = 0;
 	else if( fccnt++ % 50 ) ++fcp;
-	else fcp = (struct fcon *) zalloc( 50*Z_FCON, 50*sizeof(struct fcon), 4 );
+	else fcp = (struct fcon *) malloc( 50*sizeof(struct fcon) );
 	if( fcp == 0 ){
 		if( !fcfail ){
 			werror( "no space for floating constant chain;\t\t\t\t constants duplicated" );
@@ -289,11 +288,7 @@ void bsscode(struct symtab *p)
 	int al;
 	long size;
 
-	al = talign( p->stype, p->sizoff ) / SZCHAR;
-	if( al > 1 ){
-		if( sectsize[ADATA] & 1 ) al = 1;
-		else al = 0;
-		}
+	al = talign( p->stype, p->sizoff ) > SZCHAR && sectsize[ADATA] & 1;	/* a byte to skip */
 	size = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR;
 	if( size > 0xfffeL ) uerror2( "size of %s too large", &ntab[p->sname] );
 	if( ISARY(p->stype) && size == 0 ) uerror2( "warning: empty array declaration - no space reserved" );
@@ -308,7 +303,6 @@ void bsscode(struct symtab *p)
 	sectadd( ADATA, size + al );
 	defnam( p );
 	fprintf( dfile, "\t.=.+%ld\n", size );
-	if( al ) fprintf( dfile, "    .even\n" );
 	fprintf( dfile, "\t.data\n" );
 	lineid();
 	}
@@ -318,7 +312,7 @@ void efcode(void)
 	/* code for the end of a function */
 	register int i;
 	register struct symtab *p;
-	long size;
+	long size, n;
 
 	deflab( retlab );
 	if( strftn ){  /* a static area for the returned structure */
@@ -326,14 +320,16 @@ void efcode(void)
 		i = getlab();
 		curftn->sfld8 = i;
 		size = tsize( DECREF(p->stype), p->dimoff, p->sizoff ) / SZCHAR;
-		if( sectfull( ADATA, size ) ) newsect( ADATA );
+		n = sectsize[ADATA] & 1;	/* a byte to skip */
+		if( sectfull( ADATA, size + n ) ) newsect( ADATA );
 		else {
 #ifdef SEG
 			fprintf( dfile, "\t.psec %s\n", sectname[ADATA] );
 #endif
 			fprintf( dfile, "\t.bss\n" );
 			}
-		sectadd( ADATA, size );
+		if( n ) fprintf( dfile, "    .even\n" );
+		sectadd( ADATA, size + n );
 		fprintf( dfile, "L%d:\t.=.+%ld\n", i, size );
 		fprintf( dfile, "\t.data\n" );
 		}

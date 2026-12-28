@@ -89,10 +89,12 @@ NODE *optim(NODE *p)
 
 	case UNARY MUL:
 		if( LO(p) != ICON ) break;
-		LO(p) = NAME;
 # ifdef PASS3
+		LO(p) = NAME;
 		goto setuleft;
 # else
+		if( p->in.left->sn.rsym == NONAME ) break;	/* a fixed address, *(int *)0x4002: no symbol to name */
+		LO(p) = NAME;
 
 		/* paint over the type of the left hand side with the type of the top */
 		p->in.left->in.type = p->in.type;

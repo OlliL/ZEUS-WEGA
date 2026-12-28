@@ -258586,17 +258586,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -259294,17 +259290,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -260014,17 +260006,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -260755,17 +260743,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -273649,17 +273633,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -274035,17 +274015,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -274361,17 +274337,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -274686,17 +274658,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -275258,17 +275226,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -276037,17 +276001,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -276884,17 +276844,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -277736,17 +277692,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -278679,17 +278631,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -278729,7 +278677,6 @@ step 3 scodgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
  L56: 
  	.word	%3fe0
@@ -279141,17 +279088,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -279191,7 +279134,6 @@ step 7 scodgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
  L56: 
  	.word	%3fe0
@@ -279586,17 +279528,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -279636,7 +279574,6 @@ step 11 scodgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
  L56: 
  	.word	%3fe0
@@ -280031,17 +279968,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -280081,7 +280014,6 @@ step 15 scodgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
  L56: 
  	.word	%3fe0
@@ -280770,17 +280702,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -281582,17 +281510,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -282476,17 +282400,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -283401,17 +283321,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -284511,17 +284427,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -284973,17 +284885,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -285434,17 +285342,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -285886,17 +285790,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -286370,17 +286270,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -287676,17 +287572,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -289059,17 +288951,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -290483,17 +290371,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -291974,17 +291858,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -292329,17 +292209,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -292685,17 +292561,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -293038,17 +292910,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -294433,17 +294301,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -295560,17 +295424,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -296728,17 +296588,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -297940,17 +297796,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -299288,17 +299140,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -299351,7 +299199,6 @@ step 3 scodgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L62: 
  	.word	%4009
@@ -299626,17 +299473,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -299689,7 +299532,6 @@ step 7 scodgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L62: 
  	.word	%4009
@@ -299987,17 +299829,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -300050,7 +299888,6 @@ step 11 scodgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L62: 
  	.word	%4009
@@ -300346,17 +300183,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -300409,7 +300242,6 @@ step 15 scodgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L62: 
  	.word	%4009
@@ -300736,17 +300568,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -300893,7 +300721,6 @@ step 3 scodgen: exit=0
      .even
  L59:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.psec
@@ -300968,17 +300795,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -301115,7 +300938,6 @@ step 7 scodgen: exit=0
      .even
  L59:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.psec
@@ -301187,17 +301009,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -301335,7 +301153,6 @@ step 11 scodgen: exit=0
      .even
  L59:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.psec
@@ -301402,17 +301219,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -301550,7 +301363,6 @@ step 15 scodgen: exit=0
      .even
  L59:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.psec
@@ -301621,17 +301433,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -302054,17 +301862,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -302566,17 +302370,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -303074,17 +302874,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -303587,17 +303383,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -303638,6 +303430,7 @@ step 3 scodgen: exit=0
      .even
  	.psec modul_b
  	.bss
+     .even
  L65:	.=.+6
  	.data
  /*~~t0:*/
@@ -303869,10 +303662,8 @@ step 3 scodgen: exit=0
  
  	.psec modul_b
  	.bss
-     .even
  L68:
  	.=.+2
-     .even
  	.data
      .even
  	.psec
@@ -304415,17 +304206,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -304466,6 +304253,7 @@ step 7 scodgen: exit=0
      .even
  	.psec modul_b
  	.bss
+     .even
  L65:	.=.+6
  	.data
  /*~~t0:*/
@@ -304661,10 +304449,8 @@ step 7 scodgen: exit=0
  
  	.psec modul_b
  	.bss
-     .even
  L68:
  	.=.+2
-     .even
  	.data
      .even
  	.psec
@@ -305279,17 +305065,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -305330,6 +305112,7 @@ step 11 scodgen: exit=0
      .even
  	.psec modul_b
  	.bss
+     .even
  L65:	.=.+6
  	.data
  /*~~t0:*/
@@ -305552,10 +305335,8 @@ step 11 scodgen: exit=0
  
  	.psec modul_b
  	.bss
-     .even
  L68:
  	.=.+2
-     .even
  	.data
      .even
  	.psec
@@ -306207,17 +305988,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -306258,6 +306035,7 @@ step 15 scodgen: exit=0
      .even
  	.psec modul_b
  	.bss
+     .even
  L65:	.=.+6
  	.data
  /*~~t0:*/
@@ -306489,10 +306267,8 @@ step 15 scodgen: exit=0
  
  	.psec modul_b
  	.bss
-     .even
  L68:
  	.=.+2
-     .even
  	.data
      .even
  	.psec
@@ -307171,17 +306947,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -307223,7 +306995,6 @@ step 3 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L55:
  	.byte	%73,%74,%72,%0
@@ -307801,17 +307572,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -307853,7 +307620,6 @@ step 7 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L55:
  	.byte	%73,%74,%72,%0
@@ -308319,17 +308085,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -308371,7 +308133,6 @@ step 11 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L55:
  	.byte	%73,%74,%72,%0
@@ -308842,17 +308603,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -308894,7 +308651,6 @@ step 15 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L55:
  	.byte	%73,%74,%72,%0
@@ -309379,17 +309135,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -309450,7 +309202,6 @@ step 3 scodgen: exit=0
      .even
  L53:
  	.=.+2
-     .even
  	.data
  L58: 
  	.word	%0
@@ -310057,17 +309808,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -310128,7 +309875,6 @@ step 7 scodgen: exit=0
      .even
  L53:
  	.=.+2
-     .even
  	.data
  L58: 
  	.word	%0
@@ -310801,17 +310547,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -310872,7 +310614,6 @@ step 11 scodgen: exit=0
      .even
  L53:
  	.=.+2
-     .even
  	.data
  L58: 
  	.word	%0
@@ -311516,17 +311257,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -311587,7 +311324,6 @@ step 15 scodgen: exit=0
      .even
  L53:
  	.=.+2
-     .even
  	.data
  L58: 
  	.word	%0
@@ -312321,17 +312057,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -312534,7 +312266,6 @@ step 3 scodgen: exit=0
      .even
  L66:
  	.=.+2
-     .even
  	.data
  L82: 
  	.word	%3ff8
@@ -313278,17 +313009,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -313496,7 +313223,6 @@ step 7 scodgen: exit=0
      .even
  L66:
  	.=.+2
-     .even
  	.data
  L82: 
  	.word	%3ff8
@@ -314337,17 +314063,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -314565,7 +314287,6 @@ step 11 scodgen: exit=0
      .even
  L66:
  	.=.+2
-     .even
  	.data
  L82: 
  	.word	%3ff8
@@ -315417,17 +315138,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -315653,7 +315370,6 @@ step 15 scodgen: exit=0
      .even
  L66:
  	.=.+2
-     .even
  	.data
  L82: 
  	.word	%3ff8
@@ -316535,17 +316251,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -317092,17 +316804,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -317657,17 +317365,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -318207,17 +317911,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -318908,17 +318608,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -318969,7 +318665,6 @@ step 3 scodgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L55: 
  	.word	%3fe0
@@ -319481,17 +319176,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -319542,7 +319233,6 @@ step 7 scodgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L55: 
  	.word	%3fe0
@@ -320092,17 +319782,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -320153,7 +319839,6 @@ step 11 scodgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L55: 
  	.word	%3fe0
@@ -320683,17 +320368,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -320744,7 +320425,6 @@ step 15 scodgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L55: 
  	.word	%3fe0
@@ -321359,17 +321039,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -321823,17 +321499,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -322287,17 +321959,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -322751,17 +322419,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -323253,17 +322917,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -323313,7 +322973,6 @@ step 3 scodgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
      .even
  L83:
@@ -324813,17 +324472,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -324873,7 +324528,6 @@ step 7 scodgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
      .even
  L83:
@@ -326639,17 +326293,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -326699,7 +326349,6 @@ step 11 scodgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
      .even
  L83:
@@ -328461,17 +328110,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -328521,7 +328166,6 @@ step 15 scodgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
      .even
  L83:
@@ -330467,17 +330111,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -330876,17 +330516,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -331342,17 +330978,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -331813,17 +331445,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -332332,17 +331960,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -333331,17 +332955,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -333837,17 +333457,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -334317,17 +333933,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -334891,17 +334503,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -335337,17 +334945,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -335816,17 +335420,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -336297,17 +335897,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -336860,17 +336456,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -337047,17 +336639,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -337168,17 +336756,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -337282,17 +336866,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -337402,17 +336982,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -338525,17 +338101,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -339685,17 +339257,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -340887,17 +340455,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -342229,17 +341793,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -343646,17 +343206,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -344207,17 +343763,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -344782,17 +344334,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -345387,17 +344935,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -346231,17 +345775,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -347211,17 +346751,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -348200,17 +347736,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -349318,17 +348850,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -349956,17 +349484,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -350639,17 +350163,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -351315,17 +350835,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -352097,17 +351613,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -352912,17 +352424,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -353629,17 +353137,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -354371,17 +353875,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -355171,17 +354671,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -356572,17 +356068,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -358142,17 +357634,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -359791,17 +359279,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -374489,17 +373973,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -374863,17 +374343,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -375251,17 +374727,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -375640,17 +375112,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -376498,17 +375966,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -377485,17 +376949,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -378544,17 +378004,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -379627,17 +379083,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -380820,17 +380272,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -380885,7 +380333,6 @@ step 3 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  /*~~t0:*/
  	.psec
@@ -381078,17 +380525,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -381143,7 +380586,6 @@ step 7 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  /*~~t0:*/
  	.psec
@@ -381337,17 +380779,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -381402,7 +380840,6 @@ step 11 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  /*~~t0:*/
  	.psec
@@ -381610,17 +381047,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -381675,7 +381108,6 @@ step 15 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  /*~~t0:*/
  	.psec
@@ -381883,17 +381315,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -382298,17 +381726,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -382755,17 +382179,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -383223,17 +382643,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -383813,17 +383229,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -384321,17 +383733,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -384836,17 +384244,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -385346,17 +384750,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -385867,17 +385267,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -385924,7 +385320,6 @@ step 3 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L54:
  	.byte	%73,%74,%72,%0
@@ -386217,17 +385612,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -386274,7 +385665,6 @@ step 7 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L54:
  	.byte	%73,%74,%72,%0
@@ -386453,17 +385843,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -386510,7 +385896,6 @@ step 11 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L54:
  	.byte	%73,%74,%72,%0
@@ -386674,17 +386059,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -386731,7 +386112,6 @@ step 15 scodgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L54:
  	.byte	%73,%74,%72,%0
@@ -386899,17 +386279,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -387418,17 +386794,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -387962,17 +387334,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -388499,17 +387867,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -389109,17 +388473,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -389300,7 +388660,6 @@ step 3 scodgen: exit=0
      .even
  L62:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.psec
@@ -389597,17 +388956,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -389798,7 +389153,6 @@ step 7 scodgen: exit=0
      .even
  L62:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.psec
@@ -390116,17 +389470,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -390307,7 +389657,6 @@ step 11 scodgen: exit=0
      .even
  L62:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.psec
@@ -390632,17 +389981,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -390824,7 +390169,6 @@ step 15 scodgen: exit=0
      .even
  L62:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.psec
@@ -391243,17 +390587,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -392009,17 +391349,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -392822,17 +392158,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -393657,17 +392989,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -414025,17 +413353,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -414400,17 +413724,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -414794,17 +414114,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -415173,17 +414489,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -441578,17 +440890,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -442046,7 +441354,6 @@ step 3 scodgen: exit=0
      .even
  L80:
  	.=.+2
-     .even
  	.data
  L98: 
  	.word	%0
@@ -442566,17 +441873,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -443082,7 +442385,6 @@ step 7 scodgen: exit=0
      .even
  L80:
  	.=.+2
-     .even
  	.data
  L98: 
  	.word	%0
@@ -443649,17 +442951,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -444174,7 +443472,6 @@ step 11 scodgen: exit=0
      .even
  L80:
  	.=.+2
-     .even
  	.data
  L98: 
  	.word	%0
@@ -444758,17 +444055,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -445353,7 +444646,6 @@ step 15 scodgen: exit=0
      .even
  L80:
  	.=.+2
-     .even
  	.data
  L98: 
  	.word	%0
@@ -447155,17 +446447,13 @@ step 3 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -447575,17 +446863,13 @@ step 7 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -448030,17 +447314,13 @@ step 11 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss
@@ -448501,17 +447781,13 @@ step 15 scodgen: exit=0
  	.data
  	.psec modul_b
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.psec modul_b
  	.bss

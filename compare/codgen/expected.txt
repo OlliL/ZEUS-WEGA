@@ -242460,16 +242460,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -243107,16 +243103,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -243769,16 +243761,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -244457,16 +244445,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -256640,16 +256624,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -256990,16 +256970,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -257281,16 +257257,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -257575,16 +257547,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -257891,16 +257859,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -258590,16 +258554,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -259349,16 +259309,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -260139,16 +260095,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -261002,16 +260954,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -261047,7 +260995,6 @@ step 3 codgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
  L56: 
  	.word	%3fe0
@@ -261423,16 +261370,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -261468,7 +261411,6 @@ step 7 codgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
  L56: 
  	.word	%3fe0
@@ -261827,16 +261769,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -261872,7 +261810,6 @@ step 11 codgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
  L56: 
  	.word	%3fe0
@@ -262244,16 +262181,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -262289,7 +262222,6 @@ step 15 codgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
  L56: 
  	.word	%3fe0
@@ -263007,16 +262939,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -263738,16 +263666,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -264544,16 +264468,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -265398,16 +265318,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -266962,16 +266878,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -267370,16 +267282,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -267784,16 +267692,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -268194,16 +268098,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -268647,16 +268547,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -269838,16 +269734,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -271102,16 +270994,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -272431,16 +272319,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -273825,16 +273709,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -274143,16 +274023,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -274464,16 +274340,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -274783,16 +274655,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -275769,16 +275637,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -276779,16 +276643,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -277828,16 +277688,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -278948,16 +278804,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -280221,16 +280073,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -280279,7 +280127,6 @@ step 3 codgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L62: 
  	.word	%4009
@@ -280524,16 +280371,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -280582,7 +280425,6 @@ step 7 codgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L62: 
  	.word	%4009
@@ -280854,16 +280696,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -280912,7 +280750,6 @@ step 11 codgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L62: 
  	.word	%4009
@@ -281183,16 +281020,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -281241,7 +281074,6 @@ step 15 codgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L62: 
  	.word	%4009
@@ -281544,16 +281376,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -281694,7 +281522,6 @@ step 3 codgen: exit=0
      .even
  L59:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.code
@@ -281759,16 +281586,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -281901,7 +281724,6 @@ step 7 codgen: exit=0
      .even
  L59:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.code
@@ -281963,16 +281785,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -282104,7 +281922,6 @@ step 11 codgen: exit=0
      .even
  L59:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.code
@@ -282164,16 +281981,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -282305,7 +282118,6 @@ step 15 codgen: exit=0
      .even
  L59:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.code
@@ -282369,16 +282181,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -282754,16 +282562,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -283208,16 +283012,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -283679,16 +283479,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -284154,16 +283950,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -284200,6 +283992,7 @@ step 3 codgen: exit=0
  	.word	%3
      .even
  	.bss
+     .even
  L65:	.=.+6
  	.data
  /*~~t0:*/
@@ -284417,10 +284210,8 @@ step 3 codgen: exit=0
  	.data
  
  	.bss
-     .even
  L68:
  	.=.+2
-     .even
  	.data
      .even
  	.code
@@ -284892,16 +284683,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -284938,6 +284725,7 @@ step 7 codgen: exit=0
  	.word	%3
      .even
  	.bss
+     .even
  L65:	.=.+6
  	.data
  /*~~t0:*/
@@ -285119,10 +284907,8 @@ step 7 codgen: exit=0
  	.data
  
  	.bss
-     .even
  L68:
  	.=.+2
-     .even
  	.data
      .even
  	.code
@@ -285646,16 +285432,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -285692,6 +285474,7 @@ step 11 codgen: exit=0
  	.word	%3
      .even
  	.bss
+     .even
  L65:	.=.+6
  	.data
  /*~~t0:*/
@@ -285896,10 +285679,8 @@ step 11 codgen: exit=0
  	.data
  
  	.bss
-     .even
  L68:
  	.=.+2
-     .even
  	.data
      .even
  	.code
@@ -286467,16 +286248,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -286513,6 +286290,7 @@ step 15 codgen: exit=0
  	.word	%3
      .even
  	.bss
+     .even
  L65:	.=.+6
  	.data
  /*~~t0:*/
@@ -286731,10 +286509,8 @@ step 15 codgen: exit=0
  	.data
  
  	.bss
-     .even
  L68:
  	.=.+2
-     .even
  	.data
      .even
  	.code
@@ -287339,16 +287115,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -287386,7 +287158,6 @@ step 3 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L55:
  	.byte	%73,%74,%72,%0
@@ -287900,16 +287671,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -287947,7 +287714,6 @@ step 7 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L55:
  	.byte	%73,%74,%72,%0
@@ -288364,16 +288130,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -288411,7 +288173,6 @@ step 11 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L55:
  	.byte	%73,%74,%72,%0
@@ -288835,16 +288596,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -288882,7 +288639,6 @@ step 15 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L55:
  	.byte	%73,%74,%72,%0
@@ -289312,16 +289068,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -289378,7 +289130,6 @@ step 3 codgen: exit=0
      .even
  L53:
  	.=.+2
-     .even
  	.data
  L58: 
  	.word	%0
@@ -289928,16 +289679,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -289994,7 +289741,6 @@ step 7 codgen: exit=0
      .even
  L53:
  	.=.+2
-     .even
  	.data
  L58: 
  	.word	%0
@@ -290604,16 +290350,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -290670,7 +290412,6 @@ step 11 codgen: exit=0
      .even
  L53:
  	.=.+2
-     .even
  	.data
  L58: 
  	.word	%0
@@ -291275,16 +291016,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -291341,7 +291078,6 @@ step 15 codgen: exit=0
      .even
  L53:
  	.=.+2
-     .even
  	.data
  L58: 
  	.word	%0
@@ -292040,16 +291776,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -292236,7 +291968,6 @@ step 3 codgen: exit=0
      .even
  L66:
  	.=.+2
-     .even
  	.data
  L82: 
  	.word	%3ff8
@@ -292886,16 +292617,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -293085,7 +292812,6 @@ step 7 codgen: exit=0
      .even
  L66:
  	.=.+2
-     .even
  	.data
  L82: 
  	.word	%3ff8
@@ -293817,16 +293543,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -294029,7 +293751,6 @@ step 11 codgen: exit=0
      .even
  L66:
  	.=.+2
-     .even
  	.data
  L82: 
  	.word	%3ff8
@@ -294798,16 +294519,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -295024,7 +294741,6 @@ step 15 codgen: exit=0
      .even
  L66:
  	.=.+2
-     .even
  	.data
  L82: 
  	.word	%3ff8
@@ -295827,16 +295543,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -296334,16 +296046,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -296845,16 +296553,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -297353,16 +297057,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -298024,16 +297724,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -298080,7 +297776,6 @@ step 3 codgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L55: 
  	.word	%3fe0
@@ -298522,16 +298217,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -298578,7 +298269,6 @@ step 7 codgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L55: 
  	.word	%3fe0
@@ -299053,16 +298743,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -299109,7 +298795,6 @@ step 11 codgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L55: 
  	.word	%3fe0
@@ -299587,16 +299272,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -299643,7 +299324,6 @@ step 15 codgen: exit=0
      .even
  L52:
  	.=.+2
-     .even
  	.data
  L55: 
  	.word	%3fe0
@@ -300203,16 +299883,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -300616,16 +300292,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -301028,16 +300700,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -301449,16 +301117,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -301919,16 +301583,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -301974,7 +301634,6 @@ step 3 codgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
      .even
  L83:
@@ -303335,16 +302994,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -303390,7 +303045,6 @@ step 7 codgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
      .even
  L83:
@@ -304999,16 +304653,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -305054,7 +304704,6 @@ step 11 codgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
      .even
  L83:
@@ -306715,16 +306364,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -306770,7 +306415,6 @@ step 15 codgen: exit=0
      .even
  L51:
  	.=.+2
-     .even
  	.data
      .even
  L83:
@@ -308649,16 +308293,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -309017,16 +308657,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -309430,16 +309066,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -309860,16 +309492,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -310347,16 +309975,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -311241,16 +310865,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -311686,16 +311306,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -312115,16 +311731,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -312640,16 +312252,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -313040,16 +312648,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -313466,16 +313070,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -313905,16 +313505,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -314425,16 +314021,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -314593,16 +314185,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -314702,16 +314290,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -314805,16 +314389,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -314914,16 +314494,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -315918,16 +315494,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -316961,16 +316533,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -318069,16 +317637,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -319334,16 +318898,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -320626,16 +320186,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -321136,16 +320692,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -321656,16 +321208,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -322220,16 +321768,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -322978,16 +322522,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -323870,16 +323410,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -324794,16 +324330,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -325841,16 +325373,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -326419,16 +325947,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -327038,16 +326562,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -327652,16 +327172,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -328382,16 +327898,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -329123,16 +328635,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -329784,16 +329292,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -330477,16 +329981,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -331239,16 +330739,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -332470,16 +331966,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -333849,16 +333341,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -335363,16 +334851,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -349036,16 +348520,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -349367,16 +348847,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -349704,16 +349180,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -350066,16 +349538,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -350882,16 +350350,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -351809,16 +351273,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -352805,16 +352265,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -353832,16 +353288,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -354979,16 +354431,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -355039,7 +354487,6 @@ step 3 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  /*~~t0:*/
  	.code
@@ -355216,16 +354663,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -355276,7 +354719,6 @@ step 7 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  /*~~t0:*/
  	.code
@@ -355454,16 +354896,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -355514,7 +354952,6 @@ step 11 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  /*~~t0:*/
  	.code
@@ -355707,16 +355144,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -355767,7 +355200,6 @@ step 15 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  /*~~t0:*/
  	.code
@@ -356079,16 +355511,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -356445,16 +355873,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -356845,16 +356269,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -357271,16 +356691,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -358158,16 +357574,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -358628,16 +358040,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -359106,16 +358514,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -359590,16 +358994,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -360085,16 +359485,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -360137,7 +359533,6 @@ step 3 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L54:
  	.byte	%73,%74,%72,%0
@@ -360406,16 +359801,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -360458,7 +359849,6 @@ step 7 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L54:
  	.byte	%73,%74,%72,%0
@@ -360618,16 +360008,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -360670,7 +360056,6 @@ step 11 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L54:
  	.byte	%73,%74,%72,%0
@@ -360815,16 +360200,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -360867,7 +360248,6 @@ step 15 codgen: exit=0
      .even
  L50:
  	.=.+2
-     .even
  	.data
  L54:
  	.byte	%73,%74,%72,%0
@@ -361016,16 +360396,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -361472,16 +360848,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -361949,16 +361321,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -362428,16 +361796,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -363169,16 +362533,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -363339,7 +362699,6 @@ step 3 codgen: exit=0
      .even
  L62:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.code
@@ -363606,16 +362965,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -363786,7 +363141,6 @@ step 7 codgen: exit=0
      .even
  L62:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.code
@@ -364074,16 +363428,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -364252,7 +363602,6 @@ step 11 codgen: exit=0
      .even
  L62:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.code
@@ -364548,16 +363897,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -364728,7 +364073,6 @@ step 15 codgen: exit=0
      .even
  L62:
  	.=.+2
-     .even
  	.data
  /*~~t1:*/
  	.code
@@ -365114,16 +364458,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -365800,16 +365140,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -366514,16 +365850,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -367261,16 +366593,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -386253,16 +385581,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -386599,16 +385923,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -386953,16 +386273,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -387290,16 +386606,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -412361,16 +411673,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -412779,7 +412087,6 @@ step 3 codgen: exit=0
      .even
  L80:
  	.=.+2
-     .even
  	.data
  L98: 
  	.word	%0
@@ -413245,16 +412552,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -413714,7 +413017,6 @@ step 7 codgen: exit=0
      .even
  L80:
  	.=.+2
-     .even
  	.data
  L98: 
  	.word	%0
@@ -414227,16 +413529,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -414711,7 +414009,6 @@ step 11 codgen: exit=0
      .even
  L80:
  	.=.+2
-     .even
  	.data
  L98: 
  	.word	%0
@@ -415250,16 +414547,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -415800,7 +415093,6 @@ step 15 codgen: exit=0
      .even
  L80:
  	.=.+2
-     .even
  	.data
  L98: 
  	.word	%0
@@ -417494,16 +416786,12 @@ step 3 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -417861,16 +417149,12 @@ step 7 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -418252,16 +417536,12 @@ step 11 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:
@@ -418679,16 +417959,12 @@ step 15 codgen: exit=0
  	.=.+4
  	.data
  	.bss
-     .even
  _sc:
  	.=.+12
-     .even
  	.data
  	.bss
-     .even
  _su:
  	.=.+2
-     .even
  	.data
  	.bss
  _sd:

@@ -502,15 +502,16 @@ struct symtab *lookup(char *name, int s, int mk, int cls)
 		next = (struct symtab *)((uintptr_t)q->slink ^ (uintptr_t)prev);
 		t = &ntab[q->sname];
 		u = name;
-		if( cls && q->sclass != STNAME && q->sclass != UNAME ) continue;
+		if( cls == 1 && q->sclass != STNAME && q->sclass != UNAME ) continue;	/* a tag */
+		if( cls == 2 && (q->sclass == STNAME || q->sclass == UNAME || q->sclass == ENAME) ) continue;	/* a member */
 		if( (q->sflags & (SMOS|SHIDDEN)) != s ) continue;
 		if( strcmp( t, u ) ) continue;
 		if( mk && blevel && !q->slevel && q->sclass != PARAM ) refid( q );
 		return( q );
 		}
-	if( !mk ) return( 0 );	/* the original returns without a value */
+	if( !mk ) return( 0 );
 
-	if( (q = (struct symtab *) zalloc( Z_SYMTAB, sizeof(struct symtab), 1 )) == 0 )
+	if( (q = (struct symtab *) malloc( sizeof(struct symtab) )) == 0 )
 		cerror( "Symbol table out of space" );
 	q->slink = hashtab[i];
 	if( hashtab[i] ) hashtab[i]->slink = (struct symtab *)((uintptr_t)hashtab[i]->slink ^ (uintptr_t)q);
@@ -518,7 +519,10 @@ struct symtab *lookup(char *name, int s, int mk, int cls)
 	q->sflags = s;
 	q->stype = UNDEF;
 	q->sclass = SNULL;
-	q->sfldc = 0;
+	q->slevel = blevel;
+	q->sfld8 = q->sfldb = q->sfldc = 0;
+	q->offset = 0;
+	q->dimoff = q->sizoff = q->symno = 0;
 	if( blevel ){
 		q->sname = ntabindx;
 		t = &ntab[ntabindx];
@@ -554,7 +558,7 @@ struct symtab *copysym(struct symtab **pp)
 	char *s;
 	int h;
 
-	if( (q = (struct symtab *) zalloc( Z_SYMTAB, sizeof(struct symtab), 1 )) == 0 )
+	if( (q = (struct symtab *) malloc( sizeof(struct symtab) )) == 0 )
 		cerror( "Symbol table out of space" );
 	*q = **pp;
 	h = hash( &ntab[q->sname] );
@@ -592,7 +596,7 @@ struct symtab *hide(struct symtab *p)
 	register struct symtab *q;
 	int i;
 
-	if( (q = (struct symtab *) zalloc( Z_SYMTAB, sizeof(struct symtab), 1 )) == 0 )
+	if( (q = (struct symtab *) malloc( sizeof(struct symtab) )) == 0 )
 		cerror( "Symbol table out of space" );
 	*q = *p;
 	i = hash( &ntab[p->sname] );
@@ -639,6 +643,7 @@ void refid(struct symtab *p)
 		((p->stype&BTMASK) == ENUMTY && p->sclass != ENAME) ) && (struct symtab *) dimtab[p->sizoff+3] )
 		refid( (struct symtab *) dimtab[p->sizoff+3] );
 	if( !(p->sflags & SREF) ){
+		if( nrefs >= 551 || nrefsym >= 551 ) cerror( "too many external names used" );
 		p->sflags |= SREF;
 		refsym[nrefsym] = p;
 		reftab[nrefs].r_id = nrefsym * 22;
@@ -648,6 +653,7 @@ void refid(struct symtab *p)
 		for( i=0; i<nrefsym; ++i ) if( refsym[i] == p ) break;
 		if( i == nrefsym ) cerror( "refid: symbol not found" );
 		for( j=0; j<nrefs; ++j ) if( reftab[j].r_id == i * 22 ) return;
+		if( nrefs >= 551 ) cerror( "too many external names used" );
 		reftab[nrefs].r_id = i * 22;
 		}
 	reftab[nrefs].r_flag = 0;
@@ -657,8 +663,10 @@ void refid(struct symtab *p)
 void clearst(int lev)
 { /* clear entries of internal scope  from the symbol table */
 	register struct symtab *p, *prev, *next;
+	struct symtab *dead;	/* freed at the end: putsym reads the tag and the members of a structure */
 	int i;
 
+	dead = 0;
 	for( i=0; i<HASHSZ; ++i ){
 		for( p = hashtab[i], prev = 0; p; prev = p, p = next ){
 			next = (struct symtab *)((uintptr_t)p->slink ^ (uintptr_t)prev);
@@ -677,11 +685,19 @@ void clearst(int lev)
 					prev->slink = (struct symtab *)((uintptr_t)prev->slink ^ (uintptr_t)next);
 					}
 				else hashtab[i] = next;
-				/* the original reads the entry again through dimtab (a structure tag) after the free: zalloc.c */
-				zfree( p );
+				p->slink = dead;
+				dead = p;
 				p = prev;
 				}
 			}
+		}
+	while( (p = dead) ){
+		dead = p->slink;
+		if( p->sclass == STNAME || p->sclass == UNAME || p->sclass == ENAME ){
+			dimtab[p->sizoff+1] = -1;	/* an extern of this type outlives the names */
+			if( !(p->sflags & SREF) ) dimtab[p->sizoff+3] = 0;
+			}
+		if( !(p->sflags & SREF) ) free( p );	/* else putrefsyms writes it at the end */
 		}
 	}
 
@@ -753,16 +769,19 @@ void putsym(struct symtab *p)
 	x.s_f2 = 0;
 	x.s_f3 = 0;
 	x.s_x = -1;
-	x.s_tag = 0;	/* the original leaves it undefined for a structure that is never defined (issue #154) */
+	x.s_tag = 0;	/* a structure that is never defined */
 	if( ((x.s_type&BTMASK) == STRTY && x.s_class != STNAME) || ((x.s_type&BTMASK) == UNIONTY && x.s_class != UNAME) ||
 			((x.s_type&BTMASK) == ENUMTY && x.s_class != ENAME) ){
 		if( (struct symtab *) dimtab[p->sizoff+3] ) x.s_tag = ((struct symtab *) dimtab[p->sizoff+3])->symno;
 		else x.s_tag = -1;
 		}
 	else if( x.s_class == STNAME || x.s_class == UNAME || x.s_class == ENAME ){
-		if( (i = dimtab[p->sizoff+1]) >= 0 ){	/* else s_tag is left undefined */
+		if( (i = dimtab[p->sizoff+1]) >= 0 ){
 		x.s_tag = ntaglist;
-		while( dimtab[i] ) taglist[ntaglist++] = ((struct symtab *) dimtab[i++])->symno;
+		while( dimtab[i] ){
+			if( ntaglist >= 499 ) cerror( "too many structure members" );
+			taglist[ntaglist++] = ((struct symtab *) dimtab[i++])->symno;
+			}
 		taglist[ntaglist++] = dimtab[i];
 		}
 		}

@@ -16,14 +16,14 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | dclstruct | 0x4432 | int i stands between the register variables and high, low: these are spilled and take their frame places in the order of the declarations. |
 | argdebug | 0x4a12 | Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess. |
 | buildtree | 0x4a28 | Odd form: case QUEST: { int a1, a2, a3; ... }, the three words are not used; the names are guesses. ZEUS 3.21 UPDATE: l->fn.csiz+1 is computed and not used in front of the loop over the members (odd form). 3.3 (306): the three words and the statement without effect are gone. |
-| chkstr | 0x5696 | kk is declared before k. The test against DIMTABSZ comes after dimtab[k] has been read (issue #593). |
+| chkstr | 0x5696 | kk is declared before k. |
 | tymatch | 0x6076 | The unused local int cv is a guess (a frame word of the original). |
 | opact | 0x6516 | PLUS falls through into SUBSR, no break. |
 | argregs | 0x6b8a | Each case returns by itself, no common return behind the switch. |
 | optim | 0x6d52 | One variable of the function, t1, in two places instead of one local per block (the define b, only for cparse); the MINUS loop is a goto loop with its test inside the if, the constant folding a while with a goto into its body. 3.3 (306): t1, t2, t3 are locals of their block again and b a register variable of its own, as System III and Plexus. |
 | conval | 0x748e | The sum of a pointer without a name is p->tn.lval + (unsigned)val in cparse, the other way round in codgen. |
 | newsect | 0x7ee8 | if/else for k, not ?:. |
-| bsscode | 0x82f4 | The name is a guess (new in ZEUS 3.21: the static without a value goes to the .bss). ZEUS 3.21 UPDATE: a second .even behind the variable whose al is set, which brings the place in the .bss back to the count (issue #755). |
+| bsscode | 0x82f4 | The name is a guess (new in ZEUS 3.21: the static without a value goes to the .bss). Ours: the .even stands in front of what needs it, the place in the .bss is counted with it (issue #755). |
 | efcode | 0x8438 | An unused long behind size (4 frame bytes of the original); the name is a guess. |
 | genswitch | 0x8922 | n = n+1; the nodes are locals of each block, not of the function. |
 | clocal | 0x8ef2 | The label retype in PCONV, SCONV goes to it; the return of the else arm stands in its own { }, which gives the frame of the original. j and k are not used (a guess). |
@@ -36,7 +36,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | tyreduce | 0xb802 | The dimension through a long local; the name off is a guess. |
 | lookup | 0xbc0a | The spilled registers prev and next are declared behind the ints; the int j is not used, its name is a guess. |
 | refid | 0xc28e | ZEUS 3.21 UPDATE: also the tags of unions and enumerations are put into the .S file (3.21: structures only). |
-| putsym | 0xc598 | For a tag without members the original jumps over the else: x.s_tag stays undefined (issue #154). |
+| putsym | 0xc598 | Ours: s_tag is 0 for a tag without members (issue #154); a symbol in refsym is not freed before it is written (issue #819). |
 | sputc | 0xc8f2 | Own module (the name sym2.c is a guess): putnames reaches sputc by a long call. |
 
 ## Differences from the base

@@ -427,17 +427,13 @@ file 644 calc.s
      .even
  	.psec modul_b
  	.bss
-     .even
  _line:
  	.=.+100
-     .even
  	.data
  	.psec modul_b
  	.bss
-     .even
  _st:
  	.=.+8
-     .even
  	.data
  L30:
  	.byte	%6d,%69,%73,%73,%69,%6e,%67,%20
@@ -1928,17 +1924,13 @@ file 644 calc.s
  .even
  .psec modul_b
  .bss
- .even
  _line:
  .=.+100
- .even
  .data
  .psec modul_b
  .bss
- .even
  _st:
  .=.+8
- .even
  .data
  L30:
  .byte	%6d,%69,%73,%73,%69,%6e,%67,%20
@@ -3025,17 +3017,13 @@ file 644 calc.s
  .even
  .psec modul_b
  .bss
- .even
  _line:
  .=.+100
- .even
  .data
  .psec modul_b
  .bss
- .even
  _st:
  .=.+8
- .even
  .data
  L30:
  .byte	%6d,%69,%73,%73,%69,%6e,%67,%20
@@ -7077,12 +7065,14 @@ host 0: exit=0
 step 1 scc: exit=1
  -- stderr
  "math.c":13: syntax error
+ "math.c":15: u undefined
  Error in file math.c: Error.  No assembly.
 step 2 scc: exit=1
  sld: math.o: cannot open
 step 3 scc: exit=1
  -- stderr
  "math.c":13: syntax error
+ "math.c":15: u undefined
  Error in file math.c: Error.  No assembly.
 host 4: exit=0
 file 644 math.c as given
@@ -7091,12 +7081,14 @@ host 0: exit=0
 step 1 scc: exit=1
  -- stderr
  "math.c":13: syntax error
+ "math.c":15: u undefined
  Error in file math.c: Error.  No assembly.
 step 2 scc: exit=1
  sld: math.o: cannot open
 step 3 scc: exit=1
  -- stderr
  "math.c":13: syntax error
+ "math.c":15: u undefined
  Error in file math.c: Error.  No assembly.
 host 4: exit=0
 file 644 math.c as given

@@ -1,6 +1,8 @@
 # cparse, scparse: pass 1 of cc and scc (PCC front end) of ZEUS 3.21 UPDATE (increments 210, 286; WEGA 3.1's: tag v3.1-wega), reconstructed
 # from /lib/cparse and /lib/scparse. scparse is the same source with -DSEG, the objects in seg. Both are segmented programs (E611, separate I and D).
-# The commons (large tables) stand in segment 2, where sld puts them without a -Mb.
+# The code is more than one segment holds (310): segment 0, the modules of OBJS1 and the library in segment 1; the data and the .bss in segment 2
+# (the .bss named, too: sld would put it into segment 1, where the kernel gives a code segment of -i no memory for it).
+# The commons (large tables) stand in segment 3, where sld puts them.
 #
 #   make             build/nonseg/cparse, build/seg/scparse
 #   make install PREFIX=dir
@@ -19,7 +21,7 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 SCC = scc
 SLD = sld
-SLDFLAGS = -X -i -e start -z -Mt0 -Md1
+SLDFLAGS = -X -i -e start -z -Mt0 -Md2 -Mb2
 YACC = yacc
 CFLAGS = -O
 PREFIX = /
@@ -27,7 +29,9 @@ STRIP = strip
 LIBC = /lib/slibc.a
 SCRT0 = /lib/scrt0.o
 
-NONSEG_OBJS = cgram1.o xdefs1.o scan1.o pftn1.o trees1.o optim1.o code1.o local1.o comm1.o vinit1.o sym1.o sym2.o
+OBJS0 = cgram1.o xdefs1.o scan1.o pftn1.o trees1.o optim1.o code1.o local1.o
+OBJS1 = comm1.o vinit1.o sym1.o sym2.o
+NONSEG_OBJS = $(OBJS0) $(OBJS1)
 SEG_OBJS = $(NONSEG_OBJS)
 ALL_TARGETS = build/nonseg/cparse build/seg/scparse
 
@@ -59,10 +63,10 @@ install: $(ALL_TARGETS)
 ##################
 
 cparse: $(NONSEG_OBJS)
-	$(SLD) $(SLDFLAGS) -o $@ $(SCRT0) $(NONSEG_OBJS) $(LIBC)
+	$(SLD) $(SLDFLAGS) -o $@ $(SCRT0) $(OBJS0) -Mt1 $(OBJS1) $(LIBC)
 
 scparse: $(SEG_OBJS)
-	$(SLD) $(SLDFLAGS) -o $@ $(SCRT0) $(SEG_OBJS)    $(LIBC)
+	$(SLD) $(SLDFLAGS) -o $@ $(SCRT0) $(OBJS0) -Mt1 $(OBJS1) $(LIBC)
 
 ###################
 # obj targets

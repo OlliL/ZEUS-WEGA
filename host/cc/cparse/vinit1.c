@@ -317,7 +317,7 @@ void doinit(NODE *p)
 		goto leave;
 		}
 
-	if( pstk == 0 ){	/* behind a syntax error: the original reads through the null pointer */
+	if( pstk == 0 ){	/* behind a syntax error */
 		uerror( "illegal initialization" );
 		goto leave;
 		}

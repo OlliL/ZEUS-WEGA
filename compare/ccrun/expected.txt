@@ -754,6 +754,102 @@ host 3: exit=0
 file 644 loop.c as given
 file 644 loop.out as given
 file 644 res as loop.out given
+== members_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
+== members_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 members.c as given
+file 644 members.out as given
+file 644 res as members.out given
 == nested_cc
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0
@@ -834,6 +930,102 @@ host 3: exit=0
 file 644 nested.c as given
 file 644 nested.out as given
 file 644 res as nested.out given
+== static_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
+== static_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 res as static.out given
+file 644 static.c as given
+file 644 static.out as given
 == struct_cc
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0

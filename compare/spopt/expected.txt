@@ -37728,17 +37728,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -38005,17 +38001,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -38258,17 +38250,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -38589,17 +38577,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -38944,17 +38928,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -39011,7 +38991,6 @@ file 644 00.p.s
  .even
  L54:
  .=.+2
- .even
  .data
  L55:
  .byte	%73,%74,%72,%0
@@ -39144,17 +39123,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -39211,7 +39186,6 @@ file 644 01.p.s
  .even
  L54:
  .=.+2
- .even
  .data
  L55:
  .byte	%73,%74,%72,%0
@@ -39373,17 +39347,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -39512,17 +39482,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -39664,17 +39630,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -39877,17 +39839,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -40118,17 +40076,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -40242,17 +40196,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -40379,17 +40329,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -41010,17 +40956,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -41885,17 +41827,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -42160,17 +42098,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -42468,17 +42402,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -42623,17 +42553,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -42791,17 +42717,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -43172,17 +43094,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -43568,17 +43486,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -43984,7 +43898,6 @@ file 644 00.p.s
  .even
  L87:
  .=.+2
- .even
  .data
  /*~~t1:*/
  .psec
@@ -44166,17 +44079,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -44614,7 +44523,6 @@ file 644 01.p.s
  .even
  L87:
  .=.+2
- .even
  .data
  /*~~t1:*/
  .psec
@@ -44816,17 +44724,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -45113,17 +45017,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -45451,17 +45351,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -45652,6 +45548,7 @@ file 644 00.p.s
  .even
  .psec modul_b
  .bss
+ .even
  L78:
  .=.+6
  .data
@@ -45777,17 +45674,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -45983,6 +45876,7 @@ file 644 01.p.s
  .even
  .psec modul_b
  .bss
+ .even
  L78:
  .=.+6
  .data
@@ -46131,17 +46025,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -46181,7 +46071,6 @@ file 644 00.p.s
  .even
  L51:
  .=.+2
- .even
  .data
  L74:
  
@@ -46435,17 +46324,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -46485,7 +46370,6 @@ file 644 01.p.s
  .even
  L51:
  .=.+2
- .even
  .data
  L74:
  
@@ -46757,17 +46641,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -47660,17 +47540,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -48549,17 +48425,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -48651,17 +48523,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -48769,17 +48637,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -49099,17 +48963,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -49368,17 +49228,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -49686,17 +49542,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -50036,17 +49888,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -50164,17 +50012,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -50266,17 +50110,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -50832,17 +50672,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -51787,17 +51623,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -52105,17 +51937,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -52452,17 +52280,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -53199,17 +53023,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -54047,17 +53867,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -54360,17 +54176,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -54720,17 +54532,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -55123,17 +54931,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -55562,17 +55366,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -55678,17 +55478,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -55801,17 +55597,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -56039,17 +55831,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -56302,17 +56090,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -56467,17 +56251,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -56639,17 +56419,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -56819,17 +56595,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -57021,17 +56793,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -57413,17 +57181,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -57806,17 +57570,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -58135,17 +57895,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -58489,17 +58245,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -58747,17 +58499,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -59047,17 +58795,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -60050,17 +59794,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -61088,17 +60828,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -61871,17 +61607,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -62787,17 +62519,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -63364,17 +63092,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -63843,17 +63567,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -64076,17 +63796,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -64319,17 +64035,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -64554,17 +64266,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -64822,17 +64530,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -65108,17 +64812,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -65426,17 +65126,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -65847,17 +65543,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -66303,17 +65995,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -66358,7 +66046,6 @@ file 644 00.p.s
  .even
  L53:
  .=.+4
- .even
  .data
  /*~~t0:*/
  .psec
@@ -66503,17 +66190,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -66558,7 +66241,6 @@ file 644 01.p.s
  .even
  L53:
  .=.+4
- .even
  .data
  /*~~t0:*/
  .psec
@@ -66743,17 +66425,13 @@ file 644 00.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss
@@ -66894,17 +66572,13 @@ file 644 01.p.s
  .data
  .psec modul_b
  .bss
- .even
  _sc:
  .=.+12
- .even
  .data
  .psec modul_b
  .bss
- .even
  _su:
  .=.+2
- .even
  .data
  .psec modul_b
  .bss

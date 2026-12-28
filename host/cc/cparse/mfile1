@@ -370,13 +370,6 @@ extern struct symtab *refsym[551];
 extern int taglist[500];
 
 
-/* the storage allocator of the libc on a model of its heap (zalloc.c): the sizes of the blocks on the Z8000 */
-void *zalloc(size_t modelsize, size_t hostsize, int kind);
-void zfree(void *p);
-/* the sizes in the original, a segmented program (cparse and scparse of ZEUS 3.21) */
-# define Z_SYMTAB 26
-# define Z_FCON 18
-
 /* the original has these functions twice (comm1.c) */
 # define uerror2 uerror
 # define werror2 werror

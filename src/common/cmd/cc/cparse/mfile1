@@ -378,7 +378,7 @@ int strflg;
 long maxoff;
 long ftnpos;
 OFFSZ inoff;
-char yytext[125];
+char yytext[127];
 char *lxgcp;
 short lxmask[129];
 struct lxdope *lxcp[129];
