@@ -20,14 +20,14 @@ int ciodata[] = {
 
 cioinit()
 {
-	unsigned char i;
+	register int i;
 
 	inb(CIO);			/* to state 0 */
 	outb(CIO, 0);
 	inb(CIO);
 	outb(CIO, 0);
 	outb(CIO, 1);			/* reset */
-	i = 1000;			/* 232: i is a byte, issue #713 */
+	i = 1000;
 	do
 		i--;
 	while (i);

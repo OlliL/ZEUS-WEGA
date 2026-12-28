@@ -218,7 +218,6 @@ register mode;
 		save = ip->m_blk;
 		mtcommand(dev, SFB, arg);
 		u.u_r.r_val1 = ip->m_blk - save;
-		u.u_r.r_val1 = ip->m_blk;
 		break;
 	case ('c'<<8)|3:
 		save = ip->m_blk;
@@ -794,7 +793,7 @@ more:
 				ip->m_err &= ~E_WRHI;
 				bp->b_error = WRITE|HIDENS;
 			} else {
-				ip->m_err &= ~E_WRHI;
+				ip->m_err &= ~E_WR;
 				bp->b_error = WRITE;
 			}
 			goto more;
