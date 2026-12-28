@@ -49,6 +49,7 @@ file 644 w.l as given
 == reject-scc
 step 0 /usr/bin/lex: exit=0
 step 1 /bin/scc: exit=0
+ -- stderr
  _yywrap	 sld: /lib/slibl.a(yywrap.o): - warning: symbol redefined in archive
 step 2 sh: exit=0
  2 she, 3 he

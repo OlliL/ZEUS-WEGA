@@ -1,6 +1,6 @@
 == expert (zeus)
 host 0: exit=0
-step 1 backgammon: exit=8
+step 1 backgammon: exit=0
  Do you want instructions? Type 'y' for yes,
  anything else means no.?? Choose the level of your oppponent.
  Type 'b' for beginner, or 'i' for intermediate.
@@ -478,7 +478,7 @@ file 644 t.in
 \ 600 lines more, as the 1 above over and over
 == intro (zeus)
 host 0: exit=0
-step 1 backgammon: exit=8
+step 1 backgammon: exit=0
  Do you want instructions? Type 'y' for yes,
  anything else means no.?? To play backgammon, type the numbers of the points
  from which pieces are to be moved. Thus, if the
@@ -988,7 +988,7 @@ file 644 t.in
 \ 600 lines more, as the 1 above over and over
 == white (zeus)
 host 0: exit=0
-step 1 backgammon: exit=8
+step 1 backgammon: exit=0
  Do you want instructions? Type 'y' for yes,
  anything else means no.?? Choose the level of your oppponent.
  Type 'b' for beginner, or 'i' for intermediate.

@@ -27544,8 +27544,8 @@ file 644 00.p.s
  	extsb	r3
  	exts	rr2
  	div	rr2,~L1+10(fp)
- 	ldk	r4,#0
  	ld	r5,r3
+ 	exts	rr4
  	addl	rr4,2(r13)
  	ldl	2(r13),rr4
  	ldl	rr2,~L1+24(fp)
@@ -28524,8 +28524,8 @@ file 644 01.p.s
  	extsb	r5
  	exts	rr4
  	div	rr4,~L1+10(fp)
- 	ldk	r6,#0
  	ld	r7,r5
+ 	exts	rr6
  	ld	r3,@fp
  	addl	rr6,@r3
  	ldl	2(fp),rr6
@@ -29438,7 +29438,7 @@ step 6 popt: exit=0
  4 redundant ld's
  1 registers renamed
  29 shifts modified
- 30 simplified addresses
+ 29 simplified addresses
  3 skips over jumps
  K core
 host 7: exit=0
@@ -29458,7 +29458,7 @@ step 10 popt: exit=0
  4 redundant ld's
  1 registers renamed
  29 shifts modified
- 30 simplified addresses
+ 29 simplified addresses
  3 skips over jumps
  K core
 host 11: exit=0
@@ -29476,7 +29476,7 @@ step 12 popt: exit=0
  4 redundant ld's
  1 registers renamed
  29 shifts modified
- 30 simplified addresses
+ 29 simplified addresses
  3 skips over jumps
  K core
 host 13: exit=0
@@ -29664,11 +29664,11 @@ file 644 00.p.s
  	ld	r5,r2
  	exts	rr4
  	div	rr4,~L1+152(fp)
- 	ldk	r2,#0
  	ld	r3,r5
+ 	exts	rr2
  	ldl	~L1+156(fp),rr2
  	ldl	rr6,~L1+74(fp)
- 	ld	r6,r2
+ 	ldk	r6,#0
  	and	r7,#97
  	ld	r3,r14
  	exts	rr2

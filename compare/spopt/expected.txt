@@ -29530,8 +29530,8 @@ file 644 00.p.s
  	extsb	r5
  	exts	rr4
  	div	rr4,|_stkseg+~L1+10|(fp)
- 	ldk	r2,#0
  	ld	r3,r5
+ 	exts	rr2
  	ldl	rr4,rr10
  	inc	r5,#2
  	addl	rr2,@rr4
@@ -30602,8 +30602,8 @@ file 644 01.p.s
  	extsb	r7
  	exts	rr6
  	div	rr6,|_stkseg+~L1+10|(fp)
- 	ldk	r4,#0
  	ld	r5,r7
+ 	exts	rr4
  	ldl	rr6,|_stkseg|(fp)
  	addl	rr4,@rr6
  	ldl	|_stkseg+4|(fp),rr4
@@ -31581,7 +31581,7 @@ step 6 spopt: exit=0
  86 redundant labels
  4 redundant ld's
  25 shifts modified
- 28 simplified addresses
+ 27 simplified addresses
  3 skips over jumps
  K core
 host 7: exit=0
@@ -31600,7 +31600,7 @@ step 10 spopt: exit=0
  86 redundant labels
  4 redundant ld's
  25 shifts modified
- 28 simplified addresses
+ 27 simplified addresses
  3 skips over jumps
  K core
 host 11: exit=0
@@ -31617,7 +31617,7 @@ step 12 spopt: exit=0
  86 redundant labels
  4 redundant ld's
  25 shifts modified
- 28 simplified addresses
+ 27 simplified addresses
  3 skips over jumps
  K core
 host 13: exit=0
@@ -31809,13 +31809,13 @@ file 644 00.p.s
  	ld	r5,r2
  	exts	rr4
  	div	rr4,|_stkseg+~L1+152|(fp)
- 	ldk	r2,#0
  	ld	r3,r5
+ 	exts	rr2
  	ldl	|_stkseg+~L1+158|(fp),rr2
  	ldl	rr6,#_stkseg+~L1+66
  	add	r7,fp
  	ldl	rr4,rr6(#4)
- 	ld	r4,r2
+ 	ldk	r4,#0
  	and	r5,#97
  	ldl	rr6,rr4
  	ld	r3,r13
