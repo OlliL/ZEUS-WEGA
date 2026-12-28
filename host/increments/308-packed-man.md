@@ -21,6 +21,7 @@ The manual pages stay packed on the disk, `man` unpacks them itself.
 
 ## Decisions
 
+- 2026-12-28 (owner): already fixed on the branch `zeus40`; the solution is taken over from there (not checked yet).
 - 2026-12-28 (owner): an increment of its own, until then step 10 of 300.
 
 ## Log
