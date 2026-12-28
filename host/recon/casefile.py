@@ -204,3 +204,23 @@ def generate(g, path, default_step, first='t.in', prefix=()):
         if want is not None:
             text += 'expect: output is %s\n' % shlex.quote(owner(want).replace('\\', '\\\\').replace('\n', '\\n'))
         yield g.case(None, functools.partial(prepare, tuple(sorted(files.items()))), text, name=name, sources=[])
+
+
+def library(g, directory, libs='', prefix=(), after=()):
+    """the cases of a library (LIB-1): every directory/NAME.c is a program that calls its functions, compares their results with what the man page or the source
+    says and ends with the line "result: N wrong". It is compiled and linked by cc and by scc (libNAME.a and slibNAME.a) and run. A line "case: LINE" in the comment at
+    the head of the program is a line of its case: a stdin:, an env:, a machine: or host: line (before the compiler runs), an expect: (after the run),
+    "libs: WORDS" in the place of libs, "args: WORDS" for the program, "known: WHY" when a fault that has an issue keeps it from ending so (then its own
+    expect: lines say what happens today)"""
+    for f in sorted(os.listdir(directory)):
+        if not f.endswith('.c'):
+            continue
+        with open(os.path.join(directory, f), encoding='latin-1') as h:
+            text = h.read()
+        own = [l.split('case: ', 1)[1].rstrip() for l in text.split('*/', 1)[0].split('\n') if 'case: ' in l]
+        pick = {k: [l[len(k) + 2:] for l in own if l.startswith(k + ': ')] for k in ('libs', 'args', 'expect', 'stdin', 'known')}
+        lines = [l for l in own if l.split(':')[0] not in pick]
+        for cc in ('cc', 'scc'):
+            yield one(g, '%s_%s' % (f[:-2], cc), {f: text}, list(prefix) + lines + ['step: /bin/%s -O -o t %s %s' % (cc, f, (pick['libs'] or [libs])[0]),
+                      'step: sh -c %s' % shlex.quote(' '.join(['./t'] + pick['args']))] + ['stdin: ' + l for l in pick['stdin']] + ([] if pick['known'] else ["expect: output contains 'result: 0 wrong'", 'expect: exit 0']) +
+                      ['expect: ' + l for l in pick['expect']] + ['host: rm -f t t.o %s.o' % f[:-2]] + list(after))

@@ -732,6 +732,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		k = lk_call(c, n, &at);
 		return k ? sc_err(c, k) : sc_long(c, at); }
 	case 26: case 58: return tr_call(c, n);	/* ptrace, sptrace */
+	case 53: return (um_on ? um_euid : (int)geteuid()) ? sc_err(c, EPERM) : sc_ok(c, 0);	/* lock: syslock() of acct.c only sets a flag of the process; nothing is swapped here */
 	case 60: i = a_int(&a); return sc_ok(c, umask(i));
 	case 64: {	/* ulimit(cmd, long): as sys4.c of both kernels: no value at the start, no write is checked against it (issue #637) */
 		static int32_t u_limit;
