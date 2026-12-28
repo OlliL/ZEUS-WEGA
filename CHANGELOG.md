@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `ce218f713`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `074268388`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -97,6 +97,8 @@ Against the 3.21 update.
 - **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756]).
 - **mm**: with the terminals 300, 300s and 450 the output comes; the filter `greek` it needs is there ([#335]).
 - **mount**: without an argument the exit status is 0 ([#545]).
+- **nm**: files with the other byte order are read ([#226]); `-s` gives the right sizes for separate I&D programs, the last symbol, members of an archive and with `-r` ([#228]); `-l` shows the line table of each member of an archive;
+  a symbol of an unknown type is marked `?` ([#227]). Many long names give a message instead of a crash.
 - **nroffv7**, **troffv7**: words are hyphenated by the right table ([#441]).
 - **prs**, **admin**, **rmchg**, **get**, **delta**: with `-` an empty line in the list of the files no longer ends it ([#621]).
 - **setmnt**: more lines than the table holds no longer write rubbish into /etc/mnttab ([#551]).
@@ -108,7 +110,10 @@ Against the 3.21 update.
 - **sld**: messages go to the standard error output, no longer to the standard output. Without any object to load it says "nothing to load" and writes no file ([#91], [#499]); a damaged object gives "Bad format". `-Ms` without a stack in the program
   only warns ([#88]). Command files of 2000 words no longer damage other data ([#580]).
 - **sld**: nothing changes in use: [#81], [#89], [#93], [#94], [#95], [#96], [#97], [#98], [#99], [#100], [#152], [#579].
+- **size**: a file without segments, or with more than 256, gives the right sums ([#66]).
 - **spell**: more room for its stack, so that `-x` no longer runs into the word table ([#542]).
+- **strip**: takes any number of files, before it was at most 16 ([#70]); without an option it never takes the header off ([#73]). 8 bit objects are stripped as a.out(5) describes it: the pad bytes go, the code stays ([#390]). A damaged file is left
+  as it is, and the exit status is that of the worst file.
 - **su**: `su -` without TERM in the environment leaves TERM empty ([#546]).
 - (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682]).
 - **upkeep**: `-m` with `correct` no longer damages entries or sets the mode of the directory to 0 when the program is compiled anew on the system ([#541]).
@@ -117,6 +122,8 @@ Against the 3.21 update.
 - **wtmpfix**: its messages show the right place in the file ([#540]).
 - **wump**: no longer writes behind the table of the rooms ([#684]).
 - **yacc**: negative numbers in the tables of y.tab.c have their sign in front of the digits ([#609]).
+- **yacc**: a wrong option ends with its message and status 1, no crash ([#569]). A parser made by yacc no longer writes behind its stack when it is full ([#827]): it says "yacc stack overflow" one step earlier; programs with a grammar of
+  their own need to be made again.
 - **zmenu**, **zmprint**: the hour with ZMTIME=AMPM ([#565]).
 
 ##### Known Limitations
@@ -633,10 +640,13 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#63]: https://github.com/OlliL/ZEUS-WEGA/issues/63
 [#64]: https://github.com/OlliL/ZEUS-WEGA/issues/64
 [#65]: https://github.com/OlliL/ZEUS-WEGA/issues/65
+[#66]: https://github.com/OlliL/ZEUS-WEGA/issues/66
 [#67]: https://github.com/OlliL/ZEUS-WEGA/issues/67
 [#68]: https://github.com/OlliL/ZEUS-WEGA/issues/68
 [#69]: https://github.com/OlliL/ZEUS-WEGA/issues/69
+[#70]: https://github.com/OlliL/ZEUS-WEGA/issues/70
 [#71]: https://github.com/OlliL/ZEUS-WEGA/issues/71
+[#73]: https://github.com/OlliL/ZEUS-WEGA/issues/73
 [#74]: https://github.com/OlliL/ZEUS-WEGA/issues/74
 [#75]: https://github.com/OlliL/ZEUS-WEGA/issues/75
 [#76]: https://github.com/OlliL/ZEUS-WEGA/issues/76
@@ -740,6 +750,9 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#202]: https://github.com/OlliL/ZEUS-WEGA/issues/202
 [#203]: https://github.com/OlliL/ZEUS-WEGA/issues/203
 [#223]: https://github.com/OlliL/ZEUS-WEGA/issues/223
+[#226]: https://github.com/OlliL/ZEUS-WEGA/issues/226
+[#227]: https://github.com/OlliL/ZEUS-WEGA/issues/227
+[#228]: https://github.com/OlliL/ZEUS-WEGA/issues/228
 [#244]: https://github.com/OlliL/ZEUS-WEGA/issues/244
 [#284]: https://github.com/OlliL/ZEUS-WEGA/issues/284
 [#285]: https://github.com/OlliL/ZEUS-WEGA/issues/285
@@ -762,6 +775,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#353]: https://github.com/OlliL/ZEUS-WEGA/issues/353
 [#355]: https://github.com/OlliL/ZEUS-WEGA/issues/355
 [#383]: https://github.com/OlliL/ZEUS-WEGA/issues/383
+[#390]: https://github.com/OlliL/ZEUS-WEGA/issues/390
 [#398]: https://github.com/OlliL/ZEUS-WEGA/issues/398
 [#403]: https://github.com/OlliL/ZEUS-WEGA/issues/403
 [#439]: https://github.com/OlliL/ZEUS-WEGA/issues/439
@@ -831,6 +845,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#564]: https://github.com/OlliL/ZEUS-WEGA/issues/564
 [#565]: https://github.com/OlliL/ZEUS-WEGA/issues/565
 [#567]: https://github.com/OlliL/ZEUS-WEGA/issues/567
+[#569]: https://github.com/OlliL/ZEUS-WEGA/issues/569
 [#572]: https://github.com/OlliL/ZEUS-WEGA/issues/572
 [#578]: https://github.com/OlliL/ZEUS-WEGA/issues/578
 [#579]: https://github.com/OlliL/ZEUS-WEGA/issues/579
@@ -935,5 +950,6 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#824]: https://github.com/OlliL/ZEUS-WEGA/issues/824
 [#825]: https://github.com/OlliL/ZEUS-WEGA/issues/825
 [#826]: https://github.com/OlliL/ZEUS-WEGA/issues/826
+[#827]: https://github.com/OlliL/ZEUS-WEGA/issues/827
 [#828]: https://github.com/OlliL/ZEUS-WEGA/issues/828
 [#829]: https://github.com/OlliL/ZEUS-WEGA/issues/829
