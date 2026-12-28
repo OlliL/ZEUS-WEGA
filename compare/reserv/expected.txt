@@ -385,6 +385,51 @@ file 644 st
 --- the tree (layer) ---
 file 600 /usr/spool/reserv/qct0
  000000  5696 0000 0000 0000 0000 0000 0000       V.............
+== taper-bad-key (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+ taper: Bad key character y
+ status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== taper-query (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+ taper: Tape drive 0 is free.
+ status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== taper-reserve (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+  status 0
+step 7 reserv: exit=1
+ reserv: zeus is using tape drive 0.
+step 8 sh: exit=0
+step 9 reserv: exit=0
+ reserv: Tape drive 0 is free.
+file 644 out empty
+file 644 st
+  status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  5696 0000 0000 0000 0000 0000 0000       V.............
 == two-drives (zeus)
 host 0: exit=0
 step 1 /etc/mknod: exit=0

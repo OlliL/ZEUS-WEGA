@@ -1,0 +1,3612 @@
+== disasm_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ ld r2,#%1234 (4)
+ ld r3,r2 (2)
+ ret (2)
+ nop (2)
+ sc #5 !open! (2)
+ ld r2,d_0_1234 (4)
+ call i_0_1234 (4)
+ push @sp,r2 (2)
+ jr i_1_1000 (2)
+ nonsegmented
+ 0012 2 addb rh2,@r1
+ 0089 2 addb rl1,@r8
+ 00c0 2 addb rh0,@r12
+ 0112 2 add r2,@r1
+ 0189 2 add r9,@r8
+ 01c0 2 add r0,@r12
+ 0212 2 subb rh2,@r1
+ 0289 2 subb rl1,@r8
+ 02c0 2 subb rh0,@r12
+ 0312 2 sub r2,@r1
+ 0389 2 sub r9,@r8
+ 03c0 2 sub r0,@r12
+ 0412 2 orb rh2,@r1
+ 0489 2 orb rl1,@r8
+ 04c0 2 orb rh0,@r12
+ 0512 2 or r2,@r1
+ 0589 2 or r9,@r8
+ 05c0 2 or r0,@r12
+ 0612 2 andb rh2,@r1
+ 0689 2 andb rl1,@r8
+ 06c0 2 andb rh0,@r12
+ 0712 2 and r2,@r1
+ 0789 2 and r9,@r8
+ 07c0 2 and r0,@r12
+ 0812 2 xorb rh2,@r1
+ 0889 2 xorb rl1,@r8
+ 08c0 2 xorb rh0,@r12
+ 0912 2 xor r2,@r1
+ 0989 2 xor r9,@r8
+ 09c0 2 xor r0,@r12
+ 0a12 2 cpb rh2,@r1
+ 0a89 2 cpb rl1,@r8
+ 0ac0 2 cpb rh0,@r12
+ 0b12 2 cp r2,@r1
+ 0b89 2 cp r9,@r8
+ 0bc0 2 cp r0,@r12
+ 0c12 2 negb @r1
+ 0c89 2 ldctlb flags,rl0
+ 0cc0 2 comb @r12
+ 0d12 2 neg @r1
+ 0d89 4 push @r8,#%0238
+ 0dc0 2 com @r12
+ 0e12 4 xldctl flags,epu2,#0003
+ 0e89 4 xldctl epu1,flags,#0003
+ 0ec0 4 xldctl flags,epu0,#0003
+ 0f12 4 xldm r2,epu2,#9,#0003
+ 0f89 4 xldm epu1,r2,#9,#0003
+ 0fc0 4 xldm r2,epu0,#9,#0003
+ 1012 2 cpl rr2,@r1
+ 1089 0 %1089
+ 10c0 2 cpl rr0,@r12
+ 1112 2 pushl @r1,@r2
+ 1189 2 pushl @r8,@r9
+ 11c0 2 pushl @r12,@r0
+ 1212 2 subl rr2,@r1
+ 1289 0 %1289
+ 12c0 2 subl rr0,@r12
+ 1312 2 push @r1,@r2
+ 1389 2 push @r8,@r9
+ 13c0 2 push @r12,@r0
+ 1412 2 ldl rr2,@r1
+ 1489 0 %1489
+ 14c0 2 ldl rr0,@r12
+ 1512 2 popl @r2,@r1
+ 1589 2 popl @r9,@r8
+ 15c0 2 popl @r0,@r12
+ 1612 2 addl rr2,@r1
+ 1689 0 %1689
+ 16c0 2 addl rr0,@r12
+ 1712 2 pop @r2,@r1
+ 1789 2 pop @r9,@r8
+ 17c0 2 pop @r0,@r12
+ 1812 0 %1812
+ 1889 0 %1889
+ 18c0 2 multl rq0,@r12
+ 1912 2 mult rr2,@r1
+ 1989 0 %1989
+ 19c0 2 mult rr0,@r12
+ 1a12 0 %1a12
+ 1a89 0 %1a89
+ 1ac0 2 divl rq0,@r12
+ 1b12 2 div rr2,@r1
+ 1b89 0 %1b89
+ 1bc0 2 div rr0,@r12
+ 1c12 0 %1c12
+ 1c89 4 ldm @r8,r2,#9
+ 1cc0 0 %1cc0
+ 1d12 2 ldl @r1,rr2
+ 1d89 0 %1d89
+ 1dc0 2 ldl @r12,rr0
+ 1e12 2 jp le,@r1
+ 1e89 2 jp ge,@r8
+ 1ec0 2 jp f,@r12
+ 1f12 2 call @r1
+ 1f89 2 call @r8
+ 1fc0 2 call @r12
+ 2012 2 ldb rh2,@r1
+ 2089 2 ldb rl1,@r8
+ 20c0 2 ldb rh0,@r12
+ 2112 2 ld r2,@r1
+ 2189 2 ld r9,@r8
+ 21c0 2 ld r0,@r12
+ 2212 2 resb @r1,#2
+ 2289 2 resb @r8,#9
+ 22c0 2 resb @r12,#0
+ 2312 2 res @r1,#2
+ 2389 2 res @r8,#9
+ 23c0 2 res @r12,#0
+ 2412 2 setb @r1,#2
+ 2489 2 setb @r8,#9
+ 24c0 2 setb @r12,#0
+ 2512 2 set @r1,#2
+ 2589 2 set @r8,#9
+ 25c0 2 set @r12,#0
+ 2612 2 bitb @r1,#2
+ 2689 2 bitb @r8,#9
+ 26c0 2 bitb @r12,#0
+ 2712 2 bit @r1,#2
+ 2789 2 bit @r8,#9
+ 27c0 2 bit @r12,#0
+ 2812 2 incb @r1,#3
+ 2889 2 incb @r8,#10
+ 28c0 2 incb @r12
+ 2912 2 inc @r1,#3
+ 2989 2 inc @r8,#10
+ 29c0 2 inc @r12
+ 2a12 2 decb @r1,#3
+ 2a89 2 decb @r8,#10
+ 2ac0 2 decb @r12
+ 2b12 2 dec @r1,#3
+ 2b89 2 dec @r8,#10
+ 2bc0 2 dec @r12
+ 2c12 2 exb rh2,@r1
+ 2c89 2 exb rl1,@r8
+ 2cc0 2 exb rh0,@r12
+ 2d12 2 ex r2,@r1
+ 2d89 2 ex r9,@r8
+ 2dc0 2 ex r0,@r12
+ 2e12 2 ldb @r1,rh2
+ 2e89 2 ldb @r8,rl1
+ 2ec0 2 ldb @r12,rh0
+ 2f12 2 ld @r1,r2
+ 2f89 2 ld @r8,r9
+ 2fc0 2 ld @r12,r0
+ 3012 4 ldb rh2,r1(#%0238)
+ 3089 4 ldb rl1,r8(#%0238)
+ 30c0 4 ldb rh0,r12(#%0238)
+ 3112 4 ld r2,r1(#%0238)
+ 3189 4 ld r9,r8(#%0238)
+ 31c0 4 ld r0,r12(#%0238)
+ 3212 4 ldb r1(#%0238),rh2
+ 3289 4 ldb r8(#%0238),rl1
+ 32c0 4 ldb r12(#%0238),rh0
+ 3312 4 ld r1(#%0238),r2
+ 3389 4 ld r8(#%0238),r9
+ 33c0 4 ld r12(#%0238),r0
+ 3412 4 lda r2,r1(#%0238)
+ 3489 4 lda r9,r8(#%0238)
+ 34c0 4 lda r0,r12(#%0238)
+ 3512 4 ldl rr2,r1(#%0238)
+ 3589 0 %3589
+ 35c0 4 ldl rr0,r12(#%0238)
+ 3612 0 %3612
+ 3689 0 %3689
+ 36c0 0 %36c0
+ 3712 4 ldl r1(#%0238),rr2
+ 3789 0 %3789
+ 37c0 4 ldl r12(#%0238),rr0
+ 3812 4 trtib @r1,@r3,r2
+ 3889 4 trdb @r8,@r3,r2
+ 38c0 4 trib @r12,@r3,r2
+ 3912 2 ldps @r1
+ 3989 2 ldps @r8
+ 39c0 2 ldps @r12
+ 3a12 4 outib @r3,@r1,r2
+ 3a89 4 sindb @r3,@r8,r2
+ 3ac0 4 inib @r3,@r12,r2
+ 3b12 4 outi @r3,@r1,r2
+ 3b89 4 sind @r3,@r8,r2
+ 3bc0 4 ini @r3,@r12,r2
+ 3c12 2 inb rh2,@r1
+ 3c89 2 inb rl1,@r8
+ 3cc0 2 inb rh0,@r12
+ 3d12 2 in r2,@r1
+ 3d89 2 in r9,@r8
+ 3dc0 2 in r0,@r12
+ 3e12 2 outb @r1,rh2
+ 3e89 2 outb @r8,rl1
+ 3ec0 2 outb @r12,rh0
+ 3f12 2 out @r1,r2
+ 3f89 2 out @r8,r9
+ 3fc0 2 out @r12,r0
+ 4012 4 addb rh2,d_0_0238(r1)
+ 4089 4 addb rl1,d_0_0238(r8)
+ 40c0 4 addb rh0,d_0_0238(r12)
+ 4112 4 add r2,d_0_0238(r1)
+ 4189 4 add r9,d_0_0238(r8)
+ 41c0 4 add r0,d_0_0238(r12)
+ 4212 4 subb rh2,d_0_0238(r1)
+ 4289 4 subb rl1,d_0_0238(r8)
+ 42c0 4 subb rh0,d_0_0238(r12)
+ 4312 4 sub r2,d_0_0238(r1)
+ 4389 4 sub r9,d_0_0238(r8)
+ 43c0 4 sub r0,d_0_0238(r12)
+ 4412 4 orb rh2,d_0_0238(r1)
+ 4489 4 orb rl1,d_0_0238(r8)
+ 44c0 4 orb rh0,d_0_0238(r12)
+ 4512 4 or r2,d_0_0238(r1)
+ 4589 4 or r9,d_0_0238(r8)
+ 45c0 4 or r0,d_0_0238(r12)
+ 4612 4 andb rh2,d_0_0238(r1)
+ 4689 4 andb rl1,d_0_0238(r8)
+ 46c0 4 andb rh0,d_0_0238(r12)
+ 4712 4 and r2,d_0_0238(r1)
+ 4789 4 and r9,d_0_0238(r8)
+ 47c0 4 and r0,d_0_0238(r12)
+ 4812 4 xorb rh2,d_0_0238(r1)
+ 4889 4 xorb rl1,d_0_0238(r8)
+ 48c0 4 xorb rh0,d_0_0238(r12)
+ 4912 4 xor r2,d_0_0238(r1)
+ 4989 4 xor r9,d_0_0238(r8)
+ 49c0 4 xor r0,d_0_0238(r12)
+ 4a12 4 cpb rh2,d_0_0238(r1)
+ 4a89 4 cpb rl1,d_0_0238(r8)
+ 4ac0 4 cpb rh0,d_0_0238(r12)
+ 4b12 4 cp r2,d_0_0238(r1)
+ 4b89 4 cp r9,d_0_0238(r8)
+ 4bc0 4 cp r0,d_0_0238(r12)
+ 4c12 4 negb d_0_0238(r1)
+ 4c89 2 ldctlb flags,rl0
+ 4cc0 4 comb d_0_0238(r12)
+ 4d12 4 neg d_0_0238(r1)
+ 4d89 4 push @r8,#%0238
+ 4dc0 4 com d_0_0238(r12)
+ 4e12 4 xldctl flags,epu2,#0003
+ 4e89 4 xldctl epu1,flags,#0003
+ 4ec0 4 xldctl flags,epu0,#0003
+ 4f12 4 xldm r2,epu2,#9,#0003
+ 4f89 4 xldm epu1,r2,#9,#0003
+ 4fc0 4 xldm r2,epu0,#9,#0003
+ 5012 4 cpl rr2,d_0_0238(r1)
+ 5089 0 %5089
+ 50c0 4 cpl rr0,d_0_0238(r12)
+ 5112 4 pushl @r1,d_0_0238(r2)
+ 5189 4 pushl @r8,d_0_0238(r9)
+ 51c0 4 pushl @r12,d_0_0238
+ 5212 4 subl rr2,d_0_0238(r1)
+ 5289 0 %5289
+ 52c0 4 subl rr0,d_0_0238(r12)
+ 5312 4 push @r1,d_0_0238(r2)
+ 5389 4 push @r8,d_0_0238(r9)
+ 53c0 4 push @r12,d_0_0238
+ 5412 4 ldl rr2,d_0_0238(r1)
+ 5489 0 %5489
+ 54c0 4 ldl rr0,d_0_0238(r12)
+ 5512 4 popl d_0_0238(r2),@r1
+ 5589 4 popl d_0_0238(r9),@r8
+ 55c0 4 popl d_0_0238,@r12
+ 5612 4 addl rr2,d_0_0238(r1)
+ 5689 0 %5689
+ 56c0 4 addl rr0,d_0_0238(r12)
+ 5712 4 pop d_0_0238(r2),@r1
+ 5789 4 pop d_0_0238(r9),@r8
+ 57c0 4 pop d_0_0238,@r12
+ 5812 0 %5812
+ 5889 0 %5889
+ 58c0 4 multl rq0,d_0_0238(r12)
+ 5912 4 mult rr2,d_0_0238(r1)
+ 5989 0 %5989
+ 59c0 4 mult rr0,d_0_0238(r12)
+ 5a12 0 %5a12
+ 5a89 0 %5a89
+ 5ac0 4 divl rq0,d_0_0238(r12)
+ 5b12 4 div rr2,d_0_0238(r1)
+ 5b89 0 %5b89
+ 5bc0 4 div rr0,d_0_0238(r12)
+ 5c12 0 %5c12
+ 5c89 6 ldm d_0_8104(r8),r2,#9
+ 5cc0 0 %5cc0
+ 5d12 4 ldl d_0_0238(r1),rr2
+ 5d89 0 %5d89
+ 5dc0 4 ldl d_0_0238(r12),rr0
+ 5e12 4 jp le,i_0_0238(r1)
+ 5e89 4 jp ge,i_0_0238(r8)
+ 5ec0 4 jp f,i_0_0238(r12)
+ 5f12 4 call i_0_0238(r1)
+ 5f89 4 call i_0_0238(r8)
+ 5fc0 4 call i_0_0238(r12)
+ 6012 4 ldb rh2,d_0_0238(r1)
+ 6089 4 ldb rl1,d_0_0238(r8)
+ 60c0 4 ldb rh0,d_0_0238(r12)
+ 6112 4 ld r2,d_0_0238(r1)
+ 6189 4 ld r9,d_0_0238(r8)
+ 61c0 4 ld r0,d_0_0238(r12)
+ 6212 4 resb d_0_0238(r1),#2
+ 6289 4 resb d_0_0238(r8),#9
+ 62c0 4 resb d_0_0238(r12),#0
+ 6312 4 res d_0_0238(r1),#2
+ 6389 4 res d_0_0238(r8),#9
+ 63c0 4 res d_0_0238(r12),#0
+ 6412 4 setb d_0_0238(r1),#2
+ 6489 4 setb d_0_0238(r8),#9
+ 64c0 4 setb d_0_0238(r12),#0
+ 6512 4 set d_0_0238(r1),#2
+ 6589 4 set d_0_0238(r8),#9
+ 65c0 4 set d_0_0238(r12),#0
+ 6612 4 bitb d_0_0238(r1),#2
+ 6689 4 bitb d_0_0238(r8),#9
+ 66c0 4 bitb d_0_0238(r12),#0
+ 6712 4 bit d_0_0238(r1),#2
+ 6789 4 bit d_0_0238(r8),#9
+ 67c0 4 bit d_0_0238(r12),#0
+ 6812 4 incb d_0_0238(r1),#3
+ 6889 4 incb d_0_0238(r8),#10
+ 68c0 4 incb d_0_0238(r12)
+ 6912 4 inc d_0_0238(r1),#3
+ 6989 4 inc d_0_0238(r8),#10
+ 69c0 4 inc d_0_0238(r12)
+ 6a12 4 decb d_0_0238(r1),#3
+ 6a89 4 decb d_0_0238(r8),#10
+ 6ac0 4 decb d_0_0238(r12)
+ 6b12 4 dec d_0_0238(r1),#3
+ 6b89 4 dec d_0_0238(r8),#10
+ 6bc0 4 dec d_0_0238(r12)
+ 6c12 4 exb rh2,d_0_0238(r1)
+ 6c89 4 exb rl1,d_0_0238(r8)
+ 6cc0 4 exb rh0,d_0_0238(r12)
+ 6d12 4 ex r2,d_0_0238(r1)
+ 6d89 4 ex r9,d_0_0238(r8)
+ 6dc0 4 ex r0,d_0_0238(r12)
+ 6e12 4 ldb d_0_0238(r1),rh2
+ 6e89 4 ldb d_0_0238(r8),rl1
+ 6ec0 4 ldb d_0_0238(r12),rh0
+ 6f12 4 ld d_0_0238(r1),r2
+ 6f89 4 ld d_0_0238(r8),r9
+ 6fc0 4 ld d_0_0238(r12),r0
+ 7012 4 ldb rh2,r1(r2)
+ 7089 4 ldb rl1,r8(r2)
+ 70c0 4 ldb rh0,r12(r2)
+ 7112 4 ld r2,r1(r2)
+ 7189 4 ld r9,r8(r2)
+ 71c0 4 ld r0,r12(r2)
+ 7212 4 ldb r1(r2),rh2
+ 7289 4 ldb r8(r2),rl1
+ 72c0 4 ldb r12(r2),rh0
+ 7312 4 ld r1(r2),r2
+ 7389 4 ld r8(r2),r9
+ 73c0 4 ld r12(r2),r0
+ 7412 4 lda r2,r1(r2)
+ 7489 4 lda r9,r8(r2)
+ 74c0 4 lda r0,r12(r2)
+ 7512 4 ldl rr2,r1(r2)
+ 7589 0 %7589
+ 75c0 4 ldl rr0,r12(r2)
+ 7612 4 lda r2,d_0_0238(r1)
+ 7689 4 lda r9,d_0_0238(r8)
+ 76c0 4 lda r0,d_0_0238(r12)
+ 7712 4 ldl r1(r2),rr2
+ 7789 0 %7789
+ 77c0 4 ldl r12(r2),rr0
+ 7812 4 trtib @r1,@r3,r2
+ 7889 4 trdb @r8,@r3,r2
+ 78c0 4 trib @r12,@r3,r2
+ 7912 4 ldps d_0_0238(r1)
+ 7989 4 ldps d_0_0238(r8)
+ 79c0 4 ldps d_0_0238(r12)
+ 7a12 0 %7a12
+ 7a89 0 %7a89
+ 7ac0 0 %7ac0
+ 7b12 0 %7b12
+ 7b89 0 %7b89
+ 7bc0 0 %7bc0
+ 7c12 2 di nvi
+ 7c89 2 di vi
+ 7cc0 2 di vi,nvi
+ 7d12 2 ldctl r1,fcw
+ 7d89 2 ldctl r8
+ 7dc0 2 ldctl r12
+ 7e12 2 
+ 7e89 2 
+ 7ec0 2 
+ 8012 2 addb rh2,rh1
+ 8089 2 addb rl1,rl0
+ 80c0 2 addb rh0,rl4
+ 8112 2 add r2,r1
+ 8189 2 add r9,r8
+ 81c0 2 add r0,r12
+ 8212 2 subb rh2,rh1
+ 8289 2 subb rl1,rl0
+ 82c0 2 subb rh0,rl4
+ 8312 2 sub r2,r1
+ 8389 2 sub r9,r8
+ 83c0 2 sub r0,r12
+ 8412 2 orb rh2,rh1
+ 8489 2 orb rl1,rl0
+ 84c0 2 orb rh0,rl4
+ 8512 2 or r2,r1
+ 8589 2 or r9,r8
+ 85c0 2 or r0,r12
+ 8612 2 andb rh2,rh1
+ 8689 2 andb rl1,rl0
+ 86c0 2 andb rh0,rl4
+ 8712 2 and r2,r1
+ 8789 2 and r9,r8
+ 87c0 2 and r0,r12
+ 8812 2 xorb rh2,rh1
+ 8889 2 xorb rl1,rl0
+ 88c0 2 xorb rh0,rl4
+ 8912 2 xor r2,r1
+ 8989 2 xor r9,r8
+ 89c0 2 xor r0,r12
+ 8a12 2 cpb rh2,rh1
+ 8a89 2 cpb rl1,rl0
+ 8ac0 2 cpb rh0,rl4
+ 8b12 2 cp r2,r1
+ 8b89 2 cp r9,r8
+ 8bc0 2 cp r0,r12
+ 8c12 2 negb rh1
+ 8c89 2 ldctlb flags,rl0
+ 8cc0 2 comb rl4
+ 8d12 2 neg r1
+ 8d89 4 push @r8,#%0238
+ 8dc0 2 com r12
+ 8e12 4 xldctl flags,epu2,#0003
+ 8e89 4 xldctl epu1,flags,#0003
+ 8ec0 4 xldctl flags,epu0,#0003
+ 8f12 4 xldm r2,epu2,#9,#0003
+ 8f89 4 xldm epu1,r2,#9,#0003
+ 8fc0 4 xldm r2,epu0,#9,#0003
+ 9012 0 %9012
+ 9089 0 %9089
+ 90c0 2 cpl rr0,rr12
+ 9112 2 pushl @r1,rr2
+ 9189 0 %9890
+ 91c0 2 pushl @r12,rr0
+ 9212 0 %9212
+ 9289 0 %9289
+ 92c0 2 subl rr0,rr12
+ 9312 2 push @r1,r2
+ 9389 2 push @r8,r9
+ 93c0 2 push @r12,r0
+ 9412 0 %9412
+ 9489 0 %9489
+ 94c0 2 ldl rr0,rr12
+ 9512 2 popl rr2,@r1
+ 9589 0 %9890
+ 95c0 2 popl rr0,@r12
+ 9612 0 %9612
+ 9689 0 %9689
+ 96c0 2 addl rr0,rr12
+ 9712 2 pop r2,@r1
+ 9789 2 pop r9,@r8
+ 97c0 2 pop r0,@r12
+ 9812 0 %9812
+ 9889 0 %9889
+ 98c0 2 multl rq0,rr12
+ 9912 2 mult rr2,r1
+ 9989 0 %9989
+ 99c0 2 mult rr0,r12
+ 9a12 0 %9a12
+ 9a89 0 %9a89
+ 9ac0 2 divl rq0,rr12
+ 9b12 2 div rr2,r1
+ 9b89 0 %9b89
+ 9bc0 2 div rr0,r12
+ 9c12 0 %9c12
+ 9c89 4 ldm r8,r2,#9
+ 9cc0 0 %9cc0
+ 9d12 0 %9d12
+ 9d89 0 %9d89
+ 9dc0 2 ldl rr12,rr0
+ 9e12 2 ret le
+ 9e89 2 ret ge
+ 9ec0 2 ret f
+ 9f12 0 %9f12
+ 9f89 0 %9f89
+ 9fc0 0 %9fc0
+ a012 2 ldb rh2,rh1
+ a089 2 ldb rl1,rl0
+ a0c0 2 ldb rh0,rl4
+ a112 2 ld r2,r1
+ a189 2 ld r9,r8
+ a1c0 2 ld r0,r12
+ a212 2 resb rh1,#2
+ a289 2 resb rl0,#9
+ a2c0 2 resb rl4,#0
+ a312 2 res r1,#2
+ a389 2 res r8,#9
+ a3c0 2 res r12,#0
+ a412 2 setb rh1,#2
+ a489 2 setb rl0,#9
+ a4c0 2 setb rl4,#0
+ a512 2 set r1,#2
+ a589 2 set r8,#9
+ a5c0 2 set r12,#0
+ a612 2 bitb rh1,#2
+ a689 2 bitb rl0,#9
+ a6c0 2 bitb rl4,#0
+ a712 2 bit r1,#2
+ a789 2 bit r8,#9
+ a7c0 2 bit r12,#0
+ a812 2 incb rh1,#3
+ a889 2 incb rl0,#10
+ a8c0 2 incb rl4
+ a912 2 inc r1,#3
+ a989 2 inc r8,#10
+ a9c0 2 inc r12
+ aa12 2 decb rh1,#3
+ aa89 2 decb rl0,#10
+ aac0 2 decb rl4
+ ab12 2 dec r1,#3
+ ab89 2 dec r8,#10
+ abc0 2 dec r12
+ ac12 2 exb rh2,rh1
+ ac89 2 exb rl1,rl0
+ acc0 2 exb rh0,rl4
+ ad12 2 ex r2,r1
+ ad89 2 ex r9,r8
+ adc0 2 ex r0,r12
+ ae12 2 tccb le,rh1
+ ae89 2 tccb ge,rl0
+ aec0 2 tccb f,rl4
+ af12 2 tcc le,r1
+ af89 2 tcc ge,r8
+ afc0 2 tcc f,r12
+ b012 2 dab rh1
+ b089 2 dab rl0
+ b0c0 2 dab rl4
+ b112 0 %b112
+ b189 0 %b189
+ b1c0 2 extsb r12
+ b212 2 rlb rh1,#2
+ b289 4 slab rl0,#568
+ b2c0 2 rlb rl4
+ b312 2 rl r1,#2
+ b389 4 sla r8,#568
+ b3c0 2 rl r12
+ b412 2 adcb rh2,rh1
+ b489 2 adcb rl1,rl0
+ b4c0 2 adcb rh0,rl4
+ b512 2 adc r2,r1
+ b589 2 adc r9,r8
+ b5c0 2 adc r0,r12
+ b612 2 sbcb rh2,rh1
+ b689 2 sbcb rl1,rl0
+ b6c0 2 sbcb rh0,rl4
+ b712 2 sbc r2,r1
+ b789 2 sbc r9,r8
+ b7c0 2 sbc r0,r12
+ b812 4 trtib @r1,@r3,r2
+ b889 4 trdb @r8,@r3,r2
+ b8c0 4 trib @r12,@r3,r2
+ b912 2 ldps r1
+ b989 2 ldps r8
+ b9c0 2 ldps r12
+ ba12 4 cpsib @r3,@r1,r2
+ ba89 4 lddb @r3,@r8,r2
+ bac0 4 ldib rh3,@r12,r2
+ bb12 4 cpsi @r3,@r1,r2
+ bb89 4 ldd @r3,@r8,r2
+ bbc0 4 ldi r3,@r12,r2
+ bc12 2 rrdb rh2,rh1
+ bc89 2 rrdb rl1,rl0
+ bcc0 2 rrdb rh0,rl4
+ bd12 2 ldk r1,#2
+ bd89 2 ldk r8,#9
+ bdc0 2 ldk r12,#0
+ be12 2 rldb rh2,rh1
+ be89 2 rldb rl1,rl0
+ bec0 2 rldb rh0,rl4
+ bf12 0 %bf12
+ bf89 0 %bf89
+ bfc0 0 %bfc0
+ c012 2 ldb rh0,#%12
+ c089 2 ldb rh0,#%89
+ c0c0 2 ldb rh0,#%c0
+ c112 2 ldb rh1,#%12
+ c189 2 ldb rh1,#%89
+ c1c0 2 ldb rh1,#%c0
+ c212 2 ldb rh2,#%12
+ c289 2 ldb rh2,#%89
+ c2c0 2 ldb rh2,#%c0
+ c312 2 ldb rh3,#%12
+ c389 2 ldb rh3,#%89
+ c3c0 2 ldb rh3,#%c0
+ c412 2 ldb rh4,#%12
+ c489 2 ldb rh4,#%89
+ c4c0 2 ldb rh4,#%c0
+ c512 2 ldb rh5,#%12
+ c589 2 ldb rh5,#%89
+ c5c0 2 ldb rh5,#%c0
+ c612 2 ldb rh6,#%12
+ c689 2 ldb rh6,#%89
+ c6c0 2 ldb rh6,#%c0
+ c712 2 ldb rh7,#%12
+ c789 2 ldb rh7,#%89
+ c7c0 2 ldb rh7,#%c0
+ c812 2 ldb rl0,#%12
+ c889 2 ldb rl0,#%89
+ c8c0 2 ldb rl0,#%c0
+ c912 2 ldb rl1,#%12
+ c989 2 ldb rl1,#%89
+ c9c0 2 ldb rl1,#%c0
+ ca12 2 ldb rl2,#%12
+ ca89 2 ldb rl2,#%89
+ cac0 2 ldb rl2,#%c0
+ cb12 2 ldb rl3,#%12
+ cb89 2 ldb rl3,#%89
+ cbc0 2 ldb rl3,#%c0
+ cc12 2 ldb rl4,#%12
+ cc89 2 ldb rl4,#%89
+ ccc0 2 ldb rl4,#%c0
+ cd12 2 ldb rl5,#%12
+ cd89 2 ldb rl5,#%89
+ cdc0 2 ldb rl5,#%c0
+ ce12 2 ldb rl6,#%12
+ ce89 2 ldb rl6,#%89
+ cec0 2 ldb rl6,#%c0
+ cf12 2 ldb rl7,#%12
+ cf89 2 ldb rl7,#%89
+ cfc0 2 ldb rl7,#%c0
+ d012 2 calr i_1_0fde
+ d089 2 calr i_1_0ef0
+ d0c0 2 calr i_1_0e82
+ d112 2 calr i_1_0dde
+ d189 2 calr i_1_0cf0
+ d1c0 2 calr i_1_0c82
+ d212 2 calr i_1_0bde
+ d289 2 calr i_1_0af0
+ d2c0 2 calr i_1_0a82
+ d312 2 calr i_1_09de
+ d389 2 calr i_1_08f0
+ d3c0 2 calr i_1_0882
+ d412 2 calr i_1_07de
+ d489 2 calr i_1_06f0
+ d4c0 2 calr i_1_0682
+ d512 2 calr i_1_05de
+ d589 2 calr i_1_04f0
+ d5c0 2 calr i_1_0482
+ d612 2 calr i_1_03de
+ d689 2 calr i_1_02f0
+ d6c0 2 calr i_1_0282
+ d712 2 calr i_1_01de
+ d789 2 calr i_1_00f0
+ d7c0 2 calr i_1_0082
+ d812 2 calr i_1_1fde
+ d889 2 calr i_1_1ef0
+ d8c0 2 calr i_1_1e82
+ d912 2 calr i_1_1dde
+ d989 2 calr i_1_1cf0
+ d9c0 2 calr i_1_1c82
+ da12 2 calr i_1_1bde
+ da89 2 calr i_1_1af0
+ dac0 2 calr i_1_1a82
+ db12 2 calr i_1_19de
+ db89 2 calr i_1_18f0
+ dbc0 2 calr i_1_1882
+ dc12 2 calr i_1_17de
+ dc89 2 calr i_1_16f0
+ dcc0 2 calr i_1_1682
+ dd12 2 calr i_1_15de
+ dd89 2 calr i_1_14f0
+ ddc0 2 calr i_1_1482
+ de12 2 calr i_1_13de
+ de89 2 calr i_1_12f0
+ dec0 2 calr i_1_1282
+ df12 2 calr i_1_11de
+ df89 2 calr i_1_10f0
+ dfc0 2 calr i_1_1082
+ e012 2 jr f,i_1_1026
+ e089 2 jr f,i_1_0f14
+ e0c0 2 jr f,i_1_0f82
+ e112 2 jr lt,i_1_1026
+ e189 2 jr lt,i_1_0f14
+ e1c0 2 jr lt,i_1_0f82
+ e212 2 jr le,i_1_1026
+ e289 2 jr le,i_1_0f14
+ e2c0 2 jr le,i_1_0f82
+ e312 2 jr ule,i_1_1026
+ e389 2 jr ule,i_1_0f14
+ e3c0 2 jr ule,i_1_0f82
+ e412 2 jr ov/pe,i_1_1026
+ e489 2 jr ov/pe,i_1_0f14
+ e4c0 2 jr ov/pe,i_1_0f82
+ e512 2 jr mi,i_1_1026
+ e589 2 jr mi,i_1_0f14
+ e5c0 2 jr mi,i_1_0f82
+ e612 2 jr z/eq,i_1_1026
+ e689 2 jr z/eq,i_1_0f14
+ e6c0 2 jr z/eq,i_1_0f82
+ e712 2 jr c/ult,i_1_1026
+ e789 2 jr c/ult,i_1_0f14
+ e7c0 2 jr c/ult,i_1_0f82
+ e812 2 jr i_1_1026
+ e889 2 jr i_1_0f14
+ e8c0 2 jr i_1_0f82
+ e912 2 jr ge,i_1_1026
+ e989 2 jr ge,i_1_0f14
+ e9c0 2 jr ge,i_1_0f82
+ ea12 2 jr gt,i_1_1026
+ ea89 2 jr gt,i_1_0f14
+ eac0 2 jr gt,i_1_0f82
+ eb12 2 jr ugt,i_1_1026
+ eb89 2 jr ugt,i_1_0f14
+ ebc0 2 jr ugt,i_1_0f82
+ ec12 2 jr nov/po,i_1_1026
+ ec89 2 jr nov/po,i_1_0f14
+ ecc0 2 jr nov/po,i_1_0f82
+ ed12 2 jr pl,i_1_1026
+ ed89 2 jr pl,i_1_0f14
+ edc0 2 jr pl,i_1_0f82
+ ee12 2 jr nz/ne,i_1_1026
+ ee89 2 jr nz/ne,i_1_0f14
+ eec0 2 jr nz/ne,i_1_0f82
+ ef12 2 jr nc/uge,i_1_1026
+ ef89 2 jr nc/uge,i_1_0f14
+ efc0 2 jr nc/uge,i_1_0f82
+ f012 2 djnzb rh0,i_1_0fde
+ f089 2 djnz r0,i_1_0ff0
+ f0c0 2 djnz r0,i_1_0f82
+ f112 2 djnzb rh1,i_1_0fde
+ f189 2 djnz r1,i_1_0ff0
+ f1c0 2 djnz r1,i_1_0f82
+ f212 2 djnzb rh2,i_1_0fde
+ f289 2 djnz r2,i_1_0ff0
+ f2c0 2 djnz r2,i_1_0f82
+ f312 2 djnzb rh3,i_1_0fde
+ f389 2 djnz r3,i_1_0ff0
+ f3c0 2 djnz r3,i_1_0f82
+ f412 2 djnzb rh4,i_1_0fde
+ f489 2 djnz r4,i_1_0ff0
+ f4c0 2 djnz r4,i_1_0f82
+ f512 2 djnzb rh5,i_1_0fde
+ f589 2 djnz r5,i_1_0ff0
+ f5c0 2 djnz r5,i_1_0f82
+ f612 2 djnzb rh6,i_1_0fde
+ f689 2 djnz r6,i_1_0ff0
+ f6c0 2 djnz r6,i_1_0f82
+ f712 2 djnzb rh7,i_1_0fde
+ f789 2 djnz r7,i_1_0ff0
+ f7c0 2 djnz r7,i_1_0f82
+ f812 2 djnzb rl0,i_1_0fde
+ f889 2 djnz r8,i_1_0ff0
+ f8c0 2 djnz r8,i_1_0f82
+ f912 2 djnzb rl1,i_1_0fde
+ f989 2 djnz r9,i_1_0ff0
+ f9c0 2 djnz r9,i_1_0f82
+ fa12 2 djnzb rl2,i_1_0fde
+ fa89 2 djnz r10,i_1_0ff0
+ fac0 2 djnz r10,i_1_0f82
+ fb12 2 djnzb rl3,i_1_0fde
+ fb89 2 djnz r11,i_1_0ff0
+ fbc0 2 djnz r11,i_1_0f82
+ fc12 2 djnzb rl4,i_1_0fde
+ fc89 2 djnz r12,i_1_0ff0
+ fcc0 2 djnz r12,i_1_0f82
+ fd12 2 djnzb rl5,i_1_0fde
+ fd89 2 djnz r13,i_1_0ff0
+ fdc0 2 djnz r13,i_1_0f82
+ fe12 2 djnzb rl6,i_1_0fde
+ fe89 2 djnz r14,i_1_0ff0
+ fec0 2 djnz r14,i_1_0f82
+ ff12 2 djnzb rl7,i_1_0fde
+ ff89 2 djnz sp,i_1_0ff0
+ ffc0 2 djnz sp,i_1_0f82
+ ld r2,d_3_1234 (6)
+ ld r2,|d_3_0012| (4)
+ push @rr14,r2 (2)
+ segmented
+ 0012 0 %0012
+ 0089 2 addb rl1,@rr8
+ 00c0 2 addb rh0,@rr12
+ 0112 0 %0112
+ 0189 2 add r9,@rr8
+ 01c0 2 add r0,@rr12
+ 0212 0 %0212
+ 0289 2 subb rl1,@rr8
+ 02c0 2 subb rh0,@rr12
+ 0312 0 %0312
+ 0389 2 sub r9,@rr8
+ 03c0 2 sub r0,@rr12
+ 0412 0 %0412
+ 0489 2 orb rl1,@rr8
+ 04c0 2 orb rh0,@rr12
+ 0512 0 %0512
+ 0589 2 or r9,@rr8
+ 05c0 2 or r0,@rr12
+ 0612 0 %0612
+ 0689 2 andb rl1,@rr8
+ 06c0 2 andb rh0,@rr12
+ 0712 0 %0712
+ 0789 2 and r9,@rr8
+ 07c0 2 and r0,@rr12
+ 0812 0 %0812
+ 0889 2 xorb rl1,@rr8
+ 08c0 2 xorb rh0,@rr12
+ 0912 0 %0912
+ 0989 2 xor r9,@rr8
+ 09c0 2 xor r0,@rr12
+ 0a12 0 %0a12
+ 0a89 2 cpb rl1,@rr8
+ 0ac0 2 cpb rh0,@rr12
+ 0b12 0 %0b12
+ 0b89 2 cp r9,@rr8
+ 0bc0 2 cp r0,@rr12
+ 0c12 0 %0c12
+ 0c89 2 ldctlb flags,rl0
+ 0cc0 2 comb @rr12
+ 0d12 0 %0d12
+ 0d89 4 push @rr8,#%0238
+ 0dc0 2 com @rr12
+ 0e12 4 xldctl flags,epu2,#0003
+ 0e89 4 xldctl epu1,flags,#0003
+ 0ec0 4 xldctl flags,epu0,#0003
+ 0f12 4 xldm r2,epu2,#9,#0003
+ 0f89 4 xldm epu1,r2,#9,#0003
+ 0fc0 4 xldm r2,epu0,#9,#0003
+ 1012 0 %1012
+ 1089 0 %1089
+ 10c0 2 cpl rr0,@rr12
+ 1112 0 %1120
+ 1189 0 %1890
+ 11c0 2 pushl @rr12,@rr0
+ 1212 0 %1212
+ 1289 0 %1289
+ 12c0 2 subl rr0,@rr12
+ 1312 0 %3120
+ 1389 0 %3890
+ 13c0 2 push @rr12,@rr0
+ 1412 0 %1412
+ 1489 0 %1489
+ 14c0 2 ldl rr0,@rr12
+ 1512 0 %1120
+ 1589 0 %1890
+ 15c0 2 popl @rr0,@rr12
+ 1612 0 %1612
+ 1689 0 %1689
+ 16c0 2 addl rr0,@rr12
+ 1712 0 %3120
+ 1789 0 %3890
+ 17c0 2 pop @rr0,@rr12
+ 1812 0 %1812
+ 1889 0 %1889
+ 18c0 2 multl rq0,@rr12
+ 1912 0 %1912
+ 1989 0 %1989
+ 19c0 2 mult rr0,@rr12
+ 1a12 0 %1a12
+ 1a89 0 %1a89
+ 1ac0 2 divl rq0,@rr12
+ 1b12 0 %1b12
+ 1b89 0 %1b89
+ 1bc0 2 div rr0,@rr12
+ 1c12 0 %1c12
+ 1c89 4 ldm @rr8,r2,#9
+ 1cc0 0 %1cc0
+ 1d12 0 %1d12
+ 1d89 0 %1d89
+ 1dc0 2 ldl @rr12,rr0
+ 1e12 0 %1e12
+ 1e89 2 jp ge,@rr8
+ 1ec0 2 jp f,@rr12
+ 1f12 0 %1f12
+ 1f89 2 call @rr8
+ 1fc0 2 call @rr12
+ 2012 0 %2012
+ 2089 2 ldb rl1,@rr8
+ 20c0 2 ldb rh0,@rr12
+ 2112 0 %2112
+ 2189 2 ld r9,@rr8
+ 21c0 2 ld r0,@rr12
+ 2212 0 %2212
+ 2289 2 resb @rr8,#9
+ 22c0 2 resb @rr12,#0
+ 2312 0 %2312
+ 2389 2 res @rr8,#9
+ 23c0 2 res @rr12,#0
+ 2412 0 %2412
+ 2489 2 setb @rr8,#9
+ 24c0 2 setb @rr12,#0
+ 2512 0 %2512
+ 2589 2 set @rr8,#9
+ 25c0 2 set @rr12,#0
+ 2612 0 %2612
+ 2689 2 bitb @rr8,#9
+ 26c0 2 bitb @rr12,#0
+ 2712 0 %2712
+ 2789 2 bit @rr8,#9
+ 27c0 2 bit @rr12,#0
+ 2812 0 %2812
+ 2889 2 incb @rr8,#10
+ 28c0 2 incb @rr12
+ 2912 0 %2912
+ 2989 2 inc @rr8,#10
+ 29c0 2 inc @rr12
+ 2a12 0 %2a12
+ 2a89 2 decb @rr8,#10
+ 2ac0 2 decb @rr12
+ 2b12 0 %2b12
+ 2b89 2 dec @rr8,#10
+ 2bc0 2 dec @rr12
+ 2c12 0 %2c12
+ 2c89 2 exb rl1,@rr8
+ 2cc0 2 exb rh0,@rr12
+ 2d12 0 %2d12
+ 2d89 2 ex r9,@rr8
+ 2dc0 2 ex r0,@rr12
+ 2e12 0 %2e12
+ 2e89 2 ldb @rr8,rl1
+ 2ec0 2 ldb @rr12,rh0
+ 2f12 0 %2f12
+ 2f89 2 ld @rr8,r9
+ 2fc0 2 ld @rr12,r0
+ 3012 0 %3012
+ 3089 4 ldb rl1,rr8(#%0238)
+ 30c0 4 ldb rh0,rr12(#%0238)
+ 3112 0 %3112
+ 3189 4 ld r9,rr8(#%0238)
+ 31c0 4 ld r0,rr12(#%0238)
+ 3212 0 %3212
+ 3289 4 ldb rr8(#%0238),rl1
+ 32c0 4 ldb rr12(#%0238),rh0
+ 3312 0 %3312
+ 3389 4 ld rr8(#%0238),r9
+ 33c0 4 ld rr12(#%0238),r0
+ 3412 0 %3412
+ 3489 0 %3489
+ 34c0 4 lda rr0,rr12(#%0238)
+ 3512 0 %3512
+ 3589 0 %3589
+ 35c0 4 ldl rr0,rr12(#%0238)
+ 3612 0 %3612
+ 3689 0 %3689
+ 36c0 0 %36c0
+ 3712 0 %3712
+ 3789 0 %3789
+ 37c0 4 ldl rr12(#%0238),rr0
+ 3812 0 %3812
+ 3889 0 %3889
+ 38c0 0 %38c0
+ 3912 0 %3912
+ 3989 2 ldps @rr8
+ 39c0 2 ldps @rr12
+ 3a12 0 %3a12
+ 3a89 0 %3a89
+ 3ac0 0 %3ac0
+ 3b12 0 %3b12
+ 3b89 0 %3b89
+ 3bc0 0 %3bc0
+ 3c12 2 inb rh2,@r1
+ 3c89 2 inb rl1,@r8
+ 3cc0 2 inb rh0,@r12
+ 3d12 2 in r2,@r1
+ 3d89 2 in r9,@r8
+ 3dc0 2 in r0,@r12
+ 3e12 2 outb @r1,rh2
+ 3e89 2 outb @r8,rl1
+ 3ec0 2 outb @r12,rh0
+ 3f12 2 out @r1,r2
+ 3f89 2 out @r8,r9
+ 3fc0 2 out @r12,r0
+ 4012 4 addb rh2,|d_2_0038|(r1)
+ 4089 4 addb rl1,|d_2_0038|(r8)
+ 40c0 4 addb rh0,|d_2_0038|(r12)
+ 4112 4 add r2,|d_2_0038|(r1)
+ 4189 4 add r9,|d_2_0038|(r8)
+ 41c0 4 add r0,|d_2_0038|(r12)
+ 4212 4 subb rh2,|d_2_0038|(r1)
+ 4289 4 subb rl1,|d_2_0038|(r8)
+ 42c0 4 subb rh0,|d_2_0038|(r12)
+ 4312 4 sub r2,|d_2_0038|(r1)
+ 4389 4 sub r9,|d_2_0038|(r8)
+ 43c0 4 sub r0,|d_2_0038|(r12)
+ 4412 4 orb rh2,|d_2_0038|(r1)
+ 4489 4 orb rl1,|d_2_0038|(r8)
+ 44c0 4 orb rh0,|d_2_0038|(r12)
+ 4512 4 or r2,|d_2_0038|(r1)
+ 4589 4 or r9,|d_2_0038|(r8)
+ 45c0 4 or r0,|d_2_0038|(r12)
+ 4612 4 andb rh2,|d_2_0038|(r1)
+ 4689 4 andb rl1,|d_2_0038|(r8)
+ 46c0 4 andb rh0,|d_2_0038|(r12)
+ 4712 4 and r2,|d_2_0038|(r1)
+ 4789 4 and r9,|d_2_0038|(r8)
+ 47c0 4 and r0,|d_2_0038|(r12)
+ 4812 4 xorb rh2,|d_2_0038|(r1)
+ 4889 4 xorb rl1,|d_2_0038|(r8)
+ 48c0 4 xorb rh0,|d_2_0038|(r12)
+ 4912 4 xor r2,|d_2_0038|(r1)
+ 4989 4 xor r9,|d_2_0038|(r8)
+ 49c0 4 xor r0,|d_2_0038|(r12)
+ 4a12 4 cpb rh2,|d_2_0038|(r1)
+ 4a89 4 cpb rl1,|d_2_0038|(r8)
+ 4ac0 4 cpb rh0,|d_2_0038|(r12)
+ 4b12 4 cp r2,|d_2_0038|(r1)
+ 4b89 4 cp r9,|d_2_0038|(r8)
+ 4bc0 4 cp r0,|d_2_0038|(r12)
+ 4c12 4 negb |d_2_0038|(r1)
+ 4c89 2 ldctlb flags,rl0
+ 4cc0 4 comb |d_2_0038|(r12)
+ 4d12 4 neg |d_2_0038|(r1)
+ 4d89 4 push @rr8,#%0238
+ 4dc0 4 com |d_2_0038|(r12)
+ 4e12 4 xldctl flags,epu2,#0003
+ 4e89 4 xldctl epu1,flags,#0003
+ 4ec0 4 xldctl flags,epu0,#0003
+ 4f12 4 xldm r2,epu2,#9,#0003
+ 4f89 4 xldm epu1,r2,#9,#0003
+ 4fc0 4 xldm r2,epu0,#9,#0003
+ 5012 4 cpl rr2,|d_2_0038|(r1)
+ 5089 0 %5089
+ 50c0 4 cpl rr0,|d_2_0038|(r12)
+ 5112 0 %5120
+ 5189 4 pushl @rr8,|d_2_0038|(r9)
+ 51c0 4 pushl @rr12,|d_2_0038|
+ 5212 4 subl rr2,|d_2_0038|(r1)
+ 5289 0 %5289
+ 52c0 4 subl rr0,|d_2_0038|(r12)
+ 5312 0 %7120
+ 5389 4 push @rr8,|d_2_0038|(r9)
+ 53c0 4 push @rr12,|d_2_0038|
+ 5412 4 ldl rr2,|d_2_0038|(r1)
+ 5489 0 %5489
+ 54c0 4 ldl rr0,|d_2_0038|(r12)
+ 5512 0 %5120
+ 5589 4 popl |d_2_0038|(r9),@rr8
+ 55c0 4 popl |d_2_0038|,@rr12
+ 5612 4 addl rr2,|d_2_0038|(r1)
+ 5689 0 %5689
+ 56c0 4 addl rr0,|d_2_0038|(r12)
+ 5712 0 %7120
+ 5789 4 pop |d_2_0038|(r9),@rr8
+ 57c0 4 pop |d_2_0038|,@rr12
+ 5812 0 %5812
+ 5889 0 %5889
+ 58c0 4 multl rq0,|d_2_0038|(r12)
+ 5912 4 mult rr2,|d_2_0038|(r1)
+ 5989 0 %5989
+ 59c0 4 mult rr0,|d_2_0038|(r12)
+ 5a12 0 %5a12
+ 5a89 0 %5a89
+ 5ac0 4 divl rq0,|d_2_0038|(r12)
+ 5b12 4 div rr2,|d_2_0038|(r1)
+ 5b89 0 %5b89
+ 5bc0 4 div rr0,|d_2_0038|(r12)
+ 5c12 0 %5c12
+ 5c89 8 ldm d_1_5678(r8),r2,#9
+ 5cc0 0 %5cc0
+ 5d12 4 ldl |d_2_0038|(r1),rr2
+ 5d89 0 %5d89
+ 5dc0 4 ldl |d_2_0038|(r12),rr0
+ 5e12 4 jp le,|i_2_0038|(r1)
+ 5e89 4 jp ge,|i_2_0038|(r8)
+ 5ec0 4 jp f,|i_2_0038|(r12)
+ 5f12 4 call |i_2_0038|(r1)
+ 5f89 4 call |i_2_0038|(r8)
+ 5fc0 4 call |i_2_0038|(r12)
+ 6012 4 ldb rh2,|d_2_0038|(r1)
+ 6089 4 ldb rl1,|d_2_0038|(r8)
+ 60c0 4 ldb rh0,|d_2_0038|(r12)
+ 6112 4 ld r2,|d_2_0038|(r1)
+ 6189 4 ld r9,|d_2_0038|(r8)
+ 61c0 4 ld r0,|d_2_0038|(r12)
+ 6212 4 resb |d_2_0038|(r1),#2
+ 6289 4 resb |d_2_0038|(r8),#9
+ 62c0 4 resb |d_2_0038|(r12),#0
+ 6312 4 res |d_2_0038|(r1),#2
+ 6389 4 res |d_2_0038|(r8),#9
+ 63c0 4 res |d_2_0038|(r12),#0
+ 6412 4 setb |d_2_0038|(r1),#2
+ 6489 4 setb |d_2_0038|(r8),#9
+ 64c0 4 setb |d_2_0038|(r12),#0
+ 6512 4 set |d_2_0038|(r1),#2
+ 6589 4 set |d_2_0038|(r8),#9
+ 65c0 4 set |d_2_0038|(r12),#0
+ 6612 4 bitb |d_2_0038|(r1),#2
+ 6689 4 bitb |d_2_0038|(r8),#9
+ 66c0 4 bitb |d_2_0038|(r12),#0
+ 6712 4 bit |d_2_0038|(r1),#2
+ 6789 4 bit |d_2_0038|(r8),#9
+ 67c0 4 bit |d_2_0038|(r12),#0
+ 6812 4 incb |d_2_0038|(r1),#3
+ 6889 4 incb |d_2_0038|(r8),#10
+ 68c0 4 incb |d_2_0038|(r12)
+ 6912 4 inc |d_2_0038|(r1),#3
+ 6989 4 inc |d_2_0038|(r8),#10
+ 69c0 4 inc |d_2_0038|(r12)
+ 6a12 4 decb |d_2_0038|(r1),#3
+ 6a89 4 decb |d_2_0038|(r8),#10
+ 6ac0 4 decb |d_2_0038|(r12)
+ 6b12 4 dec |d_2_0038|(r1),#3
+ 6b89 4 dec |d_2_0038|(r8),#10
+ 6bc0 4 dec |d_2_0038|(r12)
+ 6c12 4 exb rh2,|d_2_0038|(r1)
+ 6c89 4 exb rl1,|d_2_0038|(r8)
+ 6cc0 4 exb rh0,|d_2_0038|(r12)
+ 6d12 4 ex r2,|d_2_0038|(r1)
+ 6d89 4 ex r9,|d_2_0038|(r8)
+ 6dc0 4 ex r0,|d_2_0038|(r12)
+ 6e12 4 ldb |d_2_0038|(r1),rh2
+ 6e89 4 ldb |d_2_0038|(r8),rl1
+ 6ec0 4 ldb |d_2_0038|(r12),rh0
+ 6f12 4 ld |d_2_0038|(r1),r2
+ 6f89 4 ld |d_2_0038|(r8),r9
+ 6fc0 4 ld |d_2_0038|(r12),r0
+ 7012 0 %7012
+ 7089 4 ldb rl1,rr8(r2)
+ 70c0 4 ldb rh0,rr12(r2)
+ 7112 0 %7112
+ 7189 4 ld r9,rr8(r2)
+ 71c0 4 ld r0,rr12(r2)
+ 7212 0 %7212
+ 7289 4 ldb rr8(r2),rl1
+ 72c0 4 ldb rr12(r2),rh0
+ 7312 0 %7312
+ 7389 4 ld rr8(r2),r9
+ 73c0 4 ld rr12(r2),r0
+ 7412 0 %7412
+ 7489 0 %7489
+ 74c0 4 lda rr0,rr12(r2)
+ 7512 0 %7512
+ 7589 0 %7589
+ 75c0 4 ldl rr0,rr12(r2)
+ 7612 4 lda rr2,|d_2_0038|(r1)
+ 7689 0 %7689
+ 76c0 4 lda rr0,|d_2_0038|(r12)
+ 7712 0 %7712
+ 7789 0 %7789
+ 77c0 4 ldl rr12(r2),rr0
+ 7812 0 %7812
+ 7889 0 %7889
+ 78c0 0 %78c0
+ 7912 4 ldps |d_2_0038|(r1)
+ 7989 4 ldps |d_2_0038|(r8)
+ 79c0 4 ldps |d_2_0038|(r12)
+ 7a12 0 %7a12
+ 7a89 0 %7a89
+ 7ac0 0 %7ac0
+ 7b12 0 %7b12
+ 7b89 0 %7b89
+ 7bc0 0 %7bc0
+ 7c12 2 di nvi
+ 7c89 2 di vi
+ 7cc0 2 di vi,nvi
+ 7d12 2 ldctl r1,fcw
+ 7d89 2 ldctl r8
+ 7dc0 2 ldctl r12
+ 7e12 2 
+ 7e89 2 
+ 7ec0 2 
+ 8012 2 addb rh2,rh1
+ 8089 2 addb rl1,rl0
+ 80c0 2 addb rh0,rl4
+ 8112 2 add r2,r1
+ 8189 2 add r9,r8
+ 81c0 2 add r0,r12
+ 8212 2 subb rh2,rh1
+ 8289 2 subb rl1,rl0
+ 82c0 2 subb rh0,rl4
+ 8312 2 sub r2,r1
+ 8389 2 sub r9,r8
+ 83c0 2 sub r0,r12
+ 8412 2 orb rh2,rh1
+ 8489 2 orb rl1,rl0
+ 84c0 2 orb rh0,rl4
+ 8512 2 or r2,r1
+ 8589 2 or r9,r8
+ 85c0 2 or r0,r12
+ 8612 2 andb rh2,rh1
+ 8689 2 andb rl1,rl0
+ 86c0 2 andb rh0,rl4
+ 8712 2 and r2,r1
+ 8789 2 and r9,r8
+ 87c0 2 and r0,r12
+ 8812 2 xorb rh2,rh1
+ 8889 2 xorb rl1,rl0
+ 88c0 2 xorb rh0,rl4
+ 8912 2 xor r2,r1
+ 8989 2 xor r9,r8
+ 89c0 2 xor r0,r12
+ 8a12 2 cpb rh2,rh1
+ 8a89 2 cpb rl1,rl0
+ 8ac0 2 cpb rh0,rl4
+ 8b12 2 cp r2,r1
+ 8b89 2 cp r9,r8
+ 8bc0 2 cp r0,r12
+ 8c12 2 negb rh1
+ 8c89 2 ldctlb flags,rl0
+ 8cc0 2 comb rl4
+ 8d12 2 neg r1
+ 8d89 4 push @rr8,#%0238
+ 8dc0 2 com r12
+ 8e12 4 xldctl flags,epu2,#0003
+ 8e89 4 xldctl epu1,flags,#0003
+ 8ec0 4 xldctl flags,epu0,#0003
+ 8f12 4 xldm r2,epu2,#9,#0003
+ 8f89 4 xldm epu1,r2,#9,#0003
+ 8fc0 4 xldm r2,epu0,#9,#0003
+ 9012 0 %9012
+ 9089 0 %9089
+ 90c0 2 cpl rr0,rr12
+ 9112 0 %9120
+ 9189 0 %9890
+ 91c0 2 pushl @rr12,rr0
+ 9212 0 %9212
+ 9289 0 %9289
+ 92c0 2 subl rr0,rr12
+ 9312 0 %b120
+ 9389 2 push @rr8,r9
+ 93c0 2 push @rr12,r0
+ 9412 0 %9412
+ 9489 0 %9489
+ 94c0 2 ldl rr0,rr12
+ 9512 0 %9120
+ 9589 0 %9890
+ 95c0 2 popl rr0,@rr12
+ 9612 0 %9612
+ 9689 0 %9689
+ 96c0 2 addl rr0,rr12
+ 9712 0 %b120
+ 9789 2 pop r9,@rr8
+ 97c0 2 pop r0,@rr12
+ 9812 0 %9812
+ 9889 0 %9889
+ 98c0 2 multl rq0,rr12
+ 9912 2 mult rr2,r1
+ 9989 0 %9989
+ 99c0 2 mult rr0,r12
+ 9a12 0 %9a12
+ 9a89 0 %9a89
+ 9ac0 2 divl rq0,rr12
+ 9b12 2 div rr2,r1
+ 9b89 0 %9b89
+ 9bc0 2 div rr0,r12
+ 9c12 0 %9c12
+ 9c89 4 ldm r8,r2,#9
+ 9cc0 0 %9cc0
+ 9d12 0 %9d12
+ 9d89 0 %9d89
+ 9dc0 2 ldl rr12,rr0
+ 9e12 2 ret le
+ 9e89 2 ret ge
+ 9ec0 2 ret f
+ 9f12 0 %9f12
+ 9f89 0 %9f89
+ 9fc0 0 %9fc0
+ a012 2 ldb rh2,rh1
+ a089 2 ldb rl1,rl0
+ a0c0 2 ldb rh0,rl4
+ a112 2 ld r2,r1
+ a189 2 ld r9,r8
+ a1c0 2 ld r0,r12
+ a212 2 resb rh1,#2
+ a289 2 resb rl0,#9
+ a2c0 2 resb rl4,#0
+ a312 2 res r1,#2
+ a389 2 res r8,#9
+ a3c0 2 res r12,#0
+ a412 2 setb rh1,#2
+ a489 2 setb rl0,#9
+ a4c0 2 setb rl4,#0
+ a512 2 set r1,#2
+ a589 2 set r8,#9
+ a5c0 2 set r12,#0
+ a612 2 bitb rh1,#2
+ a689 2 bitb rl0,#9
+ a6c0 2 bitb rl4,#0
+ a712 2 bit r1,#2
+ a789 2 bit r8,#9
+ a7c0 2 bit r12,#0
+ a812 2 incb rh1,#3
+ a889 2 incb rl0,#10
+ a8c0 2 incb rl4
+ a912 2 inc r1,#3
+ a989 2 inc r8,#10
+ a9c0 2 inc r12
+ aa12 2 decb rh1,#3
+ aa89 2 decb rl0,#10
+ aac0 2 decb rl4
+ ab12 2 dec r1,#3
+ ab89 2 dec r8,#10
+ abc0 2 dec r12
+ ac12 2 exb rh2,rh1
+ ac89 2 exb rl1,rl0
+ acc0 2 exb rh0,rl4
+ ad12 2 ex r2,r1
+ ad89 2 ex r9,r8
+ adc0 2 ex r0,r12
+ ae12 2 tccb le,rh1
+ ae89 2 tccb ge,rl0
+ aec0 2 tccb f,rl4
+ af12 2 tcc le,r1
+ af89 2 tcc ge,r8
+ afc0 2 tcc f,r12
+ b012 2 dab rh1
+ b089 2 dab rl0
+ b0c0 2 dab rl4
+ b112 0 %b112
+ b189 0 %b189
+ b1c0 2 extsb r12
+ b212 2 rlb rh1,#2
+ b289 4 slab rl0,#568
+ b2c0 2 rlb rl4
+ b312 2 rl r1,#2
+ b389 4 sla r8,#568
+ b3c0 2 rl r12
+ b412 2 adcb rh2,rh1
+ b489 2 adcb rl1,rl0
+ b4c0 2 adcb rh0,rl4
+ b512 2 adc r2,r1
+ b589 2 adc r9,r8
+ b5c0 2 adc r0,r12
+ b612 2 sbcb rh2,rh1
+ b689 2 sbcb rl1,rl0
+ b6c0 2 sbcb rh0,rl4
+ b712 2 sbc r2,r1
+ b789 2 sbc r9,r8
+ b7c0 2 sbc r0,r12
+ b812 0 %b812
+ b889 0 %b889
+ b8c0 0 %b8c0
+ b912 2 ldps r1
+ b989 2 ldps r8
+ b9c0 2 ldps r12
+ ba12 0 %ba12
+ ba89 0 %ba89
+ bac0 4 ldib rh3,@rr12,r2
+ bb12 0 %bb12
+ bb89 0 %bb89
+ bbc0 4 ldi r3,@rr12,r2
+ bc12 2 rrdb rh2,rh1
+ bc89 2 rrdb rl1,rl0
+ bcc0 2 rrdb rh0,rl4
+ bd12 2 ldk r1,#2
+ bd89 2 ldk r8,#9
+ bdc0 2 ldk r12,#0
+ be12 2 rldb rh2,rh1
+ be89 2 rldb rl1,rl0
+ bec0 2 rldb rh0,rl4
+ bf12 0 %bf12
+ bf89 0 %bf89
+ bfc0 0 %bfc0
+ c012 2 ldb rh0,#%12
+ c089 2 ldb rh0,#%89
+ c0c0 2 ldb rh0,#%c0
+ c112 2 ldb rh1,#%12
+ c189 2 ldb rh1,#%89
+ c1c0 2 ldb rh1,#%c0
+ c212 2 ldb rh2,#%12
+ c289 2 ldb rh2,#%89
+ c2c0 2 ldb rh2,#%c0
+ c312 2 ldb rh3,#%12
+ c389 2 ldb rh3,#%89
+ c3c0 2 ldb rh3,#%c0
+ c412 2 ldb rh4,#%12
+ c489 2 ldb rh4,#%89
+ c4c0 2 ldb rh4,#%c0
+ c512 2 ldb rh5,#%12
+ c589 2 ldb rh5,#%89
+ c5c0 2 ldb rh5,#%c0
+ c612 2 ldb rh6,#%12
+ c689 2 ldb rh6,#%89
+ c6c0 2 ldb rh6,#%c0
+ c712 2 ldb rh7,#%12
+ c789 2 ldb rh7,#%89
+ c7c0 2 ldb rh7,#%c0
+ c812 2 ldb rl0,#%12
+ c889 2 ldb rl0,#%89
+ c8c0 2 ldb rl0,#%c0
+ c912 2 ldb rl1,#%12
+ c989 2 ldb rl1,#%89
+ c9c0 2 ldb rl1,#%c0
+ ca12 2 ldb rl2,#%12
+ ca89 2 ldb rl2,#%89
+ cac0 2 ldb rl2,#%c0
+ cb12 2 ldb rl3,#%12
+ cb89 2 ldb rl3,#%89
+ cbc0 2 ldb rl3,#%c0
+ cc12 2 ldb rl4,#%12
+ cc89 2 ldb rl4,#%89
+ ccc0 2 ldb rl4,#%c0
+ cd12 2 ldb rl5,#%12
+ cd89 2 ldb rl5,#%89
+ cdc0 2 ldb rl5,#%c0
+ ce12 2 ldb rl6,#%12
+ ce89 2 ldb rl6,#%89
+ cec0 2 ldb rl6,#%c0
+ cf12 2 ldb rl7,#%12
+ cf89 2 ldb rl7,#%89
+ cfc0 2 ldb rl7,#%c0
+ d012 2 calr i_1_0fde
+ d089 2 calr i_1_0ef0
+ d0c0 2 calr i_1_0e82
+ d112 2 calr i_1_0dde
+ d189 2 calr i_1_0cf0
+ d1c0 2 calr i_1_0c82
+ d212 2 calr i_1_0bde
+ d289 2 calr i_1_0af0
+ d2c0 2 calr i_1_0a82
+ d312 2 calr i_1_09de
+ d389 2 calr i_1_08f0
+ d3c0 2 calr i_1_0882
+ d412 2 calr i_1_07de
+ d489 2 calr i_1_06f0
+ d4c0 2 calr i_1_0682
+ d512 2 calr i_1_05de
+ d589 2 calr i_1_04f0
+ d5c0 2 calr i_1_0482
+ d612 2 calr i_1_03de
+ d689 2 calr i_1_02f0
+ d6c0 2 calr i_1_0282
+ d712 2 calr i_1_01de
+ d789 2 calr i_1_00f0
+ d7c0 2 calr i_1_0082
+ d812 2 calr i_1_1fde
+ d889 2 calr i_1_1ef0
+ d8c0 2 calr i_1_1e82
+ d912 2 calr i_1_1dde
+ d989 2 calr i_1_1cf0
+ d9c0 2 calr i_1_1c82
+ da12 2 calr i_1_1bde
+ da89 2 calr i_1_1af0
+ dac0 2 calr i_1_1a82
+ db12 2 calr i_1_19de
+ db89 2 calr i_1_18f0
+ dbc0 2 calr i_1_1882
+ dc12 2 calr i_1_17de
+ dc89 2 calr i_1_16f0
+ dcc0 2 calr i_1_1682
+ dd12 2 calr i_1_15de
+ dd89 2 calr i_1_14f0
+ ddc0 2 calr i_1_1482
+ de12 2 calr i_1_13de
+ de89 2 calr i_1_12f0
+ dec0 2 calr i_1_1282
+ df12 2 calr i_1_11de
+ df89 2 calr i_1_10f0
+ dfc0 2 calr i_1_1082
+ e012 2 jr f,i_1_1026
+ e089 2 jr f,i_1_0f14
+ e0c0 2 jr f,i_1_0f82
+ e112 2 jr lt,i_1_1026
+ e189 2 jr lt,i_1_0f14
+ e1c0 2 jr lt,i_1_0f82
+ e212 2 jr le,i_1_1026
+ e289 2 jr le,i_1_0f14
+ e2c0 2 jr le,i_1_0f82
+ e312 2 jr ule,i_1_1026
+ e389 2 jr ule,i_1_0f14
+ e3c0 2 jr ule,i_1_0f82
+ e412 2 jr ov/pe,i_1_1026
+ e489 2 jr ov/pe,i_1_0f14
+ e4c0 2 jr ov/pe,i_1_0f82
+ e512 2 jr mi,i_1_1026
+ e589 2 jr mi,i_1_0f14
+ e5c0 2 jr mi,i_1_0f82
+ e612 2 jr z/eq,i_1_1026
+ e689 2 jr z/eq,i_1_0f14
+ e6c0 2 jr z/eq,i_1_0f82
+ e712 2 jr c/ult,i_1_1026
+ e789 2 jr c/ult,i_1_0f14
+ e7c0 2 jr c/ult,i_1_0f82
+ e812 2 jr i_1_1026
+ e889 2 jr i_1_0f14
+ e8c0 2 jr i_1_0f82
+ e912 2 jr ge,i_1_1026
+ e989 2 jr ge,i_1_0f14
+ e9c0 2 jr ge,i_1_0f82
+ ea12 2 jr gt,i_1_1026
+ ea89 2 jr gt,i_1_0f14
+ eac0 2 jr gt,i_1_0f82
+ eb12 2 jr ugt,i_1_1026
+ eb89 2 jr ugt,i_1_0f14
+ ebc0 2 jr ugt,i_1_0f82
+ ec12 2 jr nov/po,i_1_1026
+ ec89 2 jr nov/po,i_1_0f14
+ ecc0 2 jr nov/po,i_1_0f82
+ ed12 2 jr pl,i_1_1026
+ ed89 2 jr pl,i_1_0f14
+ edc0 2 jr pl,i_1_0f82
+ ee12 2 jr nz/ne,i_1_1026
+ ee89 2 jr nz/ne,i_1_0f14
+ eec0 2 jr nz/ne,i_1_0f82
+ ef12 2 jr nc/uge,i_1_1026
+ ef89 2 jr nc/uge,i_1_0f14
+ efc0 2 jr nc/uge,i_1_0f82
+ f012 2 djnzb rh0,i_1_0fde
+ f089 2 djnz r0,i_1_0ff0
+ f0c0 2 djnz r0,i_1_0f82
+ f112 2 djnzb rh1,i_1_0fde
+ f189 2 djnz r1,i_1_0ff0
+ f1c0 2 djnz r1,i_1_0f82
+ f212 2 djnzb rh2,i_1_0fde
+ f289 2 djnz r2,i_1_0ff0
+ f2c0 2 djnz r2,i_1_0f82
+ f312 2 djnzb rh3,i_1_0fde
+ f389 2 djnz r3,i_1_0ff0
+ f3c0 2 djnz r3,i_1_0f82
+ f412 2 djnzb rh4,i_1_0fde
+ f489 2 djnz r4,i_1_0ff0
+ f4c0 2 djnz r4,i_1_0f82
+ f512 2 djnzb rh5,i_1_0fde
+ f589 2 djnz r5,i_1_0ff0
+ f5c0 2 djnz r5,i_1_0f82
+ f612 2 djnzb rh6,i_1_0fde
+ f689 2 djnz r6,i_1_0ff0
+ f6c0 2 djnz r6,i_1_0f82
+ f712 2 djnzb rh7,i_1_0fde
+ f789 2 djnz r7,i_1_0ff0
+ f7c0 2 djnz r7,i_1_0f82
+ f812 2 djnzb rl0,i_1_0fde
+ f889 2 djnz r8,i_1_0ff0
+ f8c0 2 djnz r8,i_1_0f82
+ f912 2 djnzb rl1,i_1_0fde
+ f989 2 djnz r9,i_1_0ff0
+ f9c0 2 djnz r9,i_1_0f82
+ fa12 2 djnzb rl2,i_1_0fde
+ fa89 2 djnz r10,i_1_0ff0
+ fac0 2 djnz r10,i_1_0f82
+ fb12 2 djnzb rl3,i_1_0fde
+ fb89 2 djnz r11,i_1_0ff0
+ fbc0 2 djnz r11,i_1_0f82
+ fc12 2 djnzb rl4,i_1_0fde
+ fc89 2 djnz r12,i_1_0ff0
+ fcc0 2 djnz r12,i_1_0f82
+ fd12 2 djnzb rl5,i_1_0fde
+ fd89 2 djnz r13,i_1_0ff0
+ fdc0 2 djnz r13,i_1_0f82
+ fe12 2 djnzb rl6,i_1_0fde
+ fe89 2 djnz r14,i_1_0ff0
+ fec0 2 djnz r14,i_1_0f82
+ ff12 2 djnzb rl7,i_1_0fde
+ ff89 2 djnz sp,i_1_0ff0
+ ffc0 2 djnz sp,i_1_0f82
+ sc #0 !sysiret!
+ sc #1 !exit!
+ sc #2 !fork!
+ sc #3 !read!
+ sc #4 !write!
+ sc #5 !open!
+ sc #6 !close!
+ sc #7 !wait!
+ sc #8 !creat!
+ sc #9 !link!
+ sc #10 !unlink!
+ sc #11 !exec!
+ sc #12 !chdir!
+ sc #13 !time!
+ sc #14 !mknod!
+ sc #15 !chmod!
+ sc #16 !chown!
+ sc #17 !break!
+ sc #18 !stat!
+ sc #19 !seek!
+ sc #20 !getpid!
+ sc #21 !mount!
+ sc #22 !umount!
+ sc #23 !setuid!
+ sc #24 !getuid!
+ sc #25 !stime!
+ sc #26 !ptrace!
+ sc #27 !alarm!
+ sc #28 !fstat!
+ sc #29 !pause!
+ sc #30 !utime!
+ sc #31 !stty!
+ sc #32 !gtty!
+ sc #33 !access!
+ sc #34 !nice!
+ sc #35 !ftime!
+ sc #36 !sync!
+ sc #37 !kill!
+ sc #38 !fcntl!
+ sc #39 !setpgrp!
+ sc #40 !bpt!
+ sc #41 !dup!
+ sc #42 !pipe!
+ sc #43 !times!
+ sc #44 !prof!
+ sc #45 !ssgbrk!
+ sc #46 !setgid!
+ sc #47 !getgid!
+ sc #48 !sig!
+ sc #49 !lkdata!
+ sc #50 !ulkdata!
+ sc #51 !sysacct!
+ sc #52 !sprofil!
+ sc #53 !syslock!
+ sc #54 !ioctl!
+ sc #55 !mkseg!
+ sc #56 !sgstat!
+ sc #57 !ustat!
+ sc #58 !sptrace!
+ sc #59 !exece!
+ sc #60 !umask!
+ sc #61 !chroot!
+ sc #62 !mdmctl!
+ sc #63 !reserved!
+ sc #64 !ulimit!
+ sc #65 !unused!
+ sc #66 !unused!
+ sc #67 !unused!
+ sc #68 !unused!
+ sc #69 !unused!
+ sc #70 !unused!
+ sc #71 !unused!
+ sc #72 !unused!
+ sc #73 !unused!
+ sc #74 !unused!
+ sc #75 !unused!
+ sc #76 !unused!
+ sc #77 !unused!
+ sc #78 !unused!
+ sc #79 !unused!
+ sc #80 !unused!
+ sc #81 !unused!
+ sc #82 !unused!
+ sc #83 !unused!
+ sc #84 !unused!
+ sc #85 !unused!
+ sc #86 !unused!
+ sc #87 !unused!
+ sc #88 !unused!
+ sc #89 !unused!
+ sc #90 !unused!
+ sc #91 !unused!
+ sc #92 !unused!
+ sc #93 !unused!
+ sc #94 !unused!
+ sc #95 !unused!
+ sc #96 !unused!
+ sc #97 !unused!
+ sc #98 !unused!
+ sc #99 !unused!
+ sc #100 !unused!
+ sc #101 !unused!
+ sc #102 !unused!
+ sc #103 !unused!
+ sc #104 !unused!
+ sc #105 !unused!
+ sc #106 !unused!
+ sc #107 !unused!
+ sc #108 !unused!
+ sc #109 !unused!
+ sc #110 !unused!
+ sc #111 !unused!
+ sc #112 !unused!
+ sc #113 !unused!
+ sc #114 !unused!
+ sc #115 !unused!
+ sc #116 !unused!
+ sc #117 !unused!
+ sc #118 !unused!
+ sc #119 !unused!
+ sc #120 !unused!
+ sc #121 !unused!
+ sc #122 !unused!
+ sc #123 !unused!
+ sc #124 !unused!
+ sc #125 !unused!
+ sc #126 !unused!
+ sc #127 !unused!
+ sc #128 !unused!
+ sc #129 !unused!
+ sc #130 !unused!
+ sc #131 !unused!
+ sc #132 !unused!
+ sc #133 !unused!
+ sc #134 !unused!
+ sc #135 !unused!
+ sc #136 !unused!
+ sc #137 !unused!
+ sc #138 !unused!
+ sc #139 !unused!
+ sc #140 !unused!
+ sc #141 !unused!
+ sc #142 !unused!
+ sc #143 !unused!
+ sc #144 !unused!
+ sc #145 !unused!
+ sc #146 !unused!
+ sc #147 !unused!
+ sc #148 !unused!
+ sc #149 !unused!
+ sc #150 !unused!
+ sc #151 !unused!
+ sc #152 !unused!
+ sc #153 !unused!
+ sc #154 !unused!
+ sc #155 !unused!
+ sc #156 !unused!
+ sc #157 !unused!
+ sc #158 !unused!
+ sc #159 !unused!
+ sc #160 !unused!
+ sc #161 !unused!
+ sc #162 !unused!
+ sc #163 !unused!
+ sc #164 !unused!
+ sc #165 !unused!
+ sc #166 !unused!
+ sc #167 !unused!
+ sc #168 !unused!
+ sc #169 !unused!
+ sc #170 !unused!
+ sc #171 !unused!
+ sc #172 !unused!
+ sc #173 !unused!
+ sc #174 !unused!
+ sc #175 !unused!
+ sc #176 !unused!
+ sc #177 !unused!
+ sc #178 !unused!
+ sc #179 !unused!
+ sc #180 !unused!
+ sc #181 !unused!
+ sc #182 !unused!
+ sc #183 !unused!
+ sc #184 !unused!
+ sc #185 !unused!
+ sc #186 !unused!
+ sc #187 !unused!
+ sc #188 !unused!
+ sc #189 !unused!
+ sc #190 !unused!
+ sc #191 !unused!
+ sc #192 !unused!
+ sc #193 !unused!
+ sc #194 !unused!
+ sc #195 !unused!
+ sc #196 !unused!
+ sc #197 !unused!
+ sc #198 !unused!
+ sc #199 !unused!
+ sc #200 !unused!
+ sc #201 !unused!
+ sc #202 !unused!
+ sc #203 !unused!
+ sc #204 !unused!
+ sc #205 !unused!
+ sc #206 !unused!
+ sc #207 !unused!
+ sc #208 !unused!
+ sc #209 !unused!
+ sc #210 !unused!
+ sc #211 !unused!
+ sc #212 !unused!
+ sc #213 !unused!
+ sc #214 !unused!
+ sc #215 !unused!
+ sc #216 !unused!
+ sc #217 !unused!
+ sc #218 !unused!
+ sc #219 !unused!
+ sc #220 !unused!
+ sc #221 !unused!
+ sc #222 !unused!
+ sc #223 !unused!
+ sc #224 !unused!
+ sc #225 !unused!
+ sc #226 !unused!
+ sc #227 !unused!
+ sc #228 !unused!
+ sc #229 !unused!
+ sc #230 !unused!
+ sc #231 !unused!
+ sc #232 !unused!
+ sc #233 !unused!
+ sc #234 !unused!
+ sc #235 !unused!
+ sc #236 !unused!
+ sc #237 !unused!
+ sc #238 !unused!
+ sc #239 !unused!
+ sc #240 !unused!
+ sc #241 !unused!
+ sc #242 !unused!
+ sc #243 !unused!
+ sc #244 !unused!
+ sc #245 !unused!
+ sc #246 !unused!
+ sc #247 !unused!
+ sc #248 !unused!
+ sc #249 !unused!
+ sc #250 !unused!
+ sc #251 !unused!
+ sc #252 !unused!
+ sc #253 !unused!
+ sc #254 !unused!
+ sc #255 !unused!
+ result: 0 wrong
+host 2: exit=0
+file 644 disasm.c as given
+== disasm_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ ld r2,#%1234 (4)
+ ld r3,r2 (2)
+ ret (2)
+ nop (2)
+ sc #5 !open! (2)
+ ld r2,d_0_1234 (4)
+ call i_0_1234 (4)
+ push @sp,r2 (2)
+ jr i_1_1000 (2)
+ nonsegmented
+ 0012 2 addb rh2,@r1
+ 0089 2 addb rl1,@r8
+ 00c0 2 addb rh0,@r12
+ 0112 2 add r2,@r1
+ 0189 2 add r9,@r8
+ 01c0 2 add r0,@r12
+ 0212 2 subb rh2,@r1
+ 0289 2 subb rl1,@r8
+ 02c0 2 subb rh0,@r12
+ 0312 2 sub r2,@r1
+ 0389 2 sub r9,@r8
+ 03c0 2 sub r0,@r12
+ 0412 2 orb rh2,@r1
+ 0489 2 orb rl1,@r8
+ 04c0 2 orb rh0,@r12
+ 0512 2 or r2,@r1
+ 0589 2 or r9,@r8
+ 05c0 2 or r0,@r12
+ 0612 2 andb rh2,@r1
+ 0689 2 andb rl1,@r8
+ 06c0 2 andb rh0,@r12
+ 0712 2 and r2,@r1
+ 0789 2 and r9,@r8
+ 07c0 2 and r0,@r12
+ 0812 2 xorb rh2,@r1
+ 0889 2 xorb rl1,@r8
+ 08c0 2 xorb rh0,@r12
+ 0912 2 xor r2,@r1
+ 0989 2 xor r9,@r8
+ 09c0 2 xor r0,@r12
+ 0a12 2 cpb rh2,@r1
+ 0a89 2 cpb rl1,@r8
+ 0ac0 2 cpb rh0,@r12
+ 0b12 2 cp r2,@r1
+ 0b89 2 cp r9,@r8
+ 0bc0 2 cp r0,@r12
+ 0c12 2 negb @r1
+ 0c89 2 ldctlb flags,rl0
+ 0cc0 2 comb @r12
+ 0d12 2 neg @r1
+ 0d89 4 push @r8,#%0238
+ 0dc0 2 com @r12
+ 0e12 4 xldctl flags,epu2,#0003
+ 0e89 4 xldctl epu1,flags,#0003
+ 0ec0 4 xldctl flags,epu0,#0003
+ 0f12 4 xldm r2,epu2,#9,#0003
+ 0f89 4 xldm epu1,r2,#9,#0003
+ 0fc0 4 xldm r2,epu0,#9,#0003
+ 1012 2 cpl rr2,@r1
+ 1089 0 %1089
+ 10c0 2 cpl rr0,@r12
+ 1112 2 pushl @r1,@r2
+ 1189 2 pushl @r8,@r9
+ 11c0 2 pushl @r12,@r0
+ 1212 2 subl rr2,@r1
+ 1289 0 %1289
+ 12c0 2 subl rr0,@r12
+ 1312 2 push @r1,@r2
+ 1389 2 push @r8,@r9
+ 13c0 2 push @r12,@r0
+ 1412 2 ldl rr2,@r1
+ 1489 0 %1489
+ 14c0 2 ldl rr0,@r12
+ 1512 2 popl @r2,@r1
+ 1589 2 popl @r9,@r8
+ 15c0 2 popl @r0,@r12
+ 1612 2 addl rr2,@r1
+ 1689 0 %1689
+ 16c0 2 addl rr0,@r12
+ 1712 2 pop @r2,@r1
+ 1789 2 pop @r9,@r8
+ 17c0 2 pop @r0,@r12
+ 1812 0 %1812
+ 1889 0 %1889
+ 18c0 2 multl rq0,@r12
+ 1912 2 mult rr2,@r1
+ 1989 0 %1989
+ 19c0 2 mult rr0,@r12
+ 1a12 0 %1a12
+ 1a89 0 %1a89
+ 1ac0 2 divl rq0,@r12
+ 1b12 2 div rr2,@r1
+ 1b89 0 %1b89
+ 1bc0 2 div rr0,@r12
+ 1c12 0 %1c12
+ 1c89 4 ldm @r8,r2,#9
+ 1cc0 0 %1cc0
+ 1d12 2 ldl @r1,rr2
+ 1d89 0 %1d89
+ 1dc0 2 ldl @r12,rr0
+ 1e12 2 jp le,@r1
+ 1e89 2 jp ge,@r8
+ 1ec0 2 jp f,@r12
+ 1f12 2 call @r1
+ 1f89 2 call @r8
+ 1fc0 2 call @r12
+ 2012 2 ldb rh2,@r1
+ 2089 2 ldb rl1,@r8
+ 20c0 2 ldb rh0,@r12
+ 2112 2 ld r2,@r1
+ 2189 2 ld r9,@r8
+ 21c0 2 ld r0,@r12
+ 2212 2 resb @r1,#2
+ 2289 2 resb @r8,#9
+ 22c0 2 resb @r12,#0
+ 2312 2 res @r1,#2
+ 2389 2 res @r8,#9
+ 23c0 2 res @r12,#0
+ 2412 2 setb @r1,#2
+ 2489 2 setb @r8,#9
+ 24c0 2 setb @r12,#0
+ 2512 2 set @r1,#2
+ 2589 2 set @r8,#9
+ 25c0 2 set @r12,#0
+ 2612 2 bitb @r1,#2
+ 2689 2 bitb @r8,#9
+ 26c0 2 bitb @r12,#0
+ 2712 2 bit @r1,#2
+ 2789 2 bit @r8,#9
+ 27c0 2 bit @r12,#0
+ 2812 2 incb @r1,#3
+ 2889 2 incb @r8,#10
+ 28c0 2 incb @r12
+ 2912 2 inc @r1,#3
+ 2989 2 inc @r8,#10
+ 29c0 2 inc @r12
+ 2a12 2 decb @r1,#3
+ 2a89 2 decb @r8,#10
+ 2ac0 2 decb @r12
+ 2b12 2 dec @r1,#3
+ 2b89 2 dec @r8,#10
+ 2bc0 2 dec @r12
+ 2c12 2 exb rh2,@r1
+ 2c89 2 exb rl1,@r8
+ 2cc0 2 exb rh0,@r12
+ 2d12 2 ex r2,@r1
+ 2d89 2 ex r9,@r8
+ 2dc0 2 ex r0,@r12
+ 2e12 2 ldb @r1,rh2
+ 2e89 2 ldb @r8,rl1
+ 2ec0 2 ldb @r12,rh0
+ 2f12 2 ld @r1,r2
+ 2f89 2 ld @r8,r9
+ 2fc0 2 ld @r12,r0
+ 3012 4 ldb rh2,r1(#%0238)
+ 3089 4 ldb rl1,r8(#%0238)
+ 30c0 4 ldb rh0,r12(#%0238)
+ 3112 4 ld r2,r1(#%0238)
+ 3189 4 ld r9,r8(#%0238)
+ 31c0 4 ld r0,r12(#%0238)
+ 3212 4 ldb r1(#%0238),rh2
+ 3289 4 ldb r8(#%0238),rl1
+ 32c0 4 ldb r12(#%0238),rh0
+ 3312 4 ld r1(#%0238),r2
+ 3389 4 ld r8(#%0238),r9
+ 33c0 4 ld r12(#%0238),r0
+ 3412 4 lda r2,r1(#%0238)
+ 3489 4 lda r9,r8(#%0238)
+ 34c0 4 lda r0,r12(#%0238)
+ 3512 4 ldl rr2,r1(#%0238)
+ 3589 0 %3589
+ 35c0 4 ldl rr0,r12(#%0238)
+ 3612 0 %3612
+ 3689 0 %3689
+ 36c0 0 %36c0
+ 3712 4 ldl r1(#%0238),rr2
+ 3789 0 %3789
+ 37c0 4 ldl r12(#%0238),rr0
+ 3812 4 trtib @r1,@r3,r2
+ 3889 4 trdb @r8,@r3,r2
+ 38c0 4 trib @r12,@r3,r2
+ 3912 2 ldps @r1
+ 3989 2 ldps @r8
+ 39c0 2 ldps @r12
+ 3a12 4 outib @r3,@r1,r2
+ 3a89 4 sindb @r3,@r8,r2
+ 3ac0 4 inib @r3,@r12,r2
+ 3b12 4 outi @r3,@r1,r2
+ 3b89 4 sind @r3,@r8,r2
+ 3bc0 4 ini @r3,@r12,r2
+ 3c12 2 inb rh2,@r1
+ 3c89 2 inb rl1,@r8
+ 3cc0 2 inb rh0,@r12
+ 3d12 2 in r2,@r1
+ 3d89 2 in r9,@r8
+ 3dc0 2 in r0,@r12
+ 3e12 2 outb @r1,rh2
+ 3e89 2 outb @r8,rl1
+ 3ec0 2 outb @r12,rh0
+ 3f12 2 out @r1,r2
+ 3f89 2 out @r8,r9
+ 3fc0 2 out @r12,r0
+ 4012 4 addb rh2,d_0_0238(r1)
+ 4089 4 addb rl1,d_0_0238(r8)
+ 40c0 4 addb rh0,d_0_0238(r12)
+ 4112 4 add r2,d_0_0238(r1)
+ 4189 4 add r9,d_0_0238(r8)
+ 41c0 4 add r0,d_0_0238(r12)
+ 4212 4 subb rh2,d_0_0238(r1)
+ 4289 4 subb rl1,d_0_0238(r8)
+ 42c0 4 subb rh0,d_0_0238(r12)
+ 4312 4 sub r2,d_0_0238(r1)
+ 4389 4 sub r9,d_0_0238(r8)
+ 43c0 4 sub r0,d_0_0238(r12)
+ 4412 4 orb rh2,d_0_0238(r1)
+ 4489 4 orb rl1,d_0_0238(r8)
+ 44c0 4 orb rh0,d_0_0238(r12)
+ 4512 4 or r2,d_0_0238(r1)
+ 4589 4 or r9,d_0_0238(r8)
+ 45c0 4 or r0,d_0_0238(r12)
+ 4612 4 andb rh2,d_0_0238(r1)
+ 4689 4 andb rl1,d_0_0238(r8)
+ 46c0 4 andb rh0,d_0_0238(r12)
+ 4712 4 and r2,d_0_0238(r1)
+ 4789 4 and r9,d_0_0238(r8)
+ 47c0 4 and r0,d_0_0238(r12)
+ 4812 4 xorb rh2,d_0_0238(r1)
+ 4889 4 xorb rl1,d_0_0238(r8)
+ 48c0 4 xorb rh0,d_0_0238(r12)
+ 4912 4 xor r2,d_0_0238(r1)
+ 4989 4 xor r9,d_0_0238(r8)
+ 49c0 4 xor r0,d_0_0238(r12)
+ 4a12 4 cpb rh2,d_0_0238(r1)
+ 4a89 4 cpb rl1,d_0_0238(r8)
+ 4ac0 4 cpb rh0,d_0_0238(r12)
+ 4b12 4 cp r2,d_0_0238(r1)
+ 4b89 4 cp r9,d_0_0238(r8)
+ 4bc0 4 cp r0,d_0_0238(r12)
+ 4c12 4 negb d_0_0238(r1)
+ 4c89 2 ldctlb flags,rl0
+ 4cc0 4 comb d_0_0238(r12)
+ 4d12 4 neg d_0_0238(r1)
+ 4d89 4 push @r8,#%0238
+ 4dc0 4 com d_0_0238(r12)
+ 4e12 4 xldctl flags,epu2,#0003
+ 4e89 4 xldctl epu1,flags,#0003
+ 4ec0 4 xldctl flags,epu0,#0003
+ 4f12 4 xldm r2,epu2,#9,#0003
+ 4f89 4 xldm epu1,r2,#9,#0003
+ 4fc0 4 xldm r2,epu0,#9,#0003
+ 5012 4 cpl rr2,d_0_0238(r1)
+ 5089 0 %5089
+ 50c0 4 cpl rr0,d_0_0238(r12)
+ 5112 4 pushl @r1,d_0_0238(r2)
+ 5189 4 pushl @r8,d_0_0238(r9)
+ 51c0 4 pushl @r12,d_0_0238
+ 5212 4 subl rr2,d_0_0238(r1)
+ 5289 0 %5289
+ 52c0 4 subl rr0,d_0_0238(r12)
+ 5312 4 push @r1,d_0_0238(r2)
+ 5389 4 push @r8,d_0_0238(r9)
+ 53c0 4 push @r12,d_0_0238
+ 5412 4 ldl rr2,d_0_0238(r1)
+ 5489 0 %5489
+ 54c0 4 ldl rr0,d_0_0238(r12)
+ 5512 4 popl d_0_0238(r2),@r1
+ 5589 4 popl d_0_0238(r9),@r8
+ 55c0 4 popl d_0_0238,@r12
+ 5612 4 addl rr2,d_0_0238(r1)
+ 5689 0 %5689
+ 56c0 4 addl rr0,d_0_0238(r12)
+ 5712 4 pop d_0_0238(r2),@r1
+ 5789 4 pop d_0_0238(r9),@r8
+ 57c0 4 pop d_0_0238,@r12
+ 5812 0 %5812
+ 5889 0 %5889
+ 58c0 4 multl rq0,d_0_0238(r12)
+ 5912 4 mult rr2,d_0_0238(r1)
+ 5989 0 %5989
+ 59c0 4 mult rr0,d_0_0238(r12)
+ 5a12 0 %5a12
+ 5a89 0 %5a89
+ 5ac0 4 divl rq0,d_0_0238(r12)
+ 5b12 4 div rr2,d_0_0238(r1)
+ 5b89 0 %5b89
+ 5bc0 4 div rr0,d_0_0238(r12)
+ 5c12 0 %5c12
+ 5c89 6 ldm d_0_8104(r8),r2,#9
+ 5cc0 0 %5cc0
+ 5d12 4 ldl d_0_0238(r1),rr2
+ 5d89 0 %5d89
+ 5dc0 4 ldl d_0_0238(r12),rr0
+ 5e12 4 jp le,i_0_0238(r1)
+ 5e89 4 jp ge,i_0_0238(r8)
+ 5ec0 4 jp f,i_0_0238(r12)
+ 5f12 4 call i_0_0238(r1)
+ 5f89 4 call i_0_0238(r8)
+ 5fc0 4 call i_0_0238(r12)
+ 6012 4 ldb rh2,d_0_0238(r1)
+ 6089 4 ldb rl1,d_0_0238(r8)
+ 60c0 4 ldb rh0,d_0_0238(r12)
+ 6112 4 ld r2,d_0_0238(r1)
+ 6189 4 ld r9,d_0_0238(r8)
+ 61c0 4 ld r0,d_0_0238(r12)
+ 6212 4 resb d_0_0238(r1),#2
+ 6289 4 resb d_0_0238(r8),#9
+ 62c0 4 resb d_0_0238(r12),#0
+ 6312 4 res d_0_0238(r1),#2
+ 6389 4 res d_0_0238(r8),#9
+ 63c0 4 res d_0_0238(r12),#0
+ 6412 4 setb d_0_0238(r1),#2
+ 6489 4 setb d_0_0238(r8),#9
+ 64c0 4 setb d_0_0238(r12),#0
+ 6512 4 set d_0_0238(r1),#2
+ 6589 4 set d_0_0238(r8),#9
+ 65c0 4 set d_0_0238(r12),#0
+ 6612 4 bitb d_0_0238(r1),#2
+ 6689 4 bitb d_0_0238(r8),#9
+ 66c0 4 bitb d_0_0238(r12),#0
+ 6712 4 bit d_0_0238(r1),#2
+ 6789 4 bit d_0_0238(r8),#9
+ 67c0 4 bit d_0_0238(r12),#0
+ 6812 4 incb d_0_0238(r1),#3
+ 6889 4 incb d_0_0238(r8),#10
+ 68c0 4 incb d_0_0238(r12)
+ 6912 4 inc d_0_0238(r1),#3
+ 6989 4 inc d_0_0238(r8),#10
+ 69c0 4 inc d_0_0238(r12)
+ 6a12 4 decb d_0_0238(r1),#3
+ 6a89 4 decb d_0_0238(r8),#10
+ 6ac0 4 decb d_0_0238(r12)
+ 6b12 4 dec d_0_0238(r1),#3
+ 6b89 4 dec d_0_0238(r8),#10
+ 6bc0 4 dec d_0_0238(r12)
+ 6c12 4 exb rh2,d_0_0238(r1)
+ 6c89 4 exb rl1,d_0_0238(r8)
+ 6cc0 4 exb rh0,d_0_0238(r12)
+ 6d12 4 ex r2,d_0_0238(r1)
+ 6d89 4 ex r9,d_0_0238(r8)
+ 6dc0 4 ex r0,d_0_0238(r12)
+ 6e12 4 ldb d_0_0238(r1),rh2
+ 6e89 4 ldb d_0_0238(r8),rl1
+ 6ec0 4 ldb d_0_0238(r12),rh0
+ 6f12 4 ld d_0_0238(r1),r2
+ 6f89 4 ld d_0_0238(r8),r9
+ 6fc0 4 ld d_0_0238(r12),r0
+ 7012 4 ldb rh2,r1(r2)
+ 7089 4 ldb rl1,r8(r2)
+ 70c0 4 ldb rh0,r12(r2)
+ 7112 4 ld r2,r1(r2)
+ 7189 4 ld r9,r8(r2)
+ 71c0 4 ld r0,r12(r2)
+ 7212 4 ldb r1(r2),rh2
+ 7289 4 ldb r8(r2),rl1
+ 72c0 4 ldb r12(r2),rh0
+ 7312 4 ld r1(r2),r2
+ 7389 4 ld r8(r2),r9
+ 73c0 4 ld r12(r2),r0
+ 7412 4 lda r2,r1(r2)
+ 7489 4 lda r9,r8(r2)
+ 74c0 4 lda r0,r12(r2)
+ 7512 4 ldl rr2,r1(r2)
+ 7589 0 %7589
+ 75c0 4 ldl rr0,r12(r2)
+ 7612 4 lda r2,d_0_0238(r1)
+ 7689 4 lda r9,d_0_0238(r8)
+ 76c0 4 lda r0,d_0_0238(r12)
+ 7712 4 ldl r1(r2),rr2
+ 7789 0 %7789
+ 77c0 4 ldl r12(r2),rr0
+ 7812 4 trtib @r1,@r3,r2
+ 7889 4 trdb @r8,@r3,r2
+ 78c0 4 trib @r12,@r3,r2
+ 7912 4 ldps d_0_0238(r1)
+ 7989 4 ldps d_0_0238(r8)
+ 79c0 4 ldps d_0_0238(r12)
+ 7a12 0 %7a12
+ 7a89 0 %7a89
+ 7ac0 0 %7ac0
+ 7b12 0 %7b12
+ 7b89 0 %7b89
+ 7bc0 0 %7bc0
+ 7c12 2 di nvi
+ 7c89 2 di vi
+ 7cc0 2 di vi,nvi
+ 7d12 2 ldctl r1,fcw
+ 7d89 2 ldctl r8
+ 7dc0 2 ldctl r12
+ 7e12 2 
+ 7e89 2 
+ 7ec0 2 
+ 8012 2 addb rh2,rh1
+ 8089 2 addb rl1,rl0
+ 80c0 2 addb rh0,rl4
+ 8112 2 add r2,r1
+ 8189 2 add r9,r8
+ 81c0 2 add r0,r12
+ 8212 2 subb rh2,rh1
+ 8289 2 subb rl1,rl0
+ 82c0 2 subb rh0,rl4
+ 8312 2 sub r2,r1
+ 8389 2 sub r9,r8
+ 83c0 2 sub r0,r12
+ 8412 2 orb rh2,rh1
+ 8489 2 orb rl1,rl0
+ 84c0 2 orb rh0,rl4
+ 8512 2 or r2,r1
+ 8589 2 or r9,r8
+ 85c0 2 or r0,r12
+ 8612 2 andb rh2,rh1
+ 8689 2 andb rl1,rl0
+ 86c0 2 andb rh0,rl4
+ 8712 2 and r2,r1
+ 8789 2 and r9,r8
+ 87c0 2 and r0,r12
+ 8812 2 xorb rh2,rh1
+ 8889 2 xorb rl1,rl0
+ 88c0 2 xorb rh0,rl4
+ 8912 2 xor r2,r1
+ 8989 2 xor r9,r8
+ 89c0 2 xor r0,r12
+ 8a12 2 cpb rh2,rh1
+ 8a89 2 cpb rl1,rl0
+ 8ac0 2 cpb rh0,rl4
+ 8b12 2 cp r2,r1
+ 8b89 2 cp r9,r8
+ 8bc0 2 cp r0,r12
+ 8c12 2 negb rh1
+ 8c89 2 ldctlb flags,rl0
+ 8cc0 2 comb rl4
+ 8d12 2 neg r1
+ 8d89 4 push @r8,#%0238
+ 8dc0 2 com r12
+ 8e12 4 xldctl flags,epu2,#0003
+ 8e89 4 xldctl epu1,flags,#0003
+ 8ec0 4 xldctl flags,epu0,#0003
+ 8f12 4 xldm r2,epu2,#9,#0003
+ 8f89 4 xldm epu1,r2,#9,#0003
+ 8fc0 4 xldm r2,epu0,#9,#0003
+ 9012 0 %9012
+ 9089 0 %9089
+ 90c0 2 cpl rr0,rr12
+ 9112 2 pushl @r1,rr2
+ 9189 0 %9890
+ 91c0 2 pushl @r12,rr0
+ 9212 0 %9212
+ 9289 0 %9289
+ 92c0 2 subl rr0,rr12
+ 9312 2 push @r1,r2
+ 9389 2 push @r8,r9
+ 93c0 2 push @r12,r0
+ 9412 0 %9412
+ 9489 0 %9489
+ 94c0 2 ldl rr0,rr12
+ 9512 2 popl rr2,@r1
+ 9589 0 %9890
+ 95c0 2 popl rr0,@r12
+ 9612 0 %9612
+ 9689 0 %9689
+ 96c0 2 addl rr0,rr12
+ 9712 2 pop r2,@r1
+ 9789 2 pop r9,@r8
+ 97c0 2 pop r0,@r12
+ 9812 0 %9812
+ 9889 0 %9889
+ 98c0 2 multl rq0,rr12
+ 9912 2 mult rr2,r1
+ 9989 0 %9989
+ 99c0 2 mult rr0,r12
+ 9a12 0 %9a12
+ 9a89 0 %9a89
+ 9ac0 2 divl rq0,rr12
+ 9b12 2 div rr2,r1
+ 9b89 0 %9b89
+ 9bc0 2 div rr0,r12
+ 9c12 0 %9c12
+ 9c89 4 ldm r8,r2,#9
+ 9cc0 0 %9cc0
+ 9d12 0 %9d12
+ 9d89 0 %9d89
+ 9dc0 2 ldl rr12,rr0
+ 9e12 2 ret le
+ 9e89 2 ret ge
+ 9ec0 2 ret f
+ 9f12 0 %9f12
+ 9f89 0 %9f89
+ 9fc0 0 %9fc0
+ a012 2 ldb rh2,rh1
+ a089 2 ldb rl1,rl0
+ a0c0 2 ldb rh0,rl4
+ a112 2 ld r2,r1
+ a189 2 ld r9,r8
+ a1c0 2 ld r0,r12
+ a212 2 resb rh1,#2
+ a289 2 resb rl0,#9
+ a2c0 2 resb rl4,#0
+ a312 2 res r1,#2
+ a389 2 res r8,#9
+ a3c0 2 res r12,#0
+ a412 2 setb rh1,#2
+ a489 2 setb rl0,#9
+ a4c0 2 setb rl4,#0
+ a512 2 set r1,#2
+ a589 2 set r8,#9
+ a5c0 2 set r12,#0
+ a612 2 bitb rh1,#2
+ a689 2 bitb rl0,#9
+ a6c0 2 bitb rl4,#0
+ a712 2 bit r1,#2
+ a789 2 bit r8,#9
+ a7c0 2 bit r12,#0
+ a812 2 incb rh1,#3
+ a889 2 incb rl0,#10
+ a8c0 2 incb rl4
+ a912 2 inc r1,#3
+ a989 2 inc r8,#10
+ a9c0 2 inc r12
+ aa12 2 decb rh1,#3
+ aa89 2 decb rl0,#10
+ aac0 2 decb rl4
+ ab12 2 dec r1,#3
+ ab89 2 dec r8,#10
+ abc0 2 dec r12
+ ac12 2 exb rh2,rh1
+ ac89 2 exb rl1,rl0
+ acc0 2 exb rh0,rl4
+ ad12 2 ex r2,r1
+ ad89 2 ex r9,r8
+ adc0 2 ex r0,r12
+ ae12 2 tccb le,rh1
+ ae89 2 tccb ge,rl0
+ aec0 2 tccb f,rl4
+ af12 2 tcc le,r1
+ af89 2 tcc ge,r8
+ afc0 2 tcc f,r12
+ b012 2 dab rh1
+ b089 2 dab rl0
+ b0c0 2 dab rl4
+ b112 0 %b112
+ b189 0 %b189
+ b1c0 2 extsb r12
+ b212 2 rlb rh1,#2
+ b289 4 slab rl0,#568
+ b2c0 2 rlb rl4
+ b312 2 rl r1,#2
+ b389 4 sla r8,#568
+ b3c0 2 rl r12
+ b412 2 adcb rh2,rh1
+ b489 2 adcb rl1,rl0
+ b4c0 2 adcb rh0,rl4
+ b512 2 adc r2,r1
+ b589 2 adc r9,r8
+ b5c0 2 adc r0,r12
+ b612 2 sbcb rh2,rh1
+ b689 2 sbcb rl1,rl0
+ b6c0 2 sbcb rh0,rl4
+ b712 2 sbc r2,r1
+ b789 2 sbc r9,r8
+ b7c0 2 sbc r0,r12
+ b812 4 trtib @r1,@r3,r2
+ b889 4 trdb @r8,@r3,r2
+ b8c0 4 trib @r12,@r3,r2
+ b912 2 ldps r1
+ b989 2 ldps r8
+ b9c0 2 ldps r12
+ ba12 4 cpsib @r3,@r1,r2
+ ba89 4 lddb @r3,@r8,r2
+ bac0 4 ldib rh3,@r12,r2
+ bb12 4 cpsi @r3,@r1,r2
+ bb89 4 ldd @r3,@r8,r2
+ bbc0 4 ldi r3,@r12,r2
+ bc12 2 rrdb rh2,rh1
+ bc89 2 rrdb rl1,rl0
+ bcc0 2 rrdb rh0,rl4
+ bd12 2 ldk r1,#2
+ bd89 2 ldk r8,#9
+ bdc0 2 ldk r12,#0
+ be12 2 rldb rh2,rh1
+ be89 2 rldb rl1,rl0
+ bec0 2 rldb rh0,rl4
+ bf12 0 %bf12
+ bf89 0 %bf89
+ bfc0 0 %bfc0
+ c012 2 ldb rh0,#%12
+ c089 2 ldb rh0,#%89
+ c0c0 2 ldb rh0,#%c0
+ c112 2 ldb rh1,#%12
+ c189 2 ldb rh1,#%89
+ c1c0 2 ldb rh1,#%c0
+ c212 2 ldb rh2,#%12
+ c289 2 ldb rh2,#%89
+ c2c0 2 ldb rh2,#%c0
+ c312 2 ldb rh3,#%12
+ c389 2 ldb rh3,#%89
+ c3c0 2 ldb rh3,#%c0
+ c412 2 ldb rh4,#%12
+ c489 2 ldb rh4,#%89
+ c4c0 2 ldb rh4,#%c0
+ c512 2 ldb rh5,#%12
+ c589 2 ldb rh5,#%89
+ c5c0 2 ldb rh5,#%c0
+ c612 2 ldb rh6,#%12
+ c689 2 ldb rh6,#%89
+ c6c0 2 ldb rh6,#%c0
+ c712 2 ldb rh7,#%12
+ c789 2 ldb rh7,#%89
+ c7c0 2 ldb rh7,#%c0
+ c812 2 ldb rl0,#%12
+ c889 2 ldb rl0,#%89
+ c8c0 2 ldb rl0,#%c0
+ c912 2 ldb rl1,#%12
+ c989 2 ldb rl1,#%89
+ c9c0 2 ldb rl1,#%c0
+ ca12 2 ldb rl2,#%12
+ ca89 2 ldb rl2,#%89
+ cac0 2 ldb rl2,#%c0
+ cb12 2 ldb rl3,#%12
+ cb89 2 ldb rl3,#%89
+ cbc0 2 ldb rl3,#%c0
+ cc12 2 ldb rl4,#%12
+ cc89 2 ldb rl4,#%89
+ ccc0 2 ldb rl4,#%c0
+ cd12 2 ldb rl5,#%12
+ cd89 2 ldb rl5,#%89
+ cdc0 2 ldb rl5,#%c0
+ ce12 2 ldb rl6,#%12
+ ce89 2 ldb rl6,#%89
+ cec0 2 ldb rl6,#%c0
+ cf12 2 ldb rl7,#%12
+ cf89 2 ldb rl7,#%89
+ cfc0 2 ldb rl7,#%c0
+ d012 2 calr i_1_0fde
+ d089 2 calr i_1_0ef0
+ d0c0 2 calr i_1_0e82
+ d112 2 calr i_1_0dde
+ d189 2 calr i_1_0cf0
+ d1c0 2 calr i_1_0c82
+ d212 2 calr i_1_0bde
+ d289 2 calr i_1_0af0
+ d2c0 2 calr i_1_0a82
+ d312 2 calr i_1_09de
+ d389 2 calr i_1_08f0
+ d3c0 2 calr i_1_0882
+ d412 2 calr i_1_07de
+ d489 2 calr i_1_06f0
+ d4c0 2 calr i_1_0682
+ d512 2 calr i_1_05de
+ d589 2 calr i_1_04f0
+ d5c0 2 calr i_1_0482
+ d612 2 calr i_1_03de
+ d689 2 calr i_1_02f0
+ d6c0 2 calr i_1_0282
+ d712 2 calr i_1_01de
+ d789 2 calr i_1_00f0
+ d7c0 2 calr i_1_0082
+ d812 2 calr i_1_1fde
+ d889 2 calr i_1_1ef0
+ d8c0 2 calr i_1_1e82
+ d912 2 calr i_1_1dde
+ d989 2 calr i_1_1cf0
+ d9c0 2 calr i_1_1c82
+ da12 2 calr i_1_1bde
+ da89 2 calr i_1_1af0
+ dac0 2 calr i_1_1a82
+ db12 2 calr i_1_19de
+ db89 2 calr i_1_18f0
+ dbc0 2 calr i_1_1882
+ dc12 2 calr i_1_17de
+ dc89 2 calr i_1_16f0
+ dcc0 2 calr i_1_1682
+ dd12 2 calr i_1_15de
+ dd89 2 calr i_1_14f0
+ ddc0 2 calr i_1_1482
+ de12 2 calr i_1_13de
+ de89 2 calr i_1_12f0
+ dec0 2 calr i_1_1282
+ df12 2 calr i_1_11de
+ df89 2 calr i_1_10f0
+ dfc0 2 calr i_1_1082
+ e012 2 jr f,i_1_1026
+ e089 2 jr f,i_1_0f14
+ e0c0 2 jr f,i_1_0f82
+ e112 2 jr lt,i_1_1026
+ e189 2 jr lt,i_1_0f14
+ e1c0 2 jr lt,i_1_0f82
+ e212 2 jr le,i_1_1026
+ e289 2 jr le,i_1_0f14
+ e2c0 2 jr le,i_1_0f82
+ e312 2 jr ule,i_1_1026
+ e389 2 jr ule,i_1_0f14
+ e3c0 2 jr ule,i_1_0f82
+ e412 2 jr ov/pe,i_1_1026
+ e489 2 jr ov/pe,i_1_0f14
+ e4c0 2 jr ov/pe,i_1_0f82
+ e512 2 jr mi,i_1_1026
+ e589 2 jr mi,i_1_0f14
+ e5c0 2 jr mi,i_1_0f82
+ e612 2 jr z/eq,i_1_1026
+ e689 2 jr z/eq,i_1_0f14
+ e6c0 2 jr z/eq,i_1_0f82
+ e712 2 jr c/ult,i_1_1026
+ e789 2 jr c/ult,i_1_0f14
+ e7c0 2 jr c/ult,i_1_0f82
+ e812 2 jr i_1_1026
+ e889 2 jr i_1_0f14
+ e8c0 2 jr i_1_0f82
+ e912 2 jr ge,i_1_1026
+ e989 2 jr ge,i_1_0f14
+ e9c0 2 jr ge,i_1_0f82
+ ea12 2 jr gt,i_1_1026
+ ea89 2 jr gt,i_1_0f14
+ eac0 2 jr gt,i_1_0f82
+ eb12 2 jr ugt,i_1_1026
+ eb89 2 jr ugt,i_1_0f14
+ ebc0 2 jr ugt,i_1_0f82
+ ec12 2 jr nov/po,i_1_1026
+ ec89 2 jr nov/po,i_1_0f14
+ ecc0 2 jr nov/po,i_1_0f82
+ ed12 2 jr pl,i_1_1026
+ ed89 2 jr pl,i_1_0f14
+ edc0 2 jr pl,i_1_0f82
+ ee12 2 jr nz/ne,i_1_1026
+ ee89 2 jr nz/ne,i_1_0f14
+ eec0 2 jr nz/ne,i_1_0f82
+ ef12 2 jr nc/uge,i_1_1026
+ ef89 2 jr nc/uge,i_1_0f14
+ efc0 2 jr nc/uge,i_1_0f82
+ f012 2 djnzb rh0,i_1_0fde
+ f089 2 djnz r0,i_1_0ff0
+ f0c0 2 djnz r0,i_1_0f82
+ f112 2 djnzb rh1,i_1_0fde
+ f189 2 djnz r1,i_1_0ff0
+ f1c0 2 djnz r1,i_1_0f82
+ f212 2 djnzb rh2,i_1_0fde
+ f289 2 djnz r2,i_1_0ff0
+ f2c0 2 djnz r2,i_1_0f82
+ f312 2 djnzb rh3,i_1_0fde
+ f389 2 djnz r3,i_1_0ff0
+ f3c0 2 djnz r3,i_1_0f82
+ f412 2 djnzb rh4,i_1_0fde
+ f489 2 djnz r4,i_1_0ff0
+ f4c0 2 djnz r4,i_1_0f82
+ f512 2 djnzb rh5,i_1_0fde
+ f589 2 djnz r5,i_1_0ff0
+ f5c0 2 djnz r5,i_1_0f82
+ f612 2 djnzb rh6,i_1_0fde
+ f689 2 djnz r6,i_1_0ff0
+ f6c0 2 djnz r6,i_1_0f82
+ f712 2 djnzb rh7,i_1_0fde
+ f789 2 djnz r7,i_1_0ff0
+ f7c0 2 djnz r7,i_1_0f82
+ f812 2 djnzb rl0,i_1_0fde
+ f889 2 djnz r8,i_1_0ff0
+ f8c0 2 djnz r8,i_1_0f82
+ f912 2 djnzb rl1,i_1_0fde
+ f989 2 djnz r9,i_1_0ff0
+ f9c0 2 djnz r9,i_1_0f82
+ fa12 2 djnzb rl2,i_1_0fde
+ fa89 2 djnz r10,i_1_0ff0
+ fac0 2 djnz r10,i_1_0f82
+ fb12 2 djnzb rl3,i_1_0fde
+ fb89 2 djnz r11,i_1_0ff0
+ fbc0 2 djnz r11,i_1_0f82
+ fc12 2 djnzb rl4,i_1_0fde
+ fc89 2 djnz r12,i_1_0ff0
+ fcc0 2 djnz r12,i_1_0f82
+ fd12 2 djnzb rl5,i_1_0fde
+ fd89 2 djnz r13,i_1_0ff0
+ fdc0 2 djnz r13,i_1_0f82
+ fe12 2 djnzb rl6,i_1_0fde
+ fe89 2 djnz r14,i_1_0ff0
+ fec0 2 djnz r14,i_1_0f82
+ ff12 2 djnzb rl7,i_1_0fde
+ ff89 2 djnz sp,i_1_0ff0
+ ffc0 2 djnz sp,i_1_0f82
+ ld r2,d_3_1234 (6)
+ ld r2,|d_3_0012| (4)
+ push @rr14,r2 (2)
+ segmented
+ 0012 0 %0012
+ 0089 2 addb rl1,@rr8
+ 00c0 2 addb rh0,@rr12
+ 0112 0 %0112
+ 0189 2 add r9,@rr8
+ 01c0 2 add r0,@rr12
+ 0212 0 %0212
+ 0289 2 subb rl1,@rr8
+ 02c0 2 subb rh0,@rr12
+ 0312 0 %0312
+ 0389 2 sub r9,@rr8
+ 03c0 2 sub r0,@rr12
+ 0412 0 %0412
+ 0489 2 orb rl1,@rr8
+ 04c0 2 orb rh0,@rr12
+ 0512 0 %0512
+ 0589 2 or r9,@rr8
+ 05c0 2 or r0,@rr12
+ 0612 0 %0612
+ 0689 2 andb rl1,@rr8
+ 06c0 2 andb rh0,@rr12
+ 0712 0 %0712
+ 0789 2 and r9,@rr8
+ 07c0 2 and r0,@rr12
+ 0812 0 %0812
+ 0889 2 xorb rl1,@rr8
+ 08c0 2 xorb rh0,@rr12
+ 0912 0 %0912
+ 0989 2 xor r9,@rr8
+ 09c0 2 xor r0,@rr12
+ 0a12 0 %0a12
+ 0a89 2 cpb rl1,@rr8
+ 0ac0 2 cpb rh0,@rr12
+ 0b12 0 %0b12
+ 0b89 2 cp r9,@rr8
+ 0bc0 2 cp r0,@rr12
+ 0c12 0 %0c12
+ 0c89 2 ldctlb flags,rl0
+ 0cc0 2 comb @rr12
+ 0d12 0 %0d12
+ 0d89 4 push @rr8,#%0238
+ 0dc0 2 com @rr12
+ 0e12 4 xldctl flags,epu2,#0003
+ 0e89 4 xldctl epu1,flags,#0003
+ 0ec0 4 xldctl flags,epu0,#0003
+ 0f12 4 xldm r2,epu2,#9,#0003
+ 0f89 4 xldm epu1,r2,#9,#0003
+ 0fc0 4 xldm r2,epu0,#9,#0003
+ 1012 0 %1012
+ 1089 0 %1089
+ 10c0 2 cpl rr0,@rr12
+ 1112 0 %1120
+ 1189 0 %1890
+ 11c0 2 pushl @rr12,@rr0
+ 1212 0 %1212
+ 1289 0 %1289
+ 12c0 2 subl rr0,@rr12
+ 1312 0 %3120
+ 1389 0 %3890
+ 13c0 2 push @rr12,@rr0
+ 1412 0 %1412
+ 1489 0 %1489
+ 14c0 2 ldl rr0,@rr12
+ 1512 0 %1120
+ 1589 0 %1890
+ 15c0 2 popl @rr0,@rr12
+ 1612 0 %1612
+ 1689 0 %1689
+ 16c0 2 addl rr0,@rr12
+ 1712 0 %3120
+ 1789 0 %3890
+ 17c0 2 pop @rr0,@rr12
+ 1812 0 %1812
+ 1889 0 %1889
+ 18c0 2 multl rq0,@rr12
+ 1912 0 %1912
+ 1989 0 %1989
+ 19c0 2 mult rr0,@rr12
+ 1a12 0 %1a12
+ 1a89 0 %1a89
+ 1ac0 2 divl rq0,@rr12
+ 1b12 0 %1b12
+ 1b89 0 %1b89
+ 1bc0 2 div rr0,@rr12
+ 1c12 0 %1c12
+ 1c89 4 ldm @rr8,r2,#9
+ 1cc0 0 %1cc0
+ 1d12 0 %1d12
+ 1d89 0 %1d89
+ 1dc0 2 ldl @rr12,rr0
+ 1e12 0 %1e12
+ 1e89 2 jp ge,@rr8
+ 1ec0 2 jp f,@rr12
+ 1f12 0 %1f12
+ 1f89 2 call @rr8
+ 1fc0 2 call @rr12
+ 2012 0 %2012
+ 2089 2 ldb rl1,@rr8
+ 20c0 2 ldb rh0,@rr12
+ 2112 0 %2112
+ 2189 2 ld r9,@rr8
+ 21c0 2 ld r0,@rr12
+ 2212 0 %2212
+ 2289 2 resb @rr8,#9
+ 22c0 2 resb @rr12,#0
+ 2312 0 %2312
+ 2389 2 res @rr8,#9
+ 23c0 2 res @rr12,#0
+ 2412 0 %2412
+ 2489 2 setb @rr8,#9
+ 24c0 2 setb @rr12,#0
+ 2512 0 %2512
+ 2589 2 set @rr8,#9
+ 25c0 2 set @rr12,#0
+ 2612 0 %2612
+ 2689 2 bitb @rr8,#9
+ 26c0 2 bitb @rr12,#0
+ 2712 0 %2712
+ 2789 2 bit @rr8,#9
+ 27c0 2 bit @rr12,#0
+ 2812 0 %2812
+ 2889 2 incb @rr8,#10
+ 28c0 2 incb @rr12
+ 2912 0 %2912
+ 2989 2 inc @rr8,#10
+ 29c0 2 inc @rr12
+ 2a12 0 %2a12
+ 2a89 2 decb @rr8,#10
+ 2ac0 2 decb @rr12
+ 2b12 0 %2b12
+ 2b89 2 dec @rr8,#10
+ 2bc0 2 dec @rr12
+ 2c12 0 %2c12
+ 2c89 2 exb rl1,@rr8
+ 2cc0 2 exb rh0,@rr12
+ 2d12 0 %2d12
+ 2d89 2 ex r9,@rr8
+ 2dc0 2 ex r0,@rr12
+ 2e12 0 %2e12
+ 2e89 2 ldb @rr8,rl1
+ 2ec0 2 ldb @rr12,rh0
+ 2f12 0 %2f12
+ 2f89 2 ld @rr8,r9
+ 2fc0 2 ld @rr12,r0
+ 3012 0 %3012
+ 3089 4 ldb rl1,rr8(#%0238)
+ 30c0 4 ldb rh0,rr12(#%0238)
+ 3112 0 %3112
+ 3189 4 ld r9,rr8(#%0238)
+ 31c0 4 ld r0,rr12(#%0238)
+ 3212 0 %3212
+ 3289 4 ldb rr8(#%0238),rl1
+ 32c0 4 ldb rr12(#%0238),rh0
+ 3312 0 %3312
+ 3389 4 ld rr8(#%0238),r9
+ 33c0 4 ld rr12(#%0238),r0
+ 3412 0 %3412
+ 3489 0 %3489
+ 34c0 4 lda rr0,rr12(#%0238)
+ 3512 0 %3512
+ 3589 0 %3589
+ 35c0 4 ldl rr0,rr12(#%0238)
+ 3612 0 %3612
+ 3689 0 %3689
+ 36c0 0 %36c0
+ 3712 0 %3712
+ 3789 0 %3789
+ 37c0 4 ldl rr12(#%0238),rr0
+ 3812 0 %3812
+ 3889 0 %3889
+ 38c0 0 %38c0
+ 3912 0 %3912
+ 3989 2 ldps @rr8
+ 39c0 2 ldps @rr12
+ 3a12 0 %3a12
+ 3a89 0 %3a89
+ 3ac0 0 %3ac0
+ 3b12 0 %3b12
+ 3b89 0 %3b89
+ 3bc0 0 %3bc0
+ 3c12 2 inb rh2,@r1
+ 3c89 2 inb rl1,@r8
+ 3cc0 2 inb rh0,@r12
+ 3d12 2 in r2,@r1
+ 3d89 2 in r9,@r8
+ 3dc0 2 in r0,@r12
+ 3e12 2 outb @r1,rh2
+ 3e89 2 outb @r8,rl1
+ 3ec0 2 outb @r12,rh0
+ 3f12 2 out @r1,r2
+ 3f89 2 out @r8,r9
+ 3fc0 2 out @r12,r0
+ 4012 4 addb rh2,|d_2_0038|(r1)
+ 4089 4 addb rl1,|d_2_0038|(r8)
+ 40c0 4 addb rh0,|d_2_0038|(r12)
+ 4112 4 add r2,|d_2_0038|(r1)
+ 4189 4 add r9,|d_2_0038|(r8)
+ 41c0 4 add r0,|d_2_0038|(r12)
+ 4212 4 subb rh2,|d_2_0038|(r1)
+ 4289 4 subb rl1,|d_2_0038|(r8)
+ 42c0 4 subb rh0,|d_2_0038|(r12)
+ 4312 4 sub r2,|d_2_0038|(r1)
+ 4389 4 sub r9,|d_2_0038|(r8)
+ 43c0 4 sub r0,|d_2_0038|(r12)
+ 4412 4 orb rh2,|d_2_0038|(r1)
+ 4489 4 orb rl1,|d_2_0038|(r8)
+ 44c0 4 orb rh0,|d_2_0038|(r12)
+ 4512 4 or r2,|d_2_0038|(r1)
+ 4589 4 or r9,|d_2_0038|(r8)
+ 45c0 4 or r0,|d_2_0038|(r12)
+ 4612 4 andb rh2,|d_2_0038|(r1)
+ 4689 4 andb rl1,|d_2_0038|(r8)
+ 46c0 4 andb rh0,|d_2_0038|(r12)
+ 4712 4 and r2,|d_2_0038|(r1)
+ 4789 4 and r9,|d_2_0038|(r8)
+ 47c0 4 and r0,|d_2_0038|(r12)
+ 4812 4 xorb rh2,|d_2_0038|(r1)
+ 4889 4 xorb rl1,|d_2_0038|(r8)
+ 48c0 4 xorb rh0,|d_2_0038|(r12)
+ 4912 4 xor r2,|d_2_0038|(r1)
+ 4989 4 xor r9,|d_2_0038|(r8)
+ 49c0 4 xor r0,|d_2_0038|(r12)
+ 4a12 4 cpb rh2,|d_2_0038|(r1)
+ 4a89 4 cpb rl1,|d_2_0038|(r8)
+ 4ac0 4 cpb rh0,|d_2_0038|(r12)
+ 4b12 4 cp r2,|d_2_0038|(r1)
+ 4b89 4 cp r9,|d_2_0038|(r8)
+ 4bc0 4 cp r0,|d_2_0038|(r12)
+ 4c12 4 negb |d_2_0038|(r1)
+ 4c89 2 ldctlb flags,rl0
+ 4cc0 4 comb |d_2_0038|(r12)
+ 4d12 4 neg |d_2_0038|(r1)
+ 4d89 4 push @rr8,#%0238
+ 4dc0 4 com |d_2_0038|(r12)
+ 4e12 4 xldctl flags,epu2,#0003
+ 4e89 4 xldctl epu1,flags,#0003
+ 4ec0 4 xldctl flags,epu0,#0003
+ 4f12 4 xldm r2,epu2,#9,#0003
+ 4f89 4 xldm epu1,r2,#9,#0003
+ 4fc0 4 xldm r2,epu0,#9,#0003
+ 5012 4 cpl rr2,|d_2_0038|(r1)
+ 5089 0 %5089
+ 50c0 4 cpl rr0,|d_2_0038|(r12)
+ 5112 0 %5120
+ 5189 4 pushl @rr8,|d_2_0038|(r9)
+ 51c0 4 pushl @rr12,|d_2_0038|
+ 5212 4 subl rr2,|d_2_0038|(r1)
+ 5289 0 %5289
+ 52c0 4 subl rr0,|d_2_0038|(r12)
+ 5312 0 %7120
+ 5389 4 push @rr8,|d_2_0038|(r9)
+ 53c0 4 push @rr12,|d_2_0038|
+ 5412 4 ldl rr2,|d_2_0038|(r1)
+ 5489 0 %5489
+ 54c0 4 ldl rr0,|d_2_0038|(r12)
+ 5512 0 %5120
+ 5589 4 popl |d_2_0038|(r9),@rr8
+ 55c0 4 popl |d_2_0038|,@rr12
+ 5612 4 addl rr2,|d_2_0038|(r1)
+ 5689 0 %5689
+ 56c0 4 addl rr0,|d_2_0038|(r12)
+ 5712 0 %7120
+ 5789 4 pop |d_2_0038|(r9),@rr8
+ 57c0 4 pop |d_2_0038|,@rr12
+ 5812 0 %5812
+ 5889 0 %5889
+ 58c0 4 multl rq0,|d_2_0038|(r12)
+ 5912 4 mult rr2,|d_2_0038|(r1)
+ 5989 0 %5989
+ 59c0 4 mult rr0,|d_2_0038|(r12)
+ 5a12 0 %5a12
+ 5a89 0 %5a89
+ 5ac0 4 divl rq0,|d_2_0038|(r12)
+ 5b12 4 div rr2,|d_2_0038|(r1)
+ 5b89 0 %5b89
+ 5bc0 4 div rr0,|d_2_0038|(r12)
+ 5c12 0 %5c12
+ 5c89 8 ldm d_1_5678(r8),r2,#9
+ 5cc0 0 %5cc0
+ 5d12 4 ldl |d_2_0038|(r1),rr2
+ 5d89 0 %5d89
+ 5dc0 4 ldl |d_2_0038|(r12),rr0
+ 5e12 4 jp le,|i_2_0038|(r1)
+ 5e89 4 jp ge,|i_2_0038|(r8)
+ 5ec0 4 jp f,|i_2_0038|(r12)
+ 5f12 4 call |i_2_0038|(r1)
+ 5f89 4 call |i_2_0038|(r8)
+ 5fc0 4 call |i_2_0038|(r12)
+ 6012 4 ldb rh2,|d_2_0038|(r1)
+ 6089 4 ldb rl1,|d_2_0038|(r8)
+ 60c0 4 ldb rh0,|d_2_0038|(r12)
+ 6112 4 ld r2,|d_2_0038|(r1)
+ 6189 4 ld r9,|d_2_0038|(r8)
+ 61c0 4 ld r0,|d_2_0038|(r12)
+ 6212 4 resb |d_2_0038|(r1),#2
+ 6289 4 resb |d_2_0038|(r8),#9
+ 62c0 4 resb |d_2_0038|(r12),#0
+ 6312 4 res |d_2_0038|(r1),#2
+ 6389 4 res |d_2_0038|(r8),#9
+ 63c0 4 res |d_2_0038|(r12),#0
+ 6412 4 setb |d_2_0038|(r1),#2
+ 6489 4 setb |d_2_0038|(r8),#9
+ 64c0 4 setb |d_2_0038|(r12),#0
+ 6512 4 set |d_2_0038|(r1),#2
+ 6589 4 set |d_2_0038|(r8),#9
+ 65c0 4 set |d_2_0038|(r12),#0
+ 6612 4 bitb |d_2_0038|(r1),#2
+ 6689 4 bitb |d_2_0038|(r8),#9
+ 66c0 4 bitb |d_2_0038|(r12),#0
+ 6712 4 bit |d_2_0038|(r1),#2
+ 6789 4 bit |d_2_0038|(r8),#9
+ 67c0 4 bit |d_2_0038|(r12),#0
+ 6812 4 incb |d_2_0038|(r1),#3
+ 6889 4 incb |d_2_0038|(r8),#10
+ 68c0 4 incb |d_2_0038|(r12)
+ 6912 4 inc |d_2_0038|(r1),#3
+ 6989 4 inc |d_2_0038|(r8),#10
+ 69c0 4 inc |d_2_0038|(r12)
+ 6a12 4 decb |d_2_0038|(r1),#3
+ 6a89 4 decb |d_2_0038|(r8),#10
+ 6ac0 4 decb |d_2_0038|(r12)
+ 6b12 4 dec |d_2_0038|(r1),#3
+ 6b89 4 dec |d_2_0038|(r8),#10
+ 6bc0 4 dec |d_2_0038|(r12)
+ 6c12 4 exb rh2,|d_2_0038|(r1)
+ 6c89 4 exb rl1,|d_2_0038|(r8)
+ 6cc0 4 exb rh0,|d_2_0038|(r12)
+ 6d12 4 ex r2,|d_2_0038|(r1)
+ 6d89 4 ex r9,|d_2_0038|(r8)
+ 6dc0 4 ex r0,|d_2_0038|(r12)
+ 6e12 4 ldb |d_2_0038|(r1),rh2
+ 6e89 4 ldb |d_2_0038|(r8),rl1
+ 6ec0 4 ldb |d_2_0038|(r12),rh0
+ 6f12 4 ld |d_2_0038|(r1),r2
+ 6f89 4 ld |d_2_0038|(r8),r9
+ 6fc0 4 ld |d_2_0038|(r12),r0
+ 7012 0 %7012
+ 7089 4 ldb rl1,rr8(r2)
+ 70c0 4 ldb rh0,rr12(r2)
+ 7112 0 %7112
+ 7189 4 ld r9,rr8(r2)
+ 71c0 4 ld r0,rr12(r2)
+ 7212 0 %7212
+ 7289 4 ldb rr8(r2),rl1
+ 72c0 4 ldb rr12(r2),rh0
+ 7312 0 %7312
+ 7389 4 ld rr8(r2),r9
+ 73c0 4 ld rr12(r2),r0
+ 7412 0 %7412
+ 7489 0 %7489
+ 74c0 4 lda rr0,rr12(r2)
+ 7512 0 %7512
+ 7589 0 %7589
+ 75c0 4 ldl rr0,rr12(r2)
+ 7612 4 lda rr2,|d_2_0038|(r1)
+ 7689 0 %7689
+ 76c0 4 lda rr0,|d_2_0038|(r12)
+ 7712 0 %7712
+ 7789 0 %7789
+ 77c0 4 ldl rr12(r2),rr0
+ 7812 0 %7812
+ 7889 0 %7889
+ 78c0 0 %78c0
+ 7912 4 ldps |d_2_0038|(r1)
+ 7989 4 ldps |d_2_0038|(r8)
+ 79c0 4 ldps |d_2_0038|(r12)
+ 7a12 0 %7a12
+ 7a89 0 %7a89
+ 7ac0 0 %7ac0
+ 7b12 0 %7b12
+ 7b89 0 %7b89
+ 7bc0 0 %7bc0
+ 7c12 2 di nvi
+ 7c89 2 di vi
+ 7cc0 2 di vi,nvi
+ 7d12 2 ldctl r1,fcw
+ 7d89 2 ldctl r8
+ 7dc0 2 ldctl r12
+ 7e12 2 
+ 7e89 2 
+ 7ec0 2 
+ 8012 2 addb rh2,rh1
+ 8089 2 addb rl1,rl0
+ 80c0 2 addb rh0,rl4
+ 8112 2 add r2,r1
+ 8189 2 add r9,r8
+ 81c0 2 add r0,r12
+ 8212 2 subb rh2,rh1
+ 8289 2 subb rl1,rl0
+ 82c0 2 subb rh0,rl4
+ 8312 2 sub r2,r1
+ 8389 2 sub r9,r8
+ 83c0 2 sub r0,r12
+ 8412 2 orb rh2,rh1
+ 8489 2 orb rl1,rl0
+ 84c0 2 orb rh0,rl4
+ 8512 2 or r2,r1
+ 8589 2 or r9,r8
+ 85c0 2 or r0,r12
+ 8612 2 andb rh2,rh1
+ 8689 2 andb rl1,rl0
+ 86c0 2 andb rh0,rl4
+ 8712 2 and r2,r1
+ 8789 2 and r9,r8
+ 87c0 2 and r0,r12
+ 8812 2 xorb rh2,rh1
+ 8889 2 xorb rl1,rl0
+ 88c0 2 xorb rh0,rl4
+ 8912 2 xor r2,r1
+ 8989 2 xor r9,r8
+ 89c0 2 xor r0,r12
+ 8a12 2 cpb rh2,rh1
+ 8a89 2 cpb rl1,rl0
+ 8ac0 2 cpb rh0,rl4
+ 8b12 2 cp r2,r1
+ 8b89 2 cp r9,r8
+ 8bc0 2 cp r0,r12
+ 8c12 2 negb rh1
+ 8c89 2 ldctlb flags,rl0
+ 8cc0 2 comb rl4
+ 8d12 2 neg r1
+ 8d89 4 push @rr8,#%0238
+ 8dc0 2 com r12
+ 8e12 4 xldctl flags,epu2,#0003
+ 8e89 4 xldctl epu1,flags,#0003
+ 8ec0 4 xldctl flags,epu0,#0003
+ 8f12 4 xldm r2,epu2,#9,#0003
+ 8f89 4 xldm epu1,r2,#9,#0003
+ 8fc0 4 xldm r2,epu0,#9,#0003
+ 9012 0 %9012
+ 9089 0 %9089
+ 90c0 2 cpl rr0,rr12
+ 9112 0 %9120
+ 9189 0 %9890
+ 91c0 2 pushl @rr12,rr0
+ 9212 0 %9212
+ 9289 0 %9289
+ 92c0 2 subl rr0,rr12
+ 9312 0 %b120
+ 9389 2 push @rr8,r9
+ 93c0 2 push @rr12,r0
+ 9412 0 %9412
+ 9489 0 %9489
+ 94c0 2 ldl rr0,rr12
+ 9512 0 %9120
+ 9589 0 %9890
+ 95c0 2 popl rr0,@rr12
+ 9612 0 %9612
+ 9689 0 %9689
+ 96c0 2 addl rr0,rr12
+ 9712 0 %b120
+ 9789 2 pop r9,@rr8
+ 97c0 2 pop r0,@rr12
+ 9812 0 %9812
+ 9889 0 %9889
+ 98c0 2 multl rq0,rr12
+ 9912 2 mult rr2,r1
+ 9989 0 %9989
+ 99c0 2 mult rr0,r12
+ 9a12 0 %9a12
+ 9a89 0 %9a89
+ 9ac0 2 divl rq0,rr12
+ 9b12 2 div rr2,r1
+ 9b89 0 %9b89
+ 9bc0 2 div rr0,r12
+ 9c12 0 %9c12
+ 9c89 4 ldm r8,r2,#9
+ 9cc0 0 %9cc0
+ 9d12 0 %9d12
+ 9d89 0 %9d89
+ 9dc0 2 ldl rr12,rr0
+ 9e12 2 ret le
+ 9e89 2 ret ge
+ 9ec0 2 ret f
+ 9f12 0 %9f12
+ 9f89 0 %9f89
+ 9fc0 0 %9fc0
+ a012 2 ldb rh2,rh1
+ a089 2 ldb rl1,rl0
+ a0c0 2 ldb rh0,rl4
+ a112 2 ld r2,r1
+ a189 2 ld r9,r8
+ a1c0 2 ld r0,r12
+ a212 2 resb rh1,#2
+ a289 2 resb rl0,#9
+ a2c0 2 resb rl4,#0
+ a312 2 res r1,#2
+ a389 2 res r8,#9
+ a3c0 2 res r12,#0
+ a412 2 setb rh1,#2
+ a489 2 setb rl0,#9
+ a4c0 2 setb rl4,#0
+ a512 2 set r1,#2
+ a589 2 set r8,#9
+ a5c0 2 set r12,#0
+ a612 2 bitb rh1,#2
+ a689 2 bitb rl0,#9
+ a6c0 2 bitb rl4,#0
+ a712 2 bit r1,#2
+ a789 2 bit r8,#9
+ a7c0 2 bit r12,#0
+ a812 2 incb rh1,#3
+ a889 2 incb rl0,#10
+ a8c0 2 incb rl4
+ a912 2 inc r1,#3
+ a989 2 inc r8,#10
+ a9c0 2 inc r12
+ aa12 2 decb rh1,#3
+ aa89 2 decb rl0,#10
+ aac0 2 decb rl4
+ ab12 2 dec r1,#3
+ ab89 2 dec r8,#10
+ abc0 2 dec r12
+ ac12 2 exb rh2,rh1
+ ac89 2 exb rl1,rl0
+ acc0 2 exb rh0,rl4
+ ad12 2 ex r2,r1
+ ad89 2 ex r9,r8
+ adc0 2 ex r0,r12
+ ae12 2 tccb le,rh1
+ ae89 2 tccb ge,rl0
+ aec0 2 tccb f,rl4
+ af12 2 tcc le,r1
+ af89 2 tcc ge,r8
+ afc0 2 tcc f,r12
+ b012 2 dab rh1
+ b089 2 dab rl0
+ b0c0 2 dab rl4
+ b112 0 %b112
+ b189 0 %b189
+ b1c0 2 extsb r12
+ b212 2 rlb rh1,#2
+ b289 4 slab rl0,#568
+ b2c0 2 rlb rl4
+ b312 2 rl r1,#2
+ b389 4 sla r8,#568
+ b3c0 2 rl r12
+ b412 2 adcb rh2,rh1
+ b489 2 adcb rl1,rl0
+ b4c0 2 adcb rh0,rl4
+ b512 2 adc r2,r1
+ b589 2 adc r9,r8
+ b5c0 2 adc r0,r12
+ b612 2 sbcb rh2,rh1
+ b689 2 sbcb rl1,rl0
+ b6c0 2 sbcb rh0,rl4
+ b712 2 sbc r2,r1
+ b789 2 sbc r9,r8
+ b7c0 2 sbc r0,r12
+ b812 0 %b812
+ b889 0 %b889
+ b8c0 0 %b8c0
+ b912 2 ldps r1
+ b989 2 ldps r8
+ b9c0 2 ldps r12
+ ba12 0 %ba12
+ ba89 0 %ba89
+ bac0 4 ldib rh3,@rr12,r2
+ bb12 0 %bb12
+ bb89 0 %bb89
+ bbc0 4 ldi r3,@rr12,r2
+ bc12 2 rrdb rh2,rh1
+ bc89 2 rrdb rl1,rl0
+ bcc0 2 rrdb rh0,rl4
+ bd12 2 ldk r1,#2
+ bd89 2 ldk r8,#9
+ bdc0 2 ldk r12,#0
+ be12 2 rldb rh2,rh1
+ be89 2 rldb rl1,rl0
+ bec0 2 rldb rh0,rl4
+ bf12 0 %bf12
+ bf89 0 %bf89
+ bfc0 0 %bfc0
+ c012 2 ldb rh0,#%12
+ c089 2 ldb rh0,#%89
+ c0c0 2 ldb rh0,#%c0
+ c112 2 ldb rh1,#%12
+ c189 2 ldb rh1,#%89
+ c1c0 2 ldb rh1,#%c0
+ c212 2 ldb rh2,#%12
+ c289 2 ldb rh2,#%89
+ c2c0 2 ldb rh2,#%c0
+ c312 2 ldb rh3,#%12
+ c389 2 ldb rh3,#%89
+ c3c0 2 ldb rh3,#%c0
+ c412 2 ldb rh4,#%12
+ c489 2 ldb rh4,#%89
+ c4c0 2 ldb rh4,#%c0
+ c512 2 ldb rh5,#%12
+ c589 2 ldb rh5,#%89
+ c5c0 2 ldb rh5,#%c0
+ c612 2 ldb rh6,#%12
+ c689 2 ldb rh6,#%89
+ c6c0 2 ldb rh6,#%c0
+ c712 2 ldb rh7,#%12
+ c789 2 ldb rh7,#%89
+ c7c0 2 ldb rh7,#%c0
+ c812 2 ldb rl0,#%12
+ c889 2 ldb rl0,#%89
+ c8c0 2 ldb rl0,#%c0
+ c912 2 ldb rl1,#%12
+ c989 2 ldb rl1,#%89
+ c9c0 2 ldb rl1,#%c0
+ ca12 2 ldb rl2,#%12
+ ca89 2 ldb rl2,#%89
+ cac0 2 ldb rl2,#%c0
+ cb12 2 ldb rl3,#%12
+ cb89 2 ldb rl3,#%89
+ cbc0 2 ldb rl3,#%c0
+ cc12 2 ldb rl4,#%12
+ cc89 2 ldb rl4,#%89
+ ccc0 2 ldb rl4,#%c0
+ cd12 2 ldb rl5,#%12
+ cd89 2 ldb rl5,#%89
+ cdc0 2 ldb rl5,#%c0
+ ce12 2 ldb rl6,#%12
+ ce89 2 ldb rl6,#%89
+ cec0 2 ldb rl6,#%c0
+ cf12 2 ldb rl7,#%12
+ cf89 2 ldb rl7,#%89
+ cfc0 2 ldb rl7,#%c0
+ d012 2 calr i_1_0fde
+ d089 2 calr i_1_0ef0
+ d0c0 2 calr i_1_0e82
+ d112 2 calr i_1_0dde
+ d189 2 calr i_1_0cf0
+ d1c0 2 calr i_1_0c82
+ d212 2 calr i_1_0bde
+ d289 2 calr i_1_0af0
+ d2c0 2 calr i_1_0a82
+ d312 2 calr i_1_09de
+ d389 2 calr i_1_08f0
+ d3c0 2 calr i_1_0882
+ d412 2 calr i_1_07de
+ d489 2 calr i_1_06f0
+ d4c0 2 calr i_1_0682
+ d512 2 calr i_1_05de
+ d589 2 calr i_1_04f0
+ d5c0 2 calr i_1_0482
+ d612 2 calr i_1_03de
+ d689 2 calr i_1_02f0
+ d6c0 2 calr i_1_0282
+ d712 2 calr i_1_01de
+ d789 2 calr i_1_00f0
+ d7c0 2 calr i_1_0082
+ d812 2 calr i_1_1fde
+ d889 2 calr i_1_1ef0
+ d8c0 2 calr i_1_1e82
+ d912 2 calr i_1_1dde
+ d989 2 calr i_1_1cf0
+ d9c0 2 calr i_1_1c82
+ da12 2 calr i_1_1bde
+ da89 2 calr i_1_1af0
+ dac0 2 calr i_1_1a82
+ db12 2 calr i_1_19de
+ db89 2 calr i_1_18f0
+ dbc0 2 calr i_1_1882
+ dc12 2 calr i_1_17de
+ dc89 2 calr i_1_16f0
+ dcc0 2 calr i_1_1682
+ dd12 2 calr i_1_15de
+ dd89 2 calr i_1_14f0
+ ddc0 2 calr i_1_1482
+ de12 2 calr i_1_13de
+ de89 2 calr i_1_12f0
+ dec0 2 calr i_1_1282
+ df12 2 calr i_1_11de
+ df89 2 calr i_1_10f0
+ dfc0 2 calr i_1_1082
+ e012 2 jr f,i_1_1026
+ e089 2 jr f,i_1_0f14
+ e0c0 2 jr f,i_1_0f82
+ e112 2 jr lt,i_1_1026
+ e189 2 jr lt,i_1_0f14
+ e1c0 2 jr lt,i_1_0f82
+ e212 2 jr le,i_1_1026
+ e289 2 jr le,i_1_0f14
+ e2c0 2 jr le,i_1_0f82
+ e312 2 jr ule,i_1_1026
+ e389 2 jr ule,i_1_0f14
+ e3c0 2 jr ule,i_1_0f82
+ e412 2 jr ov/pe,i_1_1026
+ e489 2 jr ov/pe,i_1_0f14
+ e4c0 2 jr ov/pe,i_1_0f82
+ e512 2 jr mi,i_1_1026
+ e589 2 jr mi,i_1_0f14
+ e5c0 2 jr mi,i_1_0f82
+ e612 2 jr z/eq,i_1_1026
+ e689 2 jr z/eq,i_1_0f14
+ e6c0 2 jr z/eq,i_1_0f82
+ e712 2 jr c/ult,i_1_1026
+ e789 2 jr c/ult,i_1_0f14
+ e7c0 2 jr c/ult,i_1_0f82
+ e812 2 jr i_1_1026
+ e889 2 jr i_1_0f14
+ e8c0 2 jr i_1_0f82
+ e912 2 jr ge,i_1_1026
+ e989 2 jr ge,i_1_0f14
+ e9c0 2 jr ge,i_1_0f82
+ ea12 2 jr gt,i_1_1026
+ ea89 2 jr gt,i_1_0f14
+ eac0 2 jr gt,i_1_0f82
+ eb12 2 jr ugt,i_1_1026
+ eb89 2 jr ugt,i_1_0f14
+ ebc0 2 jr ugt,i_1_0f82
+ ec12 2 jr nov/po,i_1_1026
+ ec89 2 jr nov/po,i_1_0f14
+ ecc0 2 jr nov/po,i_1_0f82
+ ed12 2 jr pl,i_1_1026
+ ed89 2 jr pl,i_1_0f14
+ edc0 2 jr pl,i_1_0f82
+ ee12 2 jr nz/ne,i_1_1026
+ ee89 2 jr nz/ne,i_1_0f14
+ eec0 2 jr nz/ne,i_1_0f82
+ ef12 2 jr nc/uge,i_1_1026
+ ef89 2 jr nc/uge,i_1_0f14
+ efc0 2 jr nc/uge,i_1_0f82
+ f012 2 djnzb rh0,i_1_0fde
+ f089 2 djnz r0,i_1_0ff0
+ f0c0 2 djnz r0,i_1_0f82
+ f112 2 djnzb rh1,i_1_0fde
+ f189 2 djnz r1,i_1_0ff0
+ f1c0 2 djnz r1,i_1_0f82
+ f212 2 djnzb rh2,i_1_0fde
+ f289 2 djnz r2,i_1_0ff0
+ f2c0 2 djnz r2,i_1_0f82
+ f312 2 djnzb rh3,i_1_0fde
+ f389 2 djnz r3,i_1_0ff0
+ f3c0 2 djnz r3,i_1_0f82
+ f412 2 djnzb rh4,i_1_0fde
+ f489 2 djnz r4,i_1_0ff0
+ f4c0 2 djnz r4,i_1_0f82
+ f512 2 djnzb rh5,i_1_0fde
+ f589 2 djnz r5,i_1_0ff0
+ f5c0 2 djnz r5,i_1_0f82
+ f612 2 djnzb rh6,i_1_0fde
+ f689 2 djnz r6,i_1_0ff0
+ f6c0 2 djnz r6,i_1_0f82
+ f712 2 djnzb rh7,i_1_0fde
+ f789 2 djnz r7,i_1_0ff0
+ f7c0 2 djnz r7,i_1_0f82
+ f812 2 djnzb rl0,i_1_0fde
+ f889 2 djnz r8,i_1_0ff0
+ f8c0 2 djnz r8,i_1_0f82
+ f912 2 djnzb rl1,i_1_0fde
+ f989 2 djnz r9,i_1_0ff0
+ f9c0 2 djnz r9,i_1_0f82
+ fa12 2 djnzb rl2,i_1_0fde
+ fa89 2 djnz r10,i_1_0ff0
+ fac0 2 djnz r10,i_1_0f82
+ fb12 2 djnzb rl3,i_1_0fde
+ fb89 2 djnz r11,i_1_0ff0
+ fbc0 2 djnz r11,i_1_0f82
+ fc12 2 djnzb rl4,i_1_0fde
+ fc89 2 djnz r12,i_1_0ff0
+ fcc0 2 djnz r12,i_1_0f82
+ fd12 2 djnzb rl5,i_1_0fde
+ fd89 2 djnz r13,i_1_0ff0
+ fdc0 2 djnz r13,i_1_0f82
+ fe12 2 djnzb rl6,i_1_0fde
+ fe89 2 djnz r14,i_1_0ff0
+ fec0 2 djnz r14,i_1_0f82
+ ff12 2 djnzb rl7,i_1_0fde
+ ff89 2 djnz sp,i_1_0ff0
+ ffc0 2 djnz sp,i_1_0f82
+ sc #0 !sysiret!
+ sc #1 !exit!
+ sc #2 !fork!
+ sc #3 !read!
+ sc #4 !write!
+ sc #5 !open!
+ sc #6 !close!
+ sc #7 !wait!
+ sc #8 !creat!
+ sc #9 !link!
+ sc #10 !unlink!
+ sc #11 !exec!
+ sc #12 !chdir!
+ sc #13 !time!
+ sc #14 !mknod!
+ sc #15 !chmod!
+ sc #16 !chown!
+ sc #17 !break!
+ sc #18 !stat!
+ sc #19 !seek!
+ sc #20 !getpid!
+ sc #21 !mount!
+ sc #22 !umount!
+ sc #23 !setuid!
+ sc #24 !getuid!
+ sc #25 !stime!
+ sc #26 !ptrace!
+ sc #27 !alarm!
+ sc #28 !fstat!
+ sc #29 !pause!
+ sc #30 !utime!
+ sc #31 !stty!
+ sc #32 !gtty!
+ sc #33 !access!
+ sc #34 !nice!
+ sc #35 !ftime!
+ sc #36 !sync!
+ sc #37 !kill!
+ sc #38 !fcntl!
+ sc #39 !setpgrp!
+ sc #40 !bpt!
+ sc #41 !dup!
+ sc #42 !pipe!
+ sc #43 !times!
+ sc #44 !prof!
+ sc #45 !ssgbrk!
+ sc #46 !setgid!
+ sc #47 !getgid!
+ sc #48 !sig!
+ sc #49 !lkdata!
+ sc #50 !ulkdata!
+ sc #51 !sysacct!
+ sc #52 !sprofil!
+ sc #53 !syslock!
+ sc #54 !ioctl!
+ sc #55 !mkseg!
+ sc #56 !sgstat!
+ sc #57 !ustat!
+ sc #58 !sptrace!
+ sc #59 !exece!
+ sc #60 !umask!
+ sc #61 !chroot!
+ sc #62 !mdmctl!
+ sc #63 !reserved!
+ sc #64 !ulimit!
+ sc #65 !unused!
+ sc #66 !unused!
+ sc #67 !unused!
+ sc #68 !unused!
+ sc #69 !unused!
+ sc #70 !unused!
+ sc #71 !unused!
+ sc #72 !unused!
+ sc #73 !unused!
+ sc #74 !unused!
+ sc #75 !unused!
+ sc #76 !unused!
+ sc #77 !unused!
+ sc #78 !unused!
+ sc #79 !unused!
+ sc #80 !unused!
+ sc #81 !unused!
+ sc #82 !unused!
+ sc #83 !unused!
+ sc #84 !unused!
+ sc #85 !unused!
+ sc #86 !unused!
+ sc #87 !unused!
+ sc #88 !unused!
+ sc #89 !unused!
+ sc #90 !unused!
+ sc #91 !unused!
+ sc #92 !unused!
+ sc #93 !unused!
+ sc #94 !unused!
+ sc #95 !unused!
+ sc #96 !unused!
+ sc #97 !unused!
+ sc #98 !unused!
+ sc #99 !unused!
+ sc #100 !unused!
+ sc #101 !unused!
+ sc #102 !unused!
+ sc #103 !unused!
+ sc #104 !unused!
+ sc #105 !unused!
+ sc #106 !unused!
+ sc #107 !unused!
+ sc #108 !unused!
+ sc #109 !unused!
+ sc #110 !unused!
+ sc #111 !unused!
+ sc #112 !unused!
+ sc #113 !unused!
+ sc #114 !unused!
+ sc #115 !unused!
+ sc #116 !unused!
+ sc #117 !unused!
+ sc #118 !unused!
+ sc #119 !unused!
+ sc #120 !unused!
+ sc #121 !unused!
+ sc #122 !unused!
+ sc #123 !unused!
+ sc #124 !unused!
+ sc #125 !unused!
+ sc #126 !unused!
+ sc #127 !unused!
+ sc #128 !unused!
+ sc #129 !unused!
+ sc #130 !unused!
+ sc #131 !unused!
+ sc #132 !unused!
+ sc #133 !unused!
+ sc #134 !unused!
+ sc #135 !unused!
+ sc #136 !unused!
+ sc #137 !unused!
+ sc #138 !unused!
+ sc #139 !unused!
+ sc #140 !unused!
+ sc #141 !unused!
+ sc #142 !unused!
+ sc #143 !unused!
+ sc #144 !unused!
+ sc #145 !unused!
+ sc #146 !unused!
+ sc #147 !unused!
+ sc #148 !unused!
+ sc #149 !unused!
+ sc #150 !unused!
+ sc #151 !unused!
+ sc #152 !unused!
+ sc #153 !unused!
+ sc #154 !unused!
+ sc #155 !unused!
+ sc #156 !unused!
+ sc #157 !unused!
+ sc #158 !unused!
+ sc #159 !unused!
+ sc #160 !unused!
+ sc #161 !unused!
+ sc #162 !unused!
+ sc #163 !unused!
+ sc #164 !unused!
+ sc #165 !unused!
+ sc #166 !unused!
+ sc #167 !unused!
+ sc #168 !unused!
+ sc #169 !unused!
+ sc #170 !unused!
+ sc #171 !unused!
+ sc #172 !unused!
+ sc #173 !unused!
+ sc #174 !unused!
+ sc #175 !unused!
+ sc #176 !unused!
+ sc #177 !unused!
+ sc #178 !unused!
+ sc #179 !unused!
+ sc #180 !unused!
+ sc #181 !unused!
+ sc #182 !unused!
+ sc #183 !unused!
+ sc #184 !unused!
+ sc #185 !unused!
+ sc #186 !unused!
+ sc #187 !unused!
+ sc #188 !unused!
+ sc #189 !unused!
+ sc #190 !unused!
+ sc #191 !unused!
+ sc #192 !unused!
+ sc #193 !unused!
+ sc #194 !unused!
+ sc #195 !unused!
+ sc #196 !unused!
+ sc #197 !unused!
+ sc #198 !unused!
+ sc #199 !unused!
+ sc #200 !unused!
+ sc #201 !unused!
+ sc #202 !unused!
+ sc #203 !unused!
+ sc #204 !unused!
+ sc #205 !unused!
+ sc #206 !unused!
+ sc #207 !unused!
+ sc #208 !unused!
+ sc #209 !unused!
+ sc #210 !unused!
+ sc #211 !unused!
+ sc #212 !unused!
+ sc #213 !unused!
+ sc #214 !unused!
+ sc #215 !unused!
+ sc #216 !unused!
+ sc #217 !unused!
+ sc #218 !unused!
+ sc #219 !unused!
+ sc #220 !unused!
+ sc #221 !unused!
+ sc #222 !unused!
+ sc #223 !unused!
+ sc #224 !unused!
+ sc #225 !unused!
+ sc #226 !unused!
+ sc #227 !unused!
+ sc #228 !unused!
+ sc #229 !unused!
+ sc #230 !unused!
+ sc #231 !unused!
+ sc #232 !unused!
+ sc #233 !unused!
+ sc #234 !unused!
+ sc #235 !unused!
+ sc #236 !unused!
+ sc #237 !unused!
+ sc #238 !unused!
+ sc #239 !unused!
+ sc #240 !unused!
+ sc #241 !unused!
+ sc #242 !unused!
+ sc #243 !unused!
+ sc #244 !unused!
+ sc #245 !unused!
+ sc #246 !unused!
+ sc #247 !unused!
+ sc #248 !unused!
+ sc #249 !unused!
+ sc #250 !unused!
+ sc #251 !unused!
+ sc #252 !unused!
+ sc #253 !unused!
+ sc #254 !unused!
+ sc #255 !unused!
+ result: 0 wrong
+host 2: exit=0
+file 644 disasm.c as given

@@ -30,11 +30,16 @@ The functions of the libraries no program uses get small test programs with a co
    - `/usr/lib/libp.a`: PLZ.IO.N bgetseq bputseq bstream LuTable Exit
    - only WEGA: `/lib/libc.a` syscon, `/usr/lib/libu8000.a` disasm
    Segmented: of `/lib/slibc.a` 81 members (WEGA 86), of the other `slib*.a` all, but for termcap in WEGA (fsen, fsepar, which have no corpus).
-2. [ ] The test programs, their sources beside their corpus, compiled in the case with the compiler and the libraries of the system.
-3. [ ] The corpus of taper.
+2. [x] (2026-12-28) The test programs, their sources beside their corpus, compiled in the case with the compiler and the libraries of the system.
+3. [x] (2026-12-28) The corpus of taper: cases of `compare/reserv` (a link of reserv).
 
 ## Decisions
 
 - 2026-12-28 (owner): an increment of its own, until then the rest of step 3f of 300.
 
+- 2026-12-28: `casefile.library`: every `compare/LIB/test/NAME.c` is compiled and run by cc and by scc; a known fault prints its issue and does not count.
+- 2026-12-28: libdm: only its members that run in a program of the system; the rest needs the bare machine and does not link (#605). mdmctl needs a modem line (#473), profil and monitor are in the corpora of prof and sprof.
+
 ## Log
+
+- 2026-12-28: corpora of libm, libc, libacu (with dial), libmp, libPW, libl (with liby), libcisam, libcurses, libscreen, libtermlib, libp, libdm, libz8000; taper in reserv. Faults found: #769 to #783, more on #706 and #760; all of them are for 310.

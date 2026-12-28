@@ -1,0 +1,56 @@
+== termcap_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ tgetent 1
+ co 80
+ li 24
+ no number -1
+ am 1
+ no flag 0
+ cancelled 0
+ cl <50^[[H^[[J>
+ up <^K>
+ octal <A:x>
+ no string 1
+ tgoto <^[=#%>
+ %d <^[[1;10H>
+ %2 <12,07>
+ %3 <005>
+ %. <ab>
+ %% <%4>
+ tputs 1
+ the text 0
+ the delay 50
+ a delay a line 6
+ no speed 1
+ result: 0 wrong
+host 2: exit=0
+file 644 termcap.c as given
+== termcap_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ tgetent 1
+ co 80
+ li 24
+ no number -1
+ am 1
+ no flag 0
+ cancelled 0
+ cl <50^[[H^[[J>
+ up <^K>
+ octal <A:x>
+ no string 1
+ tgoto <^[=#%>
+ %d <^[[1;10H>
+ %2 <12,07>
+ %3 <005>
+ %. <ab>
+ %% <%4>
+ tputs 1
+ the text 0
+ the delay 50
+ a delay a line 6
+ no speed 1
+ result: 0 wrong
+host 2: exit=0
+file 644 termcap.c as given

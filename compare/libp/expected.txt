@@ -1,0 +1,44 @@
+== bgetseq (wega)
+step 0 plz: exit=0
+step 1 sh: exit=-11
+host 2: exit=0
+file 644 b.p as given
+== bputseq (wega)
+step 0 plz: exit=0
+step 1 sh: exit=4
+~one\x0d
+\ no newline
+host 2: exit=0
+file 644 b.p as given
+== io (wega)
+step 0 plz: exit=0
+step 1 sh: exit=7
+ a 00C7
+ b 0080
+ c 0008
+ d 0080
+ e 0080
+ f 0004
+ g 0080
+ h 000D
+ i 0000
+ j 00C9
+ s 0080
+ t 0080
+ u 00C6
+ v 00C6
+ x 0080
+ y 0080
+ z 012C
+ A 0080
+ B 0082
+ C 0080
+ D 00C6
+ E 00C6
+host 2: exit=0
+file 755 file
+ one
+ two
+~\{x*300}
+\ no newline
+file 644 iotest.p as given

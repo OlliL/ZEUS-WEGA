@@ -1,0 +1,85 @@
+== members-cc
+step 0 /bin/ar: exit=0
+step 1 /bin/cc: exit=0
+ -- stderr
+ _symscan ld: /lib/libc.a(symscan.o): - warning: symbol redefined in archive
+ _readsym ld: /lib/libc.a(readsym.o): - warning: symbol redefined in archive
+ _abs	 ld: /lib/libc.a(abs.o): - warning: symbol redefined in archive
+ _atoi	 ld: /lib/libc.a(atoi.o): - warning: symbol redefined in archive
+ _swab	 ld: /lib/libc.a(swab.o): - warning: symbol redefined in archive
+ _magics	 ld: /lib/libc.a(goodmagic.o): - warning: symbol redefined in archive
+ _goodmagic ld: /lib/libc.a(goodmagic.o): - warning: symbol redefined in archive
+ _swap	 ld: /lib/libc.a(swap.o): - warning: symbol redefined in archive
+ _longswap ld: /lib/libc.a(swap.o): - warning: symbol redefined in archive
+ _swapsegt ld: /lib/libc.a(swap.o): - warning: symbol redefined in archive
+step 2 sh: exit=0
+ abs 5
+ abs 7
+ atoi 3
+ its value 123
+ issue #783: atoi("-456", 3): 2, value -456, not 3, value -45
+ two characters 67
+ length 4
+ length 0 0
+ decimal <1234567>
+ negative <-98765>
+ zero <0>
+ octal <777>
+ hexadecimal <1ABC>
+ swab 0
+ swap 13330
+ longswap 873625686
+ swapsegt 1
+ goodmagic 2
+ goodmagic swapped 5
+ swap_flg 1
+ goodmagic none 0
+ readsym 1
+ symscan 1
+ symscan none 0
+ issue #608: symscan of a long name that is not there: found
+ result: 0 wrong
+host 3: exit=0
+file 644 t.c as given
+== members-scc
+step 0 /bin/ar: exit=0
+step 1 /bin/scc: exit=0
+ _symscan sld: /lib/slibc.a(symscan.o): - warning: symbol redefined in archive
+ _readsym sld: /lib/slibc.a(readsym.o): - warning: symbol redefined in archive
+ _abs	 sld: /lib/slibc.a(abs.o): - warning: symbol redefined in archive
+ _atoi	 sld: /lib/slibc.a(atoi.o): - warning: symbol redefined in archive
+ _swab	 sld: /lib/slibc.a(swab.o): - warning: symbol redefined in archive
+ _magics	 sld: /lib/slibc.a(goodmagic.o): - warning: symbol redefined in archive
+ _goodmagic sld: /lib/slibc.a(goodmagic.o): - warning: symbol redefined in archive
+ _swap	 sld: /lib/slibc.a(swap.o): - warning: symbol redefined in archive
+ _longswap sld: /lib/slibc.a(swap.o): - warning: symbol redefined in archive
+ _swapsegt sld: /lib/slibc.a(swap.o): - warning: symbol redefined in archive
+step 2 sh: exit=0
+ abs 5
+ abs 7
+ atoi 3
+ its value 123
+ issue #783: atoi("-456", 3): 2, value -456, not 3, value -45
+ two characters 67
+ length 4
+ length 0 0
+ decimal <1234567>
+ negative <-98765>
+ zero <0>
+ octal <777>
+ hexadecimal <1abc>
+ swab 0
+ swap 13330
+ longswap 873625686
+ swapsegt 1
+ goodmagic 2
+ goodmagic swapped 5
+ swap_flg 1
+ goodmagic none 0
+ readsym 1
+ symscan 1
+ symscan none 0
+ issue #608: symscan of a long name that is not there: found
+ result: 0 wrong
+host 3: exit=0
+file 644 t.c as given

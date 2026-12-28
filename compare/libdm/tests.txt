@@ -1,0 +1,105 @@
+# The cases of libdm (compare/libdm/corpus.py); the format: host/recon/casefile.py. Expectations: dm(3), swap(3), goodmagic(3), readsym(3), symscan(3) and the source.
+
+== members-cc
+# the members that need nothing of the bare machine
+-- t.c
+\043include <stdio.h>
+\043include <s.out.h>
+\043include <nlist.h>
+\043define CNVT cnvt
+\043define DEC 10
+\043define HEX "1ABC"
+extern int swap_flg;
+long lv = 0x12345678L; long longname1 = 1L; int shortn;
+int bad;
+num(s, x, v) char *s; long x, v; {
+	printf("%s %ld", s, x);
+	if (x != v) { printf(" WRONG, not %ld", v); bad++; }
+	printf("\n");
+	fflush(stdout);
+}
+conv(s, base, v, want) char *s, *want; long v; {
+	char b[40]; int n;
+
+	n = CNVT(b, base, v); b[n] = 0; printf("%s <%s>", s, b);
+	if (strcmp(b, want)) { printf(" WRONG, not <%s>", want); bad++; }
+	printf("\n");
+	fflush(stdout);
+}
+main() {
+	static int seg[8] = { 0x0102, 0x0304, 0x1234, 0x5678, 0, 0x00ff, 0x1122, 0x3344 }; static char from[] = "abcdef"; char b[20]; int i, sv;
+	struct { struct s_nlist s; char extra[128]; } e; struct nlist nl; struct s_exec h; FILE *f; long pos;
+
+	num("abs", (long)abs(-5), 5L); num("abs", (long)abs(7), 7L);
+	i = 0; num("atoi", (long)atoi("123x", 4, &i), 3L); num("its value", (long)i, 123L); i = atoi("-456", 3, &sv); printf("issue #783: atoi(\"-456\", 3): %d, value %d, not 3, value -45\n", i, sv); atoi("6789", 2, &i); num("two characters", (long)i, 67L);
+	num("length", (long)length("abcd"), 4L); num("length 0", (long)length(""), 0L);
+	conv("decimal", DEC, 1234567L, "1234567"); conv("negative", DEC, -98765L, "-98765"); conv("zero", DEC, 0L, "0"); conv("octal", 8, 0777L, "777"); conv("hexadecimal", 16, 0x1abcL, HEX);
+	for (i = 0; i < 20; i++) b[i] = 0; swab(from, b, 6); num("swab", (long)strcmp(b, "badcfe"), 0L);
+	num("swap", (long)swap(0x1234), 0x3412L); longswap(&lv); num("longswap", lv, 0x34127856L); swapsegt(seg); num("swapsegt", (long)(seg[1] == 0x0304 && seg[2] == 0x3412 && seg[3] == 0x7856 && seg[5] == (int)0xff00 && seg[6] == 0x1122), 1L);
+	num("goodmagic", (long)goodmagic(0xe711), 2L); num("goodmagic swapped", (long)goodmagic(0x11e6), 5L); num("swap_flg", (long)(swap_flg != 0), 1L); num("goodmagic none", (long)goodmagic(1), 0L);
+	f = fopen("t", "r"); fread((char *)&h, sizeof h, 1, f); pos = h.s_imsize * ((h.s_flag & SF_STRIP) ? 1L : 2L) + (long)(unsigned)(h.s_segt + sizeof h); fseek(f, pos, 0); num("readsym", (long)(readsym(&e, f) >= 0), 1L);
+	fseek(f, pos, 0); nl.nl_name = "_shortn"; symscan(&nl, f); num("symscan", (long)(nl.nl_type != 0 && (int)nl.nl_value == (int)(long)(char *)&shortn), 1L);
+	fseek(f, pos, 0); nl.nl_name = "_nothe"; symscan(&nl, f); num("symscan none", (long)nl.nl_type, 0L);
+	fseek(f, pos, 0); nl.nl_name = "_longname9"; symscan(&nl, f); printf("issue #608: symscan of a long name that is not there: %s\n", nl.nl_type ? "found" : "not found");
+	printf("result: %d wrong\n", bad);
+	return 0;
+}
+-- case
+step: /bin/ar x /usr/lib/libdm.a abs.o atoi.o cnvt.o length.o swab.o swap.o goodmagic.o readsym.o symscan.o
+step: /bin/cc -O -o t t.c abs.o atoi.o cnvt.o length.o swab.o swap.o goodmagic.o readsym.o symscan.o
+step: sh -c ./t
+expect: exit 0
+expect: output contains 'result: 0 wrong'
+host: rm -f t *.o
+
+== members-scc
+# the members that need nothing of the bare machine
+-- t.c
+\043include <stdio.h>
+\043include <s.out.h>
+\043include <nlist.h>
+\043define CNVT _cnvt
+\043define DEC -10
+\043define HEX "1abc"
+extern int swap_flg;
+long lv = 0x12345678L; long longname1 = 1L; int shortn;
+int bad;
+num(s, x, v) char *s; long x, v; {
+	printf("%s %ld", s, x);
+	if (x != v) { printf(" WRONG, not %ld", v); bad++; }
+	printf("\n");
+	fflush(stdout);
+}
+conv(s, base, v, want) char *s, *want; long v; {
+	char b[40]; int n;
+
+	n = CNVT(b, base, v); b[n] = 0; printf("%s <%s>", s, b);
+	if (strcmp(b, want)) { printf(" WRONG, not <%s>", want); bad++; }
+	printf("\n");
+	fflush(stdout);
+}
+main() {
+	static int seg[8] = { 0x0102, 0x0304, 0x1234, 0x5678, 0, 0x00ff, 0x1122, 0x3344 }; static char from[] = "abcdef"; char b[20]; int i, sv;
+	struct { struct s_nlist s; char extra[128]; } e; struct nlist nl; struct s_exec h; FILE *f; long pos;
+
+	num("abs", (long)abs(-5), 5L); num("abs", (long)abs(7), 7L);
+	i = 0; num("atoi", (long)atoi("123x", 4, &i), 3L); num("its value", (long)i, 123L); i = atoi("-456", 3, &sv); printf("issue #783: atoi(\"-456\", 3): %d, value %d, not 3, value -45\n", i, sv); atoi("6789", 2, &i); num("two characters", (long)i, 67L);
+	num("length", (long)length("abcd"), 4L); num("length 0", (long)length(""), 0L);
+	conv("decimal", DEC, 1234567L, "1234567"); conv("negative", DEC, -98765L, "-98765"); conv("zero", DEC, 0L, "0"); conv("octal", 8, 0777L, "777"); conv("hexadecimal", 16, 0x1abcL, HEX);
+	for (i = 0; i < 20; i++) b[i] = 0; swab(from, b, 6); num("swab", (long)strcmp(b, "badcfe"), 0L);
+	num("swap", (long)swap(0x1234), 0x3412L); longswap(&lv); num("longswap", lv, 0x34127856L); swapsegt(seg); num("swapsegt", (long)(seg[1] == 0x0304 && seg[2] == 0x3412 && seg[3] == 0x7856 && seg[5] == (int)0xff00 && seg[6] == 0x1122), 1L);
+	num("goodmagic", (long)goodmagic(0xe711), 2L); num("goodmagic swapped", (long)goodmagic(0x11e6), 5L); num("swap_flg", (long)(swap_flg != 0), 1L); num("goodmagic none", (long)goodmagic(1), 0L);
+	f = fopen("t", "r"); fread((char *)&h, sizeof h, 1, f); pos = h.s_imsize * ((h.s_flag & SF_STRIP) ? 1L : 2L) + (long)(unsigned)(h.s_segt + sizeof h); fseek(f, pos, 0); num("readsym", (long)(readsym(&e, f) >= 0), 1L);
+	fseek(f, pos, 0); nl.nl_name = "_shortn"; symscan(&nl, f); num("symscan", (long)(nl.nl_type != 0 && (int)nl.nl_value == (int)(long)(char *)&shortn), 1L);
+	fseek(f, pos, 0); nl.nl_name = "_nothe"; symscan(&nl, f); num("symscan none", (long)nl.nl_type, 0L);
+	fseek(f, pos, 0); nl.nl_name = "_longname9"; symscan(&nl, f); printf("issue #608: symscan of a long name that is not there: %s\n", nl.nl_type ? "found" : "not found");
+	printf("result: %d wrong\n", bad);
+	return 0;
+}
+-- case
+step: /bin/ar x /usr/lib/slibdm.a abs.o atoi.o cnvt.o length.o swab.o swap.o goodmagic.o readsym.o symscan.o decimal.o
+step: /bin/scc -O -o t t.c abs.o atoi.o cnvt.o length.o swab.o swap.o goodmagic.o readsym.o symscan.o decimal.o
+step: sh -c ./t
+expect: exit 0
+expect: output contains 'result: 0 wrong'
+host: rm -f t *.o

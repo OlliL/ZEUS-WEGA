@@ -679,6 +679,107 @@ step 1 sh: exit=0
  result: 0 wrong
 host 2: exit=0
 file 644 stdio.c as given
+== symbols_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ setret 0
+ setret 42
+ register variable 5
+ swap 13330
+ longswap 873625686
+ swapsegt 1
+ goodmagic e707 1
+ swap_flg 0
+ goodmagic e711 2
+ goodmagic e611 5
+ goodmagic 07e7 1
+ swap_flg 1
+ goodmagic none 0
+ nlist 0
+ nlist type 1
+ nlist none 0
+ nlist short name 1
+ nlist long name 1
+ fopen 1
+ readsym 3
+ readsym at the end -1
+ result: 0 wrong
+host 2: exit=0
+file 644 symbols.c as given
+== symbols_scc
+step 0 /bin/scc: exit=0
+ -- stderr
+ Warning: line 405: Value too large
+ Warning: line 417: Value too large
+step 1 sh: exit=0
+ setret 0
+ setret 42
+ register variable 5
+ swap 13330
+ longswap 873625686
+ swapsegt 1
+ goodmagic e707 1
+ swap_flg 0
+ goodmagic e711 2
+ goodmagic e611 5
+ goodmagic 07e7 1
+ swap_flg 1
+ goodmagic none 0
+ nlist 0
+ nlist type 1
+ nlist none 0
+ nlist short name 1
+ nlist long name 1
+ fopen 1
+ readsym 3
+ readsym at the end -1
+ result: 0 wrong
+host 2: exit=0
+file 644 symbols.c as given
+== system_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ stopped 1407
+ read 4660
+ write 0
+ read again 17185
+ go on 0
+ its status 1792
+ no child 3
+ kill 0
+ ended 1
+ stime of a user -1
+ errno 1
+ syscon 0
+ memory 1
+ getpass <secret12>
+ result: 0 wrong
+ -- stderr
+ Word:
+host 2: exit=0
+file 644 system.c as given
+== system_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ stopped 1407
+ read 4660
+ write 0
+ read again 17185
+ go on 0
+ its status 1792
+ no child 3
+ kill 0
+ ended 1
+ stime of a user -1
+ errno 1
+ syscon 0
+ memory 1
+ getpass <secret12>
+ result: 0 wrong
+ -- stderr
+ Word:
+host 2: exit=0
+file 644 system.c as given
 == users_cc
 host 0: exit=0
 host 1: exit=0

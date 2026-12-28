@@ -1,0 +1,128 @@
+== screen_cc
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 sh: exit=0
+~\x1b[H\x1b[Jone two  three
+ four five
+~six\x0d\x1b[A\x1b[Aone \x1b[7mtwo\x08\x08\x08\x08 \x1b[mtwo\x08\x08\x08\x08\x1b[24;1H\x1b[7ma message\x1b[1;4H\x1b[24;1Hfil\xe5 xyz\x1b[m \x1b[1;4H\x1b[24;80H\x0d?       \x0d?\x1b[1;1Hhelp 1        
+ help 2   
+~   \x1b[24;1H \x08\x1b[A
+~\x1b[7mType <CR> to continue\x1b[1;1H\x1b[mone two  three
+ four five
+~six\x1b[24;1H?                    \x1b[24;80H\x0d \x1b[2;1H\x1b[24;1H:q\x0d  \x1b[2;1H\x1b[24;1H?\x08\x1b[7mCannot open nofile\x0d\xc3\x1b[2;1H\x1b[24;1H\x1b[m
+ forword 4
+ forword 9
+ forword, next line 100
+ getword <four>
+ backword 9
+ backword 4
+ forspace 7
+ backspace 3
+ right 100
+ left 79
+ left, the top 279
+ right, the bottom 0
+ mvcursor 1
+ down 100
+ up 0
+ forward 4
+ mvcursor x 0
+ highlight 244
+ highlight off 116
+ highlight stays 3
+ mesg <a message>
+ mesg <file xyz>
+ mesg stays 3
+ savescrn 1
+ erased <>
+ resscrn 1
+ resscrn <one two  three>
+ resscrn <six>
+ getkey 97
+ getkey 98
+ getkey k 107
+ getkey l 108
+ getkey CR 13
+ getkey ? 63
+ help 1
+ behind help <one two  three>
+ behind help 100
+ colon 113
+ behind colon 100
+ colon <>
+ getkey ? 63
+ help, no file 0
+ help, no file <Cannot open nofile>
+ result: 0 wrong
+host 3: exit=0
+file 644 helpfile
+ help 1
+ help 2
+file 644 in
+~abkl\x0d?\x0d\x0dq\x0d?\x0d
+\ no newline
+file 644 screen.c as given
+== screen_scc
+host 0: exit=0
+step 1 /bin/scc: exit=0
+step 2 sh: exit=0
+~\x1b[H\x1b[Jone two  three
+ four five
+~six\x0d\x1b[A\x1b[Aone \x1b[7mtwo\x08\x08\x08\x08 \x1b[mtwo\x08\x08\x08\x08\x1b[24;1H\x1b[7ma message\x1b[1;4H\x1b[24;1Hfil\xe5 xyz\x1b[m \x1b[1;4H\x1b[24;80H\x0d?       \x0d?\x1b[1;1Hhelp 1        
+ help 2   
+~   \x1b[24;1H \x08\x1b[A
+~\x1b[7mType <CR> to continue\x1b[1;1H\x1b[mone two  three
+ four five
+~six\x1b[24;1H?                    \x1b[24;80H\x0d \x1b[2;1H\x1b[24;1H:q\x0d  \x1b[2;1H\x1b[24;1H?\x08\x1b[7mCannot open nofile\x0d\xc3\x1b[2;1H\x1b[24;1H\x1b[m
+ forword 4
+ forword 9
+ forword, next line 100
+ getword <four>
+ backword 9
+ backword 4
+ forspace 7
+ backspace 3
+ right 100
+ left 79
+ left, the top 279
+ right, the bottom 0
+ mvcursor 1
+ down 100
+ up 0
+ forward 4
+ mvcursor x 0
+ highlight 244
+ highlight off 116
+ highlight stays 3
+ mesg <a message>
+ mesg <file xyz>
+ mesg stays 3
+ savescrn 1
+ erased <>
+ resscrn 1
+ resscrn <one two  three>
+ resscrn <six>
+ getkey 97
+ getkey 98
+ getkey k 107
+ getkey l 108
+ getkey CR 13
+ getkey ? 63
+ help 1
+ behind help <one two  three>
+ behind help 100
+ colon 113
+ behind colon 100
+ colon <>
+ getkey ? 63
+ help, no file 0
+ help, no file <Cannot open nofile>
+ result: 0 wrong
+host 3: exit=0
+file 644 helpfile
+ help 1
+ help 2
+file 644 in
+~abkl\x0d?\x0d\x0dq\x0d?\x0d
+\ no newline
+file 644 screen.c as given
