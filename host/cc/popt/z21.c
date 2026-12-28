@@ -733,21 +733,22 @@ iterate(void)
 	for (p = first.forw; p; p = p->forw) {
 		if ((p->op == JP || p->op == CJP || p->op == JSW) && p->ref) {
 			rp = nonlab(p->ref);
-			if (rp->op == JP && rp->labno && p->labno != rp->labno
+			if (rp && rp->op == JP && rp->labno && p->labno != rp->labno
 			) {
 				nbrbr++;
 				p->labno = rp->labno;
 				decref(p->ref);
-				rp->ref->refc++;
+				if (rp->ref)	/* host: a jump without its label */
+					rp->ref->refc++;
 				p->ref = rp->ref;
 				nchange++;
 			}
 		}
 		if (p->op == CJP) {
 			p1 = p->forw;
-			while (p1->op == KCOMMENT)
+			while (p1 && p1->op == KCOMMENT)	/* host: p1 0 at the end of the input */
 				p1 = p1->forw;
-			if (p1->op == JP) {
+			if (p1 && p1->op == JP) {
 				rp = p->ref;
 				do
 					rp = rp->back;
@@ -756,7 +757,8 @@ iterate(void)
 					decref(p->ref);
 					p->ref = p1->ref;
 					p->labno = p1->labno;
-					p1->forw->back = p;
+					if (p1->forw)	/* host */
+						p1->forw->back = p;
 					p->forw = p1->forw;
 					p->subop = revbr[(int)p->subop];
 					nchange++;
@@ -766,7 +768,7 @@ iterate(void)
 		}
 		if (p->op == JP || p->op == RET) {
 			rp = p;
-			while (p->forw->op == KCOMMENT)
+			while (p->forw && p->forw->op == KCOMMENT)	/* host: the input ends behind the jump (the original reads through NULL) */
 				p = p->forw;
 			while (p->forw) {
 				if (p->forw->op == LABEL || p->forw->op == DLABEL ||
@@ -778,7 +780,8 @@ iterate(void)
 				if (p->forw->ref)
 					decref(p->forw->ref);
 				p->forw = p->forw->forw;
-				p->forw->back = p;
+				if (p->forw)	/* host */
+					p->forw->back = p;
 			}
 			p = rp;
 		}
@@ -923,9 +926,11 @@ codemove(struct node *p)
 				ncmot++;
 				nchange++;
 				p1->back->forw = p2;
-				p1->forw->back = p3;
+				if (p1->forw)	/* host */
+					p1->forw->back = p3;
 				p2->back->forw = p3->forw;
-				p3->forw->back = p2->back;
+				if (p3->forw)	/* host */
+					p3->forw->back = p2->back;
 				p2->back = p1->back;
 				p3->forw = p1->forw;
 				decref(p1->ref);
@@ -936,9 +941,9 @@ codemove(struct node *p)
 	}
 	/* loop inversion */
 	p3 = p1;
-	while (p3->forw->op == KCOMMENT)
+	while (p3->forw && p3->forw->op == KCOMMENT)	/* host: the input ends behind the jump */
 		p3 = p3->forw;
-	if (p3->forw->op != LABEL)
+	if (p3->forw == 0 || p3->forw->op != LABEL)
 		return p1;
 	p1->forw = p3->forw;
 	p3->forw->back = p1;
