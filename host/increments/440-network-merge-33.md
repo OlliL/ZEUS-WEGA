@@ -60,7 +60,7 @@ active since 2026-12-28 on `zeus40`; five merges of `zeus33` are made (302; 304,
 ## Not part of it
 
 New functions of the network.
-- 2026-12-28 (owner): 310 on `zeus33` goes compiler and tools, libraries, kernel, commands that can lose data, the other commands (its steps 2 to 6); after each a merge into `zeus40`. #758 and #759 (`version:4.0`) are not for 310.
+- 2026-12-28 (owner): 310 on `zeus33` goes compiler and tools, libraries, kernel, commands that can lose data, the other commands (its steps 2 to 6); after each a merge into `zeus40`. #758, #759 and #834 (`version:4.0`) are not for 310: #834 does no harm in 3.3, whose kernels are all linked with `-Ns`.
 
 ## Log
 
