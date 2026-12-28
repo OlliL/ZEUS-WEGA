@@ -291,9 +291,10 @@ regargs(int tot)
 	t = tot;
 	if (fflag && (last = ftab[fi].b) != -1)
 		first = ftab[fi].a;
-	else
+	else {
+		first = 0;
 		last = nparmtab - 1;
-	first = 0;	/* also behind ftab: every entry starts at 0 (issue #589) */
+	}
 	for (i = last; i >= first; i--) {
 		s = parmtab[i].sym;
 		reg = parmtab[i].reg;
@@ -1234,13 +1235,13 @@ oregput(NODE *p)
 #endif
 	if (p->tn.rval == FP) {
 #ifdef SEG
-		if ((p->in.sname == symtab0 && (unsigned)(int)p->tn.lval <= 0xFF) ||
-		    (p->in.sname == fpsym1 && (unsigned)(int)(p->tn.lval + maxoff) <= 0xFF)) {
+		if ((p->in.sname == symtab0 && (unsigned long)p->tn.lval <= 0xFF) ||
+		    (p->in.sname == fpsym1 && (unsigned long)(p->tn.lval + maxoff) <= 0xFF)) {
 			bar++;
 			putchar('|');
 		} else if (p->in.sname == 0) {
 			/* ZEUS 3.21: a frame operand without symbol is relative to _stkseg too */
-			if ((unsigned)(int)(p->tn.lval + maxoff) <= 0xFF) {
+			if ((unsigned long)(p->tn.lval + maxoff) <= 0xFF) {
 				bar++;
 				putchar('|');
 			}

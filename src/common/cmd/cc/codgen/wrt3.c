@@ -41,9 +41,10 @@ endline(f)
 
 	if (lflag) {
 		n = strlen(ftitle);
-		if (*(cp = &ftitle[n - 1]) == '"')
+		cp = &ftitle[n];
+		if (n && cp[-1] == '"')
 			cp--;
-		if (*cp-- == 'c' && *cp == '.' || f)
+		if (cp - ftitle >= 2 && cp[-1] == 'c' && cp[-2] == '.' || f)
 			printf("\t.line\t%d\t%s\t\n", lineno, ftitle);
 	}
 }

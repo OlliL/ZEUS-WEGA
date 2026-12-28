@@ -22,6 +22,8 @@ static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
 		if ((r = getreg(RCPAIR, -1, RJAM, p->in.sname)) < 0) \
 			cerror(regerr, c, "rr4"); \
 		rmode++; \
+		if (nsave >= 2) \
+			cerror("too many registers to save"); \
 		savereg[nsave] = r; \
 		saveorig[nsave] = 4; \
 		savecls[nsave] = 3; \
@@ -42,6 +44,8 @@ static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
 					cerror(regerr, c, "r4"); \
 				rfree(t, SHORT); \
 			} \
+			if (nsave >= 2) \
+				cerror("too many registers to save"); \
 			savereg[nsave] = r; \
 			saveorig[nsave] = 4; \
 			savecls[nsave] = 2; \
@@ -62,6 +66,8 @@ static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
 					cerror(regerr, c, "r5"); \
 				rfree(t, SHORT); \
 			} \
+			if (nsave >= 2) \
+				cerror("too many registers to save"); \
 			savereg[nsave] = r; \
 			saveorig[nsave] = 5; \
 			savecls[nsave] = 2; \
@@ -269,6 +275,8 @@ mapregs(p)
 			p->in.type = n->in.type;
 			p->in.op = n->in.op;
 			p->in.sname = n->in.sname;
+			p->in.left = n->in.left;
+			p->in.right = n->in.right;
 			p->tn.lval = n->tn.lval;
 			p->tn.rval = n->tn.rval;
 			n->in.op = FREE;
@@ -276,7 +284,7 @@ mapregs(p)
 		break;
 	case UNARY AND:
 		m = p->in.left;
-		if (m->in.op == NAME && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0 ||
+		if (m->in.op == NAME && m->in.sname && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0 ||
 		    m->in.op == OREG && m->tn.lval >= 0) {
 			m = clocal(m);
 			if (m->in.op == UNARY MUL) {
@@ -286,6 +294,8 @@ mapregs(p)
 				p->in.type = r->in.type;
 				p->in.op = r->in.op;
 				p->in.sname = r->in.sname;
+				p->in.left = r->in.left;
+				p->in.right = r->in.right;
 				p->tn.lval = r->tn.lval;
 				p->tn.rval = r->tn.rval;
 				r->in.op = FREE;
@@ -657,6 +667,8 @@ fixname(p)
 {
 	register int r;
 
+	if (p->in.sname == 0)	/* a label, or a fixed address */
+		return;
 	r = (p->in.rall & MUSTDO) ? p->in.rall & ~MUSTDO : -1;
 	r = regforsym(r, p->in.sname, p->in.type, p->in.sname->soffset / SZCHAR);
 	if (r >= 0) {
@@ -672,6 +684,8 @@ void
 oregfix(p)
 	register NODE *p;
 {
+	if (p->in.sname == 0)
+		return;
 	if ((SFISGLOBAL(p->in.sname->sflags)) == 1)
 		return;
 	if (p->in.op == NAME && p->in.sname->sclass == STATIC)

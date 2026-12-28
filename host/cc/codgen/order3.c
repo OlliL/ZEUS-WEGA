@@ -293,7 +293,7 @@ mkoreg(NODE *p)
 		rv = R2BASE(l->tn.rval);
 		sym = r->in.sname;
 		if (q->in.op == MINUS) {
-			if (sym && sym->nameoff)	/* an ICON without symbol: the original reads address 0 (zero) */
+			if (sym && sym->nameoff)
 				return 0;
 			off = -off;
 		}

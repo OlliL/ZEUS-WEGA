@@ -286,6 +286,230 @@ host 3: exit=0
 file 644 bitfield.c as given
 file 644 bitfield.out as given
 file 644 res as bitfield.out given
+== cond1_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond1_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond1_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond1_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond1_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond1_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond1_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond1_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond3_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond3_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond3_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond3_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond3_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond3_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond3_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond3_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
+== cond_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond.c as given
+file 644 cond.out as given
+file 644 res as cond.out given
 == float_cc
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0
@@ -930,6 +1154,19 @@ host 3: exit=0
 file 644 nested.c as given
 file 644 nested.out as given
 file 644 res as nested.out given
+== segs
+step 0 /bin/scc: exit=0
+ -- stderr
+ a.c:
+ b.c:
+step 1 /bin/sld: exit=0
+step 2 /bin/sh: exit=0
+step 3 /bin/cmp: exit=0
+host 4: exit=0
+file 644 a.c as given
+file 644 b.c as given
+file 644 res as res.out given
+file 644 res.out as given
 == static_cc
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0

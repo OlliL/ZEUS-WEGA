@@ -57,7 +57,7 @@ p2init(int argc, char **argv)
 {
 	register int i;
 	register char *cp;
-	char buf[1024];	/* 50 in the original */
+	char buf[1024];
 	char *x;
 
 	for (i = 1; i < argc; i++) {
@@ -322,10 +322,13 @@ void
 rdline(void)
 {
 	register char *cp;
+	register int c;
 
 	lineno = rdin(10);
-	for (cp = ftitle; (*cp = getchar()) != '\n'; ++cp)
-		;
+	cp = ftitle;
+	while ((c = getchar()) != '\n' && c != EOF)
+		if (cp < &ftitle[sizeof ftitle - 1])
+			*cp++ = c;
 	*cp = '\0';
 }
 
@@ -340,7 +343,7 @@ p2compile(NODE *p)
 	if (p->in.op == PROC) {
 		mapnm(p->in.left);
 		fbegin(p->in.left->in.sname);
-		fwalk(p->in.right, parminit, 0);	/* no third argument: the original passes only two, down is what r5 holds */
+		fwalk(p->in.right, parminit, 0);
 		tfree(p);
 		return;
 	}
@@ -721,6 +724,8 @@ again:
 		else
 			codgen(p2->in.right, INTAREG);
 		deflab(m1);
+		rnforget();	/* what only one of the two ways has loaded is not known (issue #557) */
+		rfreeall(0);
 		p->in.op = REG;
 		p->tn.lval = 0;
 		p->tn.rval = p2->in.right->tn.rval;
@@ -1119,11 +1124,13 @@ cbranch(NODE *p, int true, int false)
 		cbranch(p->in.left, -1, lab = getlab());
 		cbranch(p->in.right->in.left, tlab, flab);
 		deflab(lab);
+		rfreeall(1);
 		cbranch(p->in.right->in.right, true, false);
 		if (true < 0)
 			deflab(tlab);
 		if (false < 0)
 			deflab(flab);
+		rfreeall(1);
 		p->in.right->in.op = FREE;
 		p->in.op = FREE;
 		return;
@@ -1280,7 +1287,7 @@ oreg2(NODE *p)
 		if (q->in.op == PLUS && ql->in.op == ICON && qr->in.op == REG) {
 #endif
 			if (ql->tn.rval < 0) {
-				if (ql->in.sname && ql->in.sname->sclass == STATIC && !(SFISGLOBAL(ql->in.sname->sflags)))	/* SEG: the original reads address 0 for no symbol */
+				if (ql->in.sname && ql->in.sname->sclass == STATIC && !(SFISGLOBAL(ql->in.sname->sflags)))
 					stw = -ql->in.sname->soffset;
 				else
 					stw = ql->tn.rval;

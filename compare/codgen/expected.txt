@@ -6512,22 +6512,22 @@ step 2 codgen: exit=0
  	ldl	_r,rr4
  	.line	32	"g_expr.c"	
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  	.line	32	"g_expr.c"	
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  	.line	32	"g_expr.c"	
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -8150,16 +8150,17 @@ step 2 codgen: exit=0
  	ldl	_r,rr2
  	.line	63	"g_expr.c"	
  /* 055 - threw opltype away */
- /* 007 */
- 	ldl	_r,rr4
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
  	.line	63	"g_expr.c"	
  /* 060 */
- 	ldl	rr2,_l
+ 	ldl	rr4,_l
  /* 022 */
- 	com	r2
- 	com	r3
+ 	com	r4
+ 	com	r5
  /* 007 */
- 	ldl	_r,rr2
+ 	ldl	_r,rr4
  L138:
  L10249:
  	ret
@@ -11581,23 +11582,23 @@ step 2 codgen: exit=0
  	ldl	_r,rr4
  	.line	125	"g_expr.c"	
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  	.line	125	"g_expr.c"	
  /* 055 - threw opltype away */
  /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r2
+ 	ldk	r2,#0
+ 	ld	r3,_v
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  	.line	125	"g_expr.c"	
  /* 060 */
- 	ld	r3,_u
+ 	ld	r2,_u
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
- 	ld	r5,r3
+ 	ld	r5,r2
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -13626,20 +13627,20 @@ step 3 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -15164,15 +15165,16 @@ step 3 codgen: exit=0
  	ldl	rr2,#4
  	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ldl	rr4,_l
+ /* 022 */
+ 	com	r4
+ 	com	r5
  /* 007 */
  	ldl	_r,rr4
- /* 060 */
- 	ldl	rr2,_l
- /* 022 */
- 	com	r2
- 	com	r3
- /* 007 */
- 	ldl	_r,rr2
  L138:
  L10249:
  	ret
@@ -18398,21 +18400,21 @@ step 3 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 040 */
+ 	ldk	r2,#0
+ 	ld	r3,_v
+ /* 007 */
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ld	r2,_u
+ /* 021 */
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
  	ld	r5,r2
- /* 007 */
- 	ldl	_r,rr4
- /* 060 */
- 	ld	r3,_u
- /* 021 */
- 	com	r3
- /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -20295,20 +20297,20 @@ step 4 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -21743,15 +21745,16 @@ step 4 codgen: exit=0
  	ldl	rr2,#4
  	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ldl	rr4,_l
+ /* 022 */
+ 	com	r4
+ 	com	r5
  /* 007 */
  	ldl	_r,rr4
- /* 060 */
- 	ldl	rr2,_l
- /* 022 */
- 	com	r2
- 	com	r3
- /* 007 */
- 	ldl	_r,rr2
  L138:
  L10249:
  	ret
@@ -24797,21 +24800,21 @@ step 4 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 040 */
+ 	ldk	r2,#0
+ 	ld	r3,_v
+ /* 007 */
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ld	r2,_u
+ /* 021 */
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
  	ld	r5,r2
- /* 007 */
- 	ldl	_r,rr4
- /* 060 */
- 	ld	r3,_u
- /* 021 */
- 	com	r3
- /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -26691,20 +26694,20 @@ step 5 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -28139,15 +28142,16 @@ step 5 codgen: exit=0
  	ldl	rr2,#4
  	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ldl	rr4,_l
+ /* 022 */
+ 	com	r4
+ 	com	r5
  /* 007 */
  	ldl	_r,rr4
- /* 060 */
- 	ldl	rr2,_l
- /* 022 */
- 	com	r2
- 	com	r3
- /* 007 */
- 	ldl	_r,rr2
  L138:
  L10249:
  	ret
@@ -31193,21 +31197,21 @@ step 5 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 040 */
+ 	ldk	r2,#0
+ 	ld	r3,_v
+ /* 007 */
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ld	r2,_u
+ /* 021 */
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
  	ld	r5,r2
- /* 007 */
- 	ldl	_r,rr4
- /* 060 */
- 	ld	r3,_u
- /* 021 */
- 	com	r3
- /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -33087,20 +33091,20 @@ step 6 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -34535,15 +34539,16 @@ step 6 codgen: exit=0
  	ldl	rr2,#4
  	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ldl	rr4,_l
+ /* 022 */
+ 	com	r4
+ 	com	r5
  /* 007 */
  	ldl	_r,rr4
- /* 060 */
- 	ldl	rr2,_l
- /* 022 */
- 	com	r2
- 	com	r3
- /* 007 */
- 	ldl	_r,rr2
  L138:
  L10249:
  	ret
@@ -37589,21 +37594,21 @@ step 6 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 040 */
+ 	ldk	r2,#0
+ 	ld	r3,_v
+ /* 007 */
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ld	r2,_u
+ /* 021 */
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
  	ld	r5,r2
- /* 007 */
- 	ldl	_r,rr4
- /* 060 */
- 	ld	r3,_u
- /* 021 */
- 	com	r3
- /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -39513,20 +39518,20 @@ step 7 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -40991,15 +40996,16 @@ step 7 codgen: exit=0
  	ldl	rr2,#4
  	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ldl	rr4,_l
+ /* 022 */
+ 	com	r4
+ 	com	r5
  /* 007 */
  	ldl	_r,rr4
- /* 060 */
- 	ldl	rr2,_l
- /* 022 */
- 	com	r2
- 	com	r3
- /* 007 */
- 	ldl	_r,rr2
  L138:
  L10249:
  	ret
@@ -44105,21 +44111,21 @@ step 7 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 040 */
+ 	ldk	r2,#0
+ 	ld	r3,_v
+ /* 007 */
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ld	r2,_u
+ /* 021 */
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
  	ld	r5,r2
- /* 007 */
- 	ldl	_r,rr4
- /* 060 */
- 	ld	r3,_u
- /* 021 */
- 	com	r3
- /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -46000,20 +46006,20 @@ step 8 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -47448,15 +47454,16 @@ step 8 codgen: exit=0
  	ldl	rr2,#4
  	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ldl	rr4,_l
+ /* 022 */
+ 	com	r4
+ 	com	r5
  /* 007 */
  	ldl	_r,rr4
- /* 060 */
- 	ldl	rr2,_l
- /* 022 */
- 	com	r2
- 	com	r3
- /* 007 */
- 	ldl	_r,rr2
  L138:
  L10249:
  	ret
@@ -50502,21 +50509,21 @@ step 8 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 040 */
+ 	ldk	r2,#0
+ 	ld	r3,_v
+ /* 007 */
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ld	r2,_u
+ /* 021 */
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
  	ld	r5,r2
- /* 007 */
- 	ldl	_r,rr4
- /* 060 */
- 	ld	r3,_u
- /* 021 */
- 	com	r3
- /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -52396,20 +52403,20 @@ step 9 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -53844,15 +53851,16 @@ step 9 codgen: exit=0
  	ldl	rr2,#4
  	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ldl	rr4,_l
+ /* 022 */
+ 	com	r4
+ 	com	r5
  /* 007 */
  	ldl	_r,rr4
- /* 060 */
- 	ldl	rr2,_l
- /* 022 */
- 	com	r2
- 	com	r3
- /* 007 */
- 	ldl	_r,rr2
  L138:
  L10249:
  	ret
@@ -56898,21 +56906,21 @@ step 9 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 040 */
+ 	ldk	r2,#0
+ 	ld	r3,_v
+ /* 007 */
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ld	r2,_u
+ /* 021 */
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
  	ld	r5,r2
- /* 007 */
- 	ldl	_r,rr4
- /* 060 */
- 	ld	r3,_u
- /* 021 */
- 	com	r3
- /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -59068,22 +59076,22 @@ step 10 codgen: exit=0
  	ldl	_r,rr4
  	.line	32	"g_expr.c"	
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  	.line	32	"g_expr.c"	
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  	.line	32	"g_expr.c"	
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -60796,16 +60804,17 @@ step 10 codgen: exit=0
  	ldl	_r,rr2
  	.line	63	"g_expr.c"	
  /* 055 - threw opltype away */
- /* 007 */
- 	ldl	_r,rr4
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
  	.line	63	"g_expr.c"	
  /* 060 */
- 	ldl	rr2,_l
+ 	ldl	rr4,_l
  /* 022 */
- 	com	r2
- 	com	r3
+ 	com	r4
+ 	com	r5
  /* 007 */
- 	ldl	_r,rr2
+ 	ldl	_r,rr4
  L138:
  L10249:
  	ret
@@ -64407,23 +64416,23 @@ step 10 codgen: exit=0
  	ldl	_r,rr4
  	.line	125	"g_expr.c"	
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  	.line	125	"g_expr.c"	
  /* 055 - threw opltype away */
  /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r2
+ 	ldk	r2,#0
+ 	ld	r3,_v
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  	.line	125	"g_expr.c"	
  /* 060 */
- 	ld	r3,_u
+ 	ld	r2,_u
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
- 	ld	r5,r3
+ 	ld	r5,r2
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -66365,20 +66374,20 @@ step 11 codgen: exit=1
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -67813,15 +67822,16 @@ step 11 codgen: exit=1
  	ldl	rr2,#4
  	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ldl	rr4,_l
+ /* 022 */
+ 	com	r4
+ 	com	r5
  /* 007 */
  	ldl	_r,rr4
- /* 060 */
- 	ldl	rr2,_l
- /* 022 */
- 	com	r2
- 	com	r3
- /* 007 */
- 	ldl	_r,rr2
  L138:
  L10249:
  	ret
@@ -70867,21 +70877,21 @@ step 11 codgen: exit=1
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 040 */
+ 	ldk	r2,#0
+ 	ld	r3,_v
+ /* 007 */
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ld	r2,_u
+ /* 021 */
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
  	ld	r5,r2
- /* 007 */
- 	ldl	_r,rr4
- /* 060 */
- 	ld	r3,_u
- /* 021 */
- 	com	r3
- /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -72767,20 +72777,20 @@ step 14 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
  /* 039 */
- 	ld	r5,r2
- 	exts	rr4
+ 	ld	r3,_j
+ 	exts	rr2
  /* 007 */
- 	ldl	_r,rr4
+ 	ldl	_r,rr2
  /* 060 */
- 	ld	r3,_i
+ 	ld	r2,_i
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 007 */
  	ldl	_r,rr4
@@ -74215,15 +74225,16 @@ step 14 codgen: exit=0
  	ldl	rr2,#4
  	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 011 */
+ 	ldl	rr2,_m
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ldl	rr4,_l
+ /* 022 */
+ 	com	r4
+ 	com	r5
  /* 007 */
  	ldl	_r,rr4
- /* 060 */
- 	ldl	rr2,_l
- /* 022 */
- 	com	r2
- 	com	r3
- /* 007 */
- 	ldl	_r,rr2
  L138:
  L10249:
  	ret
@@ -77269,21 +77280,21 @@ step 14 codgen: exit=0
  /* 007 */
  	ldl	_r,rr4
  /* 003 */
- 	ldl	rr4,#2
- 	ldl	_r,rr4
+ 	ldl	rr2,#2
+ 	ldl	_r,rr2
  /* 055 - threw opltype away */
+ /* 040 */
+ 	ldk	r2,#0
+ 	ld	r3,_v
+ /* 007 */
+ 	ldl	_r,rr2
+ /* 060 */
+ 	ld	r2,_u
+ /* 021 */
+ 	com	r2
  /* 040 */
  	ldk	r4,#0
  	ld	r5,r2
- /* 007 */
- 	ldl	_r,rr4
- /* 060 */
- 	ld	r3,_u
- /* 021 */
- 	com	r3
- /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
  /* 007 */
  	ldl	_r,rr4
  L266:
@@ -100922,11 +100933,12 @@ step 3 codgen: exit=0
  /* 008 */
  	fldd	_r,f1
  /* 010 */
- 	fldd	f0,L53
- 	fldd	_r,f0
- /* 055 - threw opltype away */
- /* 008 */
+ 	fldd	f1,L53
  	fldd	_r,f1
+ /* 055 - threw opltype away */
+ /* 010 */
+ 	flds	f0,_g
+ 	fldd	_r,f0
  L51:
  L10086:
  	ret
@@ -101995,11 +102007,12 @@ step 3 codgen: exit=0
  /* 008 */
  	fldd	_r,f1
  /* 010 */
- 	fldd	f0,L94
- 	fldd	_r,f0
- /* 055 - threw opltype away */
- /* 008 */
+ 	fldd	f1,L94
  	fldd	_r,f1
+ /* 055 - threw opltype away */
+ /* 010 */
+ 	fldd	f0,_e
+ 	fldd	_r,f0
  L93:
  L10177:
  	ret
@@ -102232,9 +102245,9 @@ step 3 codgen: exit=0
  /* 008 */
  	fldd	_d,f1
  /* 019 */
- 	fnegd	f0,_d
+ 	fnegd	f1,_d
  /* 008 */
- 	fldd	_d,f0
+ 	fldd	_d,f1
  /* 061 */
  	fldd	f3,L103
  /* 121 */
@@ -111949,16 +111962,16 @@ step 3 codgen: exit=0
  	cp	_p,#0
  	jpr	eq,L10025
  /* 060 */
- 	ld	r3,_p
+ 	ld	r2,_p
  /* 060 */
- 	ld	r4,@r3
+ 	ld	r3,@r2
  	jpr	L10026
  L10025:
  /* 057 */
- 	sub	r4,r4
+ 	sub	r3,r3
  L10026:
  /* 007 */
- 	ld	_i,r4
+ 	ld	_i,r3
  /* 007 */
  	ld	_y,#1
  /* 007 */
@@ -119760,11 +119773,11 @@ step 3 codgen: exit=0
  /* 044 */
  	fldtl	rr2,f0
  /* 060 */
- 	ld	r6,~L2+2(fp)
+ 	ld	r4,~L2+2(fp)
  /* 108 */
- 	ldl	rr0,2(r6)
- 	subl	rr0,rr2
- 	ldl	2(r6),rr0
+ 	ldl	rr6,2(r4)
+ 	subl	rr6,rr2
+ 	ldl	2(r4),rr6
  /* 105 */
  	decb	~L1+104(fp),#3
  L106:
@@ -119867,36 +119880,36 @@ step 3 codgen: exit=0
  	jpr	ge,L10053
  /* 023 */
  L10053:
- 	ldk	r6,#0
- 	tcc	lt,r6
+ 	ldk	r4,#0
+ 	tcc	lt,r4
  /* 060 */
- 	ldl	rr0,~L1+100(fp)
+ 	ldl	rr6,~L1+100(fp)
  /* 024 */
- 	sral	rr0,#3
+ 	sral	rr6,#3
  /* 039 */
- 	ld	r3,r14
- 	exts	rr2
+ 	ld	r1,r14
+ 	exts	rr0
  /* 050 */
- 	cpl	rr2,~L1+100(fp)
+ 	cpl	rr0,~L1+100(fp)
  	jpr	ge,L10058
  /* 023 */
  L10058:
- 	ldk	r7,#0
- 	tcc	lt,r7
+ 	ldk	r5,#0
+ 	tcc	lt,r5
  /* 039 */
- 	ld	r3,r7
- 	exts	rr2
+ 	ld	r1,r5
+ 	exts	rr0
  /* 086 */
- 	addl	rr0,rr2
+ 	addl	rr6,rr0
  /* 024 */
- 	slal	rr0,#1
+ 	slal	rr6,#1
  /* 041 */
  /* 091 */
- 	lda	r7,~L1+108(fp)
+ 	lda	r5,~L1+108(fp)
  /* 086 */
- 	add	r7,r1
+ 	add	r5,r7
  /* 007 */
- 	ld	@r7,r6
+ 	ld	@r5,r4
  L110:
  /* 055 - threw opltype away */
  /* 077 */
@@ -126064,75 +126077,75 @@ step 3 codgen: exit=0
  	ldk	r5,#0
  	tcc	gt,r5
  /* 060 */
- 	ld	r6,~L1+10(fp)
+ 	ld	r2,~L1+10(fp)
  /* 024 */
- 	sla	r6,#1
+ 	sla	r2,#1
  /* 060 */
- 	ld	r7,~L2+2(fp)
+ 	ld	r3,~L2+2(fp)
  /* 084 */
- 	inc	r7,#10
+ 	inc	r3,#10
  /* 086 */
- 	add	r7,r6
+ 	add	r3,r2
  /* 060 */
- 	ld	r6,@r7
+ 	ld	r2,@r3
  /* 039 */
- 	ld	r1,r6
- 	exts	rr0
+ 	ld	r7,r2
+ 	exts	rr6
  /* 060 */
- 	ld	r6,~L1+10(fp)
+ 	ld	r2,~L1+10(fp)
  /* 024 */
- 	sla	r6,#2
+ 	sla	r2,#2
  /* 088 */
- 	add	r6,r11
+ 	add	r2,r11
  /* 050 */
- 	cpl	rr0,@r6
+ 	cpl	rr6,@r2
  	jpr	ne,L10056
  /* 023 */
  L10056:
- 	ldk	r6,#0
- 	tcc	eq,r6
+ 	ldk	r2,#0
+ 	tcc	eq,r2
  /* 049 */
- 	cp	r6,#-2
+ 	cp	r2,#-2
  	jpr	lt,L10055
  /* 023 */
  L10055:
- 	ldk	r6,#0
- 	tcc	ge,r6
+ 	ldk	r2,#0
+ 	tcc	ge,r2
  /* 089 */
- 	and	r6,r5
+ 	and	r2,r5
  /* 024 */
- 	sla	r6,#1
+ 	sla	r2,#1
  /* 060 */
- 	ld	r5,~L2+2(fp)
+ 	ld	r3,~L2+2(fp)
  /* 060 */
- 	ld	r7,6(r5)
+ 	ld	r5,6(r3)
  /* 024 */
- 	sra	r7,#5
+ 	sra	r5,#5
  /* 089 */
- 	and	r7,#7
+ 	and	r5,#7
  /* 049 */
- 	cp	r7,#3
+ 	cp	r5,#3
  	jpr	ge,L10057
  /* 023 */
- 	ldk	r7,#1
+ 	ldk	r5,#1
  	jpr	L10058
  L10057:
- 	ldk	r7,#0
+ 	ldk	r5,#0
  L10058:
  /* 024 */
- 	sla	r7,#2
+ 	sla	r5,#2
  /* 088 */
- 	add	r7,r11
+ 	add	r5,r11
  /* 108 */
- 	ldl	rr0,@r7
- 	addl	rr0,#1
- 	ldl	@r7,rr0
+ 	ldl	rr6,@r5
+ 	addl	rr6,#1
+ 	ldl	@r5,rr6
  /* 041 */
  /* 088 */
- 	add	r6,r14
+ 	add	r2,r14
  /* 112 */
- 	and	r1,@r6
- 	ld	@r6,r1
+ 	and	r7,@r2
+ 	ld	@r2,r7
  	jpr	L72
  L73:
  L77:
@@ -127327,9 +127340,9 @@ step 3 codgen: exit=0
  	jpr	L136
  L10093:
  /* 060 */
- 	ld	r4,~L1+8(fp)
+ 	ld	r2,~L1+8(fp)
  /* 066 */
- 	cp	@r4,#0
+ 	cp	@r2,#0
  	jpr	eq,L10095
  /* 061 */
  	flds	f3,~L1+32(fp)
@@ -127339,38 +127352,38 @@ step 3 codgen: exit=0
  	jpr	L136
  L10095:
  /* 039 */
- 	ld	r7,_gi
- 	exts	rr6
+ 	ld	r3,_gi
+ 	exts	rr2
  /* 043 */
- 	fldil	f0,rr6
+ 	fldil	f3,rr2
  /*067b*/
- 	fcpz	f0
+ 	fcpz	f3
  	jpr	feq,L136
  L10094:
  L10092:
  /* 060 */
- 	ld	r5,~L1+104(fp)
+ 	ld	r2,~L1+104(fp)
  /* 024 */
- 	sra	r5,#7
+ 	sra	r2,#7
  /* 089 */
- 	and	r5,#511
+ 	and	r2,#511
  /* 007 */
- 	ld	~L1+20(fp),r5
+ 	ld	~L1+20(fp),r2
  /* 060 */
- 	ld	r5,~L1+104(fp)
+ 	ld	r2,~L1+104(fp)
  /* 024 */
- 	sra	r5,#7
+ 	sra	r2,#7
  /* 089 */
- 	and	r5,#511
+ 	and	r2,#511
  /* 104 */
- 	inc	r5,#1
+ 	inc	r2,#1
  /* 015 */
- 	sla	r5,#7
- 	and	r5,#65408
- 	ld	r6,~L1+104(fp)
- 	and	r6,#-65409
- 	or	r6,r5
- 	ld	~L1+104(fp),r6
+ 	sla	r2,#7
+ 	and	r2,#65408
+ 	ld	r3,~L1+104(fp)
+ 	and	r3,#-65409
+ 	or	r3,r2
+ 	ld	~L1+104(fp),r3
  	jpr	L137
  L136:
  L140:
@@ -147842,27 +147855,27 @@ step 3 codgen: exit=0
  	jpr	le,L10012
  /* 023 */
  L10012:
- 	ldk	r5,#0
- 	tcc	gt,r5
+ 	ldk	r2,#0
+ 	tcc	gt,r2
  /* 094 */
- 	ld	r3,@r14
- 	mult	rr2,r5
+ 	ld	r5,@r14
+ 	mult	rr4,r2
  /* 041 */
  /* 060 */
- 	ld	r2,~L1+104(fp)
+ 	ld	r4,~L1+104(fp)
  /* 024 */
- 	sra	r2,#5
+ 	sra	r4,#5
  /* 089 */
- 	and	r2,#7
+ 	and	r4,#7
  /* 111 */
- 	xor	r2,r3
+ 	xor	r4,r5
  /* 015 */
- 	sla	r2,#5
- 	and	r2,#224
- 	ld	r3,~L1+104(fp)
- 	and	r3,#-225
- 	or	r3,r2
- 	ld	~L1+104(fp),r3
+ 	sla	r4,#5
+ 	and	r4,#224
+ 	ld	r5,~L1+104(fp)
+ 	and	r5,#-225
+ 	or	r5,r4
+ 	ld	~L1+104(fp),r5
  /* 058 */
  	ldl	rr6,#100000
  /* 120 */
@@ -159868,28 +159881,28 @@ step 3 codgen: exit=0
  	jpr	L10005
  L10006:
  /* 060 */
- 	ld	r6,6(r11)
+ 	ld	r4,6(r11)
  /* 024 */
- 	sra	r6,#5
+ 	sra	r4,#5
  /* 089 */
- 	and	r6,#7
+ 	and	r4,#7
  	jpr	ne,L10004
  L10005:
  /* 023 */
- 	ldk	r6,#1
+ 	ldk	r4,#1
  	jpr	L10007
  L10004:
- 	ldk	r6,#0
+ 	ldk	r4,#0
  L10007:
  /* 039 */
- 	ld	r1,r6
- 	exts	rr0
+ 	ld	r7,r4
+ 	exts	rr6
  /* 116b*/
- 	xor	r0,r2
- 	xor	r1,r3
+ 	xor	r6,r2
+ 	xor	r7,r3
  /* 037 */
  /* 007 */
- 	ldb	6(r11),rl1
+ 	ldb	6(r11),rl7
  	jpr	L28
  L26:
  /* 005 */
@@ -160792,10 +160805,10 @@ step 3 codgen: exit=0
  /* 015 */
  	sla	r4,#5
  	and	r4,#224
- 	ld	r5,6(r3)
- 	and	r5,#-225
- 	or	r5,r4
- 	ld	6(r3),r5
+ 	ld	r2,6(r3)
+ 	and	r2,#-225
+ 	or	r2,r4
+ 	ld	6(r3),r2
  	jpr	L80
  L81:
  L78:
@@ -178750,10 +178763,10 @@ step 3 codgen: exit=0
  	jpr	fneu,L10016
  L10017:
  /* 036 */
- 	ldk	r4,#0
- 	ldb	rl4,~L1+27(fp)
+ 	ldk	r3,#0
+ 	ldb	rl3,~L1+27(fp)
  /* 024 */
- 	sla	r4,#8
+ 	sla	r3,#8
  	jpr	eq,L10015
  L10016:
  /* 023 */
@@ -183666,35 +183679,35 @@ step 3 codgen: exit=0
  /* 105 */
  	decb	~L1+3(fp),#1
  /* 060 */
- 	ldb	rl3,~L1+3(fp)
+ 	ldb	rl2,~L1+3(fp)
  /* 031 */
- 	extsb	r3
+ 	extsb	r2
  /* 066 */
- 	cp	r3,#0
+ 	cp	r2,#0
  	jpr	eq,L67
  L10018:
  /* 037 */
  /* 060 */
- 	ldb	rl3,~L1+27(fp)
+ 	ldb	rl2,~L1+27(fp)
  /* 031 */
- 	extsb	r3
+ 	extsb	r2
  /* 024 */
- 	sla	r3,#3
+ 	sla	r2,#3
  /* 091 */
- 	lda	r4,~L1+38(fp)
+ 	lda	r3,~L1+38(fp)
  /* 039 */
- 	ld	r7,~L1+20(fp)
- 	exts	rr6
+ 	ld	r5,~L1+20(fp)
+ 	exts	rr4
  /* 043 */
- 	fldil	f3,rr6
+ 	fldil	f3,rr4
  /* 086 */
- 	add	r4,r3
+ 	add	r3,r2
  /* 061 */
- 	fldd	f0,@r4
+ 	fldd	f0,@r3
  /* 114 */
  	fmul	f0,f3
  /* 008 */
- 	fldd	@r4,f0
+ 	fldd	@r3,f0
  L67:
  /* 061 */
  	fldd	f3,_gd
@@ -184417,37 +184430,37 @@ step 3 codgen: exit=0
  	jpr	L10047
  L10049:
  /* 060 */
- 	ld	r4,~L1+98(fp)
+ 	ld	r2,~L1+98(fp)
  /* 024 */
- 	sra	r4,#7
+ 	sra	r2,#7
  /* 089 */
- 	and	r4,#511
+ 	and	r2,#511
  /* 040 */
- 	ldk	r6,#0
- 	ld	r7,r4
+ 	ldk	r4,#0
+ 	ld	r5,r2
  /* 067 */
- 	cpl	rr6,#0
+ 	cpl	rr4,#0
  	jpr	eq,L10047
  L10048:
  /* 060 */
- 	ld	r4,~L1+98(fp)
+ 	ld	r2,~L1+98(fp)
  /* 024 */
- 	sra	r4,#7
+ 	sra	r2,#7
  /* 089 */
- 	and	r4,#511
+ 	and	r2,#511
  /* 104 */
- 	inc	r4,#1
+ 	inc	r2,#1
  /* 015 */
- 	ld	r6,r4
- 	sla	r4,#7
- 	and	r4,#65408
- 	ld	r5,~L1+98(fp)
- 	and	r5,#-65409
- 	or	r5,r4
- 	ld	~L1+98(fp),r5
- 	ld	r4,r6
+ 	ld	r4,r2
+ 	sla	r2,#7
+ 	and	r2,#65408
+ 	ld	r3,~L1+98(fp)
+ 	and	r3,#-65409
+ 	or	r3,r2
+ 	ld	~L1+98(fp),r3
+ 	ld	r2,r4
  /* 066 */
- 	cp	r4,#0
+ 	cp	r2,#0
  	jpr	eq,L10047
  /* 023 */
  	ldk	r2,#1
@@ -194700,10 +194713,10 @@ step 3 codgen: exit=0
  	jpr	L10054
  L10055:
  /* 034 */
- 	subl	rr4,rr4
- 	ldb	rl5,~L1+25(fp)
+ 	subl	rr2,rr2
+ 	ldb	rl3,~L1+25(fp)
  /* 050 */
- 	cpl	rr4,#100000
+ 	cpl	rr2,#100000
  	jpr	ule,L129
  L10054:
  L127:
@@ -214959,16 +214972,16 @@ step 3 codgen: exit=0
  	or	r12,r4
  	or	r13,r5
  /* 060 */
- 	ld	r3,L48
+ 	ld	r2,L48
  /* 017 */
- 	neg	r3
+ 	neg	r2
  /* 017 */
- 	neg	r3
+ 	neg	r2
  	jpr	eq,L75
  /* 060 */
- 	ld	r3,~L2+2(fp)
+ 	ld	r2,~L2+2(fp)
  /* 060 */
- 	ldl	rr4,2(r3)
+ 	ldl	rr4,2(r2)
  /* 020 */
  	subl	rr6,rr6
  	subl	rr6,rr4
@@ -215500,26 +215513,26 @@ step 3 codgen: exit=0
  	jpr	L10033
  L10034:
  /* 060 */
- 	ld	r4,~L2+2(fp)
+ 	ld	r2,~L2+2(fp)
  /* 104 */
- 	inc	@r4,#1
+ 	inc	@r2,#1
  /* 060 */
- 	ld	r5,@r4
+ 	ld	r3,@r2
  /* 085 */
- 	dec	r5,#1
+ 	dec	r3,#1
  /* 039 */
- 	ld	r7,r5
- 	exts	rr6
+ 	ld	r5,r3
+ 	exts	rr4
  /* 067 */
- 	cpl	rr6,#0
+ 	cpl	rr4,#0
  	jpr	eq,L110
  L10033:
  /* 032 */
  	ldb	rl2,~L1+90(fp)
  	extsb	r2
  /* 094 */
- 	ld	r7,r2
- 	mult	rr6,#3
+ 	ld	r5,r2
+ 	mult	rr4,#3
  /* 041 */
  /* 060 */
  	ldl	rr2,~L1+24(fp)
@@ -215528,20 +215541,20 @@ step 3 codgen: exit=0
  	jpr	le,L10035
  /* 023 */
  L10035:
- 	ldk	r5,#0
- 	tcc	gt,r5
+ 	ldk	r4,#0
+ 	tcc	gt,r4
  /* 089 */
- 	and	r7,r5
+ 	and	r5,r4
  /* rmove */
- 	ld	r2,r7
+ 	ld	r2,r5
  	jpr	L89
  /* 060 */
- 	ld	r4,~L2+2(fp)
+ 	ld	r2,~L2+2(fp)
  /* 039 */
- 	ld	r3,~L1+10(fp)
- 	exts	rr2
+ 	ld	r5,~L1+10(fp)
+ 	exts	rr4
  /* 050 */
- 	cpl	rr2,2(r4)
+ 	cpl	rr4,2(r2)
  	jpr	gt,L111
  	jpr	L110
  L111:
@@ -216249,14 +216262,14 @@ step 3 codgen: exit=0
  	jpr	L141
  L10053:
  /* 032 */
- 	ldb	rl4,~L1+3(fp)
- 	extsb	r4
+ 	ldb	rl2,~L1+3(fp)
+ 	extsb	r2
  /* 091 */
- 	lda	r5,~L1+84(fp)
+ 	lda	r3,~L1+84(fp)
  /* 086 */
- 	add	r5,r4
+ 	add	r3,r2
  /* 104 */
- 	incb	@r5,#1
+ 	incb	@r3,#1
  	jpr	ne,L141
  L139:
  L142:
@@ -216777,9 +216790,9 @@ step 3 codgen: exit=0
  	ldk	r2,#0
  	ld	r3,~L1+30(fp)
  /* 043 */
- 	fldil	f0,rr2
+ 	fldil	f3,rr2
  /*067b*/
- 	fcpz	f0
+ 	fcpz	f3
  	jpr	feq,L10082
  L10083:
  /* 060 */
@@ -216792,9 +216805,9 @@ step 3 codgen: exit=0
  	ldk	r4,#0
  	ld	r5,r2
  /* 043 */
- 	fldil	f0,rr4
+ 	fldil	f3,rr4
  /*067b*/
- 	fcpz	f0
+ 	fcpz	f3
  	jpr	fneu,L10081
  	jpr	L10080
  L10082:
@@ -216809,9 +216822,9 @@ step 3 codgen: exit=0
  	ld	r5,r2
  	exts	rr4
  /* 043 */
- 	fldil	f0,rr4
+ 	fldil	f3,rr4
  /*067b*/
- 	fcpz	f0
+ 	fcpz	f3
  	jpr	feq,L10080
  L10081:
  /* 060 */
@@ -235986,30 +235999,30 @@ step 3 codgen: exit=0
  	jpr	L10012
  L10014:
  /* 060 */
- 	ld	r3,r11
+ 	ld	r2,r11
  /* 024 */
- 	sla	r3,#1
+ 	sla	r2,#1
  /* 091 */
- 	lda	r4,~L1+72(fp)
+ 	lda	r3,~L1+72(fp)
  /* 086 */
- 	add	r4,r3
+ 	add	r3,r2
  /* 066 */
- 	cp	@r4,#0
+ 	cp	@r3,#0
  	jpr	eq,L10012
  L10013:
  /* 033 */
- 	ldb	rl5,~L1+7(fp)
- 	extsb	r5
- 	exts	rr4
+ 	ldb	rl3,~L1+7(fp)
+ 	extsb	r3
+ 	exts	rr2
  /* 024 */
- 	sral	rr4,#31
+ 	sral	rr2,#31
  	jpr	L10015
  L10012:
  /* 060 */
- 	ldl	rr4,~L1+58(fp)
+ 	ldl	rr2,~L1+58(fp)
  L10015:
  /* 068 */
- 	ldl	18(fp),rr4
+ 	ldl	18(fp),rr2
  /* 077 */
  	ld	r2,_cp
  	inc	_cp,#1
@@ -238221,24 +238234,22 @@ step 3 codgen: exit=0
  	subl	rr2,rr2
  	ldb	rl3,_uc1
  /* 043 */
- 	fldil	f1,rr2
+ 	fldil	f0,rr2
  /* 051 */
- 	fcpfx	f1,f7
+ 	fcpfx	f0,f7
  	jpr	flt,L10015
  /* 039 */
  	ld	r3,r14
  	exts	rr2
  /* 043 */
- 	fldil	f1,rr2
+ 	fldil	f0,rr2
  	jpr	L10016
  L10015:
  /* 061 */
- 	fldd	f1,~L1+2(fp)
+ 	fldd	f0,~L1+2(fp)
  L10016:
  /* 087 */
- 	fdiv	f1,f3
- /* rmove */
- 	fldd	f0,f1
+ 	fdiv	f0,f3
  L10012:
  	jpr	L53
  L53:
@@ -241890,8 +241901,7 @@ step 1 codgen: exit=3
  	jpr	L10001
  L10005:
  	fldd	~L1+10(fp),r2
- 	fldd	~L1+10(fp),f3
- 	ldm	~L1+2(fp),r4,#3
+ 	ldl	~L1+2(fp),rr4
  	jpr	L10003
  
  	.extern	__fltuse
@@ -247142,10 +247152,10 @@ step 3 codgen: exit=0
  L10048:
  /* 041 */
  /* 098 */
- 	ld	r7,_gi
- 	exts	rr6
- 	div	rr6,r3
- 	ld	_gi,r7
+ 	ld	r5,_gi
+ 	exts	rr4
+ 	div	rr4,r3
+ 	ld	_gi,r5
  /* 032 */
  	ldb	rl2,~L1+3(fp)
  	extsb	r2
@@ -247158,20 +247168,20 @@ step 3 codgen: exit=0
  /* 029 */
  	sda	r3,r2
  /* 015 */
- 	ld	r6,r3
+ 	ld	r4,r3
  	sla	r3,#5
  	and	r3,#224
  	ld	r2,~L1+104(fp)
  	and	r2,#-225
  	or	r2,r3
  	ld	~L1+104(fp),r2
- 	ld	r3,r6
+ 	ld	r3,r4
  /* 039 */
- 	ld	r7,r3
- 	exts	rr6
+ 	ld	r5,r3
+ 	exts	rr4
  /* 107 */
- 	addl	rr6,~L1+100(fp)
- 	ldl	~L1+100(fp),rr6
+ 	addl	rr4,~L1+100(fp)
+ 	ldl	~L1+100(fp),rr4
  /* 060 */
  	ldl	rr6,~L1+100(fp)
  /* 102 */
@@ -263086,36 +263096,36 @@ step 3 codgen: exit=0
  	cp	r5,r2
  	jpr	ugt,L54
  /* 060 */
- 	ld	r4,~L1+98(fp)
- /* 024 */
- 	sra	r4,#7
- /* 089 */
- 	and	r4,#511
- /* 106 */
- 	add	r4,#524288
- /* 015 */
- 	ld	r3,r4
- 	sla	r4,#7
- 	and	r4,#65408
  	ld	r2,~L1+98(fp)
- 	and	r2,#-65409
- 	or	r2,r4
- 	ld	~L1+98(fp),r2
- 	ld	r4,r3
- /* 032 */
- 	ldb	rl2,@r14
- 	extsb	r2
+ /* 024 */
+ 	sra	r2,#7
  /* 089 */
- 	and	r4,r2
- /* 060 */
- 	ld	r2,~L1+24(fp)
+ 	and	r2,#511
+ /* 106 */
+ 	add	r2,#524288
  /* 015 */
- 	sla	r4,#7
- 	and	r4,#65408
- 	ld	r3,8(r2)
+ 	ld	r4,r2
+ 	sla	r2,#7
+ 	and	r2,#65408
+ 	ld	r3,~L1+98(fp)
  	and	r3,#-65409
- 	or	r3,r4
- 	ld	8(r2),r3
+ 	or	r3,r2
+ 	ld	~L1+98(fp),r3
+ 	ld	r2,r4
+ /* 032 */
+ 	ldb	rl3,@r14
+ 	extsb	r3
+ /* 089 */
+ 	and	r2,r3
+ /* 060 */
+ 	ld	r3,~L1+24(fp)
+ /* 015 */
+ 	sla	r2,#7
+ 	and	r2,#65408
+ 	ld	r4,8(r3)
+ 	and	r4,#-65409
+ 	or	r4,r2
+ 	ld	8(r3),r4
  	jpr	L55
  L54:
  /* 036 */
@@ -276205,18 +276215,18 @@ step 3 codgen: exit=0
  	jpr	ne,L91
  	jpr	L52
  /* 060 */
- 	ld	r3,~L1(fp)
+ 	ld	r2,~L1(fp)
  /* 084 */
- 	inc	r3,#1
+ 	inc	r2,#1
  /* 024 */
- 	sla	r3,#2
+ 	sla	r2,#2
  /* 060 */
- 	ld	r4,~L1+32(fp)
+ 	ld	r3,~L1+32(fp)
  /* 086 */
- 	add	r4,r3
+ 	add	r3,r2
  /* 003 */
- 	ldl	rr6,#100000
- 	ldl	@r4,rr6
+ 	ldl	rr4,#100000
+ 	ldl	@r3,rr4
  L91:
  /* 105 */
  	dec	r11,#2
@@ -302697,9 +302707,9 @@ step 3 codgen: exit=0
  /* 007 */
  	ld	_si,r5
  /* 113 */
- 	ld	r4,~L2+8(fp)
- 	xor	r4,~L1+24(fp)
- 	ld	~L2+8(fp),r4
+ 	ld	r3,~L2+8(fp)
+ 	xor	r3,~L1+24(fp)
+ 	ld	~L2+8(fp),r3
  	jpr	L90
  L118:
  L119:
@@ -315062,18 +315072,18 @@ step 3 codgen: exit=0
  	jpr	ne,L91
  	jpr	L52
  /* 060 */
- 	ld	r3,~L1(fp)
+ 	ld	r2,~L1(fp)
  /* 084 */
- 	inc	r3,#1
+ 	inc	r2,#1
  /* 024 */
- 	sla	r3,#2
+ 	sla	r2,#2
  /* 060 */
- 	ld	r4,~L1+32(fp)
+ 	ld	r3,~L1+32(fp)
  /* 086 */
- 	add	r4,r3
+ 	add	r3,r2
  /* 003 */
- 	ldl	rr6,#100000
- 	ldl	@r4,rr6
+ 	ldl	rr4,#100000
+ 	ldl	@r3,rr4
  L91:
  /* 105 */
  	dec	r11,#2
@@ -319674,15 +319684,15 @@ step 3 codgen: exit=0
  	cp	r3,#0
  	jpr	le,L99
  /* 032 */
- 	ldb	rl4,@r12
- 	extsb	r4
+ 	ldb	rl3,@r12
+ 	extsb	r3
  /* 089 */
- 	and	r4,#1000
+ 	and	r3,#1000
  /* 024 */
- 	sla	r4,#1
+ 	sla	r3,#1
  /* 107 */
- 	add	r4,~L1+10(fp)
- 	ld	~L1+10(fp),r4
+ 	add	r3,~L1+10(fp)
+ 	ld	~L1+10(fp),r3
  /* 077 */
  	inc	r12,#1
  	jpr	L100
@@ -336573,16 +336583,16 @@ step 3 codgen: exit=0
  	jpr	L23
  L10004:
  /* 061 */
- 	flds	f0,~L1+32(fp)
+ 	flds	f3,~L1+32(fp)
  /* 052 */
- 	fld sgl,	f0,f0
- 	fcpxs	f0,~L1+32(fp)
+ 	fld sgl,	f3,f3
+ 	fcpxs	f3,~L1+32(fp)
  	fldctlb	cmpflg
  	jpr	fge,L23
  L10003:
  /* 001 */
- 	subl	rr0,rr0
- 	ldl	~L1+4(fp),rr0
+ 	subl	rr2,rr2
+ 	ldl	~L1+4(fp),rr2
  L27:
  /* 039 */
  	ld	r3,r13
@@ -336652,9 +336662,9 @@ step 3 codgen: exit=0
  	ldk	r6,#0
  	ld	r7,r4
  /* 043 */
- 	fldil	f0,rr6
+ 	fldil	f3,rr6
  /*067b*/
- 	fcpz	f0
+ 	fcpz	f3
  	jpr	feq,L10005
  L10008:
  /* 023 */
@@ -339066,9 +339076,9 @@ step 3 codgen: exit=0
  	jpr	L10092
  L10094:
  /* 060 */
- 	ldl	rr4,~L1+96(fp)
+ 	ldl	rr2,~L1+96(fp)
  /* 067 */
- 	cpl	rr4,#0
+ 	cpl	rr2,#0
  	jpr	eq,L10092
  L10093:
  /* 060 */
@@ -357916,15 +357926,15 @@ step 3 codgen: exit=0
  	jpr	ne,L10010
  L10011:
  /* 023 */
- 	ldk	r3,#1
+ 	ldk	r2,#1
  	jpr	L10013
  L10010:
- 	ldk	r3,#0
+ 	ldk	r2,#0
  L10013:
  /* 060 */
- 	ld	r4,_gp
+ 	ld	r3,_gp
  /* 089 */
- 	xor	r3,@r4
+ 	xor	r2,@r3
  	jpr	eq,L69
  	jpr	L60
  L69:
@@ -368589,27 +368599,27 @@ step 3 codgen: exit=0
  /* 061 */
  	fldd	f0,_d1
  /* 044 */
- 	fldtl	rr6,f0
+ 	fldtl	rr4,f0
  /* 041 */
  /* 066 */
- 	cp	r7,#0
+ 	cp	r5,#0
  	jpr	eq,L10022
  /* 060 */
- 	ld	r6,_lp
+ 	ld	r4,_lp
  /* 060 */
- 	ldl	rr0,@r6
+ 	ldl	rr6,@r4
  	jpr	L10023
  L10022:
  /* 040 */
- 	ldk	r0,#0
- 	ld	r1,_u1
+ 	ldk	r6,#0
+ 	ld	r7,_u1
  L10023:
  /* 022 */
- 	com	r0
- 	com	r1
+ 	com	r6
+ 	com	r7
  /* 116b*/
- 	or	r2,r0
- 	or	r3,r1
+ 	or	r2,r6
+ 	or	r3,r7
  /* 022 */
  	com	r2
  	com	r3
@@ -372506,28 +372516,28 @@ step 3 codgen: exit=0
  /* 024 */
  	sla	r2,#3
  /* 061 */
- 	fldd	f3,_da(r2)
+ 	fldd	f0,_da(r2)
  /* 066 */
  	cpb	~L1+29(fp),#0
  	jpr	eq,L10023
  /* 060 */
  	ld	r2,_dp
  /* 061 */
- 	fldd	f2,@r2
+ 	fldd	f3,@r2
  	jpr	L10024
  L10023:
  /* 061 */
- 	fldd	f2,L54
+ 	fldd	f3,L54
  L10024:
  /* 087 */
- 	fdiv	f2,f3
+ 	fdiv	f3,f0
  	jpr	fneu,L10018
  	jpr	L55
  L10019:
  /* 043 */
- 	fldil	f2,rr12
+ 	fldil	f0,rr12
  /* 018 */
- 	fneg	f2,f2
+ 	fneg	f0,f0
  	jpr	feq,L55
  L10018:
  /* 055 - threw opltype away */
@@ -374125,46 +374135,46 @@ step 3 codgen: exit=0
  	jpr	L10007
  L10009:
  /* 060 */
- 	ld	r3,r11
+ 	ld	r2,r11
  /* 024 */
- 	sla	r3,#4
+ 	sla	r2,#4
  /* 088 */
- 	add	r3,#_g3
+ 	add	r2,#_g3
  /* 060 */
- 	ld	r4,4(r3)
+ 	ld	r3,4(r2)
  /* 024 */
- 	sra	r4,#7
+ 	sra	r3,#7
  /* 089 */
- 	and	r4,#511
+ 	and	r3,#511
  	jpr	eq,L10007
  L10008:
  /* 038b*/
- 	ld	r3,r11
+ 	ld	r2,r11
  /* 066 */
- 	cpb	rl3,#0
+ 	cpb	rl2,#0
  	jpr	eq,L10010
  /* 019 */
- 	fnegd	f2,_d2
+ 	fnegd	f0,_d2
  	jpr	L10011
  L10010:
  /* 042 */
- 	fldil	f2,~L1(fp)
+ 	fldil	f0,~L1(fp)
  L10011:
  	jpr	L10012
  L10007:
  /* 060 */
  	ld	r2,_dp
  /* 061 */
- 	fldd	f2,@r2
+ 	fldd	f0,@r2
  L10012:
  /* 065 */
- 	fldd	~L1+128(fp),f2
+ 	fldd	~L1+128(fp),f0
  /* 061 */
- 	fldd	f0,~L1+120(fp)
+ 	fldd	f1,~L1+120(fp)
  /* 087 */
- 	fmuld	f0,~L1+128(fp)
+ 	fmuld	f1,~L1+128(fp)
  /* 018 */
- 	fneg	f0,f0
+ 	fneg	f1,f1
  	jpr	feq,L56
  	jpr	L55
  L56:
@@ -374210,9 +374220,7 @@ step 3 codgen: exit=0
  	ldl	~L1(fp),rr2
  /* 046 */
  /* 061 */
- 	fldd	f2,_d1
- /* rmove */
- 	fldd	f0,f2
+ 	fldd	f0,_d1
  	jpr	L53
  L53:
  L10002:
@@ -374509,9 +374517,9 @@ step 3 codgen: exit=0
  	jpr	L64
  L10031:
  /* 042 */
- 	fldil	f3,~L1(fp)
+ 	fldil	f0,~L1(fp)
  /*067b*/
- 	fcpz	f3
+ 	fcpz	f0
  	jpr	feq,L64
  L10030:
  	jpr	L63
@@ -376490,11 +376498,11 @@ step 3 codgen: exit=0
  	jpr	L54
  L10004:
  /* 038b*/
- 	ld	r6,r11
+ 	ld	r2,r11
  /* 031 */
- 	extsb	r6
+ 	extsb	r2
  /* 066 */
- 	cp	r6,#0
+ 	cp	r2,#0
  	jpr	eq,L54
  L10003:
  /* 014 */
@@ -380110,21 +380118,21 @@ step 3 codgen: exit=0
  	jpr	L10009
  L10011:
  /* 060 */
- 	ld	r3,_g2
+ 	ld	r2,_g2
  /* 060 */
- 	ld	r4,6(r3)
+ 	ld	r3,6(r2)
  /* 024 */
- 	sra	r4,#7
+ 	sra	r3,#7
  /* 089 */
- 	and	r4,#511
+ 	and	r3,#511
  	jpr	eq,L10009
  L10010:
  /* 060 */
  	ld	r4,_lp
  /* 060 */
- 	ldl	rr6,@r4
+ 	ldl	rr2,@r4
  /* rmove */
- 	ldl	rr4,rr6
+ 	ldl	rr4,rr2
  	jpr	L10012
  L10009:
  /* 060 */
@@ -383353,11 +383361,11 @@ step 3 codgen: exit=0
  	cp	_u1,#0
  	jpr	eq,L10030
  /* 061 */
- 	fldd	f3,~L2+4(fp)
+ 	fldd	f0,~L2+4(fp)
  	jpr	L10031
  L10030:
  /* 061 */
- 	fldd	f3,_d1
+ 	fldd	f0,_d1
  L10031:
  	jpr	L10032
  L10027:
@@ -383365,18 +383373,18 @@ step 3 codgen: exit=0
  	ld	r3,r13
  	exts	rr2
  /* 043 */
- 	fldil	f3,rr2
+ 	fldil	f0,rr2
  L10032:
  /* 087 */
- 	faddd	f3,~L1+78(fp)
+ 	faddd	f0,~L1+78(fp)
  /* 060 */
  	ld	r2,~L1+56(fp)
  /* 024 */
  	sla	r2,#2
  /* 061 */
- 	flds	f0,_fa(r2)
+ 	flds	f3,_fa(r2)
  /* 051 */
- 	fcpfx	f3,f0
+ 	fcpfx	f0,f3
  	jpr	fle,L60
  /* 055 - threw opltype away */
  /* 078 */
@@ -383458,15 +383466,17 @@ step 3 codgen: exit=0
  	ld	r5,r2
  	exts	rr4
  /* 043 */
- 	fldil	f0,rr4
+ 	fldil	f3,rr4
  /* 065 */
- 	fldd	~L1+78(fp),f0
+ 	fldd	~L1+78(fp),f3
  /* 019 */
- 	fnegs	f3,_f1
+ 	fnegs	f0,_f1
  /* 061 */
- 	fldd	f0,~L1+78(fp)
+ 	fldd	f3,~L1+78(fp)
  /* 087 */
- 	fdiv	f0,f3
+ 	fdiv	f3,f0
+ /* rmove */
+ 	fldd	f0,f3
  	jpr	L59
  L59:
  L10023:
@@ -387011,11 +387021,11 @@ step 3 codgen: exit=0
  	jpr	ne,L10005
  L10006:
  /* 060 */
- 	ld	r3,r11
+ 	ld	r2,r11
  /* 024 */
- 	sla	r3,#3
+ 	sla	r2,#3
  /* 061 */
- 	fldd	f0,_da(r3)
+ 	fldd	f0,_da(r2)
  /* 018 */
  	fneg	f0,f0
  /* 043 */
@@ -387222,9 +387232,9 @@ step 3 codgen: exit=0
  /* 024 */
  	sla	r2,#3
  /* 061 */
- 	fldd	f3,_da(r2)
+ 	fldd	f0,_da(r2)
  /*067b*/
- 	fcpz	f3
+ 	fcpz	f0
  	jpr	feq,L60
  L10015:
  /* 060 */
@@ -392637,10 +392647,10 @@ step 3 codgen: exit=0
  	ld	r4,_lp
  	inc	_lp,#4
  /* 060 */
- 	ldl	rr6,@r4
+ 	ldl	rr2,@r4
  /* 020 */
  	subl	rr4,rr4
- 	subl	rr4,rr6
+ 	subl	rr4,rr2
  /* 024 */
  	sral	rr4,#-1
  	jpr	L10006
@@ -398151,9 +398161,9 @@ step 3 codgen: exit=0
  	jpr	eq,L10005
  L10006:
  /* 060 */
- 	ldl	rr6,_l1
+ 	ldl	rr2,_l1
  /* 050 */
- 	cpl	rr6,#10
+ 	cpl	rr2,#10
  	jpr	ge,L10008
  /* 023 */
  L10008:
@@ -398447,9 +398457,9 @@ step 3 codgen: exit=0
  /* 087 */
  	fdiv	f3,f0
  /* 061 */
- 	fldd	f1,L63
+ 	fldd	f0,L63
  /* 051 */
- 	fcpfx	f1,f3
+ 	fcpfx	f0,f3
  	jpr	fle,L10024
  /* 023 */
  L10024:
@@ -400743,16 +400753,16 @@ step 3 codgen: exit=0
  /* 086 */
  	subl	rr4,rr2
  /* 020 */
- 	subl	rr6,rr6
- 	subl	rr6,rr4
+ 	subl	rr2,rr2
+ 	subl	rr2,rr4
  /* 024 */
- 	sral	rr6,#31
+ 	sral	rr2,#31
  	jpr	eq,L60
  /* 039 */
- 	ld	r5,r11
- 	exts	rr4
+ 	ld	r3,r11
+ 	exts	rr2
  /* 043 */
- 	fldil	f0,rr4
+ 	fldil	f0,rr2
  /* 018 */
  	fneg	f0,f0
  /* 018 */
@@ -400764,19 +400774,19 @@ step 3 codgen: exit=0
  	jpr	fle,L10019
  /* 023 */
  L10019:
- 	ldk	r4,#0
- 	tcc	fgt,r4
+ 	ldk	r2,#0
+ 	tcc	fgt,r2
  /* 015 */
- 	sla	r4,#12
- 	and	r4,#61440
- 	ld	r5,_g3+22
- 	and	r5,#-61441
- 	or	r5,r4
- 	ld	_g3+22,r5
+ 	sla	r2,#12
+ 	and	r2,#61440
+ 	ld	r3,_g3+22
+ 	and	r3,#-61441
+ 	or	r3,r2
+ 	ld	_g3+22,r3
  /* 060 */
- 	ld	r4,_dp
+ 	ld	r2,_dp
  /* 061 */
- 	fldd	f0,@r4
+ 	fldd	f0,@r2
  /*067b*/
  	fcpz	f0
  	jpr	feq,L62
@@ -402312,16 +402322,16 @@ step 3 codgen: exit=0
  	jpr	L54
  L10014:
  /* 060 */
- 	ld	r3,_g1+8
+ 	ld	r2,_g1+8
  /* 024 */
- 	sra	r3,#1
+ 	sra	r2,#1
  /* 089 */
- 	and	r3,#32767
+ 	and	r2,#32767
  	jpr	eq,L10016
  /* 061 */
- 	fldd	f1,L55
+ 	fldd	f3,L55
  /*067b*/
- 	fcpz	f1
+ 	fcpz	f3
  	jpr	fneu,L10012
  	jpr	L54
  L10016:
@@ -402473,11 +402483,11 @@ step 3 codgen: exit=0
  /* 007 */
  	ld	@r2,r7
  /* 060 */
- 	ld	r6,~L1+72(fp)
+ 	ld	r2,~L1+72(fp)
  /* 024 */
- 	sla	r6,#2
+ 	sla	r2,#2
  /* 061 */
- 	flds	f0,_fa(r6)
+ 	flds	f0,_fa(r2)
  /*067b*/
  	fcpz	f0
  	jpr	feq,L61
@@ -402573,21 +402583,21 @@ step 3 codgen: exit=0
  	jpr	L10032
  L10034:
  /* 077 */
- 	ld	r3,_cp
+ 	ld	r2,_cp
  	inc	_cp,#1
  /* 060 */
- 	ldb	rl4,@r3
+ 	ldb	rl3,@r2
  /* 031 */
- 	extsb	r4
+ 	extsb	r3
  /* 066 */
- 	cp	r4,#0
+ 	cp	r3,#0
  	jpr	eq,L10032
  L10033:
  /* 040 */
- 	ldk	r4,#0
- 	ld	r5,_u1
+ 	ldk	r2,#0
+ 	ld	r3,_u1
  /* 067 */
- 	cpl	rr4,#0
+ 	cpl	rr2,#0
  	jpr	ne,L10031
  	jpr	L63
  L10032:
@@ -402599,10 +402609,10 @@ step 3 codgen: exit=0
  	ldk	r6,#0
  	ld	r7,_u1
  /* 020 */
- 	subl	rr0,rr0
- 	subl	rr0,rr6
+ 	subl	rr2,rr2
+ 	subl	rr2,rr6
  /* rmove */
- 	ldl	rr6,rr0
+ 	ldl	rr6,rr2
  /* 101 */
  	multl	rq4,rr4
  	jpr	eq,L63
@@ -402652,9 +402662,9 @@ step 3 codgen: exit=0
  	subl	rr4,rr4
  	ldb	rl5,_uc1
  /* 043 */
- 	fldil	f3,rr4
+ 	fldil	f0,rr4
  /*067b*/
- 	fcpz	f3
+ 	fcpz	f0
  	jpr	feq,L64
  	jpr	L63
  L64:
@@ -419459,11 +419469,11 @@ step 3 codgen: exit=0
  /* 087 */
  	fmuls	f3,_ff1
  /* 060 */
- 	ld	r3,~L1+66(fp)
+ 	ld	r2,~L1+66(fp)
  /* 024 */
- 	sla	r3,#2
+ 	sla	r2,#2
  /* 061 */
- 	flds	f1,_fa(r3)
+ 	flds	f1,_fa(r2)
  /* 061 */
  	fldd	f0,L56
  /* 087 */
@@ -424944,13 +424954,13 @@ step 3 codgen: exit=0
  	jpr	eq,L59
  L10006:
  /* 060 */
- 	ld	r3,~L1+60(fp)
+ 	ld	r2,~L1+60(fp)
  /* 091 */
- 	lda	r4,~L1+74(fp)
+ 	lda	r3,~L1+74(fp)
  /* 086 */
- 	add	r4,r3
+ 	add	r3,r2
  /* 007 */
- 	ldb	@r4,#1
+ 	ldb	@r3,#1
  L59:
  L53:
  L10002:
@@ -429081,19 +429091,19 @@ step 3 codgen: exit=0
  /* 065 */
  	fldd	~L1+700(fp),f0
  /* 061 */
- 	fldd	f2,_d1
+ 	fldd	f3,_d1
  /* 044 */
- 	fldtl	rr2,f2
+ 	fldtl	rr2,f3
  /* 041 */
  /* 021 */
  	com	r3
  	jpr	eq,L10014
  /* 043 */
- 	fldil	f1,rr10
+ 	fldil	f2,rr10
  /* 018 */
- 	fneg	f1,f1
+ 	fneg	f2,f2
  /* 018 */
- 	fneg	f1,f1
+ 	fneg	f2,f2
  	jpr	L10015
  L10014:
  /* 060 */
@@ -429101,11 +429111,11 @@ step 3 codgen: exit=0
  /* 024 */
  	sla	r2,#3
  /* 061 */
- 	fldd	f3,_da(r2)
+ 	fldd	f0,_da(r2)
  /* 042 */
- 	fldil	f0,~L1+4(fp)
+ 	fldil	f3,~L1+4(fp)
  /* 087 */
- 	fsub	f3,f0
+ 	fsub	f0,f3
  /* 094 */
  	ld	r3,r14
  	mult	rr2,#12
@@ -429122,18 +429132,16 @@ step 3 codgen: exit=0
  	ld	r5,r2
  	exts	rr4
  /* 043 */
- 	fldil	f0,rr4
+ 	fldil	f3,rr4
  /* 087 */
- 	fsub	f0,f3
+ 	fsub	f3,f0
  /* rmove */
- 	fldd	f1,f0
+ 	fldd	f2,f3
  L10015:
  /* 061 */
- 	fldd	f3,~L1+700(fp)
+ 	fldd	f0,~L1+700(fp)
  /* 087 */
- 	fsub	f3,f1
- /* rmove */
- 	fldd	f0,f3
+ 	fsub	f0,f2
  	jpr	L53
  L53:
  L10002:
@@ -429496,13 +429504,13 @@ step 3 codgen: exit=0
  	ld	r2,_lp
  	inc	_lp,#4
  /* 040 */
- 	ldk	r6,#0
- 	ld	r7,_u1
+ 	ldk	r4,#0
+ 	ld	r5,_u1
  /* 022 */
- 	com	r6
- 	com	r7
+ 	com	r4
+ 	com	r5
  /* 050 */
- 	cpl	rr6,@r2
+ 	cpl	rr4,@r2
  	jpr	ule,L10036
  /* 039 */
  	ld	r3,r11
@@ -435062,40 +435070,42 @@ step 3 codgen: exit=0
  	jpr	L10020
  L10022:
  /* 060 */
- 	ld	r3,r14
+ 	ld	r2,r14
  /* 021 */
- 	com	r3
+ 	com	r2
  /* 017 */
- 	neg	r3
+ 	neg	r2
  	jpr	eq,L10020
  L10021:
  /* 077 */
- 	ld	r3,r14
+ 	ld	r2,r14
  	inc	r14,#1
  /* 017 */
- 	neg	r3
+ 	neg	r2
  /* 017 */
- 	neg	r3
+ 	neg	r2
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r2
  	exts	rr4
  /* 043 */
- 	fldil	f0,rr4
+ 	fldil	f1,rr4
  /* 043 */
- 	fldil	f2,rr10
+ 	fldil	f0,rr10
  /* 087 */
- 	fmul	f0,f2
+ 	fmul	f1,f0
+ /* rmove */
+ 	fldd	f0,f1
  	jpr	L10027
  L10020:
  /* 034 */
  	subl	rr2,rr2
  	ldb	rl3,_uc1
  /* 043 */
- 	fldil	f1,rr2
+ 	fldil	f0,rr2
  /* 061 */
- 	fldd	f0,~L2+14(fp)
+ 	fldd	f1,~L2+14(fp)
  /* 051 */
- 	fcpfx	f0,f1
+ 	fcpfx	f1,f0
  	jpr	fgt,L10029
  /* 023 */
  L10029:
@@ -435113,9 +435123,11 @@ step 3 codgen: exit=0
  /* 024 */
  	sla	r2,#3
  /* 061 */
- 	fldd	f0,_da(r2)
+ 	fldd	f1,_da(r2)
  /* 018 */
- 	fneg	f0,f0
+ 	fneg	f1,f1
+ /* rmove */
+ 	fldd	f0,f1
  L10030:
  L10027:
  	jpr	L53
@@ -436831,16 +436843,16 @@ step 3 codgen: exit=0
  	ld	r3,r14
  	exts	rr2
  /* 043 */
- 	fldil	f2,rr2
+ 	fldil	f1,rr2
  /* 018 */
- 	fneg	f2,f2
+ 	fneg	f1,f1
  	jpr	L10009
  L10006:
  /* 061 */
- 	fldd	f2,~L1+330(fp)
+ 	fldd	f1,~L1+330(fp)
  L10009:
  /* 051 */
- 	fcpfx	f0,f2
+ 	fcpfx	f0,f1
  	jpr	fgt,L10003
  /* 023 */
  L10003:
@@ -436902,10 +436914,10 @@ step 3 codgen: exit=0
  	subl	rr2,rr2
  	ldb	rl3,_uc1
  /* 043 */
- 	fldil	f2,rr2
+ 	fldil	f0,rr2
  /* 052 */
- 	fld dbl,	f2,f2
- 	fcpxd	f2,_d1
+ 	fld dbl,	f0,f0
+ 	fcpxd	f0,_d1
  	fldctlb	cmpflg
  	jpr	fle,L10012
  /* 060 */
@@ -436939,15 +436951,15 @@ step 3 codgen: exit=0
  	jpr	eq,L10010
  /* 023 */
  L10010:
- 	ldk	r4,#0
- 	tcc	ne,r4
+ 	ldk	r2,#0
+ 	tcc	ne,r2
  /* 039 */
- 	ld	r7,r4
- 	exts	rr6
+ 	ld	r5,r2
+ 	exts	rr4
  /* 108 */
- 	ldl	rr4,~L2+324(fp)
- 	subl	rr4,rr6
- 	ldl	~L2+324(fp),rr4
+ 	ldl	rr2,~L2+324(fp)
+ 	subl	rr2,rr4
+ 	ldl	~L2+324(fp),rr2
  L56:
  /* 060 */
  	ldl	rr6,_g1+10
@@ -436988,9 +437000,9 @@ step 3 codgen: exit=0
  	negb	rl3
  	jpr	eq,L10016
  /* 061 */
- 	fldd	f2,_d1
+ 	fldd	f0,_d1
  /* 044 */
- 	fldtl	rr2,f2
+ 	fldtl	rr2,f0
  /* 041 */
  /* 039 */
  	ld	r5,r3
@@ -438563,27 +438575,27 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r2,_dp
  /* 061 */
- 	fldd	f1,@r2
+ 	fldd	f0,@r2
  /*067b*/
- 	fcpz	f1
+ 	fcpz	f0
  	jpr	feq,L56
  L10009:
  /* 060 */
- 	ld	r3,~L1+18(fp)
+ 	ld	r2,~L1+18(fp)
  /* 024 */
- 	sra	r3,#3
+ 	sra	r2,#3
  /* 089 */
- 	and	r3,#8191
+ 	and	r2,#8191
 \ 6 lines more, as the 6 above over and over
  /* 105 */
- 	dec	r3,#1
+ 	dec	r2,#1
  /* 015 */
- 	sla	r3,#3
- 	and	r3,#65528
- 	ld	r4,~L1+18(fp)
- 	and	r4,#-65529
- 	or	r4,r3
- 	ld	~L1+18(fp),r4
+ 	sla	r2,#3
+ 	and	r2,#65528
+ 	ld	r3,~L1+18(fp)
+ 	and	r3,#-65529
+ 	or	r3,r2
+ 	ld	~L1+18(fp),r3
  L56:
  /* 060 */
  	ld	r4,_g2

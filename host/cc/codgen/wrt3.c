@@ -38,14 +38,12 @@ endline(int f)
 	register int n;
 	register char *cp;
 
-	static char nul[2];
-
 	if (lflag) {
 		n = strlen(ftitle);
-		/* host: an empty ftitle: the original reads ftitle[-1], a NUL behind the SCCS line (issue #582) */
-		if (*(cp = n ? &ftitle[n - 1] : &nul[1]) == '"')
+		cp = &ftitle[n];
+		if (n && cp[-1] == '"')
 			cp--;
-		if ((*cp-- == 'c' && *cp == '.') || f)
+		if ((cp - ftitle >= 2 && cp[-1] == 'c' && cp[-2] == '.') || f)
 			printf("\t.line\t%d\t%s\t\n", lineno, ftitle);
 	}
 }

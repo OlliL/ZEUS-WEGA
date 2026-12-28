@@ -29,6 +29,8 @@ static char sccsid[] __attribute__((unused)) = "@(#)regs3.c\t1.2  8/28/84 - Zilo
 		if ((r = getreg(RCPAIR, -1, RJAM, p->in.sname)) < 0) \
 			cerror(regerr, c, "rr4"); \
 		rmode++; \
+		if (nsave >= 2) \
+			cerror("too many registers to save"); \
 		savereg[nsave] = r; \
 		saveorig[nsave] = 4; \
 		savecls[nsave] = 3; \
@@ -49,6 +51,8 @@ static char sccsid[] __attribute__((unused)) = "@(#)regs3.c\t1.2  8/28/84 - Zilo
 					cerror(regerr, c, "r4"); \
 				rfree(t, SHORT); \
 			} \
+			if (nsave >= 2) \
+				cerror("too many registers to save"); \
 			savereg[nsave] = r; \
 			saveorig[nsave] = 4; \
 			savecls[nsave] = 2; \
@@ -69,6 +73,8 @@ static char sccsid[] __attribute__((unused)) = "@(#)regs3.c\t1.2  8/28/84 - Zilo
 					cerror(regerr, c, "r5"); \
 				rfree(t, SHORT); \
 			} \
+			if (nsave >= 2) \
+				cerror("too many registers to save"); \
 			savereg[nsave] = r; \
 			saveorig[nsave] = 5; \
 			savecls[nsave] = 2; \
@@ -271,7 +277,6 @@ mapregs(NODE *p)
 			p->in.type = n->in.type;
 			p->in.op = n->in.op;
 			p->in.sname = n->in.sname;
-			/* the original copies the words lval and rval, which are also left and right (an interior node carries its operands) */
 			p->in.left = n->in.left;
 			p->in.right = n->in.right;
 			p->tn.lval = n->tn.lval;
@@ -281,7 +286,7 @@ mapregs(NODE *p)
 		break;
 	case UNARY AND:
 		m = p->in.left;
-		if ((m->in.op == NAME && m->in.sname != 0 && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0) ||	/* no symbol: the original reads the flags at address 0x10 */
+		if ((m->in.op == NAME && m->in.sname != 0 && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0) ||
 		    (m->in.op == OREG && m->tn.lval >= 0)) {
 			m = clocal(m);
 			if (m->in.op == UNARY MUL) {
@@ -645,7 +650,7 @@ fixname(NODE *p)
 {
 	register int r;
 
-	if (p->in.sname == 0)	/* a NAME without symbol (a label): the original reads memory at address 0 here and goes on unchanged */
+	if (p->in.sname == 0)	/* a label, or a fixed address */
 		return;
 	r = (p->in.rall & MUSTDO) ? p->in.rall & ~MUSTDO : -1;
 	r = regforsym(r, p->in.sname, p->in.type, p->in.sname->soffset / SZCHAR);
@@ -661,7 +666,7 @@ fixname(NODE *p)
 void
 oregfix(NODE *p)
 {
-	if (p->in.sname == 0)	/* a NAME at a constant address (((int *)0x8000)[1] ^= 1): the original reads memory at address 0 here and leaves it (issue #149) */
+	if (p->in.sname == 0)
 		return;
 	if ((SFISGLOBAL(p->in.sname->sflags)) == 1)
 		return;
@@ -758,7 +763,7 @@ rcmd(int a, int b, int type)
 		regvar[i].rreg = r = a + 19;
 		regvar[i].rtype = type;
 		saved = regvar[i].rcls;
-		regvar[i].rcls = s ? s->sclass : 0;	/* a temporary: the original reads address 0 */
+		regvar[i].rcls = s ? s->sclass : 0;
 		if (b > 0)
 			s->sbyte5 = r;
 		if (r - 1 < maxreg)
@@ -770,7 +775,7 @@ rcmd(int a, int b, int type)
 		regvar[a].rreg = r = a + 7;
 		regvar[a].rtype = type;
 		saved = regvar[a].rcls;
-		regvar[a].rcls = s ? s->sclass : 0;	/* a temporary: the original reads address 0 */
+		regvar[a].rcls = s ? s->sclass : 0;
 		if (b > 0)
 			s->sbyte5 = r;
 		if (r - 1 < minreg)

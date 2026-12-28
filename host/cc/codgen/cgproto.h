@@ -159,7 +159,6 @@ void rsinit(void);
 void rsinsert(struct rs *n, int mode);
 void rsrelease(struct rs *l);
 void rsreturn(int cls, int reg);
-void rwprint(int rw);
 void scmd(int n);
 void setrew(void);
 void sortsyms(void);

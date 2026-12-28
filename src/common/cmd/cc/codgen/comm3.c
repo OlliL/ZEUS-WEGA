@@ -6,5 +6,5 @@
 extern char *sbrk();
 extern NODE node[], *lastfree;	/* mfile3 (cparse: common) */
 static char sccsid[] = "@(#)comm3.c\t1.2  8/28/84 - Zilog Inc";
-char ftitle[16] = { 0 };
+char ftitle[256] = { 0 };
 #include "../mip/common.2.5"

@@ -295,7 +295,7 @@ extern int fltused;
 extern char fname[];
 extern long frame0;
 extern int fregs;
-extern char ftitle[];
+extern char ftitle[256];
 extern long maxtemp;
 extern int minreg;
 extern int negrel[];

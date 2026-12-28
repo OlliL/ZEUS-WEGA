@@ -292,7 +292,7 @@ mkoreg(p)
 		rv = R2BASE(l->tn.rval);
 		sym = r->in.sname;
 		if (q->in.op == MINUS) {
-			if (sym->nameoff)
+			if (sym && sym->nameoff)
 				return 0;
 			off = -off;
 		}

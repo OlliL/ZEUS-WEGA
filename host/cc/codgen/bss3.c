@@ -61,11 +61,7 @@ long gasciibytes;	/* the global section */
 long symbase;	/* the start of the symbols of the global section */
 int gnumcount;	/* only written */
 int nglob;	/* the entries of tagtab */
-#ifdef SEG
-struct rv regvar[17];	/* host: 11 in WEGA; a floating register (16 to 23) indexes up to 16, over gnumcount and numtab of WEGA (issue #583) */
-#else
-struct rv regvar[17];	/* host: 12 in WEGA, see above; symbol, tag of the symbol or of the temporary, register, type, saved class */
-#endif
+struct rv regvar[17];	/* symbol, tag of the symbol or of the temporary, register, type, saved class; a floating register is up to 16 */
 struct sym *fpsyms[3];	/* symtab0, fpsym1, fpsym2 */
 int fi;	/* the entry prolog writes the code of */
 char fname[100];

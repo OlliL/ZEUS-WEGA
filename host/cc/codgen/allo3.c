@@ -82,15 +82,15 @@ allo(NODE *p, struct optab *q)
 	while (b & NACOUNT) {				/* the registers stay busy only for the code of the entry */
 		int cls;
 
+		b -= NAREG;
+		k0--;
 		if (((b & NAMASK) && szty(p->in.type) == 2) || (p->in.op == STASG && p->stn.stsize == 4) ||
 		    (dope[p->in.op] & DIVFLG))
 			cls = RCPAIR;
 		else
 			cls = rclass(p->in.type, resc[k0].tn.rval);
-		b -= NAREG;
-		k0--;
 		s = rfind(resc[k0].tn.rval, cls);
-		if (s)		/* the original does not test: it writes through a null pointer (data byte 3, inside sccsid of reader3.c) */
+		if (s)
 			s->busy = 0;
 	}
 	while (need & NBCOUNT) {			/* B registers */
@@ -106,11 +106,11 @@ allo(NODE *p, struct optab *q)
 	while (b & NBCOUNT) {
 		int cls;
 
-		cls = rclass(p->in.type, resc[k0].tn.rval);
 		b -= NBREG;
 		k0--;
+		cls = rclass(p->in.type, resc[k0].tn.rval);
 		s = rfind(resc[k0].tn.rval, cls);
-		if (s)		/* the original does not test: it writes through a null pointer (data byte 3, inside sccsid of reader3.c) */
+		if (s)
 			s->busy = 0;
 	}
 	if (need & NTMASK) {			/* a temporary in the frame */
@@ -231,22 +231,22 @@ freereg(NODE *p, int r, int cookie)
 	register struct sym *sym;
 	char side;
 
-	if ((cookie & NASL) | NBSL)	/* sic: always true (precedence), see the quirks table */
+	if (cookie & (NASL|NBSL))
 		side = 'L';
-	else if ((cookie & NASR) | NBSR)
+	else if (cookie & (NASR|NBSR))
 		side = 'R';
 	else
 		return -1;
 	ty = p->in.type;
 	sym = p->in.sname;
 	if (r == -1) {
-		if ((cookie & NASL) | NASR) {
+		if (cookie & (NASL|NASR)) {
 			for (reg = R0; reg <= R7; reg++)
 				if (usable(p, side, reg) > 0) {
 					rfree(reg, ty);
 					return getreg(rclass(ty, reg), reg, RJAM, sym);
 				}
-		} else if ((cookie & NBSL) | NBSR) {
+		} else if (cookie & (NBSL|NBSR)) {
 			for (reg = F0; ; reg++) {
 				if (reg > F3)
 					return -1;
@@ -346,37 +346,6 @@ rfree(int reg, int type)
  * After the code of an entry was printed: free the registers of the tree and make the result (the node the
  * rewrite names: RLEFT, RRIGHT, RESC1..3) the new tree p.
  */
-void
-rwprint(int rw)
-{
-	register int i, flag;
-	static char *rwnames[] = {
-		"RLEFT",
-		"RRIGHT",
-		"RESC1",
-		"RESC2",
-		"RESC3",
-		0,
-	};
-
-	if (rw == RNULL) {
-		printf("RNULL");
-		return;
-	}
-	if (rw == RNOP) {
-		printf("RNOP");
-		return;
-	}
-	flag = 0;
-	for (i = 0; rwnames[i]; ++i) {
-		if (rw & (1 << i)) {
-			if (flag)
-				putchar('|');
-			++flag;
-			fputs(rwnames[i], stdout);
-		}
-	}
-}
 
 void
 reclaim(NODE *p, int rw, int cookie)
