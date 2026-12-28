@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `d0ec77c9f`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `b68defed2`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -131,7 +131,7 @@ Against the 3.21 update.
 - **val**: no longer writes to the address 0 ([#451](https://github.com/OlliL/ZEUS-WEGA/issues/451)).
 - **vls**, **vnews**: `h` moves as before with the libscreen of the update too, whose `getkey` gives it back as itself ([#767](https://github.com/OlliL/ZEUS-WEGA/issues/767)).
 - **wtmpfix**: its messages show the right place in the file ([#540](https://github.com/OlliL/ZEUS-WEGA/issues/540)).
-- **wump**: no longer writes behind the table of the rooms ([#684](https://github.com/OlliL/ZEUS-WEGA/issues/684)).
+- **wump**: no longer writes behind the table of the rooms ([#684](https://github.com/OlliL/ZEUS-WEGA/issues/684)); ends at the end of its input (^D) instead of running for ever, with exit status 0 ([#685](https://github.com/OlliL/ZEUS-WEGA/issues/685)).
 - **yacc**: negative numbers in the tables of y.tab.c have their sign in front of the digits ([#609](https://github.com/OlliL/ZEUS-WEGA/issues/609)).
 - **yacc**: a wrong option ends with its message and status 1, no crash ([#569](https://github.com/OlliL/ZEUS-WEGA/issues/569)). A parser made by yacc no longer writes behind its stack when it is full ([#827](https://github.com/OlliL/ZEUS-WEGA/issues/827)): it says "yacc stack overflow" one step earlier; programs with a grammar of
   their own need to be made again.
