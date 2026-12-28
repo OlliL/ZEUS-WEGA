@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `c10c6e8e9`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `056fb0220`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -146,12 +146,40 @@ Against the 3.21 update.
 ##### Changed Behaviour
 
 - (ZEUS only) `/lib/malloc.o` is no longer installed: `malloc` comes from `/lib/slibc.a`. Leave the file out of the command line of your own links.
+- **libc** `printf`: `%e` prints the exponent with its sign and at least two digits (`1.23e+04`, before `1.23e4`), as `printf(3)` says; the output of `units`, `acctmerg` and `adb` changes with it ([#773](https://github.com/OlliL/ZEUS-WEGA/issues/773)).
+- **libc** `printf`, `gcvt`: the precision of `%g` is the number of significant digits, as `printf(3)` says: 100/3 is `33.3333`, before `33.333333`, also in the output of `awk`; `%G` no longer always prints an exponent ([#835](https://github.com/OlliL/ZEUS-WEGA/issues/835)).
+- **libdm** `atoi`: a minus sign counts among the characters read ([#783](https://github.com/OlliL/ZEUS-WEGA/issues/783)).
 
 ##### Fixed Bugs
 
+- **libacu** `getconfig`, `agetent`: only an entry with the whole name is taken: `tty4` no longer finds `tty40` ([#604](https://github.com/OlliL/ZEUS-WEGA/issues/604)).
+- **libc** `dial`: `call.attr` = NULL works, the line keeps its settings ([#774](https://github.com/OlliL/ZEUS-WEGA/issues/774)); an unknown line is reported as unknown after a successful call too ([#775](https://github.com/OlliL/ZEUS-WEGA/issues/775)); an interrupted call sends the abort string to the dialer ([#587](https://github.com/OlliL/ZEUS-WEGA/issues/587)); the debug output shows the answer of the dialer ([#588](https://github.com/OlliL/ZEUS-WEGA/issues/588)); segmented programs with `dial` link ([#776](https://github.com/OlliL/ZEUS-WEGA/issues/776)).
+- **libc** `fclose`: the next stream no longer uses the buffer given to `setbuf` for the closed one, and no longer writes old bytes in front of its own ([#771](https://github.com/OlliL/ZEUS-WEGA/issues/771)).
+- **libc** `lsearch`: keys with a byte 0 in them, such as small numbers, no longer make it run past the table ([#770](https://github.com/OlliL/ZEUS-WEGA/issues/770)).
+- **libc** `malloc`: a block that fills new memory to its end no longer destroys the list of the blocks; before, a later call could end with a memory fault or never ([#815](https://github.com/OlliL/ZEUS-WEGA/issues/815)).
+- **libc** `mdmctl`: after a failure `errno` is the error ([#473](https://github.com/OlliL/ZEUS-WEGA/issues/473)).
+- **libc** `perror`: the error 38 has its text, "Text segment number too big" ([#731](https://github.com/OlliL/ZEUS-WEGA/issues/731)).
+- **libc** `printf`: with `%05d` the sign of a negative number stands in front of the zeros: `-0042`, before `00-42` ([#772](https://github.com/OlliL/ZEUS-WEGA/issues/772)). Nothing changes in use: [#174](https://github.com/OlliL/ZEUS-WEGA/issues/174).
+- **libc** `putc`: writing to a stream opened for reading is reported as an error ([#836](https://github.com/OlliL/ZEUS-WEGA/issues/836)).
+- **libc** `setpgrp`: in segmented programs it makes a process group; before, it only returned the old one ([#475](https://github.com/OlliL/ZEUS-WEGA/issues/475)).
+- **libc** `signal`: returns SIG_DFL when the action has run and the signal is back at its default; an illegal signal gives `EINVAL` ([#240](https://github.com/OlliL/ZEUS-WEGA/issues/240)).
+- **libc** `ssignal`: the signals 1 to 3 no longer overwrite other variables ([#769](https://github.com/OlliL/ZEUS-WEGA/issues/769)).
+- **libc** `symscan`: a name of more than 8 characters is compared, not only its length ([#170](https://github.com/OlliL/ZEUS-WEGA/issues/170), [#204](https://github.com/OlliL/ZEUS-WEGA/issues/204)).
+- **libc** `tzset`: without `TZ` zones east of Greenwich no longer end the program with a memory fault ([#586](https://github.com/OlliL/ZEUS-WEGA/issues/586)), zones 10 hours and more west of it are right ([#632](https://github.com/OlliL/ZEUS-WEGA/issues/632)).
+- **libc** `wait`: in segmented programs the status is stored in a global variable too ([#474](https://github.com/OlliL/ZEUS-WEGA/issues/474)).
 - **libc**: `printf` prints the sign of a negative number only where one is printed; before, a `-` could appear in front of `%s` or `%c` ([#543](https://github.com/OlliL/ZEUS-WEGA/issues/543)).
 - **libc**: `malloc` keeps off memory another part of the program has taken with `sbrk` ([#561](https://github.com/OlliL/ZEUS-WEGA/issues/561)).
 - **libc**: `libc.a` is an ordinary archive of `ar`, also in its fill byte ([#171](https://github.com/OlliL/ZEUS-WEGA/issues/171)).
+- **libcisam**: closing a file frees that file, whichever was used last ([#19](https://github.com/OlliL/ZEUS-WEGA/issues/19)); `isperror` has the texts of `EFNAME` and `ENOLOK` ([#20](https://github.com/OlliL/ZEUS-WEGA/issues/20)); no byte 0 in the message of a fatal error ([#18](https://github.com/OlliL/ZEUS-WEGA/issues/18)).
+- **libcurses**: `scanw`, `wscanw` store all items, not only the first ([#602](https://github.com/OlliL/ZEUS-WEGA/issues/602)); programs with `mvscanw`, `mvwscanw` link ([#603](https://github.com/OlliL/ZEUS-WEGA/issues/603)); `delch` draws the rest of the line at the next refresh ([#601](https://github.com/OlliL/ZEUS-WEGA/issues/601)); `unctrl` of `curses(3)` is in `curses.h` ([#781](https://github.com/OlliL/ZEUS-WEGA/issues/781)).
+- **libdm**: programs link again ([#605](https://github.com/OlliL/ZEUS-WEGA/issues/605)); `read` from the terminal stores bytes, not words ([#607](https://github.com/OlliL/ZEUS-WEGA/issues/607)), and works segmented ([#606](https://github.com/OlliL/ZEUS-WEGA/issues/606)); `symscan` compares long names, not only their length ([#608](https://github.com/OlliL/ZEUS-WEGA/issues/608)).
+- **libm** `exp`: works up to 709.78, before to 709 ([#51](https://github.com/OlliL/ZEUS-WEGA/issues/51)).
+- **libmp**: `mout`, `omout` and `fmout` no longer end segmented programs with a memory fault ([#777](https://github.com/OlliL/ZEUS-WEGA/issues/777)); `fmin` leaves the character behind a number in its file ([#837](https://github.com/OlliL/ZEUS-WEGA/issues/837)); a dividend of 0 no longer reads foreign memory ([#46](https://github.com/OlliL/ZEUS-WEGA/issues/46)).
+- **libp**: PLZ programs that call `BGETSEQ` or `BPUTSEQ` no longer run on into other code ([#782](https://github.com/OlliL/ZEUS-WEGA/issues/782)).
+- **libPW**: `regcmp` takes more than six parts (segmented: three) ([#50](https://github.com/OlliL/ZEUS-WEGA/issues/50)); `regex` stores more values than fit into the registers ([#49](https://github.com/OlliL/ZEUS-WEGA/issues/49)); `xfree` joins free blocks properly ([#47](https://github.com/OlliL/ZEUS-WEGA/issues/47)), and `xalloc` knows the end of its memory in segmented programs ([#48](https://github.com/OlliL/ZEUS-WEGA/issues/48)).
+- **libPW**: `userdir` returns the login directory, not the comment field ([#778](https://github.com/OlliL/ZEUS-WEGA/issues/778)); `xlink`, `xunlink`, `logname`, `lockit` and `xcreat` work in segmented programs ([#779](https://github.com/OlliL/ZEUS-WEGA/issues/779)). `regex(3)` names the variable `__loc1` as the library does ([#780](https://github.com/OlliL/ZEUS-WEGA/issues/780)).
+- **libscreen**: `pagefor` shows every line at the change of a page ([#21](https://github.com/OlliL/ZEUS-WEGA/issues/21)); `help` puts the cursor back also when the screen could not be saved ([#23](https://github.com/OlliL/ZEUS-WEGA/issues/23)).
+- **libtermlib**: any number of `tgetent` calls with `tc=` in the entry ([#45](https://github.com/OlliL/ZEUS-WEGA/issues/45)); a `tc=` without a colon behind it no longer reads foreign memory ([#27](https://github.com/OlliL/ZEUS-WEGA/issues/27)); an entry that names itself ends with the message "Infinite tc= loop", not with a memory fault.
 
 ### zeus: src/zeus, the sources only ZEUS has
 
