@@ -20,7 +20,6 @@
 #
 #   make checkall [NAME=n] [PATCH=file|ref]  the build of both systems on a copy of the files in git (tools/checkall.sh -b; a variant: increment 105)
 #   make checkall-full WHY='REASON'  the same and all corpora on that build
-#   make checkall-nocache  the same, the corpora without their store (now and then: checks the cache itself)
 #   make wbin [SYS=zeus]  the tools and the root of the build in SELF (tools/selfbuild.sh): SELF/hbin (all tools, for the PATH), SELF/boot.SYS
 #   make src [SYS=zeus]   the same, then ../src in the working tree
 #
@@ -97,17 +96,14 @@ nativebuild:
 
 # checkall: the build check (-b), the normal case; checkall-full WHY='...': with all corpora (which one when: HOWTO_reconstruct.md, chapter 8)
 checkall:
-	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh -b
+	CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh -b
 
 checkall-full:
-	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" CHECK_FULL="$(WHY)" sh tools/checkall.sh
-
-checkall-nocache:
-	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" CORPUS_NOCACHE=1 CHECK_FULL="$(WHY)" sh tools/checkall.sh
+	CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" CHECK_FULL="$(WHY)" sh tools/checkall.sh
 
 # the host builds with the sanitizers of clang on their corpora (tools/sanitize.sh; PROGS=...: only these corpora)
 sanitize:
-	WEGA=$(WEGAABS) sh tools/sanitize.sh $(PROGS)
+	sh tools/sanitize.sh $(PROGS)
 
 # the system of wbin and src: wega or zeus
 SYS = wega
@@ -132,4 +128,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: nativebuild release zeus-images zeus-images-test plz plzdriver yacc lex chkout lint1 gen release-test all checkall checkall-full checkall-nocache sanitize wbin src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: nativebuild release zeus-images zeus-images-test plz plzdriver yacc lex chkout lint1 gen release-test all checkall checkall-full sanitize wbin src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack

@@ -1,4 +1,4 @@
-"""Corpus of at (host/recon/corpusrun.py): the original /usr/bin/at against the build (src/common/cmd/at.c: V7 at.c as ZEUS
+"""Corpus of at (host/recon/corpusrun.py): /usr/bin/at (src/common/cmd/at.c: V7 at.c as ZEUS
 3.21 has it, 1.4), on the cases of compare/at/tests.txt (host/recon/casefile.py): the man page (at.1) and the
 paths of the source. The guest clock is 600000000 (Thu Jan 5 1989, 05:40 local); the memo file goes to /usr/spool/at in
 the layer over the tree; the guest pids are fixed (the last field of the name is pid % 100)."""
@@ -13,7 +13,6 @@ import casefile  # noqa: E402
 NAME = 'at'
 ORIG = 'usr/bin/at'
 PROG = 'at'
-CANDIDATES = {'wega': 'src/common/cmd/at'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

@@ -1,0 +1,837 @@
+== create-fails
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/ex2.13preserve: exit=1
+ -- stderr
+ /usr/preserve/Exaaa00100: No space left on device
+step 4 /usr/lib/ex2.13preserve: exit=0
+step 5 ls: exit=0
+ 
+ /tmp:
+ Ex00001
+ 
+ /usr/preserve:
+file 644 buf
+ 000000  23c3 1ef0 0000 0003 6600 0000 0000 0000  #.......f.......
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+\ 126 lines more, as the 5 above over and over
+ 000a30  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== ex (wega)
+host 0: exit=0
+step 1 ex: exit=0
+~\x1b=7 "a" 2 lines, 18 characters\x0d
+~:$a\x0d
+~added\x0d
+~.\x0d
+~:preserve\x0d
+~\x1bG4File preserved.\x1bG0\x0d
+~:q!\x0d
+step 2 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Jan  5 05:40:00 1989\x0d
+~A copy of an editor buffer of your file "a"\x0d
+~was saved when your phone was hung up.\x0d
+~This buffer can be retrieved using the "recover" command of the editor.\x0d
+~An easy way to do this is to give the command "ex -r a".\x0d
+~This works for "edit" and "vi" also.\x0d
+~\x0d
+~\x0d
+~/tmp:\x0d
+~\x0d
+~/usr/preserve:\x0d
+~Exaaa24051\x0d
+step 3 sh: exit=0
+~"a" [Dated: Thu Jan  5 05:40:00] 3 lines, 24 characters\x0d
+~line one\x0d
+~\x0dline two\x0d
+~\x0dadded\x0d
+~\x0d"b" [New file] 3 lines, 24 characters\x0d
+step 4 cat: exit=0
+~line one\x0d
+~line two\x0d
+~added\x0d
+file 644 a as given
+file 644 b
+ line one
+ line two
+ added
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "a"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r a".
+ This works for "edit" and "vi" also.
+ 
+== ex (zeus)
+host 0: exit=0
+step 1 ex: exit=0
+~P8: Unknown terminal type\x0d
+~"a" 2 lines, 18 characters\x0d
+~:$a\x0d
+~added\x0d
+~.\x0d
+~:preserve\x0d
+~File preserved.\x0d
+~:q!\x0d
+step 2 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Jan  5 02:40:00 1989\x0d
+~A copy of an editor buffer of your file "a"\x0d
+~was saved when your phone was hung up.\x0d
+~This buffer can be retrieved using the "recover" command of the editor.\x0d
+~An easy way to do this is to give the command "ex -r a".\x0d
+~This works for "edit" and "vi" also.\x0d
+~\x0d
+~\x0d
+~/tmp:\x0d
+~\x0d
+~/usr/preserve:\x0d
+~Exaaa24051\x0d
+step 3 sh: exit=0
+~"a" [Dated: Thu Jan  5 02:40:00] 3 lines, 24 characters\x0d
+~line one\x0d
+~\x0dline two\x0d
+~\x0dadded\x0d
+~\x0d"b" [New file] 3 lines, 24 characters\x0d
+step 4 cat: exit=0
+~line one\x0d
+~line two\x0d
+~added\x0d
+file 644 a as given
+file 644 b
+ line one
+ line two
+ added
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "a"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r a".
+ This works for "edit" and "vi" also.
+ 
+== format
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/ex2.13preserve: exit=1
+ -- stderr
+ Buffer format error
+host 3: exit=0
+step 4 /usr/lib/ex2.13preserve: exit=1
+ -- stderr
+ Buffer format error
+host 5: exit=0
+step 6 /usr/lib/ex2.13preserve: exit=1
+ -- stderr
+ Buffer format error
+host 7: exit=0
+step 8 /usr/lib/ex2.13preserve: exit=1
+ -- stderr
+ Buffer format error
+file 644 buf
+ 000000  23c3 1ef0 0033 0003 6600 0000 0000 0000  #....3..f.......
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== names (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/ex2.13preserve: exit=0
+step 3 ls: exit=0
+ Exaaa00100
+ Exaab00100
+ Exaac00100
+ Exaad00100
+ Exaae00100
+ Exaaf00100
+ Exaag00100
+ Exaah00100
+ Exaai00100
+ Exaaj00100
+ Exaak00100
+ Exaal00100
+ Exaam00100
+ Exaan00100
+ Exaao00100
+ Exaap00100
+ Exaaq00100
+ Exaar00100
+ Exaas00100
+ Exaat00100
+ Exaau00100
+ Exaav00100
+ Exaaw00100
+ Exaax00100
+ Exaay00100
+ Exaaz00100
+ Exaba00100
+ Exabb00100
+file 644 buf
+ 000000  23c3 1ef0 0032 0003 6600 0000 0000 0000  #....2..f.......
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/preserve/Exaaa00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaab00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaac00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaad00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaae00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaf00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaag00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaah00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaai00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaj00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaak00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaal00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaam00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaan00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaao00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaap00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaq00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaar00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaas00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaat00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaau00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaav00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaw00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaax00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaay00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaz00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaba00100 as L/usr/preserve/Exaaa00100 given
+file 600 /usr/preserve/Exabb00100 as buf
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "f"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r f".
+ This works for "edit" and "vi" also.
+ 
+== names (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/ex2.13preserve: exit=0
+step 3 ls: exit=0
+ Exaaa00100
+ Exaab00100
+ Exaac00100
+ Exaad00100
+ Exaae00100
+ Exaaf00100
+ Exaag00100
+ Exaah00100
+ Exaai00100
+ Exaaj00100
+ Exaak00100
+ Exaal00100
+ Exaam00100
+ Exaan00100
+ Exaao00100
+ Exaap00100
+ Exaaq00100
+ Exaar00100
+ Exaas00100
+ Exaat00100
+ Exaau00100
+ Exaav00100
+ Exaaw00100
+ Exaax00100
+ Exaay00100
+ Exaaz00100
+ Exaba00100
+ Exabb00100
+file 644 buf
+ 000000  23c3 1ef0 0032 0003 6600 0000 0000 0000  #....2..f.......
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/preserve/Exaaa00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaab00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaac00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaad00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaae00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaf00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaag00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaah00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaai00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaj00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaak00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaal00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaam00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaan00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaao00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaap00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaq00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaar00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaas00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaat00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaau00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaav00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaw00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaax00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaay00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaaz00100 as L/usr/preserve/Exaaa00100 given
+file 644 /usr/preserve/Exaba00100 as L/usr/preserve/Exaaa00100 given
+file 600 /usr/preserve/Exabb00100 as buf
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "f"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r f".
+ This works for "edit" and "vi" also.
+ 
+== no-room
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/ex2.13preserve: exit=1
+ -- stderr
+ /usr/preserve/Exaaa00100: No space left on device
+step 4 /usr/lib/ex2.13preserve: exit=0
+step 5 ls: exit=0
+ 
+ /tmp:
+ Ex00001
+ 
+ /usr/preserve:
+file 644 buf
+ 000000  23c3 1ef0 0000 0003 6600 0000 0000 0000  #.......f.......
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+\ 126 lines more, as the 5 above over and over
+ 000a30  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== not-super-user
+step 0 /usr/lib/ex2.13preserve: exit=1
+ -- stderr
+ NOT super user
+== read-error
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/ex2.13preserve: exit=1
+step 4 /usr/lib/ex2.13preserve: exit=0
+ -- stderr
+ Buffer read error: I/O error
+step 5 ls: exit=0
+ 
+ /tmp:
+ Ex00001
+ 
+ /usr/preserve:
+file 644 buf
+ 000000  23c3 1ef0 0000 0003 6600 0000 0000 0000  #.......f.......
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+\ 126 lines more, as the 5 above over and over
+ 000a30  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== root-tmp
+host 0: exit=0
+step 1 /usr/lib/ex2.13preserve: exit=0
+== stdin (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=undefined
+ total 2
+ -rw------- 1 hans     system     
+step 4 sh: exit=0
+ == /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "/usr/hans/file"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r /usr/hans/file".
+ This works for "edit" and "vi" also.
+ 
+ 
+ /tmp:
+ 
+ /usr/preserve:
+ Exaaa24051
+file 644 buf
+ 000000  23c3 1ef0 0032 0003 2f75 7372 2f68 616e  #....2../usr/han
+ 000010  732f 6669 6c65 0000 0000 0000 0000 0000  s/file..........
+ 000020  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 600 /usr/preserve/Exaaa24051 as buf
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "/usr/hans/file"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r /usr/hans/file".
+ This works for "edit" and "vi" also.
+ 
+== stdin (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=undefined
+ total 2
+ -rw------- 1 hans     system     
+step 4 sh: exit=0
+ == /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "/usr/hans/file"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r /usr/hans/file".
+ This works for "edit" and "vi" also.
+ 
+ 
+ /tmp:
+ 
+ /usr/preserve:
+ Exaaa24051
+file 644 buf
+ 000000  23c3 1ef0 0032 0003 2f75 7372 2f68 616e  #....2../usr/han
+ 000010  732f 6669 6c65 0000 0000 0000 0000 0000  s/file..........
+ 000020  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 600 /usr/preserve/Exaaa24051 as buf
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "/usr/hans/file"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r /usr/hans/file".
+ This works for "edit" and "vi" also.
+ 
+== stdin-empty
+step 0 /usr/lib/ex2.13preserve: exit=1
+ -- stderr
+ Buffer format error
+file 644 t.in as given
+== stdin-garbage
+step 0 /usr/lib/ex2.13preserve: exit=1
+ -- stderr
+ Buffer format error
+file 644 t.in as given
+== stdin-no-name (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+ == /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of yours was saved when your phone was hung up.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
+ This works for "edit" and "vi" also.
+ 
+ 
+ /tmp:
+ 
+ /usr/preserve:
+ Exaaa24051
+file 644 buf
+ 000000  23c3 1ef0 0032 0003 0000 0000 0000 0000  #....2..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 600 /usr/preserve/Exaaa24051 as buf
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of yours was saved when your phone was hung up.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
+ This works for "edit" and "vi" also.
+ 
+== stdin-no-name (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+ == /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of yours was saved when your phone was hung up.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
+ This works for "edit" and "vi" also.
+ 
+ 
+ /tmp:
+ 
+ /usr/preserve:
+ Exaaa24051
+file 644 buf
+ 000000  23c3 1ef0 0032 0003 0000 0000 0000 0000  #....2..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 600 /usr/preserve/Exaaa24051 as buf
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of yours was saved when your phone was hung up.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
+ This works for "edit" and "vi" also.
+ 
+== stdin-unknown-user
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/ex2.13preserve: exit=0
+step 3 ls: exit=0
+ Exaaa00100
+file 644 buf
+ 000000  23c3 1ef0 004d 0003 6600 0000 0000 0000  #....M..f.......
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 600 /usr/preserve/Exaaa00100 as buf
+== tmp (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /usr/lib/ex2.13preserve: exit=0
+step 8 sh: exit=0
+ == /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of yours was saved when the system went down.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "one"
+ was saved when the system went down.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r one".
+ This works for "edit" and "vi" also.
+ 
+ == /usr/spool/mail/root
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "two"
+ was saved when the system went down.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r two".
+ This works for "edit" and "vi" also.
+ 
+ 
+ /tmp:
+ Ex00004
+ Ex00006
+ Ey
+ Rx00005
+ 
+ /usr/preserve:
+ Exaaa00100
+ Exaab00100
+ Exaac00100
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 600 /usr/preserve/Exaaa00100
+ 000000  23c3 1ef0 0032 0003 4c4f 5354 0000 0000  #....2..LOST....
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
+ 000210  6620 6320 7465 7874 206f 6620 6320 7465  f c text of c te
+ 000220  7874 206f 6620 6320 7465 7874 206f 6620  xt of c text of 
+ 000230  6320 7465 7874 206f 6620 6320 7465 7874  c text of c text
+ 000240  206f 6620 6320 7465 7874 206f 6620 6320   of c text of c 
+ 000250  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
+ 000260  6620 6320                                f c 
+file 600 /usr/preserve/Exaab00100
+ 000000  23c3 1ef0 0000 0003 7477 6f00 0000 0000  #.......two.....
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6220 7465 7874 206f  text of b text o
+ 000210  6620 6220 7465 7874 206f 6620 6220 7465  f b text of b te
+ 000220  7874 206f 6620 6220 7465 7874 206f 6620  xt of b text of 
+ 000230  6220 7465 7874 206f 6620 6220 7465 7874  b text of b text
+ 000240  206f 6620 6220 7465 7874 206f 6620 6220   of b text of b 
+ 000250  7465 7874 206f 6620 6220 7465 7874 206f  text of b text o
+ 000260  6620 6220                                f b 
+file 600 /usr/preserve/Exaac00100
+ 000000  23c3 1ef0 0032 0003 6f6e 6500 0000 0000  #....2..one.....
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of yours was saved when the system went down.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "one"
+ was saved when the system went down.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r one".
+ This works for "edit" and "vi" also.
+ 
+file 664 /usr/spool/mail/root
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "two"
+ was saved when the system went down.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r two".
+ This works for "edit" and "vi" also.
+ 
+== tmp (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /usr/lib/ex2.13preserve: exit=0
+step 8 sh: exit=0
+ == /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of yours was saved when the system went down.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "one"
+ was saved when the system went down.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r one".
+ This works for "edit" and "vi" also.
+ 
+ == /usr/spool/mail/root
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "two"
+ was saved when the system went down.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r two".
+ This works for "edit" and "vi" also.
+ 
+ 
+ /tmp:
+ Ex00004
+ Ex00006
+ Ey
+ Rx00005
+ 
+ /usr/preserve:
+ Exaaa00100
+ Exaab00100
+ Exaac00100
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 600 /usr/preserve/Exaaa00100
+ 000000  23c3 1ef0 0032 0003 4c4f 5354 0000 0000  #....2..LOST....
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
+ 000210  6620 6320 7465 7874 206f 6620 6320 7465  f c text of c te
+ 000220  7874 206f 6620 6320 7465 7874 206f 6620  xt of c text of 
+ 000230  6320 7465 7874 206f 6620 6320 7465 7874  c text of c text
+ 000240  206f 6620 6320 7465 7874 206f 6620 6320   of c text of c 
+ 000250  7465 7874 206f 6620 6320 7465 7874 206f  text of c text o
+ 000260  6620 6320                                f c 
+file 600 /usr/preserve/Exaab00100
+ 000000  23c3 1ef0 0000 0003 7477 6f00 0000 0000  #.......two.....
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6220 7465 7874 206f  text of b text o
+ 000210  6620 6220 7465 7874 206f 6620 6220 7465  f b text of b te
+ 000220  7874 206f 6620 6220 7465 7874 206f 6620  xt of b text of 
+ 000230  6220 7465 7874 206f 6620 6220 7465 7874  b text of b text
+ 000240  206f 6620 6220 7465 7874 206f 6620 6220   of b text of b 
+ 000250  7465 7874 206f 6620 6220 7465 7874 206f  text of b text o
+ 000260  6620 6220                                f b 
+file 600 /usr/preserve/Exaac00100
+ 000000  23c3 1ef0 0032 0003 6f6e 6500 0000 0000  #....2..one.....
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000080  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000210  6620 6120 7465 7874 206f 6620 6120 7465  f a text of a te
+ 000220  7874 206f 6620 6120 7465 7874 206f 6620  xt of a text of 
+ 000230  6120 7465 7874 206f 6620 6120 7465 7874  a text of a text
+ 000240  206f 6620 6120 7465 7874 206f 6620 6120   of a text of a 
+ 000250  7465 7874 206f 6620 6120 7465 7874 206f  text of a text o
+ 000260  6620 6120                                f a 
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of yours was saved when the system went down.
+ No name was associated with this buffer so it has been named "LOST".
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r ".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "one"
+ was saved when the system went down.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r one".
+ This works for "edit" and "vi" also.
+ 
+file 664 /usr/spool/mail/root
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "two"
+ was saved when the system went down.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r two".
+ This works for "edit" and "vi" also.
+ 

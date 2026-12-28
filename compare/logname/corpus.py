@@ -1,4 +1,4 @@
-"""Corpus of logname (host/recon/corpusrun.py): the original /usr/bin/logname against the build (src/common/cmd/logname), on the cases of
+"""Corpus of logname (host/recon/corpusrun.py): /usr/bin/logname (src/common/cmd/logname), on the cases of
 compare/logname/tests.txt (host/recon/casefile.py): the man page (logname.1) and every message, option and path of the source (System III logname.c with the WEGA message, ccv1, libPW)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'logname'
 ORIG = 'usr/bin/logname'
 PROG = 'logname'
-CANDIDATES = {'wega': 'src/common/cmd/logname'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

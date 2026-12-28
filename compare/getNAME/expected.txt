@@ -1,0 +1,46 @@
+== end-of-file
+step 0 getNAME: exit=0
+ .TH C 1	c \- last
+file 644 c.1 as given
+== lower-case
+step 0 getNAME: exit=0
+ .th A 1	a \- the first
+file 644 a.1 as given
+== missing
+step 0 getNAME: exit=1
+ -- stderr
+ nosuch: No such file or directory
+== no-sh
+step 0 getNAME: exit=0
+file 644 e.1 as given
+== no-th
+step 0 getNAME: exit=0
+file 644 d.1 as given
+== none
+step 0 getNAME: exit=0
+== other-macros
+step 0 getNAME: exit=0
+ .TH B 1 WEGA	.B b \- bold
+file 644 b.1 as given
+== page
+step 0 getNAME: exit=0
+ .TH LS 1	ls \- list contents of directory
+file 644 ls.1 as given
+== page-of-tree (wega)
+step 0 getNAME: exit=0
+ .TH GETNAME 1 WEGA	getNAME \- Ausgabe der Abschnitte NAME des Online-Manuals fuer whatis/apropos Datenbanken
+== page-of-tree (zeus)
+step 0 getNAME: exit=1
+ -- stderr
+ /usr/man/man1/getname.1: No such file or directory
+== several
+step 0 getNAME: exit=0
+ .TH LS 1	ls \- list
+ .TH C 1	c \- last
+file 644 c.1 as given
+file 644 ls.1 as given
+== t-flag
+step 0 getNAME: exit=1
+ -- stderr
+ -t: No such file or directory
+file 644 c.1 as given

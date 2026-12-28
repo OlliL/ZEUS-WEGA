@@ -1,0 +1,109 @@
+== all
+step 0 du: exit=0
+ 1	d/a
+ 6	d/b
+ 13	d/e/f
+ 1	d/e/g
+ 15	d/e
+ 1	d/h/i
+ 2	d/h
+ 25	d
+d 755 d
+d 755 d/e
+d 755 d/h
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/e/f as given
+file 644 d/e/g as given
+file 644 d/h/i as given
+== bad-option
+step 0 du: exit=2
+ -- stderr
+ usage: du [-ars] [name ...]
+== dash
+step 0 du: exit=0
+== default
+step 0 du: exit=0
+ 1	.
+== empty-dir
+host 0: exit=0
+step 1 du: exit=0
+ 1	d
+d 755 d
+== file
+step 0 du: exit=0
+file 644 f as given
+== file-a
+step 0 du: exit=0
+ 6	f
+file 644 f as given
+== link
+host 0: exit=0
+step 1 du: exit=0
+ 6	d/b
+ 7	d
+d 755 d
+file 644 d/a links=2 as given
+file 644 d/b links=2 as d/a given
+== missing
+step 0 du: exit=0
+== missing-r
+step 0 du: exit=0
+ -- stderr
+ du: bad status < nofile >
+== options-together
+step 0 du: exit=0
+ 1	d/a
+ 6	d/b
+ 13	d/e/f
+ 1	d/e/g
+ 1	d/h/i
+ 25	d
+d 755 d
+d 755 d/e
+d 755 d/h
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/e/f as given
+file 644 d/e/g as given
+file 644 d/h/i as given
+== several
+step 0 du: exit=0
+ 2	d
+d 755 d
+file 644 f as given
+file 644 g as given
+file 644 d/x as given
+== sum
+step 0 du: exit=0
+ 25	d
+d 755 d
+d 755 d/e
+d 755 d/h
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/e/f as given
+file 644 d/e/g as given
+file 644 d/h/i as given
+== tree
+step 0 du: exit=0
+ 15	d/e
+ 2	d/h
+ 25	d
+d 755 d
+d 755 d/e
+d 755 d/h
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/e/f as given
+file 644 d/e/g as given
+file 644 d/h/i as given
+== unreadable-dir
+host 0: exit=0
+step 1 du: exit=0
+ 0	d/sub
+ 1	d
+host 2: exit=0
+d 755 d
+d 755 d/sub
+file 644 d/sub/f as given

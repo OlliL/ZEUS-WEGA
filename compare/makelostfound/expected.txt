@@ -1,0 +1,44 @@
+== existing (wega)
+host 0: exit=0
+step 1 /etc/makelost+found: exit=0
+ make lost+found runs about 3 minutes for fs
+host 2: exit=0
+ drwx------
+ old
+d 755 fs
+d 700 fs/lost+found
+file 644 fs/lost+found/old
+ keep
+== new (wega)
+host 0: exit=0
+step 1 /etc/makelost+found: exit=0
+ make lost+found runs about 3 minutes for fs
+host 2: exit=0
+ 0
+ drwxr-x---
+d 755 fs
+d 750 fs/lost+found
+== no-argument (wega)
+step 0 /etc/makelost+found: exit=0
+== no-directory (wega)
+step 0 /etc/makelost+found: exit=1
+ make lost+found runs about 3 minutes for nodir
+ -- stderr
+ mkdir: cannot access nodir/.
+ nodir/lost+found: No such file or directory
+ nodir/lost+found/Z158: No such file or directory
+== several (wega)
+host 0: exit=0
+step 1 /etc/makelost+found: exit=0
+ make lost+found runs about 3 minutes for fs1
+ make lost+found runs about 3 minutes for fs2
+d 755 fs1
+d 755 fs2
+d 750 fs1/lost+found
+d 750 fs2/lost+found
+== user (wega)
+host 0: exit=0
+step 1 /etc/makelost+found: exit=1
+ -- stderr
+ /etc/makelost+found: /etc/makelost+found: cannot execute
+d 755 fs

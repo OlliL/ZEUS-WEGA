@@ -1,0 +1,43 @@
+== all-same
+step 0 upost: exit=undefined
+file 644 f as given
+== bad-option
+step 0 upost: exit=undefined
+ -d: 0 < d < 10
+file 644 f as given
+== big
+step 0 upost: exit=undefined
+ a1	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ a2	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ a3	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ a4	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ a5	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ a6	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ a7	yyyy
+file 644 f as given
+== digit-option
+step 0 upost: exit=undefined
+ a	1
+file 644 f as given
+== no-tab
+step 0 upost: exit=undefined
+ a	1
+file 644 f as given
+== nofile
+step 0 upost: exit=undefined
+ read error
+== two-files
+step 0 upost: exit=undefined
+ a	1
+ b	2
+ c	4
+file 644 f as given
+file 644 g as given
+== unique
+step 0 upost: exit=undefined
+ a	1 x
+ c	4 w
+file 644 f as given
+== usage
+step 0 upost: exit=undefined
+ Usage: cpost [-d] file1 file2 ...

@@ -1,4 +1,4 @@
-"""Corpus of cron (host/recon/corpusrun.py): the original /etc/cron against the build (src/common/cmd/cron.c: System III cron.c
+"""Corpus of cron (host/recon/corpusrun.py): /etc/cron (src/common/cmd/cron.c: System III cron.c
 with the WEGA SCCS line, ccv0 with -H, libc-v1.a), on the cases of compare/cron/tests.txt (host/recon/casefile.py): the
 man page (cron.M) and the source: the table /usr/lib/crontab of the case, its log /usr/lib/cronlog, the commands it starts.
 The daemon is started and killed in one shell step (machine: pids; compare/README.md, section 8)."""
@@ -12,7 +12,6 @@ import casefile  # noqa: E402
 NAME = 'cron'
 ORIG = 'etc/cron'
 PROG = 'cron'
-CANDIDATES = {'wega': 'src/common/cmd/cron'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 ROOT_WRITES = ['usr/lib/cronlog']	# ZEUS's tree has none

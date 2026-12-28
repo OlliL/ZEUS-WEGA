@@ -1,0 +1,747 @@
+== ba
+step 0 nl: exit=0
+      1	first
+      2	second
+      3	
+      4	fourth
+ 
+       	header line
+ 
+      1	body one
+      2	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== bad-format
+step 0 nl: exit=1
+ INVALID OPTION (-nxx) - PROCESSING TERMINATED
+file 644 t.in as given
+== bad-number
+step 0 nl: exit=1
+ INVALID OPTION (-vx) - PROCESSING TERMINATED
+file 644 t.in as given
+== bad-option
+step 0 nl: exit=1
+ INVALID OPTION (-q) - PROCESSING TERMINATED
+file 644 t.in as given
+== big-numbers
+step 0 nl: exit=0
+ 998	a
+ 999	b
+ 000	c
+step 1 nl: exit=0
+ 98    	a
+ 1098  	b
+ 2098  	c
+step 2 nl: exit=0
+ 0008	a
+ 0009	b
+ 0010	c
+file 644 t.in as given
+== bn
+step 0 nl: exit=0
+       	first
+       	second
+       	
+       	fourth
+ 
+       	header line
+ 
+       	body one
+       	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== bp
+step 0 nl: exit=0
+       	first
+       	second
+       	
+       	fourth
+ 
+       	header line
+ 
+      1	body one
+      2	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== d
+step 0 nl: exit=1
+ INVALID OPTION (-d#:) - PROCESSING TERMINATED
+file 644 t.in as given
+== default
+step 0 nl: exit=0
+      1	first
+      2	second
+       	
+      3	fourth
+ 
+       	header line
+ 
+      1	body one
+      2	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== empty-numbers
+step 0 nl: exit=0
+      1	first 1
+ 
+       	Head one
+       	head two
+       	
+ 
+      1	body one
+      2	aab
+ 
+       	Foot one
+       	foot two
+step 1 nl: exit=0
+      1first 1
+ 
+       Head one
+       head two
+       
+ 
+      1body one
+      2aab
+ 
+       Foot one
+       foot two
+file 644 t.in as given
+== footer-body-types
+step 0 nl: exit=0
+      1	first 1
+ 
+       	Head one
+       	head two
+       	
+ 
+      1	body one
+      2	aab
+ 
+       	Foot one
+       	foot two
+step 1 nl: exit=0
+      1	first 1
+ 
+       	Head one
+       	head two
+       	
+ 
+      1	body one
+      2	aab
+ 
+      3	Foot one
+      4	foot two
+step 2 nl: exit=0
+      1	first 1
+ 
+       	Head one
+       	head two
+       	
+ 
+      1	body one
+      2	aab
+ 
+       	Foot one
+       	foot two
+step 3 nl: exit=0
+      1	first 1
+ 
+       	Head one
+       	head two
+       	
+ 
+      1	body one
+      2	aab
+ 
+       	Foot one
+       	foot two
+step 4 nl: exit=0
+      1	first 1
+ 
+       	Head one
+       	head two
+       	
+ 
+      1	body one
+      2	aab
+ 
+       	Foot one
+       	foot two
+file 644 t.in as given
+== header-footer
+step 0 nl: exit=0
+      1	first
+      2	second
+       	
+      3	fourth
+ 
+      1	header line
+ 
+      2	body one
+      3	body two
+ 
+      4	footer
+      5	
+      6	last
+file 644 t.in as given
+== header-types
+step 0 nl: exit=0
+      1	first 1
+ 
+       	Head one
+       	head two
+       	
+ 
+      1	body one
+      2	aab
+ 
+       	Foot one
+       	foot two
+step 1 nl: exit=0
+      1	first 1
+ 
+      1	Head one
+      2	head two
+       	
+ 
+      3	body one
+      4	aab
+ 
+       	Foot one
+       	foot two
+step 2 nl: exit=0
+      1	first 1
+ 
+      1	Head one
+      2	head two
+      3	
+ 
+      4	body one
+      5	aab
+ 
+       	Foot one
+       	foot two
+step 3 nl: exit=0
+      1	first 1
+ 
+       	Head one
+       	head two
+       	
+ 
+      1	body one
+      2	aab
+ 
+       	Foot one
+       	foot two
+step 4 nl: exit=0
+       	first 1
+ 
+      1	Head one
+       	head two
+       	
+ 
+       	body one
+       	aab
+ 
+      2	Foot one
+       	foot two
+step 5 nl: exit=0
+       	first 1
+ 
+      1	Head one
+      2	head two
+       	
+ 
+      3	body one
+       	aab
+ 
+      4	Foot one
+      5	foot two
+file 644 t.in as given
+== invalid-options
+step 0 nl: exit=1
+ INVALID HEADER OPTION (-hx) - PROCESSING TERMINATED
+step 1 nl: exit=1
+ INVALID BODY OPTION (-bx) - PROCESSING TERMINATED
+step 2 nl: exit=1
+ INVALID FOOTER OPTION (-fx) - PROCESSING TERMINATED
+step 3 nl: exit=1
+ INVALID OPTION (-px) - PROCESSING TERMINATED
+step 4 nl: exit=1
+ INVALID OPTION (-nlx) - PROCESSING TERMINATED
+step 5 nl: exit=1
+ INVALID OPTION (-nrx) - PROCESSING TERMINATED
+step 6 nl: exit=1
+ INVALID OPTION (-i1x) - PROCESSING TERMINATED
+step 7 nl: exit=1
+ INVALID OPTION (-w-1) - PROCESSING TERMINATED
+step 8 nl: exit=1
+ INVALID OPTION (-l.) - PROCESSING TERMINATED
+file 644 t.in as given
+== l
+step 0 nl: exit=0
+      1	first
+      2	second
+       	
+      3	fourth
+ 
+       	header line
+ 
+      1	body one
+      2	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== missing
+step 0 nl: exit=1
+ CANNOT OPEN FILE nofile
+file 644 t.in as given
+== nln
+step 0 nl: exit=0
+ 1     	first
+ 2     	second
+       	
+ 3     	fourth
+ 
+       	header line
+ 
+ 1     	body one
+ 2     	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== nrn
+step 0 nl: exit=0
+      1	first
+      2	second
+       	
+      3	fourth
+ 
+       	header line
+ 
+      1	body one
+      2	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== nrz
+step 0 nl: exit=0
+ 000001	first
+ 000002	second
+       	
+ 000003	fourth
+ 
+       	header line
+ 
+ 000001	body one
+ 000002	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== p
+step 0 nl: exit=0
+      1	first
+      2	second
+       	
+      3	fourth
+ 
+       	header line
+ 
+      4	body one
+      5	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== re-characters
+step 0 nl: exit=0
+      1	ab
+      2	b
+      3	aaab
+      4	a.b
+       	*a
+       	xyz
+      5	a$b
+step 1 nl: exit=0
+       	ab
+       	b
+      1	aaab
+      2	a.b
+       	*a
+       	xyz
+      3	a$b
+step 2 nl: exit=0
+       	ab
+       	b
+       	aaab
+      1	a.b
+       	*a
+       	xyz
+       	a$b
+step 3 nl: exit=0
+       	ab
+       	b
+       	aaab
+       	a.b
+      1	*a
+       	xyz
+       	a$b
+step 4 nl: exit=0
+      1	ab
+      2	b
+      3	aaab
+      4	a.b
+       	*a
+       	xyz
+      5	a$b
+step 5 nl: exit=0
+       	ab
+       	b
+       	aaab
+       	a.b
+       	*a
+      1	xyz
+       	a$b
+step 6 nl: exit=0
+       	ab
+       	b
+       	aaab
+       	a.b
+       	*a
+       	xyz
+      1	a$b
+step 7 nl: exit=0
+       	ab
+      1	b
+       	aaab
+       	a.b
+       	*a
+       	xyz
+       	a$b
+step 8 nl: exit=0
+      1	ab
+      2	b
+      3	aaab
+       	a.b
+       	*a
+       	xyz
+       	a$b
+step 9 nl: exit=0
+       	ab
+       	b
+       	aaab
+       	a.b
+       	*a
+       	xyz
+       	a$b
+file 644 t.in as given
+== re-classes
+step 0 nl: exit=0
+      1	abc
+       	123
+      2	a-c
+       	x9y
+       	-
+      3	aabbz
+step 1 nl: exit=0
+      1	abc
+      2	123
+      3	a-c
+      4	x9y
+      5	-
+      6	aabbz
+step 2 nl: exit=0
+       	abc
+      1	123
+       	a-c
+       	x9y
+      2	-
+       	aabbz
+step 3 nl: exit=0
+       	abc
+       	123
+      1	a-c
+      2	x9y
+      3	-
+       	aabbz
+step 4 nl: exit=0
+       	abc
+       	123
+       	a-c
+       	x9y
+       	-
+       	aabbz
+step 5 nl: exit=0
+       	abc
+       	123
+       	a-c
+       	x9y
+       	-
+      1	aabbz
+step 6 nl: exit=0
+      1	abc
+       	123
+       	a-c
+       	x9y
+       	-
+       	aabbz
+step 7 nl: exit=0
+       	abc
+       	123
+       	a-c
+       	x9y
+       	-
+      1	aabbz
+step 8 nl: exit=0
+       	abc
+       	123
+       	a-c
+       	x9y
+       	-
+      1	aabbz
+step 9 nl: exit=0
+       	abc
+       	123
+       	a-c
+       	x9y
+       	-
+       	aabbz
+file 644 t.in as given
+== re-counts
+step 0 nl: exit=0
+      1	aab
+       	aaab
+       	ab
+       	{2}
+       	aaaaa
+step 1 nl: exit=0
+      1	aab
+      2	aaab
+       	ab
+       	{2}
+       	aaaaa
+step 2 nl: exit=0
+      1	aab
+       	aaab
+      2	ab
+       	{2}
+       	aaaaa
+step 3 nl: exit=0
+       	aab
+      1	aaab
+       	ab
+       	{2}
+      2	aaaaa
+step 4 nl: exit=0
+       	aab
+      1	aaab
+       	ab
+       	{2}
+       	aaaaa
+step 5 nl: exit=0
+      1	aab
+      2	aaab
+       	ab
+       	{2}
+       	aaaaa
+step 6 nl: exit=0
+       	aab
+       	aaab
+       	ab
+       	{2}
+       	aaaaa
+step 7 nl: exit=0
+      1	aab
+      2	aaab
+      3	ab
+       	{2}
+       	aaaaa
+step 8 nl: exit=0
+       	aab
+       	aaab
+       	ab
+      1	{2}
+       	aaaaa
+file 644 t.in as given
+== re-end
+step 0 nl: exit=0
+       	ab
+       	b
+file 644 t.in as given
+== re-errors
+step 0 nl: exit=1
+ 41 This is the error code
+ Illegal Regular Expression
+step 1 nl: exit=1
+ 50 This is the error code
+ Illegal Regular Expression
+step 2 nl: exit=1
+ 50 This is the error code
+ Illegal Regular Expression
+step 3 nl: exit=1
+ 49 This is the error code
+ Illegal Regular Expression
+step 4 nl: exit=1
+ 49 This is the error code
+ Illegal Regular Expression
+step 5 nl: exit=1
+ 43 This is the error code
+ Illegal Regular Expression
+step 6 nl: exit=1
+ 42 This is the error code
+ Illegal Regular Expression
+step 7 nl: exit=1
+ 42 This is the error code
+ Illegal Regular Expression
+step 8 nl: exit=1
+ 16 This is the error code
+ Illegal Regular Expression
+step 9 nl: exit=1
+ 11 This is the error code
+ Illegal Regular Expression
+step 10 nl: exit=1
+ 44 This is the error code
+ Illegal Regular Expression
+step 11 nl: exit=1
+ 45 This is the error code
+ Illegal Regular Expression
+step 12 nl: exit=1
+ 46 This is the error code
+ Illegal Regular Expression
+step 13 nl: exit=1
+ 25 This is the error code
+ Illegal Regular Expression
+step 14 nl: exit=1
+ 25 This is the error code
+ Illegal Regular Expression
+file 644 t.in as given
+== re-groups
+step 0 nl: exit=0
+      1	abab
+       	abcd
+      2	ababab!
+       	ab*
+       	xx
+step 1 nl: exit=0
+       	abab
+       	abcd
+      1	ababab!
+       	ab*
+       	xx
+step 2 nl: exit=0
+       	abab
+       	abcd
+       	ababab!
+      1	ab*
+       	xx
+step 3 nl: exit=1
+ 42 This is the error code
+ Illegal Regular Expression
+step 4 nl: exit=0
+       	abab
+       	abcd
+       	ababab!
+       	ab*
+      1	xx
+file 644 t.in as given
+== s
+step 0 nl: exit=0
+      1:first
+      2:second
+       :
+      3:fourth
+ 
+       :header line
+ 
+      1:body one
+      2:body two
+ 
+       :footer
+       :
+       :last
+file 644 t.in as given
+== stdin
+step 0 nl: exit=0
+      1	first
+      2	second
+       	
+      3	fourth
+ 
+       	header line
+ 
+      1	body one
+      2	body two
+ 
+       	footer
+       	
+       	last
+file 644 in as given
+== v-digits
+step 0 nl: exit=0
+     90	first
+    100	second
+       	
+    110	fourth
+ 
+       	header line
+ 
+     90	body one
+    100	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== v-i
+step 0 nl: exit=0
+     10	first
+     15	second
+       	
+     20	fourth
+ 
+       	header line
+ 
+     10	body one
+     15	body two
+ 
+       	footer
+       	
+       	last
+file 644 t.in as given
+== w
+step 0 nl: exit=0
+   1	first
+   2	second
+    	
+   3	fourth
+ 
+    	header line
+ 
+   1	body one
+   2	body two
+ 
+    	footer
+    	
+    	last
+file 644 t.in as given

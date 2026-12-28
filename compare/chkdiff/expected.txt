@@ -1,0 +1,1018 @@
+== h (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 4a5,$
+ > five
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== h (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 4a5,$
+ > five
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== h-two-versions (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 2,$c2,$
+ < two
+ < three
+ ---
+ > TWO
+ > three
+ > four
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== h-two-versions (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 2,$c2,$
+ < two
+ < three
+ ---
+ > TWO
+ > three
+ > four
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== h-version (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 2,$c2,$
+ < two
+ < three
+ ---
+ > TWO
+ > three
+ > four
+ > five
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== h-version (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 2,$c2,$
+ < two
+ < three
+ ---
+ > TWO
+ > three
+ > four
+ > five
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== last (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 4a5
+ > five
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== last (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 4a5
+ > five
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== no-control-file (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ -- stderr
+ chkout: cannot open nofile+
+ diff: cannot open nofile
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== no-control-file (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ -- stderr
+ chkout: cannot open nofile+
+ diff: cannot open nofile
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== plus (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== plus (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== subdirectory (wega)
+step 0 /bin/chkin: exit=0
+host 1: exit=0
+step 2 chkdiff: exit=0
+ 1a2
+ > two
+d 755 d
+file 644 f
+ one
+ two
+file 444 d/f as given
+file 644 d/f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ .
+ &D
+== subdirectory (zeus)
+step 0 /bin/chkin: exit=0
+host 1: exit=0
+step 2 chkdiff: exit=0
+ 1a2
+ > two
+d 755 d
+file 644 f
+ one
+ two
+file 444 d/f as given
+file 644 d/f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ .
+ &D
+== two-versions (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 2c2
+ < two
+ ---
+ > TWO
+ 3a4
+ > four
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== two-versions (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 2c2
+ < two
+ ---
+ > TWO
+ 3a4
+ > four
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== unknown-version (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 0a1,5
+ > one
+ > TWO
+ > three
+ > four
+ > five
+ -- stderr
+ chkout: f: version 9.9 not found
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== unknown-version (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 0a1,5
+ > one
+ > TWO
+ > three
+ > four
+ > five
+ -- stderr
+ chkout: f: version 9.9 not found
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== usage-count (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== usage-count (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== usage-h-count (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== usage-h-count (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== usage-none (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== usage-none (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== usage-three-v (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== usage-three-v (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=1
+ Usage: chkdiff [-h] [-v rel.lev] [-v rel.lev] file
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== version (wega)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 2c2
+ < two
+ ---
+ > TWO
+ 3a4,5
+ > four
+ > five
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Thu Jan  5 05:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D
+== version (zeus)
+step 0 /bin/chkin: exit=0
+step 1 /bin/chkout: exit=0
+ 	Version 1.1
+ 	3 lines
+host 2: exit=0
+step 3 /bin/chkin: exit=0
+host 4: exit=0
+step 5 chkdiff: exit=0
+ 2c2
+ < two
+ ---
+ > TWO
+ 3a4,5
+ > four
+ > five
+file 644 f
+ one
+ TWO
+ three
+ four
+ five
+file 644 f+
+ &R
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C first
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Thu Jan  5 02:40:00 1989
+ &C second
+ c2
+ TWO
+ .
+ a3
+ four
+ .
+ &D

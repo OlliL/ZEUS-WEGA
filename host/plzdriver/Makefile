@@ -5,7 +5,7 @@
 # make -C .. plzdriver builds them.
 #
 #   make                 build ./plz and ./uimage
-#   test                 ../tools/corpus.sh --host plz uimage
+#   test                 ../tools/corpus.sh plz uimage
 
 HOSTCC = cc
 CFLAGS = -O2 -Wall -Wextra -std=gnu99 -fsigned-char

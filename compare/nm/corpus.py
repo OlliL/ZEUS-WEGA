@@ -11,10 +11,8 @@ import tree  # noqa: E402
 NAME = 'nm'
 ORIG = 'bin/nm'
 PROG = 'nm'
-CANDIDATES = {'wega': 'src/common/cmd/nm'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-ROOT_FILES = ['bin/ar', 'bin/sh']
 
 
 def generate(g):

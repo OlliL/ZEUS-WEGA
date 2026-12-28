@@ -1,4 +1,4 @@
-"""Corpus of date (host/recon/corpusrun.py): the original /bin/date against the build (src/common/cmd/date.c: System III date.c as WEGA
+"""Corpus of date (host/recon/corpusrun.py): /bin/date (src/common/cmd/date.c: System III date.c as WEGA
 changed it, ccv1, libc-v6.a), on the cases of compare/date/tests.txt (host/recon/casefile.py): the output (the emulator's
 clock), -u, every format character, a bad format character, the usage, setting the time (no permission as a user)."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'date'
 ORIG = 'bin/date'
 PROG = 'date'
-CANDIDATES = {'wega': 'src/common/cmd/date'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

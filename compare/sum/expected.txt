@@ -1,0 +1,128 @@
+== binary
+host 0: exit=0
+step 1 sum: exit=0
+ 65025 2 bin
+step 2 sum: exit=0
+ 02048     2 bin
+file 644 bin
+ 000000  0001 0203 0405 0607 0809 0a0b 0c0d 0e0f  ................
+ 000010  1011 1213 1415 1617 1819 1a1b 1c1d 1e1f  ................
+ 000020  2021 2223 2425 2627 2829 2a2b 2c2d 2e2f   !"#$%&'()*+,-./
+ 000030  3031 3233 3435 3637 3839 3a3b 3c3d 3e3f  0123456789:;<=>?
+ 000040  4041 4243 4445 4647 4849 4a4b 4c4d 4e4f  @ABCDEFGHIJKLMNO
+ 000050  5051 5253 5455 5657 5859 5a5b 5c5d 5e5f  PQRSTUVWXYZ[\]^_
+ 000060  6061 6263 6465 6667 6869 6a6b 6c6d 6e6f  `abcdefghijklmno
+ 000070  7071 7273 7475 7677 7879 7a7b 7c7d 7e7f  pqrstuvwxyz{|}~.
+ 000080  8081 8283 8485 8687 8889 8a8b 8c8d 8e8f  ................
+ 000090  9091 9293 9495 9697 9899 9a9b 9c9d 9e9f  ................
+ 0000a0  a0a1 a2a3 a4a5 a6a7 a8a9 aaab acad aeaf  ................
+ 0000b0  b0b1 b2b3 b4b5 b6b7 b8b9 babb bcbd bebf  ................
+ 0000c0  c0c1 c2c3 c4c5 c6c7 c8c9 cacb cccd cecf  ................
+ 0000d0  d0d1 d2d3 d4d5 d6d7 d8d9 dadb dcdd dedf  ................
+ 0000e0  e0e1 e2e3 e4e5 e6e7 e8e9 eaeb eced eeef  ................
+ 0000f0  f0f1 f2f3 f4f5 f6f7 f8f9 fafb fcfd feff  ................
+\ 48 lines more, as the 16 above over and over
+== blocks-512
+host 0: exit=0
+host 1: exit=0
+step 2 sum: exit=0
+ 49577 1 f512
+ 49674 2 f513
+file 644 f512
+~\{a*511}
+file 644 f513
+~\{a*512}
+== blocks-r
+host 0: exit=0
+step 1 sum: exit=0
+ 00034     3 big
+file 644 big
+~\{b*1025}
+\ no newline
+== both-algorithms-differ
+step 0 sum: exit=0
+ 1025 1 t.in
+step 1 sum: exit=0
+ 59570     1 t.in
+file 644 t.in as given
+== dash-name
+step 0 sum: exit=10
+ -- stderr
+ sum: Can't open -
+file 644 t.in as given
+== empty-file
+step 0 sum: exit=0
+ 0 0 e
+step 1 sum: exit=0
+ 00000     0 e
+file 644 e as given
+== empty-stdin
+step 0 sum: exit=0
+ 0 0
+file 644 t.in as given
+== file
+step 0 sum: exit=0
+ 1126 1 t.in
+file 644 t.in as given
+== large-sum
+host 0: exit=0
+step 1 sum: exit=0
+ 44115 6 ff
+step 2 sum: exit=0
+ 65161     6 ff
+file 644 ff
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ *
+ 000bb0  ffff ffff ffff ffff                      ........
+== missing
+step 0 sum: exit=10
+ -- stderr
+ sum: Can't open nofile
+== missing-and-ok
+step 0 sum: exit=10
+ 420 1 t.in
+ -- stderr
+ sum: Can't open nofile
+file 644 t.in as given
+== missing-r
+step 0 sum: exit=10
+ -- stderr
+ sum: Can't open nofile
+== option-r
+step 0 sum: exit=0
+ 03762     1 t.in
+file 644 t.in as given
+== r-second
+step 0 sum: exit=10
+ 130 1 t.in
+ -- stderr
+ sum: Can't open -r
+file 644 t.in as given
+== r-twice
+step 0 sum: exit=10
+ 00070     1 t.in
+ -- stderr
+ sum: Can't open -r
+file 644 t.in as given
+== several
+step 0 sum: exit=0
+ 332 1 t.in
+ 734 1 b
+step 1 sum: exit=0
+ 57445     1 t.in
+ 64629     1 b
+file 644 b as given
+file 644 t.in as given
+== stdin
+step 0 sum: exit=0
+ 1024 1
+file 644 t.in as given
+== stdin-r
+step 0 sum: exit=0
+ 46068     1 (null)
+file 644 t.in as given
+== two-missing
+step 0 sum: exit=20
+ -- stderr
+ sum: Can't open n1
+ sum: Can't open n2

@@ -15,7 +15,6 @@ NAME = 'mv'
 ORIG = 'bin/mv'
 PROG = 'mv'
 ALIASES = {'cp': 'bin/cp', 'ln': 'bin/ln', 'copy': 'bin/mv'}
-CANDIDATES = {'wega': 'src/common/cmd/mv'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

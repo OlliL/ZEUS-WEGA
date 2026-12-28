@@ -1,4 +1,4 @@
-"""Corpus of devnm (host/recon/corpusrun.py): the original /etc/devnm against the build (src/common/cmd/devnm.c), on the cases of
+"""Corpus of devnm (host/recon/corpusrun.py): /etc/devnm (src/common/cmd/devnm.c), on the cases of
 compare/devnm/tests.txt (host/recon/casefile.py): the man page (devnm.M) and every message, exit status and path of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'devnm'
 ORIG = 'etc/devnm'
 PROG = 'devnm'
-CANDIDATES = {'wega': 'src/common/cmd/devnm'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 120

@@ -1,0 +1,77 @@
+== chmod-fails
+host 0: exit=0
+step 1 chmog: exit=0
+ -- stderr
+ nosuch: No such file or directory
+step 2 ls: exit=0
+ -rw------- 1 bin      adm           0 Mar 25  1983 f
+file 600 f as given
+== chog
+host 0: exit=0
+host 1: exit=0
+step 2 chog: exit=0
+step 3 ls: exit=0
+ -rw-r----- 1 bin      adm           0 Mar 25  1983 f
+file 640 f as given
+== illegal-mode
+host 0: exit=0
+step 1 chmog: exit=255
+ -- stderr
+ 608: is an illegal mode
+file 644 f as given
+== missing-file
+host 0: exit=0
+step 1 chog: exit=0
+ -- stderr
+ nosuch: No such file or directory
+step 2 ls: exit=0
+ -rw-r--r-- 1 bin      adm           0 Mar 25  1983 f
+file 644 f as given
+== mixed-number
+step 0 chog: exit=255
+ -- stderr
+ 12a: Unknown user
+file 644 f as given
+== names
+host 0: exit=0
+step 1 chmog: exit=0
+step 2 ls: exit=0
+ -rws--x--x 1 adm      other         0 Mar 25  1983 f
+ -rws--x--x 1 adm      other         0 Mar 25  1983 g
+file 4711 f as given
+file 4711 g as given
+== numeric
+host 0: exit=0
+step 1 chmog: exit=0
+step 2 ls: exit=0
+ -rw------- 1 bin      adm           0 Mar 25  1983 f
+file 600 f as given
+== other-name
+step 0 xchmog: exit=255
+ -- stderr
+ huh?, command not understood
+file 644 f as given
+== setuid
+host 0: exit=0
+step 1 chmog: exit=0
+step 2 ls: exit=0
+ -rw------- 1 bin      adm           0 Mar 25  1983 f
+file 600 f as given
+== unknown-group
+step 0 chog: exit=255
+ -- stderr
+ nogroup: Unknown group
+file 644 f as given
+== unknown-user
+step 0 chmog: exit=255
+ -- stderr
+ nobody: Unknown user
+file 644 f as given
+== usage-chmog
+step 0 chmog: exit=255
+ -- stderr
+ Usage: chmog mode owner group files...
+== usage-chog
+step 0 chog: exit=255
+ -- stderr
+ Usage: chog owner group files...

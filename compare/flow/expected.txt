@@ -1,0 +1,670 @@
+== all
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+       generating CALLED file
+       generating RESIDES file
+file 644 a.c as given
+file 644 b.c as given
+file 644 flow.CALLEDBY
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			FUNCTION IS CALLED BY			      |
+~_\x08|\{\x08__*69}\x08_|
+ |   called	|		     is	called by		      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  (*func)()	|   main	|	     |	      |	      |	      |
+ |  bar		|   foo		|   main     |	      |	      |	      |
+ |  foo		|   helper	|   main     |	      |	      |	      |
+ |  helper	|   *nobody	|	     |	      |	      |	      |
+ |  main		|   *nobody	|	     |	      |	      |	      |
+ |  printf	|   main	|	     |	      |	      |	      |
+~_\x08|\x08|________________\x08|________________\x08|\x08|_____________\x08|\x08|_________\x08|\x08|________\x08|\x08|_______|\x08|
+ 
+\ 44 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ _____________________________________________________________________
+ |			   FUNCTION CALLS			     |
+~_\x08|\{\x08__*68}\x08_|
+ | function    |			       calls			     |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*54}\x08_|
+ | bar	      |	 *nobody      |		|	  |	       |     |
+ | foo	      |	 bar	      |		|	  |	       |     |
+ | helper      |	 foo	      |		|	  |	       |     |
+ | main	      |	 (*func)()    |	  bar	|   foo	  |   printf   |     |
+~_\x08|\x08|______________\x08|________________\x08|\x08|__________\x08|\x08|__________\x08|\x08|_____________\x08|\x08|_____|\x08|
+ 
+\ 46 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.RESIDES
+ 
+\ 5 lines more, as the 1 above over and over
+ _____________________________________________________________________
+ |			FILE CONTAINS FUNCTION			     |
+~_\x08|\{\x08__*68}\x08_|
+ |  file	name	|		       function			     |
+~_\x08|\{\x08__*16}\x08|\{\x08__*52}\x08_|
+ |  a.c		|   bar	      |	   foo	  |   main    |	      |	     |
+ |  b.c		|   helper    |		  |	      |	      |	     |
+~_\x08|\x08|________________\x08|______________\x08|\x08|____________\x08|\x08|____________\x08|\x08|________\x08|\x08|______|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+\ 7 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |		       FUNCTION	RESIDES	IN FILE			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function    |		      file name			      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*54}\x08_|
+ |  bar	       |   a.c	    |	       |	  |	     |	      |
+ |  foo	       |   a.c	    |	       |	  |	     |	      |
+ |  helper      |   b.c	    |	       |	  |	     |	      |
+ |  main	       |   a.c	    |	       |	  |	     |	      |
+~_\x08|\x08|_______________\x08|_____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 49 lines more, as the 1 above over and over
+== badopt
+step 0 flow: exit=1
+ -- stderr
+ -x: Invalid option
+ flow: Usage: flow [-cbrso ] [ output prefix ] files
+== calledby
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLED file
+file 644 a.c as given
+file 644 flow.CALLEDBY
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			FUNCTION IS CALLED BY			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  called    |			    is called by		      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*56}\x08_|
+ |  main	     |	 *nobody      |		 |	   |	     |	      |
+ |  x	     |	 main	      |		 |	   |	     |	      |
+ |  y	     |	 main	      |	  x	 |	   |	     |	      |
+~_\x08|\x08|_____________\x08|_________________\x08|\x08|___________\x08|\x08|__________\x08|\x08|__________\x08|\x08|________|\x08|
+ 
+\ 47 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+== calls
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+file 644 a.c as given
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			   FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function	|			 calls			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  main		|    a	   |	b     |	   c	 |    d	    |	 e    |
+ |		|    f	   |	g     |	   h	 |	    |	      |
+~_\x08|\x08|________________\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|_________|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+== combined
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+       generating CALLED file
+file 644 a.c as given
+file 644 flow.CALLEDBY
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			FUNCTION IS CALLED BY			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  called    |			    is called by		      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*56}\x08_|
+ |  main	     |	 *nobody      |		 |	   |	     |	      |
+ |  p	     |	 main	      |		 |	   |	     |	      |
+~_\x08|\x08|_____________\x08|_________________\x08|\x08|___________\x08|\x08|__________\x08|\x08|__________\x08|\x08|________|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			   FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function	|			 calls			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  main		|    p		 |	  |	    |	     |	      |
+ |  p		|    *nobody	 |	  |	    |	     |	      |
+~_\x08|\x08|________________\x08|_________________\x08|\x08|_________\x08|\x08|__________\x08|\x08|_________\x08|\x08|________|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+== include
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+       generating CALLED file
+       generating RESIDES file
+d 755 inc
+file 644 a.c as given
+file 644 flow.CALLEDBY
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			FUNCTION IS CALLED BY			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  called    |			    is called by		      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*56}\x08_|
+ |  main	     |	 *nobody      |		 |	   |	     |	      |
+ |  sub	     |	 main	      |		 |	   |	     |	      |
+~_\x08|\x08|_____________\x08|_________________\x08|\x08|___________\x08|\x08|__________\x08|\x08|__________\x08|\x08|________|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			   FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function	|			 calls			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  main		|    sub	 |	  |	    |	     |	      |
+ |  sub		|    *nobody	 |	  |	    |	     |	      |
+~_\x08|\x08|________________\x08|_________________\x08|\x08|_________\x08|\x08|__________\x08|\x08|_________\x08|\x08|________|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.RESIDES
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			FILE CONTAINS FUNCTION			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  file	name	|		       function			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  a.c		|   main      |	  sub	  |	    |	      |	      |
+~_\x08|\x08|________________\x08|______________\x08|\x08|____________\x08|\x08|__________\x08|\x08|__________\x08|\x08|_______|\x08|
+ 
+\ 49 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+\ 7 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |		       FUNCTION	RESIDES	IN FILE			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function    |		      file name			      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*54}\x08_|
+ |  main	       |   a.c	    |	       |	  |	     |	      |
+ |  sub	       |   a.c	    |	       |	  |	     |	      |
+~_\x08|\x08|_______________\x08|_____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 51 lines more, as the 1 above over and over
+file 644 inc/a.h as given
+== include-behind
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+d 755 inc
+file 644 a.c as given
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			   FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function	|			 calls			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  main		|    sub	 |	  |	    |	     |	      |
+ |  sub		|    *nobody	 |	  |	    |	     |	      |
+~_\x08|\x08|________________\x08|_________________\x08|\x08|_________\x08|\x08|__________\x08|\x08|_________\x08|\x08|________|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 inc/a.h as given
+== include-joined
+step 0 flow: exit=1
+ flow: creating trace files
+ -- stderr
+ a.c: 0: unknown flag -cIinc
+ a.c: 2: Can't find include file a.h
+ flow: C preprocessing failure
+d 755 inc
+file 644 a.c as given
+file 644 a.i
+ 
+ main() { CALL; }
+ sub() { }
+file 644 inc/a.h as given
+== include-many
+step 0 flow: exit=1
+ -- stderr
+ flow:  Too many -I options 
+file 644 a.c as given
+== missingsrc
+step 0 flow: exit=1
+ flow: creating trace files
+ -- stderr
+ 0: No source file nichtda.c
+ flow: C preprocessing failure
+== nofiles
+step 0 flow: exit=1
+ -- stderr
+ flow: Usage: flow [-cbrso ] [ output prefix ] files
+step 1 flow: exit=1
+ -- stderr
+ flow: Usage: flow [-cbrso ] [ output prefix ] files
+== nopfx
+step 0 flow: exit=1
+ -- stderr
+ Missing output prefix for `-o' option
+ flow: Usage: flow [-cbrso ] [ output prefix ] files
+== notc
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+       generating CALLED file
+       generating RESIDES file
+ -- stderr
+ Warning: `x.txt' Not a C or trace file - file ignored
+ Warning: `verylongfilename.c' Not a C or trace file - file ignored
+file 644 a.c as given
+file 644 flow.CALLEDBY
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			FUNCTION IS CALLED BY			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  called    |			    is called by		      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*56}\x08_|
+ |  main	     |	 *nobody      |		 |	   |	     |	      |
+ |  s	     |	 main	      |		 |	   |	     |	      |
+~_\x08|\x08|_____________\x08|_________________\x08|\x08|___________\x08|\x08|__________\x08|\x08|__________\x08|\x08|________|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			    FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function	|			 calls			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  main		|    s	    |	       |	  |	     |	      |
+~_\x08|\x08|________________\x08|____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 49 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.RESIDES
+ 
+\ 5 lines more, as the 1 above over and over
+ _____________________________________________________________________
+ |			FILE CONTAINS FUNCTION			     |
+~_\x08|\{\x08__*68}\x08_|
+ |  file	name	|		       function			     |
+~_\x08|\{\x08__*16}\x08|\{\x08__*52}\x08_|
+ |  a.c		|   main      |		|	  |	     |	     |
+~_\x08|\x08|________________\x08|______________\x08|\x08|__________\x08|\x08|__________\x08|\x08|___________\x08|\x08|_______|\x08|
+ 
+\ 49 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+\ 7 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |		       FUNCTION	RESIDES	IN FILE			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function    |		      file name			      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*54}\x08_|
+ |  main	       |   a.c	    |	       |	  |	     |	      |
+~_\x08|\x08|_______________\x08|_____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 52 lines more, as the 1 above over and over
+file 644 x.txt as given
+== prefix
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+file 644 a.c as given
+file 644 out.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			    FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function	|			 calls			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  main		|    q	    |	       |	  |	     |	      |
+~_\x08|\x08|________________\x08|____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 49 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+== prefixlong
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating RESIDES file
+file 644 a.c as given
+file 644 langername.RESIDES
+ 
+\ 5 lines more, as the 1 above over and over
+ _____________________________________________________________________
+ |			FILE CONTAINS FUNCTION			     |
+~_\x08|\{\x08__*68}\x08_|
+ |  file	name	|		       function			     |
+~_\x08|\{\x08__*16}\x08|\{\x08__*52}\x08_|
+ |  a.c		|   main      |		|	  |	     |	     |
+~_\x08|\x08|________________\x08|______________\x08|\x08|__________\x08|\x08|__________\x08|\x08|___________\x08|\x08|_______|\x08|
+ 
+\ 49 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+\ 7 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |		       FUNCTION	RESIDES	IN FILE			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function    |		      file name			      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*54}\x08_|
+ |  main	       |   a.c	    |	       |	  |	     |	      |
+~_\x08|\x08|_______________\x08|_____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 52 lines more, as the 1 above over and over
+== resides
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating RESIDES file
+file 644 a.c as given
+file 644 e.c as given
+file 644 flow.RESIDES
+ 
+\ 5 lines more, as the 1 above over and over
+ _____________________________________________________________________
+ |			FILE CONTAINS FUNCTION			     |
+~_\x08|\{\x08__*68}\x08_|
+ |  file	name	|		       function			     |
+~_\x08|\{\x08__*16}\x08|\{\x08__*52}\x08_|
+ |  a.c		|   g		|   main    |	     |	      |	     |
+ |  e.c		|   *nobody	|	    |	     |	      |	     |
+~_\x08|\x08|________________\x08|________________\x08|\x08|____________\x08|\x08|_________\x08|\x08|_________\x08|\x08|______|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+\ 7 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |		       FUNCTION	RESIDES	IN FILE			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function    |		      file name			      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*54}\x08_|
+ |  *nobody     |   e.c	    |	       |	  |	     |	      |
+ |  g	       |   a.c	    |	       |	  |	     |	      |
+ |  main	       |   a.c	    |	       |	  |	     |	      |
+~_\x08|\x08|_______________\x08|_____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 50 lines more, as the 1 above over and over
+== save
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+       generating CALLED file
+       generating RESIDES file
+host 1: exit=0
+ +a.c
+ -main
+ f1
+ f2
+ -f1
+ f2
+ -f2
+file 644 a.c as given
+file 644 a.t
+ +a.c
+ -main
+ f1
+ f2
+ -f1
+ f2
+ -f2
+file 644 flow.CALLEDBY
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			FUNCTION IS CALLED BY			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  called    |			    is called by		      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*56}\x08_|
+ |  f1	     |	 main	      |		   |	    |	      |	      |
+ |  f2	     |	 f1	      |	  main	   |	    |	      |	      |
+ |  main	     |	 *nobody      |		   |	    |	      |	      |
+~_\x08|\x08|_____________\x08|_________________\x08|\x08|_____________\x08|\x08|_________\x08|\x08|__________\x08|\x08|_______|\x08|
+ 
+\ 47 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ _____________________________________________________________________
+ |			   FUNCTION CALLS			     |
+~_\x08|\{\x08__*68}\x08_|
+ |  function	|			calls			     |
+~_\x08|\{\x08__*16}\x08|\{\x08__*52}\x08_|
+ |  f1		|   f2		|	   |	    |	      |	     |
+ |  f2		|   *nobody	|	   |	    |	      |	     |
+ |  main		|   f1		|    f2	   |	    |	      |	     |
+~_\x08|\x08|________________\x08|________________\x08|\x08|___________\x08|\x08|_________\x08|\x08|__________\x08|\x08|______|\x08|
+ 
+\ 47 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.RESIDES
+ 
+\ 5 lines more, as the 1 above over and over
+ _____________________________________________________________________
+ |			FILE CONTAINS FUNCTION			     |
+~_\x08|\{\x08__*68}\x08_|
+ |  file	name	|		       function			     |
+~_\x08|\{\x08__*16}\x08|\{\x08__*52}\x08_|
+ |  a.c		|   f1	   |	f2     |   main	    |	     |	     |
+~_\x08|\x08|________________\x08|___________\x08|\x08|____________\x08|\x08|_____________\x08|\x08|_________\x08|\x08|_______|\x08|
+ 
+\ 49 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+\ 7 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |		       FUNCTION	RESIDES	IN FILE			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function    |		      file name			      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*54}\x08_|
+ |  f1	       |   a.c	    |	       |	  |	     |	      |
+ |  f2	       |   a.c	    |	       |	  |	     |	      |
+ |  main	       |   a.c	    |	       |	  |	     |	      |
+~_\x08|\x08|_______________\x08|_____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 50 lines more, as the 1 above over and over
+== syntax
+step 0 flow: exit=1
+ flow: creating trace files
+ flow: creating trace files
+ -- stderr
+ a.c:0: syntax error
+ a.c:0: warning: old-fashioned initialization
+ a.c:1: warning: old-fashioned initialization
+ flow: C compiler pass 1 failure
+file 644 a.c as given
+== trace
+step 0 flow: exit=0
+ flow: processing trace files
+       generating CALLS file
+       generating CALLED file
+       generating RESIDES file
+file 644 flow.CALLEDBY
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			FUNCTION IS CALLED BY			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  called    |			    is called by		      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*56}\x08_|
+ |  main	     |	 *nobody      |		  |	    |	      |	      |
+ |  one	     |	 main	      |		  |	    |	      |	      |
+ |  two	     |	 main	      |	  one	  |	    |	      |	      |
+~_\x08|\x08|_____________\x08|_________________\x08|\x08|____________\x08|\x08|__________\x08|\x08|__________\x08|\x08|_______|\x08|
+ 
+\ 47 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			    FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function	|			 calls			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  main		|   one		|   two	    |	     |	      |	      |
+ |  one		|   two		|	    |	     |	      |	      |
+ |  two		|   *nobody	|	    |	     |	      |	      |
+~_\x08|\x08|________________\x08|________________\x08|\x08|____________\x08|\x08|_________\x08|\x08|_________\x08|\x08|_______|\x08|
+ 
+\ 47 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+file 644 flow.RESIDES
+ 
+\ 5 lines more, as the 1 above over and over
+ _____________________________________________________________________
+ |			FILE CONTAINS FUNCTION			     |
+~_\x08|\{\x08__*68}\x08_|
+ |  file	name	|		       function			     |
+~_\x08|\{\x08__*16}\x08|\{\x08__*52}\x08_|
+ |  t.c		|   main     |	 one	 |   two     |	      |	     |
+~_\x08|\x08|________________\x08|_____________\x08|\x08|____________\x08|\x08|____________\x08|\x08|_________\x08|\x08|______|\x08|
+ 
+\ 49 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+\ 7 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |		       FUNCTION	RESIDES	IN FILE			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function    |		      file name			      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*54}\x08_|
+ |  main	       |   t.c	    |	       |	  |	     |	      |
+ |  one	       |   t.c	    |	       |	  |	     |	      |
+ |  two	       |   t.c	    |	       |	  |	     |	      |
+~_\x08|\x08|_______________\x08|_____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 50 lines more, as the 1 above over and over
+== tracemissing
+step 0 flow: exit=1
+ flow: processing trace files
+ -- stderr
+ flow: 'nichtda.t': Cannot open trace file
+== twoopts
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+ -- stderr
+ Warning: `-b' Not a C or trace file - file ignored
+file 644 a.c as given
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			    FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function	|			 calls			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  main		|    r	    |	       |	  |	     |	      |
+~_\x08|\x08|________________\x08|____________\x08|\x08|___________\x08|\x08|___________\x08|\x08|___________\x08|\x08|________|\x08|
+ 
+\ 49 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
+== wrap
+step 0 flow: exit=0
+ flow: creating trace files
+ flow: creating trace files
+       processing trace files
+       generating CALLS file
+file 644 a.c as given
+file 644 flow.CALLS
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			    FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function    |			calls			      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*54}\x08_|
+ |  main	       |   f1	  |   f10    |	 f11	 |   f12    |	f13   |
+ |	       |   f14	  |   f2     |	 f3	 |   f4	    |	f5    |
+ |	       |   f6	  |   f7     |	 f8	 |   f9	    |	      |
+~_\x08|\x08|_______________\x08|___________\x08|\x08|___________\x08|\x08|____________\x08|\x08|___________\x08|\x08|_________|\x08|
+ 
+\ 47 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 

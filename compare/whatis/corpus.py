@@ -1,4 +1,4 @@
-"""Corpus of whatis (host/recon/corpusrun.py): the original /usr/bin/whatis against the build (src/common/cmd/whatis), on the cases of
+"""Corpus of whatis (host/recon/corpusrun.py): /usr/bin/whatis (src/common/cmd/whatis), on the cases of
 compare/whatis/tests.txt (host/recon/casefile.py): the man page (whatis of Berkeley) and every message, option and path of the source (2BSD whatis.c, ccv0)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'whatis'
 ORIG = 'usr/bin/whatis'
 PROG = 'whatis'
-CANDIDATES = {'wega': 'src/common/cmd/whatis'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

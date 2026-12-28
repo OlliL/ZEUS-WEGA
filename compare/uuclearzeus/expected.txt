@@ -1,0 +1,72 @@
+== all (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/uucp/uuclear: exit=0
+host 3: exit=0
+ copy=log log=0 sys=0
+ LOGFILE
+ SYSLOG
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== audit-gone (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/uucp/uuclear: exit=0
+host 3: exit=0
+ audit-gone
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== no-audit (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/uucp/uuclear: exit=0
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== no-logfile (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uuclear: exit=0
+host 2: exit=0
+ LOGFILE
+ SYSLOG
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== old-copy (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/uucp/uuclear: exit=0
+host 3: exit=0
+ copy=new
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== spool-files (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/uucp/uuclear: exit=0
+host 3: exit=0
+ C.a D.a GETa LCK.a LOGFILE STa SYSLOG TM.1 X.a keep 
+\ no newline
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/C.a empty
+file 644 /usr/spool/uucp/D.a empty
+file 644 /usr/spool/uucp/GETa empty
+file 644 /usr/spool/uucp/LCK.a empty
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/STa empty
+file 644 /usr/spool/uucp/SYSLOG empty
+file 644 /usr/spool/uucp/TM.1 empty
+file 644 /usr/spool/uucp/X.a empty
+file 644 /usr/spool/uucp/keep empty
+== user (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/uucp/uuclear: exit=1
+ -- stderr
+ /usr/lib/uucp/uuclear: /usr/lib/uucp/uuclear: cannot execute
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE
+ log

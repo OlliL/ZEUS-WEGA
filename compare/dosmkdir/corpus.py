@@ -1,4 +1,4 @@
-"""Corpus of dosmkdir (host/recon/corpusrun.py): the original /usr/bin/dosmkdir against the shipped build (doscopy version 1.1,
+"""Corpus of dosmkdir (host/recon/corpusrun.py): /usr/bin/dosmkdir (doscopy version 1.1,
 src/wega/cmd/doscopy/1.1), on the cases of compare/dosmkdir/tests.txt (host/recon/casefile.py). Man page: /usr/man/man1/dos.1.
 The floppy of every case: host/recon/dospre.py; the files on it are put there by the original doscp, dosmkdir."""
 import os
@@ -12,7 +12,6 @@ import dospre  # noqa: E402
 NAME = 'dosmkdir'
 ORIG = 'usr/bin/dosmkdir'
 PROG = 'dosmkdir'
-CANDIDATES = {'wega': 'src/wega/cmd/doscopy/1.1/dosmkdir'}
 SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 

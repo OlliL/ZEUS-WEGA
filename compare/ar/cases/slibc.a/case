@@ -1,5 +1,5 @@
-# ar: the table of contents of slibc.a of the system
-host: cp $WEGA_ROOT/lib/slibc.a .
+# ar: the table of contents of slibc.a checked in
+host: cp $CORPUS_OBJECTS/seg/slibc.a .
 step: ar tv slibc.a
 variant:
 variant: TZ=MET-1MEST

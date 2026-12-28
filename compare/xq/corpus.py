@@ -1,4 +1,4 @@
-"""Corpus of xq (host/recon/corpusrun.py): the original /usr/bin/xq against the build (src/common/cmd/queuer: xq.c written from
+"""Corpus of xq (host/recon/corpusrun.py): /usr/bin/xq (src/common/cmd/queuer: xq.c written from
 the binary, the modules of dqueuer; ccvq), on the cases of
 compare/xq/tests.txt (host/recon/casefile.py): the man page (xq.1) and the messages of the source. A case that needs the
 active configuration file starts the original /etc/dqueuer first (its child stays behind, the runner ends it after the
@@ -16,7 +16,6 @@ import spoolfiles  # noqa: E402
 NAME = 'xq'
 ORIG = 'usr/bin/xq'
 PROG = 'xq'
-CANDIDATES = {'wega': 'src/common/cmd/queuer/xq'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
@@ -32,6 +31,8 @@ PRE = ('machine: pids', 'machine: time 600000000', 'machine: device lp host:/dev
 def normalize(name, data):
     """a request file is written by the original nq (not under test): it holds the working directory of the run (a
     directory of the host, compare/nq) and counts by its length only; the title of the summary names the system"""
+    if name.endswith('/etc/dqueuer'):
+        return data
     if 'requestdir/' in name and isinstance(data, bytes):
         return bytes(len(data))
     data = spoolfiles.normalize(name, data)

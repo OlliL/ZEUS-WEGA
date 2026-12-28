@@ -1,0 +1,18 @@
+== cannot-open
+step 0 users: exit=undefined
+ who: cannot open utmp
+== default
+step 0 users: exit=undefined
+ 
+== eight-characters
+step 0 users: exit=undefined
+ abcdefgh bin
+file 644 t.in as given
+== empty
+step 0 users: exit=undefined
+ 
+file 644 e as given
+== sorted
+step 0 users: exit=undefined
+ adm olli root
+file 644 t.in as given

@@ -3,7 +3,7 @@
 # under z8k-emu for now). Source: cc.c, taken over from ../../src/common/cmd/cc by the port rules in ../HANDOFF_wega_disasm.md.
 #
 #   make                 build ./cc and ./scc (the same program, scc by its name)
-#   test                 ../tools/corpus.sh --host cc scc   (the corpora of ../../compare/cc and scc, no make target)
+#   test                 ../tools/corpus.sh cc scc   (the corpora of ../../compare/cc and scc, no make target)
 
 HOSTCC = cc
 CFLAGS = -O2 -Wall -Wextra -std=gnu99

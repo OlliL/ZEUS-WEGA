@@ -1,0 +1,161 @@
+== eqn (wega)
+step 0 /usr/bin/mmt: exit=0
+ x 2 
+ --  --
+ 
+ 
+  - 1 -
+ 
+\ 8 lines more, as the 1 above over and over
+ --  --
+file 644 eq.mm as given
+== eqn-zeus (zeus)
+step 0 /usr/bin/mmt: exit=0
+ x 2 
+ --  --
+ 
+ 
+  - 1 -
+ 
+\ 8 lines more, as the 1 above over and over
+ --  --
+file 644 eq.mm as given
+== macros-mm
+step 0 /usr/bin/mmt: exit=0
+ --  --
+ 
+ 
+  - 1 -
+ 
+ 
+ Hello world.
+ 
+\ 6 lines more, as the 1 above over and over
+ --  --
+file 644 t.mm as given
+== no-argument
+step 0 /usr/bin/mmt: exit=1
+ 
+ text1:
+ Usage: "mmt [options] files" (or "mvt [options] files") where "options" are:
+  -a	=> output to terminal
+  -e	=> eqn
+  -t	=> tbl
+  -Tst	=> STARE
+  -Ttek	=> Tektronix 4014
+  -T4014	=> Tektronix 4014
+  -Tvp	=> Versatec printer
+  -y	=> use -mm (uncompacted) rather than -cm
+  -	=> instead of "files" inside a pipeline.
+ Other options as required by TROFF and the macros.
+== no-input-file
+step 0 /usr/bin/mmt: exit=1
+ /usr/bin/mmt: no input file
+== no-typesetter
+step 0 /usr/bin/mmt: exit=0
+ -- stderr
+ Typesetter busy.
+file 644 t.mm as given
+== standard-input (wega)
+step 0 /usr/bin/mmt: exit=0
+ --  --
+ 
+ 
+  - 1 -
+ 
+ 
+ from the standard input.
+ 
+\ 6 lines more, as the 1 above over and over
+ --  --
+file 644 in as given
+== standard-input-zeus (zeus)
+step 0 /usr/bin/mmt: exit=0
+ --  --
+ 
+ 
+  - 1 -
+ 
+ 
+ from the standard input.
+ 
+\ 6 lines more, as the 1 above over and over
+ --  --
+file 644 in as given
+== tbl (wega)
+step 0 /usr/bin/mmt: exit=0
+ --  --
+ 
+ 
+  - 1 -
+ 
+ 
+ a  b 
+ 
+\ 7 lines more, as the 1 above over and over
+ --  --
+file 644 tb.mm as given
+== tbl-zeus (zeus)
+step 0 /usr/bin/mmt: exit=0
+ --  --
+ 
+ 
+  - 1 -
+ 
+ 
+ a  b 
+ 
+\ 7 lines more, as the 1 above over and over
+ --  --
+file 644 tb.mm as given
+== terminal (wega)
+step 0 /usr/bin/mmt: exit=0
+ --  --
+ 
+ 
+  - 1 -
+ 
+ 
+ Hello world.
+ 
+ Second paragraph.
+ 
+\ 6 lines more, as the 1 above over and over
+ --  --
+file 644 t.mm as given
+== terminal-zeus (zeus)
+step 0 /usr/bin/mmt: exit=0
+ --  --
+ 
+ 
+  - 1 -
+ 
+ 
+ Hello world.
+ 
+ Second paragraph.
+ 
+\ 6 lines more, as the 1 above over and over
+ --  --
+file 644 t.mm as given
+== viewgraphs
+step 0 /usr/bin/mvt: exit=0
+ Hello world.
+  *** No input or no ``foil start'' macro in input.
+ 
+file 644 t.mm as given
+== viewgraphs-no-argument
+step 0 /usr/bin/mvt: exit=1
+ 
+ text1:
+ Usage: "mmt [options] files" (or "mvt [options] files") where "options" are:
+  -a	=> output to terminal
+  -e	=> eqn
+  -t	=> tbl
+  -Tst	=> STARE
+  -Ttek	=> Tektronix 4014
+  -T4014	=> Tektronix 4014
+  -Tvp	=> Versatec printer
+  -y	=> use -mm (uncompacted) rather than -cm
+  -	=> instead of "files" inside a pipeline.
+ Other options as required by TROFF and the macros.

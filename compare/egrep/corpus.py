@@ -1,4 +1,4 @@
-"""Corpus of egrep (host/recon/corpusrun.py): the original /bin/egrep against the build (src/common/cmd/egrep, egrep.y of System III by yacc,
+"""Corpus of egrep (host/recon/corpusrun.py): /bin/egrep (src/common/cmd/egrep, egrep.y of System III by yacc,
 with the WEGA sccsid and the -e test of the usage; ccvm and libc.a), on the cases of compare/egrep/tests.txt
 (host/recon/casefile.py): every option of the source (-b -c -e -f -l -n -v), several files, the standard input, the
 regular expressions of the grammar (| + ? * ( ) [ ] . ^ $, the newline) and the messages."""
@@ -12,7 +12,6 @@ import casefile  # noqa: E402
 NAME = 'egrep'
 ORIG = 'bin/egrep'
 PROG = 'egrep'
-CANDIDATES = {'wega': 'src/common/cmd/egrep'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

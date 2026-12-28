@@ -7,10 +7,9 @@
 #   1. the C99 tools of host/ (selfbuild.sh tools, as make release), then for wega and zeus, side by side, in a tree of its own: the root of the build
 #      (selfbuild.sh boot: headers, make lib), make cmds, make uts, make install into an empty root: tree/WEGA -> install, tree.zeus/WEGA -> install.zeus;
 #   2. what is installed: every file and directory of host/release/expected-SYSTEM321.csv and no other (mkexpected.py names: only the names);
-#      the cases of the corpora (casecheck.py);
-#   3. the corpora of compare/CORPORA (host/tools/corpus.sh, side by side; host/recon/corpusrun.py: the prepared inputs and the
-#      results are kept in the store .corpus of the working tree, by keys of their contents), every candidate: the program of the build of 1 in the root of its
-#      system, and the host program of 1. The expectations still come from the originals (WEGA_ROOT, ZEUS_ROOT) until increment 305.
+#      the layouts of the kernel's structures (mklayout.py), the cases of the corpora (casecheck.py), the roots the corpora run in (mkroot.py: root.wega, root.zeus);
+#   3. the own tests of the emulator, then the corpora of compare/CORPORA (host/recon/corpusref.py, side by side): the programs of the build of 1 against the recorded
+#      results compare/NAME/expected.txt, and the host programs of 1 against the native ones. No original is read (V33-3), nothing kept from an earlier run.
 # When 1 or 2 fails the run ends there, without 3.
 # -b: only 1 and 2. Prints one line per check, the logs stay in CHECK_TMP; exit status 0 when all pass.
 # A program joins by its install target (src/common/cmd/Makefile).
@@ -19,12 +18,11 @@
 # with patch -p1), CHECK_PATCH=REF the tree of a git commit (e.g. from "git stash create": the working tree with its changes,
 # without new files). The tree is copied once at the start (snapshot) and every part uses that copy; the working tree is not
 # read again, so it may change while the run goes on. CHECK_NAME=NAME runs in /tmp/wega_check.NAME; runs with different names
-# can run at the same time (each has its own copies, guest /tmp (Z8K_TMPDIR) and logs; the corpus cache is shared,
-# its keys are by content). A second run in a directory that a living run uses stops with exit status 2.
+# can run at the same time (each has its own copies, guest /tmp (Z8K_TMPDIR) and logs). A second run in a directory that a living run uses stops with exit status 2.
 #
-# Environment: WEGA (the WEGA 3.1 tree, only for the corpora), CHECK_TMP (default /tmp/wega_check, or /tmp/wega_check.NAME, a local disk),
-# CHECK_NAME, CHECK_PATCH, MAKEJOBS (of each system; default -j<half the cores>), CHECK_CORPORA (how many corpora run at a time, default half the cores), CHECK_JOBS (jobs of each corpus: 2 up to 8 cores, else 4), CORPUS_NOCACHE=1 (the corpora ignore the store: make checkall-nocache),
-# CORPUS_DB (the store of the corpora, default .corpus; on a case-sensitive file system), CHECK_KEEP=1 (keep CHECK_TMP after a run that passed; it is removed then, and kept after a failure or with -b).
+# Environment: CHECK_TMP (default /tmp/wega_check, or /tmp/wega_check.NAME, a local disk), CHECK_NAME, CHECK_PATCH, MAKEJOBS (of each system; default -j<half the
+# cores>), CHECK_CORPORA (how many corpora run at a time, default half the cores), CHECK_JOBS (jobs of each corpus: 2 up to 8 cores, else 4), CHECK_KEEP=1 (keep
+# CHECK_TMP after a run that passed; it is removed then, and kept after a failure or with -b).
 
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
@@ -38,29 +36,13 @@ fi
 umask 002
 # hosts without GNU timeout (macOS): a stand-in
 . $REPO/host/tools/hostenv.sh
-# the store of the corpora (CORPUS_DB) holds files whose names differ only in case (Makefile, makefile): on a case-insensitive
-# file system (the default of macOS) they clash, a corpus then fails; make the store on a case-sensitive volume (an APFS image)
-# macOS: without CORPUS_DB and CHECK_TMP the work volumes are made and mounted by host/tools/macvol.sh (the store on the persistent
-# one, CHECK_TMP on a scratch volume of the run, which is detached and deleted after a run that passed)
-if [ "`uname -s`" = Darwin ] && { [ -z "$CORPUS_DB" ] || [ -z "$CHECK_TMP" ]; }; then
-	VOL=`sh $HERE/macvol.sh` || { echo "checkall: cannot prepare the work volume" >&2; exit 2; }
-	[ -z "$CORPUS_DB" ] && CORPUS_DB=$VOL/corpusdb
-	if [ -z "$CHECK_TMP" ]; then
-		# the work directory gets a volume of its own, thrown away after a run that passed (rm -rf of it takes 10 minutes)
-		SCRATCH=${CHECK_NAME:-default}
-		SVOL=`sh $HERE/macvol.sh scratch $SCRATCH` || { echo "checkall: cannot prepare the scratch volume" >&2; exit 2; }
-		CHECK_TMP=$SVOL/c	# short: the guest cc breaks on long paths (local ascii table overflow)
-	fi
+# macOS: without CHECK_TMP the work directory is a scratch volume of the run (host/tools/macvol.sh: case-sensitive), detached and deleted after a run that passed
+if [ "`uname -s`" = Darwin ] && [ -z "$CHECK_TMP" ]; then
+	sh $HERE/macvol.sh > /dev/null || { echo "checkall: cannot prepare the work volume" >&2; exit 2; }
+	SCRATCH=${CHECK_NAME:-default}	# (rm -rf of the directory takes 10 minutes)
+	SVOL=`sh $HERE/macvol.sh scratch $SCRATCH` || { echo "checkall: cannot prepare the scratch volume" >&2; exit 2; }
+	CHECK_TMP=$SVOL/c	# short: the guest cc breaks on long paths (local ascii table overflow)
 fi
-STORE=${CORPUS_DB:-$REPO/.corpus}
-mkdir -p $STORE
-: > $STORE/.case_A
-if [ -e $STORE/.case_a ]; then
-	rm -f $STORE/.case_A
-	echo "checkall: the store $STORE is on a case-insensitive file system: set CORPUS_DB to a directory of a case-sensitive one" >&2
-	exit 2
-fi
-rm -f $STORE/.case_A
 if [ -n "$CHECK_TMP" ]; then T=$CHECK_TMP
 elif [ -n "$CHECK_NAME" ]; then T=$WORK/wega_check.$CHECK_NAME
 else T=$WORK/wega_check; fi
@@ -130,8 +112,8 @@ finish() {
 	cat $T/timing.log
 	if [ -s $T/timing_corpus.log ]; then
 		echo
-		echo "time of the corpora (wall; CPU seconds of the phases over all cases: prepare, original, wega, host, rest; cases):"
-		cat $T/timing_corpus.log
+		echo "the slowest corpora (seconds; all: $T/timing_corpus.log):"
+		head -20 $T/timing_corpus.log
 	fi
 	if [ -s $T/tmplog.log ]; then
 		# temporary files of parallel guest processes (host/tools/tmpclash.py): the first clashes and the totals
@@ -141,11 +123,6 @@ finish() {
 		tail -1 $T/tmpclash.txt
 	fi
 	rm -f $LOCK
-	# a run that passed has used every entry of the store that is still made: the rest goes (host/tools/corpus_prune.py;
-	# not without the store, CORPUS_NOCACHE: it uses none; not while another run's corpusrun.py runs)
-	if [ $FAIL = 0 ] && [ $BUILDONLY = 0 ] && [ -z "$CORPUS_NOCACHE" ] && [ -f $T/store.stamp ]; then
-		python3 $REPO/host/tools/corpus_prune.py $T/store.stamp --store $STORE
-	fi
 	# a run that passed leaves nothing behind (not with -b: coverage.py reads its install tree; not with CHECK_KEEP=1);
 	# a run that failed keeps CHECK_TMP for the logs
 	if [ $FAIL = 0 ] && [ $BUILDONLY = 0 ] && [ -z "$CHECK_KEEP" ]; then
@@ -199,7 +176,6 @@ if sh $SB tools $T $T/tree/WEGA $EMU > $T/tools.log 2>&1; then :; else
 fi
 result 'tools' ok 'the C99 tools of host/'
 stamp '1 selfbuild.sh tools'
-touch $T/tree.stamp	# tree.stamp: nothing of the build and of the corpora may write into the original tree (see the end of the corpora)
 # buildsys SYSTEM TREE INSTALL: the whole system, once; the first part that fails is named in build.SYSTEM.res; the times in time.SYSTEM
 buildsys() {
 	: > $T/make.$1.log; : > $T/time.$1; rm -f $T/build.$1.res
@@ -247,72 +223,53 @@ if python3 $T/tree/WEGA/host/tools/casecheck.py > $T/casecheck.txt; then
 else
 	result 'terminal cases' fail "`grep '^no expect' $T/casecheck.txt | head -5 | tr '\n' ' '`(all: $T/casecheck.txt)"
 fi
+# the roots of the corpora: the installed trees with the modes of the release lists (corpus.sh takes them as SHIP_WEGA, SHIP_ZEUS)
+SHIP_WEGA=$T/root.wega; SHIP_ZEUS=$T/root.zeus; export SHIP_WEGA SHIP_ZEUS
+rm -rf $SHIP_WEGA $SHIP_ZEUS
+if python3 $T/tree/WEGA/host/tools/mkroot.py $I wega $SHIP_WEGA > $T/mkroot.log 2>&1 && python3 $T/tree/WEGA/host/tools/mkroot.py $IZ zeus $SHIP_ZEUS >> $T/mkroot.log 2>&1; then
+	result 'roots of the corpora' ok 'root.wega, root.zeus'
+else
+	result 'roots of the corpora' fail "see $T/mkroot.log"
+fi
+touch $T/root.stamp	# nothing may write into the roots after this (see the end of the corpora)
 stamp '2 the installed files'
 
 [ $BUILDONLY = 1 ] && finish
 [ $FAIL = 0 ] || { echo 'corpora                      not run: 1 or 2 failed'; finish; }	# hours for a build that has to be made again anyway
 
-# 3. the corpora; NAME LOG: one line per system and candidate ("NAME zeus [wega]: 288 of 288 inputs identical", [host] likewise; a [host]
-# whose cases are all not for a native program, or run on ZEUS, has 0 of 0 and gets no line)
-corpus() {
-	sed -n 's/^\([^ ]*\) \([a-z]*\) \[\([a-z]*\)\]: \([0-9]*\) of \([0-9]*\) inputs identical.*/\1 \2 \3 \4 \5/p' $2 > $T/corpus_lines
-	if [ ! -s $T/corpus_lines ]; then result "corpus $1" fail "see $2"; return; fi
-	while read nm sy cand a b; do
-		if [ "$cand" = host ] && [ "$b" -eq 0 ]; then continue; fi
-		if [ "$a" = "$b" ] && [ "$b" -gt 0 ]; then result "corpus $nm $sy [$cand]" ok "$a of $b inputs identical"
-		else result "corpus $nm $sy [$cand]" fail "see $2"; fi
-	done < $T/corpus_lines
-}
-# the root of a candidate, ship.SYSTEM.root: the original root of the system with the installed tree of 1 over it (what is not made yet stays the original's; increment
-# 305 takes the original away). The host programs (compare/NAME/corpus.py, CANDIDATES) are those of 1, in tree/WEGA/host.
-WEGA=${WEGA:-$WEGA_ROOT}
-WEGA=`cd $WEGA && pwd` && WR=`sh $HERE/wegaroot.sh` && ZR=`sh $HERE/wegaroot.sh zeus` || { result 'reference' fail 'the original roots (wegaroot.sh)'; finish; }
-shiproot() {	# shiproot SYSTEM ORIGINAL-ROOT INSTALL
-	N=$T/ship.$1.root
-	rm -rf $N && mkdir -p $N && (cd $2 && tar cf - --exclude='./dev/*' .) | (cd $N && tar xf -) &&	# (the devices: only root can make them, the emulator has its own)
-	chmod -R u+rw $N && cp -a $3/. $N &&
-	python3 $T/tree/WEGA/host/tools/keepmodes.py $2 $N &&
-	python3 $T/tree/WEGA/host/tools/keepmodes.py $ZR $N	# WEGA too has the modes of ZEUS (owner 2026-12-23)
-}
-if shiproot wega $WEGA $I > $T/shiproot.log 2>&1 && shiproot zeus $ZR $IZ >> $T/shiproot.log 2>&1; then :; else
-	result 'roots of the corpora' fail "see $T/shiproot.log"
-	finish
-fi
-SHIP_ZEUS=$T/ship.zeus.root; SHIP_WEGA=$T/ship.wega.root; export SHIP_ZEUS SHIP_WEGA
-stamp '3 the roots of the corpora'
+# 3. the emulator's own tests and the corpora, in the roots of 2
 # the own tests of the emulator (host/z8k-emu/tests: the signal model)
-if TMPDIR=$T sh $T/tree/WEGA/host/z8k-emu/tests/run.sh $EMU $WEGA $ZR > $T/emutest.log 2>&1; then
+if TMPDIR=$T sh $T/tree/WEGA/host/z8k-emu/tests/run.sh $EMU $SHIP_WEGA $SHIP_ZEUS > $T/emutest.log 2>&1; then
 	result "z8k-emu tests" ok "`grep -c '^ok' $T/emutest.log` hold"
 else
 	result "z8k-emu tests" fail "see $T/emutest.log"
 fi
 stamp '3 emulator tests'
-# the corpora run side by side, each in a work directory of its own; every candidate of a program is tested against the
-# same inputs (the original runs once). At most CHECK_CORPORA corpora run at a time (default: half the cores, each corpus has
-# 2 jobs (4 with more than 8 cores), a corpus with JOBS in its corpus.py that many), in the order of compare/CORPORA (the slowest first): the next one starts when one is done.
-CS=$T/tree/WEGA/host/tools/corpus.sh
+# the corpora run side by side, each in a work directory of its own: the programs of the build in the root of their system, against compare/NAME/expected.txt; the host
+# program of 1 against the native one. At most CHECK_CORPORA at a time (default: half the cores), each with CHECK_JOBS jobs (2 up to 8 cores, 4 above; a corpus with JOBS in
+# its corpus.py that many), in the order of compare/CORPORA (the slowest first): the next one starts when one is done.
 CORP=`grep -v '^#' $T/tree/WEGA/compare/CORPORA`
-touch $T/store.stamp	# the store: what the corpora of this run do not use is older than this (corpus_prune.py in finish)
 NC=${CHECK_CORPORA:-`expr \( $NPROC + 1 \) / 2`}
-# jobs of a corpus: 2 up to 8 cores, 4 above (CHECK_JOBS)
 if [ $NPROC -le 8 ]; then CJ=2; else CJ=4; fi
 CJ=${CHECK_JOBS:-$CJ}
 echo "corpora start: load `loadavg`, $NC at a time" >> $T/timing.log
-export CS T REPO STORE WEGA CORPUS_OPTS CJ
-echo $CORP | tr ' ' '\n' | xargs -P $NC -I{} sh -c 'CORPUS_DB=$STORE CORPUS_TMP=$T/corpus_{} CORPUS_OPTS="-k $CORPUS_OPTS" JOBS=$CJ WEGA_ROOT=$WEGA sh $CS {} > $T/corpus_{}.log 2>&1'
+export T CJ
+echo $CORP | tr ' ' '\n' | xargs -P $NC -I{} sh -c 'CORPUS_TMP=$T/corpus_{} JOBS=$CJ python3 $T/tree/WEGA/host/recon/corpusref.py check {} > $T/corpus_{}.log 2>&1; echo "exit $?" >> $T/corpus_{}.log'
 stamp '3 all corpora (CHECK_CORPORA at a time)'
 echo "corpora end: load `loadavg`" >> $T/timing.log
-grep -h '^TIME ' $T/corpus_*.log | sed 's/^TIME //' | sort >> $T/timing_corpus.log
 for n in $CORP; do
-	corpus $n $T/corpus_$n.log
+	l=$T/corpus_$n.log
+	r=`sed -n "s/^$n: \([0-9]* of [0-9]* as recorded.*\)/\1/p" $l`
+	if [ "`tail -1 $l`" = 'exit 0' ] && [ -n "$r" ]; then result "corpus $n" ok "$r"; else result "corpus $n" fail "$r, see $l"; fi
+	echo "$r" | sed "s/.*, \([0-9]*\) s\$/\1 $n/" >> $T/timing_corpus.log
 done
-# the original tree (WEGA) must not be written by the build or by a corpus (a program that makes a name in a directory that the case's layer over
-# the tree does not hold writes it into the tree: etc/utmp by getty, ...); its tmp is the guest's /tmp of older runs
-W=`find $WEGA -newer $T/tree.stamp ! -path "$WEGA/tmp" ! -path "$WEGA/tmp/*" 2>/dev/null | head -5 | tr '\n' ' '`
+sort -rn -o $T/timing_corpus.log $T/timing_corpus.log
+# the roots must not be written by a corpus: what a case makes belongs into the layer over the tree (corpusrun.py, ROOT_WRITES)
+W=`find $SHIP_WEGA $SHIP_ZEUS -newer $T/root.stamp 2>/dev/null | head -5 | tr '\n' ' '`
 if [ -n "$W" ]; then
-	result 'tree not written' fail "files of $WEGA written by the corpora: $W"
+	result 'roots not written' fail "written by the corpora: $W"
 else
-	result 'tree not written' ok 'no file of the tree changed'
+	result 'roots not written' ok 'no file of the roots changed'
 fi
 
 finish

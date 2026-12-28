@@ -1,4 +1,4 @@
-"""Corpus of dumpdir (host/recon/corpusrun.py): the original /etc/dumpdir against the shipped build (src/wega/cmd/dumpdir.c), on the
+"""Corpus of dumpdir (host/recon/corpusrun.py): /etc/dumpdir (src/wega/cmd/dumpdir.c), on the
 cases of compare/dumpdir/tests.txt (host/recon/casefile.py). The archives are made by the original /etc/dump from the file system
 of host/recon/dumppre.py, in the prefix of every case (a case that needs another one makes it with a step of its own)."""
 import os
@@ -12,7 +12,6 @@ import dumppre  # noqa: E402
 NAME = 'dumpdir'
 ORIG = 'etc/dumpdir'
 PROG = 'dumpdir'
-CANDIDATES = {'wega': 'src/wega/cmd/dumpdir'}
 SYSTEMS = ('wega',)	# WEGA's own program (src/wega)
 TIMEOUT = 120
 

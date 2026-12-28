@@ -1,4 +1,4 @@
-"""Corpus of mktape of ZEUS 3.21 (host/recon/corpusrun.py): the original /etc/mktape against the shipped build of src/zeus/cmd/mktape.c, on the cases of
+"""Corpus of mktape of ZEUS 3.21 (host/recon/corpusrun.py): /etc/mktape (src/zeus/cmd/mktape.c), on the cases of
 compare/mktape/tests.txt (host/recon/casefile.py). """
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'mktape'
 ORIG = 'etc/mktape'
 PROG = 'mktape'
-CANDIDATES = {'wega': 'src/zeus/cmd/mktape'}
 SYSTEMS = ('zeus',)
 VERSION = '3.21'
 

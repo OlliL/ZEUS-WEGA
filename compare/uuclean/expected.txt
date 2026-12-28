@@ -1,0 +1,58 @@
+== debug
+step 0 uuclean: exit=0
+ -- stderr
+ DEBUG# START
+ unlink file C.sysA1234
+== dir
+step 0 uuclean: exit=0
+d 755 C.dir
+file 644 C.dir/f as given
+== hours-overflow
+step 0 uuclean: exit=0
+== mail
+host 0: exit=0
+step 1 uuclean: exit=126
+ -- stderr
+ z8k-emu: /usr/lib/uucp/uuclean: Permission denied
+step 2 sh: exit=2
+ == /usr/spool/mail/*
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+file 644 C.a as given
+file 644 C.b as given
+== mail-nobody
+step 0 uuclean: exit=126
+ -- stderr
+ z8k-emu: /usr/lib/uucp/uuclean: Permission denied
+file 644 C.a as given
+== many-prefixes
+step 0 uuclean: exit=0
+file 644 i1 as given
+file 644 j1 as given
+== no-dir
+step 0 uuclean: exit=1
+ nodir directory unreadable
+== no-prefix
+step 0 uuclean: exit=0
+file 644 C.sysA1234 as given
+== no-stat
+host 0: exit=0
+step 1 uuclean: exit=126
+ -- stderr
+ z8k-emu: /usr/lib/uucp/uuclean: Permission denied
+host 2: exit=0
+--- the tree (layer) ---
+file 644 /usr/spool/x/C.a as L/usr/spool/x/C.a given
+== old
+step 0 uuclean: exit=0
+file 644 LOGFILE as given
+== options
+step 0 uuclean: exit=0
+step 1 uuclean: exit=0
+== unknown-flag
+step 0 uuclean: exit=0
+ unknown flag -z
+== young
+step 0 uuclean: exit=0
+file 644 C.sysA1234 as given
+file 644 D.sysB5678 as given

@@ -1,0 +1,22 @@
+== l-extra
+step 0 uuname: exit=0
+ WEGA
+== list (wega)
+step 0 uuname: exit=0
+ WEGA_A
+ K1840
+ K1630
+ A7100
+== list (zeus)
+step 0 uuname: exit=0
+ pdp11
+ zeusA
+== local
+step 0 uuname: exit=0
+ WEGA
+== usage
+step 0 uuname: exit=1
+ Usage: uuname [-l]
+== usage-option
+step 0 uuname: exit=1
+ Usage: uuname [-l]

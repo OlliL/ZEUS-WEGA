@@ -1,4 +1,4 @@
-"""Corpus of users (host/recon/corpusrun.py): the original /usr/bin/users against the build (src/common/cmd/users.c:
+"""Corpus of users (host/recon/corpusrun.py): /usr/bin/users (src/common/cmd/users.c:
 4BSD users.c with the WEGA sccsid, ccv0, oldv7, libc-v1), on the cases of compare/users/tests.txt (host/recon/casefile.py):
 the man page (users.1) and the paths of the source."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'users'
 ORIG = 'usr/bin/users'
 PROG = 'users'
-CANDIDATES = {'wega': 'src/common/cmd/users'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

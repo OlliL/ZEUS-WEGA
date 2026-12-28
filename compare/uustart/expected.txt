@@ -1,0 +1,74 @@
+== logs (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/uucp/uustart: exit=0
+step 4 sh: exit=0
+ == LOGFILE
+ hans other (1/5-11:41) two
+ hans other (1/5-11:40) one
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucp/LOGFILE
+ hans other (1/5-11:41) two
+ hans other (1/5-11:40) one
+== nothing (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/lib/uucp/uustart: exit=0
+step 3 sh: exit=0
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucp/LOGFILE empty
+== work (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 4 /usr/lib/uucp/uustart: exit=0
+step 5 sh: exit=0
+ == C.othern0001
+ S  /usr/work/f ~/f zeus -dc D.0 644 
+ == LOGFILE
+ zeus other (1/5-11:40-24051) QUE'D (C.othern0001)
+ zeus other (1/5-11:40-24209) WRONG TIME TO CALL (other)
+ zeus other (1/5-11:40-24209) FAILED (call to other )
+file 644 f as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/R_stat
+ 0001	   zeus	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f ~/f zeus -dc D.0 644 
+file 666 /usr/spool/uucp/LOGFILE
+ zeus other (1/5-11:40-24051) QUE'D (C.othern0001)
+ zeus other (1/5-11:40-24209) WRONG TIME TO CALL (other)
+ zeus other (1/5-11:40-24209) FAILED (call to other )
+file 644 /usr/work/f as f given

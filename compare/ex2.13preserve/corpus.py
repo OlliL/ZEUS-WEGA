@@ -1,4 +1,4 @@
-"""Corpus of ex2.13preserve (host/recon/corpusrun.py): the original /usr/lib/ex2.13preserve against the build (src/common/cmd/ex:
+"""Corpus of ex2.13preserve (host/recon/corpusrun.py): /usr/lib/ex2.13preserve (src/common/cmd/ex:
 expreserve.c of Plexus with the WEGA sccsid, ccv0 without -O, libc-v11), at its place in the tree (INSTALLED), on the cases
 of compare/ex2.13preserve/tests.txt (host/recon/casefile.py). expreserve saves the editor buffers of /tmp (Ex*) to
 /usr/preserve and mails their owners; with no argument it saves the buffer on its standard input."""
@@ -12,7 +12,6 @@ import casefile  # noqa: E402
 NAME = 'ex2.13preserve'
 ORIG = 'usr/lib/ex2.13preserve'
 PROG = 'ex2.13preserve'
-CANDIDATES = {'wega': 'src/common/cmd/ex/ex2.13preserve'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

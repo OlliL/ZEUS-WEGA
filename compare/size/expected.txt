@@ -1,0 +1,1521 @@
+== 000
+step 0 size: exit=0
+ 1792 + 338 + 964 = 3094 = 0xc16
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 001
+step 0 size: exit=0
+ b/calcs:
+ 1792 + 338 + 964 = 3094 = 0xc16
+ b/tiny:
+ 22 + 38 + 0 = 60 = 0x3c
+ b/calc:
+ 1758 + 338 + 964 = 3060 = 0xbf4
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 002
+step 0 size: exit=0
+ b/calc:
+ 1758 + 338 + 964 = 3060 = 0xbf4
+ b/calcs:
+ 1792 + 338 + 964 = 3094 = 0xc16
+ b/crt0.o:
+ 34 + 2 + 0 = 36 = 0x24
+ b/eco:
+ 460 + 158 + 134 = 752 = 0x2f0
+ b/scalc:
+ 2178 + 366 + 1040 = 3584 = 0xe00
+ b/scalcm:
+ 2178 + 512 + 1150 = 3840 = 0xf00
+ b/scalcs:
+ 2304 + 512 + 1024 = 3840 = 0xf00
+ b/scrt0.o:
+ 44 + 2 + 0 = 46 = 0x2e
+ b/tiny:
+ 22 + 38 + 0 = 60 = 0x3c
+ b/words:
+ 338 + 392 + 134 = 864 = 0x360
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 003
+step 0 size: exit=0
+ o/abs.o:
+ 24 + 0 + 0 = 24 = 0x18
+ o/atoi.o:
+ 88 + 0 + 0 = 88 = 0x58
+ o/callex.o:
+ 6 + 0 + 0 = 6 = 0x6
+ o/cerror.o:
+ 16 + 4 + 0 = 20 = 0x14
+ o/close.o:
+ 12 + 0 + 0 = 12 = 0xc
+ o/ctype_.o:
+ 0 + 130 + 0 = 130 = 0x82
+ o/cuexit.o:
+ 20 + 0 + 0 = 20 = 0x14
+ o/data.o:
+ 0 + 144 + 0 = 144 = 0x90
+ o/doprnt.o:
+ 670 + 46 + 4 = 720 = 0x2d0
+ o/environ.o:
+ 0 + 0 + 0 = 0 = 0x0
+ o/exit.o:
+ 4 + 0 + 0 = 4 = 0x4
+ o/flsbuf.o:
+ 164 + 0 + 2 = 166 = 0xa6
+ o/getenv.o:
+ 60 + 0 + 0 = 60 = 0x3c
+ o/getopt.o:
+ 328 + 18 + 0 = 346 = 0x15a
+ o/getpid.o:
+ 6 + 0 + 0 = 6 = 0x6
+ o/index.o:
+ 42 + 0 + 0 = 42 = 0x2a
+ o/kill.o:
+ 14 + 0 + 0 = 14 = 0xe
+ o/malloc.o:
+ 76 + 0 + 2050 = 2126 = 0x84e
+ o/open.o:
+ 16 + 0 + 0 = 16 = 0x10
+ o/perror.o:
+ 122 + 0 + 0 = 122 = 0x7a
+ o/printf.o:
+ 102 + 0 + 0 = 102 = 0x66
+ o/puts.o:
+ 60 + 0 + 0 = 60 = 0x3c
+ o/qsort.o:
+ 154 + 0 + 0 = 154 = 0x9a
+ o/read.o:
+ 16 + 0 + 0 = 16 = 0x10
+ o/signal.o:
+ 112 + 40 + 0 = 152 = 0x98
+ o/strcat.o:
+ 36 + 0 + 0 = 36 = 0x24
+ o/strcmp.o:
+ 46 + 0 + 0 = 46 = 0x2e
+ o/strcpy.o:
+ 34 + 0 + 0 = 34 = 0x22
+ o/strlen.o:
+ 24 + 0 + 0 = 24 = 0x18
+ o/toupper.o:
+ 46 + 0 + 0 = 46 = 0x2e
+ o/write.o:
+ 16 + 0 + 0 = 16 = 0x10
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 004
+step 0 size: exit=0
+ s/abs.o:
+ 26 + 0 + 0 = 26 = 0x1a
+ s/atoi.o:
+ 108 + 0 + 0 = 108 = 0x6c
+ s/callex.o:
+ 8 + 0 + 0 = 8 = 0x8
+ s/cerror.o:
+ 20 + 4 + 0 = 24 = 0x18
+ s/close.o:
+ 14 + 0 + 0 = 14 = 0xe
+ s/ctype_.o:
+ 0 + 130 + 0 = 130 = 0x82
+ s/cuexit.o:
+ 26 + 0 + 0 = 26 = 0x1a
+ s/data.o:
+ 0 + 148 + 0 = 148 = 0x94
+ s/doprnt.o:
+ 698 + 60 + 8 = 766 = 0x2fe
+ s/environ.o:
+ 0 + 0 + 0 = 0 = 0x0
+ s/exit.o:
+ 4 + 0 + 0 = 4 = 0x4
+ s/flsbuf.o:
+ 210 + 0 + 2 = 212 = 0xd4
+ s/getenv.o:
+ 84 + 0 + 0 = 84 = 0x54
+ s/getopt.o:
+ 430 + 18 + 0 = 448 = 0x1c0
+ s/getpid.o:
+ 6 + 0 + 0 = 6 = 0x6
+ s/index.o:
+ 52 + 0 + 0 = 52 = 0x34
+ s/kill.o:
+ 16 + 0 + 0 = 16 = 0x10
+ s/malloc.o:
+ 82 + 0 + 2050 = 2132 = 0x854
+ s/open.o:
+ 18 + 0 + 0 = 18 = 0x12
+ s/perror.o:
+ 150 + 0 + 0 = 150 = 0x96
+ s/printf.o:
+ 148 + 0 + 0 = 148 = 0x94
+ s/puts.o:
+ 74 + 0 + 0 = 74 = 0x4a
+ s/qsort.o:
+ 160 + 0 + 0 = 160 = 0xa0
+ s/read.o:
+ 18 + 0 + 0 = 18 = 0x12
+ s/strcat.o:
+ 46 + 0 + 0 = 46 = 0x2e
+ s/strcmp.o:
+ 68 + 0 + 0 = 68 = 0x44
+ s/strcpy.o:
+ 54 + 0 + 0 = 54 = 0x36
+ s/strlen.o:
+ 36 + 0 + 0 = 36 = 0x24
+ s/toupper.o:
+ 50 + 0 + 0 = 50 = 0x32
+ s/write.o:
+ 18 + 0 + 0 = 18 = 0x12
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 005
+step 0 size: exit=0
+ w/abs.o:
+ 26 + 0 + 0 = 26 = 0x1a
+ w/atoi.o:
+ 108 + 0 + 0 = 108 = 0x6c
+ w/calc:
+ 1758 + 338 + 964 = 3060 = 0xbf4
+ w/calcs:
+ 1792 + 338 + 964 = 3094 = 0xc16
+ w/callex.o:
+ 8 + 0 + 0 = 8 = 0x8
+ w/cerror.o:
+ 20 + 4 + 0 = 24 = 0x18
+ w/close.o:
+ 14 + 0 + 0 = 14 = 0xe
+ w/crt0.o:
+ 34 + 2 + 0 = 36 = 0x24
+ w/ctype_.o:
+ 0 + 130 + 0 = 130 = 0x82
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 006
+step 0 size: exit=0
+ j/hdronly.o:
+ 0 + 0 + 0 = 0 = 0x0
+ j/short.o:
+ 24 + 0 + 0 = 24 = 0x18
+ -- stderr
+ size: j/empty not an object file
+ size: j/one not an object file
+ size: j/text not an object file
+ size: j/zeros not an object file
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 007
+step 0 size: exit=0
+ -- stderr
+ size: cannot open nonexistent
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 008
+step 0 size: exit=0
+ b/calcs:
+ 1792 + 338 + 964 = 3094 = 0xc16
+ -- stderr
+ size: cannot open nonexistent
+ size: j/text not an object file
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 009
+step 0 size: exit=0
+ -- stderr
+ size: a/libc.a not an object file
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 010
+step 0 size: exit=0
+ -- stderr
+ size: cannot open a.out
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given
+== 011
+step 0 size: exit=0
+ -- stderr
+ size: x/swapped.a not an object file
+d 755 a
+d 755 b
+d 755 j
+d 755 l
+d 755 o
+d 755 s
+d 755 w
+d 755 x
+file 644 a/libc.a as given
+file 644 a/libm.a as given
+file 644 a/liby.a as given
+file 644 a/slibc.a as given
+file 644 a/slibm.a as given
+file 755 b/calc as given
+file 755 b/calcs as given
+file 644 b/crt0.o as given
+file 755 b/eco as given
+file 755 b/scalc as given
+file 755 b/scalcm as given
+file 755 b/scalcs as given
+file 644 b/scrt0.o as given
+file 755 b/tiny as given
+file 755 b/words as given
+file 644 j/empty as given
+file 644 j/hdronly.o as given
+file 644 j/one as given
+file 644 j/short.o as given
+file 644 j/text as given
+file 644 j/zeros as given
+file 644 l/long.a as given
+file 644 l/long.c as given
+file 644 l/long.o as given
+file 644 l/many.o as given
+file 644 o/abs.o as given
+file 644 o/atoi.o as given
+file 644 o/callex.o as given
+file 644 o/cerror.o as given
+file 644 o/close.o as given
+file 644 o/ctype_.o as given
+file 644 o/cuexit.o as given
+file 644 o/data.o as given
+file 644 o/doprnt.o as given
+file 644 o/environ.o as given
+file 644 o/exit.o as given
+file 644 o/flsbuf.o as given
+file 644 o/getenv.o as given
+file 644 o/getopt.o as given
+file 644 o/getpid.o as given
+file 644 o/index.o as given
+file 644 o/kill.o as given
+file 644 o/malloc.o as given
+file 644 o/open.o as given
+file 644 o/perror.o as given
+file 644 o/printf.o as given
+file 644 o/puts.o as given
+file 644 o/qsort.o as given
+file 644 o/read.o as given
+file 644 o/signal.o as given
+file 644 o/strcat.o as given
+file 644 o/strcmp.o as given
+file 644 o/strcpy.o as given
+file 644 o/strlen.o as given
+file 644 o/toupper.o as given
+file 644 o/write.o as given
+file 644 s/abs.o as given
+file 644 s/atoi.o as given
+file 644 s/callex.o as given
+file 644 s/cerror.o as given
+file 644 s/close.o as given
+file 644 s/ctype_.o as given
+file 644 s/cuexit.o as given
+file 644 s/data.o as given
+file 644 s/doprnt.o as given
+file 644 s/environ.o as given
+file 644 s/exit.o as given
+file 644 s/flsbuf.o as given
+file 644 s/getenv.o as given
+file 644 s/getopt.o as given
+file 644 s/getpid.o as given
+file 644 s/index.o as given
+file 644 s/kill.o as given
+file 644 s/malloc.o as given
+file 644 s/open.o as given
+file 644 s/perror.o as given
+file 644 s/printf.o as given
+file 644 s/puts.o as given
+file 644 s/qsort.o as given
+file 644 s/read.o as given
+file 644 s/strcat.o as given
+file 644 s/strcmp.o as given
+file 644 s/strcpy.o as given
+file 644 s/strlen.o as given
+file 644 s/toupper.o as given
+file 644 s/write.o as given
+file 644 w/abs.o as given
+file 644 w/atoi.o as given
+file 644 w/calc as given
+file 644 w/calcs as given
+file 644 w/callex.o as given
+file 644 w/cerror.o as given
+file 644 w/close.o as given
+file 644 w/crt0.o as given
+file 644 w/ctype_.o as given
+file 644 x/big.a as given
+file 644 x/mixed.a as given
+file 644 x/onlyone.a as given
+file 644 x/stripped.a as given
+file 644 x/swapped.a as given
+file 644 x/textonly.a as given

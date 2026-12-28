@@ -1,4 +1,4 @@
-"""Corpus of frec of ZEUS 3.21 (host/recon/corpusrun.py): the original /etc/frec against the shipped build of src/zeus/cmd/frec.c, on the
+"""Corpus of frec of ZEUS 3.21 (host/recon/corpusrun.py): /etc/frec (src/zeus/cmd/frec.c), on the
 cases of compare/frec/tests.txt (host/recon/casefile.py). WEGA has no frec. The prefix is that of dump (host/recon/dumppre.py): the file
 system /dev/rmd4; the original volcopy writes it to the tape /dev/rct0 of the emulator (host/z8k-emu/drv_tape.c)."""
 import os
@@ -12,7 +12,6 @@ import dumppre  # noqa: E402
 NAME = 'frec'
 ORIG = 'etc/frec'
 PROG = 'frec'
-CANDIDATES = {'wega': 'src/zeus/cmd/frec'}
 SYSTEMS = ('zeus',)
 VERSION = '3.21'
 TIMEOUT = 30

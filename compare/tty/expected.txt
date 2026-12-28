@@ -1,0 +1,21 @@
+== console
+step 0 tty: exit=0
+step 1 tty: exit=0
+ /dev/console
+== not-a-tty
+step 0 tty: exit=1
+ not a tty
+== other-args
+step 0 tty: exit=1
+ not a tty
+step 1 tty: exit=1
+ not a tty
+step 2 tty: exit=1
+ not a tty
+== silent
+step 0 tty: exit=1
+== stdin-file
+step 0 tty: exit=1
+ not a tty
+step 1 tty: exit=1
+file 644 t.in as given

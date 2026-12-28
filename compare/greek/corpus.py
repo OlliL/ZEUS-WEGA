@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'greek'
 ORIG = 'usr/bin/greek'
 PROG = 'greek'
-CANDIDATES = {'wega': 'src/common/cmd/text/shells.d/greek.sh'}
 SYSTEMS = ('zeus',)	# WEGA 3.1 has no such program, it gets this one
 VERSION = '3.21'
 INSTALLED = True

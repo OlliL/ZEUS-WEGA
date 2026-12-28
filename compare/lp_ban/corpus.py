@@ -1,4 +1,4 @@
-"""Corpus of lp_ban (host/recon/corpusrun.py): the original /usr/lib/lp_ban against the build (src/common/cmd/backend: backend.c 2.10 10/02/84 of ZEUS 3.21 with the title page of the spooler (sitefile, a box of FROM/TO/FILE/TIME, the title in big letters)),
+"""Corpus of lp_ban (host/recon/corpusrun.py): /usr/lib/lp_ban (src/common/cmd/backend: backend.c 2.10 10/02/84 of ZEUS 3.21 with the title page of the spooler (sitefile, a box of FROM/TO/FILE/TIME, the title in big letters)),
 at its place in the tree (INSTALLED), on the cases of compare/lp_ban/tests.txt (host/recon/casefile.py). The clock is fixed (the
 title page prints the time)."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'lp_ban'
 ORIG = 'usr/lib/lp_ban'
 PROG = 'lp_ban'
-CANDIDATES = {'wega': 'src/common/cmd/backend/lp_ban'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

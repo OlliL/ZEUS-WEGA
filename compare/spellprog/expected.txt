@@ -1,0 +1,608 @@
+== bad-table
+step 0 spell: exit=1
+ -- stderr
+ spell: cannot initialize hash table
+== british
+step 0 spell: exit=0
+ color
+ realize
+file 644 found
+ colour
+ realise
+file 644 in as given
+== capitals
+step 0 spell: exit=0
+file 644 found as in given
+file 644 in as given
+== empty
+step 0 spell: exit=0
+file 644 found empty
+file 644 in as given
+== known
+step 0 spell: exit=0
+file 644 found as in given
+file 644 in as given
+== misspelled
+step 0 spell: exit=0
+ qwxzzy
+ housse
+file 644 found
+ the
+file 644 in as given
+== stop
+step 0 spell: exit=0
+file 644 found as in given
+file 644 in as given
+== suffix-rules (wega)
+step 0 spell: exit=0
+ italian
+ vetoes
+step 1 cat: exit=0
+ +s	fences
+ .	fancy
+ -e+able-le+ility	probability
+ -e+y	possibly
+ -le+ility	ability
+ -e+able-e+y	notably
+ -y+ily	happily
+ +ly	nicely
+ -y+iable	terrifiable
+ -e+able	movable
+ +al+ize-e+ation	nationalization
+ -e+ation	realization
+ -e+ize-e+ation	finalization
+ .	editor
+ -e+ion	creation
+ -e+or	creator
+ .	active
+ .	realize
+ +es	fixes
+ +es	boxes
+ +es	churches
+ +es	glasses
+ -y+ies	ponies
+ -y+ies	tries
+ 	geometry
+ .	symmetry
+ .	biology
+ -y+ist	biologist
+ +s	physics
+ .	graphic
+ .	metric
+ .	athletic
+ .	electrician
+ .	pianist
+ .	boyhood
+ +ful	careful
+ .	childlike
+ +ship	friendship
+ +d	realized
+ -e+ing	making
+ +ing+s	doings
+ -y+ied	frenzied
+ +ment	amazement
+ .	emotional
+ .	radical
+ +st	largest
+ -y+ier	happier
+ +es	waxes
+ +es	hatches
+ +s	judges
+ .	sensible
+ +ed	indexed
+ +ly-y+iness	shapeliness
+ -y+ies	flies
+ +s	dyes
+ -y+ies	cries
+ .	agreed
+ +s	edges
+ +s	pages
+ -e+ing	loving
+ -e+ing	using
+ -y+ies	stories
+ -y+ies	lilies
+step 2 spell: exit=0
+ =fences
+ =fence
+ =fancy
+ =probability
+ =probable
+ =probe
+ =possibly
+ =possible
+ =ability
+ =able
+ =notably
+ =notable
+ =note
+ =happily
+ =happy
+ =nicely
+ =nice
+ =terrifiable
+ =terrify
+ =movable
+ =move
+ =nationalization
+ =nationalize
+ =nationale
+ =national
+ =nation
+ =realization
+ =alization
+ =realize
+ =finalization
+ =finalize
+ =finale
+ =editor
+ =creation
+ =create
+ =creator
+ =create
+ =active
+ =realize
+ =fixes
+ =fixe
+ =fix
+ =boxes
+ =boxe
+ =box
+ =churches
+ =churche
+ =church
+ =glasses
+ =glasse
+ =glass
+ =ponies
+ =ponie
+ =pony
+ =tries
+ =trie
+ =try
+ =geometry
+ =geometer
+ =symmetry
+ =biology
+ =biologist
+ =logist
+ =biology
+ =physics
+ =physic
+ =graphic
+ =metric
+ =athletic
+ =electrician
+ =pianist
+ =italian
+ italian
+ =boyhood
+ =careful
+ =care
+ =childlike
+ =friendship
+ =friend
+ =realized
+ =alized
+ =realize
+ =making
+ =make
+ =doings
+ =doing
+ =do
+ =frenzied
+ =frenzie
+ =frenzy
+ =amazement
+ =amaze
+ =emotional
+ =radical
+ =largest
+ =large
+ =happier
+ =happie
+ =happy
+ =waxes
+ =waxe
+ =wax
+ =hatches
+ =hatche
+ =hatch
+ =judges
+ =judge
+ =sensible
+ =indexed
+ =indexe
+ =index
+ =shapeliness
+ =shapely
+ =shape
+ =flies
+ =flie
+ =fly
+ =dyes
+ =dye
+ =cries
+ =crie
+ =cry
+ =agreed
+ =vetoes
+ =vetoe
+ vetoes
+ =edges
+ =edge
+ =pages
+ =page
+ =loving
+ =love
+ =using
+ =use
+ =stories
+ =storie
+ =story
+ =lilies
+ =lilie
+ =lily
+file 644 found
+ fences
+ fancy
+ probability
+ possibly
+ ability
+ notably
+ happily
+ nicely
+ terrifiable
+ movable
+ nationalization
+ realization
+ finalization
+ editor
+ creation
+ creator
+ active
+ realize
+ fixes
+ boxes
+ churches
+ glasses
+ ponies
+ tries
+ geometry
+ symmetry
+ biology
+ biologist
+ physics
+ graphic
+ metric
+ athletic
+ electrician
+ pianist
+ boyhood
+ careful
+ childlike
+ friendship
+ realized
+ making
+ doings
+ frenzied
+ amazement
+ emotional
+ radical
+ largest
+ happier
+ waxes
+ hatches
+ judges
+ sensible
+ indexed
+ shapeliness
+ flies
+ dyes
+ cries
+ agreed
+ edges
+ pages
+ loving
+ using
+ stories
+ lilies
+file 644 in as given
+== suffix-rules (zeus)
+step 0 spell: exit=0
+ italian
+ vetoes
+step 1 cat: exit=0
+ +s	fences
+ .	fancy
+ -e+able-le+ility	probability
+ -e+y	possibly
+ -le+ility	ability
+ -e+able-e+y	notably
+ -y+ily	happily
+ +ly	nicely
+ -y+iable	terrifiable
+ -e+able	movable
+ +al+ize-e+ation	nationalization
+ -e+ation	realization
+ -e+ize-e+ation	finalization
+ .	editor
+ -e+ion	creation
+ -e+or	creator
+ +ive	active
+ .	realize
+ +es	fixes
+ +es	boxes
+ +es	churches
+ +es	glasses
+ -y+ies	ponies
+ -y+ies	tries
+ 	geometry
+ .	symmetry
+ .	biology
+ -y+ist	biologist
+ +s	physics
+ .	graphic
+ .	metric
+ .	athletic
+ .	electrician
+ .	pianist
+ .	boyhood
+ +ful	careful
+ .	childlike
+ +ship	friendship
+ +d	realized
+ -e+ing	making
+ +ing+s	doings
+ -y+ied	frenzied
+ +ment	amazement
+ .	emotional
+ .	radical
+ +st	largest
+ -y+ier	happier
+ +es	waxes
+ +es	hatches
+ +s	judges
+ .	sensible
+ +ed	indexed
+ +ly-y+iness	shapeliness
+ -y+ies	flies
+ +s	dyes
+ -y+ies	cries
+ .	agreed
+ +s	edges
+ +s	pages
+ -e+ing	loving
+ -e+ing	using
+ -y+ies	stories
+ -y+ies	lilies
+step 2 spell: exit=0
+ =fences
+ =fence
+ =fancy
+ =probability
+ =probable
+ =probe
+ =possibly
+ =possible
+ =ability
+ =able
+ =notably
+ =notable
+ =note
+ =happily
+ =happy
+ =nicely
+ =nice
+ =terrifiable
+ =terrify
+ =movable
+ =move
+ =nationalization
+ =nationalize
+ =nationale
+ =national
+ =nation
+ =realization
+ =alization
+ =realize
+ =finalization
+ =finalize
+ =finale
+ =editor
+ =creation
+ =create
+ =creator
+ =create
+ =active
+ =act
+ =realize
+ =fixes
+ =fixe
+ =fix
+ =boxes
+ =boxe
+ =box
+ =churches
+ =churche
+ =church
+ =glasses
+ =glasse
+ =glass
+ =ponies
+ =ponie
+ =pony
+ =tries
+ =trie
+ =try
+ =geometry
+ =geometer
+ =symmetry
+ =biology
+ =biologist
+ =logist
+ =biology
+ =physics
+ =physic
+ =graphic
+ =metric
+ =athletic
+ =electrician
+ =pianist
+ =italian
+ italian
+ =boyhood
+ =careful
+ =care
+ =childlike
+ =friendship
+ =friend
+ =realized
+ =alized
+ =realize
+ =making
+ =make
+ =doings
+ =doing
+ =do
+ =frenzied
+ =frenzie
+ =frenzy
+ =amazement
+ =amaze
+ =emotional
+ =radical
+ =largest
+ =large
+ =happier
+ =happie
+ =happy
+ =waxes
+ =waxe
+ =wax
+ =hatches
+ =hatche
+ =hatch
+ =judges
+ =judge
+ =sensible
+ =indexed
+ =indexe
+ =index
+ =shapeliness
+ =shapely
+ =shape
+ =flies
+ =flie
+ =fly
+ =dyes
+ =dye
+ =cries
+ =crie
+ =cry
+ =agreed
+ =vetoes
+ =vetoe
+ vetoes
+ =edges
+ =edge
+ =pages
+ =page
+ =loving
+ =love
+ =using
+ =use
+ =stories
+ =storie
+ =story
+ =lilies
+ =lilie
+ =lily
+file 644 found
+ fences
+ fancy
+ probability
+ possibly
+ ability
+ notably
+ happily
+ nicely
+ terrifiable
+ movable
+ nationalization
+ realization
+ finalization
+ editor
+ creation
+ creator
+ active
+ realize
+ fixes
+ boxes
+ churches
+ glasses
+ ponies
+ tries
+ geometry
+ symmetry
+ biology
+ biologist
+ physics
+ graphic
+ metric
+ athletic
+ electrician
+ pianist
+ boyhood
+ careful
+ childlike
+ friendship
+ realized
+ making
+ doings
+ frenzied
+ amazement
+ emotional
+ radical
+ largest
+ happier
+ waxes
+ hatches
+ judges
+ sensible
+ indexed
+ shapeliness
+ flies
+ dyes
+ cries
+ agreed
+ edges
+ pages
+ loving
+ using
+ stories
+ lilies
+file 644 in as given
+== suffixes
+step 0 spell: exit=0
+file 644 found as in given
+file 644 in as given
+== v-flag
+step 0 spell: exit=0
+step 1 cat: exit=0
+ +s	houses
+ +ed	walked
+ +un	unhappy
+file 644 found
+ +s	houses
+ +ed	walked
+ +un	unhappy
+file 644 in as given
+== x-flag
+step 0 spell: exit=0
+ =houses
+ =house
+ =qwxzzy
+ qwxzzy
+file 644 found
+ houses
+file 644 in as given

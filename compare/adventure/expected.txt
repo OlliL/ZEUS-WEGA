@@ -1,0 +1,1114 @@
+== answers (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ Please answer the question.
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ Do you really want to quit now?
+ Please answer the question.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+\ 4 lines more, as the 4 above over and over
+ 
+ 
+ You scored 32 out of a possible 350 using 2 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+file 644 in as given
+== building (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 7 lines more, as the 2 above over and over
+ You are currently holding the following:
+ Set of keys
+ Brass lantern
+ Tasty food
+ Small bottle
+ Water in the bottle
+ 
+ Your lamp is now on.
+ 
+ Your lamp is now off.
+ 
+ Your lamp is now on.
+ 
+ OK
+ 
+ OK
+ 
+ Thank you, it was delicious!
+ 
+ The bottle of water is now empty.
+ 
+ Your bottle is now full of water.
+ 
+ Your bottle is empty and the ground is wet.
+ 
+ You have taken a drink from the stream.  The water tastes strongly of
+ minerals, but is not unpleasant.  It is extremely cold.
+ 
+ Your bottle is now full of water.
+ 
+ Rubbing the electric lamp is not particularly rewarding.  Anyway,
+ nothing exciting happens.
+ 
+ Peculiar.  Nothing unexpected happens.
+ 
+ Nothing happens.
+ 
+ OK
+ 
+ You are already carrying it!
+ 
+ I believe what you want is right here with you.
+ 
+ It is beyond your power to do that.
+ 
+ I'm game.  Would you care to explain how?
+ read what?
+ 
+ I'm game.  Would you care to explain how?
+ 
+ Don't be ridiculous!
+ 
+ There is nothing here to attack.
+ 
+ There is nothing here with a lock!
+ 
+ There is nothing here with a lock!
+ 
+ Blasting requires dynamite.
+ walk what?
+ 
+ I don't know how to apply that word here.
+ 
+ You're inside building.
+ 
+ There are some keys on the ground here.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 35 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+file 644 in as given
+== cave (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 7 lines more, as the 2 above over and over
+ You're at end of road again.
+ 
+ You are in a valley in the forest beside a stream tumbling along a
+ rocky bed.
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+ I don't know how to apply that word here.
+ 
+ You're at slit in streambed.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+ You are in open forest, with a deep valley to one side.
+ I see no cage here
+ 
+ You're in forest.
+ 
+ Your lamp is now on.
+ I see no rod here
+ 
+ Nothing happens.
+ 
+ You're in forest.
+ 
+\ 4 lines more, as the 4 above over and over
+ I don't know how to apply that word here.
+ 
+ You're in forest.
+ 
+ You're in valley.
+ 
+ You are in open forest, with a deep valley to one side.
+ I see no rod here
+ I see no bird here
+ I see no rod here
+ 
+ You're in forest.
+ 
+ You're in valley.
+ 
+ You're in forest.
+\ 7 lines more, as the 7 above over and over
+ 
+ You're in valley.
+ I see no bird here
+ 
+ You're at slit in streambed.
+ get what?
+ 
+ You are in open forest, with a deep valley to one side.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 37 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+file 644 in as given
+== dark (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 7 lines more, as the 2 above over and over
+ You're at end of road again.
+ 
+ You are in a valley in the forest beside a stream tumbling along a
+ rocky bed.
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+ I don't know how to apply that word here.
+ 
+ You're at slit in streambed.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+ You are in open forest, with a deep valley to one side.
+ 
+ You're in forest.
+\ 7 lines more, as the 2 above over and over
+ You are in open forest, with a deep valley to one side.
+ 
+ What?
+ 
+ I don't know in from out here.  Use compass points or name something
+ in the general direction you want to go.
+ 
+ You're in forest.
+ 
+\ 10 lines more, as the 5 above over and over
+ You're in forest.
+ 
+ You are in open forest, with a deep valley to one side.
+ 
+ You're in forest.
+ 
+ You're in forest.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 26 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+file 644 in as given
+== dead (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 7 lines more, as the 2 above over and over
+ It is now pitch dark.  If you proceed you will likely fall into a pit.
+ 
+ A hollow voice says "plugh".
+ 
+ You fell into a pit and broke every bone in your body!
+ 
+ Oh dear, you seem to have gotten yourself killed.  I might be able to
+ help you out, but i've never really done this before.  Do you want me
+ to try to reincarnate you?
+ 
+ OK
+ 
+ 
+ 
+ You scored 51 out of a possible 350 using 7 turns.
+ 
+ Your score qualifies you as a novice class adventurer.
+ To achieve the next higher rating, you need 50 more points.
+file 644 in as given
+== dwarfs (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 7 lines more, as the 2 above over and over
+ You're at end of road again.
+ 
+ You are in a valley in the forest beside a stream tumbling along a
+ rocky bed.
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+ I don't know how to apply that word here.
+ 
+ You're at slit in streambed.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+ You are in open forest, with a deep valley to one side.
+ 
+ You're in forest.
+ 
+ Your lamp is now on.
+ 
+ You're in forest.
+\ 5 lines more, as the 2 above over and over
+ You're in valley.
+ 
+ You're at slit in streambed.
+ 
+ You're in valley.
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+ 
+ You are in open forest, with a deep valley to one side.
+ 
+ You're in valley.
+ 
+ You're at slit in streambed.
+ 
+ You're in valley.
+ 
+ You're in forest.
+ I see no axe here
+ I see no axe here
+ I see no axe here
+ I see no dwarf here
+ 
+ What?
+ 
+ You're in forest.
+\ 5 lines more, as the 2 above over and over
+ You are in open forest, with a deep valley to one side.
+ 
+ You are in a valley in the forest beside a stream tumbling along a
+ rocky bed.
+ 
+ You're in forest.
+ 
+ You're in valley.
+ 
+ If you prefer, simply type w rather than west.
+ 
+ You're in forest.
+ 
+ You are in open forest near both a valley and a road.
+ 
+ You're in valley.
+ I see no axe here
+ 
+ You're in forest.
+ I see no axe here
+ 
+ You're in forest.
+ 
+ You are in open forest, with a deep valley to one side.
+ 
+ You're in forest.
+ 
+ You're in forest.
+ 
+ You're in valley.
+ 
+\ 4 lines more, as the 4 above over and over
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 52 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+file 644 in as given
+== early (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 6 lines more, as the 2 above over and over
+ I can suspend your adventure for you so you can resume later, but
+ you will have to wait at least 45 minutes before continuing.
+ Is this acceptable?
+ 
+ OK
+ What would you like to call the saved version?
+                     ^
+ That should do it.  Gis revido.
+step 1 sh: exit=0
+ This adventure was suspended a mere 0 minutes ago.
+ Even wizards have to wait longer than that!
+host 2: exit=0
+file 644 in as given
+== grate (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are in a valley in the forest beside a stream tumbling along a
+ rocky bed.
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+\ 4 lines more, as the 4 above over and over
+ I don't know how to apply that word here.
+ 
+ You're at slit in streambed.
+ 
+ You're in valley.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 7 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+file 644 in as given
+== help (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ Somewhere nearby is colossal cave, where others have found fortunes in
+ treasure and gold, though it is rumored that some who enter are never
+ seen again.  Magic is said to work in the cave.  I will be your eyes
+ and hands.  Direct me with commands of 1 or 2 words.  I should warn
+ you that I look at only the first five letters of each word, so you'll
+ have to enter "northeast" as "ne" to distinguish it from "north".
+ (Should you get stuck, type "help" for some general hints.  For infor-
+ mation on how to end your adventure, etc., type "info".)
+ 			      - - -
+ This program was originally developed by willie crowther.  Most of the
+ features of the current program were added by don woods.
+ Address complaints about the zeus version to jay @ zilog
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ I know of places, actions, and things.  Most of my vocabulary
+ describes places and is used to move you there.  To move, try words
+ like forest, building, downstream, enter, east, west, north, south,
+ up, or down.  I know about a few special objects, like a black rod
+ hidden in the cave.  These objects can be manipulated using some of
+ the action words that I know.  Usually you will need to give both the
+ object and action words (in either order), but sometimes I can infer
+ the object from the verb alone.  Some objects also imply verbs; in
+ particular, "inventory" implies "take inventory", which causes me to
+ give you a list of what you're carrying.  The objects have side
+ effects; for instance, the rod scares the bird.  Usually people having
+ trouble moving just need to try a few more words.  Usually people
+ trying unsuccessfully to manipulate an object are attempting something
+ beyond their (or my!) capabilities and should try a completely
+ different tack.  To speed the game you can sometimes move long
+ distances with a single word.  For example, "building" usually gets
+ you to the building from anywhere above ground except when lost in the
+ forest.  Also, note that cave passages turn a lot, and that leaving a
+ room to the north does not guarantee entering the next from the south.
+ Good luck!
+ 
+ If you want to end your adventure early, say "quit".  To suspend your
+ adventure such that you can continue later, say "suspend" (or "pause"
+ Or "save").  To see what hours the cave is normally open, say "hours".
+ To see how well you're doing, say "score".  To get full credit for a
+ treasure, you must have left it safely in the building, though you get
+ partial credit just for locating it.  You lose points for getting
+ killed, or for quitting, though the former costs you more.  There are
+ also points based on how much (if any) of the cave you've managed to
+ explore; in particular, there is a large bonus just for getting in (to
+ distinguish the beginners from the rest of the pack), and there are
+ other ways to determine whether you've been through some of the more
+ harrowing sections.  If you think you've found all the treasures, just
+ keep exploring for a while.  If nothing interesting happens, you
+ haven't found them all yet.  If something interesting *does* happen,
+ it means you're getting a bonus and have an opportunity to garner many
+ more points in the master's section.  I may occasionally offer hints
+ if you seem to be having trouble.  If I do, I'll warn you in advance
+ how much it will affect your score to accept the hints.  Finally, to
+ save paper, you may specify "brief", which tells me never to repeat
+ the full description of a place unless you explicitly ask me to.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 27 out of a possible 350 using 3 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 9 more points.
+file 644 in as given
+== hints (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are in a valley in the forest beside a stream tumbling along a
+ rocky bed.
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+ Sorry, but I am not allowed to give more detail.  I will repeat the
+ long description of your location.
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+ 
+\ 12 lines more, as the 6 above over and over
+\ 9 lines more, as the 3 above over and over
+ What?
+ 
+ What?
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+\ 4 lines more, as the 3 above over and over
+ I don't know that word.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 15 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+file 644 in as given
+== interrupt (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 1 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+== magic (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 7 lines more, as the 2 above over and over
+ It is now pitch dark.  If you proceed you will likely fall into a pit.
+ 
+ Your lamp is now on.
+ 
+ You are in a debris room filled with stuff washed in from the surface.
+ A low wide passage with cobbles becomes plugged with mud and debris
+ here, but an awkward canyon leads upward and west.  A note on the wall
+ says "magic word xyzzy".
+ 
+ A three foot black rod with a rusty star on an end lies nearby.
+ 
+ You're inside building.
+ 
+ You are in a large room, with a passage to the south, a passage to the
+ west, and a wall of broken rock to the east.  There is a large "y2" on
+ A rock in the room's center.
+ 
+ A hollow voice says "plugh".
+ 
+ Your lamp is now on.
+ 
+ You're in a small chamber lit by an eerie green light.  An extremely
+ narrow tunnel exits to the west.  A dark corridor leads ne.
+ 
+ There is an emerald here the size of a plover's egg!
+ 
+ Nothing happens.
+ 
+ You're in plover room.
+ 
+ There is an emerald here the size of a plover's egg!
+ 
+ OK
+\ 5 lines more, as the 2 above over and over
+ Nothing happens.
+ 
+ OK
+ 
+ What's the matter, can't you read?  Now you'd best start over.
+ 
+ Nothing happens.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 59 out of a possible 350 using 20 turns.
+ 
+ Your score qualifies you as a novice class adventurer.
+ To achieve the next higher rating, you need 42 more points.
+file 644 in as given
+== other (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 6 lines more, as the 2 above over and over
+ I can suspend your adventure for you so you can resume later, but
+ you will have to wait at least 45 minutes before continuing.
+ Is this acceptable?
+ 
+ OK
+ What would you like to call the saved version?
+                     ^
+ That should do it.  Gis revido.
+step 1 sh: exit=23
+ -- stderr
+ No adventure just now!
+host 2: exit=0
+file 644 in as given
+== resume (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 6 lines more, as the 2 above over and over
+ I can suspend your adventure for you so you can resume later, but
+ you will have to wait at least 45 minutes before continuing.
+ Is this acceptable?
+ 
+ OK
+ What would you like to call the saved version?
+                     ^
+ That should do it.  Gis revido.
+step 1 date: exit=0
+ Sat Jan  7 01:43:00 GMT 1989
+step 2 sh: exit=0
+ 
+ You're inside building.
+ 
+ You are currently holding the following:
+ Set of keys
+ Brass lantern
+ Tasty food
+ Small bottle
+ Water in the bottle
+ 
+ You're at end of road again.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 9 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+host 3: exit=0
+file 644 again as given
+file 644 in as given
+--- the tree (layer) ---
+file 664 /usr/adm/wtmp
+ 000000  7c00 0000 0000 0000 0000 0000 0000 0000  |...............
+ 000010  23c3 46c8 7b00 0000 0000 0000 0000 0000  #.F.{...........
+ 000020  0000 0000 23c5 6b24                      ....#.k$
+== suspend (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 6 lines more, as the 2 above over and over
+ I can suspend your adventure for you so you can resume later, but
+ you will have to wait at least 45 minutes before continuing.
+ Is this acceptable?
+\ 7 lines more, as the 5 above over and over
+ What would you like to call the saved version?
+ Can't use an existing file
+ I can't use that one.
+ 
+ You're inside building.
+ 
+ You're at end of road again.
+ I can suspend your adventure for you so you can resume later, but
+ you will have to wait at least 45 minutes before continuing.
+ Is this acceptable?
+ 
+ OK
+ What would you like to call the saved version?
+                     ^
+ That should do it.  Gis revido.
+host 1: exit=0
+file 644 in as given
+file 644 there as given
+== treasure (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 7 lines more, as the 2 above over and over
+ You're at end of road again.
+ 
+ You are in a valley in the forest beside a stream tumbling along a
+ rocky bed.
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+ I don't know how to apply that word here.
+ 
+ You're at slit in streambed.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ 
+ You are in open forest, with a deep valley to one side.
+ I see no cage here
+ 
+ You're in forest.
+ 
+ Your lamp is now on.
+ 
+ You're in forest.
+ I see no bird here
+ 
+ You're in valley.
+ I see no rod here
+ 
+ You're in forest.
+ 
+ You're in forest.
+ 
+ You're in valley.
+ 
+ OK
+ 
+ You're at slit in streambed.
+ I see no nugget here
+ 
+ I don't know in from out here.  Use compass points or name something
+ in the general direction you want to go.
+ 
+ At your feet all the water of the stream splashes into a 2-inch slit
+ in the rock.  Downstream the streambed is bare rock.
+ 
+ You don't fit through a two-inch slit!
+ 
+ You're at slit in streambed.
+ I see no bird here
+ I see no cage here
+ I see no rod here
+ 
+ You're in valley.
+ 
+ There is food here.
+ I see no silver here
+ 
+ You're at end of road again.
+ 
+ Nothing happens.
+ 
+ You're at end of road again.
+ I see no silver here
+ I see no nugget here
+ If you were to quit now, you would score 32 out of a possible 350.
+ Do you indeed wish to quit now?
+ 
+ OK
+ 
+ Nothing happens.
+ 
+ You're at end of road again.
+ 
+ You're in valley.
+ 
+ There is food here.
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 40 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+file 644 in as given
+== wizard (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+ OK
+\ 6 lines more, as the 2 above over and over
+ I can suspend your adventure for you so you can resume later, but
+ you will have to wait at least 45 minutes before continuing.
+ Is this acceptable?
+ 
+ OK
+ What would you like to call the saved version?
+                     ^
+ That should do it.  Gis revido.
+step 1 date: exit=0
+ Thu Jan  5 11:18:00 GMT 1989
+step 2 sh: exit=0
+ This adventure was suspended a mere 35 minutes ago.
+ Only a wizard may continue an adventure this soon.
+ 
+ Are you a wizard?
+ 
+ Prove it!  Say the magic word!
+ 
+ Oh dear, you really *are* a wizard!  Sorry to have bothered you . . .
+ 
+ You're inside building.
+ 
+ You are currently holding the following:
+ Set of keys
+ Brass lantern
+ Tasty food
+ Small bottle
+ Water in the bottle
+ 
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 8 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+host 3: exit=0
+file 644 again as given
+file 644 in as given
+--- the tree (layer) ---
+file 664 /usr/adm/wtmp
+ 000000  7c00 0000 0000 0000 0000 0000 0000 0000  |...............
+ 000010  23c3 46c8 7b00 0000 0000 0000 0000 0000  #.F.{...........
+ 000020  0000 0000 23c3 4ee8                      ....#.N.
+== words (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ Nothing happens.
+ 
+ You're at end of road again.
+ 
+ I don't understand that!
+ 
+ I don't understand that!
+ Give me a break!!
+ 
+ What?
+ 
+ Okay, "hello".
+ say what?
+ 
+ Okay, "".
+ Colossal cave is closed 9am-5pm Mon through Fri except holidays.
+ 
+ Sorry, but I am not allowed to give more detail.  I will repeat the
+ long description of your location.
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ Okay, from now on i'll only describe a place in full the first time
+ you come to it.  To get the full description, say "look".
+ 
+ You're not carrying anything.
+ If you were to quit now, you would score 32 out of a possible 350.
+ Do you indeed wish to quit now?
+ 
+ OK
+ 
+ You are in open forest, with a deep valley to one side.
+ 
+ You're in forest.
+\ 5 lines more, as the 2 above over and over
+ Do you really want to quit now?
+ 
+ OK
+ 
+ 
+ 
+ You scored 32 out of a possible 350 using 17 turns.
+ 
+ You are obviously a rank amateur.  Better luck next time.
+ To achieve the next higher rating, you need 4 more points.
+file 644 in as given

@@ -1,0 +1,46 @@
+== all-modem
+step 0 ttyconfig: exit=0
+step 1 ttyconfig: exit=0
+ Modem ports:    tty0 tty1 tty2 tty3 tty4 tty5 tty6 tty7 
+ Terminal ports: none
+== both
+step 0 ttyconfig: exit=0
+step 1 ttyconfig: exit=0
+ Modem ports:    tty1 tty3 
+ Terminal ports: tty0 tty2 tty4 tty5 tty6 tty7 
+== invalid
+step 0 ttyconfig: exit=1
+ -- stderr
+ Invalid option argument: a1
+== leading-zero
+step 0 ttyconfig: exit=0
+ -- stderr
+ tty099: No such device
+== range
+step 0 ttyconfig: exit=0
+ -- stderr
+ tty97: No such device
+ tty98: No such device
+ tty99: No such device
+== show
+step 0 ttyconfig: exit=0
+ Modem ports:    none
+ Terminal ports: tty0 tty1 tty2 tty3 tty4 tty5 tty6 tty7 
+== switch
+step 0 ttyconfig: exit=0
+step 1 ttyconfig: exit=0
+ Modem ports:    tty2 tty4 tty5 tty6 
+ Terminal ports: tty0 tty1 tty3 tty7 
+step 2 ttyconfig: exit=0
+step 3 ttyconfig: exit=0
+ Modem ports:    tty2 tty4 tty6 
+ Terminal ports: tty0 tty1 tty3 tty5 tty7 
+== unknown-ports
+step 0 ttyconfig: exit=0
+ -- stderr
+ tty99: No such device
+== usage
+step 0 ttyconfig: exit=1
+ -- stderr
+ ttyconfig: illegal option -- x
+ Usage: ttyconfig [ -m terminals ] [-t terminals ]

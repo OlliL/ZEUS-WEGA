@@ -1,0 +1,2296 @@
+== all (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=0
+ get -s -k -r1.2 -p s.a > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.a
+ mv s.COMB$$ s.a
+ admin -dv s.a
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== all (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=0
+ get -s -k -r1.2 -p s.a > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.a
+ mv s.COMB$$ s.a
+ admin -dv s.a
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== broken
+host 0: exit=0
+step 1 sh: exit=0
+ == s.a
+ Clock may be set wrong! (co11)
+ get -s -k -r2.2 -p s.a > COMB$$
+ admin -iCOMB$$ -r2 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.a
+ mv s.COMB$$ s.a
+ admin -dv s.a
+ == s.b
+ Clock may be set wrong! (co11)
+ ERROR [s.b]: format error at line 15 (co4)
+ == s.c
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.c > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.c > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.c`
+ b=`prs -r1.1.1.1 -d:MR: s.c`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.c > COMB$$
+ a=`prs -r2.2 -d:C: s.c`
+ b=`prs -r2.2 -d:MR: s.c`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.c >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.c >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.c >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.c
+ mv s.COMB$$ s.c
+ admin -dv s.c
+ == s.d
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.d > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.d > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.d`
+ b=`prs -r1.1.1.1 -d:MR: s.d`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.d > COMB$$
+ a=`prs -r2.2 -d:C: s.d`
+ b=`prs -r2.2 -d:MR: s.d`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.d >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.d >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.d >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.d
+ mv s.COMB$$ s.d
+ admin -dv s.d
+ == s.e
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.e > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.e > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.e`
+ b=`prs -r1.1.1.1 -d:MR: s.e`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.e > COMB$$
+ a=`prs -r2.2 -d:C: s.e`
+ b=`prs -r2.2 -d:MR: s.e`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.e >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.e >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.e >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.e
+ mv s.COMB$$ s.e
+ admin -dv s.e
+ == s.f
+ ERROR [s.f]: format error at line 1 (co4)
+ == s.g
+ ERROR [s.g]: premature eof (co5)
+ == s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: premature eof (co5)
+ == s.i
+ Clock may be set wrong! (co11)
+ ERROR [s.i]: premature eof (co5)
+ == s.j
+ Clock may be set wrong! (co11)
+ ERROR [s.j]: format error at line 15 (co4)
+ == s.k
+ Clock may be set wrong! (co11)
+ ERROR [s.k]: format error at line 12 (co4)
+ == s.l
+ Clock may be set wrong! (co11)
+ ERROR [s.l]: format error at line 35 (co4)
+ == s.m
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.m > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.m > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.m`
+ b=`prs -r1.1.1.1 -d:MR: s.m`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.m > COMB$$
+ a=`prs -r2.2 -d:C: s.m`
+ b=`prs -r2.2 -d:MR: s.m`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.m >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.m >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.m >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.m
+ mv s.COMB$$ s.m
+ admin -dv s.m
+ == s.n
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.n > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.n > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.n`
+ b=`prs -r1.1.1.1 -d:MR: s.n`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.n > COMB$$
+ a=`prs -r2.2 -d:C: s.n`
+ b=`prs -r2.2 -d:MR: s.n`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.n >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.n >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.n >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.n
+ mv s.COMB$$ s.n
+ admin -dv s.n
+ == s.o
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.o > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.o > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.o`
+ b=`prs -r1.1.1.1 -d:MR: s.o`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.o > COMB$$
+ a=`prs -r2.2 -d:C: s.o`
+ b=`prs -r2.2 -d:MR: s.o`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.o >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.o >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.o >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.o
+ mv s.COMB$$ s.o
+ admin -dv s.o
+ == s.p
+ Clock may be set wrong! (co11)
+ ERROR [s.p]: format error at line 11 (co4)
+ == s.q
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.q > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.q > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.q`
+ b=`prs -r1.1.1.1 -d:MR: s.q`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.q > COMB$$
+ a=`prs -r2.2 -d:C: s.q`
+ b=`prs -r2.2 -d:MR: s.q`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.q >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.q >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.q >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.q
+ mv s.COMB$$ s.q
+ admin -dv s.q
+ == s.r
+ ERROR [s.r]: format error at line 3 (co4)
+ == s.s
+ Clock may be set wrong! (co11)
+ ERROR [s.s]: format error at line 11 (co4)
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.d as given
+file 644 s.e as given
+file 644 s.f as given
+file 644 s.g as given
+file 644 s.h as given
+file 644 s.i as given
+file 644 s.j as given
+file 644 s.k as given
+file 644 s.l as given
+file 644 s.m as given
+file 644 s.n as given
+file 644 s.o as given
+file 644 s.p as given
+file 644 s.q as given
+file 644 s.r as given
+file 644 s.s as given
+== c-list (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=0
+ get -s -k -r1.1 -p s.a > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.2 -p s.a > COMB$$
+ a=`prs -r1.2 -d:C: s.a`
+ b=`prs -r1.2 -d:MR: s.a`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.a
+ mv s.COMB$$ s.a
+ admin -dv s.a
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== c-list (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=0
+ get -s -k -r1.1 -p s.a > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.2 -p s.a > COMB$$
+ a=`prs -r1.2 -d:C: s.a`
+ b=`prs -r1.2 -d:MR: s.a`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.a
+ mv s.COMB$$ s.a
+ admin -dv s.a
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== clock
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/comb s.h
+ ERROR [s.h]: clock set wrong!!! (co10)
+ = 1
+d 755 d
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+file 644 d/s.a as given
+== no-file
+host 0: exit=0
+step 1 /usr/bin/comb: exit=1
+ -- stderr
+ ERROR: missing file arg (cm3)
+file 644 a as given
+== no-sid (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=1
+ -- stderr
+ ERROR [s.a]: sid doesn't exist (cb3)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== no-sid (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=1
+ -- stderr
+ ERROR [s.a]: sid doesn't exist (cb3)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== oldest (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=0
+ get -s -k -r1.2 -p s.a > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ set `ls -s s.COMB$$ s.a`
+ c=`expr 100 - 100 '*' $1 / $3`
+ echo 's.a	' ${c}'%	' $1/$3
+ rm -f s.COMB$$
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== oldest (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=0
+ get -s -k -r1.2 -p s.a > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ set `ls -s s.COMB$$ s.a`
+ c=`expr 100 - 100 '*' $1 / $3`
+ echo 's.a	' ${c}'%	' $1/$3
+ rm -f s.COMB$$
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== p-and-c (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=1
+ -- stderr
+ ERROR: can't have both -p and -c (cb2)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== p-and-c (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=1
+ -- stderr
+ ERROR: can't have both -p and -c (cb2)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== p-file (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/comb: exit=1
+ -- stderr
+ ERROR [s.a]: p-file exists (cb1)
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== p-file (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/comb: exit=1
+ -- stderr
+ ERROR [s.a]: p-file exists (cb1)
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== p-sid (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=0
+ get -s -k -r1.1 -p s.a > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.2 -p s.a > COMB$$
+ a=`prs -r1.2 -d:C: s.a`
+ b=`prs -r1.2 -d:MR: s.a`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.a
+ mv s.COMB$$ s.a
+ admin -dv s.a
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== p-sid (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/comb: exit=0
+ get -s -k -r1.1 -p s.a > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.2 -p s.a > COMB$$
+ a=`prs -r1.2 -d:C: s.a`
+ b=`prs -r1.2 -d:MR: s.a`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.a
+ mv s.COMB$$ s.a
+ admin -dv s.a
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== run (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ sh c
+ c: comb24367: not found
+ = 1
+ c
+ comb24367
+ s
+ s.COMB24367
+ s.h
+ $ /usr/bin/prs -e -d":I: :C:" s.h
+ 2.2 sixth
+ second line
+ 
+ 2.1 fifth
+ 
+ 1.1.1.1 comment
+ 
+ 1.2 comment
+ 
+ 1.1 date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+ $ /usr/bin/get -p s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+file 644 comb24367
+ admin s.COMB$$\
+ 
+file 644 s as given
+file 444 s.COMB24367
+~\x01h50508
+~\x01s 00003/00002/00002
+~\x01d D 2.1 89/01/05 05:40:00 wega 3 1
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01m 
+~\x01c comment
+~\x01e
+~\x01s 00004/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01m 
+~\x01c This was COMBined
+~\x01e
+~\x01u
+~\x01U
+~\x01f v 
+~\x01t
+ about it
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ D 2.2 83/06/07 08:09:10 wega 6 5	00001/00000/00003
+ MRs:
+ mr6
+ COMMENTS:
+ sixth
+ second line
+ 
+ D 2.1 83/05/06 10:11:12 joe 5 2	00001/00000/00003
+ MRs:
+ mr5
+ mr5b
+ COMMENTS:
+ fifth
+ 
+ D 1.1.1.1 83/03/01 12:00:00 joe 3 1	00001/00000/00003
+ MRs:
+ COMMENTS:
+ comment
+ 
+ D 1.2 83/02/01 01:02:03 wega 2 1	00001/00000/00003
+ MRs:
+ mr2
+ COMMENTS:
+ comment
+ 
+ D 1.1 83/01/01 00:00:00 wega 1 0	00005/00000/00000
+ MRs:
+ COMMENTS:
+ date and time created 83/01/01 00:00:00 by wega
+ 
+~\x01T
+~\x01I 1
+ one
+~\x01I 2
+ branch line
+~\x01E 2
+~\x01D 3
+ two
+~\x01E 3
+~\x01I 3
+ TWO
+ five
+~\x01E 3
+ %M% %I% line
+~\x01D 3
+ last
+~\x01E 3
+~\x01I 3
+ six
+~\x01E 3
+~\x01E 1
+file 644 s.h as given
+== run (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ sh c
+ c: comb24367: not found
+ = 1
+ c
+ comb24367
+ s
+ s.COMB24367
+ s.h
+ $ /usr/bin/prs -e -d":I: :C:" s.h
+ 2.2 sixth
+ second line
+ 
+ 2.1 fifth
+ 
+ 1.1.1.1 comment
+ 
+ 1.2 comment
+ 
+ 1.1 date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+ $ /usr/bin/get -p s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+file 644 comb24367
+ admin s.COMB$$\
+ 
+file 644 s as given
+file 444 s.COMB24367
+~\x01h50604
+~\x01s 00003/00002/00002
+~\x01d D 2.1 89/01/05 02:40:00 zeus 3 1
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01m 
+~\x01c comment
+~\x01e
+~\x01s 00004/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01m 
+~\x01c This was COMBined
+~\x01e
+~\x01u
+~\x01U
+~\x01f v 
+~\x01t
+ about it
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ D 2.2 83/06/07 08:09:10 wega 6 5	00001/00000/00003
+ MRs:
+ mr6
+ COMMENTS:
+ sixth
+ second line
+ 
+ D 2.1 83/05/06 10:11:12 joe 5 2	00001/00000/00003
+ MRs:
+ mr5
+ mr5b
+ COMMENTS:
+ fifth
+ 
+ D 1.1.1.1 83/03/01 12:00:00 joe 3 1	00001/00000/00003
+ MRs:
+ COMMENTS:
+ comment
+ 
+ D 1.2 83/02/01 01:02:03 wega 2 1	00001/00000/00003
+ MRs:
+ mr2
+ COMMENTS:
+ comment
+ 
+ D 1.1 83/01/01 00:00:00 wega 1 0	00005/00000/00000
+ MRs:
+ COMMENTS:
+ date and time created 83/01/01 00:00:00 by wega
+ 
+~\x01T
+~\x01I 1
+ one
+~\x01I 2
+ branch line
+~\x01E 2
+~\x01D 3
+ two
+~\x01E 3
+~\x01I 3
+ TWO
+ five
+~\x01E 3
+ %M% %I% line
+~\x01D 3
+ last
+~\x01E 3
+~\x01I 3
+ six
+~\x01E 3
+~\x01E 1
+file 644 s.h as given
+== shapes
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/comb s.h
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.h > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.h > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.h`
+ b=`prs -r1.1.1.1 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.h > COMB$$
+ a=`prs -r2.2 -d:C: s.h`
+ b=`prs -r2.2 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.h >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.h >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.h >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.h
+ mv s.COMB$$ s.h
+ admin -dv s.h
+ = 0
+ $ /usr/bin/comb s.f
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.f > COMB$$
+ admin -iCOMB$$ -r1 -fvval -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.f > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.f`
+ b=`prs -r1.1.1.1 -d:MR: s.f`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.f > COMB$$
+ a=`prs -r2.2 -d:C: s.f`
+ b=`prs -r2.2 -d:MR: s.f`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.f >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.f >>comb$$
+ admin -tcomb$$ s.COMB$$\
+  -fb\
+  -fc9\
+  -fd2.1\
+  -ff1\
+  -fi\
+  -fj\
+  -fl7 8\
+  -fmmodul\
+  -fn\
+  -fqsect\
+  -fttyp\
+  -fvval\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.f >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.f
+ mv s.COMB$$ s.f
+ = 0
+ $ /usr/bin/comb -o s.h
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.h > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -r1 -g -e -t s.COMB$$
+ get -s -k -r1.1.1.1 -p s.h > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.h`
+ b=`prs -r1.1.1.1 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -r2 -g -e -t s.COMB$$
+ get -s -k -r2.2 -p s.h > COMB$$
+ a=`prs -r2.2 -d:C: s.h`
+ b=`prs -r2.2 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.h >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.h >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.h >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.h
+ mv s.COMB$$ s.h
+ admin -dv s.h
+ = 0
+ $ /usr/bin/comb -s s.f
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.f > COMB$$
+ admin -iCOMB$$ -r1 -fvval -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.f > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.f`
+ b=`prs -r1.1.1.1 -d:MR: s.f`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.f > COMB$$
+ a=`prs -r2.2 -d:C: s.f`
+ b=`prs -r2.2 -d:MR: s.f`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.f >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.f >>comb$$
+ admin -tcomb$$ s.COMB$$\
+  -fb\
+  -fc9\
+  -fd2.1\
+  -ff1\
+  -fi\
+  -fj\
+  -fl7 8\
+  -fmmodul\
+  -fn\
+  -fqsect\
+  -fttyp\
+  -fvval\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.f >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ set `ls -s s.COMB$$ s.f`
+ c=`expr 100 - 100 '*' $1 / $3`
+ echo 's.f	' ${c}'%	' $1/$3
+ rm -f s.COMB$$
+ = 0
+ $ /usr/bin/comb -p1.2 s.h
+ Clock may be set wrong! (co11)
+ get -s -k -r1.2 -p s.h > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.h > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.h`
+ b=`prs -r1.1.1.1 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.1 -p s.h > COMB$$
+ a=`prs -r2.1 -d:C: s.h`
+ b=`prs -r2.1 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a3 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.h > COMB$$
+ a=`prs -r2.2 -d:C: s.h`
+ b=`prs -r2.2 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.h >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.h >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.h >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.h
+ mv s.COMB$$ s.h
+ admin -dv s.h
+ = 0
+ $ /usr/bin/comb -p2.2 s.h
+ Clock may be set wrong! (co11)
+ get -s -k -r2.2 -p s.h > COMB$$
+ admin -iCOMB$$ -r2 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.h >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.h >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.h >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.h
+ mv s.COMB$$ s.h
+ admin -dv s.h
+ = 0
+ $ /usr/bin/comb -p1.3 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: sid doesn't exist (cb3)
+ = 1
+ $ /usr/bin/comb -c1.2,2.1 s.h
+ Clock may be set wrong! (co11)
+ get -s -k -r1.2 -p s.h > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.1 -p s.h > COMB$$
+ a=`prs -r2.1 -d:C: s.h`
+ b=`prs -r2.1 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.h >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.h >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.h >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.h
+ mv s.COMB$$ s.h
+ admin -dv s.h
+ = 0
+ $ /usr/bin/comb -c1.1-1.2 s.h
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.h > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.2 -p s.h > COMB$$
+ a=`prs -r1.2 -d:C: s.h`
+ b=`prs -r1.2 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.h >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.h >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.h >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.h
+ mv s.COMB$$ s.h
+ admin -dv s.h
+ = 0
+ $ /usr/bin/comb -c9.9 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: nothing to do (cb4)
+ = 1
+ $ /usr/bin/comb -c1.1.1.1 s.h
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1.1.1 -p s.h > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.h >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.h >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.h >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.h
+ mv s.COMB$$ s.h
+ admin -dv s.h
+ = 0
+ $ /usr/bin/comb d
+ 
+ d/s.a:
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p d/s.a > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p d/s.a > COMB$$
+ a=`prs -r1.1.1.1 -d:C: d/s.a`
+ b=`prs -r1.1.1.1 -d:MR: d/s.a`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p d/s.a > COMB$$
+ a=`prs -r2.2 -d:C: d/s.a`
+ b=`prs -r2.2 -d:MR: d/s.a`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' d/s.a >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e d/s.a >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' d/s.a >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f d/s.a
+ mv s.COMB$$ d/s.a
+ admin -dv d/s.a
+ = 0
+ $ /usr/bin/comb s.h s.f
+ 
+ s.h:
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.h > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.h > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.h`
+ b=`prs -r1.1.1.1 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.h > COMB$$
+ a=`prs -r2.2 -d:C: s.h`
+ b=`prs -r2.2 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.h >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e 
+ s.f:
+ Clock may be set wrong! (co11)
+ s.h >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.h >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.h
+ mv s.COMB$$ s.h
+ admin -dv s.h
+ get -s -k -r1.1 -p s.f > COMB$$
+ admin -iCOMB$$ -r1 -fvval -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.f > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.f`
+ b=`prs -r1.1.1.1 -d:MR: s.f`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.f > COMB$$
+ a=`prs -r2.2 -d:C: s.f`
+ b=`prs -r2.2 -d:MR: s.f`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.f >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.f >>comb$$
+ admin -tcomb$$ s.COMB$$\
+  -fb\
+  -fc9\
+  -fd2.1\
+  -ff1\
+  -fi\
+  -fj\
+  -fl7 8\
+  -fmmodul\
+  -fn\
+  -fqsect\
+  -fttyp\
+  -fvval\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.f >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.f
+ mv s.COMB$$ s.f
+ = 0
+ $ /usr/bin/comb -o1 s.h
+ ERROR: value after o arg (cm7)
+ = 1
+ $ /usr/bin/comb -s -s s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/comb -p s.h
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.h > COMB$$
+ admin -iCOMB$$ -r1 -fv  -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.h > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.h`
+ b=`prs -r1.1.1.1 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.h > COMB$$
+ a=`prs -r2.2 -d:C: s.h`
+ b=`prs -r2.2 -d:MR: s.h`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.h >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -e s.h >>comb$$
+ admin -tcomb$$ s.COMB$$\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.h >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.h
+ mv s.COMB$$ s.h
+ admin -dv s.h
+ = 0
+ $ /usr/bin/comb -px s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/comb -c s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: nothing to do (cb4)
+ = 1
+ $ /usr/bin/comb -c1.x s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: delta list syntax (co13)
+ = 1
+ $ /usr/bin/comb -c1.2-1.1 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: bad range (co12)
+ = 1
+ $ /usr/bin/comb nofile
+ ERROR [nofile]: not an SCCS file (co1)
+ = 1
+ $ /usr/bin/comb s.f s.x
+ 
+ s.f:
+ Clock may be set wrong! (co11)
+ get -s -k -r1.1 -p s.f > COMB$$
+ admin -iCOMB$$ -r1 -fvval -m '-yThis was COMBined' s.COMB$$
+ rm -f COMB$$
+ get -s -a1 -r1 -g -e s.COMB$$
+ get -s -k -r1.1.1.1 -p s.f > COMB$$
+ a=`prs -r1.1.1.1 -d:C: s.f`
+ b=`prs -r1.1.1.1 -d:MR: s.f`
+ delta -s -m"$b" -y"$a" s.COMB$$
+ get -s -a1 -r2 -g -e s.COMB$$
+ get -s -k -r2.2 -p s.f > COMB$$
+ a=`prs -r2.2 -d:C: s.f`
+ b=`prs -r2.2 -d:MR: s.f`
+ delta -s -m"$b" -y"$a" s.COMB$$
+~sed -n '/^\x01t$/,/^\x01T$/p' s.f >comb$$
+ ed - comb$$ <<\!
+ 1d
+ $c
+ *** DELTA TABLE PRIOR TO COMBINE ***
+ .
+ w
+ q
+ !
+ prs -ERROR [s.x]: `s.x' nonexistent (ut4)
+ e s.f >>comb$$
+ admin -tcomb$$ s.COMB$$\
+  -fb\
+  -fc9\
+  -fd2.1\
+  -ff1\
+  -fi\
+  -fj\
+  -fl7 8\
+  -fmmodul\
+  -fn\
+  -fqsect\
+  -fttyp\
+  -fvval\
+ 
+~sed -n '/^\x01u$/,/^\x01U$/p' s.f >comb$$
+ ed - comb$$ <<\!
+~v/^\x01/s/.*/ -a& \\\\/
+ 1c
+ admin s.COMB$$\
+ .
+ $c
+ 
+ .
+ w
+ q
+ !
+ . comb$$
+ rm comb$$
+ rm -f s.f
+ mv s.COMB$$ s.f
+ = 1
+d 755 d
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+file 644 d/s.a as given
+== unknown (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/comb: exit=1
+ -- stderr
+ ERROR: unknown key letter (cm1)
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== unknown (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/comb: exit=1
+ -- stderr
+ ERROR: unknown key letter (cm1)
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1

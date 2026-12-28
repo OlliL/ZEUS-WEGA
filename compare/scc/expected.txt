@@ -1,0 +1,1374 @@
+== cmdlines
+host 0: exit=0
+host 1: exit=0
+step 2 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 3: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 4: exit=0
+step 5 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o a.o /tmp/cc.PID.s
+host 6: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 7: exit=0
+step 8 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/mv /tmp/cc.PID.s a.s
+host 9: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 10: exit=0
+step 11 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -l -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/clist /tmp/cc.PID.s a.s
+host 12: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 13: exit=0
+step 14 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 15: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 16: exit=0
+step 17 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -2 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 18: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 19: exit=0
+step 20 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -3 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -R -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 21: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 22: exit=0
+step 23 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -4 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 24: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 25: exit=0
+step 26 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -5 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -R -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 27: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 28: exit=0
+step 29 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -2 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 30: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 31: exit=0
+step 32 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse -p    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -p -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/smcrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 33: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 34: exit=0
+step 35 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse -p    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -p -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/smcrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 36: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 37: exit=0
+step 38 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L   -E   a.c 
+host 39: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 40: exit=0
+step 41 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L   -P   a.c a.i
+host 42: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 43: exit=0
+step 44 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L   -C -E   a.c 
+host 45: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 46: exit=0
+step 47 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L   -DX=1 -Ifoo -Ubar   a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 48: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 49: exit=0
+step 50 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L   -D   a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o X -I foo /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 51: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 52: exit=0
+step 53 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o prog 
+host 54: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 55: exit=0
+step 56 scc: exit=0
+ -- stderr
+ a.c:
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o a.o /tmp/cc.PID.s
+ b.c:
+ /lib/cpp -DNULL=0L     b.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o b.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o a.o b.o /lib/slibc.a -o prog 
+host 57: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 58: exit=0
+step 59 scc: exit=0
+ -- stderr
+ a.c:
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o a.o /tmp/cc.PID.s
+ b.c:
+ /lib/cpp -DNULL=0L     b.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o b.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o a.o b.o /lib/slibc.a -o a.out 
+host 60: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 61: exit=0
+step 62 scc: exit=0
+ -- stderr
+ a.c:
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o a.o /tmp/cc.PID.s
+ b.c:
+ /lib/cpp -DNULL=0L     b.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o b.o /tmp/cc.PID.s
+host 63: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 64: exit=0
+step 65 scc: exit=0
+ -- stderr
+ a.c:
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o a.o /tmp/cc.PID.s
+ x.s:
+ /bin/cas   -u -o x.o x.s
+ /bin/sld -X -e start -z /lib/scrt0.o a.o x.o /lib/slibc.a -o a.out 
+host 66: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 67: exit=0
+step 68 scc: exit=0
+ -- stderr
+ /bin/cas   -u -o /tmp/cc.PID.o x.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 69: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 70: exit=0
+step 71 scc: exit=0
+ -- stderr
+ /bin/cas   -u -o x.o x.s
+host 72: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 73: exit=0
+step 74 scc: exit=0
+host 75: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 76: exit=0
+step 77 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o y.o -lm /lib/slibc.a -o a.out 
+host 78: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 79: exit=0
+step 80 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o -lm -lx /lib/slibc.a -o a.out 
+host 81: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 82: exit=0
+step 83 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z -s -n /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 84: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 85: exit=0
+step 86 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse -L    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z -Ns /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 87: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 88: exit=0
+step 89 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 90: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 91: exit=0
+step 92 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c cc.PID.p
+ /lib/scparse    -E cc.PID <cc.PID.p
+ /lib/scodgen   -E cc.PID <cc.PID.I >cc.PID.s
+ /bin/cas   -u -v -o cc.PID.o cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o cc.PID.o /lib/slibc.a -o a.out 
+host 93: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 94: exit=0
+step 95 scc: exit=0
+ -- stderr
+~\x0d CPP.		\x0d/lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+~\x0d CPARSE.		\x0d/lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+~\x0d CODGEN.		\x0d/lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+~\x0d ASM.		\x0d/bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+~\x0d LOAD.		\x0d/bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+~\x0d 				\x0d
+\ no newline
+host 96: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 97: exit=0
+step 98 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 99: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 100: exit=0
+step 101 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L XX   a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 102: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 103: exit=0
+step 104 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse  YY -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen ZZ -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 105: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 106: exit=0
+step 107 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas AA -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 108: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 109: exit=0
+step 110 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-tO'.
+host 111: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 112: exit=0
+step 113 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-tO'.
+host 114: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 115: exit=0
+step 116 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-tO'.
+host 117: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 118: exit=0
+step 119 scc: exit=0
+ -- stderr
+ foo/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ foo/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 120: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 121: exit=0
+step 122 scc: exit=0
+ -- stderr
+ /bin/x -DNULL=0L     a.c /tmp/cc.PID.p
+ /bin/y    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 123: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 124: exit=0
+step 125 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/as   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 126: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 127: exit=0
+step 128 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/ldx -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 129: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 130: exit=0
+step 131 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/c0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 132: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 133: exit=0
+step 134 scc: exit=0
+ -- stderr
+ /z/bin/sf77 -   z.f
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 135: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 136: exit=0
+step 137 scc: exit=0
+ -- stderr
+ /z/bin/sf77 -   z.f
+host 138: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 139: exit=0
+step 140 scc: exit=0
+ -- stderr
+ /z/bin/sf77 -p   z.f
+ /bin/sld -X -e start -z /lib/smcrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 141: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 142: exit=0
+step 143 scc: exit=0
+ -- stderr
+ a.c:
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o a.o /tmp/cc.PID.s
+ z.f:
+ /z/bin/sf77 -   z.f
+ /bin/sld -X -e start -z /lib/scrt0.o a.o z.o /lib/slibc.a -o a.out 
+host 144: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 145: exit=0
+step 146 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-:x'.
+host 147: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 148: exit=0
+step 149 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-Tx'.
+host 150: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 151: exit=0
+step 152 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 153: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 154: exit=0
+step 155 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-NZ'.
+host 156: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 157: exit=0
+step 158 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-tx'.
+host 159: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 160: exit=0
+step 161 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-tO'.
+host 162: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 163: exit=0
+step 164 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-tx'.
+host 165: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 166: exit=0
+step 167 scc: exit=1
+ -- stderr
+ would overwrite a.c
+host 168: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 169: exit=0
+step 170 scc: exit=0
+ -- stderr
+ /bin/sld -X -e start -z /lib/scrt0.o /lib/slibc.a -o (null) 
+host 171: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 172: exit=0
+step 173 scc: exit=1
+ -- stderr
+ Error in file nonexist.c: Cannot read file 'nonexist.c'
+host 174: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 175: exit=0
+step 176 scc: exit=1
+ -- stderr
+ Error in file nonexist.c: Cannot read file 'nonexist.c'
+host 177: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 178: exit=0
+step 179 scc: exit=1
+ -- stderr
+ x.s:
+ /bin/cas   -u -o x.o x.s
+ Error in file nonexist.s: Cannot read file 'nonexist.s'
+host 180: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 181: exit=0
+step 182 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o a.o /tmp/cc.PID.s
+host 183: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 184: exit=0
+step 185 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -5 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -R -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 186: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 187: exit=0
+step 188 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 189: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 190: exit=0
+step 191 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 192: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 193: exit=0
+step 194 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -2 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/mv /tmp/cc.PID.s a.s
+host 195: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 196: exit=0
+step 197 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -2 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -l -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /lib/clist /tmp/cc.PID.s a.s
+host 198: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 199: exit=0
+step 200 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/mv /tmp/cc.PID.s a.s
+host 201: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 202: exit=0
+step 203 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/mv /tmp/cc.PID.s a.s
+host 204: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 205: exit=0
+step 206 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L   -E   a.c 
+host 207: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 208: exit=0
+step 209 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L   -P   a.c a.i
+host 210: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 211: exit=0
+step 212 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse -g    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -g -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -lg -o a.out 
+host 213: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 214: exit=0
+step 215 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse -g -p    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -3 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -p -R -g -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/smcrt0.o /tmp/cc.PID.o /lib/slibc.a -lg -o a.out 
+host 216: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 217: exit=0
+step 218 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o a.o /tmp/cc.PID.s
+host 219: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 220: exit=0
+step 221 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse -p    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -p -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z -z /lib/smcrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 222: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 223: exit=0
+step 224 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/x.a -o a.out 
+host 225: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 226: exit=0
+step 227 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-Tq'.
+host 228: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 229: exit=0
+step 230 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 231: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 232: exit=0
+step 233 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L -C   a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z   /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 234: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 235: exit=0
+step 236 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse  -L -X -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z   /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 237: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 238: exit=0
+step 239 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen -R -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z   /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 240: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 241: exit=0
+step 242 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z   /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 243: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 244: exit=0
+step 245 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas -v -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z   /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 246: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 247: exit=0
+step 248 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z -s -n /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 249: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 250: exit=0
+step 251 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z   /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 252: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 253: exit=0
+step 254 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z   /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 255: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 256: exit=0
+step 257 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 258: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 259: exit=0
+step 260 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 261: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 262: exit=0
+step 263 scc: exit=0
+ -- stderr
+ foo/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ foo/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ foo/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ foo/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ foo/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a -o a.out 
+host 264: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 265: exit=0
+step 266 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-tO'.
+host 267: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 268: exit=0
+step 269 scc: exit=1
+ -- stderr
+ Error in file <command line>: Bad option '-tO'.
+host 270: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 271: exit=0
+step 272 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse -g    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -g -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/mv /tmp/cc.PID.s a.s
+host 273: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+file 644 a.c
+ main(){}
+file 644 b.c
+ f(){}
+file 644 x.s empty
+file 644 z.f empty
+== cmdlines-fpp (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/sh /tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /z/bin/lib/slibfpc.a /z/bin/lib/slibfp.a -o a.out 
+host 3: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 4: exit=0
+step 5 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /bin/sh -Z   -2 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/sh /tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /z/bin/lib/slibfpc.a /z/bin/lib/slibfp.a -o a.out 
+host 6: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 7: exit=0
+step 8 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ Floating point filter not on system- no optimization performed
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /z/bin/lib/slibfpc.a /z/bin/lib/slibfp.a -o a.out 
+host 9: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 10: exit=0
+step 11 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -l -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/sh /tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /lib/clist /tmp/cc.PID.s a.s
+host 12: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 13: exit=0
+step 14 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse -g    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -g -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ /bin/sh /tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z /lib/scrt0.o /tmp/cc.PID.o /z/bin/lib/slibfpc.a -lg -o a.out 
+host 15: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 16: exit=0
+step 17 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/gopt -Z   -2 -E /tmp/cc.PID >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ Floating point filter not on system- no optimization performed
+ /lib/spopt   </tmp/cc.PID.s >/tmp/cc.PID.z
+ /bin/mv /tmp/cc.PID.z /tmp/cc.PID.s
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z -z /lib/scrt0.o /tmp/cc.PID.o /z/bin/lib/slibfpc.a /z/bin/lib/slibfp.a -o a.out 
+host 18: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+host 19: exit=0
+step 20 scc: exit=0
+ -- stderr
+ /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
+ /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scodgen   -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
+ Floating point filter not on system- no optimization performed
+ /bin/cas   -u -o /tmp/cc.PID.o /tmp/cc.PID.s
+ /bin/sld -X -e start -z -z /lib/scrt0.o /tmp/cc.PID.o /lib/slibc.a /z/bin/lib/slibfp.a -o a.out 
+host 21: exit=0
+ a.c
+ b.c
+ x.s
+ z.f
+file 644 a.c
+ main(){}
+file 644 b.c
+ f(){}
+file 644 x.s empty
+file 644 z.f empty
+== passes (zeus)
+host 0: exit=0
+step 1 scc: exit=1
+ -- stderr
+ Compiler error in file a.c: Termination code : 11 in ./pkill
+step 2 scc: exit=1
+ -- stderr
+ Compiler error in file a.c: Termination code : 4 in ./pill
+step 3 scc: exit=1
+ -- stderr
+ a.c:
+ Compiler error in file a.c: Compiler error in pass1: 3
+step 4 scc: exit=1
+ -- stderr
+ Compiler error in file a.c: cannot load ./fehlt
+ Error in file a.c: Error.  No assembly.
+step 5 scc: exit=1
+ -- stderr
+ Compiler error in file a.c: cannot load ./fehlt
+ Error in file a.c: Error.  No assembly.
+step 6 scc: exit=1
+ -- stderr
+ Compiler error in file a.c: assembler error
+step 7 scc: exit=1
+ -- stderr
+ Compiler error in file a.c: cannot load ./fehlt
+ Compiler error in file a.c: assembler error
+step 8 scc: exit=0
+ -- stderr
+ Peephole optimizer error - no optimization performed
+step 9 scc: exit=1
+ -- stderr
+ Compiler error in file a.c: couldn't load ./fehlt
+ mv: no /tmp/cc.PID.o
+ Compiler error in file a.c:  Cannot move files
+step 10 scc: exit=1
+ -- stderr
+ Compiler error in file a.c: couldn't load ./pexit
+ mv: no /tmp/cc.PID.o
+ Compiler error in file a.c:  Cannot move files
+step 11 scc: exit=1
+ -- stderr
+ a.c:
+ b.c:
+ Compiler error in file b.o: couldn't load ./pexit
+step 12 scc: exit=1
+ -- stderr
+ a.c:
+ nichtda.c:
+ Error in file nichtda.c: Cannot read file 'nichtda.c'
+step 13 scc: exit=0
+step 14 scc: exit=0
+file 664 a.c as given
+file 644 a.o
+ 000000  e607 0000 000e 0000 0000 0020 000e 0000  ........... ....
+ 000010  0000 0000 0000 0000 0000 0000 000e 0000  ................
+ 000020  0000 0001 0000 0000 0100 0000 0000 0000  ................
+ 000030  0000 0000 0000 0000 e804 8322 e800 a9f1  ..........."....
+ 000040  9e08 abf1 e8fa 0000 0000 0000 0000 0000  ................
+ 000050  0000 0000 0000 0000 2200 5f6d 6169 6e00  ........"._main.
+ 000060  0000                                     ..
+file 644 a.s
+ 	.seg
+ 
+ 	sp		:= rr14;
+ 	fp		:= r15;
+ 
+ 	.psec data
+ 	.data
+ 
+ /*~~main:*/
+ 	.psec
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 051 */
+ 	sub	r2,r2
+ 	jpr	L11
+ L11:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _main */
+ 
+ 	.psec data
+ 	.data
+ 
+file 664 b.c as given
+file 644 b.o
+ 000000  e607 0000 000e 0000 0000 0020 000e 0000  ........... ....
+ 000010  0000 0000 0000 0000 0000 0000 000e 0000  ................
+ 000020  0000 0001 0000 0000 0100 0000 0000 0000  ................
+ 000030  0000 0000 0000 0000 e804 bd21 e800 a9f1  ...........!....
+ 000040  9e08 abf1 e8fa 0000 0000 0000 0000 0000  ................
+ 000050  0000 0000 0000 0000 2200 5f66 0000 0000  ........"._f....
+ 000060  0000                                     ..
+file 755 pexit as given
+file 755 pill as given
+file 755 pkill as given
+== signal
+host 0: exit=0
+step 1 scc: exit=2
+step 2 scc: exit=2
+step 3 scc: exit=2
+step 4 scc: exit=2
+host 5: exit=0
+ p.c
+p 644 p.c

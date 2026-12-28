@@ -4,33 +4,39 @@
 
 == ld
 # man: the example, objhdr /bin/ld (nonsegmented separate I & D)
+-- calci < ns/calci
 -- case
-step: sh -c 'objhdr /bin/ld; echo " status $?"; exit 0'
+step: sh -c 'objhdr calci; echo " status $?"; exit 0'
 
 == segmented
 # src: a segmented program (/bin/sld): the segments with their offsets
+-- calcs < seg/calcs
 -- case
-step: sh -c 'objhdr /bin/sld; echo " status $?"; exit 0'
+step: sh -c 'objhdr calcs; echo " status $?"; exit 0'
 
 == object
 # src: an object file with relocation info (/lib/crt0.o)
+-- crt0.o < ns/crt0.o
 -- case
-step: sh -c 'objhdr /lib/crt0.o; echo " status $?"; exit 0'
+step: sh -c 'objhdr crt0.o; echo " status $?"; exit 0'
 
 == stripped-flag
 # src: the flag word of a stripped program (no relocation info)
+-- tiny < ns/tiny
 -- case
-step: sh -c 'objhdr /bin/sync; echo " status $?"; exit 0'
+step: sh -c 'objhdr tiny; echo " status $?"; exit 0'
 
 == swapped
 # src: a byte swapped header (dd conv=swab): " byte swapped", the segment table swapped back
+-- tiny < ns/tiny
 -- case
-step: sh -c 'dd if=/bin/sync of=s conv=swab 2>/dev/null; objhdr s; echo " status $?"; exit 0'
+step: sh -c 'dd if=tiny of=s conv=swab 2>/dev/null; objhdr s; echo " status $?"; exit 0'
 
 == a-out
 # man, src: without an argument the file a.out
+-- tiny < ns/tiny
 -- case
-step: sh -c 'cp /bin/sync a.out; objhdr; echo " status $?"; exit 0'
+step: sh -c 'cp tiny a.out; objhdr; echo " status $?"; exit 0'
 
 == no-a-out
 # src: no a.out: the usage, exit 97

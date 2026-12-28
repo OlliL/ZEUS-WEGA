@@ -1,4 +1,4 @@
-"""Corpus of login (host/recon/corpusrun.py): the original /bin/login against the build. The cases are the blocks of
+"""Corpus of login (host/recon/corpusrun.py): /bin/login. The cases are the blocks of
 compare/login/tests.txt (host/recon/casefile.py: the format; the default step is login), all on the console
 (machine: console: ttyname, getpass). Those on `console` end before a user is
 logged in (the whole input is read at once there); those on `console tty` log in: utmp, wtmp, the terminal, chroot, the shell."""
@@ -12,7 +12,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'login'
 ORIG = 'bin/login'
 PROG = 'login'
-CANDIDATES = {'wega': 'src/common/cmd/login'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 ROOT_WRITES = ['etc/opasswd']	# /bin/passwd, run by login

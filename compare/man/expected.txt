@@ -1,0 +1,569 @@
+== formatters
+host 0: exit=0
+step 1 man: exit=undefined
+~Reformatting xx.1\x0d
+~(nroff) -man\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 2 man: exit=undefined
+~Reformatting xx.1\x0d
+~(troff) -man\x0d
+~(eqn)\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 3 man: exit=undefined
+~Reformatting xx.1\x0d
+~(nroff) -man\x0d
+~(neqn)\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 4 man: exit=undefined
+~Reformatting xx.1\x0d
+~(troff) -man\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 5 man: exit=undefined
+~Reformatting xx.1\x0d
+~(nroff) -man -a -b -c -d -f -g -j\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 6 man: exit=undefined
+~Reformatting xx.1\x0d
+~(nroff) -man -x\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 7 sh: exit=undefined
+step 8 man: exit=undefined
+~Reformatting xx.1\x0d
+~(nroff) -man\x0d
+~(neqn)\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 9 man: exit=undefined
+~Reformatting xx.1\x0d
+~(troff) -man -a -b\x0d
+~(eqn)\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 10 man: exit=undefined
+~Reformatting xx.1\x0d
+~(troff) -man -a -b\x0d
+~.pl 4\x0d
+~the entry\x0d
+file 644 f as given
+--- the tree (layer) ---
+file 755 /usr/bin/eqn
+ echo "(eqn)" $*; cat
+file 755 /usr/bin/neqn
+ echo "(neqn)" $*; cat
+file 755 /usr/bin/nroff
+ echo "(nroff)" $*; cat
+file 755 /usr/bin/troff
+ echo "(troff)" $*; cat
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== hard-copy (wega)
+step 0 man: exit=undefined
+ 
+ 
+ 
+ ECHO(1)                       WEGA                        ECHO(1)
+ 
+ 
+ 
+~N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E
+      echo - Ausgabe der Argumente auf die Standardausgabe
+ 
+~S\x08S\x08S\x08SY\x08Y\x08Y\x08YN\x08N\x08N\x08NT\x08T\x08T\x08TA\x08A\x08A\x08AX\x08X\x08X\x08X
+~     e\x08e\x08e\x08ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o [ -\x08-\x08-\x08-n\x08n\x08n\x08n ] [ _\x08a_\x08r_\x08g ] ...
+ 
+~B\x08B\x08B\x08BE\x08E\x08E\x08ES\x08S\x08S\x08SC\x08C\x08C\x08CH\x08H\x08H\x08HR\x08R\x08R\x08RE\x08E\x08E\x08EI\x08I\x08I\x08IB\x08B\x08B\x08BU\x08U\x08U\x08UN\x08N\x08N\x08NG\x08G\x08G\x08G
+~     E\x08E\x08E\x08Ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o gibt seine Argumente, getrennt  durch  Leerzeichen  und
+      abgeschlossen  durch  ein  Newline-Zeichen, auf die Standar-
+      dausgabe  aus.   Folgende  Zeichenfolgen  werden  wie  in  C
+~     umgesetzt  (die  besondere Bedeutung des Zeichens \\\x08\\\x08\\\x08\\ fuer die
+      Shell ist zu beachten):
+ 
+~          \\\x08\\\x08\\\x08\\b\x08b\x08b\x08b   Backspace
+~          \\\x08\\\x08\\\x08\\c\x08c\x08c\x08c   Ausgabe der Zeile ohne Newline
+~          \\\x08\\\x08\\\x08\\f\x08f\x08f\x08f   Formfeed
+~          \\\x08\\\x08\\\x08\\n\x08n\x08n\x08n   Newline
+~          \\\x08\\\x08\\\x08\\r\x08r\x08r\x08r   Carriage Return
+~          \\\x08\\\x08\\\x08\\t\x08t\x08t\x08t   Tabulator
+~          \\\x08\\\x08\\\x08\\\\\x08\\\x08\\\x08\\   Backslash
+~          \\\x08\\\x08\\\x08\\_\x08n   das  Zeichen,  dessen  ASCII-Code  die  ein-   bis
+~               dreistellige  Oktalzahl  _\x08n ist; sie muss mit einer
+                Null beginnen.
+ 
+~     E\x08E\x08E\x08Ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o wird benutzt, um Meldungen in Kommandodateien  auszuge-
+      ben und um bekannte Daten in ein Pipe zu geben.
+ 
+~O\x08O\x08O\x08OP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08NE\x08E\x08E\x08EN\x08N\x08N\x08N
+~     -\x08-\x08-\x08-n\x08n\x08n\x08n   Es wird kein Newline-Zeichen angefuegt.
+ 
+~B\x08B\x08B\x08BE\x08E\x08E\x08EI\x08I\x08I\x08IS\x08S\x08S\x08SP\x08P\x08P\x08PI\x08I\x08I\x08IE\x08E\x08E\x08EL\x08L\x08L\x08L
+~          % e\x08e\x08e\x08ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o das ist das Kommando echo
+           das ist das Kommando echo
+ 
+~S\x08S\x08S\x08SI\x08I\x08I\x08IE\x08E\x08E\x08EH\x08H\x08H\x08HE\x08E\x08E\x08E A\x08A\x08A\x08AU\x08U\x08U\x08UC\x08C\x08C\x08CH\x08H\x08H\x08H
+      csh(1), sh(1), echo(1C), echo2(1).
+ 
+\ 18 lines more, as the 1 above over and over
+ 1                             WEGA                              1
+ 
+ 
+ 
+ -- stderr
+ Reformatting echo.1
+== hard-copy (zeus)
+step 0 man: exit=undefined
+ 
+ 
+ 
+           ECHO(1)                       Zilog                       ECHO(1)
+ 
+ 
+ 
+~          N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E
+                echo - echo (print) arguments to the standard output (termi-
+                nal)
+ 
+~          S\x08S\x08S\x08SY\x08Y\x08Y\x08YN\x08N\x08N\x08NO\x08O\x08O\x08OP\x08P\x08P\x08PS\x08S\x08S\x08SI\x08I\x08I\x08IS\x08S\x08S\x08S
+~               e\x08e\x08e\x08ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o [ -n ] [ _\x08a_\x08r_\x08g ] ...
+ 
+~          D\x08D\x08D\x08DE\x08E\x08E\x08ES\x08S\x08S\x08SC\x08C\x08C\x08CR\x08R\x08R\x08RI\x08I\x08I\x08IP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08N
+~               E\x08E\x08E\x08Ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o writes its arguments separated by blanks and terminated
+                by  a  new-line on the standard output.  It also understands
+                C-like escape conventions;  beware  of  conflicts  with  the
+~               shell's use of \\\x08\\\x08\\\x08\\:
+ 
+~                    \\\x08\\\x08\\\x08\\b\x08b\x08b\x08b   backspace
+~                    \\\x08\\\x08\\\x08\\c\x08c\x08c\x08c   print line without new-line
+~                    \\\x08\\\x08\\\x08\\f\x08f\x08f\x08f   form-feed
+~                    \\\x08\\\x08\\\x08\\n\x08n\x08n\x08n   new-line
+~                    \\\x08\\\x08\\\x08\\r\x08r\x08r\x08r   carriage return
+~                    \\\x08\\\x08\\\x08\\t\x08t\x08t\x08t   tab
+~                    \\\x08\\\x08\\\x08\\\\\x08\\\x08\\\x08\\   backslash
+~                    \\\x08\\\x08\\\x08\\_\x08n   the 8-bit character whose ASCII code is the 1-, 2-
+~                         or 3-digit octal number _\x08n, which must start with a
+                          zero.
+ 
+~               E\x08E\x08E\x08Ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o is useful for producing diagnostics  in  command  files
+                and for sending known data into a pipe.
+ 
+~          O\x08O\x08O\x08OP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08NS\x08S\x08S\x08S
+~               -\x08-\x08-\x08-n\x08n\x08n\x08n   No newline is added to the output.
+ 
+~          E\x08E\x08E\x08EX\x08X\x08X\x08XA\x08A\x08A\x08AM\x08M\x08M\x08MP\x08P\x08P\x08PL\x08L\x08L\x08LE\x08E\x08E\x08E
+~                         % e\x08e\x08e\x08ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o this is using the echo command
+                          this is using the echo command
+ 
+~          S\x08S\x08S\x08SE\x08E\x08E\x08EE\x08E\x08E\x08E A\x08A\x08A\x08AL\x08L\x08L\x08LS\x08S\x08S\x08SO\x08O\x08O\x08O
+                csh(1), echo(1C), echo2(1).
+ 
+\ 18 lines more, as the 1 above over and over
+           1                             Bell                              1
+ 
+ 
+ 
+ -- stderr
+ Reformatting echo.1
+== interrupt
+host 0: exit=0
+step 1 man: exit=undefined
+~Reformatting xx.1\x0d
+step 2 ls: exit=undefined
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== make-directory
+host 0: exit=0
+step 1 rm: exit=undefined
+step 2 man: exit=undefined
+~Reformatting xx.1\x0d
+~the entry\x0d
+step 3 sh: exit=undefined
+~drwxrwxrwx 2 bin      system  \x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== make-directory-fails
+host 0: exit=0
+step 1 rm: exit=undefined
+step 2 man: exit=undefined
+~mkdir: cannot make directory /tmp/man\x0d
+~/tmp/man: No such file or directory\x0d
+~Reformatting xx.1\x0d
+~cat: cannot open /tmp/man/xx.1C\x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== no-directory
+host 0: exit=0
+step 1 man: exit=undefined
+~Reformatting xx.1\x0d
+~the entry\x0d
+step 2 man: exit=undefined
+~Reformatting xx.1\x0d
+~the entry\x0d
+step 3 man: exit=undefined
+~Reformatting xx.1\x0d
+~the entry\x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== no-manual
+host 0: exit=0
+step 1 man: exit=undefined
+~man:  can't find manual entries\x0d
+host 2: exit=0
+== no-unlink
+host 0: exit=0
+step 1 man: exit=undefined
+~Reformatting xx.1\x0d
+~new entry\x0d
+step 2 man: exit=undefined
+~Reformatting zz.3\x0d
+~entry three\x0d
+step 3 man: exit=undefined
+~Reformatting zz.3\x0d
+~entry three\x0d
+host 4: exit=0
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+file 644 /usr/man/man3/zz.3 as L/usr/man/man3/zz.3 given
+== not-found
+step 0 man: exit=undefined
+ Manual entry for nosuchentry doesn't exist
+== not-in-section
+step 0 man: exit=undefined
+ Manual entry for ls doesn't exist in section 5
+== options-alone
+step 0 man: exit=undefined
+ /usr/manman1/ls.1
+ Manual entry for ls doesn't exist in section 2
+ Manual entry for ls doesn't exist in section 3
+ Manual entry for ls doesn't exist in section 4
+ Manual entry for ls doesn't exist in section 5
+ Manual entry for ls doesn't exist in section 6
+ Manual entry for ls doesn't exist in section 7
+ Manual entry for ls doesn't exist in section M
+step 1 man: exit=undefined
+step 2 man: exit=undefined
+== page-states
+host 0: exit=0
+step 1 man: exit=undefined
+~Reformatting xx.1\x0d
+~new entry\x0d
+step 2 man: exit=undefined
+~kept page of yy\x0d
+step 3 man: exit=undefined
+~kept page of zz\x0d
+step 4 man: exit=undefined
+~kept page of zz\x0d
+host 5: exit=0
+step 6 man: exit=undefined
+~Reformatting zz.3\x0d
+~entry three\x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+file 644 /usr/man/man1/yy.1C as L/usr/man/man1/yy.1C given
+file 644 /usr/man/man3/zz.3 as L/usr/man/man3/zz.3 given
+== show (wega)
+host 0: exit=0
+step 1 man: exit=undefined
+~Reformatting xx.1\x0d
+~Cannot do ev_\x0d
+~Cannot do ev_\x0d
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+~<S>--More--(39%)--[Hit space to continue]<s>\x0d\x0d                                      \x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~<S>--More--(69%)--[Hit space to continue]<s>\x0d                                      \x0d
+\ no newline
+step 2 man: exit=undefined
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~4                                                               4\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~5                                                               5\x0d
+~\x0d
+\ 7 lines more, as the 1 above over and over
+step 3 man: exit=undefined
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~4                                                               4\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~5                                                               5\x0d
+~\x0d
+\ 7 lines more, as the 1 above over and over
+step 4 man: exit=undefined
+~/usr/manman1/xx.1\x0d
+step 5 man: exit=undefined
+ <23,0>"/tmp/man/xx.1C" 65 lines, 715 characters <C>
+ 
+ 
+~XX(1)<3,30>WEGA<3,60>XX(1)<8,0>1<8,64>1<15,0>XX(1)<15,30>WEGA<15,60>XX(1)<20,0>2<20,64>2\x0d<23,0>"/tmp/man/xx.1C" 65 lines, 715 characters\x0d<23,0>:\{  *20}\x0d:q\x0d
+file 644 k as given
+file 644 kq as given
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== show (zeus)
+host 0: exit=0
+step 1 man: exit=undefined
+~Reformatting xx.1\x0d
+~Cannot do ev_\x0d
+~Cannot do ev_\x0d
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+~<S>--More--(39%)--[Hit space to continue]<s>\x0d\x0d                                      \x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~<S>--More--(69%)--[Hit space to continue]<s>\x0d                                      \x0d
+\ no newline
+step 2 man: exit=undefined
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~4                                                               4\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~5                                                               5\x0d
+~\x0d
+\ 7 lines more, as the 1 above over and over
+step 3 man: exit=undefined
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~4                                                               4\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~5                                                               5\x0d
+~\x0d
+\ 7 lines more, as the 1 above over and over
+step 4 man: exit=undefined
+~/usr/manman1/xx.1\x0d
+step 5 man: exit=undefined
+ <23,0>"/tmp/man/xx.1C" 65 lines, 715 characters <C>
+ 
+ 
+~XX(1)<3,30>Zilog<3,60>XX(1)<8,0>1<8,64>1<15,0>XX(1)<15,30>Zilog<15,60>XX(1)<20,0>2<20,64>2\x0d<23,0>"/tmp/man/xx.1C" 65 lines, 715 characters\x0d<23,0>:\{  *20}\x0d:q\x0d
+file 644 k as given
+file 644 kq as given
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== where
+step 0 man: exit=undefined
+ /usr/manman1/ls.1
+== where-search-order
+step 0 man: exit=undefined
+ /usr/manman1/chmod.1
+ /usr/manman2/chmod.2
+== where-section
+step 0 man: exit=undefined
+ /usr/manman2/read.2
+== where-section-M
+step 0 man: exit=undefined
+ /usr/manmanM/mount.M
+== where-two
+step 0 man: exit=undefined
+ /usr/manman1/cat.1
+ /usr/manman1/ls.1

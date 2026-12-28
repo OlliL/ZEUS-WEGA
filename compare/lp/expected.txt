@@ -1,0 +1,510 @@
+== badcount
+host 0: exit=0
+step 1 sh: exit=255
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff ffff ffff ffff       ..............
+file 644 t.in as given
+== badopt
+host 0: exit=0
+step 1 sh: exit=255
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff ffff ffff ffff       ..............
+file 644 t.in as given
+== banner (wega)
+host 0: exit=0
+step 1 sh: exit=0
+~\x0c
+ 
+\ 6 lines more, as the 1 above over and over
+                                                                                 
+                                              X                              X   
+                                              X                             XX   
+                           X                  X                              X   
+                                  X           X                              X   
+    XXXXX     X XXX       XX      XXXXX     XXXXXX     XXXX     X XXX        X   
+    X    X    XX   X       X      X    X      X       X    X    XX   X       X   
+    X    X    X            X      X    X      X       XXXXX     X            X   
+    X    X    X            X      X    X      X       X         X            X   
+    X    X    X            X      X    X      X       X    X    X            X   
+    XXXXX     X           XXX     X    X       XX      XXXX     X           XXX  
+    X                                                                            
+    X                                                                            
+    X                                                                            
+    X                                                                            
+                                                                                 
+ 
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 05:40:00 1989
+~\x0chello   world   and     tabs
+~      a b\x0dbold: a b
+~       __\x0dunder: xy
+~ret\x0dover
+ esc: [1mX[0m
+~\x0cpage two
+ end
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+file 644 t.in as given
+== banner (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+~\x0c
+ 
+\ 6 lines more, as the 1 above over and over
+                                                                                 
+                                              X                              X   
+                                              X                             XX   
+                           X                  X                              X   
+                                  X           X                              X   
+    XXXXX     X XXX       XX      XXXXX     XXXXXX     XXXX     X XXX        X   
+    X    X    XX   X       X      X    X      X       X    X    XX   X       X   
+    X    X    X            X      X    X      X       XXXXX     X            X   
+    X    X    X            X      X    X      X       X         X            X   
+    X    X    X            X      X    X      X       X    X    X            X   
+    XXXXX     X           XXX     X    X       XX      XXXX     X           XXX  
+    X                                                                            
+    X                                                                            
+    X                                                                            
+    X                                                                            
+                                                                                 
+ 
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 02:40:00 1989
+~\x0chello   world   and     tabs
+~      a b\x0dbold: a b
+~       __\x0dunder: xy
+~ret\x0dover
+ esc: [1mX[0m
+~\x0cpage two
+ end
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+file 644 t.in as given
+== banner-from (wega)
+host 0: exit=0
+step 1 sh: exit=0
+~\x0c
+ 
+\ 6 lines more, as the 1 above over and over
+                                                                                 
+                                                        X                        
+                                                        X                        
+                                                        X                        
+                                                        X                        
+     XXXX     XXXXX      XXXX     X XXX      XXXX     XXXXXX     XXXX     X XXX  
+    X    X    X    X    X    X    XX   X         X      X       X    X    XX   X 
+    X    X    X    X    XXXXX     X          XXXXX      X       X    X    X      
+    X    X    X    X    X         X         X    X      X       X    X    X      
+    X    X    X    X    X    X    X         X    X      X       X    X    X      
+     XXXX     XXXXX      XXXX     X          XXXXX       XX      XXXX     X      
+              X                                                                  
+              X                                                                  
+              X                                                                  
+              X                                                                  
+                                                                                 
+ 
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 05:40:00 1989
+~\x0chello   world   and     tabs
+~      a b\x0dbold: a b
+~       __\x0dunder: xy
+~ret\x0dover
+ esc: [1mX[0m
+~\x0cpage two
+ end
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+file 644 t.in as given
+== banner-from (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+~\x0c
+ 
+\ 6 lines more, as the 1 above over and over
+                                                                                 
+                                                        X                        
+                                                        X                        
+                                                        X                        
+                                                        X                        
+     XXXX     XXXXX      XXXX     X XXX      XXXX     XXXXXX     XXXX     X XXX  
+    X    X    X    X    X    X    XX   X         X      X       X    X    XX   X 
+    X    X    X    X    XXXXX     X          XXXXX      X       X    X    X      
+    X    X    X    X    X         X         X    X      X       X    X    X      
+    X    X    X    X    X    X    X         X    X      X       X    X    X      
+     XXXX     XXXXX      XXXX     X          XXXXX       XX      XXXX     X      
+              X                                                                  
+              X                                                                  
+              X                                                                  
+              X                                                                  
+                                                                                 
+ 
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 02:40:00 1989
+~\x0chello   world   and     tabs
+~      a b\x0dbold: a b
+~       __\x0dunder: xy
+~ret\x0dover
+ esc: [1mX[0m
+~\x0cpage two
+ end
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+file 644 t.in as given
+== copies
+host 0: exit=0
+step 1 sh: exit=0
+ hello   world   and     tabs
+~      a b\x0dbold: a b
+~       __\x0dunder: xy
+~ret\x0dover
+ esc: [1mX[0m
+~\x0cpage two
+ end
+~\x0chello   world   and     tabs
+\ 13 lines more, as the 7 above over and over
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0008 ffff 005f       ............._
+file 644 t.in as given
+== copy
+host 0: exit=0
+step 1 sh: exit=0
+ hello   world   and     tabs
+~      a b\x0dbold: a b
+~       __\x0dunder: xy
+~ret\x0dover
+ esc: [1mX[0m
+~\x0cpage two
+ end
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+file 644 t.in as given
+== empty
+host 0: exit=0
+step 1 sh: exit=0
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0000 ffff ffff       ..............
+file 644 t.in as given
+== longopt
+host 0: exit=0
+step 1 sh: exit=255
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff ffff ffff ffff       ..............
+file 644 t.in as given
+== nofile (wega)
+host 0: exit=0
+step 1 sh: exit=0
+~\x0c
+ 
+\ 6 lines more, as the 1 above over and over
+                                               
+                                               
+                                               
+                       X                       
+                                               
+                      XX       XXXX      XXXX  
+                       X      X    X    X    X 
+                       X      X    X    XXXXX  
+                       X      X    X    X      
+                       X      X    X    X    X 
+                       X       XXXX      XXXX  
+                       X                       
+                       X                       
+                     X X                       
+                      X                        
+                                               
+ 
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 05:40:00 1989
+~\x0c
+\ no newline
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff ffff ffff ffff       ..............
+file 644 t.in as given
+== nofile (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+~\x0c
+ 
+\ 6 lines more, as the 1 above over and over
+                                               
+                                               
+                                               
+                       X                       
+                                               
+                      XX       XXXX      XXXX  
+                       X      X    X    X    X 
+                       X      X    X    XXXXX  
+                       X      X    X    X      
+                       X      X    X    X    X 
+                       X       XXXX      XXXX  
+                       X                       
+                       X                       
+                     X X                       
+                      X                        
+                                               
+ 
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 02:40:00 1989
+~\x0c
+\ no newline
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff ffff ffff ffff       ..............
+file 644 t.in as given
+== pages
+host 0: exit=0
+step 1 sh: exit=0
+ line 1 of the long file
+ line 2 of the long file
+ line 3 of the long file
+ line 4 of the long file
+ line 5 of the long file
+ line 6 of the long file
+ line 7 of the long file
+ line 8 of the long file
+ line 9 of the long file
+ line 10 of the long file
+ line 11 of the long file
+ line 12 of the long file
+ line 13 of the long file
+ line 14 of the long file
+ line 15 of the long file
+ line 16 of the long file
+ line 17 of the long file
+ line 18 of the long file
+ line 19 of the long file
+ line 20 of the long file
+ line 21 of the long file
+ line 22 of the long file
+ line 23 of the long file
+ line 24 of the long file
+ line 25 of the long file
+ line 26 of the long file
+ line 27 of the long file
+ line 28 of the long file
+ line 29 of the long file
+ line 30 of the long file
+ line 31 of the long file
+ line 32 of the long file
+ line 33 of the long file
+ line 34 of the long file
+ line 35 of the long file
+ line 36 of the long file
+ line 37 of the long file
+ line 38 of the long file
+ line 39 of the long file
+ line 40 of the long file
+ line 41 of the long file
+ line 42 of the long file
+ line 43 of the long file
+ line 44 of the long file
+ line 45 of the long file
+ line 46 of the long file
+ line 47 of the long file
+ line 48 of the long file
+ line 49 of the long file
+ line 50 of the long file
+ line 51 of the long file
+ line 52 of the long file
+ line 53 of the long file
+ line 54 of the long file
+ line 55 of the long file
+ line 56 of the long file
+ line 57 of the long file
+ line 58 of the long file
+ line 59 of the long file
+ line 60 of the long file
+ line 61 of the long file
+ line 62 of the long file
+ line 63 of the long file
+ line 64 of the long file
+ line 65 of the long file
+ line 66 of the long file
+ line 67 of the long file
+ line 68 of the long file
+ line 69 of the long file
+ line 70 of the long file
+ line 71 of the long file
+ line 72 of the long file
+ line 73 of the long file
+ line 74 of the long file
+ line 75 of the long file
+ line 76 of the long file
+ line 77 of the long file
+ line 78 of the long file
+ line 79 of the long file
+ line 80 of the long file
+ line 81 of the long file
+ line 82 of the long file
+ line 83 of the long file
+ line 84 of the long file
+ line 85 of the long file
+ line 86 of the long file
+ line 87 of the long file
+ line 88 of the long file
+ line 89 of the long file
+ line 90 of the long file
+ line 91 of the long file
+ line 92 of the long file
+ line 93 of the long file
+ line 94 of the long file
+ line 95 of the long file
+ line 96 of the long file
+ line 97 of the long file
+ line 98 of the long file
+ line 99 of the long file
+ line 100 of the long file
+ line 101 of the long file
+ line 102 of the long file
+ line 103 of the long file
+ line 104 of the long file
+ line 105 of the long file
+ line 106 of the long file
+ line 107 of the long file
+ line 108 of the long file
+ line 109 of the long file
+ line 110 of the long file
+ line 111 of the long file
+ line 112 of the long file
+ line 113 of the long file
+ line 114 of the long file
+ line 115 of the long file
+ line 116 of the long file
+ line 117 of the long file
+ line 118 of the long file
+ line 119 of the long file
+ line 120 of the long file
+ line 121 of the long file
+ line 122 of the long file
+ line 123 of the long file
+ line 124 of the long file
+ line 125 of the long file
+ line 126 of the long file
+ line 127 of the long file
+ line 128 of the long file
+ line 129 of the long file
+ line 130 of the long file
+ line 131 of the long file
+ line 132 of the long file
+ line 133 of the long file
+ line 134 of the long file
+ line 135 of the long file
+ line 136 of the long file
+ line 137 of the long file
+ line 138 of the long file
+ line 139 of the long file
+ line 140 of the long file
+ line 141 of the long file
+ line 142 of the long file
+ line 143 of the long file
+ line 144 of the long file
+ line 145 of the long file
+ line 146 of the long file
+ line 147 of the long file
+ line 148 of the long file
+ line 149 of the long file
+ line 150 of the long file
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0002 ffff 0057       .............W
+file 644 t.in as given
+== sitefile (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+~\x0c
+ 
+\ 6 lines more, as the 1 above over and over
+                                               
+                                               
+                                               
+                       X                       
+                                               
+                      XX       XXXX      XXXX  
+                       X      X    X    X    X 
+                       X      X    X    XXXXX  
+                       X      X    X    X      
+                       X      X    X    X    X 
+                       X       XXXX      XXXX  
+                       X                       
+                       X                       
+                     X X                       
+                      X                        
+                                               
+ 
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 05:40:00 1989
+~\x0chello   world   and     tabs
+~      a b\x0dbold: a b
+~       __\x0dunder: xy
+~ret\x0dover
+ esc: [1mX[0m
+~\x0cpage two
+ end
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/sitefile
+ WEGA-SITE here
+== sitefile (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+~\x0c
+ 
+\ 6 lines more, as the 1 above over and over
+                                               
+                                               
+                                               
+                       X                       
+                                               
+                      XX       XXXX      XXXX  
+                       X      X    X    X    X 
+                       X      X    X    XXXXX  
+                       X      X    X    X      
+                       X      X    X    X    X 
+                       X       XXXX      XXXX  
+                       X                       
+                       X                       
+                     X X                       
+                      X                        
+                                               
+ 
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 02:40:00 1989
+~\x0chello   world   and     tabs
+~      a b\x0dbold: a b
+~       __\x0dunder: xy
+~ret\x0dover
+ esc: [1mX[0m
+~\x0cpage two
+ end
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/sitefile
+ WEGA-SITE here
+== wide
+host 0: exit=0
+step 1 sh: exit=0
+~\{x*256}
+~a\x0da\x0da\x0da\x0da\x0da\x0da\x0da\x0da\x0da
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0000 ffff ffff       ..............
+file 644 t.in as given

@@ -1,0 +1,75 @@
+== bad-X (wega)
+step 0 ed: exit=2
+ 8
+ ?
+ Illegal address count
+step 1 sh: exit=undefined
+ 0000000  \0 002   8  \n   E   n   t   e   r       f   i   l   e       e
+ 0000020   n   c   r   y   p   t   i   o   n       k   e   y   :      \n
+ 0000040  \0 002   ?  \n  \0 032   t   h   a   t       c   o   m   m   a
+ 0000060   n   d       c   o   n   f   u   s   e   s       y   e   d  \n
+ 0000100
+file 644 f as given
+file 644 t.in as given
+file 644 t2 as given
+== crypt (wega)
+step 0 ed: exit=0
+ Enter file encryption key: 
+ 24
+ one
+ two
+ three
+ four
+ five
+ 24
+step 1 ed: exit=0
+ Enter file encryption key: 
+ 24
+ one
+ two
+ three
+ four
+ five
+ 29
+ Enter file encryption key: 
+ 29
+step 2 ed: exit=2
+ ?
+step 3 ed: exit=0
+ Enter file encryption key: 
+ 24
+ 24
+step 4 ed: exit=2
+ Enter file encryption key: 
+ ?
+host 5: exit=0
+file 644 c1
+ 000000  2e2d eb4c 0f9b f34d 98f5 96c1 f2e6 3ccd  .-.L...M......<.
+ 000010  b297 c191 ebb6 b176 aaff 43ba 0d         .......v..C..
+file 644 c2
+ 000000  c8c7 c243 7723 bd76 2030 1e9b 2d76 2763  ...Cw#.v 0..-v'c
+ 000010  7d06 fc0d fd61 623c 75fb d17c 92         }....ab<u..|.
+file 644 c3 as f given
+file 644 f as given
+file 644 k2 as given
+file 644 k3 as given
+file 644 k4 as given
+file 644 k5 as given
+file 644 t.in as given
+== crypt-no-key (wega)
+step 0 rm: exit=0
+step 1 ed: exit=2
+ Enter file encryption key: 
+ crypt: cannot generate key
+file 644 f as given
+file 644 t.in as given
+--- the tree (layer) ---
+w /usr/lib/makekey
+== terminal-crypt (wega)
+step 0 ed: exit=0
+~Enter file encryption key: \x0d
+~24\x0d
+~X\x0d
+~Enter file encryption key: \x0d
+~q\x0d
+file 644 f as given

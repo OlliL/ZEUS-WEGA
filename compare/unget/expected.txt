@@ -1,0 +1,982 @@
+== errors (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/unget -n1 s.h
+ ERROR: value after n arg (cm7)
+ = 1
+ $ /usr/bin/unget -n -n s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/unget -s1 s.h
+ ERROR: value after s arg (cm7)
+ = 1
+ $ /usr/bin/unget -rx s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/unget -r1.1.1. s.h
+ ERROR [s.h]: `p.h' nonexistent (ut4)
+ = 1
+ $ /usr/bin/unget s.h
+ ERROR [s.h]: `p.h' nonexistent (ut4)
+ = 1
+ $ /usr/bin/unget d
+ ERROR [d/s.a]: `d/p.a' nonexistent (ut4)
+ ERROR [d/s.b]: `d/p.b' nonexistent (ut4)
+ 
+ d/s.a:
+ 
+ d/s.b:
+ = 1
+ $ /usr/bin/unget nofile
+ ERROR [nofile]: not an SCCS file (co1)
+ = 1
+ $ /usr/bin/unget x
+ ERROR [x]: not an SCCS file (co1)
+ = 1
+ $ /usr/bin/unget s.b
+ ERROR [s.b]: bad p-file format (co17)
+ = 1
+ $ /usr/bin/unget -r1.2 s.z
+ ERROR [s.z]: cannot create lock file (cm4)
+ = 1
+ $ /usr/bin/unget -r1.2 s.z
+ 1.2
+ 1.2
+ = 0
+ $ cat p.z
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+d 755 d
+file 644 p.b as given
+file 644 p.z
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+file 644 s as given
+file 644 s.b as given
+file 644 s.h as given
+file 644 s.z as given
+file 644 d/s.a as given
+file 644 d/s.b as given
+== errors (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/unget -n1 s.h
+ ERROR: value after n arg (cm7)
+ = 1
+ $ /usr/bin/unget -n -n s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/unget -s1 s.h
+ ERROR: value after s arg (cm7)
+ = 1
+ $ /usr/bin/unget -rx s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/unget -r1.1.1. s.h
+ ERROR [s.h]: `p.h' nonexistent (ut4)
+ = 1
+ $ /usr/bin/unget s.h
+ ERROR [s.h]: `p.h' nonexistent (ut4)
+ = 1
+ $ /usr/bin/unget d
+ ERROR [d/s.a]: `d/p.a' nonexistent (ut4)
+ ERROR [d/s.b]: `d/p.b' nonexistent (ut4)
+ 
+ d/s.a:
+ 
+ d/s.b:
+ = 1
+ $ /usr/bin/unget nofile
+ ERROR [nofile]: not an SCCS file (co1)
+ = 1
+ $ /usr/bin/unget x
+ ERROR [x]: not an SCCS file (co1)
+ = 1
+ $ /usr/bin/unget s.b
+ ERROR [s.b]: bad p-file format (co17)
+ = 1
+ $ /usr/bin/unget -r1.2 s.z
+ ERROR [s.z]: cannot create lock file (cm4)
+ = 1
+ $ /usr/bin/unget -r1.2 s.z
+ ERROR [s.z]: login name not in p-file (un2)
+ = 1
+ $ cat p.z
+ 1.1 1.2 wega 83/01/01 00:00:00
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+d 755 d
+file 644 p.b as given
+file 644 p.z as given
+file 644 s as given
+file 644 s.b as given
+file 644 s.h as given
+file 644 s.z as given
+file 644 d/s.a as given
+file 644 d/s.b as given
+== keep (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=0
+ 1.3
+host 8: exit=0
+ a
+ s.a
+file 644 a
+ one
+ TWO
+ three
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== keep (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=0
+ 1.3
+host 8: exit=0
+ a
+ s.a
+file 644 a
+ one
+ TWO
+ three
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== no-file
+host 0: exit=0
+step 1 /usr/bin/unget: exit=1
+ -- stderr
+ ERROR: missing file arg (cm3)
+file 644 a as given
+== not-in-pfile (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=1
+ -- stderr
+ ERROR [s.a]: specified SID not in p-file (un3)
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== not-in-pfile (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=1
+ -- stderr
+ ERROR [s.a]: specified SID not in p-file (un3)
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== read-only
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+ $ /usr/bin/unget -r1.2 s.h
+ ERROR [s.h]: cannot create lock file (cm4)
+ = 1
+the case directory has the mode 555
+host 3: exit=0
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+== rsid (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=0
+ 1.3
+ 1.3
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== rsid (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=0
+ 1.3
+ 1.3
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== sact (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/sact: exit=0
+ 1.2 1.3 wega 89/01/05 05:40:00
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== sact (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/sact: exit=0
+ 1.2 1.3 zeus 89/01/05 02:40:00
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== sact-none (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/sact: exit=1
+ -- stderr
+ ERROR [s.a]: `p.a' nonexistent (ut4)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== sact-none (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/sact: exit=1
+ -- stderr
+ ERROR [s.a]: `p.a' nonexistent (ut4)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== several (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/unget s.h
+ ERROR [s.h]: SID must be specified (un1)
+ = 1
+ $ /usr/bin/unget -r s.h
+ ERROR [s.h]: SID must be specified (un1)
+ = 1
+ $ /usr/bin/unget -r1.2 -n s.h
+ 1.2
+ = 0
+ $ cat p.h
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/unget -r1.2 s.h
+ ERROR [s.h]: specified SID not in p-file (un3)
+ = 1
+ $ /usr/bin/unget -r1.1.1.1 s.h
+ ERROR [s.h]: specified SID not in p-file (un3)
+ = 1
+ $ /usr/bin/sact s.h s.j
+ 
+ s.h:
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ 
+ s.j:
+ 1.1 1.2 joe 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/unget s.h
+ 1.3
+ 1.3
+ = 0
+ $ cat p.h
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/unget s.j
+ ERROR [s.j]: login name not in p-file (un2)
+ = 1
+ $ /usr/bin/sact -s s.h
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+ $ echo s.h | /usr/bin/sact -
+ 
+ s.h:
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+ p.h
+ p.j
+ s
+ s.h
+ s.j
+file 644 p.h
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+file 644 p.j as given
+file 644 s as given
+file 644 s.h as given
+file 644 s.j as given
+== several (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/unget s.h
+ ERROR [s.h]: login name not in p-file (un2)
+ = 1
+ $ /usr/bin/unget -r s.h
+ ERROR [s.h]: login name not in p-file (un2)
+ = 1
+ $ /usr/bin/unget -r1.2 -n s.h
+ ERROR [s.h]: login name not in p-file (un2)
+ = 1
+ $ cat p.h
+ 1.1 1.2 wega 83/01/01 00:00:00
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/unget -r1.2 s.h
+ ERROR [s.h]: login name not in p-file (un2)
+ = 1
+ $ /usr/bin/unget -r1.1.1.1 s.h
+ ERROR [s.h]: login name not in p-file (un2)
+ = 1
+ $ /usr/bin/sact s.h s.j
+ 
+ s.h:
+ 1.1 1.2 wega 83/01/01 00:00:00
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ 
+ s.j:
+ 1.1 1.2 joe 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/unget s.h
+ ERROR [s.h]: login name not in p-file (un2)
+ = 1
+ $ cat p.h
+ 1.1 1.2 wega 83/01/01 00:00:00
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/unget s.j
+ ERROR [s.j]: login name not in p-file (un2)
+ = 1
+ $ /usr/bin/sact -s s.h
+ 1.1 1.2 wega 83/01/01 00:00:00
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+ $ echo s.h | /usr/bin/sact -
+ 
+ s.h:
+ 1.1 1.2 wega 83/01/01 00:00:00
+ 1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+ 1.1 1.1.1.1 joe 83/01/01 00:00:00
+ = 0
+ h
+ p.h
+ p.j
+ s
+ s.h
+ s.j
+file 644 h as given
+file 644 p.h as given
+file 644 p.j as given
+file 644 s as given
+file 644 s.h as given
+file 644 s.j as given
+== silent (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=0
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== silent (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=0
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== unget (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=0
+ 1.3
+ 1.3
+host 8: exit=0
+ s.a
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== unget (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/unget: exit=0
+ 1.3
+ 1.3
+host 8: exit=0
+ s.a
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== unknown
+host 0: exit=0
+step 1 /usr/bin/unget: exit=1
+ -- stderr
+ ERROR: unknown key letter (cm1)
+file 644 a as given

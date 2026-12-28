@@ -1,0 +1,482 @@
+== again
+host 0: exit=0
+step 1 str: exit=255
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) What now? (s to submit, !e [editor name] to edit, or q to quit) 
+\ no newline
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/seqno
+ 0001
+file 666 /usr/lib/problems/strfile empty
+== bang (wega)
+host 0: exit=0
+step 1 str: exit=14
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+ 		Thank you for your submission.
+ 		It has been assigned sequence number 2
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/2.prob
+ 	STR# 2
+ 	Submitted By: (null)
+ 	Filed On: Thursday, January 5, 1989 at 5:40 am
+ 
+ 
+ User Name: !Name
+ Business Name: xFirma
+ Business Address: 
+ City, State, ZIP: Berlin
+ Business Phone: 
+ 
+ Operating System Version: zeus  3.1 4/5
+ 
+ 
+ Title: Titel !
+ Program(s) Affected: prog
+ Document(s) Requiring Change: docs
+ 
+ 
+ Problem Severity: suggestion
+ 
+ Problem Description:
+ !text
+  
+ 
+ Response:  
+ 
+ Assigned To:  
+ 
+ Status:  
+file 666 /usr/lib/problems/seqno
+ 2     
+file 666 /usr/lib/problems/strfile
+ open::2:Titel !:1/5/89 540:prog:suggestion:no one:schedule review
+== bang (zeus)
+host 0: exit=0
+step 1 str: exit=14
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+ 		Thank you for your submission.
+ 		It has been assigned sequence number 2
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/2.prob
+ 	STR# 2
+ 	Submitted By: (null)
+ 	Filed On: Thursday, January 5, 1989 at 2:40 am
+ 
+ 
+ User Name: !Name
+ Business Name: xFirma
+ Business Address: 
+ City, State, ZIP: Berlin
+ Business Phone: 
+ 
+ Operating System Version: zeus  3.1 4/5
+ 
+ 
+ Title: Titel !
+ Program(s) Affected: prog
+ Document(s) Requiring Change: docs
+ 
+ 
+ Problem Severity: suggestion
+ 
+ Problem Description:
+ !text
+  
+ 
+ Response:  
+ 
+ Assigned To:  
+ 
+ Status:  
+file 666 /usr/lib/problems/seqno
+ 2     
+file 666 /usr/lib/problems/strfile
+ open::2:Titel !:1/5/89 240:prog:suggestion:no one:schedule review
+== editor
+host 0: exit=0
+step 1 str: exit=255
+ /tmp/t.a00100
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+\ no newline
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/seqno
+ 0001
+file 666 /usr/lib/problems/strfile empty
+== empty (wega)
+host 0: exit=0
+step 1 str: exit=14
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+ 		Thank you for your submission.
+ 		It has been assigned sequence number 2
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/2.prob
+ 	STR# 2
+ 	Submitted By: (null)
+ 	Filed On: Thursday, January 5, 1989 at 5:40 am
+ 
+ 
+ User Name: Hans Muster
+ Business Name: Firma
+ Business Address: Strasse 1
+ City, State, ZIP: Berlin
+ Business Phone: 030 123456
+ 
+ Operating System Version: zeus  3.1 4/5
+ 
+ 
+ Title: Absturz beim Start
+ Program(s) Affected: cc
+ Document(s) Requiring Change: cc(1)
+ 
+ 
+ Problem Severity: suggestion
+ 
+ Problem Description:
+  
+ 
+ Response:  
+ 
+ Assigned To:  
+ 
+ Status:  
+file 666 /usr/lib/problems/seqno
+ 2     
+file 666 /usr/lib/problems/strfile
+ open::2:Absturz beim Start:1/5/89 540:cc:suggestion:no one:schedule review
+== empty (zeus)
+host 0: exit=0
+step 1 str: exit=14
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+ 		Thank you for your submission.
+ 		It has been assigned sequence number 2
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/2.prob
+ 	STR# 2
+ 	Submitted By: (null)
+ 	Filed On: Thursday, January 5, 1989 at 2:40 am
+ 
+ 
+ User Name: Hans Muster
+ Business Name: Firma
+ Business Address: Strasse 1
+ City, State, ZIP: Berlin
+ Business Phone: 030 123456
+ 
+ Operating System Version: zeus  3.1 4/5
+ 
+ 
+ Title: Absturz beim Start
+ Program(s) Affected: cc
+ Document(s) Requiring Change: cc(1)
+ 
+ 
+ Problem Severity: suggestion
+ 
+ Problem Description:
+  
+ 
+ Response:  
+ 
+ Assigned To:  
+ 
+ Status:  
+file 666 /usr/lib/problems/seqno
+ 2     
+file 666 /usr/lib/problems/strfile
+ open::2:Absturz beim Start:1/5/89 240:cc:suggestion:no one:schedule review
+== list (wega)
+host 0: exit=0
+step 1 str: exit=243
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+ 		Thank you for your submission.
+ 		It has been assigned sequence number 2
+ -- stderr
+ nq: system configuration file status unknown
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/2.prob
+ 	STR# 2
+ 	Submitted By: (null)
+ 	Filed On: Thursday, January 5, 1989 at 5:40 am
+ 
+ 
+ User Name: Hans Muster
+ Business Name: Firma
+ Business Address: Strasse 1
+ City, State, ZIP: Berlin
+ Business Phone: 030 123456
+ 
+ Operating System Version: zeus  3.1 4/5
+ 
+ 
+ Title: Absturz beim Start
+ Program(s) Affected: cc
+ Document(s) Requiring Change: cc(1)
+ 
+ 
+ Problem Severity: suggestion
+ 
+ Problem Description:
+ Text
+  
+ 
+ Response:  
+ 
+ Assigned To:  
+ 
+ Status:  
+file 666 /usr/lib/problems/seqno
+ 2     
+file 666 /usr/lib/problems/strfile
+ open::2:Absturz beim Start:1/5/89 540:cc:suggestion:no one:schedule review
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 060 nq: system configuration file status unknown (Fatal)
+== list (zeus)
+host 0: exit=0
+step 1 str: exit=243
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+ 		Thank you for your submission.
+ 		It has been assigned sequence number 2
+ -- stderr
+ nq: system configuration file status unknown
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/2.prob
+ 	STR# 2
+ 	Submitted By: (null)
+ 	Filed On: Thursday, January 5, 1989 at 2:40 am
+ 
+ 
+ User Name: Hans Muster
+ Business Name: Firma
+ Business Address: Strasse 1
+ City, State, ZIP: Berlin
+ Business Phone: 030 123456
+ 
+ Operating System Version: zeus  3.1 4/5
+ 
+ 
+ Title: Absturz beim Start
+ Program(s) Affected: cc
+ Document(s) Requiring Change: cc(1)
+ 
+ 
+ Problem Severity: suggestion
+ 
+ Problem Description:
+ Text
+  
+ 
+ Response:  
+ 
+ Assigned To:  
+ 
+ Status:  
+file 666 /usr/lib/problems/seqno
+ 2     
+file 666 /usr/lib/problems/strfile
+ open::2:Absturz beim Start:1/5/89 240:cc:suggestion:no one:schedule review
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 060 nq: system configuration file status unknown (Fatal)
+== mail
+host 0: exit=0
+step 1 str: exit=255
+~Would you like a copy of this trouble\x0d
+~report sent to you via mail(1)? (y/anything) Y\x0d
+~                ZEUS Software Trouble Report.\x0d
+~User Name: Hans Muster\x0d
+~Business Name: Firma\x0d
+~Business Address: Strasse 1\x0d
+~City, State, ZIP: Berlin\x0d
+~Business Phone: 030 123456\x0d
+~Title: (brief one-line description) Absturz beim Start\x0d
+~Program Affected: (cr if not known) cc\x0d
+~Documents Affected By STR Solution: cc(1)\x0d
+~Type of problem: (? for help) su\x0d
+~Problem description: (end with ctrl-d, !e [editor] to edit, VI default )\x0d
+ Text
+\ no newline
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/seqno
+ 0001
+file 666 /usr/lib/problems/strfile empty
+== options
+host 0: exit=0
+step 1 str: exit=255
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+\ no newline
+step 2 str: exit=243
+ -- stderr
+ Unknown option x
+ USAGE: [str] [-c]
+ 
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/seqno
+ 0001
+file 666 /usr/lib/problems/strfile empty
+== quit
+host 0: exit=0
+step 1 str: exit=255
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+\ no newline
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/seqno
+ 0001
+file 666 /usr/lib/problems/strfile empty
+== submit (wega)
+host 0: exit=0
+step 1 str: exit=14
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+ 		Thank you for your submission.
+ 		It has been assigned sequence number 2
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/2.prob
+ 	STR# 2
+ 	Submitted By: (null)
+ 	Filed On: Thursday, January 5, 1989 at 5:40 am
+ 
+ 
+ User Name: Hans Muster
+ Business Name: Firma
+ Business Address: Strasse 1
+ City, State, ZIP: Berlin
+ Business Phone: 030 123456
+ 
+ Operating System Version: zeus  3.1 4/5
+ 
+ 
+ Title: Absturz beim Start
+ Program(s) Affected: cc
+ Document(s) Requiring Change: cc(1)
+ 
+ 
+ Problem Severity: major
+ 
+ Problem Description:
+ Der Compiler
+ stuerzt ab.
+ 
+  
+ 
+ Response:  
+ 
+ Assigned To:  
+ 
+ Status:  
+file 666 /usr/lib/problems/seqno
+ 2     
+file 666 /usr/lib/problems/strfile
+ open::2:Absturz beim Start:1/5/89 540:cc:major:no one:schedule review
+== submit (zeus)
+host 0: exit=0
+step 1 str: exit=14
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+ 		Thank you for your submission.
+ 		It has been assigned sequence number 2
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/2.prob
+ 	STR# 2
+ 	Submitted By: (null)
+ 	Filed On: Thursday, January 5, 1989 at 2:40 am
+ 
+ 
+ User Name: Hans Muster
+ Business Name: Firma
+ Business Address: Strasse 1
+ City, State, ZIP: Berlin
+ Business Phone: 030 123456
+ 
+ Operating System Version: zeus  3.1 4/5
+ 
+ 
+ Title: Absturz beim Start
+ Program(s) Affected: cc
+ Document(s) Requiring Change: cc(1)
+ 
+ 
+ Problem Severity: major
+ 
+ Problem Description:
+ Der Compiler
+ stuerzt ab.
+ 
+  
+ 
+ Response:  
+ 
+ Assigned To:  
+ 
+ Status:  
+file 666 /usr/lib/problems/seqno
+ 2     
+file 666 /usr/lib/problems/strfile
+ open::2:Absturz beim Start:1/5/89 240:cc:major:no one:schedule review
+== type
+host 0: exit=0
+step 1 str: exit=255
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) d[isaster]
+ 
+ ma[jor]
+ 
+ mi[nor]
+ 
+ s[uggestion]
+ 
+ Type of problem: (? for help) x^Ay is an invalid response.
+ Type of problem: (? for help) <cr> is an invalid response.
+ Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
+ What now? (s to submit, !e [editor name] to edit, or q to quit) 
+\ no newline
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/seqno
+ 0001
+file 666 /usr/lib/problems/strfile empty

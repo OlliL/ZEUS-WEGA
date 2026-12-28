@@ -1,0 +1,59 @@
+== empty-utmp
+host 0: exit=0
+step 1 wall: exit=0
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp empty
+== from-file
+host 0: exit=0
+step 1 wall: exit=0
+file 644 t.in as given
+file 644 t2
+~\x07\x07\x07Broadcast Message ...
+ 
+ system goes down
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 626f 6200 0000 0000  tty2....bob.....
+ 000010  23c3 4600                                #.F.
+== no-file
+host 0: exit=0
+step 1 wall: exit=1
+ -- stderr
+ Cannot open nofile
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 626f 6200 0000 0000  tty2....bob.....
+ 000010  23c3 4600                                #.F.
+== no-terminal
+host 0: exit=0
+step 1 /bin/sh: exit=0
+ status 0
+ -- stderr
+ cannot open /dev/nod/tty
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  6e6f 642f 7474 7900 6e6f 626f 6479 0000  nod/tty.nobody..
+ 000010  23c3 4600                                #.F.
+== no-utmp
+host 0: exit=0
+step 1 wall: exit=1
+ -- stderr
+ Cannot open /etc/utmp
+--- the tree (layer) ---
+w /etc/utmp
+== two-users
+host 0: exit=0
+step 1 wall: exit=0
+file 644 t.in as given
+file 644 t2
+~\x07\x07\x07Broadcast Message ...
+ 
+ hello all
+file 644 t3 as t2
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 626f 6200 0000 0000  tty2....bob.....
+ 000010  23c3 4600 7474 7933 0000 0000 616e 6e00  #.F.tty3....ann.
+ 000020  0000 0000 23c3 4600                      ....#.F.

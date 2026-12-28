@@ -1,0 +1,149 @@
+== encrypt (wega)
+step 0 crypt: exit=0
+~\xc2k\x17\xd5Lq\x16\xcddb\xcbS?\x7fX\xb4h\x9c\x17\\7b*;Fx\x94C\x14\xf3\x8bU\xb5\xd3f\xd3\x01\xca;S\xb1*
+~J\xc6\xc73\xffX\xb4`j\xd2%\x9c\xd4\xba/\xccE\xd2C\x9d\xbe\x18u*\xb5
+\ no newline
+file 644 t.in as given
+== keys (wega)
+step 0 sh: exit=0
+ 0000000 317  \b 375  \n   R 232
+ 0000006
+ 0000000 317  \b 375  \n   R 232
+ 0000006
+ 0000000   s   8 005 272   d 220
+ 0000006
+file 644 t.in as given
+== long-input (wega)
+step 0 sh: exit=0
+ line 38 with some text in it
+ line 39 with some text in it
+ 0002140   K 273   , 256 223 215 323   1   2 362 242 230 313 364   . 334
+ 0002160 342 302   =   r   M 264 344   >   $   l 016 224 004 317
+ 0002176
+file 644 c
+ 000000  501a d0af 8e0f 875f 39bc 5a6a c5e6 129b  P......_9.Zj....
+ 000010  b1b5 ab98 25ff bbaf 5b8c e2d2 1d3a 2d78  ....%...[....:-x
+ 000020  c71d 817a 028e d61c cae6 5a2d fd96 ad26  ...z......Z-...&
+ 000030  72e1 c090 e54e 3e3a 6a6b d095 7fae 9ea3  r....N>:jk......
+ 000040  08e2 3207 b5ef 53c0 6a2e ec56 baa3 ab28  ..2...S.j..V...(
+ 000050  82b3 33a7 b264 3373 82f2 a815 2122 2772  ..3..d3s....!"'r
+ 000060  f33f fe75 3390 d6cb f65b e98a dfb0 48a4  .?.u3....[....H.
+ 000070  ee07 2d55 82d3 b667 d1ac 3c77 7cb4 f164  ..-U...g..<w|..d
+ 000080  5058 beb8 6bfd 7252 8212 53f6 6307 0082  PX..k.rR..S.c...
+ 000090  39f4 d615 e2c6 4762 51f1 12d3 2e57 7964  9.....GbQ....Wyd
+ 0000a0  958f 4751 e501 4496 8da8 83d5 8337 14de  ..GQ..D......7..
+ 0000b0  a43c 38a0 8bdd ff31 105f 7d6f 0541 8159  .<8....1._}o.A.Y
+ 0000c0  df72 edcc fd81 eecf 54a5 50d8 48a4 e129  .r......T.P.H..)
+ 0000d0  7716 55a0 3d0c 25b0 51de 6d06 b251 602c  w.U.=.%.Q.m..Q`,
+ 0000e0  4982 8ac6 d6f1 daf5 2a11 54fe 7fce 1b2a  I.......*.T....*
+ 0000f0  9006 946c be10 7500 3508 061a b681 5273  ...l..u.5.....Rs
+ 000100  972e feee e7f5 1b7f a66c c3d2 b5c1 fe90  .........l......
+ 000110  ce8f 9cbb 4dca de57 c698 cf81 704f 4e48  ....M..W....pONH
+ 000120  00d3 fd8a c2b3 4bb9 42aa fb08 1cca 3ea9  ......K.B.....>.
+ 000130  f5e8 c703 3ec2 5101 370e bb13 93f1 f815  ....>.Q.7.......
+ 000140  b6f3 cee6 3e01 60fb 43e3 f1aa c4f5 d383  ....>.`.C.......
+ 000150  12a1 e979 4e3d 0a92 9ca1 6507 90c0 8159  ...yN=....e....Y
+ 000160  fc20 b902 345e 1ebf 814f 2e42 7bc8 07b7  . ..4^...O.B{...
+ 000170  2a0d 2164 c481 a9d4 bd77 ee7e d753 ef93  *.!d.....w.~.S..
+ 000180  b1ea 53d2 b9b3 cde4 6ed2 b9e6 b11b 90fb  ..S.....n.......
+ 000190  8711 a5c1 69ae 4d4e 3ada 9faf b437 4679  ....i.MN:....7Fy
+ 0001a0  64ab 00d0 4078 eb20 81a3 7aa6 c8ca d063  d...@x. ..z....c
+ 0001b0  3c29 15d3 4e32 fc24 e643 6e7f b224 72bf  <)..N2.$.Cn..$r.
+ 0001c0  f279 a6fe e197 6a6b dfeb e553 5023 dbd6  .y....jk...SP#..
+ 0001d0  1638 89d7 2ae6 e8ca 3d99 3465 42cd 3706  .8..*...=.4eB.7.
+ 0001e0  f31a ee5d 220a 081c 69ae f9d9 0f47 76a2  ...]"...i....Gv.
+ 0001f0  f885 c7b9 ff8a fca6 5658 ee84 06a9 403a  ........VX....@:
+ 000200  6dba 3091 fd17 de78 1f1a 9010 5b7e a7eb  m.0....x....[~..
+ 000210  67e5 e98c fedc 0674 e361 0602 7fd4 64a8  g......t.a....d.
+ 000220  7808 c320 3386 f7ff 2167 1c53 5cf5 3bc8  x.. 3...!g.S\.;.
+ 000230  f545 9fb2 12c2 772e b123 9787 fc0b 74fd  .E....w..#....t.
+ 000240  f255 97a6 6111 c6a3 59c1 7ba3 0311 c8b1  .U..a...Y.{.....
+ 000250  e299 fdc8 921a b0a9 8a34 9978 8180 3c54  .........4.x..<T
+ 000260  0fb7 00bd c9f0 15d0 3125 83ae 585a bf1f  ........1%..XZ..
+ 000270  d9f3 4b42 5022 c813 0d23 6fab 4340 99b0  ..KBP"...#o.C@..
+ 000280  e586 077c 2833 f644 3b66 ae7c f0c9 15c9  ...|(3.D;f.|....
+ 000290  ee5e f491 14e8 8bcb 0d9c beb1 6249 aca1  .^..........bI..
+ 0002a0  e4bf 024f 86ea b5e6 a249 b8c3 d7f4 ad26  ...O.....I.....&
+ 0002b0  0015 82a0 a563 21cc af0f aac6 834c b48e  .....c!......L..
+ 0002c0  12da 8f09 7abc 0c68 2eb0 8b01 4446 c32e  ....z..h....DF..
+ 0002d0  fe8f 453e a5bb 0ecc 2dc9 0133 195d 7e65  ..E>....-..3.]~e
+ 0002e0  6243 2357 1a84 77a2 5aaa 1978 7a28 135d  bC#W..w.Z..xz(.]
+ 0002f0  3c6c 1a27 7a9f aae3 62ea 1a0b 2c3f b295  <l.'z...b...,?..
+ 000300  5f86 f8d5 2acc bd20 5303 9834 88b5 caa4  _...*.. S..4....
+ 000310  3bfa 045d ceaa 9cee 67c6 90bb fae8 c5e4  ;..]....g.......
+ 000320  0c0e 88b8 7d78 c67c 2137 6801 8dc9 fc0d  ....}x.|!7h.....
+ 000330  e5df e5bf 03b4 deef 8603 fd32 d7eb f2e7  ...........2....
+ 000340  0fe4 89be 5400 d711 e03d ecaf 2e1d 79ba  ....T....=....y.
+ 000350  32e3 9c54 09d2 24dd f32b 4240 015d dc30  2..T..$..+B@.].0
+ 000360  7ecb 3f50 2837 b6dd 9bba 3c0c 0506 1368  ~.?P(7....<....h
+ 000370  5a5c 2fb0 0d81 1b81 f854 c41f e60d aa81  Z\/......T......
+ 000380  396a 76e5 c28e 320e 752e 0435 5afe 5996  9jv...2.u..5Z.Y.
+ 000390  282f a4aa b880 5119 3b39 2c01 00e9 01ad  (/....Q.;9,.....
+ 0003a0  0e13 e2e2 0107 8b14 3285 aa45 8ed8 2c95  ........2..E..,.
+ 0003b0  b4fe b83d b227 ab1d 408d 6256 f34e edd2  ...=.'..@.bV.N..
+ 0003c0  a787 69ee b573 697b dad1 9d6d 7ae5 71d7  ..i..si{...mz.q.
+ 0003d0  d2fb 6366 7e77 1991 d166 506c 6147 b229  ..cf~w...fPlaG.)
+ 0003e0  9e82 084d f1be ed3d 02cb 0883 a9b6 84d9  ...M...=........
+ 0003f0  8c41 bdbe bae8 7803 516b 61c1 7fe4 fd8e  .A....x.Qka.....
+ 000400  1348 5a60 16b6 d6d3 605c 52f5 a653 0960  .HZ`....`\R..S.`
+ 000410  2ab9 a655 8680 4179 34ef 0db1 6e2d 813e  *..U..Ay4...n-.>
+ 000420  816f 6812 3d14 1636 3a8c f5b3 25fd bbd3  .oh.=..6:...%...
+ 000430  09ca 5691 6981 83aa 751f 5c7f 3556 5f19  ..V.i...u.\.5V_.
+ 000440  3281 62cd 2de0 79a5 341f 00b9 c857 5c78  2.b.-.y.4....W\x
+ 000450  8a02 87eb 4f2e dbb7 96c3 58f8 d538 59ad  ....O.....X..8Y.
+ 000460  4bbb 2cae 938d d331 32f2 a298 cbf4 2edc  K.,....12.......
+ 000470  e2c2 3d72 4db4 e43e 246c 0e94 04cf       ..=rM..>$l....
+file 644 t.in
+ line 0 with some text in it
+ line 1 with some text in it
+ line 2 with some text in it
+ line 3 with some text in it
+ line 4 with some text in it
+ line 5 with some text in it
+ line 6 with some text in it
+ line 7 with some text in it
+ line 8 with some text in it
+ line 9 with some text in it
+ line 10 with some text in it
+ line 11 with some text in it
+ line 12 with some text in it
+ line 13 with some text in it
+ line 14 with some text in it
+ line 15 with some text in it
+ line 16 with some text in it
+ line 17 with some text in it
+ line 18 with some text in it
+ line 19 with some text in it
+ line 20 with some text in it
+ line 21 with some text in it
+ line 22 with some text in it
+ line 23 with some text in it
+ line 24 with some text in it
+ line 25 with some text in it
+ line 26 with some text in it
+ line 27 with some text in it
+ line 28 with some text in it
+ line 29 with some text in it
+ line 30 with some text in it
+ line 31 with some text in it
+ line 32 with some text in it
+ line 33 with some text in it
+ line 34 with some text in it
+ line 35 with some text in it
+ line 36 with some text in it
+ line 37 with some text in it
+ line 38 with some text in it
+ line 39 with some text in it
+== no-key (wega)
+step 0 crypt: exit=0
+~\x89\x16y\x86\xe2-- stderr
+ Enter key:
+file 644 k.in as given
+== roundtrip (wega)
+step 0 sh: exit=0
+ The quick brown fox jumps over the lazy dog.
+file 644 c
+ 000000  7817 14ea 8aec 3d75 4b30 48fe df8c 5ce3  x.....=uK0H...\.
+ 000010  fcdb 2177 011e 4f05 3610 983e 9f30 46ad  ..!w..O.6..>.0F.
+ 000020  80bc 8d2a e6bb ba77 8ebd 2f66 b3         ...*...w../f.
+file 644 t.in as given

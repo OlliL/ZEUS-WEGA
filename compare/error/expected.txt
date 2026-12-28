@@ -1,0 +1,916 @@
+== cannot-touch
+host 0: exit=0
+step 1 error: exit=1
+~3 files contain errors: "a.c" (1), "b.c" (1), "d/c.c" (1)\x0d
+~\x0d
+~File "a.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~Can't find file "a.c" to insert error messages into.\x0d
+~[cc] a.c 1 1\x0d
+~\x0d
+~File "b.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~Can't find file "b.c" to insert error messages into.\x0d
+~[cc] b.c 1 2\x0d
+~\x0d
+~File "d/c.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~You touched file(s): "d/c.c"\x0d
+host 2: exit=0
+ a.c
+ b.c
+ d
+ errs
+ c
+d 755 d
+file 444 a.c as given
+file 644 b.c as given
+file 644 errs as given
+file 644 d/c.c as given
+== ccom
+step 0 error: exit=1
+ Error 0, (non specific error) [unknown], text = ""x.c", line 1 no colon"
+ Error 1, (non specific error) [unknown], text = ""x.c" line 1: no comma"
+ Error 2, (non specific error) [unknown], text = ""x.c, line 1: no quote"
+ Error 3, (non specific error) [unknown], text = ""x.c", lane 1: no line"
+ Error 4, (non specific error) [unknown], text = ""x.c", line y: no number"
+ Error 5, (true error) [cc], text = "x.c 1 syntax error (null)"
+ Error 6, (true error) [cc], text = "x.c 3 warning: unused (null)"
+ 5 Errors are not specific to any file.
+ 2 Errors are true errors, and can be inserted into the files.
+ 
+ 	5 non specific errors follow:
+ [unknown] "x.c", line y: no number
+ [unknown] "x.c", lane 1: no line
+ [unknown] "x.c, line 1: no quote
+ [unknown] "x.c" line 1: no comma
+ [unknown] "x.c", line 1 no colon
+ 1 files contain errors: "x.c" (2)
+ 
+ File "x.c" has 2 total error messages.
+ 	2 of these errors can be inserted into the file.
+ You touched file(s): "x.c"
+step 1 cat: exit=0
+ /*###1 [cc] syntax error (null)%%%*/
+ int a;
+ int b;
+ /*###3 [cc] warning: unused (null)%%%*/
+ int c;
+file 644 errs as given
+file 644 x.c
+ /*###1 [cc] syntax error (null)%%%*/
+ int a;
+ int b;
+ /*###3 [cc] warning: unused (null)%%%*/
+ int c;
+== cpp
+step 0 error: exit=0
+ Error 0, (non specific error) [unknown], text = "# 2 "x.c": cpp error"
+ 
+ 	1 non specific errors follow:
+ [unknown] # 2 "x.c": cpp error
+ You didn't touch any files.
+file 644 errs as given
+file 644 x.c as given
+== cpp-2
+step 0 error: exit=1
+ Error 0, (true error) [cc], text = "x:y 3 two names"
+ Error 1, (non specific error) [unknown], text = "x.c: a3: no number"
+ Error 2, (non specific error) [unknown], text = "x.c: 3 no colon"
+ Error 3, (true error) [cpp], text = "x.c 2 undefined control"
+ 2 Errors are not specific to any file.
+ 2 Errors are true errors, and can be inserted into the files.
+ 
+ 	2 non specific errors follow:
+ [unknown] x.c: 3 no colon
+ [unknown] x.c: a3: no number
+ 2 files contain errors: "x.c" (1), "x:y" (1)
+ 
+ File "x.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ 
+ File "x:y" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] x:y 3 two names
+ You touched file(s): "x.c"
+step 1 cat: exit=0
+ int a;
+ /*###2 [cpp] undefined control%%%*/
+ int b;
+file 644 errs as given
+file 644 x.c
+ int a;
+ /*###2 [cpp] undefined control%%%*/
+ int b;
+== edit
+host 0: exit=0
+step 1 error: exit=0
+~2 files contain errors: "x.c" (1), "y.c" (1)\x0d
+~\x0d
+~File "x.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~\x0d
+~File "y.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~You touched file(s): "x.c", "y.c"\x0d
+~vi +/###/ x.c y.c\x0d
+~+/###/ x.c y.c\x0d
+step 2 error: exit=0
+~2 files contain errors: "x.c" (1), "y.c" (1)\x0d
+~\x0d
+~File "x.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~Do you want to preview the errors first?n\x0d
+~Do you want to touch file "x.c"? y\x0d
+~\x0d
+~File "y.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~Do you want to preview the errors first?n\x0d
+~Do you want to touch file "y.c"? y\x0d
+~You touched file(s): "x.c", "y.c"\x0d
+~Do you still want to edit the files you touched? n\x0d
+step 3 cat: exit=0
+~int a;\x0d
+~/*###2 [cc] first%%%*/\x0d
+~/*###2 [cc] first%%%*/\x0d
+~int b;\x0d
+~/*###1 [cc] of y%%%*/\x0d
+~/*###1 [cc] of y%%%*/\x0d
+~int y;\x0d
+file 644 errs as given
+file 644 k as given
+file 644 k2 as given
+file 644 x.c
+ int a;
+ /*###2 [cc] first%%%*/
+ /*###2 [cc] first%%%*/
+ int b;
+file 644 y.c
+ /*###1 [cc] of y%%%*/
+ /*###1 [cc] of y%%%*/
+ int y;
+--- the tree (layer) ---
+file 755 /bin/vi
+ 000000  e707 0000 026a 0000 0086 0010 0000 0000  .....j..........
+ 000010  0000 0001 0000 0000 0000 0000 01cc 009e  ................
+ 000020  0086 0007 0000 0000 21f7 76f6 0002 a175  ........!.v....u
+ 000030  a950 8155 8165 6f05 026a 5f00 0022 a127  .P.U.eo..j_..".'
+ 000040  93f7 5f00 00bc 97f0 7f01 abf9 5cf9 0d01  .._.........\...
+ 000050  0006 1df6 0b07 0001 e20c a167 6172 0002  ...........gar..
+ 000060  a127 2106 01ce 5f00 0166 8d24 ee02 bd21  .'!..._..f.$...!
+ 000070  e801 bd20 a12d 76d2 0001 a12e e822 a1e2  ... .-v......"..
+ 000080  81e2 61f7 0000 8127 2176 a167 5f00 0194  ..a....'!v.g_...
+ 000090  6ff2 0004 a1e3 81e3 61f6 0000 8136 2163  o.......a....6!c
+ 0000a0  a136 bd71 a125 5f00 01ac 61f2 0002 ab20  .6.q.%_...a.... 
+ 0000b0  8b2e e906 bd71 2106 01d2 a175 5f00 01ac  .....q!....u_...
+ 0000c0  a9e0 4bfe 0002 e1db 8dd4 ee06 bd71 2106  ..K..........q!.
+ 0000d0  01d4 a175 5f00 01ac 8322 5cf1 0d01 0006  ...u_...."\.....
+ 0000e0  a9f9 9e08 5f00 0148 9e08 abf7 6ffe 0006  ...._..H....o...
+ 0000f0  6ff7 0002 a16e 61e6 0002 76e2 0008 8162  o....na...v....b
+ 000100  2e2f 69e0 0002 6900 026c 4de1 0002 0040  ./i...i..lM....@
+ 000110  e606 0b07 000a ee06 67e1 0004 e603 a1e7  ........g.......
+ 000120  dff9 e802 61f2 0002 61fe 0006 a9f7 9e08  ....a...a.......
+ 000130  abf7 5cf9 0d01 0004 a17e 61ed 0002 4de8  ..\......~a...M.
+ 000140  0002 6900 02ee 8dd4 e60d 76e6 0008 21e7  ..i.......v...!.
+ 000150  a1d5 5f00 01ac 8b2d e605 65e0 0004 2102  .._....-..e...!.
+ 000160  ffff e801 8322 5cf1 0d01 0004 a9f7 9e08  ....."\.........
+ 000170  abf1 2ffe 210e 01d6 e804 a1e7 d027 010e  ../.!........'..
+ 000180  0048 0b0e 0266 e7f9 21fe a9f1 9e08 abf9  .H...f..!.......
+ 000190  a164 a171 a142 a940 202b 0a1b ee07 a112  .d.q.B.@ +......
+ 0001a0  a910 202b 8cb4 eef6 8322 e806 201a b120  .. +.....".. .. 
+ 0001b0  ab40 204b b130 8332 a9f9 9e08 abf7 a171  .@ K.0.2.......q
+ 0001c0  bd30 e801 a930 a112 a910 0c24 eefb a132  .0...0.....$...2
+ 0001d0  a9f7 9e08 a170 a161 a152 7f04 a142 9e0f  .....p.a.R...B..
+ 0001e0  5e08 01bc 6f02 0266 6f05 0268 1402 ffff  ^...o..fo..h....
+ 0001f0  ffff 9e08 0000 2d6e 0000 2000 0a00 0001  ......-n.. .....
+ 000200  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000240  0000 0000 0000 0002 0000 0002 0000 0000  ................
+ 000250  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000290  0000                                     ..
+== empty
+host 0: exit=0
+step 1 error: exit=0
+ No errors.
+ You didn't touch any files.
+step 2 error: exit=0
+ No errors.
+ You didn't touch any files.
+step 3 error: exit=0
+ No errors.
+ You didn't touch any files.
+file 644 e2
+ 
+    
+file 644 errs as given
+== f77
+step 0 error: exit=0
+ Error 0, (true error) [f77], text = "x.f 3 Warning on line 3 of x.f unused"
+ Error 1, (true error) [f77], text = "x.f 2 Error on line 2 of x.f syntax error"
+ 1 files contain errors: "x.f" (2)
+ 
+ File "x.f" has 2 total error messages.
+ 	2 of these errors can be inserted into the file.
+ [f77] x.f 2 Error on line 2 of x.f syntax error
+ [f77] x.f 3 Warning on line 3 of x.f unused
+ You didn't touch any files.
+file 644 errs as given
+file 644 x.f as given
+== f77-make
+step 0 error: exit=1
+ Error 0, (synchronization error) [make], text = "*** Error code 2"
+ Error 1, (synchronization error) [make], text = "target not remade because of errors"
+ Error 2, (non specific error) [unknown], text = "Error in line 4 of x.f: what"
+ Error 3, (non specific error) [unknown], text = "Compiler error line 4 of x.f what"
+ Error 4, (true error) [f77], text = "x.f 4 Compiler error line 4 of x.f what"
+ 2 Errors are synchronization errors.
+ 2 Errors are not specific to any file.
+ 1 Errors are true errors, and can be inserted into the files.
+ 
+ 	2 synchronization errors follow:
+ [make] target not remade because of errors
+ [make] *** Error code 2
+ 
+ 	2 non specific errors follow:
+ [unknown] Compiler error line 4 of x.f what
+ [unknown] Error in line 4 of x.f: what
+ 1 files contain errors: "x.f" (1)
+ 
+ File "x.f" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ You touched file(s): "x.f"
+step 1 cat: exit=0
+       a=1
+       b=2
+       c=3
+ C###4 [f77] Compiler error line 4 of x.f what%%%
+       d=4
+file 644 errs as given
+file 644 x.f
+       a=1
+       b=2
+       c=3
+ C###4 [f77] Compiler error line 4 of x.f what%%%
+       d=4
+== ignore
+step 0 error: exit=0
+ 1 Errors are true errors, and can be inserted into the files.
+ 1 files contain errors: "x.c" (1)
+ 
+ File "x.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [lint] x.c 1 warning foo unused
+ You didn't touch any files.
+file 644 errs as given
+file 644 ign as given
+file 644 x.c as given
+== ignore-home
+host 0: exit=0
+step 1 error: exit=0
+~Error 0, (true error) [lint], text = "x.c 2 warning foo unused"\x0d
+~Error 1, (true error) [lint], text = "x.c 2 warning bar unused"\x0d
+~2 Errors are true errors, and can be inserted into the files.\x0d
+~1 files contain errors: "x.c" (2)\x0d
+~\x0d
+~File "x.c" has 2 total error messages.\x0d
+~        2 of these errors can be inserted into the file.\x0d
+~[lint] x.c 2 warning foo unused\x0d
+~[lint] x.c 2 warning bar unused\x0d
+~You didn't touch any files.\x0d
+file 644 errs as given
+--- the tree (layer) ---
+file 644 /.errorrc as L/.errorrc given
+== ignore-nobody
+step 0 error: exit=0
+~Error 0, (true error) [lint], text = "x.c 2 warning bar unused"\x0d
+~1 Errors are true errors, and can be inserted into the files.\x0d
+~1 files contain errors: "x.c" (1)\x0d
+~\x0d
+~File "x.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~[lint] x.c 2 warning bar unused\x0d
+~You didn't touch any files.\x0d
+file 644 errs as given
+== interrupt
+step 0 error: exit=1
+~x.c:1: a message\x0d
+~\x0d
+~Interrupt: Do you want to continue?y\x0d
+~1 Errors are true errors, and can be inserted into the files.\x0d
+~1 files contain errors: "x.c" (1)\x0d
+~\x0d
+~File "x.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~You touched file(s): "x.c"\x0d
+step 1 error: exit=1
+~\x0d
+~Interrupt: Do you want to continue?n\x0d
+file 644 x.c
+ /*###1 [cc] a message%%%*/
+ int a;
+== lint
+step 0 error: exit=0
+ Error 0, (true error) [lint], text = "x.c 3 g defined( x.c(3) ), but never used"
+ Error 1, (true error) [lint], text = "y.c 2 f value used inconsistently x.c(1) :: y.c(2)"
+ Error 3, (true error) [lint], text = "x.c 2 warning a set but not used"
+ 2 files contain errors: "x.c" (3), "y.c" (1)
+ 
+ File "x.c" has 3 total error messages.
+ 	3 of these errors can be inserted into the file.
+ [lint] x.c 1 f value used inconsistently x.c(1) :: y.c(2)
+ [lint] x.c 2 warning a set but not used
+ [lint] x.c 3 g defined( x.c(3) ), but never used
+ 
+ File "y.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [lint] y.c 2 f value used inconsistently x.c(1) :: y.c(2)
+ You didn't touch any files.
+file 644 errs as given
+file 644 x.c as given
+file 644 y.c as given
+== lint-2
+step 0 error: exit=1
+ Error 0, (discarded error) [lint], text = "llib-lc 3 warning: y"
+ Error 1, (discarded error) [lint], text = "/usr/lib/llib-port 3 warning: x"
+ Error 2, (non specific error) [lint], text = "abc value is used, but none returned"
+ Error 3, (non specific error) [lint], text = "bar returns value which is always ignored"
+ Error 4, (non specific error) [lint], text = "foo returns value which is sometimes ignored"
+ Error 5, (non specific error) [unknown], text = "h defined( y.c ), but never used"
+ Error 6, (true error) [lint], text = "y.c 3 g defined( y.c(3) ), but never used"
+ Error 7, (true error) [lint], text = "y.c 2 g arg. 1 used inconsistently x.c(1) :: y.c(2)"
+ Error 9, (non specific error) [unknown], text = "f value declared inconsistently x.c(1) :: nothing"
+ Error 10, (discarded error) [lint], text = "/usr/lib/llib-lc 5 f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)"
+ Error 12, (non specific error) [unknown], text = "x.c(2) no colon"
+ Error 13, (non specific error) [unknown], text = "x.c(x): no number"
+ Error 14, (true error) [lint], text = "x.c 2 warning bar, unused"
+ 7 Errors are not specific to any file.
+ 5 Errors are true errors, and can be inserted into the files.
+ 
+ 	3 discarded errors follow:
+ [lint] /usr/lib/llib-lc 5 f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)
+ [lint] /usr/lib/llib-port 3 warning: x
+ [lint] llib-lc 3 warning: y
+ 
+ 	7 non specific errors follow:
+ [unknown] x.c(x): no number
+ [unknown] x.c(2) no colon
+ [unknown] f value declared inconsistently x.c(1) :: nothing
+ [unknown] h defined( y.c ), but never used
+ [lint] foo returns value which is sometimes ignored
+ [lint] bar returns value which is always ignored
+ [lint] abc value is used, but none returned
+ 2 files contain errors: "x.c" (3), "y.c" (2)
+ 
+ File "x.c" has 3 total error messages.
+ 	3 of these errors can be inserted into the file.
+ 
+ File "y.c" has 2 total error messages.
+ 	2 of these errors can be inserted into the file.
+ You touched file(s): "x.c", "y.c"
+step 1 error: exit=0
+ Error 0, (discarded error) [lint], text = "llib-lc 3 warning: y"
+ Error 1, (discarded error) [lint], text = "/usr/lib/llib-port 3 warning: x"
+ Error 2, (non specific error) [lint], text = "abc value is used, but none returned"
+ Error 3, (non specific error) [lint], text = "bar returns value which is always ignored"
+ Error 4, (non specific error) [lint], text = "foo returns value which is sometimes ignored"
+ Error 5, (non specific error) [unknown], text = "h defined( y.c ), but never used"
+ Error 6, (true error) [lint], text = "y.c 3 g defined( y.c(3) ), but never used"
+ Error 7, (true error) [lint], text = "y.c 2 g arg. 1 used inconsistently x.c(1) :: y.c(2)"
+ Error 9, (non specific error) [unknown], text = "f value declared inconsistently x.c(1) :: nothing"
+ Error 10, (discarded error) [lint], text = "/usr/lib/llib-lc 5 f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)"
+ Error 12, (non specific error) [unknown], text = "x.c(2) no colon"
+ Error 13, (non specific error) [unknown], text = "x.c(x): no number"
+ Error 14, (true error) [lint], text = "x.c 2 warning bar, unused"
+ 7 Errors are not specific to any file.
+ 5 Errors are true errors, and can be inserted into the files.
+ 
+ 	3 discarded errors follow:
+ [lint] /usr/lib/llib-lc 5 f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)
+ [lint] /usr/lib/llib-port 3 warning: x
+ [lint] llib-lc 3 warning: y
+ 
+ 	7 non specific errors follow:
+ [unknown] x.c(x): no number
+ [unknown] x.c(2) no colon
+ [unknown] f value declared inconsistently x.c(1) :: nothing
+ [unknown] h defined( y.c ), but never used
+ [lint] foo returns value which is sometimes ignored
+ [lint] bar returns value which is always ignored
+ [lint] abc value is used, but none returned
+ 2 files contain errors: "x.c" (3), "y.c" (2)
+ 
+ File "x.c" has 3 total error messages.
+ 	3 of these errors can be inserted into the file.
+ [lint] x.c 1 g arg. 1 used inconsistently x.c(1) :: y.c(2)
+ [lint] x.c 1 f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)
+ [lint] x.c 2 warning bar, unused
+ 
+ File "y.c" has 2 total error messages.
+ 	2 of these errors can be inserted into the file.
+ [lint] y.c 2 g arg. 1 used inconsistently x.c(1) :: y.c(2)
+ [lint] y.c 3 g defined( y.c(3) ), but never used
+ You didn't touch any files.
+step 2 error: exit=0
+ Error 0, (discarded error) [lint], text = "llib-lc 3 warning: y"
+ Error 1, (discarded error) [lint], text = "/usr/lib/llib-port 3 warning: x"
+ Error 2, (non specific error) [lint], text = "abc value is used, but none returned"
+ Error 3, (non specific error) [lint], text = "bar returns value which is always ignored"
+ Error 4, (non specific error) [lint], text = "foo returns value which is sometimes ignored"
+ Error 5, (non specific error) [unknown], text = "h defined( y.c ), but never used"
+ Error 6, (true error) [lint], text = "y.c 3 g defined( y.c(3) ), but never used"
+ Error 7, (true error) [lint], text = "y.c 2 g arg. 1 used inconsistently x.c(1) :: y.c(2)"
+ Error 9, (non specific error) [unknown], text = "f value declared inconsistently x.c(1) :: nothing"
+ Error 10, (discarded error) [lint], text = "/usr/lib/llib-lc 5 f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)"
+ Error 12, (non specific error) [unknown], text = "x.c(2) no colon"
+ Error 13, (non specific error) [unknown], text = "x.c(x): no number"
+ Error 14, (true error) [lint], text = "x.c 2 warning bar, unused"
+ 7 Errors are not specific to any file.
+ 5 Errors are true errors, and can be inserted into the files.
+ 
+ 	3 discarded errors follow:
+ [lint] /usr/lib/llib-lc 5 f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)
+ [lint] /usr/lib/llib-port 3 warning: x
+ [lint] llib-lc 3 warning: y
+ 
+ 	7 non specific errors follow:
+ [unknown] x.c(x): no number
+ [unknown] x.c(2) no colon
+ [unknown] f value declared inconsistently x.c(1) :: nothing
+ [unknown] h defined( y.c ), but never used
+ [lint] foo returns value which is sometimes ignored
+ [lint] bar returns value which is always ignored
+ [lint] abc value is used, but none returned
+ 2 files contain errors: "x.c" (3), "y.c" (2)
+ 
+ File "x.c" has 3 total error messages.
+ 	3 of these errors can be inserted into the file.
+ [lint] x.c 1 g arg. 1 used inconsistently x.c(1) :: y.c(2)
+ [lint] x.c 1 f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)
+ [lint] x.c 2 warning bar, unused
+ 
+ File "y.c" has 2 total error messages.
+ 	2 of these errors can be inserted into the file.
+ [lint] y.c 2 g arg. 1 used inconsistently x.c(1) :: y.c(2)
+ [lint] y.c 3 g defined( y.c(3) ), but never used
+ You didn't touch any files.
+step 3 cat: exit=0
+ /*###1 [lint] g arg. 1 used inconsistently x.c(1) :: y.c(2)%%%*/
+ /*###1 [lint] f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)%%%*/
+ int a;
+ /*###2 [lint] warning bar, unused%%%*/
+ int b;
+ int a;
+ /*###2 [lint] g arg. 1 used inconsistently x.c(1) :: y.c(2)%%%*/
+ int b;
+ /*###3 [lint] g defined( y.c(3) ), but never used%%%*/
+ int c;
+file 644 errs as given
+file 644 ign as given
+file 644 x.c
+ /*###1 [lint] g arg. 1 used inconsistently x.c(1) :: y.c(2)%%%*/
+ /*###1 [lint] f value declared inconsistently x.c(1) :: /usr/lib/llib-lc(5)%%%*/
+ int a;
+ /*###2 [lint] warning bar, unused%%%*/
+ int b;
+file 644 y.c
+ int a;
+ /*###2 [lint] g arg. 1 used inconsistently x.c(1) :: y.c(2)%%%*/
+ int b;
+ /*###3 [lint] g defined( y.c(3) ), but never used%%%*/
+ int c;
+== make
+step 0 error: exit=0
+ Error 0, (synchronization error) [make], text = "*** Error code 1"
+ Error 1, (non specific error) [unknown], text = "Make: Don't know how to make foo. Stop."
+ 
+ 	1 synchronization errors follow:
+ [make] *** Error code 1
+ 
+ 	1 non specific errors follow:
+ [unknown] Make: Don't know how to make foo. Stop.
+ You didn't touch any files.
+file 644 errs as given
+== no-editor
+step 0 rm: exit=0
+step 1 sh: exit=0
+~1 files contain errors: "x.c" (1)\x0d
+~\x0d
+~File "x.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~You touched file(s): "x.c"\x0d
+~vi +/###/ x.c\x0d
+~ex +/###/ x.c\x0d
+~ed x.c\x0d
+~Can't find any editors.\x0d
+file 644 errs as given
+file 644 x.c
+ /*###1 [cc] first%%%*/
+ int a;
+--- the tree (layer) ---
+w /bin/ed
+w /bin/ex
+w /bin/vi
+== no-file
+step 0 error: exit=4
+ -- stderr
+ error: nosuch: No such file or directory for reading errors.
+== numbers
+step 0 error: exit=1
+ 1 files contain errors: "x.c" (3)
+ 
+ File "x.c" has 3 total error messages.
+ 	3 of these errors can be inserted into the file.
+ You touched file(s): "x.c"
+step 1 cat: exit=0
+ /*###0 [cc] nothing%%%*/
+ /*###0 [cc] in front%%%*/
+ int a;
+ /*###99 [cc] far behind the end%%%*/
+file 644 errs as given
+file 644 x.c
+ /*###0 [cc] nothing%%%*/
+ /*###0 [cc] in front%%%*/
+ int a;
+ /*###99 [cc] far behind the end%%%*/
+== onelong
+step 0 error: exit=0
+ Error 0, (non specific error) [unknown], text = "two words"
+ Error 1, (non specific error) [ld], text = "ld: _bar is undefined."
+ Error 2, (non specific error) [ld], text = "ld: _foo is undefined."
+ Error 3, (nulled error) [as], text = "a.c 3 an error of as (null)"
+ Error 4, (true error) [cc], text = "a.c 2 after a file name (null)"
+ 1 Errors are nulled because they refer to specific functions.
+ 3 Errors are not specific to any file.
+ 1 Errors are true errors, and can be inserted into the files.
+ 
+ 	3 non specific errors follow:
+ [ld] ld: _foo is undefined.
+ [ld] ld: _bar is undefined.
+ [unknown] two words
+ 1 files contain errors: "a.c" (2)
+ 
+ File "a.c" has 2 total error messages.
+ 	1 of these errors can be inserted into the file.
+ >>Uninserted error messages for file "a.c" follow.
+ [as] a.c 3 an error of as (null)
+ [cc] a.c 2 after a file name (null)
+ You didn't touch any files.
+file 644 a.c as given
+file 644 errs as given
+== pascal
+step 0 error: exit=1
+ Error 0, (non specific error) [unknown], text = "not known at all"
+ Error 1, (true error) [pi], text = "t.p 8 Goto 3 from line 8 is into a structured statement"
+ Error 2, (true error) [pi], text = "t.p 4 Mutiply defined label in case, line 3 and 4"
+ Error 3, (true error) [pi], text = "t.p 4 Mutiply defined label in case, line 3 and 4"
+ Error 4, (true error) [pi], text = "t.p 7 Inserted keyword end matching begin on line 7"
+ Error 5, (true error) [pi], text = "t.p 6 End matched with begin on 6"
+ Error 6, (true error) [pi], text = "t.p 4 more of it"
+ Error 7, (specific to this file error) [pi], text = "t.p In procedure sub: w - something else"
+ Error 8, (synchronization error) [pi], text = "In procedure sub:"
+ Error 9, (specific to this file error) [pi], text = "t.p In program main: w - something in the header"
+ Error 10, (specific to this file error) [pi], text = "t.p In program main: w - b improperly used on lines 4 5"
+ Error 11, (specific to this file error) [pi], text = "t.p In program main: w - b improperly used on line 4"
+ Error 12, (specific to this file error) [pi], text = "t.p In program main: w - a undefined on lines 2 3"
+ Error 13, (specific to this file error) [pi], text = "t.p In program main: w - x undefined on line 5"
+ Error 14, (non specific error) [unknown], text = "e 4x - no number"
+ Error 15, (true error) [pi], text = "t.p 4 w - unused"
+ Error 16, (true error) [pi], text = "t.p 3 E - undefined variable"
+ Error 18, (non specific error) [unknown], text = "In package main:"
+ Error 19, (synchronization error) [pi], text = "In program main:"
+ Error 20, (non specific error) [unknown], text = "Mon Foo 12 10:20 1983 t.p:"
+ Error 21, (synchronization error) [pi], text = "Mon Jan 12 10:20 1983 t.p:"
+ 1 Errors are classifiable, but totally discarded.
+ 3 Errors are synchronization errors.
+ 0 Errors are discarded because they refer to sacrosinct files.
+ 4 Errors are not specific to any file.
+ 6 Errors are specific to a given file, but not to a line.
+ 8 Errors are true errors, and can be inserted into the files.
+ 
+ 	1 ignore errors follow:
+ 
+ 	3 synchronization errors follow:
+ [pi] Mon Jan 12 10:20 1983 t.p:
+ [pi] In program main:
+ [pi] In procedure sub:
+ 
+ 	4 non specific errors follow:
+ [unknown] Mon Foo 12 10:20 1983 t.p:
+ [unknown] In package main:
+ [unknown] e 4x - no number
+ [unknown] not known at all
+ 1 files contain errors: "t.p" (8)
+ 
+ File "t.p" has 8 total error messages.
+ 	8 of these errors can be inserted into the file.
+ You touched file(s): "t.p"
+step 1 cat: exit=0
+ program main;
+ begin
+ (*###3 [pi] E - undefined variable%%%*)
+ end.
+ (*###4 [pi] more of it%%%*)
+ (*###4 [pi] w - unused%%%*)
+ (*###4 [pi] Mutiply defined label in case, line 3 and 4%%%*)
+ (*###4 [pi] Mutiply defined label in case, line 3 and 4%%%*)
+ 1
+ 2
+ (*###6 [pi] End matched with begin on 6%%%*)
+ 3
+ (*###7 [pi] Inserted keyword end matching begin on line 7%%%*)
+ 4
+ (*###8 [pi] Goto 3 from line 8 is into a structured statement%%%*)
+ 5
+ 6
+ program u;
+step 2 error: exit=0
+ No errors.
+ You didn't touch any files.
+file 644 errs as given
+file 644 t.p
+ program main;
+ begin
+ (*###3 [pi] E - undefined variable%%%*)
+ end.
+ (*###4 [pi] more of it%%%*)
+ (*###4 [pi] w - unused%%%*)
+ (*###4 [pi] Mutiply defined label in case, line 3 and 4%%%*)
+ (*###4 [pi] Mutiply defined label in case, line 3 and 4%%%*)
+ 1
+ 2
+ (*###6 [pi] End matched with begin on 6%%%*)
+ 3
+ (*###7 [pi] Inserted keyword end matching begin on line 7%%%*)
+ 4
+ (*###8 [pi] Goto 3 from line 8 is into a structured statement%%%*)
+ 5
+ 6
+file 644 u.p as given
+== pascal-mark
+step 0 error: exit=0
+ Error 0, (true error) [pi], text = "u.p 3 pascal errortype e %%%
+  -------|--- Inserted ';'"
+ 
+ 	1 ignore errors follow:
+ 1 files contain errors: "u.p" (1)
+ 
+ File "u.p" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [pi] u.p 3 pascal errortype e %%%
+  -------|--- Inserted ';'
+ You didn't touch any files.
+file 644 errs as given
+== pcc-quoted
+step 0 error: exit=0
+ 1 Errors are not specific to any file.
+ 
+ 	1 non specific errors follow:
+ [unknown] x.c, line 3: warning: unused
+ You didn't touch any files.
+file 644 errs as given
+file 644 x.c as given
+== queries
+step 0 error: exit=1
+~4 files contain errors: "w.c" (1), "x.c" (2), "y.c" (1), "z.c" (1)\x0d
+~\x0d
+~File "w.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~Do you want to preview the errors first?n\x0d
+~Do you want to touch file "w.c"? y\x0d
+~\x0d
+~File "x.c" has 2 total error messages.\x0d
+~        2 of these errors can be inserted into the file.\x0d
+~Do you want to preview the errors first?maybe\x0d
+~Yes or No only!\x0d
+~Do you want to preview the errors first?y\x0d
+~[cc] x.c 1 second\x0d
+~[cc] x.c 2 first\x0d
+~\x0d
+~Do you want to touch file "x.c"? Y\x0d
+~\x0d
+~File "y.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~Do you want to preview the errors first?\x0d
+~Yes or No only!\x0d
+~Do you want to preview the errors first?y\x0d
+~[cc] y.c 1 of y\x0d
+~\x0d
+~Do you want to touch file "y.c"? N\x0d
+~\x0d
+~File "z.c" has 1 total error messages.\x0d
+~        1 of these errors can be inserted into the file.\x0d
+~Do you want to preview the errors first?no\x0d
+~Do you want to touch file "z.c"? y\x0d
+~Can't find file "z.c" to insert error messages into.\x0d
+~[cc] z.c 1 no file\x0d
+~You touched file(s): "w.c", "x.c"\x0d
+step 1 cat: exit=0
+~/*###1 [cc] second%%%*/\x0d
+~int a;\x0d
+~/*###2 [cc] first%%%*/\x0d
+~int b;\x0d
+~int y;\x0d
+~/*###1 [cc] of w%%%*/\x0d
+~int w;\x0d
+file 644 errs as given
+file 644 k as given
+file 644 w.c
+ /*###1 [cc] of w%%%*/
+ int w;
+file 644 x.c
+ /*###1 [cc] second%%%*/
+ int a;
+ /*###2 [cc] first%%%*/
+ int b;
+file 644 y.c as given
+== richie-quoted
+step 0 error: exit=0
+ Error 0, (true error) [cc], text = "x.c 3 quoted name"
+ 1 files contain errors: "x.c" (1)
+ 
+ File "x.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] x.c 3 quoted name
+ You didn't touch any files.
+file 644 errs as given
+file 644 x.c as given
+== show
+step 0 error: exit=0
+ Error 0, (true error) [cc], text = "x.c 4 richie error"
+ Error 1, (non specific error) [unknown], text = "x.c, line 2: syntax error"
+ 
+ 	1 non specific errors follow:
+ [unknown] x.c, line 2: syntax error
+ 1 files contain errors: "x.c" (1)
+ 
+ File "x.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] x.c 4 richie error
+ You didn't touch any files.
+file 644 errs as given
+file 644 x.c as given
+== stdin
+step 0 error: exit=0
+ 1 Errors are true errors, and can be inserted into the files.
+ 1 files contain errors: "x.c" (1)
+ 
+ File "x.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] x.c 2 from stdin
+ You didn't touch any files.
+file 644 errs as given
+file 644 x.c as given
+== suffix
+step 0 error: exit=1
+ 2 files contain errors: "x.c" (1), "x.h" (1)
+ 
+ File "x.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] x.c 1 in c
+ 
+ File "x.h" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ You touched file(s): "x.h"
+file 644 errs as given
+file 644 x.c as given
+file 644 x.h
+ /*###1 [cc] in h%%%*/
+ int b;
+== suffixes
+step 0 error: exit=1
+ 5 files contain errors: "a.c" (1), "a.cx" (1), "a.h" (1), "a.l" (1), "b" (1)
+ 
+ File "a.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ 
+ File "a.cx" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ 
+ File "a.h" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ 
+ File "a.l" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] a.l 1 5
+ 
+ File "b" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] b 1 4
+ You touched file(s): "a.c", "a.cx", "a.h"
+step 1 error: exit=1
+ 5 files contain errors: "a.c" (1), "a.cx" (1), "a.h" (1), "a.l" (1), "b" (1)
+ 
+ File "a.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] a.c 1 1
+ 
+ File "a.cx" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] a.cx 1 2
+ 
+ File "a.h" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] a.h 1 3
+ 
+ File "a.l" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ 
+ File "b" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] b 1 4
+ You touched file(s): "a.l"
+step 2 error: exit=3
+ -- stderr
+ error: Only takes 0 or 1 arguments
+step 3 error: exit=0
+ No errors.
+ You didn't touch any files.
+step 4 error: exit=1
+ 5 files contain errors: "a.c" (1), "a.cx" (1), "a.h" (1), "a.l" (1), "b" (1)
+ 
+ File "a.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ 
+ File "a.cx" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ 
+ File "a.h" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ 
+ File "a.l" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ 
+ File "b" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] b 1 4
+ You touched file(s): "a.c", "a.cx", "a.h", "a.l"
+file 644 a.c
+ /*###1 [cc] 1%%%*/
+ /*###1 [cc] 1%%%*/
+ a
+file 644 a.cx
+ /*###1 [cc] 2%%%*/
+ /*###1 [cc] 2%%%*/
+ b
+file 644 a.h
+ /*###1 [cc] 3%%%*/
+ /*###1 [cc] 3%%%*/
+ c
+file 644 a.l
+ /*###1 [cc] 5%%%*/
+ /*###1 [cc] 5%%%*/
+ e
+file 644 b as given
+file 644 errs as given
+== summary
+step 0 error: exit=0
+ 3 Errors are not specific to any file.
+ 1 Errors are true errors, and can be inserted into the files.
+ 
+ 	3 non specific errors follow:
+ [unknown] x.c, line 2: syntax error
+ [unknown] Make: Don't know how to make foo. Stop.
+ [unknown] some random text
+ 1 files contain errors: "x.c" (1)
+ 
+ File "x.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] x.c 4 richie error
+ You didn't touch any files.
+file 644 errs as given
+file 644 x.c as given
+== too-many
+step 0 error: exit=3
+ -- stderr
+ error: Only takes 0 or 1 arguments
+== touch
+step 0 error: exit=1
+ 1 files contain errors: "x.c" (2)
+ 
+ File "x.c" has 2 total error messages.
+ 	2 of these errors can be inserted into the file.
+ You touched file(s): "x.c"
+file 644 errs as given
+file 644 x.c
+ int a;
+ /*###2 [cc] first error%%%*/
+ int b;
+ int c;
+ /*###4 [cc] second error%%%*/
+ int d;
+== touch-no-file
+step 0 error: exit=0
+ 1 files contain errors: "y.c" (1)
+ 
+ File "y.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ Can't find file "y.c" to insert error messages into.
+ [cc] y.c 2 no such file
+ You didn't touch any files.
+file 644 errs as given
+== unknown-flag
+step 0 error: exit=4
+ -- stderr
+ error: -z: Unknown flag
+ error: nosuch: No such file or directory for reading errors.

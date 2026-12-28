@@ -37,14 +37,13 @@ Paths on the owner's machine are in his scripts (`src/make_linux.sh`); do not co
 ## Build the emulator and check
 
 macOS: `host/tools/checkall.sh` makes and mounts a case-sensitive, noatime APFS image itself (`host/tools/macvol.sh`; default
-`~/.cache/wega/wegacs.sparseimage` on `/private/tmp/wega_cs`) and puts CORPUS_DB there unless it is set. CHECK_TMP gets a scratch
+`~/.cache/wega/wegacs.sparseimage` on `/private/tmp/wega_cs`). CHECK_TMP gets a scratch
 image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mounted after a failed one).
 
     make -C host/z8k-emu            # builds z8k-emu
     make -C host checkall NAME=33                 # checkall.sh -b: both systems built and installed once, on a copy of the git files, by the tools of the
-                                                  # repository alone, in /tmp/wega_check.33; no corpora, no comparison of bytes. The NAME always (V33-8)
-    make -C host checkall-full NAME=33 WHY='REASON'   # the full run: the same, then all corpora on that very build (still against the originals, until 305)
-    make -C host checkall-nocache NAME=33 WHY='REASON'   # the same, the corpora without their store (.corpus)
+                                                  # repository alone, in /tmp/wega_check.33; no corpora, no comparison of bytes. The NAME always (V33-8). Leaves root.zeus and root.wega: link them as tmp/root.zeus, tmp/root.wega for corpus.sh
+    make -C host checkall-full NAME=33 WHY='REASON'   # the full run: the same, then all corpora on that very build, against the recorded results
     make -C host checkall NAME=x PATCH=/abs/file.diff   # a variant: the git files plus a patch, or a git
                                                   # ref (e.g. from "git stash create"); same as CHECK_PATCH=...; the
                                                   # working tree is copied once at the start and may change during the run
@@ -52,9 +51,8 @@ image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mo
                                                   # One run per directory (a second one in it stops with exit status 2).
                                                   # A run that passed removes its directory; a failed one keeps it with the
                                                   # logs (CHECK_KEEP=1 keeps it always; -b keeps it: install, install.zeus)
-                                                  # A run that passed prunes the corpus store .corpus: what its
-                                                  # corpora did not use goes (host/tools/corpus_prune.py)
-    host/tools/corpus.sh [--wega|--host] [PROG ...]   # the corpus of a program (compare/PROG/corpus.py, host/recon/corpusrun.py): the original against every candidate
+    host/tools/corpus.sh [-s zeus|wega] [-f CASE] [PROG ...]   # the corpus of a program against its recorded results (compare/PROG/corpus.py, expected.txt; host/recon/corpusref.py), the host program against the
+                                                  # native one; corpus.sh record PROG only for a change that is meant (V33-7). compare/README.md
     host/tools/coverage.py                            # host/COVERAGE.md: every file of the WEGA root, its source in src/, status (exact, partial, source, sys3, todo; checkall fails when an exact or partial file is not installed), compiler, libc (needs the install tree of checkall.sh -b)
 
 ## Compile with the original tools (z8k-emu)

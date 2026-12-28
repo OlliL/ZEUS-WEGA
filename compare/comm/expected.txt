@@ -1,0 +1,79 @@
+== bad-option
+step 0 comm: exit=2
+ -- stderr
+ usage: comm [ - [123] ] file1 file2
+file 644 t.in as given
+== cannot-open
+step 0 comm: exit=2
+ -- stderr
+ comm: cannot open nosuch
+file 644 t.in as given
+== empty
+step 0 comm: exit=0
+file 644 b.in as given
+file 644 t.in as given
+== file1-longer
+step 0 comm: exit=0
+ 		a
+ x
+ y
+file 644 b.in as given
+file 644 t.in as given
+== file2-longer
+step 0 comm: exit=0
+ 		a
+ 	x
+ 	y
+file 644 b.in as given
+file 644 t.in as given
+== stdin
+step 0 comm: exit=0
+ a
+ 		b
+file 644 b.in as given
+file 644 t.in as given
+== suppress-1
+step 0 comm: exit=0
+ 	b
+ c
+file 644 b.in as given
+file 644 t.in as given
+== suppress-12
+step 0 comm: exit=0
+ b
+file 644 b.in as given
+file 644 t.in as given
+== suppress-123
+step 0 comm: exit=0
+file 644 b.in as given
+file 644 t.in as given
+== suppress-2
+step 0 comm: exit=0
+ a
+ 	b
+file 644 b.in as given
+file 644 t.in as given
+== suppress-23
+step 0 comm: exit=0
+ a
+file 644 b.in as given
+file 644 t.in as given
+== suppress-3
+step 0 comm: exit=0
+ a
+ 	c
+file 644 b.in as given
+file 644 t.in as given
+== three-columns
+step 0 comm: exit=0
+ a
+ 		b
+ 	c
+ 		d
+file 644 b.in as given
+file 644 t.in as given
+== usage
+step 0 comm: exit=2
+ -- stderr
+ usage: comm [ - [123] ] file1 file2
+file 644 t.in as given

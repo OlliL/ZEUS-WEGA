@@ -1,0 +1,64 @@
+== add
+step 0 /bin/sh: exit=0
+host 1: exit=0
+ a
+ .mc |
+ b
+ .mc
+ c
+file 644 marked
+ a
+ .mc |
+ b
+ .mc
+ c
+file 644 new as given
+file 644 old as given
+== change
+step 0 /bin/sh: exit=0
+host 1: exit=0
+ a
+ .mc |
+ B
+ .mc
+ c
+file 644 marked
+ a
+ .mc |
+ B
+ .mc
+ c
+file 644 new as given
+file 644 old as given
+== delete
+step 0 /bin/sh: exit=0
+host 1: exit=0
+ a
+ .mc *
+ .mc
+ c
+file 644 marked
+ a
+ .mc *
+ .mc
+ c
+file 644 new as given
+file 644 old as given
+== no-third-name
+step 0 /usr/bin/diffmk: exit=0
+ usage: name1 name2 name3 -- name3 must be different from name1 and name2
+file 644 new as given
+file 644 old as given
+== same
+step 0 /bin/sh: exit=0
+host 1: exit=0
+ a
+ b
+file 644 marked as new given
+file 644 new as given
+file 644 old as given
+== third-is-first
+step 0 /usr/bin/diffmk: exit=0
+ usage: name1 name2 name3 -- name3 must be different from name1 and name2
+file 644 new as given
+file 644 old as given

@@ -1,4 +1,4 @@
-"""Corpus of sysgen (host/recon/corpusrun.py): the original csh script /etc/sysgen against src/wega/cmd/sysgen.sh, at its place in the tree
+"""Corpus of sysgen (host/recon/corpusrun.py): /etc/sysgen (src/wega/cmd/sysgen.sh), at its place in the tree
 (INSTALLED), on the cases of compare/sysgen/tests.txt. The script works in /usr/sys/conf of the tree and writes ../h/mdsize.h, ../h/ver.h,
 ../dev/LIB2 and builds the kernel with make (scc, sld): /usr/sys is a COPY in the layer over the tree (the files are written, a link
 would write the tree; their times are made old, objects younger than sources, so that make builds only what a case changes: the
@@ -15,7 +15,6 @@ import casefile  # noqa: E402
 NAME = 'sysgen'
 ORIG = 'etc/sysgen'
 PROG = 'sysgen'
-CANDIDATES = {'wega': 'src/wega/cmd/sysgen.sh'}
 SYSTEMS = ('wega',)	# ZEUS has a program of its own under the name: compare/sysgenzeus
 INSTALLED = True
 TIMEOUT = 900

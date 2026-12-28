@@ -331,7 +331,7 @@ behind a long name are null and are skipped where the original stores 0 at addre
   existing undefined symbol survives). With `__.SYMDEF` (12 byte entries `{long offset, char name[8]}`, a long name continues in the
   following entries and starts with the length byte `0x80|len+1`) the table is scanned again and again until nothing is loaded; a
   `__.SYMDEF` older than the archive file gives "out of date (warning)" and a plain scan. The original `ranlib` loses most long
-  names (see the ranlib section), so the tests make the tables with `host/ld/test/mklib.py`.
+  names (see the ranlib section), so the tests make the tables with `compare/objects/ld/mklib.py`.
 - **Commons and special symbols.** An undefined symbol with a value is a common of that size; unless `-r` (or `-d` with `-r`) it is
   allocated (size rounded up to even, in table order) in front of the bss, whose symbols follow it. `_etext`, `_edata`, `_end` are only
   looked up, never entered: they are defined (code: text size, data: data size, bss: bss size) when they are undefined with value 0,
@@ -639,8 +639,8 @@ string `table3.nzcc.c` (codgen: 150 entries, sentinel "/*NULL*/") or `table3.szc
 text of a template begins with its number as a comment (`/* 000 */` ...), which shows in the output. `host/tools/codgentab.py <original>`
 writes the table as C source (`table3.nzcc.c`, `table3.szcc.c`, the SCCS names of the original; `table3.c` includes one of them by `#ifdef SEG`).
 
-**Test harness.** `host/tools/corpus.sh codgen` (and `scodgen`): for every C source the original `cc -S -:d` (`scc`) keeps
-`x.I .D .S`; `codgen -E x <x.I` of ours and of the original are compared (assembler text, messages and exit status).
+**Test harness.** `host/tools/corpus.sh codgen` (and `scodgen`): the inputs of `compare/compiler/codgen` go through the passes in front of it, then `codgen -E x <x.I`
+(assembler text, messages and exit status).
 
 ### codgen / scodgen: register machinery (function map of `/lib/codgen`)
 
@@ -911,8 +911,7 @@ written in C. Details and limits: `z8k-emu/README.md`.
 - `long double` is 64 bit: `host/cc/cparse/local1.c` uses a software extended format (issue #186, `wega_atof`).
 - Binaries must be the same on every build, the cache key of a corpus holds the hash of the candidate: `host/cas` links with
   `-Wl,-S` on macOS (`-g` puts the mtimes of the objects in the binary).
-- The cache key of a case that names a `device:` holds the hash of the model (`models/ud8.py`, `model_key` in `corpusrun.py`).
-- No `/proc`: `corpus_prune.py` uses `ps`. The corpora expect no fixed uid/gid (`@UID@` tokens in the cases).
+- The corpora expect no fixed uid/gid (`@UID@` tokens in the cases).
 
 ## The 8-bit part and /dev/ud (increment 117)
 
@@ -1227,7 +1226,7 @@ reading the original code with `tools/odis.py NAME`:
 
 ### sld: corpus test of the rebuilt sld
 
-`host/tools/corpus.sh sld` links the test objects of `compare/ld/test` with the rebuilt sld and with the original `/bin/sld`
+`host/tools/corpus.sh sld` linked (until 3.21) the test objects of `compare/objects/ld` with the rebuilt sld and with the original `/bin/sld`
 under z8k-emu (the segmented command lines of `compare/sld/fixtures.py`: options, areas, `-r` chains, the objects big1..big8 with
 many segments, the kernel link of `make.wega`, random lines) and compares the output file, stdout/stderr and the exit
 status: 91 of 91 identical (2026-11-07). Errors of the reconstruction found on the way, which a comparison of instruction
@@ -1947,7 +1946,7 @@ intermediate files: the small functions of `ifile` (0x42-0x1d0) write single byt
 
 Method and tools (WEGA 3.1; `compare/cas`): `MODULES` (ranges of the text), `ADDRESSES` (names against
 addresses), `DATA` (data ranges); for ZEUS 3.21 `findings.json`/`FINDINGS.md` (the state per function, `host/recon/findings.py cas`), the corpus
-(`host/tools/corpus.sh cas`: the `cc -S -O` and `scc -S -O` output of every C source, assembled by both). The work goes in link order; the
+(until 3.21 also the `cc -S -O` and `scc -S -O` output of every C source, assembled by both). The work goes in link order; the
 aim is the same code and then the same behaviour of the complete program (tested against the original, see "Test of the complete cas"
 below: the code comparison alone is not enough); byte identity is not expected.
 
@@ -2266,7 +2265,7 @@ yet: `lctab[256][3]` (long, 9634) and `lcaux[256][3]` (struct of two ints, ac26)
 data 38906 / bss 12294 against 38360 / 12328 of the original: the shipped scc lays out strings and alignment differently (D12), no difference in contents.
 
 **Test of the complete cas.** Method: the original `/bin/cas` (z8k-emu) and the rebuilt one assemble the same source, messages (stderr, return code) and object must be equal;
-scripts in `compare/cas/test/` (README there). Used: (1) every opcode that `tools/z8k.py` decodes (37308 nonsegmented, 30444 short segmented, 30388 long segmented), written as
+scripts in `compare/compiler/tools/cas/` (README there). Used: (1) every opcode that `tools/z8k.py` decodes (37308 nonsegmented, 30444 short segmented, 30388 long segmented), written as
 source; lines that the original refuses are removed and both runs are compared; (2) about 346 000 operand patterns for the mnemonics that z8k.py does not decode (EPU,
 block and flag instructions), nonsegmented and segmented; (3) jr, djnz, dbjnz, calr, ldr/ldar, jpr, callr at 23 distances (0 ... 3000 words) and chains of up to 80
 jpr at the limit of the short form (jpr.c, jpr2.c, optim.c); (4) 228 assembler files made by `cc -S` and `scc -S` from src/common/cmd and src/common/lib/libc; (5) the options -l -d -r -t -i -m -v -^
@@ -2299,9 +2298,8 @@ of the symbols of printf.o (`.comm 2,_rc` first). The way to jpr: `old/OLDCC_LOG
 
 `host/cas` is the cas assembler for Linux: the decompilation of `src/common/cmd/cas` moved to a 32/64 bit host and to ANSI C (see `host/cas/README` for what changed: 16 bit
 types where the width shows, nodes and symbol tables without pointers in longs, big endian binary files, `mkstemp`). Same options, messages, return codes, objects and
-listings as `/bin/cas`. Checks: the corpus `compare/cas` (`host/tools/corpus.sh cas`: the original, the build of `src/common/cmd/cas` and the host build on the same inputs; the inputs are the same
-every time, see `compare/cas/test/README`): all opcodes of the three address modes (`casgen.py`), operand patterns, jumps at 23 distances, the 230 compiler outputs and the fixed
-sources `compare/cas/test/jpr/*.s` for the decision of `jpr` and `callr`, each also with the options `-l -d -r -t -i -m -v -^`. 643 of 643 inputs identical for both candidates.
+listings as `/bin/cas`. Checks: the corpus `compare/cas` (`host/tools/corpus.sh cas`, inputs in `compare/compiler/cas`, chosen from what `compare/compiler/tools/cas/README` describes): all opcodes of the three address modes (`casgen.py`), operand patterns, jumps at 23 distances, the 230 compiler outputs and the fixed
+sources `compare/compiler/tools/cas/jpr/*.s` for the decision of `jpr` and `callr`, each also with the options `-l -d -r -t -i -m -v -^`. 643 of 643 inputs identical for both candidates.
 `compare/casold` runs `host/cas/casold` against the old cas of `src/common/cmd/cas/old` (installed as `/lib/old/cas` of OLDROOT; there is no original binary of the old cas) on the same inputs
 and on `old_block.s`, `old_max.s`, `old_label.s` (the rules of D17): 649 of 649 identical. The fixed sources were chosen with gcov and mutants of the host source (the thresholds of
 `jdist`, `jiter`, `jdeps`, the growth in `jprange`: found; three mutants of the `d2` limits in `jprange` were not found, probably because the entry is then decided in `optim` and the object is the same; line coverage `jpr2.c` 100 %, `jpr.c` and `optim.c` all lines except the failure paths of `malloc` and the error of a non-constant operand).
@@ -2620,7 +2618,7 @@ Byte-identical since 2026-11-07 (`compare/sld/FINDINGS.md`: the odd source forms
 ## pack on the host (`host/pack`)
 
 `host/pack/pack.c` is the WEGA `pack` (Huffman packer, `NAME` to `NAME.z`) for Linux and macOS (gcc, clang), derived from
-`src/common/cmd/pack.c`. The corpus `compare/pack` runs the host candidate too (`corpus.sh --host pack`: 11 of 11 identical, also
+`src/common/cmd/pack.c`. The corpus `compare/pack` runs the host candidate too (`corpus.sh pack`: 11 of 11 identical, also
 cold); 114 of 150 manual pages packed with the original under z8k-emu and with the host `pack` give the same `.z` and the
 same messages (the others: "no saving"). The floppy writer (`host/floppies`) packs the manuals with it, and the 385 `.z` of
 the originals come out byte for byte.

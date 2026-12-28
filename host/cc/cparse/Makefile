@@ -4,7 +4,7 @@
 # have other default reductions, so a syntax error was found at another place.
 #
 #   make                 build ./cparse and ./scparse
-#   test                 ../../tools/corpus.sh --host cparse scparse   (the corpora of ../../../compare/cparse and scparse, no make target)
+#   test                 ../../tools/corpus.sh cparse scparse   (the corpora of ../../../compare/cparse and scparse, no make target)
 #   make parser WEGA=dir cgram1.c again from cgram1.y
 #   make clean
 

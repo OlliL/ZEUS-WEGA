@@ -1,4 +1,4 @@
-"""Corpus of nl (host/recon/corpusrun.py): the original /bin/nl against the build (src/common/cmd/nl, nl.c of System III with
+"""Corpus of nl (host/recon/corpusrun.py): /bin/nl (src/common/cmd/nl, nl.c of System III with
 the WEGA changes: -nln, the digits 0 and 9 in the numbers of options, the sccsid; ccvm
 and libc.a), on the cases of compare/nl/tests.txt (host/recon/casefile.py): the options of the source and the
 sections (\:\:\:, \:\:, \:)."""
@@ -12,7 +12,6 @@ import casefile  # noqa: E402
 NAME = 'nl'
 ORIG = 'bin/nl'
 PROG = 'nl'
-CANDIDATES = {'wega': 'src/common/cmd/nl'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

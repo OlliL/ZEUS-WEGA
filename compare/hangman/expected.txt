@@ -1,0 +1,101 @@
+== crp (zeus)
+step 0 hangman: exit=1
+ -- stderr
+ no dictionary
+file 644 t.in as given
+== dict (zeus)
+step 0 hangman: exit=0
+ guesses:  word: ........ errors: 0/7
+ guess: guesses: e word: .e.e.... errors: 0/7
+ guess: guesses: ae word: .e.e.... errors: 1/7
+ guess: guesses: aei word: .e.e.... errors: 2/7
+ guess: guesses: aeio word: .e.e.o.. errors: 2/7
+ guess: guesses: aeiou word: .e.e.o.. errors: 3/7
+ guess: guesses: aeiosu word: .e.e.o.. errors: 4/7
+ guess: guesses: aeiostu word: .e.e.o.. errors: 5/7
+ guess: guesses: aeiorstu word: .e.e.o.. errors: 6/7
+ guess: guesses: aeinorstu word: .e.e.on. errors: 6/7
+ guess: the answer was hegemony, you blew it
+ (9.00/1) guesses:  word: ............. errors: 0/7
+ guess: guesses: c word: ............. errors: 1/7
+ guess: guesses: cd word: ............. errors: 2/7
+ guess: guesses: cdm word: ............. errors: 3/7
+ guess: guesses: cdmp word: ..........p.. errors: 3/7
+ guess: guesses: cdemp word: ..........p.. errors: 4/7
+ guess: guesses: acdemp word: a........ap.. errors: 4/7
+ guess: guesses: acdeimp word: a....i...ap.. errors: 4/7
+ guess: guesses: acdeimop word: a..o.io..ap.. errors: 4/7
+ guess: guesses: acdeimopu word: au.o.io..ap.. errors: 4/7
+ guess: guesses: acdeimopsu word: au.o.io..ap.. errors: 5/7
+ guess: guesses: acdeimopstu word: auto.io..ap.. errors: 5/7
+ guess: guesses: acdeimoprstu word: auto.io.rap.. errors: 5/7
+ guess: guesses: acdeimnoprstu word: auto.io.rap.. errors: 6/7
+ guess: the answer was autobiography, you blew it
+ (9.00/2) guesses:  word: ........... errors: 0/7
+ guess: guesses: c word: ........... errors: 1/7
+ guess: guesses: cd word: ........... errors: 2/7
+ guess: guesses: cdm word: ........... errors: 3/7
+ guess: guesses: cdmp word: ........... errors: 4/7
+ guess: guesses: cdemp word: .....e....e errors: 4/7
+ guess: guesses: acdemp word: .a...e..a.e errors: 4/7
+ guess: guesses: acdeimp word: .a...e..a.e errors: 5/7
+ guess: guesses: acdeimop word: .a...e..a.e errors: 6/7
+ guess: the answer was rattlesnake, you blew it
+ (9.00/3) guesses:  word: ....... errors: 0/7
+ guess: guesses: s word: ....... errors: 1/7
+ guess: guesses: st word: ....... errors: 2/7
+ guess: guesses: rst word: .r..... errors: 2/7
+ guess: guesses: nrst word: .r...n. errors: 2/7
+ guess: guesses: lnrst word: .r...n. errors: 3/7
+ guess: guesses: clnrst word: .r...n. errors: 4/7
+ guess: guesses: cdlnrst word: .r...n. errors: 5/7
+ guess: guesses: cdlmnrst word: .r...n. errors: 6/7
+ guess: guesses: cdlmnprst word: pr...n. errors: 6/7
+ guess: 
+file 644 t.in as given
+== nofile (zeus)
+step 0 hangman: exit=1
+ -- stderr
+ no dictionary
+file 644 t.in as given
+== play (zeus)
+step 0 hangman: exit=0
+ guesses:  word: .......... errors: 0/7
+ guess: guesses: e word: ...e....e. errors: 0/7
+ guess: you guessed that
+ guess: lower case
+ guess: lower case
+ guess: guesses: ae word: ...e....e. errors: 1/7
+ guess: guesses: aei word: .i.e....e. errors: 1/7
+ guess: guesses: aeio word: .i.e....e. errors: 2/7
+ guess: guesses: aeiou word: .i.e....e. errors: 3/7
+ guess: guesses: aeiosu word: .i.es.s.e. errors: 3/7
+ guess: guesses: aeiostu word: .i.es.ste. errors: 3/7
+ guess: guesses: aeiorstu word: .i.es.ste. errors: 4/7
+ guess: guesses: aeinorstu word: .i.es.ste. errors: 5/7
+ guess: guesses: aeilnorstu word: .iles.ste. errors: 5/7
+ guess: you guessed that
+\ 9 lines more, as the 1 above over and over
+ guess: guesses: aceilnorstu word: .iles.ste. errors: 6/7
+ guess: the answer was filesystem, you blew it
+ (9.00/1) guesses:  word: ........ errors: 0/7
+ guess: guesses: m word: ........ errors: 1/7
+ guess: guesses: mp word: ........ errors: 2/7
+ guess: guesses: emp word: ........ errors: 3/7
+ guess: guesses: aemp word: aa...a.. errors: 3/7
+ guess: guesses: aeimp word: aa...a.. errors: 4/7
+ guess: guesses: aeimop word: aa...a.. errors: 5/7
+ guess: guesses: aeimopu word: aa...a.. errors: 6/7
+ guess: the answer was aardvark, you blew it
+ (9.00/2) guesses:  word: .......... errors: 0/7
+ guess: guesses: t word: .......t.. errors: 0/7
+ guess: guesses: rt word: .......t.. errors: 1/7
+ guess: guesses: nrt word: .......t.. errors: 2/7
+ guess: guesses: lnrt word: ..l....t.. errors: 2/7
+ guess: guesses: clnrt word: ..l....t.. errors: 3/7
+ guess: guesses: cdlnrt word: ..l....t.. errors: 4/7
+ guess: guesses: cdlmnrt word: ..l....t.m errors: 4/7
+ guess: guesses: cdlmnprt word: ..l....t.m errors: 5/7
+ guess: 
+file 644 t.in as given
+file 644 words as given

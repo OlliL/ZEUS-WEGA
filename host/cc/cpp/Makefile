@@ -3,7 +3,7 @@
 # ../../HANDOFF_wega_disasm.md. cpy.y is in the dialect of the host yacc (bison -y).
 #
 #   make                 build ./cpp
-#   test                 ../../tools/corpus.sh --host cpp   (the corpus of ../../../compare/cpp, no make target)
+#   test                 ../../tools/corpus.sh cpp   (the corpus of ../../../compare/cpp, no make target)
 #   make clean
 
 HOSTCC = cc

@@ -1,0 +1,44 @@
+== a
+step 0 touch: exit=0
+file 644 t.in as given
+== bad-date
+step 0 touch: exit=2
+ -- stderr
+ date: bad conversion
+file 644 t.in as given
+== bad-option
+step 0 touch: exit=2
+ -- stderr
+ touch: illegal option -- x
+ usage: touch [-amc] [date] file ...
+file 644 t.in as given
+== c
+step 0 touch: exit=1
+== cannot-create
+step 0 touch: exit=1
+ -- stderr
+ touch: nodir/f cannot create
+== create
+step 0 touch: exit=0
+file 644 newf empty
+== date
+step 0 touch: exit=0
+file 644 t.in as given
+== date-short
+step 0 touch: exit=0
+file 644 t.in as given
+== m
+step 0 touch: exit=0
+file 644 t.in as given
+== plain
+step 0 touch: exit=0
+file 644 t.in as given
+== several
+step 0 touch: exit=0
+file 644 t.in as given
+file 644 u as given
+file 644 v empty
+== usage
+step 0 touch: exit=2
+ -- stderr
+ usage: touch [-amc] [date] file ...

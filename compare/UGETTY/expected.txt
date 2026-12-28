@@ -1,0 +1,169 @@
+== blank (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== ctrl-d (wega)
+step 0 getty: exit=9
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== eof (wega)
+step 0 getty: exit=9
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== erase (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== erase-at-start (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== kill (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== long-name (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+~WEGA login: secret\x0d
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== name (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== name-with-delay (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== name-with-type (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== nul (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== return (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== unknown-type (wega)
+step 0 getty: exit=0
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== upper-case (wega)
+step 0 getty: exit=0
+~\\PASSWORD:\x0d
+~\\LOGIN INCORRECT\x0d
+ \W\E\G\A LOGIN: 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp
+== xonly (wega)
+step 0 getty: exit=0
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp as /etc/utmp

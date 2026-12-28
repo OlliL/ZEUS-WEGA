@@ -1,0 +1,365 @@
+== all (zeus)
+step 0 mktape: exit=0
+ mktape: file exists: /dev/ct0
+ mktape: file exists: /dev/ct0a
+ mktape: file exists: /dev/ct0b
+ mktape: file exists: /dev/ct0c
+ mktape: file exists: /dev/ct0d
+ mktape: file exists: /dev/nct0
+ mktape: file exists: /dev/nct0a
+ mktape: file exists: /dev/nct0b
+ mktape: file exists: /dev/nct0c
+ mktape: file exists: /dev/nct0d
+ mktape: file exists: /dev/rct0
+ mktape: file exists: /dev/rct0a
+ mktape: file exists: /dev/rct0b
+ mktape: file exists: /dev/rct0c
+ mktape: file exists: /dev/rct0d
+ mktape: file exists: /dev/nrct0
+ mktape: file exists: /dev/nrct0a
+ mktape: file exists: /dev/nrct0b
+ mktape: file exists: /dev/nrct0c
+ mktape: file exists: /dev/nrct0d
+step 1 sh: exit=0
+ brw-rw-rw- 1 bin      system    1,  4 /dev/ct0
+ brw-rw-rw- 1 bin      system    1,  0 /dev/ct0a
+ brw-rw-rw- 1 bin      system    1,  1 /dev/ct0b
+ brw-rw-rw- 1 bin      system    1,  2 /dev/ct0c
+ brw-rw-rw- 1 bin      system    1,  3 /dev/ct0d
+ brw-rw-rw- 1 zeus     system    1, 12 /dev/ct1
+ brw-rw-rw- 1 zeus     system    1,  8 /dev/ct1a
+ brw-rw-rw- 1 zeus     system    1,  9 /dev/ct1b
+ brw-rw-rw- 1 zeus     system    1, 10 /dev/ct1c
+ brw-rw-rw- 1 zeus     system    1, 11 /dev/ct1d
+ brw-rw-rw- 1 zeus     system    1, 20 /dev/ct2
+ brw-rw-rw- 1 zeus     system    1, 16 /dev/ct2a
+ brw-rw-rw- 1 zeus     system    1, 17 /dev/ct2b
+ brw-rw-rw- 1 zeus     system    1, 18 /dev/ct2c
+ brw-rw-rw- 1 zeus     system    1, 19 /dev/ct2d
+ brw-rw-rw- 1 zeus     system    1, 28 /dev/ct3
+ brw-rw-rw- 1 zeus     system    1, 24 /dev/ct3a
+ brw-rw-rw- 1 zeus     system    1, 25 /dev/ct3b
+ brw-rw-rw- 1 zeus     system    1, 26 /dev/ct3c
+ brw-rw-rw- 1 zeus     system    1, 27 /dev/ct3d
+ brw-rw-rw- 1 bin      system    1,132 /dev/nct0
+ brw-rw-rw- 1 bin      system    1,128 /dev/nct0a
+ brw-rw-rw- 1 bin      system    1,129 /dev/nct0b
+ brw-rw-rw- 1 bin      system    1,130 /dev/nct0c
+ brw-rw-rw- 1 bin      system    1,131 /dev/nct0d
+ brw-rw-rw- 1 zeus     system    1,140 /dev/nct1
+ brw-rw-rw- 1 zeus     system    1,136 /dev/nct1a
+ brw-rw-rw- 1 zeus     system    1,137 /dev/nct1b
+ brw-rw-rw- 1 zeus     system    1,138 /dev/nct1c
+ brw-rw-rw- 1 zeus     system    1,139 /dev/nct1d
+ brw-rw-rw- 1 zeus     system    1,148 /dev/nct2
+ brw-rw-rw- 1 zeus     system    1,144 /dev/nct2a
+ brw-rw-rw- 1 zeus     system    1,145 /dev/nct2b
+ brw-rw-rw- 1 zeus     system    1,146 /dev/nct2c
+ brw-rw-rw- 1 zeus     system    1,147 /dev/nct2d
+ brw-rw-rw- 1 zeus     system    1,156 /dev/nct3
+ brw-rw-rw- 1 zeus     system    1,152 /dev/nct3a
+ brw-rw-rw- 1 zeus     system    1,153 /dev/nct3b
+ brw-rw-rw- 1 zeus     system    1,154 /dev/nct3c
+ brw-rw-rw- 1 zeus     system    1,155 /dev/nct3d
+ crw-rw-rw- 1 bin      system    1,132 /dev/nrct0
+ crw-rw-rw- 1 bin      system    1,128 /dev/nrct0a
+ crw-rw-rw- 1 bin      system    1,129 /dev/nrct0b
+ crw-rw-rw- 1 bin      system    1,130 /dev/nrct0c
+ crw-rw-rw- 1 bin      system    1,131 /dev/nrct0d
+ crw-rw-rw- 1 zeus     system    1,140 /dev/nrct1
+ crw-rw-rw- 1 zeus     system    1,136 /dev/nrct1a
+ crw-rw-rw- 1 zeus     system    1,137 /dev/nrct1b
+ crw-rw-rw- 1 zeus     system    1,138 /dev/nrct1c
+ crw-rw-rw- 1 zeus     system    1,139 /dev/nrct1d
+ crw-rw-rw- 1 zeus     system    1,148 /dev/nrct2
+ crw-rw-rw- 1 zeus     system    1,144 /dev/nrct2a
+ crw-rw-rw- 1 zeus     system    1,145 /dev/nrct2b
+ crw-rw-rw- 1 zeus     system    1,146 /dev/nrct2c
+ crw-rw-rw- 1 zeus     system    1,147 /dev/nrct2d
+ crw-rw-rw- 1 zeus     system    1,156 /dev/nrct3
+ crw-rw-rw- 1 zeus     system    1,152 /dev/nrct3a
+ crw-rw-rw- 1 zeus     system    1,153 /dev/nrct3b
+ crw-rw-rw- 1 zeus     system    1,154 /dev/nrct3c
+ crw-rw-rw- 1 zeus     system    1,155 /dev/nrct3d
+ crw-rw-rw- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 bin      system    1,  0 /dev/rct0a
+ crw-rw-rw- 1 bin      system    1,  1 /dev/rct0b
+ crw-rw-rw- 1 bin      system    1,  2 /dev/rct0c
+ crw-rw-rw- 1 bin      system    1,  3 /dev/rct0d
+ crw-rw-rw- 1 zeus     system    1, 12 /dev/rct1
+ crw-rw-rw- 1 zeus     system    1,  8 /dev/rct1a
+ crw-rw-rw- 1 zeus     system    1,  9 /dev/rct1b
+ crw-rw-rw- 1 zeus     system    1, 10 /dev/rct1c
+ crw-rw-rw- 1 zeus     system    1, 11 /dev/rct1d
+ crw-rw-rw- 1 zeus     system    1, 20 /dev/rct2
+ crw-rw-rw- 1 zeus     system    1, 16 /dev/rct2a
+ crw-rw-rw- 1 zeus     system    1, 17 /dev/rct2b
+ crw-rw-rw- 1 zeus     system    1, 18 /dev/rct2c
+ crw-rw-rw- 1 zeus     system    1, 19 /dev/rct2d
+ crw-rw-rw- 1 zeus     system    1, 28 /dev/rct3
+ crw-rw-rw- 1 zeus     system    1, 24 /dev/rct3a
+ crw-rw-rw- 1 zeus     system    1, 25 /dev/rct3b
+ crw-rw-rw- 1 zeus     system    1, 26 /dev/rct3c
+ crw-rw-rw- 1 zeus     system    1, 27 /dev/rct3d
+== no-number (zeus)
+step 0 mktape: exit=0
+ mktape: file exists: /dev/ct0
+ mktape: file exists: /dev/ct0a
+ mktape: file exists: /dev/ct0b
+ mktape: file exists: /dev/ct0c
+ mktape: file exists: /dev/ct0d
+ mktape: file exists: /dev/nct0
+ mktape: file exists: /dev/nct0a
+ mktape: file exists: /dev/nct0b
+ mktape: file exists: /dev/nct0c
+ mktape: file exists: /dev/nct0d
+ mktape: file exists: /dev/rct0
+ mktape: file exists: /dev/rct0a
+ mktape: file exists: /dev/rct0b
+ mktape: file exists: /dev/rct0c
+ mktape: file exists: /dev/rct0d
+ mktape: file exists: /dev/nrct0
+ mktape: file exists: /dev/nrct0a
+ mktape: file exists: /dev/nrct0b
+ mktape: file exists: /dev/nrct0c
+ mktape: file exists: /dev/nrct0d
+step 1 sh: exit=0
+ brw-rw-rw- 1 bin      system    1,  4 /dev/ct0
+ brw-rw-rw- 1 bin      system    1,  0 /dev/ct0a
+ brw-rw-rw- 1 bin      system    1,  1 /dev/ct0b
+ brw-rw-rw- 1 bin      system    1,  2 /dev/ct0c
+ brw-rw-rw- 1 bin      system    1,  3 /dev/ct0d
+ brw-rw-rw- 1 bin      system    1,132 /dev/nct0
+ brw-rw-rw- 1 bin      system    1,128 /dev/nct0a
+ brw-rw-rw- 1 bin      system    1,129 /dev/nct0b
+ brw-rw-rw- 1 bin      system    1,130 /dev/nct0c
+ brw-rw-rw- 1 bin      system    1,131 /dev/nct0d
+ crw-rw-rw- 1 bin      system    1,132 /dev/nrct0
+ crw-rw-rw- 1 bin      system    1,128 /dev/nrct0a
+ crw-rw-rw- 1 bin      system    1,129 /dev/nrct0b
+ crw-rw-rw- 1 bin      system    1,130 /dev/nrct0c
+ crw-rw-rw- 1 bin      system    1,131 /dev/nrct0d
+ crw-rw-rw- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 bin      system    1,  0 /dev/rct0a
+ crw-rw-rw- 1 bin      system    1,  1 /dev/rct0b
+ crw-rw-rw- 1 bin      system    1,  2 /dev/rct0c
+ crw-rw-rw- 1 bin      system    1,  3 /dev/rct0d
+== range (zeus)
+step 0 mktape: exit=0
+ mktape: unit out of range: 4
+ mktape: unit out of range: -1
+step 1 sh: exit=0
+ brw-rw-rw- 1 bin      system    1,  4 /dev/ct0
+ brw-rw-rw- 1 bin      system    1,  0 /dev/ct0a
+ brw-rw-rw- 1 bin      system    1,  1 /dev/ct0b
+ brw-rw-rw- 1 bin      system    1,  2 /dev/ct0c
+ brw-rw-rw- 1 bin      system    1,  3 /dev/ct0d
+ brw-rw-rw- 1 zeus     system    1, 20 /dev/ct2
+ brw-rw-rw- 1 zeus     system    1, 16 /dev/ct2a
+ brw-rw-rw- 1 zeus     system    1, 17 /dev/ct2b
+ brw-rw-rw- 1 zeus     system    1, 18 /dev/ct2c
+ brw-rw-rw- 1 zeus     system    1, 19 /dev/ct2d
+ brw-rw-rw- 1 bin      system    1,132 /dev/nct0
+ brw-rw-rw- 1 bin      system    1,128 /dev/nct0a
+ brw-rw-rw- 1 bin      system    1,129 /dev/nct0b
+ brw-rw-rw- 1 bin      system    1,130 /dev/nct0c
+ brw-rw-rw- 1 bin      system    1,131 /dev/nct0d
+ brw-rw-rw- 1 zeus     system    1,148 /dev/nct2
+ brw-rw-rw- 1 zeus     system    1,144 /dev/nct2a
+ brw-rw-rw- 1 zeus     system    1,145 /dev/nct2b
+ brw-rw-rw- 1 zeus     system    1,146 /dev/nct2c
+ brw-rw-rw- 1 zeus     system    1,147 /dev/nct2d
+ crw-rw-rw- 1 bin      system    1,132 /dev/nrct0
+ crw-rw-rw- 1 bin      system    1,128 /dev/nrct0a
+ crw-rw-rw- 1 bin      system    1,129 /dev/nrct0b
+ crw-rw-rw- 1 bin      system    1,130 /dev/nrct0c
+ crw-rw-rw- 1 bin      system    1,131 /dev/nrct0d
+ crw-rw-rw- 1 zeus     system    1,148 /dev/nrct2
+ crw-rw-rw- 1 zeus     system    1,144 /dev/nrct2a
+ crw-rw-rw- 1 zeus     system    1,145 /dev/nrct2b
+ crw-rw-rw- 1 zeus     system    1,146 /dev/nrct2c
+ crw-rw-rw- 1 zeus     system    1,147 /dev/nrct2d
+ crw-rw-rw- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 bin      system    1,  0 /dev/rct0a
+ crw-rw-rw- 1 bin      system    1,  1 /dev/rct0b
+ crw-rw-rw- 1 bin      system    1,  2 /dev/rct0c
+ crw-rw-rw- 1 bin      system    1,  3 /dev/rct0d
+ crw-rw-rw- 1 zeus     system    1, 20 /dev/rct2
+ crw-rw-rw- 1 zeus     system    1, 16 /dev/rct2a
+ crw-rw-rw- 1 zeus     system    1, 17 /dev/rct2b
+ crw-rw-rw- 1 zeus     system    1, 18 /dev/rct2c
+ crw-rw-rw- 1 zeus     system    1, 19 /dev/rct2d
+== twice (zeus)
+step 0 mktape: exit=0
+step 1 mktape: exit=0
+ mktape: file exists: /dev/ct2
+ mktape: file exists: /dev/ct2a
+ mktape: file exists: /dev/ct2b
+ mktape: file exists: /dev/ct2c
+ mktape: file exists: /dev/ct2d
+ mktape: file exists: /dev/nct2
+ mktape: file exists: /dev/nct2a
+ mktape: file exists: /dev/nct2b
+ mktape: file exists: /dev/nct2c
+ mktape: file exists: /dev/nct2d
+ mktape: file exists: /dev/rct2
+ mktape: file exists: /dev/rct2a
+ mktape: file exists: /dev/rct2b
+ mktape: file exists: /dev/rct2c
+ mktape: file exists: /dev/rct2d
+ mktape: file exists: /dev/nrct2
+ mktape: file exists: /dev/nrct2a
+ mktape: file exists: /dev/nrct2b
+ mktape: file exists: /dev/nrct2c
+ mktape: file exists: /dev/nrct2d
+step 2 sh: exit=0
+ brw-rw-rw- 1 bin      system    1,  4 /dev/ct0
+ brw-rw-rw- 1 bin      system    1,  0 /dev/ct0a
+ brw-rw-rw- 1 bin      system    1,  1 /dev/ct0b
+ brw-rw-rw- 1 bin      system    1,  2 /dev/ct0c
+ brw-rw-rw- 1 bin      system    1,  3 /dev/ct0d
+ brw-rw-rw- 1 zeus     system    1, 20 /dev/ct2
+ brw-rw-rw- 1 zeus     system    1, 16 /dev/ct2a
+ brw-rw-rw- 1 zeus     system    1, 17 /dev/ct2b
+ brw-rw-rw- 1 zeus     system    1, 18 /dev/ct2c
+ brw-rw-rw- 1 zeus     system    1, 19 /dev/ct2d
+ brw-rw-rw- 1 bin      system    1,132 /dev/nct0
+ brw-rw-rw- 1 bin      system    1,128 /dev/nct0a
+ brw-rw-rw- 1 bin      system    1,129 /dev/nct0b
+ brw-rw-rw- 1 bin      system    1,130 /dev/nct0c
+ brw-rw-rw- 1 bin      system    1,131 /dev/nct0d
+ brw-rw-rw- 1 zeus     system    1,148 /dev/nct2
+ brw-rw-rw- 1 zeus     system    1,144 /dev/nct2a
+ brw-rw-rw- 1 zeus     system    1,145 /dev/nct2b
+ brw-rw-rw- 1 zeus     system    1,146 /dev/nct2c
+ brw-rw-rw- 1 zeus     system    1,147 /dev/nct2d
+ crw-rw-rw- 1 bin      system    1,132 /dev/nrct0
+ crw-rw-rw- 1 bin      system    1,128 /dev/nrct0a
+ crw-rw-rw- 1 bin      system    1,129 /dev/nrct0b
+ crw-rw-rw- 1 bin      system    1,130 /dev/nrct0c
+ crw-rw-rw- 1 bin      system    1,131 /dev/nrct0d
+ crw-rw-rw- 1 zeus     system    1,148 /dev/nrct2
+ crw-rw-rw- 1 zeus     system    1,144 /dev/nrct2a
+ crw-rw-rw- 1 zeus     system    1,145 /dev/nrct2b
+ crw-rw-rw- 1 zeus     system    1,146 /dev/nrct2c
+ crw-rw-rw- 1 zeus     system    1,147 /dev/nrct2d
+ crw-rw-rw- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 bin      system    1,  0 /dev/rct0a
+ crw-rw-rw- 1 bin      system    1,  1 /dev/rct0b
+ crw-rw-rw- 1 bin      system    1,  2 /dev/rct0c
+ crw-rw-rw- 1 bin      system    1,  3 /dev/rct0d
+ crw-rw-rw- 1 zeus     system    1, 20 /dev/rct2
+ crw-rw-rw- 1 zeus     system    1, 16 /dev/rct2a
+ crw-rw-rw- 1 zeus     system    1, 17 /dev/rct2b
+ crw-rw-rw- 1 zeus     system    1, 18 /dev/rct2c
+ crw-rw-rw- 1 zeus     system    1, 19 /dev/rct2d
+== unit-0 (zeus)
+step 0 mktape: exit=33
+ mktape: file exists: /dev/ct0
+ mktape: file exists: /dev/ct0a
+ mktape: file exists: /dev/ct0b
+ mktape: file exists: /dev/ct0c
+ mktape: file exists: /dev/ct0d
+ mktape: file exists: /dev/nct0
+ mktape: file exists: /dev/nct0a
+ mktape: file exists: /dev/nct0b
+ mktape: file exists: /dev/nct0c
+ mktape: file exists: /dev/nct0d
+ mktape: file exists: /dev/rct0
+ mktape: file exists: /dev/rct0a
+ mktape: file exists: /dev/rct0b
+ mktape: file exists: /dev/rct0c
+ mktape: file exists: /dev/rct0d
+ mktape: file exists: /dev/nrct0
+ mktape: file exists: /dev/nrct0a
+ mktape: file exists: /dev/nrct0b
+ mktape: file exists: /dev/nrct0c
+ mktape: file exists: /dev/nrct0d
+step 1 sh: exit=0
+ brw-rw-rw- 1 bin      system    1,  4 /dev/ct0
+ brw-rw-rw- 1 bin      system    1,  0 /dev/ct0a
+ brw-rw-rw- 1 bin      system    1,  1 /dev/ct0b
+ brw-rw-rw- 1 bin      system    1,  2 /dev/ct0c
+ brw-rw-rw- 1 bin      system    1,  3 /dev/ct0d
+ brw-rw-rw- 1 bin      system    1,132 /dev/nct0
+ brw-rw-rw- 1 bin      system    1,128 /dev/nct0a
+ brw-rw-rw- 1 bin      system    1,129 /dev/nct0b
+ brw-rw-rw- 1 bin      system    1,130 /dev/nct0c
+ brw-rw-rw- 1 bin      system    1,131 /dev/nct0d
+ crw-rw-rw- 1 bin      system    1,132 /dev/nrct0
+ crw-rw-rw- 1 bin      system    1,128 /dev/nrct0a
+ crw-rw-rw- 1 bin      system    1,129 /dev/nrct0b
+ crw-rw-rw- 1 bin      system    1,130 /dev/nrct0c
+ crw-rw-rw- 1 bin      system    1,131 /dev/nrct0d
+ crw-rw-rw- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 bin      system    1,  0 /dev/rct0a
+ crw-rw-rw- 1 bin      system    1,  1 /dev/rct0b
+ crw-rw-rw- 1 bin      system    1,  2 /dev/rct0c
+ crw-rw-rw- 1 bin      system    1,  3 /dev/rct0d
+== units (zeus)
+step 0 mktape: exit=0
+step 1 sh: exit=0
+ brw-rw-rw- 1 bin      system    1,  4 /dev/ct0
+ brw-rw-rw- 1 bin      system    1,  0 /dev/ct0a
+ brw-rw-rw- 1 bin      system    1,  1 /dev/ct0b
+ brw-rw-rw- 1 bin      system    1,  2 /dev/ct0c
+ brw-rw-rw- 1 bin      system    1,  3 /dev/ct0d
+ brw-rw-rw- 1 zeus     system    1, 12 /dev/ct1
+ brw-rw-rw- 1 zeus     system    1,  8 /dev/ct1a
+ brw-rw-rw- 1 zeus     system    1,  9 /dev/ct1b
+ brw-rw-rw- 1 zeus     system    1, 10 /dev/ct1c
+ brw-rw-rw- 1 zeus     system    1, 11 /dev/ct1d
+ brw-rw-rw- 1 zeus     system    1, 28 /dev/ct3
+ brw-rw-rw- 1 zeus     system    1, 24 /dev/ct3a
+ brw-rw-rw- 1 zeus     system    1, 25 /dev/ct3b
+ brw-rw-rw- 1 zeus     system    1, 26 /dev/ct3c
+ brw-rw-rw- 1 zeus     system    1, 27 /dev/ct3d
+ brw-rw-rw- 1 bin      system    1,132 /dev/nct0
+ brw-rw-rw- 1 bin      system    1,128 /dev/nct0a
+ brw-rw-rw- 1 bin      system    1,129 /dev/nct0b
+ brw-rw-rw- 1 bin      system    1,130 /dev/nct0c
+ brw-rw-rw- 1 bin      system    1,131 /dev/nct0d
+ brw-rw-rw- 1 zeus     system    1,140 /dev/nct1
+ brw-rw-rw- 1 zeus     system    1,136 /dev/nct1a
+ brw-rw-rw- 1 zeus     system    1,137 /dev/nct1b
+ brw-rw-rw- 1 zeus     system    1,138 /dev/nct1c
+ brw-rw-rw- 1 zeus     system    1,139 /dev/nct1d
+ brw-rw-rw- 1 zeus     system    1,156 /dev/nct3
+ brw-rw-rw- 1 zeus     system    1,152 /dev/nct3a
+ brw-rw-rw- 1 zeus     system    1,153 /dev/nct3b
+ brw-rw-rw- 1 zeus     system    1,154 /dev/nct3c
+ brw-rw-rw- 1 zeus     system    1,155 /dev/nct3d
+ crw-rw-rw- 1 bin      system    1,132 /dev/nrct0
+ crw-rw-rw- 1 bin      system    1,128 /dev/nrct0a
+ crw-rw-rw- 1 bin      system    1,129 /dev/nrct0b
+ crw-rw-rw- 1 bin      system    1,130 /dev/nrct0c
+ crw-rw-rw- 1 bin      system    1,131 /dev/nrct0d
+ crw-rw-rw- 1 zeus     system    1,140 /dev/nrct1
+ crw-rw-rw- 1 zeus     system    1,136 /dev/nrct1a
+ crw-rw-rw- 1 zeus     system    1,137 /dev/nrct1b
+ crw-rw-rw- 1 zeus     system    1,138 /dev/nrct1c
+ crw-rw-rw- 1 zeus     system    1,139 /dev/nrct1d
+ crw-rw-rw- 1 zeus     system    1,156 /dev/nrct3
+ crw-rw-rw- 1 zeus     system    1,152 /dev/nrct3a
+ crw-rw-rw- 1 zeus     system    1,153 /dev/nrct3b
+ crw-rw-rw- 1 zeus     system    1,154 /dev/nrct3c
+ crw-rw-rw- 1 zeus     system    1,155 /dev/nrct3d
+ crw-rw-rw- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 bin      system    1,  0 /dev/rct0a
+ crw-rw-rw- 1 bin      system    1,  1 /dev/rct0b
+ crw-rw-rw- 1 bin      system    1,  2 /dev/rct0c
+ crw-rw-rw- 1 bin      system    1,  3 /dev/rct0d
+ crw-rw-rw- 1 zeus     system    1, 12 /dev/rct1
+ crw-rw-rw- 1 zeus     system    1,  8 /dev/rct1a
+ crw-rw-rw- 1 zeus     system    1,  9 /dev/rct1b
+ crw-rw-rw- 1 zeus     system    1, 10 /dev/rct1c
+ crw-rw-rw- 1 zeus     system    1, 11 /dev/rct1d
+ crw-rw-rw- 1 zeus     system    1, 28 /dev/rct3
+ crw-rw-rw- 1 zeus     system    1, 24 /dev/rct3a
+ crw-rw-rw- 1 zeus     system    1, 25 /dev/rct3b
+ crw-rw-rw- 1 zeus     system    1, 26 /dev/rct3c
+ crw-rw-rw- 1 zeus     system    1, 27 /dev/rct3d
+== user (zeus)
+step 0 mktape: exit=126
+ -- stderr
+ z8k-emu: /etc/mktape: Permission denied

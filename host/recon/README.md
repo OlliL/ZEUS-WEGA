@@ -32,7 +32,8 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `inventory.py`, `own_table.py` | function starts and call graph of an original (nonsegmented or segmented), the first `findings.json` |
 | `libc.py COMMAND ...` | the work with the libc of the old programs: which library, which members, cut, fit, the table and the groups (chapter "Work with the libc" below) |
 | `datemap.py [-m] [WEGA]` | the build dates of all original programs (crt0 stamp, own SCCS ids, libc marks, D12 read from the data), the input of `old/OLDCC_DATES.md` |
-| `corpusrun.py` | corpus test of a program (through `host/tools/corpus.sh NAME`): the original and every candidate on the cases of `compare/NAME/corpus.py` and `compare/NAME/cases/`; the store `.corpus` (head comment: the case format) |
+| `corpusref.py` | the corpora (through `host/tools/corpus.sh`): recorded results `compare/NAME/expected.txt`, record and check; the host program against the native one |
+| `corpusrun.py` | one run of a case (head comment: the case format, the fields of `corpus.py`) |
 | `corpusc.py` | the inputs of the corpus of the compiler passes: the C sources and what the original earlier passes make of them |
 | `oldcc.sh` | the switch matrix of the old compilers: `matrix log`, `matrix [VERSION]`, `matrix check` (the models and the test bench went away in increment 210) |
 | `framemap.py` | a linked segmented program against the original when the layout is the same: per function the frame offsets new -> orig (declaration and chain order), and with -o the other differing pairs (constants, globals, members, jumps); gopt |

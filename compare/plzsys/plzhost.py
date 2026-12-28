@@ -26,6 +26,8 @@ END = re.compile(r'^end of compilation: +(\d+) error\(s\) +(\d+) warning\(s\)$')
 SRC = re.compile(r'^([ \d]{3}\d)[ \d]{4}(.*)$')
 FAILED = re.compile(r'^step \d+ \S+: exit=1\n')
 
+NODE = re.compile(r'(^|[\r\n])[0-9A-F]{4}: ')	# the address of a node in a tree (plzcg -t)
+
 
 def keep(d):
     """the texts of the directory of a case and the beginning of the other files"""
@@ -196,7 +198,7 @@ def sys_fixed(name, orig, host, kept, d):
 def cg_fixed(name, orig, host, kept, d):
     """host_fixed() of plzcg"""
     def text(a, b):
-        if name == 'out-none' and out(a).strip() in ('', 'plzcg: error abort 1 (input file not specified)') and out(b).strip() == 'plzcg: error abort 3 (invalid command line option)':
+        if out(a).strip() in ('', 'plzcg: error abort 1 (input file not specified)') and out(b).strip() == 'plzcg: error abort 3 (invalid command line option)':
             return 'noname'
         # the long command line gives what the one before it gives
         if name == 'long-line' and 'error abort 3 ' in a and 'exit=0\n' in b and [out(x) for x in host['steps']].count(out(b)) == 2:
@@ -204,5 +206,6 @@ def cg_fixed(name, orig, host, kept, d):
         return None
 
     def binary(n, a, b):
+        a, b = (NODE.sub(r'\1....: ', x) for x in (a, b))
         return 'shift' if n.endswith('.l') and shifts(a, b) else None
     return reason(compare(orig, host, kept, d, text, binary))

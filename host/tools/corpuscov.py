@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""corpuscov.py - how much of the own code of each original program its corpus executes (increment 175).
+"""corpuscov.py - how much of the own code of each program its corpus executes (increment 175).
 
   corpuscov.py [-s zeus|wega] [-j N] [-n] BUILD OUT [NAME ...]
 
--s: the system whose originals are measured (default zeus: ZEUS 3.21; increment 255); a corpus that does not run on it is left out.
+-s: the system whose programs are measured (default zeus); a corpus that does not run on it is left out.
 
 BUILD is the tree of a checkall.sh -b kept with CHECK_KEEP=1 (its src: the programs with their symbols; a program is
-found there by its code, which is that of the original). OUT is a directory: NAME.cov (the records of z8k-emu Z8K_COVER of
-corpusrun.py --show NAME, the original alone), NAME.out (its output), NAME.funcs (the functions not complete with the
+found there by its code, which is that of the root). OUT is a directory: NAME.cov (the records of z8k-emu Z8K_COVER of
+corpusref.py check -n NAME), NAME.out (its output), NAME.funcs (the functions not complete with the
 addresses not reached), table.tsv. Without NAME: every corpus of compare/CORPORA. -n: no run, only the report of what OUT
 has. -j: corpora at a time (default half the cores; each runs its cases with JOBS, default 2).
 
@@ -30,10 +30,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 from sout import SOut  # noqa: E402
-import paths  # noqa: E402
 
 SYSTEM = 'zeus'
-ROOTS = {'zeus': paths.ZEUS_ROOT, 'wega': paths.WEGA_ROOT}
+ROOTS = {x: os.environ.get('SHIP_' + x.upper()) or os.path.join(REPO, 'tmp', 'root.' + x) for x in ('zeus', 'wega')}	# as corpusref.py
 TABLES = {'zeus': 'COVERAGE_ZEUS.md', 'wega': 'COVERAGE.md'}
 SRCEXT = ('.c', '.s', '.y', '.l', '.p', '.plz', '.m')
 
@@ -73,7 +72,7 @@ def setsystem(x):	# in every process of the pool (macOS starts them anew)
 
 
 def original(name):
-    """(the original of a corpus below the root of SYSTEM, the systems of the corpus)"""
+    """(the program of a corpus below the root of SYSTEM, the systems of the corpus)"""
     txt = open(os.path.join(REPO, 'compare', name, 'corpus.py'), errors='replace').read()
     v = {}
     for k in ('ORIG', 'SYSTEMS'):
@@ -148,7 +147,7 @@ def run(name, out, jobs):
     env = dict(os.environ, Z8K_COVER=cov, JOBS=str(jobs))
     t = time.time()
     with open(os.path.join(out, name + '.out'), 'w') as f:
-        r = subprocess.run([sys.executable, os.path.join(REPO, 'host', 'recon', 'corpusrun.py'), '-s', SYSTEM, '--show', name],
+        r = subprocess.run([sys.executable, os.path.join(REPO, 'host', 'recon', 'corpusref.py'), 'check', '-n', '-s', SYSTEM, name],
                            stdout=f, stderr=subprocess.STDOUT, env=env)
     with open(cov, 'a') as f:	# the maps of the processes ended by SIGKILL (z8k-emu cover.c): their records
         for live in sorted(glob.glob(glob.escape(cov) + '.live.*')):
@@ -164,7 +163,8 @@ def report(name, out, progs, srcs):
     orig = original(name)[0]
     path = os.path.join(ROOTS[SYSTEM], orig)
     o = load(path)
-    cases = sum(1 for x in open(os.path.join(out, name + '.out'), errors='replace') if x.startswith('=== '))
+    m = re.search(r'^\S+: \d+ of (\d+) as recorded', open(os.path.join(out, name + '.out'), errors='replace').read(), re.M)
+    cases = int(m.group(1)) if m else 0
     if not o or not o.segs:
         return [name, orig, 'script', cases]
     key = codekey(o)

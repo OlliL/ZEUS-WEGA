@@ -3,7 +3,7 @@
 # ops_gopt.c is included by comm2.c.
 #
 #   make                 build ./gopt
-#   test                 ../../tools/corpus.sh --host gopt   (the corpus of ../../../compare/gopt, no make target)
+#   test                 ../../tools/corpus.sh gopt   (the corpus of ../../../compare/gopt, no make target)
 #   make clean
 
 HOSTCC = cc

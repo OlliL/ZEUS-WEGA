@@ -11,10 +11,9 @@ import tree  # noqa: E402
 NAME = 'size'
 ORIG = 'bin/size'
 PROG = 'size'
-CANDIDATES = {'wega': 'src/common/cmd/size', 'host': 'host/binutils/size'}
+CANDIDATES = {'host': 'host/binutils/size'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-ROOT_FILES = ['bin/ar', 'bin/sh']
 
 
 def generate(g):

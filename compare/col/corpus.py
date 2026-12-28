@@ -1,4 +1,4 @@
-"""Corpus of col (host/recon/corpusrun.py): the original /usr/bin/col against the build (src/common/cmd/col), on the cases of
+"""Corpus of col (host/recon/corpusrun.py): /usr/bin/col (src/common/cmd/col), on the cases of
 compare/col/tests.txt (host/recon/casefile.py): the man page (col.1) and every message, option and path of the source (System III col.c, ccv0 PLZ)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'col'
 ORIG = 'usr/bin/col'
 PROG = 'col'
-CANDIDATES = {'wega': 'src/common/cmd/col'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

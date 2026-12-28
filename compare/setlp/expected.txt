@@ -1,0 +1,48 @@
+== bad-option
+step 0 setlp: exit=255
+ -- stderr
+ setlp: illegal option -- q
+ usage: setlp [-l length] [-w width] [-s start-column] [-d devname]
+== extra-argument
+step 0 setlp: exit=255
+ -- stderr
+ usage: setlp [-l length] [-w width] [-s start-column] [-d devname]
+== missing-value
+step 0 setlp: exit=255
+ -- stderr
+ setlp: option requires an argument -- s
+ usage: setlp [-l length] [-w width] [-s start-column] [-d devname]
+== no-device
+step 0 setlp: exit=255
+ -- stderr
+ can't open device /dev/lp
+== no-printer
+step 0 setlp: exit=255
+ -- stderr
+ can't read device parameters
+== not-a-number
+step 0 setlp: exit=255
+ -- stderr
+ 8x: not a valid decimal number
+== other-device
+step 0 setlp: exit=255
+ -- stderr
+ can't open device /dev/nosuch
+== set
+step 0 setlp: exit=0
+step 1 setlp: exit=0
+step 2 sh: exit=0
+step 3 setlp: exit=0
+ device /dev/lp: lines = 3, cols = 10, indent = 2
+file 644 lpout
+~  eins\x0d
+~  zwei\x0d
+~  drei zu lang\x0d\x0c\x0d
+\ no newline
+== set-indent
+step 0 setlp: exit=0
+step 1 setlp: exit=0
+ device /dev/lp: lines = 66, cols = 10, indent = 0
+== show
+step 0 setlp: exit=0
+ device /dev/lp: lines = 66, cols = 128, indent = 0

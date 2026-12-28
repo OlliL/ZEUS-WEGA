@@ -1,4 +1,4 @@
-"""Corpus of crash of ZEUS 3.21 (host/recon/corpusrun.py): the original /etc/crash against the shipped build of src/zeus/cmd/crash, on the
+"""Corpus of crash of ZEUS 3.21 (host/recon/corpusrun.py): /etc/crash (src/zeus/cmd/crash), on the
 cases of compare/crash/tests.txt (host/recon/casefile.py): the commands are the input, the arguments a small dump and its name list
 (mkdump.py: files d and n of every case). WEGA has no crash."""
 import functools
@@ -14,7 +14,6 @@ import mkdump  # noqa: E402
 NAME = 'crash'
 ORIG = 'etc/crash'
 PROG = 'crash'
-CANDIDATES = {'wega': 'src/zeus/cmd/crash/crash'}
 SYSTEMS = ('zeus',)
 VERSION = '3.21'
 TIMEOUT = 20

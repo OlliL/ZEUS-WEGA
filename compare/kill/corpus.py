@@ -1,4 +1,4 @@
-"""Corpus of kill (host/recon/corpusrun.py): the original /bin/kill against the build (src/common/cmd/kill, kill.c of System III
+"""Corpus of kill (host/recon/corpusrun.py): /bin/kill (src/common/cmd/kill, kill.c of System III
 with the WEGA sccsid, ccv0, libc-v1.a), on the cases of compare/kill/tests.txt (host/recon/casefile.py): the arguments
 and messages of the source. Only numbers that no guest process has (corpusrun sets Z8K_KILLLOG: z8k-emu grants such a
 signal and writes it down; a signal number of 20 and above: "no such process") and the usage: no signal reaches a
@@ -13,7 +13,6 @@ import casefile  # noqa: E402
 NAME = 'kill'
 ORIG = 'bin/kill'
 PROG = 'kill'
-CANDIDATES = {'wega': 'src/common/cmd/kill'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

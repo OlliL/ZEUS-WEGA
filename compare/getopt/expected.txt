@@ -1,0 +1,50 @@
+== arg-attached
+step 0 getopt: exit=0
+ -o file -- x 
+step 1 getopt: exit=0
+ -o file -- x 
+step 2 getopt: exit=0
+ -b -o file -- 
+== colon-option
+step 0 getopt: exit=2
+ -- stderr
+ getopt: illegal option -- :
+== double-dash
+step 0 getopt: exit=0
+ -a -- -b c 
+step 1 getopt: exit=0
+ -- -a 
+== flags
+step 0 getopt: exit=0
+ -a -b -- file 
+== grouped
+step 0 getopt: exit=0
+ -a -b -- x y 
+== illegal
+step 0 getopt: exit=2
+ -- stderr
+ getopt: illegal option -- x
+step 1 getopt: exit=2
+ -- stderr
+ getopt: illegal option -- x
+== many
+step 0 getopt: exit=0
+ -a -b -c -d -e -f -g -h -a -b -c -d -e -f -g -h -- x y z 
+== missing-arg
+step 0 getopt: exit=2
+ -- stderr
+ getopt: option requires an argument -- o
+== no-options
+step 0 getopt: exit=0
+ -- x y z 
+step 1 getopt: exit=0
+ -- 
+== operand-stops
+step 0 getopt: exit=0
+ -- x -a 
+step 1 getopt: exit=0
+ -a -- - -b 
+== usage
+step 0 getopt: exit=2
+ -- stderr
+ usage: getopt legal-args $*

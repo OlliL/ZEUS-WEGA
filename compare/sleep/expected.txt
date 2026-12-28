@@ -1,0 +1,24 @@
+== bad-char
+step 0 sleep: exit=2
+ -- stderr
+ sleep: bad character in argument
+== empty
+step 0 sleep: exit=0
+== extra-args
+step 0 sleep: exit=0
+== leading-zero
+step 0 sleep: exit=0
+== negative
+step 0 sleep: exit=2
+ -- stderr
+ sleep: bad character in argument
+== one
+step 0 sleep: exit=0
+== two
+step 0 sleep: exit=0
+== usage
+step 0 sleep: exit=2
+ -- stderr
+ usage: sleep time
+== zero
+step 0 sleep: exit=0

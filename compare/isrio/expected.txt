@@ -1,0 +1,45 @@
+== eof (zeus)
+step 0 isrio: exit=255
+ n
+ -- stderr
+~\x01\x1b?
+\ no newline
+== other (zeus)
+step 0 isrio: exit=255
+ n
+ -- stderr
+~\x01\x1b?
+\ no newline
+file 644 in as given
+== rio (zeus)
+step 0 isrio: exit=255
+ y
+ -- stderr
+~\x01\x1b?
+\ no newline
+file 644 in as given
+== second (zeus)
+step 0 isrio: exit=255
+ n
+ -- stderr
+~\x01\x1b?
+\ no newline
+file 644 in as given
+== terminal (zeus)
+step 0 isrio: exit=0
+ y
+ -- stderr
+~\x01\x1b?
+\ no newline
+step 1 /bin/stty: exit=0
+ speed 9600 baud; -parity 
+ erase = #; kill = @; 
+ brkint -inpck icrnl -ixany onlcr 
+ echo echoe echok 
+file 644 in as given
+== timeout (zeus)
+step 0 sh: exit=255
+ n
+ -- stderr
+~\x01\x1b?
+\ no newline

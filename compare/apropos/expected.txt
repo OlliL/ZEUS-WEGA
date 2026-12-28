@@ -1,0 +1,51 @@
+== case (wega)
+step 0 /usr/bin/apropos: exit=0
+ zmprint (1)             - Menuedokumentation
+== case (zeus)
+step 0 /usr/bin/apropos: exit=0
+ zmprint (1)             - menu documentation utility
+== found (wega)
+step 0 /usr/bin/apropos: exit=0
+ zmprint (1)             - Menuedokumentation
+== found (zeus)
+step 0 /usr/bin/apropos: exit=0
+ zmprint (1)             - menu documentation utility
+== nothing
+step 0 /usr/bin/apropos: exit=0
+ qqqxyz: nothing appropriate
+== same-line (wega)
+step 0 /usr/bin/apropos: exit=0
+ zmprint (1)             - Menuedokumentation
+== same-line (zeus)
+step 0 /usr/bin/apropos: exit=0
+ zmprint (1)             - menu documentation utility
+ Menuedoku: nothing appropriate
+== substring (wega)
+step 0 /usr/bin/apropos: exit=0
+ cpio (1)                - Schreiben/Lesen von Dateien in/aus Dateiarchiven
+== substring (zeus)
+step 0 /usr/bin/apropos: exit=0
+ ar (1)                  - archive and lary maintainer
+ ar (5)                  - archive (lary) file format
+ cpio (1)                - copy file archives in and out
+ cpio (5)                - format of cpio archive
+ ranlib (1)              - convert archives to random laries
+ tar  (1)                - tape archiver
+== two (wega)
+step 0 /usr/bin/apropos: exit=0
+ alias (1C)              - ersetzt ein Wort durch ein Kommado oder eine Kommandokette
+ dmalias (7)             - Alias-Vereinbarungen fuer U8000-Entwicklungsmodule
+ which (1)               - Suchen eines Programms unter Beachtung von Alias und Pfad
+ zmprint (1)             - Menuedokumentation
+ qqqxyz: nothing appropriate
+== two (zeus)
+step 0 /usr/bin/apropos: exit=0
+ alias (1C)              - substitute a word for a command or command string
+ dmalias (7)             - Z8000 Development Module protocol
+ which (1)               - locate a program file including aliases and paths (csh only)
+ zmprint (1)             - menu documentation utility
+ qqqxyz: nothing appropriate
+== usage
+step 0 /usr/bin/apropos: exit=1
+ -- stderr
+ apropos word ...

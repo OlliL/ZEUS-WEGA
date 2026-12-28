@@ -1,0 +1,3133 @@
+== badkey (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/badkey.0/d:\x1e
+ 
+ a 
+ 
+~\x0b\x0b\x1b=7 Type ?<CR> for help\x1e
+ 
+~\x1b=7 :\x1bTx\x0d  \x1e
+ 
+~\x1b=7 :q\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+file 644 d/a as given
+== badkey (zeus)
+step 0 vls: exit=2
+ directory /tmp/badkey.0/d:
+ 
+ 
+ a 
+ 
+\ 21 lines more, as the 1 above over and over
+~Type ?<CR> for help\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~x\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+file 644 d/a as given
+== dot (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/dot.0:\x1e
+ 
+ d/	in 
+ 
+~\x0b\x0b\x1b=7 :q\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+file 644 d/a as given
+== dot (zeus)
+step 0 vls: exit=2
+ directory /tmp/dot.0:
+ 
+ 
+ d/
+ 	
+ in 
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+file 644 d/a as given
+== empty (wega)
+host 0: exit=0
+step 1 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/empty.0/d:\x1e
+ 
+~\x1b=7 Directory is empty\x1e
+ 
+~\x1b=7 :\x1bTq\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+== empty (zeus)
+host 0: exit=0
+step 1 vls: exit=2
+ directory /tmp/empty.0/d:
+ 
+\ 21 lines more, as the 1 above over and over
+~Directory is empty\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+== files (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}
+ 
+ f 	g 
+ 
+~\x0b\x0b\x1b=7 :n\x0d  \x1e
+ 
+~\x1bT\x1edirectory /tmp/files.0/d:\x1e
+ 
+ a 
+ 
+~\x0b\x0b\x1b=7 :n\x0d  \x1e
+ 
+~\x1e\x1bT
+ 
+~ \x1edirectory /tmp/files.0/e:\x1e
+ 
+ b 
+ 
+~\x0b\x0b\x1b=7 :n\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+d 755 e
+file 644 f as given
+file 644 g as given
+file 644 in as given
+file 644 d/a as given
+file 644 e/b as given
+== files (zeus)
+step 0 vls: exit=2
+ 
+ 
+ 
+ f 
+ 	
+ g 
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+~n\x0ddirectory /tmp/files.0/d:
+ 
+ 
+ a 
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+~n\x0ddirectory /tmp/files.0/e:
+ 
+ 
+ b 
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+~n\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+d 755 e
+file 644 f as given
+file 644 g as given
+file 644 in as given
+file 644 d/a as given
+file 644 e/b as given
+== help (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/help.0/d:\x1e
+ 
+ a 
+ 
+~\x0b\x0b\x1b=7 ?\x1e                Cursor Movement\x1b=!0_______________
+  
+ f or w			forward (to the right) one word
+ b			backward (to the left) one word
+ j or down arrow		down
+~k or up arrow		up\x1b=)0Commands
+ 		________
+ 
+ l or right arrow	list and change to "cursored" directory
+ h or left arrow		list and change to directory "../"
+ 
+ L			give "long" format listing
+ 
+ :n			list the next item(s) given on the command line
+ :q			quit
+ 
+ ?<CR>			display help file
+ 
+ 
+~ \x08\x0b
+~Type <CR> to continue\x1edirectory /tmp/help.0/d:\x1bT\x1b=!0\x1bT
+ a
+~\x1bT
+~\x1bT
+~\x1bT
+~\x1bT\x1b=)0\x1bT
+~		\x1bT
+ 
+~\x1bT
+~\x1bT
+ 
+~\x1bT
+ 
+~\x1bT
+~\x1bT
+ 
+~\x1bT
+ 
+ 
+~?\x1bT\x1b=7o\x0d \x1e
+ 
+~\x1b=7 ?\x08 \x08\x1e
+ 
+~\x1b=7 :q\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+file 644 d/a as given
+== help (zeus)
+step 0 vls: exit=2
+ directory /tmp/help.0/d:
+ 
+ 
+ a 
+ 
+\ 22 lines more, as the 1 above over and over
+ ?		Cursor Movement
+ 		_______________
+ 
+ f or w			forward (to the right) one word
+ b			backward (to the left) one word
+ j or down arrow		down
+ k or up arrow		up
+ 
+ 
+ 		Commands
+ 		________
+ 
+ l or right arrow	list and change to "cursored" directory
+ h or left arrow		list and change to directory "../"
+ 
+ L			give "long" format listing
+ 
+ :n			list the next item(s) given on the command line
+ :q			quit
+ 
+ ?<CR>			display help file
+ 
+ 
+ 
+ Type <CR> to continue
+~\x0ddirectory /tmp/help.0/d:
+ 
+ a
+ 
+\ 19 lines more, as the 1 above over and over
+~?									       \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+~?\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+file 644 d/a as given
+== into (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/into.0/d:\x1e
+ 
+ a 	b 	sub/
+ 
+~\x0b\x0b		\x1e\x1bT
+ 
+~\x1bT\x1edirectory /tmp/into.0/d/sub:\x1e
+ 
+ x 	y 
+ 
+~\x0b\x0b\x1e\x1bT
+ 
+~\x1bT\x1edirectory /tmp/into.0/d:\x1e
+ 
+ a 	b 	sub/
+ 
+~\x1b="0\x1b=7 :q\x0d  \x1b="0\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+d 755 d/sub
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/sub/x as given
+file 644 d/sub/y as given
+== into (zeus)
+step 0 vls: exit=2
+ directory /tmp/into.0/d:
+ 
+ 
+ a 
+ 	
+ b 
+ 	
+ sub/
+ 
+ 
+ 	
+ 
+ 
+ 	
+~\x0ddirectory /tmp/into.0/d/sub:
+ 
+ 
+ x 
+ 	
+ y 
+ 
+ directory /tmp/into.0/d:
+ 
+ 
+ a 
+ 	
+ b 
+ 	
+ sub/
+ 
+ 
+ 		
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+ q
+ 		
+ 
+\ 21 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+d 755 d/sub
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/sub/x as given
+file 644 d/sub/y as given
+== list (wega)
+host 0: exit=0
+step 1 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/list.0/d:\x1e
+ 
+ a 	b*	c 	sub/
+ 
+~\x0b\x0b\x1b=7 :q\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+d 755 d/sub
+file 644 d/a as given
+file 755 d/b as given
+file 644 d/c as given
+file 644 d/sub/x as given
+== list (zeus)
+host 0: exit=0
+step 1 vls: exit=2
+ directory /tmp/list.0/d:
+ 
+ 
+ a 
+ 	
+ b*
+ 	
+ c 
+ 	
+ sub/
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+d 755 d/sub
+file 644 d/a as given
+file 755 d/b as given
+file 644 d/c as given
+file 644 d/sub/x as given
+== long (wega)
+host 0: exit=0
+step 1 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/long.0/d:\x1e
+ 
+ a 	b*
+ 
+~\x0b\x0b\x1b=7 -rw-r----- 1 doc\x1b=7;6 Mar 25  1983 a\x1e
+ 
+~	\x1b=7 b is not a directory\x1b=7;\x1bT\x1b="(\x1b=7 -rwsr-xr-x 1 doc    	  10 Dec 20 05:30 b\x1b="(\x1b=7 :\x1bTq\x0d  \x1b="(\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+file 640 d/a as given
+file 4755 d/b as given
+== long (zeus)
+host 0: exit=0
+step 1 vls: exit=2
+ directory /tmp/long.0/d:
+ 
+ 
+ a 
+ 	
+ b*
+ 
+\ 21 lines more, as the 1 above over and over
+~-rw-r----- 1 doc	   6 Mar 25  1983 a\x0d
+ 	
+ 
+\ 21 lines more, as the 1 above over and over
+~b is not a directory\x0d	
+ 
+\ 21 lines more, as the 1 above over and over
+~-rwsr-xr-x 1 doc	  10 Dec 20 02:30 b\x0d	
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+ q
+ 	
+ 
+\ 21 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+file 640 d/a as given
+file 4755 d/b as given
+== missing (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}\x1b=7 nosuch not found\x1e\x1b=7 \x1bT\x1edirectory /tmp/missing.0/d:\x1e
+ 
+ a 
+ 
+~\x0b\x0b\x1b=7 :q\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+file 644 d/a as given
+== missing (zeus)
+step 0 vls: exit=2
+ 
+\ 22 lines more, as the 1 above over and over
+~nosuch not found\x0ddirectory /tmp/missing.0/d:
+ 
+ 
+ a 
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+file 644 d/a as given
+== moves (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/moves.0/d:\x1e
+ 
+ a 	b 	c 
+ 
+~\x0b\x0b		\x0d	\x0d		\x0d		\x1b=7 :q\x0d  \x1b="0\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/c as given
+== moves (zeus)
+step 0 vls: exit=2
+ directory /tmp/moves.0/d:
+ 
+ 
+ a 
+ 	
+ b 
+ 	
+ c 
+ 
+ 
+ 	
+ 
+ 
+ 	
+ 
+ 
+~\x0d	
+ 
+~\x0d
+ 		
+\ 4 lines more, as the 3 above over and over
+\ 22 lines more, as the 1 above over and over
+ :
+ q
+ 		
+ 
+\ 21 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/c as given
+== noh (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/noh.0/d:\x1e
+ 
+ a 	b 
+ 
+~\x0b\x0b\x1b=7 :q\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+file 644 d/a as given
+file 644 d/b as given
+== noh (zeus)
+step 0 vls: exit=2
+ directory /tmp/noh.0/d:
+ 
+ 
+ a 
+ 	
+ b 
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+file 644 d/a as given
+file 644 d/b as given
+== notdir (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/notdir.0/d:\x1e
+ 
+ a 	sub/
+ 
+~\x0b\x0b\x1b=7 a is not a directory\x1e
+ 
+~\x1b=7 : \x1bT\x08q\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+d 755 d/sub
+file 644 d/a as given
+file 644 d/sub/x as given
+== notdir (zeus)
+step 0 vls: exit=2
+ directory /tmp/notdir.0/d:
+ 
+ 
+ a 
+ 	
+ sub/
+ 
+\ 21 lines more, as the 1 above over and over
+~a is not a directory\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+d 755 d/sub
+file 644 d/a as given
+file 644 d/sub/x as given
+== notty
+step 0 vls: exit=1
+ -- stderr
+ vls: standard output must be a tty
+== page (wega)
+host 0: exit=0
+step 1 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/page.0/d:\x1e
+ 
+ f00a 	f03a 	f06a 	f09a 	f12a 	f15a 	f18a 	f21a 	f24a 	f27a 
+ f00b 	f03b 	f06b 	f09b 	f12b 	f15b 	f18b 	f21b 	f24b 	f27b 
+ f00c 	f03c 	f06c 	f09c 	f12c 	f15c 	f18c 	f21c 	f24c 	f27c 
+ f00d 	f03d 	f06d 	f09d 	f12d 	f15d 	f18d 	f21d 	f24d 	f27d 
+ f00e 	f03e 	f06e 	f09e 	f12e 	f15e 	f18e 	f21e 	f24e 	f27e 
+ f00f 	f03f 	f06f 	f09f 	f12f 	f15f 	f18f 	f21f 	f24f 	f27f 
+ f00g 	f03g 	f06g 	f09g 	f12g 	f15g 	f18g 	f21g 	f24g 	f27g 
+ f00h 	f03h 	f06h 	f09h 	f12h 	f15h 	f18h 	f21h 	f24h 	f27h 
+ f01a 	f04a 	f07a 	f10a 	f13a 	f16a 	f19a 	f22a 	f25a 	f28a 
+ f01b 	f04b 	f07b 	f10b 	f13b 	f16b 	f19b 	f22b 	f25b 	f28b 
+ f01c 	f04c 	f07c 	f10c 	f13c 	f16c 	f19c 	f22c 	f25c 	f28c 
+ f01d 	f04d 	f07d 	f10d 	f13d 	f16d 	f19d 	f22d 	f25d 	f28d 
+ f01e 	f04e 	f07e 	f10e 	f13e 	f16e 	f19e 	f22e 	f25e 	f28e 
+ f01f 	f04f 	f07f 	f10f 	f13f 	f16f 	f19f 	f22f 	f25f 	f28f 
+ f01g 	f04g 	f07g 	f10g 	f13g 	f16g 	f19g 	f22g 	f25g 	f28g 
+ f01h 	f04h 	f07h 	f10h 	f13h 	f16h 	f19h 	f22h 	f25h 	f28h 
+ f02a 	f05a 	f08a 	f11a 	f14a 	f17a 	f20a 	f23a 	f26a 	f29a 
+ f02b 	f05b 	f08b 	f11b 	f14b 	f17b 	f20b 	f23b 	f26b 	f29b 
+ f02c 	f05c 	f08c 	f11c 	f14c 	f17c 	f20c 	f23c 	f26c 	f29c 
+ f02d 	f05d 	f08d 	f11d 	f14d 	f17d 	f20d 	f23d 	f26d 	f29d 
+ f02e 	f05e 	f08e 	f11e 	f14e 	f17e 	f20e 	f23e 	f26e 	f29e 
+~\x1e
+ 
+~\x1e\x1bT
+ 
+~\x1bT
+\ 19 lines more, as the 1 above over and over
+~\x1bT\x1e
+ 
+ f02f 	f05f 	f08f 	f11f 	f14f 	f17f 	f20f 	f23f 	f26f 	f29f 
+ f02g 	f05g 	f08g 	f11g 	f14g 	f17g 	f20g 	f23g 	f26g 	f29g 
+ f02h 	f05h 	f08h 	f11h 	f14h 	f17h 	f20h 	f23h 	f26h 	f29h 
+ 
+~\x1e
+ 
+~\x1b=7 Type ?<CR> for help\x1e
+ 
+~\x1b=7 :\x1bTq\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+file 644 d/f00a
+ 00
+file 644 d/f00b as d/f00a
+file 644 d/f00c as d/f00a
+file 644 d/f00d as d/f00a
+file 644 d/f00e as d/f00a
+file 644 d/f00f as d/f00a
+file 644 d/f00g as d/f00a
+file 644 d/f00h as d/f00a
+file 644 d/f01a
+ 01
+file 644 d/f01b as d/f01a
+file 644 d/f01c as d/f01a
+file 644 d/f01d as d/f01a
+file 644 d/f01e as d/f01a
+file 644 d/f01f as d/f01a
+file 644 d/f01g as d/f01a
+file 644 d/f01h as d/f01a
+file 644 d/f02a
+ 02
+file 644 d/f02b as d/f02a
+file 644 d/f02c as d/f02a
+file 644 d/f02d as d/f02a
+file 644 d/f02e as d/f02a
+file 644 d/f02f as d/f02a
+file 644 d/f02g as d/f02a
+file 644 d/f02h as d/f02a
+file 644 d/f03a
+ 03
+file 644 d/f03b as d/f03a
+file 644 d/f03c as d/f03a
+file 644 d/f03d as d/f03a
+file 644 d/f03e as d/f03a
+file 644 d/f03f as d/f03a
+file 644 d/f03g as d/f03a
+file 644 d/f03h as d/f03a
+file 644 d/f04a
+ 04
+file 644 d/f04b as d/f04a
+file 644 d/f04c as d/f04a
+file 644 d/f04d as d/f04a
+file 644 d/f04e as d/f04a
+file 644 d/f04f as d/f04a
+file 644 d/f04g as d/f04a
+file 644 d/f04h as d/f04a
+file 644 d/f05a
+ 05
+file 644 d/f05b as d/f05a
+file 644 d/f05c as d/f05a
+file 644 d/f05d as d/f05a
+file 644 d/f05e as d/f05a
+file 644 d/f05f as d/f05a
+file 644 d/f05g as d/f05a
+file 644 d/f05h as d/f05a
+file 644 d/f06a
+ 06
+file 644 d/f06b as d/f06a
+file 644 d/f06c as d/f06a
+file 644 d/f06d as d/f06a
+file 644 d/f06e as d/f06a
+file 644 d/f06f as d/f06a
+file 644 d/f06g as d/f06a
+file 644 d/f06h as d/f06a
+file 644 d/f07a
+ 07
+file 644 d/f07b as d/f07a
+file 644 d/f07c as d/f07a
+file 644 d/f07d as d/f07a
+file 644 d/f07e as d/f07a
+file 644 d/f07f as d/f07a
+file 644 d/f07g as d/f07a
+file 644 d/f07h as d/f07a
+file 644 d/f08a
+ 08
+file 644 d/f08b as d/f08a
+file 644 d/f08c as d/f08a
+file 644 d/f08d as d/f08a
+file 644 d/f08e as d/f08a
+file 644 d/f08f as d/f08a
+file 644 d/f08g as d/f08a
+file 644 d/f08h as d/f08a
+file 644 d/f09a
+ 09
+file 644 d/f09b as d/f09a
+file 644 d/f09c as d/f09a
+file 644 d/f09d as d/f09a
+file 644 d/f09e as d/f09a
+file 644 d/f09f as d/f09a
+file 644 d/f09g as d/f09a
+file 644 d/f09h as d/f09a
+file 644 d/f10a
+ 10
+file 644 d/f10b as d/f10a
+file 644 d/f10c as d/f10a
+file 644 d/f10d as d/f10a
+file 644 d/f10e as d/f10a
+file 644 d/f10f as d/f10a
+file 644 d/f10g as d/f10a
+file 644 d/f10h as d/f10a
+file 644 d/f11a
+ 11
+file 644 d/f11b as d/f11a
+file 644 d/f11c as d/f11a
+file 644 d/f11d as d/f11a
+file 644 d/f11e as d/f11a
+file 644 d/f11f as d/f11a
+file 644 d/f11g as d/f11a
+file 644 d/f11h as d/f11a
+file 644 d/f12a
+ 12
+file 644 d/f12b as d/f12a
+file 644 d/f12c as d/f12a
+file 644 d/f12d as d/f12a
+file 644 d/f12e as d/f12a
+file 644 d/f12f as d/f12a
+file 644 d/f12g as d/f12a
+file 644 d/f12h as d/f12a
+file 644 d/f13a
+ 13
+file 644 d/f13b as d/f13a
+file 644 d/f13c as d/f13a
+file 644 d/f13d as d/f13a
+file 644 d/f13e as d/f13a
+file 644 d/f13f as d/f13a
+file 644 d/f13g as d/f13a
+file 644 d/f13h as d/f13a
+file 644 d/f14a
+ 14
+file 644 d/f14b as d/f14a
+file 644 d/f14c as d/f14a
+file 644 d/f14d as d/f14a
+file 644 d/f14e as d/f14a
+file 644 d/f14f as d/f14a
+file 644 d/f14g as d/f14a
+file 644 d/f14h as d/f14a
+file 644 d/f15a
+ 15
+file 644 d/f15b as d/f15a
+file 644 d/f15c as d/f15a
+file 644 d/f15d as d/f15a
+file 644 d/f15e as d/f15a
+file 644 d/f15f as d/f15a
+file 644 d/f15g as d/f15a
+file 644 d/f15h as d/f15a
+file 644 d/f16a
+ 16
+file 644 d/f16b as d/f16a
+file 644 d/f16c as d/f16a
+file 644 d/f16d as d/f16a
+file 644 d/f16e as d/f16a
+file 644 d/f16f as d/f16a
+file 644 d/f16g as d/f16a
+file 644 d/f16h as d/f16a
+file 644 d/f17a
+ 17
+file 644 d/f17b as d/f17a
+file 644 d/f17c as d/f17a
+file 644 d/f17d as d/f17a
+file 644 d/f17e as d/f17a
+file 644 d/f17f as d/f17a
+file 644 d/f17g as d/f17a
+file 644 d/f17h as d/f17a
+file 644 d/f18a
+ 18
+file 644 d/f18b as d/f18a
+file 644 d/f18c as d/f18a
+file 644 d/f18d as d/f18a
+file 644 d/f18e as d/f18a
+file 644 d/f18f as d/f18a
+file 644 d/f18g as d/f18a
+file 644 d/f18h as d/f18a
+file 644 d/f19a
+ 19
+file 644 d/f19b as d/f19a
+file 644 d/f19c as d/f19a
+file 644 d/f19d as d/f19a
+file 644 d/f19e as d/f19a
+file 644 d/f19f as d/f19a
+file 644 d/f19g as d/f19a
+file 644 d/f19h as d/f19a
+file 644 d/f20a
+ 20
+file 644 d/f20b as d/f20a
+file 644 d/f20c as d/f20a
+file 644 d/f20d as d/f20a
+file 644 d/f20e as d/f20a
+file 644 d/f20f as d/f20a
+file 644 d/f20g as d/f20a
+file 644 d/f20h as d/f20a
+file 644 d/f21a
+ 21
+file 644 d/f21b as d/f21a
+file 644 d/f21c as d/f21a
+file 644 d/f21d as d/f21a
+file 644 d/f21e as d/f21a
+file 644 d/f21f as d/f21a
+file 644 d/f21g as d/f21a
+file 644 d/f21h as d/f21a
+file 644 d/f22a
+ 22
+file 644 d/f22b as d/f22a
+file 644 d/f22c as d/f22a
+file 644 d/f22d as d/f22a
+file 644 d/f22e as d/f22a
+file 644 d/f22f as d/f22a
+file 644 d/f22g as d/f22a
+file 644 d/f22h as d/f22a
+file 644 d/f23a
+ 23
+file 644 d/f23b as d/f23a
+file 644 d/f23c as d/f23a
+file 644 d/f23d as d/f23a
+file 644 d/f23e as d/f23a
+file 644 d/f23f as d/f23a
+file 644 d/f23g as d/f23a
+file 644 d/f23h as d/f23a
+file 644 d/f24a
+ 24
+file 644 d/f24b as d/f24a
+file 644 d/f24c as d/f24a
+file 644 d/f24d as d/f24a
+file 644 d/f24e as d/f24a
+file 644 d/f24f as d/f24a
+file 644 d/f24g as d/f24a
+file 644 d/f24h as d/f24a
+file 644 d/f25a
+ 25
+file 644 d/f25b as d/f25a
+file 644 d/f25c as d/f25a
+file 644 d/f25d as d/f25a
+file 644 d/f25e as d/f25a
+file 644 d/f25f as d/f25a
+file 644 d/f25g as d/f25a
+file 644 d/f25h as d/f25a
+file 644 d/f26a
+ 26
+file 644 d/f26b as d/f26a
+file 644 d/f26c as d/f26a
+file 644 d/f26d as d/f26a
+file 644 d/f26e as d/f26a
+file 644 d/f26f as d/f26a
+file 644 d/f26g as d/f26a
+file 644 d/f26h as d/f26a
+file 644 d/f27a
+ 27
+file 644 d/f27b as d/f27a
+file 644 d/f27c as d/f27a
+file 644 d/f27d as d/f27a
+file 644 d/f27e as d/f27a
+file 644 d/f27f as d/f27a
+file 644 d/f27g as d/f27a
+file 644 d/f27h as d/f27a
+file 644 d/f28a
+ 28
+file 644 d/f28b as d/f28a
+file 644 d/f28c as d/f28a
+file 644 d/f28d as d/f28a
+file 644 d/f28e as d/f28a
+file 644 d/f28f as d/f28a
+file 644 d/f28g as d/f28a
+file 644 d/f28h as d/f28a
+file 644 d/f29a
+ 29
+file 644 d/f29b as d/f29a
+file 644 d/f29c as d/f29a
+file 644 d/f29d as d/f29a
+file 644 d/f29e as d/f29a
+file 644 d/f29f as d/f29a
+file 644 d/f29g as d/f29a
+file 644 d/f29h as d/f29a
+== page (zeus)
+host 0: exit=0
+step 1 vls: exit=2
+ directory /tmp/page.0/d:
+ 
+ 
+ f00a 
+ 	
+ f03a 
+ 	
+ f06a 
+ 	
+ f09a 
+ 	
+ f12a 
+ 	
+ f15a 
+ 	
+ f18a 
+ 	
+ f21a 
+ 	
+ f24a 
+ 	
+ f27a 
+ 
+ f00b 
+ 	
+ f03b 
+ 	
+ f06b 
+ 	
+ f09b 
+ 	
+ f12b 
+ 	
+ f15b 
+ 	
+ f18b 
+ 	
+ f21b 
+ 	
+ f24b 
+ 	
+ f27b 
+ 
+ f00c 
+ 	
+ f03c 
+ 	
+ f06c 
+ 	
+ f09c 
+ 	
+ f12c 
+ 	
+ f15c 
+ 	
+ f18c 
+ 	
+ f21c 
+ 	
+ f24c 
+ 	
+ f27c 
+ 
+ f00d 
+ 	
+ f03d 
+ 	
+ f06d 
+ 	
+ f09d 
+ 	
+ f12d 
+ 	
+ f15d 
+ 	
+ f18d 
+ 	
+ f21d 
+ 	
+ f24d 
+ 	
+ f27d 
+ 
+ f00e 
+ 	
+ f03e 
+ 	
+ f06e 
+ 	
+ f09e 
+ 	
+ f12e 
+ 	
+ f15e 
+ 	
+ f18e 
+ 	
+ f21e 
+ 	
+ f24e 
+ 	
+ f27e 
+ 
+ f00f 
+ 	
+ f03f 
+ 	
+ f06f 
+ 	
+ f09f 
+ 	
+ f12f 
+ 	
+ f15f 
+ 	
+ f18f 
+ 	
+ f21f 
+ 	
+ f24f 
+ 	
+ f27f 
+ 
+ f00g 
+ 	
+ f03g 
+ 	
+ f06g 
+ 	
+ f09g 
+ 	
+ f12g 
+ 	
+ f15g 
+ 	
+ f18g 
+ 	
+ f21g 
+ 	
+ f24g 
+ 	
+ f27g 
+ 
+ f00h 
+ 	
+ f03h 
+ 	
+ f06h 
+ 	
+ f09h 
+ 	
+ f12h 
+ 	
+ f15h 
+ 	
+ f18h 
+ 	
+ f21h 
+ 	
+ f24h 
+ 	
+ f27h 
+ 
+ f01a 
+ 	
+ f04a 
+ 	
+ f07a 
+ 	
+ f10a 
+ 	
+ f13a 
+ 	
+ f16a 
+ 	
+ f19a 
+ 	
+ f22a 
+ 	
+ f25a 
+ 	
+ f28a 
+ 
+ f01b 
+ 	
+ f04b 
+ 	
+ f07b 
+ 	
+ f10b 
+ 	
+ f13b 
+ 	
+ f16b 
+ 	
+ f19b 
+ 	
+ f22b 
+ 	
+ f25b 
+ 	
+ f28b 
+ 
+ f01c 
+ 	
+ f04c 
+ 	
+ f07c 
+ 	
+ f10c 
+ 	
+ f13c 
+ 	
+ f16c 
+ 	
+ f19c 
+ 	
+ f22c 
+ 	
+ f25c 
+ 	
+ f28c 
+ 
+ f01d 
+ 	
+ f04d 
+ 	
+ f07d 
+ 	
+ f10d 
+ 	
+ f13d 
+ 	
+ f16d 
+ 	
+ f19d 
+ 	
+ f22d 
+ 	
+ f25d 
+ 	
+ f28d 
+ 
+ f01e 
+ 	
+ f04e 
+ 	
+ f07e 
+ 	
+ f10e 
+ 	
+ f13e 
+ 	
+ f16e 
+ 	
+ f19e 
+ 	
+ f22e 
+ 	
+ f25e 
+ 	
+ f28e 
+ 
+ f01f 
+ 	
+ f04f 
+ 	
+ f07f 
+ 	
+ f10f 
+ 	
+ f13f 
+ 	
+ f16f 
+ 	
+ f19f 
+ 	
+ f22f 
+ 	
+ f25f 
+ 	
+ f28f 
+ 
+ f01g 
+ 	
+ f04g 
+ 	
+ f07g 
+ 	
+ f10g 
+ 	
+ f13g 
+ 	
+ f16g 
+ 	
+ f19g 
+ 	
+ f22g 
+ 	
+ f25g 
+ 	
+ f28g 
+ 
+ f01h 
+ 	
+ f04h 
+ 	
+ f07h 
+ 	
+ f10h 
+ 	
+ f13h 
+ 	
+ f16h 
+ 	
+ f19h 
+ 	
+ f22h 
+ 	
+ f25h 
+ 	
+ f28h 
+ 
+ f02a 
+ 	
+ f05a 
+ 	
+ f08a 
+ 	
+ f11a 
+ 	
+ f14a 
+ 	
+ f17a 
+ 	
+ f20a 
+ 	
+ f23a 
+ 	
+ f26a 
+ 	
+ f29a 
+ 
+ f02b 
+ 	
+ f05b 
+ 	
+ f08b 
+ 	
+ f11b 
+ 	
+ f14b 
+ 	
+ f17b 
+ 	
+ f20b 
+ 	
+ f23b 
+ 	
+ f26b 
+ 	
+ f29b 
+ 
+ f02c 
+ 	
+ f05c 
+ 	
+ f08c 
+ 	
+ f11c 
+ 	
+ f14c 
+ 	
+ f17c 
+ 	
+ f20c 
+ 	
+ f23c 
+ 	
+ f26c 
+ 	
+ f29c 
+ 
+ f02d 
+ 	
+ f05d 
+ 	
+ f08d 
+ 	
+ f11d 
+ 	
+ f14d 
+ 	
+ f17d 
+ 	
+ f20d 
+ 	
+ f23d 
+ 	
+ f26d 
+ 	
+ f29d 
+ 
+ f02e 
+ 	
+ f05e 
+ 	
+ f08e 
+ 	
+ f11e 
+ 	
+ f14e 
+ 	
+ f17e 
+ 	
+ f20e 
+ 	
+ f23e 
+ 	
+ f26e 
+ 	
+ f29e 
+ 
+ f02f 
+ 	
+ f05f 
+ 	
+ f08f 
+ 	
+ f11f 
+ 	
+ f14f 
+ 	
+ f17f 
+ 	
+ f20f 
+ 	
+ f23f 
+ 	
+ f26f 
+ 	
+ f29f 
+ 
+ f02g 
+ 	
+ f05g 
+ 	
+ f08g 
+ 	
+ f11g 
+ 	
+ f14g 
+ 	
+ f17g 
+ 	
+ f20g 
+ 	
+ f23g 
+ 	
+ f26g 
+ 	
+ f29g 
+ 
+ f02h 
+ 	
+ f05h 
+ 	
+ f08h 
+ 	
+ f11h 
+ 	
+ f14h 
+ 	
+ f17h 
+ 	
+ f20h 
+ 	
+ f23h 
+ 	
+ f26h 
+ 	
+ f29h 
+ 
+\ 21 lines more, as the 1 above over and over
+~Type ?<CR> for help\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+file 644 d/f00a
+ 00
+file 644 d/f00b as d/f00a
+file 644 d/f00c as d/f00a
+file 644 d/f00d as d/f00a
+file 644 d/f00e as d/f00a
+file 644 d/f00f as d/f00a
+file 644 d/f00g as d/f00a
+file 644 d/f00h as d/f00a
+file 644 d/f01a
+ 01
+file 644 d/f01b as d/f01a
+file 644 d/f01c as d/f01a
+file 644 d/f01d as d/f01a
+file 644 d/f01e as d/f01a
+file 644 d/f01f as d/f01a
+file 644 d/f01g as d/f01a
+file 644 d/f01h as d/f01a
+file 644 d/f02a
+ 02
+file 644 d/f02b as d/f02a
+file 644 d/f02c as d/f02a
+file 644 d/f02d as d/f02a
+file 644 d/f02e as d/f02a
+file 644 d/f02f as d/f02a
+file 644 d/f02g as d/f02a
+file 644 d/f02h as d/f02a
+file 644 d/f03a
+ 03
+file 644 d/f03b as d/f03a
+file 644 d/f03c as d/f03a
+file 644 d/f03d as d/f03a
+file 644 d/f03e as d/f03a
+file 644 d/f03f as d/f03a
+file 644 d/f03g as d/f03a
+file 644 d/f03h as d/f03a
+file 644 d/f04a
+ 04
+file 644 d/f04b as d/f04a
+file 644 d/f04c as d/f04a
+file 644 d/f04d as d/f04a
+file 644 d/f04e as d/f04a
+file 644 d/f04f as d/f04a
+file 644 d/f04g as d/f04a
+file 644 d/f04h as d/f04a
+file 644 d/f05a
+ 05
+file 644 d/f05b as d/f05a
+file 644 d/f05c as d/f05a
+file 644 d/f05d as d/f05a
+file 644 d/f05e as d/f05a
+file 644 d/f05f as d/f05a
+file 644 d/f05g as d/f05a
+file 644 d/f05h as d/f05a
+file 644 d/f06a
+ 06
+file 644 d/f06b as d/f06a
+file 644 d/f06c as d/f06a
+file 644 d/f06d as d/f06a
+file 644 d/f06e as d/f06a
+file 644 d/f06f as d/f06a
+file 644 d/f06g as d/f06a
+file 644 d/f06h as d/f06a
+file 644 d/f07a
+ 07
+file 644 d/f07b as d/f07a
+file 644 d/f07c as d/f07a
+file 644 d/f07d as d/f07a
+file 644 d/f07e as d/f07a
+file 644 d/f07f as d/f07a
+file 644 d/f07g as d/f07a
+file 644 d/f07h as d/f07a
+file 644 d/f08a
+ 08
+file 644 d/f08b as d/f08a
+file 644 d/f08c as d/f08a
+file 644 d/f08d as d/f08a
+file 644 d/f08e as d/f08a
+file 644 d/f08f as d/f08a
+file 644 d/f08g as d/f08a
+file 644 d/f08h as d/f08a
+file 644 d/f09a
+ 09
+file 644 d/f09b as d/f09a
+file 644 d/f09c as d/f09a
+file 644 d/f09d as d/f09a
+file 644 d/f09e as d/f09a
+file 644 d/f09f as d/f09a
+file 644 d/f09g as d/f09a
+file 644 d/f09h as d/f09a
+file 644 d/f10a
+ 10
+file 644 d/f10b as d/f10a
+file 644 d/f10c as d/f10a
+file 644 d/f10d as d/f10a
+file 644 d/f10e as d/f10a
+file 644 d/f10f as d/f10a
+file 644 d/f10g as d/f10a
+file 644 d/f10h as d/f10a
+file 644 d/f11a
+ 11
+file 644 d/f11b as d/f11a
+file 644 d/f11c as d/f11a
+file 644 d/f11d as d/f11a
+file 644 d/f11e as d/f11a
+file 644 d/f11f as d/f11a
+file 644 d/f11g as d/f11a
+file 644 d/f11h as d/f11a
+file 644 d/f12a
+ 12
+file 644 d/f12b as d/f12a
+file 644 d/f12c as d/f12a
+file 644 d/f12d as d/f12a
+file 644 d/f12e as d/f12a
+file 644 d/f12f as d/f12a
+file 644 d/f12g as d/f12a
+file 644 d/f12h as d/f12a
+file 644 d/f13a
+ 13
+file 644 d/f13b as d/f13a
+file 644 d/f13c as d/f13a
+file 644 d/f13d as d/f13a
+file 644 d/f13e as d/f13a
+file 644 d/f13f as d/f13a
+file 644 d/f13g as d/f13a
+file 644 d/f13h as d/f13a
+file 644 d/f14a
+ 14
+file 644 d/f14b as d/f14a
+file 644 d/f14c as d/f14a
+file 644 d/f14d as d/f14a
+file 644 d/f14e as d/f14a
+file 644 d/f14f as d/f14a
+file 644 d/f14g as d/f14a
+file 644 d/f14h as d/f14a
+file 644 d/f15a
+ 15
+file 644 d/f15b as d/f15a
+file 644 d/f15c as d/f15a
+file 644 d/f15d as d/f15a
+file 644 d/f15e as d/f15a
+file 644 d/f15f as d/f15a
+file 644 d/f15g as d/f15a
+file 644 d/f15h as d/f15a
+file 644 d/f16a
+ 16
+file 644 d/f16b as d/f16a
+file 644 d/f16c as d/f16a
+file 644 d/f16d as d/f16a
+file 644 d/f16e as d/f16a
+file 644 d/f16f as d/f16a
+file 644 d/f16g as d/f16a
+file 644 d/f16h as d/f16a
+file 644 d/f17a
+ 17
+file 644 d/f17b as d/f17a
+file 644 d/f17c as d/f17a
+file 644 d/f17d as d/f17a
+file 644 d/f17e as d/f17a
+file 644 d/f17f as d/f17a
+file 644 d/f17g as d/f17a
+file 644 d/f17h as d/f17a
+file 644 d/f18a
+ 18
+file 644 d/f18b as d/f18a
+file 644 d/f18c as d/f18a
+file 644 d/f18d as d/f18a
+file 644 d/f18e as d/f18a
+file 644 d/f18f as d/f18a
+file 644 d/f18g as d/f18a
+file 644 d/f18h as d/f18a
+file 644 d/f19a
+ 19
+file 644 d/f19b as d/f19a
+file 644 d/f19c as d/f19a
+file 644 d/f19d as d/f19a
+file 644 d/f19e as d/f19a
+file 644 d/f19f as d/f19a
+file 644 d/f19g as d/f19a
+file 644 d/f19h as d/f19a
+file 644 d/f20a
+ 20
+file 644 d/f20b as d/f20a
+file 644 d/f20c as d/f20a
+file 644 d/f20d as d/f20a
+file 644 d/f20e as d/f20a
+file 644 d/f20f as d/f20a
+file 644 d/f20g as d/f20a
+file 644 d/f20h as d/f20a
+file 644 d/f21a
+ 21
+file 644 d/f21b as d/f21a
+file 644 d/f21c as d/f21a
+file 644 d/f21d as d/f21a
+file 644 d/f21e as d/f21a
+file 644 d/f21f as d/f21a
+file 644 d/f21g as d/f21a
+file 644 d/f21h as d/f21a
+file 644 d/f22a
+ 22
+file 644 d/f22b as d/f22a
+file 644 d/f22c as d/f22a
+file 644 d/f22d as d/f22a
+file 644 d/f22e as d/f22a
+file 644 d/f22f as d/f22a
+file 644 d/f22g as d/f22a
+file 644 d/f22h as d/f22a
+file 644 d/f23a
+ 23
+file 644 d/f23b as d/f23a
+file 644 d/f23c as d/f23a
+file 644 d/f23d as d/f23a
+file 644 d/f23e as d/f23a
+file 644 d/f23f as d/f23a
+file 644 d/f23g as d/f23a
+file 644 d/f23h as d/f23a
+file 644 d/f24a
+ 24
+file 644 d/f24b as d/f24a
+file 644 d/f24c as d/f24a
+file 644 d/f24d as d/f24a
+file 644 d/f24e as d/f24a
+file 644 d/f24f as d/f24a
+file 644 d/f24g as d/f24a
+file 644 d/f24h as d/f24a
+file 644 d/f25a
+ 25
+file 644 d/f25b as d/f25a
+file 644 d/f25c as d/f25a
+file 644 d/f25d as d/f25a
+file 644 d/f25e as d/f25a
+file 644 d/f25f as d/f25a
+file 644 d/f25g as d/f25a
+file 644 d/f25h as d/f25a
+file 644 d/f26a
+ 26
+file 644 d/f26b as d/f26a
+file 644 d/f26c as d/f26a
+file 644 d/f26d as d/f26a
+file 644 d/f26e as d/f26a
+file 644 d/f26f as d/f26a
+file 644 d/f26g as d/f26a
+file 644 d/f26h as d/f26a
+file 644 d/f27a
+ 27
+file 644 d/f27b as d/f27a
+file 644 d/f27c as d/f27a
+file 644 d/f27d as d/f27a
+file 644 d/f27e as d/f27a
+file 644 d/f27f as d/f27a
+file 644 d/f27g as d/f27a
+file 644 d/f27h as d/f27a
+file 644 d/f28a
+ 28
+file 644 d/f28b as d/f28a
+file 644 d/f28c as d/f28a
+file 644 d/f28d as d/f28a
+file 644 d/f28e as d/f28a
+file 644 d/f28f as d/f28a
+file 644 d/f28g as d/f28a
+file 644 d/f28h as d/f28a
+file 644 d/f29a
+ 29
+file 644 d/f29b as d/f29a
+file 644 d/f29c as d/f29a
+file 644 d/f29d as d/f29a
+file 644 d/f29e as d/f29a
+file 644 d/f29f as d/f29a
+file 644 d/f29g as d/f29a
+file 644 d/f29h as d/f29a
+== pagel (wega)
+host 0: exit=0
+step 1 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/pagel.0/d:\x1e
+ 
+ f00a/	f03a/	f06a/	f09a/	f12a/	f15a/	f18a/	f21a/	f24a/	f27a/
+ f00b/	f03b/	f06b/	f09b/	f12b/	f15b/	f18b/	f21b/	f24b/	f27b/
+ f00c/	f03c/	f06c/	f09c/	f12c/	f15c/	f18c/	f21c/	f24c/	f27c/
+ f00d/	f03d/	f06d/	f09d/	f12d/	f15d/	f18d/	f21d/	f24d/	f27d/
+ f00e/	f03e/	f06e/	f09e/	f12e/	f15e/	f18e/	f21e/	f24e/	f27e/
+ f00f/	f03f/	f06f/	f09f/	f12f/	f15f/	f18f/	f21f/	f24f/	f27f/
+ f00g/	f03g/	f06g/	f09g/	f12g/	f15g/	f18g/	f21g/	f24g/	f27g/
+ f00h/	f03h/	f06h/	f09h/	f12h/	f15h/	f18h/	f21h/	f24h/	f27h/
+ f01a/	f04a/	f07a/	f10a/	f13a/	f16a/	f19a/	f22a/	f25a/	f28a/
+ f01b/	f04b/	f07b/	f10b/	f13b/	f16b/	f19b/	f22b/	f25b/	f28b/
+ f01c/	f04c/	f07c/	f10c/	f13c/	f16c/	f19c/	f22c/	f25c/	f28c/
+ f01d/	f04d/	f07d/	f10d/	f13d/	f16d/	f19d/	f22d/	f25d/	f28d/
+ f01e/	f04e/	f07e/	f10e/	f13e/	f16e/	f19e/	f22e/	f25e/	f28e/
+ f01f/	f04f/	f07f/	f10f/	f13f/	f16f/	f19f/	f22f/	f25f/	f28f/
+ f01g/	f04g/	f07g/	f10g/	f13g/	f16g/	f19g/	f22g/	f25g/	f28g/
+ f01h/	f04h/	f07h/	f10h/	f13h/	f16h/	f19h/	f22h/	f25h/	f28h/
+ f02a/	f05a/	f08a/	f11a/	f14a/	f17a/	f20a/	f23a/	f26a/	f29a/
+ f02b/	f05b/	f08b/	f11b/	f14b/	f17b/	f20b/	f23b/	f26b/	f29b/
+ f02c/	f05c/	f08c/	f11c/	f14c/	f17c/	f20c/	f23c/	f26c/	f29c/
+ f02d/	f05d/	f08d/	f11d/	f14d/	f17d/	f20d/	f23d/	f26d/	f29d/
+ f02e/	f05e/	f08e/	f11e/	f14e/	f17e/	f20e/	f23e/	f26e/	f29e/
+~\x1e
+ 
+~\x1e\x1bT
+ 
+~\x1bT
+\ 19 lines more, as the 1 above over and over
+~\x1bT\x1edirectory /tmp/pagel.0/d/f00a:\x1e
+ 
+~\x1b=7 Directory is empty\x1e
+ 
+ 
+~\x0b\x1b=7 Type ?<CR> for help\x1e
+ 
+~\x1e\x1bT\x1b=7 \x1bT\x1edirectory /tmp/pagel.0/d:\x1e
+ 
+ f00a/	f03a/	f06a/	f09a/	f12a/	f15a/	f18a/	f21a/	f24a/	f27a/
+ f00b/	f03b/	f06b/	f09b/	f12b/	f15b/	f18b/	f21b/	f24b/	f27b/
+ f00c/	f03c/	f06c/	f09c/	f12c/	f15c/	f18c/	f21c/	f24c/	f27c/
+ f00d/	f03d/	f06d/	f09d/	f12d/	f15d/	f18d/	f21d/	f24d/	f27d/
+ f00e/	f03e/	f06e/	f09e/	f12e/	f15e/	f18e/	f21e/	f24e/	f27e/
+ f00f/	f03f/	f06f/	f09f/	f12f/	f15f/	f18f/	f21f/	f24f/	f27f/
+ f00g/	f03g/	f06g/	f09g/	f12g/	f15g/	f18g/	f21g/	f24g/	f27g/
+ f00h/	f03h/	f06h/	f09h/	f12h/	f15h/	f18h/	f21h/	f24h/	f27h/
+ f01a/	f04a/	f07a/	f10a/	f13a/	f16a/	f19a/	f22a/	f25a/	f28a/
+ f01b/	f04b/	f07b/	f10b/	f13b/	f16b/	f19b/	f22b/	f25b/	f28b/
+ f01c/	f04c/	f07c/	f10c/	f13c/	f16c/	f19c/	f22c/	f25c/	f28c/
+ f01d/	f04d/	f07d/	f10d/	f13d/	f16d/	f19d/	f22d/	f25d/	f28d/
+ f01e/	f04e/	f07e/	f10e/	f13e/	f16e/	f19e/	f22e/	f25e/	f28e/
+ f01f/	f04f/	f07f/	f10f/	f13f/	f16f/	f19f/	f22f/	f25f/	f28f/
+ f01g/	f04g/	f07g/	f10g/	f13g/	f16g/	f19g/	f22g/	f25g/	f28g/
+ f01h/	f04h/	f07h/	f10h/	f13h/	f16h/	f19h/	f22h/	f25h/	f28h/
+ f02a/	f05a/	f08a/	f11a/	f14a/	f17a/	f20a/	f23a/	f26a/	f29a/
+ f02b/	f05b/	f08b/	f11b/	f14b/	f17b/	f20b/	f23b/	f26b/	f29b/
+ f02c/	f05c/	f08c/	f11c/	f14c/	f17c/	f20c/	f23c/	f26c/	f29c/
+ f02d/	f05d/	f08d/	f11d/	f14d/	f17d/	f20d/	f23d/	f26d/	f29d/
+ f02e/	f05e/	f08e/	f11e/	f14e/	f17e/	f20e/	f23e/	f26e/	f29e/
+~\x1e
+ 
+~\x1b=7 :q\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+d 755 d
+file 644 in as given
+d 755 d/f00a
+d 755 d/f00b
+d 755 d/f00c
+d 755 d/f00d
+d 755 d/f00e
+d 755 d/f00f
+d 755 d/f00g
+d 755 d/f00h
+d 755 d/f01a
+d 755 d/f01b
+d 755 d/f01c
+d 755 d/f01d
+d 755 d/f01e
+d 755 d/f01f
+d 755 d/f01g
+d 755 d/f01h
+d 755 d/f02a
+d 755 d/f02b
+d 755 d/f02c
+d 755 d/f02d
+d 755 d/f02e
+d 755 d/f02f
+d 755 d/f02g
+d 755 d/f02h
+d 755 d/f03a
+d 755 d/f03b
+d 755 d/f03c
+d 755 d/f03d
+d 755 d/f03e
+d 755 d/f03f
+d 755 d/f03g
+d 755 d/f03h
+d 755 d/f04a
+d 755 d/f04b
+d 755 d/f04c
+d 755 d/f04d
+d 755 d/f04e
+d 755 d/f04f
+d 755 d/f04g
+d 755 d/f04h
+d 755 d/f05a
+d 755 d/f05b
+d 755 d/f05c
+d 755 d/f05d
+d 755 d/f05e
+d 755 d/f05f
+d 755 d/f05g
+d 755 d/f05h
+d 755 d/f06a
+d 755 d/f06b
+d 755 d/f06c
+d 755 d/f06d
+d 755 d/f06e
+d 755 d/f06f
+d 755 d/f06g
+d 755 d/f06h
+d 755 d/f07a
+d 755 d/f07b
+d 755 d/f07c
+d 755 d/f07d
+d 755 d/f07e
+d 755 d/f07f
+d 755 d/f07g
+d 755 d/f07h
+d 755 d/f08a
+d 755 d/f08b
+d 755 d/f08c
+d 755 d/f08d
+d 755 d/f08e
+d 755 d/f08f
+d 755 d/f08g
+d 755 d/f08h
+d 755 d/f09a
+d 755 d/f09b
+d 755 d/f09c
+d 755 d/f09d
+d 755 d/f09e
+d 755 d/f09f
+d 755 d/f09g
+d 755 d/f09h
+d 755 d/f10a
+d 755 d/f10b
+d 755 d/f10c
+d 755 d/f10d
+d 755 d/f10e
+d 755 d/f10f
+d 755 d/f10g
+d 755 d/f10h
+d 755 d/f11a
+d 755 d/f11b
+d 755 d/f11c
+d 755 d/f11d
+d 755 d/f11e
+d 755 d/f11f
+d 755 d/f11g
+d 755 d/f11h
+d 755 d/f12a
+d 755 d/f12b
+d 755 d/f12c
+d 755 d/f12d
+d 755 d/f12e
+d 755 d/f12f
+d 755 d/f12g
+d 755 d/f12h
+d 755 d/f13a
+d 755 d/f13b
+d 755 d/f13c
+d 755 d/f13d
+d 755 d/f13e
+d 755 d/f13f
+d 755 d/f13g
+d 755 d/f13h
+d 755 d/f14a
+d 755 d/f14b
+d 755 d/f14c
+d 755 d/f14d
+d 755 d/f14e
+d 755 d/f14f
+d 755 d/f14g
+d 755 d/f14h
+d 755 d/f15a
+d 755 d/f15b
+d 755 d/f15c
+d 755 d/f15d
+d 755 d/f15e
+d 755 d/f15f
+d 755 d/f15g
+d 755 d/f15h
+d 755 d/f16a
+d 755 d/f16b
+d 755 d/f16c
+d 755 d/f16d
+d 755 d/f16e
+d 755 d/f16f
+d 755 d/f16g
+d 755 d/f16h
+d 755 d/f17a
+d 755 d/f17b
+d 755 d/f17c
+d 755 d/f17d
+d 755 d/f17e
+d 755 d/f17f
+d 755 d/f17g
+d 755 d/f17h
+d 755 d/f18a
+d 755 d/f18b
+d 755 d/f18c
+d 755 d/f18d
+d 755 d/f18e
+d 755 d/f18f
+d 755 d/f18g
+d 755 d/f18h
+d 755 d/f19a
+d 755 d/f19b
+d 755 d/f19c
+d 755 d/f19d
+d 755 d/f19e
+d 755 d/f19f
+d 755 d/f19g
+d 755 d/f19h
+d 755 d/f20a
+d 755 d/f20b
+d 755 d/f20c
+d 755 d/f20d
+d 755 d/f20e
+d 755 d/f20f
+d 755 d/f20g
+d 755 d/f20h
+d 755 d/f21a
+d 755 d/f21b
+d 755 d/f21c
+d 755 d/f21d
+d 755 d/f21e
+d 755 d/f21f
+d 755 d/f21g
+d 755 d/f21h
+d 755 d/f22a
+d 755 d/f22b
+d 755 d/f22c
+d 755 d/f22d
+d 755 d/f22e
+d 755 d/f22f
+d 755 d/f22g
+d 755 d/f22h
+d 755 d/f23a
+d 755 d/f23b
+d 755 d/f23c
+d 755 d/f23d
+d 755 d/f23e
+d 755 d/f23f
+d 755 d/f23g
+d 755 d/f23h
+d 755 d/f24a
+d 755 d/f24b
+d 755 d/f24c
+d 755 d/f24d
+d 755 d/f24e
+d 755 d/f24f
+d 755 d/f24g
+d 755 d/f24h
+d 755 d/f25a
+d 755 d/f25b
+d 755 d/f25c
+d 755 d/f25d
+d 755 d/f25e
+d 755 d/f25f
+d 755 d/f25g
+d 755 d/f25h
+d 755 d/f26a
+d 755 d/f26b
+d 755 d/f26c
+d 755 d/f26d
+d 755 d/f26e
+d 755 d/f26f
+d 755 d/f26g
+d 755 d/f26h
+d 755 d/f27a
+d 755 d/f27b
+d 755 d/f27c
+d 755 d/f27d
+d 755 d/f27e
+d 755 d/f27f
+d 755 d/f27g
+d 755 d/f27h
+d 755 d/f28a
+d 755 d/f28b
+d 755 d/f28c
+d 755 d/f28d
+d 755 d/f28e
+d 755 d/f28f
+d 755 d/f28g
+d 755 d/f28h
+d 755 d/f29a
+d 755 d/f29b
+d 755 d/f29c
+d 755 d/f29d
+d 755 d/f29e
+d 755 d/f29f
+d 755 d/f29g
+d 755 d/f29h
+== pagel (zeus)
+host 0: exit=0
+step 1 vls: exit=2
+ directory /tmp/pagel.0/d:
+ 
+ 
+ f00a/
+ 	
+ f03a/
+ 	
+ f06a/
+ 	
+ f09a/
+ 	
+ f12a/
+ 	
+ f15a/
+ 	
+ f18a/
+ 	
+ f21a/
+ 	
+ f24a/
+ 	
+ f27a/
+ 
+ f00b/
+ 	
+ f03b/
+ 	
+ f06b/
+ 	
+ f09b/
+ 	
+ f12b/
+ 	
+ f15b/
+ 	
+ f18b/
+ 	
+ f21b/
+ 	
+ f24b/
+ 	
+ f27b/
+ 
+ f00c/
+ 	
+ f03c/
+ 	
+ f06c/
+ 	
+ f09c/
+ 	
+ f12c/
+ 	
+ f15c/
+ 	
+ f18c/
+ 	
+ f21c/
+ 	
+ f24c/
+ 	
+ f27c/
+ 
+ f00d/
+ 	
+ f03d/
+ 	
+ f06d/
+ 	
+ f09d/
+ 	
+ f12d/
+ 	
+ f15d/
+ 	
+ f18d/
+ 	
+ f21d/
+ 	
+ f24d/
+ 	
+ f27d/
+ 
+ f00e/
+ 	
+ f03e/
+ 	
+ f06e/
+ 	
+ f09e/
+ 	
+ f12e/
+ 	
+ f15e/
+ 	
+ f18e/
+ 	
+ f21e/
+ 	
+ f24e/
+ 	
+ f27e/
+ 
+ f00f/
+ 	
+ f03f/
+ 	
+ f06f/
+ 	
+ f09f/
+ 	
+ f12f/
+ 	
+ f15f/
+ 	
+ f18f/
+ 	
+ f21f/
+ 	
+ f24f/
+ 	
+ f27f/
+ 
+ f00g/
+ 	
+ f03g/
+ 	
+ f06g/
+ 	
+ f09g/
+ 	
+ f12g/
+ 	
+ f15g/
+ 	
+ f18g/
+ 	
+ f21g/
+ 	
+ f24g/
+ 	
+ f27g/
+ 
+ f00h/
+ 	
+ f03h/
+ 	
+ f06h/
+ 	
+ f09h/
+ 	
+ f12h/
+ 	
+ f15h/
+ 	
+ f18h/
+ 	
+ f21h/
+ 	
+ f24h/
+ 	
+ f27h/
+ 
+ f01a/
+ 	
+ f04a/
+ 	
+ f07a/
+ 	
+ f10a/
+ 	
+ f13a/
+ 	
+ f16a/
+ 	
+ f19a/
+ 	
+ f22a/
+ 	
+ f25a/
+ 	
+ f28a/
+ 
+ f01b/
+ 	
+ f04b/
+ 	
+ f07b/
+ 	
+ f10b/
+ 	
+ f13b/
+ 	
+ f16b/
+ 	
+ f19b/
+ 	
+ f22b/
+ 	
+ f25b/
+ 	
+ f28b/
+ 
+ f01c/
+ 	
+ f04c/
+ 	
+ f07c/
+ 	
+ f10c/
+ 	
+ f13c/
+ 	
+ f16c/
+ 	
+ f19c/
+ 	
+ f22c/
+ 	
+ f25c/
+ 	
+ f28c/
+ 
+ f01d/
+ 	
+ f04d/
+ 	
+ f07d/
+ 	
+ f10d/
+ 	
+ f13d/
+ 	
+ f16d/
+ 	
+ f19d/
+ 	
+ f22d/
+ 	
+ f25d/
+ 	
+ f28d/
+ 
+ f01e/
+ 	
+ f04e/
+ 	
+ f07e/
+ 	
+ f10e/
+ 	
+ f13e/
+ 	
+ f16e/
+ 	
+ f19e/
+ 	
+ f22e/
+ 	
+ f25e/
+ 	
+ f28e/
+ 
+ f01f/
+ 	
+ f04f/
+ 	
+ f07f/
+ 	
+ f10f/
+ 	
+ f13f/
+ 	
+ f16f/
+ 	
+ f19f/
+ 	
+ f22f/
+ 	
+ f25f/
+ 	
+ f28f/
+ 
+ f01g/
+ 	
+ f04g/
+ 	
+ f07g/
+ 	
+ f10g/
+ 	
+ f13g/
+ 	
+ f16g/
+ 	
+ f19g/
+ 	
+ f22g/
+ 	
+ f25g/
+ 	
+ f28g/
+ 
+ f01h/
+ 	
+ f04h/
+ 	
+ f07h/
+ 	
+ f10h/
+ 	
+ f13h/
+ 	
+ f16h/
+ 	
+ f19h/
+ 	
+ f22h/
+ 	
+ f25h/
+ 	
+ f28h/
+ 
+ f02a/
+ 	
+ f05a/
+ 	
+ f08a/
+ 	
+ f11a/
+ 	
+ f14a/
+ 	
+ f17a/
+ 	
+ f20a/
+ 	
+ f23a/
+ 	
+ f26a/
+ 	
+ f29a/
+ 
+ f02b/
+ 	
+ f05b/
+ 	
+ f08b/
+ 	
+ f11b/
+ 	
+ f14b/
+ 	
+ f17b/
+ 	
+ f20b/
+ 	
+ f23b/
+ 	
+ f26b/
+ 	
+ f29b/
+ 
+ f02c/
+ 	
+ f05c/
+ 	
+ f08c/
+ 	
+ f11c/
+ 	
+ f14c/
+ 	
+ f17c/
+ 	
+ f20c/
+ 	
+ f23c/
+ 	
+ f26c/
+ 	
+ f29c/
+ 
+ f02d/
+ 	
+ f05d/
+ 	
+ f08d/
+ 	
+ f11d/
+ 	
+ f14d/
+ 	
+ f17d/
+ 	
+ f20d/
+ 	
+ f23d/
+ 	
+ f26d/
+ 	
+ f29d/
+ 
+ f02e/
+ 	
+ f05e/
+ 	
+ f08e/
+ 	
+ f11e/
+ 	
+ f14e/
+ 	
+ f17e/
+ 	
+ f20e/
+ 	
+ f23e/
+ 	
+ f26e/
+ 	
+ f29e/
+ directory /tmp/pagel.0/d/f00a:
+ 
+\ 21 lines more, as the 1 above over and over
+~Directory is empty\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+~Type ?<CR> for help\x0ddirectory /tmp/pagel.0/d:
+ 
+ 
+ f00a/
+ 	
+ f03a/
+ 	
+ f06a/
+ 	
+ f09a/
+ 	
+ f12a/
+ 	
+ f15a/
+ 	
+ f18a/
+ 	
+ f21a/
+ 	
+ f24a/
+ 	
+ f27a/
+ 
+ f00b/
+ 	
+ f03b/
+ 	
+ f06b/
+ 	
+ f09b/
+ 	
+ f12b/
+ 	
+ f15b/
+ 	
+ f18b/
+ 	
+ f21b/
+ 	
+ f24b/
+ 	
+ f27b/
+ 
+ f00c/
+ 	
+ f03c/
+ 	
+ f06c/
+ 	
+ f09c/
+ 	
+ f12c/
+ 	
+ f15c/
+ 	
+ f18c/
+ 	
+ f21c/
+ 	
+ f24c/
+ 	
+ f27c/
+ 
+ f00d/
+ 	
+ f03d/
+ 	
+ f06d/
+ 	
+ f09d/
+ 	
+ f12d/
+ 	
+ f15d/
+ 	
+ f18d/
+ 	
+ f21d/
+ 	
+ f24d/
+ 	
+ f27d/
+ 
+ f00e/
+ 	
+ f03e/
+ 	
+ f06e/
+ 	
+ f09e/
+ 	
+ f12e/
+ 	
+ f15e/
+ 	
+ f18e/
+ 	
+ f21e/
+ 	
+ f24e/
+ 	
+ f27e/
+ 
+ f00f/
+ 	
+ f03f/
+ 	
+ f06f/
+ 	
+ f09f/
+ 	
+ f12f/
+ 	
+ f15f/
+ 	
+ f18f/
+ 	
+ f21f/
+ 	
+ f24f/
+ 	
+ f27f/
+ 
+ f00g/
+ 	
+ f03g/
+ 	
+ f06g/
+ 	
+ f09g/
+ 	
+ f12g/
+ 	
+ f15g/
+ 	
+ f18g/
+ 	
+ f21g/
+ 	
+ f24g/
+ 	
+ f27g/
+ 
+ f00h/
+ 	
+ f03h/
+ 	
+ f06h/
+ 	
+ f09h/
+ 	
+ f12h/
+ 	
+ f15h/
+ 	
+ f18h/
+ 	
+ f21h/
+ 	
+ f24h/
+ 	
+ f27h/
+ 
+ f01a/
+ 	
+ f04a/
+ 	
+ f07a/
+ 	
+ f10a/
+ 	
+ f13a/
+ 	
+ f16a/
+ 	
+ f19a/
+ 	
+ f22a/
+ 	
+ f25a/
+ 	
+ f28a/
+ 
+ f01b/
+ 	
+ f04b/
+ 	
+ f07b/
+ 	
+ f10b/
+ 	
+ f13b/
+ 	
+ f16b/
+ 	
+ f19b/
+ 	
+ f22b/
+ 	
+ f25b/
+ 	
+ f28b/
+ 
+ f01c/
+ 	
+ f04c/
+ 	
+ f07c/
+ 	
+ f10c/
+ 	
+ f13c/
+ 	
+ f16c/
+ 	
+ f19c/
+ 	
+ f22c/
+ 	
+ f25c/
+ 	
+ f28c/
+ 
+ f01d/
+ 	
+ f04d/
+ 	
+ f07d/
+ 	
+ f10d/
+ 	
+ f13d/
+ 	
+ f16d/
+ 	
+ f19d/
+ 	
+ f22d/
+ 	
+ f25d/
+ 	
+ f28d/
+ 
+ f01e/
+ 	
+ f04e/
+ 	
+ f07e/
+ 	
+ f10e/
+ 	
+ f13e/
+ 	
+ f16e/
+ 	
+ f19e/
+ 	
+ f22e/
+ 	
+ f25e/
+ 	
+ f28e/
+ 
+ f01f/
+ 	
+ f04f/
+ 	
+ f07f/
+ 	
+ f10f/
+ 	
+ f13f/
+ 	
+ f16f/
+ 	
+ f19f/
+ 	
+ f22f/
+ 	
+ f25f/
+ 	
+ f28f/
+ 
+ f01g/
+ 	
+ f04g/
+ 	
+ f07g/
+ 	
+ f10g/
+ 	
+ f13g/
+ 	
+ f16g/
+ 	
+ f19g/
+ 	
+ f22g/
+ 	
+ f25g/
+ 	
+ f28g/
+ 
+ f01h/
+ 	
+ f04h/
+ 	
+ f07h/
+ 	
+ f10h/
+ 	
+ f13h/
+ 	
+ f16h/
+ 	
+ f19h/
+ 	
+ f22h/
+ 	
+ f25h/
+ 	
+ f28h/
+ 
+ f02a/
+ 	
+ f05a/
+ 	
+ f08a/
+ 	
+ f11a/
+ 	
+ f14a/
+ 	
+ f17a/
+ 	
+ f20a/
+ 	
+ f23a/
+ 	
+ f26a/
+ 	
+ f29a/
+ 
+ f02b/
+ 	
+ f05b/
+ 	
+ f08b/
+ 	
+ f11b/
+ 	
+ f14b/
+ 	
+ f17b/
+ 	
+ f20b/
+ 	
+ f23b/
+ 	
+ f26b/
+ 	
+ f29b/
+ 
+ f02c/
+ 	
+ f05c/
+ 	
+ f08c/
+ 	
+ f11c/
+ 	
+ f14c/
+ 	
+ f17c/
+ 	
+ f20c/
+ 	
+ f23c/
+ 	
+ f26c/
+ 	
+ f29c/
+ 
+ f02d/
+ 	
+ f05d/
+ 	
+ f08d/
+ 	
+ f11d/
+ 	
+ f14d/
+ 	
+ f17d/
+ 	
+ f20d/
+ 	
+ f23d/
+ 	
+ f26d/
+ 	
+ f29d/
+ 
+ f02e/
+ 	
+ f05e/
+ 	
+ f08e/
+ 	
+ f11e/
+ 	
+ f14e/
+ 	
+ f17e/
+ 	
+ f20e/
+ 	
+ f23e/
+ 	
+ f26e/
+ 	
+ f29e/
+ 
+\ 21 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+d 755 d
+file 644 in as given
+d 755 d/f00a
+d 755 d/f00b
+d 755 d/f00c
+d 755 d/f00d
+d 755 d/f00e
+d 755 d/f00f
+d 755 d/f00g
+d 755 d/f00h
+d 755 d/f01a
+d 755 d/f01b
+d 755 d/f01c
+d 755 d/f01d
+d 755 d/f01e
+d 755 d/f01f
+d 755 d/f01g
+d 755 d/f01h
+d 755 d/f02a
+d 755 d/f02b
+d 755 d/f02c
+d 755 d/f02d
+d 755 d/f02e
+d 755 d/f02f
+d 755 d/f02g
+d 755 d/f02h
+d 755 d/f03a
+d 755 d/f03b
+d 755 d/f03c
+d 755 d/f03d
+d 755 d/f03e
+d 755 d/f03f
+d 755 d/f03g
+d 755 d/f03h
+d 755 d/f04a
+d 755 d/f04b
+d 755 d/f04c
+d 755 d/f04d
+d 755 d/f04e
+d 755 d/f04f
+d 755 d/f04g
+d 755 d/f04h
+d 755 d/f05a
+d 755 d/f05b
+d 755 d/f05c
+d 755 d/f05d
+d 755 d/f05e
+d 755 d/f05f
+d 755 d/f05g
+d 755 d/f05h
+d 755 d/f06a
+d 755 d/f06b
+d 755 d/f06c
+d 755 d/f06d
+d 755 d/f06e
+d 755 d/f06f
+d 755 d/f06g
+d 755 d/f06h
+d 755 d/f07a
+d 755 d/f07b
+d 755 d/f07c
+d 755 d/f07d
+d 755 d/f07e
+d 755 d/f07f
+d 755 d/f07g
+d 755 d/f07h
+d 755 d/f08a
+d 755 d/f08b
+d 755 d/f08c
+d 755 d/f08d
+d 755 d/f08e
+d 755 d/f08f
+d 755 d/f08g
+d 755 d/f08h
+d 755 d/f09a
+d 755 d/f09b
+d 755 d/f09c
+d 755 d/f09d
+d 755 d/f09e
+d 755 d/f09f
+d 755 d/f09g
+d 755 d/f09h
+d 755 d/f10a
+d 755 d/f10b
+d 755 d/f10c
+d 755 d/f10d
+d 755 d/f10e
+d 755 d/f10f
+d 755 d/f10g
+d 755 d/f10h
+d 755 d/f11a
+d 755 d/f11b
+d 755 d/f11c
+d 755 d/f11d
+d 755 d/f11e
+d 755 d/f11f
+d 755 d/f11g
+d 755 d/f11h
+d 755 d/f12a
+d 755 d/f12b
+d 755 d/f12c
+d 755 d/f12d
+d 755 d/f12e
+d 755 d/f12f
+d 755 d/f12g
+d 755 d/f12h
+d 755 d/f13a
+d 755 d/f13b
+d 755 d/f13c
+d 755 d/f13d
+d 755 d/f13e
+d 755 d/f13f
+d 755 d/f13g
+d 755 d/f13h
+d 755 d/f14a
+d 755 d/f14b
+d 755 d/f14c
+d 755 d/f14d
+d 755 d/f14e
+d 755 d/f14f
+d 755 d/f14g
+d 755 d/f14h
+d 755 d/f15a
+d 755 d/f15b
+d 755 d/f15c
+d 755 d/f15d
+d 755 d/f15e
+d 755 d/f15f
+d 755 d/f15g
+d 755 d/f15h
+d 755 d/f16a
+d 755 d/f16b
+d 755 d/f16c
+d 755 d/f16d
+d 755 d/f16e
+d 755 d/f16f
+d 755 d/f16g
+d 755 d/f16h
+d 755 d/f17a
+d 755 d/f17b
+d 755 d/f17c
+d 755 d/f17d
+d 755 d/f17e
+d 755 d/f17f
+d 755 d/f17g
+d 755 d/f17h
+d 755 d/f18a
+d 755 d/f18b
+d 755 d/f18c
+d 755 d/f18d
+d 755 d/f18e
+d 755 d/f18f
+d 755 d/f18g
+d 755 d/f18h
+d 755 d/f19a
+d 755 d/f19b
+d 755 d/f19c
+d 755 d/f19d
+d 755 d/f19e
+d 755 d/f19f
+d 755 d/f19g
+d 755 d/f19h
+d 755 d/f20a
+d 755 d/f20b
+d 755 d/f20c
+d 755 d/f20d
+d 755 d/f20e
+d 755 d/f20f
+d 755 d/f20g
+d 755 d/f20h
+d 755 d/f21a
+d 755 d/f21b
+d 755 d/f21c
+d 755 d/f21d
+d 755 d/f21e
+d 755 d/f21f
+d 755 d/f21g
+d 755 d/f21h
+d 755 d/f22a
+d 755 d/f22b
+d 755 d/f22c
+d 755 d/f22d
+d 755 d/f22e
+d 755 d/f22f
+d 755 d/f22g
+d 755 d/f22h
+d 755 d/f23a
+d 755 d/f23b
+d 755 d/f23c
+d 755 d/f23d
+d 755 d/f23e
+d 755 d/f23f
+d 755 d/f23g
+d 755 d/f23h
+d 755 d/f24a
+d 755 d/f24b
+d 755 d/f24c
+d 755 d/f24d
+d 755 d/f24e
+d 755 d/f24f
+d 755 d/f24g
+d 755 d/f24h
+d 755 d/f25a
+d 755 d/f25b
+d 755 d/f25c
+d 755 d/f25d
+d 755 d/f25e
+d 755 d/f25f
+d 755 d/f25g
+d 755 d/f25h
+d 755 d/f26a
+d 755 d/f26b
+d 755 d/f26c
+d 755 d/f26d
+d 755 d/f26e
+d 755 d/f26f
+d 755 d/f26g
+d 755 d/f26h
+d 755 d/f27a
+d 755 d/f27b
+d 755 d/f27c
+d 755 d/f27d
+d 755 d/f27e
+d 755 d/f27f
+d 755 d/f27g
+d 755 d/f27h
+d 755 d/f28a
+d 755 d/f28b
+d 755 d/f28c
+d 755 d/f28d
+d 755 d/f28e
+d 755 d/f28f
+d 755 d/f28g
+d 755 d/f28h
+d 755 d/f29a
+d 755 d/f29b
+d 755 d/f29c
+d 755 d/f29d
+d 755 d/f29e
+d 755 d/f29f
+d 755 d/f29g
+d 755 d/f29h
+== usage (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}\x1b=7 -- stderr
+ Usage: vls [-h] file ...
+step 1 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}\x1b=7 -- stderr
+ Usage: vls [-h] file ...
+== usage (zeus)
+step 0 vls: exit=2
+ 
+\ 22 lines more, as the 1 above over and over
+ -- stderr
+ Usage: vls [-h] file ...
+step 1 vls: exit=2
+ 
+\ 22 lines more, as the 1 above over and over
+ -- stderr
+ Usage: vls [-h] file ...
+== wide (wega)
+step 0 vls: exit=2
+~\x1b*\x1e\{\x00\x00*25}
+ 
+ averyveryverylongname1  averyveryverylongname2  short 
+ 
+~\x0b\x0b\x1b=7 :q\x0d  \x1e
+ 
+~\x1b=7 
+\ no newline
+file 644 averyveryverylongname1 as given
+file 644 averyveryverylongname2 as given
+file 644 in as given
+file 644 short as given
+== wide (zeus)
+step 0 vls: exit=2
+ 
+ 
+ 
+ averyveryverylongname1 
+  
+ averyveryverylongname2 
+  
+ short 
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 averyveryverylongname1 as given
+file 644 averyveryverylongname2 as given
+file 644 in as given
+file 644 short as given

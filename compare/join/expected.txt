@@ -1,0 +1,91 @@
+== blanks-tabs
+step 0 join: exit=0
+ a 1 x
+file 644 b.in as given
+file 644 t.in as given
+== cant-open-1
+step 0 join: exit=1
+ -- stderr
+ join: can't open nosuch
+file 644 t.in as given
+== cant-open-2
+step 0 join: exit=1
+ -- stderr
+ join: can't open nosuch
+file 644 t.in as given
+== empty-files
+step 0 join: exit=0
+file 644 b.in as given
+file 644 t.in as given
+== field-j
+step 0 join: exit=0
+ a 1 2
+file 644 b.in as given
+file 644 t.in as given
+== field-j1-j2
+step 0 join: exit=0
+ a 1 x
+ b 2 y
+file 644 b.in as given
+file 644 t.in as given
+== many-to-many
+step 0 join: exit=0
+ a 1 x
+ a 1 y
+ a 2 x
+ a 2 y
+file 644 b.in as given
+file 644 t.in as given
+== olist
+step 0 join: exit=0
+ x p a
+ y q b
+file 644 b.in as given
+file 644 t.in as given
+== olist-empty
+step 0 join: exit=0
+ a x
+ b NONE
+file 644 b.in as given
+file 644 t.in as given
+== plain
+step 0 join: exit=0
+ a 1 x
+ c 3 y
+file 644 b.in as given
+file 644 t.in as given
+== stdin-file1
+step 0 join: exit=0
+ a 1 x
+file 644 b.in as given
+file 644 t.in as given
+== tab-char
+step 0 join: exit=0
+ a:1:x
+ b:2:y
+file 644 b.in as given
+file 644 t.in as given
+== unpaired-a
+step 0 join: exit=0
+ a 1 x
+ b 2
+ c y
+file 644 b.in as given
+file 644 t.in as given
+== unpaired-a1
+step 0 join: exit=0
+ a 1 x
+ b 2
+file 644 b.in as given
+file 644 t.in as given
+== unpaired-a2
+step 0 join: exit=0
+ a 1 x
+ c y
+file 644 b.in as given
+file 644 t.in as given
+== usage
+step 0 join: exit=1
+ -- stderr
+ join: usage: join [-j1 x -j2 y] [-o list] file1 file2
+file 644 t.in as given

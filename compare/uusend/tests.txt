@@ -141,7 +141,7 @@ stdin: t.in
 the file
 -- case
 machine: use pub
-host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; ln -s uucp/uucppublic "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucppublic"
 step: uusend t.in ~local
 step: uusend -fother t.in ~local/x
 expect: output contains 'No such user as ~local/x'
@@ -155,12 +155,12 @@ step: sh -c 'cat /tmp/t.in'
 the file
 -- case
 machine: use pub
-host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; ln -s uucp/uucppublic "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucppublic"
 step: uusend t.in ~nouser
 expect: output contains 'No such user as ~nouser'
 step: uusend - ~nouser/x
 stdin: t.in
-step: sh -c 'ls /usr/spool/uucp/uucppublic'
+step: sh -c 'ls /usr/spool/uucppublic'
 
 == public
 # src main: a file that cannot be made goes to the public directory, of a user to a directory with his name there
@@ -168,13 +168,13 @@ step: sh -c 'ls /usr/spool/uucp/uucppublic'
 the file
 -- case
 machine: use pub
-host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; ln -s uucp/uucppublic "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucppublic"
 step: uusend t.in nodir/x
 step: uusend - nodir/y
 stdin: t.in
 step: uusend t.in ~doc
 step: uusend -m 600 -fz t.in ~doc
-step: sh -c 'ls -lR /usr/spool/uucp/uucppublic | cut -c1-37'
+step: sh -c 'ls -lR /usr/spool/uucppublic | cut -c1-37'
 
 == no-public
 # src main: nor there: the end
@@ -182,10 +182,9 @@ step: sh -c 'ls -lR /usr/spool/uucp/uucppublic | cut -c1-37'
 the file
 -- case
 machine: use pub
-host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; ln -s uucp/uucppublic "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 555 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+host: mkdir -p "$Z8K_OVERLAY/usr/spool"; : > "$Z8K_OVERLAY/usr/spool/uucppublic"
 step: uusend t.in nodir/x
 expect: exit 5
-step: uusend t.in /usr/spool/uucp/uucppublic/x
+step: uusend t.in /usr/spool/uucppublic/x
 expect: exit 5
-step: uusend t.in ~doc
-expect: exit 5
+

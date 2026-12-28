@@ -1,0 +1,129 @@
+== bad-lines
+host 0: exit=0
+step 1 /bin/sh: exit=0
+file 644 log
+ 
+ Wed Oct 26 04:00:00 1983
+ 
+ 
+ Wed Oct 26 04:00:00 1983
+ crontab read
+ value range error
+ value range error
+ value range error
+ echo good
+ good
+--- the tree (layer) ---
+file 644 /usr/lib/cronlog as log
+file 644 /usr/lib/crontab
+ x * * * * echo letter
+ 60 * * * * echo minute
+ * 24 * * * echo hour
+ *  * 0 * * echo day
+ * *
+ * * * * * echo good
+== empty-table
+host 0: exit=0
+step 1 /bin/sh: exit=0
+file 644 log
+ 
+ Wed Oct 26 04:00:00 1983
+ 
+ 
+ Wed Oct 26 04:00:00 1983
+ crontab read
+--- the tree (layer) ---
+file 644 /usr/lib/cronlog as log
+file 644 /usr/lib/crontab empty
+== every-minute
+host 0: exit=0
+step 1 /bin/sh: exit=0
+file 644 log
+ 
+ Wed Oct 26 04:00:00 1983
+ 
+ 
+ Wed Oct 26 04:00:00 1983
+ crontab read
+ echo hi
+ hi
+--- the tree (layer) ---
+file 644 /usr/lib/cronlog as log
+file 644 /usr/lib/crontab
+ * * * * * echo hi
+== fields
+host 0: exit=0
+step 1 /bin/sh: exit=0
+ all
+ hour
+ list
+ range
+file 644 log
+ 
+ Wed Oct 26 04:00:00 1983
+ 
+ 
+ Wed Oct 26 04:00:00 1983
+ crontab read
+ echo > /tmp/range
+ echo > /tmp/list
+ echo > /tmp/hour
+ echo > /tmp/all
+--- the tree (layer) ---
+file 644 /usr/lib/cronlog as log
+file 644 /usr/lib/crontab
+ 0-5 * * * * echo > /tmp/range
+ 30,0 * * * * echo > /tmp/list
+ 0-5,30 * * * * echo > /tmp/no-range-list
+ 1 * * * * echo > /tmp/no-minute
+ * 4 * * * echo > /tmp/hour
+ * 5 * * * echo > /tmp/no-hour
+ 0 4 26 10 3 echo > /tmp/all
+ * * * 11 * echo > /tmp/no-month
+ * * * * 0,6 echo > /tmp/no-weekday
+== no-log
+host 0: exit=0
+step 1 /bin/sh: exit=0
+file 644 out
+ ran
+--- the tree (layer) ---
+file 666 /usr/lib/cronlog
+ 
+ Wed Oct 26 04:00:00 1983
+ 
+ 
+ Wed Oct 26 04:00:00 1983
+ crontab read
+ echo ran > /tmp/cron.out
+file 644 /usr/lib/crontab
+ * * * * * echo ran > /tmp/cron.out
+== no-table
+host 0: exit=0
+step 1 /bin/sh: exit=0
+file 644 log
+ 
+ Wed Oct 26 04:00:00 1983
+ 
+--- the tree (layer) ---
+w /usr/lib/crontab
+file 644 /usr/lib/cronlog as log
+== percent
+host 0: exit=0
+step 1 /bin/sh: exit=0
+file 644 log
+ 
+ Wed Oct 26 04:00:00 1983
+ 
+ 
+ Wed Oct 26 04:00:00 1983
+ crontab read
+ cat<< __GNOME__
+ line one
+ line two
+ __GNOME__
+ line one
+ line two
+--- the tree (layer) ---
+file 644 /usr/lib/cronlog as log
+file 644 /usr/lib/crontab
+ * * * * * cat%line one%line two

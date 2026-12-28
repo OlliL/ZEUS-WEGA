@@ -1,0 +1,97 @@
+== empty (zeus)
+step 0 greek: exit=0
+ usage: greek [ -Tterminal ]  ($TERM must be set if arg omitted)
+== no-term (zeus)
+step 0 greek: exit=1
+ -T not implemented
+== not-there (zeus)
+step 0 greek: exit=1
+ -- stderr
+ /usr/bin/greek: hp: not found
+step 1 greek: exit=1
+ -- stderr
+ /usr/bin/greek: hp: not found
+step 2 greek: exit=1
+ -- stderr
+ /usr/bin/greek: 4014: not found
+step 3 greek: exit=1
+ -- stderr
+ /usr/bin/greek: 4014: not found
+file 644 g as given
+== terminals (zeus)
+step 0 sh: exit=0
+ == 300
+ 0000000   p   l   a   i   n     006  \b   c           (  \b 006        
+ 0000020 006   B  \b  \b  \n  \n   |         013 013 006         006  \b
+ 0000040  \b   |         013 013 013   -  \n  \n  \n           `  \b  \b
+ 0000060 006           t   e   x   t  \r  \n   x 006 013 013 013 013 006
+ 0000100   u   p 006  \n  \n  \n  \n 006   d   o   w   n  \r  \n 007  \0
+ 0000117
+ == 300-12
+ 0000000   p   l   a   i   n     006  \b   c           (  \b 006        
+ 0000020 006   B  \b  \b  \n  \n   |         013 013 006         006  \b
+ 0000040  \b   |         013 013 013   -  \n  \n  \n           `  \b  \b
+ 0000060 006           t   e   x   t  \r  \n 006  \n  \n 006   x 006 013
+ 0000100 013 013 013 006   u   p 006  \n  \n  \n  \n 006   d   o   w   n
+ 0000120  \r  \n 006  \n  \n 006 007  \0
+ 0000127
+ == 300s
+ 0000000   p   l   a   i   n     006  \b   c           (  \b 033 006    
+ 0000020     006   B  \b  \b  \n  \n   |         032 032 033 006        
+ 0000040 006  \b  \b   |         032 032 032   -  \n  \n  \n           `
+ 0000060  \b  \b 033 006           t   e   x   t  \r  \n   x 006 032 032
+ 0000100 032 032 033 006   u   p 006  \n  \n  \n  \n 033 006   d   o   w
+ 0000120   n  \r  \n 033 006  \0
+ 0000125
+ == 300s-12
+ 0000000   p   l   a   i   n     006  \b   c           (  \b 033 006    
+ 0000020     006   B  \b  \b  \n  \n   |         032 032 033 006        
+ 0000040 006  \b  \b   |         032 032 032   -  \n  \n  \n           `
+ 0000060  \b  \b 033 006           t   e   x   t  \r  \n 006  \n  \n 006
+ 0000100   x 006 032 032 032 032 033 006   u   p 006  \n  \n  \n  \n 033
+ 0000120 006   d   o   w   n  \r  \n 006  \n  \n 006 033 006  \0
+ 0000135
+ == 450
+ 0000000   p   l   a   i   n     033   3  \b   c           (  \b 033   4
+ 0000020         033   3   B  \b  \b  \n  \n   |         033  \n 033  \n
+ 0000040 033   4         033   3  \b  \b   |         033  \n 033  \n 033
+ 0000060  \n   -  \n  \n  \n           `  \b  \b 033   4           t   e
+ 0000100   x   t  \r  \n   x 033   D 033   D 033   U   u   p 033   U   d
+ 0000120   o   w   n  \r  \n 033   4  \0
+ 0000127
+ == 450-12
+ 0000000   p   l   a   i   n     033   3  \b   c           (  \b 033   4
+ 0000020         033   3   B  \b  \b  \n  \n   |         033  \n 033  \n
+ 0000040 033   4         033   3  \b  \b   |         033  \n 033  \n 033
+ 0000060  \n   -  \n  \n  \n           `  \b  \b 033   4           t   e
+ 0000100   x   t  \r  \n   x 033   D 033   D 033   U   u   p 033   U   d
+ 0000120   o   w   n  \r  \n 033   4  \0
+ 0000127
+ == 1620
+ 0000000   p   l   a   i   n     033   3  \b   c           (  \b 033   4
+ 0000020         033   3   B  \b  \b  \n  \n   |         033  \n 033  \n
+ 0000040 033   4         033   3  \b  \b   |         033  \n 033  \n 033
+ 0000060  \n   -  \n  \n  \n           `  \b  \b 033   4           t   e
+ 0000100   x   t  \r  \n   x 033   D 033   D 033   U   u   p 033   U   d
+ 0000120   o   w   n  \r  \n 033   4  \0
+ 0000127
+ == 1620-12
+ 0000000   p   l   a   i   n     033   3  \b   c           (  \b 033   4
+ 0000020         033   3   B  \b  \b  \n  \n   |         033  \n 033  \n
+ 0000040 033   4         033   3  \b  \b   |         033  \n 033  \n 033
+ 0000060  \n   -  \n  \n  \n           `  \b  \b 033   4           t   e
+ 0000100   x   t  \r  \n   x 033   D 033   D 033   U   u   p 033   U   d
+ 0000120   o   w   n  \r  \n 033   4  \0
+ 0000127
+step 1 sh: exit=undefined
+ 0000000   p   l   a   i   n     033   3  \b   c           (  \b 033   4
+ 0000020         033   3   B  \b  \b  \n  \n   |         033  \n 033  \n
+ 0000040 033   4         033   3  \b  \b   |         033  \n 033  \n 033
+ 0000060  \n   -  \n  \n  \n           `  \b  \b 033   4           t   e
+ 0000100   x   t  \r  \n   x 033   D 033   D 033   U   u   p 033   U   d
+ 0000120   o   w   n  \r  \n 033   4  \0
+ 0000127
+file 644 g as given
+== unknown (zeus)
+step 0 greek: exit=1
+ -Tvt100 not implemented

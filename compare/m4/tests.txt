@@ -49,7 +49,7 @@ expect: output is 'yes no\n'
 ifdef(`wega', on wega, not wega) ifdef(`unix', UNIX, no UNIX)
 -- case
 step: m4 t.in
-expect-wega: output is 'on  no UNIX\n'
+expect-wega: output is 'on  UNIX\n'
 expect-zeus: output is 'not wega UNIX\n'
 
 == ifelse

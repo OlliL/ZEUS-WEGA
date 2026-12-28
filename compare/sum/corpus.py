@@ -1,4 +1,4 @@
-"""Corpus of sum (host/recon/corpusrun.py): the original /bin/sum against the shipped build, on the cases of
+"""Corpus of sum (host/recon/corpusrun.py): /bin/sum, on the cases of
 compare/sum/tests.txt (host/recon/casefile.py): the man page (sum.1) and every message, option and path of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'sum'
 ORIG = 'bin/sum'
 PROG = 'sum'
-CANDIDATES = {'wega': 'src/common/cmd/sum'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

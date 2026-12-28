@@ -1,0 +1,53 @@
+== badarg
+step 0 acctdusg: exit=1
+ -- stderr
+ Invalid argument: -x
+== bigfile
+host 0: exit=0
+step 1 acctdusg: exit=0
+ 00078	short   	    592
+d 755 h
+file 644 n as given
+file 644 pw as given
+d 755 h/s
+file 644 h/s/f
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0493d0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+== files
+host 0: exit=0
+step 1 acctdusg: exit=0
+d 755 d
+file 644 n as given
+file 644 pw as given
+file 644 d/f1
+ aaaa
+\ no newline
+== name8
+host 0: exit=0
+step 1 acctdusg: exit=0
+ 00077	abcdefgh	      2
+ 00078	short   	      1
+d 755 h
+file 644 n as given
+file 644 pw as given
+d 755 h/s
+d 755 h/u
+file 644 h/s/f
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 644 h/u/f
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003e0  0000 0000 0000 0000                      ........
+== nopw
+step 0 acctdusg: exit=1
+ -- stderr
+ Cannot open nosuch
+file 644 n as given
+== ufile
+step 0 acctdusg: exit=0
+file 644 n as given
+file 644 nc empty
+file 644 pw as given

@@ -1,0 +1,71 @@
+== bad-argument
+step 0 kdb: exit=2
+ -- stderr
+ bad argument 'maybe'; must be one of y, n, on, or off
+== no-device
+step 0 rm: exit=0
+step 1 kdb: exit=2
+ -- stderr
+ kdb: could not open /dev/kmem (read only)
+ /dev/kmem: No such file or directory
+step 2 kdb: exit=2
+ -- stderr
+ kdb: could not open /dev/kmem (read/write)
+ /dev/kmem: No such file or directory
+== no-namelist
+host 0: exit=0
+step 1 kdb: exit=2
+ -- stderr
+ kdb: no namelist
+--- the tree (layer) ---
+file 644 /wega empty
+file 644 /zeus empty
+== no-permission
+step 0 kdb: exit=126
+ -- stderr
+ z8k-emu: /etc/kdb: Permission denied
+== no-prefix
+step 0 kdb: exit=1
+ kdb off
+== no-segment
+step 0 kdb: exit=2
+ -- stderr
+ kdb: could not read /dev/kmem
+ /dev/kmem: No such device or address
+step 1 kdb: exit=2
+ -- stderr
+ kdb: could not read /dev/kmem
+ /dev/kmem: No such device or address
+== on
+step 0 kdb: exit=0
+ kdb on
+== set-bad
+step 0 kdb: exit=2
+ -- stderr
+ bad debug flag (1234)
+== show
+step 0 kdb: exit=1
+ kdb off
+== show-bad
+step 0 kdb: exit=2
+ -- stderr
+ bad debug flag (1234)
+== show-on
+step 0 kdb: exit=0
+ kdb on
+== toggle
+step 0 kdb: exit=0
+ kdb on
+step 1 kdb: exit=0
+ kdb on
+step 2 kdb: exit=1
+ kdb off
+step 3 kdb: exit=1
+ kdb off
+== usage
+step 0 kdb: exit=2
+ -- stderr
+ usage: kdb [on] [off] [y] [n]
+== yes-prefix
+step 0 kdb: exit=0
+ kdb on

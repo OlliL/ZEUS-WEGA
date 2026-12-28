@@ -1,0 +1,85 @@
+== directory
+host 0: exit=0
+step 1 putfile: exit=50
+ 
+ putfile: unable to write protect the terminal
+ 
+ d
+ 
+~unable to transfer directory file from remote system\x0d
+ 
+ putfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ putfile: unable to un-write protect the terminal
+d 755 d
+file 644 in as given
+== empty
+step 0 putfile: exit=50
+ 
+ putfile: unable to write protect the terminal
+ 
+ e on remote system has length of zero
+ 
+ putfile: 0 successful transfers  0 unsuccessful transfers
+ 
+ putfile: unable to un-write protect the terminal
+file 644 e as given
+== esc
+step 0 putfile: exit=50
+~abc\x0d
+ putfile: unable to write protect the terminal
+~\x01\x1bL\x00\x02t.in\x03]\x02\x00\x04\x03m\x1bt.in ... transfer aborted\x0d
+~\x03\x18
+ putfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ putfile: unable to un-write protect the terminal
+file 644 in as given
+file 644 t.in as given
+== missing
+step 0 putfile: exit=50
+ 
+ putfile: unable to write protect the terminal
+ 
+ nofile
+ 
+~unable to open file on remote system\x0d
+ 
+ putfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ putfile: unable to un-write protect the terminal
+== none
+step 0 putfile: exit=50
+ 
+ putfile: unable to write protect the terminal
+ 
+ putfile: 0 successful transfers  0 unsuccessful transfers
+ 
+ putfile: unable to un-write protect the terminal
+== one-file
+step 0 putfile: exit=50
+~hello world\x0d
+ putfile: unable to write protect the terminal
+~\x01\x1bL\x00\x02t.in\x03]\x02\x00\x0c\x03-\x18
+ putfile: 1 successful transfers  0 unsuccessful transfers
+ 
+ putfile: unable to un-write protect the terminal
+file 644 in as given
+file 644 t.in as given
+== options-only
+step 0 putfile: exit=50
+ 
+ putfile: unable to write protect the terminal
+ 
+ putfile: 0 successful transfers  0 unsuccessful transfers
+ 
+ putfile: unable to un-write protect the terminal
+== refused
+step 0 putfile: exit=50
+ 
+ putfile: unable to write protect the terminal
+~\x01\x1bL\x00\x02t.in\x03]\x18
+ putfile: 0 successful transfers  0 unsuccessful transfers
+ 
+ putfile: unable to un-write protect the terminal
+file 644 in as given
+file 644 t.in as given

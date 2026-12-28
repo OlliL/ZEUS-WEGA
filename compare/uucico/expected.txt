@@ -1,0 +1,4871 @@
+== bad-system (wega)
+step 0 /usr/lib/uucp/uucico: exit=0
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE
+ wega nosuchs (1/5-11:40-100) BAD SYSTEM NAME (nosuchs)
+== bad-system (zeus)
+step 0 /usr/lib/uucp/uucico: exit=0
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE
+ zeus nosuchs (1/5-11:40-100) BAD SYSTEM NAME (nosuchs)
+== call (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/uucp: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 3 /usr/lib/uucp/uucico: exit=0
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/tmp
+d 755 two/root/usr
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 775 two/root/usr/lib/uucp
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ wega WEGA (1/5-11:40-100) OK (startup)
+ wega WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/file /usr/spool/uucp/uucppublic/copy wega)
+ wega WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ wega WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ wega WEGA (1/5-11:40) (600000000) received data 29 bytes 0 secs
+file 666 two/root/usr/spool/uucp/uucppublic/copy
+ A file for the other system.
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+file 644 /usr/lib/uucp/L.sys
+ K1840 Any ACU 300 4711 login: uucp
+file 644 /usr/lib/uucp/L_stat
+ K1840	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/R_stat
+ 0001	   wega	  K1840	600000000	600000000	   3000
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 666 /usr/spool/uucp/LOGFILE
+ wega K1840 (1/5-11:40-100) QUE'D (C.K1840n0001)
+ wega K1840 (1/5-11:40-100) SUCCEEDED (call to K1840 )
+ wega K1840 (1/5-11:40-100) OK (startup)
+ wega K1840 (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/file /usr/spool/uucp/uucppublic/copy wega)
+ wega K1840 (1/5-11:40-100) REQUESTED (CY)
+ wega K1840 (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ wega K1840 (1/5-11:40) (600000000) sent data 29 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/file as two/root/usr/spool/uucp/uucppublic/copy
+== call (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/uucp: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 3 /usr/lib/uucp/uucico: exit=0
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/tmp
+d 755 two/root/usr
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 775 two/root/usr/lib/uucp
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ zeus WEGA (1/5-11:40-100) OK (startup)
+ zeus WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/file /usr/spool/uucp/uucppublic/copy zeus)
+ zeus WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ zeus WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ zeus WEGA (1/5-11:40) (600000000) received data 29 bytes 0 secs
+file 666 two/root/usr/spool/uucp/uucppublic/copy
+ A file for the other system.
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+file 644 /usr/lib/uucp/L.sys
+ K1840 Any ACU 300 4711 login: uucp
+file 644 /usr/lib/uucp/L_stat
+ K1840	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/R_stat
+ 0001	   zeus	  K1840	600000000	600000000	   3000
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 666 /usr/spool/uucp/LOGFILE
+ zeus K1840 (1/5-11:40-100) QUE'D (C.K1840n0001)
+ zeus K1840 (1/5-11:40-100) SUCCEEDED (call to K1840 )
+ zeus K1840 (1/5-11:40-100) OK (startup)
+ zeus K1840 (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/file /usr/spool/uucp/uucppublic/copy zeus)
+ zeus K1840 (1/5-11:40-100) REQUESTED (CY)
+ zeus K1840 (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ zeus K1840 (1/5-11:40) (600000000) sent data 29 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/file as two/root/usr/spool/uucp/uucppublic/copy
+== called-arguments
+host 0: exit=0
+step 1 sh: exit=255
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ ERRLOG
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24051) OK (startup)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000\020ROK\000\020Pg
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	09
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q0
+file 644 /usr/spool/uucp/ERRLOG
+ ASSERT ERROR (/usr/lib/)  pid: 24051  (1/5-11:40) ARG COUNT<5  (3)
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) OK (startup)
+file 666 /usr/spool/uucp/STST.other
+ 3 0 600000000 0 TALKING other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-bad-before
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24051) FAILED (startup)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000\020ROK\000\020Pg\000
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	08
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q0
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) FAILED (startup)
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 0 STARTUP other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-callback
+host 0: exit=0
+step 1 sh: exit=0
+host 2: exit=0
+step 3 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ C.otherC0001
+ LCK.LOG
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 4: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000\020RCB\000
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q0
+ callback other
+ exit code 0
+file 644 /usr/spool/uucp/C.otherC0001 empty
+file 644 /usr/spool/uucp/LCK.LOG as L/usr/spool/uucp/LCK.LOG given
+file 666 /usr/spool/uucp/STST.other
+ 2 0 600000000 0 CALL BACK other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/LCK.LOG given
+== called-debug
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ uucppublic/z
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ z
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+host 5: exit=1
+ .:
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L-devices as given
+file 644 two/root/usr/lib/uucp/L.sys as given
+file 644 two/root/usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 two/root/usr/lib/uucp/L_sub empty
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 /usr/spool/uucp/AUDIT
+ 000000  696d 7367 202d 2053 5745 4741 202d 5130  imsg - SWEGA -Q0
+ 000010  202d 7834 0a43 414c 4c4f 4b20 2d2d 2057   -x4.CALLOK -- W
+ 000020  4547 410a 474e 5853 4551 0a20 526d 746e  EGA.GNXSEQ. Rmtn
+ 000030  616d 6520 5745 4741 2c20 526f 6c65 2053  ame WEGA, Role S
+ 000040  4c41 5645 2c20 2049 666e 202d 2030 2c20  LAVE,  Ifn - 0, 
+ 000050  7474 796e 202d 202f 6465 762f 7474 7932  ttyn - /dev/tty2
+ 000060  2c20 4c6f 6769 6e75 7365 7220 2d20 726f  , Loginuser - ro
+ 000070  6f74 0a77 6d65 7367 2027 5027 670a 726d  ot.wmesg 'P'g.rm
+ 000080  6573 6720 2d20 2755 270a 676f 7420 5567  esg - 'U'.got Ug
+ 000090  0a50 726f 746f 2073 7461 7274 6564 2067  .Proto started g
+ 0000a0  0a50 726f 746f 636f 6c20 5567 0a2a 2a2a  .Protocol Ug.***
+ 0000b0  2054 4f50 202a 2a2a 2020 2d20 2072 6f6c   TOP ***  -  rol
+ 0000c0  653d 302c 2073 6574 6c69 6e65 202d 2058  e=0, setline - X
+ 0000d0  0a72 6d65 7367 202d 2027 0027 0a67 6f74  .rmesg - '.'.got
+ 0000e0  2053 202f 7573 722f 7370 6f6f 6c2f 7575   S /usr/spool/uu
+ 0000f0  6370 2f75 7563 7070 7562 6c69 632f 7820  cp/uucppublic/x 
+ 000100  2f75 7372 2f73 706f 6f6c 2f75 7563 702f  /usr/spool/uucp/
+ 000110  7575 6370 7075 626c 6963 2f7a 2068 616e  uucppublic/z han
+ 000120  7320 2d20 442e 3020 3636 360a 2050 524f  s - D.0 666. PRO
+ 000130  4345 5353 3a20 6d73 6720 2d20 5320 2f75  CESS: msg - S /u
+ 000140  7372 2f73 706f 6f6c 2f75 7563 702f 7575  sr/spool/uucp/uu
+ 000150  6370 7075 626c 6963 2f78 202f 7573 722f  cppublic/x /usr/
+ 000160  7370 6f6f 6c2f 7575 6370 2f75 7563 7070  spool/uucp/uucpp
+ 000170  7562 6c69 632f 7a20 6861 6e73 202d 2044  ublic/z hans - D
+ 000180  2e30 2036 3636 0a53 4e44 4649 4c45 3a0a  .0 666.SNDFILE:.
+ 000190  6d73 6720 2d20 530a 4348 4543 4b20 5041  msg - S.CHECK PA
+ 0001a0  5448 3a0a 206c 6f67 6e61 6d65 3d28 290a  TH:. logname=().
+ 0001b0  206d 6368 6e61 6d65 3d28 5745 4741 290a   mchname=(WEGA).
+ 0001c0  2070 6174 683d 282f 7573 722f 7370 6f6f   path=(/usr/spoo
+ 0001d0  6c2f 7575 6370 2f75 7563 7070 7562 6c69  l/uucp/uucppubli
+ 0001e0  632f 7a29 0a43 4845 434b 2050 4552 4d0a  c/z).CHECK PERM.
+ 0001f0  2066 696c 653d 282f 7573 722f 7370 6f6f   file=(/usr/spoo
+ 000200  6c2f 7575 6370 2f75 7563 7070 7562 6c69  l/uucp/uucppubli
+ 000210  632f 7a29 0a20 6d6f 7074 3d28 286e 756c  c/z). mopt=((nul
+ 000220  6c29 290a 6368 6b70 7468 206f 6b20 526d  l)).chkpth ok Rm
+ 000230  746e 616d 6520 2d20 5745 4741 0a77 6d65  tname - WEGA.wme
+ 000240  7367 2027 5327 590a 7265 6365 6976 6564  sg 'S'Y.received
+ 000250  2064 6174 6120 3220 6279 7465 7320 3020   data 2 bytes 0 
+ 000260  7365 6373 0a77 6d65 7367 2027 4327 590a  secs.wmesg 'C'Y.
+ 000270  2a2a 2a20 544f 5020 2a2a 2a20 202d 2020  *** TOP ***  -  
+ 000280  726f 6c65 3d30 2c20 7365 746c 696e 6520  role=0, setline 
+ 000290  2d20 580a 726d 6573 6720 2d20 2700 270a  - X.rmesg - '.'.
+ 0002a0  676f 7420 480a 2050 524f 4345 5353 3a20  got H. PROCESS: 
+ 0002b0  6d73 6720 2d20 480a 4855 503a 0a77 6d65  msg - H.HUP:.wme
+ 0002c0  7367 2027 4827 590a 726d 6573 6720 2d20  sg 'H'Y.rmesg - 
+ 0002d0  2748 270a 676f 7420 4859 0a20 5052 4f43  'H'.got HY. PROC
+ 0002e0  4553 533a 206d 7367 202d 2048 590a 4855  ESS: msg - HY.HU
+ 0002f0  503a 0a77 6d65 7367 2027 4827 590a 7369  P:.wmesg 'H'Y.si
+ 000300  676e 2d6f 6666 2c20 7365 6e64 204f 4f20  gn-off, send OO 
+ 000310  302c 6578 6974 2063 6f64 6520 300a       0,exit code 0.
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 666 /usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+== called-executes
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/g1
+ uucppublic/glong
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ g1
+ glong
+ ro
+ x
+ 
+ uucppublic/ro:
+ x
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) /etc/passwd (XUUCP DENIED)
+ root WEGA (1/5-11:40-24051) OK (conversation complete)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+host 5: exit=1
+ .:
+ D.otherA0009
+ LOGFILE
+ uucppublic
+ 
+ ./uucppublic:
+ empty
+ f1
+ long
+ secret
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ root other (1/5-11:40-100) REQUEST (X  /usr/spool/uucp/uucppublic/g1 other!/usr/spool/uucp/uucppublic/x1 hans -)
+ root other (1/5-11:40-100) REQUEST (X  /usr/spool/uucp/uucppublic/g1;date other!x hans -)
+ root other (1/5-11:40-100) REQUEST (X  /etc/passwd other!x hans -)
+ root other (1/5-11:40-100) OK (conversation complete)
+ -- stderr
+ cat: SYSLOG: No such file or directory
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 755 two/root/usr/work
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L-devices as given
+file 644 two/root/usr/lib/uucp/L.sys as given
+file 644 two/root/usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 two/root/usr/lib/uucp/L_sub empty
+file 644 two/root/usr/lib/uucp/USERFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/D.otherA0009 as given
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ root other (1/5-11:40-100) REQUEST (X  /usr/spool/uucp/uucppublic/g1 other!/usr/spool/uucp/uucppublic/x1 hans -)
+ root other (1/5-11:40-100) REQUEST (X  /usr/spool/uucp/uucppublic/g1;date other!x hans -)
+ root other (1/5-11:40-100) REQUEST (X  /etc/passwd other!x hans -)
+ root other (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/uucppublic/empty as given
+file 644 two/root/usr/spool/uucp/uucppublic/f1 as given
+file 644 two/root/usr/spool/uucp/uucppublic/long as given
+file 644 two/root/usr/spool/uucp/uucppublic/secret as given
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 644 two/root/usr/work/d as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/hans/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) /etc/passwd (XUUCP DENIED)
+ root WEGA (1/5-11:40-24051) OK (conversation complete)
+file 644 /usr/spool/uucp/uucppublic/g1 as L/usr/spool/uucp/uucppublic/g1 given
+file 644 /usr/spool/uucp/uucppublic/glong as two/root/usr/spool/uucp/uucppublic/long given
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/ro/x as two/root/usr/spool/uucp/uucppublic/x given
+== called-hand-garbage
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/uucp/AUDIT
+ timed out in handshake
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-hand-no-protocol
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24051) FAILED (startup)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000\020ROK\000\020Pg
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	08
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q0
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) FAILED (startup)
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 0 STARTUP other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-hand-sequence
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24051) HANDSHAKE FAILED (BAD SEQ)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q5 -x4 -g -z
+ CALLOK -- other
+ GNXSEQ
+ exit code 0
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) HANDSHAKE FAILED (BAD SEQ)
+file 666 /usr/spool/uucp/STST.other
+ 5 0 600000000 0 BAD SEQUENCE other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-locked
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LCK..other
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q0
+ can't make LCK..other
+ exit code 0
+file 644 /usr/spool/uucp/LCK..other as L/usr/spool/uucp/LCK..other given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/LCK..other given
+== called-noise
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24051) OK (startup)
+ root other (1/5-11:40-24051) OK (conversation complete)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000\020ROK\000\020Pg\000\020\011o\252;\367\020\011y\2521\353\020\011\177\252+\367\020\011\232\252\020)\020\011\212\252 \011\020\011\211\252!\013\020\002\230l\211\177HY\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\020\002\230l\211\177HY\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\020\011\211\252!\013\020\011\210\252"\011\020\002\241l\222]HY\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\020\011\242\252\010\011\020\011\242\252\010\011\020OOOOOO\000\020OOOOOO\000\020OOOOOO\000
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q0
+ srj not implemented
+ alloc change not implemented
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) OK (startup)
+ root other (1/5-11:40-24051) OK (conversation complete)
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-packets
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24051) OK (startup)
+ root other (1/5-11:40-24051) OK (conversation complete)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000\020ROK\000\020Pg\000\020\011o\252;\367\020\011y\2521\353\020\011\177\252+\367\020\011\211\252!\013\020\002\230l\211\177HY\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\020\011\210\252"\011\020\002\241l\222]HY\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\020\011\242\252\010\011\020\011\242\252\010\011\020OOOOOO\000\020OOOOOO\000\020OOOOOO\000
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q0
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) OK (startup)
+ root other (1/5-11:40-24051) OK (conversation complete)
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-protocol
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24051) FAILED (startup)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000\020ROK\000\020Pg
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	08
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q0
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) FAILED (startup)
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 0 STARTUP other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-receives
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/empty
+ uucppublic/g1
+ uucppublic/glong
+ uucppublic/sub
+ uucppublic/t1
+ uucppublic/t4
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ empty
+ g1
+ glong
+ ro
+ sub
+ t1
+ t4
+ x
+ 
+ uucppublic/ro:
+ f
+ x
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/work/d ~hans/h hans)
+ hans WEGA (1/5-11:40-24051) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans WEGA (1/5-11:40-24051) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 0 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 7 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+host 5: exit=0
+ .:
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ empty
+ f1
+ long
+ secret
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/work/d ~hans/h hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans)
+ hans other (1/5-11:40-100) FAILED (CAN'T READ DATA)
+ hans other (1/5-11:40-100) REQUEST (S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 0 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 7 bytes 0 secs
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/empty, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/d, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system other
+\ 4 lines more, as the 4 above over and over
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/none on WEGA
+ can't access
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/passwd on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/secret, system other
+ copy succeeded
+ 
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 755 two/root/usr/work
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L-devices as given
+file 644 two/root/usr/lib/uucp/L.sys as given
+file 644 two/root/usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 two/root/usr/lib/uucp/L_sub empty
+file 644 two/root/usr/lib/uucp/USERFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+file 664 two/root/usr/spool/mail/hans
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/empty, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/d, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system other
+\ 4 lines more, as the 4 above over and over
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/none on WEGA
+ can't access
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/passwd on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/secret, system other
+ copy succeeded
+ 
+d 777 two/root/usr/spool/uucp/uucppublic
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/work/d ~hans/h hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans)
+ hans other (1/5-11:40-100) FAILED (CAN'T READ DATA)
+ hans other (1/5-11:40-100) REQUEST (S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 0 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 7 bytes 0 secs
+file 644 two/root/usr/spool/uucp/uucppublic/empty as given
+file 644 two/root/usr/spool/uucp/uucppublic/f1 as given
+file 644 two/root/usr/spool/uucp/uucppublic/long as given
+file 644 two/root/usr/spool/uucp/uucppublic/secret as given
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 644 two/root/usr/work/d as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/hans/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/work/d ~hans/h hans)
+ hans WEGA (1/5-11:40-24051) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans WEGA (1/5-11:40-24051) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans WEGA (1/5-11:40-24051) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-24051) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 0 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 7 bytes 0 secs
+file 666 /usr/spool/uucp/uucppublic/empty empty
+file 644 /usr/spool/uucp/uucppublic/g1 as L/usr/spool/uucp/uucppublic/g1 given
+file 644 /usr/spool/uucp/uucppublic/glong as two/root/usr/spool/uucp/uucppublic/long given
+file 666 /usr/spool/uucp/uucppublic/sub as two/root/usr/spool/uucp/uucppublic/long given
+file 666 /usr/spool/uucp/uucppublic/t1 as two/root/usr/spool/uucp/uucppublic/f1 given
+file 666 /usr/spool/uucp/uucppublic/t4 as two/root/usr/spool/uucp/uucppublic/secret given
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 666 /usr/spool/uucp/uucppublic/ro/f as two/root/usr/spool/uucp/uucppublic/f1 given
+file 644 /usr/spool/uucp/uucppublic/ro/x as two/root/usr/spool/uucp/uucppublic/x given
+== called-requests
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24051) OK (startup)
+ root other (1/5-11:40-24051) FAILED (conversation complete)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	10
+file 644 /usr/spool/uucp/AUDIT
+ imsg - Sother -Q0
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) OK (startup)
+ root other (1/5-11:40-24051) FAILED (conversation complete)
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 0 CONVERSATION other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-sends
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/g1
+ uucppublic/glong
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ g1
+ glong
+ ro
+ x
+ 
+ uucppublic/ro:
+ x
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans -m)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans -)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans -dm)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /etc/x /usr/spool/uucp/uucppublic/r4 hans -m)
+ hans WEGA (1/5-11:40-24051) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans -m)
+ hans WEGA (1/5-11:40-24051) DENIED (CAN'T OPEN)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans -)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+host 5: exit=0
+ .:
+ D.otherA0009
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ empty
+ f1
+ g1
+ long
+ new
+ r1
+ secret
+ x
+ 
+ ./uucppublic/new:
+ dir
+ 
+ ./uucppublic/new/dir:
+ r2
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/no/dir/r3 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (R /etc/x /usr/spool/uucp/uucppublic/r4 hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /etc/r6 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/r1, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/new/dir/r2, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/no/dir/r3 on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/x, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/gnone, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/r6 on WEGA
+ access denied
+ 
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 755 two/root/usr/work
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L-devices as given
+file 644 two/root/usr/lib/uucp/L.sys as given
+file 644 two/root/usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 two/root/usr/lib/uucp/L_sub empty
+file 644 two/root/usr/lib/uucp/USERFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+file 664 two/root/usr/spool/mail/hans
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/r1, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/new/dir/r2, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/no/dir/r3 on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/x, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/gnone, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/r6 on WEGA
+ access denied
+ 
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/D.otherA0009 as given
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/no/dir/r3 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (R /etc/x /usr/spool/uucp/uucppublic/r4 hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /etc/r6 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+d 777 two/root/usr/spool/uucp/uucppublic/new
+file 644 two/root/usr/spool/uucp/uucppublic/empty as given
+file 644 two/root/usr/spool/uucp/uucppublic/f1 as given
+file 666 two/root/usr/spool/uucp/uucppublic/g1 as L/usr/spool/uucp/uucppublic/g1 given
+file 644 two/root/usr/spool/uucp/uucppublic/long as given
+file 666 two/root/usr/spool/uucp/uucppublic/r1 as L/usr/spool/uucp/uucppublic/g1 given
+file 644 two/root/usr/spool/uucp/uucppublic/secret as given
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+d 777 two/root/usr/spool/uucp/uucppublic/new/dir
+file 666 two/root/usr/spool/uucp/uucppublic/new/dir/r2 as two/root/usr/spool/uucp/uucppublic/long given
+file 644 two/root/usr/work/d as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/hans/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans -m)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans -)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans -dm)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /etc/x /usr/spool/uucp/uucppublic/r4 hans -m)
+ hans WEGA (1/5-11:40-24051) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans -m)
+ hans WEGA (1/5-11:40-24051) DENIED (CAN'T OPEN)
+ hans WEGA (1/5-11:40-24051) REQUESTED (R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans -)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/g1 as L/usr/spool/uucp/uucppublic/g1 given
+file 644 /usr/spool/uucp/uucppublic/glong as two/root/usr/spool/uucp/uucppublic/long given
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/spool/uucp/uucppublic/ro/x as two/root/usr/spool/uucp/uucppublic/x given
+== called-sequence
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ STST.WEGA
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root WEGA (1/5-11:40-24051) HANDSHAKE FAILED (BAD SEQ)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=1
+ .:
+ LOGFILE
+ STST.other
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (BAD SEQ)
+ -- stderr
+ cat: SYSLOG: No such file or directory
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L-devices as given
+file 644 two/root/usr/lib/uucp/L.sys as given
+file 644 two/root/usr/lib/uucp/L_stat
+ other	600000000	07
+file 644 two/root/usr/lib/uucp/L_sub empty
+file 644 two/root/usr/lib/uucp/SQFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (BAD SEQ)
+file 666 two/root/usr/spool/uucp/STST.other
+ 5 0 600000000 3300 BAD SEQUENCE other
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/SQFILE as L/usr/lib/uucp/SQFILE given
+file 644 /usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q10 
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-24051) HANDSHAKE FAILED (BAD SEQ)
+file 666 /usr/spool/uucp/STST.WEGA
+ 5 0 600000000 0 BAD SEQUENCE WEGA
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+== called-signal-ill
+host 0: exit=0
+step 1 sh: exit=-6
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/uucp/AUDIT empty
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-signal-int
+host 0: exit=0
+step 1 sh: exit=2
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root WEGA (1/5-11:40-100) CAUGHT (SIGNAL 2)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/uucp/AUDIT
+ exit code 2
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) CAUGHT (SIGNAL 2)
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== called-signal-term
+host 0: exit=0
+step 1 sh: exit=15
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root WEGA (1/5-11:40-100) CAUGHT (SIGNAL 15)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020Shere\000
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/uucp/AUDIT
+ exit code 15
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) CAUGHT (SIGNAL 15)
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== debug
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ VERSYS - other
+ finds called
+ getto called
+ call: 4711 for system: other
+ Dial 4711
+ dc - /dev/tty2, acu - /dev/tty3
+ ACU write ok
+ dcf is 6
+ dcr returned as 6
+ login called
+ wanted login:
+ login:
+ got that
+ succeeded login to other
+  enter us_sst, status is : 11
+  Enter us_open, file: /usr/lib/uucp/L_stat
+  normal return from us_open.c 
+  enter ub_sst, status is : 0
+ Rmtname: other
+  Enter us_open, file: /usr/lib/uucp/L_sub
+  normal return from us_open.c 
+ imsg
+  >, a packet
+  >> a packet
+ GNXSEQ
+~omsg -- \x10SWEGA -Q0 -x9
+ imsg
+  >\020 <
+  >> a packet
+ received msg-ROK
+  Rmtname other, Role MASTER,  Ifn - 6, ttyn - /dev/tty2, Loginuser - root
+ call startup
+ rmesg - 'P'
+ imsg
+  >\020 <
+  >> a packet
+ got Pg
+ wmesg 'U'g
+~omsg -- \x10Ug
+ send 73
+ rec h->cntl 73
+ send 61
+ state - 1
+ rec h->cntl 61
+ send 53
+ state - 3
+ rec h->cntl 53
+ state - 10
+ Proto started g
+ protocol g
+  enter us_sst, status is : 09
+  Enter us_open, file: /usr/lib/uucp/L_stat
+  normal return from us_open.c 
+ s.sysname : other
+ CNTRL
+  Role - Master
+  wkpre - C.other
+ *** TOP ***  -  role=1, setline - X
+ GTWVEC
+  ANLWRK  file - :
+  ANLWRK  file - /usr/spool/uucp/C.otherA0001:
+  ( S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+  )
+ CHECK PATH:
+  logname=(hans)
+  mchname=()
+  path=(/usr/spool/uucp/uucppublic/x)
+ rdpth
+ setline - S
+ wrktype - S
+  wmesg 'S' /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+ send 177610
+ send 177620
+ rmesg - 'S'
+ rec h->cntl 41
+ state - 10
+ rec h->cntl 42
+ state - 10
+ rec h->cntl 177612
+ send 41
+ got SY
+  PROCESS: msg - SY
+ SNDFILE:
+ send 177731
+ send 177741
+ sent data 2 bytes 0 secs
+ rmesg - 'C'
+ rec h->cntl 43
+ state - 10
+ rec h->cntl 44
+ state - 10
+ rec h->cntl 177624
+ send 42
+ got CY
+  PROCESS: msg - CY
+ RQSTCMPT:
+ *** TOP ***  -  role=1, setline - X
+ GTWVEC
+  ANLWRK  file - /usr/spool/uucp/C.otherA0001:
+ 
+ enter us_rrs, cfile: C.otherA0001  request status: 3000
+  Enter us_open, file: /usr/lib/uucp/R_stat
+ File /usr/lib/uucp/R_stat access denied
+ abnormal return from us_open, unlink /usr/spool/uucp/LCK.RSTAT
+ wmesg 'H'
+ send 177652
+ rmesg - 'H'
+ rec h->cntl 45
+ state - 10
+ rec h->cntl 177635
+ send 43
+ got HY
+  PROCESS: msg - HY
+ HUP:
+ wmesg 'H'Y
+ send 177663
+ send 10
+ send 10
+ cntrl ret - 0
+  enter us_sst, status is : 00
+  Enter us_open, file: /usr/lib/uucp/L_stat
+  normal return from us_open.c 
+ s.sysname : other
+~omsg -- \x10OOOOOO
+~sign-off, send OO 0,omsg -- \x10OOOOOO
+ imsg
+  >\020 <
+  >> a packet
+~omsg -- \x10OOOOOO
+ imsg
+  >, a packet
+  >> a packet
+~omsg -- \x10OOOOOO
+ imsg
+  >\020 <
+  >> a packet
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ z
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ 000000  696d 7367 202d 2053 5745 4741 202d 5130  imsg - SWEGA -Q0
+ 000010  202d 7839 0a43 414c 4c4f 4b20 2d2d 2057   -x9.CALLOK -- W
+ 000020  4547 410a 474e 5853 4551 0a6f 6d73 6720  EGA.GNXSEQ.omsg 
+ 000030  2d2d 2010 524f 4b0a 2052 6d74 6e61 6d65  -- .ROK. Rmtname
+ 000040  2057 4547 412c 2052 6f6c 6520 534c 4156   WEGA, Role SLAV
+ 000050  452c 2020 4966 6e20 2d20 302c 2074 7479  E,  Ifn - 0, tty
+ 000060  6e20 2d20 2f64 6576 2f63 6f6e 736f 6c65  n - /dev/console
+ 000070  2c20 4c6f 6769 6e75 7365 7220 2d20 726f  , Loginuser - ro
+ 000080  6f74 0a63 616c 6c20 7374 6172 7475 700a  ot.call startup.
+ 000090  776d 6573 6720 2750 2767 0a6f 6d73 6720  wmesg 'P'g.omsg 
+ 0000a0  2d2d 2010 5067 0a72 6d65 7367 202d 2027  -- .Pg.rmesg - '
+ 0000b0  5527 0a69 6d73 670a 203e 5c30 3230 203c  U'.imsg. >\020 <
+ 0000c0  0a20 3e3e 2055 675c 3030 3020 3c3c 0a67  . >> Ug\000 <<.g
+ 0000d0  6f74 2055 670a 7365 6e64 2037 330a 7265  ot Ug.send 73.re
+ 0000e0  6320 682d 3e63 6e74 6c20 3733 0a73 656e  c h->cntl 73.sen
+ 0000f0  6420 3631 0a73 7461 7465 202d 2031 0a72  d 61.state - 1.r
+ 000100  6563 2068 2d3e 636e 746c 2036 310a 7365  ec h->cntl 61.se
+ 000110  6e64 2035 330a 7374 6174 6520 2d20 330a  nd 53.state - 3.
+ 000120  7265 6320 682d 3e63 6e74 6c20 3533 0a73  rec h->cntl 53.s
+ 000130  7461 7465 202d 2031 300a 5072 6f74 6f20  tate - 10.Proto 
+ 000140  7374 6172 7465 6420 670a 5072 6f74 6f63  started g.Protoc
+ 000150  6f6c 2055 670a 2065 6e74 6572 2075 735f  ol Ug. enter us_
+ 000160  7373 742c 2073 7461 7475 7320 6973 203a  sst, status is :
+ 000170  2030 390a 2045 6e74 6572 2075 735f 6f70   09. Enter us_op
+ 000180  656e 2c20 6669 6c65 3a20 2f75 7372 2f6c  en, file: /usr/l
+ 000190  6962 2f75 7563 702f 4c5f 7374 6174 0a20  ib/uucp/L_stat. 
+ 0001a0  6e6f 726d 616c 2072 6574 7572 6e20 6672  normal return fr
+ 0001b0  6f6d 2075 735f 6f70 656e 2e63 200a 434e  om us_open.c .CN
+ 0001c0  5452 4c0a 2052 6f6c 6520 2d20 536c 6176  TRL. Role - Slav
+ 0001d0  650a 2077 6b70 7265 202d 2043 2e57 4547  e. wkpre - C.WEG
+ 0001e0  410a 2a2a 2a20 544f 5020 2a2a 2a20 202d  A.*** TOP ***  -
+ 0001f0  2020 726f 6c65 3d30 2c20 7365 746c 696e    role=0, setlin
+ 000200  6520 2d20 580a 726d 6573 6720 2d20 2700  e - X.rmesg - '.
+ 000210  270a 7265 6320 682d 3e63 6e74 6c20 3137  '.rec h->cntl 17
+ 000220  3736 3130 0a73 656e 6420 3431 0a72 6563  7610.send 41.rec
+ 000230  2068 2d3e 636e 746c 2031 3737 3632 300a   h->cntl 177620.
+ 000240  7365 6e64 2034 320a 676f 7420 5320 2f75  send 42.got S /u
+ 000250  7372 2f73 706f 6f6c 2f75 7563 702f 7575  sr/spool/uucp/uu
+ 000260  6370 7075 626c 6963 2f78 202f 7573 722f  cppublic/x /usr/
+ 000270  7370 6f6f 6c2f 7575 6370 2f75 7563 7070  spool/uucp/uucpp
+ 000280  7562 6c69 632f 7a20 6861 6e73 202d 2044  ublic/z hans - D
+ 000290  2e30 2036 3636 0a20 5052 4f43 4553 533a  .0 666. PROCESS:
+ 0002a0  206d 7367 202d 2053 202f 7573 722f 7370   msg - S /usr/sp
+ 0002b0  6f6f 6c2f 7575 6370 2f75 7563 7070 7562  ool/uucp/uucppub
+ 0002c0  6c69 632f 7820 2f75 7372 2f73 706f 6f6c  lic/x /usr/spool
+ 0002d0  2f75 7563 702f 7575 6370 7075 626c 6963  /uucp/uucppublic
+ 0002e0  2f7a 2068 616e 7320 2d20 442e 3020 3636  /z hans - D.0 66
+ 0002f0  360a 534e 4446 494c 453a 0a6d 7367 202d  6.SNDFILE:.msg -
+ 000300  2053 0a43 4845 434b 2050 4154 483a 0a20   S.CHECK PATH:. 
+ 000310  6c6f 676e 616d 653d 2829 0a20 6d63 686e  logname=(). mchn
+ 000320  616d 653d 2857 4547 4129 0a20 7061 7468  ame=(WEGA). path
+ 000330  3d28 2f75 7372 2f73 706f 6f6c 2f75 7563  =(/usr/spool/uuc
+ 000340  702f 7575 6370 7075 626c 6963 2f7a 290a  p/uucppublic/z).
+ 000350  4348 4543 4b20 5045 524d 0a20 6669 6c65  CHECK PERM. file
+ 000360  3d28 2f75 7372 2f73 706f 6f6c 2f75 7563  =(/usr/spool/uuc
+ 000370  702f 7575 6370 7075 626c 6963 2f7a 290a  p/uucppublic/z).
+ 000380  206d 6f70 743d 2828 6e75 6c6c 2929 0a63   mopt=((null)).c
+ 000390  686b 7074 6820 6f6b 2052 6d74 6e61 6d65  hkpth ok Rmtname
+ 0003a0  202d 2057 4547 410a 776d 6573 6720 2753   - WEGA.wmesg 'S
+ 0003b0  2759 0a73 656e 6420 3137 3736 3132 0a72  'Y.send 177612.r
+ 0003c0  6563 2068 2d3e 636e 746c 2034 310a 7374  ec h->cntl 41.st
+ 0003d0  6174 6520 2d20 3130 0a72 6563 2068 2d3e  ate - 10.rec h->
+ 0003e0  636e 746c 2031 3737 3733 310a 7365 6e64  cntl 177731.send
+ 0003f0  2034 330a 7265 6320 682d 3e63 6e74 6c20   43.rec h->cntl 
+ 000400  3137 3737 3431 0a73 656e 6420 3434 0a72  177741.send 44.r
+ 000410  6563 6569 7665 6420 6461 7461 2032 2062  eceived data 2 b
+ 000420  7974 6573 2030 2073 6563 730a 776d 6573  ytes 0 secs.wmes
+ 000430  6720 2743 2759 0a73 656e 6420 3137 3736  g 'C'Y.send 1776
+ 000440  3234 0a2a 2a2a 2054 4f50 202a 2a2a 2020  24.*** TOP ***  
+ 000450  2d20 2072 6f6c 653d 302c 2073 6574 6c69  -  role=0, setli
+ 000460  6e65 202d 2058 0a72 6d65 7367 202d 2027  ne - X.rmesg - '
+ 000470  0027 0a72 6563 2068 2d3e 636e 746c 2034  .'.rec h->cntl 4
+ 000480  320a 7374 6174 6520 2d20 3130 0a72 6563  2.state - 10.rec
+ 000490  2068 2d3e 636e 746c 2031 3737 3635 320a   h->cntl 177652.
+ 0004a0  7365 6e64 2034 350a 676f 7420 480a 2050  send 45.got H. P
+ 0004b0  524f 4345 5353 3a20 6d73 6720 2d20 480a  ROCESS: msg - H.
+ 0004c0  4855 503a 0a77 6d65 7367 2027 4827 590a  HUP:.wmesg 'H'Y.
+ 0004d0  7365 6e64 2031 3737 3633 350a 726d 6573  send 177635.rmes
+ 0004e0  6720 2d20 2748 270a 7265 6320 682d 3e63  g - 'H'.rec h->c
+ 0004f0  6e74 6c20 3433 0a73 7461 7465 202d 2031  ntl 43.state - 1
+ 000500  300a 7265 6320 682d 3e63 6e74 6c20 3137  0.rec h->cntl 17
+ 000510  3736 3633 0a73 656e 6420 3436 0a67 6f74  7663.send 46.got
+ 000520  2048 590a 2050 524f 4345 5353 3a20 6d73   HY. PROCESS: ms
+ 000530  6720 2d20 4859 0a48 5550 3a0a 776d 6573  g - HY.HUP:.wmes
+ 000540  6720 2748 2759 0a73 656e 6420 3137 3736  g 'H'Y.send 1776
+ 000550  3436 0a73 656e 6420 3130 0a73 656e 6420  46.send 10.send 
+ 000560  3130 0a63 6e74 726c 2072 6574 202d 2030  10.cntrl ret - 0
+ 000570  0a20 656e 7465 7220 7573 5f73 7374 2c20  . enter us_sst, 
+ 000580  7374 6174 7573 2069 7320 3a20 3030 0a20  status is : 00. 
+ 000590  456e 7465 7220 7573 5f6f 7065 6e2c 2066  Enter us_open, f
+ 0005a0  696c 653a 202f 7573 722f 6c69 622f 7575  ile: /usr/lib/uu
+ 0005b0  6370 2f4c 5f73 7461 740a 206e 6f72 6d61  cp/L_stat. norma
+ 0005c0  6c20 7265 7475 726e 2066 726f 6d20 7573  l return from us
+ 0005d0  5f6f 7065 6e2e 6320 0a73 2e73 7973 6e61  _open.c .s.sysna
+ 0005e0  6d65 203a 2057 4547 410a 6f6d 7367 202d  me : WEGA.omsg -
+ 0005f0  2d20 104f 4f4f 4f4f 4f0a 7369 676e 2d6f  - .OOOOOO.sign-o
+ 000600  6666 2c20 7365 6e64 204f 4f20 302c 6f6d  ff, send OO 0,om
+ 000610  7367 202d 2d20 104f 4f4f 4f4f 4f0a 696d  sg -- .OOOOOO.im
+ 000620  7367 0a20 3e5c 3032 3020 3c0a 203e 3e20  sg. >\020 <. >> 
+ 000630  5c30 3131 205c 3234 3220 5c32 3532 205c  \011 \242 \252 \
+ 000640  3031 3020 5c30 3131 205c 3032 3020 5c30  010 \011 \020 \0
+ 000650  3131 205c 3234 3220 5c32 3532 205c 3031  11 \242 \252 \01
+ 000660  3020 5c30 3131 205c 3032 3020 4f4f 4f4f  0 \011 \020 OOOO
+ 000670  4f4f 5c30 3030 203c 3c0a 6f6d 7367 202d  OO\000 <<.omsg -
+ 000680  2d20 104f 4f4f 4f4f 4f0a 696d 7367 0a20  - .OOOOOO.imsg. 
+ 000690  3e5c 3032 3020 3c0a 203e 3e20 4f4f 4f4f  >\020 <. >> OOOO
+ 0006a0  4f4f 5c30 3030 203c 3c0a 7265 7420 696f  OO\000 <<.ret io
+ 0006b0  6374 6c20 4855 5043 4c20 2d20 300a 6578  ctl HUPCL - 0.ex
+ 0006c0  6974 2063 6f64 6520 300a                 it code 0.
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+== dial-codes
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 0=30-4711-<
+ == call 2
+ 0=30-4711-<
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L-dialcodes as L/usr/lib/uucp/L-dialcodes given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	05
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 DIAL FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== dial-codes-unknown
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+ == call 2
+ 4711-<
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L-dialcodes as L/usr/lib/uucp/L-dialcodes given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	05
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 DIAL FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== dial-empty
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices empty
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	05
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 DIAL FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== dial-few-fields
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (LCK)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 1-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \020SWEGA -Q0 -x1\000\004\n
+ \004\n
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	07
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (LCK)
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== dial-many
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ expect: timed out
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 1-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	06
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 LOGIN FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== dial-no-acu
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	05
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 DIAL FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== dial-no-carrier
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+ == call 2
+ 4711-<
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	05
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) TIMEOUT (DIALUP DN write)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 DIAL FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== dial-no-device
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	05
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 DIAL FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== dial-short-line
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) ACU tty2 tty3
+  (BAD LINE in L-devices)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) ACU tty2 tty3
+  (BAD LINE in L-devices)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	05
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) ACU tty2 tty3
+  (BAD LINE in L-devices)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) ACU tty2 tty3
+  (BAD LINE in L-devices)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 DIAL FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== dial-speed
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=255
+ -- stderr
+ ASSERT ERROR (/usr/lib/)  pid: 100  (1/5-11:40) BAD SPEED  (-1)
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 1-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== direct
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 /bin/cat: exit=0
+ 2:co:c:/etc/GETTY console 2
+ 2:02:c:/etc/UGETTY tty2 3
+step 3 sh: exit=2
+ uucppublic/x
+ .:
+ GET.tty2
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24209) SUCCEEDED (call to other )
+ root other (1/5-11:40-24209) OK (startup)
+ hans other (1/5-11:40-24209) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-24209) REQUESTED (CY)
+ hans other (1/5-11:40-24209) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 4: exit=0
+host 5: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ z
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/GET.tty2 empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24209) SUCCEEDED (call to other )
+ root other (1/5-11:40-24209) OK (startup)
+ hans other (1/5-11:40-24209) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-24209) REQUESTED (CY)
+ hans other (1/5-11:40-24209) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+== direct-every
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 /bin/cat: exit=0
+ 2:co:c:/etc/GETTY console 2
+ 2:02:c:/etc/UGETTY tty2 3
+step 3 sh: exit=2
+ uucppublic/x
+ .:
+ GET.tty2
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-24209) SUCCEEDED (call to other )
+ root other (1/5-11:40-24209) OK (startup)
+ hans other (1/5-11:40-24209) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-24209) REQUESTED (CY)
+ hans other (1/5-11:40-24209) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 4: exit=0
+host 5: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ z
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/GET.tty2 empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24209) SUCCEEDED (call to other )
+ root other (1/5-11:40-24209) OK (startup)
+ hans other (1/5-11:40-24209) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-24209) REQUESTED (CY)
+ hans other (1/5-11:40-24209) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+== direct-in-use
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ VERSYS - other
+ finds called
+ getto called
+ call: tty2 for system: other
+ login called
+ wanted login:
+ expect: timed out
+ got ?
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	06
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 LOGIN FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== every-system
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+host 2: exit=0
+step 3 sh: exit=2
+ uucppublic/x
+ .:
+ C.failedA0004
+ C.nosysA0003
+ C.thirdA0002
+ LOGFILE
+ STST.failed
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root failed (1/5-11:40-100) NO CALL (MAX RECALLS)
+ root nosys (1/5-11:40-100) BAD SYSTEM NAME (nosys)
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans third (1/5-11:40-100) WRONG TIME TO CALL (third)
+ hans third (1/5-11:40-100) FAILED (call to third )
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 4: exit=0
+host 5: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ z
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+ third	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.failedA0004 as L/usr/spool/uucp/C.failedA0004 given
+file 644 /usr/spool/uucp/C.nosysA0003 as L/usr/spool/uucp/C.failedA0004 given
+file 644 /usr/spool/uucp/C.thirdA0002 as L/usr/spool/uucp/C.failedA0004 given
+file 666 /usr/spool/uucp/LOGFILE
+ root failed (1/5-11:40-100) NO CALL (MAX RECALLS)
+ root nosys (1/5-11:40-100) BAD SYSTEM NAME (nosys)
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans third (1/5-11:40-100) WRONG TIME TO CALL (third)
+ hans third (1/5-11:40-100) FAILED (call to third )
+file 644 /usr/spool/uucp/STST.failed as L/usr/spool/uucp/STST.failed given
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+== execute
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=2
+ uucppublic/empty
+ uucppublic/f1
+ uucppublic/long
+ uucppublic/secret
+ uucppublic/x
+ .:
+ D.otherA0009
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ empty
+ f1
+ long
+ secret
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ root other (1/5-11:40-100) REQUEST (X  /usr/spool/uucp/uucppublic/g1 other!/usr/spool/uucp/uucppublic/x1 hans -)
+ root other (1/5-11:40-100) REQUEST (X  /usr/spool/uucp/uucppublic/g1;date other!x hans -)
+ root other (1/5-11:40-100) REQUEST (X  /etc/passwd other!x hans -)
+ root other (1/5-11:40-100) OK (conversation complete)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ uucppublic
+ 
+ ./uucppublic:
+ g1
+ glong
+ ro
+ x
+ 
+ ./uucppublic/ro:
+ x
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) /etc/passwd (XUUCP DENIED)
+ root WEGA (1/5-11:40-100) OK (conversation complete)
+ -- stderr
+ cat: SYSLOG: No such file or directory
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/hans
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+file 644 two/root/usr/hans/x as given
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 two/root/usr/lib/uucp/USERFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) /etc/passwd (XUUCP DENIED)
+ root WEGA (1/5-11:40-100) OK (conversation complete)
+d 755 two/root/usr/spool/uucp/uucppublic/ro
+file 644 two/root/usr/spool/uucp/uucppublic/g1 as given
+file 644 two/root/usr/spool/uucp/uucppublic/glong as given
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/D.otherA0009 as L/usr/spool/uucp/D.otherA0009 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ root other (1/5-11:40-100) REQUEST (X  /usr/spool/uucp/uucppublic/g1 other!/usr/spool/uucp/uucppublic/x1 hans -)
+ root other (1/5-11:40-100) REQUEST (X  /usr/spool/uucp/uucppublic/g1;date other!x hans -)
+ root other (1/5-11:40-100) REQUEST (X  /etc/passwd other!x hans -)
+ root other (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/uucppublic/empty empty
+file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
+file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/work/d as L/usr/work/d given
+== flags
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 /usr/lib/uucp/uucico: exit=0
+ unknown flag -G
+step 3 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ root other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 4: exit=0
+host 5: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ z
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+ == call 2
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+ == call 2
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ root other (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+== hand-callback
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) CALL BACK (CB)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ \020S
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	11
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) CALL BACK (CB)
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== hand-lost
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 /usr/lib/uucp/uucico: exit=0
+step 3 /usr/lib/uucp/uucico: exit=0
+step 4 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ ERRLOG
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) FAILED (startup)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 5: exit=0
+host 6: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+ == call 2
+ 4711-<
+ == call 3
+ 4711-<
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	08
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 644 /usr/spool/uucp/ERRLOG
+ ASSERT ERROR (/usr/lib/)  pid: 100  (1/5-11:40) PKXSTART ret  (0)
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) FAILED (startup)
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 STARTUP other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== hand-protocol
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) FAILED (startup)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ \020S
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	08
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) FAILED (startup)
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 STARTUP other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== hand-refused
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (LCK)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ \020S
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	07
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (LCK)
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== locked
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+host 2: exit=0
+step 3 /usr/lib/uucp/uucico: exit=0
+step 4 sh: exit=2
+ uucppublic/x
+ .:
+ LCK..tty2
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) LOCKED (call to other )
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 5: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	05
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/LCK..tty2 empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) LOCKED (call to other )
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) NO (DEVICE)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 DIAL FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/LCK..other given
+== login-dialogue
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ NL\n
+ \004\n
+ \004\n
+ \000
+ not seen: @
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	06
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 LOGIN FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== login-long
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	06
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 LOGIN FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== login-lost
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) LOST LINE (LOGIN)
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	06
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) LOST LINE (LOGIN)
+ root other (1/5-11:40-100) FAILED (LOGIN)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 666 /usr/spool/uucp/STST.other
+ 4 1 600000000 3300 LOGIN FAILED other
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== login-timeout
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (LCK)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ NL\n
+ uucp\n
+ \020S
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	07
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (LCK)
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== receive
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+ uucppublic/empty
+ uucppublic/f1
+ uucppublic/g1
+ uucppublic/long
+ uucppublic/r1
+ uucppublic/secret
+ uucppublic/x
+ .:
+ D.otherA0009
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ empty
+ f1
+ g1
+ long
+ new
+ r1
+ secret
+ x
+ 
+ uucppublic/new:
+ dir
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/no/dir/r3 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (R /etc/x /usr/spool/uucp/uucppublic/r4 hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /etc/r6 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/r1, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/new/dir/r2, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/no/dir/r3 on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/x, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/gnone, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/r6 on WEGA
+ access denied
+ 
+host 3: exit=0
+host 4: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ g1
+ glong
+ ro
+ x
+ 
+ ./uucppublic/ro:
+ x
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans -m)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans -)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans -dm)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /etc/x /usr/spool/uucp/uucppublic/r4 hans -m)
+ hans WEGA (1/5-11:40-100) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans -m)
+ hans WEGA (1/5-11:40-100) DENIED (CAN'T OPEN)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans -)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/hans
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+file 644 two/root/usr/hans/x as given
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 two/root/usr/lib/uucp/USERFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans -m)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans -)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans -dm)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /etc/x /usr/spool/uucp/uucppublic/r4 hans -m)
+ hans WEGA (1/5-11:40-100) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans -m)
+ hans WEGA (1/5-11:40-100) DENIED (CAN'T OPEN)
+ hans WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans -)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+d 755 two/root/usr/spool/uucp/uucppublic/ro
+file 644 two/root/usr/spool/uucp/uucppublic/g1 as given
+file 644 two/root/usr/spool/uucp/uucppublic/glong as given
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/r1, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/new/dir/r2, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/no/dir/r3 on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/x, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/gnone, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/r6 on WEGA
+ access denied
+ 
+file 644 /usr/spool/uucp/D.otherA0009 as L/usr/spool/uucp/D.otherA0009 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/no/dir/r3 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (R /etc/x /usr/spool/uucp/uucppublic/r4 hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /etc/r6 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/empty empty
+file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
+file 666 /usr/spool/uucp/uucppublic/g1 as two/root/usr/spool/uucp/uucppublic/g1 given
+file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 666 /usr/spool/uucp/uucppublic/r1 as two/root/usr/spool/uucp/uucppublic/g1 given
+file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 666 /usr/spool/uucp/uucppublic/new/dir/r2 as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/work/d as L/usr/work/d given
+== receive-directory (wega)
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+ uucppublic/empty
+ uucppublic/f1
+ uucppublic/long
+ uucppublic/secret
+ uucppublic/x
+ .:
+ D.otherA0009
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ empty
+ f1
+ long
+ secret
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/work/ziel hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/hans/ziel hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/ziel/g1, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system other
+ copy succeeded
+ 
+host 3: exit=0
+ directory with mode 666: /usr/work/ziel/g1
+ directory with mode 666: /usr/hans/ziel/f1
+host 4: exit=2
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ g1
+ glong
+ ro
+ x
+ 
+ ./uucppublic/ro:
+ x
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/work/ziel hans -m)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/hans/ziel hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+ ls: cannot access '../uucppublic': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/hans
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 755 two/root/usr/hans/ziel
+d 777 two/root/usr/hans/ziel/f1
+file 644 two/root/usr/hans/ziel/f1/TM.00100.000 as L/usr/spool/uucp/uucppublic/f1 given
+file 644 two/root/usr/hans/ziel/f1/x as given
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 two/root/usr/lib/uucp/USERFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/work/ziel hans -m)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/hans/ziel hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+d 755 two/root/usr/spool/uucp/uucppublic/ro
+file 644 two/root/usr/spool/uucp/uucppublic/g1 as given
+file 644 two/root/usr/spool/uucp/uucppublic/glong as given
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/ziel/g1, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system other
+ copy succeeded
+ 
+file 644 /usr/spool/uucp/D.otherA0009 as L/usr/spool/uucp/D.otherA0009 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/work/ziel hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/hans/ziel hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/empty empty
+file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
+file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/work/d as L/usr/work/d given
+file 644 /usr/work/ziel/g1/TM.00100.000 as two/root/usr/spool/uucp/uucppublic/g1 given
+file 644 /usr/work/ziel/g1/x as L/usr/work/ziel/g1/x given
+== receive-directory (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+ uucppublic/empty
+ uucppublic/f1
+ uucppublic/long
+ uucppublic/secret
+ uucppublic/x
+ .:
+ D.otherA0009
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ empty
+ f1
+ long
+ secret
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/work/ziel hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/hans/ziel hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/ziel/g1, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system other
+ copy succeeded
+ 
+ /usr/spool/uucppublic not found
+host 3: exit=0
+ directory with mode 666: /usr/work/ziel/g1
+ directory with mode 666: /usr/hans/ziel/f1
+host 4: exit=2
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ g1
+ glong
+ ro
+ x
+ 
+ ./uucppublic/ro:
+ x
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/work/ziel hans -m)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/hans/ziel hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+ ls: cannot access '../uucppublic': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/hans
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 755 two/root/usr/hans/ziel
+d 777 two/root/usr/hans/ziel/f1
+file 644 two/root/usr/hans/ziel/f1/TM.00100.000 as L/usr/spool/uucp/uucppublic/f1 given
+file 644 two/root/usr/hans/ziel/f1/x as given
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 two/root/usr/lib/uucp/USERFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (R /usr/spool/uucp/uucppublic/g1 /usr/work/ziel hans -m)
+ hans WEGA (1/5-11:40-100) REQUESTED (CY)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/hans/ziel hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) sent data 15 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+d 755 two/root/usr/spool/uucp/uucppublic/ro
+file 644 two/root/usr/spool/uucp/uucppublic/g1 as given
+file 644 two/root/usr/spool/uucp/uucppublic/glong as given
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/ziel/g1, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system other
+ copy succeeded
+ 
+file 644 /usr/spool/uucp/D.otherA0009 as L/usr/spool/uucp/D.otherA0009 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (R /usr/spool/uucp/uucppublic/g1 /usr/work/ziel hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/hans/ziel hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) received data 15 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/empty empty
+file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
+file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/work/d as L/usr/work/d given
+file 644 /usr/work/ziel/g1/TM.00100.000 as two/root/usr/spool/uucp/uucppublic/g1 given
+file 644 /usr/work/ziel/g1/x as L/usr/work/ziel/g1/x given
+== send
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+ uucppublic/empty
+ uucppublic/f1
+ uucppublic/long
+ uucppublic/secret
+ uucppublic/x
+ .:
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ empty
+ f1
+ long
+ secret
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/work/d ~hans/h hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans)
+ hans other (1/5-11:40-100) FAILED (CAN'T READ DATA)
+ hans other (1/5-11:40-100) REQUEST (S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 0 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/empty, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/d, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system other
+\ 4 lines more, as the 4 above over and over
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/none on WEGA
+ can't access
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/passwd on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/secret on WEGA
+ access denied
+ 
+host 3: exit=0
+ directory with mode 666: /usr/spool/uucp/uucppublic/ro/f/f1
+host 4: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ empty
+ g1
+ glong
+ ro
+ sub
+ t1
+ x
+ 
+ ./uucppublic/ro:
+ f
+ x
+ 
+ ./uucppublic/ro/f:
+ f1
+ 
+ ./uucppublic/ro/f/f1:
+ TM.00100.003
+ x
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/work/d ~hans/h hans)
+ hans WEGA (1/5-11:40-100) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans WEGA (1/5-11:40-100) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 0 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/hans
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+file 644 two/root/usr/hans/x as given
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 two/root/usr/lib/uucp/USERFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/work/d ~hans/h hans)
+ hans WEGA (1/5-11:40-100) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans WEGA (1/5-11:40-100) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 0 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) received data 9 bytes 0 secs
+d 755 two/root/usr/spool/uucp/uucppublic/ro
+file 666 two/root/usr/spool/uucp/uucppublic/empty empty
+file 644 two/root/usr/spool/uucp/uucppublic/g1 as given
+file 644 two/root/usr/spool/uucp/uucppublic/glong as given
+file 666 two/root/usr/spool/uucp/uucppublic/sub as two/root/usr/spool/uucp/uucppublic/glong given
+file 666 two/root/usr/spool/uucp/uucppublic/t1 as L/usr/spool/uucp/uucppublic/f1 given
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+d 755 two/root/usr/spool/uucp/uucppublic/ro/f
+file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
+d 777 two/root/usr/spool/uucp/uucppublic/ro/f/f1
+file 644 two/root/usr/spool/uucp/uucppublic/ro/f/f1/TM.00100.003 as L/usr/spool/uucp/uucppublic/f1 given
+file 644 two/root/usr/spool/uucp/uucppublic/ro/f/f1/x empty
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/empty, system other
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/d, system other
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system other
+\ 4 lines more, as the 4 above over and over
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/none on WEGA
+ can't access
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/passwd on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/secret on WEGA
+ access denied
+ 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/work/d ~hans/h hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans)
+ hans other (1/5-11:40-100) FAILED (CAN'T READ DATA)
+ hans other (1/5-11:40-100) REQUEST (S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans other (1/5-11:40-100) ACCESS (DENIED)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 0 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/empty empty
+file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
+file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 600 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/work/d as L/usr/work/d given
+== sequence (wega)
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ z
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 600 two/root/usr/lib/uucp/.wh.SQFILE empty
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 400 two/root/usr/lib/uucp/SQFILE
+ WEGA 8 1/5-11:40
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q8 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+w /usr/lib/uucp/SQFILE
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 400 /usr/lib/uucp/SQFILE
+ third 3
+ other 8 1/5-11:40
+ last
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+== sequence (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+ -- stderr
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ z
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+ -- stderr
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 400 two/root/usr/lib/uucp/SQFILE
+ WEGA 8 1/5-11:40
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q8 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) OK (startup)
+ root WEGA (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans WEGA (1/5-11:40-100) COPY (SUCCEEDED)
+ hans WEGA (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) received data 2 bytes 0 secs
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 666 two/root/usr/spool/uucp/uucppublic/z as two/root/usr/spool/uucp/uucppublic/x given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 /usr/lib/uucp/L_sub empty
+file 400 /usr/lib/uucp/SQFILE
+ third 3
+ other 8 1/5-11:40
+ last
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans)
+ hans other (1/5-11:40-100) REQUESTED (CY)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) sent data 2 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+== sequence-wrong
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ C.otherA0001
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (BAD SEQ)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=1
+ .:
+ AUDIT
+ LOGFILE
+ STST.WEGA
+ uucppublic
+ 
+ ./uucppublic:
+ x
+ root WEGA (1/5-11:40-100) HANDSHAKE FAILED (BAD SEQ)
+ -- stderr
+ cat: SYSLOG: No such file or directory
+ cat: '../mail/*': No such file or directory
+d 755 two
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ uucp\n
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/SQFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+d 777 two/root/usr/spool/uucp/uucppublic
+file 644 two/root/usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q6 
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-100) HANDSHAKE FAILED (BAD SEQ)
+file 666 two/root/usr/spool/uucp/STST.WEGA
+ 5 0 600000000 0 BAD SEQUENCE WEGA
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	07
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/SQFILE as L/usr/lib/uucp/SQFILE given
+file 644 /usr/spool/uucp/C.otherA0001 as L/usr/spool/uucp/C.otherA0001 given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) HANDSHAKE FAILED (BAD SEQ)
+file 666 /usr/spool/uucp/STST.other
+ 5 0 600000000 3300 BAD SEQUENCE other
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+== status-0
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ VERSYS - other
+ finds called
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== status-1
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ VERSYS - other
+ finds called
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 644 /usr/spool/uucp/STST.other as L/usr/spool/uucp/STST.other given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== status-2
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ VERSYS - other
+ finds called
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 644 /usr/spool/uucp/STST.other as L/usr/spool/uucp/STST.other given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== status-3-new
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ VERSYS - other
+ finds called
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 644 /usr/spool/uucp/STST.other as L/usr/spool/uucp/STST.other given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== status-3-old
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ VERSYS - other
+ finds called
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 644 /usr/spool/uucp/STST.other as L/usr/spool/uucp/STST.other given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== status-4
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ MAX RECALL COUNT 11
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) NO CALL (MAX RECALLS)
+ root other (1/5-11:40-100) CAN NOT CALL (SYSTEM STATUS)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) NO CALL (MAX RECALLS)
+ root other (1/5-11:40-100) CAN NOT CALL (SYSTEM STATUS)
+file 644 /usr/spool/uucp/STST.other as L/usr/spool/uucp/STST.other given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== status-4-few
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ RETRY TIME (3300) NOT REACHED
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) NO CALL (RETRY TIME NOT REACHED)
+ root other (1/5-11:40-100) CAN NOT CALL (SYSTEM STATUS)
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) NO CALL (RETRY TIME NOT REACHED)
+ root other (1/5-11:40-100) CAN NOT CALL (SYSTEM STATUS)
+file 644 /usr/spool/uucp/STST.other as L/usr/spool/uucp/STST.other given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== status-5
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+ -- stderr
+ CALLOK -- other
+ VERSYS - other
+ finds called
+ failed login
+ exit code 0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ STST.other
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 644 /usr/spool/uucp/STST.other as L/usr/spool/uucp/STST.other given
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== time-Any0800-1000
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== time-Fr
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== time-SuMoTh
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-<
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	11
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== time-Wk0500-0600
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=0
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+host 4: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/lib/uucp/L-devices as L/usr/lib/uucp/L-devices given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-100) FAILED (call to other )
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given
+== turn
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+ uucppublic/empty
+ uucppublic/f1
+ uucppublic/long
+ uucppublic/secret
+ uucppublic/x
+ .:
+ AUDIT
+ LOGFILE
+ SYSLOG
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ empty
+ f1
+ long
+ secret
+ x
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/x /etc/y hans)
+ root WEGA (1/5-11:40-24051) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/work/d ~hans/h hans)
+ hans WEGA (1/5-11:40-24051) REQUEST (remote access to path/file denied)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans WEGA (1/5-11:40-24051) REQUEST (remote access to path/file denied)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans)
+ hans WEGA (1/5-11:40-24051) FAILED (CAN'T READ DATA)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans)
+ hans WEGA (1/5-11:40-24051) ACCESS (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) OK (conversation complete)
+ hans WEGA (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 0 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 7 bytes 0 secs
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/empty, system WEGA
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/d, system WEGA
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system WEGA
+\ 4 lines more, as the 4 above over and over
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/none on WEGA
+ can't access
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/passwd on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/secret, system WEGA
+ copy succeeded
+ 
+host 3: exit=0
+host 4: exit=0
+host 5: exit=0
+ .:
+ LOGFILE
+ SYSLOG
+ uucppublic
+ 
+ ./uucppublic:
+ empty
+ g1
+ glong
+ ro
+ sub
+ t1
+ t4
+ x
+ 
+ ./uucppublic/ro:
+ f
+ x
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /etc/y hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/work/d ~hans/h hans)
+ hans other (1/5-11:40-100) PERMISSION (DENIED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans other (1/5-11:40-100) PERMISSION (DENIED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) OK (conversation complete)
+ hans other (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 0 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 7 bytes 0 secs
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/x, system other
+ remote access to path/file denied
+ 
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ system: exit 0
+d 755 two/root
+file 644 two/machine as given
+d 755 two/root/etc
+d 755 two/root/tmp
+d 755 two/root/usr
+file 644 two/root/etc/passwd as given
+d 755 two/root/usr/hans
+d 755 two/root/usr/lib
+d 755 two/root/usr/spool
+file 644 two/root/usr/hans/x as given
+d 777 two/root/usr/lib/uucp
+d 755 two/root/usr/lib/uucp/.XQTDIR
+file 644 two/root/usr/lib/uucp/L-devices as given
+file 644 two/root/usr/lib/uucp/L.sys as given
+file 644 two/root/usr/lib/uucp/L_stat
+ other	600000000	00
+file 644 two/root/usr/lib/uucp/L_sub empty
+file 644 two/root/usr/lib/uucp/USERFILE as given
+d 777 two/root/usr/spool/mail
+d 777 two/root/usr/spool/uucp
+file 664 two/root/usr/spool/mail/hans
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/x, system other
+ remote access to path/file denied
+ 
+d 777 two/root/usr/spool/uucp/uucppublic
+file 666 two/root/usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) SUCCEEDED (call to other )
+ root other (1/5-11:40-100) OK (startup)
+ hans other (1/5-11:40-100) REQUEST (S /usr/spool/uucp/uucppublic/x /etc/y hans)
+ hans other (1/5-11:40-100) REQUEST (remote access to path/file denied)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/work/d ~hans/h hans)
+ hans other (1/5-11:40-100) PERMISSION (DENIED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans other (1/5-11:40-100) PERMISSION (DENIED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) REQUESTED (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans other (1/5-11:40-100) COPY (SUCCEEDED)
+ hans other (1/5-11:40-100) OK (conversation complete)
+file 644 two/root/usr/spool/uucp/SYSLOG
+ hans other (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 0 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 2970 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 9 bytes 0 secs
+ hans other (1/5-11:40) (600000000) received data 7 bytes 0 secs
+d 755 two/root/usr/spool/uucp/uucppublic/ro
+file 666 two/root/usr/spool/uucp/uucppublic/empty empty
+file 644 two/root/usr/spool/uucp/uucppublic/g1 as given
+file 644 two/root/usr/spool/uucp/uucppublic/glong as given
+file 666 two/root/usr/spool/uucp/uucppublic/sub as two/root/usr/spool/uucp/uucppublic/glong given
+file 666 two/root/usr/spool/uucp/uucppublic/t1 as L/usr/spool/uucp/uucppublic/f1 given
+file 666 two/root/usr/spool/uucp/uucppublic/t4 as L/usr/spool/uucp/uucppublic/secret given
+file 644 two/root/usr/spool/uucp/uucppublic/x as given
+file 666 two/root/usr/spool/uucp/uucppublic/ro/f as L/usr/spool/uucp/uucppublic/f1 given
+file 644 two/root/usr/spool/uucp/uucppublic/ro/x as given
+--- the tree (layer) ---
+file 644 /etc/passwd as two/root/etc/passwd given
+file 644 /usr/lib/uucp/L_stat
+ WEGA	600000000	00
+file 644 /usr/lib/uucp/USERFILE as two/root/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/empty, system WEGA
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/work/d, system WEGA
+ remote access to path/file denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/f1, system WEGA
+\ 4 lines more, as the 4 above over and over
+ copy succeeded
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/none on WEGA
+ can't access
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /etc/passwd on WEGA
+ access denied
+ 
+ From root Thu Jan  5 11:40:00 1989
+ file /usr/spool/uucp/uucppublic/secret, system WEGA
+ copy succeeded
+ 
+file 644 /usr/spool/uucp/AUDIT
+ imsg - SWEGA -Q0 
+ File /usr/lib/uucp/R_stat access denied
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-24051) OK (startup)
+ root WEGA (1/5-11:40-24051) REQUESTED (S /usr/spool/uucp/uucppublic/x /etc/y hans)
+ root WEGA (1/5-11:40-24051) PERMISSION (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/work/d ~hans/h hans)
+ hans WEGA (1/5-11:40-24051) REQUEST (remote access to path/file denied)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/f1 /etc/denied hans)
+ hans WEGA (1/5-11:40-24051) REQUEST (remote access to path/file denied)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans)
+ hans WEGA (1/5-11:40-24051) FAILED (CAN'T READ DATA)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans)
+ hans WEGA (1/5-11:40-24051) ACCESS (DENIED)
+ hans WEGA (1/5-11:40-24051) REQUEST (S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans)
+ hans WEGA (1/5-11:40-24051) REQUESTED (CY)
+ hans WEGA (1/5-11:40-24051) OK (conversation complete)
+file 644 /usr/spool/uucp/SYSLOG
+ hans WEGA (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 0 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 2970 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 9 bytes 0 secs
+ hans WEGA (1/5-11:40) (600000000) sent data 7 bytes 0 secs
+file 644 /usr/spool/uucp/uucppublic/empty empty
+file 644 /usr/spool/uucp/uucppublic/f1 as L/usr/spool/uucp/uucppublic/f1 given
+file 644 /usr/spool/uucp/uucppublic/long as two/root/usr/spool/uucp/uucppublic/glong given
+file 644 /usr/spool/uucp/uucppublic/secret as L/usr/spool/uucp/uucppublic/secret given
+file 644 /usr/spool/uucp/uucppublic/x as two/root/usr/spool/uucp/uucppublic/x given
+file 644 /usr/work/d as L/usr/work/d given
+== unknown-flag (wega)
+step 0 /usr/lib/uucp/uucico: exit=0
+ unknown flag -z
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE
+ wega unknown (1/5-11:40-100) BAD SYSTEM NAME (unknown)
+== unknown-flag (zeus)
+step 0 /usr/lib/uucp/uucico: exit=0
+ unknown flag -z
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE
+ zeus unknown (1/5-11:40-100) BAD SYSTEM NAME (unknown)
+== unknown-user
+host 0: exit=0
+step 1 /usr/lib/uucp/uucico: exit=255
+step 2 sh: exit=2
+ uucppublic/x
+ .:
+ ERRLOG
+ LOGFILE
+ remotelines
+ uucppublic
+ 
+ uucppublic:
+ x
+ -- stderr
+ cat: cannot open SYSLOG
+ cat: cannot open /usr/spool/mail/*
+host 3: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/uucp/ERRLOG
+ ASSERT ERROR (/usr/lib/)  pid: 100  (1/5-11:40) BAD UID  ret (-1)
+file 644 /usr/spool/uucp/uucppublic/x as L/usr/spool/uucp/uucppublic/x given

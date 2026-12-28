@@ -1,4 +1,4 @@
-"""Corpus of sed (host/recon/corpusrun.py): the original /usr/bin/sed against the build (src/common/cmd/sed: System III sed0.c,
+"""Corpus of sed (host/recon/corpusrun.py): /usr/bin/sed (src/common/cmd/sed: System III sed0.c,
 sed1.c, sed.h with the WEGA sccsids and <regexp.h>; ccvm, /lib/libc.a), on the cases of compare/sed/tests.txt
 (host/recon/casefile.py): the man page (sed.1) and every message of the source."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'sed'
 ORIG = 'usr/bin/sed'
 PROG = 'sed'
-CANDIDATES = {'wega': 'src/common/cmd/sed/sed'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

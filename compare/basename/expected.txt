@@ -1,0 +1,21 @@
+== no-argument
+step 0 /usr/bin/basename: exit=0
+ .
+== no-slash
+step 0 /usr/bin/basename: exit=0
+ name
+== plain
+step 0 /usr/bin/basename: exit=0
+ c
+== root
+step 0 /usr/bin/basename: exit=1
+ 
+== suffix
+step 0 /usr/bin/basename: exit=0
+ c
+== suffix-is-a-pattern
+step 0 /usr/bin/basename: exit=0
+ b
+== trailing-slash
+step 0 /usr/bin/basename: exit=0
+ c

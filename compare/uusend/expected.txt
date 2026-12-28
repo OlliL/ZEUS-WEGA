@@ -1,0 +1,322 @@
+== badflag (wega)
+host 0: exit=0
+step 1 uusend: exit=0
+ -- stderr
+ Bad flag: -x
+file 644 out as t.in given
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== copy (wega)
+host 0: exit=0
+step 1 uusend: exit=0
+file 644 out as t.in given
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== defname (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 uusend: exit=0
+d 755 d
+file 644 t.in as given
+file 644 d/t.in as t.in given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== dirsource (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 uusend: exit=6
+ -- stderr
+ no such file as d
+d 755 d
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== intodir (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 uusend: exit=0
+d 755 d
+file 644 t.in as given
+file 644 d/name as t.in given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== mode (wega)
+host 0: exit=0
+step 1 uusend: exit=0
+host 2: exit=0
+file 644 modes
+ -rw-r-----
+file 640 out as t.in given
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== no-public (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 uusend: exit=5
+ -- stderr
+ nodir/x: No such file or directory
+step 3 uusend: exit=5
+ -- stderr
+ /usr/spool/uucppublic/x: Not a directory
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/spool/uucppublic empty
+== no-user (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 uusend: exit=0
+ -- stderr
+ No such user as ~nouser
+step 3 uusend: exit=4
+ -- stderr
+ No such user as ~nouser/x
+step 4 sh: exit=0
+ t.in
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/spool/uucppublic/t.in as t.in given
+== nosource (wega)
+host 0: exit=0
+step 1 uusend: exit=2
+ -- stderr
+ nofile: No such file or directory
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== public (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 uusend: exit=0
+ -- stderr
+ nodir/x: No such file or directory
+step 3 uusend: exit=0
+ -- stderr
+ nodir/y: No such file or directory
+step 4 uusend: exit=0
+step 5 uusend: exit=0
+step 6 sh: exit=undefined
+ total 2
+ -rw-r--r-- 1 root     10            9
+ -rw-r--r-- 1 root     10            9
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/man/t.in as t.in given
+file 600 /usr/man/z as t.in given
+file 644 /usr/spool/uucppublic/t.in as t.in given
+file 644 /usr/spool/uucppublic/y as t.in given
+== remote (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 uusend: exit=0
+ [-]
+ [sysa!uusend -ft.in -m 640 - (sysb!/tmp/x)]
+ the file
+step 3 uusend: exit=0
+ [-r]
+ [-]
+ [sysa!uusend -fname -m 755 - (~joe/x)]
+ the file
+step 4 uusend: exit=0
+ [-]
+ [sysa!uusend  -m 640 - (dir)]
+ the file
+file 640 t.in as given
+file 755 uux as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== rflag (wega)
+host 0: exit=0
+step 1 uusend: exit=0
+file 644 out as t.in given
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== stdin (wega)
+host 0: exit=0
+step 1 uusend: exit=0
+file 644 out as t.in given
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== tilde (wega)
+host 0: exit=0
+step 1 uusend: exit=3
+ -- stderr
+ Illegal ~user
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== usage (wega)
+host 0: exit=0
+step 1 uusend: exit=1
+ -- stderr
+ Usage: uusend [-fname] [-m ooo] [-r] -/file sys!sys!..!rfile
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+== user (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 uusend: exit=0
+ -- stderr
+ No such user as ~local
+step 3 uusend: exit=0
+ -- stderr
+ No such user as ~local/x
+step 4 sh: exit=2
+ -- stderr
+ cat: cannot open /tmp/t.in
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/spool/uucppublic/other as t.in given
+file 644 /usr/spool/uucppublic/t.in as t.in given
+== uulib (wega)
+host 0: exit=0
+step 1 uusend: exit=4
+ -- stderr
+ illegal file: /usr/lib/uucp/L.sys
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:

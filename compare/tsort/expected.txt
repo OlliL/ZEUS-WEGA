@@ -1,0 +1,48 @@
+== branches
+step 0 tsort: exit=undefined
+ a
+ b
+ c
+file 644 t.in as given
+== cannot-open
+step 0 tsort: exit=undefined
+ -- stderr
+ tsort: cannot open nosuch
+== chain
+step 0 tsort: exit=undefined
+ a
+ b
+ c
+file 644 t.in as given
+== cycle
+step 0 tsort: exit=undefined
+ a
+ b
+ -- stderr
+ tsort: cycle in data
+ tsort: b
+ tsort: a
+file 644 t.in as given
+== empty
+step 0 tsort: exit=undefined
+file 644 t.in as given
+== node-only
+step 0 tsort: exit=undefined
+ x
+file 644 t.in as given
+== odd-data
+step 0 tsort: exit=undefined
+ -- stderr
+ tsort: odd data
+file 644 t.in as given
+== several-per-line
+step 0 tsort: exit=undefined
+ a
+ b
+ c
+file 644 t.in as given
+== stdin
+step 0 tsort: exit=undefined
+ a
+ b
+file 644 t.in as given

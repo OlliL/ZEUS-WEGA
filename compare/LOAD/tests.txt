@@ -96,8 +96,9 @@ step: sh -c 'SEND m 8000 1F 8004 < t.in > /dev/null; LOAD m < acks; echo " statu
 0
 0
 0
+-- tiny < ns/tiny
 -- case
-step: sh -c 'cp /bin/sync s; LOAD s < acks; echo " status $?"; exit 0'
+step: sh -c 'cp tiny s; LOAD s < acks; echo " status $?"; exit 0'
 
 == nak
 # comm: 7 sends the record again
@@ -350,8 +351,9 @@ step: sh -c 'LOAD nofile < acks; echo " status $?"; exit 0'
 0
 0
 0
+-- tiny < ns/tiny
 -- case
-step: sh -c 'cp /bin/sync s; chmod 644 s; LOAD s < acks; echo " status $?"; exit 0'
+step: sh -c 'cp tiny s; chmod 644 s; LOAD s < acks; echo " status $?"; exit 0'
 
 == illegal-type
 # comm: //illegal file type (not an s.out)
@@ -443,5 +445,6 @@ step: sh -c 'chmod 755 t.in; LOAD t.in < acks; echo " status $?"; exit 0'
 0
 0
 0
+-- calcs < ns/calcs
 -- case
-step: sh -c 'cp /usr/bin/awk a; LOAD a < acks | od -c | head -3; echo " status $?"; exit 0'
+step: sh -c 'cp calcs a; LOAD a < acks | od -c | head -3; exit 0'

@@ -1,4 +1,4 @@
-"""Corpus of uucico (host/recon/corpusrun.py): the original /usr/lib/uucp/uucico of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+"""Corpus of uucico (host/recon/corpusrun.py): /usr/lib/uucp/uucico (src/common/cmd/uucp: the sources of
 System III with the changes of ZEUS, the shipped cc), on the cases of compare/uucico/tests.txt (host/recon/casefile.py)."""
 import os
 import re
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'uucico'
 ORIG = 'usr/lib/uucp/uucico'
 PROG = 'uucico'
-CANDIDATES = {'wega': 'src/common/cmd/uucp/uucico'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

@@ -1,4 +1,4 @@
-"""Corpus of dqueuer (host/recon/corpusrun.py): the original /etc/dqueuer against the build (src/common/cmd/queuer: written from
+"""Corpus of dqueuer (host/recon/corpusrun.py): /etc/dqueuer (src/common/cmd/queuer: written from
 the binary, ccvq), on the cases of compare/dqueuer/tests.txt (host/recon/casefile.py): the options, the
 errors, and -n (the summary of /usr/spool/queuer/config, no daemon). The others run the daemon
 with the original nq and xq and a backend made in the case (be.c): dispatch, the backend and its end, bad files, signals."""
@@ -15,7 +15,6 @@ import spoolfiles  # noqa: E402
 NAME = 'dqueuer'
 ORIG = 'etc/dqueuer'
 PROG = 'dqueuer'
-CANDIDATES = {'wega': 'src/common/cmd/queuer/dqueuer'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

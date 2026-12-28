@@ -1,37 +1,27 @@
 #!/bin/sh
-# corpus.sh [--wega | --host] [PROG ...]: the corpus test of each program (compare/PROG/corpus.py, host/recon/corpusrun.py): the
-# original (under z8k-emu) and every candidate of the program on the same cases, compared: the WEGA program of the shipped build
-# ("wega", runs under the emulator) and the host build ("host", compiler chain only, runs natively). Without a switch every
-# candidate is tested; --wega or --host restricts the test to one of them. Without PROG: every program listed in compare/CORPORA
-# (with a switch: those that have that candidate).
-# The binaries are the ones built by make (corpus.py CANDIDATES); CORPUS_BIN_WEGA / CORPUS_BIN_HOST name another file.
-# Environment: SHIP_ZEUS, SHIP_WEGA (the complete trees the candidates run in, increment 235; checkall makes them), WEGA_ROOT (the WEGA 3.1 tree), ZEUS_ROOT, OLDROOT, JOBS, CORPUS_DB (the store, default .corpus), CORPUS_TMP
-# (work directories), CORPUS_NOCACHE=1 (ignore the store), CORPUS_OPTS (-k -f FILTER for corpusrun.py).
-# PROG may also be a directory with a corpus.py. Exit status 1 when a candidate differs.
+# corpus.sh [-s zeus|wega] [-f CASE] [-v] [-n] [PROG ...]: the corpus of each program (compare/PROG/corpus.py) with the programs of 3.3 against the
+# recorded results compare/PROG/expected.txt; the host program of the compiler chain against the native one (-n: not). Without PROG: all of
+# compare/CORPORA, CORPORA at a time (default half the cores, each with JOBS jobs, default 2).
+# corpus.sh record [-s SYSTEM] [-f CASE] PROG ...: writes expected.txt, only for a change that is meant (HOWTO_reconstruct.md, V33-7).
+# The work is done by host/recon/corpusref.py, whose head describes the file, the options and the environment. The roots the programs run in are
+# SHIP_ZEUS and SHIP_WEGA, default tmp/root.zeus and tmp/root.wega: links to root.SYSTEM of a checkall -b, or made by host/tools/mkroot.py. A changed
+# program goes there by its install target (make install PREFIX=ROOT).
+# Exit status 1 when a result differs.
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
-# the host: lines of some corpora (dqueuer, xq) read it: without it the store keeps wrong results of the original
-ZEUS_ROOT=`. $REPO/host/tools/paths.sh; echo $ZEUS_ROOT`; export ZEUS_ROOT
-C=
-case "$1" in
---wega) C=wega; shift;;
---host) C=host; shift;;
-esac
-ALL=0
-if [ $# = 0 ]; then
-	set -- `grep -v '^#' $REPO/compare/CORPORA`
-	ALL=1
-fi
-rc=0
-for p in "$@"; do
-	d=$p; [ -f $d/corpus.py ] || d=$REPO/compare/$p
-	if [ -n "$C" ]; then
-		if grep -q "'$C':" $d/corpus.py 2>/dev/null; then :
-		elif [ $ALL = 1 ]; then continue
-		fi
-		python3 $REPO/host/recon/corpusrun.py -c $C $CORPUS_OPTS $p || rc=1
-	else
-		python3 $REPO/host/recon/corpusrun.py $CORPUS_OPTS $p || rc=1
-	fi
+MODE=check
+[ "$1" = record ] && { MODE=record; shift; }
+OPTS=
+while :; do
+	case "$1" in
+	-s|-f) OPTS="$OPTS $1 $2"; shift 2;;
+	-v|-n) OPTS="$OPTS $1"; shift;;
+	*) break;;
+	esac
 done
-exit $rc
+[ $# = 0 ] && [ $MODE = record ] && { echo "corpus.sh: record needs the names" >&2; exit 2; }
+[ $# = 0 ] && set -- `grep -v '^#' $REPO/compare/CORPORA`
+[ $# = 1 ] || JOBS=${JOBS:-2}
+[ -z "$JOBS" ] || export JOBS
+NPROC=`nproc 2>/dev/null || sysctl -n hw.ncpu`
+printf '%s\n' "$@" | xargs -P ${CORPORA:-`expr \( $NPROC + 1 \) / 2`} -I{} python3 $REPO/host/recon/corpusref.py $MODE $OPTS {} || exit 1

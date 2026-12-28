@@ -1,0 +1,1693 @@
+== box
+host 0: exit=0
+step 1 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? p\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? +\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? -\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? ^\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? \x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? -\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? n\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? n\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? z\x0d
+~usage\x0d
+~q               quit\x0d
+~x               exit without changing mail\x0d
+~p               print\x0d
+~s [file]        save (default mbox)\x0d
+~w [file]        same without header\x0d
+~-               print previous\x0d
+~d               delete\x0d
+~+               next (no delete)\x0d
+~m [user]        mail to user\x0d
+~! cmd           execute cmd\x0d
+~? q\x0d
+step 2 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 k0 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== box-delete
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? d\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? x\x0d
+step 3 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? \x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? d\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? q\x0d
+step 4 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? dq\x0d
+step 5 mail: exit=0
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? d\x0d
+step 6 sh: exit=2
+~== /usr/spool/mail/*\x0d
+~cat: cannot open /usr/spool/mail/*\x0d
+file 644 k0 as given
+file 644 k1 as given
+file 644 k2 as given
+file 644 k3 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== box-delete-all
+host 0: exit=0
+step 1 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? d\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? d\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? d\x0d
+step 2 mail: exit=1
+~No mail.\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans empty
+== box-e
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=0
+step 3 mail: exit=2
+~mail: cannot open nofile\x0d
+step 4 mail: exit=1
+step 5 mail: exit=1
+step 6 sh: exit=0
+~0\x0d
+~1\x0d
+step 7 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 empty empty
+file 644 fwd as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== box-gone
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=2
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? d\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? !rm -f /usr/spool/mail/hans\x0d
+~!\x0d
+~? q\x0d
+~mail: can't re-read /usr/spool/mail/hans\x0d
+step 3 sh: exit=2
+~== /usr/spool/mail/*\x0d
+~cat: cannot open /usr/spool/mail/*\x0d
+file 644 k0 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== box-order
+host 0: exit=0
+step 1 mail: exit=0
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? \x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? q\x0d
+step 2 mail: exit=0
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? q\x0d
+step 3 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+step 4 mail: exit=0
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+step 5 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? d\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? q\x0d
+step 6 mail: exit=0
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+step 7 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+file 644 k0 as given
+file 644 k1 as given
+file 644 k4 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ 
+== box-readonly
+host 0: exit=0
+step 1 mail: exit=2
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? d\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? !chmod 444 box\x0d
+~!\x0d
+~? q\x0d
+~mail: can't rewrite box\x0d
+step 2 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 444 box as given
+file 644 k0 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as box given
+== f-delete
+step 0 mail: exit=0
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ ? From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ ? 
+\ no newline
+file 644 in as given
+file 644 t.in
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+== f-empty
+step 0 mail: exit=1
+ No mail.
+file 644 in as given
+file 644 t.in as given
+== f-help
+step 0 mail: exit=0
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ ? ? -- stderr
+ q		quit
+ x		exit without changing mail
+ p		print
+ s [file]	save (default mbox)
+ w [file]	same without header
+ -		print previous
+ d		delete
+ +		next (no delete)
+ m [user]	mail to user
+ ! cmd		execute cmd
+file 644 in as given
+file 644 t.in as given
+== f-missing
+step 0 mail: exit=2
+ -- stderr
+ mail: cannot open nofile
+file 644 in as given
+== f-p
+step 0 mail: exit=0
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+file 644 t.in as given
+== f-print
+step 0 mail: exit=0
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ ? From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ ? From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ ? From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ ? 
+\ no newline
+file 644 in as given
+file 644 t.in as given
+== f-r
+step 0 mail: exit=0
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ ? 
+\ no newline
+file 644 in as given
+file 644 t.in as given
+== f-save
+step 0 mail: exit=0
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ ? From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ ? 
+\ no newline
+file 644 in as given
+file 644 saved
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+file 644 t.in
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+== forwarded
+host 0: exit=0
+step 1 mail: exit=0
+~Your mail is being forwarded to fritz\x0d
+step 2 mail: exit=0
+~Your mail is being forwarded to a b\x0d
+~and your mailbox contains extra stuff\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~Forward to fritz\x0d
+file 644 f2 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== interrupt
+host 0: exit=0
+step 1 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? \x0d
+~? \x0d
+~? q\x0d
+step 2 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? \x0d
+step 3 mail: exit=1
+~one line\x0d
+~twoMail saved in dead.letter\x0d
+step 4 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 dead.letter
+ one line
+file 644 k0 as given
+file 644 k1 as given
+file 644 k2 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== locked
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=2
+~mail: /usr/spool/mail/hans.lock not creatable after 10 tries\x0d
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== mail-to (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? m fritz\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? mx\x0d
+~invalid command\x0d
+~? m nobody\x0d
+~mail: can't send to nobody\x0d
+~Mail saved in dead.letter\x0d
+~? m !\x0d
+~null name\x0d
+~? m a!\x0d
+~? m fritz here\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~>From fritz Thu Mar  9 09:59 EST 1989 forwarded by hans\x0d
+~third\x0d
+~\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~>From root Thu Mar  9 09:57 EST 1989 forwarded by hans\x0d
+~hello one\x0d
+~\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~== /usr/spool/mail/here\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~>From root Thu Mar  9 09:57 EST 1989 forwarded by hans\x0d
+~hello one\x0d
+~\x0d
+~\x0d
+file 666 dead.letter
+ >From adm Thu Mar  9 09:58 EST 1989 forwarded by hans
+ second letter
+ line two
+ 
+file 644 k0 as given
+--- the tree (layer) ---
+file 755 /cmd/uux as L/cmd/uux given
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 05:40:00 1989
+ >From fritz Thu Mar  9 09:59 EST 1989 forwarded by hans
+ third
+ 
+ From hans Thu Jan  5 05:40:00 1989
+ >From root Thu Mar  9 09:57 EST 1989 forwarded by hans
+ hello one
+ 
+ 
+file 644 /usr/spool/mail/hans empty
+file 664 /usr/spool/mail/here
+ From hans Thu Jan  5 05:40:00 1989
+ >From root Thu Mar  9 09:57 EST 1989 forwarded by hans
+ hello one
+ 
+ 
+== mail-to (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? m fritz\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? mx\x0d
+~invalid command\x0d
+~? m nobody\x0d
+~mail: can't send to nobody\x0d
+~Mail saved in dead.letter\x0d
+~? m !\x0d
+~null name\x0d
+~? m a!\x0d
+~? m fritz here\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~>From fritz Thu Mar  9 09:59 EST 1989 forwarded by hans\x0d
+~third\x0d
+~\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~>From root Thu Mar  9 09:57 EST 1989 forwarded by hans\x0d
+~hello one\x0d
+~\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~== /usr/spool/mail/here\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~>From root Thu Mar  9 09:57 EST 1989 forwarded by hans\x0d
+~hello one\x0d
+~\x0d
+~\x0d
+file 666 dead.letter
+ >From adm Thu Mar  9 09:58 EST 1989 forwarded by hans
+ second letter
+ line two
+ 
+file 644 k0 as given
+--- the tree (layer) ---
+file 755 /cmd/uux as L/cmd/uux given
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 02:40:00 1989
+ >From fritz Thu Mar  9 09:59 EST 1989 forwarded by hans
+ third
+ 
+ From hans Thu Jan  5 02:40:00 1989
+ >From root Thu Mar  9 09:57 EST 1989 forwarded by hans
+ hello one
+ 
+ 
+file 644 /usr/spool/mail/hans empty
+file 664 /usr/spool/mail/here
+ From hans Thu Jan  5 02:40:00 1989
+ >From root Thu Mar  9 09:57 EST 1989 forwarded by hans
+ hello one
+ 
+ 
+== many-lines (wega)
+host 0: exit=0
+step 1 mail: exit=0
+~From b Thu\x0d
+~From\x0d
+~? \x0d
+~From a Thu\x0d
+~\{x*600}\x0d
+~\x0d
+~? d\x0d
+step 2 mail: exit=0
+~\{y*299}\x0d
+~.\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From b Thu\x0d
+~From\x0d
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 05:40:00 1989
+ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+ 
+file 644 /usr/spool/mail/hans
+ From b Thu
+ From
+== many-lines (zeus)
+host 0: exit=0
+step 1 mail: exit=0
+~From b Thu\x0d
+~From\x0d
+~? \x0d
+~From a Thu\x0d
+~\{x*600}\x0d
+~\x0d
+~? d\x0d
+step 2 mail: exit=0
+~\{y*299}\x0d
+~.\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From b Thu\x0d
+~From\x0d
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 02:40:00 1989
+ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+ 
+file 644 /usr/spool/mail/hans
+ From b Thu
+ From
+== names (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+~one\x0d
+~.\x0d
+step 3 sh: exit=0
+~two\x0d
+~.\x0d
+step 4 sh: exit=0
+~three\x0d
+~.\x0d
+step 5 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From otto Thu Jan  5 05:40:00 1989\x0d
+~one\x0d
+~\x0d
+~From login Thu Jan  5 05:40:00 1989\x0d
+~two\x0d
+~\x0d
+~From root Thu Jan  5 05:40:00 1989\x0d
+~three\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 k0 as given
+file 644 k1 as given
+file 644 k2 as given
+--- the tree (layer) ---
+w /etc/utmp
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From otto Thu Jan  5 05:40:00 1989
+ one
+ 
+ From login Thu Jan  5 05:40:00 1989
+ two
+ 
+ From root Thu Jan  5 05:40:00 1989
+ three
+ 
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== names (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+~one\x0d
+~.\x0d
+step 3 sh: exit=0
+~two\x0d
+~.\x0d
+step 4 sh: exit=0
+~three\x0d
+~.\x0d
+step 5 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From otto Thu Jan  5 02:40:00 1989\x0d
+~one\x0d
+~\x0d
+~From login Thu Jan  5 02:40:00 1989\x0d
+~two\x0d
+~\x0d
+~From root Thu Jan  5 02:40:00 1989\x0d
+~three\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 k0 as given
+file 644 k1 as given
+file 644 k2 as given
+--- the tree (layer) ---
+w /etc/utmp
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From otto Thu Jan  5 02:40:00 1989
+ one
+ 
+ From login Thu Jan  5 02:40:00 1989
+ two
+ 
+ From root Thu Jan  5 02:40:00 1989
+ three
+ 
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== new-mail
+host 0: exit=0
+step 1 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? !cat new >> /usr/spool/mail/hans\x0d
+~!\x0d
+~? d\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? d\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? q\x0d
+~new mail arrived\x0d
+step 2 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From new Thu Mar  9 10:00 EST 1989\x0d
+~new one\x0d
+file 644 k0 as given
+file 644 new as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ From new Thu Mar  9 10:00 EST 1989
+ new one
+== no-mail
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=1
+~No mail.\x0d
+step 3 sh: exit=0
+step 4 mail: exit=2
+~mail: permission denied!\x0d
+step 5 sh: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? q\x0d
+step 6 sh: exit=1
+~No mail.\x0d
+step 7 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~x\x0d
+host 8: exit=0
+file 644 box as given
+file 644 k3 as given
+file 644 no as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/fritz as no given
+== no-tmp
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=2
+~mail: cannot open /tmp/ma00100 for writing\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 k0 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== remote (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? m sys!karl\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? m !sys!karl a!b!karl\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? q\x0d
+step 3 mail: exit=0
+~text\x0d
+~.\x0d
+step 4 cat: exit=0
+~uux - sys!rmail karl\x0d
+~From fritz Thu Mar  9 09:59 EST 1989 remote from WEGA\x0d
+~third\x0d
+~uux - sys!rmail karl\x0d
+~From adm Thu Mar  9 09:58 EST 1989 remote from WEGA\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~uux - a!rmail (b!karl)\x0d
+~From adm Thu Mar  9 09:58 EST 1989 remote from WEGA\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~uux - sys!rmail user\x0d
+~From hans Thu Jan  5 05:40:00 1989 remote from WEGA\x0d
+~To:  sys!user a!b!user fritz \x0d
+~text\x0d
+~\x0d
+~uux - a!rmail (b!user)\x0d
+~From hans Thu Jan  5 05:40:00 1989 remote from WEGA\x0d
+~To:  sys!user a!b!user fritz \x0d
+~text\x0d
+~\x0d
+step 5 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~To:  sys!user a!b!user fritz \x0d
+~text\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 755 /cmd/uux as L/cmd/uux given
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 05:40:00 1989
+ To:  sys!user a!b!user fritz 
+ text
+ 
+file 644 /usr/spool/mail/hans
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+== remote (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? m sys!karl\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? m !sys!karl a!b!karl\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? q\x0d
+step 3 mail: exit=0
+~text\x0d
+~.\x0d
+step 4 cat: exit=0
+~uux - sys!rmail karl\x0d
+~From fritz Thu Mar  9 09:59 EST 1989 remote from WEGA\x0d
+~third\x0d
+~uux - sys!rmail karl\x0d
+~From adm Thu Mar  9 09:58 EST 1989 remote from WEGA\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~uux - a!rmail (b!karl)\x0d
+~From adm Thu Mar  9 09:58 EST 1989 remote from WEGA\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~uux - sys!rmail user\x0d
+~From hans Thu Jan  5 02:40:00 1989 remote from WEGA\x0d
+~To:  sys!user a!b!user fritz \x0d
+~text\x0d
+~\x0d
+~uux - a!rmail (b!user)\x0d
+~From hans Thu Jan  5 02:40:00 1989 remote from WEGA\x0d
+~To:  sys!user a!b!user fritz \x0d
+~text\x0d
+~\x0d
+step 5 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~To:  sys!user a!b!user fritz \x0d
+~text\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 755 /cmd/uux as L/cmd/uux given
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 02:40:00 1989
+ To:  sys!user a!b!user fritz 
+ text
+ 
+file 644 /usr/spool/mail/hans
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+== remote-fail
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? m sys!karl\x0d
+~? q\x0d
+step 3 mail: exit=1
+~text\x0d
+~.\x0d
+~Mail saved in dead.letter\x0d
+step 4 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 dead.letter
+ text
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 755 /cmd/uux as L/cmd/uux given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== rmail (wega)
+host 0: exit=0
+step 1 rmail: exit=0
+~by rmail\x0d
+~.\x0d
+step 2 rmail: exit=0
+~x\x0d
+~.\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~by rmail\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 05:40:00 1989
+ by rmail
+ 
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== rmail (zeus)
+host 0: exit=0
+step 1 rmail: exit=0
+~by rmail\x0d
+~.\x0d
+step 2 rmail: exit=0
+~x\x0d
+~.\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~by rmail\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 02:40:00 1989
+ by rmail
+ 
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== save
+host 0: exit=0
+step 1 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? s\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? s a b ~/c\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? sx\x0d
+~invalid command\x0d
+~? yx\x0d
+~invalid command\x0d
+~? wx\x0d
+~invalid command\x0d
+~? w d\x0d
+step 2 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? q\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+file 644 a
+ old
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ 
+file 644 b
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ 
+file 644 c as b
+file 644 d
+ hello one
+file 644 k0 as given
+file 644 k1 as given
+file 644 mbox
+ From fritz Thu Mar  9 09:59 EST 1989
+ third
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans empty
+== save-denied
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? s ro\x0d
+~mail: cannot append to ro\x0d
+~? s rod/x\x0d
+~mail: cannot append to rod/x\x0d
+~? s nodir/x ok\x0d
+~mail: cannot append to nodir/x\x0d
+~? q\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+host 4: exit=0
+d 755 rod
+file 644 k0 as given
+file 644 ok
+ From fritz Thu Mar  9 09:59 EST 1989
+ third
+file 444 ro as given
+file 644 rod/y as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== save-home
+host 0: exit=0
+step 1 sh: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? y mbox\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? w mbox\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~? s\x0d
+step 2 mail: exit=0
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+ ? 
+\ no newline
+step 3 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+file 644 k0 as given
+file 644 mbox
+ From fritz Thu Mar  9 09:59 EST 1989
+ third
+ second letter
+ line two
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans empty
+== send (wega)
+host 0: exit=0
+step 1 mail: exit=0
+~text\x0d
+~From me\x0d
+~.\x0d
+step 2 mail: exit=0
+~to all\x0d
+~From\x0d
+~Fromage\x0d
+step 3 mail: exit=0
+~x\x0d
+step 4 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~text\x0d
+~>From me\x0d
+~\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~To:  fritz here hans \x0d
+~to all\x0d
+~From\x0d
+~Fromage\x0d
+~\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~To:  fritz - \x0d
+~x\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~To:  fritz here hans \x0d
+~to all\x0d
+~From\x0d
+~Fromage\x0d
+~\x0d
+~== /usr/spool/mail/here\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~To:  fritz here hans \x0d
+~to all\x0d
+~From\x0d
+~Fromage\x0d
+~\x0d
+file 644 k0 as given
+file 644 k1 as given
+file 644 k2 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 05:40:00 1989
+ text
+ >From me
+ 
+ From hans Thu Jan  5 05:40:00 1989
+ To:  fritz here hans 
+ to all
+ From
+ Fromage
+ 
+ From hans Thu Jan  5 05:40:00 1989
+ To:  fritz - 
+ x
+ 
+file 644 /usr/spool/mail/hans
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ 
+ From fritz Thu Mar  9 09:59 EST 1989
+ third
+ From hans Thu Jan  5 05:40:00 1989
+ To:  fritz here hans 
+ to all
+ From
+ Fromage
+ 
+file 664 /usr/spool/mail/here
+ From hans Thu Jan  5 05:40:00 1989
+ To:  fritz here hans 
+ to all
+ From
+ Fromage
+ 
+== send (zeus)
+host 0: exit=0
+step 1 mail: exit=0
+~text\x0d
+~From me\x0d
+~.\x0d
+step 2 mail: exit=0
+~to all\x0d
+~From\x0d
+~Fromage\x0d
+step 3 mail: exit=0
+~x\x0d
+step 4 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~text\x0d
+~>From me\x0d
+~\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~To:  fritz here hans \x0d
+~to all\x0d
+~From\x0d
+~Fromage\x0d
+~\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~To:  fritz - \x0d
+~x\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~To:  fritz here hans \x0d
+~to all\x0d
+~From\x0d
+~Fromage\x0d
+~\x0d
+~== /usr/spool/mail/here\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~To:  fritz here hans \x0d
+~to all\x0d
+~From\x0d
+~Fromage\x0d
+~\x0d
+file 644 k0 as given
+file 644 k1 as given
+file 644 k2 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 02:40:00 1989
+ text
+ >From me
+ 
+ From hans Thu Jan  5 02:40:00 1989
+ To:  fritz here hans 
+ to all
+ From
+ Fromage
+ 
+ From hans Thu Jan  5 02:40:00 1989
+ To:  fritz - 
+ x
+ 
+file 644 /usr/spool/mail/hans
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ 
+ From fritz Thu Mar  9 09:59 EST 1989
+ third
+ From hans Thu Jan  5 02:40:00 1989
+ To:  fritz here hans 
+ to all
+ From
+ Fromage
+ 
+file 664 /usr/spool/mail/here
+ From hans Thu Jan  5 02:40:00 1989
+ To:  fritz here hans 
+ to all
+ From
+ Fromage
+ 
+== send-dead
+host 0: exit=0
+host 1: exit=0
+step 2 mail: exit=2
+~to nobody\x0d
+~.\x0d
+~mail: can't send to nobody\x0d
+~mail: cannot create dead.letter\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 444 dead.letter as given
+file 644 k0 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== send-errors (wega)
+host 0: exit=0
+step 1 mail: exit=1
+~to nobody\x0d
+~.\x0d
+~mail: can't send to nobody\x0d
+~Mail saved in dead.letter\x0d
+step 2 mail: exit=0
+~.\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~To:  nobody fritz \x0d
+~to nobody\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 dead.letter
+ To:  nobody fritz 
+ to nobody
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 05:40:00 1989
+ To:  nobody fritz 
+ to nobody
+ 
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== send-errors (zeus)
+host 0: exit=0
+step 1 mail: exit=1
+~to nobody\x0d
+~.\x0d
+~mail: can't send to nobody\x0d
+~Mail saved in dead.letter\x0d
+step 2 mail: exit=0
+~.\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fritz\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~To:  nobody fritz \x0d
+~to nobody\x0d
+~\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 dead.letter
+ To:  nobody fritz 
+ to nobody
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/fritz
+ From hans Thu Jan  5 02:40:00 1989
+ To:  nobody fritz 
+ to nobody
+ 
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== send-forward (wega)
+host 0: exit=0
+step 1 mail: exit=0
+~over fwd\x0d
+~.\x0d
+step 2 mail: exit=1
+~round\x0d
+~.\x0d
+~unbounded forwarding\x0d
+~Mail saved in dead.letter\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fwd\x0d
+~Forward to here\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~== /usr/spool/mail/here\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~over fwd\x0d
+~\x0d
+~== /usr/spool/mail/loop1\x0d
+~Forward to loop2\x0d
+~== /usr/spool/mail/loop2\x0d
+~Forward to loop1\x0d
+file 644 dead.letter
+ round
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/fwd as L/usr/spool/mail/fwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+file 664 /usr/spool/mail/here
+ From hans Thu Jan  5 05:40:00 1989
+ over fwd
+ 
+file 644 /usr/spool/mail/loop1 as L/usr/spool/mail/loop1 given
+file 644 /usr/spool/mail/loop2 as L/usr/spool/mail/loop2 given
+== send-forward (zeus)
+host 0: exit=0
+step 1 mail: exit=0
+~over fwd\x0d
+~.\x0d
+step 2 mail: exit=1
+~round\x0d
+~.\x0d
+~unbounded forwarding\x0d
+~Mail saved in dead.letter\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/fwd\x0d
+~Forward to here\x0d
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~== /usr/spool/mail/here\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~over fwd\x0d
+~\x0d
+~== /usr/spool/mail/loop1\x0d
+~Forward to loop2\x0d
+~== /usr/spool/mail/loop2\x0d
+~Forward to loop1\x0d
+file 644 dead.letter
+ round
+file 644 k0 as given
+file 644 k1 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/fwd as L/usr/spool/mail/fwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+file 664 /usr/spool/mail/here
+ From hans Thu Jan  5 02:40:00 1989
+ over fwd
+ 
+file 644 /usr/spool/mail/loop1 as L/usr/spool/mail/loop1 given
+file 644 /usr/spool/mail/loop2 as L/usr/spool/mail/loop2 given
+== send-no-box
+host 0: exit=0
+step 1 mail: exit=1
+~x\x0d
+~.\x0d
+~mail: cannot append to /usr/spool/mail/fritz\x0d
+~Mail saved in dead.letter\x0d
+file 644 dead.letter as L/usr/spool/mail/fritz/x given
+file 644 k0 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+file 644 /usr/spool/mail/fritz/x as L/usr/spool/mail/fritz/x given
+== shell
+host 0: exit=0
+step 1 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? !echo in shell; id\x0d
+~in shell\x0d
+~uid=50(hans) gid=7\x0d
+~!\x0d
+~? ! exit 3\x0d
+~!\x0d
+~? q\x0d
+step 2 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+file 644 k0 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== signal-hangup
+host 0: exit=0
+step 1 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? d\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+ ? 
+\ no newline
+step 2 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== signal-quit
+host 0: exit=0
+step 1 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? d\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? \x0d
+ ? 
+\ no newline
+step 2 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ 
+== signal-term
+host 0: exit=0
+step 1 mail: exit=0
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+~? d\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~? mail: error signal 15\x0d
+ ? 
+\ no newline
+step 2 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans
+ From root Thu Mar  9 09:57 EST 1989
+ hello one
+ 
+ From adm Thu Mar  9 09:58 EST 1989
+ second letter
+ line two
+ 
+== usage
+step 0 mail: exit=2
+ -- stderr
+ mail: illegal option -- x
+ usage: mail [-rpq] [-f file] [persons]
+== usage-options
+host 0: exit=0
+step 1 mail: exit=2
+~mail: illegal option -- z\x0d
+~usage: mail [-rpq] [-f file] [persons]\x0d
+step 2 mail: exit=2
+~mail: option requires an argument -- f\x0d
+~usage: mail [-rpq] [-f file] [persons]\x0d
+step 3 sh: exit=0
+~== /usr/spool/mail/hans\x0d
+~From root Thu Mar  9 09:57 EST 1989\x0d
+~hello one\x0d
+~\x0d
+~From adm Thu Mar  9 09:58 EST 1989\x0d
+~second letter\x0d
+~line two\x0d
+~\x0d
+~From fritz Thu Mar  9 09:59 EST 1989\x0d
+~third\x0d
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given

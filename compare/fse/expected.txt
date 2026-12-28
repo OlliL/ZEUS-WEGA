@@ -1,0 +1,855 @@
+== ask-name (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Please enter Filename !                 \x1b=$-File:\{  *17} \x1b=$3named\x07\x1b=  \x1bG4\x1bT\x1b= !File: named\x1b= dLine:\x1b=%-file not found                          \x1b='4Press <ET> to continue: \x1b='4                        \x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=! \x1bT\x1b=" ~\x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQa\x1b=!"\x1bQb\x1b=!#\x1bQc\x1b=!$\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:named\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  6e61 6d65 6400 0000 0000 0000 0000 0000  named...........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 named
+ abc
+\ no newline
+== backup-toggle (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7!backup: (y/n)   current:y\x1bT\x1b=  \x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ Xone
+== banner (wega)
+step 0 fse: exit=2
+~\x1b*\x1e\{\x00\x00*25}\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-   << FullScreenEditor  V2.0  >>        \x1b=$-   Autor:     Jens-Peter Redlich        \x1b=1*Hit ET to continue: \x1b=1*                   \x1b=7 \x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Loading File                            \x1b=#:t.in\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 t.in as given
+== block-copy (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b="  two\x1bT\x1b=# \x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=!  \x1bG4one\x1bT\x1b="  \x1bG0two\x1bT\x1b=!"\x1b= i    2\x1b=""\x1b=6 \x1bR\x1b=" \x1bE\x1b="  \x1bG0one\x1bT\x1b=#  two\x1bT\x1b=""\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0002 0000                                ....
+file 644 t.in
+ one
+ one
+ two
+file 644 t.in~ as t.in
+== block-delete (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b="  two\x1bT\x1b=#  three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b= i    2\x1b="!\x1b="  \x1bG4two\x1bT\x1b=#  \x1bG0three\x1bT\x1b=""\x1b=" \x1bR\x1b=6 \x1bE\x1b="  three\x1bT\x1b=6 ~\x1bT\x1b="!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0002 0000                                ....
+file 644 t.in
+ one
+ three
+file 644 t.in~ as t.in
+== block-move (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b="  two\x1bT\x1b=#  three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=!  \x1bG4one\x1bT\x1b="  \x1bG0two\x1bT\x1b=!"\x1b= i    2\x1b=""\x1b= i    3\x1b=#!\x1b= i    2\x1b=! \x1bR\x1b=# \x1bE\x1b=!  two\x1bT\x1b="  one\x1bT\x1b=#  three\x1bT\x1b="!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0002 0000                                ....
+file 644 t.in
+ two
+ one
+ three
+file 644 t.in~ as t.in
+== block-write (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b="  two\x1bT\x1b=#  three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b= i    2\x1b="!\x1b="!\x1b= i    3\x1b=#!\x1b=!  one\x1bT\x1b="  \x1bG4two\x1bT\x1b=#  \x1bG0three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=#"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Please enter Filename !                 \x1b=$-File:\{  *17} \x1b=$3blk\x1b=%-Saving File:                            \x1b=%:blk\x1b=  \x1b="  \x1bG4two\x1bT\x1b=#  \x1bG0three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=#"\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 blk
+ two
+file 644 t.in as given
+== bytemask (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  aab\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7!bytemask  1) 01111111  2) 11111111\x1bT\x1b=  \x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!!\x1b=7!bytemask  1) 01111111  2) 11111111\x1bT\x1b=  \x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!  a\xe1b\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== chdir (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-< Change Homedirectory >                \x1b=$-\{  *20}\x1b=%-new Path:                               \x1b=%6sub\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-< Delete Files >                        \x1b=$-\{  *20}\x1b=%-File:\{  *17} \x1b=%2f\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+d 755 sub
+file 644 t.in as given
+file 644 sub/.fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 sub/t.in
+ Xone
+== chdir-missing (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-< Change Homedirectory >                \x1b=$-\{  *20}\x1b=%-new Path:                               \x1b=%6nosuch\x07\x1b=&-file not found                          \x1b='4Press <ET> to continue: \x1b='4                        \x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== chmod (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-<Changing Filemode> use * to abort      \x1b=$-File:\{  *17} \x1b=$2t.in\x1b=%-Mode:\{  *17} \x1b=%2600\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 600 t.in as given
+== chmod-abort (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-<Changing Filemode> use * to abort      \x1b=$-File:\{  *17} \x1b=$2t.in\x1b=%-Mode:\{  *17} \x1b=%26\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== compress (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  a\x1bT\x1b="  b\x1bT\x1b=# \x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== compress-save (wega)
+step 0 fse: exit=2
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  a\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=!  a\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQB\x1b=!"\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 t.in as given
+== control-display (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  a^Ab^[c\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7!\x1bT1) no display  2)space  3)point  4)as control\x1bT\x1b=  \x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!!\x1b=7!\x1bT1) no display  2)space  3)point  4)as control\x1bT\x1b=  \x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!  a.b.c\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7!\x1bT1) no display  2)space  3)point  4)as control\x1bT\x1b=  \x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!  a b c\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7!\x1bT1) no display  2)space  3)point  4)as control\x1bT\x1b=  \x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!  abc\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== control-insert (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=!  ^Aone\x1bT\x1b=!#\x1b=!  ^A      one\x1bT\x1b=!)\x1bQX\x1b=!*\x1bT\x1b=6 \x1bR\x1b=" \x1bE\x1b=" >one\x1bT\x1b=# \x1bT\x1b="!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ 000000  0109 580c 6f6e 650a                      ..X.one.
+file 644 t.in~ as t.in
+== crlf (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQa\x1b=!"\x1bT\x1b= i    2\x1b=6 \x1bR\x1b=" \x1bE\x1b="  line one\x1bT\x1b=# \x1bT\x1b="!\x1bQb\x1b=""\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0002 0000                                ....
+file 644 t.in
+~a\x0d
+ bline one
+file 644 t.in~ as t.in
+== delete-line-parts (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  abcdef\x1bT\x1b="  ghijkl\x1bT\x1b=#  mnopqr\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=!"\x1b=!#\x1b=!  cdef\x1bT\x1b=!!\x1b= i    2\x1b="!\x1b=""\x1b="#\x1b="  gh\x1bT\x1b="#\x1b= i    3\x1b=##\x1b=#  mnpqr\x1bT\x1b=##\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ cdef
+ gh
+ mnpqr
+file 644 t.in~ as t.in
+== delete-line-undo (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b="  line two\x1bT\x1b=#  line three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b= i    2\x1b="!\x1b=" \x1bR\x1b=6 \x1bE\x1b=6 ~\x1bT\x1b="!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+step 1 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b="  line three\x1bT\x1b=# \x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=! \x1bR\x1b=6 \x1bE\x1b=6 ~\x1bT\x1b=!!\x1b=6 \x1bR\x1b=" \x1bE\x1b=!  line one\x1bT\x1b="  line three\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ line one
+ line three
+file 644 t.in~ as t.in
+== delete-words (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one two three\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=!%\x1b=!  one  three\x1bT\x1b=!%\x1b=!+\x1b=!  one  thre\x1bT\x1b=!*\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ one  thre
+file 644 t.in~ as t.in
+== dump-edit (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  ABCD\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7 \x1bG4^QH help ^Z text ^V ascii/hex ^QP position ^W window ^UD save,quit\x1bT\x1b=!  0000 | 41 42 43 44 0A\{  *17} | >ABCD.           <\x1bT\x1b=" \x1bT\x1b=# \x1bT\x1b=$ \x1bT\x1b=% \x1bT\x1b=& \x1bT\x1b=' \x1bT\x1b=( \x1bT\x1b=) \x1bT\x1b=* \x1bT\x1b=+ \x1bT\x1b=, \x1bT\x1b=- \x1bT\x1b=. \x1bT\x1b=/ \x1bT\x1b=0 \x1bT\x1b=1 \x1bT\x1b=2 \x1bT\x1b=3 \x1bT\x1b=4 \x1bT\x1b=5 \x1bT\x1b=6 \x1bT\x1b=!(\x1b=!+35\x1b=!]5\x1b=!.\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ A5CD
+file 644 t.in~ as t.in
+== dump-edit-ascii (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  ABCD\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7 \x1bG4^QH help ^Z text ^V ascii/hex ^QP position ^W window ^UD save,quit\x1bT\x1b=!  0000 | 41 42 43 44 0A\{  *17} | >ABCD.           <\x1bT\x1b=" \x1bT\x1b=# \x1bT\x1b=$ \x1bT\x1b=% \x1bT\x1b=& \x1bT\x1b=' \x1bT\x1b=( \x1bT\x1b=) \x1bT\x1b=* \x1bT\x1b=+ \x1bT\x1b=, \x1bT\x1b=- \x1bT\x1b=. \x1bT\x1b=/ \x1bT\x1b=0 \x1bT\x1b=1 \x1bT\x1b=2 \x1bT\x1b=3 \x1bT\x1b=4 \x1bT\x1b=5 \x1bT\x1b=6 \x1bT\x1b=!(\x1b=!\\\x1b=!]x\x1b=!+78\x1b=!^y\x1b=!.79\x1b=!_\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ AxyD
+file 644 t.in~ as t.in
+== dump-find-position (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  0123456789ABCDEF\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7 \x1bG4^QH help ^Z text ^V ascii/hex ^QP position ^W window ^UD save,quit\x1bT\x1b=!  0000 | 30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46  | >0123456789ABCDEF<\x1bT\x1b="  0010 | 0A\{  *23} | >.               <\x1bT\x1b=# \x1bT\x1b=$ \x1bT\x1b=% \x1bT\x1b=& \x1bT\x1b=' \x1bT\x1b=( \x1bT\x1b=) \x1bT\x1b=* \x1bT\x1b=+ \x1bT\x1b=, \x1bT\x1b=- \x1bT\x1b=. \x1bT\x1b=/ \x1bT\x1b=0 \x1bT\x1b=1 \x1bT\x1b=2 \x1bT\x1b=3 \x1bT\x1b=4 \x1bT\x1b=5 \x1bT\x1b=6 \x1bT\x1b=!(\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Enter hexadecimal string                \x1b=$-:\{  *19} \x1b=$/4142\x1b="  0010 | 0A\{  *23} | >.               <\x1bT\x1b=# \x1bT\x1b=$ \x1bT\x1b=% \x1bT\x1b=& \x1bT\x1b=' \x1bT\x1b=!F\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Enter address in hexadecimal            \x1b=%-Address:\{  *16}\x1b=%65\x1b="  0010 | 0A\{  *23} | >.               <\x1bT\x1b=# \x1bT\x1b=$ \x1bT\x1b=% \x1bT\x1b=& \x1bT\x1b=' \x1bT\x1b=!7\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!  0123456789ABCDEF\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!&\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== dump-mode (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  ABCD\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7 \x1bG4^QH help ^Z text ^V ascii/hex ^QP position ^W window ^UD save,quit\x1bT\x1b=!  0000 | 41 42 43 44 0A\{  *17} | >ABCD.           <\x1bT\x1b=" \x1bT\x1b=# \x1bT\x1b=$ \x1bT\x1b=% \x1bT\x1b=& \x1bT\x1b=' \x1bT\x1b=( \x1bT\x1b=) \x1bT\x1b=* \x1bT\x1b=+ \x1bT\x1b=, \x1bT\x1b=- \x1bT\x1b=. \x1bT\x1b=/ \x1bT\x1b=0 \x1bT\x1b=1 \x1bT\x1b=2 \x1bT\x1b=3 \x1bT\x1b=4 \x1bT\x1b=5 \x1bT\x1b=6 \x1bT\x1b=!(\x1b=!\\\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== env-options (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ Xline one
+== eof-quits (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ Xline one
+file 644 t.in~ as t.in
+== errmsg (wega)
+host 0: exit=0
+step 1 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4missing semicolon\{  *30}\x1bG0\x1b= i    2\x1b=!  a\x1bT\x1b="  b\x1bT\x1b=#  c\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b="!\x1bQX\x1b=""\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0002 0000                                ....
+file 644 t.in
+ a
+ Xb
+ c
+file 644 t.in~ as t.in
+== errmsg-next (wega)
+host 0: exit=0
+step 1 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4first\{ *72}\x1bG0\x1b= i    2\x1b=!  a\x1bT\x1b="  b\x1bT\x1b=#  c\x1bT\x1b=$  d\x1bT\x1b=% \x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b="!\x1b=7 \x1bG4second\{ *71}\x1bG0\x1b= i    4\x1b=$!\x1bQX\x1b=$"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0004 0000                                ....
+file 644 t.in
+ a
+ b
+ c
+ Xd
+file 644 t.in~ as t.in
+== exit-at-once (wega)
+step 0 fse: exit=2
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 t.in as given
+== find (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  alpha\x1bT\x1b="  beta\x1bT\x1b=#  gamma\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Find string:                            \x1b=#:gam\x1b=$-Opt: (b)ackward (u)pcase                \x1b=%-:\{  *19} \x1b=%/\x1b= i    3\x1b="  beta\x1bT\x1b=#  gamma\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=#!\x1bQX\x1b=#"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ alpha
+ beta
+ Xgamma
+file 644 t.in~ as t.in
+== find-backward-upcase (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  Alpha\x1bT\x1b="  beta\x1bT\x1b=#  alpha\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b= i    4\x1b=$!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Find string:                            \x1b=#:ALPHA\x1b=$-Opt: (b)ackward (u)pcase                \x1b=%-:\{  *19} \x1b=%/bu\x1b= i    3\x1b="  beta\x1bT\x1b=#  alpha\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=#!\x1bQX\x1b=#"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ Alpha
+ beta
+ Xalpha
+file 644 t.in~ as t.in
+== find-missing (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Find string:                            \x1b=#:zzz\x1b=$-Opt: (b)ackward (u)pcase                \x1b=%-:\{  *19} \x1b=%/\x07\x1b=&-string not found                        \x1b='4Press <ET> to continue: \x1b='4                        \x1b= i    2\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b="!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0002 0000                                ....
+file 644 t.in as given
+== goto-line (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b="  two\x1bT\x1b=#  three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b= RLine: 3\x1b= R       \x1b= i    3\x1b=#!\x1bQX\x1b=#"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ one
+ two
+ Xthree
+file 644 t.in~ as t.in
+== help (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=! ^E up        ^R start of page      ^QS start of line     ^QP goto line\x1bT\x1b=" ^S left      ^C end of page        ^QD end of line       ^QU exchange location\x1bT\x1b=# ^X down      ^QR start of file     ^A word left          ^QB goto blkbegin\x1bT\x1b=$ ^D right     ^QC end of file       ^F word right         ^QK goto blkend\x1bT\x1b=% \x1bT\x1b=& ^QE def  metakey    ^QJ goto last error    ^QZ save linenumber ^W change window\x1bT\x1b=' ^QT help metakey    ^QN goto next error    ^I  tabulator       ^Z dump/text\x1bT\x1b=( ^UI set margin      ^B  format paragraph   ^QI autotab on/off  ^N new page\x1bT\x1b=) ^QF find string     ^UL delete file        ^QL retake         ^QB backup\x1bT\x1b=* ^QA replace         ^UM change directory   ^QV view current directory\x1bT\x1b=+ ^QQ repeat ^QF      ^UT change filemode    ^V insert/overwrite | ascii/hex\x1bT\x1b=, \x1bT\x1b=- ^UA new filename          ^T  del word              ^UB,^UK set blockmark\x1bT\x1b=. ^US save                  ^O  del start of line     ^UH     del blockmark\x1bT\x1b=/ ^UQ quit,not save         ^QY del end of line       ^UC     copy block\x1bT\x1b=0 ^UZ compress\{  *20}^UF     copy from window\x1bT\x1b=1 ^UD save,quit             ^Y  del line              ^UY     del  block\x1bT\x1b=2 ^UX compr,save          <DEL> del left              ^UV     move block\x1bT\x1b=3 ^UU compr,save,quit       ^G  del right             ^UR     read block\x1bT\x1b=4 ^UP forget old,load new   ^P  ins control           ^UW     write block\x1bT\x1b=5 ^UN save,load             ^QM bytemask              ^UJ     mark word\x1bT\x1b=6 ^UE return to system      ^QX displaymode           ^UG     mark line\x1bT\x1b=  \x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== help-f9 (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=! ^E up        ^R start of page      ^QS start of line     ^QP goto line\x1bT\x1b=" ^S left      ^C end of page        ^QD end of line       ^QU exchange location\x1bT\x1b=# ^X down      ^QR start of file     ^A word left          ^QB goto blkbegin\x1bT\x1b=$ ^D right     ^QC end of file       ^F word right         ^QK goto blkend\x1bT\x1b=% \x1bT\x1b=& ^QE def  metakey    ^QJ goto last error    ^QZ save linenumber ^W change window\x1bT\x1b=' ^QT help metakey    ^QN goto next error    ^I  tabulator       ^Z dump/text\x1bT\x1b=( ^UI set margin      ^B  format paragraph   ^QI autotab on/off  ^N new page\x1bT\x1b=) ^QF find string     ^UL delete file        ^QL retake         ^QB backup\x1bT\x1b=* ^QA replace         ^UM change directory   ^QV view current directory\x1bT\x1b=+ ^QQ repeat ^QF      ^UT change filemode    ^V insert/overwrite | ascii/hex\x1bT\x1b=, \x1bT\x1b=- ^UA new filename          ^T  del word              ^UB,^UK set blockmark\x1bT\x1b=. ^US save                  ^O  del start of line     ^UH     del blockmark\x1bT\x1b=/ ^UQ quit,not save         ^QY del end of line       ^UC     copy block\x1bT\x1b=0 ^UZ compress\{  *20}^UF     copy from window\x1bT\x1b=1 ^UD save,quit             ^Y  del line              ^UY     del  block\x1bT\x1b=2 ^UX compr,save          <DEL> del left              ^UV     move block\x1bT\x1b=3 ^UU compr,save,quit       ^G  del right             ^UR     read block\x1bT\x1b=4 ^UP forget old,load new   ^P  ins control           ^UW     write block\x1bT\x1b=5 ^UN save,load             ^QM bytemask              ^UJ     mark word\x1bT\x1b=6 ^UE return to system      ^QX displaymode           ^UG     mark line\x1bT\x1b=  \x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== insert-overwrite (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  abcdef\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=7 \x1bG4^QH help ^Z dump ^V insert ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!!X\x1b=!"Y\x1b=!#\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=!#\x1bQZ\x1b=!$\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ XYZcdef
+file 644 t.in~ as t.in
+== keys-p8000 (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b="  two\x1bT\x1b=#  three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b= RLine: 3\x1b= R       \x1b= i    3\x1b=#!\x1bQX\x1b=#"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ one
+ two
+ Xthree
+file 644 t.in~ as t.in
+== margin (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=! \x1bT\x1b=" ~\x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b= Rlinelen:  20\x1b= R            \x1b=!!\x1bQt\x1b=!"\x1bQh\x1b=!#\x1bQe\x1b=!$\x1bQ \x1b=!%\x1bQq\x1b=!&\x1bQu\x1b=!'\x1bQi\x1b=!(\x1bQc\x1b=!)\x1bQk\x1b=!*\x1bQ \x1b=!+\x1bQb\x1b=!,\x1bQr\x1b=!-\x1bQo\x1b=!.\x1bQw\x1b=!/\x1bQn\x1b=!0\x1bQ \x1b=!1\x1bQf\x1b=!2\x1bQo\x1b=!3\x1bQx\x1b=!4\x1bQ \x1b=!5\x1bQj\x1b=!6\x1bT\x1b= i    2\x1b=6 \x1bR\x1b=" \x1bE\x1b=!  the  quick brown fox\x1bT\x1b="  ju\x1bT\x1b=# ~\x1bT\x1b="#\x1bQm\x1b="$\x1bQp\x1b="%\x1bQs\x1b="&\x1bQ \x1b="'\x1bQo\x1b="(\x1bQv\x1b=")\x1bQe\x1b="*\x1bQr\x1b="+\x1bQ \x1b=",\x1bQt\x1b="-\x1bQh\x1b=".\x1bQe\x1b="/\x1bQ \x1b="0\x1bQl\x1b="1\x1bQa\x1b="2\x1bQz\x1b="3\x1bQy\x1b="4\x1bQ \x1b="5\x1bQd\x1b="6\x1bT\x1b= i    3\x1b=6 \x1bR\x1b=# \x1bE\x1b="  jumps  over the lazy\x1bT\x1b=#  do\x1bT\x1b=$ ~\x1bT\x1b=##\x1bQg\x1b=#$\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ the  quick brown fox
+ jumps  over the lazy
+ dog
+\ no newline
+file 644 t.in~ empty
+== mark-line (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b="  two\x1bT\x1b=#  three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b= i    2\x1b="!\x1b= i    3\x1b=#!\x1b=#!\x1b= i    1\x1b=!!\x1bQX\x1b=!"\x1b= i    3\x1b=#!\x1bQY\x1b=#"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ Xone
+ two
+ Ythree
+file 644 t.in~ as t.in
+== metakey-define (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#- MetaKeyDefinition (^D= end)            \x1b=$- key:\{  *17} \x1b=$3A\x1b=%- :\{  *19}\x1b=%0HELLO\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!!\x1bQH\x1b=!"\x1bQE\x1b=!#\x1bQL\x1b=!$\x1bQL\x1b=!%\x1bQO\x1b=!&\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+step 1 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  HELLOone\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQH\x1b=!"\x1bQE\x1b=!#\x1bQL\x1b=!$\x1bQL\x1b=!%\x1bQO\x1b=!&\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000 4845 4c4c 4f00 204f 4601 2000  ....HELLO. OF. .
+ 000030  0000 000d 4245 4749 4e0d 2020 0000 0000  ....BEGIN.  ....
+ 000040  0000 203a 2043 4152 4449 4e41 4c20 0000  .. : CARDINAL ..
+ 000050  0044 4546 494e 4954 494f 4e20 1b6d 0000  .DEFINITION .m..
+ 000060  ffff 454e 4420 0000 0000 0000 0000 0046  ..END .........F
+ 000070  524f 4d20 494d 504f 5254 0120 0000 6700  ROM IMPORT. ..g.
+ 000080  0000 0000 0000 0000 0000 0000 0048 414c  .............HAL
+ 000090  543b 0d00 0000 0000 0000 0000 203a 2049  T;.......... : I
+ 0000a0  4e54 4547 4552 2000 0000 0052 4543 4f52  NTEGER ....RECOR
+ 0000b0  4420 0000 0000 0000 0000 203a 2050 4f49  D ........ : POI
+ 0000c0  4e54 4552 2054 4f20 004c 4f4f 5020 0000  NTER TO .LOOP ..
+ 0000d0  0000 0000 0000 0000 4d4f 4455 4c45 2000  ........MODULE .
+ 0000e0  0000 0000 0000 0020 4e4f 5420 0000 0000  ....... NOT ....
+ 0000f0  0000 0000 0000 204f 5244 2800 0000 0000  ...... ORD(.....
+ 000100  0000 0000 0050 524f 4345 4455 5245 2000  .....PROCEDURE .
+ 000110  0000 0000 5155 414c 4946 4945 4420 0000  ....QUALIFIED ..
+ 000120  0000 0052 4550 4541 5420 0000 0000 0000  ...REPEAT ......
+ 000130  0000 5349 5a45 2820 0000 0000 0000 0000  ..SIZE( ........
+ 000140  0020 5448 454e 2000 0000 0000 0000 0000  . THEN .........
+ 000150  554e 5449 4c20 0000 0000 0000 0000 0056  UNTIL .........V
+ 000160  4152 2000 0000 0000 0000 0000 0000 5748  AR ...........WH
+ 000170  494c 4520 0000 0000 0000 0000 0045 5850  ILE .........EXP
+ 000180  4f52 5420 0000 0000 0000 0000 203a 2042  ORT ........ : B
+ 000190  4f4f 4c45 414e 2000 0000 004e 494c 0000  OOLEAN ....NIL..
+ 0001a0  0000 0000 0000 0000 0000                 ..........
+file 644 t.in
+ HELLOHELLOone
+file 644 t.in~
+ HELLOone
+== metakey-use (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQV\x1b=!"\x1bQA\x1b=!#\x1bQR\x1b=!$\x1bQ \x1b=!%\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ VAR one
+file 644 t.in~ as t.in
+== metakeys-show (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=! \x1bT\x1b=" \x1bT\x1b=# \x1bT\x1b=$ \x1bT\x1b=% \x1bT\x1b=& \x1bT\x1b=' \x1bT\x1b=( \x1bT\x1b=) \x1bT\x1b=* \x1bT\x1b=!>>> MetaKey's <<\x1b=" a:  ARRAY OF^A \x1b=":b: ^MBEGIN^M  \x1b="Tc:  : CARDINAL \x1b=# d: DEFINITION ^[m\x1b=#:e: \xff\xffEND \x1b=#Tf: FROM IMPORT^A \x1b=$ g: g\x1b=$:h: HALT;^M\x1b=$Ti:  : INTEGER \x1b=% j: RECORD \x1b=%:k:  : POINTER TO \x1b=%Tl: LOOP \x1b=& m: MODULE \x1b=&:n:  NOT \x1b=&To:  ORD(\x1b=' p: PROCEDURE \x1b=':q: QUALIFIED \x1b='Tr: REPEAT \x1b=( s: SIZE( \x1b=(:t:  THEN \x1b=(Tu: UNTIL \x1b=) v: VAR \x1b=):w: WHILE \x1b=)Tx: EXPORT \x1b=* y:  : BOOLEAN \x1b=*:z: NIL\x1b=  \x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== new-file (wega)
+host 0: exit=0
+step 1 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x07\x1b=  \x1bG4\x1bT\x1b= !File: new\x1b= dLine:\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-file not found                          \x1b='4Press <ET> to continue: \x1b='4                        \x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=! \x1bT\x1b=" ~\x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQh\x1b=!"\x1bQe\x1b=!#\x1bQl\x1b=!$\x1bQl\x1b=!%\x1bQo\x1b=!&\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:new\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  6e65 7700 0000 0000 0000 0000 0000 0000  new.............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 new
+ hello
+\ no newline
+== new-name (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Please enter Filename !                 \x1b=$-File:\{  *17} \x1b=$3copy\x1b= 'copy                             \x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:copy\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  636f 7079 0000 0000 0000 0000 0000 0000  copy............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 copy
+ Xone
+file 644 t.in as given
+== no-backup (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ Xline one
+== no-restart (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 t.in as given
+== no-term (wega)
+step 0 fse: exit=1
+ error in termcap
+~\x00
+\ no newline
+file 644 t.in as given
+== option-a (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=! \x1bT\x1b=" ~\x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQt\x1b=!"\x1bQh\x1b=!#\x1bQe\x1b=!$\x1bQ \x1b=!%\x1bQq\x1b=!&\x1bQu\x1b=!'\x1bQi\x1b=!(\x1bQc\x1b=!)\x1bQk\x1b=!*\x1bQ \x1b=!+\x1bQb\x1b=!,\x1bQr\x1b=!-\x1bQo\x1b=!.\x1bQw\x1b=!/\x1bQn\x1b=!0\x1bQ \x1b=!1\x1bQf\x1b=!2\x1bQo\x1b=!3\x1bQx\x1b=!4\x1bQ \x1b=!5\x1bQj\x1b=!6\x1bQu\x1b=!7\x1bQm\x1b=!8\x1bQp\x1b=!9\x1bQs\x1b=!:\x1bQ \x1b=!;\x1bQo\x1b=!<\x1bQv\x1b=!=\x1bQe\x1b=!>\x1bQr\x1b=!?\x1bQ \x1b=!@\x1bQt\x1b=!A\x1bQh\x1b=!B\x1bQe\x1b=!C\x1bQ \x1b=!D\x1bQl\x1b=!E\x1bQa\x1b=!F\x1bQz\x1b=!G\x1bQy\x1b=!H\x1bQ \x1b=!I\x1bQd\x1b=!J\x1bQo\x1b=!K\x1bQg\x1b=!L\x1bQ \x1b=!M\x1bQa\x1b=!N\x1bQn\x1b=!O\x1bQd\x1b=!P\x1bQ \x1b=!Q\x1bQt\x1b=!R\x1bQh\x1b=!S\x1bQe\x1b=!T\x1bQ \x1b=!U\x1bQq\x1b=!V\x1bQu\x1b=!W\x1bQi\x1b=!X\x1bQc\x1b=!Y\x1bQk\x1b=!Z\x1bQ \x1b=![\x1bQb\x1b=!\\\x1bQr\x1b=!]\x1bQo\x1b=!^\x1bQw\x1b=!_\x1bQn\x1b=!`\x1bQ \x1b=!a\x1bQf\x1b=!b\x1bQo\x1b=!c\x1bQx\x1b=!d\x1bT\x1b= i    2\x1b=6 \x1bR\x1b=" \x1bE\x1b=!  the  quick  brown  fox jumps over the lazy dog and the quick brown\x1bT\x1b="  fox \x1bT\x1b=# ~\x1bT\x1b="%\x1bQj\x1b="&\x1bQu\x1b="'\x1bQm\x1b="(\x1bQp\x1b=")\x1bQs\x1b="*\x1bQ \x1b="+\x1bQa\x1b=",\x1bQg\x1b="-\x1bQa\x1b=".\x1bQi\x1b="/\x1bQn\x1b="0\x1bQ \x1b="1\x1bQo\x1b="2\x1bQv\x1b="3\x1bQe\x1b="4\x1bQr\x1b="5\x1bQ \x1b="6\x1bQi\x1b="7\x1bQt\x1b="8\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0002 0000                                ....
+file 644 t.in
+ the  quick  brown  fox jumps over the lazy dog and the quick brown
+ fox jumps again over it
+\ no newline
+file 644 t.in~ empty
+== options-twice (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ Xline one
+file 644 t.in~ as t.in
+== permission (wega)
+host 0: exit=0
+step 1 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x07\x1b=  \x1bG4\x1bT\x1b= !File: /locked\x1b= dLine:\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-permission denied                       \x1b='4Press <ET> to continue: \x1b='4                        \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  2f6c 6f63 6b65 6400 0000 0000 0000 0000  /locked.........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+--- the tree (layer) ---
+file 0 /locked
+ secret
+== quit-modified-cancel (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Your Workfile has been modified         \x1b=$-Save before quit ?  (y/n/c)             \x1b=  \x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!"\x1bQY\x1b=!#\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Your Workfile has been modified         \x1b=$-Save before quit ?  (y/n/c)             \x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== quit-modified-ja (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Your Workfile has been modified         \x1b=$-Save before quit ?  (y/n/c)             \x1b=  \x1b=%-Saving File:                            \x1b=%:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ Xline one
+file 644 t.in~ as t.in
+== quit-modified-no (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Your Workfile has been modified         \x1b=$-Save before quit ?  (y/n/c)             \x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== quit-modified-yes (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Your Workfile has been modified         \x1b=$-Save before quit ?  (y/n/c)             \x1b=  \x1b=%-Saving File:                            \x1b=%:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ Xline one
+file 644 t.in~ as t.in
+== quit-unmodified (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== read-file (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Please enter Filename !                 \x1b=$-File:\{  *17} \x1b=$3other\x1b=%-Loading File                            \x1b=%:other\x1b=6 \x1bR\x1b=! \x1bE\x1b=!  other text\x1bT\x1b="  one\x1bT\x1b=# \x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 other as given
+file 644 t.in
+ other text
+ one
+file 644 t.in~ as t.in
+== reject-load (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Your Workfile has been modified         \x1b=$-Save before quit ?  (y/n/c)             \x1b=  \x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Please enter Filename !                 \x1b=$-File:\{  *17} \x1b=$3other\x1b=  \x1bG4\x1bT\x1b= !File: other\x1b= dLine:\x1b=%-Loading File                            \x1b=%:other\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  two\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQY\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:other\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  6f74 6865 7200 0000 0000 0000 0000 0000  other...........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 other
+ Ytwo
+file 644 other~ as other
+file 644 t.in as given
+== repeat-find (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  x a x a x\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Find string:                            \x1b=#:a\x1b=$-Opt: (b)ackward (u)pcase                \x1b=%-:\{  *19} \x1b=%/\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!#\x1b=!'\x1bQX\x1b=!(\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ x a x Xa x
+file 644 t.in~ as t.in
+== replace-all (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  a cat and a cat\x1bT\x1b="  cat\x1bT\x1b=# \x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Find string:                            \x1b=#:cat\x1b=$-Replace:\{  *16}\x1b=$6dog\x1b=%-Opt: (n)o ask (b)ack (d)isp (u) <num/*> \x1b=&-:\{  *19} \x1b=&/n*\x1b= i    3\x1b=!  a dog and a dog\x1bT\x1b="  dog\x1bT\x1b=# \x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=#!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ a dog and a dog
+ dog
+file 644 t.in~ as t.in
+== replace-ask (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  cat cat cat\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Find string:                            \x1b=#:cat\x1b=$-Replace:\{  *16}\x1b=$6dog\x1b=%-Opt: (n)o ask (b)ack (d)isp (u) <num/*> \x1b=&-:\{  *19} \x1b=&/*\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b= Hreplace? (y/n/c/*)\x1b=!!\x1b= H                  \x1b=!  dog cat cat\x1bT\x1b= Hreplace? (y/n/c/*)\x1b=!%\x1b= H                  \x1b= Hreplace? (y/n/c/*)\x1b=!)\x1b= H                  \x1b=!)\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ dog cat cat
+file 644 t.in~ as t.in
+== replace-lines (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b="  two\x1bT\x1b=#  three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Find string:                            \x1b=#:^J\x1b=$-Replace:\{  *16}\x1b=$6^JX\x1b=%-Opt: (n)o ask (b)ack (d)isp (u) <num/*> \x1b=&-:\{  *19} \x1b=&/n2\x1b= i    3\x1b=!  one\x1bT\x1b="  Xtwo\x1bT\x1b=#  Xthree\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=#"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ one
+ Xtwo
+ Xthree
+file 644 t.in~ as t.in
+== restart (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b="  line two\x1bT\x1b=#  line three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b= i    2\x1b="!\x1b= i    3\x1b=#!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+step 1 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    3\x1b=!  line one\x1bT\x1b="  line two\x1bT\x1b=#  line three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=#!\x1bQZ\x1b=#"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ line one
+ line two
+ Zline three
+file 644 t.in~ as t.in
+== save-continue (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQA\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!"\x1bQB\x1b=!#\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ ABone
+file 644 t.in~
+ Aone
+== save-load (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQX\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Please enter Filename !                 \x1b=$-File:\{  *17} \x1b=$3other\x1b=  \x1bG4\x1bT\x1b= !File: other\x1b= dLine:\x1b=%-Loading File                            \x1b=%:other\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  two\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQY\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:other\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  6f74 6865 7200 0000 0000 0000 0000 0000  other...........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 other
+ Ytwo
+file 644 other~ as other
+file 644 t.in
+ Xone
+file 644 t.in~ as t.in
+== save-quit (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b="  line two\x1bT\x1b=# \x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQa\x1b=!"\x1bQb\x1b=!#\x1bQc\x1b=!$\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ abcline one
+ line two
+file 644 t.in~ as t.in
+== start-line (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    3\x1b=!  line one\x1bT\x1b="  line two\x1bT\x1b=#  line three\x1bT\x1b=$ \x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=#!\x1bQX\x1b=#"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0003 0000                                ....
+file 644 t.in
+ line one
+ line two
+ Xline three
+file 644 t.in~ as t.in
+== termcap-other (wega)
+step 0 fse: exit=0
+~\x1b[;H\x1b[2J\{\x00\x00*25}\x1b[01;01H\x00\x00\x00\x00\x00 \x1b[7m\x1b[01;02H\x00\x00\x00\x00\x00File:\{  *31}Line:      \x1b[01;08H\x00\x00\x00\x00\x00t.in\x1b[m\x1b[24;01H\x00\x00\x00\x00\x00 \x1b[7m^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit      \x1b[m\x1b[m\x1b[01;74H\x00\x00\x00\x00\x00\x1b[7m    1\x1b[m\x1b[02;01H\x00\x00\x00\x00\x00 one\x1b[K\x1b[m\x1b[03;01H\x00\x00\x00\x00\x00\x1b[K\x1b[m\x1b[04;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[05;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[06;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[07;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[08;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[09;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[10;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[11;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[12;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[13;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[14;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[15;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[16;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[17;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[18;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[19;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[20;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[21;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[22;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[23;01H\x00\x00\x00\x00\x00~\x1b[K\x1b[02;02H\x00\x00\x00\x00\x00\x1b[02;01H\x00\x00\x00\x00\x00 Xone\x1b[K\x1b[m\x1b[02;03H\x00\x00\x00\x00\x00\x1b[03;11H\x00\x00\x00\x00\x00 \x1b[7m\{  *22} \x1b[m\x1b[04;11H\x00\x00\x00\x00\x00 \x1b[7m  \x1b[m\{  *20} \x1b[7m  \x1b[m\x1b[05;11H\x00\x00\x00\x00\x00 \x1b[7m  \x1b[m\{  *20} \x1b[7m  \x1b[m\x1b[06;11H\x00\x00\x00\x00\x00 \x1b[7m  \x1b[m\{  *20} \x1b[7m  \x1b[m\x1b[07;11H\x00\x00\x00\x00\x00 \x1b[7m  \x1b[m\{  *20} \x1b[7m  \x1b[m\x1b[08;11H\x00\x00\x00\x00\x00 \x1b[7m\{  *22} \x1b[m\x1b[04;14H\x00\x00\x00\x00\x00Saving File:                            \x1b[04;27H\x00\x00\x00\x00\x00t.in\x1b[01;01H\x00\x00\x00\x00\x00\x1b[;H\x1b[2J\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ Xone
+file 644 t.in~ as t.in
+== termcap-unknown (wega)
+step 0 fse: exit=1
+ error in termcap
+~\x00
+\ no newline
+file 644 t.in as given
+== too-big (wega)
+host 0: exit=0
+step 1 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x07\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-file too big, memoryoverflow            \x1b='4Press <ET> to continue: \x1b='4                        \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+~\{a*71680}
+\ no newline
+== unlink (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-< Delete Files >                        \x1b=$-\{  *20}\x1b=%-File:\{  *17} \x1b=%2gone\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== unlink-missing (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-< Delete Files >                        \x1b=$-\{  *20}\x1b=%-File:\{  *17} \x1b=%2nosuch\x07\x1b=&-file not found                          \x1b='4Press <ET> to continue: \x1b='4                        \x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== view-dir (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=!       Your current directory:\x1bT\x1b=" \x1bT\x1b=# \x1bT\x1b=$ \x1bT\x1b=% \x1bT\x1b=& \x1bT\x1b=' \x1bT\x1b=( \x1bT\x1b=) \x1bT\x1b=* \x1bT\x1b=""t.in\x1b=  \x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=!!\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in as given
+== window (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=.*\x1bG4\{  *22}\x1bG0\x1b=/*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=0*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=1*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=2*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=3*\x1bG4\{  *22}\x1bG0\x1b=/-Please enter Filename !                 \x1b=0-File:\{  *17} \x1b=03other\x1b=, \x1bG4\x1bT\x1b=,!File: other\x1b=,dLine:\x1b=1-Loading File                            \x1b=1:other\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=,i    1\x1b=-  two\x1bT\x1b=. \x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=-!\x1bQX\x1b=-"\x1b=.*\x1bG4\{  *22}\x1bG0\x1b=/*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=0*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=1*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=2*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=3*\x1bG4\{  *22}\x1bG0\x1b=/-Saving File:                            \x1b=/:other\x1b=  \x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQY\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 other
+ Xtwo
+file 644 other~ as other
+file 644 t.in
+ Yone
+file 644 t.in~ as t.in
+== window-copy (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b="  two\x1bT\x1b=# \x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=!  \x1bG4one\x1bT\x1b="  \x1bG0two\x1bT\x1b=!"\x1b=.*\x1bG4\{  *22}\x1bG0\x1b=/*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=0*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=1*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=2*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=3*\x1bG4\{  *22}\x1bG0\x1b=/-Please enter Filename !                 \x1b=0-File:\{  *17} \x1b=03other\x1b=, \x1bG4\x1bT\x1b=,!File: other\x1b=,dLine:\x1b=1-Loading File                            \x1b=1:other\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=,i    1\x1b=-  three\x1bT\x1b=. \x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=-!\x1b=6 \x1bR\x1b=- \x1bE\x1b=-  one\x1bT\x1b=.  three\x1bT\x1b=-!\x1b=.*\x1bG4\{  *22}\x1bG0\x1b=/*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=0*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=1*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=2*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=3*\x1bG4\{  *22}\x1bG0\x1b=/-Saving File:                            \x1b=/:other\x1b=  \x1b=!  \x1bG4one\x1bT\x1b="  \x1bG0two\x1bT\x1b=# \x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!"\x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 other
+ one
+ three
+file 644 other~ as other
+file 644 t.in as given
+== window-longmem (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1b=.*\x1bG4\{  *22}\x1bG0\x1b=/*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=0*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=1*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=2*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=3*\x1bG4\{  *22}\x1bG0\x1b=/-Please enter Filename !                 \x1b=0-File:\{  *17} \x1b=03other\x1b=, \x1bG4\x1bT\x1b=,!File: other\x1b=,dLine:\x1b=1-Loading File                            \x1b=1:other\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b=,i    1\x1b=-  two\x1bT\x1b=. \x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=-!\x1bQX\x1b=-"\x1b=.*\x1bG4\{  *22}\x1bG0\x1b=/*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=0*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=1*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=2*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=3*\x1bG4\{  *22}\x1bG0\x1b=/-Saving File:                            \x1b=/:other\x1b=  \x1b=!  one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQY\x1b=!"\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0001                                ....
+file 644 other
+ Xtwo
+file 644 other~ as other
+file 644 t.in
+ Yone
+file 644 t.in~ as t.in
+== yz-swap (wega)
+step 0 fse: exit=0
+~\x1b*\x1e\{\x00\x00*25}\x1b=  \x1bG4\x1bT\x1b= !File: t.in\x1b= dLine:\x1b=7 \x1bG4^QH help ^Z dump ^V overwrite ^QI autotab on/off ^W window ^UD save,quit\x1bT\x1b= i    1\x1b=!  line one\x1bT\x1b=" \x1bT\x1b=# ~\x1bT\x1b=$ ~\x1bT\x1b=% ~\x1bT\x1b=& ~\x1bT\x1b=' ~\x1bT\x1b=( ~\x1bT\x1b=) ~\x1bT\x1b=* ~\x1bT\x1b=+ ~\x1bT\x1b=, ~\x1bT\x1b=- ~\x1bT\x1b=. ~\x1bT\x1b=/ ~\x1bT\x1b=0 ~\x1bT\x1b=1 ~\x1bT\x1b=2 ~\x1bT\x1b=3 ~\x1bT\x1b=4 ~\x1bT\x1b=5 ~\x1bT\x1b=6 ~\x1bT\x1b=!!\x1bQz\x1b=!"\x1bQy\x1b=!#\x1b="*\x1bG4\{  *22}\x1bG0\x1b=#*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=$*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=%*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b=&*\x1bG4 \x1bG0\{  *20}\x1bG4 \x1bG0\x1b='*\x1bG4\{  *22}\x1bG0\x1b=#-Saving File:                            \x1b=#:t.in\x1b=  \x1b*\x1e\{\x00\x00*25}
+\ no newline
+file 644 .fse
+ 000000  742e 696e 0000 0000 0000 0000 0000 0000  t.in............
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0001 0000                                ....
+file 644 t.in
+ zyline one
+file 644 t.in~ as t.in

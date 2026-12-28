@@ -1,0 +1,1434 @@
+== execute (wega)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+ C.thirdA0005
+ C.thirdA0009
+ C.thirdA0014
+ D.WEGAX0001
+ D.WEGAX0006
+ D.WEGAX0010
+ D.otherR0003
+ D.otherR0012
+ D.thirdA0008
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.thirdA0005
+ S D.otherR0003 C.otherR0003 root - D.otherR0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == C.thirdA0009
+ S /usr/work/f D.thirdA0008 root - D.thirdA0008 0666
+ S D.WEGAX0006 X.WEGAX0006 root - D.WEGAX0006 0666
+ == C.thirdA0014
+ S D.otherR0012 C.otherR0012 root - D.otherR0012 0666
+ S D.WEGAX0010 X.WEGAX0010 root - D.WEGAX0010 0666
+ == D.WEGAX0001
+ U root WEGA
+ F D.thirdT0004 x
+ C uucp x WEGA!/usr/work/here 
+ == D.WEGAX0006
+ U root WEGA
+ F D.thirdA0008 f
+ C uucp f other!/usr/work/y 
+ == D.WEGAX0010
+ U root WEGA
+ F D.thirdT0013 x
+ C uucp x third!y 
+ == D.otherR0003
+ R /usr/work/x D.thirdT0004 root - 
+ == D.otherR0012
+ R x D.thirdT0013 root - 
+ == D.thirdA0008
+ eins
+ zwei
+ == LOGFILE
+ root third (1/5-11:40-29869) XQT QUE'D (uucp x WEGA!/usr/work/here )
+ root third (1/5-11:40-29869) XQT QUE'D (uucp f other!/usr/work/y )
+ root third (1/5-11:40-29869) XQT QUE'D (uucp x third!y )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0014
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.thirdA0005
+ S D.otherR0003 C.otherR0003 root - D.otherR0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.thirdA0009
+ S /usr/work/f D.thirdA0008 root - D.thirdA0008 0666
+ S D.WEGAX0006 X.WEGAX0006 root - D.WEGAX0006 0666
+file 644 /usr/spool/uucp/C.thirdA0014
+ S D.otherR0012 C.otherR0012 root - D.otherR0012 0666
+ S D.WEGAX0010 X.WEGAX0010 root - D.WEGAX0010 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ F D.thirdT0004 x
+ C uucp x WEGA!/usr/work/here 
+file 644 /usr/spool/uucp/D.WEGAX0006
+ U root WEGA
+ F D.thirdA0008 f
+ C uucp f other!/usr/work/y 
+file 644 /usr/spool/uucp/D.WEGAX0010
+ U root WEGA
+ F D.thirdT0013 x
+ C uucp x third!y 
+file 644 /usr/spool/uucp/D.otherR0003
+ R /usr/work/x D.thirdT0004 root - 
+file 644 /usr/spool/uucp/D.otherR0012
+ R x D.thirdT0013 root - 
+file 644 /usr/spool/uucp/D.thirdA0008 as L/usr/work/f given
+file 666 /usr/spool/uucp/LOGFILE
+ root third (1/5-11:40-29869) XQT QUE'D (uucp x WEGA!/usr/work/here )
+ root third (1/5-11:40-29869) XQT QUE'D (uucp f other!/usr/work/y )
+ root third (1/5-11:40-29869) XQT QUE'D (uucp x third!y )
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== execute (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+ C.thirdA0005
+ C.thirdA0009
+ C.thirdA0014
+ D.WEGAX0001
+ D.WEGAX0006
+ D.WEGAX0010
+ D.otherR0003
+ D.otherR0012
+ D.thirdA0008
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.thirdA0005
+ S D.otherR0003 C.otherR0003 root - D.otherR0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == C.thirdA0009
+ S /usr/work/f D.thirdA0008 root - D.thirdA0008 0666
+ S D.WEGAX0006 X.WEGAX0006 root - D.WEGAX0006 0666
+ == C.thirdA0014
+ S D.otherR0012 C.otherR0012 root - D.otherR0012 0666
+ S D.WEGAX0010 X.WEGAX0010 root - D.WEGAX0010 0666
+ == D.WEGAX0001
+ U root WEGA
+ F D.thirdT0004 x
+ C uucp x WEGA!/usr/work/here 
+ == D.WEGAX0006
+ U root WEGA
+ F D.thirdA0008 f
+ C uucp f other!/usr/work/y 
+ == D.WEGAX0010
+ U root WEGA
+ F D.thirdT0013 x
+ C uucp x third!y 
+ == D.otherR0003
+ R /usr/work/x D.thirdT0004 root - 
+ == D.otherR0012
+ R x D.thirdT0013 root - 
+ == D.thirdA0008
+ eins
+ zwei
+ == LOGFILE
+ root third (1/5-11:40-29869) XQT QUE'D (uucp x WEGA!/usr/work/here )
+ root third (1/5-11:40-29869) XQT QUE'D (uucp f other!/usr/work/y )
+ root third (1/5-11:40-29869) XQT QUE'D (uucp x third!y )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0014
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.thirdA0005
+ S D.otherR0003 C.otherR0003 root - D.otherR0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.thirdA0009
+ S /usr/work/f D.thirdA0008 root - D.thirdA0008 0666
+ S D.WEGAX0006 X.WEGAX0006 root - D.WEGAX0006 0666
+file 644 /usr/spool/uucp/C.thirdA0014
+ S D.otherR0012 C.otherR0012 root - D.otherR0012 0666
+ S D.WEGAX0010 X.WEGAX0010 root - D.WEGAX0010 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ F D.thirdT0004 x
+ C uucp x WEGA!/usr/work/here 
+file 644 /usr/spool/uucp/D.WEGAX0006
+ U root WEGA
+ F D.thirdA0008 f
+ C uucp f other!/usr/work/y 
+file 644 /usr/spool/uucp/D.WEGAX0010
+ U root WEGA
+ F D.thirdT0013 x
+ C uucp x third!y 
+file 644 /usr/spool/uucp/D.otherR0003
+ R /usr/work/x D.thirdT0004 root - 
+file 644 /usr/spool/uucp/D.otherR0012
+ R x D.thirdT0013 root - 
+file 644 /usr/spool/uucp/D.thirdA0008 as L/usr/work/f given
+file 666 /usr/spool/uucp/LOGFILE
+ root third (1/5-11:40-29869) XQT QUE'D (uucp x WEGA!/usr/work/here )
+ root third (1/5-11:40-29869) XQT QUE'D (uucp f other!/usr/work/y )
+ root third (1/5-11:40-29869) XQT QUE'D (uucp x third!y )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== flags (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ 
+ 
+ ** START **
+ UID 0, User root,Ename () PATH /
+ VERSYS - other
+ file1 - f
+ send file - 2
+ CHECK PATH:
+  logname=(root)
+  mchname=()
+  path=(/usr/work/f)
+ rdpth
+ file - C.othern0001
+ Enter us_crs, cfile: C.othern0001
+  Enter us_open, file: /usr/work/sp/rstat.24051
+  normal return from us_open.c 
+  Enter us_open, file: /usr/lib/uucp/R_stat
+ File /usr/lib/uucp/R_stat access denied
+ abnormal return from us_open, unlink dummy
+step 2 ls: exit=0
+ C.othern0001
+ x
+step 3 sh: exit=0
+ unknown flag -z
+ -- stderr
+ usage uucp from ... to
+step 4 sh: exit=0
+ -- stderr
+ bad system name: other67
+step 5 sh: exit=0
+ -- stderr
+ bad system name: nosys
+step 6 sh: exit=0
+ -- stderr
+ bad system name: other678901
+step 7 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/R_stat
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/sp/C.othern0001
+ S  /usr/work/f /usr/work/x root -dc D.0 644 
+file 644 /usr/work/sp/x as L/usr/work/sp/x given
+== flags (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ 
+ 
+ ** START **
+ UID 0, User root,Ename () PATH /
+ VERSYS - other
+ file1 - f
+ send file - 2
+ CHECK PATH:
+  logname=(root)
+  mchname=()
+  path=(/usr/work/f)
+ rdpth
+ file - C.othern0001
+ Enter us_crs, cfile: C.othern0001
+  Enter us_open, file: /usr/work/sp/rstat.24051
+  normal return from us_open.c 
+  Enter us_open, file: /usr/lib/uucp/R_stat
+ File /usr/lib/uucp/R_stat access denied
+ abnormal return from us_open, unlink dummy
+step 2 ls: exit=0
+ C.othern0001
+ x
+step 3 sh: exit=0
+ unknown flag -z
+ -- stderr
+ usage uucp from ... to
+step 4 sh: exit=0
+ -- stderr
+ bad system name: other67
+step 5 sh: exit=0
+ -- stderr
+ bad system name: nosys
+step 6 sh: exit=0
+ -- stderr
+ bad system name: other678901
+step 7 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/R_stat
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/sp/C.othern0001
+ S  /usr/work/f /usr/work/x root -dc D.0 644 
+file 644 /usr/work/sp/x as L/usr/work/sp/x given
+== local-copies (wega)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 cat: exit=0
+ eins
+ zwei
+step 3 sh: exit=0
+step 4 sh: exit=0
+ -- stderr
+ can't write file (/tmp) mode (100644)
+ can't write file (/tmp) mode (100644)
+step 5 sh: exit=0
+step 6 cat: exit=2
+ eins
+ zwei
+ -- stderr
+ cat: cannot open /tmp/f
+ cat: cannot open /usr/spool/uucp/uucppublic/pub
+step 7 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ root WEGA (1/5-11:40-24051) DONE (WORK HERE)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ root WEGA (1/5-11:40-24051) DONE (WORK HERE)
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/spool/uucppublic/pub as L/usr/hans/h given
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+file 644 /usr/work/out2 as L/usr/work/f given
+== local-copies (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 cat: exit=0
+ eins
+ zwei
+step 3 sh: exit=0
+step 4 sh: exit=0
+ -- stderr
+ can't write file (/tmp) mode (100644)
+ can't write file (/tmp) mode (100644)
+step 5 sh: exit=0
+step 6 cat: exit=2
+ eins
+ zwei
+ -- stderr
+ cat: cannot open /tmp/f
+ cat: cannot open /usr/spool/uucp/uucppublic/pub
+step 7 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ root WEGA (1/5-11:40-24051) DONE (WORK HERE)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ root WEGA (1/5-11:40-24051) DONE (WORK HERE)
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/spool/uucppublic/pub as L/usr/hans/h given
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+file 644 /usr/work/out2 as L/usr/work/f given
+== local-copy (wega)
+step 0 uucp: exit=1
+ -- stderr
+ permission denied
+ uucp failed. code 1
+step 1 cat: exit=2
+ -- stderr
+ cat: cannot open /tmp/uucp.out
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 600 /usr/lib/uucp/USERFILE
+ , /
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== local-copy (zeus)
+step 0 uucp: exit=1
+ -- stderr
+ permission denied
+ uucp failed. code 1
+step 1 cat: exit=2
+ -- stderr
+ cat: cannot open /tmp/uucp.out
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 600 /usr/lib/uucp/USERFILE
+ , /
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+== local-errors (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ can't get file status /usr/work/none 
+  copy failed
+step 2 sh: exit=0
+ -- stderr
+ /usr/work/f /usr/work/f - same file; can't copy
+step 3 sh: exit=0
+ -- stderr
+ /usr/work/f /usr/work/g - same file; can't copy
+step 4 sh: exit=0
+ -- stderr
+ can't read file (/usr/work/r) mode (100600)
+step 5 sh: exit=0
+ -- stderr
+ can't write file (/usr/work/w) mode (100644)
+step 6 sh: exit=1
+ -- stderr
+ permission denied
+ uucp failed. code 1
+step 7 sh: exit=1
+ -- stderr
+ permission denied
+ uucp failed. code 1
+step 8 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f links=2 as L/usr/work/f given
+file 644 /usr/work/g links=2 as L/usr/work/f given
+file 600 /usr/work/r as L/usr/work/r given
+file 444 /usr/work/w as L/usr/work/r given
+== local-errors (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ can't get file status /usr/work/none 
+  copy failed
+step 2 sh: exit=0
+ -- stderr
+ /usr/work/f /usr/work/f - same file; can't copy
+step 3 sh: exit=0
+ -- stderr
+ /usr/work/f /usr/work/g - same file; can't copy
+step 4 sh: exit=0
+ -- stderr
+ can't read file (/usr/work/r) mode (100600)
+step 5 sh: exit=0
+ -- stderr
+ can't write file (/usr/work/w) mode (100644)
+step 6 sh: exit=1
+ -- stderr
+ permission denied
+ uucp failed. code 1
+step 7 sh: exit=1
+ -- stderr
+ permission denied
+ uucp failed. code 1
+step 8 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f links=2 as L/usr/work/f given
+file 644 /usr/work/g links=2 as L/usr/work/f given
+file 600 /usr/work/r as L/usr/work/r given
+file 444 /usr/work/w as L/usr/work/r given
+== log-locked (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+ -- stderr
+ can't get file status /usr/work/out 
+  copy failed
+ can't write file (/usr/work/out2) mode (100644)
+step 3 sh: exit=0
+step 4 sh: exit=0
+ LCK.LOG
+ LOG.24051.0
+ LOG.24051.1
+ LOGFILE
+ remotelines
+ uucppublic
+ == LCK.LOG
+ == LOG.24051.0
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ == LOG.24051.1
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/LCK.LOG empty
+file 666 /usr/spool/uucp/LOG.24051.0
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+file 666 /usr/spool/uucp/LOG.24051.1 as /usr/spool/uucp/LOG.24051.0
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+file 644 /usr/work/out2 as L/usr/work/f given
+== log-locked (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+ -- stderr
+ can't get file status /usr/work/out 
+  copy failed
+ can't write file (/usr/work/out2) mode (100644)
+step 3 sh: exit=0
+step 4 sh: exit=0
+ LCK.LOG
+ LOG.24051.0
+ LOG.24051.1
+ LOGFILE
+ remotelines
+ uucppublic
+ == LCK.LOG
+ == LOG.24051.0
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ == LOG.24051.1
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/LCK.LOG empty
+file 666 /usr/spool/uucp/LOG.24051.0
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+file 666 /usr/spool/uucp/LOG.24051.1 as /usr/spool/uucp/LOG.24051.0
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+file 644 /usr/work/out2 as L/usr/work/f given
+== log-old-lock (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+host 3: exit=0
+step 4 sh: exit=0
+ -- stderr
+ can't write file (/usr/work/out) mode (100644)
+host 5: exit=0
+step 6 sh: exit=0
+ L1
+ LOGFILE
+ remotelines
+ uucppublic
+ == L1
+ root  (7/18-15:20-24051) DONE (WORK HERE)
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/L1
+ root  (7/18-15:20-24051) DONE (WORK HERE)
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+== log-old-lock (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+host 3: exit=0
+step 4 sh: exit=0
+ -- stderr
+ can't write file (/usr/work/out) mode (100644)
+host 5: exit=0
+step 6 sh: exit=0
+ L1
+ LOGFILE
+ remotelines
+ uucppublic
+ == L1
+ root  (7/18-15:20-24051) DONE (WORK HERE)
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/L1
+ root  (7/18-15:20-24051) DONE (WORK HERE)
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+== no-spool-inode (wega)
+host 0: exit=0
+step 1 sh: exit=255
+ -- stderr
+ uucp failed. code -1
+step 2 sh: exit=0
+step 3 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+== no-spool-inode (zeus)
+host 0: exit=0
+step 1 sh: exit=255
+ -- stderr
+ uucp failed. code -1
+step 2 sh: exit=0
+step 3 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+== none (wega)
+step 0 uucp: exit=0
+ -- stderr
+ usage uucp from ... to
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 600 /usr/lib/uucp/USERFILE
+ , /
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== none (zeus)
+step 0 uucp: exit=0
+ -- stderr
+ usage uucp from ... to
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 600 /usr/lib/uucp/USERFILE
+ , /
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+== receive (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+ C.othern0001
+ C.othern0002
+ C.othern0004
+ C.othern0005
+ C.othern0006
+ C.thirdn0003
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.othern0001
+ R /etc/motd /usr/work/in root -dc
+ == C.othern0002
+ R ~/a /usr/work/ root -dc
+ R /usr/work/b /usr/work/ root -dc
+ == C.othern0004
+ X /etc/* WEGA!/usr/work/ root -dc
+ X a? WEGA!/usr/work/ root -dc
+ X [ab] WEGA!/usr/work/ root -dc
+ == C.othern0005
+ X x third!y root -dc
+ == C.othern0006
+ R /usr/work/x /usr/work/z root -dc
+ == C.thirdn0003
+ R /usr/work/c /usr/work/ root -dc
+ == LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root third (1/5-11:40-24051) QUE'D (C.othern0002)
+ root third (1/5-11:40-24051) QUE'D (C.thirdn0003)
+ root other (1/5-11:40-24051) QUE'D (C.othern0004)
+ root other (1/5-11:40-24051) QUE'D (C.othern0005)
+ root other (1/5-11:40-24051) QUE'D (C.othern0006)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/R_stat
+ 0006	   root	  other	600000000	600000000	   4000
+ 0005	   root	  other	600000000	600000000	   4000
+ 0004	   root	  other	600000000	600000000	   4000
+ 0003	   root	  third	600000000	600000000	   4000
+ 0002	   root	  third	600000000	600000000	   4000
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0006
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.othern0001
+ R /etc/motd /usr/work/in root -dc
+file 644 /usr/spool/uucp/C.othern0002
+ R ~/a /usr/work/ root -dc
+ R /usr/work/b /usr/work/ root -dc
+file 644 /usr/spool/uucp/C.othern0004
+ X /etc/* WEGA!/usr/work/ root -dc
+ X a? WEGA!/usr/work/ root -dc
+ X [ab] WEGA!/usr/work/ root -dc
+file 644 /usr/spool/uucp/C.othern0005
+ X x third!y root -dc
+file 644 /usr/spool/uucp/C.othern0006
+ R /usr/work/x /usr/work/z root -dc
+file 644 /usr/spool/uucp/C.thirdn0003
+ R /usr/work/c /usr/work/ root -dc
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root third (1/5-11:40-24051) QUE'D (C.othern0002)
+ root third (1/5-11:40-24051) QUE'D (C.thirdn0003)
+ root other (1/5-11:40-24051) QUE'D (C.othern0004)
+ root other (1/5-11:40-24051) QUE'D (C.othern0005)
+ root other (1/5-11:40-24051) QUE'D (C.othern0006)
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== receive (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+ C.othern0001
+ C.othern0002
+ C.othern0004
+ C.othern0005
+ C.othern0006
+ C.thirdn0003
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.othern0001
+ R /etc/motd /usr/work/in root -dc
+ == C.othern0002
+ R ~/a /usr/work/ root -dc
+ R /usr/work/b /usr/work/ root -dc
+ == C.othern0004
+ X /etc/* WEGA!/usr/work/ root -dc
+ X a? WEGA!/usr/work/ root -dc
+ X [ab] WEGA!/usr/work/ root -dc
+ == C.othern0005
+ X x third!y root -dc
+ == C.othern0006
+ R /usr/work/x /usr/work/z root -dc
+ == C.thirdn0003
+ R /usr/work/c /usr/work/ root -dc
+ == LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root third (1/5-11:40-24051) QUE'D (C.othern0002)
+ root third (1/5-11:40-24051) QUE'D (C.thirdn0003)
+ root other (1/5-11:40-24051) QUE'D (C.othern0004)
+ root other (1/5-11:40-24051) QUE'D (C.othern0005)
+ root other (1/5-11:40-24051) QUE'D (C.othern0006)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/R_stat
+ 0006	   root	  other	600000000	600000000	   4000
+ 0005	   root	  other	600000000	600000000	   4000
+ 0004	   root	  other	600000000	600000000	   4000
+ 0003	   root	  third	600000000	600000000	   4000
+ 0002	   root	  third	600000000	600000000	   4000
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0006
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.othern0001
+ R /etc/motd /usr/work/in root -dc
+file 644 /usr/spool/uucp/C.othern0002
+ R ~/a /usr/work/ root -dc
+ R /usr/work/b /usr/work/ root -dc
+file 644 /usr/spool/uucp/C.othern0004
+ X /etc/* WEGA!/usr/work/ root -dc
+ X a? WEGA!/usr/work/ root -dc
+ X [ab] WEGA!/usr/work/ root -dc
+file 644 /usr/spool/uucp/C.othern0005
+ X x third!y root -dc
+file 644 /usr/spool/uucp/C.othern0006
+ R /usr/work/x /usr/work/z root -dc
+file 644 /usr/spool/uucp/C.thirdn0003
+ R /usr/work/c /usr/work/ root -dc
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root third (1/5-11:40-24051) QUE'D (C.othern0002)
+ root third (1/5-11:40-24051) QUE'D (C.thirdn0003)
+ root other (1/5-11:40-24051) QUE'D (C.othern0004)
+ root other (1/5-11:40-24051) QUE'D (C.othern0005)
+ root other (1/5-11:40-24051) QUE'D (C.othern0006)
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== receive-denied (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ permission denied
+step 2 sh: exit=0
+ -- stderr
+ permission denied
+step 3 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== receive-denied (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ permission denied
+step 2 sh: exit=0
+ -- stderr
+ permission denied
+step 3 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== send (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+step 5 sh: exit=0
+ C.otherB0002
+ C.othern0001
+ C.othern0003
+ C.thirdn0004
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherB0002
+ S  /usr/work/f ~/d/ root -dcm D.0 644 
+ S  /usr/work/g ~/d/ root -dcm D.0 644 
+ == C.othern0001
+ S  /usr/work/f /tmp/f root -dc D.0 644 
+ == C.othern0003
+ S  /usr/work/f /usr/work/rel root -dc D.0 644 
+ == C.thirdn0004
+ S  /usr/hans/h ~hans/ root -dc D.0 644 
+ == LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root other (1/5-11:40-24051) QUE'D (C.otherB0002)
+ root other (1/5-11:40-24051) QUE'D (C.othern0003)
+ root third (1/5-11:40-24051) QUE'D (C.thirdn0004)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/R_stat
+ 0004	   root	  third	600000000	600000000	   4000
+ 0003	   root	  other	600000000	600000000	   4000
+ 0002	   root	  other	600000000	600000000	   4000
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0004
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherB0002
+ S  /usr/work/f ~/d/ root -dcm D.0 644 
+ S  /usr/work/g ~/d/ root -dcm D.0 644 
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f /tmp/f root -dc D.0 644 
+file 644 /usr/spool/uucp/C.othern0003
+ S  /usr/work/f /usr/work/rel root -dc D.0 644 
+file 644 /usr/spool/uucp/C.thirdn0004
+ S  /usr/hans/h ~hans/ root -dc D.0 644 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root other (1/5-11:40-24051) QUE'D (C.otherB0002)
+ root other (1/5-11:40-24051) QUE'D (C.othern0003)
+ root third (1/5-11:40-24051) QUE'D (C.thirdn0004)
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== send (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+step 5 sh: exit=0
+ C.otherB0002
+ C.othern0001
+ C.othern0003
+ C.thirdn0004
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherB0002
+ S  /usr/work/f ~/d/ root -dcm D.0 644 
+ S  /usr/work/g ~/d/ root -dcm D.0 644 
+ == C.othern0001
+ S  /usr/work/f /tmp/f root -dc D.0 644 
+ == C.othern0003
+ S  /usr/work/f /usr/work/rel root -dc D.0 644 
+ == C.thirdn0004
+ S  /usr/hans/h ~hans/ root -dc D.0 644 
+ == LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root other (1/5-11:40-24051) QUE'D (C.otherB0002)
+ root other (1/5-11:40-24051) QUE'D (C.othern0003)
+ root third (1/5-11:40-24051) QUE'D (C.thirdn0004)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/R_stat
+ 0004	   root	  third	600000000	600000000	   4000
+ 0003	   root	  other	600000000	600000000	   4000
+ 0002	   root	  other	600000000	600000000	   4000
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0004
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherB0002
+ S  /usr/work/f ~/d/ root -dcm D.0 644 
+ S  /usr/work/g ~/d/ root -dcm D.0 644 
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f /tmp/f root -dc D.0 644 
+file 644 /usr/spool/uucp/C.othern0003
+ S  /usr/work/f /usr/work/rel root -dc D.0 644 
+file 644 /usr/spool/uucp/C.thirdn0004
+ S  /usr/hans/h ~hans/ root -dc D.0 644 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root other (1/5-11:40-24051) QUE'D (C.otherB0002)
+ root other (1/5-11:40-24051) QUE'D (C.othern0003)
+ root third (1/5-11:40-24051) QUE'D (C.thirdn0004)
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== send-errors (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ permission denied /etc/passwd
+step 2 sh: exit=0
+ -- stderr
+ can't get status for file /usr/work/none
+step 3 sh: exit=0
+ -- stderr
+ directory name illegal - /usr/work
+step 4 sh: exit=0
+ -- stderr
+ can't read file (/usr/work/r) mode (100600)
+step 5 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 600 /usr/work/r as L/usr/work/r given
+== send-errors (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ permission denied /etc/passwd
+step 2 sh: exit=0
+ -- stderr
+ can't get status for file /usr/work/none
+step 3 sh: exit=0
+ -- stderr
+ directory name illegal - /usr/work
+step 4 sh: exit=0
+ -- stderr
+ can't read file (/usr/work/r) mode (100600)
+step 5 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 600 /usr/work/r as L/usr/work/r given
+== send-many (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+ C.othern0001
+ C.othern0002
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.othern0001
+ S  /usr/work/f ~/ root -dc D.0 644 
+\ 19 lines more, as the 1 above over and over
+ == C.othern0002
+ S  /usr/work/f ~/ root -dc D.0 644 
+ S  /usr/work/f ~/ root -dc D.0 644 
+ S  /usr/work/f ~/ root -dc D.0 644 
+ == LOGFILE
+ root other (1/5-11:40-27690) QUE'D (C.othern0001)
+ root other (1/5-11:40-27690) QUE'D (C.othern0002)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/R_stat
+ 0002	   root	  other	600000000	600000000	   4000
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0002
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f ~/ root -dc D.0 644 
+\ 19 lines more, as the 1 above over and over
+file 644 /usr/spool/uucp/C.othern0002
+ S  /usr/work/f ~/ root -dc D.0 644 
+ S  /usr/work/f ~/ root -dc D.0 644 
+ S  /usr/work/f ~/ root -dc D.0 644 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-27690) QUE'D (C.othern0001)
+ root other (1/5-11:40-27690) QUE'D (C.othern0002)
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== send-many (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+ C.othern0001
+ C.othern0002
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.othern0001
+ S  /usr/work/f ~/ root -dc D.0 644 
+\ 19 lines more, as the 1 above over and over
+ == C.othern0002
+ S  /usr/work/f ~/ root -dc D.0 644 
+ S  /usr/work/f ~/ root -dc D.0 644 
+ S  /usr/work/f ~/ root -dc D.0 644 
+ == LOGFILE
+ root other (1/5-11:40-27690) QUE'D (C.othern0001)
+ root other (1/5-11:40-27690) QUE'D (C.othern0002)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/R_stat
+ 0002	   root	  other	600000000	600000000	   4000
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0002
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f ~/ root -dc D.0 644 
+\ 19 lines more, as the 1 above over and over
+file 644 /usr/spool/uucp/C.othern0002
+ S  /usr/work/f ~/ root -dc D.0 644 
+ S  /usr/work/f ~/ root -dc D.0 644 
+ S  /usr/work/f ~/ root -dc D.0 644 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-27690) QUE'D (C.othern0001)
+ root other (1/5-11:40-27690) QUE'D (C.othern0002)
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== start (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+ C.othern0001
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.othern0001
+ S  /usr/work/f /usr/work/x root -dc D.0 644 
+ == LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/R_stat
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f /usr/work/x root -dc D.0 644 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== start (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 sh: exit=0
+ C.othern0001
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.othern0001
+ S  /usr/work/f /usr/work/x root -dc D.0 644 
+ == LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/R_stat
+ 0001	   root	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 600 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f /usr/work/x root -dc D.0 644 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) QUE'D (C.othern0001)
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== unknown-flag (wega)
+step 0 uucp: exit=0
+ unknown flag -q
+ -- stderr
+ usage uucp from ... to
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 600 /usr/lib/uucp/USERFILE
+ , /
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== unknown-flag (zeus)
+step 0 uucp: exit=0
+ unknown flag -q
+ -- stderr
+ usage uucp from ... to
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 600 /usr/lib/uucp/USERFILE
+ , /
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+== unknown-system (wega)
+step 0 uucp: exit=0
+ -- stderr
+ bad system name: nosys
+file 644 t.in as given
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 600 /usr/lib/uucp/USERFILE
+ , /
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== unknown-system (zeus)
+step 0 uucp: exit=0
+ -- stderr
+ bad system name: nosys
+file 644 t.in as given
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 600 /usr/lib/uucp/USERFILE
+ , /
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+== unknown-user (wega)
+host 0: exit=0
+step 1 sh: exit=255
+ -- stderr
+ uucp failed. code -1
+step 2 sh: exit=0
+ ERRLOG
+ LOGFILE
+ remotelines
+ uucppublic
+ == ERRLOG
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) CAN NOT FIND UID  (77)
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/ERRLOG
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) CAN NOT FIND UID  (77)
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== unknown-user (zeus)
+host 0: exit=0
+step 1 sh: exit=255
+ -- stderr
+ uucp failed. code -1
+step 2 sh: exit=0
+ ERRLOG
+ LOGFILE
+ remotelines
+ uucppublic
+ == ERRLOG
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) CAN NOT FIND UID  (77)
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/ERRLOG
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) CAN NOT FIND UID  (77)
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== userfile (wega)
+host 0: exit=0
+step 1 sh: exit=0
+host 2: exit=0
+step 3 sh: exit=255
+ -- stderr
+ uucp failed. code -1
+host 4: exit=0
+step 5 sh: exit=1
+ -- stderr
+ permission denied
+ uucp failed. code 1
+step 6 /bin/rm: exit=0
+step 7 sh: exit=255
+ -- stderr
+ uucp failed. code -1
+step 8 sh: exit=0
+ ERRLOG
+ LOGFILE
+ remotelines
+ uucppublic
+ == ERRLOG
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) BAD USERFILE  (21)
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) BAD USERFILE  (0)
+ == LOGFILE
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+w /usr/lib/uucp/USERFILE
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/spool/uucp/ERRLOG
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) BAD USERFILE  (21)
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) BAD USERFILE  (0)
+file 666 /usr/spool/uucp/LOGFILE
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+== userfile (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+host 2: exit=0
+step 3 sh: exit=255
+ -- stderr
+ uucp failed. code -1
+host 4: exit=0
+step 5 sh: exit=1
+ -- stderr
+ permission denied
+ uucp failed. code 1
+step 6 /bin/rm: exit=0
+step 7 sh: exit=255
+ -- stderr
+ uucp failed. code -1
+step 8 sh: exit=0
+ ERRLOG
+ LOGFILE
+ remotelines
+ uucppublic
+ == ERRLOG
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) BAD USERFILE  (21)
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) BAD USERFILE  (0)
+ == LOGFILE
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+w /usr/lib/uucp/USERFILE
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/spool/uucp/ERRLOG
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) BAD USERFILE  (21)
+ ASSERT ERROR (uucp)  pid: 24051  (1/5-11:40) BAD USERFILE  (0)
+file 666 /usr/spool/uucp/LOGFILE
+ root  (1/5-11:40-24051) DONE (WORK HERE)
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given

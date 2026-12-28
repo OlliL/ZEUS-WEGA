@@ -1,4 +1,4 @@
-"""Corpus of comm (host/recon/corpusrun.py): the original /usr/bin/comm against the build (src/common/cmd/comm), on the cases of
+"""Corpus of comm (host/recon/corpusrun.py): /usr/bin/comm (src/common/cmd/comm), on the cases of
 compare/comm/tests.txt (host/recon/casefile.py): the man page (comm.1) and every message, option and path of the source (System III comm.c, ccvm, the shipped libc)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'comm'
 ORIG = 'usr/bin/comm'
 PROG = 'comm'
-CANDIDATES = {'wega': 'src/common/cmd/comm'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

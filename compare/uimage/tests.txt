@@ -375,7 +375,6 @@ system: wega
 step: /usr/bin/plzsys -t u8000s m.p
 step: /usr/bin/plzcg -s m.z
 step: uimage -v t.out
-fixed: file a.out zero 289 290
 
 == sys-seg-data
 # segmented data and symbols; the segment byte of _stkseg is what the stack holds (fixed: 0)
@@ -416,7 +415,6 @@ system: wega
 step: /usr/bin/plzsys -t u8000s m.p
 step: /usr/bin/plzcg m.z
 step: uimage -v t.out
-fixed: file a.out zero 369 370
 
 == asm-sort
 # PLZ/ASM (as -z): the example of the PLZ/ASM part of Dienstprogramme Band A with data, -v and -o
@@ -545,8 +543,6 @@ host: ls /tmp/nosuch 2>/dev/null; for i in *.out; do od -An -tx1 $i | head -40; 
 machine: pids
 step: uimage -v -o a.out a
 step: uimage -v -o b.out b
-fixed: file a.out zero 237 238
-fixed: file b.out zero 237 238
 
 == errors
 # src error, fatal, warning: every message a file can bring about

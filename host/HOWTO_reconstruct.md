@@ -300,13 +300,15 @@ without conflicts; at the end of 300 they go into the other chapters and what th
 - **V33-2** One build only: the compiler, libraries, headers and start-up files of the system itself, by the C99 tools of `host/` or natively (replaces SRC-9). There is no shipped build beside it and no `SHIPPED`: what stood under it becomes the
   only text or goes (replaces SRC-7, SRC-8, SRC-12, SRC-13, ISS-4). A program is linked with the start-up file of the system (`$(CRT0)`, `$(SCRT0)`): no `crt0-NAME`, no
   `crt0.list`, no tool that patches a program after the link. No new use of `old/`; `old/` itself is deleted at the very end (300, step 8). Chapters 3, 4 and 6 are for 3.21.
-- **V33-3** The aim: no original binary is needed, neither to build nor to test (owner 2026-12-27). A root that a tool or a corpus needs is made from the programs of 3.3. Until the references are recorded (300) the corpora still run the originals.
+- **V33-3** The aim: no original binary is needed, neither to build nor to test (owner 2026-12-27). A root that a tool or a corpus needs is made from the programs of 3.3. The corpora compare with the recorded results `compare/NAME/expected.txt` (305).
+  No corpus uses a source of the tree or a file of a root as its input: test objects and libraries stand in `compare/objects`, the inputs of the compiler passes in `compare/compiler`, with what made them (owner 2026-12-27).
   What must fit together at run time is tested together, both parts from `src/` as built: the kernel with the programs that read its memory or its core files (adb, ps, pstat, killall, kdb, whodo, timex, crash), the start-up code of
   `cc -p` with prof. No frozen file stands in for either part (owner 2026-12-27).
 - **V33-4** checkall builds, each system once, then the corpora run on that very build; nothing is built again in between, nothing compared by `cmp`. `-b`: only the build (owner 2026-12-27; replaces CHECK-1 to CHECK-3).
-  A changed program: its corpus alone (CORP-6). Until checkall is rebuilt it still does the old comparisons.
-- **V33-5** The compiler chain: the host programs against the native ones on the same inputs, directly (every C source of the tree), and against the recorded references, which show a fault both have; the native build (CHECK-11) before a release.
+  A changed program: its corpus alone (CORP-6).
+- **V33-5** The compiler chain: the host programs against the native ones on the same cases (`compare/compiler`), the native ones against the recorded results, which show a fault both have; the native build (CHECK-11) before a release.
 - **V33-6** The libraries are proven by the corpora of the programs that use them; a function no program uses gets a small test program with a corpus. The kernels: the owner boots them in MAME.
-- **V33-7** A recorded reference is changed only for a change that is meant, with its reason and its issue in the commit (replaces the marks of CORP-4 once the references are there).
+- **V33-7** A recorded result (`compare/NAME/expected.txt`, in full, never only a checksum) is changed only for a change that is meant, with its reason and its issue in the commit: `corpus.sh record -f CASE NAME`
+  (replaces CORP-1, CORP-4 and the `fixed:` lines and marks of CORP-5). A program outside the tree (CORP-6): a root of its own, `SHIP_ZEUS`, `SHIP_WEGA`. A difference between the host program and the native one that is known stands in `HOST_KNOWN` of corpus.py with its issue.
 - **V33-8** checkall always with `NAME=33`: `/tmp/wega_check` is shared by all checkouts. Never two large runs at the same time; a full run and `nativebuild` only when the owner has released it (owner 2026-12-27; replaces the full run of CHECK-4, END-3).
   Processes that are not ours are left alone; native builds in MAME: the owner alone.

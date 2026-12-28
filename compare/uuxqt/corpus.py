@@ -1,4 +1,4 @@
-"""Corpus of uuxqt (host/recon/corpusrun.py): the original /usr/lib/uucp/uuxqt of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+"""Corpus of uuxqt (host/recon/corpusrun.py): /usr/lib/uucp/uuxqt (src/common/cmd/uucp: the sources of
 System III with the changes of ZEUS, the shipped cc), on the cases of compare/uuxqt/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'uuxqt'
 ORIG = 'usr/lib/uucp/uuxqt'
 PROG = 'uuxqt'
-CANDIDATES = {'wega': 'src/common/cmd/uucp/uuxqt'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

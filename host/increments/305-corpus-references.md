@@ -2,7 +2,7 @@
 
 ## Status
 
-open; after 300, before 310 (owner 2026-12-27).
+active; the steps 1 to 5 are done, 6 in part. Before 310 (owner 2026-12-27).
 
 ## Goal
 
@@ -35,17 +35,15 @@ expectation where everybody can see it (V33-7).
 
 ## Steps
 
-1. [ ] Measure: the results by program, kind (stdout, stderr, exit status, files left behind) and size; how much is the same in both systems and in many cases; how much each program would need as text, compressed, as a checksum.
-2. [ ] The form, decided by the owner. To be weighed:
-   - small results as text, large ones only as a checksum; one packed file per program instead of one per case;
-   - each different result once, by its content; for ZEUS and WEGA only what differs between them;
-   - for results with a checksum only: the text is made again when a case fails, by the last version that passed (a tag, the store), so that the difference can be shown;
-   - the compiler corpora (the largest): host against native directly on the sources of the tree, only a small frozen set of inputs with recorded results (V33-5);
-   - the recordings in a repository of their own (a submodule) or as a file of a release, only the list of the checksums here.
-3. [ ] The root of the corpora from `make install`; what it still took from the original root (files, devices, modes) comes from the sources or from the case.
-4. [ ] corpusrun.py: record, compare, change an expectation with its reason.
-5. [ ] The recording, from the state of 300, step 3e, that passed against the originals.
-6. [ ] The originals out of `paths.sh`, checkall and the documents.
+1. [x] Measure (see Known and Decisions).
+2. [x] The form, decided by the owner: in full, one text file per corpus (`compare/NAME/expected.txt`), no checksums.
+3. [x] The root of the corpora from `make install` (`host/tools/mkroot.py`; checkall makes `root.zeus` and `root.wega`).
+4. [x] The runner: `host/recon/corpusrun.py` runs a case, `host/recon/corpusref.py` records and compares; the host programs against the native ones on the same case, known differences in `HOST_KNOWN`. The store `.corpus`, the marks
+   `differs.*.json`, the `fixed:` lines and the side of the originals are gone.
+5. [x] The recording, from the state of 300, step 3e, that passed against the originals: 382 corpora. The inputs: `compare/objects`, `compare/compiler`.
+6. [ ] The originals out of `paths.sh`, checkall and the documents. checkall and the corpora are done; left: `paths.sh`, `host/tools/versions.py` and `host/VERSIONS.md` (they compare with 3.21), the tools of `host/recon` that work on originals (they
+   go with `old/`), `libc.a` and the like in `host/release`.
+7. [ ] A full checkall in the new form, green on both systems.
 
 ## Decisions
 
@@ -114,3 +112,8 @@ expectation where everybody can see it (V33-7).
   - Expectations of 3.21 that no longer hold: bc src-no-file, m4 wega, dosdir (its `fixed:` lines), killall (WEGA), fsck dump-fails, newinstall (labelit),
     acctcom (in `/bin` on WEGA too).
   - ZEUS and WEGA run in different time zones (PST8PDT, EST5EDT): with one for both more results would be the same and stand once.
+- 2026-12-28, in place: the templates moved from `tmp/` into `compare/` (`compiler-set` is `compare/compiler`, `corpus-set` is `compare/objects`), the runner built in, `CORPUS_NOCACHE`, `checkall-nocache` and `corpus_prune.py` gone.
+  - The generators the inputs were chosen from (`asgen.py`, `plzgen.py`, `casgen.py`) stand in `compare/compiler/tools`; no corpus runs them. The sources of the test objects of the linkers moved from `compare/ld/test` to `compare/objects/ld`.
+    `compare/objects/make.sh` makes the same bytes at the new place.
+  - The host programs run on the same cases as the native ones, not on the sources of the tree any more. That found places where popt and spopt of the host died and the native ones went on (#167): the host port tests the pointers now, no
+    finding of the sanitizers left but one, on which both die (r_11_c).

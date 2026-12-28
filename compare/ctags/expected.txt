@@ -1,0 +1,122 @@
+== append
+step 0 ctags: exit=0
+step 1 ctags: exit=0
+host 2: exit=0
+ alpha	a.c	?^alpha()$?
+ beta	b.c	?^beta()$?
+host 3: exit=0
+step 4 ctags: exit=0
+host 5: exit=0
+ beta	b.c	?^beta()$?
+ gamma	a.c	?^gamma()$?
+file 644 a.c
+ gamma()
+ {
+ }
+file 644 b.c as given
+file 644 tags
+ beta	b.c	?^beta()$?
+ gamma	a.c	?^gamma()$?
+== c
+step 0 ctags: exit=0
+host 1: exit=0
+ MAX	a.c	?^#define	MAX(a, b)	((a) > (b) ?
+ Ma	a.c	?^main(argc, argv)$?
+ compute	a.c	?^compute(x)$?
+ f2	a.c	?^struct s { int a; } f2() { }$?
+ lookup	a.c	?^lookup(name)$?
+file 644 a.c as given
+file 644 tags
+ MAX	a.c	?^#define	MAX(a, b)	((a) > (b) ?
+ Ma	a.c	?^main(argc, argv)$?
+ compute	a.c	?^compute(x)$?
+ f2	a.c	?^struct s { int a; } f2() { }$?
+ lookup	a.c	?^lookup(name)$?
+== fortran
+step 0 ctags: exit=0
+host 1: exit=0
+ CFUN	a.f	?^      COMPLEX FUNCTION CFUN(Z)$?
+ DFUN2	a.f	?^      DOUBLEPRECISION FUNCTION DFUN2(X)$?
+ IFUN	a.f	?^      INTEGER FUNCTION IFUN(X)$?
+ LFUN	a.f	?^      LOGICAL*1 FUNCTION LFUN()$?
+ MAIN	a.f	?^      PROGRAM MAIN$?
+ SUB2	a.f	?^      SUBROUTINE SUB2$?
+ cfun16	a.f	?^      character*16 function cfun16(s)$?
+ dfun	a.f	?^      double precision function dfun(x)$?
+ fun1	a.f	?^      function fun1(x)$?
+ ifun4	a.f	?^      integer*4 function ifun4(x)$?
+ rfun	a.f	?^      real*8   function rfun(x)$?
+ sub1	a.f	?^      subroutine sub1(a, b)$?
+file 644 a.f as given
+file 644 tags
+ CFUN	a.f	?^      COMPLEX FUNCTION CFUN(Z)$?
+ DFUN2	a.f	?^      DOUBLEPRECISION FUNCTION DFUN2(X)$?
+ IFUN	a.f	?^      INTEGER FUNCTION IFUN(X)$?
+ LFUN	a.f	?^      LOGICAL*1 FUNCTION LFUN()$?
+ MAIN	a.f	?^      PROGRAM MAIN$?
+ SUB2	a.f	?^      SUBROUTINE SUB2$?
+ cfun16	a.f	?^      character*16 function cfun16(s)$?
+ dfun	a.f	?^      double precision function dfun(x)$?
+ fun1	a.f	?^      function fun1(x)$?
+ ifun4	a.f	?^      integer*4 function ifun4(x)$?
+ rfun	a.f	?^      real*8   function rfun(x)$?
+ sub1	a.f	?^      subroutine sub1(a, b)$?
+== fortran-odd
+step 0 ctags: exit=0
+ 
+ -- stderr
+ Warning: string too long. truncated.
+host 1: exit=0
+ late	a.f	?^      subroutinelate(x)$?
+ longname	a.f	?^      subroutine longname(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$?
+file 644 a.f as given
+file 644 tags
+ late	a.f	?^      subroutinelate(x)$?
+ longname	a.f	?^      subroutine longname(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$?
+== ratfor
+step 0 ctags: exit=0
+host 1: exit=0
+ rfun	a.r	?^	function rfun(x)$?
+ rsub	a.r	?^	subroutine rsub(x)$?
+file 644 a.r as given
+file 644 b.for as given
+file 644 tags
+ rfun	a.r	?^	function rfun(x)$?
+ rsub	a.r	?^	subroutine rsub(x)$?
+== several
+step 0 ctags: exit=0
+ -- stderr
+ Duplicate function in file "a.c", line 5: foo
+ Second entry ignored
+ Duplicate function name in files b.c and a.c: foo (Warning only)
+host 1: exit=0
+ bar	a.c	?^bar()$?
+ foo	a.c	?^foo()$?
+~foo	b.c	?^\{\xff\xff*25}?
+step 2 ctags: exit=0
+host 3: exit=0
+ bar	a.c	?^bar()$?
+ foo	a.c	?^foo()$?
+~foo	b.c	?^\{\xff\xff*25}?
+file 644 a.c as given
+file 644 b.c as given
+file 644 tags
+ 000000  6261 7209 612e 6309 3f5e 6261 7228 2924  bar.a.c.?^bar()$
+ 000010  3f0a 666f 6f09 612e 6309 3f5e 666f 6f28  ?.foo.a.c.?^foo(
+ 000020  2924 3f0a 666f 6f09 622e 6309 3f5e ffff  )$?.foo.b.c.?^..
+ 000030  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ *
+ 000060  3f0a                                     ?.
+== usage
+step 0 ctags: exit=1
+ Usage: ctags [-awu] file ...
+step 1 ctags: exit=1
+ Usage: ctags [-awu] file ...
+step 2 ctags: exit=0
+ -- stderr
+ nosuch.c: No such file or directory
+host 3: exit=0
+ f	a.c	?^f()$?
+file 644 a.c as given
+file 644 tags
+ f	a.c	?^f()$?

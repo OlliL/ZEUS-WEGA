@@ -16,7 +16,6 @@ import spoolfiles  # noqa: E402
 NAME = 'nq'
 ORIG = 'usr/bin/nq'
 PROG = 'nq'
-CANDIDATES = {'wega': 'src/common/cmd/queuer/nq'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

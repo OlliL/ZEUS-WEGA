@@ -1,0 +1,474 @@
+== accept-both-cases
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNjVTDJKPUKWQ:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNjVTDJKPUKWQ:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== accept-capitals
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNnlrOm/3ihQc:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNnlrOm/3ihQc:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== accept-capitals-digits
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNcXs9ipKTzi2:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNcXs9ipKTzi2:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== accept-letters
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YN18X8NIj3c1c:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YN18X8NIj3c1c:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== accept-letters-digits
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNGqn2seJr9r6:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNGqn2seJr9r6:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== accept-special
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNR1g1pxkpU7c:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNR1g1pxkpU7c:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== age
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNALeodv/fpYA,80UD:50:7::/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNALeodv/fpYA,80UD:50:7::/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== age-never
+host 0: exit=0
+step 1 passwd: exit=1
+~Old password:\x0d
+~You may not change this password.\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== age-root
+host 0: exit=0
+step 1 passwd: exit=0
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNALeodv/fpYA,80UD:50:7::/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNALeodv/fpYA,80UD:50:7::/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== age-soon
+host 0: exit=0
+step 1 passwd: exit=1
+~Old password:\x0d
+~Sorry: < 2 weeks since the last change\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== age-zero
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNALeodv/fpYA:50:7::/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNALeodv/fpYA:50:7::/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== busy
+host 0: exit=0
+step 1 passwd: exit=1
+~New password:\x0d
+~Re-enter new password:\x0d
+~Temporary file busy; try again later.\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/ptmp as L/etc/ptmp given
+== change
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNALeodv/fpYA:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNALeodv/fpYA:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== change-again
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 3 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YN9mXSbAaL8Jg:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 4 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+file 644 t2 as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd
+ root::0:0::/:/bin/sh
+ hans:YNALeodv/fpYA:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YN9mXSbAaL8Jg:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== denied
+host 0: exit=0
+step 1 passwd: exit=1
+~Permission denied.\x0d
+step 2 passwd: exit=1
+~Permission denied.\x0d
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== etc-full
+host 0: exit=0
+step 1 passwd: exit=0
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd empty
+== etc-no-inode
+host 0: exit=0
+step 1 passwd: exit=1
+~New password:\x0d
+~Re-enter new password:\x0d
+~Cannot create temporary file\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== login-name
+host 0: exit=0
+step 1 passwd: exit=0
+~Changing password for hans\x0d
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNALeodv/fpYA:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNALeodv/fpYA:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+file 644 /etc/utmp as L/etc/utmp given
+== login-slot
+host 0: exit=0
+step 1 passwd: exit=1
+~Changing password for hans\x0d
+~Old password:\x0d
+~Sorry.\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+== mismatch
+host 0: exit=0
+step 1 passwd: exit=1
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+~They don't match; try again.\x0d
+\ 5 lines more, as the 3 above over and over
+~Too many tries; try again later.\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== none
+step 0 passwd: exit=1
+ -- stderr
+ Usage: passwd user
+== opasswd-directory
+host 0: exit=0
+step 1 passwd: exit=0
+~New password:\x0d
+~Re-enter new password:\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNALeodv/fpYA:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== root
+host 0: exit=0
+step 1 passwd: exit=0
+~New password:\x0d
+~Please use at least one non-numeric character.\x0d
+~New password:\x0d
+~Please use a longer password.\x0d
+~New password:\x0d
+~Please use a longer password.\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNIh9yuk3kxNI:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNIh9yuk3kxNI:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== rules
+host 0: exit=0
+step 1 passwd: exit=1
+~Old password:\x0d
+~New password:\x0d
+~Too short. Password unchanged.\x0d
+step 2 passwd: exit=1
+~Old password:\x0d
+~New password:\x0d
+~Password unchanged.\x0d
+step 3 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Please use at least one non-numeric character.\x0d
+~New password:\x0d
+~Please use a longer password.\x0d
+~New password:\x0d
+~Please use a longer password.\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 4 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:YNFikVjJ9bCu6:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 5 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t1 as given
+file 644 t2 as given
+file 644 t3 as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:YNFikVjJ9bCu6:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== salt
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:.a4ImI34FQUDU:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:.a4ImI34FQUDU:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== salt-2
+host 0: exit=0
+step 1 passwd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:a.3AOkSYfHr.E:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
+step 3 ls: exit=0
+~/etc/ptmp not found\x0d
+~/etc/opasswd\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans:a.3AOkSYfHr.E:50:7:Hans:/usr/hans:/bin/sh
+ last::99:7:gcos field:/:/bin/sh
+== unknown
+step 0 passwd: exit=1
+ -- stderr
+ Permission denied.
+== wrong-old
+host 0: exit=0
+step 1 passwd: exit=1
+~Old password:\x0d
+~Sorry.\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given

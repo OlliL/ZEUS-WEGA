@@ -1,0 +1,89 @@
+== current
+host 0: exit=0
+step 1 rmdir: exit=2
+ -- stderr
+ rmdir: cannot remove current directory
+step 2 rmdir: exit=2
+ -- stderr
+ rmdir: cannot remove current directory
+d 755 d
+== dot-dot
+host 0: exit=0
+step 1 rmdir: exit=2
+ -- stderr
+ rmdir: .. not empty
+step 2 rmdir: exit=2
+ -- stderr
+ rmdir: cannot remove current directory
+d 755 d
+== empty
+host 0: exit=0
+step 1 rmdir: exit=0
+== mixed
+host 0: exit=0
+step 1 rmdir: exit=2
+ -- stderr
+ rmdir: nosuch non-existent
+ rmdir: f not a directory
+file 644 f as given
+== nested
+host 0: exit=0
+step 1 rmdir: exit=0
+d 755 a
+== no-permission
+host 0: exit=0
+step 1 rmdir: exit=2
+ -- stderr
+ rmdir: p/d: no permission
+host 2: exit=0
+d 755 p
+d 755 p/d
+== nonexistent
+step 0 rmdir: exit=2
+ -- stderr
+ rmdir: nosuch non-existent
+== not-a-directory
+step 0 rmdir: exit=2
+ -- stderr
+ rmdir: f not a directory
+file 644 f as given
+== not-empty
+step 0 rmdir: exit=2
+ -- stderr
+ rmdir: d not empty
+d 755 d
+file 644 d/f as given
+== slash-dot
+host 0: exit=0
+step 1 rmdir: exit=0
+d 755 d
+== trailing-slash
+host 0: exit=0
+step 1 rmdir: exit=0
+== unreadable
+host 0: exit=0
+step 1 rmdir: exit=2
+ -- stderr
+ rmdir: d unreadable
+host 2: exit=0
+d 755 d
+== usage
+step 0 rmdir: exit=2
+ -- stderr
+ rmdir: usage: rmdir dirname ...
+== user-own
+host 0: exit=0
+step 1 rmdir: exit=0
+== user-parent-unwritable
+host 0: exit=0
+step 1 rmdir: exit=2
+ -- stderr
+ rmdir: p/d: no permission
+host 2: exit=0
+d 755 p
+d 755 p/d
+== user-root-parent-unwritable
+host 0: exit=0
+step 1 rmdir: exit=0
+host 2: exit=0
+d 755 p

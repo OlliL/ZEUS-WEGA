@@ -18,16 +18,19 @@ step: prom -b
 expect: exit 99
 
 == two-files
+-- eco < ns/eco
+-- tiny < ns/tiny
 -- case
-step: prom /bin/sync /etc/link
+step: prom tiny eco
 expect: exit 98
 
 == bad-options
 # src: a value without a hexadecimal digit is 0 for the sscanf of the libc: refused only by -l
 -- q
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out $V /bin/sync
+step: prom -d out $V tiny
 stdin: q
 variant: -x
 variant: -s zz
@@ -45,8 +48,9 @@ step: prom text
 expect: exit 1
 
 == no-segment
+-- tiny < ns/tiny
 -- case
-step: prom -s 5 /bin/sync
+step: prom -s 5 tiny
 expect: exit 96
 
 == whole
@@ -55,8 +59,9 @@ expect: exit 96
 y
 y
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out /bin/sync
+step: prom -d out tiny
 stdin: answers
 
 == short
@@ -66,8 +71,9 @@ y
 y
 y
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out -l 40 /bin/sync
+step: prom -d out -l 40 tiny
 stdin: answers
 
 == repeat
@@ -77,8 +83,9 @@ r
 r
 y
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out -l 40 /bin/sync
+step: prom -d out -l 40 tiny
 stdin: answers
 
 == skip
@@ -87,16 +94,18 @@ stdin: answers
 s
 y
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out -l 40 /bin/sync
+step: prom -d out -l 40 tiny
 stdin: answers
 
 == quit
 # man: q
 -- answers
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out /bin/sync
+step: prom -d out tiny
 stdin: answers
 
 == wrong-answer
@@ -106,8 +115,9 @@ x
 
 yes
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out -l 40 /bin/sync
+step: prom -d out -l 40 tiny
 stdin: answers
 
 == bytes
@@ -118,8 +128,9 @@ y
 y
 y
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out -b -l 20 /bin/sync
+step: prom -d out -b -l 20 tiny
 stdin: answers
 
 == offset
@@ -128,8 +139,9 @@ stdin: answers
 y
 y
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out -o 20 -l 10 /bin/sync
+step: prom -d out -o 20 -l 10 tiny
 stdin: answers
 
 == offset-behind
@@ -137,8 +149,9 @@ stdin: answers
 -- answers
 y
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out -o 1000 -l 10 /bin/sync
+step: prom -d out -o 1000 -l 10 tiny
 stdin: answers
 
 == data
@@ -148,8 +161,9 @@ y
 y
 y
 q
+-- eco < ns/eco
 -- case
-step: prom -d out -l 100 /etc/link
+step: prom -d out -l 100 eco
 stdin: answers
 
 == sepid
@@ -159,8 +173,9 @@ y
 y
 y
 q
+-- calcs < ns/calcs
 -- case
-step: prom -d out -l 80 /usr/lib/font/ftB
+step: prom -d out -l 80 calcs
 stdin: answers
 
 == sepid-data
@@ -170,8 +185,9 @@ y
 y
 y
 q
+-- calcs < ns/calcs
 -- case
-step: prom -d out -D -l 80 /usr/lib/font/ftB
+step: prom -d out -D -l 80 calcs
 stdin: answers
 
 == segmented
@@ -180,8 +196,9 @@ stdin: answers
 y
 y
 q
+-- crt0.o < seg/crt0.o
 -- case
-step: prom -d out -l 80 /lib/scrt0.o
+step: prom -d out -l 80 crt0.o
 stdin: answers
 
 == end-of-memory
@@ -189,8 +206,9 @@ stdin: answers
 -- answers
 y
 q
+-- tiny < ns/tiny
 -- case
-step: prom -d out -o ff00 -l 100 /bin/sync
+step: prom -d out -o ff00 -l 100 tiny
 stdin: answers
 
 == swapped
@@ -198,8 +216,9 @@ stdin: answers
 -- answers
 y
 q
+-- tiny < ns/tiny
 -- case
-host: dd conv=swab if=$WEGA_ROOT/bin/sync of=sync 2>/dev/null
+host: dd conv=swab if=tiny of=sync 2>/dev/null
 step: prom -d out -l 40 sync
 stdin: answers
 

@@ -1,0 +1,934 @@
+== badkey (wega)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  wega                  \x0d
+ 
+\ 19 lines more, as the 1 above over and over
+~Type ?<CR> for help\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~x\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+~:\x08
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== badkey (zeus)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  zeus                  \x0d
+ 
+\ 19 lines more, as the 1 above over and over
+~Type ?<CR> for help\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~x\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+~:\x08
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== empty (wega)
+host 0: exit=0
+step 1 vnews: exit=0
+ 
+\ 22 lines more, as the 1 above over and over
+~No news\x0dCurrent news items:
+ 
+\ 22 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+--- the tree (layer) ---
+w /usr/lib/news/news
+w /usr/lib/news/wega
+== empty (zeus)
+host 0: exit=0
+step 1 vnews: exit=0
+ Current news items:
+ 
+ 
+~zeus                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+--- the tree (layer) ---
+w /usr/lib/news/news
+w /usr/lib/news/wega
+== help (wega)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  wega                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ ?               Cursor Movement
+                 _______________
+ 
+ f or w                  forward (to the right) one word
+ b                       backward (to the left) one word
+ j or down arrow         down
+ k or up arrow           up
+ 
+ 
+                 Commands
+                 ________
+ 
+ l or right arrow        display the news item
+ 
+ :q                      quit
+ 
+ ?<CR>                   display help file
+ 
+\ 6 lines more, as the 1 above over and over
+ Type <CR> to continue
+~\x0dCurrent news items:
+ 
+ news                  wega
+ 
+\ 19 lines more, as the 1 above over and over
+~?                                                                              \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+~?\x08
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== help (zeus)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  zeus                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ ?               Cursor Movement
+                 _______________
+ 
+ f or w                  forward (to the right) one word
+ b                       backward (to the left) one word
+ j or down arrow         down
+ k or up arrow           up
+ 
+ 
+                 Commands
+                 ________
+ 
+ l or right arrow        display the news item
+ 
+ :q                      quit
+ 
+ ?<CR>                   display help file
+ 
+\ 6 lines more, as the 1 above over and over
+ Type <CR> to continue
+~\x0dCurrent news items:
+ 
+ news                  zeus
+ 
+\ 19 lines more, as the 1 above over and over
+~?                                                                              \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+~?\x08
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== hx (wega)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  wega                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== hx (zeus)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  zeus                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== layout (wega)
+host 0: exit=0
+step 1 vnews: exit=0
+ Current news items:
+ 
+ 
+~a1                    news                  wega          \x0d
+ a1 (wega) Day Mon dd hh:mm:ss yyyy
+ 
+    a\tb\tc
+     y
+    tab\t\ttwo
+    ____
+    line
+ 
+\ 15 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+~a1                    news                  wega          \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+file 644 item as given
+--- the tree (layer) ---
+file 644 /usr/lib/news/a1 as item given
+== layout (zeus)
+host 0: exit=0
+step 1 vnews: exit=0
+ Current news items:
+ 
+ 
+~a1                    news                  zeus          \x0d
+ a1 (zeus) Day Mon dd hh:mm:ss yyyy
+ 
+    a\tb\tc
+     y
+    tab\t\ttwo
+    ____
+    line
+ 
+\ 15 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+~a1                    news                  zeus          \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+file 644 item as given
+--- the tree (layer) ---
+file 644 /usr/lib/news/a1 as item given
+== list (wega)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  wega                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== list (zeus)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  zeus                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== many (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 vnews: exit=0
+ Current news items:
+ 
+ 
+ alpha                 beta                  delta
+ epsilon               eta                   gamma
+ iota                  kappa                 news
+~theta                 wega                  zeta          \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+--- the tree (layer) ---
+file 644 /usr/lib/news/alpha
+ item alpha
+file 644 /usr/lib/news/beta
+ item beta
+file 644 /usr/lib/news/core
+ item core
+file 644 /usr/lib/news/delta
+ item delta
+file 644 /usr/lib/news/epsilon
+ item epsilon
+file 644 /usr/lib/news/eta
+ item eta
+file 644 /usr/lib/news/gamma
+ item gamma
+file 644 /usr/lib/news/iota
+ item iota
+file 644 /usr/lib/news/kappa
+ item kappa
+file 644 /usr/lib/news/theta
+ item theta
+file 644 /usr/lib/news/zeta
+ item zeta
+== many (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 vnews: exit=0
+ Current news items:
+ 
+ 
+ alpha                 beta                  delta
+ epsilon               eta                   gamma
+ iota                  kappa                 news
+~theta                 zeta                  zeus          \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+--- the tree (layer) ---
+file 644 /usr/lib/news/alpha
+ item alpha
+file 644 /usr/lib/news/beta
+ item beta
+file 644 /usr/lib/news/core
+ item core
+file 644 /usr/lib/news/delta
+ item delta
+file 644 /usr/lib/news/epsilon
+ item epsilon
+file 644 /usr/lib/news/eta
+ item eta
+file 644 /usr/lib/news/gamma
+ item gamma
+file 644 /usr/lib/news/iota
+ item iota
+file 644 /usr/lib/news/kappa
+ item kappa
+file 644 /usr/lib/news/theta
+ item theta
+file 644 /usr/lib/news/zeta
+ item zeta
+== moves (wega)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  wega                  \x0d
+ news                  
+ 
+~\x0d
+\ 6 lines more, as the 3 above over and over
+ news (wega) Day Mon dd hh:mm:ss yyyy
+ 
+ 
+    Welcome to the WEGA News system!
+ 
+    The news command has been set up to give system personnel an easy
+    and efficient way of informing users of any items of current interest.
+    The news package is often used to inform users of scheduled shutdown
+    periods, changes in software, and other information necessary to use
+    the system.
+ 
+    To use this package, simply enter your information into a file in the
+    /usr/lib/news directory.  Then edit /etc/motd and insert a message to
+    be used at login time to inform users of the news item.  The key word
+    preceding the message should be the name of the file you created in
+    /usr/lib/news.  Give it a try, its easy!
+ 
+\ 6 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+~news                  wega                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== moves (zeus)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  zeus                  \x0d
+ news                  
+ 
+~\x0d
+\ 6 lines more, as the 3 above over and over
+ news (zeus) Day Mon dd hh:mm:ss yyyy
+ 
+ 
+    Welcome to the Zilog Zeus News system!
+ 
+    The news command has been set up to give system personnel an easy
+    and efficient way of informing users of any items of current interest.
+    The news package is often used to inform users of scheduled shutdown
+    periods, changes in software, and other information necessary to use
+    the system.
+ 
+    To use this package, simply enter your information into a file in the
+    /usr/lib/news directory.  Then edit /etc/motd and insert a message to
+    be used at login time to inform users of the news item.  The key word
+    preceding the message should be the name of the file you created in
+    /usr/lib/news.  Give it a try, its easy!
+ 
+\ 6 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+~news                  zeus                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== noh (wega)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  wega                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== noh (zeus)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  zeus                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== page (wega)
+host 0: exit=0
+step 1 vnews: exit=0
+ Current news items:
+ 
+ 
+~.a1                   news                  wega          \x0d
+ 
+ .a1 (wega) Day Mon dd hh:mm:ss yyyy
+ 
+    line 1
+    line 2
+    line 3
+    line 4
+    line 5
+    line 6
+    line 7
+    line 8
+    line 9
+    line 10
+    line 11
+    line 12
+    line 13
+    line 14
+    line 15
+    line 16
+    line 17
+    line 18
+    line 19
+    line 20
+ Type ^f for next page
+    line 21
+    line 22
+    line 23
+    line 24
+    line 25
+    line 26
+    line 27
+    line 28
+    line 29
+    line 30
+    line 31
+    line 32
+    line 33
+    line 34
+    line 35
+    line 36
+    line 37
+    line 38
+    line 39
+    line 40
+    line 41
+    line 42
+ 
+ Type ^f for next page   line 43
+    line 44
+    line 45
+    line 46
+    line 47
+    line 48
+    line 49
+    line 50
+ 
+\ 15 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+~.a1                   news                  wega          \x0d
+ .a1 (wega) Day Mon dd hh:mm:ss yyyy
+ 
+    line 1
+    line 2
+    line 3
+    line 4
+    line 5
+    line 6
+    line 7
+    line 8
+    line 9
+    line 10
+    line 11
+    line 12
+    line 13
+    line 14
+    line 15
+    line 16
+    line 17
+    line 18
+    line 19
+    line 20
+    line 21
+~Type ^f for next page\x0dCurrent news items:
+ 
+ 
+~.a1                   news                  wega          \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+file 644 long as given
+--- the tree (layer) ---
+file 644 /usr/lib/news/.a1 as long given
+== page (zeus)
+host 0: exit=0
+step 1 vnews: exit=0
+ Current news items:
+ 
+ 
+~.a1                   news                  zeus          \x0d
+ 
+ .a1 (zeus) Day Mon dd hh:mm:ss yyyy
+ 
+    line 1
+    line 2
+    line 3
+    line 4
+    line 5
+    line 6
+    line 7
+    line 8
+    line 9
+    line 10
+    line 11
+    line 12
+    line 13
+    line 14
+    line 15
+    line 16
+    line 17
+    line 18
+    line 19
+    line 20
+ Type ^f for next page
+    line 21
+    line 22
+    line 23
+    line 24
+    line 25
+    line 26
+    line 27
+    line 28
+    line 29
+    line 30
+    line 31
+    line 32
+    line 33
+    line 34
+    line 35
+    line 36
+    line 37
+    line 38
+    line 39
+    line 40
+    line 41
+    line 42
+ 
+ Type ^f for next page   line 43
+    line 44
+    line 45
+    line 46
+    line 47
+    line 48
+    line 49
+    line 50
+ 
+\ 15 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+~.a1                   news                  zeus          \x0d
+ .a1 (zeus) Day Mon dd hh:mm:ss yyyy
+ 
+    line 1
+    line 2
+    line 3
+    line 4
+    line 5
+    line 6
+    line 7
+    line 8
+    line 9
+    line 10
+    line 11
+    line 12
+    line 13
+    line 14
+    line 15
+    line 16
+    line 17
+    line 18
+    line 19
+    line 20
+    line 21
+~Type ^f for next page\x0dCurrent news items:
+ 
+ 
+~.a1                   news                  zeus          \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+file 644 long as given
+--- the tree (layer) ---
+file 644 /usr/lib/news/.a1 as long given
+== quitcolon (wega)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  wega                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== quitcolon (zeus)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  zeus                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== right (wega)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  wega                  \x0d
+ news                  
+~\x0d
+ wega (wega) Day Mon dd hh:mm:ss yyyy
+ 
+    Welcome to the P8000 WEGA operating system!
+ 
+    WEGA has been tailored around the P8000 to give all users, programmers
+    and non-technical users alike, an easy, convenient, and efficient computer
+    system.
+    If you should have any difficulties using the system, just refer to the WEGA
+    Reference Manual, or use the convenient 'man' command available on this WEGA
+    system.
+            Good luck !!
+ 
+\ 11 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+ news                  wega                  
+~\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x0dwega (wega) Day Mon dd hh:mm:ss yyyy
+ 
+    Welcome to the P8000 WEGA operating system!
+ 
+    WEGA has been tailored around the P8000 to give all users, programmers
+    and non-technical users alike, an easy, convenient, and efficient computer
+    system.
+    If you should have any difficulties using the system, just refer to the WEGA
+    Reference Manual, or use the convenient 'man' command available on this WEGA
+    system.
+            Good luck !!
+ 
+\ 12 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+ news                  wega                  
+~\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08
+ 
+\ 21 lines more, as the 1 above over and over
+ :
+ q
+                     
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== right (zeus)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  zeus                  \x0d
+ news                  
+~\x0d
+ zeus (zeus) Day Mon dd hh:mm:ss yyyy
+ 
+    Welcome to the Zilog Zeus operating system!
+ 
+    Zeus has been tailored around the System 8000 to give all users, programmers
+    and non-technical users alike, an easy, convenient, and efficient computer
+    system.
+    If you should have any difficulties using the system, just refer to the Zeus
+    Reference Manual, or use the convenient 'man' command available on this Zeus
+    system.
+            Good luck !!
+ 
+\ 11 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+ news                  zeus                  
+~\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x0dzeus (zeus) Day Mon dd hh:mm:ss yyyy
+ 
+    Welcome to the Zilog Zeus operating system!
+ 
+    Zeus has been tailored around the System 8000 to give all users, programmers
+    and non-technical users alike, an easy, convenient, and efficient computer
+    system.
+    If you should have any difficulties using the system, just refer to the Zeus
+    Reference Manual, or use the convenient 'man' command available on this Zeus
+    system.
+            Good luck !!
+ 
+\ 12 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+ news                  zeus                  
+~\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08
+ 
+\ 21 lines more, as the 1 above over and over
+ :
+ q
+                     
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== show (wega)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  wega                  \x0d
+ news (wega) Day Mon dd hh:mm:ss yyyy
+ 
+ 
+    Welcome to the WEGA News system!
+ 
+    The news command has been set up to give system personnel an easy
+    and efficient way of informing users of any items of current interest.
+    The news package is often used to inform users of scheduled shutdown
+    periods, changes in software, and other information necessary to use
+    the system.
+ 
+    To use this package, simply enter your information into a file in the
+    /usr/lib/news directory.  Then edit /etc/motd and insert a message to
+    be used at login time to inform users of the news item.  The key word
+    preceding the message should be the name of the file you created in
+    /usr/lib/news.  Give it a try, its easy!
+ 
+\ 6 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+~news                  wega                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== show (zeus)
+step 0 vnews: exit=0
+ Current news items:
+ 
+ 
+~news                  zeus                  \x0d
+ news (zeus) Day Mon dd hh:mm:ss yyyy
+ 
+ 
+    Welcome to the Zilog Zeus News system!
+ 
+    The news command has been set up to give system personnel an easy
+    and efficient way of informing users of any items of current interest.
+    The news package is often used to inform users of scheduled shutdown
+    periods, changes in software, and other information necessary to use
+    the system.
+ 
+    To use this package, simply enter your information into a file in the
+    /usr/lib/news directory.  Then edit /etc/motd and insert a message to
+    be used at login time to inform users of the news item.  The key word
+    preceding the message should be the name of the file you created in
+    /usr/lib/news.  Give it a try, its easy!
+ 
+\ 6 lines more, as the 1 above over and over
+~Type <CR> to continue\x0dCurrent news items:
+ 
+ 
+~news                  zeus                  \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+== unreadable (wega)
+host 0: exit=0
+step 1 vnews: exit=0
+ Current news items:
+ 
+ 
+~.a1                   news                  wega          \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+~Cannot open .a1\x0dCurrent news items:
+ 
+ 
+~.a1                   news                  wega          \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+--- the tree (layer) ---
+file 0 /usr/lib/news/.a1
+ secret
+== unreadable (zeus)
+host 0: exit=0
+step 1 vnews: exit=0
+ Current news items:
+ 
+ 
+~.a1                   news                  zeus          \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+~Cannot open .a1\x0dCurrent news items:
+ 
+ 
+~.a1                   news                  zeus          \x0d
+ 
+\ 20 lines more, as the 1 above over and over
+ :
+~q\x0d
+ 
+\ 19 lines more, as the 1 above over and over
+file 644 in as given
+--- the tree (layer) ---
+file 0 /usr/lib/news/.a1
+ secret
+== usage
+step 0 vnews: exit=1
+ -- stderr
+ Usage: vnews [-h]
+step 1 vnews: exit=1
+ -- stderr
+ Usage: vnews [-h]

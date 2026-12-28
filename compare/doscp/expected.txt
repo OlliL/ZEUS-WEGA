@@ -1,0 +1,4276 @@
+== back (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+step 3 doscp: exit=0
+step 4 doscp: exit=0
+host 5: exit=0
+ same
+file 644 copy as text given
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff 0f00 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff 0f00 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  5420 2020 2020 2020 5458 5420 0000 0000  T       TXT ....
+ 000e10  0000 0000 0000 e004 2512 0200 0d00 0000  ........%.......
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  616c 7068 610d 0a62 6574 610d 0ae5 e5e5  alpha..beta.....
+ 001c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 text as given
+file 644 y as given
+== cr-text (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+host 5: exit=0
+step 6 doscp: exit=0
+host 7: exit=0
+ 2463958270 1036 o/f
+ 3354873927 2462 o/g
+d 755 o
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff03 f0ff 0560 00ff 0f00 0000 0000  .......`........
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff03 f0ff 0560 00ff 0f00 0000 0000  .......`........
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4620 2020 2020 2020 2020 2020 0000 0000  F           ....
+ 000e10  0000 0000 0000 e004 2512 0200 1304 0000  ........%.......
+ 000e20  4720 2020 2020 2020 2020 2020 0000 0000  G           ....
+ 000e30  0000 0000 0000 e004 2512 0400 ca09 0000  ........%.......
+ 000e40  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  6161 6161 6161 6161 6161 6161 6161 6161  aaaaaaaaaaaaaaaa
+ *
+ 001ff0  6161 6161 6161 6161 6161 6161 6161 610d  aaaaaaaaaaaaaaa.
+ 002000  0a6e 6578 740d 780d 0a65 6e64 0d0a 1a72  .next.x..end...r
+ 002010  6573 74e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  est.............
+ 002020  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002400  610d 620d 0a78 7878 7878 7878 7878 7878  a.b..xxxxxxxxxxx
+ 002410  7878 7878 7878 7878 7878 7878 7878 7878  xxxxxxxxxxxxxxxx
+ *
+ 002bd0  7878 7878 781a 7979 7979 7979 7979 7979  xxxxx.yyyyyyyyyy
+ 002be0  7979 7979 7979 7979 7979 7979 7979 7979  yyyyyyyyyyyyyyyy
+ *
+ 002dc0  7979 7979 7979 7979 7979 e5e5 e5e5 e5e5  yyyyyyyyyy......
+ 002dd0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 f
+~\{a*1023}\x0d
+~next\x0dx\x0d
+~end\x0d
+~\x1arest
+\ no newline
+file 644 g
+~a\x0db\x0d
+~\{x*2000}\x1a\{y*500}
+\ no newline
+file 644 y as given
+file 644 o/f
+~\{a*1023} 
+~next\x0dx
+ end
+file 644 o/g
+~a\x0db
+~\{x*2000}\{y*458}
+\ no newline
+== device-bad (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=1
+ -- stderr
+ doscp: /dev/rfd1 - Lesefehler
+host 5: exit=0
+step 6 doscp: exit=1
+ -- stderr
+ doscp: Fehler in /dev/rfd1
+step 7 doscp: exit=1
+ -- stderr
+ doscp: Fehler in /dev/rfd1
+host 8: exit=0
+step 9 doscp: exit=1
+ -- stderr
+ doscp: Fehler in /dev/rfd1
+step 10 doscp: exit=1
+ -- stderr
+ doscp: Fehler in /dev/rfd1
+host 11: exit=0
+step 12 doscp: exit=1
+ -- stderr
+ doscp: Schreibfehler in /dev/rfd1
+step 13 doscp: exit=2
+ -- stderr
+ doscp: A nicht gefunden
+ doscp: B nicht gefunden
+host 14: exit=0
+file 644 a as given
+file 644 b empty
+file 644 d1
+ 000000  eb61 6263                                .abc
+file 644 y as given
+== directory (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 /usr/bin/dosmkdir: exit=0
+step 5 doscp: exit=0
+step 6 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/SUB
+ drw-rw-rw- 1 dcp             0  1  5  5:39 .           
+ drw-rw-rw- 1 dcp             0  1  5  5:39 ..          
+ -rw-rw-rw- 1 dcp             5  1  5  0:39 F1          
+ -rw-rw-rw- 1 dcp             5  1  5  0:39 F2          
+step 7 /usr/bin/dosdir: exit=0
+ 
+ Volume in /dev/rfd1 hat Label: 
+ Verzeichnis von /dev/rfd1:/
+ 
+ SUB           <DIR>    1-05-89  5:39
+        1 Datei(en)    727040 Bytes frei
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff ffff ff0f 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff ffff ff0f 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  5355 4220 2020 2020 2020 2010 0000 0000  SUB        .....
+ 000e10  0000 0000 0000 f12c 2512 0200 0000 0000  .......,%.......
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  2e20 2020 2020 2020 2020 2010 0000 0000  .          .....
+ 001c10  0000 0000 0000 f12c 2560 0200 0000 0000  .......,%`......
+ 001c20  2e2e 2020 2020 2020 2020 2010 0000 0000  ..         .....
+ 001c30  0000 0000 0000 f12c 2560 0000 0000 0000  .......,%`......
+ 001c40  4631 2020 2020 2020 2020 2020 0000 0000  F1          ....
+ 001c50  0000 0000 0000 e004 2512 0300 0500 0000  ........%.......
+ 001c60  4632 2020 2020 2020 2020 2020 0000 0000  F2          ....
+ 001c70  0000 0000 0000 e004 2512 0400 0500 0000  ........%.......
+ 001c80  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 002000  6f6e 650d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  one.............
+ 002010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002400  7477 6f0d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  two.............
+ 002410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 f1
+ one
+file 644 f2
+ two
+file 644 y as given
+== disk-full (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+host 5: exit=0
+ 'A          ' 20 5 8
+file 644 a as given
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000210  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ *
+ 000800  f9ff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000810  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ *
+ 000e00  4120 2020 2020 2020 2020 2020 0000 0000  A           ....
+ 000e10  0000 0000 0000 e004 2512 0500 0800 0000  ........%.......
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002800  6669 6c65 2061 0d0a e5e5 e5e5 e5e5 e5e5  file a..........
+ 002810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y as given
+== disk-full-file (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+step 5 doscp: exit=1
+ -- stderr
+ doscp: Schreibfehler in /dev/rfd1
+step 6 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/
+ -rw-rw-rw- 1 dcp        400000  1  5  0:39 BIG         
+step 7 doscp: exit=0
+host 8: exit=0
+ 737280
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff03 4000 0560 0007 8000 09a0 000b  ....@..`........
+ 000210  c000 0de0 000f 0001 1120 0113 4001 1560  ......... ..@..`
+ 000220  0117 8001 19a0 011b c001 1de0 011f 0002  ................
+ 000230  2120 0223 4002 2560 0227 8002 29a0 022b  ! .#@.%`.'..)..+
+ 000240  c002 2de0 022f 0003 3120 0333 4003 3560  ..-../..1 .3@.5`
+ 000250  0337 8003 39a0 033b c003 3de0 033f 0004  .7..9..;..=..?..
+ 000260  4120 0443 4004 4560 0447 8004 49a0 044b  A .C@.E`.G..I..K
+ 000270  c004 4de0 044f 0005 5120 0553 4005 5560  ..M..O..Q .S@.U`
+ 000280  0557 8005 59a0 055b c005 5de0 055f 0006  .W..Y..[..].._..
+ 000290  6120 0663 4006 6560 0667 8006 69a0 066b  a .c@.e`.g..i..k
+ 0002a0  c006 6de0 066f 0007 7120 0773 4007 7560  ..m..o..q .s@.u`
+ 0002b0  0777 8007 79a0 077b c007 7de0 077f 0008  .w..y..{..}.....
+ 0002c0  8120 0883 4008 8560 0887 8008 89a0 088b  . ..@..`........
+ 0002d0  c008 8de0 088f 0009 9120 0993 4009 9560  ......... ..@..`
+ 0002e0  0997 8009 99a0 099b c009 9de0 099f 000a  ................
+ 0002f0  a120 0aa3 400a a560 0aa7 800a a9a0 0aab  . ..@..`........
+ 000300  c00a ade0 0aaf 000b b120 0bb3 400b b560  ......... ..@..`
+ 000310  0bb7 800b b9a0 0bbb c00b bde0 0bbf 000c  ................
+ 000320  c120 0cc3 400c c560 0cc7 800c c9a0 0ccb  . ..@..`........
+ 000330  c00c cde0 0ccf 000d d120 0dd3 400d d560  ......... ..@..`
+ 000340  0dd7 800d d9a0 0ddb c00d dde0 0ddf 000e  ................
+ 000350  e120 0ee3 400e e560 0ee7 800e e9a0 0eeb  . ..@..`........
+ 000360  c00e ede0 0eef 000f f120 0ff3 400f f560  ......... ..@..`
+ 000370  0ff7 800f f9a0 0ffb c00f fde0 0fff 0010  ................
+ 000380  0121 1003 4110 0561 1007 8110 09a1 100b  .!..A..a........
+ 000390  c110 0de1 100f 0111 1121 1113 4111 1561  .........!..A..a
+ 0003a0  1117 8111 19a1 111b c111 1de1 111f 0112  ................
+ 0003b0  2121 1223 4112 2561 1227 8112 29a1 122b  !!.#A.%a.'..)..+
+ 0003c0  c112 2de1 122f 0113 3121 1333 4113 3561  ..-../..1!.3A.5a
+ 0003d0  1337 8113 39a1 133b c113 3de1 133f 0114  .7..9..;..=..?..
+ 0003e0  4121 1443 4114 4561 1447 8114 49a1 144b  A!.CA.Ea.G..I..K
+ 0003f0  c114 4de1 144f 0115 5121 1553 4115 5561  ..M..O..Q!.SA.Ua
+ 000400  1557 8115 59a1 155b c115 5de1 155f 0116  .W..Y..[..].._..
+ 000410  6121 1663 4116 6561 1667 8116 69a1 166b  a!.cA.ea.g..i..k
+ 000420  c116 6de1 166f 0117 7121 1773 4117 7561  ..m..o..q!.sA.ua
+ 000430  1777 8117 79a1 177b c117 7de1 177f 0118  .w..y..{..}.....
+ 000440  8121 1883 4118 8561 1887 8118 ff0f 0000  .!..A..a........
+ 000450  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff03 4000 0560 0007 8000 09a0 000b  ....@..`........
+ 000810  c000 0de0 000f 0001 1120 0113 4001 1560  ......... ..@..`
+ 000820  0117 8001 19a0 011b c001 1de0 011f 0002  ................
+ 000830  2120 0223 4002 2560 0227 8002 29a0 022b  ! .#@.%`.'..)..+
+ 000840  c002 2de0 022f 0003 3120 0333 4003 3560  ..-../..1 .3@.5`
+ 000850  0337 8003 39a0 033b c003 3de0 033f 0004  .7..9..;..=..?..
+ 000860  4120 0443 4004 4560 0447 8004 49a0 044b  A .C@.E`.G..I..K
+ 000870  c004 4de0 044f 0005 5120 0553 4005 5560  ..M..O..Q .S@.U`
+ 000880  0557 8005 59a0 055b c005 5de0 055f 0006  .W..Y..[..].._..
+ 000890  6120 0663 4006 6560 0667 8006 69a0 066b  a .c@.e`.g..i..k
+ 0008a0  c006 6de0 066f 0007 7120 0773 4007 7560  ..m..o..q .s@.u`
+ 0008b0  0777 8007 79a0 077b c007 7de0 077f 0008  .w..y..{..}.....
+ 0008c0  8120 0883 4008 8560 0887 8008 89a0 088b  . ..@..`........
+ 0008d0  c008 8de0 088f 0009 9120 0993 4009 9560  ......... ..@..`
+ 0008e0  0997 8009 99a0 099b c009 9de0 099f 000a  ................
+ 0008f0  a120 0aa3 400a a560 0aa7 800a a9a0 0aab  . ..@..`........
+ 000900  c00a ade0 0aaf 000b b120 0bb3 400b b560  ......... ..@..`
+ 000910  0bb7 800b b9a0 0bbb c00b bde0 0bbf 000c  ................
+ 000920  c120 0cc3 400c c560 0cc7 800c c9a0 0ccb  . ..@..`........
+ 000930  c00c cde0 0ccf 000d d120 0dd3 400d d560  ......... ..@..`
+ 000940  0dd7 800d d9a0 0ddb c00d dde0 0ddf 000e  ................
+ 000950  e120 0ee3 400e e560 0ee7 800e e9a0 0eeb  . ..@..`........
+ 000960  c00e ede0 0eef 000f f120 0ff3 400f f560  ......... ..@..`
+ 000970  0ff7 800f f9a0 0ffb c00f fde0 0fff 0010  ................
+ 000980  0121 1003 4110 0561 1007 8110 09a1 100b  .!..A..a........
+ 000990  c110 0de1 100f 0111 1121 1113 4111 1561  .........!..A..a
+ 0009a0  1117 8111 19a1 111b c111 1de1 111f 0112  ................
+ 0009b0  2121 1223 4112 2561 1227 8112 29a1 122b  !!.#A.%a.'..)..+
+ 0009c0  c112 2de1 122f 0113 3121 1333 4113 3561  ..-../..1!.3A.5a
+ 0009d0  1337 8113 39a1 133b c113 3de1 133f 0114  .7..9..;..=..?..
+ 0009e0  4121 1443 4114 4561 1447 8114 49a1 144b  A!.CA.Ea.G..I..K
+ 0009f0  c114 4de1 144f 0115 5121 1553 4115 5561  ..M..O..Q!.SA.Ua
+ 000a00  1557 8115 59a1 155b c115 5de1 155f 0116  .W..Y..[..].._..
+ 000a10  6121 1663 4116 6561 1667 8116 69a1 166b  a!.cA.ea.g..i..k
+ 000a20  c116 6de1 166f 0117 7121 1773 4117 7561  ..m..o..q!.sA.ua
+ 000a30  1777 8117 79a1 177b c117 7de1 177f 0118  .w..y..{..}.....
+ 000a40  8121 1883 4118 8561 1887 8118 ff0f 0000  .!..A..a........
+ 000a50  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4249 4720 2020 2020 2020 2020 0000 0000  BIG         ....
+ 000e10  0000 0000 0000 e004 2512 0200 801a 0600  ........%.......
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  7878 7878 7878 7878 7878 7878 7878 7878  xxxxxxxxxxxxxxxx
+ *
+ 063680  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 063800  7979 7979 7979 7979 7979 7979 7979 7979  yyyyyyyyyyyyyyyy
+ *
+ 0b3ff0  7979 7979 7979 7979 7979 7979 7979 7979  yyyyyyyyyyyyyyyy
+file 644 y as given
+== hd-fat12 (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+host 5: exit=0
+step 6 doscp: exit=0
+step 7 doscp: exit=0
+step 8 doscp: exit=0
+step 9 doscp: exit=0
+step 10 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/
+ -rw-rw-rw- 1 dcp          1890  1  5  0:39 A        DAT
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 B        DAT
+host 11: exit=0
+ 2940251084 1890 y2
+file 644 big
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+ line 41
+ line 42
+ line 43
+ line 44
+ line 45
+ line 46
+ line 47
+ line 48
+ line 49
+ line 50
+ line 51
+ line 52
+ line 53
+ line 54
+ line 55
+ line 56
+ line 57
+ line 58
+ line 59
+ line 60
+ line 61
+ line 62
+ line 63
+ line 64
+ line 65
+ line 66
+ line 67
+ line 68
+ line 69
+ line 70
+ line 71
+ line 72
+ line 73
+ line 74
+ line 75
+ line 76
+ line 77
+ line 78
+ line 79
+ line 80
+ line 81
+ line 82
+ line 83
+ line 84
+ line 85
+ line 86
+ line 87
+ line 88
+ line 89
+ line 90
+ line 91
+ line 92
+ line 93
+ line 94
+ line 95
+ line 96
+ line 97
+ line 98
+ line 99
+ line 100
+ line 101
+ line 102
+ line 103
+ line 104
+ line 105
+ line 106
+ line 107
+ line 108
+ line 109
+ line 110
+ line 111
+ line 112
+ line 113
+ line 114
+ line 115
+ line 116
+ line 117
+ line 118
+ line 119
+ line 120
+ line 121
+ line 122
+ line 123
+ line 124
+ line 125
+ line 126
+ line 127
+ line 128
+ line 129
+ line 130
+ line 131
+ line 132
+ line 133
+ line 134
+ line 135
+ line 136
+ line 137
+ line 138
+ line 139
+ line 140
+ line 141
+ line 142
+ line 143
+ line 144
+ line 145
+ line 146
+ line 147
+ line 148
+ line 149
+ line 150
+ line 151
+ line 152
+ line 153
+ line 154
+ line 155
+ line 156
+ line 157
+ line 158
+ line 159
+ line 160
+ line 161
+ line 162
+ line 163
+ line 164
+ line 165
+ line 166
+ line 167
+ line 168
+ line 169
+ line 170
+ line 171
+ line 172
+ line 173
+ line 174
+ line 175
+ line 176
+ line 177
+ line 178
+ line 179
+ line 180
+ line 181
+ line 182
+ line 183
+ line 184
+ line 185
+ line 186
+ line 187
+ line 188
+ line 189
+ line 190
+ line 191
+ line 192
+ line 193
+ line 194
+ line 195
+ line 196
+ line 197
+ line 198
+ line 199
+file 644 d1
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001c0  0000 0100 0000 0100 0000 0b00 0000 0000  ................
+ 0001d0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  eb34 9057 4547 412d 444f 5300 0201 0100  .4.WEGA-DOS.....
+ 000210  0220 000b 00f8 0100 0900 0200 0000 0000  . ..............
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000400  f8ff ff03 4000 05f0 ffff 0f00 0000 0000  ....@...........
+ 000410  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  f8ff ff03 4000 05f0 ffff 0f00 0000 0000  ....@...........
+ 000610  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  4120 2020 2020 2020 4441 5420 0000 0000  A       DAT ....
+ 000810  0000 0000 0000 e004 2512 0200 6207 0000  ........%...b...
+ 000820  4220 2020 2020 2020 4441 5420 0000 0000  B       DAT ....
+ 000830  0000 0000 0000 e004 2512 0600 0300 0000  ........%.......
+ 000840  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  6c69 6e65 2030 0d0a 6c69 6e65 2031 0d0a  line 0..line 1..
+ 000c10  6c69 6e65 2032 0d0a 6c69 6e65 2033 0d0a  line 2..line 3..
+ 000c20  6c69 6e65 2034 0d0a 6c69 6e65 2035 0d0a  line 4..line 5..
+ 000c30  6c69 6e65 2036 0d0a 6c69 6e65 2037 0d0a  line 6..line 7..
+ 000c40  6c69 6e65 2038 0d0a 6c69 6e65 2039 0d0a  line 8..line 9..
+ 000c50  6c69 6e65 2031 300d 0a6c 696e 6520 3131  line 10..line 11
+ 000c60  0d0a 6c69 6e65 2031 320d 0a6c 696e 6520  ..line 12..line 
+ 000c70  3133 0d0a 6c69 6e65 2031 340d 0a6c 696e  13..line 14..lin
+ 000c80  6520 3135 0d0a 6c69 6e65 2031 360d 0a6c  e 15..line 16..l
+ 000c90  696e 6520 3137 0d0a 6c69 6e65 2031 380d  ine 17..line 18.
+ 000ca0  0a6c 696e 6520 3139 0d0a 6c69 6e65 2032  .line 19..line 2
+ 000cb0  300d 0a6c 696e 6520 3231 0d0a 6c69 6e65  0..line 21..line
+ 000cc0  2032 320d 0a6c 696e 6520 3233 0d0a 6c69   22..line 23..li
+ 000cd0  6e65 2032 340d 0a6c 696e 6520 3235 0d0a  ne 24..line 25..
+ 000ce0  6c69 6e65 2032 360d 0a6c 696e 6520 3237  line 26..line 27
+ 000cf0  0d0a 6c69 6e65 2032 380d 0a6c 696e 6520  ..line 28..line 
+ 000d00  3239 0d0a 6c69 6e65 2033 300d 0a6c 696e  29..line 30..lin
+ 000d10  6520 3331 0d0a 6c69 6e65 2033 320d 0a6c  e 31..line 32..l
+ 000d20  696e 6520 3333 0d0a 6c69 6e65 2033 340d  ine 33..line 34.
+ 000d30  0a6c 696e 6520 3335 0d0a 6c69 6e65 2033  .line 35..line 3
+ 000d40  360d 0a6c 696e 6520 3337 0d0a 6c69 6e65  6..line 37..line
+ 000d50  2033 380d 0a6c 696e 6520 3339 0d0a 6c69   38..line 39..li
+ 000d60  6e65 2034 300d 0a6c 696e 6520 3431 0d0a  ne 40..line 41..
+ 000d70  6c69 6e65 2034 320d 0a6c 696e 6520 3433  line 42..line 43
+ 000d80  0d0a 6c69 6e65 2034 340d 0a6c 696e 6520  ..line 44..line 
+ 000d90  3435 0d0a 6c69 6e65 2034 360d 0a6c 696e  45..line 46..lin
+ 000da0  6520 3437 0d0a 6c69 6e65 2034 380d 0a6c  e 47..line 48..l
+ 000db0  696e 6520 3439 0d0a 6c69 6e65 2035 300d  ine 49..line 50.
+ 000dc0  0a6c 696e 6520 3531 0d0a 6c69 6e65 2035  .line 51..line 5
+ 000dd0  320d 0a6c 696e 6520 3533 0d0a 6c69 6e65  2..line 53..line
+ 000de0  2035 340d 0a6c 696e 6520 3535 0d0a 6c69   54..line 55..li
+ 000df0  6e65 2035 360d 0a6c 696e 6520 3537 0d0a  ne 56..line 57..
+ 000e00  6c69 6e65 2035 380d 0a6c 696e 6520 3539  line 58..line 59
+ 000e10  0d0a 6c69 6e65 2036 300d 0a6c 696e 6520  ..line 60..line 
+ 000e20  3631 0d0a 6c69 6e65 2036 320d 0a6c 696e  61..line 62..lin
+ 000e30  6520 3633 0d0a 6c69 6e65 2036 340d 0a6c  e 63..line 64..l
+ 000e40  696e 6520 3635 0d0a 6c69 6e65 2036 360d  ine 65..line 66.
+ 000e50  0a6c 696e 6520 3637 0d0a 6c69 6e65 2036  .line 67..line 6
+ 000e60  380d 0a6c 696e 6520 3639 0d0a 6c69 6e65  8..line 69..line
+ 000e70  2037 300d 0a6c 696e 6520 3731 0d0a 6c69   70..line 71..li
+ 000e80  6e65 2037 320d 0a6c 696e 6520 3733 0d0a  ne 72..line 73..
+ 000e90  6c69 6e65 2037 340d 0a6c 696e 6520 3735  line 74..line 75
+ 000ea0  0d0a 6c69 6e65 2037 360d 0a6c 696e 6520  ..line 76..line 
+ 000eb0  3737 0d0a 6c69 6e65 2037 380d 0a6c 696e  77..line 78..lin
+ 000ec0  6520 3739 0d0a 6c69 6e65 2038 300d 0a6c  e 79..line 80..l
+ 000ed0  696e 6520 3831 0d0a 6c69 6e65 2038 320d  ine 81..line 82.
+ 000ee0  0a6c 696e 6520 3833 0d0a 6c69 6e65 2038  .line 83..line 8
+ 000ef0  340d 0a6c 696e 6520 3835 0d0a 6c69 6e65  4..line 85..line
+ 000f00  2038 360d 0a6c 696e 6520 3837 0d0a 6c69   86..line 87..li
+ 000f10  6e65 2038 380d 0a6c 696e 6520 3839 0d0a  ne 88..line 89..
+ 000f20  6c69 6e65 2039 300d 0a6c 696e 6520 3931  line 90..line 91
+ 000f30  0d0a 6c69 6e65 2039 320d 0a6c 696e 6520  ..line 92..line 
+ 000f40  3933 0d0a 6c69 6e65 2039 340d 0a6c 696e  93..line 94..lin
+ 000f50  6520 3935 0d0a 6c69 6e65 2039 360d 0a6c  e 95..line 96..l
+ 000f60  696e 6520 3937 0d0a 6c69 6e65 2039 380d  ine 97..line 98.
+ 000f70  0a6c 696e 6520 3939 0d0a 6c69 6e65 2031  .line 99..line 1
+ 000f80  3030 0d0a 6c69 6e65 2031 3031 0d0a 6c69  00..line 101..li
+ 000f90  6e65 2031 3032 0d0a 6c69 6e65 2031 3033  ne 102..line 103
+ 000fa0  0d0a 6c69 6e65 2031 3034 0d0a 6c69 6e65  ..line 104..line
+ 000fb0  2031 3035 0d0a 6c69 6e65 2031 3036 0d0a   105..line 106..
+ 000fc0  6c69 6e65 2031 3037 0d0a 6c69 6e65 2031  line 107..line 1
+ 000fd0  3038 0d0a 6c69 6e65 2031 3039 0d0a 6c69  08..line 109..li
+ 000fe0  6e65 2031 3130 0d0a 6c69 6e65 2031 3131  ne 110..line 111
+ 000ff0  0d0a 6c69 6e65 2031 3132 0d0a 6c69 6e65  ..line 112..line
+ 001000  2031 3133 0d0a 6c69 6e65 2031 3134 0d0a   113..line 114..
+ 001010  6c69 6e65 2031 3135 0d0a 6c69 6e65 2031  line 115..line 1
+ 001020  3136 0d0a 6c69 6e65 2031 3137 0d0a 6c69  16..line 117..li
+ 001030  6e65 2031 3138 0d0a 6c69 6e65 2031 3139  ne 118..line 119
+ 001040  0d0a 6c69 6e65 2031 3230 0d0a 6c69 6e65  ..line 120..line
+ 001050  2031 3231 0d0a 6c69 6e65 2031 3232 0d0a   121..line 122..
+ 001060  6c69 6e65 2031 3233 0d0a 6c69 6e65 2031  line 123..line 1
+ 001070  3234 0d0a 6c69 6e65 2031 3235 0d0a 6c69  24..line 125..li
+ 001080  6e65 2031 3236 0d0a 6c69 6e65 2031 3237  ne 126..line 127
+ 001090  0d0a 6c69 6e65 2031 3238 0d0a 6c69 6e65  ..line 128..line
+ 0010a0  2031 3239 0d0a 6c69 6e65 2031 3330 0d0a   129..line 130..
+ 0010b0  6c69 6e65 2031 3331 0d0a 6c69 6e65 2031  line 131..line 1
+ 0010c0  3332 0d0a 6c69 6e65 2031 3333 0d0a 6c69  32..line 133..li
+ 0010d0  6e65 2031 3334 0d0a 6c69 6e65 2031 3335  ne 134..line 135
+ 0010e0  0d0a 6c69 6e65 2031 3336 0d0a 6c69 6e65  ..line 136..line
+ 0010f0  2031 3337 0d0a 6c69 6e65 2031 3338 0d0a   137..line 138..
+ 001100  6c69 6e65 2031 3339 0d0a 6c69 6e65 2031  line 139..line 1
+ 001110  3430 0d0a 6c69 6e65 2031 3431 0d0a 6c69  40..line 141..li
+ 001120  6e65 2031 3432 0d0a 6c69 6e65 2031 3433  ne 142..line 143
+ 001130  0d0a 6c69 6e65 2031 3434 0d0a 6c69 6e65  ..line 144..line
+ 001140  2031 3435 0d0a 6c69 6e65 2031 3436 0d0a   145..line 146..
+ 001150  6c69 6e65 2031 3437 0d0a 6c69 6e65 2031  line 147..line 1
+ 001160  3438 0d0a 6c69 6e65 2031 3439 0d0a 6c69  48..line 149..li
+ 001170  6e65 2031 3530 0d0a 6c69 6e65 2031 3531  ne 150..line 151
+ 001180  0d0a 6c69 6e65 2031 3532 0d0a 6c69 6e65  ..line 152..line
+ 001190  2031 3533 0d0a 6c69 6e65 2031 3534 0d0a   153..line 154..
+ 0011a0  6c69 6e65 2031 3535 0d0a 6c69 6e65 2031  line 155..line 1
+ 0011b0  3536 0d0a 6c69 6e65 2031 3537 0d0a 6c69  56..line 157..li
+ 0011c0  6e65 2031 3538 0d0a 6c69 6e65 2031 3539  ne 158..line 159
+ 0011d0  0d0a 6c69 6e65 2031 3630 0d0a 6c69 6e65  ..line 160..line
+ 0011e0  2031 3631 0d0a 6c69 6e65 2031 3632 0d0a   161..line 162..
+ 0011f0  6c69 6e65 2031 3633 0d0a 6c69 6e65 2031  line 163..line 1
+ 001200  3634 0d0a 6c69 6e65 2031 3635 0d0a 6c69  64..line 165..li
+ 001210  6e65 2031 3636 0d0a 6c69 6e65 2031 3637  ne 166..line 167
+ 001220  0d0a 6c69 6e65 2031 3638 0d0a 6c69 6e65  ..line 168..line
+ 001230  2031 3639 0d0a 6c69 6e65 2031 3730 0d0a   169..line 170..
+ 001240  6c69 6e65 2031 3731 0d0a 6c69 6e65 2031  line 171..line 1
+ 001250  3732 0d0a 6c69 6e65 2031 3733 0d0a 6c69  72..line 173..li
+ 001260  6e65 2031 3734 0d0a 6c69 6e65 2031 3735  ne 174..line 175
+ 001270  0d0a 6c69 6e65 2031 3736 0d0a 6c69 6e65  ..line 176..line
+ 001280  2031 3737 0d0a 6c69 6e65 2031 3738 0d0a   177..line 178..
+ 001290  6c69 6e65 2031 3739 0d0a 6c69 6e65 2031  line 179..line 1
+ 0012a0  3830 0d0a 6c69 6e65 2031 3831 0d0a 6c69  80..line 181..li
+ 0012b0  6e65 2031 3832 0d0a 6c69 6e65 2031 3833  ne 182..line 183
+ 0012c0  0d0a 6c69 6e65 2031 3834 0d0a 6c69 6e65  ..line 184..line
+ 0012d0  2031 3835 0d0a 6c69 6e65 2031 3836 0d0a   185..line 186..
+ 0012e0  6c69 6e65 2031 3837 0d0a 6c69 6e65 2031  line 187..line 1
+ 0012f0  3838 0d0a 6c69 6e65 2031 3839 0d0a 6c69  88..line 189..li
+ 001300  6e65 2031 3930 0d0a 6c69 6e65 2031 3931  ne 190..line 191
+ 001310  0d0a 6c69 6e65 2031 3932 0d0a 6c69 6e65  ..line 192..line
+ 001320  2031 3933 0d0a 6c69 6e65 2031 3934 0d0a   193..line 194..
+ 001330  6c69 6e65 2031 3935 0d0a 6c69 6e65 2031  line 195..line 1
+ 001340  3936 0d0a 6c69 6e65 2031 3937 0d0a 6c69  96..line 197..li
+ 001350  6e65 2031 3938 0d0a 6c69 6e65 2031 3939  ne 198..line 199
+ 001360  0d0a 0000 0000 0000 0000 0000 0000 0000  ................
+ 001370  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001400  790d 0a65 2030 0d0a 6c69 6e65 2031 0d0a  y..e 0..line 1..
+ 001410  6c69 6e65 2032 0d0a 6c69 6e65 2033 0d0a  line 2..line 3..
+ 001420  6c69 6e65 2034 0d0a 6c69 6e65 2035 0d0a  line 4..line 5..
+ 001430  6c69 6e65 2036 0d0a 6c69 6e65 2037 0d0a  line 6..line 7..
+ 001440  6c69 6e65 2038 0d0a 6c69 6e65 2039 0d0a  line 8..line 9..
+ 001450  6c69 6e65 2031 300d 0a6c 696e 6520 3131  line 10..line 11
+ 001460  0d0a 6c69 6e65 2031 320d 0a6c 696e 6520  ..line 12..line 
+ 001470  3133 0d0a 6c69 6e65 2031 340d 0a6c 696e  13..line 14..lin
+ 001480  6520 3135 0d0a 6c69 6e65 2031 360d 0a6c  e 15..line 16..l
+ 001490  696e 6520 3137 0d0a 6c69 6e65 2031 380d  ine 17..line 18.
+ 0014a0  0a6c 696e 6520 3139 0d0a 6c69 6e65 2032  .line 19..line 2
+ 0014b0  300d 0a6c 696e 6520 3231 0d0a 6c69 6e65  0..line 21..line
+ 0014c0  2032 320d 0a6c 696e 6520 3233 0d0a 6c69   22..line 23..li
+ 0014d0  6e65 2032 340d 0a6c 696e 6520 3235 0d0a  ne 24..line 25..
+ 0014e0  6c69 6e65 2032 360d 0a6c 696e 6520 3237  line 26..line 27
+ 0014f0  0d0a 6c69 6e65 2032 380d 0a6c 696e 6520  ..line 28..line 
+ 001500  3239 0d0a 6c69 6e65 2033 300d 0a6c 696e  29..line 30..lin
+ 001510  6520 3331 0d0a 6c69 6e65 2033 320d 0a6c  e 31..line 32..l
+ 001520  696e 6520 3333 0d0a 6c69 6e65 2033 340d  ine 33..line 34.
+ 001530  0a6c 696e 6520 3335 0d0a 6c69 6e65 2033  .line 35..line 3
+ 001540  360d 0a6c 696e 6520 3337 0d0a 6c69 6e65  6..line 37..line
+ 001550  2033 380d 0a6c 696e 6520 3339 0d0a 6c69   38..line 39..li
+ 001560  6e65 2034 300d 0a6c 696e 6520 3431 0d0a  ne 40..line 41..
+ 001570  6c69 6e65 2034 320d 0a6c 696e 6520 3433  line 42..line 43
+ 001580  0d0a 6c69 6e65 2034 340d 0a6c 696e 6520  ..line 44..line 
+ 001590  3435 0d0a 6c69 6e65 2034 360d 0a6c 696e  45..line 46..lin
+ 0015a0  6520 3437 0d0a 6c69 6e65 2034 380d 0a6c  e 47..line 48..l
+ 0015b0  696e 6520 3439 0d0a 6c69 6e65 2035 300d  ine 49..line 50.
+ 0015c0  0a6c 696e 6520 3531 0d0a 6c69 6e65 2035  .line 51..line 5
+ 0015d0  320d 0a6c 696e 6520 3533 0d0a 6c69 6e65  2..line 53..line
+ 0015e0  2035 340d 0a6c 696e 6520 3535 0d0a 6c69   54..line 55..li
+ 0015f0  6e65 2035 360d 0a6c 696e 6520 3537 0d0a  ne 56..line 57..
+ 001600  6c69 6e65 2035 380d 0a6c 696e 6520 3539  line 58..line 59
+ 001610  0d0a 6c69 6e65 2036 300d 0a6c 696e 6520  ..line 60..line 
+ 001620  3631 0d0a 6c69 6e65 2036 320d 0a6c 696e  61..line 62..lin
+ 001630  6520 3633 0d0a 6c69 6e65 2036 340d 0a6c  e 63..line 64..l
+ 001640  696e 6520 3635 0d0a 6c69 6e65 2036 360d  ine 65..line 66.
+ 001650  0a6c 696e 6520 3637 0d0a 6c69 6e65 2036  .line 67..line 6
+ 001660  380d 0a6c 696e 6520 3639 0d0a 6c69 6e65  8..line 69..line
+ 001670  2037 300d 0a6c 696e 6520 3731 0d0a 6c69   70..line 71..li
+ 001680  6e65 2037 320d 0a6c 696e 6520 3733 0d0a  ne 72..line 73..
+ 001690  6c69 6e65 2037 340d 0a6c 696e 6520 3735  line 74..line 75
+ 0016a0  0d0a 6c69 6e65 2037 360d 0a6c 696e 6520  ..line 76..line 
+ 0016b0  3737 0d0a 6c69 6e65 2037 380d 0a6c 696e  77..line 78..lin
+ 0016c0  6520 3739 0d0a 6c69 6e65 2038 300d 0a6c  e 79..line 80..l
+ 0016d0  696e 6520 3831 0d0a 6c69 6e65 2038 320d  ine 81..line 82.
+ 0016e0  0a6c 696e 6520 3833 0d0a 6c69 6e65 2038  .line 83..line 8
+ 0016f0  340d 0a6c 696e 6520 3835 0d0a 6c69 6e65  4..line 85..line
+ 001700  2038 360d 0a6c 696e 6520 3837 0d0a 6c69   86..line 87..li
+ 001710  6e65 2038 380d 0a6c 696e 6520 3839 0d0a  ne 88..line 89..
+ 001720  6c69 6e65 2039 300d 0a6c 696e 6520 3931  line 90..line 91
+ 001730  0d0a 6c69 6e65 2039 320d 0a6c 696e 6520  ..line 92..line 
+ 001740  3933 0d0a 6c69 6e65 2039 340d 0a6c 696e  93..line 94..lin
+ 001750  6520 3935 0d0a 6c69 6e65 2039 360d 0a6c  e 95..line 96..l
+ 001760  696e 6520 3937 0d0a 6c69 6e65 2039 380d  ine 97..line 98.
+ 001770  0a6c 696e 6520 3939 0d0a 6c69 6e65 2031  .line 99..line 1
+ 001780  3030 0d0a 6c69 6e65 2031 3031 0d0a 6c69  00..line 101..li
+ 001790  6e65 2031 3032 0d0a 6c69 6e65 2031 3033  ne 102..line 103
+ 0017a0  0d0a 6c69 6e65 2031 3034 0d0a 6c69 6e65  ..line 104..line
+ 0017b0  2031 3035 0d0a 6c69 6e65 2031 3036 0d0a   105..line 106..
+ 0017c0  6c69 6e65 2031 3037 0d0a 6c69 6e65 2031  line 107..line 1
+ 0017d0  3038 0d0a 6c69 6e65 2031 3039 0d0a 6c69  08..line 109..li
+ 0017e0  6e65 2031 3130 0d0a 6c69 6e65 2031 3131  ne 110..line 111
+ 0017f0  0d0a 6c69 6e65 2031 3132 0d0a 6c69 6e65  ..line 112..line
+ 001800  2031 3133 0d0a 6c69 6e65 2031 3134 0d0a   113..line 114..
+ 001810  6c69 6e65 2031 3135 0d0a 6c69 6e65 2031  line 115..line 1
+ 001820  3136 0d0a 6c69 6e65 2031 3137 0d0a 6c69  16..line 117..li
+ 001830  6e65 2031 3138 0d0a 6c69 6e65 2031 3139  ne 118..line 119
+ 001840  0d0a 6c69 6e65 2031 3230 0d0a 6c69 6e65  ..line 120..line
+ 001850  2031 3231 0d0a 6c69 6e65 2031 3232 0d0a   121..line 122..
+ 001860  6c69 6e65 2031 3233 0d0a 6c69 6e65 2031  line 123..line 1
+ 001870  3234 0d0a 6c69 6e65 2031 3235 0d0a 6c69  24..line 125..li
+ 001880  6e65 2031 3236 0d0a 6c69 6e65 2031 3237  ne 126..line 127
+ 001890  0d0a 6c69 6e65 2031 3238 0d0a 6c69 6e65  ..line 128..line
+ 0018a0  2031 3239 0d0a 6c69 6e65 2031 3330 0d0a   129..line 130..
+ 0018b0  6c69 6e65 2031 3331 0d0a 6c69 6e65 2031  line 131..line 1
+ 0018c0  3332 0d0a 6c69 6e65 2031 3333 0d0a 6c69  32..line 133..li
+ 0018d0  6e65 2031 3334 0d0a 6c69 6e65 2031 3335  ne 134..line 135
+ 0018e0  0d0a 6c69 6e65 2031 3336 0d0a 6c69 6e65  ..line 136..line
+ 0018f0  2031 3337 0d0a 6c69 6e65 2031 3338 0d0a   137..line 138..
+ 001900  6c69 6e65 2031 3339 0d0a 6c69 6e65 2031  line 139..line 1
+ 001910  3430 0d0a 6c69 6e65 2031 3431 0d0a 6c69  40..line 141..li
+ 001920  6e65 2031 3432 0d0a 6c69 6e65 2031 3433  ne 142..line 143
+ 001930  0d0a 6c69 6e65 2031 3434 0d0a 6c69 6e65  ..line 144..line
+ 001940  2031 3435 0d0a 6c69 6e65 2031 3436 0d0a   145..line 146..
+ 001950  6c69 6e65 2031 3437 0d0a 6c69 6e65 2031  line 147..line 1
+ 001960  3438 0d0a 6c69 6e65 2031 3439 0d0a 6c69  48..line 149..li
+ 001970  6e65 2031 3530 0d0a 6c69 6e65 2031 3531  ne 150..line 151
+ 001980  0d0a 6c69 6e65 2031 3532 0d0a 6c69 6e65  ..line 152..line
+ 001990  2031 3533 0d0a 6c69 6e65 2031 3534 0d0a   153..line 154..
+ 0019a0  6c69 6e65 2031 3535 0d0a 6c69 6e65 2031  line 155..line 1
+ 0019b0  3536 0d0a 6c69 6e65 2031 3537 0d0a 6c69  56..line 157..li
+ 0019c0  6e65 2031 3538 0d0a 6c69 6e65 2031 3539  ne 158..line 159
+ 0019d0  0d0a 6c69 6e65 2031 3630 0d0a 6c69 6e65  ..line 160..line
+ 0019e0  2031 3631 0d0a 6c69 6e65 2031 3632 0d0a   161..line 162..
+ 0019f0  6c69 6e65 2031 3633 0d0a 6c69 6e65 2031  line 163..line 1
+ 001a00  3634 0d0a 6c69 6e65 2031 3635 0d0a 6c69  64..line 165..li
+ 001a10  6e65 2031 3636 0d0a 6c69 6e65 2031 3637  ne 166..line 167
+ 001a20  0d0a 6c69 6e65 2031 3638 0d0a 6c69 6e65  ..line 168..line
+ 001a30  2031 3639 0d0a 6c69 6e65 2031 3730 0d0a   169..line 170..
+ 001a40  6c69 6e65 2031 3731 0d0a 6c69 6e65 2031  line 171..line 1
+ 001a50  3732 0d0a 6c69 6e65 2031 3733 0d0a 6c69  72..line 173..li
+ 001a60  6e65 2031 3734 0d0a 6c69 6e65 2031 3735  ne 174..line 175
+ 001a70  0d0a 6c69 6e65 2031 3736 0d0a 6c69 6e65  ..line 176..line
+ 001a80  2031 3737 0d0a 6c69 6e65 2031 3738 0d0a   177..line 178..
+ 001a90  6c69 6e65 2031 3739 0d0a 6c69 6e65 2031  line 179..line 1
+ 001aa0  3830 0d0a 6c69 6e65 2031 3831 0d0a 6c69  80..line 181..li
+ 001ab0  6e65 2031 3832 0d0a 6c69 6e65 2031 3833  ne 182..line 183
+ 001ac0  0d0a 6c69 6e65 2031 3834 0d0a 6c69 6e65  ..line 184..line
+ 001ad0  2031 3835 0d0a 6c69 6e65 2031 3836 0d0a   185..line 186..
+ 001ae0  6c69 6e65 2031 3837 0d0a 6c69 6e65 2031  line 187..line 1
+ 001af0  3838 0d0a 6c69 6e65 2031 3839 0d0a 6c69  88..line 189..li
+ 001b00  6e65 2031 3930 0d0a 6c69 6e65 2031 3931  ne 190..line 191
+ 001b10  0d0a 6c69 6e65 2031 3932 0d0a 6c69 6e65  ..line 192..line
+ 001b20  2031 3933 0d0a 6c69 6e65 2031 3934 0d0a   193..line 194..
+ 001b30  6c69 6e65 2031 3935 0d0a 6c69 6e65 2031  line 195..line 1
+ 001b40  3936 0d0a 6c69 6e65 2031 3937 0d0a 6c69  96..line 197..li
+ 001b50  6e65 2031 3938 0d0a 6c69 6e65 2031 3939  ne 198..line 199
+ 001b60  0d0a                                     ..
+file 644 x as big
+file 644 y as given
+file 644 y2
+~line 0\x0d
+~line 1\x0d
+~line 2\x0d
+~line 3\x0d
+~line 4\x0d
+~line 5\x0d
+~line 6\x0d
+~line 7\x0d
+~line 8\x0d
+~line 9\x0d
+~line 10\x0d
+~line 11\x0d
+~line 12\x0d
+~line 13\x0d
+~line 14\x0d
+~line 15\x0d
+~line 16\x0d
+~line 17\x0d
+~line 18\x0d
+~line 19\x0d
+~line 20\x0d
+~line 21\x0d
+~line 22\x0d
+~line 23\x0d
+~line 24\x0d
+~line 25\x0d
+~line 26\x0d
+~line 27\x0d
+~line 28\x0d
+~line 29\x0d
+~line 30\x0d
+~line 31\x0d
+~line 32\x0d
+~line 33\x0d
+~line 34\x0d
+~line 35\x0d
+~line 36\x0d
+~line 37\x0d
+~line 38\x0d
+~line 39\x0d
+~line 40\x0d
+~line 41\x0d
+~line 42\x0d
+~line 43\x0d
+~line 44\x0d
+~line 45\x0d
+~line 46\x0d
+~line 47\x0d
+~line 48\x0d
+~line 49\x0d
+~line 50\x0d
+~line 51\x0d
+~line 52\x0d
+~line 53\x0d
+~line 54\x0d
+~line 55\x0d
+~line 56\x0d
+~line 57\x0d
+~line 58\x0d
+~line 59\x0d
+~line 60\x0d
+~line 61\x0d
+~line 62\x0d
+~line 63\x0d
+~line 64\x0d
+~line 65\x0d
+~line 66\x0d
+~line 67\x0d
+~line 68\x0d
+~line 69\x0d
+~line 70\x0d
+~line 71\x0d
+~line 72\x0d
+~line 73\x0d
+~line 74\x0d
+~line 75\x0d
+~line 76\x0d
+~line 77\x0d
+~line 78\x0d
+~line 79\x0d
+~line 80\x0d
+~line 81\x0d
+~line 82\x0d
+~line 83\x0d
+~line 84\x0d
+~line 85\x0d
+~line 86\x0d
+~line 87\x0d
+~line 88\x0d
+~line 89\x0d
+~line 90\x0d
+~line 91\x0d
+~line 92\x0d
+~line 93\x0d
+~line 94\x0d
+~line 95\x0d
+~line 96\x0d
+~line 97\x0d
+~line 98\x0d
+~line 99\x0d
+~line 100\x0d
+~line 101\x0d
+~line 102\x0d
+~line 103\x0d
+~line 104\x0d
+~line 105\x0d
+~line 106\x0d
+~line 107\x0d
+~line 108\x0d
+~line 109\x0d
+~line 110\x0d
+~line 111\x0d
+~line 112\x0d
+~line 113\x0d
+~line 114\x0d
+~line 115\x0d
+~line 116\x0d
+~line 117\x0d
+~line 118\x0d
+~line 119\x0d
+~line 120\x0d
+~line 121\x0d
+~line 122\x0d
+~line 123\x0d
+~line 124\x0d
+~line 125\x0d
+~line 126\x0d
+~line 127\x0d
+~line 128\x0d
+~line 129\x0d
+~line 130\x0d
+~line 131\x0d
+~line 132\x0d
+~line 133\x0d
+~line 134\x0d
+~line 135\x0d
+~line 136\x0d
+~line 137\x0d
+~line 138\x0d
+~line 139\x0d
+~line 140\x0d
+~line 141\x0d
+~line 142\x0d
+~line 143\x0d
+~line 144\x0d
+~line 145\x0d
+~line 146\x0d
+~line 147\x0d
+~line 148\x0d
+~line 149\x0d
+~line 150\x0d
+~line 151\x0d
+~line 152\x0d
+~line 153\x0d
+~line 154\x0d
+~line 155\x0d
+~line 156\x0d
+~line 157\x0d
+~line 158\x0d
+~line 159\x0d
+~line 160\x0d
+~line 161\x0d
+~line 162\x0d
+~line 163\x0d
+~line 164\x0d
+~line 165\x0d
+~line 166\x0d
+~line 167\x0d
+~line 168\x0d
+~line 169\x0d
+~line 170\x0d
+~line 171\x0d
+~line 172\x0d
+~line 173\x0d
+~line 174\x0d
+~line 175\x0d
+~line 176\x0d
+~line 177\x0d
+~line 178\x0d
+~line 179\x0d
+~line 180\x0d
+~line 181\x0d
+~line 182\x0d
+~line 183\x0d
+~line 184\x0d
+~line 185\x0d
+~line 186\x0d
+~line 187\x0d
+~line 188\x0d
+~line 189\x0d
+~line 190\x0d
+~line 191\x0d
+~line 192\x0d
+~line 193\x0d
+~line 194\x0d
+~line 195\x0d
+~line 196\x0d
+~line 197\x0d
+~line 198\x0d
+~line 199\x0d
+== hd-fat16 (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+host 5: exit=0
+step 6 doscp: exit=0
+step 7 doscp: exit=0
+step 8 doscp: exit=0
+step 9 doscp: exit=0
+step 10 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/
+ -rw-rw-rw- 1 dcp          1890  1  5  0:39 A        DAT
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 B        DAT
+host 11: exit=0
+ 2940251084 1890 y2
+file 644 big
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+ line 41
+ line 42
+ line 43
+ line 44
+ line 45
+ line 46
+ line 47
+ line 48
+ line 49
+ line 50
+ line 51
+ line 52
+ line 53
+ line 54
+ line 55
+ line 56
+ line 57
+ line 58
+ line 59
+ line 60
+ line 61
+ line 62
+ line 63
+ line 64
+ line 65
+ line 66
+ line 67
+ line 68
+ line 69
+ line 70
+ line 71
+ line 72
+ line 73
+ line 74
+ line 75
+ line 76
+ line 77
+ line 78
+ line 79
+ line 80
+ line 81
+ line 82
+ line 83
+ line 84
+ line 85
+ line 86
+ line 87
+ line 88
+ line 89
+ line 90
+ line 91
+ line 92
+ line 93
+ line 94
+ line 95
+ line 96
+ line 97
+ line 98
+ line 99
+ line 100
+ line 101
+ line 102
+ line 103
+ line 104
+ line 105
+ line 106
+ line 107
+ line 108
+ line 109
+ line 110
+ line 111
+ line 112
+ line 113
+ line 114
+ line 115
+ line 116
+ line 117
+ line 118
+ line 119
+ line 120
+ line 121
+ line 122
+ line 123
+ line 124
+ line 125
+ line 126
+ line 127
+ line 128
+ line 129
+ line 130
+ line 131
+ line 132
+ line 133
+ line 134
+ line 135
+ line 136
+ line 137
+ line 138
+ line 139
+ line 140
+ line 141
+ line 142
+ line 143
+ line 144
+ line 145
+ line 146
+ line 147
+ line 148
+ line 149
+ line 150
+ line 151
+ line 152
+ line 153
+ line 154
+ line 155
+ line 156
+ line 157
+ line 158
+ line 159
+ line 160
+ line 161
+ line 162
+ line 163
+ line 164
+ line 165
+ line 166
+ line 167
+ line 168
+ line 169
+ line 170
+ line 171
+ line 172
+ line 173
+ line 174
+ line 175
+ line 176
+ line 177
+ line 178
+ line 179
+ line 180
+ line 181
+ line 182
+ line 183
+ line 184
+ line 185
+ line 186
+ line 187
+ line 188
+ line 189
+ line 190
+ line 191
+ line 192
+ line 193
+ line 194
+ line 195
+ line 196
+ line 197
+ line 198
+ line 199
+file 644 d1
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001c0  0000 0400 0000 0100 0000 0b00 0000 0000  ................
+ 0001d0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  eb34 9057 4547 412d 444f 5300 0201 0100  .4.WEGA-DOS.....
+ 000210  0220 000b 00f8 0100 0900 0200 0000 0000  . ..............
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000400  f8ff ffff 0300 0400 0500 ffff ffff 0000  ................
+ 000410  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  f8ff ffff 0300 0400 0500 ffff ffff 0000  ................
+ 000610  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  4120 2020 2020 2020 4441 5420 0000 0000  A       DAT ....
+ 000810  0000 0000 0000 e004 2512 0200 6207 0000  ........%...b...
+ 000820  4220 2020 2020 2020 4441 5420 0000 0000  B       DAT ....
+ 000830  0000 0000 0000 e004 2512 0600 0300 0000  ........%.......
+ 000840  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  6c69 6e65 2030 0d0a 6c69 6e65 2031 0d0a  line 0..line 1..
+ 000c10  6c69 6e65 2032 0d0a 6c69 6e65 2033 0d0a  line 2..line 3..
+ 000c20  6c69 6e65 2034 0d0a 6c69 6e65 2035 0d0a  line 4..line 5..
+ 000c30  6c69 6e65 2036 0d0a 6c69 6e65 2037 0d0a  line 6..line 7..
+ 000c40  6c69 6e65 2038 0d0a 6c69 6e65 2039 0d0a  line 8..line 9..
+ 000c50  6c69 6e65 2031 300d 0a6c 696e 6520 3131  line 10..line 11
+ 000c60  0d0a 6c69 6e65 2031 320d 0a6c 696e 6520  ..line 12..line 
+ 000c70  3133 0d0a 6c69 6e65 2031 340d 0a6c 696e  13..line 14..lin
+ 000c80  6520 3135 0d0a 6c69 6e65 2031 360d 0a6c  e 15..line 16..l
+ 000c90  696e 6520 3137 0d0a 6c69 6e65 2031 380d  ine 17..line 18.
+ 000ca0  0a6c 696e 6520 3139 0d0a 6c69 6e65 2032  .line 19..line 2
+ 000cb0  300d 0a6c 696e 6520 3231 0d0a 6c69 6e65  0..line 21..line
+ 000cc0  2032 320d 0a6c 696e 6520 3233 0d0a 6c69   22..line 23..li
+ 000cd0  6e65 2032 340d 0a6c 696e 6520 3235 0d0a  ne 24..line 25..
+ 000ce0  6c69 6e65 2032 360d 0a6c 696e 6520 3237  line 26..line 27
+ 000cf0  0d0a 6c69 6e65 2032 380d 0a6c 696e 6520  ..line 28..line 
+ 000d00  3239 0d0a 6c69 6e65 2033 300d 0a6c 696e  29..line 30..lin
+ 000d10  6520 3331 0d0a 6c69 6e65 2033 320d 0a6c  e 31..line 32..l
+ 000d20  696e 6520 3333 0d0a 6c69 6e65 2033 340d  ine 33..line 34.
+ 000d30  0a6c 696e 6520 3335 0d0a 6c69 6e65 2033  .line 35..line 3
+ 000d40  360d 0a6c 696e 6520 3337 0d0a 6c69 6e65  6..line 37..line
+ 000d50  2033 380d 0a6c 696e 6520 3339 0d0a 6c69   38..line 39..li
+ 000d60  6e65 2034 300d 0a6c 696e 6520 3431 0d0a  ne 40..line 41..
+ 000d70  6c69 6e65 2034 320d 0a6c 696e 6520 3433  line 42..line 43
+ 000d80  0d0a 6c69 6e65 2034 340d 0a6c 696e 6520  ..line 44..line 
+ 000d90  3435 0d0a 6c69 6e65 2034 360d 0a6c 696e  45..line 46..lin
+ 000da0  6520 3437 0d0a 6c69 6e65 2034 380d 0a6c  e 47..line 48..l
+ 000db0  696e 6520 3439 0d0a 6c69 6e65 2035 300d  ine 49..line 50.
+ 000dc0  0a6c 696e 6520 3531 0d0a 6c69 6e65 2035  .line 51..line 5
+ 000dd0  320d 0a6c 696e 6520 3533 0d0a 6c69 6e65  2..line 53..line
+ 000de0  2035 340d 0a6c 696e 6520 3535 0d0a 6c69   54..line 55..li
+ 000df0  6e65 2035 360d 0a6c 696e 6520 3537 0d0a  ne 56..line 57..
+ 000e00  6c69 6e65 2035 380d 0a6c 696e 6520 3539  line 58..line 59
+ 000e10  0d0a 6c69 6e65 2036 300d 0a6c 696e 6520  ..line 60..line 
+ 000e20  3631 0d0a 6c69 6e65 2036 320d 0a6c 696e  61..line 62..lin
+ 000e30  6520 3633 0d0a 6c69 6e65 2036 340d 0a6c  e 63..line 64..l
+ 000e40  696e 6520 3635 0d0a 6c69 6e65 2036 360d  ine 65..line 66.
+ 000e50  0a6c 696e 6520 3637 0d0a 6c69 6e65 2036  .line 67..line 6
+ 000e60  380d 0a6c 696e 6520 3639 0d0a 6c69 6e65  8..line 69..line
+ 000e70  2037 300d 0a6c 696e 6520 3731 0d0a 6c69   70..line 71..li
+ 000e80  6e65 2037 320d 0a6c 696e 6520 3733 0d0a  ne 72..line 73..
+ 000e90  6c69 6e65 2037 340d 0a6c 696e 6520 3735  line 74..line 75
+ 000ea0  0d0a 6c69 6e65 2037 360d 0a6c 696e 6520  ..line 76..line 
+ 000eb0  3737 0d0a 6c69 6e65 2037 380d 0a6c 696e  77..line 78..lin
+ 000ec0  6520 3739 0d0a 6c69 6e65 2038 300d 0a6c  e 79..line 80..l
+ 000ed0  696e 6520 3831 0d0a 6c69 6e65 2038 320d  ine 81..line 82.
+ 000ee0  0a6c 696e 6520 3833 0d0a 6c69 6e65 2038  .line 83..line 8
+ 000ef0  340d 0a6c 696e 6520 3835 0d0a 6c69 6e65  4..line 85..line
+ 000f00  2038 360d 0a6c 696e 6520 3837 0d0a 6c69   86..line 87..li
+ 000f10  6e65 2038 380d 0a6c 696e 6520 3839 0d0a  ne 88..line 89..
+ 000f20  6c69 6e65 2039 300d 0a6c 696e 6520 3931  line 90..line 91
+ 000f30  0d0a 6c69 6e65 2039 320d 0a6c 696e 6520  ..line 92..line 
+ 000f40  3933 0d0a 6c69 6e65 2039 340d 0a6c 696e  93..line 94..lin
+ 000f50  6520 3935 0d0a 6c69 6e65 2039 360d 0a6c  e 95..line 96..l
+ 000f60  696e 6520 3937 0d0a 6c69 6e65 2039 380d  ine 97..line 98.
+ 000f70  0a6c 696e 6520 3939 0d0a 6c69 6e65 2031  .line 99..line 1
+ 000f80  3030 0d0a 6c69 6e65 2031 3031 0d0a 6c69  00..line 101..li
+ 000f90  6e65 2031 3032 0d0a 6c69 6e65 2031 3033  ne 102..line 103
+ 000fa0  0d0a 6c69 6e65 2031 3034 0d0a 6c69 6e65  ..line 104..line
+ 000fb0  2031 3035 0d0a 6c69 6e65 2031 3036 0d0a   105..line 106..
+ 000fc0  6c69 6e65 2031 3037 0d0a 6c69 6e65 2031  line 107..line 1
+ 000fd0  3038 0d0a 6c69 6e65 2031 3039 0d0a 6c69  08..line 109..li
+ 000fe0  6e65 2031 3130 0d0a 6c69 6e65 2031 3131  ne 110..line 111
+ 000ff0  0d0a 6c69 6e65 2031 3132 0d0a 6c69 6e65  ..line 112..line
+ 001000  2031 3133 0d0a 6c69 6e65 2031 3134 0d0a   113..line 114..
+ 001010  6c69 6e65 2031 3135 0d0a 6c69 6e65 2031  line 115..line 1
+ 001020  3136 0d0a 6c69 6e65 2031 3137 0d0a 6c69  16..line 117..li
+ 001030  6e65 2031 3138 0d0a 6c69 6e65 2031 3139  ne 118..line 119
+ 001040  0d0a 6c69 6e65 2031 3230 0d0a 6c69 6e65  ..line 120..line
+ 001050  2031 3231 0d0a 6c69 6e65 2031 3232 0d0a   121..line 122..
+ 001060  6c69 6e65 2031 3233 0d0a 6c69 6e65 2031  line 123..line 1
+ 001070  3234 0d0a 6c69 6e65 2031 3235 0d0a 6c69  24..line 125..li
+ 001080  6e65 2031 3236 0d0a 6c69 6e65 2031 3237  ne 126..line 127
+ 001090  0d0a 6c69 6e65 2031 3238 0d0a 6c69 6e65  ..line 128..line
+ 0010a0  2031 3239 0d0a 6c69 6e65 2031 3330 0d0a   129..line 130..
+ 0010b0  6c69 6e65 2031 3331 0d0a 6c69 6e65 2031  line 131..line 1
+ 0010c0  3332 0d0a 6c69 6e65 2031 3333 0d0a 6c69  32..line 133..li
+ 0010d0  6e65 2031 3334 0d0a 6c69 6e65 2031 3335  ne 134..line 135
+ 0010e0  0d0a 6c69 6e65 2031 3336 0d0a 6c69 6e65  ..line 136..line
+ 0010f0  2031 3337 0d0a 6c69 6e65 2031 3338 0d0a   137..line 138..
+ 001100  6c69 6e65 2031 3339 0d0a 6c69 6e65 2031  line 139..line 1
+ 001110  3430 0d0a 6c69 6e65 2031 3431 0d0a 6c69  40..line 141..li
+ 001120  6e65 2031 3432 0d0a 6c69 6e65 2031 3433  ne 142..line 143
+ 001130  0d0a 6c69 6e65 2031 3434 0d0a 6c69 6e65  ..line 144..line
+ 001140  2031 3435 0d0a 6c69 6e65 2031 3436 0d0a   145..line 146..
+ 001150  6c69 6e65 2031 3437 0d0a 6c69 6e65 2031  line 147..line 1
+ 001160  3438 0d0a 6c69 6e65 2031 3439 0d0a 6c69  48..line 149..li
+ 001170  6e65 2031 3530 0d0a 6c69 6e65 2031 3531  ne 150..line 151
+ 001180  0d0a 6c69 6e65 2031 3532 0d0a 6c69 6e65  ..line 152..line
+ 001190  2031 3533 0d0a 6c69 6e65 2031 3534 0d0a   153..line 154..
+ 0011a0  6c69 6e65 2031 3535 0d0a 6c69 6e65 2031  line 155..line 1
+ 0011b0  3536 0d0a 6c69 6e65 2031 3537 0d0a 6c69  56..line 157..li
+ 0011c0  6e65 2031 3538 0d0a 6c69 6e65 2031 3539  ne 158..line 159
+ 0011d0  0d0a 6c69 6e65 2031 3630 0d0a 6c69 6e65  ..line 160..line
+ 0011e0  2031 3631 0d0a 6c69 6e65 2031 3632 0d0a   161..line 162..
+ 0011f0  6c69 6e65 2031 3633 0d0a 6c69 6e65 2031  line 163..line 1
+ 001200  3634 0d0a 6c69 6e65 2031 3635 0d0a 6c69  64..line 165..li
+ 001210  6e65 2031 3636 0d0a 6c69 6e65 2031 3637  ne 166..line 167
+ 001220  0d0a 6c69 6e65 2031 3638 0d0a 6c69 6e65  ..line 168..line
+ 001230  2031 3639 0d0a 6c69 6e65 2031 3730 0d0a   169..line 170..
+ 001240  6c69 6e65 2031 3731 0d0a 6c69 6e65 2031  line 171..line 1
+ 001250  3732 0d0a 6c69 6e65 2031 3733 0d0a 6c69  72..line 173..li
+ 001260  6e65 2031 3734 0d0a 6c69 6e65 2031 3735  ne 174..line 175
+ 001270  0d0a 6c69 6e65 2031 3736 0d0a 6c69 6e65  ..line 176..line
+ 001280  2031 3737 0d0a 6c69 6e65 2031 3738 0d0a   177..line 178..
+ 001290  6c69 6e65 2031 3739 0d0a 6c69 6e65 2031  line 179..line 1
+ 0012a0  3830 0d0a 6c69 6e65 2031 3831 0d0a 6c69  80..line 181..li
+ 0012b0  6e65 2031 3832 0d0a 6c69 6e65 2031 3833  ne 182..line 183
+ 0012c0  0d0a 6c69 6e65 2031 3834 0d0a 6c69 6e65  ..line 184..line
+ 0012d0  2031 3835 0d0a 6c69 6e65 2031 3836 0d0a   185..line 186..
+ 0012e0  6c69 6e65 2031 3837 0d0a 6c69 6e65 2031  line 187..line 1
+ 0012f0  3838 0d0a 6c69 6e65 2031 3839 0d0a 6c69  88..line 189..li
+ 001300  6e65 2031 3930 0d0a 6c69 6e65 2031 3931  ne 190..line 191
+ 001310  0d0a 6c69 6e65 2031 3932 0d0a 6c69 6e65  ..line 192..line
+ 001320  2031 3933 0d0a 6c69 6e65 2031 3934 0d0a   193..line 194..
+ 001330  6c69 6e65 2031 3935 0d0a 6c69 6e65 2031  line 195..line 1
+ 001340  3936 0d0a 6c69 6e65 2031 3937 0d0a 6c69  96..line 197..li
+ 001350  6e65 2031 3938 0d0a 6c69 6e65 2031 3939  ne 198..line 199
+ 001360  0d0a 0000 0000 0000 0000 0000 0000 0000  ................
+ 001370  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001400  790d 0a65 2030 0d0a 6c69 6e65 2031 0d0a  y..e 0..line 1..
+ 001410  6c69 6e65 2032 0d0a 6c69 6e65 2033 0d0a  line 2..line 3..
+ 001420  6c69 6e65 2034 0d0a 6c69 6e65 2035 0d0a  line 4..line 5..
+ 001430  6c69 6e65 2036 0d0a 6c69 6e65 2037 0d0a  line 6..line 7..
+ 001440  6c69 6e65 2038 0d0a 6c69 6e65 2039 0d0a  line 8..line 9..
+ 001450  6c69 6e65 2031 300d 0a6c 696e 6520 3131  line 10..line 11
+ 001460  0d0a 6c69 6e65 2031 320d 0a6c 696e 6520  ..line 12..line 
+ 001470  3133 0d0a 6c69 6e65 2031 340d 0a6c 696e  13..line 14..lin
+ 001480  6520 3135 0d0a 6c69 6e65 2031 360d 0a6c  e 15..line 16..l
+ 001490  696e 6520 3137 0d0a 6c69 6e65 2031 380d  ine 17..line 18.
+ 0014a0  0a6c 696e 6520 3139 0d0a 6c69 6e65 2032  .line 19..line 2
+ 0014b0  300d 0a6c 696e 6520 3231 0d0a 6c69 6e65  0..line 21..line
+ 0014c0  2032 320d 0a6c 696e 6520 3233 0d0a 6c69   22..line 23..li
+ 0014d0  6e65 2032 340d 0a6c 696e 6520 3235 0d0a  ne 24..line 25..
+ 0014e0  6c69 6e65 2032 360d 0a6c 696e 6520 3237  line 26..line 27
+ 0014f0  0d0a 6c69 6e65 2032 380d 0a6c 696e 6520  ..line 28..line 
+ 001500  3239 0d0a 6c69 6e65 2033 300d 0a6c 696e  29..line 30..lin
+ 001510  6520 3331 0d0a 6c69 6e65 2033 320d 0a6c  e 31..line 32..l
+ 001520  696e 6520 3333 0d0a 6c69 6e65 2033 340d  ine 33..line 34.
+ 001530  0a6c 696e 6520 3335 0d0a 6c69 6e65 2033  .line 35..line 3
+ 001540  360d 0a6c 696e 6520 3337 0d0a 6c69 6e65  6..line 37..line
+ 001550  2033 380d 0a6c 696e 6520 3339 0d0a 6c69   38..line 39..li
+ 001560  6e65 2034 300d 0a6c 696e 6520 3431 0d0a  ne 40..line 41..
+ 001570  6c69 6e65 2034 320d 0a6c 696e 6520 3433  line 42..line 43
+ 001580  0d0a 6c69 6e65 2034 340d 0a6c 696e 6520  ..line 44..line 
+ 001590  3435 0d0a 6c69 6e65 2034 360d 0a6c 696e  45..line 46..lin
+ 0015a0  6520 3437 0d0a 6c69 6e65 2034 380d 0a6c  e 47..line 48..l
+ 0015b0  696e 6520 3439 0d0a 6c69 6e65 2035 300d  ine 49..line 50.
+ 0015c0  0a6c 696e 6520 3531 0d0a 6c69 6e65 2035  .line 51..line 5
+ 0015d0  320d 0a6c 696e 6520 3533 0d0a 6c69 6e65  2..line 53..line
+ 0015e0  2035 340d 0a6c 696e 6520 3535 0d0a 6c69   54..line 55..li
+ 0015f0  6e65 2035 360d 0a6c 696e 6520 3537 0d0a  ne 56..line 57..
+ 001600  6c69 6e65 2035 380d 0a6c 696e 6520 3539  line 58..line 59
+ 001610  0d0a 6c69 6e65 2036 300d 0a6c 696e 6520  ..line 60..line 
+ 001620  3631 0d0a 6c69 6e65 2036 320d 0a6c 696e  61..line 62..lin
+ 001630  6520 3633 0d0a 6c69 6e65 2036 340d 0a6c  e 63..line 64..l
+ 001640  696e 6520 3635 0d0a 6c69 6e65 2036 360d  ine 65..line 66.
+ 001650  0a6c 696e 6520 3637 0d0a 6c69 6e65 2036  .line 67..line 6
+ 001660  380d 0a6c 696e 6520 3639 0d0a 6c69 6e65  8..line 69..line
+ 001670  2037 300d 0a6c 696e 6520 3731 0d0a 6c69   70..line 71..li
+ 001680  6e65 2037 320d 0a6c 696e 6520 3733 0d0a  ne 72..line 73..
+ 001690  6c69 6e65 2037 340d 0a6c 696e 6520 3735  line 74..line 75
+ 0016a0  0d0a 6c69 6e65 2037 360d 0a6c 696e 6520  ..line 76..line 
+ 0016b0  3737 0d0a 6c69 6e65 2037 380d 0a6c 696e  77..line 78..lin
+ 0016c0  6520 3739 0d0a 6c69 6e65 2038 300d 0a6c  e 79..line 80..l
+ 0016d0  696e 6520 3831 0d0a 6c69 6e65 2038 320d  ine 81..line 82.
+ 0016e0  0a6c 696e 6520 3833 0d0a 6c69 6e65 2038  .line 83..line 8
+ 0016f0  340d 0a6c 696e 6520 3835 0d0a 6c69 6e65  4..line 85..line
+ 001700  2038 360d 0a6c 696e 6520 3837 0d0a 6c69   86..line 87..li
+ 001710  6e65 2038 380d 0a6c 696e 6520 3839 0d0a  ne 88..line 89..
+ 001720  6c69 6e65 2039 300d 0a6c 696e 6520 3931  line 90..line 91
+ 001730  0d0a 6c69 6e65 2039 320d 0a6c 696e 6520  ..line 92..line 
+ 001740  3933 0d0a 6c69 6e65 2039 340d 0a6c 696e  93..line 94..lin
+ 001750  6520 3935 0d0a 6c69 6e65 2039 360d 0a6c  e 95..line 96..l
+ 001760  696e 6520 3937 0d0a 6c69 6e65 2039 380d  ine 97..line 98.
+ 001770  0a6c 696e 6520 3939 0d0a 6c69 6e65 2031  .line 99..line 1
+ 001780  3030 0d0a 6c69 6e65 2031 3031 0d0a 6c69  00..line 101..li
+ 001790  6e65 2031 3032 0d0a 6c69 6e65 2031 3033  ne 102..line 103
+ 0017a0  0d0a 6c69 6e65 2031 3034 0d0a 6c69 6e65  ..line 104..line
+ 0017b0  2031 3035 0d0a 6c69 6e65 2031 3036 0d0a   105..line 106..
+ 0017c0  6c69 6e65 2031 3037 0d0a 6c69 6e65 2031  line 107..line 1
+ 0017d0  3038 0d0a 6c69 6e65 2031 3039 0d0a 6c69  08..line 109..li
+ 0017e0  6e65 2031 3130 0d0a 6c69 6e65 2031 3131  ne 110..line 111
+ 0017f0  0d0a 6c69 6e65 2031 3132 0d0a 6c69 6e65  ..line 112..line
+ 001800  2031 3133 0d0a 6c69 6e65 2031 3134 0d0a   113..line 114..
+ 001810  6c69 6e65 2031 3135 0d0a 6c69 6e65 2031  line 115..line 1
+ 001820  3136 0d0a 6c69 6e65 2031 3137 0d0a 6c69  16..line 117..li
+ 001830  6e65 2031 3138 0d0a 6c69 6e65 2031 3139  ne 118..line 119
+ 001840  0d0a 6c69 6e65 2031 3230 0d0a 6c69 6e65  ..line 120..line
+ 001850  2031 3231 0d0a 6c69 6e65 2031 3232 0d0a   121..line 122..
+ 001860  6c69 6e65 2031 3233 0d0a 6c69 6e65 2031  line 123..line 1
+ 001870  3234 0d0a 6c69 6e65 2031 3235 0d0a 6c69  24..line 125..li
+ 001880  6e65 2031 3236 0d0a 6c69 6e65 2031 3237  ne 126..line 127
+ 001890  0d0a 6c69 6e65 2031 3238 0d0a 6c69 6e65  ..line 128..line
+ 0018a0  2031 3239 0d0a 6c69 6e65 2031 3330 0d0a   129..line 130..
+ 0018b0  6c69 6e65 2031 3331 0d0a 6c69 6e65 2031  line 131..line 1
+ 0018c0  3332 0d0a 6c69 6e65 2031 3333 0d0a 6c69  32..line 133..li
+ 0018d0  6e65 2031 3334 0d0a 6c69 6e65 2031 3335  ne 134..line 135
+ 0018e0  0d0a 6c69 6e65 2031 3336 0d0a 6c69 6e65  ..line 136..line
+ 0018f0  2031 3337 0d0a 6c69 6e65 2031 3338 0d0a   137..line 138..
+ 001900  6c69 6e65 2031 3339 0d0a 6c69 6e65 2031  line 139..line 1
+ 001910  3430 0d0a 6c69 6e65 2031 3431 0d0a 6c69  40..line 141..li
+ 001920  6e65 2031 3432 0d0a 6c69 6e65 2031 3433  ne 142..line 143
+ 001930  0d0a 6c69 6e65 2031 3434 0d0a 6c69 6e65  ..line 144..line
+ 001940  2031 3435 0d0a 6c69 6e65 2031 3436 0d0a   145..line 146..
+ 001950  6c69 6e65 2031 3437 0d0a 6c69 6e65 2031  line 147..line 1
+ 001960  3438 0d0a 6c69 6e65 2031 3439 0d0a 6c69  48..line 149..li
+ 001970  6e65 2031 3530 0d0a 6c69 6e65 2031 3531  ne 150..line 151
+ 001980  0d0a 6c69 6e65 2031 3532 0d0a 6c69 6e65  ..line 152..line
+ 001990  2031 3533 0d0a 6c69 6e65 2031 3534 0d0a   153..line 154..
+ 0019a0  6c69 6e65 2031 3535 0d0a 6c69 6e65 2031  line 155..line 1
+ 0019b0  3536 0d0a 6c69 6e65 2031 3537 0d0a 6c69  56..line 157..li
+ 0019c0  6e65 2031 3538 0d0a 6c69 6e65 2031 3539  ne 158..line 159
+ 0019d0  0d0a 6c69 6e65 2031 3630 0d0a 6c69 6e65  ..line 160..line
+ 0019e0  2031 3631 0d0a 6c69 6e65 2031 3632 0d0a   161..line 162..
+ 0019f0  6c69 6e65 2031 3633 0d0a 6c69 6e65 2031  line 163..line 1
+ 001a00  3634 0d0a 6c69 6e65 2031 3635 0d0a 6c69  64..line 165..li
+ 001a10  6e65 2031 3636 0d0a 6c69 6e65 2031 3637  ne 166..line 167
+ 001a20  0d0a 6c69 6e65 2031 3638 0d0a 6c69 6e65  ..line 168..line
+ 001a30  2031 3639 0d0a 6c69 6e65 2031 3730 0d0a   169..line 170..
+ 001a40  6c69 6e65 2031 3731 0d0a 6c69 6e65 2031  line 171..line 1
+ 001a50  3732 0d0a 6c69 6e65 2031 3733 0d0a 6c69  72..line 173..li
+ 001a60  6e65 2031 3734 0d0a 6c69 6e65 2031 3735  ne 174..line 175
+ 001a70  0d0a 6c69 6e65 2031 3736 0d0a 6c69 6e65  ..line 176..line
+ 001a80  2031 3737 0d0a 6c69 6e65 2031 3738 0d0a   177..line 178..
+ 001a90  6c69 6e65 2031 3739 0d0a 6c69 6e65 2031  line 179..line 1
+ 001aa0  3830 0d0a 6c69 6e65 2031 3831 0d0a 6c69  80..line 181..li
+ 001ab0  6e65 2031 3832 0d0a 6c69 6e65 2031 3833  ne 182..line 183
+ 001ac0  0d0a 6c69 6e65 2031 3834 0d0a 6c69 6e65  ..line 184..line
+ 001ad0  2031 3835 0d0a 6c69 6e65 2031 3836 0d0a   185..line 186..
+ 001ae0  6c69 6e65 2031 3837 0d0a 6c69 6e65 2031  line 187..line 1
+ 001af0  3838 0d0a 6c69 6e65 2031 3839 0d0a 6c69  88..line 189..li
+ 001b00  6e65 2031 3930 0d0a 6c69 6e65 2031 3931  ne 190..line 191
+ 001b10  0d0a 6c69 6e65 2031 3932 0d0a 6c69 6e65  ..line 192..line
+ 001b20  2031 3933 0d0a 6c69 6e65 2031 3934 0d0a   193..line 194..
+ 001b30  6c69 6e65 2031 3935 0d0a 6c69 6e65 2031  line 195..line 1
+ 001b40  3936 0d0a 6c69 6e65 2031 3937 0d0a 6c69  96..line 197..li
+ 001b50  6e65 2031 3938 0d0a 6c69 6e65 2031 3939  ne 198..line 199
+ 001b60  0d0a                                     ..
+file 644 x as big
+file 644 y as given
+file 644 y2
+~line 0\x0d
+~line 1\x0d
+~line 2\x0d
+~line 3\x0d
+~line 4\x0d
+~line 5\x0d
+~line 6\x0d
+~line 7\x0d
+~line 8\x0d
+~line 9\x0d
+~line 10\x0d
+~line 11\x0d
+~line 12\x0d
+~line 13\x0d
+~line 14\x0d
+~line 15\x0d
+~line 16\x0d
+~line 17\x0d
+~line 18\x0d
+~line 19\x0d
+~line 20\x0d
+~line 21\x0d
+~line 22\x0d
+~line 23\x0d
+~line 24\x0d
+~line 25\x0d
+~line 26\x0d
+~line 27\x0d
+~line 28\x0d
+~line 29\x0d
+~line 30\x0d
+~line 31\x0d
+~line 32\x0d
+~line 33\x0d
+~line 34\x0d
+~line 35\x0d
+~line 36\x0d
+~line 37\x0d
+~line 38\x0d
+~line 39\x0d
+~line 40\x0d
+~line 41\x0d
+~line 42\x0d
+~line 43\x0d
+~line 44\x0d
+~line 45\x0d
+~line 46\x0d
+~line 47\x0d
+~line 48\x0d
+~line 49\x0d
+~line 50\x0d
+~line 51\x0d
+~line 52\x0d
+~line 53\x0d
+~line 54\x0d
+~line 55\x0d
+~line 56\x0d
+~line 57\x0d
+~line 58\x0d
+~line 59\x0d
+~line 60\x0d
+~line 61\x0d
+~line 62\x0d
+~line 63\x0d
+~line 64\x0d
+~line 65\x0d
+~line 66\x0d
+~line 67\x0d
+~line 68\x0d
+~line 69\x0d
+~line 70\x0d
+~line 71\x0d
+~line 72\x0d
+~line 73\x0d
+~line 74\x0d
+~line 75\x0d
+~line 76\x0d
+~line 77\x0d
+~line 78\x0d
+~line 79\x0d
+~line 80\x0d
+~line 81\x0d
+~line 82\x0d
+~line 83\x0d
+~line 84\x0d
+~line 85\x0d
+~line 86\x0d
+~line 87\x0d
+~line 88\x0d
+~line 89\x0d
+~line 90\x0d
+~line 91\x0d
+~line 92\x0d
+~line 93\x0d
+~line 94\x0d
+~line 95\x0d
+~line 96\x0d
+~line 97\x0d
+~line 98\x0d
+~line 99\x0d
+~line 100\x0d
+~line 101\x0d
+~line 102\x0d
+~line 103\x0d
+~line 104\x0d
+~line 105\x0d
+~line 106\x0d
+~line 107\x0d
+~line 108\x0d
+~line 109\x0d
+~line 110\x0d
+~line 111\x0d
+~line 112\x0d
+~line 113\x0d
+~line 114\x0d
+~line 115\x0d
+~line 116\x0d
+~line 117\x0d
+~line 118\x0d
+~line 119\x0d
+~line 120\x0d
+~line 121\x0d
+~line 122\x0d
+~line 123\x0d
+~line 124\x0d
+~line 125\x0d
+~line 126\x0d
+~line 127\x0d
+~line 128\x0d
+~line 129\x0d
+~line 130\x0d
+~line 131\x0d
+~line 132\x0d
+~line 133\x0d
+~line 134\x0d
+~line 135\x0d
+~line 136\x0d
+~line 137\x0d
+~line 138\x0d
+~line 139\x0d
+~line 140\x0d
+~line 141\x0d
+~line 142\x0d
+~line 143\x0d
+~line 144\x0d
+~line 145\x0d
+~line 146\x0d
+~line 147\x0d
+~line 148\x0d
+~line 149\x0d
+~line 150\x0d
+~line 151\x0d
+~line 152\x0d
+~line 153\x0d
+~line 154\x0d
+~line 155\x0d
+~line 156\x0d
+~line 157\x0d
+~line 158\x0d
+~line 159\x0d
+~line 160\x0d
+~line 161\x0d
+~line 162\x0d
+~line 163\x0d
+~line 164\x0d
+~line 165\x0d
+~line 166\x0d
+~line 167\x0d
+~line 168\x0d
+~line 169\x0d
+~line 170\x0d
+~line 171\x0d
+~line 172\x0d
+~line 173\x0d
+~line 174\x0d
+~line 175\x0d
+~line 176\x0d
+~line 177\x0d
+~line 178\x0d
+~line 179\x0d
+~line 180\x0d
+~line 181\x0d
+~line 182\x0d
+~line 183\x0d
+~line 184\x0d
+~line 185\x0d
+~line 186\x0d
+~line 187\x0d
+~line 188\x0d
+~line 189\x0d
+~line 190\x0d
+~line 191\x0d
+~line 192\x0d
+~line 193\x0d
+~line 194\x0d
+~line 195\x0d
+~line 196\x0d
+~line 197\x0d
+~line 198\x0d
+~line 199\x0d
+== letters (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+step 3 doscp: exit=1
+ -- stderr
+ Laufwerk B: nicht definiert
+step 4 doscp: exit=0
+step 5 doscp: exit=1
+ -- stderr
+ Laufwerk Z: nicht definiert
+step 6 doscp: exit=0
+step 7 rm: exit=0
+step 8 doscp: exit=1
+ -- stderr
+ /etc/default/dos nicht eingerichtet
+step 9 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 B           
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 D           
+file 644 .dos as given
+file 644 a as given
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff ffff 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff ffff 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4220 2020 2020 2020 2020 2020 0000 0000  B           ....
+ 000e10  0000 0000 0000 e004 2512 0200 0300 0000  ........%.......
+ 000e20  4420 2020 2020 2020 2020 2020 0000 0000  D           ....
+ 000e30  0000 0000 0000 e004 2512 0300 0300 0000  ........%.......
+ 000e40  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  780d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  x...............
+ 001c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002000  780d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  x...............
+ 002010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y as given
+--- the tree (layer) ---
+w /etc/default/dos
+== native (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+step 5 doscp: exit=0
+step 6 doscp: exit=0
+ -- stderr
+ cp: cannot access nofile: No such file or directory
+step 7 doscp: exit=0
+ -- stderr
+ cp: cannot access nofile: No such file or directory
+d 755 d
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 t as given
+file 644 u as t given
+file 644 u2 empty
+file 644 y as given
+file 644 d/t as t given
+== onto-disk (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+step 5 doscp: exit=0
+step 6 doscp: exit=1
+ -- stderr
+ doscp: Verzeichnis nicht gefunden
+step 7 doscp: exit=1
+ -- stderr
+ doscp: Verzeichnis nicht gefunden
+step 8 doscp: exit=2
+ -- stderr
+ doscp: Lesefehler in nofile
+ doscp: Lesefehler in d
+step 9 doscp: exit=1
+ -- stderr
+ doscp: Lesefehler in nofile
+step 10 doscp: exit=1
+ -- stderr
+ doscp: Lesefehler in d
+step 11 doscp: exit=1
+ -- stderr
+ doscp: NODIR nicht gefunden
+step 12 doscp: exit=1
+ -- stderr
+ usage: doscp [-r] dosdev:filename wegafilename
+        doscp [-r] dosdev:filename [dosdev:filename] [...] wegadirname
+        doscp [-r] wegafilename dosdev:filename
+        doscp [-r] wegafilename [wegafilename] [...] dosdev:dirname
+step 13 doscp: exit=1
+ -- stderr
+ doscp: Fehler in /dev/rfd2
+step 14 doscp: exit=1
+ -- stderr
+ Laufwerk Q: nicht definiert
+step 15 doscp: exit=0
+step 16 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/
+ -rw-rw-rw- 1 dcp            20  1  5  0:39 X        Y  
+ -rw-rw-rw- 1 dcp             8  1  5  0:39 A           
+ -rw-rw-rw- 1 dcp            20  1  5  0:39 B           
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 AVERYLON EXT
+step 17 /usr/bin/doscat: exit=0
+ this is the file b
+host 18: exit=0
+ 'X       Y  ' 20 2 20
+ 'A          ' 20 3 8
+ 'B          ' 20 4 20
+ 'AVERYLONEXT' 20 5 3
+ 709
+d 755 d
+file 644 a as given
+file 644 averylongname.extension as given
+file 644 b as given
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff ffff ffff ff00 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff ffff ffff ff00 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  5820 2020 2020 2020 5920 2020 0000 0000  X       Y   ....
+ 000e10  0000 0000 0000 e004 2512 0200 1400 0000  ........%.......
+ 000e20  4120 2020 2020 2020 2020 2020 0000 0000  A           ....
+ 000e30  0000 0000 0000 e004 2512 0300 0800 0000  ........%.......
+ 000e40  4220 2020 2020 2020 2020 2020 0000 0000  B           ....
+ 000e50  0000 0000 0000 e004 2512 0400 1400 0000  ........%.......
+ 000e60  4156 4552 594c 4f4e 4558 5420 0000 0000  AVERYLONEXT ....
+ 000e70  0000 0000 0000 e004 2512 0500 0300 0000  ........%.......
+ 000e80  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  7468 6973 2069 7320 7468 6520 6669 6c65  this is the file
+ 001c10  2062 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5   b..............
+ 001c20  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002000  6669 6c65 2061 0d0a e5e5 e5e5 e5e5 e5e5  file a..........
+ 002010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002400  7468 6973 2069 7320 7468 6520 6669 6c65  this is the file
+ 002410  2062 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5   b..............
+ 002420  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002800  780d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  x...............
+ 002810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y as given
+== raw (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+step 5 /usr/bin/doscat: exit=0
+ a
+ b
+host 6: exit=0
+ lf=1
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff 0f00 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff 0f00 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4620 2020 2020 2020 4249 4e20 0000 0000  F       BIN ....
+ 000e10  0000 0000 0000 e004 2512 0200 0400 0000  ........%.......
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  610a 620a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  a.b.............
+ 001c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 f
+ a
+ b
+file 644 y as given
+== raw-sizes (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+step 5 doscp: exit=0
+host 6: exit=0
+step 7 doscp: exit=0
+host 8: exit=0
+step 9 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/
+ -rw-rw-rw- 1 dcp             1  1  5  0:39 F1          
+ -rw-rw-rw- 1 dcp          1023  1  5  0:39 F1023       
+ -rw-rw-rw- 1 dcp          1024  1  5  0:39 F1024       
+ -rw-rw-rw- 1 dcp          1025  1  5  0:39 F1025       
+ -rw-rw-rw- 1 dcp          2048  1  5  0:39 F2048       
+ -rw-rw-rw- 1 dcp          3000  1  5  0:39 F3000       
+host 10: exit=0
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff ffff 05f0 ff07 f0ff 09a0 00ff  ................
+ 000210  cf00 0df0 ff00 0000 0000 0000 0000 0000  ................
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff ffff 05f0 ff07 f0ff 09a0 00ff  ................
+ 000810  cf00 0df0 ff00 0000 0000 0000 0000 0000  ................
+ 000820  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4631 2020 2020 2020 2020 2020 0000 0000  F1          ....
+ 000e10  0000 0000 0000 e004 2512 0200 0100 0000  ........%.......
+ 000e20  4631 3032 3320 2020 2020 2020 0000 0000  F1023       ....
+ 000e30  0000 0000 0000 e004 2512 0300 ff03 0000  ........%.......
+ 000e40  4631 3032 3420 2020 2020 2020 0000 0000  F1024       ....
+ 000e50  0000 0000 0000 e004 2512 0400 0004 0000  ........%.......
+ 000e60  4631 3032 3520 2020 2020 2020 0000 0000  F1025       ....
+ 000e70  0000 0000 0000 e004 2512 0600 0104 0000  ........%.......
+ 000e80  4632 3034 3820 2020 2020 2020 0000 0000  F2048       ....
+ 000e90  0000 0000 0000 e004 2512 0800 0008 0000  ........%.......
+ 000ea0  4633 3030 3020 2020 2020 2020 0000 0000  F3000       ....
+ 000eb0  0000 0000 0000 e004 2512 0b00 b80b 0000  ........%.......
+ 000ec0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  61e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  a...............
+ 001c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002000  6162 6364 6566 670a 6162 6364 6566 670a  abcdefg.abcdefg.
+ *
+ 0023f0  6162 6364 6566 670a 6162 6364 6566 6767  abcdefg.abcdefgg
+ 002400  6162 6364 6566 670a 6162 6364 6566 670a  abcdefg.abcdefg.
+ *
+ 002800  6162 6364 6566 670d 0a61 6263 6465 6667  abcdefg..abcdefg
+ 002810  0d0a 6162 6364 6566 670d 0a61 6263 6465  ..abcdefg..abcde
+ 002820  6667 0d0a 6162 6364 6566 670d 0a61 6263  fg..abcdefg..abc
+ 002830  6465 6667 0d0a 6162 6364 6566 670d 0a61  defg..abcdefg..a
+ 002840  6263 6465 6667 0d0a 6162 6364 6566 670d  bcdefg..abcdefg.
+ 002850  0a61 6263 6465 6667 0d0a 6162 6364 6566  .abcdefg..abcdef
+ 002860  670d 0a61 6263 6465 6667 0d0a 6162 6364  g..abcdefg..abcd
+ 002870  6566 670d 0a61 6263 6465 6667 0d0a 6162  efg..abcdefg..ab
+ 002880  6364 6566 670d 0a61 6263 6465 6667 0d0a  cdefg..abcdefg..
+\ 55 lines more, as the 9 above over and over
+ 002c00  6162 6364 6566 670a 6162 6364 6566 670a  abcdefg.abcdefg.
+ *
+ 003000  6162 6364 6566 670d 0a61 6263 6465 6667  abcdefg..abcdefg
+ 003010  0d0a 6162 6364 6566 670d 0a61 6263 6465  ..abcdefg..abcde
+ 003020  6667 0d0a 6162 6364 6566 670d 0a61 6263  fg..abcdefg..abc
+ 003030  6465 6667 0d0a 6162 6364 6566 670d 0a61  defg..abcdefg..a
+ 003040  6263 6465 6667 0d0a 6162 6364 6566 670d  bcdefg..abcdefg.
+ 003050  0a61 6263 6465 6667 0d0a 6162 6364 6566  .abcdefg..abcdef
+ 003060  670d 0a61 6263 6465 6667 0d0a 6162 6364  g..abcdefg..abcd
+ 003070  6566 670d 0a61 6263 6465 6667 0d0a 6162  efg..abcdefg..ab
+ 003080  6364 6566 670d 0a61 6263 6465 6667 0d0a  cdefg..abcdefg..
+\ 55 lines more, as the 9 above over and over
+ 003400  6162 6364 6566 670a 6162 6364 6566 670a  abcdefg.abcdefg.
+ *
+ 003c00  0d0a 6162 6364 6566 670d 0a61 6263 6465  ..abcdefg..abcde
+ 003c10  6667 0d0a 6162 6364 6566 670d 0a61 6263  fg..abcdefg..abc
+ 003c20  6465 6667 0d0a 6162 6364 6566 670d 0a61  defg..abcdefg..a
+ 003c30  6263 6465 6667 0d0a 6162 6364 6566 670d  bcdefg..abcdefg.
+ 003c40  0a61 6263 6465 6667 0d0a 6162 6364 6566  .abcdefg..abcdef
+ 003c50  670d 0a61 6263 6465 6667 0d0a 6162 6364  g..abcdefg..abcd
+ 003c60  6566 670d 0a61 6263 6465 6667 0d0a 6162  efg..abcdefg..ab
+ 003c70  6364 6566 670d 0a61 6263 6465 6667 0d0a  cdefg..abcdefg..
+ 003c80  6162 6364 6566 670d 0a61 6263 6465 6667  abcdefg..abcdefg
+\ 55 lines more, as the 9 above over and over
+ 004000  6162 6364 6566 670a 6162 6364 6566 670a  abcdefg.abcdefg.
+ *
+ 004bb0  6162 6364 6566 670a 6667 0d0a 6162 6364  abcdefg.fg..abcd
+ 004bc0  6566 670d 0a61 6263 6465 6667 0d0a 6162  efg..abcdefg..ab
+ 004bd0  6364 6566 670d 0a61 6263 6465 6667 0d0a  cdefg..abcdefg..
+ 004be0  6162 6364 6566 670d 0a61 6263 6465 6667  abcdefg..abcdefg
+ 004bf0  0d0a 6162 6364 6566 670d 0a61 6263 6465  ..abcdefg..abcde
+ 004c00  6667 0d0a 6162 6364 6566 670d 0a61 6263  fg..abcdefg..abc
+ 004c10  6465 6667 0d0a 6162 6364 6566 670d 0a61  defg..abcdefg..a
+ 004c20  6263 6465 6667 0d0a 6162 6364 6566 670d  bcdefg..abcdefg.
+ 004c30  0a61 6263 6465 6667 0d0a 6162 6364 6566  .abcdefg..abcdef
+ 004c40  670d 0a61 6263 6465 6667 0d0a 6162 6364  g..abcdefg..abcd
+\ 77 lines more, as the 9 above over and over
+ 005120  6465 6667 0d0a 6162 6364 6566 670d 0ae5  defg..abcdefg...
+ 005130  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 f1
+ a
+\ no newline
+file 644 f1023
+ abcdefg
+\ 127 lines more, as the 1 above over and over
+\ no newline
+file 644 f1024
+ abcdefg
+\ 127 lines more, as the 1 above over and over
+file 644 f1025
+ abcdefg
+\ 127 lines more, as the 1 above over and over
+ a
+\ no newline
+file 644 f2048
+ abcdefg
+\ 255 lines more, as the 1 above over and over
+file 644 f3000
+ abcdefg
+\ 374 lines more, as the 1 above over and over
+file 644 y as given
+== read-only (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+step 5 /usr/bin/dosmkdir: exit=0
+host 6: exit=0
+step 7 doscp: exit=1
+ -- stderr
+ doscp: A ist Verzeichnis oder schreibgeschuetzt
+step 8 doscp: exit=2
+ -- stderr
+ doscp: A ist schreibgeschuetzt
+step 9 doscp: exit=2
+ -- stderr
+ doscp: A ist schreibgeschuetzt
+ doscp: DD ist schreibgeschuetzt
+step 10 doscp: exit=2
+ -- stderr
+ doscp: Verzeichnis nicht gefunden
+step 11 doscp: exit=0
+file 644 a as given
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff ffff 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff ffff 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4120 2020 2020 2020 2020 2021 0000 0000  A          !....
+ 000e10  0000 0000 0000 e004 2512 0200 0800 0000  ........%.......
+ 000e20  4444 2020 2020 2020 2020 2010 0000 0000  DD         .....
+ 000e30  0000 0000 0000 f12c 2512 0300 0000 0000  .......,%.......
+ 000e40  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  6669 6c65 2061 0d0a e5e5 e5e5 e5e5 e5e5  file a..........
+ 001c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002000  2e20 2020 2020 2020 2020 2010 0000 0000  .          .....
+ 002010  0000 0000 0000 f12c 2560 0300 0000 0000  .......,%`......
+ 002020  2e2e 2020 2020 2020 2020 2010 0000 0000  ..         .....
+ 002030  0000 0000 0000 f12c 2560 0000 0000 0000  .......,%`......
+ 002040  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 002400  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 dd as given
+file 644 x empty
+file 644 y as given
+== remove (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+step 5 /usr/bin/dosrm: exit=0
+step 6 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  e520 2020 2020 2020 5458 5420 0000 0000  .       TXT ....
+ 000e10  0000 0000 0000 e004 2512 0200 0300 0000  ........%.......
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  780d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  x...............
+ 001c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 f
+ x
+file 644 y as given
+== replace-chain (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+host 5: exit=0
+ 2 3 4 5
+ 709
+step 6 doscp: exit=0
+host 7: exit=0
+ 2
+ 712
+step 8 /usr/bin/dosmkdir: exit=0
+step 9 doscp: exit=2
+ -- stderr
+ doscp: Verzeichnis nicht gefunden
+step 10 doscp: exit=2
+ -- stderr
+ doscp: Verzeichnis nicht gefunden
+step 11 doscp: exit=0
+step 12 doscp: exit=0
+host 13: exit=0
+ 706
+file 644 back
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+ line 41
+ line 42
+ line 43
+ line 44
+ line 45
+ line 46
+ line 47
+ line 48
+ line 49
+ line 50
+ line 51
+ line 52
+ line 53
+ line 54
+ line 55
+ line 56
+ line 57
+ line 58
+ line 59
+ line 60
+ line 61
+ line 62
+ line 63
+ line 64
+ line 65
+ line 66
+ line 67
+ line 68
+ line 69
+ line 70
+ line 71
+ line 72
+ line 73
+ line 74
+ line 75
+ line 76
+ line 77
+ line 78
+ line 79
+ line 80
+ line 81
+ line 82
+ line 83
+ line 84
+ line 85
+ line 86
+ line 87
+ line 88
+ line 89
+ line 90
+ line 91
+ line 92
+ line 93
+ line 94
+ line 95
+ line 96
+ line 97
+ line 98
+ line 99
+ line 100
+ line 101
+ line 102
+ line 103
+ line 104
+ line 105
+ line 106
+ line 107
+ line 108
+ line 109
+ line 110
+ line 111
+ line 112
+ line 113
+ line 114
+ line 115
+ line 116
+ line 117
+ line 118
+ line 119
+ line 120
+ line 121
+ line 122
+ line 123
+ line 124
+ line 125
+ line 126
+ line 127
+ line 128
+ line 129
+ line 130
+ line 131
+ line 132
+ line 133
+ line 134
+ line 135
+ line 136
+ line 137
+ line 138
+ line 139
+ line 140
+ line 141
+ line 142
+ line 143
+ line 144
+ line 145
+ line 146
+ line 147
+ line 148
+ line 149
+ line 150
+ line 151
+ line 152
+ line 153
+ line 154
+ line 155
+ line 156
+ line 157
+ line 158
+ line 159
+ line 160
+ line 161
+ line 162
+ line 163
+ line 164
+ line 165
+ line 166
+ line 167
+ line 168
+ line 169
+ line 170
+ line 171
+ line 172
+ line 173
+ line 174
+ line 175
+ line 176
+ line 177
+ line 178
+ line 179
+ line 180
+ line 181
+ line 182
+ line 183
+ line 184
+ line 185
+ line 186
+ line 187
+ line 188
+ line 189
+ line 190
+ line 191
+ line 192
+ line 193
+ line 194
+ line 195
+ line 196
+ line 197
+ line 198
+ line 199
+ line 200
+ line 201
+ line 202
+ line 203
+ line 204
+ line 205
+ line 206
+ line 207
+ line 208
+ line 209
+ line 210
+ line 211
+ line 212
+ line 213
+ line 214
+ line 215
+ line 216
+ line 217
+ line 218
+ line 219
+ line 220
+ line 221
+ line 222
+ line 223
+ line 224
+ line 225
+ line 226
+ line 227
+ line 228
+ line 229
+ line 230
+ line 231
+ line 232
+ line 233
+ line 234
+ line 235
+ line 236
+ line 237
+ line 238
+ line 239
+ line 240
+ line 241
+ line 242
+ line 243
+ line 244
+ line 245
+ line 246
+ line 247
+ line 248
+ line 249
+ line 250
+ line 251
+ line 252
+ line 253
+ line 254
+ line 255
+ line 256
+ line 257
+ line 258
+ line 259
+ line 260
+ line 261
+ line 262
+ line 263
+ line 264
+ line 265
+ line 266
+ line 267
+ line 268
+ line 269
+ line 270
+ line 271
+ line 272
+ line 273
+ line 274
+ line 275
+ line 276
+ line 277
+ line 278
+ line 279
+ line 280
+ line 281
+ line 282
+ line 283
+ line 284
+ line 285
+ line 286
+ line 287
+ line 288
+ line 289
+ line 290
+ line 291
+ line 292
+ line 293
+ line 294
+ line 295
+ line 296
+ line 297
+ line 298
+ line 299
+ line 300
+ line 301
+ line 302
+ line 303
+ line 304
+ line 305
+ line 306
+ line 307
+ line 308
+ line 309
+ line 310
+ line 311
+ line 312
+ line 313
+ line 314
+ line 315
+ line 316
+ line 317
+ line 318
+ line 319
+ line 320
+ line 321
+ line 322
+ line 323
+ line 324
+ line 325
+ line 326
+ line 327
+ line 328
+ line 329
+ line 330
+ line 331
+ line 332
+ line 333
+ line 334
+ line 335
+ line 336
+ line 337
+ line 338
+ line 339
+ line 340
+ line 341
+ line 342
+ line 343
+ line 344
+ line 345
+ line 346
+ line 347
+ line 348
+ line 349
+ line 350
+ line 351
+ line 352
+ line 353
+ line 354
+ line 355
+ line 356
+ line 357
+ line 358
+ line 359
+ line 360
+ line 361
+ line 362
+ line 363
+ line 364
+ line 365
+ line 366
+ line 367
+ line 368
+ line 369
+ line 370
+ line 371
+ line 372
+ line 373
+ line 374
+ line 375
+ line 376
+ line 377
+ line 378
+ line 379
+ line 380
+ line 381
+ line 382
+ line 383
+ line 384
+ line 385
+ line 386
+ line 387
+ line 388
+ line 389
+ line 390
+ line 391
+ line 392
+ line 393
+ line 394
+ line 395
+ line 396
+ line 397
+ line 398
+ line 399
+file 644 big as back
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff ffff 0560 0007 f0ff ff0f 0000  .......`........
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff ffff 0560 0007 f0ff ff0f 0000  .......`........
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4620 2020 2020 2020 2020 2020 0000 0000  F           ....
+ 000e10  0000 0000 0000 e004 2512 0200 0700 0000  ........%.......
+ 000e20  5320 2020 2020 2020 2020 2010 0000 0000  S          .....
+ 000e30  0000 0000 0000 f12c 2512 0300 0000 0000  .......,%.......
+ 000e40  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  736d 616c 6c0d 0a0a 6c69 6e65 2031 0d0a  small...line 1..
+ 001c10  6c69 6e65 2032 0d0a 6c69 6e65 2033 0d0a  line 2..line 3..
+ 001c20  6c69 6e65 2034 0d0a 6c69 6e65 2035 0d0a  line 4..line 5..
+ 001c30  6c69 6e65 2036 0d0a 6c69 6e65 2037 0d0a  line 6..line 7..
+ 001c40  6c69 6e65 2038 0d0a 6c69 6e65 2039 0d0a  line 8..line 9..
+ 001c50  6c69 6e65 2031 300d 0a6c 696e 6520 3131  line 10..line 11
+ 001c60  0d0a 6c69 6e65 2031 320d 0a6c 696e 6520  ..line 12..line 
+ 001c70  3133 0d0a 6c69 6e65 2031 340d 0a6c 696e  13..line 14..lin
+ 001c80  6520 3135 0d0a 6c69 6e65 2031 360d 0a6c  e 15..line 16..l
+ 001c90  696e 6520 3137 0d0a 6c69 6e65 2031 380d  ine 17..line 18.
+ 001ca0  0a6c 696e 6520 3139 0d0a 6c69 6e65 2032  .line 19..line 2
+ 001cb0  300d 0a6c 696e 6520 3231 0d0a 6c69 6e65  0..line 21..line
+ 001cc0  2032 320d 0a6c 696e 6520 3233 0d0a 6c69   22..line 23..li
+ 001cd0  6e65 2032 340d 0a6c 696e 6520 3235 0d0a  ne 24..line 25..
+ 001ce0  6c69 6e65 2032 360d 0a6c 696e 6520 3237  line 26..line 27
+ 001cf0  0d0a 6c69 6e65 2032 380d 0a6c 696e 6520  ..line 28..line 
+ 001d00  3239 0d0a 6c69 6e65 2033 300d 0a6c 696e  29..line 30..lin
+ 001d10  6520 3331 0d0a 6c69 6e65 2033 320d 0a6c  e 31..line 32..l
+ 001d20  696e 6520 3333 0d0a 6c69 6e65 2033 340d  ine 33..line 34.
+ 001d30  0a6c 696e 6520 3335 0d0a 6c69 6e65 2033  .line 35..line 3
+ 001d40  360d 0a6c 696e 6520 3337 0d0a 6c69 6e65  6..line 37..line
+ 001d50  2033 380d 0a6c 696e 6520 3339 0d0a 6c69   38..line 39..li
+ 001d60  6e65 2034 300d 0a6c 696e 6520 3431 0d0a  ne 40..line 41..
+ 001d70  6c69 6e65 2034 320d 0a6c 696e 6520 3433  line 42..line 43
+ 001d80  0d0a 6c69 6e65 2034 340d 0a6c 696e 6520  ..line 44..line 
+ 001d90  3435 0d0a 6c69 6e65 2034 360d 0a6c 696e  45..line 46..lin
+ 001da0  6520 3437 0d0a 6c69 6e65 2034 380d 0a6c  e 47..line 48..l
+ 001db0  696e 6520 3439 0d0a 6c69 6e65 2035 300d  ine 49..line 50.
+ 001dc0  0a6c 696e 6520 3531 0d0a 6c69 6e65 2035  .line 51..line 5
+ 001dd0  320d 0a6c 696e 6520 3533 0d0a 6c69 6e65  2..line 53..line
+ 001de0  2035 340d 0a6c 696e 6520 3535 0d0a 6c69   54..line 55..li
+ 001df0  6e65 2035 360d 0a6c 696e 6520 3537 0d0a  ne 56..line 57..
+ 001e00  6c69 6e65 2035 380d 0a6c 696e 6520 3539  line 58..line 59
+ 001e10  0d0a 6c69 6e65 2036 300d 0a6c 696e 6520  ..line 60..line 
+ 001e20  3631 0d0a 6c69 6e65 2036 320d 0a6c 696e  61..line 62..lin
+ 001e30  6520 3633 0d0a 6c69 6e65 2036 340d 0a6c  e 63..line 64..l
+ 001e40  696e 6520 3635 0d0a 6c69 6e65 2036 360d  ine 65..line 66.
+ 001e50  0a6c 696e 6520 3637 0d0a 6c69 6e65 2036  .line 67..line 6
+ 001e60  380d 0a6c 696e 6520 3639 0d0a 6c69 6e65  8..line 69..line
+ 001e70  2037 300d 0a6c 696e 6520 3731 0d0a 6c69   70..line 71..li
+ 001e80  6e65 2037 320d 0a6c 696e 6520 3733 0d0a  ne 72..line 73..
+ 001e90  6c69 6e65 2037 340d 0a6c 696e 6520 3735  line 74..line 75
+ 001ea0  0d0a 6c69 6e65 2037 360d 0a6c 696e 6520  ..line 76..line 
+ 001eb0  3737 0d0a 6c69 6e65 2037 380d 0a6c 696e  77..line 78..lin
+ 001ec0  6520 3739 0d0a 6c69 6e65 2038 300d 0a6c  e 79..line 80..l
+ 001ed0  696e 6520 3831 0d0a 6c69 6e65 2038 320d  ine 81..line 82.
+ 001ee0  0a6c 696e 6520 3833 0d0a 6c69 6e65 2038  .line 83..line 8
+ 001ef0  340d 0a6c 696e 6520 3835 0d0a 6c69 6e65  4..line 85..line
+ 001f00  2038 360d 0a6c 696e 6520 3837 0d0a 6c69   86..line 87..li
+ 001f10  6e65 2038 380d 0a6c 696e 6520 3839 0d0a  ne 88..line 89..
+ 001f20  6c69 6e65 2039 300d 0a6c 696e 6520 3931  line 90..line 91
+ 001f30  0d0a 6c69 6e65 2039 320d 0a6c 696e 6520  ..line 92..line 
+ 001f40  3933 0d0a 6c69 6e65 2039 340d 0a6c 696e  93..line 94..lin
+ 001f50  6520 3935 0d0a 6c69 6e65 2039 360d 0a6c  e 95..line 96..l
+ 001f60  696e 6520 3937 0d0a 6c69 6e65 2039 380d  ine 97..line 98.
+ 001f70  0a6c 696e 6520 3939 0d0a 6c69 6e65 2031  .line 99..line 1
+ 001f80  3030 0d0a 6c69 6e65 2031 3031 0d0a 6c69  00..line 101..li
+ 001f90  6e65 2031 3032 0d0a 6c69 6e65 2031 3033  ne 102..line 103
+ 001fa0  0d0a 6c69 6e65 2031 3034 0d0a 6c69 6e65  ..line 104..line
+ 001fb0  2031 3035 0d0a 6c69 6e65 2031 3036 0d0a   105..line 106..
+ 001fc0  6c69 6e65 2031 3037 0d0a 6c69 6e65 2031  line 107..line 1
+ 001fd0  3038 0d0a 6c69 6e65 2031 3039 0d0a 6c69  08..line 109..li
+ 001fe0  6e65 2031 3130 0d0a 6c69 6e65 2031 3131  ne 110..line 111
+ 001ff0  0d0a 6c69 6e65 2031 3132 0d0a 6c69 6e65  ..line 112..line
+ 002000  2e20 2020 2020 2020 2020 2010 0000 0000  .          .....
+ 002010  0000 0000 0000 f12c 2560 0300 0000 0000  .......,%`......
+ 002020  2e2e 2020 2020 2020 2020 2010 0000 0000  ..         .....
+ 002030  0000 0000 0000 f12c 2560 0000 0000 0000  .......,%`......
+ 002040  4249 4720 2020 2020 2020 2020 0000 0000  BIG         ....
+ 002050  0000 0000 0000 e004 2512 0400 320f 0000  ........%...2...
+ 002060  534d 414c 4c20 2020 2020 2020 0000 0000  SMALL       ....
+ 002070  0000 0000 0000 e004 2512 0800 0700 0000  ........%.......
+ 002080  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 002400  6c69 6e65 2030 0d0a 6c69 6e65 2031 0d0a  line 0..line 1..
+ 002410  6c69 6e65 2032 0d0a 6c69 6e65 2033 0d0a  line 2..line 3..
+ 002420  6c69 6e65 2034 0d0a 6c69 6e65 2035 0d0a  line 4..line 5..
+ 002430  6c69 6e65 2036 0d0a 6c69 6e65 2037 0d0a  line 6..line 7..
+ 002440  6c69 6e65 2038 0d0a 6c69 6e65 2039 0d0a  line 8..line 9..
+ 002450  6c69 6e65 2031 300d 0a6c 696e 6520 3131  line 10..line 11
+ 002460  0d0a 6c69 6e65 2031 320d 0a6c 696e 6520  ..line 12..line 
+ 002470  3133 0d0a 6c69 6e65 2031 340d 0a6c 696e  13..line 14..lin
+ 002480  6520 3135 0d0a 6c69 6e65 2031 360d 0a6c  e 15..line 16..l
+ 002490  696e 6520 3137 0d0a 6c69 6e65 2031 380d  ine 17..line 18.
+ 0024a0  0a6c 696e 6520 3139 0d0a 6c69 6e65 2032  .line 19..line 2
+ 0024b0  300d 0a6c 696e 6520 3231 0d0a 6c69 6e65  0..line 21..line
+ 0024c0  2032 320d 0a6c 696e 6520 3233 0d0a 6c69   22..line 23..li
+ 0024d0  6e65 2032 340d 0a6c 696e 6520 3235 0d0a  ne 24..line 25..
+ 0024e0  6c69 6e65 2032 360d 0a6c 696e 6520 3237  line 26..line 27
+ 0024f0  0d0a 6c69 6e65 2032 380d 0a6c 696e 6520  ..line 28..line 
+ 002500  3239 0d0a 6c69 6e65 2033 300d 0a6c 696e  29..line 30..lin
+ 002510  6520 3331 0d0a 6c69 6e65 2033 320d 0a6c  e 31..line 32..l
+ 002520  696e 6520 3333 0d0a 6c69 6e65 2033 340d  ine 33..line 34.
+ 002530  0a6c 696e 6520 3335 0d0a 6c69 6e65 2033  .line 35..line 3
+ 002540  360d 0a6c 696e 6520 3337 0d0a 6c69 6e65  6..line 37..line
+ 002550  2033 380d 0a6c 696e 6520 3339 0d0a 6c69   38..line 39..li
+ 002560  6e65 2034 300d 0a6c 696e 6520 3431 0d0a  ne 40..line 41..
+ 002570  6c69 6e65 2034 320d 0a6c 696e 6520 3433  line 42..line 43
+ 002580  0d0a 6c69 6e65 2034 340d 0a6c 696e 6520  ..line 44..line 
+ 002590  3435 0d0a 6c69 6e65 2034 360d 0a6c 696e  45..line 46..lin
+ 0025a0  6520 3437 0d0a 6c69 6e65 2034 380d 0a6c  e 47..line 48..l
+ 0025b0  696e 6520 3439 0d0a 6c69 6e65 2035 300d  ine 49..line 50.
+ 0025c0  0a6c 696e 6520 3531 0d0a 6c69 6e65 2035  .line 51..line 5
+ 0025d0  320d 0a6c 696e 6520 3533 0d0a 6c69 6e65  2..line 53..line
+ 0025e0  2035 340d 0a6c 696e 6520 3535 0d0a 6c69   54..line 55..li
+ 0025f0  6e65 2035 360d 0a6c 696e 6520 3537 0d0a  ne 56..line 57..
+ 002600  6c69 6e65 2035 380d 0a6c 696e 6520 3539  line 58..line 59
+ 002610  0d0a 6c69 6e65 2036 300d 0a6c 696e 6520  ..line 60..line 
+ 002620  3631 0d0a 6c69 6e65 2036 320d 0a6c 696e  61..line 62..lin
+ 002630  6520 3633 0d0a 6c69 6e65 2036 340d 0a6c  e 63..line 64..l
+ 002640  696e 6520 3635 0d0a 6c69 6e65 2036 360d  ine 65..line 66.
+ 002650  0a6c 696e 6520 3637 0d0a 6c69 6e65 2036  .line 67..line 6
+ 002660  380d 0a6c 696e 6520 3639 0d0a 6c69 6e65  8..line 69..line
+ 002670  2037 300d 0a6c 696e 6520 3731 0d0a 6c69   70..line 71..li
+ 002680  6e65 2037 320d 0a6c 696e 6520 3733 0d0a  ne 72..line 73..
+ 002690  6c69 6e65 2037 340d 0a6c 696e 6520 3735  line 74..line 75
+ 0026a0  0d0a 6c69 6e65 2037 360d 0a6c 696e 6520  ..line 76..line 
+ 0026b0  3737 0d0a 6c69 6e65 2037 380d 0a6c 696e  77..line 78..lin
+ 0026c0  6520 3739 0d0a 6c69 6e65 2038 300d 0a6c  e 79..line 80..l
+ 0026d0  696e 6520 3831 0d0a 6c69 6e65 2038 320d  ine 81..line 82.
+ 0026e0  0a6c 696e 6520 3833 0d0a 6c69 6e65 2038  .line 83..line 8
+ 0026f0  340d 0a6c 696e 6520 3835 0d0a 6c69 6e65  4..line 85..line
+ 002700  2038 360d 0a6c 696e 6520 3837 0d0a 6c69   86..line 87..li
+ 002710  6e65 2038 380d 0a6c 696e 6520 3839 0d0a  ne 88..line 89..
+ 002720  6c69 6e65 2039 300d 0a6c 696e 6520 3931  line 90..line 91
+ 002730  0d0a 6c69 6e65 2039 320d 0a6c 696e 6520  ..line 92..line 
+ 002740  3933 0d0a 6c69 6e65 2039 340d 0a6c 696e  93..line 94..lin
+ 002750  6520 3935 0d0a 6c69 6e65 2039 360d 0a6c  e 95..line 96..l
+ 002760  696e 6520 3937 0d0a 6c69 6e65 2039 380d  ine 97..line 98.
+ 002770  0a6c 696e 6520 3939 0d0a 6c69 6e65 2031  .line 99..line 1
+ 002780  3030 0d0a 6c69 6e65 2031 3031 0d0a 6c69  00..line 101..li
+ 002790  6e65 2031 3032 0d0a 6c69 6e65 2031 3033  ne 102..line 103
+ 0027a0  0d0a 6c69 6e65 2031 3034 0d0a 6c69 6e65  ..line 104..line
+ 0027b0  2031 3035 0d0a 6c69 6e65 2031 3036 0d0a   105..line 106..
+ 0027c0  6c69 6e65 2031 3037 0d0a 6c69 6e65 2031  line 107..line 1
+ 0027d0  3038 0d0a 6c69 6e65 2031 3039 0d0a 6c69  08..line 109..li
+ 0027e0  6e65 2031 3130 0d0a 6c69 6e65 2031 3131  ne 110..line 111
+ 0027f0  0d0a 6c69 6e65 2031 3132 0d0a 6c69 6e65  ..line 112..line
+ 002800  2031 3133 0d0a 6c69 6e65 2031 3134 0d0a   113..line 114..
+ 002810  6c69 6e65 2031 3135 0d0a 6c69 6e65 2031  line 115..line 1
+ 002820  3136 0d0a 6c69 6e65 2031 3137 0d0a 6c69  16..line 117..li
+ 002830  6e65 2031 3138 0d0a 6c69 6e65 2031 3139  ne 118..line 119
+ 002840  0d0a 6c69 6e65 2031 3230 0d0a 6c69 6e65  ..line 120..line
+ 002850  2031 3231 0d0a 6c69 6e65 2031 3232 0d0a   121..line 122..
+ 002860  6c69 6e65 2031 3233 0d0a 6c69 6e65 2031  line 123..line 1
+ 002870  3234 0d0a 6c69 6e65 2031 3235 0d0a 6c69  24..line 125..li
+ 002880  6e65 2031 3236 0d0a 6c69 6e65 2031 3237  ne 126..line 127
+ 002890  0d0a 6c69 6e65 2031 3238 0d0a 6c69 6e65  ..line 128..line
+ 0028a0  2031 3239 0d0a 6c69 6e65 2031 3330 0d0a   129..line 130..
+ 0028b0  6c69 6e65 2031 3331 0d0a 6c69 6e65 2031  line 131..line 1
+ 0028c0  3332 0d0a 6c69 6e65 2031 3333 0d0a 6c69  32..line 133..li
+ 0028d0  6e65 2031 3334 0d0a 6c69 6e65 2031 3335  ne 134..line 135
+ 0028e0  0d0a 6c69 6e65 2031 3336 0d0a 6c69 6e65  ..line 136..line
+ 0028f0  2031 3337 0d0a 6c69 6e65 2031 3338 0d0a   137..line 138..
+ 002900  6c69 6e65 2031 3339 0d0a 6c69 6e65 2031  line 139..line 1
+ 002910  3430 0d0a 6c69 6e65 2031 3431 0d0a 6c69  40..line 141..li
+ 002920  6e65 2031 3432 0d0a 6c69 6e65 2031 3433  ne 142..line 143
+ 002930  0d0a 6c69 6e65 2031 3434 0d0a 6c69 6e65  ..line 144..line
+ 002940  2031 3435 0d0a 6c69 6e65 2031 3436 0d0a   145..line 146..
+ 002950  6c69 6e65 2031 3437 0d0a 6c69 6e65 2031  line 147..line 1
+ 002960  3438 0d0a 6c69 6e65 2031 3439 0d0a 6c69  48..line 149..li
+ 002970  6e65 2031 3530 0d0a 6c69 6e65 2031 3531  ne 150..line 151
+ 002980  0d0a 6c69 6e65 2031 3532 0d0a 6c69 6e65  ..line 152..line
+ 002990  2031 3533 0d0a 6c69 6e65 2031 3534 0d0a   153..line 154..
+ 0029a0  6c69 6e65 2031 3535 0d0a 6c69 6e65 2031  line 155..line 1
+ 0029b0  3536 0d0a 6c69 6e65 2031 3537 0d0a 6c69  56..line 157..li
+ 0029c0  6e65 2031 3538 0d0a 6c69 6e65 2031 3539  ne 158..line 159
+ 0029d0  0d0a 6c69 6e65 2031 3630 0d0a 6c69 6e65  ..line 160..line
+ 0029e0  2031 3631 0d0a 6c69 6e65 2031 3632 0d0a   161..line 162..
+ 0029f0  6c69 6e65 2031 3633 0d0a 6c69 6e65 2031  line 163..line 1
+ 002a00  3634 0d0a 6c69 6e65 2031 3635 0d0a 6c69  64..line 165..li
+ 002a10  6e65 2031 3636 0d0a 6c69 6e65 2031 3637  ne 166..line 167
+ 002a20  0d0a 6c69 6e65 2031 3638 0d0a 6c69 6e65  ..line 168..line
+ 002a30  2031 3639 0d0a 6c69 6e65 2031 3730 0d0a   169..line 170..
+ 002a40  6c69 6e65 2031 3731 0d0a 6c69 6e65 2031  line 171..line 1
+ 002a50  3732 0d0a 6c69 6e65 2031 3733 0d0a 6c69  72..line 173..li
+ 002a60  6e65 2031 3734 0d0a 6c69 6e65 2031 3735  ne 174..line 175
+ 002a70  0d0a 6c69 6e65 2031 3736 0d0a 6c69 6e65  ..line 176..line
+ 002a80  2031 3737 0d0a 6c69 6e65 2031 3738 0d0a   177..line 178..
+ 002a90  6c69 6e65 2031 3739 0d0a 6c69 6e65 2031  line 179..line 1
+ 002aa0  3830 0d0a 6c69 6e65 2031 3831 0d0a 6c69  80..line 181..li
+ 002ab0  6e65 2031 3832 0d0a 6c69 6e65 2031 3833  ne 182..line 183
+ 002ac0  0d0a 6c69 6e65 2031 3834 0d0a 6c69 6e65  ..line 184..line
+ 002ad0  2031 3835 0d0a 6c69 6e65 2031 3836 0d0a   185..line 186..
+ 002ae0  6c69 6e65 2031 3837 0d0a 6c69 6e65 2031  line 187..line 1
+ 002af0  3838 0d0a 6c69 6e65 2031 3839 0d0a 6c69  88..line 189..li
+ 002b00  6e65 2031 3930 0d0a 6c69 6e65 2031 3931  ne 190..line 191
+ 002b10  0d0a 6c69 6e65 2031 3932 0d0a 6c69 6e65  ..line 192..line
+ 002b20  2031 3933 0d0a 6c69 6e65 2031 3934 0d0a   193..line 194..
+ 002b30  6c69 6e65 2031 3935 0d0a 6c69 6e65 2031  line 195..line 1
+ 002b40  3936 0d0a 6c69 6e65 2031 3937 0d0a 6c69  96..line 197..li
+ 002b50  6e65 2031 3938 0d0a 6c69 6e65 2031 3939  ne 198..line 199
+ 002b60  0d0a 6c69 6e65 2032 3030 0d0a 6c69 6e65  ..line 200..line
+ 002b70  2032 3031 0d0a 6c69 6e65 2032 3032 0d0a   201..line 202..
+ 002b80  6c69 6e65 2032 3033 0d0a 6c69 6e65 2032  line 203..line 2
+ 002b90  3034 0d0a 6c69 6e65 2032 3035 0d0a 6c69  04..line 205..li
+ 002ba0  6e65 2032 3036 0d0a 6c69 6e65 2032 3037  ne 206..line 207
+ 002bb0  0d0a 6c69 6e65 2032 3038 0d0a 6c69 6e65  ..line 208..line
+ 002bc0  2032 3039 0d0a 6c69 6e65 2032 3130 0d0a   209..line 210..
+ 002bd0  6c69 6e65 2032 3131 0d0a 6c69 6e65 2032  line 211..line 2
+ 002be0  3132 0d0a 6c69 6e65 2032 3133 0d0a 6c69  12..line 213..li
+ 002bf0  6e65 2032 3134 0d0a 6c69 6e65 2032 3135  ne 214..line 215
+ 002c00  0d0a 6c69 6e65 2032 3136 0d0a 6c69 6e65  ..line 216..line
+ 002c10  2032 3137 0d0a 6c69 6e65 2032 3138 0d0a   217..line 218..
+ 002c20  6c69 6e65 2032 3139 0d0a 6c69 6e65 2032  line 219..line 2
+ 002c30  3230 0d0a 6c69 6e65 2032 3231 0d0a 6c69  20..line 221..li
+ 002c40  6e65 2032 3232 0d0a 6c69 6e65 2032 3233  ne 222..line 223
+ 002c50  0d0a 6c69 6e65 2032 3234 0d0a 6c69 6e65  ..line 224..line
+ 002c60  2032 3235 0d0a 6c69 6e65 2032 3236 0d0a   225..line 226..
+ 002c70  6c69 6e65 2032 3237 0d0a 6c69 6e65 2032  line 227..line 2
+ 002c80  3238 0d0a 6c69 6e65 2032 3239 0d0a 6c69  28..line 229..li
+ 002c90  6e65 2032 3330 0d0a 6c69 6e65 2032 3331  ne 230..line 231
+ 002ca0  0d0a 6c69 6e65 2032 3332 0d0a 6c69 6e65  ..line 232..line
+ 002cb0  2032 3333 0d0a 6c69 6e65 2032 3334 0d0a   233..line 234..
+ 002cc0  6c69 6e65 2032 3335 0d0a 6c69 6e65 2032  line 235..line 2
+ 002cd0  3336 0d0a 6c69 6e65 2032 3337 0d0a 6c69  36..line 237..li
+ 002ce0  6e65 2032 3338 0d0a 6c69 6e65 2032 3339  ne 238..line 239
+ 002cf0  0d0a 6c69 6e65 2032 3430 0d0a 6c69 6e65  ..line 240..line
+ 002d00  2032 3431 0d0a 6c69 6e65 2032 3432 0d0a   241..line 242..
+ 002d10  6c69 6e65 2032 3433 0d0a 6c69 6e65 2032  line 243..line 2
+ 002d20  3434 0d0a 6c69 6e65 2032 3435 0d0a 6c69  44..line 245..li
+ 002d30  6e65 2032 3436 0d0a 6c69 6e65 2032 3437  ne 246..line 247
+ 002d40  0d0a 6c69 6e65 2032 3438 0d0a 6c69 6e65  ..line 248..line
+ 002d50  2032 3439 0d0a 6c69 6e65 2032 3530 0d0a   249..line 250..
+ 002d60  6c69 6e65 2032 3531 0d0a 6c69 6e65 2032  line 251..line 2
+ 002d70  3532 0d0a 6c69 6e65 2032 3533 0d0a 6c69  52..line 253..li
+ 002d80  6e65 2032 3534 0d0a 6c69 6e65 2032 3535  ne 254..line 255
+ 002d90  0d0a 6c69 6e65 2032 3536 0d0a 6c69 6e65  ..line 256..line
+ 002da0  2032 3537 0d0a 6c69 6e65 2032 3538 0d0a   257..line 258..
+ 002db0  6c69 6e65 2032 3539 0d0a 6c69 6e65 2032  line 259..line 2
+ 002dc0  3630 0d0a 6c69 6e65 2032 3631 0d0a 6c69  60..line 261..li
+ 002dd0  6e65 2032 3632 0d0a 6c69 6e65 2032 3633  ne 262..line 263
+ 002de0  0d0a 6c69 6e65 2032 3634 0d0a 6c69 6e65  ..line 264..line
+ 002df0  2032 3635 0d0a 6c69 6e65 2032 3636 0d0a   265..line 266..
+ 002e00  6c69 6e65 2032 3637 0d0a 6c69 6e65 2032  line 267..line 2
+ 002e10  3638 0d0a 6c69 6e65 2032 3639 0d0a 6c69  68..line 269..li
+ 002e20  6e65 2032 3730 0d0a 6c69 6e65 2032 3731  ne 270..line 271
+ 002e30  0d0a 6c69 6e65 2032 3732 0d0a 6c69 6e65  ..line 272..line
+ 002e40  2032 3733 0d0a 6c69 6e65 2032 3734 0d0a   273..line 274..
+ 002e50  6c69 6e65 2032 3735 0d0a 6c69 6e65 2032  line 275..line 2
+ 002e60  3736 0d0a 6c69 6e65 2032 3737 0d0a 6c69  76..line 277..li
+ 002e70  6e65 2032 3738 0d0a 6c69 6e65 2032 3739  ne 278..line 279
+ 002e80  0d0a 6c69 6e65 2032 3830 0d0a 6c69 6e65  ..line 280..line
+ 002e90  2032 3831 0d0a 6c69 6e65 2032 3832 0d0a   281..line 282..
+ 002ea0  6c69 6e65 2032 3833 0d0a 6c69 6e65 2032  line 283..line 2
+ 002eb0  3834 0d0a 6c69 6e65 2032 3835 0d0a 6c69  84..line 285..li
+ 002ec0  6e65 2032 3836 0d0a 6c69 6e65 2032 3837  ne 286..line 287
+ 002ed0  0d0a 6c69 6e65 2032 3838 0d0a 6c69 6e65  ..line 288..line
+ 002ee0  2032 3839 0d0a 6c69 6e65 2032 3930 0d0a   289..line 290..
+ 002ef0  6c69 6e65 2032 3931 0d0a 6c69 6e65 2032  line 291..line 2
+ 002f00  3932 0d0a 6c69 6e65 2032 3933 0d0a 6c69  92..line 293..li
+ 002f10  6e65 2032 3934 0d0a 6c69 6e65 2032 3935  ne 294..line 295
+ 002f20  0d0a 6c69 6e65 2032 3936 0d0a 6c69 6e65  ..line 296..line
+ 002f30  2032 3937 0d0a 6c69 6e65 2032 3938 0d0a   297..line 298..
+ 002f40  6c69 6e65 2032 3939 0d0a 6c69 6e65 2033  line 299..line 3
+ 002f50  3030 0d0a 6c69 6e65 2033 3031 0d0a 6c69  00..line 301..li
+ 002f60  6e65 2033 3032 0d0a 6c69 6e65 2033 3033  ne 302..line 303
+ 002f70  0d0a 6c69 6e65 2033 3034 0d0a 6c69 6e65  ..line 304..line
+ 002f80  2033 3035 0d0a 6c69 6e65 2033 3036 0d0a   305..line 306..
+ 002f90  6c69 6e65 2033 3037 0d0a 6c69 6e65 2033  line 307..line 3
+ 002fa0  3038 0d0a 6c69 6e65 2033 3039 0d0a 6c69  08..line 309..li
+ 002fb0  6e65 2033 3130 0d0a 6c69 6e65 2033 3131  ne 310..line 311
+ 002fc0  0d0a 6c69 6e65 2033 3132 0d0a 6c69 6e65  ..line 312..line
+ 002fd0  2033 3133 0d0a 6c69 6e65 2033 3134 0d0a   313..line 314..
+ 002fe0  6c69 6e65 2033 3135 0d0a 6c69 6e65 2033  line 315..line 3
+ 002ff0  3136 0d0a 6c69 6e65 2033 3137 0d0a 6c69  16..line 317..li
+ 003000  6e65 2033 3138 0d0a 6c69 6e65 2033 3139  ne 318..line 319
+ 003010  0d0a 6c69 6e65 2033 3230 0d0a 6c69 6e65  ..line 320..line
+ 003020  2033 3231 0d0a 6c69 6e65 2033 3232 0d0a   321..line 322..
+ 003030  6c69 6e65 2033 3233 0d0a 6c69 6e65 2033  line 323..line 3
+ 003040  3234 0d0a 6c69 6e65 2033 3235 0d0a 6c69  24..line 325..li
+ 003050  6e65 2033 3236 0d0a 6c69 6e65 2033 3237  ne 326..line 327
+ 003060  0d0a 6c69 6e65 2033 3238 0d0a 6c69 6e65  ..line 328..line
+ 003070  2033 3239 0d0a 6c69 6e65 2033 3330 0d0a   329..line 330..
+ 003080  6c69 6e65 2033 3331 0d0a 6c69 6e65 2033  line 331..line 3
+ 003090  3332 0d0a 6c69 6e65 2033 3333 0d0a 6c69  32..line 333..li
+ 0030a0  6e65 2033 3334 0d0a 6c69 6e65 2033 3335  ne 334..line 335
+ 0030b0  0d0a 6c69 6e65 2033 3336 0d0a 6c69 6e65  ..line 336..line
+ 0030c0  2033 3337 0d0a 6c69 6e65 2033 3338 0d0a   337..line 338..
+ 0030d0  6c69 6e65 2033 3339 0d0a 6c69 6e65 2033  line 339..line 3
+ 0030e0  3430 0d0a 6c69 6e65 2033 3431 0d0a 6c69  40..line 341..li
+ 0030f0  6e65 2033 3432 0d0a 6c69 6e65 2033 3433  ne 342..line 343
+ 003100  0d0a 6c69 6e65 2033 3434 0d0a 6c69 6e65  ..line 344..line
+ 003110  2033 3435 0d0a 6c69 6e65 2033 3436 0d0a   345..line 346..
+ 003120  6c69 6e65 2033 3437 0d0a 6c69 6e65 2033  line 347..line 3
+ 003130  3438 0d0a 6c69 6e65 2033 3439 0d0a 6c69  48..line 349..li
+ 003140  6e65 2033 3530 0d0a 6c69 6e65 2033 3531  ne 350..line 351
+ 003150  0d0a 6c69 6e65 2033 3532 0d0a 6c69 6e65  ..line 352..line
+ 003160  2033 3533 0d0a 6c69 6e65 2033 3534 0d0a   353..line 354..
+ 003170  6c69 6e65 2033 3535 0d0a 6c69 6e65 2033  line 355..line 3
+ 003180  3536 0d0a 6c69 6e65 2033 3537 0d0a 6c69  56..line 357..li
+ 003190  6e65 2033 3538 0d0a 6c69 6e65 2033 3539  ne 358..line 359
+ 0031a0  0d0a 6c69 6e65 2033 3630 0d0a 6c69 6e65  ..line 360..line
+ 0031b0  2033 3631 0d0a 6c69 6e65 2033 3632 0d0a   361..line 362..
+ 0031c0  6c69 6e65 2033 3633 0d0a 6c69 6e65 2033  line 363..line 3
+ 0031d0  3634 0d0a 6c69 6e65 2033 3635 0d0a 6c69  64..line 365..li
+ 0031e0  6e65 2033 3636 0d0a 6c69 6e65 2033 3637  ne 366..line 367
+ 0031f0  0d0a 6c69 6e65 2033 3638 0d0a 6c69 6e65  ..line 368..line
+ 003200  2033 3639 0d0a 6c69 6e65 2033 3730 0d0a   369..line 370..
+ 003210  6c69 6e65 2033 3731 0d0a 6c69 6e65 2033  line 371..line 3
+ 003220  3732 0d0a 6c69 6e65 2033 3733 0d0a 6c69  72..line 373..li
+ 003230  6e65 2033 3734 0d0a 6c69 6e65 2033 3735  ne 374..line 375
+ 003240  0d0a 6c69 6e65 2033 3736 0d0a 6c69 6e65  ..line 376..line
+ 003250  2033 3737 0d0a 6c69 6e65 2033 3738 0d0a   377..line 378..
+ 003260  6c69 6e65 2033 3739 0d0a 6c69 6e65 2033  line 379..line 3
+ 003270  3830 0d0a 6c69 6e65 2033 3831 0d0a 6c69  80..line 381..li
+ 003280  6e65 2033 3832 0d0a 6c69 6e65 2033 3833  ne 382..line 383
+ 003290  0d0a 6c69 6e65 2033 3834 0d0a 6c69 6e65  ..line 384..line
+ 0032a0  2033 3835 0d0a 6c69 6e65 2033 3836 0d0a   385..line 386..
+ 0032b0  6c69 6e65 2033 3837 0d0a 6c69 6e65 2033  line 387..line 3
+ 0032c0  3838 0d0a 6c69 6e65 2033 3839 0d0a 6c69  88..line 389..li
+ 0032d0  6e65 2033 3930 0d0a 6c69 6e65 2033 3931  ne 390..line 391
+ 0032e0  0d0a 6c69 6e65 2033 3932 0d0a 6c69 6e65  ..line 392..line
+ 0032f0  2033 3933 0d0a 6c69 6e65 2033 3934 0d0a   393..line 394..
+ 003300  6c69 6e65 2033 3935 0d0a 6c69 6e65 2033  line 395..line 3
+ 003310  3936 0d0a 6c69 6e65 2033 3937 0d0a 6c69  96..line 397..li
+ 003320  6e65 2033 3938 0d0a 6c69 6e65 2033 3939  ne 398..line 399
+ 003330  0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ 003340  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 003400  736d 616c 6c0d 0ae5 e5e5 e5e5 e5e5 e5e5  small...........
+ 003410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 small
+ small
+file 644 y as given
+== root-full (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=2
+ -- stderr
+ doscp: Schreibfehler in /dev/rfd1
+host 5: exit=0
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000210  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ *
+ 0002a0  ffff ffff ffff ffff ffff ff00 0000 0000  ................
+ 0002b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000810  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ *
+ 0008a0  ffff ffff ffff ffff ffff ff00 0000 0000  ................
+ 0008b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4831 2020 2020 2020 2020 2020 0000 0000  H1          ....
+ 000e10  0000 0000 0000 e004 2512 0200 0300 0000  ........%.......
+ 000e20  4832 2020 2020 2020 2020 2020 0000 0000  H2          ....
+ 000e30  0000 0000 0000 e004 2512 0300 0300 0000  ........%.......
+ 000e40  4833 2020 2020 2020 2020 2020 0000 0000  H3          ....
+ 000e50  0000 0000 0000 e004 2512 0400 0300 0000  ........%.......
+ 000e60  4834 2020 2020 2020 2020 2020 0000 0000  H4          ....
+ 000e70  0000 0000 0000 e004 2512 0500 0300 0000  ........%.......
+ 000e80  4835 2020 2020 2020 2020 2020 0000 0000  H5          ....
+ 000e90  0000 0000 0000 e004 2512 0600 0300 0000  ........%.......
+ 000ea0  4836 2020 2020 2020 2020 2020 0000 0000  H6          ....
+ 000eb0  0000 0000 0000 e004 2512 0700 0300 0000  ........%.......
+ 000ec0  4837 2020 2020 2020 2020 2020 0000 0000  H7          ....
+ 000ed0  0000 0000 0000 e004 2512 0800 0300 0000  ........%.......
+ 000ee0  4838 2020 2020 2020 2020 2020 0000 0000  H8          ....
+ 000ef0  0000 0000 0000 e004 2512 0900 0300 0000  ........%.......
+ 000f00  4839 2020 2020 2020 2020 2020 0000 0000  H9          ....
+ 000f10  0000 0000 0000 e004 2512 0a00 0300 0000  ........%.......
+ 000f20  4831 3020 2020 2020 2020 2020 0000 0000  H10         ....
+ 000f30  0000 0000 0000 e004 2512 0b00 0400 0000  ........%.......
+ 000f40  4831 3120 2020 2020 2020 2020 0000 0000  H11         ....
+ 000f50  0000 0000 0000 e004 2512 0c00 0400 0000  ........%.......
+ 000f60  4831 3220 2020 2020 2020 2020 0000 0000  H12         ....
+ 000f70  0000 0000 0000 e004 2512 0d00 0400 0000  ........%.......
+ 000f80  4831 3320 2020 2020 2020 2020 0000 0000  H13         ....
+ 000f90  0000 0000 0000 e004 2512 0e00 0400 0000  ........%.......
+ 000fa0  4831 3420 2020 2020 2020 2020 0000 0000  H14         ....
+ 000fb0  0000 0000 0000 e004 2512 0f00 0400 0000  ........%.......
+ 000fc0  4831 3520 2020 2020 2020 2020 0000 0000  H15         ....
+ 000fd0  0000 0000 0000 e004 2512 1000 0400 0000  ........%.......
+ 000fe0  4831 3620 2020 2020 2020 2020 0000 0000  H16         ....
+ 000ff0  0000 0000 0000 e004 2512 1100 0400 0000  ........%.......
+ 001000  4831 3720 2020 2020 2020 2020 0000 0000  H17         ....
+ 001010  0000 0000 0000 e004 2512 1200 0400 0000  ........%.......
+ 001020  4831 3820 2020 2020 2020 2020 0000 0000  H18         ....
+ 001030  0000 0000 0000 e004 2512 1300 0400 0000  ........%.......
+ 001040  4831 3920 2020 2020 2020 2020 0000 0000  H19         ....
+ 001050  0000 0000 0000 e004 2512 1400 0400 0000  ........%.......
+ 001060  4832 3020 2020 2020 2020 2020 0000 0000  H20         ....
+ 001070  0000 0000 0000 e004 2512 1500 0400 0000  ........%.......
+ 001080  4832 3120 2020 2020 2020 2020 0000 0000  H21         ....
+ 001090  0000 0000 0000 e004 2512 1600 0400 0000  ........%.......
+ 0010a0  4832 3220 2020 2020 2020 2020 0000 0000  H22         ....
+ 0010b0  0000 0000 0000 e004 2512 1700 0400 0000  ........%.......
+ 0010c0  4832 3320 2020 2020 2020 2020 0000 0000  H23         ....
+ 0010d0  0000 0000 0000 e004 2512 1800 0400 0000  ........%.......
+ 0010e0  4832 3420 2020 2020 2020 2020 0000 0000  H24         ....
+ 0010f0  0000 0000 0000 e004 2512 1900 0400 0000  ........%.......
+ 001100  4832 3520 2020 2020 2020 2020 0000 0000  H25         ....
+ 001110  0000 0000 0000 e004 2512 1a00 0400 0000  ........%.......
+ 001120  4832 3620 2020 2020 2020 2020 0000 0000  H26         ....
+ 001130  0000 0000 0000 e004 2512 1b00 0400 0000  ........%.......
+ 001140  4832 3720 2020 2020 2020 2020 0000 0000  H27         ....
+ 001150  0000 0000 0000 e004 2512 1c00 0400 0000  ........%.......
+ 001160  4832 3820 2020 2020 2020 2020 0000 0000  H28         ....
+ 001170  0000 0000 0000 e004 2512 1d00 0400 0000  ........%.......
+ 001180  4832 3920 2020 2020 2020 2020 0000 0000  H29         ....
+ 001190  0000 0000 0000 e004 2512 1e00 0400 0000  ........%.......
+ 0011a0  4833 3020 2020 2020 2020 2020 0000 0000  H30         ....
+ 0011b0  0000 0000 0000 e004 2512 1f00 0400 0000  ........%.......
+ 0011c0  4833 3120 2020 2020 2020 2020 0000 0000  H31         ....
+ 0011d0  0000 0000 0000 e004 2512 2000 0400 0000  ........%. .....
+ 0011e0  4833 3220 2020 2020 2020 2020 0000 0000  H32         ....
+ 0011f0  0000 0000 0000 e004 2512 2100 0400 0000  ........%.!.....
+ 001200  4833 3320 2020 2020 2020 2020 0000 0000  H33         ....
+ 001210  0000 0000 0000 e004 2512 2200 0400 0000  ........%.".....
+ 001220  4833 3420 2020 2020 2020 2020 0000 0000  H34         ....
+ 001230  0000 0000 0000 e004 2512 2300 0400 0000  ........%.#.....
+ 001240  4833 3520 2020 2020 2020 2020 0000 0000  H35         ....
+ 001250  0000 0000 0000 e004 2512 2400 0400 0000  ........%.$.....
+ 001260  4833 3620 2020 2020 2020 2020 0000 0000  H36         ....
+ 001270  0000 0000 0000 e004 2512 2500 0400 0000  ........%.%.....
+ 001280  4833 3720 2020 2020 2020 2020 0000 0000  H37         ....
+ 001290  0000 0000 0000 e004 2512 2600 0400 0000  ........%.&.....
+ 0012a0  4833 3820 2020 2020 2020 2020 0000 0000  H38         ....
+ 0012b0  0000 0000 0000 e004 2512 2700 0400 0000  ........%.'.....
+ 0012c0  4833 3920 2020 2020 2020 2020 0000 0000  H39         ....
+ 0012d0  0000 0000 0000 e004 2512 2800 0400 0000  ........%.(.....
+ 0012e0  4834 3020 2020 2020 2020 2020 0000 0000  H40         ....
+ 0012f0  0000 0000 0000 e004 2512 2900 0400 0000  ........%.).....
+ 001300  4834 3120 2020 2020 2020 2020 0000 0000  H41         ....
+ 001310  0000 0000 0000 e004 2512 2a00 0400 0000  ........%.*.....
+ 001320  4834 3220 2020 2020 2020 2020 0000 0000  H42         ....
+ 001330  0000 0000 0000 e004 2512 2b00 0400 0000  ........%.+.....
+ 001340  4834 3320 2020 2020 2020 2020 0000 0000  H43         ....
+ 001350  0000 0000 0000 e004 2512 2c00 0400 0000  ........%.,.....
+ 001360  4834 3420 2020 2020 2020 2020 0000 0000  H44         ....
+ 001370  0000 0000 0000 e004 2512 2d00 0400 0000  ........%.-.....
+ 001380  4834 3520 2020 2020 2020 2020 0000 0000  H45         ....
+ 001390  0000 0000 0000 e004 2512 2e00 0400 0000  ........%.......
+ 0013a0  4834 3620 2020 2020 2020 2020 0000 0000  H46         ....
+ 0013b0  0000 0000 0000 e004 2512 2f00 0400 0000  ........%./.....
+ 0013c0  4834 3720 2020 2020 2020 2020 0000 0000  H47         ....
+ 0013d0  0000 0000 0000 e004 2512 3000 0400 0000  ........%.0.....
+ 0013e0  4834 3820 2020 2020 2020 2020 0000 0000  H48         ....
+ 0013f0  0000 0000 0000 e004 2512 3100 0400 0000  ........%.1.....
+ 001400  4834 3920 2020 2020 2020 2020 0000 0000  H49         ....
+ 001410  0000 0000 0000 e004 2512 3200 0400 0000  ........%.2.....
+ 001420  4835 3020 2020 2020 2020 2020 0000 0000  H50         ....
+ 001430  0000 0000 0000 e004 2512 3300 0400 0000  ........%.3.....
+ 001440  4835 3120 2020 2020 2020 2020 0000 0000  H51         ....
+ 001450  0000 0000 0000 e004 2512 3400 0400 0000  ........%.4.....
+ 001460  4835 3220 2020 2020 2020 2020 0000 0000  H52         ....
+ 001470  0000 0000 0000 e004 2512 3500 0400 0000  ........%.5.....
+ 001480  4835 3320 2020 2020 2020 2020 0000 0000  H53         ....
+ 001490  0000 0000 0000 e004 2512 3600 0400 0000  ........%.6.....
+ 0014a0  4835 3420 2020 2020 2020 2020 0000 0000  H54         ....
+ 0014b0  0000 0000 0000 e004 2512 3700 0400 0000  ........%.7.....
+ 0014c0  4835 3520 2020 2020 2020 2020 0000 0000  H55         ....
+ 0014d0  0000 0000 0000 e004 2512 3800 0400 0000  ........%.8.....
+ 0014e0  4835 3620 2020 2020 2020 2020 0000 0000  H56         ....
+ 0014f0  0000 0000 0000 e004 2512 3900 0400 0000  ........%.9.....
+ 001500  4835 3720 2020 2020 2020 2020 0000 0000  H57         ....
+ 001510  0000 0000 0000 e004 2512 3a00 0400 0000  ........%.:.....
+ 001520  4835 3820 2020 2020 2020 2020 0000 0000  H58         ....
+ 001530  0000 0000 0000 e004 2512 3b00 0400 0000  ........%.;.....
+ 001540  4835 3920 2020 2020 2020 2020 0000 0000  H59         ....
+ 001550  0000 0000 0000 e004 2512 3c00 0400 0000  ........%.<.....
+ 001560  4836 3020 2020 2020 2020 2020 0000 0000  H60         ....
+ 001570  0000 0000 0000 e004 2512 3d00 0400 0000  ........%.=.....
+ 001580  4836 3120 2020 2020 2020 2020 0000 0000  H61         ....
+ 001590  0000 0000 0000 e004 2512 3e00 0400 0000  ........%.>.....
+ 0015a0  4836 3220 2020 2020 2020 2020 0000 0000  H62         ....
+ 0015b0  0000 0000 0000 e004 2512 3f00 0400 0000  ........%.?.....
+ 0015c0  4836 3320 2020 2020 2020 2020 0000 0000  H63         ....
+ 0015d0  0000 0000 0000 e004 2512 4000 0400 0000  ........%.@.....
+ 0015e0  4836 3420 2020 2020 2020 2020 0000 0000  H64         ....
+ 0015f0  0000 0000 0000 e004 2512 4100 0400 0000  ........%.A.....
+ 001600  4836 3520 2020 2020 2020 2020 0000 0000  H65         ....
+ 001610  0000 0000 0000 e004 2512 4200 0400 0000  ........%.B.....
+ 001620  4836 3620 2020 2020 2020 2020 0000 0000  H66         ....
+ 001630  0000 0000 0000 e004 2512 4300 0400 0000  ........%.C.....
+ 001640  4836 3720 2020 2020 2020 2020 0000 0000  H67         ....
+ 001650  0000 0000 0000 e004 2512 4400 0400 0000  ........%.D.....
+ 001660  4836 3820 2020 2020 2020 2020 0000 0000  H68         ....
+ 001670  0000 0000 0000 e004 2512 4500 0400 0000  ........%.E.....
+ 001680  4836 3920 2020 2020 2020 2020 0000 0000  H69         ....
+ 001690  0000 0000 0000 e004 2512 4600 0400 0000  ........%.F.....
+ 0016a0  4837 3020 2020 2020 2020 2020 0000 0000  H70         ....
+ 0016b0  0000 0000 0000 e004 2512 4700 0400 0000  ........%.G.....
+ 0016c0  4837 3120 2020 2020 2020 2020 0000 0000  H71         ....
+ 0016d0  0000 0000 0000 e004 2512 4800 0400 0000  ........%.H.....
+ 0016e0  4837 3220 2020 2020 2020 2020 0000 0000  H72         ....
+ 0016f0  0000 0000 0000 e004 2512 4900 0400 0000  ........%.I.....
+ 001700  4837 3320 2020 2020 2020 2020 0000 0000  H73         ....
+ 001710  0000 0000 0000 e004 2512 4a00 0400 0000  ........%.J.....
+ 001720  4837 3420 2020 2020 2020 2020 0000 0000  H74         ....
+ 001730  0000 0000 0000 e004 2512 4b00 0400 0000  ........%.K.....
+ 001740  4837 3520 2020 2020 2020 2020 0000 0000  H75         ....
+ 001750  0000 0000 0000 e004 2512 4c00 0400 0000  ........%.L.....
+ 001760  4837 3620 2020 2020 2020 2020 0000 0000  H76         ....
+ 001770  0000 0000 0000 e004 2512 4d00 0400 0000  ........%.M.....
+ 001780  4837 3720 2020 2020 2020 2020 0000 0000  H77         ....
+ 001790  0000 0000 0000 e004 2512 4e00 0400 0000  ........%.N.....
+ 0017a0  4837 3820 2020 2020 2020 2020 0000 0000  H78         ....
+ 0017b0  0000 0000 0000 e004 2512 4f00 0400 0000  ........%.O.....
+ 0017c0  4837 3920 2020 2020 2020 2020 0000 0000  H79         ....
+ 0017d0  0000 0000 0000 e004 2512 5000 0400 0000  ........%.P.....
+ 0017e0  4838 3020 2020 2020 2020 2020 0000 0000  H80         ....
+ 0017f0  0000 0000 0000 e004 2512 5100 0400 0000  ........%.Q.....
+ 001800  4838 3120 2020 2020 2020 2020 0000 0000  H81         ....
+ 001810  0000 0000 0000 e004 2512 5200 0400 0000  ........%.R.....
+ 001820  4838 3220 2020 2020 2020 2020 0000 0000  H82         ....
+ 001830  0000 0000 0000 e004 2512 5300 0400 0000  ........%.S.....
+ 001840  4838 3320 2020 2020 2020 2020 0000 0000  H83         ....
+ 001850  0000 0000 0000 e004 2512 5400 0400 0000  ........%.T.....
+ 001860  4838 3420 2020 2020 2020 2020 0000 0000  H84         ....
+ 001870  0000 0000 0000 e004 2512 5500 0400 0000  ........%.U.....
+ 001880  4838 3520 2020 2020 2020 2020 0000 0000  H85         ....
+ 001890  0000 0000 0000 e004 2512 5600 0400 0000  ........%.V.....
+ 0018a0  4838 3620 2020 2020 2020 2020 0000 0000  H86         ....
+ 0018b0  0000 0000 0000 e004 2512 5700 0400 0000  ........%.W.....
+ 0018c0  4838 3720 2020 2020 2020 2020 0000 0000  H87         ....
+ 0018d0  0000 0000 0000 e004 2512 5800 0400 0000  ........%.X.....
+ 0018e0  4838 3820 2020 2020 2020 2020 0000 0000  H88         ....
+ 0018f0  0000 0000 0000 e004 2512 5900 0400 0000  ........%.Y.....
+ 001900  4838 3920 2020 2020 2020 2020 0000 0000  H89         ....
+ 001910  0000 0000 0000 e004 2512 5a00 0400 0000  ........%.Z.....
+ 001920  4839 3020 2020 2020 2020 2020 0000 0000  H90         ....
+ 001930  0000 0000 0000 e004 2512 5b00 0400 0000  ........%.[.....
+ 001940  4839 3120 2020 2020 2020 2020 0000 0000  H91         ....
+ 001950  0000 0000 0000 e004 2512 5c00 0400 0000  ........%.\.....
+ 001960  4839 3220 2020 2020 2020 2020 0000 0000  H92         ....
+ 001970  0000 0000 0000 e004 2512 5d00 0400 0000  ........%.].....
+ 001980  4839 3320 2020 2020 2020 2020 0000 0000  H93         ....
+ 001990  0000 0000 0000 e004 2512 5e00 0400 0000  ........%.^.....
+ 0019a0  4839 3420 2020 2020 2020 2020 0000 0000  H94         ....
+ 0019b0  0000 0000 0000 e004 2512 5f00 0400 0000  ........%._.....
+ 0019c0  4839 3520 2020 2020 2020 2020 0000 0000  H95         ....
+ 0019d0  0000 0000 0000 e004 2512 6000 0400 0000  ........%.`.....
+ 0019e0  4839 3620 2020 2020 2020 2020 0000 0000  H96         ....
+ 0019f0  0000 0000 0000 e004 2512 6100 0400 0000  ........%.a.....
+ 001a00  4839 3720 2020 2020 2020 2020 0000 0000  H97         ....
+ 001a10  0000 0000 0000 e004 2512 6200 0400 0000  ........%.b.....
+ 001a20  4839 3820 2020 2020 2020 2020 0000 0000  H98         ....
+ 001a30  0000 0000 0000 e004 2512 6300 0400 0000  ........%.c.....
+ 001a40  4839 3920 2020 2020 2020 2020 0000 0000  H99         ....
+ 001a50  0000 0000 0000 e004 2512 6400 0400 0000  ........%.d.....
+ 001a60  4831 3030 2020 2020 2020 2020 0000 0000  H100        ....
+ 001a70  0000 0000 0000 e004 2512 6500 0500 0000  ........%.e.....
+ 001a80  4831 3031 2020 2020 2020 2020 0000 0000  H101        ....
+ 001a90  0000 0000 0000 e004 2512 6600 0500 0000  ........%.f.....
+ 001aa0  4831 3032 2020 2020 2020 2020 0000 0000  H102        ....
+ 001ab0  0000 0000 0000 e004 2512 6700 0500 0000  ........%.g.....
+ 001ac0  4831 3033 2020 2020 2020 2020 0000 0000  H103        ....
+ 001ad0  0000 0000 0000 e004 2512 6800 0500 0000  ........%.h.....
+ 001ae0  4831 3034 2020 2020 2020 2020 0000 0000  H104        ....
+ 001af0  0000 0000 0000 e004 2512 6900 0500 0000  ........%.i.....
+ 001b00  4831 3035 2020 2020 2020 2020 0000 0000  H105        ....
+ 001b10  0000 0000 0000 e004 2512 6a00 0500 0000  ........%.j.....
+ 001b20  4831 3036 2020 2020 2020 2020 0000 0000  H106        ....
+ 001b30  0000 0000 0000 e004 2512 6b00 0500 0000  ........%.k.....
+ 001b40  4831 3037 2020 2020 2020 2020 0000 0000  H107        ....
+ 001b50  0000 0000 0000 e004 2512 6c00 0500 0000  ........%.l.....
+ 001b60  4831 3038 2020 2020 2020 2020 0000 0000  H108        ....
+ 001b70  0000 0000 0000 e004 2512 6d00 0500 0000  ........%.m.....
+ 001b80  4831 3039 2020 2020 2020 2020 0000 0000  H109        ....
+ 001b90  0000 0000 0000 e004 2512 6e00 0500 0000  ........%.n.....
+ 001ba0  4831 3130 2020 2020 2020 2020 0000 0000  H110        ....
+ 001bb0  0000 0000 0000 e004 2512 6f00 0500 0000  ........%.o.....
+ 001bc0  4831 3131 2020 2020 2020 2020 0000 0000  H111        ....
+ 001bd0  0000 0000 0000 e004 2512 7000 0500 0000  ........%.p.....
+ 001be0  4831 3132 2020 2020 2020 2020 0000 0000  H112        ....
+ 001bf0  0000 0000 0000 e004 2512 7100 0500 0000  ........%.q.....
+ 001c00  310d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  1...............
+ 001c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002000  320d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  2...............
+ 002010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002400  330d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  3...............
+ 002410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002800  340d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  4...............
+ 002810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002c00  350d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  5...............
+ 002c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 003000  360d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  6...............
+ 003010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 003400  370d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  7...............
+ 003410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 003800  380d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  8...............
+ 003810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 003c00  390d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  9...............
+ 003c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 004000  3130 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  10..............
+ 004010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 004400  3131 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  11..............
+ 004410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 004800  3132 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  12..............
+ 004810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 004c00  3133 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  13..............
+ 004c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 005000  3134 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  14..............
+ 005010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 005400  3135 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  15..............
+ 005410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 005800  3136 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  16..............
+ 005810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 005c00  3137 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  17..............
+ 005c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 006000  3138 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  18..............
+ 006010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 006400  3139 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  19..............
+ 006410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 006800  3230 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  20..............
+ 006810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 006c00  3231 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  21..............
+ 006c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 007000  3232 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  22..............
+ 007010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 007400  3233 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  23..............
+ 007410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 007800  3234 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  24..............
+ 007810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 007c00  3235 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  25..............
+ 007c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 008000  3236 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  26..............
+ 008010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 008400  3237 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  27..............
+ 008410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 008800  3238 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  28..............
+ 008810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 008c00  3239 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  29..............
+ 008c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 009000  3330 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  30..............
+ 009010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 009400  3331 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  31..............
+ 009410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 009800  3332 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  32..............
+ 009810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 009c00  3333 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  33..............
+ 009c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00a000  3334 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  34..............
+ 00a010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00a400  3335 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  35..............
+ 00a410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00a800  3336 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  36..............
+ 00a810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00ac00  3337 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  37..............
+ 00ac10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00b000  3338 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  38..............
+ 00b010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00b400  3339 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  39..............
+ 00b410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00b800  3430 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  40..............
+ 00b810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00bc00  3431 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  41..............
+ 00bc10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00c000  3432 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  42..............
+ 00c010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00c400  3433 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  43..............
+ 00c410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00c800  3434 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  44..............
+ 00c810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00cc00  3435 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  45..............
+ 00cc10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00d000  3436 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  46..............
+ 00d010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00d400  3437 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  47..............
+ 00d410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00d800  3438 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  48..............
+ 00d810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00dc00  3439 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  49..............
+ 00dc10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00e000  3530 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  50..............
+ 00e010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00e400  3531 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  51..............
+ 00e410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00e800  3532 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  52..............
+ 00e810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00ec00  3533 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  53..............
+ 00ec10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00f000  3534 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  54..............
+ 00f010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00f400  3535 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  55..............
+ 00f410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00f800  3536 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  56..............
+ 00f810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00fc00  3537 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  57..............
+ 00fc10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 010000  3538 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  58..............
+ 010010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 010400  3539 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  59..............
+ 010410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 010800  3630 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  60..............
+ 010810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 010c00  3631 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  61..............
+ 010c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 011000  3632 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  62..............
+ 011010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 011400  3633 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  63..............
+ 011410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 011800  3634 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  64..............
+ 011810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 011c00  3635 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  65..............
+ 011c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 012000  3636 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  66..............
+ 012010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 012400  3637 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  67..............
+ 012410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 012800  3638 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  68..............
+ 012810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 012c00  3639 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  69..............
+ 012c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 013000  3730 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  70..............
+ 013010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 013400  3731 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  71..............
+ 013410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 013800  3732 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  72..............
+ 013810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 013c00  3733 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  73..............
+ 013c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 014000  3734 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  74..............
+ 014010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 014400  3735 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  75..............
+ 014410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 014800  3736 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  76..............
+ 014810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 014c00  3737 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  77..............
+ 014c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 015000  3738 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  78..............
+ 015010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 015400  3739 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  79..............
+ 015410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 015800  3830 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  80..............
+ 015810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 015c00  3831 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  81..............
+ 015c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 016000  3832 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  82..............
+ 016010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 016400  3833 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  83..............
+ 016410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 016800  3834 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  84..............
+ 016810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 016c00  3835 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  85..............
+ 016c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 017000  3836 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  86..............
+ 017010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 017400  3837 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  87..............
+ 017410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 017800  3838 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  88..............
+ 017810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 017c00  3839 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  89..............
+ 017c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 018000  3930 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  90..............
+ 018010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 018400  3931 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  91..............
+ 018410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 018800  3932 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  92..............
+ 018810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 018c00  3933 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  93..............
+ 018c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 019000  3934 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  94..............
+ 019010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 019400  3935 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  95..............
+ 019410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 019800  3936 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  96..............
+ 019810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 019c00  3937 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  97..............
+ 019c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01a000  3938 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  98..............
+ 01a010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01a400  3939 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  99..............
+ 01a410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01a800  3130 300d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  100.............
+ 01a810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01ac00  3130 310d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  101.............
+ 01ac10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01b000  3130 320d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  102.............
+ 01b010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01b400  3130 330d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  103.............
+ 01b410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01b800  3130 340d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  104.............
+ 01b810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01bc00  3130 350d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  105.............
+ 01bc10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01c000  3130 360d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  106.............
+ 01c010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01c400  3130 370d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  107.............
+ 01c410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01c800  3130 380d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  108.............
+ 01c810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01cc00  3130 390d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  109.............
+ 01cc10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01d000  3131 300d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  110.............
+ 01d010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01d400  3131 310d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  111.............
+ 01d410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 01d800  3131 320d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5  112.............
+ 01d810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y as given
+== subdir-grows (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 /usr/bin/dosmkdir: exit=0
+step 5 doscp: exit=0
+host 6: exit=0
+ 2 32
+ 678
+step 7 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/D
+ drw-rw-rw- 1 dcp             0  1  5  5:39 .           
+ drw-rw-rw- 1 dcp             0  1  5  5:39 ..          
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 G1          
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 G2          
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 G3          
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 G4          
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 G5          
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 G6          
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 G7          
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 G8          
+ -rw-rw-rw- 1 dcp             3  1  5  0:39 G9          
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G10         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G11         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G12         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G13         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G14         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G15         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G16         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G17         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G18         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G19         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G20         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G21         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G22         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G23         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G24         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G25         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G26         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G27         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G28         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G29         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G30         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G31         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G32         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G33         
+ -rw-rw-rw- 1 dcp             4  1  5  0:39 G34         
+step 8 doscp: exit=0
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff20 f0ff ffff ffff ffff ffff ffff  ... ............
+ 000210  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ *
+ 000230  ffff ffff ffff ff0f 0000 0000 0000 0000  ................
+ 000240  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff20 f0ff ffff ffff ffff ffff ffff  ... ............
+ 000810  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ *
+ 000830  ffff ffff ffff ff0f 0000 0000 0000 0000  ................
+ 000840  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4420 2020 2020 2020 2020 2010 0000 0000  D          .....
+ 000e10  0000 0000 0000 f12c 2512 0200 0000 0000  .......,%.......
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  2e20 2020 2020 2020 2020 2010 0000 0000  .          .....
+ 001c10  0000 0000 0000 f12c 2560 0200 0000 0000  .......,%`......
+ 001c20  2e2e 2020 2020 2020 2020 2010 0000 0000  ..         .....
+ 001c30  0000 0000 0000 f12c 2560 0000 0000 0000  .......,%`......
+ 001c40  4731 2020 2020 2020 2020 2020 0000 0000  G1          ....
+ 001c50  0000 0000 0000 e004 2512 0300 0300 0000  ........%.......
+ 001c60  4732 2020 2020 2020 2020 2020 0000 0000  G2          ....
+ 001c70  0000 0000 0000 e004 2512 0400 0300 0000  ........%.......
+ 001c80  4733 2020 2020 2020 2020 2020 0000 0000  G3          ....
+ 001c90  0000 0000 0000 e004 2512 0500 0300 0000  ........%.......
+ 001ca0  4734 2020 2020 2020 2020 2020 0000 0000  G4          ....
+ 001cb0  0000 0000 0000 e004 2512 0600 0300 0000  ........%.......
+ 001cc0  4735 2020 2020 2020 2020 2020 0000 0000  G5          ....
+ 001cd0  0000 0000 0000 e004 2512 0700 0300 0000  ........%.......
+ 001ce0  4736 2020 2020 2020 2020 2020 0000 0000  G6          ....
+ 001cf0  0000 0000 0000 e004 2512 0800 0300 0000  ........%.......
+ 001d00  4737 2020 2020 2020 2020 2020 0000 0000  G7          ....
+ 001d10  0000 0000 0000 e004 2512 0900 0300 0000  ........%.......
+ 001d20  4738 2020 2020 2020 2020 2020 0000 0000  G8          ....
+ 001d30  0000 0000 0000 e004 2512 0a00 0300 0000  ........%.......
+ 001d40  4739 2020 2020 2020 2020 2020 0000 0000  G9          ....
+ 001d50  0000 0000 0000 e004 2512 0b00 0300 0000  ........%.......
+ 001d60  4731 3020 2020 2020 2020 2020 0000 0000  G10         ....
+ 001d70  0000 0000 0000 e004 2512 0c00 0400 0000  ........%.......
+ 001d80  4731 3120 2020 2020 2020 2020 0000 0000  G11         ....
+ 001d90  0000 0000 0000 e004 2512 0d00 0400 0000  ........%.......
+ 001da0  4731 3220 2020 2020 2020 2020 0000 0000  G12         ....
+ 001db0  0000 0000 0000 e004 2512 0e00 0400 0000  ........%.......
+ 001dc0  4731 3320 2020 2020 2020 2020 0000 0000  G13         ....
+ 001dd0  0000 0000 0000 e004 2512 0f00 0400 0000  ........%.......
+ 001de0  4731 3420 2020 2020 2020 2020 0000 0000  G14         ....
+ 001df0  0000 0000 0000 e004 2512 1000 0400 0000  ........%.......
+ 001e00  4731 3520 2020 2020 2020 2020 0000 0000  G15         ....
+ 001e10  0000 0000 0000 e004 2512 1100 0400 0000  ........%.......
+ 001e20  4731 3620 2020 2020 2020 2020 0000 0000  G16         ....
+ 001e30  0000 0000 0000 e004 2512 1200 0400 0000  ........%.......
+ 001e40  4731 3720 2020 2020 2020 2020 0000 0000  G17         ....
+ 001e50  0000 0000 0000 e004 2512 1300 0400 0000  ........%.......
+ 001e60  4731 3820 2020 2020 2020 2020 0000 0000  G18         ....
+ 001e70  0000 0000 0000 e004 2512 1400 0400 0000  ........%.......
+ 001e80  4731 3920 2020 2020 2020 2020 0000 0000  G19         ....
+ 001e90  0000 0000 0000 e004 2512 1500 0400 0000  ........%.......
+ 001ea0  4732 3020 2020 2020 2020 2020 0000 0000  G20         ....
+ 001eb0  0000 0000 0000 e004 2512 1600 0400 0000  ........%.......
+ 001ec0  4732 3120 2020 2020 2020 2020 0000 0000  G21         ....
+ 001ed0  0000 0000 0000 e004 2512 1700 0400 0000  ........%.......
+ 001ee0  4732 3220 2020 2020 2020 2020 0000 0000  G22         ....
+ 001ef0  0000 0000 0000 e004 2512 1800 0400 0000  ........%.......
+ 001f00  4732 3320 2020 2020 2020 2020 0000 0000  G23         ....
+ 001f10  0000 0000 0000 e004 2512 1900 0400 0000  ........%.......
+ 001f20  4732 3420 2020 2020 2020 2020 0000 0000  G24         ....
+ 001f30  0000 0000 0000 e004 2512 1a00 0400 0000  ........%.......
+ 001f40  4732 3520 2020 2020 2020 2020 0000 0000  G25         ....
+ 001f50  0000 0000 0000 e004 2512 1b00 0400 0000  ........%.......
+ 001f60  4732 3620 2020 2020 2020 2020 0000 0000  G26         ....
+ 001f70  0000 0000 0000 e004 2512 1c00 0400 0000  ........%.......
+ 001f80  4732 3720 2020 2020 2020 2020 0000 0000  G27         ....
+ 001f90  0000 0000 0000 e004 2512 1d00 0400 0000  ........%.......
+ 001fa0  4732 3820 2020 2020 2020 2020 0000 0000  G28         ....
+ 001fb0  0000 0000 0000 e004 2512 1e00 0400 0000  ........%.......
+ 001fc0  4732 3920 2020 2020 2020 2020 0000 0000  G29         ....
+ 001fd0  0000 0000 0000 e004 2512 1f00 0400 0000  ........%.......
+ 001fe0  4733 3020 2020 2020 2020 2020 0000 0000  G30         ....
+ 001ff0  0000 0000 0000 e004 2512 2000 0400 0000  ........%. .....
+ 002000  310d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  1...............
+ 002010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002400  320d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  2...............
+ 002410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002800  330d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  3...............
+ 002810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002c00  340d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  4...............
+ 002c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 003000  350d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  5...............
+ 003010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 003400  360d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  6...............
+ 003410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 003800  370d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  7...............
+ 003810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 003c00  380d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  8...............
+ 003c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 004000  390d 0ae5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  9...............
+ 004010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 004400  3130 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  10..............
+ 004410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 004800  3131 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  11..............
+ 004810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 004c00  3132 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  12..............
+ 004c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 005000  3133 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  13..............
+ 005010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 005400  3134 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  14..............
+ 005410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 005800  3135 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  15..............
+ 005810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 005c00  3136 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  16..............
+ 005c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 006000  3137 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  17..............
+ 006010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 006400  3138 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  18..............
+ 006410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 006800  3139 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  19..............
+ 006810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 006c00  3230 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  20..............
+ 006c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 007000  3231 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  21..............
+ 007010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 007400  3232 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  22..............
+ 007410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 007800  3233 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  23..............
+ 007810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 007c00  3234 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  24..............
+ 007c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 008000  3235 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  25..............
+ 008010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 008400  3236 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  26..............
+ 008410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 008800  3237 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  27..............
+ 008810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 008c00  3238 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  28..............
+ 008c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 009000  3239 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  29..............
+ 009010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 009400  4733 3120 2020 2020 2020 2020 0000 0000  G31         ....
+ 009410  0000 0000 0000 e004 2512 2100 0400 0000  ........%.!.....
+ 009420  4733 3220 2020 2020 2020 2020 0000 0000  G32         ....
+ 009430  0000 0000 0000 e004 2512 2200 0400 0000  ........%.".....
+ 009440  4733 3320 2020 2020 2020 2020 0000 0000  G33         ....
+ 009450  0000 0000 0000 e004 2512 2300 0400 0000  ........%.#.....
+ 009460  4733 3420 2020 2020 2020 2020 0000 0000  G34         ....
+ 009470  0000 0000 0000 e004 2512 2400 0400 0000  ........%.$.....
+ 009480  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 009800  3331 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  31..............
+ 009810  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 009c00  3332 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  32..............
+ 009c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00a000  3333 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  33..............
+ 00a010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 00a400  3334 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  34..............
+ 00a410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 x
+ 34
+file 644 y as given
+== text (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+step 3 doscp: exit=0
+step 4 /usr/bin/dosls: exit=0
+ 
+ /dev/rfd1:/
+ -rw-rw-rw- 1 dcp            20  1  5  0:39 MEMO     TXT
+step 5 /usr/bin/doscat: exit=0
+ line one
+ line two
+step 6 /usr/bin/doscat: exit=0
+~line one\x0d
+~line two\x0d
+host 7: exit=0
+ crlf=1
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff 0f00 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff 0f00 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4d45 4d4f 2020 2020 5458 5420 0000 0000  MEMO    TXT ....
+ 000e10  0000 0000 0000 e004 2512 0200 1400 0000  ........%.......
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  6c69 6e65 206f 6e65 0d0a 6c69 6e65 2074  line one..line t
+ 001c10  776f 0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  wo..............
+ 001c20  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 text as given
+file 644 y as given
+== to-directory (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 /usr/bin/dosmkdir: exit=0
+step 5 doscp: exit=0
+step 6 doscp: exit=2
+ -- stderr
+ doscp: Verzeichnis nicht gefunden
+step 7 doscp: exit=2
+ -- stderr
+ doscp: SUB/IN.TXT nicht gefunden
+ doscp: NOFILE nicht gefunden
+ doscp: kein DCP Pfad
+ doscp: Fehler in /dev/rfd2
+step 8 doscp: exit=0
+host 9: exit=0
+~file a\x0d
+ file b
+step 10 doscp: exit=1
+ -- stderr
+ doscp: nodir/x nicht erstellbar
+step 11 doscp: exit=1
+ -- stderr
+ doscp: nodir nicht gefunden
+step 12 doscp: exit=1
+ -- stderr
+ doscp: NOFILE nicht gefunden
+step 13 doscp: exit=1
+ -- stderr
+ doscp: Fehler in /dev/rfd2
+step 14 doscp: exit=1
+ -- stderr
+ doscp: keine DCP-Datei
+step 15 doscp: exit=1
+ -- stderr
+ Laufwerk Q: nicht definiert
+step 16 doscp: exit=1
+ -- stderr
+ Laufwerk Q: nicht definiert
+d 755 d
+d 755 e
+file 644 a as given
+file 644 b as given
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff ffff ff0f 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff ffff ff0f 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  5355 4220 2020 2020 2020 2010 0000 0000  SUB        .....
+ 000e10  0000 0000 0000 f12c 2512 0200 0000 0000  .......,%.......
+ 000e20  4120 2020 2020 2020 2020 2020 0000 0000  A           ....
+ 000e30  0000 0000 0000 e004 2512 0300 0800 0000  ........%.......
+ 000e40  4220 2020 2020 2020 2020 2020 0000 0000  B           ....
+ 000e50  0000 0000 0000 e004 2512 0400 0800 0000  ........%.......
+ 000e60  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  2e20 2020 2020 2020 2020 2010 0000 0000  .          .....
+ 001c10  0000 0000 0000 f12c 2560 0200 0000 0000  .......,%`......
+ 001c20  2e2e 2020 2020 2020 2020 2010 0000 0000  ..         .....
+ 001c30  0000 0000 0000 f12c 2560 0000 0000 0000  .......,%`......
+ 001c40  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 002000  6669 6c65 2061 0d0a e5e5 e5e5 e5e5 e5e5  file a..........
+ 002010  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 002400  6669 6c65 2062 0d0a e5e5 e5e5 e5e5 e5e5  file b..........
+ 002410  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 x empty
+file 644 y as given
+d 755 d/b.x
+file 644 d/a
+~file a\x0d
+file 644 d/b as b given
+== usage (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+step 3 doscp: exit=1
+ -- stderr
+ usage: doscp [-r] dosdev:filename wegafilename
+        doscp [-r] dosdev:filename [dosdev:filename] [...] wegadirname
+        doscp [-r] wegafilename dosdev:filename
+        doscp [-r] wegafilename [wegafilename] [...] dosdev:dirname
+step 4 doscp: exit=1
+ -- stderr
+ usage: doscp [-r] dosdev:filename wegafilename
+        doscp [-r] dosdev:filename [dosdev:filename] [...] wegadirname
+        doscp [-r] wegafilename dosdev:filename
+        doscp [-r] wegafilename [wegafilename] [...] dosdev:dirname
+step 5 doscp: exit=1
+ -- stderr
+ doscp: falsche Option z
+step 6 doscp: exit=1
+ -- stderr
+ doscp: falsche Option -
+step 7 doscp: exit=0
+step 8 doscp: exit=1
+ -- stderr
+ doscp: c nicht gefunden
+step 9 doscp: exit=1
+ -- stderr
+ usage: doscp [-r] dosdev:filename wegafilename
+        doscp [-r] dosdev:filename [dosdev:filename] [...] wegadirname
+        doscp [-r] wegafilename dosdev:filename
+        doscp [-r] wegafilename [wegafilename] [...] dosdev:dirname
+step 10 doscp: exit=1
+ -- stderr
+ usage: doscp [-r] dosdev:filename wegafilename
+        doscp [-r] dosdev:filename [dosdev:filename] [...] wegadirname
+        doscp [-r] wegafilename dosdev:filename
+        doscp [-r] wegafilename [wegafilename] [...] dosdev:dirname
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ffff 0f00 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ffff 0f00 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  5420 2020 2020 2020 2020 2020 0000 0000  T           ....
+ 000e10  0000 0000 0000 e004 2512 0200 0600 0000  ........%.......
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  7465 7874 0d0a e5e5 e5e5 e5e5 e5e5 e5e5  text............
+ 001c10  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 t as given
+file 644 y as given
+== wega-full (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 3: exit=0
+step 4 doscp: exit=0
+host 5: exit=0
+step 6 doscp: exit=1
+ -- stderr
+ doscp: Schreibfehler in WEGA
+step 7 doscp: exit=2
+ -- stderr
+ doscp: d/f Schreibfehler
+host 8: exit=0
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff03 4000 05f0 ff00 0000 0000 0000  ....@...........
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff03 4000 05f0 ff00 0000 0000 0000  ....@...........
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  4620 2020 2020 2020 2020 2020 0000 0000  F           ....
+ 000e10  0000 0000 0000 e004 2512 0200 320f 0000  ........%...2...
+ 000e20  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  6c69 6e65 2030 0d0a 6c69 6e65 2031 0d0a  line 0..line 1..
+ 001c10  6c69 6e65 2032 0d0a 6c69 6e65 2033 0d0a  line 2..line 3..
+ 001c20  6c69 6e65 2034 0d0a 6c69 6e65 2035 0d0a  line 4..line 5..
+ 001c30  6c69 6e65 2036 0d0a 6c69 6e65 2037 0d0a  line 6..line 7..
+ 001c40  6c69 6e65 2038 0d0a 6c69 6e65 2039 0d0a  line 8..line 9..
+ 001c50  6c69 6e65 2031 300d 0a6c 696e 6520 3131  line 10..line 11
+ 001c60  0d0a 6c69 6e65 2031 320d 0a6c 696e 6520  ..line 12..line 
+ 001c70  3133 0d0a 6c69 6e65 2031 340d 0a6c 696e  13..line 14..lin
+ 001c80  6520 3135 0d0a 6c69 6e65 2031 360d 0a6c  e 15..line 16..l
+ 001c90  696e 6520 3137 0d0a 6c69 6e65 2031 380d  ine 17..line 18.
+ 001ca0  0a6c 696e 6520 3139 0d0a 6c69 6e65 2032  .line 19..line 2
+ 001cb0  300d 0a6c 696e 6520 3231 0d0a 6c69 6e65  0..line 21..line
+ 001cc0  2032 320d 0a6c 696e 6520 3233 0d0a 6c69   22..line 23..li
+ 001cd0  6e65 2032 340d 0a6c 696e 6520 3235 0d0a  ne 24..line 25..
+ 001ce0  6c69 6e65 2032 360d 0a6c 696e 6520 3237  line 26..line 27
+ 001cf0  0d0a 6c69 6e65 2032 380d 0a6c 696e 6520  ..line 28..line 
+ 001d00  3239 0d0a 6c69 6e65 2033 300d 0a6c 696e  29..line 30..lin
+ 001d10  6520 3331 0d0a 6c69 6e65 2033 320d 0a6c  e 31..line 32..l
+ 001d20  696e 6520 3333 0d0a 6c69 6e65 2033 340d  ine 33..line 34.
+ 001d30  0a6c 696e 6520 3335 0d0a 6c69 6e65 2033  .line 35..line 3
+ 001d40  360d 0a6c 696e 6520 3337 0d0a 6c69 6e65  6..line 37..line
+ 001d50  2033 380d 0a6c 696e 6520 3339 0d0a 6c69   38..line 39..li
+ 001d60  6e65 2034 300d 0a6c 696e 6520 3431 0d0a  ne 40..line 41..
+ 001d70  6c69 6e65 2034 320d 0a6c 696e 6520 3433  line 42..line 43
+ 001d80  0d0a 6c69 6e65 2034 340d 0a6c 696e 6520  ..line 44..line 
+ 001d90  3435 0d0a 6c69 6e65 2034 360d 0a6c 696e  45..line 46..lin
+ 001da0  6520 3437 0d0a 6c69 6e65 2034 380d 0a6c  e 47..line 48..l
+ 001db0  696e 6520 3439 0d0a 6c69 6e65 2035 300d  ine 49..line 50.
+ 001dc0  0a6c 696e 6520 3531 0d0a 6c69 6e65 2035  .line 51..line 5
+ 001dd0  320d 0a6c 696e 6520 3533 0d0a 6c69 6e65  2..line 53..line
+ 001de0  2035 340d 0a6c 696e 6520 3535 0d0a 6c69   54..line 55..li
+ 001df0  6e65 2035 360d 0a6c 696e 6520 3537 0d0a  ne 56..line 57..
+ 001e00  6c69 6e65 2035 380d 0a6c 696e 6520 3539  line 58..line 59
+ 001e10  0d0a 6c69 6e65 2036 300d 0a6c 696e 6520  ..line 60..line 
+ 001e20  3631 0d0a 6c69 6e65 2036 320d 0a6c 696e  61..line 62..lin
+ 001e30  6520 3633 0d0a 6c69 6e65 2036 340d 0a6c  e 63..line 64..l
+ 001e40  696e 6520 3635 0d0a 6c69 6e65 2036 360d  ine 65..line 66.
+ 001e50  0a6c 696e 6520 3637 0d0a 6c69 6e65 2036  .line 67..line 6
+ 001e60  380d 0a6c 696e 6520 3639 0d0a 6c69 6e65  8..line 69..line
+ 001e70  2037 300d 0a6c 696e 6520 3731 0d0a 6c69   70..line 71..li
+ 001e80  6e65 2037 320d 0a6c 696e 6520 3733 0d0a  ne 72..line 73..
+ 001e90  6c69 6e65 2037 340d 0a6c 696e 6520 3735  line 74..line 75
+ 001ea0  0d0a 6c69 6e65 2037 360d 0a6c 696e 6520  ..line 76..line 
+ 001eb0  3737 0d0a 6c69 6e65 2037 380d 0a6c 696e  77..line 78..lin
+ 001ec0  6520 3739 0d0a 6c69 6e65 2038 300d 0a6c  e 79..line 80..l
+ 001ed0  696e 6520 3831 0d0a 6c69 6e65 2038 320d  ine 81..line 82.
+ 001ee0  0a6c 696e 6520 3833 0d0a 6c69 6e65 2038  .line 83..line 8
+ 001ef0  340d 0a6c 696e 6520 3835 0d0a 6c69 6e65  4..line 85..line
+ 001f00  2038 360d 0a6c 696e 6520 3837 0d0a 6c69   86..line 87..li
+ 001f10  6e65 2038 380d 0a6c 696e 6520 3839 0d0a  ne 88..line 89..
+ 001f20  6c69 6e65 2039 300d 0a6c 696e 6520 3931  line 90..line 91
+ 001f30  0d0a 6c69 6e65 2039 320d 0a6c 696e 6520  ..line 92..line 
+ 001f40  3933 0d0a 6c69 6e65 2039 340d 0a6c 696e  93..line 94..lin
+ 001f50  6520 3935 0d0a 6c69 6e65 2039 360d 0a6c  e 95..line 96..l
+ 001f60  696e 6520 3937 0d0a 6c69 6e65 2039 380d  ine 97..line 98.
+ 001f70  0a6c 696e 6520 3939 0d0a 6c69 6e65 2031  .line 99..line 1
+ 001f80  3030 0d0a 6c69 6e65 2031 3031 0d0a 6c69  00..line 101..li
+ 001f90  6e65 2031 3032 0d0a 6c69 6e65 2031 3033  ne 102..line 103
+ 001fa0  0d0a 6c69 6e65 2031 3034 0d0a 6c69 6e65  ..line 104..line
+ 001fb0  2031 3035 0d0a 6c69 6e65 2031 3036 0d0a   105..line 106..
+ 001fc0  6c69 6e65 2031 3037 0d0a 6c69 6e65 2031  line 107..line 1
+ 001fd0  3038 0d0a 6c69 6e65 2031 3039 0d0a 6c69  08..line 109..li
+ 001fe0  6e65 2031 3130 0d0a 6c69 6e65 2031 3131  ne 110..line 111
+ 001ff0  0d0a 6c69 6e65 2031 3132 0d0a 6c69 6e65  ..line 112..line
+ 002000  2031 3133 0d0a 6c69 6e65 2031 3134 0d0a   113..line 114..
+ 002010  6c69 6e65 2031 3135 0d0a 6c69 6e65 2031  line 115..line 1
+ 002020  3136 0d0a 6c69 6e65 2031 3137 0d0a 6c69  16..line 117..li
+ 002030  6e65 2031 3138 0d0a 6c69 6e65 2031 3139  ne 118..line 119
+ 002040  0d0a 6c69 6e65 2031 3230 0d0a 6c69 6e65  ..line 120..line
+ 002050  2031 3231 0d0a 6c69 6e65 2031 3232 0d0a   121..line 122..
+ 002060  6c69 6e65 2031 3233 0d0a 6c69 6e65 2031  line 123..line 1
+ 002070  3234 0d0a 6c69 6e65 2031 3235 0d0a 6c69  24..line 125..li
+ 002080  6e65 2031 3236 0d0a 6c69 6e65 2031 3237  ne 126..line 127
+ 002090  0d0a 6c69 6e65 2031 3238 0d0a 6c69 6e65  ..line 128..line
+ 0020a0  2031 3239 0d0a 6c69 6e65 2031 3330 0d0a   129..line 130..
+ 0020b0  6c69 6e65 2031 3331 0d0a 6c69 6e65 2031  line 131..line 1
+ 0020c0  3332 0d0a 6c69 6e65 2031 3333 0d0a 6c69  32..line 133..li
+ 0020d0  6e65 2031 3334 0d0a 6c69 6e65 2031 3335  ne 134..line 135
+ 0020e0  0d0a 6c69 6e65 2031 3336 0d0a 6c69 6e65  ..line 136..line
+ 0020f0  2031 3337 0d0a 6c69 6e65 2031 3338 0d0a   137..line 138..
+ 002100  6c69 6e65 2031 3339 0d0a 6c69 6e65 2031  line 139..line 1
+ 002110  3430 0d0a 6c69 6e65 2031 3431 0d0a 6c69  40..line 141..li
+ 002120  6e65 2031 3432 0d0a 6c69 6e65 2031 3433  ne 142..line 143
+ 002130  0d0a 6c69 6e65 2031 3434 0d0a 6c69 6e65  ..line 144..line
+ 002140  2031 3435 0d0a 6c69 6e65 2031 3436 0d0a   145..line 146..
+ 002150  6c69 6e65 2031 3437 0d0a 6c69 6e65 2031  line 147..line 1
+ 002160  3438 0d0a 6c69 6e65 2031 3439 0d0a 6c69  48..line 149..li
+ 002170  6e65 2031 3530 0d0a 6c69 6e65 2031 3531  ne 150..line 151
+ 002180  0d0a 6c69 6e65 2031 3532 0d0a 6c69 6e65  ..line 152..line
+ 002190  2031 3533 0d0a 6c69 6e65 2031 3534 0d0a   153..line 154..
+ 0021a0  6c69 6e65 2031 3535 0d0a 6c69 6e65 2031  line 155..line 1
+ 0021b0  3536 0d0a 6c69 6e65 2031 3537 0d0a 6c69  56..line 157..li
+ 0021c0  6e65 2031 3538 0d0a 6c69 6e65 2031 3539  ne 158..line 159
+ 0021d0  0d0a 6c69 6e65 2031 3630 0d0a 6c69 6e65  ..line 160..line
+ 0021e0  2031 3631 0d0a 6c69 6e65 2031 3632 0d0a   161..line 162..
+ 0021f0  6c69 6e65 2031 3633 0d0a 6c69 6e65 2031  line 163..line 1
+ 002200  3634 0d0a 6c69 6e65 2031 3635 0d0a 6c69  64..line 165..li
+ 002210  6e65 2031 3636 0d0a 6c69 6e65 2031 3637  ne 166..line 167
+ 002220  0d0a 6c69 6e65 2031 3638 0d0a 6c69 6e65  ..line 168..line
+ 002230  2031 3639 0d0a 6c69 6e65 2031 3730 0d0a   169..line 170..
+ 002240  6c69 6e65 2031 3731 0d0a 6c69 6e65 2031  line 171..line 1
+ 002250  3732 0d0a 6c69 6e65 2031 3733 0d0a 6c69  72..line 173..li
+ 002260  6e65 2031 3734 0d0a 6c69 6e65 2031 3735  ne 174..line 175
+ 002270  0d0a 6c69 6e65 2031 3736 0d0a 6c69 6e65  ..line 176..line
+ 002280  2031 3737 0d0a 6c69 6e65 2031 3738 0d0a   177..line 178..
+ 002290  6c69 6e65 2031 3739 0d0a 6c69 6e65 2031  line 179..line 1
+ 0022a0  3830 0d0a 6c69 6e65 2031 3831 0d0a 6c69  80..line 181..li
+ 0022b0  6e65 2031 3832 0d0a 6c69 6e65 2031 3833  ne 182..line 183
+ 0022c0  0d0a 6c69 6e65 2031 3834 0d0a 6c69 6e65  ..line 184..line
+ 0022d0  2031 3835 0d0a 6c69 6e65 2031 3836 0d0a   185..line 186..
+ 0022e0  6c69 6e65 2031 3837 0d0a 6c69 6e65 2031  line 187..line 1
+ 0022f0  3838 0d0a 6c69 6e65 2031 3839 0d0a 6c69  88..line 189..li
+ 002300  6e65 2031 3930 0d0a 6c69 6e65 2031 3931  ne 190..line 191
+ 002310  0d0a 6c69 6e65 2031 3932 0d0a 6c69 6e65  ..line 192..line
+ 002320  2031 3933 0d0a 6c69 6e65 2031 3934 0d0a   193..line 194..
+ 002330  6c69 6e65 2031 3935 0d0a 6c69 6e65 2031  line 195..line 1
+ 002340  3936 0d0a 6c69 6e65 2031 3937 0d0a 6c69  96..line 197..li
+ 002350  6e65 2031 3938 0d0a 6c69 6e65 2031 3939  ne 198..line 199
+ 002360  0d0a 6c69 6e65 2032 3030 0d0a 6c69 6e65  ..line 200..line
+ 002370  2032 3031 0d0a 6c69 6e65 2032 3032 0d0a   201..line 202..
+ 002380  6c69 6e65 2032 3033 0d0a 6c69 6e65 2032  line 203..line 2
+ 002390  3034 0d0a 6c69 6e65 2032 3035 0d0a 6c69  04..line 205..li
+ 0023a0  6e65 2032 3036 0d0a 6c69 6e65 2032 3037  ne 206..line 207
+ 0023b0  0d0a 6c69 6e65 2032 3038 0d0a 6c69 6e65  ..line 208..line
+ 0023c0  2032 3039 0d0a 6c69 6e65 2032 3130 0d0a   209..line 210..
+ 0023d0  6c69 6e65 2032 3131 0d0a 6c69 6e65 2032  line 211..line 2
+ 0023e0  3132 0d0a 6c69 6e65 2032 3133 0d0a 6c69  12..line 213..li
+ 0023f0  6e65 2032 3134 0d0a 6c69 6e65 2032 3135  ne 214..line 215
+ 002400  0d0a 6c69 6e65 2032 3136 0d0a 6c69 6e65  ..line 216..line
+ 002410  2032 3137 0d0a 6c69 6e65 2032 3138 0d0a   217..line 218..
+ 002420  6c69 6e65 2032 3139 0d0a 6c69 6e65 2032  line 219..line 2
+ 002430  3230 0d0a 6c69 6e65 2032 3231 0d0a 6c69  20..line 221..li
+ 002440  6e65 2032 3232 0d0a 6c69 6e65 2032 3233  ne 222..line 223
+ 002450  0d0a 6c69 6e65 2032 3234 0d0a 6c69 6e65  ..line 224..line
+ 002460  2032 3235 0d0a 6c69 6e65 2032 3236 0d0a   225..line 226..
+ 002470  6c69 6e65 2032 3237 0d0a 6c69 6e65 2032  line 227..line 2
+ 002480  3238 0d0a 6c69 6e65 2032 3239 0d0a 6c69  28..line 229..li
+ 002490  6e65 2032 3330 0d0a 6c69 6e65 2032 3331  ne 230..line 231
+ 0024a0  0d0a 6c69 6e65 2032 3332 0d0a 6c69 6e65  ..line 232..line
+ 0024b0  2032 3333 0d0a 6c69 6e65 2032 3334 0d0a   233..line 234..
+ 0024c0  6c69 6e65 2032 3335 0d0a 6c69 6e65 2032  line 235..line 2
+ 0024d0  3336 0d0a 6c69 6e65 2032 3337 0d0a 6c69  36..line 237..li
+ 0024e0  6e65 2032 3338 0d0a 6c69 6e65 2032 3339  ne 238..line 239
+ 0024f0  0d0a 6c69 6e65 2032 3430 0d0a 6c69 6e65  ..line 240..line
+ 002500  2032 3431 0d0a 6c69 6e65 2032 3432 0d0a   241..line 242..
+ 002510  6c69 6e65 2032 3433 0d0a 6c69 6e65 2032  line 243..line 2
+ 002520  3434 0d0a 6c69 6e65 2032 3435 0d0a 6c69  44..line 245..li
+ 002530  6e65 2032 3436 0d0a 6c69 6e65 2032 3437  ne 246..line 247
+ 002540  0d0a 6c69 6e65 2032 3438 0d0a 6c69 6e65  ..line 248..line
+ 002550  2032 3439 0d0a 6c69 6e65 2032 3530 0d0a   249..line 250..
+ 002560  6c69 6e65 2032 3531 0d0a 6c69 6e65 2032  line 251..line 2
+ 002570  3532 0d0a 6c69 6e65 2032 3533 0d0a 6c69  52..line 253..li
+ 002580  6e65 2032 3534 0d0a 6c69 6e65 2032 3535  ne 254..line 255
+ 002590  0d0a 6c69 6e65 2032 3536 0d0a 6c69 6e65  ..line 256..line
+ 0025a0  2032 3537 0d0a 6c69 6e65 2032 3538 0d0a   257..line 258..
+ 0025b0  6c69 6e65 2032 3539 0d0a 6c69 6e65 2032  line 259..line 2
+ 0025c0  3630 0d0a 6c69 6e65 2032 3631 0d0a 6c69  60..line 261..li
+ 0025d0  6e65 2032 3632 0d0a 6c69 6e65 2032 3633  ne 262..line 263
+ 0025e0  0d0a 6c69 6e65 2032 3634 0d0a 6c69 6e65  ..line 264..line
+ 0025f0  2032 3635 0d0a 6c69 6e65 2032 3636 0d0a   265..line 266..
+ 002600  6c69 6e65 2032 3637 0d0a 6c69 6e65 2032  line 267..line 2
+ 002610  3638 0d0a 6c69 6e65 2032 3639 0d0a 6c69  68..line 269..li
+ 002620  6e65 2032 3730 0d0a 6c69 6e65 2032 3731  ne 270..line 271
+ 002630  0d0a 6c69 6e65 2032 3732 0d0a 6c69 6e65  ..line 272..line
+ 002640  2032 3733 0d0a 6c69 6e65 2032 3734 0d0a   273..line 274..
+ 002650  6c69 6e65 2032 3735 0d0a 6c69 6e65 2032  line 275..line 2
+ 002660  3736 0d0a 6c69 6e65 2032 3737 0d0a 6c69  76..line 277..li
+ 002670  6e65 2032 3738 0d0a 6c69 6e65 2032 3739  ne 278..line 279
+ 002680  0d0a 6c69 6e65 2032 3830 0d0a 6c69 6e65  ..line 280..line
+ 002690  2032 3831 0d0a 6c69 6e65 2032 3832 0d0a   281..line 282..
+ 0026a0  6c69 6e65 2032 3833 0d0a 6c69 6e65 2032  line 283..line 2
+ 0026b0  3834 0d0a 6c69 6e65 2032 3835 0d0a 6c69  84..line 285..li
+ 0026c0  6e65 2032 3836 0d0a 6c69 6e65 2032 3837  ne 286..line 287
+ 0026d0  0d0a 6c69 6e65 2032 3838 0d0a 6c69 6e65  ..line 288..line
+ 0026e0  2032 3839 0d0a 6c69 6e65 2032 3930 0d0a   289..line 290..
+ 0026f0  6c69 6e65 2032 3931 0d0a 6c69 6e65 2032  line 291..line 2
+ 002700  3932 0d0a 6c69 6e65 2032 3933 0d0a 6c69  92..line 293..li
+ 002710  6e65 2032 3934 0d0a 6c69 6e65 2032 3935  ne 294..line 295
+ 002720  0d0a 6c69 6e65 2032 3936 0d0a 6c69 6e65  ..line 296..line
+ 002730  2032 3937 0d0a 6c69 6e65 2032 3938 0d0a   297..line 298..
+ 002740  6c69 6e65 2032 3939 0d0a 6c69 6e65 2033  line 299..line 3
+ 002750  3030 0d0a 6c69 6e65 2033 3031 0d0a 6c69  00..line 301..li
+ 002760  6e65 2033 3032 0d0a 6c69 6e65 2033 3033  ne 302..line 303
+ 002770  0d0a 6c69 6e65 2033 3034 0d0a 6c69 6e65  ..line 304..line
+ 002780  2033 3035 0d0a 6c69 6e65 2033 3036 0d0a   305..line 306..
+ 002790  6c69 6e65 2033 3037 0d0a 6c69 6e65 2033  line 307..line 3
+ 0027a0  3038 0d0a 6c69 6e65 2033 3039 0d0a 6c69  08..line 309..li
+ 0027b0  6e65 2033 3130 0d0a 6c69 6e65 2033 3131  ne 310..line 311
+ 0027c0  0d0a 6c69 6e65 2033 3132 0d0a 6c69 6e65  ..line 312..line
+ 0027d0  2033 3133 0d0a 6c69 6e65 2033 3134 0d0a   313..line 314..
+ 0027e0  6c69 6e65 2033 3135 0d0a 6c69 6e65 2033  line 315..line 3
+ 0027f0  3136 0d0a 6c69 6e65 2033 3137 0d0a 6c69  16..line 317..li
+ 002800  6e65 2033 3138 0d0a 6c69 6e65 2033 3139  ne 318..line 319
+ 002810  0d0a 6c69 6e65 2033 3230 0d0a 6c69 6e65  ..line 320..line
+ 002820  2033 3231 0d0a 6c69 6e65 2033 3232 0d0a   321..line 322..
+ 002830  6c69 6e65 2033 3233 0d0a 6c69 6e65 2033  line 323..line 3
+ 002840  3234 0d0a 6c69 6e65 2033 3235 0d0a 6c69  24..line 325..li
+ 002850  6e65 2033 3236 0d0a 6c69 6e65 2033 3237  ne 326..line 327
+ 002860  0d0a 6c69 6e65 2033 3238 0d0a 6c69 6e65  ..line 328..line
+ 002870  2033 3239 0d0a 6c69 6e65 2033 3330 0d0a   329..line 330..
+ 002880  6c69 6e65 2033 3331 0d0a 6c69 6e65 2033  line 331..line 3
+ 002890  3332 0d0a 6c69 6e65 2033 3333 0d0a 6c69  32..line 333..li
+ 0028a0  6e65 2033 3334 0d0a 6c69 6e65 2033 3335  ne 334..line 335
+ 0028b0  0d0a 6c69 6e65 2033 3336 0d0a 6c69 6e65  ..line 336..line
+ 0028c0  2033 3337 0d0a 6c69 6e65 2033 3338 0d0a   337..line 338..
+ 0028d0  6c69 6e65 2033 3339 0d0a 6c69 6e65 2033  line 339..line 3
+ 0028e0  3430 0d0a 6c69 6e65 2033 3431 0d0a 6c69  40..line 341..li
+ 0028f0  6e65 2033 3432 0d0a 6c69 6e65 2033 3433  ne 342..line 343
+ 002900  0d0a 6c69 6e65 2033 3434 0d0a 6c69 6e65  ..line 344..line
+ 002910  2033 3435 0d0a 6c69 6e65 2033 3436 0d0a   345..line 346..
+ 002920  6c69 6e65 2033 3437 0d0a 6c69 6e65 2033  line 347..line 3
+ 002930  3438 0d0a 6c69 6e65 2033 3439 0d0a 6c69  48..line 349..li
+ 002940  6e65 2033 3530 0d0a 6c69 6e65 2033 3531  ne 350..line 351
+ 002950  0d0a 6c69 6e65 2033 3532 0d0a 6c69 6e65  ..line 352..line
+ 002960  2033 3533 0d0a 6c69 6e65 2033 3534 0d0a   353..line 354..
+ 002970  6c69 6e65 2033 3535 0d0a 6c69 6e65 2033  line 355..line 3
+ 002980  3536 0d0a 6c69 6e65 2033 3537 0d0a 6c69  56..line 357..li
+ 002990  6e65 2033 3538 0d0a 6c69 6e65 2033 3539  ne 358..line 359
+ 0029a0  0d0a 6c69 6e65 2033 3630 0d0a 6c69 6e65  ..line 360..line
+ 0029b0  2033 3631 0d0a 6c69 6e65 2033 3632 0d0a   361..line 362..
+ 0029c0  6c69 6e65 2033 3633 0d0a 6c69 6e65 2033  line 363..line 3
+ 0029d0  3634 0d0a 6c69 6e65 2033 3635 0d0a 6c69  64..line 365..li
+ 0029e0  6e65 2033 3636 0d0a 6c69 6e65 2033 3637  ne 366..line 367
+ 0029f0  0d0a 6c69 6e65 2033 3638 0d0a 6c69 6e65  ..line 368..line
+ 002a00  2033 3639 0d0a 6c69 6e65 2033 3730 0d0a   369..line 370..
+ 002a10  6c69 6e65 2033 3731 0d0a 6c69 6e65 2033  line 371..line 3
+ 002a20  3732 0d0a 6c69 6e65 2033 3733 0d0a 6c69  72..line 373..li
+ 002a30  6e65 2033 3734 0d0a 6c69 6e65 2033 3735  ne 374..line 375
+ 002a40  0d0a 6c69 6e65 2033 3736 0d0a 6c69 6e65  ..line 376..line
+ 002a50  2033 3737 0d0a 6c69 6e65 2033 3738 0d0a   377..line 378..
+ 002a60  6c69 6e65 2033 3739 0d0a 6c69 6e65 2033  line 379..line 3
+ 002a70  3830 0d0a 6c69 6e65 2033 3831 0d0a 6c69  80..line 381..li
+ 002a80  6e65 2033 3832 0d0a 6c69 6e65 2033 3833  ne 382..line 383
+ 002a90  0d0a 6c69 6e65 2033 3834 0d0a 6c69 6e65  ..line 384..line
+ 002aa0  2033 3835 0d0a 6c69 6e65 2033 3836 0d0a   385..line 386..
+ 002ab0  6c69 6e65 2033 3837 0d0a 6c69 6e65 2033  line 387..line 3
+ 002ac0  3838 0d0a 6c69 6e65 2033 3839 0d0a 6c69  88..line 389..li
+ 002ad0  6e65 2033 3930 0d0a 6c69 6e65 2033 3931  ne 390..line 391
+ 002ae0  0d0a 6c69 6e65 2033 3932 0d0a 6c69 6e65  ..line 392..line
+ 002af0  2033 3933 0d0a 6c69 6e65 2033 3934 0d0a   393..line 394..
+ 002b00  6c69 6e65 2033 3935 0d0a 6c69 6e65 2033  line 395..line 3
+ 002b10  3936 0d0a 6c69 6e65 2033 3937 0d0a 6c69  96..line 397..li
+ 002b20  6e65 2033 3938 0d0a 6c69 6e65 2033 3939  ne 398..line 399
+ 002b30  0d0a e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ 002b40  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y as given

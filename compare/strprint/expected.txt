@@ -1,0 +1,87 @@
+== no-problem-files
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/strprint: exit=0
+ -- stderr
+ No match.
+ cat: cannot open str100
+--- the tree (layer) ---
+file 755 /usr/bin/lpr
+ #!/bin/sh
+ cat "$@"
+== print (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/bin/strprint: exit=0
+ 
+ 
+ Jan  4 06:00 1989  1.prob Page 1
+ 
+ 
+ first problem
+ 
+\ 61 lines more, as the 1 above over and over
+ Jan  4 06:00 1989  2.prob Page 1
+ 
+ 
+ second problem
+ 
+\ 61 lines more, as the 1 above over and over
+ Jan  4 06:00 1989  10.prob Page 1
+ 
+ 
+ tenth problem
+ 
+\ 59 lines more, as the 1 above over and over
+file 644 1.prob as given
+file 644 10.prob as given
+file 644 2.prob as given
+--- the tree (layer) ---
+file 755 /usr/bin/lpr
+ #!/bin/sh
+ cat "$@"
+file 644 /usr/lib/problems/1.prob
+ first problem
+file 644 /usr/lib/problems/10.prob
+ tenth problem
+file 644 /usr/lib/problems/2.prob
+ second problem
+== print (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/bin/strprint: exit=0
+ 
+ 
+ Jan  4 03:00 1989  1.prob Page 1
+ 
+ 
+ first problem
+ 
+\ 61 lines more, as the 1 above over and over
+ Jan  4 03:00 1989  2.prob Page 1
+ 
+ 
+ second problem
+ 
+\ 61 lines more, as the 1 above over and over
+ Jan  4 03:00 1989  10.prob Page 1
+ 
+ 
+ tenth problem
+ 
+\ 59 lines more, as the 1 above over and over
+file 644 1.prob as given
+file 644 10.prob as given
+file 644 2.prob as given
+--- the tree (layer) ---
+file 755 /usr/bin/lpr
+ #!/bin/sh
+ cat "$@"
+file 644 /usr/lib/problems/1.prob
+ first problem
+file 644 /usr/lib/problems/10.prob
+ tenth problem
+file 644 /usr/lib/problems/2.prob
+ second problem

@@ -24,8 +24,9 @@ expect: output contains 't.in: bad format'
 
 == no-mon-out
 # src: an object without mon.out
+-- eco < ns/eco
 -- case
-step: cp /bin/echo e
+step: cp eco e
 step: prof e
 expect: output contains 'No mon.out'
 

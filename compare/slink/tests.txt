@@ -1,6 +1,8 @@
 # The cases of the corpus of slink (compare/slink/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/slink.c, man = slink.1 of ZEUS.
 # ld makes a.out; the status of slink is always 2 (issue #702).
 
+== object libc.a < ns/libc.a
+
 == usage
 -- case
 step: slink
@@ -118,14 +120,16 @@ expect: exit 2
 
 == segmented
 # src: a segmented module
+-- crt0.o < seg/crt0.o
 -- case
-step: slink /lib/scrt0.o
+step: slink crt0.o
 expect: exit 2
 
 == stripped
 # src: a stripped program
+-- tiny < ns/tiny
 -- case
-step: slink /bin/sync
+step: slink tiny
 expect: exit 2
 
 == z8

@@ -1,0 +1,173 @@
+== man-arrays
+step 0 bc: exit=0
+ 3
+ 9
+ 5
+file 644 t.in as given
+== man-c
+step 0 bc: exit=1
+  2 3+sa
+ laps.
+ q
+\ no newline
+file 644 t.in as given
+== man-comment
+step 0 bc: exit=0
+ 4
+ 5
+file 644 t.in as given
+== man-define
+step 0 bc: exit=0
+ 10
+ 1
+file 644 t.in as given
+== man-eqop
+step 0 bc: exit=0
+ 15
+ 12
+ 24
+ 4
+ 1
+ 32
+file 644 t.in as given
+== man-example
+step 0 bc: exit=0
+ 1
+ 2.71824
+file 644 t.in as given
+== man-function-arguments
+step 0 bc: exit=0
+ 28
+ 140
+file 644 t.in as given
+== man-ibase
+step 0 bc: exit=0
+ 255
+ 26
+ 99
+file 644 t.in as given
+== man-incdec
+step 0 bc: exit=0
+ 5
+ 6
+ 5
+ 6
+ 6
+ 5
+file 644 t.in as given
+== man-lib
+step 0 bc: exit=0
+ 0
+ 1.00000
+ 1.00000
+ 0
+ 0
+file 644 t.in as given
+== man-obase
+step 0 bc: exit=0
+ FF
+ 1010
+file 644 t.in as given
+== man-operators
+step 0 bc: exit=0
+ 5
+ -3
+ 42
+ 3
+ 2
+ 1024
+file 644 t.in as given
+== man-quit
+step 0 bc: exit=0
+ 1
+file 644 t.in as given
+== man-recursion
+step 0 bc: exit=0
+ 3628800
+file 644 t.in as given
+== man-relations
+step 0 bc: exit=0
+ 7
+ 9
+ 11
+ 13
+file 644 t.in as given
+== man-scale
+step 0 bc: exit=0
+ 0.333
+ 0.666
+ 2.500
+file 644 t.in as given
+== man-semicolon
+step 0 bc: exit=0
+ 1
+ 2
+ 3
+ 4
+file 644 t.in as given
+== man-sqrt-length-scale
+step 0 bc: exit=0
+ 4
+ 5
+ 2
+ 1.4142
+file 644 t.in as given
+== man-stdin
+step 0 bc: exit=0
+ 12
+file 644 s.in as given
+== man-two-files
+step 0 bc: exit=0
+ 42
+file 644 t.in as given
+file 644 u.in as given
+== man-while-for-break
+step 0 bc: exit=0
+ 1
+ 2
+ 3
+ 0
+ 1
+ 2
+file 644 t.in as given
+== src-backslash
+step 0 bc: exit=0
+ 3
+file 644 t.in as given
+== src-bad-option
+step 0 bc: exit=1
+ unrecognizable argument
+== src-bundle-many
+step 0 bc: exit=0
+ 30
+file 644 t.in as given
+== src-d-option
+step 0 bc: exit=1
+  1ps.
+ q
+\ no newline
+file 644 t.in as given
+== src-keywords-two-letters
+step 0 bc: exit=0
+ .33
+ 0.333
+file 644 t.in as given
+== src-no-file
+step 0 bc: exit=1
+ c[cannot open input file on line 1, (null)]pc
+== src-no-file-dc
+step 0 bc: exit=0
+ cannot open input file on line 1, (null)
+== src-obase-ibase-eqop
+step 0 bc: exit=0
+ 0.333
+file 644 t.in as given
+== src-string
+step 0 bc: exit=0
+ hello
+ 1
+file 644 t.in as given
+== src-syntax-error
+step 0 bc: exit=0
+ syntax error on line 1, t.in
+file 644 t.in as given

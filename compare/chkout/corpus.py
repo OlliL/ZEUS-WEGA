@@ -1,4 +1,4 @@
-"""Corpus of chkout (host/recon/corpusrun.py): the original /bin/chkout against the build. The cases are the blocks of
+"""Corpus of chkout (host/recon/corpusrun.py): /bin/chkout. The cases are the blocks of
 compare/chkout/tests.txt (host/recon/casefile.py: the format; the default file is a+, the chkfile of a, the default step
 chkout -p a): the man pages chkout(1) and qcv(5) (a version, -v, -h, -p, -e, the files made, the keywords) and what the
 source has besides (the diff commands a, c, d of diff -f, the messages and the exit status). Every case has an expectation
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'chkout'
 ORIG = 'bin/chkout'
 PROG = 'chkout'
-CANDIDATES = {'wega': 'src/common/cmd/zsc/chkout', 'host': 'host/chkout/chkout'}
+CANDIDATES = {'host': 'host/chkout/chkout'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 ENV = {'TZ': 'EST5EDT'}	# the times of the cases

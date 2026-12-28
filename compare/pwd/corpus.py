@@ -1,4 +1,4 @@
-"""Corpus of pwd (host/recon/corpusrun.py): the original /bin/pwd against the build (src/common/cmd/pwd, pwd.c of System III with
+"""Corpus of pwd (host/recon/corpusrun.py): /bin/pwd (src/common/cmd/pwd, pwd.c of System III with
 the WEGA sccsid and the order of its globals, ccv0, libc-v1.a), on the cases of compare/pwd/tests.txt
 (host/recon/casefile.py): directories below the root of the emulator the directory of a case (outside the root of the emulator the guest
 sees the path of the host; after_step writes the directory of the case as CASEDIR). Not in the corpus: the messages
@@ -13,7 +13,6 @@ import casefile  # noqa: E402
 NAME = 'pwd'
 ORIG = 'bin/pwd'
 PROG = 'pwd'
-CANDIDATES = {'wega': 'src/common/cmd/pwd'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True	# called by its path from a shell

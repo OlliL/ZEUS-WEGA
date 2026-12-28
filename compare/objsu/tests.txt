@@ -4,18 +4,22 @@
 
 == object
 # man: an object file (a copy of /lib/crt0.o): the names without their underscore; the symbol table by nm
+-- crt0.o < ns/crt0.o
 -- case
-step: sh -c 'cp /lib/crt0.o f.o; objsu f.o; echo " status $?"; nm f.o; exit 0'
+step: sh -c 'cp crt0.o f.o; objsu f.o; echo " status $?"; nm f.o; exit 0'
 
 == members
 # src: members of /lib/libc.a with long names (_cleanup, __flsbuf, ...) and relocation words that name symbols
+-- libc.a < ns/libc.a
 -- case
-step: sh -c 'ar x /lib/libc.a flsbuf.o getopt.o doprnt.o; objsu flsbuf.o getopt.o doprnt.o; echo " status $?"; nm flsbuf.o getopt.o doprnt.o; od -x flsbuf.o | tail -12; exit 0'
+step: sh -c 'ar x libc.a flsbuf.o getopt.o doprnt.o; objsu flsbuf.o getopt.o doprnt.o; echo " status $?"; nm flsbuf.o getopt.o doprnt.o; od -x flsbuf.o | tail -12; exit 0'
 
 == two-files
 # man: several files in one call
+-- crt0.o < ns/crt0.o
+-- printf.o < ns/printf.o
 -- case
-step: sh -c 'cp /lib/crt0.o a.o; cp /lib/mcrt0.o b.o; objsu a.o b.o; echo " status $?"; nm a.o b.o; exit 0'
+step: sh -c 'cp crt0.o a.o; cp printf.o b.o; objsu a.o b.o; echo " status $?"; nm a.o b.o; exit 0'
 
 == usage
 # src: no file: the usage, exit 2

@@ -1,4 +1,4 @@
-"""Corpus of SEND (host/recon/corpusrun.py): the original /usr/bin/SEND against the build (src/common/cmd/comm.d), on the cases of
+"""Corpus of SEND (host/recon/corpusrun.py): /usr/bin/SEND (src/common/cmd/comm.d), on the cases of
 compare/SEND/tests.txt (host/recon/casefile.py): the man page (send.1) and every message of the source (written from the binary)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'SEND'
 ORIG = 'usr/bin/SEND'
 PROG = 'SEND'
-CANDIDATES = {'wega': 'src/common/cmd/comm.d/SEND'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

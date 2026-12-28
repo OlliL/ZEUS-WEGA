@@ -1,0 +1,336 @@
+== all
+step 0 ls: exit=0
+ .
+ ..
+ .hid
+ a
+step 1 ls: exit=0
+ .hid
+ a
+file 644 .hid as given
+file 644 a as given
+== columns
+step 0 ls: exit=0
+ a    bb   ccc  dddd
+file 644 a as given
+file 644 bb as given
+file 644 ccc as given
+file 644 dddd as given
+== dev-entries (wega)
+step 0 ls: exit=0
+ crw--w--w- 2 wega     system    8,  1 Dec 31  1969 /dev/console
+ brw-r----- 2 bin      system    0,  2 Dec 31  1969 /dev/md2
+ crw-rw-rw- 1 bin      system    6,  2 Dec 31  1969 /dev/null
+ brw-r----- 2 bin      system    0,  2 Dec 31  1969 /dev/root
+== dev-entries (zeus)
+step 0 ls: exit=0
+ crw--w--w- 2 zeus     system    8,  1 Dec 31  1969 /dev/console
+ brw-r----- 2 bin      system   10,  2 Dec 31  1969 /dev/md2
+ crw-rw-rw- 1 bin      system    6,  2 Dec 31  1969 /dev/null
+ brw-r----- 2 bin      system   10,  2 Dec 31  1969 /dev/root
+== dev-list (wega)
+step 0 ls: exit=0
+ console
+ dumpdev
+ fd0
+ fd048ds16
+ fd048ds9
+ fd048ss16
+ fd048ss9
+ fd096ds16
+ fd096ds9
+ fd096ss9
+ fd1
+ fd148ds16
+ fd148ds9
+ fd148ss16
+ fd148ss9
+ fd196ds16
+ fd196ds9
+ fd196ss9
+ kmem
+ lp
+ md0
+ md2
+ md3
+ md4
+ mem
+ null
+ rfd0
+ rfd048ds16
+ rfd048ds5
+ rfd048ds9
+ rfd048ss16
+ rfd048ss9
+ rfd096ds16
+ rfd096ds5
+ rfd096ds9
+ rfd096ss9
+ rfd1
+ rfd148ds16
+ rfd148ds5
+ rfd148ds9
+ rfd148ss16
+ rfd148ss9
+ rfd196ds16
+ rfd196ds5
+ rfd196ds9
+ rfd196ss9
+ rlp
+ rmd0
+ rmd2
+ rmd3
+ rmd4
+ root
+ rroot
+ rtmp
+ rusr
+ rz
+ swap
+ tardev
+ tmp
+ tty
+ tty0
+ tty1
+ tty2
+ tty3
+ tty4
+ tty5
+ tty6
+ tty7
+ ud
+ usr
+ z
+== dev-list (zeus)
+step 0 ls: exit=0
+ console
+ ct0
+ ct0a
+ ct0b
+ ct0c
+ ct0d
+ dumpdev
+ kmem
+ lp
+ lp2
+ md0
+ md1
+ md2
+ md3
+ md4
+ mem
+ nct0
+ nct0a
+ nct0b
+ nct0c
+ nct0d
+ nrct0
+ nrct0a
+ nrct0b
+ nrct0c
+ nrct0d
+ null
+ rct0
+ rct0a
+ rct0b
+ rct0c
+ rct0d
+ resdev
+ rmd0
+ rmd2
+ rmd3
+ rmd4
+ root
+ rroot
+ rsmd0
+ rsmd2
+ rsmd3
+ rsmd4
+ rtmp
+ rusr
+ rz
+ rzd0
+ rzd2
+ rzd3
+ rzd4
+ smd0
+ smd1
+ smd2
+ smd3
+ smd4
+ swap
+ tardev
+ tmp
+ tty
+ tty0
+ tty1
+ tty2
+ tty3
+ tty4
+ tty5
+ tty6
+ tty7
+ usr
+ z
+ zd0
+ zd1
+ zd2
+ zd3
+ zd4
+== dir-d
+host 0: exit=0
+step 1 ls: exit=0
+ d
+step 2 ls: exit=0
+ f
+step 3 ls: exit=0
+ 
+ d:
+ f
+ 
+ e:
+ g
+d 755 d
+d 755 e
+file 644 d/f empty
+file 644 e/g empty
+== dirs-only
+host 0: exit=0
+step 1 ls: exit=0
+step 2 ls: exit=0
+ d
+d 755 d
+file 644 a as given
+== flags-F
+host 0: exit=0
+step 1 ls: exit=0
+ a 
+ d/
+ x*
+d 755 d
+file 644 a as given
+file 755 x as given
+== long
+host 0: exit=0
+step 1 ls: exit=0
+ total 2
+ -rw-r--r-- 1 1000     1000          2 May  1 06:00 a
+ -rw-r----- 1 1000     1000          3 Jan 15  1982 bb
+file 644 a as given
+file 640 bb as given
+== long-g-o-n
+host 0: exit=0
+step 1 ls: exit=0
+ -rw-r--r-- 1 1000          2 May  1 06:00 a
+step 2 ls: exit=0
+ -rw-r--r-- 1 1000           2 May  1 06:00 a
+step 3 ls: exit=0
+ -rw-r--r-- 1 1000     1000          2 May  1 06:00 a
+file 644 a as given
+== mknod-block (wega)
+step 0 /etc/mknod: exit=0
+host 1: exit=0
+step 2 ls: exit=0
+ brw-r--r-- 1 wega     system    0,  4 Nov  4  1985 b
+file 644 b
+ #z8k-emu special file b 000 004
+== mknod-block (zeus)
+step 0 /etc/mknod: exit=0
+host 1: exit=0
+step 2 ls: exit=0
+ brw-r--r-- 1 zeus     system    0,  4 Nov  4  1985 b
+file 644 b
+ #z8k-emu special file b 000 004
+== mknod-special (wega)
+step 0 /etc/mknod: exit=0
+host 1: exit=0
+step 2 ls: exit=0
+ crw-r--r-- 1 wega     system    6,  2 Nov  4  1985 d
+file 644 d
+ #z8k-emu special file c 006 002
+== mknod-special (zeus)
+step 0 /etc/mknod: exit=0
+host 1: exit=0
+step 2 ls: exit=0
+ crw-r--r-- 1 zeus     system    6,  2 Nov  4  1985 d
+file 644 d
+ #z8k-emu special file c 006 002
+== not-found
+step 0 ls: exit=0
+ nosuch not found
+ a
+file 644 a as given
+== one-columns-across
+step 0 ls: exit=0
+ a    bb   ccc  dddd
+step 1 ls: exit=0
+ a    bb   ccc  dddd
+step 2 ls: exit=0
+ a, bb, ccc, dddd
+step 3 ls: exit=0
+ a
+ bb
+ ccc
+ dddd
+file 644 a as given
+file 644 bb as given
+file 644 ccc as given
+file 644 dddd as given
+== plain
+step 0 ls: exit=0
+ a
+ bb
+file 644 .hid as given
+file 644 a as given
+file 644 bb as given
+== recursive
+host 0: exit=0
+step 1 ls: exit=0
+ f
+ s
+ 
+ d/s:
+ g
+d 755 d
+d 755 d/s
+file 644 d/f empty
+file 644 d/s/g empty
+== reverse
+step 0 ls: exit=0
+ ccc
+ bb
+ a
+file 644 a as given
+file 644 bb as given
+file 644 ccc as given
+== sizes
+step 0 ls: exit=0
+ total 1
+    1 a
+    0 empty
+file 644 a as given
+file 644 empty as given
+== stream
+step 0 ls: exit=0
+ a, bb, ccc
+file 644 a as given
+file 644 bb as given
+file 644 ccc as given
+== time-sort
+host 0: exit=0
+step 1 ls: exit=0
+ bb
+ ccc
+ a
+file 644 a as given
+file 644 bb as given
+file 644 ccc as given
+== unreadable
+host 0: exit=0
+step 1 ls: exit=0
+ d unreadable
+host 2: exit=0
+d 755 d
+== usage
+step 0 ls: exit=1
+ usage: ls [-1ACDFRacdfgilmnqrstux] [files]

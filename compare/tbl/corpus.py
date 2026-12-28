@@ -1,4 +1,4 @@
-"""Corpus of tbl (host/recon/corpusrun.py): the original /usr/bin/tbl against the build (src/common/cmd/text/tbl.d: System III
+"""Corpus of tbl (host/recon/corpusrun.py): /usr/bin/tbl (src/common/cmd/text/tbl.d: System III
 tbl with the WEGA sccsids; ccvm, /lib/libc.a), on the cases of compare/tbl/tests.txt (host/recon/casefile.py): the man page
 (tbl.1), the key letters and options of the format and every message of the source."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'tbl'
 ORIG = 'usr/bin/tbl'
 PROG = 'tbl'
-CANDIDATES = {'wega': 'src/common/cmd/text/tbl.d/tbl'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

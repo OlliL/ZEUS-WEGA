@@ -1,0 +1,368 @@
+== cannot-open-1
+step 0 sdiff: exit=undefined
+ -- stderr
+ sdiff: Cannot open: nosuch
+file 644 b.in as given
+== cannot-open-2
+step 0 sdiff: exit=undefined
+ -- stderr
+ sdiff: Cannot open: nosuch
+file 644 t.in as given
+== changed
+step 0 sdiff: exit=undefined
+ a                                                                  a
+ b                                                               |  c
+file 644 b.in as given
+file 644 t.in as given
+== commands
+step 0 sdiff: exit=undefined
+~1                               1\x0d
+~left a                       |  right a\x0d
+~%x\x0d
+~Illegal command reenter\x0d
+~%e x\x0d
+~Illegal command x\x0d
+~ reenter\x0d
+~%s\x0d
+~%l\x0d
+~4c4\x0d
+~left b                       |  right b\x0d
+~%v\x0d
+~%r\x0d
+~3                               3\x0d
+~left c                       |  right c\x0d
+~%e l\x0d
+~7\x0d
+~s/left/edit l/\x0d
+~w\x0d
+~9\x0d
+~q\x0d
+~4                               4\x0d
+~left d                       |  right d\x0d
+~%e  r\x0d
+~8\x0d
+~s/right/edit r/\x0d
+~w\x0d
+~9\x0d
+~q\x0d
+~5                               5\x0d
+~left e                       |  right e\x0d
+~%eb\x0d
+~15\x0d
+~1,$s/^/both /\x0d
+~w\x0d
+~25\x0d
+~q\x0d
+~6                               6\x0d
+~left f                       |  right f\x0d
+~%e\x0d
+~0\x0d
+~a\x0d
+~new line\x0d
+~.\x0d
+~w\x0d
+~9\x0d
+~q\x0d
+~7                               7\x0d
+step 1 cat: exit=undefined
+~1\x0d
+~left a\x0d
+~2\x0d
+~right b\x0d
+~3\x0d
+~edit l c\x0d
+~4\x0d
+~edit r d\x0d
+~5\x0d
+~both left e\x0d
+~both right e\x0d
+~6\x0d
+~new line\x0d
+~7\x0d
+file 644 b.in as given
+file 644 k as given
+file 644 out
+ 1
+ left a
+ 2
+ right b
+ 3
+ edit l c
+ 4
+ edit r d
+ 5
+ both left e
+ both right e
+ 6
+ new line
+ 7
+file 644 t.in as given
+== commands-signs
+step 0 sdiff: exit=undefined
+~2c2\x0d
+~left a                                                          |  right a\x0d
+~%e <\x0d
+~7\x0d
+~q\x0d
+~4c4\x0d
+~left b                                                          |  right b\x0d
+~%e >\x0d
+~8\x0d
+~q\x0d
+~6c6\x0d
+~left c                                                          |  right c\x0d
+~%e |\x0d
+~15\x0d
+~w\x0d
+~15\x0d
+~q\x0d
+step 1 cat: exit=undefined
+~1\x0d
+~left a\x0d
+~2\x0d
+~right b\x0d
+~3\x0d
+~left c\x0d
+~right c\x0d
+file 644 b.in as given
+file 644 k as given
+file 644 out
+ 1
+ left a
+ 2
+ right b
+ 3
+ left c
+ right c
+file 644 t.in as given
+== directory
+step 0 sdiff: exit=undefined
+ one                                                                one
+ three                                                           |  two
+step 1 sdiff: exit=undefined
+ one                                                                one
+ two                                                             |  three
+step 2 sdiff: exit=undefined
+ one                                                                one
+ two                                                             |  three
+step 3 sdiff: exit=undefined
+ one                                                                one
+ three                                                              three
+d 755 d
+file 644 t.in as given
+file 644 d/t.in as given
+== errors
+step 0 sdiff: exit=undefined
+ -- stderr
+ sdiff: Cannot open temp file /tmp/sdiffr00100
+step 1 sdiff: exit=undefined
+ b                                                               <  
+file 644 b.in as given
+file 644 t.in as given
+== errors-output
+step 0 sdiff: exit=undefined
+ -- stderr
+ sdiff: Cannot open output nodir/out
+step 1 sh: exit=undefined
+ /tmp/sdiff* not found
+file 644 b.in as given
+file 644 t.in as given
+== errors-temp
+step 0 sdiff: exit=undefined
+ -- stderr
+ sdiff: Cannot open temp /tmp/sdiffl00100
+step 1 sdiff: exit=undefined
+ -- stderr
+ sdiff: Cannot open temp /tmp/sdiff00100
+file 644 b.in as given
+file 644 t.in as given
+== identical
+step 0 sdiff: exit=undefined
+ a                                                                  a
+ b                                                                  b
+file 644 b.in as given
+file 644 t.in as given
+== illegal-argument
+step 0 sdiff: exit=undefined
+ -- stderr
+ sdiff: Illegal argument: x
+file 644 b.in as given
+file 644 t.in as given
+== interrupt
+step 0 sdiff: exit=undefined
+~a                                                               |  b\x0d
+ %
+\ no newline
+step 1 sh: exit=undefined
+~/tmp/sdiff* not found\x0d
+file 644 b.in as given
+file 644 out empty
+file 644 t.in as given
+== interrupt-signal
+step 0 sdiff: exit=undefined
+~a                                                               |  b\x0d
+ %
+\ no newline
+step 1 sh: exit=undefined
+~/tmp/sdiff* not found\x0d
+file 644 b.in as given
+file 644 out empty
+file 644 t.in as given
+== left-only
+step 0 sdiff: exit=undefined
+ a                                                                  a
+ b                                                               <  
+ c                                                                  c
+file 644 b.in as given
+file 644 t.in as given
+== leftside
+step 0 sdiff: exit=undefined
+ a
+ b                                                               |  c
+file 644 b.in as given
+file 644 t.in as given
+== long-lines
+host 0: exit=0
+step 1 sdiff: exit=undefined
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  |  b
+ -- stderr
+ cmd not found
+file 644 a
+~\{x*197}1z1
+file 644 b
+ b
+== output-left
+step 0 sdiff: exit=undefined
+ a                                                               |  b
+ %
+\ no newline
+step 1 cat: exit=undefined
+ a
+file 644 b.in as given
+file 644 cmds as given
+file 644 out as t.in given
+file 644 t.in as given
+== output-quit
+step 0 sdiff: exit=undefined
+ a                                                               |  b
+ %
+\ no newline
+file 644 b.in as given
+file 644 cmds as given
+file 644 out empty
+file 644 t.in as given
+== output-right
+step 0 sdiff: exit=undefined
+ a                                                               |  b
+ %
+\ no newline
+step 1 cat: exit=undefined
+ b
+file 644 b.in as given
+file 644 cmds as given
+file 644 out as b.in given
+file 644 t.in as given
+== ranges
+step 0 sdiff: exit=undefined
+ 1                     1
+ a                  |  A
+ b                  <  
+ c                  <  
+ 2                     2
+ x                  |  X
+                    >  Y
+                    >  Z
+ 3                     3
+ p                  <  
+ q                  <  
+ 4                     4
+                    >  m
+                    >  n
+ 5                     5
+step 1 sdiff: exit=undefined
+ 2,4c2
+ a                  |  A
+ b                  <  
+ c                  <  
+ 6c4,6
+ x                  |  X
+                    >  Y
+                    >  Z
+ 8,9d7
+ p                  <  
+ q                  <  
+ 10a9,10
+                    >  m
+                    >  n
+file 644 b.in as given
+file 644 t.in as given
+== right-only
+step 0 sdiff: exit=undefined
+ a                                                                  a
+                                                                 >  b
+ c                                                                  c
+file 644 b.in as given
+file 644 t.in as given
+== silent
+step 0 sdiff: exit=undefined
+ 2c2
+ b                                                               |  c
+file 644 b.in as given
+file 644 t.in as given
+== stdin
+step 0 sdiff: exit=undefined
+ -- stderr
+ sdiff: Illegal argument: 
+step 1 sdiff: exit=undefined
+ one                                                                one
+ three                                                           |  two
+file 644 b.in as given
+file 644 t.in as given
+== tabs
+step 0 sdiff: exit=undefined
+ a	b                                                       |  x	y
+file 644 b.in as given
+file 644 t.in as given
+== usage
+step 0 sdiff: exit=undefined
+ -- stderr
+ Usage: sdiff [-l] [-s] [-o output] [-w #] file1 file2
+file 644 t.in as given
+== width
+step 0 sdiff: exit=undefined
+ alpha              |  beta
+file 644 b.in as given
+file 644 t.in as given
+== widths
+step 0 sdiff: exit=undefined
+ a line that is lo  |  another li
+ 	tab	t  |  	tab	t
+ same	with	t     same	w
+                    >  last
+step 1 sdiff: exit=undefined
+ a line that is longer than the half of the output line                                             |  another line that is longer than the half of the output
+ 	tab	tab	tab	tab                                                                |  	tab	tab
+ same	with	tabs	in	it	and more text                                                 same	with	tabs	in	it	and more text
+~                                                                                                \x00  >  last
+step 2 sdiff: exit=undefined
+ 1,2c1,2
+ a line that   |  another li
+ 	tab   |  	tab
+ 3a4
+               >  last
+step 3 sdiff: exit=undefined
+ a line that   |  another li
+ 	tab   |  	tab
+ same	with
+               >  last
+step 4 sdiff: exit=undefined
+ -- stderr
+ Usage: sdiff [-l] [-s] [-o output] [-w #] file1 file2
+file 644 b.in as given
+file 644 t.in as given
+== wrong-width
+step 0 sdiff: exit=undefined
+ -- stderr
+ sdiff: Wrong line length 3
+file 644 b.in as given
+file 644 t.in as given
