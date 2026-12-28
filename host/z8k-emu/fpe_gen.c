@@ -716,7 +716,7 @@ r_13:;
 	TR(276); { uint32_t t_ = POP(14, 4); wreg(k, 6, 4, t_); }	/* popl rr6, @rr14 */
 	TR(277); BIT_R(8, 2, 15);	/* bit r8, #15 */
 	TR(278); if (cond(k, 14)) JMP(l_L_0256);	/* jr nz, L_0256 */
-	TR(279); alu(k, O_ADD, 1, 8, rreg(k, 8, 1));	/* addb rl0, rl0 */
+	TR(279); alu(k, O_ADD, 2, 0, rreg(k, 0, 2));	/* add r0, r0 */
 	TR(280); alu(k, O_ADC, 2, 11, rreg(k, 11, 2));	/* adc r11, r11 */
 	TR(281); alu(k, O_ADC, 2, 10, rreg(k, 10, 2));	/* adc r10, r10 */
 	TR(282); alu(k, O_ADC, 2, 9, rreg(k, 9, 2));	/* adc r9, r9 */
