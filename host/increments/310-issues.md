@@ -21,7 +21,7 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
 2. [x] The compiler and the tools.
    - 2a. [x] What makes code: cparse, codgen, gopt, popt, cas, ld, sld; issue #760 is the first. Then `nativebuild` of both systems (the new compiler compiles itself).
    - 2b. [x] The others: as, plz, nm, strip, yacc, lex, lint, ...
-3. [ ] The libraries.
+3. [x] The libraries.
 4. [ ] The kernel (not #834, the names that agree in their first 8 characters: mended in ZEUS/WEGA 4.0, branch `zeus40`; owner 2026-12-28); at its end the boot of both systems in MAME (CHECK-13), from disks without a parent image (292, Log).
 5. [ ] The commands that can lose data: tar, dump, restor, cpio, volcopy, doscopy, ...
 6. [ ] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
@@ -50,4 +50,6 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
 - 2026-12-28: the full run at the end of step 2 (edda7ce4c): nine corpora with other results, all looked at: eight meant (the mended compiler, the warnings of sld), one a fault of backgammon (#833), mended and recorded again with 2a69307b2; both
   systems built again, only backgammon differs from the full run (CHECK-14). `nativebuild` of both systems from that build: every file the same but the dates in the kernel and in two macro files, and leftover bytes in the data of adventure.
 - 2026-12-28 (3): the libraries: 53 issues mended and closed, four of them found on the way (#835 to #838: `%g`, `putc` on a stream open for reading, `fmin`, `%l` with an unknown letter); `awk`, `units`, `acctmerg`, `adb` recorded again for the new form of `%e` and `%g`.
-  Left for step 7: #22 (libscreen), #186 (cparse, the last bit of a constant), #457 (libp). checkall `-b` with ff91a2956 and 056fb0220: ALL OK; 6da48647a (printf, errno.h) came behind it. The full run of the step is still to be made.
+  Left for step 7: #22 (libscreen), #186 (cparse, the last bit of a constant), #457 (libp). checkall `-b` with ff91a2956 and 056fb0220: ALL OK; 6da48647a (printf, errno.h) came behind it.
+- 2026-12-28: the full run at the end of step 3 (f43b02400): three corpora with other results: prof and fc hold programs linked with the new libc (recorded again), wump had a chance exit status (#685, mended with 47d0b9632); both systems built again, only wump differs
+  from the full run (CHECK-14).
