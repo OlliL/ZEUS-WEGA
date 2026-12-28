@@ -28,14 +28,5 @@ def normalize(what, data):
     return data
 
 
-def host_fixed(name, orig, host, kept, d):
-    """noinput: the original passes no name for the %s of "no input file specified" (what its stack holds), the host
-    version argv[0]; all else equal"""
-    if name != 'noinput':
-        return None
-    cut = lambda r: [re.sub(r'(?m)^.*: no input file specified$', ': no input file specified', x) for x in r['steps']]
-    return 'noname' if cut(orig) == cut(host) and orig['tree'] == host['tree'] else None
-
-
 def generate(g):
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'uimage')

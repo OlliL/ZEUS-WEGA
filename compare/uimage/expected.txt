@@ -47,21 +47,16 @@ file 644 x.s as given
 == badoption
 step 0 uimage: exit=1
  uimage: illegal option
- 
 == command-line
 step 0 uimage: exit=1
  uimage: illegal option
- 
 step 1 uimage: exit=1
  uimage: can't open nofile
- 
 step 2 uimage: exit=1
  uimage: can't creat nodir/x
- 
 host 3: exit=0
 step 4 uimage: exit=1
  uimage: can't creat a.out
- 
 the case directory has the mode 555
 host 5: exit=0
 step 6 uimage: exit=0
@@ -78,7 +73,6 @@ step 0 uimage: exit=1
  uimage: error #21: module definition expected
 step 1 uimage: exit=1
  uimage: no message tag
- 
 step 2 uimage: exit=1
  uimage: error #22: illegal section name
 step 3 uimage: exit=1
@@ -119,25 +113,18 @@ step 20 uimage: exit=1
  uimage: error #44: short, segment and offset are not unix compatible
 step 21 uimage: exit=1
  uimage: ldword at odd address, locnt = 1
- 
 step 22 uimage: exit=1
  uimage:  ldlong at odd address. locnt = 1
- 
 step 23 uimage: exit=1
  uimage: secaddr at odd address, locnt = 1
- 
 step 24 uimage: exit=1
  uimage: ldword at odd address, locnt = 1
- 
 step 25 uimage: exit=1
  uimage: bad section after rel
- 
 step 26 uimage: exit=1
  uimage: bad section tag for global
- 
 step 27 uimage: exit=1
  uimage: entry point not in code space
- 
 step 28 uimage: exit=1
  uimage: error #54: internal error
 step 29 uimage: exit=1
@@ -150,7 +137,6 @@ step 32 uimage: exit=1
  uimage: error #55: internal error
 step 33 uimage: exit=1
  uimage: no message tag
- 
 host 34: exit=0
 file 644 20a as given
 file 644 21a as given
@@ -190,7 +176,6 @@ file 644 w4 as given
 step 0 uimage: exit=0
 step 1 uimage: exit=1
  uimage: bad section tag for global
- 
 step 2 uimage: exit=0
 host 3: exit=0
   e7 07 00 00 00 34 00 00 00 04 00 10 00 2a 00 00
@@ -247,7 +232,7 @@ file 644 a as given
 file 644 a.out empty
 == noinput
 step 0 uimage: exit=1
-~\xff\xce\xff\xd5: no input file specified
+ uimage: no input file specified
 == nomodule
 step 0 uimage: exit=1
  uimage: error #21: module definition expected
@@ -296,7 +281,7 @@ host 4: exit=0
   00 00 00 00 00 00 00 02 00 04 00 04 00 02 00 00
   00 00 00 00 00 08 00 18 00 02 00 04 00 06 00 00
   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 18
+ *
   00 00 00 00 20 00 65 78 74 6e 61 6d 65 00 00 00
   00 00 20 00 96 61 76 65 72 79 6c 6f 6e 67 65 78
   74 65 72 6e 61 6c 6e 61 6d 65 00 00 00 02 22 00
@@ -336,7 +321,7 @@ file 644 a.out
  000060  0000 0000 0000 0002 0004 0004 0002 0000  ................
  000070  0000 0000 0008 0018 0002 0004 0006 0000  ................
  000080  0000 0000 0000 0000 0000 0000 0000 0000  ................
- 000090  0000 0000 0000 0000 0000 0000 0000 0018  ................
+ *
  0000a0  0000 0000 2000 6578 746e 616d 6500 0000  .... .extname...
  0000b0  0000 2000 9661 7665 7279 6c6f 6e67 6578  .. ..averylongex
  0000c0  7465 726e 616c 6e61 6d65 0000 0002 2200  ternalname....".
@@ -376,7 +361,23 @@ file 755 d.out
 == noopen
 step 0 uimage: exit=1
  uimage: can't open nosuch.t
- 
+== repeated-long
+step 0 uimage: exit=0
+ uimage 3.2	t.out -> a.out
+ module m: size = 24 (nonsegmented)
+  image size:     24
+    bss size:      0
+ segtbl size:     16
+   syms size:      0
+ entry point:      0
+file 755 a.out
+ 000000  e707 0000 0018 0000 0000 0010 0000 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 0002 0016  ................
+ 000020  0000 0007 0000 0000 9e08 0001 0002 0001  ................
+ 000030  0002 0001 0002 0003 0004 0005 0006 0000  ................
+ 000040  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000050  0000 0000 0000 0002                      ........
+file 644 t.out as given
 == segmented
 step 0 uimage: exit=0
  uimage 3.2	a -> a.out
@@ -1619,6 +1620,25 @@ file 755 t.out
  0001d0  2502 0000 21ff e841 0521 bda6 ba81 0a40  %...!..A.!.....@
  0001e0  5cd1 0805 4a25 0200 0021 fff4 4103 2194  \...J%...!..A.!.
  0001f0  ce95 ec9e 080f 000f 0103                 ..........
+== sys-seg-link
+step 0 uimage: exit=0
+ uimage 3.2	t.out -> a.out
+ module m: size = 14 (segmented)
+  image size:     14
+    bss size:      0
+ segtbl size:     48
+   syms size:     14
+ entry point:      0
+file 755 a.out
+ 000000  e611 0000 000e 0000 0000 0030 000e 0000  ...........0....
+ 000010  0000 0000 0000 0000 0000 0000 000a 0000  ................
+ 000020  0000 0001 0000 0000 0100 0000 0000 0004  ................
+ 000030  0000 0002 0000 0000 0200 0000 0000 0000  ................
+ 000040  0000 0004 0000 0000 8000 0008 9e08 1234  ...............4
+ 000050  5678 8000 0004 0013 0003 0000 0000 0000  Vx..............
+ 000060  0013 0003 0000 0000 6000 5f73 746b 7365  ........`._stkse
+ 000070  6700                                     g.
+file 644 t.out as given
 == usage
 step 0 uimage: exit=1
  uimage: usage uimage infile [-o outfile]

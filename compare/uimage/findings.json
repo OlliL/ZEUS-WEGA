@@ -166,7 +166,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the messages end with a newline and fatal adds one more (putchar).",
+   "note": "",
    "symptoms": []
   },
   "warning": {
@@ -176,7 +176,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "never called (dead code of the original).",
+   "note": "never called in the original; gone (issue #455).",
    "symptoms": []
   },
   "error": {
@@ -226,7 +226,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "`relmod = y == 0237 ? 1 : 0`: the plain `y == 0237` gives tcc with ccv0, the original the branch form (S-ODD-FORM). Bug of the original: the segmented module name is read with len - 4 bytes and cut at len - 2.",
+   "note": "",
    "symptoms": [
     "S-ODD-FORM",
     "S-QUIRK"
@@ -271,7 +271,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "`(char)'`'`: the original passes the char constant with `ldb rl5,#%60; extsb r5` (the compiler of 1981 typed a char constant char; ccv0 int). The call passes 0 and 0 as ints where putsym takes a long and a char: the segment byte of the symbol _stkseg is the byte the stack holds there (the low byte of the return address of setsects in main, %C0).",
+   "note": "the original passed two ints for a long and a char: the segment byte of _stkseg was what the stack held (issue #455).",
    "symptoms": [
     "S-ODD-FORM",
     "S-QUIRK"
@@ -284,7 +284,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "`(char)'\\0'` for `subb rl6,rl6; extsb r6` (as setsects). The case 36 (segmented secref) counts `left += 2` where every other case subtracts; `rbits = rbits | 0` in case 37 as the original (`or r2,#0`).",
+   "note": "the counter `left` of the original was never read and is gone (issue #576).",
    "symptoms": [
     "S-ODD-FORM",
     "S-QUIRK"
@@ -327,7 +327,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "`printf(\"%s: no input file specified\\n\")` without its argument (the original prints what r6 holds).",
+   "note": "",
    "symptoms": [
     "S-QUIRK"
    ]
