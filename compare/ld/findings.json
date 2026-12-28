@@ -394,7 +394,8 @@
      "verdict": "wega",
      "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
     }
-   ]
+   ],
+   "note": "3.3 (306): libpath holds 30 bytes; the 20 of 3.21 were too few for /z/bin/lib/libNAME.a, the unused variable behind it took the rest."
   },
   "ensure_buf": {
    "file": "symbols.c",
@@ -559,7 +560,8 @@
      "verdict": "wega",
      "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
     }
-   ]
+   ],
+   "note": "3.3 (306): areas has a fifth element that stays zero, read for the kind 4; in 3.21 an unused variable stood there."
   },
   "main": {
    "file": "ld.c",

@@ -158,7 +158,7 @@ symread()
 symcopy(sp, flag)
 SYMPTR	sp;
 {
-	INT		i, j, len, k, l;
+	INT		len;
 
 	IF sp->symc[0]&0200
 	THEN	len = sp->symc[0]&0177;

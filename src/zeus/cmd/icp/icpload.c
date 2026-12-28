@@ -47,10 +47,7 @@ main(argc, argv)
 int argc;
 char **argv;
 {
-	int x1, x2;		/* not used */
-	register i;		/* not used */
 	register char *p;
-	register j;		/* not used */
 
 	if (argc < 2)
 		fatal("Usage: icpload icp# [ [-k kernel] [-c ports:type] protocol ....]");
@@ -363,7 +360,6 @@ char *name;
 char id;
 long addr, size;
 {
-	int x1;		/* not used */
 	register i;
 
 	/* never true: == is stronger than & */
@@ -397,7 +393,6 @@ again:
 status()
 {
 	register i, type;
-	int x1, x2;		/* not used */
 	char *name;
 	char empty;
 

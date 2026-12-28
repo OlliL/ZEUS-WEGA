@@ -276,8 +276,6 @@ chk_ranlib(p, n)
 struct rlent *p;
 int n;
 {
-	register int r;
-	int i;
 	struct rlent *e;
 	char *q;
 	struct symbol *q2;
@@ -339,7 +337,6 @@ register struct symbol *p;
 {
 	register int b;
 	register char *e;
-	int i, n;
 
 	b = p->sname[0];
 	if (b & 0x80) {
@@ -358,8 +355,6 @@ register struct symbol *p;
 index16(x)
 struct symbol *x;
 {
-	int spare;
-
 	if (x < nsym)
 		return x - sym16;
 	return ((int)x - (int)symtab) / 14 + 0x258;

@@ -1017,7 +1017,7 @@
    "size_orig": 1026,
    "status": "exact",
    "callers": [],
-   "note": "odd form: an unreferenced label `flgs:` in front of `lnp->flgs = ...` (codgen forgets lnp in r2; the value takes r2, lnp r3); a guess",
+   "note": "odd form: an unreferenced label `flgs:` in front of `lnp->flgs = ...` (codgen forgets lnp in r2; the value takes r2, lnp r3); a guess 3.3 (306): the label is gone, as System III.",
    "symptoms": [
     "S-REG-SCRATCH"
    ],

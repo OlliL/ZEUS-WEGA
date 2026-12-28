@@ -32,8 +32,6 @@ main(argc, argv)
 	int argc;
 	char *argv[];
 {
-	int sep;
-
 	argc--, argv++;
 	while (argc > 0 && argv[0][0] == '-') {
 		register int i;
@@ -80,8 +78,7 @@ main(argc, argv)
 			continue;
 		}
 		fseek(stdin, (long) header.seg[0].sg_code, 1);
-		sep = header.hdr.s_magic == N_MAGIC3 ? 0 : 0;
-		find((long) header.seg[sep].sg_data);
+		find((long) header.seg[0].sg_data);
 	} while (argc > 0);
 }
 

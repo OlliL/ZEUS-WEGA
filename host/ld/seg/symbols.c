@@ -16,7 +16,6 @@
 
 static char sccsid[] __attribute__((unused)) = "@[$]symbols.c\t3.5  08/07/84 21:31:39 - Zilog Inc";
 struct fsym fsym = {{0, 0, 0, 0, 0, 0, 0, 0}, 0, 0};
-int16_t unused15d8 = 0;
 uint16_t rlsize = 0;
 
 /* read_entry_hdr: read the header of an entry of the symbol table (0x6684..0x6800 of /bin/sld) */

@@ -53,8 +53,6 @@ main (argc, argv)
 int argc;
 char **argv;
 {
-	int i;
-
 	hilite = TRUE;
 	if (argc == 2) {
 		if (argv[1][0] == '-' && argv[1][1] == 'h')

@@ -80,7 +80,6 @@ register cmd;
 	long addr;
 	register unsigned retry;	/* never set (issue #721) */
 	register stat;
-	register x3;		/* not used */
 	register err;
 
 again:

@@ -12,7 +12,6 @@ char *s;
 csystem(s)
 char *s;
 {
-	int i;
 	_system(s,0);
 }
 

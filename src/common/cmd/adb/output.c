@@ -1,7 +1,5 @@
 static char sccsid[] = "@[$]output.c\t3.2  05/26/84 14:25:01 - Zilog Inc";
 
-#include <stdio.h>
-#include <ctype.h>	/* both not used; which headers stood here is a guess (the frames) */
 #include "defs.h"
 
 

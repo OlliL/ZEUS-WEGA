@@ -12,12 +12,10 @@ char    AD0MES[]	= "No addresses allowed: %s\n";
 char    AD1MES[]	= "Only one address allowed: %s\n";
 int	sed = 1;  /* IMPORTANT flag !!! */
 extern char *comple();
-int	rline(), cmp();
 
 main(argc, argv)
 char    *argv[];
 {
-
 	eargc = argc;
 	eargv = argv;
 

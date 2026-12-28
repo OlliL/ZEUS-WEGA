@@ -299,7 +299,6 @@ ctstart()
 	register struct buf *tp;
 	register struct buf *bp;
 	register struct ctuinfo *cp;
-	long x1;		/* not used */
 	int cmd, unit;
 
 	tp = &ctctab;

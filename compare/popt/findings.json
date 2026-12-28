@@ -735,7 +735,7 @@
    "orig": "0x13a8",
    "size_orig": 3230,
    "status": "exact",
-   "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas. One switch, the ends of the cases written out (popt merges them). Odd form left: cp_tst inside the block behind goto cp_chk (17 other orders of the blocks), del as a label in the first if.",
+   "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas. One switch, the ends of the cases written out (popt merges them). Odd form left: cp_tst inside the block behind goto cp_chk (17 other orders of the blocks), del as a label in the first if. 3.3 (306): the case CP is written without goto, in the order of Plexus.",
    "symptoms": [
     "S-JUMP-FORM",
     "S-ODD-FORM"

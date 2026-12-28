@@ -44,7 +44,7 @@ sioopen(dev, flag)
 dev_t dev;
 {
 	register struct tty *tp;
-	register unsigned d, caddr, baud, s;
+	register unsigned d, caddr, s;
 
 	tp = &sio[(d = minor(dev))];
 	caddr = sioaddrs[d].sio;
@@ -191,7 +191,6 @@ rint(d, c)
 dev_t d;
 register unsigned c;
 {
-	register unsigned x;
 	register struct tty *tp;
 
 	tp = &sio[d];

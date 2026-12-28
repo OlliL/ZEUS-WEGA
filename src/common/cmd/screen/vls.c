@@ -180,8 +180,6 @@ pdirectory(name, lp)
 char *name;
 struct lbuf **lp;
 {
-	int i;
-
 	filewidth = 0;
 	erase();
 	refresh();

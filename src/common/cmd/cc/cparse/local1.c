@@ -28,8 +28,7 @@ clocal(p) NODE *p; {
 	register ml, m;
 	register struct symtab *q;
 	register NODE *r, *l;
-	register x;
-	int j, k, i;
+	int i;
 
 	l = p->in.left;
 	r = p->in.right;

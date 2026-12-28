@@ -7,7 +7,6 @@ static char sccsid[] = "@[$]cpio.c\t2.5  06/01/84 14:57:37 - Zilog Inc";
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <signal.h>
-#include <sgtty.h>
 #ifdef RT
 #define S_IFEXT 0120000	/*  allocated by extents  */
 #define S_IF1EXT 0130000	/*  one extent  */
@@ -977,8 +976,6 @@ again:
 	}
 	return f;
 }
-char	*strrchr();
-
 missdir(namep)
 register char *namep;
 {

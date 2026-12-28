@@ -2,7 +2,7 @@
 
 ## Status
 
-steps 2 to 5 done 2026-12-28 (`make clean` on copies of both built trees: exactly the files of git are left); step 1 decided 2026-12-28 (the owner takes the proposals (a), (b), (c) under Decisions), to be done after the merge into `zeus40`.
+steps 1 to 5 done 2026-12-28; the full run (released by the owner 2026-12-28) is to come.
 
 ## Goal
 
@@ -17,7 +17,7 @@ What was written only for an old compiler or for the byte identity is written pl
 
 ## Steps
 
-1. [ ] The programs written in odd forms only for an old compiler (S-ODD-FORM): which are written plainly again (owner decides).
+1. [x] (2026-12-28) The programs written in odd forms only for an old compiler (S-ODD-FORM): plain again where the owner decided so (Decisions, Log).
 2. [x] (2026-12-28) remote, local, getfile, putfile: one source again (owner 2026-12-25). For 3.21 `src/common/cmd/remote/usr.src/` holds copies of the four `.c` for `/usr/src`, because ZEUS delivers there another SCCS line
    than its programs have. In 3.3 byte identity no longer matters: the programs are built from the same files that `make install` puts into `/usr/src`; the copies go. The `Makefile` of `/usr/src` stays, no other file has it.
 3. [x] (2026-12-28) The comments that name old compilers (also the README files of src/common/cmd/plz, the heads of the `corpus.py`: "ccv1, libc-v6" and the `CC` of `progcfg.py`).
@@ -44,4 +44,13 @@ What was written only for an old compiler or for the byte identity is written pl
   gttytype.o, ugetty.o); after `make clean` both trees hold the files of git only. Step 5: no warning with gcc and clang; one was a fault of the port: `zzzcode`, case T of a constant, read `u` in the place of `ut`. The corpora of codgen and
   scodgen as recorded, host and native.
 - 2026-12-28: `checkall.sh -b` (NAME=33i) against the build before: only the four sources in `/usr/src` differ, on both systems; no full run (CHECK-14). The native build of both systems (NAME=33i; 498 s, 476 s): all files as in the tree of the checkall; the only faults were those four sources against the lists of the release, written anew with 308.
-  Open: step 1.
+
+- 2026-12-28: step 1.
+  - The base leads (owner): a name or a goto that the source in System III, Plexus, System V or BSD has stays, also when nothing uses it.
+  - (a) `ae6ba04a0`: the three files are gone, only the addresses of ex, ex2.13recover and adventure differ.
+  - (b) About 260 locals and labels in 112 files, found by gcc over every logged call of cc and scc, and the global variables, structures, headers and declarations that only gave the original its bss or its frames.
+    Kept: "set but never read" (issues, 310), functions nobody calls, what the base has.
+  - (c) Plain as the base: eqn (`-VERT`), strings, lint1 `lprt`, ps (`ctob(USIZE)`), cparse `buildtree` and `optim`, popt `rmove` (case CP), volcopy `tapeck`. The other functions at S-ODD-FORM have no base with a plainer form and stay as they are.
+  - Four fillers were none, the corpora and the host copies showed it: `more[]` of ranlib and `rest[]` of `symscan` (libc) take the rest of a long name that readsym() writes behind its argument; in ld the unused variables behind `libpath`,
+    `sym16` and `areas` caught accesses over the end: the three tables have their real size now. New: issue #784.
+  - Settled by this in the source, to be closed with the others in 310: issues #2 (clist), #101 (sld), #124 (codgen, `offstar`), #105 (ld).

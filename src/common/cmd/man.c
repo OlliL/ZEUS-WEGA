@@ -45,13 +45,11 @@ char	mandir[33];		/* the directory of the manual */
 int	pfd[10][2];
 int	ncmd;
 int	lastcmd;
-char	*args[20];		/* not used (40 bytes of the bss of the original) */
 char	*cmd[10][20];
 char	path[40];
 char	tmp[40];
 char	*opt[8];
 char	optbuf[8][20];
-char	buf[40];		/* not used (40 bytes of the bss of the original) */
 
 char	*rindex();
 int	cleanup();
@@ -463,7 +461,6 @@ runcmd(k)
 int k;
 {
 	int i;
-	int pid;
 	int status;
 
 	switch (fork()) {

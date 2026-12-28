@@ -26,7 +26,6 @@ static char sccsid[] = "@[$]more.c	1.15 05/28/84 10:20:23 - Zilog Inc";
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <local/uparm.h>
-#include <sys/times.h>	/* not used, as math.h below: the entries of both in the symbol table give the frames (ccvm) */
 
 /* Help file will eventually go in libpath(more.help) on all systems */
 
@@ -119,7 +118,6 @@ struct {
 } context, screen_start;
 extern char	PC;		/* pad character */
 extern short	ospeed;
-int		unused;		/* a word of the original that no code uses (the name is a guess) */
 
 
 main(argc, argv)
@@ -1288,7 +1286,6 @@ initterm ()
     }
 }
 
-#include <math.h>
 
 char
 readch ()

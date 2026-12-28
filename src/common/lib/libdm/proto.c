@@ -75,9 +75,6 @@ char	*args;
 	struct { char *r0, *r1, *r2; } regs;
 #endif
 	register int	i;
-#ifndef SEG
-	int	n;
-#endif
 
 	i = 0;
 #ifndef SEG

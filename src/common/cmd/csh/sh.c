@@ -30,7 +30,6 @@ main(c, av)
 	int reenter = 0;
 	bool nverbose = 0, nexececho = 0, quitit = 0, fast = 0;
 	char *hp;
-	int x3;
 
 	settimes();			/* Immed. estab. timing base */
 	if (environ) {
@@ -560,7 +559,6 @@ process(catch)
 	bool catch;
 {
 	register char *cp;
-	int i;			/* not used; its place and the declaration behind process: the frames */
 	ret_buf osetexit;
 	struct command *t;
 
@@ -694,8 +692,6 @@ process(catch)
 	}
 	resexit(osetexit);
 }
-
-int	gethdir();
 
 dosource(t)
 	register char **t;

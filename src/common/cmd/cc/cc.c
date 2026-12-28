@@ -39,7 +39,7 @@ char *strrchr();
 char	*libs[4] = { "/lib/libc.a" };
 FILE	*diag = stderr;
 static int	intign, quitign, hupign, termign;
-static int	unused1, nfiles;
+static int	nfiles;
 char	*cpp		= "/lib/cpp";
 char	*cparse		= "/lib/cparse";
 char	*codgen		= "/lib/codgen";
@@ -107,7 +107,6 @@ static int	rflag;
 static int	Pflag;
 static int	Eflag;
 static int	vflag;
-static int	unused2, unused3;
 #ifndef WEGA
 static int	Fflag;
 #endif
@@ -756,7 +755,6 @@ char	*s;
 	char	*argv[100];
 	int	app;
 	int	i;
-	register int c;
 	register char *p;
 	register char *in, *out;
 	register int n;
@@ -1019,7 +1017,6 @@ alloc(n)
 int	n;
 {
 	register char *p;
-	int	i;
 
 	p = calloc(1, n);
 	if (p == 0)

@@ -11,7 +11,6 @@ char revbr[] = { JNE, JEQ, JGT, JLT, JGE, JLE, JHIS, JLOS, JHI, JLO, JFNE, JFEQ,
 
 short isn = 20000;	/* next generated label number */
 int lastseg = -1;
-FILE *errfp;	/* initialised to stderr in the original (not constant here); */	/* name guessed: the original has a word initialized to stderr here that nothing uses */
 
 /*
  * Mnemonic table.  Entry order matters: it determines the hash chains

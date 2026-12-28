@@ -340,11 +340,9 @@ buildtree( o, l, r ) register NODE *l, *r; {
 			else if( (sp->sflags&SMEMB) && (l->in.type == PTR+STRTY || l->in.type == PTR+UNIONTY) ){
 				/* WEGA: a member name of several structures: the member of this one */
 				char *cp2, *cp1;
-				int m;
 				int j;
 				struct symtab *k;
 
-				l->fn.csiz+1;	/* odd: computed and not used (update 1.3) */
 				for( j = dimtab[l->fn.csiz+1]; k = (struct symtab *) dimtab[j]; ++j ){
 					cp1 = &ntab[k->sname];
 					cp2 = &ntab[i->sname];
@@ -406,7 +404,6 @@ buildtree( o, l, r ) register NODE *l, *r; {
 				break;
 
 			case QUEST: {
-				int a1, a2, a3;
 
 				lr = buildtree( UNARY AND, l->in.right->in.right, NIL );
 				ll = buildtree( UNARY AND, l->in.right->in.left, NIL );
@@ -934,7 +931,6 @@ tymatch(p)  register NODE *p; {
 
 	register o, u;
 	register TWORD t1, t2, t, tu;
-	int cv;
 	int cvl;	/* the left operand may be converted */
 
 	o = p->in.op;

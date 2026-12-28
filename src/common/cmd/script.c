@@ -95,7 +95,6 @@ int	forkval, ttn;	/* temps for error checking */
 int	qflg;		/* true if -q (quiet) flag */
 int	aflg;		/* true if -q (append) flag */
 struct STAT sbuf;
-struct	sgttyb ttyb;	/* not used */
 int	flsh();
 int	retval;		/* what getpw gives (not looked at) */
 char	pwbuf[256];	/* the line of the user in /etc/passwd */

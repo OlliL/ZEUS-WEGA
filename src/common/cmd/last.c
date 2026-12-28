@@ -39,7 +39,6 @@ main(ac, av)
 	int print;
 	char * crmsg = (char *)0;
 	long crtime;
-	long unused;		/* in the frame of ZEUS 3.21, never used; the name is a guess */
 	int fflag = 0;
 	int ffile = 0;
 	char *fname;

@@ -20,7 +20,6 @@ NODE *val;
 	register struct sym *q;
 	register struct sym *p;
 	struct sym *ip;
-	int n;
 	int redef;
 
 	redef = 0;
@@ -140,7 +139,7 @@ int idx;
 isdef(idx)
 int idx;
 {
-	register struct sym *sp, *sp2;
+	register struct sym *sp;
 
 	sp = stabp(idx);
 	if (sp->s_type == 1 && (sp->s_7 & 6) != 0 && (sp->s_7 & 1) == 0)

@@ -40,7 +40,6 @@ static int	siodone = 0;
 
 ttyinit()
 {
-	int spare[26];			/* not used */
 	register port, baud;
 
 	if (siodone == 0) {

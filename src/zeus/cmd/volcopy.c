@@ -50,7 +50,6 @@ struct Tphdr {
 
 char	ff_inode[6];		/* option -i: i-number of the listing made by ff */
 int	fast_tape = 0;		/* streaming tape drive (/dev/f...) */
-int	K_drive = 0;		/* Kennedy tape drive? (not used) */
 int	first = 0;
 char	**args;
 int	Nblocks = 0;
@@ -497,8 +496,6 @@ char *tapeck(dev, vol, fd, to)
 char *dev, *vol;
 int fd, to;
 {
-	char	resp[16];
-
 	if(!IFTAPE(dev))
 		return 0;
 	fast_tape = (EQ(dev,"/dev/f",6) || EQ(dev,"f",1));
@@ -534,15 +531,6 @@ int fd, to;
 			Tape_hdr.t_volume, vol);
 		ask();
 		strncpy(Tape_hdr.t_volume, vol, 6);
-	}
-	while(0) {
-		/* never done: only the texts are left in the original (the form is a guess) */
-		printf("Enter size of reel in feet for <%s>:   ", vol);
-		fgets(resp, 10, Devtty);
-		Reelsize = atoi(resp);
-		printf("\nReel %.6s",Tape_hdr.t_volume);
-		printf(", %d feet",Reelsize);
-		printf(", %d BPI\n",Bpi);
 	}
 tapein:
 	if(Reelsize == 0) {

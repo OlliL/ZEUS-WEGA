@@ -518,10 +518,10 @@ gotu:
 	septxt = u.u_sep;
 	datmap.b1 = (septxt ? 0 : round(txtsiz,TXTRNDSIZ));
 	datmap.e1=datmap.b1+datsiz;
-	datmap.f1 = ctob((long)(char *)USIZE)+addr;
+	datmap.f1 = ctob(USIZE)+addr;
 	datmap.b2 = stackbas(stksiz);
 	datmap.e2 = stacktop(stksiz);
-	datmap.f2 = ctob((long)(char *)USIZE)+(datmap.e1-datmap.b1)+addr;
+	datmap.f2 = ctob(USIZE)+(datmap.e1-datmap.b1)+addr;
 	/* the arguments: the user stack holds a pointer to them in its last word */
 	addr += ctob((long)mproc.p_size) - BSIZE;
 	if (kflg)

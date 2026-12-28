@@ -93,7 +93,6 @@ genquads(p)
 			genquads(p->in.right);
 	}
 	p3->w0 = p->in.type;
-rl1:
 	p3->b2 = OANONE;
 	p3->w4 = 0;
 	*p1 = *operand(p->in.left);
@@ -123,7 +122,6 @@ rl1:
 	case UNARY MINUS:
 		p2 = &s2;
 		*p2 = *p1;
-rl2:
 		p1->b2 = OAICON;
 		p1->w4 = 0;
 		p->in.op = 8;
@@ -176,10 +174,8 @@ rl2:
 		*p3 = *p1;
 		p3->w0 = p->in.type;
 		*p1 = *p2;
-rl3:
 		p2->b2 = OAICON;
 		p2->w0 = p->stn.stsize;
-rl4:
 		p2->w4 = p->stn.stalign;
 		break;
 	case STARG:
@@ -758,7 +754,7 @@ map(p, f, t)
 	case ANDAND:
 	case OROR: {
 		NODE *n, *n2, *t1, *x;
-		int u, lab;
+		int lab;
 		NODE *c, *y;
 
 		if (f == 0) {

@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main |  | switch(sym.sn_type & N_TYPE) as in V7; the globals in the order of V7. |
+| main |  | switch(sym.sn_type & N_TYPE) as in V7; the globals in the order of V7. more[128] stays: readsym() of libc reads the rest of a long name behind sym (306). |
 | nextel |  | if (archdr.ar_size & 1) without != 0: the copy of the pair. |
 
 ## Differences from the base

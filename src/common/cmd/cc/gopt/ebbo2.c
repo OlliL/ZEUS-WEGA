@@ -651,7 +651,7 @@ int ot;
 {
 	struct aln *x, *y;
 	struct vn *e;
-	int k, v1, v2;
+	int v1, v2;
 
 	if (q->op == QSTORE || q->op == QMOVE) {
 		y = x = (struct aln *)checkalias(q, ot);
@@ -819,7 +819,6 @@ void
 addstore(q)
 struct quad *q;
 {
-	int k;
 	struct sym *x;
 
 	if (q->op == QSTORE || q->op == QMOVE) {

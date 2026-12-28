@@ -201,9 +201,6 @@ bsopt()
 {
 	int cp, c;
 	struct Dstat dummy;
-#ifdef NF
-	int unused;	/* 2.8 has a word more in the frame; name and use guessed */
-#endif
 
 	if (first)
 		first = 0;

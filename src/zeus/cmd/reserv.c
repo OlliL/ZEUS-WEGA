@@ -62,7 +62,6 @@ struct	lockblk lk;
 int	rmtmaj;
 int	mtmaj;
 int	ctmaj;
-int	unused;
 int	btmaj;
 char	*tdev;
 

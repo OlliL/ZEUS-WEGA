@@ -202,7 +202,6 @@ mktree(q)
 	struct quad *q;
 {
 	NODE *p, *n;
-	int u;
 	NODE *l, *r, *t;
 	int fl;
 
@@ -214,7 +213,6 @@ mktree(q)
 	p->in.rall = 0;
 	p->in.op = qdop[q->op];
 	fl = 0;
-l7e:
 	if (p->in.op == 0x7e) {
 		p->in.op = UNARY MUL;
 		if (q->c.b2 == OABTEMP && q->a.b2 == OABTEMP)
@@ -611,7 +609,6 @@ static void
 wrtree(p)
 	register NODE *p;
 {
-	register int spare1, spare2;	/* unused */
 	register int kind;
 
 	kind = optype(p->in.op);

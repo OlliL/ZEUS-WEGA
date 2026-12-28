@@ -3,7 +3,7 @@
 agetent(bp, name)
 char	*bp, *name;
 {
-	int	found, i;
+	int	found;
 	char	buf[80];
 	char	*p;
 	FILE	*fp;

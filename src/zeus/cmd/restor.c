@@ -655,7 +655,7 @@ ino_t	n;
 int	(*f2)(), (*f1)();
 long	size;
 {
-	register i, j;
+	register i;
 	struct spcl addrblock;
 	char buf[BSIZE];
 	int notfirst;
@@ -1553,7 +1553,6 @@ indblks(ip, used, fd)
 struct dinode *ip;
 long *used;
 {
-	int i, j, k;
 	char *cp;
 	daddr_t bn;
 

@@ -33,9 +33,7 @@ int lmulflag = 0;
 int pflag = 0;
 int rflag = 0;
 int eflag = 0;
-int unused4[3] = { 0 };
 int oflag = 0;
-int unused5 = 0;
 long baseoff = 0;
 long maxtemp = 0;
 

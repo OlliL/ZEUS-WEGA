@@ -22,7 +22,6 @@ int16_t mlhead = 0;
 int16_t mlcnt = 0;
 int32_t tcum = 0;
 int32_t dcum = 0;
-int16_t unused484 = 0;
 int32_t *libp = (int32_t *)liblist;
 char *aoutnam = "a.out";
 char *ofilename = "l.out";

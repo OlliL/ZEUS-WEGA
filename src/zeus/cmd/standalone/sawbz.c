@@ -77,8 +77,6 @@ char	*ltoa(), *strcpy(), *strcat(), *strncpy();
 
 main()
 {
-	int i, j;		/* not used */
-
 	get_sys();
 	syscon = (syscon & 0xC0) >> 6;
 	switch (syscon) {
@@ -474,8 +472,6 @@ int unit;
 print_blkhead(b)
 union block0 *b;
 {
-	int i;			/* not used */
-
 	printf("\nboot drive: %d     boot offset: %s\n", b->info.b0_bdrv, ltoa(b->info.b0_boff));
 	printf("root drive: %d     root offset: %s\n", b->info.b0_rdrv, ltoa(b->info.b0_roff));
 	printf("root device (maj/min): %d %d     pipe device (maj/min): %d %d\n",

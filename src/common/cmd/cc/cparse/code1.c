@@ -420,7 +420,7 @@ genswitch(p,n) register struct sw *p; {
 	q = *(NODE **)p;
 
 	if( range>0 && range <= 3*n && n>=5 ){ /* implement a direct switch */
-		NODE *s, *t, *r;
+		NODE *t, *r;
 
 		dlab = p[1].slab >= 0 ? p[1].slab : getlab();
 		q->tn.lval = -1;

@@ -12,7 +12,7 @@ main(argc,argv) char **argv;
 	register char *name, *str, *v;
 	extern char *regcmp();
 	char *bp, *cp, *sv;
-	int j,k,cflg;
+	int k,cflg;
 
 	if (*argv[1] == '-') {
 		cflg++;

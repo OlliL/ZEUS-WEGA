@@ -28,7 +28,6 @@ char **argv;
  int status = 0,res;
  char upath[LMAX],dpath[LMAX];
  struct dosdisc dos;
- struct dostat dstat;
 
  argc--;
  if (argc == 0) {
@@ -93,7 +92,7 @@ struct dosdisc *dp;
  char *strchr();
  long adr,depos,time(),zeit;
  unsigned dnum,nxt,dosnxt(),dpktfirst;
- unsigned char c,buf[512];
+ unsigned char buf[512];
  struct tm *sttime,*localtime();
  int free;
  int dmax,dcnt=0;
@@ -282,8 +281,8 @@ putdir(stp,dp)
 struct dostat *stp;
 struct dosdisc *dp;
 {
- int res,i;
- unsigned char attrib=0x10,*h,buf[32];
+ int i;
+ unsigned char attrib=0x10,buf[32];
  unsigned tv;
 
  for (i=0;i<11;i++)

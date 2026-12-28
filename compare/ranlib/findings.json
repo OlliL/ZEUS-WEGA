@@ -12,7 +12,7 @@
      "reason": "s.out, long names, the name of the program in the messages, both byte orders"
     }
    ],
-   "note": "switch(sym.sn_type & N_TYPE) as in V7; the globals in the order of V7.",
+   "note": "switch(sym.sn_type & N_TYPE) as in V7; the globals in the order of V7. more[128] stays: readsym() of libc reads the rest of a long name behind sym (306).",
    "symptoms": [
     "S-DATA-BSS",
     "S-EXPR-BIT"

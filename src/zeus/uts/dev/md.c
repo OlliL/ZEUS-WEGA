@@ -322,7 +322,6 @@ register int unit;
 	register int i;
 	register struct buf *bp;
 	register char *p;
-	int x1;			/* not used */
 	int s, rest;
 
 	if (mdtab.b_active)
@@ -375,7 +374,6 @@ register struct state *sp;
 {
 	register struct buf *bp;
 	register struct queue *qp;
-	int x1, x2, x3, x4;	/* not used */
 	int cmd;
 	unsigned unit;
 

@@ -36,12 +36,7 @@ NODE *optim(NODE *p)
 
 	int o, ty;
 	register NODE *a;
-# ifdef PASS3
 	register NODE *b;
-# else
-	NODE *t1;	/* ZEUS 3.21: one variable of the function in both places below */
-# define b t1
-# endif
 	int i __attribute__((unused));	/* (host: codgen does not use i and t) */
 	NODE *sp;
 	TWORD t __attribute__((unused));
@@ -166,11 +161,7 @@ NODE *optim(NODE *p)
 		if( (o == MINUS || o == PLUS) && nncon(p->in.right) && RV(p) == 0 ) goto zapright;
 		/* make ops tower to the left, not the right */
 		if( RO(p) == o && !ISPTR(p->in.type) && !ISPTR(p->in.right->in.left->in.type) ){
-# ifdef PASS3
 			NODE *t1, *t2, *t3;
-# else
-			NODE *t2, *t3;
-# endif
 			t1 = p->in.left;
 			sp = p->in.right;
 			t2 = sp->in.left;
@@ -310,9 +301,6 @@ NODE *optim(NODE *p)
 	return(p);
 	}
 
-# ifndef PASS3
-# undef b
-# endif
 
 int conval(NODE *p, int o, NODE *q)
 {

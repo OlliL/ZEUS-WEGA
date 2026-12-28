@@ -167,7 +167,6 @@ CALL *call;
 	struct termio *lvp, lv;
 	unsigned u;
 	int er=0, dum, fdac, fd=0, t, w, x=0;
-	int n1, n2;	/* not used (two words of the frame; the names a guess) */
 	int i;
 	char *p, sp_code, b[30], c=0;
 

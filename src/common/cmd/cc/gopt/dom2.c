@@ -581,7 +581,6 @@ pushblk(b, ip)
 	int b;
 	int *ip;
 {
-	int x;
 	struct bl *p;
 
 	for (p = looplist; p != 0; p = p->next)
@@ -596,7 +595,7 @@ int
 checkloop(b)
 	int b;
 {
-	int pb, x, e;
+	int pb, e;
 	struct bl *p;
 	int found;
 
@@ -658,7 +657,7 @@ mkloops()
 int
 domspace()
 {
-	int n, a, b, x, c;
+	int n, a, b, c;
 
 	n = blkno + 1;
 	a = n * 4 * 2;

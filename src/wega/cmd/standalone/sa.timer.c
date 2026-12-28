@@ -128,7 +128,7 @@ long time;
 
 settimer()
 {
-	register year, month, day, hour, mins, secs;
+	register year, month, day, hour, mins;
 
 loop1:
 	printf("Enter new Date (MM/DD/YY) : ");

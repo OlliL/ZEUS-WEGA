@@ -36,7 +36,6 @@ char	*tzname[2];
 char	*itoa();
 long	timbuf;
 char	*cbp;
-long	ntime;		/* a 4-byte common of the original (bss), unused; the name is a guess */
 int	uflag;
 
 struct	utmp	wtmp[2] = { {"|", "", 0}, {"{", "", 0}};

@@ -20,7 +20,6 @@ int ciodata[] = {
 
 cioinit()
 {
-	int unused;		/* guess: 2 bytes of the frame */
 	unsigned char i;
 
 	inb(CIO);			/* to state 0 */

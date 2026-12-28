@@ -19,7 +19,7 @@ main(argc, argv)
 char **argv;
 {
 	struct utmp ut;
-	int n, left, fd, i;
+	int n, left, fd;
 	char *p, *s;
 	FILE *fi, *fo;
 	char line[300];

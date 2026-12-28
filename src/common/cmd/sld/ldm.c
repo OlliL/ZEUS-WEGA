@@ -284,7 +284,6 @@ int middle()
 	register struct p1seg *blk;
 	register struct p2seg *a;
 	register struct symbol *ep;
-	long u0;
 	unsigned long t4;
 	unsigned long t8;
 	struct symbol *end;
@@ -451,7 +450,6 @@ int lay_out()
 	int delta;
 	int j;
 	int q;
-	int u4;
 	struct p2seg *e;
 	int swapped;
 
@@ -1005,7 +1003,6 @@ struct p2seg *p;
 	register long q;
 	struct p2seg *cur;
 	char buf[512];
-	int j;
 	struct p1seg *rec;
 
 	cur = p;

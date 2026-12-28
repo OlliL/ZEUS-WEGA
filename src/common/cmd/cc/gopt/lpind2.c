@@ -63,9 +63,6 @@ struct quad *
 qmove(q)
 struct quad *q;
 {
-	struct qa u1, u2, u3;
-	struct quad *u4;
-
 	if (pdebug > 5)
 		prquad(q);
 	q = movequad(q, phquad);
@@ -398,7 +395,6 @@ struct quad *opqd;
 int opcode;
 {
 	struct qa c;
-	struct qa unused;	/* the frame of the original has six more bytes */
 
 	if (pdebug > 2) {
 		printf("indupdate(), opcode=%d, ind->cnst=%d, ind->incsize=%d, q:\n", opcode, ind->f15, ind->v);

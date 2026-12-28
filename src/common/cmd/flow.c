@@ -9,7 +9,6 @@ static char sccsid[] = "@[$]flow.c\t2.4  05/27/84 09:25:36 - Zilog Inc";
 
 #include <stdio.h>
 #include <signal.h>
-#include <sys/param.h>
 
 #define MAXF	100
 #define LSIZE	512
@@ -180,7 +179,6 @@ char **argv;
 readtrace(name)
 char *name;
 {
-	register char *p;
 	register int n;
 	char line[LSIZE];
 	char file[LSIZE];

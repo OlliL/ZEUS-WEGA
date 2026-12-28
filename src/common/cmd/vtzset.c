@@ -85,7 +85,6 @@ char **argv;
 keys()
 {
 	int i, j;
-	int unused[2];
 	char key[LINE], seq[LINE];
 
 	while (fgets(line, LINE, in) != NULL) {
@@ -215,7 +214,6 @@ int n;
 char *key;
 {
 	int i;
-	char buf[12];
 	char c;
 
 	i = length(seq, n);

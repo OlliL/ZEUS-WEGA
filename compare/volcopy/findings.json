@@ -77,7 +77,7 @@
    "size_orig": 1138,
    "status": "exact",
    "kind": "proven",
-   "note": "The texts that are never printed: a `while(0) { ... }` leaves the strings and no code (a guess at the form; S-DATA-STRINGS). The jump of the first arm to tapein is a goto.",
+   "note": "The texts that are never printed: a `while(0) { ... }` leaves the strings and no code (a guess at the form; S-DATA-STRINGS). The jump of the first arm to tapein is a goto. 3.3 (306): the `while(0)` with the texts is gone.",
    "symptoms": [
     "S-ODD-FORM"
    ]
