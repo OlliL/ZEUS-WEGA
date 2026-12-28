@@ -33,15 +33,23 @@ Against 3.21.
 - **bc**: a file that cannot be opened ends the program ([#552]).
 - **cas**: a big source with several sections no longer crashes it ([#54]).
 - **cc**, **scc**: "void function NAME cannot return value" names the function ([#501]); a pointer to a structure that is never defined no longer damages other data of the compiler ([#154]).
+- **cc**, **scc**: `t[i][(j = k)]`, an assignment inside the second index of an array, takes the right element ([#150]). The difference of an unsigned and an int constant is unsigned ([#187]); with `-O1` and more the constant 0x80000000L is no longer 0 ([#351]).
 - **chkin**, **chkout**, **who -g**: a user or a group that is not in /etc/passwd or /etc/group no longer crashes them ([#510], [#547], [#548]).
 - **dcheck**: `-i` with ten numbers reports every inode once ([#549]).
+- **error**: the marks `e ---^---` and `E - ...` of the Pascal compiler are recognized ([#383]).
+- **find**: no "cannot read NAME" at the end of every directory ([#322]).
 - **fsdb**: the assignment of a byte (`1025B=65`) writes its value, a byte that is read shows it ([#610]).
+- **lint**: `char s[] = "abc"` gives no message ([#497]).
+- **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756]).
 - **mount**: without an argument the exit status is 0 ([#545]).
+- **nroffv7**, **troffv7**: words are hyphenated by the right table ([#441]).
+- **prs**, **admin**, **rmchg**, **get**, **delta**: with `-` an empty line in the list of the files no longer ends it ([#621]).
 - **setmnt**: more lines than the table holds no longer write rubbish into /etc/mnttab ([#551]).
 - **su**: `su -` without TERM in the environment leaves TERM empty ([#546]).
 - (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682]).
 - **val**: no longer writes to the address 0 ([#451]).
 - **wtmpfix**: its messages show the right place in the file ([#540]).
+- **wump**: no longer writes behind the table of the rooms ([#684]).
 - **yacc**: negative numbers in the tables of y.tab.c have their sign in front of the digits ([#609]).
 - **zmenu**, **zmprint**: the hour with ZMTIME=AMPM ([#565]).
 
@@ -450,9 +458,11 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#64]: https://github.com/OlliL/ZEUS-WEGA/issues/64
 [#65]: https://github.com/OlliL/ZEUS-WEGA/issues/65
 [#78]: https://github.com/OlliL/ZEUS-WEGA/issues/78
+[#150]: https://github.com/OlliL/ZEUS-WEGA/issues/150
 [#153]: https://github.com/OlliL/ZEUS-WEGA/issues/153
 [#154]: https://github.com/OlliL/ZEUS-WEGA/issues/154
 [#178]: https://github.com/OlliL/ZEUS-WEGA/issues/178
+[#187]: https://github.com/OlliL/ZEUS-WEGA/issues/187
 [#189]: https://github.com/OlliL/ZEUS-WEGA/issues/189
 [#190]: https://github.com/OlliL/ZEUS-WEGA/issues/190
 [#203]: https://github.com/OlliL/ZEUS-WEGA/issues/203
@@ -461,18 +471,23 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#284]: https://github.com/OlliL/ZEUS-WEGA/issues/284
 [#285]: https://github.com/OlliL/ZEUS-WEGA/issues/285
 [#305]: https://github.com/OlliL/ZEUS-WEGA/issues/305
+[#322]: https://github.com/OlliL/ZEUS-WEGA/issues/322
 [#324]: https://github.com/OlliL/ZEUS-WEGA/issues/324
 [#326]: https://github.com/OlliL/ZEUS-WEGA/issues/326
+[#351]: https://github.com/OlliL/ZEUS-WEGA/issues/351
 [#353]: https://github.com/OlliL/ZEUS-WEGA/issues/353
 [#355]: https://github.com/OlliL/ZEUS-WEGA/issues/355
+[#383]: https://github.com/OlliL/ZEUS-WEGA/issues/383
 [#398]: https://github.com/OlliL/ZEUS-WEGA/issues/398
 [#403]: https://github.com/OlliL/ZEUS-WEGA/issues/403
 [#439]: https://github.com/OlliL/ZEUS-WEGA/issues/439
 [#440]: https://github.com/OlliL/ZEUS-WEGA/issues/440
+[#441]: https://github.com/OlliL/ZEUS-WEGA/issues/441
 [#446]: https://github.com/OlliL/ZEUS-WEGA/issues/446
 [#449]: https://github.com/OlliL/ZEUS-WEGA/issues/449
 [#451]: https://github.com/OlliL/ZEUS-WEGA/issues/451
 [#459]: https://github.com/OlliL/ZEUS-WEGA/issues/459
+[#497]: https://github.com/OlliL/ZEUS-WEGA/issues/497
 [#501]: https://github.com/OlliL/ZEUS-WEGA/issues/501
 [#510]: https://github.com/OlliL/ZEUS-WEGA/issues/510
 [#513]: https://github.com/OlliL/ZEUS-WEGA/issues/513
@@ -528,6 +543,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#678]: https://github.com/OlliL/ZEUS-WEGA/issues/678
 [#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
 [#682]: https://github.com/OlliL/ZEUS-WEGA/issues/682
+[#684]: https://github.com/OlliL/ZEUS-WEGA/issues/684
 [#727]: https://github.com/OlliL/ZEUS-WEGA/issues/727
 [#729]: https://github.com/OlliL/ZEUS-WEGA/issues/729
 [#730]: https://github.com/OlliL/ZEUS-WEGA/issues/730
@@ -537,6 +553,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#739]: https://github.com/OlliL/ZEUS-WEGA/issues/739
 [#747]: https://github.com/OlliL/ZEUS-WEGA/issues/747
 [#754]: https://github.com/OlliL/ZEUS-WEGA/issues/754
+[#756]: https://github.com/OlliL/ZEUS-WEGA/issues/756
 [#757]: https://github.com/OlliL/ZEUS-WEGA/issues/757
 [#760]: https://github.com/OlliL/ZEUS-WEGA/issues/760
 [#761]: https://github.com/OlliL/ZEUS-WEGA/issues/761
