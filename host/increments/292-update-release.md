@@ -30,6 +30,8 @@ a) The update tape; b) the full release with the update in it: the installation 
 3. [x] The full installation tape and the hard disks with the update; the expected lists of both systems.
 4. [x] `make release` for all; the boots in MAME.
 5. [x] The full run, the head of the changelog. The tag and the merge: the owner.
+6. [x] The native build of WEGA in MAME (the owner), 2026-12-28: `/z/install` of the disk compared with `nativecmp.py`: 1817 of 1817 files, no fault.
+7. [ ] The native build of ZEUS in MAME (the owner), compared in the same way.
 
 ## Decisions
 
@@ -56,3 +58,6 @@ a) The update tape; b) the full release with the update in it: the installation 
 - 2026-12-27: the full run (CHECK-4, NAME=update): 1859 identical, 0 open, 0 failed; both shipped trees complete; all corpora green but five results in four programs, each cleared and repeated alone, green (no second full run after them):
   cchain, scchain: `t6.c`, on which the compiler of the update never ends (#761), left out as in cparse; vls: `h` with the new libscreen in the shipped build (#767, `#ifdef SHIPPED` in vls.c and vnews.c, the normal build
   stays byte-identical); makewhatis: a result in the copied store `.corpus` held the paths of the other checkout. Before it two runs stopped early: `make shipped` of sccs had been broken since 288 (DEP_V27).
+- 2026-12-28: the native build of ZEUS stopped in `old/cas` ("sld: parser.o: unrecognized relocation address type"): no fault of the tree but of MAME. A CHD with a parent (the `.dif` beside a compressed disk) loses a write of zeros
+  to a hunk (4096 bytes) not yet in the `.dif` (`chd_file::write_hunk`, `src/lib/util/chd.cpp`: "if it's all zeros, do nothing more"); the old contents of the parent are read on, here blocks of the free list. Damaged: `parser.o`, `ntable.o`
+  and the `codgen` of v1c. Remedy: a disk without a parent, `chdman copy -i X.dif -ip X.chd -c none -o NEW.chd`; the damaged files deleted, the same `make` again.
