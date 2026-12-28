@@ -32,18 +32,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | prolog | 0x2aae | ZEUS 3.21: with -F one entry per element of ftab, chosen by r0 (`cp r0,#i; jpr ne`), each with regargs and a jump to its label |
 | regsave | 0x2ba4 | k and off register variables |
 | regargs | 0x2c5c | ZEUS 3.21: the parameters of the entry fi of ftab (-F); `first = 0` behind the if overwrites ftab[fi].a (the original's code, issue #589); a structure of up to 4 bytes is passed in a register, as nested ifs with three calls of rclass: popt merges the calls and that puts `k = 1` behind the first of them |
-| zzzcode | 0x2fb2 | case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away) |
+| zzzcode | 0x2fb2 | case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away). Ours (issue #789): case 'u', the counter of the block move is a register of its own class, given back as it was taken. Ours (issue #809): Z0 moves the long remainder to rr6 before rr4 gets its value back. |
 | adrput | 0x42b6 | r declared before save, both register; case REG reads `r = p->tn.rval` first |
 | acon | 0x445a | fpsym2 and fpsym1 are elements of one array (fpsyms): the load of the second takes r3, which held the first |
 | gencall | 0x460e | cookie is a register parameter; the call through a register clears sname and stsize of f |
 | mycanon | 0x48e2 | the body stands inside the case of the switch: the switch value stays busy in r2, the tests take r3 |
 | sucomp | 0x4ac6 | fl a register variable (r8), fr, nf, t in the frame |
 | orderadd | 0x5350 | ZEUS 3.21: the side that needs all registers (su >= fregs or fsu >= ffregs) goes first, not the call |
+| setasop | 0x57e8 | Ours (issue #809): the divisor goes to the frame when the left side has a call; a value of an assignment first to a register. |
 | argscan | 0x5a90 | ZEUS 3.21: the way out of the float arm and the switch are reached by goto (`else goto sw;`), `def`, `retp` and `stop` stand in front of `sw:`, case 4 and the end of the switch have their own copy of `argstop = 1; argreg = R1;`, case 2 goes to `def`: popt merges the copies (xjump), turns the switch head round and moves `stop` in front of it. Several orders of the three blocks give the same code; no form without goto was found |
 | argsort | 0x5c14 | ZEUS 3.21: equal su sorted by fsu |
 | argplace | 0x5d9c | `cnt[...]++` (postfix): the address computed twice as the original |
 | match | 0x6226 | one register variable t for rv, opmtemp and the left node (r9); the TFIT test `bsize(r) != bsize(l)` with a temporary |
-| rbusy | 0x6754 | reg a register parameter; l set in both arms of an if (not ?:) ZEUS 3.21 UPDATE: the count stands in the first loop, the second case jumps into it (found:). |
+| rbusy | 0x6754 | reg a register parameter; l set in both arms of an if (not ?:) ZEUS 3.21 UPDATE: the count stands in the first loop, the second case jumps into it (found:). Ours (issue #808): a register taken out of a pair is counted by getreg(); the original counted the node in front of it, which then never came free. |
 | freeparm | 0x681e | ZEUS 3.21: both values long (%ld, %ld) |
 | allo | 0x6878 | cls declared in the block of each of the two loops (one frame word less than a local of the function); ZEUS 3.21: TEMPWORDS divides the size of a structure with sign (PARMWORDS as before); p and q register parameters |
 | rclass | 0x6c0e | type and reg register parameters |
@@ -51,8 +52,9 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | freereg | 0x6d40 | ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter |
 | rfree | 0x6f3a | no prev |
 | rwprint | 0x6f8e | rw a register parameter |
-| reclaim | 0x7014 | the body stands inside `case REG:` of the switch (its value stays busy in r2, `(p->in.rall & NOPREF) \| want` in r3) and the function ends with an explicit `return;` (popt moves the block of done: behind the dispatch only when it ends with a jump); ZEUS 3.21: rr4 of a long remainder is taken without a symbol; a[5] in front of r in the frame |
+| reclaim | 0x7014 | the body stands inside `case REG:` of the switch (its value stays busy in r2, `(p->in.rall & NOPREF) \| want` in r3) and the function ends with an explicit `return;` (popt moves the block of done: behind the dispatch only when it ends with a jump); ZEUS 3.21: rr4 of a long remainder is taken without a symbol; a[5] in front of r in the frame Ours (issue #809): rr0 when rr2 is not free for a long factor or divisor; a remainder that zzzcode() moved to rr6 stays there. |
 | regjam | 0x7724 | w a register variable |
+| getreg | 0x7a00 | Ours (issue #811): an idle node of another size is given back, not taken, for a register variable. |
 | rsfreeall | 0x7f12 | case 1 falls into the return (case 3), case 2 jumps to it from behind |
 | uerror2 | 0x7ff2 | ZEUS 3.21: common.2.5 has uerror, cerror and werror twice, each copy behind its original with its own strings; the copies are called nowhere (names guessed) |
 | cerror2 | 0x80ac | see uerror2 |
@@ -69,11 +71,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | tmpcleanup | 0x8f50 | the bit field inreg (see fixtemp) |
 | mapregs | 0x910a | ZEUS 3.21: `&` of an OREG with lval >= 0 is folded too |
 | rfind | 0x92ee | reg and cls register parameters (a leaf: r1, r3, r4) |
+| rnnullp | 0x93ca | Ours (issue #808): only a REG is forgotten; the rval of a name (0) freed r0. |
 | rnnullall | 0x943a | ZEUS 3.21 UPDATE: the long registers are forgotten one by one; in 3.21 the loop had an empty body and only the last call was made (with i = 8). No longer called for the store of a structure: it cleared the registers of the operands too (issue #760). |
 | nxwork | 0x94d8 | ZEUS 3.21: SAVEREGS with the name of the case (A4UW, A4UL) in `cerror(regerr, c, "r4")`; a word register taken from getreg is taken again (up to 8 times) while it is r0 or the other register of the pair; case 35 (rnnullcall); t and i register variables, l in the frame |
 | symreg | 0x9ce8 | ZEUS 3.21: no type parameter |
 | regforsym | 0x9d46 | symreg without type; never a register for a whole structure (issue #785) |
 | fcmd | 0x9ed2 | n a register parameter, no spare |
+| rcmd | 0xa000 | Ours (issue #583, #811): a temporary has no symbol. |
 | gswitch | 0xa4ee | ZEUS 3.21: r0 as the switch value is first taken from the list (getreg of it, cerror(swtmperr) when it cannot) and then moved; no a6; long n, dlab, tab, r, l register variables |
 | clocal | 0xa866 | ZEUS 3.21: an OREG goes the way of an AUTO (`case OREG: x++; goto aut;` in front of NAME: codemove puts the AUTO block behind the dispatch), keeping its offset and sname; a global STATIC returns a null pointer; no chk |
 | member | 0xadb0 | ZEUS 3.21: no member symbol (or fpsym1): the type and the byte offset of the left side; an OREG right side gives its sname to the offset constant; clocal(makeblock(...)) with a temporary |

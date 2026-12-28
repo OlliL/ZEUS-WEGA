@@ -85,7 +85,7 @@ host 19: exit=0
 step 20 scc: exit=0
  -- stderr
  /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
- /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scparse    -R -E /tmp/cc.PID </tmp/cc.PID.p
  /bin/sh -Z   -3 -E /tmp/cc.PID >/tmp/cc.PID.z
  /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
  /lib/scodgen   -R -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
@@ -119,7 +119,7 @@ host 25: exit=0
 step 26 scc: exit=0
  -- stderr
  /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
- /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scparse    -R -E /tmp/cc.PID </tmp/cc.PID.p
  /bin/sh -Z   -5 -E /tmp/cc.PID >/tmp/cc.PID.z
  /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
  /lib/scodgen   -R -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
@@ -753,7 +753,7 @@ host 184: exit=0
 step 185 scc: exit=0
  -- stderr
  /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
- /lib/scparse    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scparse    -R -E /tmp/cc.PID </tmp/cc.PID.p
  /bin/sh -Z   -5 -E /tmp/cc.PID >/tmp/cc.PID.z
  /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
  /lib/scodgen   -R -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s
@@ -885,7 +885,7 @@ host 214: exit=0
 step 215 scc: exit=0
  -- stderr
  /lib/cpp -DNULL=0L     a.c /tmp/cc.PID.p
- /lib/scparse -g -p    -E /tmp/cc.PID </tmp/cc.PID.p
+ /lib/scparse -g -p    -R -E /tmp/cc.PID </tmp/cc.PID.p
  /bin/sh -Z   -3 -E /tmp/cc.PID >/tmp/cc.PID.z
  /bin/mv /tmp/cc.PID.z /tmp/cc.PID.I
  /lib/scodgen   -p -R -g -E /tmp/cc.PID </tmp/cc.PID.I >/tmp/cc.PID.s

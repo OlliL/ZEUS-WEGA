@@ -11,7 +11,6 @@ NAME = 'codgen'
 ORIG = 'lib/codgen'
 PROG = 'codgen'
 CANDIDATES = {'host': 'host/cc/codgen/codgen'}
-HOST_KNOWN = {x: 'issue #503' for x in ('r_11_c', 'r_21_c', 'z102_145_c', 'z1_2_c', 'z1_235_c', 'z41_375_c', 'z61_19_c', 'z94_364_c', 'z94_278_c')}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 120

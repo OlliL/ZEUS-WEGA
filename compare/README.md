@@ -56,7 +56,7 @@ Not per program:
 - **`objects/`** – the test objects, archives, libraries and small programs the corpora work on (`out/`), with their sources and `make.sh ROOT`, which makes them
   all again. They were made once and stay as they are, so that a change of the compiler or the libc does not change the input of `nm`, `ld` or `ar`.
 - **`compiler/`** – the inputs of the compiler passes and of the assemblers: sources written and generated to reach the branches of the passes (`tools/`: how they were
-  found), the intermediate code only a generator makes, and `passes.py`, which makes the cases of them. A file `loops` names the runs that never end.
+  found), the intermediate code only a generator makes, and `passes.py`, which makes the cases of them.
 - **`binutils/tree.py`** – a shared helper of the corpora of `size`, `strip`, `nm` and `ranlib`.
 
 No corpus reads a source of `src/` or a file of an original system.

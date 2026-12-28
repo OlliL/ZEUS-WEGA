@@ -30,7 +30,7 @@ register int i; struct z300 x; register unsigned char h; register struct z300 *y
 	register float v0; register unsigned v1; register char v2; register unsigned v3;
 	struct z300 m; struct bf *bp, bb; long k; double e; int j, a[6]; char s[7];
 	u |= *lp;
-	g3[i].b5 %= (((double)u > fa[j]) / (double)u);
+	g3[i].b5 /= (((double)u > fa[j]) / (double)u);
 	(*g2).b4 = ((3 ? (float)d1 : ((3 ? 0.0 : fd(d, f)) - ((double)uc1 * *dp))) < ((~(int)fl(l, i)) * (-fa[j])));
 	m = q300[2];
 	g2->bl %= ((-((int)10L ? *cp++ : -1)) == *ep);
