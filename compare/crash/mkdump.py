@@ -4,6 +4,8 @@ The dump (sys/kcore.h): 256 bytes with the state of the CPU, the registers of th
 from 1024 on the memory. The kernel here: segment 2 the tables (physical 0x1000), segment 3 the buffers (0x6000), segment 0x3e the user
 structure of the running process (grows downward: physical 0x10000 at offset 0xf400). The name list: an s.out header without relocation,
 16 bytes of code, the symbols (names of more than 8 letters go on in the next entry)."""
+import json
+import os
 import struct
 
 LOAD, SYS, LOCK, SWAP, TRC = 1, 2, 4, 8, 16
@@ -30,6 +32,11 @@ def symbol(name, value, typ=0o43):
     return e + bytes(-len(e) % 14)
 
 
+# the members behind u_arg, as the kernel of the tree has them (mklayout.py)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'host', 'tools', 'kernel_layout.zeus.json')) as _f:
+    U_AT = json.load(_f)['user']['members']
+
+
 def user(uid, comm, start, files, state):
     u = bytearray(12 * 256)
     struct.pack_into('>B', u, 0x14, 1 if uid else 0)
@@ -37,12 +44,13 @@ def user(uid, comm, start, files, state):
     struct.pack_into('>IHI', u, 0x2c, 0x3f001234, 512, 4096)
     for i, f in files:
         struct.pack_into('>I', u, 0x68 + 4 * i, f)
-    struct.pack_into('>IIII', u, 0x1ba, 100, 200, 300, 400)
-    struct.pack_into('>I', u, 0x1ce, state)
-    u[0x50e:0x51c] = comm.ljust(14, b'\0')
-    u[0x51c] = 3 if uid else 0
-    struct.pack_into('>I', u, 0x520, start)
-    struct.pack_into('>I', u, 0x528, 77)
+    struct.pack_into('>IIII', u, U_AT['u_utime'][0], 100, 200, 300, 400)
+    struct.pack_into('>I', u, U_AT['u_state'][0], state)
+    c = U_AT['u_comm'][0]
+    u[c:c + 14] = comm.ljust(14, b'\0')
+    u[U_AT['u_acflag'][0]] = 3 if uid else 0
+    struct.pack_into('>I', u, U_AT['u_start'][0], start)
+    struct.pack_into('>I', u, U_AT['u_mem'][0], 77)
     struct.pack_into('>20H', u, 0xb00, *range(0x100, 0x114))
     return bytes(u)
 
