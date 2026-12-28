@@ -2037,6 +2037,7 @@ step 3 ls: exit=0
  bin
  games
  learn
+ net
 file 644 tmp.img
  000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
@@ -2541,6 +2542,8 @@ step 2 /etc/umfs: exit=0
  /tmp on /dev/tmp read/write on Thu Jan  5 02:40:00 1989
  /usr on /dev/usr read/write on Thu Jan  5 02:40:00 1989
 step 3 ls: exit=0
+ bin
+ net
 file 644 tmp.img
  000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
