@@ -127,7 +127,7 @@ clrsymflag(q, ot)
 struct quad *q;
 int ot;
 {
-	int i, t;
+	int i = 0, t = 0;
 
 	if (pdebug > 2) {
 		printf("clrsymflag(q=%x,opndtype=%s)\n", q, ot == 2 ? "OP1" : "OP2");
@@ -166,7 +166,7 @@ struct quad *q, *firstq;
 		prquad(q);
 	}
 	if (q->a.b2 == OATEMP) {
-		p = tmpsearch(firstq, q->a.w4);
+		p = tmpsearch(firstq, q->a.w4, (struct quad *)0);
 		clropt(p, firstq);
 		if (q->b.b2 == OANONE)
 			return;
@@ -192,7 +192,7 @@ opt:
 	}
 op2:
 	if (q->b.b2 == OATEMP) {
-		p = tmpsearch(firstq, q->b.w4);
+		p = tmpsearch(firstq, q->b.w4, (struct quad *)0);
 		clropt(p, firstq);
 	} else if (q->b.b2 == OANAME || q->b.b2 == OASTEMP || q->b.b2 == OABTEMP)
 		clrsymflag(q, 3);
@@ -402,6 +402,8 @@ struct loop *lp;
 		if (t->f15) {
 			if (t->q->op == QPARV && t->q->a.b2 == OABTEMP)
 				t->f15 = 0;
+			else if ((t->q->c.b2 == OABTEMP && betatbl[t->q->c.w4].f.b.fld) || t->q->c.w0 == STRTY || t->q->c.w0 == UNIONTY)
+				t->f15 = 0;	/* a bit field and the structure it lies in are memory: they stay in the loop */
 			else if (callf && isglobal(t->q))
 				t->f15 = 0;
 			else {
@@ -538,6 +540,8 @@ int ot;
 		return BBIT(i, 12);
 	}
 	if (t == 8) {
+		if (betatbl[i].f.b.fld)	/* a bit field is read again in the loop */
+			return 1;
 		if ((q->op == QIDR || q->op == QSTORE) && ot == 2) {
 			if (pdebug > 3)
 				printf("isdefined(), op1=%s, lpopt=%d\n", ascii + symtab[betatbl[i].x1].nameoff, SFISLPOPT(symtab[betatbl[i].x1].sflags));
@@ -578,7 +582,7 @@ struct quad *q, *firstq;
 		prquad(q);
 	}
 	if (q->a.b2 == OATEMP) {
-		p = tmpsearch(firstq, q->a.w4);
+		p = tmpsearch(firstq, q->a.w4, (struct quad *)0);
 		if (!invopnds(p, firstq))
 			return 0;
 		if (q->b.b2 == OANONE)
@@ -600,7 +604,7 @@ struct quad *q, *firstq;
 	if (q->op == QCALL)
 		return 0;
 	if (q->b.b2 == OATEMP) {
-		p = tmpsearch(firstq, q->b.w4);
+		p = tmpsearch(firstq, q->b.w4, (struct quad *)0);
 		if (!invopnds(p, firstq))
 			return 0;
 		return 1;
@@ -691,11 +695,11 @@ struct quad *q, *firstq;
 	}
 	q->f3 = 1;
 	if (q->a.b2 == OATEMP) {
-		p = tmpsearch(firstq, q->a.w4);
+		p = tmpsearch(firstq, q->a.w4, (struct quad *)0);
 		marklpinv(p, firstq);
 	}
 	if (q->b.b2 == OATEMP && q->op != QCALL) {
-		p = tmpsearch(firstq, q->b.w4);
+		p = tmpsearch(firstq, q->b.w4, (struct quad *)0);
 		marklpinv(p, firstq);
 	}
 }
@@ -722,9 +726,10 @@ struct dl *d;
 	if (x->op == QSTORE && x->a.b2 == OATEMP) {
 		h = skiphdrs(blks[d->x0]);
 		s = tmpsearch(h, x->a.w4);
-		if (s->op == QADD || s->op == QSUB) {
+		/* chkfamindvar() counts on only when the store follows the addition: not when i + 1 was computed before */
+		if ((s->op == QADD || s->op == QSUB) && s->next == x) {
 			if (s->b.b2 == OAICON || s->b.b2 == OALCON || ((s->b.b2 == OANAME || s->b.b2 == OASTEMP || s->b.b2 == OABTEMP) && !isdefined(s, 3))) {
-				if (sameopnd(s, x, 2, 1)) {
+				if (samevar(&s->a, &x->c)) {
 					if (pdebug > 1) {
 						printf("found basic induction var:\n");
 						prquad(s);
@@ -759,7 +764,7 @@ struct quad *q;
 			if (pdebug > 2) {
 				printf("samebetalpdef(), t->dfquad, q:\n");
 				prquad(t->q);
-				printf(q);
+				prquad(q);
 			}
 			return 1;
 		}
@@ -779,7 +784,7 @@ struct quad *q;
 			if (pdebug > 2) {
 				printf("qparvbetalpdef(), t->dfquad, q:\n");
 				prquad(t->q);
-				printf(q);
+				prquad(q);
 			}
 			return 1;
 		}
@@ -947,13 +952,43 @@ int phblk;
 	insrtdomnode(hblk, phblk);
 }
 
+/* does the block in front of the header hq belong to the loop lp and run into the header */
+static int
+loopfalls(lp, hq)
+	struct loop *lp;
+	struct quad *hq;
+{
+	struct quad *q;
+	int b, falls;
+
+	b = -1;
+	falls = 0;
+	for (q = qhead; q != hq; q = q->next)
+		switch (q->op) {
+		case QBBLOCK:
+			b = q->a.w0;
+			falls = 1;
+			break;
+		case QJP:
+		case QCEND:
+			falls = 0;
+			break;
+		case QBLOCK:
+		case QEBLOCK:
+			break;
+		default:
+			falls = 1;
+		}
+	return b >= 0 && falls && inbl(lp->bls, b);
+}
+
 /* a preheader block is added in front of the header of the loop lp (name from the debug output); the number of the new block is returned */
 int
 addpreheader(lp, flag)
 struct loop *lp;
 int flag;
 {
-	int i, p, hblk, lbl, nl, chg, adj;
+	int i, p = 0, hblk, lbl, nl, chg, adj;
 	struct quad *q, *cq, *hq, *pq, *nq, *pv;
 	struct qa qa1, qa2, qa3;
 
@@ -1025,6 +1060,15 @@ found:
 		return p;
 	}
 	lp->b10 = 1;
+	if (loopfalls(lp, hq)) {	/* entered by a jump, the header not on top: the loop goes round the new block */
+		qa3.b2 = OAICON;
+		qa3.w0 = INT;
+		qa3.w4 = lbl;
+		pv = insertquad(QJP, &qa3, (struct qa *)0, (struct qa *)0, pv);
+		qa3.b2 = OANONE;
+		hq->next->c.b2 = OAICON;
+		hq->next->c.w4 = 1;
+	}
 	nq = insertquad(QBBLOCK, &qa1, &qa2, &qa3, pv);
 	phquad = nq;
 	for (i = hq->a.w4; i >= 0; i = edges[i].next) {
@@ -1069,7 +1113,7 @@ found:
 					chg = 1;
 					q->b.w4 = nl;
 				}
-			} else if (q->op == QCASEL) {
+			} else for (; q != 0 && q->op == QCASEL; q = q->next) {
 				if (q->a.w4 == lbl) {
 					if (!chg)
 						nl = lblcnt++;
@@ -1284,7 +1328,7 @@ again:
 		}
 		while (ivagain)
 			proceslp(lp);
-		freelist(1);
+		freelist(1, (struct nd *)0);
 		marklpblocks(lp, 0);
 		if (pdebug > 4) {
 			printf("//Program after optimizing loop\n");

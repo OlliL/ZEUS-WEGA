@@ -4,6 +4,8 @@
 static char sccsid[] = "@[$]live2.c\t1.9  01/07/83 13:42:01 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
+extern int nsyms;
+
 extern int lvmark, nlv, lvidx;
 struct lv { unsigned kind:1, alias:1, var:14; };	/* an entry of the table of the live variables (guessed names) */
 extern struct lv *lvtab;
@@ -96,7 +98,7 @@ settmptable(q, which)
 	struct quad *q;
 	int which;
 {
-	int t;
+	int t = 0;
 
 	switch (which) {
 	case 1:
@@ -140,23 +142,10 @@ insrtlive(q, cnt)
 	}
 	a = checkalias(q, 2);
 	if (a == 0)
-		goto r1;
-	if (SFISGLOBAL(symtab[q->a.w4].sflags)) {
-		if (q->op == QSTORE && almap(&q->a, QSTORE) == 0)
-r1:
-			return 1;
-		if (q->op == QIDR && almap(&q->a, QIDR) == nptr)
-			return 1;
-		if (q->op == QADDR && almap(&q->a, QADDR) == nadr)
-			return 1;
-	}
-	(*cnt)++;
-	v = altab[a->x0];
-	if (islive(v, 1, 1))
 		return 1;
-	if (nlv > 480)
-		return 0;
-	goto r1;
+	(*cnt)++;
+	v = altab[a->x0];	/* bitpos() looks for it, also for the class of the globals */
+	return islive(v, 1, 1) || nlv <= 480;
 }
 
 /* the operand which (1: the result, 2: the operand a, 3: the operand b) of the quad q: its symbol is entered once in the table of the live variables (name from the strings) */
@@ -165,7 +154,7 @@ setsymtable(q, which)
 	struct quad *q;
 	int which;
 {
-	int t;
+	int t = 0;
 	struct quad tq;
 	int cnt;
 
@@ -175,28 +164,34 @@ setsymtable(q, which)
 		if (ldebug > 3)
 			printf("setsymtable(RSLT)\n");
 		t = q->c.w4;
-		if (q->c.b2 == OABTEMP)
-			tq.a.w4 = (t = betatbl[q->c.w4].x1, t);
-		else
-			tq.a = q->c;
+		tq.a = q->c;
+		if (q->c.b2 == OABTEMP) {
+			t = betatbl[q->c.w4].x1;
+			tq.a.b2 = OANAME;
+			tq.a.w4 = t;
+		}
 		break;
 	case 2:
 		if (ldebug > 3)
 			printf("setsymtable(OP1)\n");
 		t = q->a.w4;
-		if (q->a.b2 == OABTEMP)
-			tq.a.w4 = (t = betatbl[q->a.w4].x1, t);
-		else
-			tq.a = q->a;
+		tq.a = q->a;
+		if (q->a.b2 == OABTEMP) {
+			t = betatbl[q->a.w4].x1;
+			tq.a.b2 = OANAME;
+			tq.a.w4 = t;
+		}
 		break;
 	case 3:
 		if (ldebug > 3)
 			printf("setsymtable(OP2)\n");
 		t = q->b.w4;
-		if (q->b.b2 == OABTEMP)
-			tq.a.w4 = (t = betatbl[q->b.w4].x1, t);
-		else
-			tq.a = q->b;
+		tq.a = q->b;
+		if (q->b.b2 == OABTEMP) {
+			t = betatbl[q->b.w4].x1;
+			tq.a.b2 = OANAME;
+			tq.a.w4 = t;
+		}
 		break;
 	}
 	if (ldebug > 3)
@@ -302,6 +297,7 @@ markall()
 		if (idfn[i] >= 0)
 			if (!markblkvar(i))
 				return 0;
+	return 1;
 }
 
 /* the symbols of the blocks of the loops (all blocks when there is no loop); name from the string */
@@ -325,7 +321,8 @@ marklpvar()
 					return 0;
 		}
 	} else
-		markall();
+		if (!markall())
+			return 0;
 	return 1;
 }
 
@@ -463,7 +460,7 @@ prvec(v, which, what)
 	unsigned *v;
 	int which, what;
 {
-	int i, n;
+	int i, n = 0;
 
 	if (which == 2)
 		printf("%s ", "gen ");
@@ -558,7 +555,7 @@ bitpos(q, which, kind)
 	int which, kind;
 {
 	struct aln *pa;
-	int t;
+	int t = 0;
 
 	switch (which) {
 	case 1:
@@ -578,9 +575,9 @@ bitpos(q, which, kind)
 	case 3:
 		if (ldebug > 3)
 			printf("bitpos(OP2)\n");
+		t = q->b.w4;
 		if (kind == 4 && q->b.b2 == OABTEMP)
 			t = betatbl[t].x1;
-		t = q->b.w4;
 		break;
 	}
 	if (kind == 4) {
@@ -692,6 +689,13 @@ allocreachvecs()
 	}
 }
 
+/* the same variable or temporary: sameopnd() is also true for two that may be one place (two globals) */
+samevar(a, b)
+	struct qa *a, *b;
+{
+	return a->b2 == b->b2 && a->w4 == b->w4;
+}
+
 /* 1 when the operand pw of the quad p and the operand qw of the quad q are the same operand (name from the strings) */
 int
 sameopnd(p, q, pw, qw)
@@ -699,8 +703,8 @@ sameopnd(p, q, pw, qw)
 	int pw, qw;
 {
 	struct aln *a1;
-	int t1, t2, v1, v2;
-	char *pn, *qn;
+	int t1 = 0, t2 = 0, v1 = 0, v2 = 0;
+	char *pn = 0, *qn = 0;
 
 	if (ldebug > 5) {
 		switch (pw) {
@@ -1182,6 +1186,8 @@ clearflags()
 {
 	int i;
 
+	for (i = 0; i < nsyms; i++)	/* also those whose alias stands in lvtab for them */
+		symtab[i].sflags &= ~SFOPT;
 	for (i = 0; i < nlv; i++) {
 		if (lvtab[i].kind == 1) {
 			if (ldebug > 1)
@@ -1229,7 +1235,7 @@ livevars()
 		cerror("out of live var space");
 	lvmark = 0;
 	setwords(1);
-	initlive(1);
+	initlive();
 	solvelive();
 	if (sdebug)
 		prlivestat();
@@ -1249,7 +1255,7 @@ reachdefs()
 	if (countreachdefs()) {
 		if (ndefs > 0) {
 			setwords(2);
-			initreach(2);
+			initreach();
 			solvereach();
 		}
 	} else

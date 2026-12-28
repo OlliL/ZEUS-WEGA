@@ -128,7 +128,7 @@ assignreg(flag)
 int flag;
 {
 	struct quad *q, *last;
-	unsigned *dfptr;
+	unsigned *dfptr = 0;
 
 	gnodes = (struct gnn *)taballoc(0, 0);
 	nnodes = 0;
@@ -215,7 +215,8 @@ struct quad *q, *last;
 		return;
 	if (flag == 0 && (q->c.w0 == FLOAT || q->c.w0 == DOUBLE))
 		return;
-	if (flag == 0 && q->c.w0 == CHAR)
+	/* only r0 to r7 have a byte part, and a structure is memory */
+	if (flag == 0 && (q->c.w0 == CHAR || q->c.w0 == UCHAR || q->c.w0 == STRTY || q->c.w0 == UNIONTY))
 		return;
 	if (QHREC(blks[bblockno])->w12 && QHREC(blks[bblockno])->callfnd && q->c.b2 == OANAME) {
 		if (SFISGLOBAL(symtab[q->c.w4].sflags))
@@ -232,7 +233,7 @@ struct quad *q, *last;
 	t->q = q;
 	t->x0 = 0;
 	t->blk = bblockno;
-	if (q->c.w0 == LONG || (zflag && ISPTR(q->c.w0)))
+	if (q->c.w0 == LONG || q->c.w0 == ULONG || (zflag && ISPTR(q->c.w0)))
 		t->kind = 2;
 	else
 		t->kind = 1;
@@ -507,7 +508,8 @@ int k;
 				if (k == c || (x == 2 && c + 1 == k) || (p->x14 == 2 && k + 1 == c)) {
 					k -= p->x14;
 					if (k < hi) {
-						werror("compiler error: coloring failed");
+						if (rdebug)
+							printf("// coloring failed\n");
 						return -1;
 					}
 					again = 1;
@@ -540,7 +542,7 @@ int *px;
 void
 rmnode()
 {
-	struct gn *p, *best;
+	struct gn *p, *best = 0;
 	int min, j;
 
 	min = 9999;
@@ -962,7 +964,7 @@ int
 nodeno(q)
 struct quad *q;
 {
-	int i, j;
+	int i, j = 0;
 	struct qa *c, *c2;
 
 	c = (struct qa *)((char *)q + 6);
@@ -994,7 +996,7 @@ int
 insameebbo(p, q)
 struct quad *p, *q;
 {
-	int i, ip, jq, e1, e2;
+	int i, ip = 0, jq = 0, e1, e2;
 
 	for (i = 0; i < nnodes; i++)
 		if (GF(i, 2, struct quad *) == p) {

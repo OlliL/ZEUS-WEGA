@@ -101,7 +101,7 @@ void linkp(int v, int w)
 /* the block blk is entered in the bucket i (a list of the entries bent) */
 void addbucket(int i, int blk)
 {
-	int t, prev = 0;	/* host: = 0 (the original: what the frame holds) */
+	int t, prev = 0;
 
 	if (ddebug > 2)
 		printf("addbucket(i=%d,blk=%d)\n", i, blk);
@@ -190,6 +190,8 @@ void dominators(void)
 		w = vertex[i];
 		for (e = blks[w - 1]->a.w4; e >= 0; e = edges[e].next) {
 			v = edges[e].blk + 1;
+			if (dfn[v] == 0)	/* nothing reaches this one */
+				continue;
 			u = eval(v);
 			if (dfn[u] < dfn[w])
 				dfn[w] = dfn[u];
@@ -644,5 +646,5 @@ int domloops(void)
 		loopopt();
 		return 1;
 	}
-	return 1;	/* host: the original has no return (the register left by mkloops); passes() does not use the result */
+	return 1;
 }

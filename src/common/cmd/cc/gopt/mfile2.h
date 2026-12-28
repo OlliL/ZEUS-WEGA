@@ -121,6 +121,8 @@ struct pos { char *name; int line; };
 #define QBBLOCK	59
 #define QCOPY	60
 
+#define STLOAD	128	/* operator of a tree (fold2): 126, the load of the place of a store */
+
 struct quad {
 	struct quad *next;	/* 0 */
 	unsigned op:8;		/* 4 */
@@ -249,7 +251,7 @@ struct bt {	/* an entry of betatbl: 10 bytes (guessed names) */
 	int	x0;
 	int	x1;	/* the symbol, symtab[x1] */
 	union { int x[2]; struct { int x4; int x6; } s; } v;	/* beta2 and ebbo2 index it, quads2 and wrtil2 read the words */
-	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, rest:10; } b; int w; } f;	/* beta2 sets the bits, wrtil2 the word */
+	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, fld:1, rest:9; } b; int w; } f;	/* beta2 sets the bits, wrtil2 the word */
 };
 struct fct { int rv; double d; };	/* an entry of fconsttbl: the label (or the register value) and the value (guessed) */
 struct ctent { int a, b; };	/* an entry of ctmp (guessed) */

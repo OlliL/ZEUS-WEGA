@@ -21,7 +21,7 @@ long lpow2(int n)
 /* the value of the operation op of the constants a and b (name from the debug output) */
 long ceval(struct qa a, int op, struct qa b)
 {
-	long x, y, l, m, r = 0;	/* host: r = 0 (the original returns what the frame holds for another op) */
+	long x, y, l, m, r = 0;
 
 	x = b.b2 == OAICON ? (long)b.w4 : constbl[b.w4];
 	y = a.b2 == OAICON ? (long)a.w4 : constbl[a.w4];
@@ -112,6 +112,19 @@ struct quad *moveindquad(struct quad *x, struct quad *opqd, struct qa *out, stru
 		printf("moveindquad(), opqd:\n");
 		prquad(opqd);
 	}
+	if (d->f13) {		/* the operand of the product, not of the conversion behind it */
+		if (kind == 2) {
+			denorm(&opqd->a);
+			opqd->a.b2 = OASTEMP;
+			opqd->a.w4 = d->x20;
+			normop(&opqd->a);
+		} else if (kind == 3) {
+			denorm(&opqd->b);
+			opqd->b.b2 = OASTEMP;
+			opqd->b.w4 = d->x20;
+			normop(&opqd->b);
+		}
+	}
 	if (opqd->op == QMULT && opqd->next->op == QCONV) {
 		opqd = qmove(opqd);
 		opqd = opqd->next;
@@ -129,21 +142,7 @@ struct quad *moveindquad(struct quad *x, struct quad *opqd, struct qa *out, stru
 	normop(&opqd->c);
 	nstemps++;
 	*out = opqd->c;
-	if (d->f13) {
-		if (kind == 2) {
-			denorm(&opqd->a);
-			opqd->a.b2 = OASTEMP;
-			opqd->a.w4 = d->x20;
-			normop(&opqd->a);
-		} else if (kind == 3) {
-			denorm(&opqd->b);
-			opqd->b.b2 = OASTEMP;
-			opqd->b.w4 = d->x20;
-			normop(&opqd->b);
-		}
-	}
-	opqd = qmove(opqd);
-	return opqd;	/* the original has no return: rr2 still holds the result of qmove() */
+	return qmove(opqd);
 }
 
 /* the operand is set to the integer v (w0 as its first word); t == 1: v is used as it is, else it is negated (name guessed) */
@@ -426,8 +425,6 @@ struct quad *insrtlpdef(struct quad *q, int blk)
 	c.b2 = OANONE;
 	nq = insertquad(QCOPY, &b, &c, &a, q);
 	copyins = 1;
-	if (blk == BLKUNSET)
-		cerror("host gopt: insrtlpdef() without its block (the original takes a register left over)");
 	alloclpdef(nq, blk);
 	nq->f3 = 0;
 	nq->f7 = 0;
@@ -515,35 +512,8 @@ void delindvar(struct dl *d, int stmpno)
 }
 
 /* the induction variable definitions of the loop are checked for the quad q; the new definition is returned (name from the debug output) */
-/* host: the block that chklpdefs() passes to insrtlpdef() in the original: r5 as sameopnd(q, d, op, 1) left it. When the
-   operands are the same (kind and number) sameopnd() does not touch r5: it still holds the low word of the address of d,
-   a quad of area 1 (its offset in the segment: tabzoff()). (The debug output of sameopnd, checkalias, almap
-   changes r5: not modelled.) */
-static int zblk(struct quad *q, struct quad *d, int op)
-{
-	struct qa *a = op == 2 ? &q->a : op == 3 ? &q->b : &q->c;
-
-	if (a->b2 == d->c.b2 && a->w4 == d->c.w4)
-		return (int16_t)tabzoff(1, (char *)d);
-	/* else sameopnd() was true through checkalias(q, op), the last call: r5 is what it passed to almap() (almap()
-	   leaves r5 alone), or its own ot when the operand is a beta (no almap()) */
-	if (op == 2) {
-		if (q->a.b2 == OABTEMP)
-			return 2;
-		if (q->op == QADDR)
-			return 3;
-		if (q->op == QIDR || q->op == QLOAD)
-			return 0x18;
-		return 0x2f;
-	}
-	if (op == 1)
-		return q->c.b2 == OABTEMP ? 1 : 0x2f;
-	return q->b.b2 == OABTEMP ? op : 0x2f;
-}
-
 struct quad *chklpdefs(struct quad *r, struct quad *q, int op, int x)
 {
-	(void)x;
 	struct dl *dp, *t;
 	struct quad *res;
 	struct nd *n;
@@ -567,14 +537,14 @@ lt2:
 	if (q->op == QADD || q->op == QSUB)
 		goto lt2;
 so:
-	if (!sameopnd(q, dp->q, op, 1))
+	if (!samevar(op == 2 ? &q->a : &q->b, &dp->q->c))
 		goto ls;
 	if (!dp->q->f2)
 		goto ls;
 	if (dp->f13 && dp->q->c.b2 != OATEMP)
 		return 0;
 	if (r == 0)
-		r = insrtlpdef(q, zblk(q, dp->q, op));	/* the original passes no block: r5 as sameopnd() left it (issue #347) */
+		r = insrtlpdef(q, x);
 	if (pdebug > 2) {
 		if (pdebug > 2)
 			printf("found fam. of bsc ind var, dfqd, p->dfquad:\n");
@@ -584,7 +554,7 @@ so:
 	for (t = lpdefs; t != 0; t = t->next)
 		if (t->q == r)
 			break;
-	if (t->q == r) {
+	if (t != 0) {
 		r->f2 = 1;
 		if (dp->f14 || dp->f13) {
 			res = fillindvar(r, q, op, dp, t);
@@ -597,7 +567,7 @@ so:
 			return res;
 		}
 	} else
-		cerror("chklpdef: quad not found\n");
+		return 0;	/* it stores to a computed place, not to a variable */
 ls:
 	dp = dp->next;
 	goto lt;

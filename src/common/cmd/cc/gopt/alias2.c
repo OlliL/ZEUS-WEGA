@@ -399,7 +399,7 @@ tmpsearch(p, tmpno, q)
 	else
 		s = p->c;
 	while (s.b2 != OATEMP || s.w4 != tmpno) {
-		if (p == q) {
+		if (q ? p == q : p->next == 0) {
 			if (found) {
 				found = 0;
 				if (aflag > 2)
@@ -408,8 +408,8 @@ tmpsearch(p, tmpno, q)
 				continue;
 			}
 			if (aflag > 2) {
-				prquad("p:\n");
-				prquad("q:\n");
+				printf("p:\n");
+				printf("q:\n");
 			}
 			cerror("tmpsearch: temp not found in il %d", tmpno);
 		}

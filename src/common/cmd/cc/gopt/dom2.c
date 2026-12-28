@@ -118,7 +118,7 @@ void
 addbucket(i, blk)
 	int i, blk;
 {
-	int t, prev;
+	int t, prev = 0;
 
 	if (ddebug > 2)
 		printf("addbucket(i=%d,blk=%d)\n", i, blk);
@@ -210,6 +210,8 @@ dominators()
 		w = vertex[i];
 		for (e = blks[w - 1]->a.w4; e >= 0; e = edges[e].next) {
 			v = edges[e].blk + 1;
+			if (dfn[v] == 0)	/* nothing reaches this one */
+				continue;
 			u = eval(v);
 			if (dfn[u] < dfn[w])
 				dfn[w] = dfn[u];
@@ -690,8 +692,7 @@ domloops()
 	mkloops();
 	if (sdebug)
 		prlstats();
-	if (olevel > 3) {
+	if (olevel > 3)
 		loopopt();
-		return 1;
-	}
+	return 1;
 }

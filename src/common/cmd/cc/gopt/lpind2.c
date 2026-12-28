@@ -29,7 +29,7 @@ struct qa a;
 int op;
 struct qa b;
 {
-	long x, y, l, m, r;
+	long x, y, l, m, r = 0;
 
 	x = b.b2 == OAICON ? (long)b.w4 : constbl[b.w4];
 	y = a.b2 == OAICON ? (long)a.w4 : constbl[a.w4];
@@ -134,6 +134,19 @@ int kind;
 		printf("moveindquad(), opqd:\n");
 		prquad(opqd);
 	}
+	if (d->f13) {		/* the operand of the product, not of the conversion behind it */
+		if (kind == 2) {
+			denorm(&opqd->a);
+			opqd->a.b2 = OASTEMP;
+			opqd->a.w4 = d->x20;
+			normop(&opqd->a);
+		} else if (kind == 3) {
+			denorm(&opqd->b);
+			opqd->b.b2 = OASTEMP;
+			opqd->b.w4 = d->x20;
+			normop(&opqd->b);
+		}
+	}
 	if (opqd->op == QMULT && opqd->next->op == QCONV) {
 		opqd = qmove(opqd);
 		opqd = opqd->next;
@@ -151,20 +164,7 @@ int kind;
 	normop(&opqd->c);
 	nstemps++;
 	*out = opqd->c;
-	if (d->f13) {
-		if (kind == 2) {
-			denorm(&opqd->a);
-			opqd->a.b2 = OASTEMP;
-			opqd->a.w4 = d->x20;
-			normop(&opqd->a);
-		} else if (kind == 3) {
-			denorm(&opqd->b);
-			opqd->b.b2 = OASTEMP;
-			opqd->b.w4 = d->x20;
-			normop(&opqd->b);
-		}
-	}
-	opqd = qmove(opqd);
+	return qmove(opqd);
 }
 
 /* the operand is set to the integer v (w0 as its first word); t == 1: v is used as it is, else it is negated (name guessed) */
@@ -596,14 +596,14 @@ lt2:
 	if (q->op == QADD || q->op == QSUB)
 		goto lt2;
 so:
-	if (!sameopnd(q, dp->q, op, 1))
+	if (!samevar(op == 2 ? &q->a : &q->b, &dp->q->c))
 		goto ls;
 	if (!dp->q->f2)
 		goto ls;
 	if (dp->f13 && dp->q->c.b2 != OATEMP)
 		return 0;
 	if (r == 0)
-		r = insrtlpdef(q);
+		r = insrtlpdef(q, x);
 	if (pdebug > 2) {
 		if (pdebug > 2)
 			printf("found fam. of bsc ind var, dfqd, p->dfquad:\n");
@@ -613,7 +613,7 @@ so:
 	for (t = lpdefs; t != 0; t = t->next)
 		if (t->q == r)
 			break;
-	if (t->q == r) {
+	if (t != 0) {
 		r->f2 = 1;
 		if (dp->f14 || dp->f13) {
 			res = fillindvar(r, q, op, dp, t);
@@ -626,7 +626,7 @@ so:
 			return res;
 		}
 	} else
-		cerror("chklpdef: quad not found\n");
+		return 0;	/* it stores to a computed place, not to a variable */
 ls:
 	dp = dp->next;
 	goto lt;

@@ -5,6 +5,8 @@
 static char sccsid[] = "@[$]flow2.c\t1.6  03/04/83 15:55:39 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
+#define NBLK	512	/* the basic blocks of a function */
+
 
 extern int nedge;
 extern void optflow();
@@ -24,8 +26,8 @@ flow_graph()
 	struct quad *q, *r;
 	int lb, i, n;
 	int nb, jmp;
-	int lab[512];
-	struct quad *last;
+	int lab[NBLK];
+	struct quad *last = 0;
 	struct qa s1, s2, s3;
 	int ret;
 
@@ -42,6 +44,8 @@ flow_graph()
 			q = delquad(q);
 	for (q = qhead; q != 0; q = q->next) {
 		if (q->op != QLABEL && q->op != QBLOCK && q->op != QEBLOCK && nb != 0) {
+			if (blkno >= NBLK)
+				cerror("table overflow in flow_graph");
 			lab[blkno] = -1;
 			taballoc(4, 8);
 			blks[blkno] = last;
@@ -52,6 +56,8 @@ flow_graph()
 		}
 		switch (q->op) {
 		case QLABEL:
+			if (blkno >= NBLK)
+				cerror("table overflow in flow_graph");
 			lab[blkno] = q->a.w4;
 			taballoc(4, 8);
 			blks[blkno] = last;
@@ -71,8 +77,6 @@ flow_graph()
 	}
 	if (fdebug > 2)
 		printf("// number of basic blocks (blkno) %d\n", blkno);
-	if (blkno >= 512)
-		cerror("table overflow in flow_graph");
 	if (blkno < 10)
 		maxblk = blkno + 10;
 	else
@@ -155,7 +159,7 @@ flow_graph()
 void
 optflow()
 {
-	int tab[512];
+	int tab[NBLK];
 	int i;
 	struct quad *q;
 
@@ -377,17 +381,19 @@ void
 rmjumps(tab)
 	int *tab;
 {
-	int i, lbl, e;
+	int i, first, lbl, e;
 	int *pp, *sp;
 	int ok, flag, pb, lb2;
 	struct quad *p;
 	int k;
 
-	for (i = 0; i < blkno - 1; i++) {
+	for (first = 0; first < blkno && blks[first] == 0; first++)
+		;
+	for (i = first; i < blkno - 1; i++) {
 		if (blks[i] == 0)
 			continue;
 		lbl = jmplabel(blks[i]);
-		if (lbl == 0)
+		if (lbl == 0 || i == first || blkof(lbl, tab) == i)	/* the entry and x: goto x; stay */
 			continue;
 		e = blks[i]->a.w4;
 		ok = 1;
@@ -439,24 +445,35 @@ rmjumps(tab)
 void
 rm_deadblks()
 {
+	char live[NBLK];
 	int i, x, again;
 
-	again = 1;
-	while (again) {
+	for (i = 0; i < blkno; i++)
+		live[i] = 0;
+	live[startblk] = 1;
+	do {
 		again = 0;
 		for (i = 0; i < blkno; i++) {
-			if (i == startblk || blks[i] == 0 || blks[i]->a.w4 >= 0)
+			if (!live[i])
 				continue;
-			if (fdebug > 4 && blks[i] != 0)
-				printf("// rm_deadblks :blk(%d,%d,%d)\n", i, blks[i]->a.w4, blks[i]->b.w4);
-			for (x = blks[i]->b.w4; x >= 0; x = edges[x].next) {
-				again = 1;
-				deledge(&blks[edges[x].blk]->a.w4, i);
-			}
-			delrun(blks[i]);
-			ndeadrm++;
-			blks[i] = 0;
+			for (x = blks[i]->b.w4; x >= 0; x = edges[x].next)
+				if (!live[edges[x].blk]) {
+					live[edges[x].blk] = 1;
+					again = 1;
+				}
 		}
+	} while (again);
+	for (i = 0; i < blkno; i++) {
+		if (live[i] || blks[i] == 0)
+			continue;
+		if (fdebug > 4)
+			printf("// rm_deadblks :blk(%d,%d,%d)\n", i, blks[i]->a.w4, blks[i]->b.w4);
+		for (x = blks[i]->b.w4; x >= 0; x = edges[x].next)
+			if (live[edges[x].blk])
+				deledge(&blks[edges[x].blk]->a.w4, i);
+		delrun(blks[i]);
+		ndeadrm++;
+		blks[i] = 0;
 	}
 }
 

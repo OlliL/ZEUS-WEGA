@@ -27,7 +27,8 @@ extern void dotree();
 extern NODE *mknode(), *bcon(), *mktemp2();
 extern int nest;
 extern void tfree();
-static void fold1(), fold2(), asgop2();
+static void fold1(), fold2(), fldincr(), incaddr(), asgop2();
+static int isload();
 /* forward declarations (the functions are in the order of the original) */
 void cmwalk();
 int newtmpno();
@@ -44,8 +45,9 @@ genquads(p)
 {
 	struct qa s1, s2, s3;
 	struct qa *p1, *p2, *p3;
-	struct qa s4;
+	struct qa s4, s5;
 	struct quad *q;
+	int star;	/* the structure lies where the left side points to */
 	int kind;
 	NODE rcopy, lcopy;
 
@@ -57,13 +59,18 @@ genquads(p)
 	if (qflag > 4)
 		printf("// genquads op =%d\n", p->in.op);
 	nest++;
+	star = 0;
 	kind = optype(p->in.op);
 	if (kind == LTYPE)
 		goto done;
+	if ((p->in.op == INCR || p->in.op == DECR) && p->in.left->in.op == FLD)
+		fldincr(p);
 	if (p->in.op == CALL || p->in.op == STCALL || p->in.op == UNARY CALL || p->in.op == UNARY STCALL)
 		fold1(p);
-	else if (p->in.op == ASSIGN || p->in.op == STASG)
+	else if (p->in.op == ASSIGN || p->in.op == STASG) {
+		star = p->in.op == STASG && p->in.left->in.op == UNARY MUL;
 		fold2(p);
+	}
 	else if (asgop(p->in.op))
 		asgop2(p);
 	genquads(p->in.left);
@@ -138,13 +145,12 @@ genquads(p)
 			s4 = *p3;
 		} else
 			s4 = *p1;
+		incaddr(p1, &s5);
 		p3->b2 = OATEMP;
 		p3->w4 = nexttmp++;
 		addquad(QADD, p1, p2, p3);
 		*p2 = *p3;
-		*p3 = *p1;
-		if (p3->b2 == OATEMP)
-			p3->w4 -= 1;
+		*p3 = s5;
 		*p1 = *p2;
 		addquad(QSTORE, p1, 0L, p3);
 		*p3 = s4;
@@ -159,18 +165,24 @@ genquads(p)
 			s4 = *p3;
 		} else
 			s4 = *p1;
+		incaddr(p1, &s5);
 		p3->b2 = OATEMP;
 		p3->w4 = nexttmp++;
 		addquad(QSUB, p1, p2, p3);
 		*p2 = *p3;
-		*p3 = *p1;
-		if (p3->b2 == OATEMP)
-			p3->w4 -= 1;
+		*p3 = s5;
 		*p1 = *p2;
 		addquad(QSTORE, p1, 0L, p3);
 		*p3 = s4;
 		goto tail;
 	case STASG:
+		if (star && p1->b2 == OANAME) {		/* a name would be the structure itself */
+			p3->b2 = OATEMP;
+			p3->w0 = p1->w0;
+			p3->w4 = nexttmp++;
+			addquad(QCOPY, p1, 0L, p3);
+			*p1 = *p3;
+		}
 		*p3 = *p1;
 		p3->w0 = p->in.type;
 		*p1 = *p2;
@@ -188,11 +200,24 @@ genquads(p)
 		*p2 = *operand(p->in.right->in.left);
 		*p3 = *operand(p->in.right->in.right);
 		break;
+	case STLOAD:
+		p->in.op = 126;
+		if (p1->b2 == OATEMP && !isload(p1->w4)) {	/* *++q->p = v: the place is the value itself */
+			*p3 = *p1;
+			goto tail;
+		}
+		/* FALLTHROUGH */
 	default:
 		p3->b2 = OATEMP;
 		p3->w4 = nexttmp++;
 		if (asgop(p->in.op)) {
 			addquad(qop[p->in.op - 1], p1, p2, p3);
+			if (p->in.op == ASG MUL && (p3->w0 == LONG || p3->w0 == ULONG) && p1->w0 != LONG && p1->w0 != ULONG) {
+				*p2 = *p3;	/* the product of two ints is long */
+				p3->w0 = p1->w0;
+				p3->w4 = nexttmp++;
+				addquad(QCONV, p2, 0L, p3);
+			}
 			*p2 = *p3;
 			*p3 = *p1;
 			*p1 = *p2;
@@ -239,6 +264,49 @@ done:
 	nest--;
 }
 
+/* x++: the place a of the value v, which was just read, for the store */
+static void
+incaddr(v, a)
+	struct qa *v, *a;
+{
+	struct qa p;
+
+	*a = *v;
+	if (v->b2 != OATEMP)
+		return;
+	if (qtail->op != QIDR || qtail->c.w4 != v->w4) {
+		a->w4 -= 1;
+		return;
+	}
+	if (qtail->a.b2 == OATEMP) {
+		a->w4 = qtail->a.w4;
+		return;
+	}
+	p = qtail->a;			/* through a variable, as (*p)++: loaded for the store */
+	a->w4 = nexttmp++;
+	addquad(QLOAD, &p, 0L, a);
+}
+
+/* f++ of a bit field: f += 1, as a value (f += 1) - 1 */
+static void
+fldincr(p)
+	NODE *p;
+{
+	NODE *t;
+	int op;
+
+	op = p->in.op;
+	if (nest != 1) {
+		t = talloc();
+		ncopy(t, p);
+		p->in.op = op == INCR ? MINUS : PLUS;
+		p->in.left = t;
+		p->in.right = tcopy(t->in.right);
+		p = t;
+	}
+	p->in.op = op == INCR ? ASG PLUS : ASG MINUS;
+}
+
 /* U& of a NAME under a node: drop the U& */
 static void
 fold1(p)
@@ -260,13 +328,37 @@ fold2(p)
 {
 	NODE *q;
 
+	if (p->in.op == STASG && p->in.left->in.op == UNARY MUL) {	/* a structure: the address is an operand of its own */
+		q = p->in.left;
+		p->in.left = q->in.left;
+		q->in.op = FREE;
+		return;
+	}
 	for (q = p->in.left; q->in.op == UNARY MUL; q = q->in.left)
 		q->in.op = 126;
 	if (q->in.op == SUBSR || q->in.op == STREF || q->in.op == PLUS || q->in.op == MINUS) {
 		q = p->in.left;
 		p->in.left = q->in.left;
 		q->in.op = FREE;
-	}
+	} else if (p->in.left->in.op == 126)
+		p->in.left->in.op = STLOAD;
+}
+
+/* is the temporary the value of a variable, or read through it only (**p); then the place is loaded */
+static int
+isload(t)
+	int t;
+{
+	struct quad *q;
+
+	for (q = qhead; q; q = q->next)
+		if ((q->op == QLOAD || q->op == QIDR) && q->c.b2 == OATEMP && q->c.w4 == t) {
+			if (q->a.b2 != OATEMP)
+				return 1;
+			t = q->a.w4;
+			q = qhead;
+		}
+	return 0;
 }
 
 /* x op= y: x = x op y, the left side copied */
@@ -279,13 +371,18 @@ asgop2(p)
 	NODE *q;
 
 	op = p->in.op;
-	if (op == 7 || op == 9 || op == 0x12 || op == 0xf) {
+	if (op == 7 || op == 9 || op == 0x12 || op == 0xf ||
+	    ((p->in.left->in.op == FLD || p->in.left->in.op == UNARY MUL) && asgop(op) && op != INCR && op != DECR && op != RETURN && op != CAST && op != STASG)) {
 		q = t = talloc();
 		ncopy(q, p);
 		p->in.op = ASSIGN;
 		t->in.op = t->in.op - 1;
 		t->in.left = tcopy(p->in.left);
 		fwalk(t->in.left, asgsimp);
+		if (op == ASG MUL && (t->in.type == LONG || t->in.type == ULONG) && p->in.left->in.type != LONG && p->in.left->in.type != ULONG) {	/* the product is long */
+			p->in.type = p->in.left->in.type;
+			t = mknode(SCONV, t, 0L, p->in.type);
+		}
 		p->in.right = t;
 		fold2(p);
 	}
@@ -375,7 +472,13 @@ operand(p)
 		opnd.w0 = p->in.type;
 		break;
 	case ICON:
-		if ((p->tn.lval > 0 ? p->tn.lval : -p->tn.lval) < 0x7fff) {
+		if (p->in.type == DOUBLE || p->in.type == FLOAT) {	/* the 0 of map(): x != 0 */
+			opnd.b2 = OAFCON;
+			opnd.w4 = dconstlook((double)p->tn.lval);
+			opnd.w0 = p->in.type;
+			break;
+		}
+		if (p->tn.lval < 0x7fff && p->tn.lval > -0x7fff) {
 			opnd.b2 = OAICON;
 			opnd.w4 = p->tn.lval;
 		} else {
@@ -615,7 +718,7 @@ struct quad *
 delquad(q)
 	struct quad *q;
 {
-	struct quad *p, *prev;
+	struct quad *p, *prev = 0;
 
 	if (qflag) {
 		printf("// removquad : quad = \n");
@@ -639,7 +742,7 @@ struct quad *
 movequad(a, b)
 	struct quad *a, *b;
 {
-	struct quad *p, *prev;
+	struct quad *p, *prev = 0;
 
 	for (p = qhead; p != a; p = p->next)
 		prev = p;
@@ -980,6 +1083,7 @@ jmpquad(x)
 
 	p = &s;
 	p->b2 = OAICON;
+	p->w0 = INT;
 	p->w4 = x;
 	return addquad(QJP, p, 0L, 0L);
 }
