@@ -77,6 +77,9 @@ LONGSRC = {
     'sh1.s': '\t.seg\n\t.psec\n\t.code\n_f::\n\tld r1,|_g|\n\tld r1,|_d|\n\tcalr _f\n\t.word ^S _d\n\t.word ^O _d\n\t.word ^S _f\n\tldl rr2,#_d\n'
              '\tlda rr2,_d(r1)\n\tldr r1,_f\n\tret\n_g::\n\tret\n\t.data\n_d::\n\t.long _f\n\t.long _d\n\t.addr _b\n\t.bss\n_b::\n\t.blkb 4\n',
     'sh2.s': '\t.seg\n\t.psec\n\t.code\n_h::\n\tld r1,|_far|\n\tret\n\t.data\n\t.blkb 600\n_far::\n\t.word 1\n',
+    # short addresses of an external with an offset
+    'ss1.s': '\t.seg\n\t.psec\n\t.code\n_f::\n\tld r1,|_tab|\n\tld r1,|_tab+4|\n\tld r1,_tab+4\n\tret\n',
+    'ss2.s': '\t.seg\n\t.psec\n\t.data\n\t.blkb 130\n_tab::\n\t.word 1,2,3\n',
 }
 
 
@@ -154,3 +157,59 @@ def setup_own():
     open(os.path.join(base, 'cut.o'), 'wb').write(good[:-25])
     open(os.path.join(base, 'cutlib.a'), 'wb').write(open(os.path.join(base, 'libown.a'), 'rb').read()[:200])
     os.makedirs(os.path.join(base, 'sub'), exist_ok=True)
+
+
+# relative and short references to other modules and sections, that cas itself refuses: every "W OPCODE WORD KIND NAME" is assembled as .word NAME, then the words and
+# the kind of its relocation (2: short address, 3: 12 bits, CALR, 4: 16 bits, LDR; I: 12 bits to a section of the module) are put into the object;
+# names of more than 8 characters in a library with a table of contents; a section of 50000 bytes
+RELSRC = {
+    'r1.o': ('_r1::', 'W 8d07 d000 3 _r2', 'W 3102 0000 4 _r3', 'W 6102 0000 2 _r3', ' ret'),
+    'r2.o': (' .blkb 20', '_r2::', ' ret', '_r3::', 'W 8d07 d000 3 _r1', ' ret'),
+    'far.o': ('_far::', ' .blkb 5000'),
+    'rd.o': (' ret', ' .data', '_r2::', '_r3::', ' .word 1'),
+    'si.o': ('_si::', ' ld r1,|_s2|', ' ld r1,|_sd|', ' ret', '_s2::', ' ret', ' .data', ' .word 1', '_sd::', ' .word 2'),
+    'ri.o': ('_ri::', 'W 8d07 d000 I _rd', ' ret', ' .data', '_rd::', ' .word 1'),
+    'm.o': ('_main::', ' call _a_function_with_a_long_name', ' call _name_of_21_character', ' call _after', ' ret'),
+    'l1.o': ('_a_function_with_a_long_name::', ' ret'),
+    'l2.o': ('_name_of_21_character::', ' ret', '_after::', ' ret'),
+    'big.o': ('_big::', ' .blkb 50000', ' call _big', ' ret'),
+}
+
+
+def setup_rel():
+    base = os.path.join(W, 'sbase')
+    os.makedirs(base)
+    for n, lines in RELSRC.items():
+        text, patch, mark = [' .seg', ' .psec', ' .code'], [], 0x7a00
+        for l in lines:
+            if l[0] == 'W':
+                _, before, word, kind, name = l.split()
+                mark += 1
+                patch.append((mark, int(before, 16), int(word, 16), kind))
+                text += [' .word %d' % mark, ' .word ^O ' + name if kind == 'I' else ' .word ' + name]
+            else:
+                text.append(l)
+        open(os.path.join(base, n[:-1] + 's'), 'w').write('\n'.join(text).replace(' ', '\t', 1) + '\n')
+        r = orig(['-u', '-o', n, n[:-1] + 's'], base, 'cas')
+        if not os.path.exists(os.path.join(base, n)):
+            sys.exit('%s failed: %s' % (n, r.stderr.decode() + r.stdout.decode()))
+        if patch:
+            relpatch(os.path.join(base, n), patch)
+        os.remove(os.path.join(base, n[:-1] + 's'))
+    orig(['r', 'liblong.a', 'l1.o', 'l2.o'], base, 'ar')
+    orig(['liblong.a'], base, '../usr/bin/ranlib')
+
+
+def relpatch(path, patch):
+    """the word before the reference is a mark: it becomes the opcode"""
+    d = bytearray(open(path, 'rb').read())
+    size = int.from_bytes(d[2:6], 'big')
+    at = 24 + int.from_bytes(d[10:12], 'big')
+    for mark, before, word, kind in patch:
+        i = d.index(mark.to_bytes(2, 'big'), at, at + size)
+        d[i:i + 2] = before.to_bytes(2, 'big')
+        d[i + 2:i + 4] = word.to_bytes(2, 'big')
+        r = int.from_bytes(d[i + 2 + size:i + 4 + size], 'big')
+        r = r & ~0x70 | 0x30 if kind == 'I' else r & ~7 | int(kind)
+        d[i + 2 + size:i + 4 + size] = r.to_bytes(2, 'big')
+    open(path, 'wb').write(d)

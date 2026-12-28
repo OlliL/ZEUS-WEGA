@@ -116,9 +116,10 @@ stdin: t.in
 -- c.l
 [A-Z]+	printf("three\n");
 -- case
-# lex skips b.l (it counts on twice), reads c.l, then takes a string of the environment as the next name; with two files it
-# would open "", the working directory, and read the inode numbers of the host
+# the files are read one behind the other (issue #412)
 step: lex -t t.in b.l c.l
+step: lex t.in b.l
+step: lex t.in nofile
 
 == bad-syntax
 %%

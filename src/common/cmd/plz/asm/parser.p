@@ -50,7 +50,7 @@ GLOBAL
   ENTRY
     DO
       IF tok
-      CASE %B8 %C1 %C0 %C1 %C2 %B2 %A8 %7D THEN EXIT
+      CASE %B8 %C0 %C1 %C2 %B2 %A8 %7D THEN EXIT
       CASE %51 %52 %53 THEN
         datasect(0)
         EXIT

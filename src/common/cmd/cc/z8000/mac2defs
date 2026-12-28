@@ -1,6 +1,6 @@
 /*
  * mac2defs: the registers of the code generator, as in the mac2defs of PCC (System III mdp, Plexus z8000);
- * the numbers are those of rnames (mip/common.2.5). Included by codgen/mfile3.
+ * the numbers are those of rnames (mip/common). Included by codgen/mfile3.
  */
 	/* word registers; rr0..rr14 and rq0..rq12 are named by their first word register */
 # define R0 0

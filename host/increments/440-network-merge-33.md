@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28 on `zeus40`; three merges of `zeus33` are made (302; 304, 308 and 306 without its step 1; the rest of 306), the next one comes in 310; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
+active since 2026-12-28 on `zeus40`; five merges of `zeus33` are made (302; 304, 308 and 306 in two; step 2 of 310 in two), the next one comes after step 3 of 310; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
 
 ## Goal
 
@@ -38,7 +38,7 @@ active since 2026-12-28 on `zeus40`; three merges of `zeus33` are made (302; 304
    - [x] (2026-12-28) after 304, 308 and 306 without its step 1 (`0d3fdb624`); that step, the odd forms, comes with a merge of its own
    - [x] (2026-12-28) 306 finished (its step 1; `1baa7c59a`)
    - [x] (2026-12-28) in 310, the first part of its step 2a: #760 and #785 (`9f7db804f`); the two ways around #760 in the network are gone
-   - [ ] in 310, after its step 2 (compiler, `cas`, `ld`, `sld`, the other tools): the network is built by the mended compiler
+   - [x] (2026-12-28, `e80f127cc`) in 310, after its step 2 (compiler, `cas`, `ld`, `sld`, the other tools): the network is built by the mended compiler
    - [ ] in 310, after its step 3 (libraries)
    - [ ] in 310, after its step 4 (kernel): then both kernels with the network in MAME, one after the other
    - [ ] in 310, after its step 5 (commands that can lose data)
@@ -82,3 +82,7 @@ New functions of the network.
   `checkall.sh -b` (z40): ALL OK; the lists written anew, against 3.3 only the programs, headers and kernels of the network differ. As recorded: ps, pstat, login, su, killall, crash, man, whereis, getNAME, libc, ld, sld, codgen, scodgen; the test of the stack on both systems. Not booted in MAME.
 - 2026-12-28: the fourth merge (`zeus33` at `9f7db804f`: codgen mended, #760 and #785). One conflict (`.gitignore`). `in_control()` and `tcp_respond()` are those of 2.11BSD again. `checkall.sh -b` (z40): ALL OK; 18 files of each system changed in their contents (the passes, `adb`, `sld`, `awk`, `dump`, `restor`, programs and modules of the network,
   the kernels), the lists written anew. As recorded: codgen, scodgen, gopt, sld, adb, awk, dump, dumpdir, restor, dumpzeus, restorzeus, ps, pstat, crash, login, su; the test of the stack on both systems. Not booted in MAME.
+- 2026-12-28: the fifth merge (`zeus33` at `e80f127cc`: step 2 of 310, compiler, `cas`, `ld`, `sld` and the other tools mended). No conflict. `checkall.sh -b` (z40): ALL OK; 365 files of WEGA and 350 of ZEUS changed in their contents, the lists written anew; what does not belong to the network is byte for byte as in the last build of `zeus33` (33m), so its full run holds here (CHECK-14).
+  As recorded: login, su, crash, ps, pstat, killall, adb, man, whereis, getNAME; the test of the stack on both systems. That test crashed first: its `reorder.py` made up for a fault of `z8k-emu`, which is mended (#822); it is deleted. Both kernels with the network linked by the old and the new `sld`: 2 and 16 bytes differ, all in the symbol table (#81).
+  `CHANGELOG.md`: the chapter 4.0 in the form of 3.3; its line "written and checked up to" stands in the chapter, not at the head, where that of 3.3 changes with every commit. Not booted in MAME.
+  Step 2 can begin: nothing of 310 is awaited for it any more but what the kernel step brings.

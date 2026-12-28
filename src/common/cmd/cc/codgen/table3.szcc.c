@@ -262,11 +262,21 @@ struct optab table[] = {
 		SANY,	TLONG|TULONG,
 		NAREG,	0x11,	RESC1,
 		"/* 040d*/\n\tfldtl\trA1,AL\n" },
-	{ SCONV,	FOREFF|INBREG|INTBREG,		/* 52 */
+	{ SCONV,	FOREFF|INBREG,		/* 52 */
 		SBREG|STBREG,	TFLOAT|TDOUBLE,
 		SANY,	TFLOAT|TDOUBLE,
 		0,	0x0,	RLEFT,
 		"/* 040e*/\n" },
+	{ SCONV,	INTBREG,		/* 52b */
+		STBREG,	TFLOAT|TDOUBLE,
+		SANY,	TFLOAT|TDOUBLE,
+		0,	0x0,	RLEFT,
+		"/* 040h*/\n" },
+	{ SCONV,	INTBREG,		/* 52a: a register variable is not changed in place */
+		SBREG,	TFLOAT|TDOUBLE,
+		SANY,	TFLOAT|TDOUBLE,
+		NBREG,	0x0,	RESC1,
+		"/* 040i*/\n\tfldd\tA1,AL\n" },
 	{ SCONV,	FOREFF|INBREG|INTBREG,		/* 53 */
 		SBREG|STBREG|SNAME|SOREG,	TFLOAT|TDOUBLE,
 		SANY,	TFLOAT|TDOUBLE,

@@ -50,6 +50,7 @@ EXTERNAL
   pc WORD
   prev_jp BYTE
   pjqp PW
+  nochain WORD
   codebuf ARRAY [1000 BYTE]
   tbyte POBJ
   tword POBJ
@@ -71,8 +72,8 @@ GLOBAL
     pos WORD
     atpjqp BYTE
     n WORD
-    u1 WORD
   ENTRY
+    n := 0
     trace(%DD)
     IF pjqp^ = chain THEN
       atpjqp := 1
@@ -84,15 +85,15 @@ GLOBAL
       backup
     FI
     off := codeoff(ptr1)
-    IF off = chain ANDIF codebuf[off] AND %F8 = %F8 THEN
+    IF off <> %FFFF ANDIF off = chain ANDIF codebuf[off] AND %F8 = %F8 THEN
       chain, pos := chainnext(off)
       prev_jp := 0
       opc1 := %B5
       backup
-      pjqp := NIL
+      pjqp := #nochain
     ELSE
       off := codeoff(ptr2)
-      IF ptr2^ = %3E THEN
+      IF ptr2^ = %3E ANDIF off <> %FFFF THEN  ! %FFFF: the code is not in codebuf, behind an error !
         IF codebuf[off] < %A8 THEN
           size := 0
           n := WORD codebuf[off + 2]
@@ -103,7 +104,7 @@ GLOBAL
       ELSE
         size := 2
       FI
-      IF prev_jp = 1 ANDIF off = chain THEN
+      IF prev_jp = 1 ANDIF off <> %FFFF ANDIF off = chain THEN
         chain, pos := chainnext(chain)
         op := codebuf[off] AND %F8
         prev_jp := 0
@@ -125,8 +126,8 @@ GLOBAL
           jumpback(op, size, adr, n)
         FI
         IF op = %F8 THEN
-          IF pjqp <> NIL THEN
-            pjqp^, pos := chainnext(subptr(ptr1, #codebuf[0]))
+          IF pjqp <> #nochain THEN
+            pjqp^, pos := chainnext(codeoff(ptr1))
           FI
           backup
         ELSE
@@ -134,7 +135,7 @@ GLOBAL
         FI
       FI
     FI
-    IF atpjqp = 1 THEN pjqp := NIL FI
+    IF atpjqp = 1 THEN pjqp := #nochain FI
     IF chain <> 0 THEN label(chain) FI
   END setlabel
 
@@ -256,6 +257,7 @@ GLOBAL
   LOCAL
     size BYTE
   ENTRY
+    size := 0
     IF typesize(t)
     CASE 0 THEN
       storestruct(t^.val)

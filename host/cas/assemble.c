@@ -171,7 +171,7 @@ asmfield(int code)
 	case 30:
 	case 31:
 		code -= 0x1D;
-		genwop(ops[code], 0);
+		genwop(ops[code]);
 		break;
 	case 32:
 	case 33:
@@ -367,6 +367,19 @@ asmfix2(int code)
 	}
 }
 
+/* a relative address must be in the section and subsection of the instruction */
+static void
+relarea(int idx)
+{
+	struct sym *sp;
+
+	sp = symof(idx);
+	if (sp == 0 || sp->s_type == 0)		/* undefined: symval has said so */
+		return;
+	if ((sp->s_7 & 6) == 0 || (uint16_t)itabp(sp->s_8)->s_0 != AREA)
+		error(2, "Relative address outside of the section\n");
+}
+
 /* a relative address: operand i becomes the distance from pc (class 9: in words, 10: in bytes, 11: backwards in words) */
 static void
 asmrel(int i, int32_t pc, int cls)
@@ -385,6 +398,10 @@ asmrel(int i, int32_t pc, int cls)
 			v = symval(np->n_w);
 		else
 			v = exprval(np);
+		if (np->n_type == 7)
+			relarea(np->n_w);
+		else if (np->n_c1 == 1 || np->n_c1 == 4)
+			relarea(np->n_a->n_w);
 		nfreed++;
 		switch (cls) {
 		case 9:

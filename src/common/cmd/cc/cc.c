@@ -1,20 +1,12 @@
 /*
  * cc, scc - the C compiler drivers (Zilog's driver.c 1.5)
  *
- * Reconstructed from /bin/cc of ZEUS 3.21, byte-identical; /bin/scc is the same file. Called by a name that ends in scc,
+ * Reconstructed from /bin/cc of ZEUS 3.21; /bin/scc is the same file. Called by a name that ends in scc,
  * or with -Z, it runs the segmented passes (seg(): scparse, scodgen, spopt, sld, slibc.a, scrt0.o, ...).
  *
  * Passes: cpp > cparse > [gopt] > codgen > [fas] > [popt] > cas > ld, with temporary files /tmp/cc.<pid>.<x>.
  * Options: -c -S -Sl -E -P -O[0-5lr] -p -g -F -Z -o file -D -I -U -C -N{s,l} -a<ids> -B<dir> -T<x><path> -:<x><flags>
  * (-:v -:d -:z -:n -:r) -W<x>,<flags>, all others go to ld.
- *
- * Things that look wrong but are what the original does:
- *  - "-o" looks at argv[i + 1] with an i that was never set (a register variable that
- *    still holds 0 at this point of main)
- *  - an error in a "-:" option falls through into the "-N" case
- *  - cutsuf() does not set r when the name has no '.'
- *  - several functions and variables are never used (closeout, nonempty, cantopen, any, cbuf, xflags, libp, ...); they are
- *    kept because they are part of the binary. error1/error2 and fatal1/fatal2 are two identical pairs of functions.
  */
 static char sccsid[] = "@(#)driver.c\t1.5  10/19/84 - Zilog Inc";
 
@@ -22,7 +14,6 @@ static char sccsid[] = "@(#)driver.c\t1.5  10/19/84 - Zilog Inc";
 #include <ctype.h>
 #include <errno.h>
 #include <sys/types.h>
-#include <sys/stat.h>
 
 /* signal.h declares signal() with a pointer type; the original compares the plain int */
 #define SIGHUP	1
@@ -49,7 +40,6 @@ char	*ld		= "/bin/ld";
 char	*crt0		= "/lib/crt0.o";
 char	*mcrt0		= "/lib/mcrt0.o";
 char	*nulldef	= " ";
-char	*libp		= "/lib/libp/libc.a";
 char	*gopt		= "/lib/gopt";
 char	*f77		= "/z/bin/f77";
 char	*basicc		= "/z/bin/basic";
@@ -58,9 +48,7 @@ char	*fas		= "/z/bin/lib/fas";
 char	*libfpc		= "/z/bin/lib/libfpc.a";
 char	*libfp		= "/z/bin/lib/libfp.a";
 #endif
-char	*fname		= "basic";
 char	*clist		= "/lib/clist";
-char	*m4		= "/usr/bin/m4";
 char	*shell		= "/bin/sh";
 char	*outfile	= "a.out";
 char	*cfile		= "<command line>";
@@ -71,24 +59,20 @@ char	*goptflags	= " ";
 char	*codgenflags	= " ";
 char	*poptflags	= " ";
 char	*asflags	= " ";
-char	*xflags	= " ";
-char	*ldflags	= " ";
 char	*f77flags	= " ";
 char	*basicflags	= " ";
 char	optlev		= '0';
 
 static char	cparsebuf[50];
 static char	f77buf[20] = "-";
-static char	cbuf[20] = "-c";
 static char	xopt[50] = "-x";
 static char	*gbuf = "";
 static char	Bbuf[50];
-static char	abuf[10] = "p1O2";
-extern char	cppbuf[];
+static char	abuf[10] = "p012";
+char	cppbuf[2048];
 char	*cppp		= cppbuf;
 char	*cparsep	= cparsebuf;
 char	*f77p		= f77buf + 1;
-char	*cbufp		= cbuf + 2;
 char	*Bdir		= Bbuf;
 char	*apass		= abuf;
 
@@ -107,16 +91,15 @@ static int	rflag;
 static int	Pflag;
 static int	Eflag;
 static int	vflag;
+static int	nsflag;
 #ifndef WEGA
 static int	Fflag;
 #endif
 
 int	pid;
-char	cmd[200];
+char	cmd[8000];		/* the arguments of a program are 5120 bytes at most */
 char	curpass[200];
-char	fbuf[20];
-char	t_I[26], t_D[26], t_s[26], t_p[26], t_o[26], t_z[26], t_S[26];
-char	cppbuf[512];
+char	t_I[26], t_D[26], t_s[26], t_p[256], t_o[256], t_z[26], t_S[26];
 char	*obj1;
 char	**av;
 char	**clp;
@@ -138,13 +121,17 @@ char	**argv;
 	hupign = signal(SIGHUP, SIG_IGN) & 01;
 	termign = signal(SIGTERM, SIG_IGN) & 01;
 	setsigs(idexit);
-	av = (char **)alloc((argc + 20) * 2);
+	c = argc + 20;			/* an option gives at most an argument for each of its letters */
+	for (i = 1; i < argc; i++)
+		if (argv[i][0] == '-')
+			c += strlen(argv[i]);
+	av = (char **)alloc(c * sizeof(char *));
 	clp = av + 1;
 	*clp++ = "-X";
 	*clp++ = "-e";
 	*clp++ = "start";
 	t = strrchr(argv[0], 's');
-	if (*t == 's' && *++t == 'c' && *++t == 'c' && strrchr(t, '/') == 0)
+	if (t && *t == 's' && *++t == 'c' && *++t == 'c' && strrchr(t, '/') == 0)
 		seg();
 	while (argc--, argv++, argc > 0 && argv[0][0] == '-' && argv[0][1]) {
 		for (t = argv[0] + 1; *t; t++)
@@ -162,7 +149,7 @@ char	**argv;
 				if (t[1])
 					apass = t + 1;
 				else
-					apass = "p1O2";
+					apass = "p012";
 				if (*Bdir == 0)
 					Bdir = "/lib/n";
 				goto next;
@@ -215,7 +202,7 @@ char	**argv;
 					libs[0] = t + 1;
 					goto next;
 				default:
-					error1("Bad option '-T%c'.", *t);
+					error1("Bad option '-T%s'.", *t);
 				}
 				break;
 			case ':':
@@ -240,7 +227,7 @@ char	**argv;
 					asflags = t + 1;
 					goto next;
 				case 'l':
-					ldflags = t + 1;
+					ldargs(t + 1, ' ');
 					goto next;
 				case 'f':
 					f77flags = t + 1;
@@ -263,19 +250,23 @@ char	**argv;
 					nflag = 1;
 					goto next;
 				default:
-					error1("Bad option '-:%c'.", *t);
+					error1("Bad option '-:%s'.", *t);
 				}
+				goto next;
 			case 'N':
 				if (t[1] == 's') {
-					*clp++ = "-Ns";
-					*cparsep++ = '-';
-					*cparsep++ = 'L';
-					*cparsep++ = ' ';
+					if (!nsflag) {
+						*clp++ = "-Ns";
+						*cparsep++ = '-';
+						*cparsep++ = 'L';
+						*cparsep++ = ' ';
+					}
+					nsflag = 1;
 					goto next;
 				}
 				if (t[1] == 'l')
 					goto next;
-				error1("Bad option '-N%c'.", t[1]);
+				error1("Bad option '-N%s'.", t[1]);
 				goto next;
 			case 'O':
 				if (t[1] == 0) {
@@ -305,52 +296,50 @@ char	**argv;
 			case 'P':
 				Pflag = 1;
 				loadflag = 0;
-				*cppp++ = '-';
-				*cppp++ = 'P';
-				*cppp++ = ' ';
+				addcpp("-P ");
 				break;
 			case 'E':
 				Pflag = 1;
 				loadflag = 0;
 				Eflag = 1;
-				*cppp++ = '-';
-				*cppp++ = 'E';
-				*cppp++ = ' ';
+				addcpp("-E ");
 				break;
 			case 'C':
-				*cppp++ = '-';
-				*cppp++ = 'C';
-				*cppp++ = ' ';
+				addcpp("-C ");
 				break;
 			case 'D':
 			case 'I':
 			case 'U':
-				*cppp++ = '-';
-				do
-					*cppp++ = *t;
-				while (*++t);
-				*cppp++ = ' ';
+				addcpp("-");
+				addcpp(t);
+				addcpp(" ");
 				goto next;
 			case 'c':
 				loadflag = 0;
 				cflag = 1;
 				break;
 			case 'p':
+				if (!pflag) {
+					*cparsep++ = '-';
+					*cparsep++ = 'p';
+					*cparsep++ = ' ';
+					*f77p++ = 'p';
+				}
 				pflag = 1;
-				*cparsep++ = '-';
-				*cparsep++ = 'p';
-				*cparsep++ = ' ';
-				*f77p++ = 'p';
 				break;
 			case 'g':
+				if (!gflag) {
+					*cparsep++ = '-';
+					*cparsep++ = 'g';
+					*cparsep++ = ' ';
+				}
 				gflag = 1;
 				libs[1] = "-lg";
-				*cparsep++ = '-';
-				*cparsep++ = 'g';
-				*cparsep++ = ' ';
 				break;
 			case 'W':
 				t++;
+				if (*t == 0 || t[1] == 0)
+					goto next;
 				switch (*t) {
 				case 'p':
 					cppflags = t + 2;
@@ -368,20 +357,18 @@ char	**argv;
 					asflags = t + 2;
 					break;
 				case 'l':
-					ldflags = t + 2;
-					break;
+					ldargs(t + 2, ',');
+					goto next;
 				}
 				for (t = t + 2; *t; t++)
 					if (*t == ',')
 						*t = ' ';
-				if (ldflags) {
-					*clp++ = ldflags;
-					ldflags = 0;
-				}
 				goto next;
 			case 'o':
-				if ((char)getsuf(argv[i + 1]) == 'c') {
-					fprintf(diag, "would overwrite %s\n", argv[i + 1]);
+				if (argc < 2)
+					error("No name behind -o");
+				if (getsuf(argv[1]) == 'c') {
+					fprintf(diag, "would overwrite %s\n", argv[1]);
 					exit(1);
 				}
 				argv++;
@@ -415,6 +402,9 @@ char	**argv;
 			case '1':
 				codgen = cat(Bdir, basename(codgen));
 				break;
+			case 'O':
+				gopt = cat(Bdir, basename(gopt));
+				break;
 			case '2':
 				popt = cat(Bdir, basename(popt));
 				break;
@@ -425,7 +415,7 @@ char	**argv;
 				ld = cat(Bdir, basename(ld));
 				break;
 			default:
-				error1("Bad option '-t%c'.", apass[-1]);
+				error1("Bad option '-a%s'.", apass[-1]);
 			}
 	av[0] = ld;
 	*clp++ = pflag ? mcrt0 : crt0;
@@ -493,7 +483,7 @@ char	**argv;
 				break;
 			}
 			if (cflag) {
-				strcpy(t_o, basename(argv[i]));
+				setname(t_o, argv[i]);
 				*lastchar(t_o) = 'o';
 			}
 			if (nfiles > 1)
@@ -520,9 +510,11 @@ char	**argv;
 		case 'p':
 			break;
 		default:
-			if (strcmp(argv[i], "-o") == 0)
-				i++, outfile = argv[i];
-			else
+			if (strcmp(argv[i], "-o") == 0) {
+				if (++i >= argc)
+					error("No name behind -o");
+				outfile = argv[i];
+			} else
 				*clp++ = argv[i];
 			break;
 		}
@@ -530,6 +522,49 @@ char	**argv;
 	if (loadflag && !errflag && !Sflag)
 		load(av, clp);
 	dexit(errflag);
+}
+
+/* more options for cpp */
+addcpp(s)
+register char *s;
+{
+	while (*s) {
+		if (cppp >= &cppbuf[sizeof cppbuf - 1])
+			error("Too many options for cpp");
+		*cppp++ = *s++;
+	}
+}
+
+/* the options for ld in s, one argument each */
+ldargs(s, sep)
+register char *s;
+int	sep;
+{
+	while (*s) {
+		while (*s == sep)
+			*s++ = 0;
+		if (*s)
+			*clp++ = s;
+		while (*s && *s != sep)
+			s++;
+	}
+}
+
+/* the name of a file of its own for the source f */
+setname(buf, f)
+char	*buf, *f;
+{
+	f = basename(f);
+	if (strlen(f) >= sizeof t_o)
+		error("Name too long");
+	strcpy(buf, f);
+}
+
+/* the program for the messages */
+setpass(s)
+char	*s;
+{
+	strncpy(curpass, s, sizeof curpass - 1);
 }
 
 /* the segmented passes */
@@ -546,7 +581,6 @@ seg()
 	mcrt0 = "/lib/smcrt0.o";
 	libs[0] = "/lib/slibc.a";
 	nulldef = "-DNULL=0L";
-	libp = "/lib/libp/slibc.a";
 	gopt = "/lib/gopt";
 	f77 = "/z/bin/sf77";
 	basicc = "/z/bin/sbasic";
@@ -562,24 +596,17 @@ seg()
 compile(f)
 char	*f;
 {
-	register int i;
 	int x;
 
 	cfile = f;
 	if (cflag || Sflag) {
-		strcpy(t_o, basename(cfile));
+		setname(t_o, cfile);
 		*lastchar(t_o) = 'o';
 	}
-	fname = basename(cfile);
-	i = 0;
-	while (*fname != '.')
-		fbuf[i++] = *fname++;
-	fbuf[i++] = 0;
-	fname = fbuf;
 	if (Eflag)
 		t_p[0] = 0;
 	else if (Pflag) {
-		strcpy(t_p, basename(cfile));
+		setname(t_p, cfile);
 		*lastchar(t_p) = 'i';
 	}
 	dbg("CPP.");
@@ -589,7 +616,9 @@ char	*f;
 	if (Pflag)
 		goto ok;
 	dbg("CPARSE.");
-	sprintf(cmd, "%s %s %s -E %s <%s", cparse, cparsebuf, cparseflags, cutsuf(t_I), t_p);
+	/* -R: gopt -3 and -5 give out the registers themselves */
+	sprintf(cmd, "%s %s %s%s -E %s <%s", cparse, cparsebuf, cparseflags,
+	    optlev == '3' || optlev == '5' ? " -R" : "", cutsuf(t_I), t_p);
 	switch (x = callsys(cmd)) {
 	case 0:
 		if ((x = gopass()) != 0)
@@ -708,6 +737,7 @@ asspass()
 		if (callsys(cmd) != 0)
 			fatal("assembler error");
 	}
+	return (0);
 }
 
 /* run the loader: libraries, "-o outfile" and the command line v up to e */
@@ -722,7 +752,7 @@ register char **v, **e;
 	*e++ = "-o";
 	*e++ = outfile;
 	*e = 0;
-	strcpy(curpass, ld);
+	setpass(ld);
 	dbg("LOAD.");
 	if (zflag) {
 		for (p = v; p < e; p++)
@@ -732,6 +762,8 @@ register char **v, **e;
 	if (nflag)
 		return;
 	i = fork();
+	if (i == -1)
+		fatal2("cannot start %s: no more processes", curpass);
 	if (i == 0) {
 		setsigs(0);
 		execv(ld, v);
@@ -778,8 +810,11 @@ char	*s;
 				app = 0;
 				out = p + 1;
 			}
-		} else
+		} else {
+			if (n >= 99)
+				fatal("too many arguments");
 			argv[n++] = p;
+		}
 		for (; !isspace(*p); p++)
 			if (*p == 0)
 				break;
@@ -794,13 +829,15 @@ char	*s;
 	argv[n] = 0;
 	if (nflag)
 		return (0);
-	strcpy(curpass, argv[1]);
+	setpass(argv[1]);
 	i = fork();
+	if (i == -1)
+		fatal2("cannot start %s: no more processes", curpass);
 	if (i == 0) {
-		if (in)
-			freopen(in, "r", stdin);
-		if (out)
-			freopen(out, app ? "a" : "w", stdout);
+		if (in && freopen(in, "r", stdin) == 0)
+			fatal2("cannot open %s", in);
+		if (out && freopen(out, app ? "a" : "w", stdout) == 0)
+			fatal2("cannot create %s", out);
 		setsigs(0);
 		doexec(argv[1], argv);
 		fatal2("cannot load %s", argv[1]);
@@ -903,18 +940,6 @@ register char *f;
 	return (1);
 }
 
-/* unused */
-closeout(fpp)
-FILE	**fpp;
-{
-	if (fpp && *fpp && *fpp != stdout) {
-		if (ferror(*fpp))
-			fatal("writing error");
-		fclose(*fpp);
-	}
-	*fpp = 0;
-}
-
 cleanup()
 {
 	unl(t_I);
@@ -926,17 +951,6 @@ cleanup()
 	unl(t_S);
 	if (!cflag && !Sflag)
 		unl(t_o);
-}
-
-/* unused: -1 if f cannot be examined, else whether it is not empty */
-nonempty(f)
-char	*f;
-{
-	struct stat buf;
-
-	if (stat(f, &buf) < 0)
-		return (-1);
-	return (buf.st_size > 0);
 }
 
 mktmps()
@@ -1005,13 +1019,6 @@ register char *s;
 	return (basename(s));
 }
 
-/* unused */
-cantopen(s)
-char	*s;
-{
-	fatal2("cannot open intermediate file %s", s);
-}
-
 char *
 alloc(n)
 int	n;
@@ -1021,6 +1028,7 @@ int	n;
 	p = calloc(1, n);
 	if (p == 0)
 		fatal("out of memory");
+	return (p);
 }
 
 char *
@@ -1037,10 +1045,12 @@ char	*s;
 	register char *p, *q, *r;
 
 	p = strcpy(alloc(strlen(s) + 1), s);
+	r = 0;
 	for (q = p; *q; q++)
 		if (*q == '.')
 			r = q;
-	*r = 0;
+	if (r)
+		*r = 0;
 	return (p);
 }
 
@@ -1052,17 +1062,6 @@ char	*a, *b;
 
 	p = strcpy(alloc(strlen(a) + strlen(b) + 1), a);
 	return (strcat(p, b));
-}
-
-/* unused: is c in the string s */
-any(c, s)
-register int c;
-register char *s;
-{
-	while (*s)
-		if (c == *s++)
-			return (1);
-	return (0);
 }
 
 /* is the name not yet in the argument list for ld? */
@@ -1080,64 +1079,66 @@ char	*l;
 error(s)
 char	*s;
 {
-	fprintf(diag, "Error in file %s: %s\n", cfile, s);
-	dexit(1);
-	if (dflag)
-		abort();
-	exit(1);
+	error2("%s", s);
 }
 
 error1(s, x)
-char	*s, *x;
+char	*s;
+int	x;
 {
-	char	buf[100];
+	char	buf[2];
 
-	sprintf(buf, s, x);
-	error(buf);
+	buf[0] = x;
+	buf[1] = 0;
+	error2(s, buf);
 }
 
 error2(s, x)
 char	*s, *x;
 {
-	char	buf[100];
-
-	sprintf(buf, s, x);
-	error(buf);
+	fprintf(diag, "Error in file %s: ", cfile);
+	fprintf(diag, s, x);
+	fprintf(diag, "\n");
+	quit();
 }
 
 fatal(s)
 char	*s;
 {
-	fprintf(diag, "Compiler error in file %s: %s\n", cfile, s);
-	dexit(1);
-	if (dflag)
-		abort();
-	exit(1);
+	fatal2("%s", s);
 }
 
 fatal1(s, x)
-char	*s, *x;
+char	*s;
+int	x;
 {
-	char	buf[100];
-
-	sprintf(buf, s, x);
-	fatal(buf);
+	fprintf(diag, "Compiler error in file %s: ", cfile);
+	fprintf(diag, s, x);
+	fprintf(diag, "\n");
+	quit();
 }
 
 fatal2(s, x)
 char	*s, *x;
 {
-	char	buf[100];
-
-	sprintf(buf, s, x);
-	fatal(buf);
+	fprintf(diag, "Compiler error in file %s: ", cfile);
+	fprintf(diag, s, x);
+	fprintf(diag, "\n");
+	quit();
 }
 
 fatal3(s, x, y)
-char	*s, *x, *y;
+char	*s;
+int	x;
+char	*y;
 {
-	char	buf[100];
+	fprintf(diag, "Compiler error in file %s: ", cfile);
+	fprintf(diag, s, x, y);
+	fprintf(diag, "\n");
+	quit();
+}
 
-	sprintf(buf, s, x, y);
-	fatal(buf);
+quit()
+{
+	dexit(1);
 }

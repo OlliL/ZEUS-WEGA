@@ -3,6 +3,8 @@
  */
 #include "mfile3"
 
+#define SCONV	110
+
 static int delay1(NODE *p);
 static void delstrip(NODE *p);
 static void delay2(NODE *p);
@@ -55,7 +57,7 @@ p2init(int argc, char **argv)
 {
 	register int i;
 	register char *cp;
-	char buf[1024];	/* 50 in the original */
+	char buf[1024];
 	char *x;
 
 	for (i = 1; i < argc; i++) {
@@ -320,10 +322,13 @@ void
 rdline(void)
 {
 	register char *cp;
+	register int c;
 
 	lineno = rdin(10);
-	for (cp = ftitle; (*cp = getchar()) != '\n'; ++cp)
-		;
+	cp = ftitle;
+	while ((c = getchar()) != '\n' && c != EOF)
+		if (cp < &ftitle[sizeof ftitle - 1])
+			*cp++ = c;
 	*cp = '\0';
 }
 
@@ -338,7 +343,7 @@ p2compile(NODE *p)
 	if (p->in.op == PROC) {
 		mapnm(p->in.left);
 		fbegin(p->in.left->in.sname);
-		fwalk(p->in.right, parminit, 0);	/* no third argument: the original passes only two, down is what r5 holds */
+		fwalk(p->in.right, parminit, 0);
 		tfree(p);
 		return;
 	}
@@ -602,6 +607,24 @@ prcook(int cookie)
 	printf(" [%%%x]", cookie);
 }
 
+/* x = (x *= y) of an x that is no long: the product is long, its low word is stored */
+void
+lowword(NODE *p)
+{
+	register NODE *q, *r;
+
+	r = p->in.right;
+	if (r->in.op != ASG MUL || (r->in.type != LONG && r->in.type != ULONG) || szty(p->in.left->in.type) == 2)
+		return;
+	q = talloc();
+	ncopy(q, r);
+	q->in.op = SCONV;
+	q->in.left = r;
+	q->in.type = p->in.left->in.type;
+	p->in.right = q;
+	p->in.type = q->in.type;
+}
+
 /* generate code for p; cook says in which form the result is wanted */
 void
 order(NODE *p, int cook)
@@ -701,6 +724,8 @@ again:
 		else
 			codgen(p2->in.right, INTAREG);
 		deflab(m1);
+		rnforget();	/* what only one of the two ways has loaded is not known (issue #557) */
+		rfreeall(0);
 		p->in.op = REG;
 		p->tn.lval = 0;
 		p->tn.rval = p2->in.right->tn.rval;
@@ -723,6 +748,13 @@ again:
 		}
 	/* fall through */
 	case UNARY MINUS:
+		if (o == SCONV && p1->in.op == REG && p1->in.type != FLOAT && szty(p->in.type) == szty(p1->in.type) &&
+		    tbytes(p->in.type) == tbytes(p1->in.type)) {	/* nothing to convert, no template */
+			p1->in.type = p->in.type;
+			ncopy(p, p1);
+			p1->in.op = FREE;
+			goto cleanup;
+		}
 		if (p1->in.type == FLOAT || p1->in.type == DOUBLE) {
 			order(p1, INTBREG);
 			goto again;
@@ -797,6 +829,7 @@ again:
 		p->in.op = ASSIGN;
 		reclaim(p->in.right, RNULL, 0);
 		p->in.right = p2;
+		lowword(p);
 		p = canon(p);
 		rallo(p, p->in.rall);
 		if (p->in.type == DOUBLE || p->in.type == FLOAT)
@@ -1091,11 +1124,13 @@ cbranch(NODE *p, int true, int false)
 		cbranch(p->in.left, -1, lab = getlab());
 		cbranch(p->in.right->in.left, tlab, flab);
 		deflab(lab);
+		rfreeall(1);
 		cbranch(p->in.right->in.right, true, false);
 		if (true < 0)
 			deflab(tlab);
 		if (false < 0)
 			deflab(flab);
+		rfreeall(1);
 		p->in.right->in.op = FREE;
 		p->in.op = FREE;
 		return;
@@ -1252,7 +1287,7 @@ oreg2(NODE *p)
 		if (q->in.op == PLUS && ql->in.op == ICON && qr->in.op == REG) {
 #endif
 			if (ql->tn.rval < 0) {
-				if (ql->in.sname && ql->in.sname->sclass == STATIC && !(SFISGLOBAL(ql->in.sname->sflags)))	/* SEG: the original reads address 0 for no symbol */
+				if (ql->in.sname && ql->in.sname->sclass == STATIC && !(SFISGLOBAL(ql->in.sname->sflags)))
 					stw = -ql->in.sname->soffset;
 				else
 					stw = ql->tn.rval;

@@ -2,7 +2,6 @@
 character classes, start conditions, trailing context, REJECT-free actions, the options -t -v -n -f -c -r, errors (unknown
 option, no input file, bad specification); the output lex.yy.c (or stdout with -t) and the statistics of -v."""
 import os
-import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,15 +12,6 @@ NAME = 'lex'
 ORIG = 'usr/bin/lex'
 PROG = 'lex'
 CANDIDATES = {'host': 'host/lex/lex'}
-
-
-def host_fixed(name, orig, host, kept, d):
-    """two-files (issue #412): behind the last argument lex takes the first string of the environment as a file name;
-    the environment of the host program is not the one of the guest: the name differs, all else is equal"""
-    if name != 'two-files':
-        return None
-    cut = lambda r: [re.sub(r'Cannot open file .*', 'Cannot open file ENV', x) for x in r['steps']]
-    return 'environ' if cut(orig) == cut(host) and orig['tree'] == host['tree'] else None
 
 
 def HOST_ENV(root):

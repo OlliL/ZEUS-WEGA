@@ -4,6 +4,8 @@
 static char sccsid[] __attribute__((unused)) = "@[$]live2.c\t1.9  01/07/83 13:42:01 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
+extern int nsyms;
+
 extern int lvmark, nlv, lvidx;
 extern struct lv *lvtab;
 extern struct rn *reachmap;
@@ -73,7 +75,7 @@ found:
 /* the operand which (1: the result, 2: the operand a, 3: the operand b) of the quad q: its temporary is entered once in the table of the live variables (name from the strings) */
 int settmptable(struct quad *q, int which)
 {
-	int t = 0;	/* host: = 0 (the original: what the frame holds) */
+	int t = 0;
 
 	switch (which) {
 	case 1:
@@ -114,34 +116,19 @@ int insrtlive(struct quad *q, int *cnt)
 	}
 	a = checkalias(q, 2);
 	if (a == 0)
-		goto r1;
-	if (SFISGLOBAL(symtab[q->a.w4].sflags)) {
-		if (q->op == QSTORE && almap(&q->a, QSTORE) == 0)
-r1:
-			return 1;
-		if (q->op == QIDR && almap(&q->a, QIDR) == nptr)
-			return 1;
-		if (q->op == QADDR && almap(&q->a, QADDR) == nadr)
-			return 1;
-	}
-	(*cnt)++;
-	v = altab[a->x0];
-	if (islive(v, 1, 1))
 		return 1;
-	if (nlv > 480)
-		return 0;
-	goto r1;
+	(*cnt)++;
+	v = altab[a->x0];	/* bitpos() looks for it, also for the class of the globals */
+	return islive(v, 1, 1) || nlv <= 480;
 }
 
 /* the operand which (1: the result, 2: the operand a, 3: the operand b) of the quad q: its symbol is entered once in the table of the live variables (name from the strings) */
 int setsymtable(struct quad *q, int which)
 {
-	int t = 0;	/* host: = 0 (the original: what the frame holds) */
+	int t = 0;
 	struct quad tq;
 	int cnt;
 
-	memset(&tq, 0, sizeof tq);	/* host: 0 (the original: what the frame holds; a temporary of beta sets only b2 and w4 of
-					   the operand, almap reads w0: on the host the frame differs from run to run) */
 	tq.a.b2 = OANAME;
 	switch (which) {
 	case 1:
@@ -270,7 +257,7 @@ int markall(void)
 		if (idfn[i] >= 0)
 			if (!markblkvar(i))
 				return 0;
-	return 1;	/* host: the original has no return; marklpvar() does not use the result */
+	return 1;
 }
 
 /* the symbols of the blocks of the loops (all blocks when there is no loop); name from the string */
@@ -293,7 +280,8 @@ int marklpvar(void)
 					return 0;
 		}
 	} else
-		markall();
+		if (!markall())
+			return 0;
 	return 1;
 }
 
@@ -413,7 +401,7 @@ int tstlbit(unsigned *v, int i)
 /* a bit vector (debug): which 1 kill, 2 gen, 3 in, 4 out; what 1 live (nlv bits), 2 reach (ndefs bits); name guessed */
 void prvec(unsigned *v, int which, int what)
 {
-	int i, n = 0;	/* host: = 0 (the original: what the frame holds) */
+	int i, n = 0;
 
 	if (which == 2)
 		printf("%s ", "gen ");
@@ -502,7 +490,7 @@ void alloclivevecs(void)
 int bitpos(struct quad *q, int which, int kind)
 {
 	struct aln *pa;
-	int t = 0;	/* host: = 0 (the original: what the frame holds) */
+	int t = 0;
 
 	switch (which) {
 	case 1:
@@ -634,12 +622,18 @@ void allocreachvecs(void)
 	}
 }
 
+/* the same variable or temporary: sameopnd() is also true for two that may be one place (two globals) */
+int samevar(struct qa *a, struct qa *b)
+{
+	return a->b2 == b->b2 && a->w4 == b->w4;
+}
+
 /* 1 when the operand pw of the quad p and the operand qw of the quad q are the same operand (name from the strings) */
 int sameopnd(struct quad *p, struct quad *q, int pw, int qw)
 {
 	struct aln *a1;
-	int t1 = 0, t2 = 0, v1 = 0, v2 = 0;	/* host: = 0 (the original: what the frame holds) */
-	char *pn = 0, *qn = 0;	/* host: = 0 (the original: what the frame holds) */
+	int t1 = 0, t2 = 0, v1 = 0, v2 = 0;
+	char *pn = 0, *qn = 0;
 
 	if (ldebug > 5) {
 		switch (pw) {
@@ -1089,6 +1083,8 @@ void clearflags(void)
 {
 	int i;
 
+	for (i = 0; i < nsyms; i++)	/* also those whose alias stands in lvtab for them */
+		symtab[i].sflags &= ~SFOPT;
 	for (i = 0; i < nlv; i++) {
 		if (lvtab[i].kind == 1) {
 			if (ldebug > 1)

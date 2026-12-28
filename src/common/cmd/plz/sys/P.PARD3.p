@@ -93,10 +93,10 @@ GLOBAL
     max BYTE
   ENTRY
     r := 0
-    IF evenalign > 1 THEN
+    IF evenalign > 1 ANDIF t <> NIL THEN  ! NIL: a wrong type, reported !
       IF basetype(t)
       CASE BARRAY THEN
-        r := typepad(t^.link^.typ, pos)
+        IF t^.link <> NIL THEN r := typepad(t^.link^.typ, pos) FI
       CASE BRECORD THEN
         max := 1
         DO
@@ -146,7 +146,7 @@ INTERNAL
       OD
       IF t^.val > pos THEN r := 1 FI
     CASE BARRAY THEN
-      r := hasgaps(t^.link^.typ)
+      IF t^.link <> NIL THEN r := hasgaps(t^.link^.typ) FI
     FI
   END hasgaps
 
@@ -314,6 +314,8 @@ GLOBAL
     o POBJ
     mode BYTE
   ENTRY
+    val := 0
+    kind := 0
     trace(%2A)
     empty3
     off := 0
@@ -394,7 +396,7 @@ GLOBAL
               fillrest(t, t^.val * WORD n)
               IF t^.typ = tarray THEN
                 dimension := t^.link
-                IF dimension^.id = PB 1 THEN error(64) FI
+                IF dimension <> NIL ANDIF dimension^.id = PB 1 THEN error(64) FI
               FI
             FI
           ELSE

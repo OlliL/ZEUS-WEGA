@@ -8,7 +8,7 @@ extern char _sobuf[];
 static char sccsid[] __attribute__((unused)) = "@(#)z21.c\t1.2  8/27/84 - Zilog Inc";
 
 
-/* hash of the first three characters, read without a test as the original does (names "{" and "}" are padded with a NUL, see z20.c) */
+/* hash of the first three characters (names "{" and "}" are padded with a NUL, see z20.c) */
 #define HASHNAME(s) (((((int)(char)(s)[0] << 3) + 2 * (int)(char)(s)[1] + (int)(char)(s)[2]) & 0x7fff) % OPHS)
 
 static int getline_(void);
@@ -336,7 +336,7 @@ getline_(void)
 int
 getnum(char *p)
 {
-	short n;		/* 16 bit as in the original: a long number wraps */
+	short n;		/* 16 bit as the int of the Z8000 */
 	register int c;
 
 	n = 0;
@@ -486,36 +486,6 @@ output(struct node *n)
 	}
 }
 
-/* the node list on stderr (the original lets stdout use the file of stderr for a moment; here the descriptor is changed) */
-void
-dumperr(void)
-{
-	int fd;
-
-	fflush(stdout);
-	fd = dup(1);
-	dup2(2, 1);
-	dumpnodes();
-	fflush(stdout);
-	dup2(fd, 1);
-	close(fd);
-}
-
-/* one node on stderr */
-void
-outerr(struct node *n)
-{
-	int fd;
-
-	fflush(stdout);
-	fd = dup(1);
-	dup2(2, 1);
-	output(n);
-	fflush(stdout);
-	dup2(fd, 1);
-	close(fd);
-}
-
 char *
 copy(int na, char *a, char *b)
 {
@@ -577,7 +547,10 @@ cclook(int opw)
 	q = tmpcc;
 	p = curlp;
 	while (*p && *p != '\n' && *p != ',')
-		*q++ = *p++;
+		if (q < &tmpcc[sizeof tmpcc - 1])
+			*q++ = *p++;
+		else
+			p++;
 	*q++ = 0;
 	if (*p != ',')
 		return opw;
@@ -617,7 +590,10 @@ oplook(void)
 	tmpop[0] = tmpop[1] = tmpop[2] = 0;
 	np = tmpop;
 	for (lp = line; *lp && *lp != ' ' && *lp != '\t';)
-		*np++ = *lp++;
+		if (np < &tmpop[sizeof tmpop - 1])
+			*np++ = *lp++;
+		else
+			lp++;		/* a long label */
 	*np++ = 0;
 	while (*lp == '\t' || *lp == ' ')
 		lp++;
@@ -632,7 +608,7 @@ oplook(void)
 	suffix = np[-2] == 'b' || np[-2] == 'l';
 	for (;;) {
 		o = *h;
-		if (o) {	/* an empty slot: the original reads address 0 here, without effect */
+		if (o) {	/* not an empty slot */
 			np = o->opstring;
 			lp = tmpop;
 			while (*np++ == *lp)
@@ -738,7 +714,7 @@ iterate(void)
 				nbrbr++;
 				p->labno = rp->labno;
 				decref(p->ref);
-				if (rp->ref)	/* host: a jump without its label */
+				if (rp->ref)	/* not a jump without its label */
 					rp->ref->refc++;
 				p->ref = rp->ref;
 				nchange++;
@@ -746,9 +722,9 @@ iterate(void)
 		}
 		if (p->op == CJP) {
 			p1 = p->forw;
-			while (p1 && p1->op == KCOMMENT)	/* host: p1 0 at the end of the input */
+			while (p1 && p1->op == KCOMMENT)	/* p1 0: the end of the input */
 				p1 = p1->forw;
-			if (p1 && p1->op == JP) {
+			if (p1 && p1->op == JP && p->ref) {
 				rp = p->ref;
 				do
 					rp = rp->back;
@@ -757,7 +733,7 @@ iterate(void)
 					decref(p->ref);
 					p->ref = p1->ref;
 					p->labno = p1->labno;
-					if (p1->forw)	/* host */
+					if (p1->forw)
 						p1->forw->back = p;
 					p->forw = p1->forw;
 					p->subop = revbr[(int)p->subop];
@@ -768,7 +744,7 @@ iterate(void)
 		}
 		if (p->op == JP || p->op == RET) {
 			rp = p;
-			while (p->forw && p->forw->op == KCOMMENT)	/* host: the input ends behind the jump (the original reads through NULL) */
+			while (p->forw && p->forw->op == KCOMMENT)	/* the input ends behind the jump */
 				p = p->forw;
 			while (p->forw) {
 				if (p->forw->op == LABEL || p->forw->op == DLABEL ||
@@ -780,7 +756,7 @@ iterate(void)
 				if (p->forw->ref)
 					decref(p->forw->ref);
 				p->forw = p->forw->forw;
-				if (p->forw)	/* host */
+				if (p->forw)
 					p->forw->back = p;
 			}
 			p = rp;
@@ -926,10 +902,10 @@ codemove(struct node *p)
 				ncmot++;
 				nchange++;
 				p1->back->forw = p2;
-				if (p1->forw)	/* host */
+				if (p1->forw)
 					p1->forw->back = p3;
 				p2->back->forw = p3->forw;
-				if (p3->forw)	/* host */
+				if (p3->forw)
 					p3->forw->back = p2->back;
 				p2->back = p1->back;
 				p3->forw = p1->forw;
@@ -1013,7 +989,7 @@ backjmp(struct node *ap1, struct node *ap2)
 			break;
 		}
 		p2 = p2->back;
-		if (!equop(p1, p2))
+		if (p1 == 0 || p2 == 0 || !equop(p1, p2))
 			return;
 		p3 = insertl(p1);
 		p2->back->forw = p2->forw;

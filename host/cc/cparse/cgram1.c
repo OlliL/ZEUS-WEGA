@@ -62,7 +62,7 @@ extern short yyerrflag;
 YYSTYPE yylval, yyval;
 # define YYERRCODE 256
 
-# line 840 "cgram1.y"
+# line 844 "cgram1.y"
 
 
 NODE *mkty(unsigned t, int d, int s)
@@ -142,7 +142,8 @@ void addcase(NODE *p)
 	if( swp >= &swtab[SWITSZ] ){
 		cerror( "switch table overflow");
 		}
-	swp->sval = p->tn.lval;
+	if( p->tn.lval < -32768L || p->tn.lval > 65535L ) werror( "case constant too big for an int" );
+	swp->sval = (int16_t) p->tn.lval;
 	deflab( swp->slab = getlab() );
 	++swp;
 	tfree(p);
@@ -365,8 +366,8 @@ short yypact[]={
 -1000, 205, 205, 201, 116,   2, 222,-1000,-1000,-1000,
  251, 215,-1000, 305,-1000,-1000,-1000,-1000, 190, 110,
  116,  87, 101,  94,  51,-1000,-1000, 186, 103, 980,
--1000,-1000,-1000,  44,-1000,  54,  74,-1000,-  28,   9,
--1000,-  16,-1000,-1000,  98,1044,-1000,-1000,-1000, 316,
+-1000,-1000,-1000,  44,-1000,  54,  74,-1000, -28,   9,
+-1000, -16,-1000,-1000,  98,1044,-1000,-1000,-1000, 316,
 -1000,-1000,  92, 666, 916, 151,1044,1044,1044,1044,
 1044,1082, 967,1031, 221,-1000,-1000,-1000, 144, 215,
   55,-1000,  87,  88,-1000,-1000, 138, 305,-1000,-1000,
@@ -443,43 +444,43 @@ short yyr2[]={
    2 };
 short yychk[]={
 
--1000,-   1,-  34,-  35, 256,-  19,-  18,-  44,-  20,  34,
-  33,-  22,-  21,-  10,  35,-   9,  49,  57,-  32,-  27,
--  30,  11,  50,-  12,-  28,-  31,   2, 256,-  20,-  44,
-  33,  52,   2,  52,   2,  57,  56,-  36,  50,  54,
--  28,-  27,-  28,-  27,-  50,  51,   2,  50,  54,-  52,
-  58,  50,  33,-  46,-  48,-  20,-  14,-  13,   2,-  51,
--  37,-  38,  51,  55,-  11,-  59,  51,  51,  51,  56,
-  51,  55,-  11,-  15,  52,-  17,  11,  14,   8,  31,
-  30,  48,  50,-  25,   2,   4,   5,   3,-  47,  57,
--  33,-  26,-  27,-  28,  22, 256,-  45,  56,  58,-  30,
--  27,-  39,-  40,-  56,-  18, 256,  52,  55,-  15,   2,
+-1000,  -1, -34, -35, 256, -19, -18, -44, -20,  34,
+  33, -22, -21, -10,  35,  -9,  49,  57, -32, -27,
+ -30,  11,  50, -12, -28, -31,   2, 256, -20, -44,
+  33,  52,   2,  52,   2,  57,  56, -36,  50,  54,
+ -28, -27, -28, -27, -50,  51,   2,  50,  54, -52,
+  58,  50,  33, -46, -48, -20, -14, -13,   2, -51,
+ -37, -38,  51,  55, -11, -59,  51,  51,  51,  56,
+  51,  55, -11, -15,  52, -17,  11,  14,   8,  31,
+  30,  48,  50, -25,   2,   4,   5,   3, -47,  57,
+ -33, -26, -27, -28,  22, 256, -45,  56,  58, -30,
+ -27, -39, -40, -56, -18, 256,  52,  55, -15,   2,
   55,  26,  56,  28,   6,   8,  29,  11,  27,  14,
-  17,  19,  23,  24,  21,  25,  58,-  53,-  54,-  15,
--  55,  52,  30,  54,  32,  50,-  17,-  17,-  17,-  17,
--  17,-  17,  50,-  23,-  15,-  20,  51,-  29,-  15,  50,
-  53,-  48,  56,  22,-   2,-  58,  53,-  13,-   2,-  43,
--  33,  57,  57,-  15,-  15,-  15,  58,-  15,  58,-  15,
-  58,-  15,  58,-  15,  58,-  15,-  15,  58,-  15,  58,
--  15,  58,-  15,-  15,-  15,-  15,-  15,-  45,  56,-  53,
--  15,   2,-  23,  51,  51,-  24,  50,  11,  56,  51,
--  49,-   2,-  15,-  18,-  41,  57,-  15,-  15,-  15,-  15,
--  15,-  15,-  15,-  15,  22,  53,-  54,-  45,  55,  51,
--  17,  54,  51,-  24,-  24,-  15,-  26,  57,-  32,-  42,
-  53,-  15,-  39,-   4,-   3,-   5,-   7,-   6,-   8,  41,
-  42,  36,  37,  57, 256,-  57,  38,  43,  44,  45,
-  40,   2,  47,  46,-  15,  53,  55,-  11,  51,  57,
-  57,-  42,-  42,-  42,-  42,-  16,-  15,-  42,  57,  57,
-  57,-  15,   2,  57,  53,-  42,  50,  50,  50,  50,
-  22,-  15,  22,  55,  50,  39,  43,  51,  57,  57,
--  15,-  15,-  16,-  15,  22,  51,  50,-  42,  51,  51,
-  57,  51,-  15,-  16,  51,  57,  57 };
+  17,  19,  23,  24,  21,  25,  58, -53, -54, -15,
+ -55,  52,  30,  54,  32,  50, -17, -17, -17, -17,
+ -17, -17,  50, -23, -15, -20,  51, -29, -15,  50,
+  53, -48,  56,  22,  -2, -58,  53, -13,  -2, -43,
+ -33,  57,  57, -15, -15, -15,  58, -15,  58, -15,
+  58, -15,  58, -15,  58, -15, -15,  58, -15,  58,
+ -15,  58, -15, -15, -15, -15, -15, -45,  56, -53,
+ -15,   2, -23,  51,  51, -24,  50,  11,  56,  51,
+ -49,  -2, -15, -18, -41,  57, -15, -15, -15, -15,
+ -15, -15, -15, -15,  22,  53, -54, -45,  55,  51,
+ -17,  54,  51, -24, -24, -15, -26,  57, -32, -42,
+  53, -15, -39,  -4,  -3,  -5,  -7,  -6,  -8,  41,
+  42,  36,  37,  57, 256, -57,  38,  43,  44,  45,
+  40,   2,  47,  46, -15,  53,  55, -11,  51,  57,
+  57, -42, -42, -42, -42, -16, -15, -42,  57,  57,
+  57, -15,   2,  57,  53, -42,  50,  50,  50,  50,
+  22, -15,  22,  55,  50,  39,  43,  51,  57,  57,
+ -15, -15, -16, -15,  22,  51,  50, -42,  51,  51,
+  57,  51, -15, -16,  51,  57,  57 };
 short yydef[]={
 
-   2,-   2,   1,   3,   4,   0,  20,  24,  25,  26,
-  27,  30,  31,   0,  42,   0,  34,   5,   0,-   2,
-  72,   0,   0,   0,-   2,  89,  60,  76,  22,  23,
-  28,   0,-   2,   0,-   2,   6,  73,  11,   0, 122,
+   2,  -2,   1,   3,   4,   0,  20,  24,  25,  26,
+  27,  30,  31,   0,  42,   0,  34,   5,   0,  -2,
+  72,   0,   0,   0,  -2,  89,  60,  76,  22,  23,
+  28,   0,  -2,   0,  -2,   6,  73,  11,   0, 122,
   56,  62,   0,   0,   0,  68,  70,   0, 122,   0,
   90,  69,  29,  87,  44,  47,  85,  36,  38,   0,
    8,   0,  63,  64,   0,   0,  61,  66,  67,   0,
@@ -508,7 +509,7 @@ short yydef[]={
    0,   0,   0,   0, 112, 174,   0, 100, 115, 117,
  125, 119,   0,   0,   0, 118,  99 };
 #
-/* @[$]yaccpar	1.1  07/24/82 02:17:32 - 87wega3.2 */
+/* @[$]yaccpar	1.1  07/24/82 02:17:32 - Zilog Inc */
 # define YYFLAG -1000
 # define YYERROR goto yyerrlab
 # define YYACCEPT return(0)
@@ -747,7 +748,7 @@ case 40:
 { yyval.nodep = dclstruct(yypvt[-4].intval);  } break;
 case 41:
 # line 243 "cgram1.y"
-{  if( STP(yypvt[-0].yylong)->sclass != STNAME && STP(yypvt[-0].yylong)->sclass != UNAME )
+{  if( STP(yypvt[-0].yylong)->stype != UNDEF && STP(yypvt[-0].yylong)->sclass != STNAME && STP(yypvt[-0].yylong)->sclass != UNAME )
 				yypvt[-0].yylong = (intptr_t) lookup( &ntab[STP(yypvt[-0].yylong)->sname], SMOS, 1, 1 );
 			    yyval.nodep = rstruct(STP(yypvt[-0].yylong),yypvt[-1].intval); } break;
 case 42:
@@ -1304,10 +1305,14 @@ case 165:
 				yypvt[-2].nodep = buildtree( UNARY AND, yypvt[-2].nodep, NIL );
 				}
 			    idname = (struct symtab *) yypvt[-0].yylong;
+			    if( idname->sclass == STNAME || idname->sclass == UNAME || idname->sclass == ENAME ){	/* a later tag of the name of the member */
+				idname = lookup( &ntab[idname->sname], SMOS, 0, 2 );
+				if( !idname ) idname = (struct symtab *) yypvt[-0].yylong;
+				}
 			    yyval.nodep = buildtree( STREF, yypvt[-2].nodep, buildtree( NAME, NIL, NIL ) );
 			    } break;
 case 166:
-# line 777 "cgram1.y"
+# line 781 "cgram1.y"
 {  idname = (struct symtab *) yypvt[-0].yylong;
 			    /* recognize identifiers in initializations */
 			    if( blevel==0 && STP(idname)->stype == UNDEF ) {
@@ -1320,53 +1325,53 @@ case 166:
 			    yyval.nodep=buildtree(NAME,NIL,NIL);
 			} break;
 case 167:
-# line 789 "cgram1.y"
+# line 793 "cgram1.y"
 {  yyval.nodep=bcon(0);
 			    yyval.nodep->tn.lval = lastcon;
 			    yyval.nodep->sn.rsym = NONAME;
 			    if( yypvt[-0].intval ) yyval.nodep->fn.csiz = yyval.nodep->in.type = ctype(LONG);
 			    } break;
 case 168:
-# line 795 "cgram1.y"
+# line 799 "cgram1.y"
 {  yyval.nodep=buildtree(FCON,NIL,NIL);
 			    yyval.nodep->fpn.dval = dcon;
 			    } break;
 case 169:
-# line 799 "cgram1.y"
+# line 803 "cgram1.y"
 {  yyval.nodep = getstr(); /* get string contents */ } break;
 case 170:
-# line 801 "cgram1.y"
+# line 805 "cgram1.y"
 { yyval.nodep=yypvt[-1].nodep; } break;
 case 171:
-# line 805 "cgram1.y"
+# line 809 "cgram1.y"
 {
 			yyval.nodep = tymerge( yypvt[-1].nodep, yypvt[-0].nodep );
 			yyval.nodep->in.op = NAME;
 			yypvt[-1].nodep->in.op = FREE;
 			} break;
 case 172:
-# line 813 "cgram1.y"
+# line 817 "cgram1.y"
 { yyval.nodep = bdty( NAME, NIL, -1L ); } break;
 case 173:
-# line 815 "cgram1.y"
+# line 819 "cgram1.y"
 { yyval.nodep = bdty( UNARY CALL, bdty(NAME,NIL,-1L),0L); } break;
 case 174:
-# line 817 "cgram1.y"
+# line 821 "cgram1.y"
 {  yyval.nodep = bdty( UNARY CALL, yypvt[-3].nodep, 0L ); } break;
 case 175:
-# line 819 "cgram1.y"
+# line 823 "cgram1.y"
 {  goto umul; } break;
 case 176:
-# line 821 "cgram1.y"
+# line 825 "cgram1.y"
 {  goto uary; } break;
 case 177:
-# line 823 "cgram1.y"
+# line 827 "cgram1.y"
 {  goto bary;  } break;
 case 178:
-# line 825 "cgram1.y"
+# line 829 "cgram1.y"
 { yyval.nodep = yypvt[-1].nodep; } break;
 case 179:
-# line 829 "cgram1.y"
+# line 833 "cgram1.y"
 {  if( STP(yypvt[-1].yylong)->stype == UNDEF ){
 				register NODE *q;
 				q = block( FREE, NIL, NIL, FTN|INT, 0, INT );

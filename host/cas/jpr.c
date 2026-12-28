@@ -20,39 +20,29 @@ void
 jpr(int tok, NODE *list)
 {
 	NODE *p, *e;
-	int ncc, type, sym, idx, res;
+	int ncc, type, sym;
 	int32_t off;
 
 	ncc = 0;
-	type = 0;
-	sym = 0;
-	off = 0;
-	for (p = list; p != 0; p = p->n_next) {
-		if (p->n_type == 0x37) {
-			if (tok == 0x52)
-				error(2, "Invalid operand combination\n");
-			ncc++;
-			continue;
-		}
-		if (p->n_type != 0x57) {
-			jpput(tok, list);
-			return;
-		}
-		e = p->n_a;
-		type = exprtype(e);
-		if (e->n_type == 3) {
-			jpput(tok, list);
-			return;
-		}
-		if (e->n_type == 7) {
-			sym = e->n_w;
-			off = 0;
-			continue;
-		}
-		if (e->n_type != 0x19) {
-			error(2, "Expressions used in jpr must be constant\n");
-			continue;
-		}
+	for (p = list; p != 0 && p->n_type == 0x37; p = p->n_next)
+		ncc++;
+	/* a condition (jpr only) and one address */
+	if (p == 0 || p->n_next != 0 || ncc > (tok == 0x51)) {
+		error(2, "Invalid operand combination\n");
+		return;
+	}
+	e = p->n_a;
+	if (p->n_type != 0x57 || e->n_type == 3) {
+		jpput(tok, list);
+		return;
+	}
+	type = exprtype(e);
+	switch (e->n_type) {
+	case 7:
+		sym = e->n_w;
+		off = 0;
+		break;
+	case 0x19:
 		if (type != 7 && type != 1) {
 			jpput(tok, list);
 			return;
@@ -61,22 +51,22 @@ jpr(int tok, NODE *list)
 		off = e->n_b->n_val;
 		if (e->n_c2 == 0x1b)
 			off = -off;
+		break;
+	default:
+		error(2, "Expressions used in jpr must be constant\n");
+		return;
 	}
 	if (type == 1) {
-		res = jprange(tok, sym, off);
-		if (res == 0) {
+		switch (jprange(tok, sym, off)) {
+		case 0:
 			jrput(tok, list);
 			return;
-		}
-		if (res == 1) {
+		case 1:
 			jpput(tok, list);
 			return;
 		}
-		if (res != 2)
-			return;
 	}
-	idx = jprnew(tok, sym, off);
-	jprput(idx, tok, ncc, list);
+	jprput(jprnew(tok, sym, off), tok, ncc, list);
 }
 
 /* a new entry of the information table for a jpr that is not decided yet; returns its index */
@@ -86,7 +76,7 @@ jprnew(int tok, int sym, int32_t off)
 	struct jent *p;
 
 	p = (struct jent *)italloc(14);
-	p->j_0 = (cursec << 8) & cursub;
+	p->j_0 = AREA;
 	p->j_2 = (int16_t)lctab[cursec][cursub];
 	p->j_4 = sym;
 	p->j_6 = off;
@@ -113,6 +103,8 @@ jprange(int tok, int sym, int32_t off)
 	sp = stabp(sym);
 	n0 = sp->s_0;
 	ip = itabp(sp->s_8);
+	if ((uint16_t)ip->s_0 != AREA)	/* in another section or subsection */
+		return (1);
 	target = ip->s_2;
 	here = lctab[cursec][cursub];
 	n1 = lcaux[cursec][cursub].la_0;
@@ -136,7 +128,7 @@ jprange(int tok, int sym, int32_t off)
 			return (2);
 		return (1);
 	}
-	return (tok);
+	return (2);
 }
 
 /* the record of the jpr for the second pass: tag 38 (jpr) or 39 (callr), entry, number of conditions, operands */

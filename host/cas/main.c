@@ -42,8 +42,11 @@ done(int code)
 {
 	if (vflag && code != -1)
 		printf("Assembly Complete\n");
-	if (code == -1)
+	if (code == -1) {
+		if (outf)		/* what is written of the object file is no use */
+			unlink(outname);
 		fprintf(stderr, "Assembler Abort\n");
+	}
 	signal(SIGINT, oldint);
 	signal(SIGQUIT, oldquit);
 	signal(SIGTERM, oldterm);
@@ -117,8 +120,9 @@ main(int argc, char **argv)
 		if (argv[i][0] == '-') {
 			switch (argv[i][1]) {
 			case 'o':
-				if (++i < argc)
-					outname = argv[i];
+				if (++i == argc)
+					error(4, "no file name after -o\n");
+				outname = argv[i];
 				break;
 			case 'i':
 				iflag++;
@@ -209,8 +213,7 @@ main(int argc, char **argv)
 		optim(0, i);
 		optim(2, i);
 	}
-	iputb(0xF0);
-	sputb(0xF0);
+	iputend();
 
 	/* the listing: the source is read again from the start */
 	if (lflag == 0)

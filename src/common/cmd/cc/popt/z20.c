@@ -54,6 +54,7 @@ int nchange;
 char debug;
 char flag136a;
 char regs[NREGS][32];
+char opnd[2][LSIZE];
 
 int nrevbr, nskip, nrlab, nxjump, ncomj, ncmot, loopiv, nsob;
 int iaftbr, njp1, redunm, nredunj, nsaddr, nshft, nrtst, nclr;

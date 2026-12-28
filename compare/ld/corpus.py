@@ -33,3 +33,5 @@ def generate(g):
         if i == 0:
             text += 'expect: exit 0\nexpect: file t contains _main\n'
         yield g.case(None, PREP, PRE + text + POST, name='%s%03d' % ('f' if i < len(fx.FIXED) else 'r', i), sources=[])
+    for i, l in enumerate(fx.MORE):
+        yield g.case(None, PREP, PRE + 'step: ld %s\n' % l + POST, name='m%03d' % i, sources=[])

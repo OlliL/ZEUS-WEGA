@@ -6,7 +6,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]beta2.c\t1.5  01/07/83 13:38
 #include "mfile2.h"
 
 
-int betainit(void)
+void betainit(void)
 {
 	struct quad *q;
 	struct bt *t;
@@ -93,6 +93,7 @@ int betainit(void)
 		t->f.b.fl = flag;
 		t->f.b.f14 = 0;
 		t->f.b.b10 = 0;
+		t->f.b.fld = q->op == QFIELD;	/* also the place a bit field is stored in */
 		q->c.b2 = OABTEMP;
 		q->c.w4 = nbeta;
 		nbeta++;
@@ -100,10 +101,9 @@ int betainit(void)
 	if (bdebug)
 		betaprint();
 	nbeta0 = nbeta;
-	return 0;	/* host: the original has no return; nobody uses the result */
 }
 
-int betaset(struct qa *a)
+void betaset(struct qa *a)
 {
 	int i;
 
@@ -113,7 +113,6 @@ int betaset(struct qa *a)
 			a->w4 = i;
 			break;
 		}
-	return 0;	/* host: the original has no return; nobody uses the result */
 }
 
 int betanew(int n)
@@ -126,6 +125,7 @@ int betanew(int n)
 	t->f.b.bopt = 0;
 	t->f.b.b12 = 0;
 	t->f.b.b10 = 0;
+	t->f.b.fld = 0;
 	t->v.x[0] = n;
 	t->v.x[1] = -1;
 	t->x0 = 0;
@@ -133,7 +133,7 @@ int betanew(int n)
 	return 1;
 }
 
-int betaprint(void)
+void betaprint(void)
 {
 	int i;
 
@@ -148,7 +148,6 @@ int betaprint(void)
 		else
 			printf("boptimize = TRUE\n");
 	}
-	return 0;	/* host: the original has no return; nobody uses the result */
 }
 
 int isvarty(int x)

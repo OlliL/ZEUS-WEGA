@@ -57,9 +57,9 @@ ret:
 }
 }
 
-static int
+static int32_t
 tobinary(char *st, int b) {
-	unsigned n;		/* 16 bit int in the original: wraps around; unsigned here, no overflow */
+	uint32_t n;		/* wraps around */
 	int c, t;
 	char *s;
 	n=0;

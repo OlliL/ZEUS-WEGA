@@ -129,8 +129,6 @@ GLOBAL
   END settag
 
   scantag PROCEDURE (stop BYTE)
-  LOCAL
-    unused WORD
   ENTRY
     sequencecount := 0
     itag := getifilebyte
@@ -196,7 +194,6 @@ GLOBAL
   gettag PROCEDURE (code BYTE, q PREC) RETURNS (r BYTE)
   LOCAL
     b BYTE
-    unused WORD
   ENTRY
     r := %3B
     q^.bc := %FF

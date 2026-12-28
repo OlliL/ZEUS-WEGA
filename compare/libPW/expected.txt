@@ -201,6 +201,7 @@ host 2: exit=0
 file 644 strings.c as given
 == strings_scc
 step 0 /bin/scc: exit=0
+ -- stderr
  _index	 sld: /lib/slibc.a(index.o): - warning: symbol redefined in archive
 step 1 sh: exit=0
  any 1

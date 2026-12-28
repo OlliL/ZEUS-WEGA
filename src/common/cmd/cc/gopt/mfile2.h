@@ -5,7 +5,12 @@
  */
 #include "../z8000/macdefs"
 #include "../mip/manifest"
-#define MAXASCII	0x1194	/* the ascii table (the names of the symbols); codgen of ZEUS 3.21 has 0x1964 */
+#define PASS2		/* what mip/common and mip/rdr have for gopt only */
+#define RDFILE	infile	/* mip/rdr */
+#define RDSYMS	1
+#define RDNAMES	"GLOBAL"
+#define RDNLEN	7
+#define SYMMEM(n)	taballoc((n) * SYMSZ, 0)
 #include "../mip/rdr.h"
 
 /* TREESZ (manifest): 350 nodes in the pool, node[0] .. node[TREESZ - 1] */
@@ -120,6 +125,8 @@ struct pos { char *name; int line; };
 #define QDESC	58
 #define QBBLOCK	59
 #define QCOPY	60
+
+#define STLOAD	128	/* operator of a tree (fold2): 126, the load of the place of a store */
 
 struct quad {
 	struct quad *next;	/* 0 */
@@ -249,11 +256,11 @@ struct bt {	/* an entry of betatbl: 10 bytes (guessed names) */
 	int	x0;
 	int	x1;	/* the symbol, symtab[x1] */
 	union { int x[2]; struct { int x4; int x6; } s; } v;	/* beta2 and ebbo2 index it, quads2 and wrtil2 read the words */
-	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, rest:10; } b; int w; } f;	/* beta2 sets the bits, wrtil2 the word */
+	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, fld:1, rest:9; } b; int w; } f;	/* beta2 sets the bits, wrtil2 the word */
 };
 struct fct { int rv; double d; };	/* an entry of fconsttbl: the label (or the register value) and the value (guessed) */
 struct ctent { int a, b; };	/* an entry of ctmp (guessed) */
-struct nument { int tag; int x; };	/* an entry of numtab (guessed) */
+extern int numtab[];	/* the members of the structures: the numbers of their symbols, 0 behind the last one */
 struct tagent { int tag; struct sym *sym; };	/* an entry of tagtab (guessed) */
 struct stent { struct quad *q; struct sym *s; };	/* an entry of stores (guessed) */
 /* the tables of more than one module (their definitions: gdata.h) */

@@ -155,13 +155,18 @@ Economy (what costs context is the output of the tools, not the thinking):
 
 - **ISS-1** Every bug, oddity or dead code found becomes an issue of github.com/OlliL/ZEUS-WEGA while working. Title `ORIGIN/PROGRAM: ...`; labels: the origin `common`, `wega` or `zeus` (only ZEUS has it),
   `area:lib|toolchain|kernel|cmd`, `prog:NAME`. Body: what the program does, what it should do, the evidence.
-- **ISS-2** What is learned later goes into the issue. A source, a corpus or a finding names it as "issue #N".
-- **ISS-3** Closed only when the source no longer has the fault, on both systems, in every program it names, its corpus shows it, and its line stands in `CHANGELOG.md` when a user can notice it (ISS-5; dead code and the like: none). Fixed for one system or some programs only: it stays open.
+- **ISS-2** What is learned later goes into the issue. A source, a corpus or a finding names it as "issue #N". A text on GitHub says only what stays true: the commit and the branch, never the state of the moment
+  ("not pushed yet", "not merged"; owner 2026-12-28).
+- **ISS-3** Closed only when the source no longer has the fault, on both systems, in every program it names, its corpus shows it, and it is named in `CHANGELOG.md`: every issue closed with a release stands there, dead code too (then: nothing changes in use; owner 2026-12-28). Fixed for one system or some programs only: it stays open.
+- **ISS-10** An issue closed by a fix gets the label of its release, `version:3.3`; one left for ZEUS/WEGA 4.0 has `version:4.0` (owner 2026-12-28).
 - **ISS-5** What changes for a user: one short line in `CHANGELOG.md` under "New Features", "Changed Behaviour", "Fixed Bugs" (with its issue) or "Known Limitations".
 - **ISS-6** Its place: src/common, src/wega or src/zeus as its source ("(ZEUS only)", "(WEGA only)" in front for what an `#ifdef` makes); there cmd, lib, uts or etc; in the order of the alphabet. Issues as `#N`,
-  then `host/tools/changelog_links.py`.
+  then `host/tools/changelog_links.py`: it makes each a link where it stands (no list of links at the end; owner 2026-12-28) and sorts the chapters of the newest release. **[script]**
 - **ISS-7** Written for a user who does not know the source: what he can do now, what goes wrong no more, what does not work and what happens when he tries it. Under New Features only what is new, nothing "as before".
-- **ISS-9** The head of `CHANGELOG.md` names date and commit of the last check in detail; a check goes over all since then (commits, installed files and modes, the recorded results that changed, the issues) and moves both on.
+- **ISS-8** The changelog holds the changes of each release against the one before (owner 2026-12-25, 2026-12-28): section "3.21" against WEGA 3.1, section "3.21 update" against 3.21, section "3.3" against the 3.21 update. For the section "3.21": Known Limitations are only what worked in 3.1 and fails in 3.21, measured on the build without -DSHIPPED. Not there: a fault 3.1 had too, a fault of a
+  program 3.1 did not have, all of `src/zeus` (its tar, dump, restor, sysgen are new; those of WEGA are its own). Those are issues only.
+- **ISS-9** A check of `CHANGELOG.md` in detail goes over all since the last one: commits, installed files and modes, the recorded results that changed, the issues. While a release is in work, date and commit of the last check stand in the
+  head of `CHANGELOG.md`, and both the entries and the commit are brought up to date after every commit (owner 2026-12-28); with the release they go into the file of the increment that makes it (3.21: 275; 3.3: 350): a commit of the branch means nothing after the squashed merge (owner 2026-12-28).
 
 ## 10 Documents (DOC)
 

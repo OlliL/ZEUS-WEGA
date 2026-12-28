@@ -7,7 +7,7 @@ CONSTANT
   CR := %0D
   LF := %0A
   RECLEN := 128
-  NAMELEN := 68
+  NAMELEN := 255
 
 EXTERNAL
   LuTable ARRAY [20 WORD]
@@ -23,7 +23,7 @@ EXTERNAL
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]PLZ.IO.N.p%T1.1 11/05/81 11:41:51 - Zilog, Inc.%00'
   version ARRAY [* BYTE] := 'PLZ.IO.U 800918'
-  fname ARRAY [69 BYTE]
+  fname ARRAY [256 BYTE]
   istemp ARRAY [20 BYTE]
   tmpname ARRAY [* BYTE] := 'T_xxxxx'
   rbuf ARRAY [RECLEN BYTE]
@@ -145,15 +145,15 @@ GLOBAL
       CASE 0 THEN
         fd := open(#fname[0], 0)
       CASE 1 THEN
-        fd := creat(#fname[0], %1ED)
+        fd := creat(#fname[0], %1B6)
         IF fd <> %FFFF THEN fd := close(fd) FI
         IF fd <> %FFFF THEN fd := open(#fname[0], 2) FI
       CASE 2 THEN
         fd := open(#fname[0], 0)
-        IF fd <> %FFFF THEN fd := creat(#fname[0], %1ED) FI
+        IF fd <> %FFFF THEN fd := creat(#fname[0], %1B6) FI
       CASE 3 THEN
         fd := open(#fname[0], 2)
-        IF fd = %FFFF THEN fd := creat(#fname[0], %1ED) FI
+        IF fd = %FFFF THEN fd := creat(#fname[0], %1B6) FI
         IF fd <> %FFFF THEN fd := close(fd) FI
         IF fd <> %FFFF THEN fd := open(#fname[0], 2) FI
     ELSE

@@ -5,9 +5,12 @@
 static char sccsid[] = "@[$]wrtil2.c\t1.7  03/04/83 16:06:00 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
+#define islong(t)	((t) == LONG || (t) == ULONG)
+
 
 static NODE *pend = 0;
 static int flab = 9000;
+static int place[1001];	/* the offset in the frame of each temporary; -1: none yet */
 static int tmpoff = 0;
 
 static int treeeq();
@@ -19,9 +22,33 @@ extern void addrof(), asgfold(), cleartrees();
 extern struct quad *qhead;
 extern void prtcounts();
 extern void cleartrees(), mktree();
+/* the bytes of a shared value in the frame; an address has four for scc */
+static int
+tmpsize(t)
+	int t;
+{
+	return zflag && ISPTR(t) ? 4 : szty(t) * 2;
+}
+
+/* the place in the frame of the temporary t; it may be used before its value is computed (a loop entered by a jump) */
+static int
+tplace(t, type)
+	int t, type;
+{
+	if (place[t] < 0) {
+		if (qflag > 2)
+			printf("// assigning T%d to offset %d\n", t, tmpoff);
+		place[t] = tmpoff;
+		tmpoff += tmpsize(type);
+	}
+	return place[t];
+}
+
 /* forward declarations (the functions are in the order of the original) */
 int tlfind();
 void wrline();
+
+static void freetemps();
 
 /* the quads are written as trees in the intermediate language (names guessed, written from /lib/gopt) */
 void
@@ -30,7 +57,7 @@ writeil()
 	struct quad *q;
 	NODE *p, *u, *v;
 	int i;
-	long pos;
+	long pos = 0;
 	struct sym *regsym[12];
 
 	if (qflag > 1) {
@@ -41,6 +68,8 @@ writeil()
 	for (i = 0; i <= 11; i++)
 		regsym[i] = 0;
 	tmpoff = 0;
+	for (i = 0; i <= 1000; i++)
+		place[i] = -1;
 	for (q = qhead; q; q = q->next) {
 		lineno = q->pos.line;
 		switch (q->op) {
@@ -57,35 +86,34 @@ writeil()
 					printf("S%d\t\n", SFSYMNO(regsym[i]->sflags));
 			printf("}\n");
 			fseek(stdout, pos, 0);
-			printf("%04.4d", tmpoff);
+			printf("%04d", tmpoff);
 			fseek(stdout, 0L, 2);
 			continue;
 		case QBLOCK:
-			cleartrees();
+			freetemps();
 			printf("[%ld\t%d\t%d\t\n", constbl[q->a.w4], q->b.w4, q->c.w4);
 			continue;
 		case QEBLOCK:
 			printf("]\n");
 			continue;
 		case QBBLOCK:
-			cleartrees();
+			freetemps();
 			printf("#%d\t", q->a.w0);
 			for (i = q->a.w4; i >= 0; i = edges[i].next) {
 				printf("%d\t", edges[i].blk);
 				deledge(&q->b.w4, edges[i].blk);
 			}
-			printf("\0");
 			for (i = q->a.w4; i >= 0; i = edges[i].next)
 				if (*(int *)((char *)blks[edges[i].blk] + 0x16) < 0)
 					printf("%d\t", edges[i].blk);
 			printf("\n");
 			continue;
 		case QLABEL:
-			cleartrees();
+			freetemps();
 			printf("L%d\t\n", q->a.w4);
 			continue;
 		case QJP:
-			cleartrees();
+			freetemps();
 			printf("B%d\t\n", q->a.w4);
 			continue;
 		case QCTABLE:
@@ -159,7 +187,7 @@ writeil()
 					printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
 				printf("R%d\t%d\t%d\t\n", q->a.w4, -tmpoff, q->b.w0);
 				betatbl[q->b.w4].v.s.x6 = tmpoff;
-				tmpoff += szty(q->b.w0) * 2;
+				tmpoff += tmpsize(q->b.w0);
 			} else if (q->b.b2 == OASTEMP)
 				printf("R%d\t%d\t%d\t\n", q->a.w4, -betatbl[q->b.w4].v.s.x6, q->b.w0);
 			else {
@@ -178,7 +206,7 @@ writeil()
 					printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
 				printf("T%d\t\n", -tmpoff);
 				betatbl[q->b.w4].v.s.x6 = tmpoff;
-				tmpoff += szty(q->b.w0) * 2;
+				tmpoff += tmpsize(q->b.w0);
 			} else if (q->b.b2 == OASTEMP)
 				printf("T%d\t\n", -betatbl[q->b.w4].v.s.x6);
 			else {
@@ -217,6 +245,8 @@ mktree(q)
 		p->in.op = UNARY MUL;
 		if (q->c.b2 == OABTEMP && q->a.b2 == OABTEMP)
 			fl = (betatbl[q->a.w4].f.w >> 10) & 1;
+		if (q->a.b2 == OASTEMP)		/* holds a value, as a variable: *(x ? p : q) = v */
+			fl = 1;
 	}
 	if (q->op == QCOPY && q->a.b2 == OANAME && q->c.b2 == OABTEMP && ISPTR(q->a.w0))
 		betatbl[q->c.w4].f.w |= 1 << 10;
@@ -231,7 +261,7 @@ mktree(q)
 		if (qflag > 2)
 			printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
 		betatbl[q->a.w4].v.s.x6 = tmpoff;
-		tmpoff += szty(q->a.w0) * 2;
+		tmpoff += tmpsize(q->a.w0);
 	}
 	if (q->b.b2 == OABTEMP) {
 		q->b.b2 = OATEMP;
@@ -240,7 +270,7 @@ mktree(q)
 		if (qflag > 2)
 			printf("// assigning S%d to offset %d\n", q->b.w4, tmpoff);
 		betatbl[q->b.w4].v.s.x6 = tmpoff;
-		tmpoff += szty(q->b.w0) * 2;
+		tmpoff += tmpsize(q->b.w0);
 	}
 	if (q->c.b2 == OABTEMP) {
 		q->c.b2 = OATEMP;
@@ -249,7 +279,7 @@ mktree(q)
 		if (qflag > 2)
 			printf("// assigning S%d to offset %d\n", q->c.w4, tmpoff);
 		betatbl[q->c.w4].v.s.x6 = tmpoff;
-		tmpoff += szty(q->c.w0) * 2;
+		tmpoff += tmpsize(q->c.w0);
 	}
 	if (p->in.op != DESC) {
 		l = mkleaf(&q->a);
@@ -274,35 +304,35 @@ mktree(q)
 		break;
 	case EQ:
 		if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
-			p->in.op = 0x5a;
+			p->in.op = FEQ;
 		break;
 	case NE:
 		if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
-			p->in.op = 0x5b;
+			p->in.op = FNE;
 		break;
 	case LT:
 		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
 			p->in.op = 0x57;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
-			p->in.op = 0x5d;
+			p->in.op = FLT;
 		break;
 	case LE:
 		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
 			p->in.op = 0x56;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
-			p->in.op = 0x5c;
+			p->in.op = FLE;
 		break;
 	case GT:
 		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
 			p->in.op = 0x59;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
-			p->in.op = 0x5f;
+			p->in.op = FGT;
 		break;
 	case GE:
 		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
 			p->in.op = 0x58;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
-			p->in.op = 0x5f;
+			p->in.op = FGE;
 		break;
 	case MINUS:
 		if (q->a.b2 == OAICON && q->a.w4 == 0) {
@@ -324,6 +354,16 @@ mktree(q)
 		p->stn.stalign = q->b.w4;
 		p->in.right = p->in.left;
 		p->in.left = mkleaf(&q->c);
+		if (p->in.left->in.op == NAME && ISPTR(p->in.left->in.type))	/* the structure itself, not its address */
+			p->in.left->in.type = DECREF(p->in.left->in.type);
+		else if (p->in.left->in.op == UNARY MUL && !needustar(p)) {	/* the pointer lies there: the structure behind it */
+			n = talloc();
+			n->in.rall = 0;
+			n->in.op = UNARY MUL;
+			n->in.type = DECREF(p->in.left->in.type);
+			n->in.left = p->in.left;
+			p->in.left = n;
+		}
 		break;
 	case ASSIGN:
 		p->in.right = p->in.left;
@@ -334,7 +374,7 @@ mktree(q)
 		cleartrees();
 		break;
 	}
-	if (!asgop(p->in.op) && (q->c.b2 == OASTEMP || q->c.b2 == OATEMP && p->in.op != SWTCH && ctpos[q->c.w4]-- > 2)) {
+	if (!asgop(p->in.op) && (q->c.b2 == OASTEMP || q->c.b2 == OATEMP && p->in.op != SWTCH && (ctpos[q->c.w4]-- > 2 || place[q->c.w4] >= 0))) {
 		t = talloc();
 		t->in.rall = 0;
 		t->in.op = ASSIGN;
@@ -430,7 +470,8 @@ mkleaf(a)
 	static int fflag = 1;
 	NODE *q, *r;
 	int *d;
-	long pos1, pos2, pos3;
+	static long pos1;	/* of the first constant (fflag) */
+	long pos2, pos3;
 
 	switch (a->b2) {
 	case OANAME:
@@ -478,7 +519,7 @@ mkleaf(a)
 				fflag = 0;
 			}
 			pos2 = ftell(dfile);
-			fprintf(dfile, "\tINTERNAL\nL%d:\n\t\tWORD\t:= %%%x\n\t\tWORD\t:= %%%x\n\t\tWORD\t:= %%%x\n\t\tWORD\t:= %%%x\n", flab, d[0], d[1], d[2], d[3]);
+			fprintf(dfile, "L%d: \n\t.word\t%%%x\n\t.word\t%%%x\n\t.word\t%%%x\n\t.word\t%%%x\n", flab, d[0], d[1], d[2], d[3]);
 			pos3 = ftell(dfile);
 			fseek(dfile, pos1, 0);
 			ftot += pos3 - pos2;
@@ -523,10 +564,7 @@ mkleaf(a)
 		q->in.type = a->w0;
 		q->tn.rval = a->w4;
 		q->tn.lval = --ctpos[a->w4];
-		if (qflag > 2)
-			printf("// assigning T%d to offset %d\n", a->w4, tmpoff);
-		q->tn.temp = tmpoff;
-		tmpoff += szty(q->in.type) * 2;
+		q->tn.temp = tplace(a->w4, q->in.type);
 		break;
 	default:
 		cerror("cannot recreate tree (%d, %d)", a->b2, a->w4);
@@ -551,7 +589,7 @@ tlfind(a)
 void
 cleartrees()
 {
-	NODE *p, *q, *n1, *n2;
+	NODE *p, *n1, *n2;
 
 	for (p = node; p <= &node[TREESZ - 1]; ++p) {
 		if (p->in.op != FREE && p->in.op != TEMP && p->in.rall > 0 && ctpos[p->in.rall] > 0) {
@@ -569,27 +607,25 @@ cleartrees()
 			n2->tn.rval = p->in.rall;
 			n2->tn.lval = ctpos[p->in.rall];
 			n1->in.left = n2;
-			for (q = node; q <= &node[TREESZ - 1]; ++q) {
-				if (q->in.op == TEMP && p->in.rall == q->in.rall) {
-					n2->tn.temp = q->tn.temp;
-					break;
-				}
-			}
-			if (q > &node[TREESZ - 1]) {
-				if (qflag > 2)
-					printf("// assigning T%d to offset %d\n", p->in.rall, tmpoff);
-				n2->tn.temp = tmpoff;
-				tmpoff += szty(n2->in.type) * 2;
-			}
+			n2->tn.temp = tplace(p->in.rall, n2->in.type);
 			n2->in.rall = p->in.rall;
 			wrline(n1);
 			tfree(n1->in.right);
 			n1->in.op = FREE;
 		}
 	}
+}
+
+/* between two statements: the nodes of the temporaries that have no more uses */
+static void
+freetemps()
+{
+	NODE *p;
+
+	cleartrees();
 	for (p = node; p <= &node[TREESZ - 1]; ++p)
-		if (p->in.op == TEMP && p->in.rall == 0)
-			p->in.op == FREE;
+		if (p->in.op == TEMP && (p->in.rall <= 0 || ctpos[p->in.rall] <= 0))
+			p->in.op = FREE;
 }
 
 /* the line and the tree */
@@ -681,16 +717,30 @@ asgfold(pp)
 	NODE **pp;
 {
 	int op;
-	NODE *l, *rl, *p;
+	NODE *l, *rl, *p, *a, *b;
 
 	p = *pp;
 	op = p->in.right->in.op;
 	l = p->in.left;
+	/* x = (int) (x * i): the product of two ints is long; as x *= i it needs no conversion */
+	if (op == SCONV && l->in.op != FLD && p->in.right->in.type == l->in.type) {
+		rl = p->in.right->in.left;
+		if (rl->in.op == MUL && islong(rl->in.type) && !islong(l->in.type) && treeeq(l, rl->in.left)) {
+			p->in.right->in.op = FREE;
+			p->in.right = rl;
+			op = MUL;
+		}
+	}
 	if (op == 6 || op == 8 || op == 0xb || op == 0x3c) {
 		rl = p->in.right->in.left;
 		if (treeeq(l, rl)) {
+			for (a = l, b = rl; a->in.op == UNARY MUL && b->in.op == UNARY MUL; a = a->in.left, b = b->in.left)
+				;
+			if (a->in.op == TEMP && b->in.op == TEMP && a->tn.w6)	/* for needustar() */
+				b->tn.w6 = a->tn.w6;
 			p->in.op = FREE;
-			p->in.left->in.op = FREE;
+			if (l != rl)	/* a bit field: both sides are one node */
+				l->in.op = FREE;
 			p = p->in.right;
 			p->in.op = p->in.op + 1;
 			*pp = p;

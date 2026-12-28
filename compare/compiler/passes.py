@@ -1,7 +1,7 @@
 """The cases of the corpora of the passes of the compilers (cpp, cparse, scparse, gopt, codgen, scodgen, popt, spopt, cas, as, plzsys, plzcg): the checked in
 inputs of compare/compiler/PASS (made for the branches of the pass, increment 301), with the options of PASS/runs. A C file goes through the passes in front of
 the pass in the case itself, all of the system built; only what the pass under test writes is left for the result: every run under a name of its own, NN.FILE.
-PASS/loops: FILE LEVEL ...: gopt never ends on it with these levels. PASS/skip: runs whose result the program leaves undefined (FILE, pass, arguments); no case for them."""
+PASS/skip: runs whose result the program leaves undefined (FILE, pass, arguments); no case for them."""
 import glob
 import os
 import shutil
@@ -79,7 +79,6 @@ def c_case(pas, src, runs, skip):
     n = os.path.basename(src)
     s = 's' if seg else ''
     x = Text('gopt' if kind == 'gopt' else pas, n, skip)
-    loops = [int(v) for l in lines(os.path.join(os.path.dirname(src), 'loops')) if l[0] == n for v in l[1:]]
     mine = [' '.join(r[2:]) for r in runs if r[0] == n and r[1] == kind]
     if kind == 'cpp':
         for a in mine:
@@ -97,14 +96,14 @@ def c_case(pas, src, runs, skip):
         z = '-Z ' if seg else ''
         for a in mine:
             x.test('%s%s -E x' % (z, a))
-        for lv in [v for v in range(1, 6) if v not in loops]:
+        for lv in range(1, 6):
             x.test('%s-%d -E x' % (z, lv))
         return x.text(GEN)
     if kind == 'codgen':
         for a in mine:
             x.test(a + ' -E x', 'x.I')
     x.host('cp x.I x.I0')
-    for lv in [v for v in ((0, 3) if kind == 'popt' else (0, 1, 3, 5)) if v not in loops]:
+    for lv in ((0, 3) if kind == 'popt' else (0, 1, 3, 5)):
         if lv:
             x.quiet('/lib/gopt', '%s-%d -E x' % ('-Z ' if seg else '', lv), None, 'x.G')
             x.host('mv x.G x.I')

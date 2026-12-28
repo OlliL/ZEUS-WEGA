@@ -10,9 +10,9 @@
 
 HOSTCC = cc
 CFLAGS = -O2 -Wall -Wextra -std=gnu99 -fsigned-char
-OBJS = xdefs1 scan1 pftn1 trees1 optim1 code1 local1 comm1 vinit1 sym1 sym2 zalloc
+OBJS = xdefs1 scan1 pftn1 trees1 optim1 code1 local1 comm1 vinit1 sym1 sym2
 SRCS = cgram1.c $(OBJS:=.c)
-HDRS = mfile1 ../mip/manifest ../z8000/macdefs cpproto.h ../mip/common.2.5 ../mip/optim.2.5
+HDRS = mfile1 ../mip/manifest ../z8000/macdefs cpproto.h ../mip/common ../mip/optim.c
 
 all: cparse scparse
 

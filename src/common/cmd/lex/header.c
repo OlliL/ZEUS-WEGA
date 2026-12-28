@@ -77,6 +77,8 @@ chd2(){
 	}
 
 ptail(){
+	if(!lgatflg)
+		error("No %%%% in the specification");
 	if(!pflag)
 		ratfor ? rtail() : ctail();
 	pflag = 1;

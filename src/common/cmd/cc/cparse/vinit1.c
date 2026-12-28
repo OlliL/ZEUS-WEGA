@@ -310,6 +310,11 @@ doinit( p ) register NODE *p; {
 		goto leave;
 		}
 
+	if( pstk == 0 ){	/* behind a syntax error */
+		uerror( "illegal initialization" );
+		goto leave;
+		}
+
 	t = pstk->in_t;  /* type required */
 	d = pstk->in_d;
 	s = pstk->in_s;

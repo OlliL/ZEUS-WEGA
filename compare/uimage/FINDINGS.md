@@ -16,16 +16,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | readn | 0x018a | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
 | putb | 0x0258 | `c &= 0377` on the char parameter (`ldb; andb rl2,#%FF; ldb`): the form `c = c & 0377` widens to a word. |
 | putsym | 0x02be | struct sym is the whole symbol entry of 14 bytes (the name at the end, never set): only its first 6 bytes are written, the frame has its 14. `(char)(++len \| 0200)`: the original passes the value with `extsb` (S-ODD-FORM: the compiler of 1981 typed it char, guess). |
-| fatal | 0x0466 | the messages end with a newline and fatal adds one more (putchar). |
-| warning | 0x049a | never called (dead code of the original). |
+| warning | 0x049a | never called in the original; gone (issue #455). |
 | eq | 0x0636 | a while loop on the equal characters (the case is ignored by \| 040). |
 | suffix | 0x067c | the same from the end of both strings. |
-| readhdr | 0x0786 | `relmod = y == 0237 ? 1 : 0`: the plain `y == 0237` gives tcc with ccv0, the original the branch form (S-ODD-FORM). Bug of the original: the segmented module name is read with len - 4 bytes and cut at len - 2. |
 | putentry | 0x0ac4 | the locals `struct sym y; char *name;` (name above the 14 bytes of y). |
-| setsects | 0x0b12 | `(char)'`'`: the original passes the char constant with `ldb rl5,#%60; extsb r5` (the compiler of 1981 typed a char constant char; ccv0 int). The call passes 0 and 0 as ints where putsym takes a long and a char: the segment byte of the symbol _stkseg is the byte the stack holds there (the low byte of the return address of setsects in main, %C0). |
-| process | 0x0c00 | `(char)'\0'` for `subb rl6,rl6; extsb r6` (as setsects). The case 36 (segmented secref) counts `left += 2` where every other case subtracts; `rbits = rbits \| 0` in case 37 as the original (`or r2,#0`). |
+| setsects | 0x0b12 | the original passed two ints for a long and a char: the segment byte of _stkseg was what the stack held (issue #455). |
+| process | 0x0c00 | the counter `left` of the original was never read and is gone (issue #576). |
 | writehdr | 0x19d4 | h_magic is stored twice (0xE807, then the magic of the format): dead store of the original. |
-| args | 0x1b28 | `printf("%s: no input file specified\n")` without its argument (the original prints what r6 holds). |
 
 ## Not reached by the corpus
 

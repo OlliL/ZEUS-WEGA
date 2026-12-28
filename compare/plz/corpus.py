@@ -9,8 +9,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
 import casefile  # noqa: E402
-sys.path.insert(0, os.path.join(HERE, '..', 'plzsys'))
-import plzhost  # noqa: E402
 
 NAME = 'plz'
 ORIG = 'usr/bin/plz'
@@ -48,22 +46,6 @@ def normalize(what, data):
             data = data.replace(' in ' + os.path.basename(rel) + '\n', ' in ' + short + '\n')
             data = data.replace("can't find " + os.path.basename(rel) + '\n', "can't find " + short + '\n')
     return data
-
-
-host_keep = plzhost.keep
-
-
-def host_fixed(name, orig, host, kept, d):
-    """the fixes of the host plzsys and plzcg (compare/plzsys/plzhost.py): the mode of the files they write, the column of ^
-    in the errors of plzsys, the names sll and srl in the listing of plzcg"""
-    def text(a, b):
-        return 'column' if plzhost.column(a, b) else None
-
-    def binary(n, a, b):
-        if n.endswith('.l'):
-            return 'shift' if plzhost.shifts(a, b) else 'column' if plzhost.column(a, b) else None
-        return None
-    return plzhost.reason(plzhost.compare(orig, host, kept, d, text, binary))
 
 
 def generate(g):

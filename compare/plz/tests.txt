@@ -234,3 +234,47 @@ GLOBAL
 END hello
 -- case
 step: plz -v hello.p -lm -e start -o h2
+
+== many-options
+# more options and libraries than the lists of the original had places for (issue #456)
+-- m.p
+m MODULE
+CONSTANT
+  K := A14
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -t -lverylongname0 -lverylongname1 -lverylongname2 -lverylongname3 -lverylongname4 -lverylongname5 -lverylongname6 -lverylongname7 -lverylongname8 -lverylongname9 -lverylongname10 -lverylongname11 m.p
+step: plz -v -P -DA1 -DA2 -DA3 -DA4 -DA5 -DA6 -DA7 -DA8 -DA9 -DA10 -DA11 -DA12 -DA13 -DA14 m.p
+expect: file m.i.p contains 'K := 1'
+step: plz -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n -n 
+expect: output contains 'too many arguments or files'
+
+== names-zt
+# .z and .t files count as files: each one's name is printed (issue #456)
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -t m.p
+step: plz -z m.p
+host: cp m.t n.t
+step: plz -c m.z n.t
+expect: output contains m.z:
+expect: output contains n.t:
+
+== asm-error
+# an error of the assembler ends plz: no link (issue #456)
+-- m.s
+m module
+  nonsense
+-- case
+step: plz m.s
+expect: output contains 'plz abort'

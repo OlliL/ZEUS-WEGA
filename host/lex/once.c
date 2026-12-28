@@ -87,7 +87,6 @@ int funcflag;
 int pflag;
 int chset;	/* 1 = char set modified */
 FILE *fin, *fother;
-int fptr;
 intptr_t *name;		/* host: the tree holds pointers too (a character class), intptr_t for int */
 intptr_t *left;
 intptr_t *right;

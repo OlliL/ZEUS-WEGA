@@ -56,7 +56,7 @@ whitesmv:
 	if(piececount(white,0,24)==0){
 	    printf( "White wins\n");
 	    printf( "Aren't you ashamed. You've been beaten by a computer.\n");
-	    exit();
+	    exit(0);
 	}
 nowhmove:
 	prtbrd();
@@ -93,7 +93,7 @@ retry:
 	if(piececount(red,0,24)==0){
 	    printf( "Red wins.\n");
 	    printf( "Congratulations! You have just defeated a dumb machine.\n");
-	    exit();
+	    exit(0);
 	}
 	goto whitesmv;
 }

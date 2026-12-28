@@ -21,6 +21,8 @@ static char sccsid[] __attribute__((unused)) = "@[$]/z/joseph/u/nplz.c\t1.2 12/1
 #include <sys/wait.h>
 #include "exedir.h"
 
+#define MAXARG	100	/* the entries of a list of arguments or files, the 0 at the end too */
+
 char	sfxs[] = "pPsSzZtoa";	/* the suffixes of the files plz takes */
 int	vflag = 0;
 int	unused1 = 0;
@@ -39,7 +41,6 @@ int	cflag = 0;
 int	unused6 = 0;
 char	*nilstr = "nil";
 char	*target = "u8000ns";
-int	ndefs = 0;
 int	np = 0;
 int	ns = 0;
 int	nz = 0;
@@ -47,38 +48,26 @@ int	nt = 0;
 int	nobj = 0;
 int	nfiles = 0;
 
-char	*cppargs[10];
+char	*cppargs[MAXARG];
 char	*ofile;
-char	*ldargs[10];
-char	*uiargs[10];
-char	*sfiles[50];
-char	*asargs[10];
-char	*cgargs[10];
-char	**vec[51];
-char	*objs[50];
-char	*tfiles[50];
+char	*ldargs[MAXARG];
+char	*uiargs[MAXARG];
+char	*sfiles[MAXARG];
+char	*asargs[MAXARG];
+char	*cgargs[MAXARG];
+char	**vec[MAXARG + 1];
+char	*objs[MAXARG];
+char	*tfiles[MAXARG];
 char	*progname;
 char	*unused7[50];
-char	*sysargs[10];
-char	*pfiles[50];
-char	*zfiles[50];
+char	*sysargs[MAXARG];
+char	*pfiles[MAXARG];
+char	*zfiles[MAXARG];
 
-char	**cppp = cppargs;
-char	**sysp = sysargs;
-char	**asp = asargs;
-char	**cgp = cgargs;
-char	**uip = uiargs;
-char	**ldp = ldargs;
 char	**unp = unused7;
-char	**pp = pfiles;
-char	**sp = sfiles;
-char	**zp = zfiles;
-char	**tp = tfiles;
-char	**objp = objs;
 
 void onintr(int sig);
 void setsig(void);
-void nothing(void);
 void chkintr(void);
 void initargs(void);
 void error(char *s, ...);
@@ -100,13 +89,11 @@ int run(char ***v);
 char *libname(char *name);
 char *newsuf(char *name, char c);
 char *zname(char *name, char c);
-void mv(char *from, char *to);
 void rm(char *name);
 char *addsuf(char *name, char c);
 char *salloc(char *s);
-void sfree(char *p);
-void sreset(void);
-void smark(void);
+void nomem(void);
+void addarg(char **v, char *s);
 char	*hostpass(char *rel);
 char	*argv0;		/* host: the driver, for hostpass */
 
@@ -134,25 +121,25 @@ int main(int argc, char **argv)
 			case 'L':
 				if (lflag == 0) {
 					lflag = 1;
-					*cgp++ = "-l";
-					*asp++ = "-l";
+					addarg(cgargs, "-l");
+					addarg(asargs, "-l");
 				}
 				break;
 			case 'V':
 			case 'v':
 				if (vflag == 0) {
 					vflag = 1;
-					*cgp++ = "-v";
-					*sysp++ = "-v";
-					*asp++ = "-v";
-					*uip++ = "-v";
+					addarg(cgargs, "-v");
+					addarg(sysargs, "-v");
+					addarg(asargs, "-v");
+					addarg(uiargs, "-v");
 				}
 				break;
 			case 'o':
 				if (++i < argc) {
 					ofile = argv[i];
-					*ldp++ = argv[i - 1];
-					*ldp++ = argv[i];
+					addarg(ldargs, argv[i - 1]);
+					addarg(ldargs, argv[i]);
 					if ((fd = open(ofile, 1)) != -1) {
 						close(fd);
 						if ((c = suffix(ofile, &flag)) == 'p' || c == 'P' || c == 's' || c == 'o' ||
@@ -166,19 +153,14 @@ int main(int argc, char **argv)
 			case 'D':
 			case 'I':
 			case 'U':
-				*cppp++ = argv[i];
-				if (++ndefs >= 100)
-					error("too many DIUC options");
+				addarg(cppargs, argv[i]);
 				break;
 			case 'E':
 				Eflag = 1;
-				ndefs++;
 				cpponly = 1;
 				break;
 			case 'P':
 				Pflag = 1;
-				*cppp++ = "-P";
-				ndefs++;
 				cpponly = 1;
 				break;
 			case 'z':
@@ -192,8 +174,8 @@ int main(int argc, char **argv)
 				break;
 			case 'e':
 				if (++i < argc) {
-					*ldp++ = argv[i - 1];
-					*ldp++ = argv[i];
+					addarg(ldargs, argv[i - 1]);
+					addarg(ldargs, argv[i]);
 				}
 				break;
 			case 'l':
@@ -202,7 +184,7 @@ int main(int argc, char **argv)
 				addobj(lname);
 				break;
 			default:
-				*ldp++ = argv[i];
+				addarg(ldargs, argv[i]);
 				break;
 			}
 		} else {
@@ -210,27 +192,25 @@ int main(int argc, char **argv)
 			case 'p':
 			case 'P':
 				np++;
-				*pp = argv[i];
-				addobj(*pp);
-				pp++;
+				addarg(pfiles, argv[i]);
+				addobj(argv[i]);
 				break;
 			case 's':
 			case 'S':
 				ns++;
-				*sp = argv[i];
-				addobj(*sp);
-				sp++;
+				addarg(sfiles, argv[i]);
+				addobj(argv[i]);
 				break;
 			case 'z':
 			case 'Z':
-				*zp = argv[i];
-				addobj(*zp);
-				zp++;
+				nz++;
+				addarg(zfiles, argv[i]);
+				addobj(argv[i]);
 				break;
 			case 't':
-				*tp = argv[i];
-				addobj(*tp);
-				tp++;
+				nt++;
+				addarg(tfiles, argv[i]);
+				addobj(argv[i]);
 				break;
 			case 'a':
 			case 'o':
@@ -245,8 +225,9 @@ int main(int argc, char **argv)
 			}
 		}
 	}
+	if (Eflag == 0 || Pflag)
+		addarg(cppargs, "-P");
 	chkintr();
-	smark();
 	nfiles = np + ns + nz + nt;
 	dopfiles();
 	dosfiles();
@@ -274,10 +255,6 @@ void setsig(void)
 		signal(SIGTERM, onintr);
 }
 
-void nothing(void)
-{
-}
-
 void chkintr(void)
 {
 	if (intr == 1)
@@ -286,18 +263,16 @@ void chkintr(void)
 
 void initargs(void)
 {
-	*cppp++ = hostpass("../cc/cpp/cpp");	/* host: the passes of host/ (/lib/cpp, /usr/bin/plzsys, ... on WEGA) */
-	if (ndefs == 0)
-		*cppp++ = "-P";
-	*sysp++ = hostpass("../PLZ/sys/plzsys");
-	*asp++ = hostpass("../PLZ/z8000/plzasm/plzasmz8000");
-	*cgp++ = hostpass("../PLZ/z8000/plzcg/plzcgz8000");
-	*uip++ = hostpass("uimage");
-	*ldp++ = hostpass("../ld/ld");
-	*ldp++ = "-e";
-	*ldp++ = "start";
-	*ldp++ = "/lib/crt0.o";
-	*ldp++ = "-x";
+	addarg(cppargs, hostpass("../cc/cpp/cpp"));	/* host: the passes of host/ (/lib/cpp, /usr/bin/plzsys, ... on WEGA) */
+	addarg(sysargs, hostpass("../PLZ/sys/plzsys"));
+	addarg(asargs, hostpass("../PLZ/z8000/plzasm/plzasmz8000"));
+	addarg(cgargs, hostpass("../PLZ/z8000/plzcg/plzcgz8000"));
+	addarg(uiargs, hostpass("uimage"));
+	addarg(ldargs, hostpass("../ld/ld"));
+	addarg(ldargs, "-e");
+	addarg(ldargs, "start");
+	addarg(ldargs, "/lib/crt0.o");
+	addarg(ldargs, "-x");
 }
 
 void error(char *s, ...)
@@ -372,7 +347,6 @@ void dopfiles(void)
 		k = suffix(pfiles[n], &upper);
 		if (nfiles > 1)
 			printf("%s:\n", pfiles[n]);
-		sreset();
 		if (upper)
 			f = addsuf(pfiles[n], k);
 		else
@@ -413,14 +387,15 @@ void dosfiles(void)
 {
 	register char *s, *o;
 	int n;
+	int err;
 
 	for (n = 0; sfiles[n] != 0; n++) {
 		if (nfiles > 1)
 			printf("%s:\n", sfiles[n]);
-		sreset();
 		s = sfiles[n];
 		o = newsuf(s, 'o');
-		as(s, o);
+		if ((err = as(s, o)) != 0)
+			done(err);
 		chkintr();
 	}
 }
@@ -436,7 +411,6 @@ void dozfiles(void)
 	for (n = 0; zfiles[n] != 0; n++) {
 		if (nfiles > 1)
 			printf("%s:\n", zfiles[n]);
-		sreset();
 		z = zfiles[n];
 		t = newsuf(z, 't');
 		err = plzcg(z, t);
@@ -458,16 +432,17 @@ void dotfiles(void)
 {
 	register char *t, *o;
 	int n;
+	int err;
 
 	if (zflag || tflag)
 		return;
 	for (n = 0; tfiles[n] != 0; n++) {
 		if (nfiles > 1)
 			printf("%s:\n", tfiles[n]);
-		sreset();
 		t = tfiles[n];
 		o = newsuf(t, 'o');
-		uimage(t, o);
+		if ((err = uimage(t, o)) != 0)
+			done(err);
 		chkintr();
 	}
 }
@@ -480,7 +455,6 @@ void doload(void)
 
 	if (zflag || tflag || cflag || cpponly || unused6)
 		return;
-	nothing();
 	addobj("/usr/lib/libp.a");
 	addobj("/lib/libc.a");
 	if (vflag) {
@@ -492,12 +466,8 @@ void doload(void)
 	}
 	v = vec;
 	*v = ldargs;
-	for (n = 0; objs[n] != 0 && n < 50; n++)
+	for (n = 0; objs[n] != 0; n++)
 		*(v + n + 1) = (char **)objs[n];
-	if (n >= 50) {
-		fprintf(stderr, "%s: too many object files\n", progname);	/* host: the original has no stream */
-		done(1);
-	}
 	*(v + n + 1) = 0;
 	err = run(v);
 	if (err)
@@ -624,10 +594,10 @@ int addobj(char *name)
 		o = salloc(f);
 	for (i = 0; objs[i] != 0; i++)
 		if (strcmp(o, objs[i]) == 0) {
-			sfree(o);
+			free(o);
 			return(0);
 		}
-	*objp++ = o;
+	addarg(objs, o);
 	nobj++;
 	return(1);
 }
@@ -638,7 +608,7 @@ int run(char ***v)
 	register char **p;
 	int pid;
 	int status;
-	char *argv[50];
+	char *argv[2 * MAXARG];
 	char *path;
 
 	p = (char **)&v[1];
@@ -668,29 +638,14 @@ int run(char ***v)
 
 char *libname(char *name)
 {
-	static char libbuf[128];
-	static char *libp = libbuf;
-	register char *q, *r;
+	char *r;
 
-	r = libp;
-	q = "/lib/lib";
-	while (*q)
-		*libp++ = *q++;
-	q = name;
-	while (*q)
-		*libp++ = *q++;
-	*libp++ = '.';
-	*libp++ = 'a';
-	if (libp >= &libbuf[128])
-		error("too many libraries\n");
-	*libp++ = 0;
+	if ((r = malloc(strlen(name) + 11)) == 0)
+		nomem();
+	sprintf(r, "/lib/lib%s.a", name);
 	return(r);
 }
 
-char	*hcur = 0;
-char	*hend = 0;
-char	*hmark = 0;
-int	hfirst = 1;
 
 char *newsuf(char *name, char c)
 {
@@ -723,22 +678,12 @@ char *zname(char *name, char c)
 	return(r);
 }
 
-void mv(char *from, char *to)
-{
-	if (vflag)
-		printf("mv %s %s\n", from, to);
-	if (link(from, to) == -1)
-		fprintf(stderr, "%s: can't link %s to %s\n", progname, to, from);	/* host: the original has no stream */
-	if (unlink(from) == -1)
-		fprintf(stderr, "%s: can't unlink %s\n", progname, from);	/* host: the original has no stream */
-}
-
 void rm(char *name)
 {
 	if (vflag)
 		printf("rm %s\n", name);
 	if (unlink(name) == -1)
-		fprintf(stderr, "%s: can't unlink %s\n", progname, name);	/* host: the original has no stream */
+		fprintf(stderr, "%s: can't unlink %s\n", progname, name);
 }
 
 char *addsuf(char *name, char c)
@@ -755,38 +700,38 @@ char *addsuf(char *name, char c)
 	return(r);
 }
 
+/* a copy of s with room for a suffix */
 char *salloc(char *s)
 {
-	char *r;	/* host: malloc (the original takes 256 bytes at a time by sbrk); two zero bytes behind the string, as there */
+	char *r;
+	int n;
 
-	r = malloc(strlen(s) + 3);
-	if (r == 0) {
-		perror(progname);
-		done(1);
-	}
+	n = strlen(s);
+	if ((r = malloc(n + 3)) == 0)
+		nomem();
 	strcpy(r, s);
-	r[strlen(s) + 1] = r[strlen(s) + 2] = 0;
+	r[n + 1] = r[n + 2] = 0;
 	return(r);
 }
 
-void sfree(char *p)
+void nomem(void)
 {
-	if (hmark == (char *)-1)
-		return;
-	if (p >= hmark && p < hend)
-		hcur = p;
+	perror(progname);
+	done(1);
 }
 
-void sreset(void)
+/* one more entry in a list of MAXARG */
+void addarg(char **v, char *s)
 {
-	if (hmark == (char *)-1)
-		return;
-	hcur = hmark;
-}
+	int n;
 
-void smark(void)
-{
-	hmark = hcur;
+	for (n = 0; v[n] != 0; n++)
+		;
+	if (n >= MAXARG - 1) {
+		error("too many arguments or files");
+		done(1);
+	}
+	v[n] = s;
 }
 
 /* host: a pass of host/, relative to the driver */

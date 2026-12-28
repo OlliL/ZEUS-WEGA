@@ -317,7 +317,7 @@
   "zzzcode": {
    "file": "local3.c",
    "status": "exact",
-   "note": "case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away)",
+   "note": "case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away). Ours (issue #789): case 'u', the counter of the block move is a register of its own class, given back as it was taken. Ours (issue #809): Z0 moves the long remainder to rr6 before rr4 gets its value back.",
    "symptoms": [
     "S-ODD-FORM"
    ],
@@ -601,7 +601,7 @@
   "setasop": {
    "file": "order3.c",
    "status": "exact",
-   "note": "",
+   "note": "Ours (issue #809): the divisor goes to the frame when the left side has a call; a value of an assignment first to a register.",
    "symptoms": [],
    "orig": "0x57e8",
    "size_orig": 558
@@ -684,7 +684,7 @@
   "rbusy": {
    "file": "allo3.c",
    "status": "exact",
-   "note": "reg a register parameter; l set in both arms of an if (not ?:) ZEUS 3.21 UPDATE: the count stands in the first loop, the second case jumps into it (found:).",
+   "note": "reg a register parameter; l set in both arms of an if (not ?:) ZEUS 3.21 UPDATE: the count stands in the first loop, the second case jumps into it (found:). Ours (issue #808): a register taken out of a pair is counted by getreg(); the original counted the node in front of it, which then never came free.",
    "symptoms": [
     "S-REG-VARS"
    ],
@@ -828,7 +828,7 @@
   "getreg": {
    "file": "regallo3.c",
    "status": "exact",
-   "note": "",
+   "note": "Ours (issue #811): an idle node of another size is given back, not taken, for a register variable.",
    "symptoms": [],
    "orig": "0x7a00",
    "size_orig": 836
@@ -1251,7 +1251,7 @@
   "rcmd": {
    "file": "regs3.c",
    "status": "exact",
-   "note": "",
+   "note": "Ours (issue #583, #811): a temporary has no symbol.",
    "symptoms": [],
    "orig": "0xa000",
    "size_orig": 440
@@ -1419,7 +1419,7 @@
   "reclaim": {
    "file": "allo3.c",
    "status": "exact",
-   "note": "the body stands inside `case REG:` of the switch (its value stays busy in r2, `(p->in.rall & NOPREF) | want` in r3) and the function ends with an explicit `return;` (popt moves the block of done: behind the dispatch only when it ends with a jump); ZEUS 3.21: rr4 of a long remainder is taken without a symbol; a[5] in front of r in the frame",
+   "note": "the body stands inside `case REG:` of the switch (its value stays busy in r2, `(p->in.rall & NOPREF) | want` in r3) and the function ends with an explicit `return;` (popt moves the block of done: behind the dispatch only when it ends with a jump); ZEUS 3.21: rr4 of a long remainder is taken without a symbol; a[5] in front of r in the frame Ours (issue #809): rr0 when rr2 is not free for a long factor or divisor; a remainder that zzzcode() moved to rr6 stays there.",
    "symptoms": [
     "S-REG-SCRATCH",
     "S-POPT-MOVE",
@@ -1515,36 +1515,6 @@
    "symptoms": [
     "S-CALL-MERGED",
     "S-POPT-MOVE",
-    "S-QUIRK"
-   ]
-  },
-  "uerror2": {
-   "file": "comm3.c",
-   "orig": "0x7ff2",
-   "size_orig": 60,
-   "status": "exact",
-   "note": "ZEUS 3.21: common.2.5 has uerror, cerror and werror twice, each copy behind its original with its own strings; the copies are called nowhere (names guessed)",
-   "symptoms": [
-    "S-QUIRK"
-   ]
-  },
-  "cerror2": {
-   "file": "comm3.c",
-   "orig": "0x80ac",
-   "size_orig": 126,
-   "status": "exact",
-   "note": "see uerror2",
-   "symptoms": [
-    "S-QUIRK"
-   ]
-  },
-  "werror2": {
-   "file": "comm3.c",
-   "orig": "0x8166",
-   "size_orig": 60,
-   "status": "exact",
-   "note": "see uerror2",
-   "symptoms": [
     "S-QUIRK"
    ]
   },
@@ -1646,7 +1616,7 @@
    "orig": "0x93ca",
    "size_orig": 74,
    "status": "exact",
-   "note": "",
+   "note": "Ours (issue #808): only a REG is forgotten; the rval of a name (0) freed r0.",
    "symptoms": []
   },
   "rnnullcall": {
@@ -1930,19 +1900,10 @@
    "uerror": {
     "reached": "16/18"
    },
-   "uerror2": {
-    "reached": "0/18"
-   },
    "cerror": {
     "reached": "24/37"
    },
-   "cerror2": {
-    "reached": "0/37"
-   },
    "werror": {
-    "reached": "0/17"
-   },
-   "werror2": {
     "reached": "0/17"
    },
    "talloc": {

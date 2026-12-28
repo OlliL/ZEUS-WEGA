@@ -44,11 +44,7 @@ procopt(void)
 	register struct node *ld1, *ld2;
 	register int r9, r8;
 	int op, k, n;
-#ifdef SPOPT
-	char b[18], a[8];		/* the original has 14 and writes behind it */
-#else
-	char b[18], a[8];		/* the original has 15 and writes behind it */
-#endif
+	char b[18], a[12];		/* also the last registers of rr and rq */
 	struct rent t[9];
 
 	ld1 = 0;
@@ -117,7 +113,7 @@ procopt(void)
 		if ((n & 1) && b[n - 1] && n <= 13) {
 			if ((r14 & 1) || r14 + 1 >= 8 || a[r14 + 1])
 				continue;
-			regname(t[k].s1, n - 1);	/* sprintf of the old libc returns its first argument */
+			regname(t[k].s1, n - 1);
 			t[k].len = strlen(t[k].s1);
 			regname(t[k++].s2, r14++);
 			regname(t[k].s1, n);
@@ -141,15 +137,7 @@ procopt(void)
 	fixldm(ld2, r8);
 }
 
-/* the register number of an operand, also behind an indirection */
-int
-regof(char *s)
-{
-	return isreg(*s == '@' ? s + 1 : s);
-}
-
-
-/* "rN" for N below 100: sprintf(dst, "r%d", n) of the original, whose result is its first argument */
+/* "rN" for N below 100 */
 static void
 regname(char *dst, int n)
 {
@@ -175,11 +163,16 @@ rename_regs(struct rent *t, struct node *first_ldm, struct node *last_ldm)
 			continue;
 		changed = 0;
 		if (p->code == 0)
-			continue;	/* the original reads address 0 here: nothing matches */
+			continue;
 		for (e = t; e->len > 0; e++) {
 			q = e->s1;
 			for (r11 = p->code; *r11; r11++) {
-				if (strncmp(q, r11, e->len) == 0 && !isalnum(q[-1])) {
+				/* rrN too, but not a part of a name */
+				if (*r11 == '_' || *r11 == '~' || *r11 == 'L') {
+					while (*r11 == '_' || *r11 == '~' || isalnum(*r11))
+						r11++;
+					r11--;
+				} else if (strncmp(q, r11, e->len) == 0) {
 					r9 = r11;
 					if (*++r9 == '1' && isdigit(r9[1]))
 						r9++;
@@ -219,7 +212,8 @@ fixldm(struct node *p, int n)
 	switch (n) {
 	case 0:
 		p->back->forw = p->forw;
-		p->forw->back = p->back;
+		if (p->forw)
+			p->forw->back = p->back;
 		break;
 	case 1:
 		p->op = LD;
@@ -485,7 +479,7 @@ ovlap(char *text, char *name)
 	int max;
 
 	if (text == 0)
-		text = nullcode;
+		return 0;
 	b1 = b + 1;
 	b2 = b + 2;
 	if (*name++ != 'r')
@@ -569,20 +563,6 @@ ovlap(char *text, char *name)
 	}
 }
 
-/* is the operand a high byte register? */
-int
-ishigh(char *s)
-{
-	return *s == 'r' && s[1] == 'h';
-}
-
-/* the words of an operand of size type */
-int
-nwords(int type)
-{
-	return type == SLONG ? 2 : 1;
-}
-
 /*
  * Record the registers named in operand s: a[n] for r0..r7 (and the
  * partners of long/quad registers), b[n] for the long registers r8..r14.
@@ -595,7 +575,9 @@ markregs(char *s, char *b, char *a)
 	char flag;
 
 	flag = 0;
-	p = s ? s : nullcode;
+	if (s == 0)
+		return;
+	p = s;
 	switch (*p) {
 	case '@':
 		p++;
@@ -630,7 +612,7 @@ markregs(char *s, char *b, char *a)
 		if (n >= 10)
 			p++;
 		if (p[2] == '(')
-			markregs(p + 3, b, a);	/* the original passes the character p[3] (a bug; the branch does not occur) */
+			markregs(p + 3, b, a);
 		return;
 	}
 	while (*p) {

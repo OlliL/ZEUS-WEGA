@@ -119,7 +119,7 @@ newnode(struct rs *n, int k)
 	}
 }
 
-static int rweight[16] = { 8, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };	/* the original has 8 entries and reads past them for the registers 8..15 (host: defined values) */
+static int rweight[16] = { 8, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 
 /*
  * Put the node n at its place in the free list again. mode 1: the node was just freed or changed, its
@@ -168,7 +168,8 @@ rsinsert(struct rs *n, int mode)
 				a = a->next;
 			}
 		}
-	}
+	} else
+		return;
 	if (b == n)
 		return;
 	/* take n out of the list and put it between b and a */
@@ -220,7 +221,7 @@ roverlap(int cls, int reg, struct rs *n)
 				return 1;
 			return 0;
 		}
-		break;
+		return 0;		/* another class of registers */
 	case RCWORD:
 		if (n->cls == RCBYTE) {
 			if (reg == n->reg / 2)
@@ -237,7 +238,7 @@ roverlap(int cls, int reg, struct rs *n)
 				return 1;
 			return 0;
 		}
-		break;
+		return 0;
 	case RCVPAIR:
 		if (n->cls == RCVWORD) {
 			if (reg == n->reg || reg + 1 == n->reg)
@@ -249,7 +250,7 @@ roverlap(int cls, int reg, struct rs *n)
 				return 1;
 			return 0;
 		}
-		/* falls through */
+		return 0;
 	case RCPAIR:
 		if (n->cls == RCBYTE) {
 			if (n->reg / 2 == reg || n->reg / 2 == reg + 1)
@@ -266,7 +267,7 @@ roverlap(int cls, int reg, struct rs *n)
 				return 1;
 			return 0;
 		}
-		/* falls through */
+		return 0;
 	default:
 		cerror("roverlap: illegal base type");
 	}
@@ -310,7 +311,7 @@ regjam(int cls, int reg, struct sym *sym)
 						if (!roverlap(RCBYTE, reg, n))
 							continue;
 					} else if (n->cls == RCWORD) {
-						if (!roverlap(RCBYTE, reg, n))	/* the original passes two arguments */
+						if (!roverlap(RCBYTE, reg, n))
 							continue;
 					}
 				}
@@ -440,6 +441,10 @@ getreg(int cls, int reg, int flag, struct sym *sym)
 		ret:
 			return n->reg;
 		chk:
+			if (n->busy <= 0 && cls != n->cls) {	/* a word where a pair is wanted, or the reverse */
+				rsreturn(n->cls, n->reg);
+				break;
+			}
 			if (n->busy <= 0)
 				goto blk;
 			cerror("bad getreg for register variable");
@@ -593,7 +598,7 @@ rsreturn(int cls, int reg)
 				return;
 			}
 			if (cls != a->cls || (cls != RCBYTE && cls != RCWORD && cls != RCVWORD)) {
-				key = cls == 3 ? rweight[(unsigned char)reg] : 0;	/* only used for cls 3 (the original reads rweight[] past its end for cls 4) */
+				key = cls == RCPAIR ? rweight[(unsigned char)reg] : 0;
 				if (cls == RCPAIR)
 					while (a && cls == a->cls && key > rweight[(unsigned char)a->reg]) {
 						b = a;
@@ -609,7 +614,7 @@ rsreturn(int cls, int reg)
 				return;
 			}
 			partner = reg ^ 1;
-			for (b = a; cls == b->cls; ) {
+			for (b = a; b && cls == b->cls; ) {
 				if (partner == b->reg) {
 					b->reg = partner & ~1;
 					if (cls == RCBYTE) {
@@ -629,16 +634,6 @@ rsreturn(int cls, int reg)
 				}
 				itprev = b;
 				b = b->next;
-			}
-			if (b == a) {
-				if (a == rsfree) {
-					n->next = a;
-					rsfree = n;
-					return;
-				}
-				n->next = a->next;
-				a->next = n;
-				return;
 			}
 			n->next = b;
 			itprev->next = n;

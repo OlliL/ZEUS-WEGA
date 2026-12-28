@@ -231,6 +231,7 @@ defid( q, class )  NODE *q; {
 				}
 			}
 		p = (struct symtab *) copysym( &idp ); /* update p and idp to new entry */
+		q->sn.rsym = (long) idp;
 		goto enter;
 		}
 	if( blevel > slev && class != EXTERN && !( class == LABEL && slev >= 2 ) ){
@@ -313,9 +314,9 @@ defid( q, class )  NODE *q; {
 			cp2 = &ntab[p->sname];
 			p->sname = ntab_globals;
 			while( *cp1++ = *cp2 ) ++cp2;
-			ntabindx -= len;
+			if( cp2 == &ntab[ntabindx-1] ) ntabindx -= len;	/* the name was the last one */
 			if( ntabindx > ntab_globals ){
-				fprintf( stderr, "ntabindx = %d, ntab_gl obals = %d\n", ntabindx, ntab_globals );
+				fprintf( stderr, "ntabindx = %d, ntab_globals = %d\n", ntabindx, ntab_globals );
 				cerror( "name table overflow - 1" );
 				}
 			}
@@ -391,14 +392,14 @@ ftnend(){ /* end of function */
 		locctr(DATA);
 		if( ftell( outfile ) > ftnpos ){ /* the sizes into the function head of the .I file */
 			fseek( outfile, ftnpos, 0 );
-			fprintf( outfile, "%05.5ld\t", maxoff );
-			fprintf( outfile, "%04.4d", tmpoff );
+			fprintf( outfile, "%05ld\t", maxoff );
+			fprintf( outfile, "%04d", tmpoff );
 			fseek( outfile, 0L, 2 );
 			}
 		locctr(PROG);
 		pos = ftell( dfile );	/* the size of the data of the function into the .D file */
 		fseek( dfile, dpos-9, 0 );
-		fprintf( dfile, "%07.7ld", pos-dpos );
+		fprintf( dfile, "%07ld", pos-dpos );
 		fseek( dfile, 0L, 2 );
 		fprintf( dfile, "0000000\t\n" );
 		}
@@ -617,6 +618,7 @@ rstruct( idn, soru ) struct symtab *idn; { /* reference to a structure or union,
 		q->sn.rsym = (long) idn;
 		q->in.type = (soru&INSTRUCT) ? STRTY : ( (soru&INUNION) ? UNIONTY : ENUMTY );
 		defid( q, (soru&INSTRUCT) ? STNAME : ( (soru&INUNION) ? UNAME : ENAME ) );
+		p = STP(q->sn.rsym);	/* a new entry when the name was another one */
 		break;
 
 	case STRTY:

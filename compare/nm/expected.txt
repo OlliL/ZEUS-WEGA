@@ -1542,30 +1542,98 @@ file 644 x/textonly.a as given
 step 0 nm: exit=0
  
  w/abs.o:
+     0000 T _abs
+ 	 U _stkseg
  
  w/atoi.o:
+ 	 U __ctype_
+     0000 T _atoi
+ 	 U _stkseg
  
  w/calc:
+     3404 T __callex
+     4406 T __cleanup
+     be05 T __flsbuf
+     fe0a B __sobuf
+     fc0a B __tcount
+     f402 T _add
+     2e08 D _deverr
+     2a03 T _dvd
+     3008 B _environ
+     5203 T _err
+     2c08 D _errno
+     9c08 B _errors
+     1001 T _expr
+     0406 T _fflush
+     3a04 T _getopt
+     6206 T _index
+     9a08 B _lp
+     9c01 T _main
+     1803 T _mul
+     4e07 D _names
+     6e02 T _one
+     e006 D _ops
+     fa0a B _optarg
+     8a07 D _opterr
+     8c07 D _optind
+     f80a B _optopt
+     6403 T _pl
+     2200 T _prim
+     8205 T _puts
+     ae06 T _read
+     8c06 T _strcpy
+     0603 T _sub
+     9c07 D _tiob
+     e803 T _tr
+     9e08 B _trace
+     3208 B _vars
+     be06 T _write
+     a008 B _zeros
+     2200 f calc.o
+     f402 f calc2.o
+     3404 f callex.o
+     ce06 T cerror
+     ce06 f cerror.o
+     0000 f crt0.o
+     6206 f data.o
+     be05 f flsbuf.o
+     3a04 f getopt.o
+     6206 f index.o
+     8205 f puts.o
+     ae06 f read.o
+     0000 T start
+     8c06 f strcpy.o
+     be06 f write.o
  
  w/callex.o:
+     0000 T __callex
+ 	 U __cleanup
  
  w/cerror.o:
+ 00010200 D _deverr
+ 00010000 D _errno
+     0000 T cerror
+ 00010000 s mcerror_d
+     0000 s mcerror_p
  
  w/close.o:
+     0000 T _close
+ 	 U cerror
+ 00010000 s mclose_d
+     0000 s mclose_p
  
  w/crt0.o:
+ 	 U __callex
+     0200 C _environ
+ 	 U _main
+     0000 s mcrt0_d
+     0000 s mcrt0_p
+     0000 T start
  
  w/ctype_.o:
+ 00010000 D __ctype_
  -- stderr
- Warning:Premature EOF. w/abs.o: Missing 512 symbols
- Warning:Premature EOF. w/atoi.o: Missing 768 symbols
- Warning:Premature EOF. w/calc: Missing 4461 symbols
  nm: w/calcs-- no name list
- Warning:Premature EOF. w/callex.o: Missing 768 symbols
- Warning:Premature EOF. w/cerror.o: Missing 1792 symbols
- Warning:Premature EOF. w/close.o: Missing 1024 symbols
- Warning:Premature EOF. w/crt0.o: Missing 1536 symbols
- Warning:Premature EOF. w/ctype_.o: Missing 256 symbols
 d 755 a
 d 755 b
 d 755 j
@@ -2590,6 +2658,10 @@ step 0 nm: exit=0
      0000 T _toupper
  
  o/read.o:
+     0000 T _read
+ 	 U cerror
+     0000 s mread_d
+     0000 s mread_p
 d 755 a
 d 755 b
 d 755 j
@@ -4812,7 +4884,7 @@ file 644 x/textonly.a as given
 == 034
 step 0 nm: exit=0
  	 U __doprnt
-     0003 C _tiob
+ 	 U _tiob
      0066 T _printf
 d 755 a
 d 755 b
@@ -5765,7 +5837,10 @@ step 0 nm: exit=0
  	 U __ctype_
      0000 T _toupper
  -- stderr
- nm:a/libm.a -- no line table
+ nm:qsort.o -- no line table
+ nm:atoi.o -- no line table
+ nm:index.o -- no line table
+ nm:toupper.o -- no line table
 d 755 a
 d 755 b
 d 755 j
@@ -7527,7 +7602,10 @@ step 0 nm: exit=0
      0000 T _toupper
  	 U __ctype_
  -- stderr
- nm:a/libm.a -- no line table
+ nm:qsort.o -- no line table
+ nm:atoi.o -- no line table
+ nm:index.o -- no line table
+ nm:toupper.o -- no line table
 d 755 a
 d 755 b
 d 755 j
@@ -7684,9 +7762,9 @@ step 0 nm: exit=0
  
  b/crt0.o:
  	 U __callex
-     0002 C _main
-     0004 C _environ
-     0024 T start
+ 	 U _main
+     0002 C _environ
+     0022 T start
  -- stderr
  nm: b/calcs-- no name list
  nm: b/eco-- no name list
@@ -7812,20 +7890,20 @@ step 0 nm: exit=0
      0018 T _abs
  
  o/atoi.o:
-     0002 C __ctype_
+ 	 U __ctype_
      0058 T _atoi
  
  o/callex.o:
-     0002 C __cleanup
+ 	 U __cleanup
      0006 T __callex
  
  o/cerror.o:
-     0002 T cerror
-     0007 D _errno
-     0012 D _deverr
+     0002 D _deverr
+     0002 D _errno
+     0010 T cerror
  
  o/close.o:
-     0002 C cerror
+ 	 U cerror
      000c T _close
  
  o/ctype_.o:
@@ -7833,21 +7911,21 @@ step 0 nm: exit=0
  
  o/cuexit.o:
  	 U __cleanup
-     0003 C __exit
+ 	 U __exit
      0014 T _exit
  
  o/data.o:
-     0013 C __sobuf
-     007e C __tcount
+     0002 C __tcount
+     0080 C __sobuf
      0090 D _tiob
  
  o/doprnt.o:
  	 U __flsbuf
-     0035 C _strlen
-     01ac T __doprnt
+ 	 U _strlen
+     017a T __doprnt
  
  o/environ.o:
- fffffffe C _environ
+     0002 C _environ
  
  o/exit.o:
      0004 T __exit
@@ -7855,23 +7933,23 @@ step 0 nm: exit=0
  o/flsbuf.o:
  	 U __tcount
  	 U _tiob
-     0008 C _write
-     0020 T __cleanup
+ 	 U _write
+     001e T __cleanup
      0040 T _fflush
      0046 T __flsbuf
  
  o/getenv.o:
-     0002 C _environ
+ 	 U _environ
      003c T _getenv
  
  o/getopt.o:
-     0000 T _getopt
  	 U _index
- 	 U _optarg
+ 	 U _puts
+     0002 C _optarg
      0002 D _opterr
-     0002 C _puts
-     0017 C _optopt
-     0158 D _optind
+     0002 C _optopt
+     0010 D _optind
+     0148 T _getopt
  
  o/getpid.o:
      0006 T _getpid
@@ -7880,47 +7958,47 @@ step 0 nm: exit=0
      002a T _index
  
  o/kill.o:
-     0002 C cerror
+ 	 U cerror
      000e T _kill
  
  o/malloc.o:
-     0804 T _malloc
-     080c T _free
+     000a T _free
+     0042 T _malloc
  
  o/open.o:
-     0002 C cerror
+ 	 U cerror
      0010 T _open
  
  o/perror.o:
  	 U __flsbuf
  	 U _errno
-     0004 C _tiob
+ 	 U _tiob
      007a T _perror
  
  o/printf.o:
  	 U __doprnt
-     0003 C _tiob
+ 	 U _tiob
      0066 T _printf
  
  o/puts.o:
  	 U __flsbuf
-     0003 C _tiob
+ 	 U _tiob
      003c T _puts
  
  o/qsort.o:
      009a T _qsort
  
  o/read.o:
-     0002 C cerror
+ 	 U cerror
      0010 T _read
  
  o/signal.o:
-     002a C cerror
-     0098 T _signal
+ 	 U cerror
+     0070 T _signal
  
  o/strcat.o:
  	 U _strcpy
-     0003 C _strlen
+ 	 U _strlen
      0024 T _strcat
  
  o/strcmp.o:
@@ -7933,11 +8011,11 @@ step 0 nm: exit=0
      0018 T _strlen
  
  o/toupper.o:
-     0002 C __ctype_
+ 	 U __ctype_
      002e T _toupper
  
  o/write.o:
-     0002 C cerror
+ 	 U cerror
      0010 T _write
 d 755 a
 d 755 b
@@ -8732,27 +8810,95 @@ file 644 x/textonly.a as given
 step 0 nm: exit=0
  
  abs.o:
+     0000 T _abs
+ 	 U _stkseg
  
  atoi.o:
+ 	 U __ctype_
+     0000 T _atoi
+ 	 U _stkseg
  
  calc:
+     0000 f crt0.o
+     0000 T start
+     0406 T _fflush
+     0603 T _sub
+     1001 T _expr
+     1803 T _mul
+     2200 T _prim
+     2200 f calc.o
+     2a03 T _dvd
+     2c08 D _errno
+     2e08 D _deverr
+     3008 B _environ
+     3208 B _vars
+     3404 T __callex
+     3404 f callex.o
+     3a04 T _getopt
+     3a04 f getopt.o
+     4406 T __cleanup
+     4e07 D _names
+     5203 T _err
+     6206 T _index
+     6206 f data.o
+     6206 f index.o
+     6403 T _pl
+     6e02 T _one
+     8205 T _puts
+     8205 f puts.o
+     8a07 D _opterr
+     8c06 T _strcpy
+     8c06 f strcpy.o
+     8c07 D _optind
+     9a08 B _lp
+     9c01 T _main
+     9c07 D _tiob
+     9c08 B _errors
+     9e08 B _trace
+     a008 B _zeros
+     ae06 T _read
+     ae06 f read.o
+     be05 T __flsbuf
+     be05 f flsbuf.o
+     be06 T _write
+     be06 f write.o
+     ce06 T cerror
+     ce06 f cerror.o
+     e006 D _ops
+     e803 T _tr
+     f402 T _add
+     f402 f calc2.o
+     f80a B _optopt
+     fa0a B _optarg
+     fc0a B __tcount
+     fe0a B __sobuf
  
  callex.o:
+     0000 T __callex
+ 	 U __cleanup
  
  cerror.o:
+     0000 T cerror
+     0000 s mcerror_p
+ 00010000 D _errno
+ 00010000 s mcerror_d
+ 00010200 D _deverr
  
  close.o:
+     0000 T _close
+ 	 U cerror
+     0000 s mclose_p
+ 00010000 s mclose_d
  
  crt0.o:
+ 	 U __callex
+ 	 U _main
+     0000 s mcrt0_d
+     0000 s mcrt0_p
+     0000 T start
+     0200 C _environ
  -- stderr
- Warning:Premature EOF. x/swapped.a: Missing 512 symbols
- Warning:Premature EOF. x/swapped.a: Missing 768 symbols
- Warning:Premature EOF. x/swapped.a: Missing 4461 symbols
  nm: calcs-- no name list
- Warning:Premature EOF. x/swapped.a: Missing 768 symbols
- Warning:Premature EOF. x/swapped.a: Missing 1792 symbols
- Warning:Premature EOF. x/swapped.a: Missing 1024 symbols
- Warning:Premature EOF. x/swapped.a: Missing 1536 symbols
 d 755 a
 d 755 b
 d 755 j
@@ -16117,10 +16263,10 @@ file 644 x/textonly.a as given
 == 078
 step 0 nm: exit=0
  	 U _aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...
- 	 U _shrt
-     0002 C _undefined_long_function_name
-     0006 C _verylongname_number_one
-     000c T _verylongname_number_zzz
+ 	 U _undefined_long_function_name
+     0002 C _shrt
+     0002 C _verylongname_number_one
+     000a T _verylongname_number_zzz
      0014 T _another_extremely_long_name_that_goes_o...
 d 755 a
 d 755 b
@@ -16349,7 +16495,9 @@ file 644 x/stripped.a as given
 file 644 x/swapped.a as given
 file 644 x/textonly.a as given
 == 080
-step 0 nm: exit=-11
+step 0 nm: exit=2
+ -- stderr
+ nm: too many long names
 d 755 a
 d 755 b
 d 755 j
@@ -16460,7 +16608,17 @@ file 644 x/stripped.a as given
 file 644 x/swapped.a as given
 file 644 x/textonly.a as given
 == 081
-step 0 nm: exit=-11
+step 0 nm: exit=2
+ 
+ long.o:
+ 	 U _aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...
+     0000 T _another_extremely_long_name_that_goes_o...
+     0002 C _shrt
+ 	 U _undefined_long_function_name
+     0002 C _verylongname_number_one
+     0014 T _verylongname_number_zzz
+ -- stderr
+ nm: too many long names
 d 755 a
 d 755 b
 d 755 j
@@ -16571,7 +16729,17 @@ file 644 x/stripped.a as given
 file 644 x/swapped.a as given
 file 644 x/textonly.a as given
 == 082
-step 0 nm: exit=-11
+step 0 nm: exit=2
+ 
+ long.o:
+     0014 T _verylongname_number_zzz
+     0002 C _verylongname_number_one
+ 	 U _undefined_long_function_name
+     0002 C _shrt
+     0000 T _another_extremely_long_name_that_goes_o...
+ 	 U _aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...
+ -- stderr
+ nm: too many long names
 d 755 a
 d 755 b
 d 755 j

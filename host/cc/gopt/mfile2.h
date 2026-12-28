@@ -11,7 +11,12 @@
 #include <unistd.h>
 #include "../z8000/macdefs"
 #include "../mip/manifest"
-#define MAXASCII	0x1194	/* the ascii table (the names of the symbols); codgen of ZEUS 3.21 has 0x1964 */
+#define PASS2		/* what mip/common and mip/rdr have for gopt only */
+#define RDFILE	infile	/* mip/rdr */
+#define RDSYMS	1
+#define RDNAMES	"GLOBAL"
+#define RDNLEN	7
+#define SYMMEM(n)	tabzalloc((n) * (int)sizeof(struct sym), (n) * SYMSZ, 0)
 #include "../mip/rdr.h"
 
 union ndu {
@@ -125,6 +130,8 @@ struct pos { char *name; int line; };
 #define QBBLOCK	59
 #define QCOPY	60
 
+#define STLOAD	128	/* operator of a tree (fold2): 126, the load of the place of a store */
+
 struct quad {
 	struct quad *next;	/* 0 */
 	unsigned op:8;		/* 4 */
@@ -154,7 +161,7 @@ struct bt {	/* betatbl: 10 */
 	int	x0;
 	int	x1;
 	union { int x[2]; struct { int x4; int x6; } s; } v;
-	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, rest:10; } b; } f;	/* host: no word view (the bits
+	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, fld:1, rest:9; } b; } f;	/* host: no word view (the bits
 									   are not in the places of the Z8000): bbit() */
 };
 int bbit(int j, int n);						/* host: bit n of the flag word of betatbl[j] (15 = f15) */
@@ -182,13 +189,10 @@ int rd16(FILE *f);
 long rd32(FILE *f);
 int rdsyms22(struct sym *tab, int n, FILE *f);
 FILE *fopenrw(char *name);
-struct nument { int tag; int x; };	/* numtab: the tags of the members (4 bytes) */
+extern int numtab[];	/* the members of the structures: the numbers of their symbols, 0 behind the last one */
 #define L32(x)	((long)(int32_t)(uint32_t)(x))	/* host: a long of the Z8000 (32 bits, wraps) */
-#define zl(v)	((long)(v) == -2147483648L ? 0L : (long)(v))	/* host: %ld of the libc of gopt prints the
-							   most negative long as 0 (measured; doprnt/0_3) */
 extern unsigned zseg0[];
 void brecinit(struct brec *r);
-#define BLKUNSET	(-32768)	/* host: an argument the original does not pass */
 #include "goptproto.h"
 
 /* what more than one module uses, in the same form (a module declares what only it uses, or what it sees in a
@@ -247,7 +251,6 @@ extern int nfconst;
 extern NODE node[];
 extern int nptr;
 extern int ntl;
-extern struct nument numtab[];
 extern int qflag;
 extern struct quad *qfree;
 extern struct quad *qhead;

@@ -6,8 +6,10 @@ static char sccsid[] = "@[$]beta2.c\t1.5  01/07/83 13:38:14 Copr. 1981 Zilog Inc
 #include "mfile2.h"
 
 extern struct quad *qhead;
+void betaset(), betaprint();
 #define BBIT(j, n)	((*(int *)((char *)betatbl + ((j) * 10 + 8)) >> (n)) & 1)
 
+void
 betainit()
 {
 	struct quad *q;
@@ -93,6 +95,7 @@ betainit()
 		t->f.b.fl = flag;
 		t->f.b.f14 = 0;
 		t->f.b.b10 = 0;
+		t->f.b.fld = q->op == QFIELD;	/* also the place a bit field is stored in */
 		q->c.b2 = OABTEMP;
 		q->c.w4 = nbeta;
 		nbeta++;
@@ -102,6 +105,7 @@ betainit()
 	nbeta0 = nbeta;
 }
 
+void
 betaset(a)
 struct qa *a;
 {
@@ -126,6 +130,7 @@ int n;
 	t->f.b.bopt = 0;
 	t->f.b.b12 = 0;
 	t->f.b.b10 = 0;
+	t->f.b.fld = 0;
 	t->v.x[0] = n;
 	t->v.x[1] = -1;
 	t->x0 = 0;
@@ -133,6 +138,7 @@ int n;
 	return 1;
 }
 
+void
 betaprint()
 {
 	int i;

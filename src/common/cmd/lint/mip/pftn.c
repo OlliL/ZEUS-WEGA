@@ -1024,6 +1024,12 @@ doinit( p ) register NODE *p; {
 	if( idebug > 1 ) printf( "doinit(%o)\n", p );
 # endif
 
+	if( pstk == 0 ){	/* behind a syntax error */
+		/* "illegal initialization" */
+		UERROR( MESSAGE( 61 ) );
+		goto leave;
+		}
+
 	t = pstk->in_t;  /* type required */
 	d = pstk->in_d;
 	s = pstk->in_s;

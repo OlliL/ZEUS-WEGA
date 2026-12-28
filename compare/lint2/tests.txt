@@ -126,7 +126,7 @@ step: /usr/bin/lint a.c b.c
 step: /usr/bin/lint b.c a.c
 
 == structs
-# chktype: a structure and a union as argument (another union is not noticed: issue #745); chkcompat: a function that returns one, called before it is declared
+# chktype: a structure and a union as argument (another union is noticed (issue #745)); chkcompat: a function that returns one, called before it is declared
 -- a.c
 struct s { int a; }; struct t { int b, c; }; union u { int a; char c; };
 fs(v) struct s v; { return v.a; }

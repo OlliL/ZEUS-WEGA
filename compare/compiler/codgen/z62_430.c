@@ -28,7 +28,7 @@ register int i; register struct z8 *y; struct bf b; register char c; unsigned lo
 	x = y[i];
 	g2->bl %= (-(-(a[1] ? (-256) : e1)));
 	bb.b3 += ((-(((double)uc1 < d1) ? (*cp++ ? f : d1) : (double)l)) + fd(d, f));
-	uc1 %= (-d2 + (-fd(d, f)));
+	uc1 /= (-d2 + (-fd(d, f)));
 	*y++ = (*y = m);
 	*--p8 = y[i];
 	if ((long)c) a[i] = 1;

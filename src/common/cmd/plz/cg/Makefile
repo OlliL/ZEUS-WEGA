@@ -3,7 +3,7 @@
 # /usr/lib/plzcg.errs (the file of the WEGA root); increment 170, steps 4.2 to 4.4. The modules are those of the SCCS
 # lines, in the order of the link (README.md): the start-up of the Zilog programs (../crt0.s), the resident
 # part cg0 with the overlay loader scgov.c, libc.a, END.RES.p, then the overlay: cg1 (pass 1) for
-# plzcg, cg2 and cg3 for the files of the passes. ld -i (separate I and D) with the bss at 0xa600 (-bb 0xa600: behind the
+# plzcg, cg2 and cg3 for the files of the passes. ld -i (separate I and D) with the bss at 0xaa00 (-bb 0xaa00: behind the
 # data of the overlays). The passes are linked as overlays (ld -O -i, entry _main) and split by plz/asm/ovsplit.c (a
 # tool of this build, not of WEGA); the resident part of all is the same.
 #
@@ -26,7 +26,7 @@ SHELL = /bin/sh
 
 PLZDRV = plz
 # BSS: the start of the bss, behind the data of the overlays (END.OVL.p)
-BSS = 0xa600
+BSS = 0xaa00
 AS = as
 CC = cc
 CFLAGS = -O

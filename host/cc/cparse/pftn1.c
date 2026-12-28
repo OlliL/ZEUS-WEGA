@@ -229,6 +229,7 @@ void defid(NODE *q, int class)
 				}
 			}
 		p = (struct symtab *) copysym( &idp ); /* update p and idp to new entry */
+		q->sn.rsym = (intptr_t) idp;
 		goto enter;
 		}
 	if( blevel > slev && class != EXTERN && !( class == LABEL && slev >= 2 ) ){
@@ -311,9 +312,9 @@ void defid(NODE *q, int class)
 			cp2 = &ntab[p->sname];
 			p->sname = ntab_globals;
 			while( (*cp1++ = *cp2) ) ++cp2;
-			ntabindx -= len;
+			if( cp2 == &ntab[ntabindx-1] ) ntabindx -= len;	/* the name was the last one */
 			if( ntabindx > ntab_globals ){
-				fprintf( stderr, "ntabindx = %d, ntab_gl obals = %d\n", ntabindx, ntab_globals );
+				fprintf( stderr, "ntabindx = %d, ntab_globals = %d\n", ntabindx, ntab_globals );
 				cerror( "name table overflow - 1" );
 				}
 			}
@@ -623,6 +624,7 @@ NODE *rstruct(struct symtab *idn, int soru)
 		q->sn.rsym = (long) idn;
 		q->in.type = (soru&INSTRUCT) ? STRTY : ( (soru&INUNION) ? UNIONTY : ENUMTY );
 		defid( q, (soru&INSTRUCT) ? STNAME : ( (soru&INUNION) ? UNAME : ENAME ) );
+		p = STP(q->sn.rsym);	/* a new entry when the name was another one */
 		break;
 
 	case STRTY:

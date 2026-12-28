@@ -222,7 +222,7 @@ stabout(int tag)
 		*p = sgetb();
 		if (*p == 0)
 			break;
-		if (p < stabname + sizeof stabname - 1)
+		if (p < stabname + NAMEMAX)
 			p++;
 	}
 	if (tag == 0x2a) {
@@ -359,6 +359,10 @@ ofinish(void)
 	}
 	append(relf, rfname);
 	append(osymf, ofname);
+	if (ferror(relf) || ferror(osymf) || fflush(outf) == EOF || ferror(outf)) {
+		perror(outname);
+		done(-1);
+	}
 }
 
 /* the values of the symbols: data and bss follow the code of their section */

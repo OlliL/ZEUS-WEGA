@@ -14,6 +14,7 @@ static char sccsid[] = "@[$]/as/as/expr.c\t1.5  07/31/84 11:48:20 Copr. 1981 Zil
 #include "cas.h"
 
 extern NODE *opsub(), *opadd();
+int inpass2 = 0;				/* set by pass2: all symbols have their values */
 int shortop;				/* a short address was seen in pass 2 (read and cleared in assemble.c) */
 
 /* the type of an expression */
@@ -39,11 +40,11 @@ NODE *np;
 		return (np->n_u.cc.c1);
 	default:
 		error(2, "Cannot determine expression type\n");
-		break;
+		return (6);
 	}
 }
 
-/* the value of a simple expression as an int: a name, or a name plus a constant */
+/* the value of a simple expression as an int: a name, or a name plus or minus a constant */
 evalint(np)
 NODE *np;
 {
@@ -51,10 +52,12 @@ NODE *np;
 	case 7:
 		return ((int)symval(np->n_u.pw.w));
 	case 0x19:
+		if (np->n_u.cc.c2 == 0x1B)
+			return ((int)(symval((np->n_u.cp.p1)->n_u.pw.w) - (np->n_u.cp.p2)->n_u.l));
 		return ((int)(symval((np->n_u.cp.p1)->n_u.pw.w) + (np->n_u.cp.p2)->n_u.l));
 	default:
 		error(2, "Must be simple expression\n");
-		break;
+		return (0);
 	}
 }
 
@@ -88,12 +91,6 @@ NODE *np;
 				else
 					v |= 0x20;
 				break;
-			case 0x24:
-				if (v & 8)
-					v |= 0;
-				else
-					v |= 0;
-				break;
 			case 0x25:
 				if (v & 8)
 					v |= 1;
@@ -117,6 +114,7 @@ NODE *np;
 	long v;
 	int idx;
 
+	v = 0;
 	switch (np->n_u.cc.c1) {
 	case 1:
 	case 4:
@@ -500,6 +498,22 @@ NODE *np;
 	return (opsub(mknode1(3, 0L), np));
 }
 
+/* are there jpr or callr between the symbols of l and r whose length pass 1 does not know yet? */
+static int
+undecided(l, r)
+NODE *l;
+NODE *r;
+{
+	register struct sym *ls;
+	register struct sym *rs;
+
+	if (inpass2)
+		return (0);
+	ls = stabp(l->n_type == 7 ? l->n_u.pw.w : (l->n_u.cp.p1)->n_u.pw.w);
+	rs = stabp(r->n_type == 7 ? r->n_u.pw.w : (r->n_u.cp.p1)->n_u.pw.w);
+	return (ls->s_0 != rs->s_0);
+}
+
 /* subtraction */
 NODE *
 opsub(l, r)
@@ -544,6 +558,8 @@ NODE *r;
 		return (l);
 	}
 	if (rt == 7 || lt == 7)
+		return (mknode25(0, (unsigned char)0x1B, (long)l, (long)r));
+	if (rt == 1 && lt == 1 && undecided(l, r))	/* a jpr between them may become longer: pass 2 knows */
 		return (mknode25(0, (unsigned char)0x1B, (long)l, (long)r));
 	if (rt == 1 && lt == 1) {
 		if (r->n_type == 7)

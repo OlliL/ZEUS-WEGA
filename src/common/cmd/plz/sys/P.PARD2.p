@@ -104,7 +104,8 @@ GLOBAL
     CASE KSIZEOF THEN
       next
       o, v, v, k := addrconst(1)
-      v := o^.link^.val
+      v := 0
+      IF o^.link <> NIL THEN v := o^.link^.val FI
       IF v = %FFFF THEN errorp(101) FI
     ELSE
       t := NONE

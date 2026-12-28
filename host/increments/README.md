@@ -74,9 +74,10 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 304 | [ZEUS/WEGA 3.3: tests for what no corpus reaches](304-library-tests.md) | done 2026-12-28 |
 | 306 | [ZEUS/WEGA 3.3: the sources written plainly again](306-plain-sources.md) | done 2026-12-28 |
 | 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | done 2026-12-28 (the time of the first `man` in MAME open) |
-| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | **active**: step 1, the issues sorted |
+| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | **active**: step 2 done, step 3 next |
 | 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | open (after 310) |
-| 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 315) |
+| 318 | [ZEUS/WEGA 3.3: what 310 put off](318-collected.md) | open (after 315) |
+| 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 318) |
 | 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | open (the last one) |
 | 400 | [ZEUS/WEGA 4.0: the network of 2.11BSD](400-network.md) | done 2026-12-26 (branch `zeus40`: the concept, and the network itself; it has run in MAME) |
 | 410 | [ZEUS/WEGA 4.0: the network measured and tried hard in MAME](410-network-measure.md) | done 2026-12-26 (branch `zeus40`) |

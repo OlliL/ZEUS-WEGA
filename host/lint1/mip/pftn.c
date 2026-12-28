@@ -1047,7 +1047,7 @@ void doinit(NODE *p)
 	if( idebug > 1 ) printf( "doinit(%o)\n", p );
 # endif
 
-	if( pstk == 0 ){	/* host: behind a syntax error the original reads through the null pointer (issue #573) */
+	if( pstk == 0 ){	/* behind a syntax error */
 		/* "illegal initialization" */
 		UERROR( MESSAGE( 61 ) );
 		goto leave;

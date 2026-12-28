@@ -18,7 +18,6 @@ ORIG = 'bin/sld'
 PROG = 'sld'
 CANDIDATES = {'host': 'host/ld/sld'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
-NATIVE_NA = ['u*']	# what the original leaves undefined (fixtures.py SUNDEF)
 VERSION = '3.21'
 
 LIBS = {'lib/scrt0.o': 'seg/crt0.o', 'lib/slibc.a': 'seg/slibc.a', 'lib/slibm.a': 'trees/binutils/a/slibm.a'}	# the libraries and the start-up file of the case, not those of the system
@@ -41,3 +40,5 @@ def generate(g):
     for k, l in enumerate(fx.SUNDEF):
         yield g.case(None, PREP, PRE + 'step: sld %s\nhost: test ! -f t || wc -c < t; test ! -f t || head -c 24 t | od -b; rm -f t\n' % l + POST, name='u%03d' % k,
                      sources=[])
+    for i, l in enumerate(fx.SMORE):
+        yield g.case(None, PREP, PRE + 'step: sld %s\n' % l + POST, name='m%03d' % i, sources=[])

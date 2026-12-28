@@ -11,7 +11,12 @@
 #include <stdarg.h>
 #include <stdint.h>
 #include <unistd.h>
-#define PASS3		/* codgen: what common.2.5 (and the other units) have for codgen only */
+#define PASS3		/* what mip/common and mip/rdr have for codgen only */
+#define RDFILE	stdin	/* mip/rdr */
+#define RDSYMS	3
+#define RDNAMES	"NULL\0~L1\0~L2"
+#define RDNLEN	21
+#define SYMMEM(n)	getmem((n) * sizeof (struct sym))
 #define NONAME	0		/* the rval of a constant without a name (as cparse, mfile1) */
 #include "../z8000/macdefs"
 #include "../z8000/mac2defs"
@@ -295,7 +300,7 @@ extern int fltused;
 extern char fname[];
 extern long frame0;
 extern int fregs;
-extern char ftitle[];
+extern char ftitle[256];
 extern long maxtemp;
 extern int minreg;
 extern int negrel[];
@@ -304,6 +309,7 @@ extern NODE node[];
 extern int nosuffix;
 extern int nparmtab;
 extern int nsave;
+extern int remin6;
 extern long parmax;
 extern struct parment parmtab[];
 extern long paroff;

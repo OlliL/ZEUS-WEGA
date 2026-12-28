@@ -125,7 +125,6 @@ GLOBAL
   fatal PROCEDURE (code BYTE)
   ENTRY
     closing := 1
-    rewind(LUOBJ)
     truncate(LUOBJ)
     closeall
     IF code <> 0 THEN

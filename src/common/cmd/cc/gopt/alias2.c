@@ -5,7 +5,6 @@
 static char sccsid[] = "@[$]alias2.c\t1.5  02/07/83 15:50:16 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
-extern struct nument numtab[];
 
 extern int *affect, *modval;
 extern int matw, affdim;
@@ -70,9 +69,9 @@ setposition(cls, p, X, Y)
 			altab[nal++] = v - symtab;
 		} else
 			symtab[p->w4].sx14 = v->sx14;
-		for (i = v->sx12; numtab[i].tag > 0; i++) {
-			if (tagfind(numtab[i].tag) != -1) {
-				t.w4 = mapn(numtab[i].tag) - symtab;
+		for (i = v->sx12; numtab[i] > 0; i++) {
+			if (tagfind(numtab[i]) != -1) {
+				t.w4 = mapn(numtab[i]) - symtab;
 				t.b2 = OANAME;
 				if (!itfind(&t))
 					setposition(cls, &t, X, Y);
@@ -399,7 +398,7 @@ tmpsearch(p, tmpno, q)
 	else
 		s = p->c;
 	while (s.b2 != OATEMP || s.w4 != tmpno) {
-		if (p == q) {
+		if (q ? p == q : p->next == 0) {
 			if (found) {
 				found = 0;
 				if (aflag > 2)
@@ -408,8 +407,8 @@ tmpsearch(p, tmpno, q)
 				continue;
 			}
 			if (aflag > 2) {
-				prquad("p:\n");
-				prquad("q:\n");
+				printf("p:\n");
+				printf("q:\n");
 			}
 			cerror("tmpsearch: temp not found in il %d", tmpno);
 		}

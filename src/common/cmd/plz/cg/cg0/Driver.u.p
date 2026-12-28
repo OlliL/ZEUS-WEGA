@@ -13,17 +13,17 @@ EXTERNAL
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Driver.u.p%T1.1 11/05/81 11:40:10 - Zilog, Inc.%00'
-  cmdline ARRAY [101 BYTE]
+  cmdline ARRAY [257 BYTE]
 
 GLOBAL
+  toolong BYTE := 0  ! 1: the command line does not fit into cmdline: error 4 of openall !
 
   pmain PROCEDURE (argv PWA, argc WORD)
   LOCAL
     k WORD
     p PB
-    n BYTE
-    start BYTE
-    u1 ARRAY [4 BYTE]
+    n WORD
+    start WORD
   ENTRY
     k := 0
     n := 0
@@ -38,7 +38,10 @@ GLOBAL
       FI
       DO
         IF p^ = 0 THEN EXIT FI
-        IF n >= %64 THEN EXIT FROM lab1 FI
+        IF n >= 256 THEN
+          toolong := 1
+          EXIT FROM lab1
+        FI
         cmdline[n] := p^
         n += 1
         p := INC p

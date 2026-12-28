@@ -33,18 +33,6 @@
     }
    ]
   },
-  "eq": {
-   "file": "ld.c",
-   "orig": "0x3a9a",
-   "size_orig": 88,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
-    }
-   ]
-  },
   "table16_entry": {
    "file": "symbols.c",
    "orig": "0x702a",
@@ -54,12 +42,6 @@
    "symptoms": [
     "S-FRAME-SIZE"
    ]
-  },
-  "table32_entry": {
-   "file": "symbols.c",
-   "orig": "0x71f6",
-   "size_orig": 44,
-   "status": "exact"
   },
   "unpack_run": {
    "file": "copyname.c",
@@ -84,12 +66,6 @@
      "reason": "not in the base"
     }
    ]
-  },
-  "copy_leafname": {
-   "file": "ldm.c",
-   "orig": "0x44a6",
-   "size_orig": 162,
-   "status": "exact"
   },
   "flush": {
    "file": "ld.c",
@@ -119,12 +95,6 @@
    "file": "swap.c",
    "orig": "0x6624",
    "size_orig": 38,
-   "status": "exact"
-  },
-  "list_move_after": {
-   "file": "ldm.c",
-   "orig": "0x6490",
-   "size_orig": 158,
    "status": "exact"
   },
   "finishout": {
@@ -163,12 +133,6 @@
     }
    ]
   },
-  "get_block": {
-   "file": "ext.c",
-   "orig": "0x06c6",
-   "size_orig": 156,
-   "status": "exact"
-  },
   "tcreat": {
    "file": "ld.c",
    "orig": "0x22ee",
@@ -197,24 +161,6 @@
    "file": "symbols.c",
    "orig": "0x716a",
    "size_orig": 116,
-   "status": "exact"
-  },
-  "swab12": {
-   "file": "ld.c",
-   "orig": "0x3b88",
-   "size_orig": 54,
-   "status": "exact"
-  },
-  "pack_entry": {
-   "file": "symbols.c",
-   "orig": "0x68a6",
-   "size_orig": 60,
-   "status": "exact"
-  },
-  "walk_entries": {
-   "file": "dump.c",
-   "orig": "0x01d2",
-   "size_orig": 78,
    "status": "exact"
   },
   "next_entry": {
@@ -270,17 +216,10 @@
    "size_orig": 258,
    "status": "exact"
   },
-  "alloc_segment": {
-   "file": "ldm.c",
-   "orig": "0x5f4e",
-   "size_orig": 516,
-   "status": "exact"
-  },
   "copy_blocks": {
    "file": "ldm.c",
-   "orig": "0x6270",
-   "size_orig": 544,
-   "status": "exact"
+   "status": "exact",
+   "note": "Written anew for 3.3: the layout of a segment at a time (issues #81 to #85, #823)."
   },
   "load1": {
    "file": "ld.c",
@@ -339,47 +278,15 @@
     "S-FRAME-SIZE"
    ]
   },
-  "limit_msg": {
-   "file": "symbols.c",
-   "orig": "0x71de",
-   "size_orig": 24,
-   "status": "exact"
-  },
-  "dump_sym": {
-   "file": "dump.c",
-   "orig": "0x0220",
-   "size_orig": 276,
-   "status": "exact"
-  },
-  "dump_p2": {
-   "file": "dump.c",
-   "orig": "0x03fc",
-   "size_orig": 362,
-   "status": "exact"
-  },
-  "dump_res": {
-   "file": "dump.c",
-   "orig": "0x0566",
-   "size_orig": 352,
-   "status": "exact"
-  },
   "middle": {
    "file": "ldm.c",
-   "orig": "0x4548",
-   "size_orig": 1154,
    "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
-    }
-   ]
+   "note": "Written anew for 3.3: the layout of a segment at a time (issues #81 to #85, #823)."
   },
   "scan_m_opt": {
    "file": "ldm.c",
-   "orig": "0x3c78",
-   "size_orig": 1270,
-   "status": "exact"
+   "status": "exact",
+   "note": "Written anew for 3.3: the layout of a segment at a time (issues #81 to #85, #823)."
   },
   "make_blk": {
    "file": "ld.c",
@@ -388,51 +295,14 @@
    "status": "exact"
   },
   "place_sec": {
-   "file": "ld.c",
-   "orig": "0x1938",
-   "size_orig": 1704,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
-    }
-   ]
-  },
-  "ins_block": {
    "file": "ldm.c",
-   "orig": "0x5a8e",
-   "size_orig": 1216,
    "status": "exact",
-   "note": "Odd form: if (size <= ...) { switch } instead of continue; case 4: goto gotblk (its code is there once); the then part of case 3 is a label setdat in front of case 3, reached by goto (its code stands in front of the test in the original).",
-   "symptoms": [
-    "S-SWITCH",
-    "S-IF-LAYOUT",
-    "S-ODD-FORM"
-   ]
+   "note": "Written anew for 3.3: the layout of a segment at a time (issues #81 to #85, #823)."
   },
   "lay_out": {
    "file": "ldm.c",
-   "orig": "0x4a78",
-   "size_orig": 4118,
    "status": "exact",
-   "note": "`for (...; k++, cnt++) { if (res > 500) { if (res != 2000) { ... } } }`: && clears the register knowledge of codgen (the original keeps r2, r3); u0 .. u4 are not used.",
-   "symptoms": [
-    "S-REG-SCRATCH",
-    "S-ODD-FORM"
-   ]
-  },
-  "dmp_p1": {
-   "file": "dump.c",
-   "orig": "0x0334",
-   "size_orig": 200,
-   "status": "exact"
-  },
-  "startcode": {
-   "file": null,
-   "orig": "0x0018",
-   "size_orig": 62,
-   "status": "exact"
+   "note": "Written anew for 3.3: the layout of a segment at a time (issues #81 to #85, #823)."
   },
   "high_byte": {
    "file": "ld.c",
@@ -584,12 +454,6 @@
     }
    ]
   },
-  "trunc_name": {
-   "file": "copyname.c",
-   "orig": "0x0178",
-   "size_orig": 90,
-   "status": "exact"
-  },
   "ranlib_scan": {
    "file": "ld.c",
    "orig": "0x15a6",
@@ -601,12 +465,6 @@
      "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
     }
    ]
-  },
-  "split_seg": {
-   "file": "ld.c",
-   "orig": "0x1fe0",
-   "size_orig": 192,
-   "status": "exact"
   },
   "load2seg": {
    "file": "ld.c",
@@ -671,45 +529,23 @@
   },
   "mlist_add": {
    "file": "ldm.c",
-   "orig": "0x416e",
-   "size_orig": 492,
-   "status": "exact"
+   "status": "exact",
+   "note": "Written anew for 3.3: the layout of a segment at a time (issues #81 to #85, #823)."
   },
   "resv_seg": {
    "file": "ldm.c",
-   "orig": "0x435a",
-   "size_orig": 332,
-   "status": "exact"
-  },
-  "alloc_resv": {
-   "file": "ldm.c",
-   "orig": "0x49ca",
-   "size_orig": 174,
-   "status": "exact"
-  },
-  "seg_pad": {
-   "file": "ldm.c",
-   "orig": "0x6152",
-   "size_orig": 68,
-   "status": "exact"
+   "status": "exact",
+   "note": "Written anew for 3.3: the layout of a segment at a time (issues #81 to #85, #823)."
   },
   "copy_segs": {
    "file": "ldm.c",
-   "orig": "0x6196",
-   "size_orig": 218,
-   "status": "exact"
+   "status": "exact",
+   "note": "Written anew for 3.3: the layout of a segment at a time (issues #81 to #85, #823)."
   },
   "put_pad": {
    "file": "ldm.c",
-   "orig": "0x652e",
-   "size_orig": 82,
-   "status": "exact"
-  },
-  "cvt_fsym": {
-   "file": "symbols.c",
-   "orig": "0x6840",
-   "size_orig": 102,
-   "status": "exact"
+   "status": "exact",
+   "note": "Written anew for 3.3: the layout of a segment at a time (issues #81 to #85, #823)."
   },
   "ldrsym": {
    "file": "symbols.c",
@@ -797,7 +633,7 @@
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+     "reason": "s.out, segments, long names, both byte orders, swapped output; rewritten from the V7 ld"
     }
    ]
   }

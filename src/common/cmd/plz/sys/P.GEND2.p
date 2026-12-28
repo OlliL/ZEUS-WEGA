@@ -81,6 +81,7 @@ EXTERNAL
   proctabsize WORD
 
 INTERNAL
+  noid BYTE := 0  ! the name of an object without one !
   sccsid ARRAY [* BYTE] := '@[$]P.GEND2.p%T1.1 11/05/81 10:12:52 - Zilog, Inc.%00'
 
 GLOBAL
@@ -331,7 +332,7 @@ INTERNAL
     b BYTE
     o POBJ
   ENTRY
-    IF t^.kind = OCONST THEN
+    IF t = NIL ORIF t^.kind = OCONST THEN
       r := 0
     ELSE
       o := roottype(t)
@@ -446,6 +447,7 @@ GLOBAL
     trace(%F7)
     under := 0
     id := o^.id
+    IF id = NIL THEN id := #noid FI
     nmsect := 0
     nmval := o^.val
     nmtype := typecode(o)

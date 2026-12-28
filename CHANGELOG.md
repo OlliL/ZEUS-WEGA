@@ -1,7 +1,6 @@
 # Changelog
 
-**Last checked in detail: 2026-12-27, up to commit `148a5c1e7`** (branch `zeus321update`, from the tag `v3.1-wega` = `d618be3e` on): the commit texts and changed sources, the installed files and their modes against
-WEGA 3.1, the cases of the corpora in which WEGA 3.21 behaves differently from 3.1, all issues. The next check begins behind this commit.
+**3.3 is in work: this changelog was written and checked up to commit `c10c6e8e9`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -12,7 +11,9 @@ What has changed from one release to the next, nothing else. The entries stand b
 
 ## 4.0
 
-In preparation: changes against 3.3. The network is a package of its own: ZEUS has it on the tape (`/etc/package`, net), WEGA on the floppies net1 and net2. Without it nothing of the network is on the disk. Tried in MAME with ZEUS and WEGA over a serial line, not yet on a real machine.
+Against 3.3. In work: written and checked up to commit `58ccd43bc` (branch `zeus40`, 2026-12-28).
+
+The network is a package of its own: ZEUS has it on the tape (`/etc/package`, net), WEGA on the floppies net1 and net2. Without it nothing of the network is on the disk. Tried in MAME with ZEUS and WEGA over a serial line, not yet on a real machine.
 
 ### common: src/common, the sources of both systems
 
@@ -23,6 +24,7 @@ In preparation: changes against 3.3. The network is a package of its own: ZEUS h
 - **arp**, **ifconfig**, **netstat**, **ping**, **route** (new): set up the network and look at it. All programs of the network are in /z/bin.
 - **ftp** (new): copies files from and to other machines.
 - **inetd**, **ftpd**, **telnetd** (new): other machines can log in and copy files; inetd starts the servers named in /etc/inetd.conf. The super-user cannot use ftp (/etc/ftpusers).
+- **killall**, **ps**, **pstat**: also read the processes of a kernel with the network.
 - **login**: in a session over the network TERM is the type the other side names.
 - **slattach** (new): makes a serial line an interface of the network, by SLIP or with `-c` by CSLIP (compressed heads).
 - **telnet** (new): a session on another machine.
@@ -59,6 +61,7 @@ In preparation: changes against 3.3. The network is a package of its own: ZEUS h
 
 ##### New Features
 
+- **crash**: also reads a kernel with the network.
 - **package**: has the package net, the network; it looks at the free blocks of /z too.
 - **sysgen**: asks whether the kernel is to have the network, when the package net is installed; `-n` answers yes. Such a kernel is made in /z/net and is called /z/net/zeus unless `-f` names it. The terminals of an ICP are not available in such a kernel.
 
@@ -82,7 +85,7 @@ In preparation: changes against 3.3. The network is a package of its own: ZEUS h
 
 ## 3.3
 
-Against 3.21.
+Against the 3.21 update.
 
 ### common: src/common, the sources of both systems
 
@@ -94,43 +97,135 @@ Against 3.21.
 
 ##### Fixed Bugs
 
-- **as**: errors in a source no longer end in a loop or a crash: a name declared twice in one LOCAL block ([#522]), a string with a wrong escape at the end of its line ([#537]), a character with the eighth bit ([#535]), `$SECTION` with
-  a number ([#529]), IF, DO or CASE nested deeply ([#524]). A line that is too long for one instruction gets its error 236 ([#536]).
-- **as**: constant expressions: the division by numbers of 2^31 and more ([#459]), shifts by 0 and by more than 31 ([#526]). `IF` with a register and no CASE jumps to its end ([#525]). SIZEOF of a label and an unknown field of a record give
-  0 with their error ([#533], [#534]). Short segmented addresses of words ([#531]) and records of more than 256 bytes ([#528]) are written right.
-- **as**: the message about a missing or damaged overlay names the right file ([#523]), a read error of the source has its code ([#530]), an option or a file name of more than 68 characters is cut in its message ([#527]).
-- **awk**: a regular expression of 256 characters and more gives "regular expression too long" ([#591]); the usage message has no senseless record number any more ([#440]).
-- **bc**: a file that cannot be opened ends the program ([#552]).
-- **cas**: a big source with several sections no longer crashes it ([#54]).
-- **cc**, **scc**: "void function NAME cannot return value" names the function ([#501]); a pointer to a structure that is never defined no longer damages other data of the compiler ([#154]).
-- **cc**, **scc**: `t[i][(j = k)]`, an assignment inside the second index of an array, takes the right element ([#150]). The difference of an unsigned and an int constant is unsigned ([#187]); with `-O1` and more the constant 0x80000000L is no longer 0 ([#351]).
-- **cc**, **scc**: a structure can be assigned from a register pointer everywhere, as in `t[n] = *p`: no "rbusy: register to be made busy not found on rslist" any more ([#760]). `m = *m.p`, a structure assigned through its
-  own member, copies to the right place ([#785]).
-- **chkin**, **chkout**, **who -g**: a user or a group that is not in /etc/passwd or /etc/group no longer crashes them ([#510], [#547], [#548]).
-- **dcheck**: `-i` with ten numbers reports every inode once ([#549]).
-- **error**: the marks `e ---^---` and `E - ...` of the Pascal compiler are recognized ([#383]).
-- **find**: no "cannot read NAME" at the end of every directory ([#322]).
-- **fsdb**: the assignment of a byte (`1025B=65`) writes its value, a byte that is read shows it ([#610]).
-- **lint**: `char s[] = "abc"` gives no message ([#497]).
-- **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756]).
-- **mount**: without an argument the exit status is 0 ([#545]).
-- **nroffv7**, **troffv7**: words are hyphenated by the right table ([#441]).
-- **prs**, **admin**, **rmchg**, **get**, **delta**: with `-` an empty line in the list of the files no longer ends it ([#621]).
-- **setmnt**: more lines than the table holds no longer write rubbish into /etc/mnttab ([#551]).
-- **su**: `su -` without TERM in the environment leaves TERM empty ([#546]).
-- (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682]).
-- **val**: no longer writes to the address 0 ([#451]).
-- **wtmpfix**: its messages show the right place in the file ([#540]).
-- **wump**: no longer writes behind the table of the rooms ([#684]).
-- **yacc**: negative numbers in the tables of y.tab.c have their sign in front of the digits ([#609]).
-- **zmenu**, **zmprint**: the hour with ZMTIME=AMPM ([#565]).
+- **acctmerg**: the report prints all seven amounts right, also when the program is compiled anew on the system ([#539](https://github.com/OlliL/ZEUS-WEGA/issues/539)).
+- **as**: errors in a source no longer end in a loop or a crash: a name declared twice in one LOCAL block ([#522](https://github.com/OlliL/ZEUS-WEGA/issues/522)), a string with a wrong escape at the end of its line ([#537](https://github.com/OlliL/ZEUS-WEGA/issues/537)), a character with the eighth bit ([#535](https://github.com/OlliL/ZEUS-WEGA/issues/535)), `$SECTION` with
+  a number ([#529](https://github.com/OlliL/ZEUS-WEGA/issues/529)), IF, DO or CASE nested deeply ([#524](https://github.com/OlliL/ZEUS-WEGA/issues/524)). A line that is too long for one instruction gets its error 236 ([#536](https://github.com/OlliL/ZEUS-WEGA/issues/536)).
+- **as**: constant expressions: the division by numbers of 2^31 and more ([#459](https://github.com/OlliL/ZEUS-WEGA/issues/459)), shifts by 0 and by more than 31 ([#526](https://github.com/OlliL/ZEUS-WEGA/issues/526)). `IF` with a register and no CASE jumps to its end ([#525](https://github.com/OlliL/ZEUS-WEGA/issues/525)). SIZEOF of a label and an unknown field of a record give
+  0 with their error ([#533](https://github.com/OlliL/ZEUS-WEGA/issues/533), [#534](https://github.com/OlliL/ZEUS-WEGA/issues/534)). Short segmented addresses of words ([#531](https://github.com/OlliL/ZEUS-WEGA/issues/531)) and records of more than 256 bytes ([#528](https://github.com/OlliL/ZEUS-WEGA/issues/528)) are written right.
+- **as**: the message about a missing or damaged overlay names the right file ([#523](https://github.com/OlliL/ZEUS-WEGA/issues/523)), a read error of the source has its code ([#530](https://github.com/OlliL/ZEUS-WEGA/issues/530)), an option or a file name of more than 68 characters is cut in its message ([#527](https://github.com/OlliL/ZEUS-WEGA/issues/527)). Nothing changes in use: [#458](https://github.com/OlliL/ZEUS-WEGA/issues/458).
+- **as**: a listing with more than 9999 statements no longer writes outside the field of the number ([#532](https://github.com/OlliL/ZEUS-WEGA/issues/532)).
+- **awk**: a regular expression of 256 characters and more gives "regular expression too long" ([#591](https://github.com/OlliL/ZEUS-WEGA/issues/591)); the usage message has no senseless record number any more ([#440](https://github.com/OlliL/ZEUS-WEGA/issues/440)).
+- **backgammon**: the exit status behind a game is 0 ([#833](https://github.com/OlliL/ZEUS-WEGA/issues/833)).
+- **bc**: a file that cannot be opened ends the program ([#552](https://github.com/OlliL/ZEUS-WEGA/issues/552)).
+- **cas**: a big source with several sections no longer crashes it ([#54](https://github.com/OlliL/ZEUS-WEGA/issues/54)).
+- **cas**: `jpr` and `callr` to a label in another section or subsection take the long form, `djnz` and `ldr` to one are an error: they jumped to a wrong place ([#826](https://github.com/OlliL/ZEUS-WEGA/issues/826)). Any number of `jpr` and `callr` can jump to one label ([#53](https://github.com/OlliL/ZEUS-WEGA/issues/53)), the short form is
+  taken where it reaches ([#52](https://github.com/OlliL/ZEUS-WEGA/issues/52)), and a difference of labels has its value behind the jumps between them ([#55](https://github.com/OlliL/ZEUS-WEGA/issues/55)). `x := lab - 2` is no longer lab + 2.
+- **cas**: it ends on an unclosed string or comment, on an error in a last line without newline and on an empty source, and goes on behind such an error with the next statement ([#58](https://github.com/OlliL/ZEUS-WEGA/issues/58), [#59](https://github.com/OlliL/ZEUS-WEGA/issues/59), [#61](https://github.com/OlliL/ZEUS-WEGA/issues/61), [#62](https://github.com/OlliL/ZEUS-WEGA/issues/62), [#498](https://github.com/OlliL/ZEUS-WEGA/issues/498)). `.stabl` with one value, a `}` too many, `jpr cc`
+  without an address and `.addr` with three and more expressions are handled rightly ([#60](https://github.com/OlliL/ZEUS-WEGA/issues/60), [#63](https://github.com/OlliL/ZEUS-WEGA/issues/63), [#498](https://github.com/OlliL/ZEUS-WEGA/issues/498), [#600](https://github.com/OlliL/ZEUS-WEGA/issues/600)). When an error is found or the disk is full, no damaged object is left ([#496](https://github.com/OlliL/ZEUS-WEGA/issues/496)). Nothing changes in use: [#197](https://github.com/OlliL/ZEUS-WEGA/issues/197), [#198](https://github.com/OlliL/ZEUS-WEGA/issues/198), [#199](https://github.com/OlliL/ZEUS-WEGA/issues/199), [#200](https://github.com/OlliL/ZEUS-WEGA/issues/200), [#201](https://github.com/OlliL/ZEUS-WEGA/issues/201),
+  [#202](https://github.com/OlliL/ZEUS-WEGA/issues/202).
+- **cc**: behind `p = p->next` a char member is read through the new pointer, no longer through the old one ([#824](https://github.com/OlliL/ZEUS-WEGA/issues/824)).
+- **cc**, **scc**: "void function NAME cannot return value" names the function ([#501](https://github.com/OlliL/ZEUS-WEGA/issues/501)); a pointer to a structure that is never defined no longer damages other data of the compiler ([#154](https://github.com/OlliL/ZEUS-WEGA/issues/154)).
+- **cc**, **scc**: `t[i][(j = k)]`, an assignment inside the second index of an array, takes the right element ([#150](https://github.com/OlliL/ZEUS-WEGA/issues/150)). The difference of an unsigned and an int constant is unsigned ([#187](https://github.com/OlliL/ZEUS-WEGA/issues/187)); with `-O1` and more the constant 0x80000000L is no longer 0 ([#351](https://github.com/OlliL/ZEUS-WEGA/issues/351)).
+- **cc**, **scc**: a structure can be assigned from a register pointer everywhere, as in `t[n] = *p`: no "rbusy: register to be made busy not found on rslist" any more ([#760](https://github.com/OlliL/ZEUS-WEGA/issues/760)). `m = *m.p`, a structure assigned through its
+  own member, copies to the right place ([#785](https://github.com/OlliL/ZEUS-WEGA/issues/785)).
+- **cc**, **scc**: assignment operators work on bit fields and on elements with a computed index (`c.f *= i`, `b[i-2].f = i`, `l[i-2] /= i`), at every level ([#786](https://github.com/OlliL/ZEUS-WEGA/issues/786), [#787](https://github.com/OlliL/ZEUS-WEGA/issues/787), [#788](https://github.com/OlliL/ZEUS-WEGA/issues/788), [#790](https://github.com/OlliL/ZEUS-WEGA/issues/790), [#707](https://github.com/OlliL/ZEUS-WEGA/issues/707)). **scc** takes any number of
+  structure assignments in a function ([#789](https://github.com/OlliL/ZEUS-WEGA/issues/789)) and no longer mixes up two values it keeps in the frame ([#791](https://github.com/OlliL/ZEUS-WEGA/issues/791)).
+- **cc**, **scc**: a conversion no longer changes the operation in it: `(unsigned) (i / 2)` with a negative i, `(long) (ul % 16)` and `(int) (u >> 1)` are divided and shifted with the sign of their operands ([#816](https://github.com/OlliL/ZEUS-WEGA/issues/816)).
+- **cc**, **scc**: constant expressions have the right type: `g(4312L + 3)` passes a long, `2L > 1L` is an int, unsigned constants are compared, divided and shifted as unsigned ones, pointer constants are subtracted rightly
+  ([#119](https://github.com/OlliL/ZEUS-WEGA/issues/119), [#706](https://github.com/OlliL/ZEUS-WEGA/issues/706), [#814](https://github.com/OlliL/ZEUS-WEGA/issues/814)). `%=` with a floating operand is an error ([#813](https://github.com/OlliL/ZEUS-WEGA/issues/813)).
+- **cc**, **scc**: `*p /= d`, `*p *= i`, `*p = structure` can be used as a value; a long remainder, quotient or product works next to other values of the same expression ([#806](https://github.com/OlliL/ZEUS-WEGA/issues/806), [#809](https://github.com/OlliL/ZEUS-WEGA/issues/809)); expressions that stopped with "reclaim dest reg
+  not free", "cannot find register free", "register to be made busy not found" or "compiler loop" compile ([#504](https://github.com/OlliL/ZEUS-WEGA/issues/504), [#808](https://github.com/OlliL/ZEUS-WEGA/issues/808), [#810](https://github.com/OlliL/ZEUS-WEGA/issues/810), [#811](https://github.com/OlliL/ZEUS-WEGA/issues/811)).
+- **cc**, **scc** with `-O1` and `-O2`: programs do what they do without it. Mended: a structure assigned to a variable ([#795](https://github.com/OlliL/ZEUS-WEGA/issues/795)); `*(*p)++`, `*++q->p = v`, `*(x ? p : q) = v` ([#796](https://github.com/OlliL/ZEUS-WEGA/issues/796)); `return *p++` ([#797](https://github.com/OlliL/ZEUS-WEGA/issues/797)); `x >= y` with
+  equal floating values ([#798](https://github.com/OlliL/ZEUS-WEGA/issues/798)); a function that begins with a `goto` ([#799](https://github.com/OlliL/ZEUS-WEGA/issues/799)); a loop entered by a `goto` ([#800](https://github.com/OlliL/ZEUS-WEGA/issues/800)); constants computed at compile time, with unsigned, long, char and floating values ([#792](https://github.com/OlliL/ZEUS-WEGA/issues/792), [#793](https://github.com/OlliL/ZEUS-WEGA/issues/793), [#340](https://github.com/OlliL/ZEUS-WEGA/issues/340), [#506](https://github.com/OlliL/ZEUS-WEGA/issues/506)).
+- **cc**, **scc** with `-O1` to `-O5`: the compiler ends on `x: goto x;` ([#505](https://github.com/OlliL/ZEUS-WEGA/issues/505)) and on code that is never reached ([#514](https://github.com/OlliL/ZEUS-WEGA/issues/514), [#801](https://github.com/OlliL/ZEUS-WEGA/issues/801)), compiles long functions it refused with "out of tree space" ([#802](https://github.com/OlliL/ZEUS-WEGA/issues/802)) or "islive: variable not
+  found" ([#803](https://github.com/OlliL/ZEUS-WEGA/issues/803)), and reports a function with too many blocks instead of writing outside its table ([#581](https://github.com/OlliL/ZEUS-WEGA/issues/581)).
+- **cc**, **scc** with `-O3` to `-O5`: some faults of loops and of variables in registers are mended: `for (...) a[i] = i + 1` and bit fields ([#794](https://github.com/OlliL/ZEUS-WEGA/issues/794)), two global variables taken for one ([#804](https://github.com/OlliL/ZEUS-WEGA/issues/804)), `a[i*2][n]` ([#805](https://github.com/OlliL/ZEUS-WEGA/issues/805)), loops that stopped the
+  compiler ([#807](https://github.com/OlliL/ZEUS-WEGA/issues/807)), `register` pointers as parameters ([#57](https://github.com/OlliL/ZEUS-WEGA/issues/57)), variables of type char ([#503](https://github.com/OlliL/ZEUS-WEGA/issues/503)) and unsigned long ([#817](https://github.com/OlliL/ZEUS-WEGA/issues/817)). These levels are still not to be relied on, see Known Limitations.
+- **cc**, **scc**: a member can have the name of a structure declared later (`struct a { int node; } v; struct node { ... };`): `v.node` was refused ([#821](https://github.com/OlliL/ZEUS-WEGA/issues/821)), or the compiler did not end ([#761](https://github.com/OlliL/ZEUS-WEGA/issues/761)).
+- **cc**, **scc**: a pointer to a structure that is never declared is always accepted, no longer depending on the number of names before it ([#754](https://github.com/OlliL/ZEUS-WEGA/issues/754)). `*(int *) 0x4002`, a fixed address, compiles ([#705](https://github.com/OlliL/ZEUS-WEGA/issues/705)). `fortran` is a name like any other ([#184](https://github.com/OlliL/ZEUS-WEGA/issues/184)).
+- **cc**, **scc**: an int, long, pointer or structure behind a static char of odd size stands at an even address ([#755](https://github.com/OlliL/ZEUS-WEGA/issues/755)).
+- **cc**, **scc**: a `case` constant that does not fit an int gives a warning ([#156](https://github.com/OlliL/ZEUS-WEGA/issues/156)). Messages instead of overwritten memory: a string constant longer than 799 characters ([#594](https://github.com/OlliL/ZEUS-WEGA/issues/594)), more than 551 external names used in a source ([#820](https://github.com/OlliL/ZEUS-WEGA/issues/820)), a file name of 100
+  characters or more, an initializer behind a syntax error ([#502](https://github.com/OlliL/ZEUS-WEGA/issues/502)), a parameter declared `extern` ([#584](https://github.com/OlliL/ZEUS-WEGA/issues/584)).
+- **cc**, **scc**: the symbol file shows a name declared and used in a block as it was declared ([#155](https://github.com/OlliL/ZEUS-WEGA/issues/155), [#819](https://github.com/OlliL/ZEUS-WEGA/issues/819)). Other faults inside the compiler that nobody met in use are gone ([#154](https://github.com/OlliL/ZEUS-WEGA/issues/154), [#181](https://github.com/OlliL/ZEUS-WEGA/issues/181), [#182](https://github.com/OlliL/ZEUS-WEGA/issues/182), [#185](https://github.com/OlliL/ZEUS-WEGA/issues/185), [#593](https://github.com/OlliL/ZEUS-WEGA/issues/593), [#595](https://github.com/OlliL/ZEUS-WEGA/issues/595)).
+- **cc**, **scc** without `-O`: `x ? a : b` could give a wrong value when the two branches or the code behind them used the same pointer or array index ([#557](https://github.com/OlliL/ZEUS-WEGA/issues/557), [#693](https://github.com/OlliL/ZEUS-WEGA/issues/693)).
+- **cc**, **scc**: long command lines work: many `-D`, `-I`, long file names and up to 99 arguments no longer damage other data of the compiler ([#590](https://github.com/OlliL/ZEUS-WEGA/issues/590)); more than that is refused with a message. `-Wl,` passes several options, and an option for another pass no longer
+  gives **ld** an empty argument ([#597](https://github.com/OlliL/ZEUS-WEGA/issues/597)). `-o` without a file name behind it ([#75](https://github.com/OlliL/ZEUS-WEGA/issues/75)), a name with a missing letter in `-B`/`-W` ([#598](https://github.com/OlliL/ZEUS-WEGA/issues/598)) and a process that cannot be started ([#744](https://github.com/OlliL/ZEUS-WEGA/issues/744)) give a message; `-B` takes the other compiler passes without `-a` ([#596](https://github.com/OlliL/ZEUS-WEGA/issues/596)). Nothing changes in use: [#69](https://github.com/OlliL/ZEUS-WEGA/issues/69).
+- **cc**, **scc** with `-O`: names of more than 31 characters no longer stop the optimizer, and variables called `r8` to `r14` are no longer taken for registers ([#825](https://github.com/OlliL/ZEUS-WEGA/issues/825)); `x & 0 ? a : b` takes the right branch ([#668](https://github.com/OlliL/ZEUS-WEGA/issues/668)); long constants, conditions known at compile time and
+  jumps behind them are treated rightly ([#71](https://github.com/OlliL/ZEUS-WEGA/issues/71), [#76](https://github.com/OlliL/ZEUS-WEGA/issues/76), [#160](https://github.com/OlliL/ZEUS-WEGA/issues/160), [#161](https://github.com/OlliL/ZEUS-WEGA/issues/161), [#162](https://github.com/OlliL/ZEUS-WEGA/issues/162), [#163](https://github.com/OlliL/ZEUS-WEGA/issues/163), [#164](https://github.com/OlliL/ZEUS-WEGA/issues/164), [#165](https://github.com/OlliL/ZEUS-WEGA/issues/165), [#166](https://github.com/OlliL/ZEUS-WEGA/issues/166), [#167](https://github.com/OlliL/ZEUS-WEGA/issues/167), [#168](https://github.com/OlliL/ZEUS-WEGA/issues/168), [#169](https://github.com/OlliL/ZEUS-WEGA/issues/169), [#175](https://github.com/OlliL/ZEUS-WEGA/issues/175)). Nothing changes in use: [#77](https://github.com/OlliL/ZEUS-WEGA/issues/77), [#120](https://github.com/OlliL/ZEUS-WEGA/issues/120), [#176](https://github.com/OlliL/ZEUS-WEGA/issues/176), [#177](https://github.com/OlliL/ZEUS-WEGA/issues/177).
+- **cc**, **scc**: the quotient of two ints keeps its sign: `(long) (n / 8)` and `n / m < 0` were wrong for a negative quotient ([#74](https://github.com/OlliL/ZEUS-WEGA/issues/74)). The difference of two global arrays, `sp + (a - b)`, is no longer 0 ([#556](https://github.com/OlliL/ZEUS-WEGA/issues/556)).
+- **cc**, **scc** with `-O1` and more: the optimizer takes functions with as many names as the compiler without it.
+- **cc**, **scc** with `-O1` and more: the result no longer depends on values the optimizer had never set ([#341](https://github.com/OlliL/ZEUS-WEGA/issues/341), [#558](https://github.com/OlliL/ZEUS-WEGA/issues/558), [#559](https://github.com/OlliL/ZEUS-WEGA/issues/559)).
+- **chkin**, **chkout**, **who -g**: a user or a group that is not in /etc/passwd or /etc/group no longer crashes them ([#510](https://github.com/OlliL/ZEUS-WEGA/issues/510), [#547](https://github.com/OlliL/ZEUS-WEGA/issues/547), [#548](https://github.com/OlliL/ZEUS-WEGA/issues/548)).
+- **codgen**, **gopt**, **ld**, **sld**: unused code and variables are gone, codgen has the `errno` of its own library; nothing changes in use ([#101](https://github.com/OlliL/ZEUS-WEGA/issues/101), [#105](https://github.com/OlliL/ZEUS-WEGA/issues/105), [#117](https://github.com/OlliL/ZEUS-WEGA/issues/117), [#123](https://github.com/OlliL/ZEUS-WEGA/issues/123), [#124](https://github.com/OlliL/ZEUS-WEGA/issues/124), [#179](https://github.com/OlliL/ZEUS-WEGA/issues/179), [#345](https://github.com/OlliL/ZEUS-WEGA/issues/345)).
+- **codgen**, **scodgen**: file names of 16 characters and more in `#line` ([#146](https://github.com/OlliL/ZEUS-WEGA/issues/146)), `-l` without a file name ([#582](https://github.com/OlliL/ZEUS-WEGA/issues/582)), `-F` with entry points that have parameters ([#589](https://github.com/OlliL/ZEUS-WEGA/issues/589)) no longer overwrite or read other data. Faults
+  inside the compiler that nobody met in use are gone ([#118](https://github.com/OlliL/ZEUS-WEGA/issues/118), [#121](https://github.com/OlliL/ZEUS-WEGA/issues/121), [#122](https://github.com/OlliL/ZEUS-WEGA/issues/122), [#136](https://github.com/OlliL/ZEUS-WEGA/issues/136), [#137](https://github.com/OlliL/ZEUS-WEGA/issues/137), [#139](https://github.com/OlliL/ZEUS-WEGA/issues/139), [#140](https://github.com/OlliL/ZEUS-WEGA/issues/140), [#144](https://github.com/OlliL/ZEUS-WEGA/issues/144), [#147](https://github.com/OlliL/ZEUS-WEGA/issues/147), [#148](https://github.com/OlliL/ZEUS-WEGA/issues/148), [#149](https://github.com/OlliL/ZEUS-WEGA/issues/149), [#158](https://github.com/OlliL/ZEUS-WEGA/issues/158), [#188](https://github.com/OlliL/ZEUS-WEGA/issues/188), [#583](https://github.com/OlliL/ZEUS-WEGA/issues/583)), and unused code; nothing changes in use ([#116](https://github.com/OlliL/ZEUS-WEGA/issues/116), [#125](https://github.com/OlliL/ZEUS-WEGA/issues/125), [#126](https://github.com/OlliL/ZEUS-WEGA/issues/126),
+  [#127](https://github.com/OlliL/ZEUS-WEGA/issues/127), [#129](https://github.com/OlliL/ZEUS-WEGA/issues/129), [#131](https://github.com/OlliL/ZEUS-WEGA/issues/131), [#133](https://github.com/OlliL/ZEUS-WEGA/issues/133), [#134](https://github.com/OlliL/ZEUS-WEGA/issues/134), [#135](https://github.com/OlliL/ZEUS-WEGA/issues/135), [#141](https://github.com/OlliL/ZEUS-WEGA/issues/141), [#145](https://github.com/OlliL/ZEUS-WEGA/issues/145)).
+- **cpp**: `#if` calculates with 32 bits (`#if 70000 > 65535`, [#68](https://github.com/OlliL/ZEUS-WEGA/issues/68)); a division by 0 there gives 0. Up to 32 directories with `-I` ([#578](https://github.com/OlliL/ZEUS-WEGA/issues/578)) and 100 names with `-D` and `-U`. Macro calls with too many or too long arguments, long names and long file names give a message
+  instead of damaging other data ([#515](https://github.com/OlliL/ZEUS-WEGA/issues/515)).
+- **dc**: one number more than the stack holds no longer overwrites other data.
+- **dcheck**: `-i` with ten numbers reports every inode once ([#549](https://github.com/OlliL/ZEUS-WEGA/issues/549)).
+- **delta**: null deltas (flag `n`, releases left out) no longer damage the s-file when the program is compiled anew on the system ([#538](https://github.com/OlliL/ZEUS-WEGA/issues/538)).
+- **error**: the marks `e ---^---` and `E - ...` of the Pascal compiler are recognized ([#383](https://github.com/OlliL/ZEUS-WEGA/issues/383)).
+- **error**: an empty line in the input no longer makes it read outside its data; compiled anew on the system it crashed there ([#592](https://github.com/OlliL/ZEUS-WEGA/issues/592)).
+- **ex**, **vi**: the interrupt key in command mode is never taken for the start of a count ([#633](https://github.com/OlliL/ZEUS-WEGA/issues/633)).
+- **find**: no "cannot read NAME" at the end of every directory ([#322](https://github.com/OlliL/ZEUS-WEGA/issues/322)).
+- **fsdb**: the assignment of a byte (`1025B=65`) writes its value, a byte that is read shows it ([#610](https://github.com/OlliL/ZEUS-WEGA/issues/610)).
+- (ZEUS only) **get**, **delta**, **prs**: without TZ they no longer reckon with summer time when the kernel is set to have none ([#763](https://github.com/OlliL/ZEUS-WEGA/issues/763)).
+- **gopt**: its debug output prints what it says, and missing arguments and values never set are gone; nothing changes in use ([#342](https://github.com/OlliL/ZEUS-WEGA/issues/342), [#343](https://github.com/OlliL/ZEUS-WEGA/issues/343), [#347](https://github.com/OlliL/ZEUS-WEGA/issues/347), [#348](https://github.com/OlliL/ZEUS-WEGA/issues/348), [#349](https://github.com/OlliL/ZEUS-WEGA/issues/349), [#350](https://github.com/OlliL/ZEUS-WEGA/issues/350)).
+- **ld**: a program whose text, data or bss is larger than 64 KB is an error, before a wrong file was written ([#109](https://github.com/OlliL/ZEUS-WEGA/issues/109)); the exit status is the one of the worst message ([#80](https://github.com/OlliL/ZEUS-WEGA/issues/80)); a last block of one byte is copied ([#108](https://github.com/OlliL/ZEUS-WEGA/issues/108)). The option `-v`, which was in no manual page
+  and never worked, is gone ([#102](https://github.com/OlliL/ZEUS-WEGA/issues/102)). Nothing changes in use: [#79](https://github.com/OlliL/ZEUS-WEGA/issues/79), [#103](https://github.com/OlliL/ZEUS-WEGA/issues/103), [#106](https://github.com/OlliL/ZEUS-WEGA/issues/106), [#151](https://github.com/OlliL/ZEUS-WEGA/issues/151).
+- **ld**, **sld**: `-u` and `-e` find names of more than 8 characters ([#828](https://github.com/OlliL/ZEUS-WEGA/issues/828)). The file of `-o l.out` stays ([#829](https://github.com/OlliL/ZEUS-WEGA/issues/829)). A library name of ten and more characters behind `-l` no longer damages other data ([#784](https://github.com/OlliL/ZEUS-WEGA/issues/784)). A wrong number behind `-t` or `-b` is an
+  error, no crash ([#107](https://github.com/OlliL/ZEUS-WEGA/issues/107), [#508](https://github.com/OlliL/ZEUS-WEGA/issues/508)).
+- **leave**: ends when nobody is logged in on the terminal, instead of possibly going on for ever ([#636](https://github.com/OlliL/ZEUS-WEGA/issues/636)).
+- **lex**: several input files are read one behind the other; before, a second one gave an error ([#412](https://github.com/OlliL/ZEUS-WEGA/issues/412), [#577](https://github.com/OlliL/ZEUS-WEGA/issues/577)). A file without `%%` ends with a message, no crash ([#570](https://github.com/OlliL/ZEUS-WEGA/issues/570)).
+- **lint**: `char s[] = "abc"` gives no message ([#497](https://github.com/OlliL/ZEUS-WEGA/issues/497)).
+- **lint**: an initializer behind a syntax error gives its own message and the check goes on ([#573](https://github.com/OlliL/ZEUS-WEGA/issues/573)). A union handed to a function that expects another one is reported ([#745](https://github.com/OlliL/ZEUS-WEGA/issues/745)).
+- **lint**: a BCD constant of 100 characters (an error here) no longer writes behind its buffer ([#572](https://github.com/OlliL/ZEUS-WEGA/issues/572)).
+- **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756](https://github.com/OlliL/ZEUS-WEGA/issues/756)).
+- **mm**: with the terminals 300, 300s and 450 the output comes; the filter `greek` it needs is there ([#335](https://github.com/OlliL/ZEUS-WEGA/issues/335)).
+- **mount**: without an argument the exit status is 0 ([#545](https://github.com/OlliL/ZEUS-WEGA/issues/545)).
+- **nm**: files with the other byte order are read ([#226](https://github.com/OlliL/ZEUS-WEGA/issues/226)); `-s` gives the right sizes for separate I&D programs, the last symbol, members of an archive and with `-r` ([#228](https://github.com/OlliL/ZEUS-WEGA/issues/228)); `-l` shows the line table of each member of an archive;
+  a symbol of an unknown type is marked `?` ([#227](https://github.com/OlliL/ZEUS-WEGA/issues/227)). Many long names give a message instead of a crash.
+- **nroffv7**, **troffv7**: words are hyphenated by the right table ([#441](https://github.com/OlliL/ZEUS-WEGA/issues/441)).
+- (WEGA only) **plz**: takes up to 99 options, libraries and files of a kind; before, more than nine options wrote over other data. An error of `as` or `uimage` ends the run before the link. `-E` keeps the `#` lines, `-P` leaves them out. Messages about files that cannot be removed are printed ([#456](https://github.com/OlliL/ZEUS-WEGA/issues/456)).
+- (WEGA only) **plzcg**: after an error the object file is empty, not half written ([#467](https://github.com/OlliL/ZEUS-WEGA/issues/467)). `-t` shows the names of the operators `sll` and `srl` ([#468](https://github.com/OlliL/ZEUS-WEGA/issues/468)). A command line of up to 256 characters is taken, a longer one gives error 4; `-o` without a
+  name gives error 3; the files written are no longer executable ([#832](https://github.com/OlliL/ZEUS-WEGA/issues/832)). Nothing changes in use: [#466](https://github.com/OlliL/ZEUS-WEGA/issues/466), [#470](https://github.com/OlliL/ZEUS-WEGA/issues/470), [#472](https://github.com/OlliL/ZEUS-WEGA/issues/472).
+- (WEGA only) **plzsys**: the `^` under a line stands where the error is, and all errors of a line are shown, not only one ([#461](https://github.com/OlliL/ZEUS-WEGA/issues/461)). A module with more than 1024 names gives error 228, a CASE with too many values error 232, where the compiler ran
+  without end or wrote over the code ([#462](https://github.com/OlliL/ZEUS-WEGA/issues/462), [#463](https://github.com/OlliL/ZEUS-WEGA/issues/463)). After an error the compiler goes on with defined values, so it no longer hangs, crashes or reports errors that are none ([#469](https://github.com/OlliL/ZEUS-WEGA/issues/469), [#507](https://github.com/OlliL/ZEUS-WEGA/issues/507)), and the Z code file is empty ([#467](https://github.com/OlliL/ZEUS-WEGA/issues/467)).
+- (WEGA only) **plzsys**: `+` before a variable or a call works ([#464](https://github.com/OlliL/ZEUS-WEGA/issues/464)); IF with CASE and an array or a record gives error 113 ([#465](https://github.com/OlliL/ZEUS-WEGA/issues/465)); both ended in an internal error of `plzcg`. Without a source it says "no file name"; long command lines and file
+  names are taken whole, the files written are no longer executable ([#832](https://github.com/OlliL/ZEUS-WEGA/issues/832)).
+- **prs**, **admin**, **rmchg**, **get**, **delta**: with `-` an empty line in the list of the files no longer ends it ([#621](https://github.com/OlliL/ZEUS-WEGA/issues/621)).
+- **setmnt**: more lines than the table holds no longer write rubbish into /etc/mnttab ([#551](https://github.com/OlliL/ZEUS-WEGA/issues/551)).
+- **sh**: a script without `#!` started by its name runs whatever the size of the environment; before, the shell could run the entries of the directory as commands instead ([#567](https://github.com/OlliL/ZEUS-WEGA/issues/567)).
+- **size**: a file without segments, or with more than 256, gives the right sums ([#66](https://github.com/OlliL/ZEUS-WEGA/issues/66)).
+- **sld**: programs with several segments are laid out rightly: with `-i` and `-M` the bss no longer lies in a code segment without memory ([#823](https://github.com/OlliL/ZEUS-WEGA/issues/823)); large sections go on in the next segment without gaps or overlap, also when `-M` changes between
+  the files or begins at an address ([#83](https://github.com/OlliL/ZEUS-WEGA/issues/83), [#85](https://github.com/OlliL/ZEUS-WEGA/issues/85), [#92](https://github.com/OlliL/ZEUS-WEGA/issues/92)); `_etext`, `_edata` and `_end` are the ends of the sections in memory ([#82](https://github.com/OlliL/ZEUS-WEGA/issues/82), [#84](https://github.com/OlliL/ZEUS-WEGA/issues/84)). `-td` and `-bd` with sections that overlap work instead of crashing ([#508](https://github.com/OlliL/ZEUS-WEGA/issues/508)).
+- **sld**: `-b` rounds an address up to a multiple of 256, as `-M` does (its manual page); an address above 0xff00 is an error.
+- **sld**: short segmented addresses of an external and of a fixed address reach the right place ([#86](https://github.com/OlliL/ZEUS-WEGA/issues/86), [#87](https://github.com/OlliL/ZEUS-WEGA/issues/87)).
+- **sld**: messages go to the standard error output, no longer to the standard output. Without any object to load it says "nothing to load" and writes no file ([#91](https://github.com/OlliL/ZEUS-WEGA/issues/91), [#499](https://github.com/OlliL/ZEUS-WEGA/issues/499)); a damaged object gives "Bad format". `-Ms` without a stack in the program
+  only warns ([#88](https://github.com/OlliL/ZEUS-WEGA/issues/88)). Command files of 2000 words no longer damage other data ([#580](https://github.com/OlliL/ZEUS-WEGA/issues/580)).
+- **sld**: nothing changes in use: [#81](https://github.com/OlliL/ZEUS-WEGA/issues/81), [#89](https://github.com/OlliL/ZEUS-WEGA/issues/89), [#93](https://github.com/OlliL/ZEUS-WEGA/issues/93), [#94](https://github.com/OlliL/ZEUS-WEGA/issues/94), [#95](https://github.com/OlliL/ZEUS-WEGA/issues/95), [#96](https://github.com/OlliL/ZEUS-WEGA/issues/96), [#97](https://github.com/OlliL/ZEUS-WEGA/issues/97), [#98](https://github.com/OlliL/ZEUS-WEGA/issues/98), [#99](https://github.com/OlliL/ZEUS-WEGA/issues/99), [#100](https://github.com/OlliL/ZEUS-WEGA/issues/100), [#152](https://github.com/OlliL/ZEUS-WEGA/issues/152), [#579](https://github.com/OlliL/ZEUS-WEGA/issues/579).
+- **spell**: more room for its stack, so that `-x` no longer runs into the word table ([#542](https://github.com/OlliL/ZEUS-WEGA/issues/542)).
+- **strip**: takes any number of files, before it was at most 16 ([#70](https://github.com/OlliL/ZEUS-WEGA/issues/70)); without an option it never takes the header off ([#73](https://github.com/OlliL/ZEUS-WEGA/issues/73)). 8 bit objects are stripped as a.out(5) describes it: the pad bytes go, the code stays ([#390](https://github.com/OlliL/ZEUS-WEGA/issues/390)). A damaged file is left
+  as it is, and the exit status is that of the worst file.
+- **su**: `su -` without TERM in the environment leaves TERM empty ([#546](https://github.com/OlliL/ZEUS-WEGA/issues/546)).
+- (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682](https://github.com/OlliL/ZEUS-WEGA/issues/682)).
+- **uimage**: an address behind repeated longs is relocated at its place ([#830](https://github.com/OlliL/ZEUS-WEGA/issues/830)). A linkage section in a segmented module is addressed rightly ([#568](https://github.com/OlliL/ZEUS-WEGA/issues/568)). The symbol `_stkseg` holds no leftover byte, a long module name is printed without garbage, and messages end with one empty line less ([#455](https://github.com/OlliL/ZEUS-WEGA/issues/455)); "no input file specified" names the program ([#388](https://github.com/OlliL/ZEUS-WEGA/issues/388)). Nothing changes in use: [#576](https://github.com/OlliL/ZEUS-WEGA/issues/576).
+- **upkeep**: `-m` with `correct` no longer damages entries or sets the mode of the directory to 0 when the program is compiled anew on the system ([#541](https://github.com/OlliL/ZEUS-WEGA/issues/541)).
+- **val**: no longer writes to the address 0 ([#451](https://github.com/OlliL/ZEUS-WEGA/issues/451)).
+- **vls**, **vnews**: `h` moves as before with the libscreen of the update too, whose `getkey` gives it back as itself ([#767](https://github.com/OlliL/ZEUS-WEGA/issues/767)).
+- **wtmpfix**: its messages show the right place in the file ([#540](https://github.com/OlliL/ZEUS-WEGA/issues/540)).
+- **wump**: no longer writes behind the table of the rooms ([#684](https://github.com/OlliL/ZEUS-WEGA/issues/684)).
+- **yacc**: negative numbers in the tables of y.tab.c have their sign in front of the digits ([#609](https://github.com/OlliL/ZEUS-WEGA/issues/609)).
+- **yacc**: a wrong option ends with its message and status 1, no crash ([#569](https://github.com/OlliL/ZEUS-WEGA/issues/569)). A parser made by yacc no longer writes behind its stack when it is full ([#827](https://github.com/OlliL/ZEUS-WEGA/issues/827)): it says "yacc stack overflow" one step earlier; programs with a grammar of
+  their own need to be made again.
+- **zmenu**, **zmprint**: the hour with ZMTIME=AMPM ([#565](https://github.com/OlliL/ZEUS-WEGA/issues/565)).
+
+##### Known Limitations
+
+- **cc**, **scc** with `-O3`, `-O4` and `-O5`: programs with nested loops can give wrong results ([#818](https://github.com/OlliL/ZEUS-WEGA/issues/818)). Use `-O`, `-O1` or `-O2`. The system itself is not built with these levels.
 
 #### common/lib
 
+##### Changed Behaviour
+
+- (ZEUS only) `/lib/malloc.o` is no longer installed: `malloc` comes from `/lib/slibc.a`. Leave the file out of the command line of your own links.
+
 ##### Fixed Bugs
 
-- **libc**: `printf` prints the sign of a negative number only where one is printed; before, a `-` could appear in front of `%s` or `%c` ([#543]).
-- **libc**: `malloc` keeps off memory another part of the program has taken with `sbrk` ([#561]).
+- **libc**: `printf` prints the sign of a negative number only where one is printed; before, a `-` could appear in front of `%s` or `%c` ([#543](https://github.com/OlliL/ZEUS-WEGA/issues/543)).
+- **libc**: `malloc` keeps off memory another part of the program has taken with `sbrk` ([#561](https://github.com/OlliL/ZEUS-WEGA/issues/561)).
+- **libc**: `libc.a` is an ordinary archive of `ar`, also in its fill byte ([#171](https://github.com/OlliL/ZEUS-WEGA/issues/171)).
 
 ### zeus: src/zeus, the sources only ZEUS has
 
@@ -138,8 +233,10 @@ Against 3.21.
 
 ##### Fixed Bugs
 
-- **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550]).
-- **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553]).
+- **crash**: `buf` no longer shows "write" for buffers marked "delwri" ([#676](https://github.com/OlliL/ZEUS-WEGA/issues/676)).
+- **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
+- **frec**: without `-f` it no longer depends on leftovers of the memory.
+- **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
 
 #### zeus/man
 
@@ -147,19 +244,114 @@ Against 3.21.
 
 - The manual pages are packed on the installation tape (`ls.1.z`) and stay so on the disk, which leaves about 880 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source.
 
+#### zeus/uts
+
+##### Changed Behaviour
+
+- **kernel**: `/usr/sys/sys/sys1.o` is no longer installed: it is in the library `LIB1` of the same directory.
+
 ### wega: src/wega, the sources only WEGA has
 
 #### wega/cmd
 
 ##### Changed Behaviour
 
-- **new.install**: the manual pages stay packed on the disk, which leaves about 1000 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source.
+- **new.install**: the manual pages stay packed on the disk, which leaves about 1000 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source. Nothing is unpacked into the mounted `/usr` any more ([#328](https://github.com/OlliL/ZEUS-WEGA/issues/328)).
 
 ##### Fixed Bugs
 
-- **dosdir**: the first letter of the first entry is right in every listing ([#544]).
-- **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550]).
-- **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553]).
+- **dosdir**: the first letter of the first entry is right in every listing ([#544](https://github.com/OlliL/ZEUS-WEGA/issues/544)).
+- **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
+- **gld**: a directory behind `-L` may hold the letters `e`, `l` and `o`; before, `-L/usr/lib` failed ([#110](https://github.com/OlliL/ZEUS-WEGA/issues/110)). Functions with names of more than 8 characters are found in a library with a table of contents ([#111](https://github.com/OlliL/ZEUS-WEGA/issues/111)). A library may stand in front of the first object ([#112](https://github.com/OlliL/ZEUS-WEGA/issues/112)). Relative and short addresses to other modules and sections are resolved, without lines for debugging on the terminal ([#113](https://github.com/OlliL/ZEUS-WEGA/issues/113)). A section may have up to 65534 bytes; from 32 KB on `gld` could hang. With no object it says "nothing to load" ([#114](https://github.com/OlliL/ZEUS-WEGA/issues/114)). The size of a library member is rounded rightly ([#12](https://github.com/OlliL/ZEUS-WEGA/issues/12)). A run that fails leaves no half-written file of `-o`.
+- **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
+
+#### wega/uts
+
+##### Fixed Bugs
+
+- **kernel**: `wpar.o` belongs to the `wpar.c` and the kernel beside it ([#195](https://github.com/OlliL/ZEUS-WEGA/issues/195)).
+
+## 3.21 update
+
+The corrections Zilog delivered for ZEUS 3.21 on a tape of their own, and the same for WEGA. The entries say what is different from 3.21; everything not named here is as in 3.21. Whoever installs the tape on a running ZEUS 3.21
+must make a new kernel with `sysgen` afterwards, the tape brings only its parts.
+
+### common: src/common, the sources of both systems
+
+#### common/cmd
+
+##### New Features
+
+- **cparse**, **scparse**: 5000 entries for arrays and structures (3.21: 950) and three times the room for the names of a source file (20000 bytes), so that larger sources compile; "dimension table overflow" comes much later.
+- **cpp**: up to 3000 names can be defined (3.21: 1000), with 32000 bytes for their texts (3.21: 16000).
+- (ZEUS only) **nroff**, **troff** `-me`: the package is complete. In 3.21 its parts in `/usr/lib/me` were missing, so section headings, footnotes, tables, formulas and the index did not work.
+- **sld**: up to 1024 members can be taken from archives in one link (3.21: 512).
+
+##### Changed Behaviour
+
+- **get**: the warning "Inex conflict" names `co25` and `co26` (3.21: `co12` and `co13`, the help texts of other messages); `help` has no text for them yet ([#764](https://github.com/OlliL/ZEUS-WEGA/issues/764)).
+
+##### Fixed Bugs
+
+- **cc**, **scc**: a static `int`, `long` or pointer behind a static `char` no longer overlaps the variable in front of it ([#755](https://github.com/OlliL/ZEUS-WEGA/issues/755)).
+- **cc**, **scc**: a string constant used as a condition is true (`if (p && "abc")`; 3.21: false; [#555](https://github.com/OlliL/ZEUS-WEGA/issues/555)).
+- **cc**, **scc**: `f() >= 0` and `f() < 0` with an unsigned `f` call the function (3.21: the call was left out).
+- **delta**: without TZ the date of a delta is in the time zone of the system (3.21: always EST, 5 hours west of Greenwich).
+- **sld**: variables without a value that fill a segment to its last byte (two arrays of 32768 bytes) are spread over two segments; in 3.21 the program ended with a memory fault.
+
+##### Known Limitations
+
+- **cc**, **scc**: `t[n] = *p` with structures stops the compiler with "rbusy: register to be made busy not found on rslist" when `p` is a register variable; in rare cases `*q = *p++` does so too ([#760](https://github.com/OlliL/ZEUS-WEGA/issues/760)). Declare `p` without `register`.
+- **cc**, **scc**: the compiler never ends when a structure has a union or enum member with the name of a structure declared behind it (`struct a { union { int q; } v; }; struct v { ... } v;`), as `v` in `<s.out.h>` ([#761](https://github.com/OlliL/ZEUS-WEGA/issues/761)).
+  Give one of them another name.
+- **delta**, **get**: when the names of the files come from the standard input (`-`), an empty line ends the list: the files behind it are left out without a message ([#621](https://github.com/OlliL/ZEUS-WEGA/issues/621)).
+- (ZEUS only) **get**, **prs**: without TZ they reckon with summer time even when the kernel is set to have none ([#763](https://github.com/OlliL/ZEUS-WEGA/issues/763)). Set TZ.
+- (ZEUS only) **lp_nf**: the title page has no large letters, the title stands in repeated lines, as with text_nf ([#762](https://github.com/OlliL/ZEUS-WEGA/issues/762)).
+
+#### common/lib
+
+##### New Features
+
+- **libc** `setkey`, `encrypt`: `setkey` is back, and `encrypt` has a second argument again: 0 encrypts, any other value decrypts. A program written for the `encrypt` of 3.21, with one argument, must be changed.
+
+##### Changed Behaviour
+
+- **libscreen** `getkey`: the key `h` comes back as itself; cursor left is only the backspace key (3.21: `h` too). vls and vnews still move with `h`.
+
+##### Fixed Bugs
+
+- **libc** `malloc` (segmented): a block that just fills the memory fetched for it no longer damages the list of the blocks; in 3.21 the program could end with a memory fault at a later `malloc`. Non-segmented programs still have the fault ([#815](https://github.com/OlliL/ZEUS-WEGA/issues/815)).
+
+#### common/uts
+
+##### Fixed Bugs
+
+- **kernel**: a segmented program with separate code and data (`sld -i`) can be started while it is already running: its data now goes into its own memory. In 3.21 the data of the second start was read while the memory management
+  still had the segments of the program that started it.
+
+### zeus: src/zeus, the sources only ZEUS has
+
+#### zeus/uts
+
+##### Changed Behaviour
+
+- **kernel**, disk driver `md`: the drives are served in turn, one transfer at a time.
+
+##### Fixed Bugs
+
+- **kernel**, disk driver `md`: reading or writing on a drive that does not exist gives an error; in 3.21 it was reported as done ([#714](https://github.com/OlliL/ZEUS-WEGA/issues/714)).
+
+##### Known Limitations
+
+- **kernel**, disk driver `md`: when the numbers of the drives have a gap (0 and 2), or after the message "md: unexpected intrpt", a transfer can wait until the next one for the same drive comes ([#766](https://github.com/OlliL/ZEUS-WEGA/issues/766)).
+
+### wega: src/wega, the sources only WEGA has
+
+#### wega/man
+
+##### Changed Behaviour
+
+- **crypt**(3): describes `setkey` and the second argument of `encrypt` again.
 
 ## 3.21
 
@@ -181,9 +373,9 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **clear** (new): clears the screen of the terminal.
 - **code**: the option `-o` shows the codes in octal.
 - **codgen**, **scodgen**: Fortran functions with several entries (`-F`); functions with up to 119 parameters (WEGA 3.1: 10); more room for the names of a source file.
-- **cparse**, **scparse**: string constants of up to 800 bytes (WEGA 3.1: 512); three times the room for the names of a source file (20000 bytes) and 5000 entries for arrays and structures (WEGA 3.1: 1000); more parameters, local variables and nested loops in a function; `-f` names the source file for the messages.
+- **cparse**, **scparse**: string constants of up to 800 bytes (WEGA 3.1: 512); more parameters, local variables and nested loops in a function; `-f` names the source file for the messages.
 - **cpio**: the option `-h` reads an archive with binary headers from a machine with the other byte order.
-- **cpp**: names differ up to the 64th character (WEGA 3.1: the 8th). Up to 3000 names can be defined (WEGA 3.1: 1000), with 32000 bytes for their texts (WEGA 3.1: 16000).
+- **cpp**: names differ up to the 64th character (WEGA 3.1: the 8th).
 - **ct**: the option `-V` for a Vadic dialer.
 - **cu**: a telephone number may hold the letter `V`, as in `ATDV...`.
 - **datem**: accepts the years from 1970 on (WEGA 3.1: from 1981 on).
@@ -208,7 +400,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **mount**, **umount**, **setmnt**: the table of mounted file systems holds 64 entries (WEGA 3.1: 40).
 - **nroff** `-T300-12`: finds its terminal table (WEGA 3.1 had it as `tab-12` only; `-T-12` still works).
 - **nroff**: the nroff of ZEUS 3.21. The register `.F` (`\n(.F`) gives the name of the input file; the codes SO and SI (016, 017) in the text go to the output; a type behind a tab stop (`.ta 1iR +1i`) no longer
-  counts in the next relative stop; vertical tabs (013) and other control codes in the text are no longer cut ([#563], [#564]). nroffv7 and troffv7 stay in WEGA.
+  counts in the next relative stop; vertical tabs (013) and other control codes in the text are no longer cut ([#563](https://github.com/OlliL/ZEUS-WEGA/issues/563), [#564](https://github.com/OlliL/ZEUS-WEGA/issues/564)). nroffv7 and troffv7 stay in WEGA.
 - **prom** (new): sends an executable file to a PROM programmer, in the Tektronix format: part by part of the size of the PROM (`-l`), each after a question; `-b` splits it into low and high bytes, `-s` and
   `-o` choose segment and beginning, `-d` the device.
 - **slink** (new): links modules to fixed addresses for downloading to other hardware (`-S ADDRESS FILE ...`); a gap in front of a module is filled.
@@ -217,7 +409,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **/usr/lib/tabset** (four new files): the tab settings of the terminals beehive, diablo, teleray and xerox1720, for the entries of termcap that name them (`if=`).
 - **SYS** (new): does system calls (open, creat, read, write, lseek, close) for a machine at the other end of the terminal line.
 - **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA 3.1 was the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`), right codes for the half point sizes
-  ([#439]). In WEGA the one of V7 is still there as troffv7, and the compacted form of mm is not delivered: `-cm` takes the normal one, as in WEGA 3.1.
+  ([#439](https://github.com/OlliL/ZEUS-WEGA/issues/439)). In WEGA the one of V7 is still there as troffv7, and the compacted form of mm is not delivered: `-cm` takes the normal one, as in WEGA 3.1.
 - **/usr/lib/macros**, **/usr/lib/tmac** (new): the macros for OSDD documents (`osdd`, `tmac.osd`), for the output of ptx (`ptx`, `tmac.ptx`).
 - **/usr/src** (new): the sources of local, remote, getfile and putfile with a Makefile, as ZEUS delivers them, to build the programs on another UNIX system.
 - **uuclear**, **uustart** (new, `/usr/lib/uucp`): scripts for the administrator: uuclear empties the logs and removes what was left behind, uustart starts the waiting jobs.
@@ -248,16 +440,16 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - (WEGA only) **cc**, **scc**: the option `-F` is gone, the P8000 has no floating point processor. (ZEUS: it runs `/z/bin/lib/fas` and links libfpc.a and libfp.a.)
 - **ckpacct**: starts a new `/usr/adm/pacct` when the file has 1000 blocks (WEGA 3.1: 800).
 - **codgen**, **scodgen**: a file name as argument is an error; after a fatal error the exit status is 3 (WEGA 3.1: 64).
-- **cparse**, **scparse**: a static variable without an initial value takes no room in the object file any more (it goes to `.bss`).
+- **cparse**, **scparse**: a static variable without an initial value takes no room in the object file any more (it goes to `.bss`); the table for
+  arrays and structures has 950 entries (WEGA 3.1: 1000).
 - **csh**: `setenv` refuses more than 4000 bytes of environment ("Would exceed string limit"); control characters are written as they are (WEGA 3.1: `^X`); a special character in a
   variable of the environment does not end the shell at its start.
 - **cu**: a telephone number is ended with a carriage return (WEGA 3.1: `<`).
-- **df**: is faster: the free blocks and i-nodes come from the super block, only `-f` counts the free list; it no longer needs `/dev/kmem` ([#324]).
+- **df**: is faster: the free blocks and i-nodes come from the super block, only `-f` counts the free list; it no longer needs `/dev/kmem` ([#324](https://github.com/OlliL/ZEUS-WEGA/issues/324)).
 - **dqueuer**: when it dies by a signal it writes this to the log; `xq -s` also removes the copy of a cancelled file.
 - **file**: writes ", not stripped" with a blank behind the comma.
 - **fsck**: when the super block does not name the spacing of the free list, 7 and 102 are taken (WEGA 3.1: 9 and 72); up to 256 blocks in a cylinder.
 - (ZEUS only) **fsdb**, **kdb**, **quot**, **timex**, **ps**, **pstat**, **fsck**, **init**, **xq**, **plzcg**, **LOAD**: name ZEUS, `/zeus` and Z8000 in messages and as default.
-- **get**, **delta**, **prs**: the warning "Inex conflict" names `co25` and `co26` (WEGA 3.1: `co12` and `co13`, the help texts of other messages); `help` has no text for them yet ([#764]).
 - **getty**: with the speeds 0 and 1 the line stays at 300 or 1200 baud for the whole login (WEGA 3.1 changed the speed after the name).
 - **init**: gives no message when a file or program cannot be opened.
 - **lint**: calls its description of the standard library `unix` (WEGA 3.1: `wega`).
@@ -283,66 +475,64 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - (ZEUS only) **units**: knows the disk zd.
 - **uucp**, **uux**, **uuxqt**, **uucico**, **uulog**, **uuname**, **uuclean**: are those of System III with the changes of Zilog, in place of those of BSD; the public directory is `/usr/spool/uucppublic` (WEGA 3.1:
   `/usr/spool/uucp/uucppublic`).
-- **uuxqt**: the commands another system may run stand in `/usr/lib/uucp/L-cmds` (WEGA 3.1: L-cmd; [#43]); `Any` allows all; without the file none is allowed (WEGA 3.1: every one).
+- **uuxqt**: the commands another system may run stand in `/usr/lib/uucp/L-cmds` (WEGA 3.1: L-cmd; [#43](https://github.com/OlliL/ZEUS-WEGA/issues/43)); `Any` allows all; without the file none is allowed (WEGA 3.1: every one).
 - **whodo**: shows the columns of `ps -af` (WEGA 3.1: `ps -a`).
 - **whois**: gives up after 2 seconds when another user has the data base open.
 
 ##### Fixed Bugs
 
 - **acctdusg**: the disk usage of a user with a login name of 8 characters is charged to his user id (WEGA 3.1: to 0).
-- **accton**: an error gives one message, not a second one "accton error::" behind it ([#32]).
+- **accton**: an error gives one message, not a second one "accton error::" behind it ([#32](https://github.com/OlliL/ZEUS-WEGA/issues/32)).
 - **adb**: `F` shows a double number right.
 - **adduser**: an empty answer, or one of several words, no longer ends in a syntax error.
-- **admin**, **get**, **prs**, **rmchg**: the messages about included and excluded deltas appear again ([#449]).
+- **admin**, **get**, **prs**, **rmchg**: the messages about included and excluded deltas appear again ([#449](https://github.com/OlliL/ZEUS-WEGA/issues/449)).
 - **as**: `CASE` statements nested too deeply give an error (WEGA 3.1: memory fault).
 - **cas**: r0 as index or base register and rr0 as base or indirect register are refused, the processor cannot do this; a comment without an end gives an error (WEGA 3.1 ran for ever);
-  an operator with operands of the wrong type no longer crashes the assembler behind its message ([#513]); `^O` of a constant gives the constant ([#554]); a long name of certain lengths
+  an operator with operands of the wrong type no longer crashes the assembler behind its message ([#513](https://github.com/OlliL/ZEUS-WEGA/issues/513)); `^O` of a constant gives the constant ([#554](https://github.com/OlliL/ZEUS-WEGA/issues/554)); a long name of certain lengths
   took one entry too many in the symbol table.
-- **cc**, **scc**: a string constant used as a condition is true (`if (p && "abc")`; WEGA 3.1: false; [#555]); `f() >= 0` and `f() < 0` with an unsigned `f` call the function (WEGA 3.1: the call was left out).
-- **codgen**, **scodgen**: two values were missing when the end of a function was generated ([#190]); a test that could never be true is gone, without a visible effect ([#189]).
+- **codgen**, **scodgen**: two values were missing when the end of a function was generated ([#190](https://github.com/OlliL/ZEUS-WEGA/issues/190)); a test that could never be true is gone, without a visible effect ([#189](https://github.com/OlliL/ZEUS-WEGA/issues/189)).
 - **cparse**, **scparse**: `typedef void NAME;` and `->` behind an array of structures are accepted; an octal constant too large for 16 bits is always a long; a structure that is used
-  but never defined no longer gets members in the symbol table ([#178]); `!` no longer looks at a second operand it does not have ([#153]).
-- **cpp**: the hexadecimal digits a to f in `#if` have the values 10 to 15 (WEGA 3.1: 0 to 5).
-- **cu**: the number of characters it reports after `~%put` and after a diversion is right ([#398]).
-- **df**: notices when it gets no memory ([#353]).
-- **dqueuer**: its handling of the signals SEGV to PIPE takes effect ([#305]).
-- **ed**: no longer reads the beginning of a file once more for nothing ([#4]).
+  but never defined no longer gets members in the symbol table ([#178](https://github.com/OlliL/ZEUS-WEGA/issues/178)); `!` no longer looks at a second operand it does not have ([#153](https://github.com/OlliL/ZEUS-WEGA/issues/153)).
+- **cpp**: the hexadecimal digits a to f in `#if` have the values 10 to 15 (WEGA 3.1: 0 to 5; [#67](https://github.com/OlliL/ZEUS-WEGA/issues/67)).
+- **cu**: the number of characters it reports after `~%put` and after a diversion is right ([#398](https://github.com/OlliL/ZEUS-WEGA/issues/398)).
+- **df**: notices when it gets no memory ([#353](https://github.com/OlliL/ZEUS-WEGA/issues/353)).
+- **dqueuer**: its handling of the signals SEGV to PIPE takes effect ([#305](https://github.com/OlliL/ZEUS-WEGA/issues/305)).
+- **ed**: no longer reads the beginning of a file once more for nothing ([#4](https://github.com/OlliL/ZEUS-WEGA/issues/4)).
 - **ex**, **edit**, **vi**, **view**: clearing a line outside the screen no longer ends in "Internal error: vclreol".
-- **fsck**: also checks and corrects the counts of free blocks and free i-nodes in the super block ([#285]); recognizes a mounted file system reliably ([#284]).
-- **getfile**: the answer of the local system is stored where it belongs, after a refused file and at the end of a file ([#355]).
+- **fsck**: also checks and corrects the counts of free blocks and free i-nodes in the super block ([#285](https://github.com/OlliL/ZEUS-WEGA/issues/285)); recognizes a mounted file system reliably ([#284](https://github.com/OlliL/ZEUS-WEGA/issues/284)).
+- **getfile**: the answer of the local system is stored where it belongs, after a refused file and at the end of a file ([#355](https://github.com/OlliL/ZEUS-WEGA/issues/355)).
 - **gets**: an empty line gives the default from the argument (WEGA 3.1 never wrote it).
 - **init**: a terminal type of up to eight characters fits into TERM.
 - **killall**: ends all processes but the first two (swapper and init) and those of its own group, whatever they are called. The script of WEGA 3.1 mostly ended only cron,
-  update and dqueuer, and with a signal as argument often nothing ([#326]).
+  update and dqueuer, and with a signal as argument often nothing ([#326](https://github.com/OlliL/ZEUS-WEGA/issues/326)).
 - **ld**: loading an archive member and dropping it again no longer damages the search for symbols with long names.
 - **lp_nf**, **text_nf**: spaces at the end of a line are printed, and overstrikes stay on their line.
-- **mkfs**: the count of free blocks no longer includes the block of the root directory ([#244]).
+- **mkfs**: the count of free blocks no longer includes the block of the root directory ([#244](https://github.com/OlliL/ZEUS-WEGA/issues/244)).
 - **more**, **page**: run without a terminal behind the standard error (WEGA 3.1: "Can't reopen stderr for reading").
 - **nq**, **lpr**: each request gets a temporary file with a name of its own.
 - **popt**, **spopt**: a shift by 8 in front of a jump is left as it is; a register that only a call through it uses counts as used; a name of more than 19 characters no longer
-  overwrites the statistics of `-d` ([#78]).
-- **prs**: the keywords of two letters (`:Dt:`, `:DL:`, `:FL:` ...) are replaced by their values, so the default output is right as well ([#446]).
-- **ranlib**: long names are entered in the table of an archive ([#64]).
-- **rm** `-i` without a file: the question for a directory names it ([#65], [#223]).
+  overwrites the statistics of `-d` ([#78](https://github.com/OlliL/ZEUS-WEGA/issues/78)).
+- **prs**: the keywords of two letters (`:Dt:`, `:DL:`, `:FL:` ...) are replaced by their values, so the default output is right as well ([#446](https://github.com/OlliL/ZEUS-WEGA/issues/446)).
+- **ranlib**: long names are entered in the table of an archive ([#64](https://github.com/OlliL/ZEUS-WEGA/issues/64)).
+- **rm** `-i` without a file: the question for a directory names it ([#65](https://github.com/OlliL/ZEUS-WEGA/issues/65), [#223](https://github.com/OlliL/ZEUS-WEGA/issues/223)).
 - **rmchg**, **rmdel**, **cdc**: the owner of the file or of the directory may change the delta of another user (WEGA 3.1: only who owns both).
-- **sld**: long symbol names are counted as in the object file; the list of archive members has 1024 entries (WEGA 3.1: 256), and one too many is an error; a link that gives no segment at all no longer ends with a memory fault.
-- **uucp**, **uux**, **uucico**: a copy into a directory no longer takes away the right to enter the directory ([#403]).
+- **sld**: long symbol names are counted as in the object file; the list of archive members has 512 entries (WEGA 3.1: 256), and one too many is an error; a link that gives no segment at all no longer ends with a memory fault.
+- **uucp**, **uux**, **uucico**: a copy into a directory no longer takes away the right to enter the directory ([#403](https://github.com/OlliL/ZEUS-WEGA/issues/403)).
 - **uuname**: the usage message gives its right name (WEGA 3.1: uunames).
-- **whois**: the message about a wrong field name shows the name ([#562]).
+- **whois**: the message about a wrong field name shows the name ([#562](https://github.com/OlliL/ZEUS-WEGA/issues/562)).
 
 ##### Known Limitations
 
-- **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation and makes no file ([#640]). Make the file first, then `admin -aNAME s.FILE`.
-- **admin**, **cdc**, **delta**, **get**, **prs**, **rmchg**, **rmdel**: when the names of the files come from the standard input (`-`), an empty line ends the list: the files behind it are left out without a message ([#621]).
-- **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596]). With the passes named it works (`-Bdir/ -ap0` for cpp and cparse).
-- **cc**, **scc**: `t[n] = *p` with structures stops the compiler with "rbusy: register to be made busy not found on rslist" when `p` is a register variable; in rare cases `*q = *p++` does so too ([#760]). Declare `p` without `register`.
-- **cc**, **scc**: the compiler never ends when a structure has a union or enum member with the name of a structure declared behind it (`struct a { union { int q; } v; }; struct v { ... } v;`), as `v` in `<s.out.h>` ([#761]). Give one of them another name.
-- **man** `-w`: the path is printed without the `/` behind the directory (`/usr/manman1/ls.1`; [#617]).
-- **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault ([#679]).
-- **su** `-`: for a user whose shell has a path of 14 characters or more, the environment is damaged and the shell may not run ([#613]).
-- (ZEUS only) **troff** `-cm` never ends, and **mmt** calls it so; use `troff -mm` or `mmt -y` ([#682]).
-- **uucico**: after a file was received the line can stand still for minutes, above all when the two sides then change their roles ([#747]).
-- **uuxqt**: a job whose output is to go to `~/` on another system is refused, and with it all jobs that follow in the same run ([#627]).
+- **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation and makes no file ([#640](https://github.com/OlliL/ZEUS-WEGA/issues/640)). Make the file first, then `admin -aNAME s.FILE`.
+- **admin**, **cdc**, **prs**, **rmchg**, **rmdel**: when the names of the files come from the standard input (`-`), an empty line ends the list: the files behind it are left out without a message ([#621](https://github.com/OlliL/ZEUS-WEGA/issues/621)).
+- **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596](https://github.com/OlliL/ZEUS-WEGA/issues/596)). With the passes named it works (`-Bdir/ -ap0` for cpp and cparse).
+- **cc**, **scc**: a static `int`, `long` or pointer without a value, declared behind a static `char` (or an array of `char` with an odd number of elements), can overlap the variable in front of it: setting one changes the other ([#755](https://github.com/OlliL/ZEUS-WEGA/issues/755)). Declare the `char` variables last, or give them an even number of elements.
+- **man** `-w`: the path is printed without the `/` behind the directory (`/usr/manman1/ls.1`; [#617](https://github.com/OlliL/ZEUS-WEGA/issues/617)).
+- **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678](https://github.com/OlliL/ZEUS-WEGA/issues/678)); `.nx` after five nested `.so` ends with a memory fault ([#679](https://github.com/OlliL/ZEUS-WEGA/issues/679)).
+- **su** `-`: for a user whose shell has a path of 14 characters or more, the environment is damaged and the shell may not run ([#613](https://github.com/OlliL/ZEUS-WEGA/issues/613)).
+- (ZEUS only) **troff** `-cm` never ends, and **mmt** calls it so; use `troff -mm` or `mmt -y` ([#682](https://github.com/OlliL/ZEUS-WEGA/issues/682)).
+- **uucico**: after a file was received the line can stand still for minutes, above all when the two sides then change their roles ([#747](https://github.com/OlliL/ZEUS-WEGA/issues/747)).
+- **uuxqt**: a job whose output is to go to `~/` on another system is refused, and with it all jobs that follow in the same run ([#627](https://github.com/OlliL/ZEUS-WEGA/issues/627)).
 
 #### common/lib
 
@@ -350,7 +540,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 - **include** `dial.h`, `sys/signal.h` (new): the declarations for `dial`; the signals, `SIGSEG` and `SIGTRM` are second names of two of them.
 - **libacu** (new; `/usr/acu/acutype`, `/usr/acu/acucap`): the dialers `dial` can use; a program that calls `dial` is linked with `-lacu`.
-- **libc** `calloc`: an element may have up to 65535 bytes (WEGA 3.1: 32767).
+- **libc** `calloc` (non-segmented): an element may have up to 65535 bytes (WEGA 3.1: 32767).
 - **libc** `dial`, `undial` (new): open and close a line to another system, by a telephone number or a direct line from `L-devices`.
 - **libc** `syscon` (new): tells what the machine has: memory, terminals, switches.
 - **libc** `sys_errlist`: three more messages: "Deadlock imminent", "No such segment", "Profiling failed".
@@ -361,26 +551,26 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 - **doprnt.o**, **sdoprnt.o** (`/lib`, linked in front of libc for `%X` in upper case): `_doprnt` takes the same arguments as in libc; WEGA 3.1 wanted a buffer as the third one.
 - **include** `termio.h`: `EXTA` has the value 016 (WEGA 3.1: 017), and 017 is `EXTB`. Both are 19200 baud on the P8000.
+- **libc** `crypt`: `setkey` is gone; `encrypt` has one argument and only encrypts.
 - **libc** `mpx`, and `chkseg` of the segmented library, are gone.
 - **libc** `tzset`: when TZ is not set, the time zone comes from the kernel (WEGA 3.1: always EST, 5 hours west of Greenwich).
 - **libcurses**, `curses.h`: are those of ZEUS 3.21, which are older (4.1cBSD) than those of WEGA 3.1 (4.2BSD). Finished programs are not affected; object files compiled with the old
   `curses.h` must be compiled again before they are linked with the new library.
-- **libscreen** `getkey`: the key `h` comes back as itself; cursor left is only the backspace key (WEGA 3.1: `h` too). vls and vnews still move with `h`.
 - **libz8000**, **slibz8000**: the disassembler library has this name now (WEGA 3.1: libu8000, slibu8000), so it is linked with `-lz8000`. It shows system calls by their
   names in ZEUS. On WEGA the old names stay as hard links to the new files: Makefiles and scripts with `-lu8000` work unchanged.
 
 ##### Fixed Bugs
 
 - **include** `segio.h`: is complete; that of WEGA 3.1 ended in the middle of a comment.
-- **libc** `ulimit`: works; that of WEGA 3.1 called the wrong system calls ([#203]). What it can do on WEGA: see wega/uts.
-- **libcurses**: `printw` takes any number of arguments and prints them right ([#24], [#25]); `subwin` writes no messages of its own ([#26]).
-- **libPW** `repl`: replaces only the character given (WEGA 3.1 replaced others too; [#560]).
+- **libc** `ulimit`: works; that of WEGA 3.1 called the wrong system calls ([#203](https://github.com/OlliL/ZEUS-WEGA/issues/203)). What it can do on WEGA: see wega/uts.
+- **libcurses**: `printw` takes any number of arguments and prints them right ([#24](https://github.com/OlliL/ZEUS-WEGA/issues/24), [#25](https://github.com/OlliL/ZEUS-WEGA/issues/25)); `subwin` writes no messages of its own ([#26](https://github.com/OlliL/ZEUS-WEGA/issues/26)).
+- **libPW** `repl`: replaces only the character given (WEGA 3.1 replaced others too; [#560](https://github.com/OlliL/ZEUS-WEGA/issues/560)).
 
 ##### Known Limitations
 
-- (ZEUS only) **libc** `tzset` when TZ is not set: a zone east of Greenwich reads beside the table of the names and can crash the program ([#586]); with a zone
-  more than 9 hours west of Greenwich the local time is wrong by 65536 seconds ([#632]).
-- **libcurses**: `scanw` stores only the first item ([#602]); a program with `mvscanw` cannot be linked ([#603]); after `delch` the rest of the line may not be drawn ([#601]).
+- (ZEUS only) **libc** `tzset` when TZ is not set: a zone east of Greenwich reads beside the table of the names and can crash the program ([#586](https://github.com/OlliL/ZEUS-WEGA/issues/586)); with a zone
+  more than 9 hours west of Greenwich the local time is wrong by 65536 seconds ([#632](https://github.com/OlliL/ZEUS-WEGA/issues/632)).
+- **libcurses**: `scanw` stores only the first item ([#602](https://github.com/OlliL/ZEUS-WEGA/issues/602)); a program with `mvscanw` cannot be linked ([#603](https://github.com/OlliL/ZEUS-WEGA/issues/603)); after `delch` the rest of the line may not be drawn ([#601](https://github.com/OlliL/ZEUS-WEGA/issues/601)).
 
 #### common/etc
 
@@ -427,20 +617,18 @@ The kernel of WEGA is built from the sources of ZEUS 3.21 now; the devices of th
 
 ##### Fixed Bugs
 
-- **kernel**: a segmented program with separate code and data (`sld -i`) can be started while it is already running: its data now goes into its own memory. In WEGA 3.1
-  the data of the second start was read while the memory management still had the segments of the program that started it.
-- **kernel**: the accounting (`acctcom`) shows how long a command ran; in WEGA 3.1 it was always less than one second ([#727]).
-- **kernel**: idle time and the time of the kernel are no longer exchanged in the figures of `timex` ("cpu idle", "cpu sys") ([#739]).
-- **kernel**: a segmented program with several data segments gets all the memory it needs ([#730]).
-- **kernel**: a signal can no longer stop the system with "proc on q" ([#729]).
-- **kernel**: a full table of timers stops the system with a message; WEGA 3.1 could write behind it ([#738]).
-- **kernel**: a program whose stack grows by an access through a data segment goes on at the right place ([#737]).
+- **kernel**: the accounting (`acctcom`) shows how long a command ran; in WEGA 3.1 it was always less than one second ([#727](https://github.com/OlliL/ZEUS-WEGA/issues/727)).
+- **kernel**: idle time and the time of the kernel are no longer exchanged in the figures of `timex` ("cpu idle", "cpu sys") ([#739](https://github.com/OlliL/ZEUS-WEGA/issues/739)).
+- **kernel**: a segmented program with several data segments gets all the memory it needs ([#730](https://github.com/OlliL/ZEUS-WEGA/issues/730)).
+- **kernel**: a signal can no longer stop the system with "proc on q" ([#729](https://github.com/OlliL/ZEUS-WEGA/issues/729)).
+- **kernel**: a full table of timers stops the system with a message; WEGA 3.1 could write behind it ([#738](https://github.com/OlliL/ZEUS-WEGA/issues/738)).
+- **kernel**: a program whose stack grows by an access through a data segment goes on at the right place ([#737](https://github.com/OlliL/ZEUS-WEGA/issues/737)).
 - **kernel**: in a program of the old format with 64 segments, the last one is no longer taken for the stack.
-- **kernel debugger**: `m m` writes the word as it was typed; WEGA 3.1 wrote its high byte twice ([#732]).
+- **kernel debugger**: `m m` writes the word as it was typed; WEGA 3.1 wrote its high byte twice ([#732](https://github.com/OlliL/ZEUS-WEGA/issues/732)).
 
 ##### Known Limitations
 
-- **include** `sys/param.h`, `sys/user.h`: a program that includes them without `sys/state.h` can stop the C compiler with "state undefined" ([#754]); with `#include <sys/state.h>` in front of `sys/user.h` it compiles.
+- **include** `sys/param.h`, `sys/user.h`: a program that includes them without `sys/state.h` can stop the C compiler with "state undefined" ([#754](https://github.com/OlliL/ZEUS-WEGA/issues/754)); with `#include <sys/state.h>` in front of `sys/user.h` it compiles.
 
 ### zeus: src/zeus, the sources only ZEUS has
 
@@ -493,7 +681,7 @@ All programs here are new. tar, dump, restor and sysgen of WEGA are programs of 
 
 ##### Fixed Bugs
 
-- **sa.mkfs**: the count of free blocks of a new file system is right ([#757]): the first start after an installation no longer stops with "BOOT WEGA (NO SYNC!)" and need not be repeated.
+- **sa.mkfs**: the count of free blocks of a new file system is right ([#757](https://github.com/OlliL/ZEUS-WEGA/issues/757)): the first start after an installation no longer stops with "BOOT WEGA (NO SYNC!)" and need not be repeated.
 
 #### wega/man
 
@@ -519,115 +707,3 @@ All programs here are new. tar, dump, restor and sysgen of WEGA are programs of 
 ## WEGA 3.1 (2026-12-22)
 
 WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
-
-[#4]: https://github.com/OlliL/ZEUS-WEGA/issues/4
-[#24]: https://github.com/OlliL/ZEUS-WEGA/issues/24
-[#25]: https://github.com/OlliL/ZEUS-WEGA/issues/25
-[#26]: https://github.com/OlliL/ZEUS-WEGA/issues/26
-[#32]: https://github.com/OlliL/ZEUS-WEGA/issues/32
-[#43]: https://github.com/OlliL/ZEUS-WEGA/issues/43
-[#54]: https://github.com/OlliL/ZEUS-WEGA/issues/54
-[#64]: https://github.com/OlliL/ZEUS-WEGA/issues/64
-[#65]: https://github.com/OlliL/ZEUS-WEGA/issues/65
-[#78]: https://github.com/OlliL/ZEUS-WEGA/issues/78
-[#150]: https://github.com/OlliL/ZEUS-WEGA/issues/150
-[#153]: https://github.com/OlliL/ZEUS-WEGA/issues/153
-[#154]: https://github.com/OlliL/ZEUS-WEGA/issues/154
-[#178]: https://github.com/OlliL/ZEUS-WEGA/issues/178
-[#187]: https://github.com/OlliL/ZEUS-WEGA/issues/187
-[#189]: https://github.com/OlliL/ZEUS-WEGA/issues/189
-[#190]: https://github.com/OlliL/ZEUS-WEGA/issues/190
-[#203]: https://github.com/OlliL/ZEUS-WEGA/issues/203
-[#223]: https://github.com/OlliL/ZEUS-WEGA/issues/223
-[#244]: https://github.com/OlliL/ZEUS-WEGA/issues/244
-[#284]: https://github.com/OlliL/ZEUS-WEGA/issues/284
-[#285]: https://github.com/OlliL/ZEUS-WEGA/issues/285
-[#305]: https://github.com/OlliL/ZEUS-WEGA/issues/305
-[#322]: https://github.com/OlliL/ZEUS-WEGA/issues/322
-[#324]: https://github.com/OlliL/ZEUS-WEGA/issues/324
-[#326]: https://github.com/OlliL/ZEUS-WEGA/issues/326
-[#351]: https://github.com/OlliL/ZEUS-WEGA/issues/351
-[#353]: https://github.com/OlliL/ZEUS-WEGA/issues/353
-[#355]: https://github.com/OlliL/ZEUS-WEGA/issues/355
-[#383]: https://github.com/OlliL/ZEUS-WEGA/issues/383
-[#398]: https://github.com/OlliL/ZEUS-WEGA/issues/398
-[#403]: https://github.com/OlliL/ZEUS-WEGA/issues/403
-[#439]: https://github.com/OlliL/ZEUS-WEGA/issues/439
-[#440]: https://github.com/OlliL/ZEUS-WEGA/issues/440
-[#441]: https://github.com/OlliL/ZEUS-WEGA/issues/441
-[#446]: https://github.com/OlliL/ZEUS-WEGA/issues/446
-[#449]: https://github.com/OlliL/ZEUS-WEGA/issues/449
-[#451]: https://github.com/OlliL/ZEUS-WEGA/issues/451
-[#459]: https://github.com/OlliL/ZEUS-WEGA/issues/459
-[#497]: https://github.com/OlliL/ZEUS-WEGA/issues/497
-[#501]: https://github.com/OlliL/ZEUS-WEGA/issues/501
-[#510]: https://github.com/OlliL/ZEUS-WEGA/issues/510
-[#513]: https://github.com/OlliL/ZEUS-WEGA/issues/513
-[#522]: https://github.com/OlliL/ZEUS-WEGA/issues/522
-[#523]: https://github.com/OlliL/ZEUS-WEGA/issues/523
-[#524]: https://github.com/OlliL/ZEUS-WEGA/issues/524
-[#525]: https://github.com/OlliL/ZEUS-WEGA/issues/525
-[#526]: https://github.com/OlliL/ZEUS-WEGA/issues/526
-[#527]: https://github.com/OlliL/ZEUS-WEGA/issues/527
-[#528]: https://github.com/OlliL/ZEUS-WEGA/issues/528
-[#529]: https://github.com/OlliL/ZEUS-WEGA/issues/529
-[#530]: https://github.com/OlliL/ZEUS-WEGA/issues/530
-[#531]: https://github.com/OlliL/ZEUS-WEGA/issues/531
-[#533]: https://github.com/OlliL/ZEUS-WEGA/issues/533
-[#534]: https://github.com/OlliL/ZEUS-WEGA/issues/534
-[#535]: https://github.com/OlliL/ZEUS-WEGA/issues/535
-[#536]: https://github.com/OlliL/ZEUS-WEGA/issues/536
-[#537]: https://github.com/OlliL/ZEUS-WEGA/issues/537
-[#540]: https://github.com/OlliL/ZEUS-WEGA/issues/540
-[#543]: https://github.com/OlliL/ZEUS-WEGA/issues/543
-[#544]: https://github.com/OlliL/ZEUS-WEGA/issues/544
-[#545]: https://github.com/OlliL/ZEUS-WEGA/issues/545
-[#546]: https://github.com/OlliL/ZEUS-WEGA/issues/546
-[#547]: https://github.com/OlliL/ZEUS-WEGA/issues/547
-[#548]: https://github.com/OlliL/ZEUS-WEGA/issues/548
-[#549]: https://github.com/OlliL/ZEUS-WEGA/issues/549
-[#550]: https://github.com/OlliL/ZEUS-WEGA/issues/550
-[#551]: https://github.com/OlliL/ZEUS-WEGA/issues/551
-[#552]: https://github.com/OlliL/ZEUS-WEGA/issues/552
-[#553]: https://github.com/OlliL/ZEUS-WEGA/issues/553
-[#554]: https://github.com/OlliL/ZEUS-WEGA/issues/554
-[#555]: https://github.com/OlliL/ZEUS-WEGA/issues/555
-[#560]: https://github.com/OlliL/ZEUS-WEGA/issues/560
-[#561]: https://github.com/OlliL/ZEUS-WEGA/issues/561
-[#562]: https://github.com/OlliL/ZEUS-WEGA/issues/562
-[#563]: https://github.com/OlliL/ZEUS-WEGA/issues/563
-[#564]: https://github.com/OlliL/ZEUS-WEGA/issues/564
-[#565]: https://github.com/OlliL/ZEUS-WEGA/issues/565
-[#586]: https://github.com/OlliL/ZEUS-WEGA/issues/586
-[#591]: https://github.com/OlliL/ZEUS-WEGA/issues/591
-[#596]: https://github.com/OlliL/ZEUS-WEGA/issues/596
-[#601]: https://github.com/OlliL/ZEUS-WEGA/issues/601
-[#602]: https://github.com/OlliL/ZEUS-WEGA/issues/602
-[#603]: https://github.com/OlliL/ZEUS-WEGA/issues/603
-[#609]: https://github.com/OlliL/ZEUS-WEGA/issues/609
-[#610]: https://github.com/OlliL/ZEUS-WEGA/issues/610
-[#613]: https://github.com/OlliL/ZEUS-WEGA/issues/613
-[#617]: https://github.com/OlliL/ZEUS-WEGA/issues/617
-[#621]: https://github.com/OlliL/ZEUS-WEGA/issues/621
-[#627]: https://github.com/OlliL/ZEUS-WEGA/issues/627
-[#632]: https://github.com/OlliL/ZEUS-WEGA/issues/632
-[#640]: https://github.com/OlliL/ZEUS-WEGA/issues/640
-[#678]: https://github.com/OlliL/ZEUS-WEGA/issues/678
-[#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
-[#682]: https://github.com/OlliL/ZEUS-WEGA/issues/682
-[#684]: https://github.com/OlliL/ZEUS-WEGA/issues/684
-[#727]: https://github.com/OlliL/ZEUS-WEGA/issues/727
-[#729]: https://github.com/OlliL/ZEUS-WEGA/issues/729
-[#730]: https://github.com/OlliL/ZEUS-WEGA/issues/730
-[#732]: https://github.com/OlliL/ZEUS-WEGA/issues/732
-[#737]: https://github.com/OlliL/ZEUS-WEGA/issues/737
-[#738]: https://github.com/OlliL/ZEUS-WEGA/issues/738
-[#739]: https://github.com/OlliL/ZEUS-WEGA/issues/739
-[#747]: https://github.com/OlliL/ZEUS-WEGA/issues/747
-[#754]: https://github.com/OlliL/ZEUS-WEGA/issues/754
-[#756]: https://github.com/OlliL/ZEUS-WEGA/issues/756
-[#757]: https://github.com/OlliL/ZEUS-WEGA/issues/757
-[#760]: https://github.com/OlliL/ZEUS-WEGA/issues/760
-[#761]: https://github.com/OlliL/ZEUS-WEGA/issues/761
-[#764]: https://github.com/OlliL/ZEUS-WEGA/issues/764
-[#785]: https://github.com/OlliL/ZEUS-WEGA/issues/785

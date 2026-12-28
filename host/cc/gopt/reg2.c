@@ -115,7 +115,7 @@ void symflags(void)
 void assignreg(int flag)
 {
 	struct quad *q, *last;
-	unsigned *dfptr = 0;	/* host: = 0 (the original: what the frame holds) */
+	unsigned *dfptr = 0;
 
 	gnodes = (struct gnn *)tabzalloc(0, 0, 0);
 	nnodes = 0;
@@ -200,7 +200,8 @@ void include(int flag, struct quad *q, struct quad *last)
 		return;
 	if (flag == 0 && (q->c.w0 == FLOAT || q->c.w0 == DOUBLE))
 		return;
-	if (flag == 0 && q->c.w0 == CHAR)
+	/* only r0 to r7 have a byte part, and a structure is memory */
+	if (flag == 0 && (q->c.w0 == CHAR || q->c.w0 == UCHAR || q->c.w0 == STRTY || q->c.w0 == UNIONTY))
 		return;
 	if (norec((blks[bblockno])->rec)->w12 && norec((blks[bblockno])->rec)->callfnd && q->c.b2 == OANAME) {
 		if (SFISGLOBAL(symtab[q->c.w4].sflags))
@@ -217,7 +218,7 @@ void include(int flag, struct quad *q, struct quad *last)
 	t->q = q;
 	t->x0 = 0;
 	t->blk = bblockno;
-	if (q->c.w0 == LONG || (zflag && ISPTR(q->c.w0)))
+	if (q->c.w0 == LONG || q->c.w0 == ULONG || (zflag && ISPTR(q->c.w0)))
 		t->kind = 2;
 	else
 		t->kind = 1;
@@ -478,7 +479,8 @@ int pickcolor(struct gn *p, int k)
 				if (k == c || (x == 2 && c + 1 == k) || (p->x14 == 2 && k + 1 == c)) {
 					k -= p->x14;
 					if (k < hi) {
-						werror("compiler error: coloring failed");
+						if (rdebug)
+							printf("// coloring failed\n");
 						return -1;
 					}
 					again = 1;
@@ -507,7 +509,7 @@ int findnode(int j, int *px)
 /* the node with the lowest cost is removed from the graph (name from the debug output) */
 void rmnode(void)
 {
-	struct gn *p, *best = 0;	/* host: = 0 (the original: what the frame holds) */
+	struct gn *p, *best = 0;
 	int min, j;
 
 	min = 9999;
@@ -900,7 +902,7 @@ struct quad *ebbtail(int b)
 /* the node number of the quad q: the nodes of equal values share a number (name guessed) */
 int nodeno(struct quad *q)
 {
-	int i, j = 0;	/* host: = 0 (the original: what the frame holds) */
+	int i, j = 0;
 	struct qa *c, *c2;
 
 	c = &q->c;
@@ -930,7 +932,7 @@ int nodeno(struct quad *q)
 /* the quads p and q are in the same extended basic block (name from the message) */
 int insameebbo(struct quad *p, struct quad *q)
 {
-	int i, ip = 0, jq = 0, e1, e2;	/* host: = 0 (the original: what the frame holds) */
+	int i, ip = 0, jq = 0, e1, e2;
 
 	for (i = 0; i < nnodes; i++)
 		if (gnodes[i].q == p) {
@@ -998,7 +1000,7 @@ void prcgraph(void)
 	for (i = 0; i < nnodes; i++) {
 		printf("// node number = %d, ", gnodes[i].x0);
 		propnd(&gnodes[i].q->c);
-		printf("quadno = %X,", (unsigned)(uintptr_t)(gnodes[i].q));
+		printf("line = %d,", gnodes[i].q->pos.line);
 		printf("\n");
 	}
 	for (p = cgraph; p != 0; p = p->link) {

@@ -13,7 +13,7 @@ float f; register long l;
 	struct bf b; register char c; unsigned long u; register struct z4 *y; register unsigned char h; struct z4 x; register double d; register int i;
 	register long v0;
 	struct z4 m; struct bf *bp, bb; long k; double e; int j, a[6]; char s[7];
-	s[j] %= ((((~a[0]) >= s[i]) ? (-(100000L + e)) : (-(-(double)i))) + (c ? ((int)(long)d ? (-d2 / fa[j]) : d1) : ((-1.5) + (double)l)));
+	s[j] /= ((((~a[0]) >= s[i]) ? (-(100000L + e)) : (-(-(double)i))) + (c ? ((int)(long)d ? (-d2 / fa[j]) : d1) : ((-1.5) + (double)l)));
 	*lp <<= (-(((~fi(i, l)) ? *cp++ : i) ? g1.bl : (~la[2])));
 	u1 *= 0;
 	*lp++ /= ((~(long)d) * (((g1.bl * *lp) >> -1) * (-ful(u))));

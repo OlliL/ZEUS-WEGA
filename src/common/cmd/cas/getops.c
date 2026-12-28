@@ -79,6 +79,8 @@ igetexpr()
 		l = igetexpr();
 		return (opcom(l));
 	}
+	error(2, "Unexpected tag in an expression\n");
+	return (mknode1(3, 0L));
 }
 
 /* an expression from the symbol file */
@@ -149,6 +151,8 @@ sgetexpr()
 		l = sgetexpr();
 		return (opcom(l));
 	}
+	error(2, "Unexpected tag in an expression\n");
+	return (mknode1(3, 0L));
 }
 
 /* operand n of an instruction from the intermediate file */
@@ -190,7 +194,7 @@ unsigned char n;
 		break;
 	default:
 		error(2, "Unexpected tag in intermediate file\n");
-		return;
+		ops[n] = mknode1(3, 0L);
 	}
 }
 
@@ -234,5 +238,7 @@ sgetnode()
 		break;
 	default:
 		error(2, "Unexpected tag in symbol file\n");
+		np = mknode1(3, 0L);
 	}
+	return (np);
 }

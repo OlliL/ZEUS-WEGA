@@ -2,6 +2,7 @@
  * ext.c - part of sld (WEGA 3.1), reconstructed from /bin/sld; the code range is in tools/module_ranges.txt.
  */
 
+#include <stdio.h>
 #include "ld.h"
 
 static char sccsid[] = "@[$]ext.c\t3.3  08/30/84 09:08:08 - Zilog Inc";
@@ -14,11 +15,11 @@ int n;
 {
 	register struct p1seg *p;
 
-	if (n > maxblk)
+	if (n < 0 || n >= maxblk)
 		error(2, "Too many pass 1 segment table entries --try -Ap option");
 	if (n > nblks) {
 		while (n > nblks) {
-			p = blktab[++nblks] = (struct p1seg *) calloc(1, 0x36);
+			p = blktab[++nblks] = (struct p1seg *) calloc(1, sizeof (struct p1seg));
 			if (p == 0)
 				error(2, "malloc unable to allocate enough memory");
 		}

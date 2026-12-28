@@ -17,7 +17,7 @@ int	eqline;	/* line where eqn started */
 int	svargc;
 char	**svargv;
 int	eht[100];
-int	ebase0[101];	/* e.h */
+int	ebase[100];
 int	lfont[100];
 int	rfont[100];
 int	eqnreg;	/* register where final string appears */

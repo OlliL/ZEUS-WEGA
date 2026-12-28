@@ -291,9 +291,10 @@ regargs(int tot)
 	t = tot;
 	if (fflag && (last = ftab[fi].b) != -1)
 		first = ftab[fi].a;
-	else
+	else {
+		first = 0;
 		last = nparmtab - 1;
-	first = 0;	/* also behind ftab: every entry starts at 0 (issue #589) */
+	}
 	for (i = last; i >= first; i--) {
 		s = parmtab[i].sym;
 		reg = parmtab[i].reg;
@@ -629,6 +630,11 @@ zzzcode(NODE *p, char c)
 		return;
 	case '0':
 		/* give the registers back that were moved around a call (nxwork 33 and 34) */
+		if ((p->in.op == MOD || p->in.op == ASG MOD) && nsave && p->in.left->tn.rval != R4) {
+			/* the value goes back into rr4: the remainder takes the place of the quotient */
+			printf("\n\tldl\trr6,rr4");
+			remin6 = 1;
+		}
 		while (nsave) {
 			int m, k;
 
@@ -787,11 +793,12 @@ zzzcode(NODE *p, char c)
 		rg = getlr(p, '1');
 		rn = rg->tn.rval;
 		name = rnames[rn];
-		k2 = szty(rg->in.type) == 2 ? LONG : INT;
-		cls = rclass(rg->in.type, -1);
+		cls = n2 == 4 ? RCPAIR : rclass(rg->in.type, -1);	/* as allocreg() */
+		k2 = cls == RCPAIR ? LONG : INT;
 		rp2 = rfind(rn, cls);
-		if (rp2)	/* the original writes through a null pointer (data byte 3, inside sccsid of reader3.c) */
-			rp2->busy = 1;
+		if (!rp2)
+			cerror("zzzcode : can't find %d on rslist\n", rn);
+		rp2->busy = 1;
 		if (n2 <= 4) {
 			tmp = 0;
 			if (r2->in.op == ICON) {
@@ -839,7 +846,8 @@ zzzcode(NODE *p, char c)
 				if (!ISPTR(u->in.type))
 					u->in.type = INCREF(u->in.type);
 			}
-			if (!tshape(u, STAREG)) {
+			/* tmp, the copy of u, counts as a use of its register */
+			if (u->in.op != REG || !istreg(u->tn.rval) || regshared(u->tn.rval, u->in.type, tmp ? 2 : 1)) {
 				if (!tmp)
 					tmp = tcopy(u);
 				order(u, STAREG);
@@ -1227,13 +1235,13 @@ oregput(NODE *p)
 #endif
 	if (p->tn.rval == FP) {
 #ifdef SEG
-		if ((p->in.sname == symtab0 && (unsigned)(int)p->tn.lval <= 0xFF) ||
-		    (p->in.sname == fpsym1 && (unsigned)(int)(p->tn.lval + maxoff) <= 0xFF)) {
+		if ((p->in.sname == symtab0 && (unsigned long)p->tn.lval <= 0xFF) ||
+		    (p->in.sname == fpsym1 && (unsigned long)(p->tn.lval + maxoff) <= 0xFF)) {
 			bar++;
 			putchar('|');
 		} else if (p->in.sname == 0) {
 			/* ZEUS 3.21: a frame operand without symbol is relative to _stkseg too */
-			if ((unsigned)(int)(p->tn.lval + maxoff) <= 0xFF) {
+			if ((unsigned long)(p->tn.lval + maxoff) <= 0xFF) {
 				bar++;
 				putchar('|');
 			}

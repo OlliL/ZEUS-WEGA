@@ -23,6 +23,14 @@ FIXED = [
     '-o t d.o d.o', '-o t a.o', '-u _nosuch -o t d.o', '-e nosuch -o t d.o', '-bt 0x100 -bd 0x200 -bb 0x300 -o t d.o',
 ]
 
+# names of more than 8 characters with -u and -e, names of libraries, addresses that are none, an output called l.out, text over 64 KB
+LONG = '_a_very_long_symbol_name_here_for_testing'
+MORE = [
+    '-u %s -o t c.o b.o u.o' % LONG, '-e %s -o t c.o b.o u.o' % LONG, '-u _a_name_that_nothing_defines -o t d.o', '-u _' + 'n' * 130 + ' -o t d.o', '-o t d.o -labcdefghi',
+    '-o t d.o -labcdefghij', '-o t d.o -labcdefghijk', '-o t d.o -l' + 'x' * 70, '-o l.out d.o', 'd.o', '-t 08 -o t d.o', '-t 70000 -o t d.o', '-t -5 -o t d.o',
+    '-t 0xfffg -o t d.o', '-v d.o -o t d.o', '-b 0xff80 -o t d.o', '-i -bt 0xff00 -o t /lib/crt0.o a.o b.o u.o -lc',
+]
+
 
 def rnd(n, seed):
     random.seed(seed)

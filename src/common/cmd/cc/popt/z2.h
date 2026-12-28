@@ -86,7 +86,7 @@
 #define LSIZE	512
 #define LABHS	127
 #define OPHS	73
-#define NREGS	50
+#define NREGS	48
 
 struct node {
 	char op;
@@ -114,11 +114,10 @@ extern int keepcmt;	/* -l flag: keep the / *~~ lines */
 extern int nchange;
 extern char debug;
 extern char flag136a;
-extern char regs[NREGS][32];
-#define NRT1	48	/* the regs[] of the two operands of the instruction looked at */
-#define NRT2	49
-#define RT1 regs[NRT1]
-#define RT2 regs[NRT2]
+extern char regs[NREGS][32];	/* a longer value is not remembered */
+extern char opnd[2][LSIZE];	/* the operands of the instruction looked at */
+#define RT1 opnd[0]
+#define RT2 opnd[1]
 
 /* statistics */
 extern int nbrbr, nrevbr, nskip, nrlab, nxjump, ncomj, ncmot, loopiv, nsob;
@@ -179,6 +178,7 @@ char conval[64];
 char ccloc[64];
 char line[LSIZE];
 char regs[NREGS][32];
+char opnd[2][LSIZE];
 int nchange;
 int iaftbr;
 int loopiv;
@@ -206,4 +206,3 @@ struct node first;
 struct optab *ophash[OPHS];
 int keepcmt;
 char _sobuf[512];
-struct node *rmnode;

@@ -14,6 +14,7 @@ CANDIDATES = {'host': 'host/cc/gopt/gopt'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 120
+HOST_KNOWN = {x: 'the debug output names the bytes of the tables, whose pointers are longer on the host' for x in ('z1_1_c', 'z1_1_c_seg')}
 
 
 def generate(g):

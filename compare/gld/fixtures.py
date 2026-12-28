@@ -29,6 +29,18 @@ OWN = [
 OWNUNDEF = ['-o t', '', '-t', 'cutlib.a', 'h1.o cutlib.a', 'sub']
 
 
+# trees/gldrel (ldtrees.py, setup_rel): relative and short references (issue #113), long names in a table of contents (#111), rejected members before
+# the first object (#112), a big section (#114), -L with an l, o or e in it (#110)
+OK = 'expect: exit 0'
+REL = [
+    ('r1.o r2.o', OK), ('r2.o r1.o', OK), ('r1.o far.o r2.o', 'expect: output contains "relativ adress(12) to large"'),
+    ('r1.o rd.o', 'expect: output contains "to another segment"'), ('si.o', OK), ('si.o si.o', OK), ('far.o si.o', 'expect: output contains "offset too large"'),
+    ('ri.o', 'expect: output contains "relative address of another section"'), ('m.o liblong.a', OK), ('liblong.a m.o', 'expect: exit 4'),
+    ('liblong.a', 'expect: output contains "nothing to load"'), ('liblong.a liblong.a m.o liblong.a', OK), ('big.o', OK), ('big.o big.o -w', OK),
+    ('m.o -L/usr/lib -L./nodir -L/z/bin/lib liblong.a', OK), ('-L/usr/lib -L/foo -o t m.o liblong.a', OK),
+]
+
+
 def rnd_gld(n, seed):
     random.seed(seed)
     objs = ['gx1.o', 'gx2.o', 'gx3.o', 'gx4.o', 'a2.o', 'b.o', 'c.o', 'd.o', 'e.o', 'f.o', 'u.o']

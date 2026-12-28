@@ -16,6 +16,5 @@ z /bin/scc -O -c -DINET -DSEG -Ih/v -Ih/c stack.c || exit 2
 z /bin/sld -X -i -e start -Mt16 + netinet.o + -Mt17 + netmbuf.o netsock.o + -Mb19 + netmbuf.o + -o stack \
 	/lib/scrt0.o stack.o netproc.o netinet.o netsock.o netmbuf.o ttynet.o /lib/slibc.a 2>&1 | grep -v 'redefined in archive'
 [ -f stack ] || exit 2
-python3 "$here/reorder.py" stack
 Z8K_SYSMODE=1; export Z8K_SYSMODE
 z ./stack

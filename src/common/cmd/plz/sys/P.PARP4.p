@@ -23,6 +23,7 @@ TYPE
   PPOBJ ^POBJ
 
 EXTERNAL
+  badobj OBJ
   beginleft PROCEDURE
   endleft PROCEDURE
   copyleft PROCEDURE
@@ -177,7 +178,7 @@ GLOBAL
               IF tok <> RPAR THEN next FI
             FI
           FI
-          parm := parm^.link
+          IF parm <> NIL THEN parm := parm^.link FI
         OD
         next
       FI
@@ -239,7 +240,7 @@ GLOBAL
       t2, w, w, w := expr(t)
       IF nerrors = nerr THEN
         IF t2 <> NIL THEN
-          IF t2 <> POBJ 1 THEN
+          IF t2 <> #badobj THEN
             IF compatible(t2, t) = 1 THEN
               struct, p1, p2 := isstruct
               IF struct = 1 THEN dropcode(p1, p2) FI

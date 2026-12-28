@@ -371,7 +371,7 @@ chktype( pt1, pt2 ) register ATYPE *pt1, *pt2; {
 	if( pt1->aty == ENUMTY ) pt1->aty =  INT;
 	if( pt2->aty == ENUMTY ) pt2->aty = INT;
 
-	if( (t=BTYPE(pt1->aty)==STRTY) || t==UNIONTY ){
+	if( (t=BTYPE(pt1->aty))==STRTY || t==UNIONTY ){
 		return( pt1->aty!=pt2->aty || pt1->extra!=pt2->extra );
 		}
 

@@ -2,6 +2,7 @@
  * printname.c - part of sld (WEGA 3.1), reconstructed from /bin/sld; the code range is in tools/module_ranges.txt.
  */
 
+#include <stdio.h>
 #include "ld.h"
 
 static char sccsid[] = "@[$]printname.c\t2.2  08/30/84 09:17:36 - Zilog Inc";
@@ -38,12 +39,12 @@ char *p;
 	while (n-- != 0) {
 		if (*q == 0)
 			break;
-		putchar(*q);
+		putc(*q, stderr);
 		k++;
 		q++;
 	}
 	if (flag) {
-		printf("...");
+		fprintf(stderr, "...");
 		k += 3;
 	}
 	return k;

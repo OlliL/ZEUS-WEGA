@@ -83,10 +83,8 @@ void chd2(void)
 
 void ptail(void)
 {
-	if(!pflag && fout == NULL) {	/* host: no %% before the end: fprintf(0) of WEGA faults (issue #570) */
-		signal(SIGSEGV, SIG_DFL);
-		raise(SIGSEGV);
-		}
+	if(!lgatflg)
+		error("No %%%% in the specification");
 	if(!pflag)
 		ratfor ? rtail() : ctail();
 	pflag = 1;

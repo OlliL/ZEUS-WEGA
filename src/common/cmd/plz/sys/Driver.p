@@ -13,7 +13,7 @@ EXTERNAL
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Driver.p%T1.1 11/05/81 10:36:15 - Zilog, Inc.%00'
-  argline ARRAY [101 BYTE]
+  argline ARRAY [1025 BYTE]
 
 GLOBAL
 
@@ -22,9 +22,8 @@ GLOBAL
   LOCAL
     i WORD
     p PB
-    n BYTE
-    n1 BYTE
-    u1 ARRAY [4 BYTE]
+    n WORD
+    n1 WORD
   ENTRY
     i := 0
     n := 0
@@ -39,7 +38,7 @@ GLOBAL
       FI
       DO
         IF p^ = 0 THEN EXIT FI
-        IF n >= %64 THEN EXIT FROM lab1 FI
+        IF n >= 1024 THEN EXIT FROM lab1 FI
         argline[n] := p^
         n += 1
         p := INC p

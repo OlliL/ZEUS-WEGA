@@ -1,5 +1,5 @@
 /*
- * ldm.c - part of sld (WEGA 3.1), reconstructed from /bin/sld; the code range is in tools/module_ranges.txt.
+ * ldm.c - part of sld: the options of the memory layout (-M, -R, -Ms) and the layout: which section goes into which segment
  */
 
 #include <stdio.h>
@@ -11,26 +11,57 @@
 #include <fcntl.h>
 #include <stdarg.h>
 #include <errno.h>
+#include <ctype.h>
 #include <sys/stat.h>
 #include "ld.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]ldm.c\t3.10  08/07/84 21:27:09 - Zilog Inc";
-int16_t np2new = -1;
+static char sccsid[] __attribute__((unused)) = "@[$]ldm.c\t3.11  01/21/85 11:03:38 - Zilog Inc";
 
-/* scan_m_opt: scan a -M option (memory layout) and fill the segment lists (0x3c16..0x410c of /bin/sld) */
-void scan_m_opt(char *s, int16_t *ip, int argc)
+static char resv[128];		/* the segments of -R */
+static char used[128];		/* the segment numbers given out */
+
+/* number: the value of the number s (0x...: hexadecimal, 0...: octal) into *vp; 0 when it is none or has more than 16 bits */
+int16_t number(char *s, uint16_t *vp)
+{
+	register int16_t c;
+	int16_t base;
+	int32_t n;
+
+	base = 10;
+	if (*s == '0') {
+		base = 8;
+		if (s[1] == 'x' || s[1] == 'X') {
+			base = 16;
+			s += 2;
+		}
+	}
+	n = 0;
+	do {
+		c = *s++;
+		if (c >= '0' && c <= '9')
+			c -= '0';
+		else if ((c |= 0x20) >= 'a' && c <= 'f')
+			c -= 'a' - 10;
+		else
+			return 0;
+		if (c >= base || (n = n * base + c) > 0xffffL)
+			return 0;
+	} while (*s);
+	*vp = n;
+	return 1;
+}
+
+/* scan_m_opt: a -M option (s: from the M on): the segment of the sections that follow, or of the files between + and +; *ip is the index
+   of the argument, curarg points to the next one */
+void scan_m_opt(char *s, int *ip, int argc)
 {
 	char *p;
 	char type;
 	char digs[4];
-	char *fmt;
-	int16_t j;
 	int16_t k;
 	int16_t m;
 	int16_t v;
 	int16_t w = 0;
-	char *q;
-	int val;
 
 	if (s[1] <= '9' && s[1] >= '0') {
 		type = 'a';
@@ -40,32 +71,18 @@ void scan_m_opt(char *s, int16_t *ip, int argc)
 		type = s[1];
 		mcnt++;
 	}
-	if (s[k] == 0)
+	if (type == 0 || s[k] == 0)
 		error(2, "usage error: -%s", s);
-	j = k;
-	while (s[j] <= '9') {
-		if (s[j] < '0')
-			break;
-		j++;
-	}
-	if (s[j] != 0 && s[j] != ':')
-		error(2, "usage error: -%s", s);
-	m = 0;
-	while (s[k] <= '9') {
-		if (s[k] < '0' || m >= 3)
-			break;
-		digs[m] = s[k];
-		k++;
-		m++;
-	}
+	for (m = 0; m < 3 && s[k] >= '0' && s[k] <= '9'; m++)
+		digs[m] = s[k++];
 	digs[m] = 0;
+	if (m == 0 || (s[k] != 0 && s[k] != ':'))
+		error(2, "usage error: -%s", s);
 	v = atoi(digs);
 	if (zflag && v == 127)
 		error(2, "segment number in illegal range with %d", v);
-	if (v < 0 || v > 127)
+	if (v > 127)
 		error(2, "segment number out of range with %d", v);
-	if (v > maxseg)
-		maxseg = v;
 	if (s[k] == ':') {
 		secspec++;
 		k++;
@@ -85,284 +102,184 @@ void scan_m_opt(char *s, int16_t *ip, int argc)
 		default:
 			error(2, "-%s: invalid section selector (must be t, d or b)", s);
 		}
-		if (s[k] == 't' || s[k] == 'b') {
-			if (secflg[v][w] != 0)
-				error(2, "-%s: section already specified", s);
-			else {
-				secflg[v][w] = s[k];
-				k++;
-			}
-		} else
+		if (s[k] != 't' && s[k] != 'b')
 			error(2, "-%s: invalid location selector (must be t or b)", s);
-		if (s[k] == 0) {
-			s = *curarg++;
+		if (secflg[v][w] != 0)
+			error(2, "-%s: section already specified", s);
+		secflg[v][w] = s[k++];
+		p = s + k;
+		if (*p == 0) {
+			if (*ip + 1 >= argc)
+				error(2, "-%s: arg missing", s);
+			p = *curarg++;
 			(*ip)++;
-			k = 0;
 		}
-		fmt = "%o%c";
-		if (s[k] != '0')
-			fmt = "%d%c";
-		else {
-			k++;
-			if ((s[k] | 0x20) == 'x') {
-				k++;
-				fmt = "%x%c";
-			}
-		}
-		if (s[k] != 0) {
-			if (scan_addr(s + k, fmt, &val) != 1)
-				error(2, "-%s: bad offset", s);
-			secorg[v][w] = (uint16_t)val;
-		}
-	} else if (s[k] != 0)
-		error(2, "-%s: usage error", s);
-	p = *curarg;
-	if (p[0] == '+') {
+		if (!number(p, &secorg[v][w]))
+			error(2, "-%s: bad offset", s);
+	}
+	if (*ip + 1 < argc && **curarg == '+') {
 		if (type == 's')
 			error(2, "invalid -Ms option ");
 		curarg++;
-		p = *curarg;
 		(*ip)++;
-		while (p && p[0] != '+') {	/* the null pointer behind the arguments */
-			if (*ip >= argc)
-				break;
-			q = strrchr(p, '/');
-			if (q) {
-				q++;
-				p = q;
-			}
-			mlist_add(type, p, v);
-			(*ip)++;
+		while (*ip + 1 < argc && **curarg != '+') {
+			p = strrchr(*curarg, '/');
+			mlist_add(type, p ? p + 1 : *curarg, v);
 			curarg++;
-			p = *curarg;
+			(*ip)++;
 		}
-		if (*ip == argc || p == 0)
+		if (*ip + 1 >= argc)
 			error(2, "no closing + for M file list");
-		(*ip)++;
 		curarg++;
-	} else {
-		switch (type) {
-		case 't':
-			tseg = v;
-			break;
-		case 'd':
-			dseg = v;
-			break;
-		case 'b':
-			bseg = v;
-			break;
-		case 'a':
-			if (iflag)
-				dseg = bseg = v + 1;
-			else
-				dseg = bseg = v;
-			tseg = v;
-			if (dseg > maxseg)
-				maxseg = dseg;
-			break;
-		case 's':
-			if (zflag)
-				error(2, "cannot use -Ms option after -z");
-			resv_seg(v, 's');
-			break;
-		default:
-			error(2, "%c illegal type for M; not s, t,d or b", type);
-		}
+		(*ip)++;
+		return;
 	}
-}
-
-
-/* mlist_add: add an entry to the -M list, in order (0x410c..0x42f8 of /bin/sld) */
-void mlist_add(char c, char *y, int16_t x)
-{
-	int16_t i;
-	int16_t prev;
-	int16_t k;
-	int16_t r;
-
-	if (mlcnt == 0x32)
-		error(2, "-M list overflow, maximum number is %d", 0x32);
-	i = mlhead;
-	prev = 0;
-	cmpmode = 1;
-	for (k = 0; k < mlcnt; k++) {
-		r = eq(y, mlist[i].mname);
-		if (r < 0)
-			continue;
-		if (r == 0)
-			goto attr;
-		prev = i;
-		i = mlist[i].mnext;
-	}
-	if (i != mlhead || k != 0)
-		goto insmid;
-	mlist[mlcnt].mnext = mlhead;
-	mlhead = mlcnt;
-	goto newent;
-insmid:
-	mlist[mlcnt].mnext = mlist[prev].mnext;
-	mlist[prev].mnext = mlcnt;
-newent:
-	k = mlcnt;
-	mlcnt++;
-	mlist[k].mname = y;
-	mlist[k].mbss = -1;
-	mlist[k].mdata = -1;
-	mlist[k].mtext = -1;
-attr:
-	if (c == 0x61 || c == 0x74)
-		mlist[k].mtext = x;
-	if (c == 0x61 || c == 0x64)
-		mlist[k].mdata = x;
-	if (c == 0x61 || c == 0x62)
-		mlist[k].mbss = x;
-	cmpmode = 0;
-}
-
-/* resv_seg: reserve a segment number given with an option (0x42f8..0x4444 of /bin/sld) */
-void resv_seg(int16_t x, char c)
-{
-	if (x < 0 || x >= 0x80)
-		error(2, "reserved segment is out of range with %d", x);
-	if (x > maxseg)
-		maxseg = x;
-	switch (c) {
-	case 'r':
-		if (reslist[x].res == 0x07d0) {
-			error(0, "warning: stack seg has been moved because seg is reserved");
-			stksegn = -1;
-		}
-		reslist[x].res = 0x03e8;
+	switch (type) {
+	case 't':
+		tseg = v;
+		break;
+	case 'd':
+		dseg = v;
+		break;
+	case 'b':
+		bseg = v;
+		break;
+	case 'a':
+		tseg = v;
+		if (iflag && ++v > (zflag ? 126 : 127))
+			error(2, "segment number out of range with %d", v);
+		dseg = bseg = v;
 		break;
 	case 's':
-		if (stksegn > -1)
-			reslist[stksegn].res = -1;
-		if (reslist[x].res == 0x03e8) {
-			error(0, "warning: stack seg has been moved because seg is reserved");
-			stksegn = -1;
-		} else {
-			reslist[x].res = 0x07d0;
-			stksegn = x;
-		}
+		if (zflag)
+			error(2, "cannot use -Ms option after -z");
+		resv_seg(v, 's');
 		break;
-	case 'M':
-		if (reslist[x].res == 0x07d0) {
-			error(0, "warning: stack seg has been moved because seg is reserved");
-			stksegn = -1;
-		}
-		reslist[x].res = 0x01f4;
-		break;
+	default:
+		error(2, "%c illegal type for M; not s, t,d or b", type);
 	}
 }
 
-/* copy_leafname: copy the leaf name of a path (0x4444..0x44e6 of /bin/sld) */
-void copy_leafname(char *s, char *d)
+/* mlist_add: the segment x for the sections c of the file y (-M with + +) */
+void mlist_add(char c, char *y, int16_t x)
 {
-	int16_t k;
-	int16_t last;
-	int16_t n;
+	register struct mlist *m;
 
-	k = 0;
-	last = -1;
-	while (s[k] != 0) {
-		if (s[k] == 0x2f)
-			last = k;
-		k++;
+	m = find_file(y);
+	if (m == 0) {
+		if (mlcnt >= NMLIST)
+			error(2, "-M list overflow, maximum number is %d", NMLIST);
+		m = &mlist[mlcnt++];
+		m->mname = y;
+		m->mtext = m->mdata = m->mbss = -1;
 	}
-	n = k - last - 15;
-	if (n > 0)
-		k = k - n;
-	last++;
-	n = 0;
-	while (last < k) {
-		d[n] = s[last];
-		n++;
-		last++;
-	}
-	d[n] = 0;
+	if (c == 'a' || c == 't')
+		m->mtext = x;
+	if (c == 'a' || c == 'd')
+		m->mdata = x;
+	if (c == 'a' || c == 'b')
+		m->mbss = x;
 }
 
-/* middle: end of pass one: define _etext, _edata, _end, lay out the sections (0x44e6..0x4968 of /bin/sld) */
+/* find_file: the entry of the file name in the list of -M, 0 when there is none */
+struct mlist *find_file(char *name)
+{
+	register struct mlist *m;
+
+	for (m = mlist; m < &mlist[mlcnt]; m++)
+		if (strncmp(m->mname, name, 14) == 0)
+			return m;
+	return 0;
+}
+
+/* resv_seg: the segment x is reserved: r for -R, s for the stack */
+void resv_seg(int16_t x, char c)
+{
+	if (x < 0 || x > 127)
+		error(2, "reserved segment is out of range with %d", x);
+	if (c == 'r')
+		resv[x] = 1;
+	else
+		stksegn = x;
+	if (stksegn >= 0 && resv[stksegn]) {
+		error(0, "warning: stack seg has been moved because seg is reserved");
+		stksegn = -1;
+	}
+}
+
+/* middle: end of pass one: the common symbols, the layout, _etext, _edata, _end, _stkseg and the values of all symbols */
 void middle(void)
 {
 	register struct p1seg *blk;
 	register struct p2seg *a;
 	register struct symbol *ep;
-	uint32_t t4;
-	uint32_t t8;
+	uint32_t total;
+	uint32_t size;
 	struct symbol *end;
-	int16_t flg;
-	struct p1seg *blk2;
 	int16_t i;
+	int16_t j;
 
-	flg = 0;
+	if (nblk == 0) {
+		filname = 0;
+		error(2, "nothing to load");
+	}
 	p_etext = *slookup("_etext");
 	p_edata = *slookup("_edata");
 	p_end = *slookup("_end");
 	p_stkseg = *slookup("_stkseg");
-	if (p_stkseg == 0) {
-		if (stksegn > -1)
-			error(1, "warning: _stkseg undefined");
-		else
-			stksegn = -2;
-	} else {
-		if (!nrflag && !iflag && stksegn == -1 && mcnt < 2 && !zflag)
-			stksegn = -3;
-		else if (rflag)
-			stksegn = -3;
-	}
 	end = table16_entry(symindex);
 	if (!rflag) {
-		ep = table16_entry(0);
-		while (ep < end) {
+		for (ep = table16_entry(0); ep < end; ep = next_entry(ep)) {
 			if (ep->stype == ' ' && ep->svalue == 0 && ep != p_end && ep != p_edata && ep != p_etext && ep != p_stkseg) {
 				rflag++;
 				dflag = 0;
 				break;
 			}
-			ep = next_entry(ep);
 		}
 	}
+	if (p_stkseg == 0) {
+		if (stksegn > -1)
+			error(0, "warning: _stkseg undefined");
+		else
+			stksegn = NOSTACK;
+	} else if (rflag || (!nrflag && !iflag && stksegn == -1 && mcnt < 2 && !zflag))
+		stksegn = LASTSEG;
 	if (rflag) {
 		Oflag = 0;
 		sflag = 0;
 		secspec = 0;
-		for (i = 0; i < 128; i++) {
-			for (t8 = 0; t8 < 4; t8++)
-				secflg[i][(int16_t)t8] = 0;
-		}
+		for (i = 0; i < 128; i++)
+			for (j = 0; j < 4; j++)
+				secflg[i][j] = 0;
 	}
-	comsize = 0;
-	if (dflag == 0 && rflag)
-		goto dolayout;
-	ep = table16_entry(0);
-	while (ep < end) {
-		if (ep->stype == ' ') {
-			t8 = ep->svalue & 0xffff;
-			if (t8 != 0) {
-				t8 = (t8 + 1) & 0xfffe;
-				t4 = comsize + t8;
-				if (t4 > 0xfffeL || flg == 0) {
-					if (nblk >= maxblk)
-						error(2, "pass one segment table overflow -- Try -Ap option");
-					comsize = 0;
-					t4 = t8;
-					blk2 = get_block(nblk++);
-					blk2->bssnext = -1;
-					blk2->s_code = 0;
-					blk2->s_data = 0;
-					blk2->nboff = bseg;
-					flg++;
-				}
-				ep->sseg = nblk - 1;
-				ep->svalue = comsize;
-				ep->stype = '%';
-				get_block(nblk - 1)->s_bss = (int16_t)(comsize = t4);
+	if (dflag || !rflag) {
+		blk = 0;
+		total = 0;
+		for (ep = table16_entry(0); ep < end; ep = next_entry(ep)) {
+			if (ep->stype != ' ')
+				continue;
+			size = ep->svalue & 0xffff;
+			if (size == 0)
+				continue;
+			size = (size + 1) & 0x1fffeL;
+			if (size > SEGMAX)
+				error(2, "common symbol too large");
+			if (blk == 0 || total + size > SEGMAX) {
+				if (nblk >= maxblk)
+					error(2, "pass one segment table overflow -- Try -Ap option");
+				blk = get_block(nblk++);
+				blk->s_code = 0;
+				blk->s_data = 0;
+				blk->ncoff = blk->ndoff = blk->nboff = bseg;
+				total = 0;
 			}
+			ep->sseg = nblk - 1;
+			ep->svalue = total;
+			ep->stype = '%';
+			total += size;
+			blk->s_bss = total;
 		}
-		ep = next_entry(ep);
 	}
-dolayout:
 	lay_out();
 	if (dflag || !rflag) {
 		ldrsym(p_etext, 0x22);
@@ -372,601 +289,468 @@ dolayout:
 			ldrsym(p_stkseg, 0x21);
 	}
 	nundef = 0;
-	ep = table16_entry(0);
-	while (ep < end) {
-		if (ep != p_etext && ep != p_edata && ep != p_end && ep != p_stkseg) {
-			switch (ep->stype) {
-			case 0x20:
-				if (arflag)
-					break;
-				errlev |= 1;
-				if (ep->svalue)
-					break;
-				if (nundef == 0)
-					printf("Undefined:\n");
-				nundef++;
-				put_name(ep->sname);
-				putchar(10);
+	for (ep = table16_entry(0); ep < end; ep = next_entry(ep)) {
+		if (ep == p_etext || ep == p_edata || ep == p_end || ep == p_stkseg)
+			continue;
+		switch (ep->stype) {
+		case 0x20:
+			if (arflag)
 				break;
-			case 0x22:
-				a = (blk = get_block(ep->sseg))->ncode;
-				ep->svalue = (int32_t)((uint32_t)(uint16_t)((uint16_t)ep->svalue + blk->ncoff + a->torig) + ((uint32_t)(int32_t)a->segno << 24));
-				ep->sseg = a->segidx;
+			errlev |= 1;
+			if (ep->svalue)
 				break;
-			case 0x23:
-				a = (blk = get_block(ep->sseg))->ndata;
-				ep->svalue = (int32_t)((uint32_t)(uint16_t)((uint16_t)ep->svalue + blk->ndoff + a->dorig) + ((uint32_t)(int32_t)a->segno << 24));
-				ep->sseg = a->segidx;
-				break;
-			case 0x25:
-				ep->stype = '$';
-			/* fall through */
-			case 0x24:
-				a = (blk = get_block(ep->sseg))->nbss;
-				ep->svalue = (int32_t)((uint32_t)(uint16_t)((uint16_t)ep->svalue + blk->nboff + a->borig) + ((uint32_t)(int32_t)a->segno << 24));
-				ep->sseg = a->segidx;
-				break;
-			}
+			if (nundef == 0)
+				fprintf(stderr, "Undefined:\n");
+			nundef++;
+			put_name(ep->sname);
+			putc('\n', stderr);
+			break;
+		case 0x22:
+			blk = get_block(ep->sseg);
+			a = blk->ncode;
+			ep->svalue = SEGADDR(a, (uint16_t)ep->svalue + blk->ncoff + a->torig);
+			ep->sseg = a->segidx;
+			break;
+		case 0x23:
+			blk = get_block(ep->sseg);
+			a = blk->ndata;
+			ep->svalue = SEGADDR(a, (uint16_t)ep->svalue + blk->ndoff + a->dorig);
+			ep->sseg = a->segidx;
+			break;
+		case 0x25:
+			ep->stype = '$';
+		/* fall through */
+		case 0x24:
+			blk = get_block(ep->sseg);
+			a = blk->nbss;
+			ep->svalue = SEGADDR(a, (uint16_t)ep->svalue + blk->nboff + a->borig);
+			ep->sseg = a->segidx;
+			break;
 		}
-		ep = next_entry(ep);
 	}
 	if (sflag || xflag)
 		symbytes = 0;
 	nsymf = (uint16_t)symbytes >> 4;
 }
 
-/* alloc_resv: allocate the reserved segments (0x4968..0x4a16 of /bin/sld) */
-int16_t alloc_resv(struct p2seg *q, int16_t *p, int16_t x, int16_t *res)
-{
-	int16_t lcl;
+/*
+ * The layout. Every section of an object has a segment it is meant for (its home: tseg, dseg, bseg when the object was read). The
+ * sections of a home go into one segment, text, data, bss, as long as they fit (with -i text apart from data and bss); what does
+ * not fit goes into further segments. The first segment of a home has its number, the further ones get the lowest free numbers.
+ */
 
-	if (zflag && x == 0x7f) {
-		(*p)++;
-		return 0;
+/* new_seg: a new entry of the segment table of the output */
+struct p2seg *new_seg(int16_t home)
+{
+	register struct p2seg *p;
+
+	if (np2seg >= NP2SEG)
+		error(2, "Pass 2 segment table overflow");
+	p = &p2tab[np2seg++];
+	p->home = home;
+	p->segno = -1;
+	p->tfirst = p->tlast = p->dfirst = p->dlast = -1;
+	return p;
+}
+
+/* find_seg: the segment for a section of the kind bit (ATEXT, ADATA, ABSS) with size bytes: the first one of the home with room. Data go behind the
+   last text only as long as the home has no other data; bss go behind data. */
+struct p2seg *find_seg(int16_t bit, uint16_t size, int16_t home)
+{
+	register struct p2seg *p;
+	struct p2seg *last;
+	int with;
+
+	last = 0;
+	with = bit == ABSS ? ABSS | ADATA : bit;
+	if (bit != ATEXT && !iflag) {
+		for (p = p2tab; p < &p2tab[np2seg]; p++) {
+			if (p->home != home)
+				continue;
+			if (p->atr & ADATA) {
+				last = 0;
+				break;
+			}
+			if (p->atr & ATEXT)
+				last = p;
+		}
 	}
-	q = table32_entry(np2seg);
-	if (np2seg++ > 0x100)
-		error(2, "pass2 segment table overflow");
-	if (reslist[x].res == 0x0bb8)
-		q->atr |= 8;
-	else
-		q->atr = 4;
-	lcl = 1;
-	*res = alloc_segment(q, p, 0, 0x72, &lcl);
+	for (p = p2tab; p < &p2tab[np2seg]; p++)
+		if (p->home == home && ((p->atr & with) || p == last)
+		    && size <= SEGMAX - (uint16_t)(p->s_code + p->s_data + p->s_bss))
+			return p;
+	return new_seg(home);
+}
+
+/* free_seg: the lowest free segment number */
+int16_t free_seg(void)
+{
+	register int16_t i;
+
+	for (i = 0; i < 128; i++)
+		if (!used[i])
+			return i;
+	error(2, "No more segments");
 	return 0;
 }
 
-/* lay_out: assign the segments and addresses of all sections (the big layout routine) (0x4a16..0x5a2c of /bin/sld) */
+/* set_num: the entry p gets the segment number n */
+void set_num(struct p2seg *p, int16_t n)
+{
+	p->segno = p->segidx = n;
+	used[n] = 1;
+}
+
+/* number_segs: the segment numbers, and the segments of -R and of the stack */
+void number_segs(void)
+{
+	register struct p2seg *p;
+	register int16_t i;
+	struct p2seg *end;
+	struct p2seg *head[128];
+
+	end = &p2tab[np2seg];
+	for (i = 0; i < 128; i++)
+		head[i] = 0;
+	for (p = p2tab; p < end; p++)
+		if (head[p->home] == 0) {
+			head[p->home] = p;
+			if (!resv[p->home])
+				set_num(p, p->home);
+		}
+	for (i = 0; i < 128; i++)
+		if (resv[i]) {
+			p = new_seg(-1);
+			p->atr = ABSS;
+			set_num(p, i);
+		}
+	if (stksegn >= 0) {
+		if (used[stksegn])
+			head[stksegn]->atr |= ASTACK;
+		else if (!(zflag && stksegn == 127)) {
+			p = new_seg(-1);
+			p->atr = ASTACK;
+			set_num(p, stksegn);
+		} else
+			used[stksegn] = 1;
+	}
+	for (i = 0; i < 128; i++)
+		if (resv[i] && head[i]) {
+			set_num(head[i], free_seg());
+			head[i]->moved = 1;
+			error(0, "warning: image in seg %d has been moved to seg %d because of -R; origins are reset", i, head[i]->segidx);
+		}
+	for (i = 0; i < 128; i++)
+		for (p = p2tab; p < end; p++)
+			if (p->home == i && p->segno == -1)
+				set_num(p, free_seg());
+	if (stksegn == -1 || stksegn == LASTSEG) {
+		for (i = 127; i > 0 && !used[i]; i--)
+			;
+		if (stksegn == -1) {
+			p = new_seg(-1);
+			p->atr = ASTACK;
+			set_num(p, i < 127 ? i + 1 : free_seg());
+			i = p->segidx;
+		}
+		stksegn = i;
+	}
+}
+
+/* get_flags: the letters (t, b) of the options for the addresses of the sections of p into fl; an error when a section with an
+   address does not fit into one segment */
+void get_flags(struct p2seg *p, char *fl)
+{
+	register struct p2seg *q;
+	register char *f;
+	register int16_t j;
+	int16_t seen;
+
+	for (j = 0; j < 4; j++)
+		fl[j] = 0;
+	if (p->moved)
+		return;
+	f = secflg[p->home];
+	seen = 0;
+	for (q = p2tab; q < p; q++)
+		if (q->home == p->home)
+			seen |= q->had;
+	for (j = 1; j < 4; j++) {
+		if (!f[j] || !(p->had & (1 << (j - 1))))
+			continue;
+		if (seen & (1 << (j - 1)))
+			error(2, "overflow in offset segment %d, %s section", p->home, secnam[j]);
+		fl[j] = f[j];
+	}
+	if (f[0] && (!iflag || (p->had & ATEXT) || !(seen & ATEXT))) {
+		if (seen)
+			error(2, "overflow in offset segment %d, %s section", p->home, secnam[0]);
+		fl[0] = f[0];
+		for (j = 1; j < 4; j++)
+			if (fl[j]) {
+				fprintf(stderr, "%s: warning, -%c overrides -%c%c\n", pname, fl[0], fl[j], *secnam[j]);
+				fl[j] = 0;
+			}
+	}
+}
+
+/* origin: the start of size bytes placed with the letter c (t: they end at most at org, b: they start at org) */
+int32_t origin(char c, uint16_t org, int32_t size, int16_t j, int16_t seg)
+{
+	int32_t r;
+
+	if (c == 't') {
+		r = org & 0xff00;
+		if (r != org)
+			fprintf(stderr, "%s: warning, top address of %s in segment %d relocated to 0x%x\n", pname, secnam[j], seg, (uint16_t)r);
+		if (size > r) {
+			error(1, "top address of %s in segment %d too low", secnam[j], seg);
+			return 0;
+		}
+		return (r - size) & 0xff00;
+	}
+	r = ((int32_t)org + 255) & 0x1ff00L;
+	if (r > 0xff00) {
+		error(1, "bottom address of %s in segment %d too high", secnam[j], seg);
+		return 0;
+	}
+	if (r != org)
+		fprintf(stderr, "%s: warning, bottom address of %s in segment %d relocated to 0x%x\n", pname, secnam[j], seg, (uint16_t)r);
+	return r;
+}
+
+/* fill_page: the end of a section up to the end of its page of 256 bytes; the last word of a segment stays free */
+int32_t fill_page(int32_t end)
+{
+	if (end > SEGMAX)
+		return end;
+	end = (end + 255) & 0x1ff00L;
+	return end > SEGMAX ? SEGMAX : end;
+}
+
+/* place_sec: the addresses of the sections of p. The last section and those with a top address are filled up to a multiple of 256. A section
+   that overlaps another one gets an entry of its own with the same segment number: an overlay. */
+void place_sec(struct p2seg *p)
+{
+	register int16_t j;
+	register int16_t i;
+	struct p2seg *q;
+	char fl[4];
+	int32_t start[4];
+	int32_t end[4];
+	int32_t size;
+	int32_t next;
+	int16_t last;
+
+	get_flags(p, fl);
+	start[1] = end[1] = (uint16_t)p->s_code;
+	start[2] = end[2] = (uint16_t)p->s_data;
+	start[3] = end[3] = (uint16_t)p->s_bss;
+	next = 0;
+	if (fl[0])
+		next = origin(fl[0], secorg[p->home][0], end[1] + end[2] + end[3], 0, p->segidx);
+	last = 0;
+	for (j = 1; j < 4; j++) {
+		q = p;
+		size = end[j];
+		start[j] = end[j] = next;
+		if (size == 0)
+			continue;
+		if (fl[0]) {
+			fl[j] = fl[0];		/* the first section has the address */
+			fl[0] = 0;
+		} else if (fl[j]) {
+			if (fl[j] == 't')
+				size = (size + 255) & 0x1ff00L;
+			start[j] = origin(fl[j], secorg[p->home][j], size, j, p->segidx);
+		}
+		end[j] = start[j] + size;
+		for (i = 1; i < j; i++)
+			if (start[j] < end[i] && end[j] > start[i]) {
+				fprintf(stderr, "%s: warning, %s and %s overlap in segment %d - creating overlay segment\n", pname, secnam[i], secnam[j], p->segidx);
+				start[j] = (start[j] + 255) & 0x1ff00L;
+				end[j] = start[j] + size;
+				if (!rflag)
+					end[j] = fill_page(end[j]);
+				q = split_seg(p, j, (int16_t)start[j], (int16_t)(end[j] - start[j]));
+				Oflag++;
+				break;
+			}
+		if (end[j] > SEGMAX)
+			error(1, "%s area wrap around", secnam[j]);
+		if (q == p) {
+			next = end[j];
+			if (last == 0 || end[j] > end[last])
+				last = j;
+			if (fl[j]) {
+				p->atr |= AORG << (j - 1);
+				(&p->segno)[j] = high_byte((int16_t)start[j]);
+			}
+		} else
+			start[j] = end[j] = next;
+	}
+	if (last && !rflag)
+		end[last] = fill_page(end[last]);
+	p->torig = start[1];
+	p->s_code = end[1] - start[1];
+	p->dorig = start[2];
+	p->s_data = end[2] - start[2];
+	p->borig = start[3];
+	p->s_bss = end[3] - start[3];
+}
+
+/* split_seg: the section j (2: data, 3: bss) of p into an entry of its own with the origin org and size bytes */
+struct p2seg *split_seg(struct p2seg *p, int16_t j, int16_t org, int16_t size)
+{
+	register struct p2seg *q;
+	register struct p1seg *blk;
+	register int16_t i;
+
+	q = new_seg(p->home);
+	q->segno = q->segidx = p->segidx;
+	q->moved = 1;
+	if (j == 2) {
+		q->dorig = org;
+		q->s_data = size;
+		q->s_doff = high_byte(org);
+		q->atr = ADATA | (AORG << 1);
+		p->atr &= ~ADATA;
+		q->dfirst = p->dfirst;
+		p->dfirst = -1;
+	} else {
+		q->borig = org;
+		q->s_bss = size;
+		q->s_boff = high_byte(org);
+		q->atr = ABSS | (AORG << 2);
+		p->atr &= ~ABSS;
+	}
+	for (i = 0; i < nblk; i++) {
+		blk = get_block(i);
+		if (j == 2 && blk->ndata == p)
+			blk->ndata = q;
+		if (j == 3 && blk->nbss == p)
+			blk->nbss = q;
+	}
+	return q;
+}
+
+/* seg_of: the segment for the symbols of an empty section with the given home */
+struct p2seg *seg_of(int16_t home)
+{
+	register struct p2seg *p;
+
+	for (p = p2tab; p < &p2tab[np2seg]; p++)
+		if (p->home == home)
+			return p;
+	return p2head;
+}
+
+/* lay_out: the segments, their numbers, the addresses, the sizes of the output */
 void lay_out(void)
 {
 	register struct p1seg *blk;
-	register struct p1seg *cur;
 	register struct p2seg *p;
-	int16_t max;
-	struct p2seg *l1 = 0;
-	struct p2seg *l2;
-	int16_t cnt;
-	int16_t k;
-	int16_t i;
-	int16_t delta;
-	int16_t j;
-	int16_t q;
-	struct p2seg *e;
-	int16_t swapped;
-
-	lastb = 0;
-	lastt = 0;
-	lastd = 0;
-	p2tail = 0;
-	p2head = 0;
-	np2seg = 0;
-	for (k = 1; k < 4; k++) {
-		for (i = 0; i < nblk; i++) {
-			blk = get_block(i);
-			if (blk->s_code && k == 1) {
-				blk->ncode = ins_block(2, blk->s_code, reslist[blk->ncoff].txtptr, i, blk->ncoff);
-				blk->ncoff = blk->ncode->s_code;
-				blk->ncode->s_code += blk->s_code;
-				tsize += (uint16_t)blk->s_code;
-				blk->ncode->atr |= 1;
-			}
-			if (blk->s_data && k == 2) {
-				if (reslist[blk->ndoff].bssptr > -1)
-					blk->ndata = ins_block(3, blk->s_data, reslist[blk->ndoff].bssptr - 0x4b0, i, blk->ndoff);
-				else
-					blk->ndata = ins_block(3, blk->s_data, reslist[blk->ndoff].datptr, i, blk->ndoff);
-				blk->ndoff = blk->ndata->s_data;
-				blk->ndata->s_data += blk->s_data;
-				dsize += (uint16_t)blk->s_data;
-				blk->ndata->atr |= 2;
-			}
-			if (blk->s_bss && k == 3) {
-				if (reslist[blk->nboff].bssptr > 0x4af)
-					blk->nbss = ins_block(4, blk->s_bss, reslist[blk->nboff].bssptr - 0x4b0, i, blk->nboff);
-				else
-					blk->nbss = ins_block(4, blk->s_bss, reslist[blk->nboff].bssptr, i, blk->nboff);
-				blk->nboff = blk->nbss->s_bss;
-				blk->nbss->s_bss += blk->s_bss;
-				bsize += (uint16_t)blk->s_bss;
-				blk->nbss->atr |= 4;
-			}
-		}
-	}
-	if (stksegn >= 0 && stksegn < 128) {
-		l1 = (struct p2seg *)0x7f00ffff;
-		l2 = (struct p2seg *)0x7f00ffff;
-		i = reslist[stksegn].txtptr;
-		if (i != -1)
-			l1 = (get_block(i))->ncode;
-		else {
-			i = reslist[stksegn].datptr;
-			if (i != -1)
-				l1 = (get_block(i))->ndata;
-			else {
-				i = reslist[stksegn].bssptr;
-				if (i != -1)
-					l1 = (get_block(i))->nbss;
-			}
-		}
-		if (l2 == l1)
-			reslist[stksegn].res = 3000;
-	}
-	p2head = 0;
-	max = maxseg;
-	cnt = 0;
-	k = 0;
-	while (k <= max) {
-		if (reslist[k].res > 500)
-			if (reslist[k].res != 2000) {
-				alloc_resv(l1, &cnt, k, &delta);
-				cnt--;
-				if (!(reslist[k].txtptr == -1 && reslist[k].datptr == -1 && reslist[k].bssptr == -1)) {
-					for (j = 0; j < 128; j++) {
-						if (reslist[j].txtptr == -1 && reslist[j].datptr == -1 && reslist[j].bssptr == -1 && reslist[j].res == -1) {
-							error(0, "warning: image in seg %d has been moved to seg %d because of -R; origins are reset", k, j);
-							reslist[j].txtptr = reslist[k].txtptr;
-							reslist[j].datptr = reslist[k].datptr;
-							reslist[j].bssptr = reslist[k].bssptr;
-							reslist[j].res = 500;
-							reslist[k].txtptr = -1;
-							reslist[k].datptr = -1;
-							reslist[k].bssptr = -1;
-							if (j > maxseg)
-								maxseg = j;
-							break;
-						}
-					}
-				}
-			}
-		k++;
-		cnt++;
-	}
-	max = maxseg;
-	k = 0;
-	cnt = 0;
-	for (; k <= max; k++) {
-		if (reslist[k].res == 100 || reslist[k].res == 50 || (reslist[k].res == -1 && reslist[k].txtptr < 0 && reslist[k].datptr < 0 && (reslist[k].bssptr < 0 || reslist[k].bssptr > 0x4af))) {
-			cnt++;
-			continue;
-		}
-		if (reslist[k].res == 1000 || reslist[k].res == 3000) {
-			cnt++;
-			continue;
-		}
-		if ((i = reslist[k].txtptr) != -1)
-			l1 = (get_block(i))->ncode;
-		else if ((i = reslist[k].datptr) != -1)
-			l1 = (get_block(i))->ndata;
-		else if ((i = reslist[k].bssptr) != -1)
-			l1 = (get_block(i))->nbss;
-		else
-			continue;
-		dsplf = 0;
-		bsplf = 0;
-		place_sec(l1, cnt);
-		if (reslist[k].txtptr > -1) {
-			lastt = l1;
-			if (*(char *)l1 == -1) {
-				q = 1;
-				delta = alloc_segment(l1, &cnt, 0, 't', &q);
-			}
-			if (!rflag) {
-				if ((placekd == 1 && (l1->torig & 0xff)) || secflg[cnt - 1][1] == 't')
-					delta = 0x100 - (l1->s_code & 0xff);
-				else if (placekd == 1)
-					delta = 0x100 - ((l1->torig - (l1->torig & 0xff00) + l1->s_code) & 0xff);
-				else
-					delta = 0;
-				if (placekd == 1 && (uint16_t)l1->s_code > 0xff00)
-					delta = delta - 2;
-			} else
-				delta = 0;
-			tsize += delta;
-			l1->s_code += delta;
-			if (l1->segno == stksegn)
-				l1->atr |= 8;
-			while ((i = (cur = get_block(i))->xtnext) > -1) {
-				if (l1 != (get_block(i))->ncode) {
-					if (secflg[k][1])
-						error(2, "overflow in offset segment %d, %s section\n", cnt - 1, secnam[1]);
-					l1 = (get_block(i))->ncode;
-					l1->torig = 0;
-					lastt = l1;
-					place_sec(l1, cnt);
-					q = i;
-					delta = alloc_segment(l1, &cnt, 1, 't', &q);
-					if (l1->s_bss + l1->s_data) {
-						reslist[q].bssptr = reslist[k].bssptr;
-						reslist[q].datptr = reslist[k].datptr;
-						reslist[k].bssptr = -1;
-						reslist[k].datptr = -1;
-					}
-					cur->xtnext = -1;
-					if (placekd == 1) {
-						tsize += delta;
-						l1->s_code += delta;
-					} else if (placekd == 2) {
-						dsize += delta;
-						l1->s_data += delta;
-					} else if (placekd == 3) {
-						bsize += delta;
-						l1->s_bss += delta;
-					}
-				}
-			}
-		}
-		if (reslist[k].datptr > -1) {
-			i = reslist[k].datptr;
-			blk = get_block(i);
-			l2 = blk->ndata;
-			if (dsplf) {
-				l1 = dsplseg;
-				blk->ndata = l1;
-				cnt--;
-			} else
-				l1 = l2;
-			lastd = l1;
-			if (*(char *)l1 == -1) {
-				q = 1;
-				delta = alloc_segment(l1, &cnt, 0, 'd', &q);
-			}
-			if (!rflag) {
-				if ((placekd == 2 && (l1->dorig & 0xff) == 0) || secflg[cnt - 1][2] == 't')
-					delta = 0x100 - (l1->s_data & 0xff);
-				else if (placekd == 2)
-					delta = 0x100 - ((l1->dorig - (l1->dorig & 0xff00) + l1->s_data) & 0xff);
-				else
-					delta = 0;
-				if (placekd == 2 && (uint16_t)(l1->s_code + l1->s_data) > 0xff00)
-					delta = delta - 2;
-			} else
-				delta = 0;
-			dsize += delta;
-			l1->s_data += delta;
-			if (l1->segno == stksegn)
-				l1->atr |= 8;
-			while ((i = (cur = get_block(i))->datnext) > -1) {
-				blk = get_block(i);
-				if (l2 != blk->ndata) {
-					if (secflg[k][2])
-						error(2, "overflow in offset segment %d, %s section\n", cnt - 1, secnam[2]);
-					l1 = (get_block(i))->ndata;
-					l1->dorig = 0;
-					place_sec(l1, cnt);
-					lastd = l1;
-					q = i;
-					delta = alloc_segment(l1, &cnt, 1, 'd', &q);
-					cur->datnext = -1;
-					if (placekd == 2) {
-						dsize += delta;
-						l1->s_data += delta;
-					} else {
-						reslist[q].bssptr = reslist[k].bssptr;
-						reslist[k].bssptr = -1;
-						bsize += delta;
-						l1->s_bss += delta;
-					}
-					l2 = l1;
-				} else
-					blk->ndata = l1;
-			}
-		}
-		if (reslist[k].bssptr > -1 && reslist[k].bssptr < 0x4b0) {
-			i = reslist[k].bssptr;
-			blk = get_block(i);
-			l2 = blk->nbss;
-			if (bsplf) {
-				l1 = bsplseg;
-				blk->nbss = l1;
-				cnt--;
-			} else
-				l1 = l2;
-			lastb = l1;
-			if (*(char *)l1 == -1) {
-				q = 1;
-				delta = alloc_segment(l1, &cnt, 0, 'b', &q);
-			}
-			if (!rflag) {
-				if ((placekd == 3 && (l1->borig & 0xff) == 0) || secflg[cnt - 1][3] == 't')
-					delta = 0x100 - (l1->s_bss & 0xff);
-				else if (placekd == 3)
-					delta = 0x100 - ((l1->borig - (l1->borig & 0xff00) + l1->s_bss) & 0xff);
-				else
-					delta = 0;
-				if (placekd == 3 && (uint16_t)(l1->s_code + l1->s_data + l1->s_bss) > 0xff00)
-					delta = delta - 2;
-			} else
-				delta = 0;
-			bsize += delta;
-			l1->s_bss += delta;
-			if (l1->segno == stksegn)
-				l1->atr |= 8;
-			while ((i = (cur = get_block(i))->bssnext) > -1) {
-				blk = get_block(i);
-				if (l2 != blk->nbss) {
-					if (secflg[k][3])
-						error(2, "overflow in offset segment %d, %s section\n", cnt - 1, secnam[3]);
-					l1 = (get_block(i))->nbss;
-					l1->borig = l1->dorig + l1->s_data;
-					lastb = l1;
-					if (*(char *)l1 == -1) {
-						q = i;
-						delta = alloc_segment(l1, &cnt, 1, 'b', &q);
-						cur->bssnext = -1;
-						bsize += delta;
-						l1->s_bss += delta;
-					}
-					l2 = l1;
-				} else
-					blk->nbss = l1;
-			}
-		}
-		if (reslist[k].bssptr > 0x4af)
-			reslist[k].bssptr = -1;
-	}
-	if (stksegn == -1) {
-		l1 = table32_entry(np2seg);
-		if (np2seg++ > 0x100)
-			error(2, "pass2 segment table overflow");
-		maxseg++;
-		l1->atr = 8;
-		q = 1;
-		delta = alloc_segment(l1, &cnt, 0, 's', &q);
-		stksegn = cnt - 1;
-	}
-	if (p2tail != p2head) {
-		do {
-			swapped = 0;
-			p = p2head;
-			e = p->nxt;
-			do {
-				if (e->segno < p->segno) {
-					swapped = 1;
-					list_move_after(p, e);
-				}
-				p = e;
-				e = e->nxt;
-			} while (p != p2tail);
-		} while (swapped);
-	}
-}
-
-
-/* ins_block: insert a block into the segment list (0x5a2c..0x5eec of /bin/sld) */
-struct p2seg *ins_block(int16_t kind, uint16_t size, int16_t blk, int16_t val, int16_t idx)
-{
-	register struct p2seg *s = 0;
-	register struct p1seg *b;
-	int16_t prev = 0;
-	int16_t tmp;
-
-	if (blk > -1) {
-		while (blk != -1) {
-			prev = blk;
-			switch (kind) {
-			case 2:
-				s = (b = get_block(blk))->ncode;
-				blk = b->xtnext;
-				break;
-			case 3:
-				if (reslist[idx].bssptr > 0x4af) {
-					s = (get_block(blk))->ncode;
-					blk = -1;
-					reslist[idx].bssptr = -1;
-				} else {
-					s = (b = get_block(blk))->ndata;
-					blk = b->datnext;
-				}
-				break;
-			case 4:
-				if (reslist[idx].bssptr > 0x4af) {
-					s = (get_block(blk))->ncode;
-					blk = -1;
-					reslist[idx].bssptr = -1;
-				} else {
-					s = (b = get_block(blk))->nbss;
-					blk = b->bssnext;
-				}
-				break;
-			}
-			if (size <= (uint16_t)(0xfffe - (s->s_code + s->s_data + s->s_bss))) {
-				switch (kind) {
-				case 2:
-					blk = prev;
-					while ((b = get_block(blk))->ncode == s) {
-						if (b->xtnext == -1)
-							break;
-						prev = blk;
-						blk = (get_block(blk))->xtnext;
-					}
-					if ((get_block(blk))->ncode == s)
-						prev = blk;
-					tmp = (b = get_block(prev))->xtnext;
-					b->xtnext = val;
-					(get_block(val))->xtnext = tmp;
-					return s;
-				case 4:
-					goto gotblk;
-				setdat:
-					reslist[idx].datptr = val;
-					return s;
-				case 3:
-					if (reslist[idx].datptr == -1)
-						goto setdat;
-					blk = prev;
-					while ((b = get_block(blk))->ndata == s) {
-						if (b->datnext == -1)
-							break;
-						prev = blk;
-						blk = (get_block(blk))->datnext;
-					}
-					if ((get_block(blk))->ndata == s)
-						prev = blk;
-					tmp = (b = get_block(prev))->datnext;
-					b->datnext = val;
-					(get_block(val))->datnext = tmp;
-					return s;
-				}
-				return s;
-			}
-		}
-	}
-	if (kind == 4) {
-		blk = reslist[idx].datptr;
-		while (blk > -1) {
-			s = (b = get_block(blk))->ndata;
-			blk = b->datnext;
-			if (size <= (uint16_t)(0xfffe - (s->s_code + s->s_data + s->s_bss)))
-				goto gotblk;
-		}
-	}
-	if (np2seg < 0x100) {
-		np2new++;
-		switch (kind) {
-		case 2:
-			reslist[idx].bssptr = val + 0x4b0;
-			if (reslist[idx].txtptr < 0)
-				reslist[idx].txtptr = val;
-			else
-				(get_block(prev))->xtnext = val;
-			break;
-		case 3:
-			if (reslist[idx].datptr < 0)
-				reslist[idx].datptr = val;
-			else
-				(get_block(prev))->datnext = val;
-			break;
-		case 4:
-			if (reslist[idx].bssptr < 0 || reslist[idx].bssptr > 0x4af)
-				reslist[idx].bssptr = val;
-			else
-				(get_block(prev))->bssnext = val;
-			break;
-		}
-		if (p2head == 0) {
-			p2tail = p2tab;
-			p2head = p2tab;
-			np2seg++;
-			*(char *)p2head = 0xff;
-			return (struct p2seg *)p2head;
-		}
-		s = table32_entry(np2seg++);
-		*(char *)s = 0xff;
-		return s;
-	} else
-		error(2, "pass two segment table overflow");
-gotblk:
-	if (reslist[idx].bssptr == -1) {
-		reslist[idx].bssptr = val;
-		return s;
-	}
-	tmp = (b = get_block(prev))->bssnext;
-	b->bssnext = val;
-	(get_block(val))->bssnext = tmp;
-	return s;
-}
-
-
-
-/* alloc_segment: allocate the next free segment number (0x5eec..0x60f0 of /bin/sld) */
-int16_t alloc_segment(struct p2seg *rec, int16_t *pidx, int16_t a, char b, int16_t *q)
-{
-	register int16_t sum;
 	register int16_t i;
+	struct p2seg **tail;
+	int16_t h;
+	int16_t n;
 
-	if (a) {
-		for (i = 0; i < 128; i++) {
-			if (reslist[i].txtptr == -1 && reslist[i].datptr == -1 && reslist[i].bssptr == -1 && reslist[i].res == -1) {
-				rec->segidx = i;
-				rec->segno = i;
-				switch (b) {
-				case 't':
-					reslist[i].txtptr = *q;
-					break;
-				case 'd':
-					reslist[i].datptr = *q;
-					break;
-				case 'b':
-					reslist[i].bssptr = *q;
-					break;
-				}
-				if (i > maxseg)
-					maxseg = i;
-				reslist[i].res = 100;
-				*q = i;
-				break;
+	np2seg = 0;
+	for (i = 0; i < nblk; i++) {
+		blk = get_block(i);
+		blk->ncode = blk->ndata = blk->nbss = 0;
+		if (blk->s_code == 0)
+			continue;
+		p = blk->ncode = find_seg(ATEXT, (uint16_t)blk->s_code, blk->ncoff);
+		blk->ncoff = p->s_code;
+		p->s_code += blk->s_code;
+		p->atr |= ATEXT;
+		blk->xtnext = -1;
+		if (p->tfirst == -1)
+			p->tfirst = i;
+		else
+			get_block(p->tlast)->xtnext = i;
+		p->tlast = i;
+	}
+	for (i = 0; i < nblk; i++) {
+		blk = get_block(i);
+		if (blk->s_data == 0)
+			continue;
+		p = blk->ndata = find_seg(ADATA, (uint16_t)blk->s_data, blk->ndoff);
+		blk->ndoff = p->s_data;
+		p->s_data += blk->s_data;
+		p->atr |= ADATA;
+		blk->datnext = -1;
+		if (p->dfirst == -1)
+			p->dfirst = i;
+		else
+			get_block(p->dlast)->datnext = i;
+		p->dlast = i;
+	}
+	for (i = 0; i < nblk; i++) {
+		blk = get_block(i);
+		if (blk->s_bss == 0)
+			continue;
+		p = blk->nbss = find_seg(ABSS, (uint16_t)blk->s_bss, blk->nboff);
+		blk->nboff = p->s_bss;
+		p->s_bss += blk->s_bss;
+		p->atr |= ABSS;
+	}
+	if (np2seg == 0)
+		new_seg(0);		/* only absolute symbols or empty sections */
+	n = np2seg;
+	for (p = p2tab; p < &p2tab[n]; p++)
+		p->had = p->atr;
+	number_segs();
+	for (p = p2tab; p < &p2tab[n]; p++)
+		place_sec(p);
+
+	/* the list in the order of the numbers, the totals and the last segment of each kind */
+	tail = &p2head;
+	for (i = 0; i < 128; i++)
+		for (p = p2tab; p < &p2tab[np2seg]; p++)
+			if (p->segidx == i) {
+				*tail = p;
+				tail = &p->nxt;
 			}
+	*tail = 0;
+	lastt = lastd = lastb = 0;
+	tsize = dsize = bsize = 0;
+	for (h = 0; h < 128; h++)
+		for (p = p2tab; p < &p2tab[np2seg]; p++) {
+			if (p->home != h)
+				continue;
+			if (p->s_code)
+				lastt = p;
+			if (p->s_data)
+				lastd = p;
+			if (p->s_bss)
+				lastb = p;
+			tsize += (uint16_t)p->s_code;
+			dsize += (uint16_t)p->s_data;
+			bsize += (uint16_t)p->s_bss;
 		}
-		if (i == 128)
-			error(2, "No more segments");
-	} else {
-		if (b != 'r') {
-			while (reslist[*pidx].res == 1000 || reslist[*pidx].res == 100 || reslist[*pidx].res == 3000)
-				(*pidx)++;
-			if (reslist[*pidx].res == -1)
-				reslist[*pidx].res = 50;
+	for (i = 0; i < nblk; i++) {
+		blk = get_block(i);
+		if (blk->ncode == 0) {
+			blk->ncode = seg_of(blk->ncoff);
+			blk->ncoff = 0;
 		}
-		rec->segidx = *pidx;
-		rec->segno = *pidx;
-		*pidx = *pidx + 1;
-	}
-	if (p2head == 0) {
-		p2tail = rec;
-		p2head = rec;
-	} else {
-		p2tail->nxt = rec;
-		rec->prv = p2tail;
-		p2tail = rec;
-	}
-	sum = rec->s_code + rec->s_data + rec->s_bss;
-	if ((uint16_t)sum > 0xff00)
-		sum += 2;
-	sum = sum & 0xff;
-	if (rflag == 0 && sum != 0)
-		return 0x100 - sum;
-	return 0;
-}
-
-/* seg_pad: pad the output of a segment (0x60f0..0x6134 of /bin/sld) */
-void seg_pad(struct p2seg *q, int16_t a)
-{
-	int16_t v;
-
-	if ((char)a == 0x74) {
-		v = q->s_code - ncopied;
-		if (v)
-			put_pad(v);
-	} else {
-		v = q->s_data - ncopied;
-		if (v)
-			put_pad(v);
+		if (blk->ndata == 0) {
+			blk->ndata = seg_of(blk->ndoff);
+			blk->ndoff = 0;
+		}
+		if (blk->nbss == 0) {
+			blk->nbss = seg_of(blk->nboff);
+			blk->nboff = 0;
+		}
 	}
 }
 
-/* copy_segs: copy the segments from the temporary files to the output (0x6134..0x620e of /bin/sld) */
+/* copy_segs: text and data of all segments from the temporary files to the output */
 void copy_segs(void)
 {
-	register int16_t i;
+	register struct p2seg *p;
 
 	flush(&tmpoutb);
 	flush(&doutb);
@@ -974,122 +758,63 @@ void copy_segs(void)
 		flush(&troutb);
 		flush(&droutb);
 	}
-	for (i = 0; i <= maxseg; i++) {
-		ncopied = 0;
-		if (reslist[i].txtptr > -1)
-			copy_blocks(reslist[i].txtptr, 0x74, get_block(reslist[i].txtptr)->ncode);
-		if (reslist[i].datptr > -1)
-			copy_blocks(reslist[i].datptr, 0x64, get_block(reslist[i].datptr)->ndata);
+	for (p = p2head; p; p = p->nxt) {
+		if (p->s_code)
+			put_pad((uint16_t)p->s_code - copy_blocks(p->tfirst, 't'));
+		if (p->s_data)
+			put_pad((uint16_t)p->s_data - copy_blocks(p->dfirst, 'd'));
 	}
 }
 
-/* copy_blocks: copy the blocks of one segment from the temporary files (0x620e..0x642e of /bin/sld) */
-int16_t copy_blocks(int16_t idx, char type, struct p2seg *p)
+/* copy_blocks: the text (type t) or data (d) of the blocks from idx on to the output; the number of bytes */
+uint16_t copy_blocks(int16_t idx, char type)
+{
+	register struct p1seg *blk;
+	uint16_t n;
+	uint16_t total;
+	int32_t q;
+	int16_t fd;
+	int16_t rfd;
+
+	fd = type == 't' ? tmpoutb.fildes : doutb.fildes;
+	rfd = type == 't' ? troutb.fildes : droutb.fildes;
+	total = 0;
+	for (; idx != -1; idx = type == 't' ? blk->xtnext : blk->datnext) {
+		blk = get_block(idx);
+		if (type == 't') {
+			n = blk->s_code;
+			q = blk->tbase;
+		} else {
+			n = blk->s_data;
+			q = blk->dbase;
+		}
+		total += n;
+		copy_part(fd, q, n, &toutb);
+		if (rflag)
+			copy_part(rfd, q, n, &routb);
+	}
+	return total;
+}
+
+/* copy_part: n bytes of the file fd from q on to the output buffer to */
+void copy_part(int16_t fd, int32_t q, uint16_t n, struct buf *to)
 {
 	register int16_t m;
-	register int16_t n;
-	register int32_t q;
-	struct p2seg *cur;
-	char buf[512];
-	struct p1seg *rec;
+	int16_t buf[256];
 
-	cur = p;
-head:
-	if (idx == -1)
-		goto done;
-	if (p != cur)
-		goto done;
-	if (type == 0x74) {
-		rec = get_block(idx);
-		n = rec->s_code;
-		q = rec->tbase;
-		idx = rec->xtnext;
-		cur = get_block(idx)->ncode;
-		lseek(tmpoutb.fildes, q, 0);
-	} else {
-		rec = get_block(idx);
-		n = rec->s_data;
-		q = rec->dbase;
-		idx = rec->datnext;
-		cur = get_block(idx)->ndata;
-		lseek(doutb.fildes, q, 0);
-	}
-	if (rflag) {
-		lseek(troutb.fildes, q, 0);
-		lseek(droutb.fildes, q, 0);
-	}
-	ncopied += n;
+	lseek(fd, q, 0);
 	while (n) {
-		if ((uint16_t)n > 0x200) {
-			n = n - 0x200;
-			m = 0x200;
-		} else {
-			m = n;
-			n = 0;
-		}
-		if (type == 0x74) {
-			if (read(tmpoutb.fildes, buf, m) < 1)
-				error(2, "i/o error reading from tmpoutb");
-		} else {
-			if (read(doutb.fildes, buf, m) < 1)
-				error(2, "i/o error reading from doutb");
-		}
-		mput(&toutb, buf, m);
-		if (rflag) {
-			if (type == 0x74) {
-				if (m != read(troutb.fildes, buf, m))
-					error(2, "eof error on trout.b");
-			} else {
-				if (m != read(droutb.fildes, buf, m))
-					error(2, "eof error on droutb");
-			}
-			mput(&routb, buf, m);
-		}
+		m = n > 512 ? 512 : n;
+		if (read(fd, buf, m) != m)
+			error(2, "i/o error reading from a temporary file");
+		mput(to, buf, m);
+		n -= m;
 	}
-	goto head;
-done:
-	seg_pad(p, type);
-	if (idx != -1) {
-		p = cur;
-		ncopied = 0;
-		goto head;
-	}
-	ncopied = 0;
-	return 0;
 }
 
-/* list_move_after: move the entry p behind the entry e of the doubly linked list of pass-two segments (0x642e..0x64d0 of /bin/sld) */
-void list_move_after(struct p2seg *p, struct p2seg *e)
+/* put_pad: n zero bytes to the output (with -r nothing is filled up) */
+void put_pad(uint16_t n)
 {
-	register struct p2seg *q;
-	register struct p2seg *r;
-
-	q = p->prv;
-	r = e->nxt;
-	if (p == p2head)
-		p2head = e;
-	else
-		q->nxt = e;
-	if (e == p2tail)
-		p2tail = p;
-	else
-		r->prv = p;
-	p->nxt = r;
-	p->prv = e;
-	e->nxt = p;
-	e->prv = q;
-}
-
-/* put_pad: write n zero bytes (n/2 words) to the output (0x64d0..0x6522 of /bin/sld) */
-int16_t put_pad(int16_t n)
-{
-	if (rflag)
-		return 0;
-	while (n > 0) {
+	for (n >>= 1; n; n--)
 		put_int_buf(0, &toutb);
-		if (rflag)
-			put_int_buf(0, &routb);
-		n = n - 2;
-	}
-	return 0;
 }

@@ -126,7 +126,7 @@ newnode(n, k)
 	}
 }
 
-static int rweight[8] = { 8, 1, 2, 3, 4, 5, 6, 7 };
+static int rweight[16] = { 8, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 
 
 /*
@@ -178,7 +178,8 @@ rsinsert(n, mode)
 				a = a->next;
 			}
 		}
-	}
+	} else
+		return;
 	if (b == n)
 		return;
 	/* take n out of the list and put it between b and a */
@@ -233,7 +234,7 @@ roverlap(cls, reg, n)
 				return 1;
 			return 0;
 		}
-		break;
+		return 0;		/* another class of registers */
 	case RCWORD:
 		if (n->cls == RCBYTE) {
 			if (reg == n->reg / 2)
@@ -250,7 +251,7 @@ roverlap(cls, reg, n)
 				return 1;
 			return 0;
 		}
-		break;
+		return 0;
 	case RCVPAIR:
 		if (n->cls == RCVWORD) {
 			if (reg == n->reg || reg + 1 == n->reg)
@@ -262,7 +263,7 @@ roverlap(cls, reg, n)
 				return 1;
 			return 0;
 		}
-		/* falls through */
+		return 0;
 	case RCPAIR:
 		if (n->cls == RCBYTE) {
 			if (n->reg / 2 == reg || n->reg / 2 == reg + 1)
@@ -279,7 +280,7 @@ roverlap(cls, reg, n)
 				return 1;
 			return 0;
 		}
-		/* falls through */
+		return 0;
 	default:
 		cerror("roverlap: illegal base type");
 	}
@@ -326,7 +327,7 @@ regjam(cls, reg, flag, sym)
 						if (!roverlap(RCBYTE, reg, n))
 							continue;
 					} else if (n->cls == RCWORD) {
-						if (!roverlap(RCBYTE, reg))
+						if (!roverlap(RCBYTE, reg, n))
 							continue;
 					}
 				}
@@ -448,6 +449,10 @@ getreg(cls, reg, flag, sym)
 			if (sym == n->sym && cls == n->cls) {
 				n->busy++;
 				return n->reg;
+			}
+			if (n->busy <= 0 && cls != n->cls) {	/* a word where a pair is wanted, or the reverse */
+				rsreturn(n->cls, n->reg);
+				break;
 			}
 			if (n->busy <= 0) {
 				n->flags &= ~RSCONST;
@@ -615,7 +620,7 @@ rsreturn(cls, reg)
 				return;
 			}
 			if (cls != a->cls || (cls != RCBYTE && cls != RCWORD && cls != RCVWORD)) {
-				key = rweight[reg];
+				key = cls == RCPAIR ? rweight[reg] : 0;
 				if (cls == RCPAIR)
 					while (a && cls == a->cls && key > rweight[a->reg]) {
 						b = a;
@@ -631,7 +636,7 @@ rsreturn(cls, reg)
 				return;
 			}
 			partner = reg ^ 1;
-			for (b = a; cls == b->cls; ) {
+			for (b = a; b && cls == b->cls; ) {
 				if (partner == b->reg) {
 					b->reg = partner & ~1;
 					if (cls == RCBYTE) {
@@ -651,16 +656,6 @@ rsreturn(cls, reg)
 				}
 				itprev = b;
 				b = b->next;
-			}
-			if (b == a) {
-				if (a == rsfree) {
-					n->next = a;
-					rsfree = n;
-					return;
-				}
-				n->next = a->next;
-				a->next = n;
-				return;
 			}
 			n->next = b;
 			itprev->next = n;

@@ -13,14 +13,13 @@ rbusy(int reg, int type, struct sym *sym, long lv)
 	(void)sym;
 	(void)lv;
 	register int cls = rclass(type, reg);
-	register struct rs *n, *prev;
+	register struct rs *n;
 	int l;
 
 	if (cls == RCVWORD || cls == RCVPAIR || cls == RCVFLOAT)
 		return;
 	for (n = rsuse; n; n = n->next)
 		if (n->cls == cls && n->reg == reg) {
-		found:
 			n->busy++;
 			return;
 		}
@@ -29,14 +28,12 @@ rbusy(int reg, int type, struct sym *sym, long lv)
 			l = reg - 1;
 		else
 			l = reg;
-		for (prev = n = rsuse; n; prev = n, n = n->next)
+		for (n = rsuse; n; n = n->next)
 			if (n->cls == RCPAIR && n->reg == l) {
 				rsreturn(RCPAIR, l);
 				if (getreg(RCWORD, reg, RJAM, 0) != reg)
 					cerror("rbusy: register %d not free", reg);
-				/* the original counts the node in front of the one it found */
-				n = prev;
-				goto found;
+				return;		/* getreg() counted it */
 			}
 	}
 	cerror("rbusy: register to be made busy not found on rslist");
@@ -85,15 +82,15 @@ allo(NODE *p, struct optab *q)
 	while (b & NACOUNT) {				/* the registers stay busy only for the code of the entry */
 		int cls;
 
+		b -= NAREG;
+		k0--;
 		if (((b & NAMASK) && szty(p->in.type) == 2) || (p->in.op == STASG && p->stn.stsize == 4) ||
 		    (dope[p->in.op] & DIVFLG))
 			cls = RCPAIR;
 		else
 			cls = rclass(p->in.type, resc[k0].tn.rval);
-		b -= NAREG;
-		k0--;
 		s = rfind(resc[k0].tn.rval, cls);
-		if (s)		/* the original does not test: it writes through a null pointer (data byte 3, inside sccsid of reader3.c) */
+		if (s)
 			s->busy = 0;
 	}
 	while (need & NBCOUNT) {			/* B registers */
@@ -109,11 +106,11 @@ allo(NODE *p, struct optab *q)
 	while (b & NBCOUNT) {
 		int cls;
 
-		cls = rclass(p->in.type, resc[k0].tn.rval);
 		b -= NBREG;
 		k0--;
+		cls = rclass(p->in.type, resc[k0].tn.rval);
 		s = rfind(resc[k0].tn.rval, cls);
-		if (s)		/* the original does not test: it writes through a null pointer (data byte 3, inside sccsid of reader3.c) */
+		if (s)
 			s->busy = 0;
 	}
 	if (need & NTMASK) {			/* a temporary in the frame */
@@ -234,22 +231,22 @@ freereg(NODE *p, int r, int cookie)
 	register struct sym *sym;
 	char side;
 
-	if ((cookie & NASL) | NBSL)	/* sic: always true (precedence), see the quirks table */
+	if (cookie & (NASL|NBSL))
 		side = 'L';
-	else if ((cookie & NASR) | NBSR)
+	else if (cookie & (NASR|NBSR))
 		side = 'R';
 	else
 		return -1;
 	ty = p->in.type;
 	sym = p->in.sname;
 	if (r == -1) {
-		if ((cookie & NASL) | NASR) {
+		if (cookie & (NASL|NASR)) {
 			for (reg = R0; reg <= R7; reg++)
 				if (usable(p, side, reg) > 0) {
 					rfree(reg, ty);
 					return getreg(rclass(ty, reg), reg, RJAM, sym);
 				}
-		} else if ((cookie & NBSL) | NBSR) {
+		} else if (cookie & (NBSL|NBSR)) {
 			for (reg = F0; ; reg++) {
 				if (reg > F3)
 					return -1;
@@ -349,37 +346,6 @@ rfree(int reg, int type)
  * After the code of an entry was printed: free the registers of the tree and make the result (the node the
  * rewrite names: RLEFT, RRIGHT, RESC1..3) the new tree p.
  */
-void
-rwprint(int rw)
-{
-	register int i, flag;
-	static char *rwnames[] = {
-		"RLEFT",
-		"RRIGHT",
-		"RESC1",
-		"RESC2",
-		"RESC3",
-		0,
-	};
-
-	if (rw == RNULL) {
-		printf("RNULL");
-		return;
-	}
-	if (rw == RNOP) {
-		printf("RNOP");
-		return;
-	}
-	flag = 0;
-	for (i = 0; rwnames[i]; ++i) {
-		if (rw & (1 << i)) {
-			if (flag)
-				putchar('|');
-			++flag;
-			fputs(rwnames[i], stdout);
-		}
-	}
-}
 
 void
 reclaim(NODE *p, int rw, int cookie)
@@ -461,12 +427,13 @@ found:
 			p->tn.rval = want;
 			if (p->in.type == LONG)
 				p->in.type = INT;
-			else if (p->in.type == ULONG) {
-			}
-			p->in.type = UNSIGNED;		/* sic: also after the LONG case (the original jumps to this store) */
+			else if (p->in.type == ULONG)
+				p->in.type = UNSIGNED;
 			if (p->in.rall & MUSTDO)
 				want = p->in.rall & ~MUSTDO;
-		} else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
+		} else if (remin6)
+			remin6 = 0;	/* zzzcode() moved the remainder: rr4 holds another value */
+		else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
 			if (p->in.type == LONG || p->in.type == ULONG) {
 				rfree(p->tn.rval, p->in.type);
 				if (getreg(RCPAIR, R4, RJAM, 0) != R4)
@@ -486,8 +453,19 @@ found:
 		if (want == p->tn.rval)
 			goto done;
 		rfree(p->tn.rval, p->in.type);
-		if (getreg(rclass(p->in.type, want), want, RJAM, p->in.sname) != want)
-			cerror("reclaim dest reg not free");
+		o = getreg(rclass(p->in.type, want), want, RJAM, p->in.sname);
+		if (o != want) {
+			/* rr0 is as good as rr2 for a long factor or divisor */
+			if (want != R2 || (p->in.type != LONG && p->in.type != ULONG))
+				cerror("reclaim dest reg not free");
+			if (o != R0) {
+				if (o != -1)
+					rfree(o, p->in.type);
+				if (getreg(RCPAIR, R0, RJAM, p->in.sname) != R0)
+					cerror("reclaim dest reg not free");
+			}
+			want = R0;
+		}
 		rmove(want, p->tn.rval, p->in.type);
 		p->tn.rval = want;
 		break;
@@ -498,4 +476,17 @@ done:
 	tmpcleanup();
 	rfreeall(0);
 	return;
+}
+
+/* is the register reg with a value of the type used by more than n operands (tcopy() counts too); then no operand may change it */
+int
+regshared(int reg, int type, int n)
+{
+	register struct rs *r;
+	register int cls = rclass(type, reg);
+
+	for (r = rsuse; r; r = r->next)
+		if (r->cls == cls && r->reg == reg)
+			return r->busy > n;
+	return 0;
 }

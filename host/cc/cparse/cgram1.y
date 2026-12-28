@@ -240,7 +240,7 @@ moe:		   NAME
 struct_dcl:	   str_head LC type_dcl_list optsemi RC
 			{ $$ = dclstruct($1);  }
 		|  STRUCT NAME
-			{  if( STP($2)->sclass != STNAME && STP($2)->sclass != UNAME )
+			{  if( STP($2)->stype != UNDEF && STP($2)->sclass != STNAME && STP($2)->sclass != UNAME )
 				$2 = (intptr_t) lookup( &ntab[STP($2)->sname], SMOS, 1, 1 );
 			    $$ = rstruct(STP($2),$1); }
 		;
@@ -771,6 +771,10 @@ term:		   term INCOP
 				$1 = buildtree( UNARY AND, $1, NIL );
 				}
 			    idname = (struct symtab *) $3;
+			    if( idname->sclass == STNAME || idname->sclass == UNAME || idname->sclass == ENAME ){	/* a later tag of the name of the member */
+				idname = lookup( &ntab[idname->sname], SMOS, 0, 2 );
+				if( !idname ) idname = (struct symtab *) $3;
+				}
 			    $$ = buildtree( STREF, $1, buildtree( NAME, NIL, NIL ) );
 			    }
 		|  NAME %prec CM
@@ -916,7 +920,8 @@ void addcase(NODE *p)
 	if( swp >= &swtab[SWITSZ] ){
 		cerror( "switch table overflow");
 		}
-	swp->sval = p->tn.lval;
+	if( p->tn.lval < -32768L || p->tn.lval > 65535L ) werror( "case constant too big for an int" );
+	swp->sval = (int16_t) p->tn.lval;
 	deflab( swp->slab = getlab() );
 	++swp;
 	tfree(p);

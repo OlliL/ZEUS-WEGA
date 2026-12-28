@@ -30,10 +30,11 @@ struct node {
 	uint8_t	n_c2;			/* operation: the operator */
 	NODE	*n_a;			/* operation: left; operand: expression; type 6, 0x16: the node */
 	NODE	*n_b;			/* operation: right; operand: second part */
-	NODE	*n_link;		/* nodes beyond the pool (nodes.c) */
 };
 
-#define NNODES	100			/* size of the node pool */
+#define NNODES	600			/* size of the node pool: more than a string of TOKMAX characters needs */
+#define TOKMAX	512			/* the longest token */
+#define NAMEMAX	126			/* the longest name (nlwrite: the first byte of a long one holds its length) */
 
 extern NODE	nodes[NNODES];
 extern unsigned	nalloc;			/* nodes handed out */
@@ -117,8 +118,6 @@ struct lcaux {				/* a pair per location counter (jpr.c, optim.c) */
 /* the value of the last token is yylval (YYSTYPE, the %union of parser.y: y.tab.h) */
 
 /* nodes.c */
-NODE *newnode(void);
-NODE *errnode(void);
 NODE *synnode(void);
 void chknodes(void);
 NODE *mknode1(int type, int32_t val);
@@ -136,6 +135,7 @@ NODE *opshort(NODE *np), *opoff(NODE *np), *opseg(NODE *np), *opcom(NODE *np), *
 int exprtype(NODE *np);			/* the type of an expression */
 int evalint(NODE *np);			/* its value as an int */
 int32_t exprval(NODE *np), exprreloc(NODE *np);	/* its value and relocation (pass 2) */
+extern int inpass2;			/* set by pass2: all symbols have their values */
 extern int shortop;			/* a short address was seen (expr.c, gen.c, assemble.c) */
 
 /* ifile.c */
@@ -146,7 +146,7 @@ void sputb(int c), sputw(int w), sputl(int32_t l);
 int igetb(void), igetw(void), sgetb(void), sgetw(void);
 int32_t igetl(void), sgetl(void);
 void iputnode(NODE *np), sputnode(NODE *np), iputexpr(NODE *np), sputexpr(NODE *np);
-void iputloc(void), iputline(void);
+void iputloc(void), iputline(void), iputend(void);
 
 /* getops.c */
 NODE *igetexpr(void), *sgetexpr(void), *sgetnode(void);
@@ -190,6 +190,9 @@ void setsub(int n), setsec(int n), secname(NODE *np);
 void even(void), odd(void), endpass1(void);
 NODE *dotval(void);
 void setdot(NODE *np);
+void locadvn(uint32_t n, int sh);
+int repcount(NODE *np);
+#define AREA	((cursec << 8) | cursub)	/* both, as s_0 of an entry of the information table has them */
 
 /* pst.c, subr.c */
 struct pst *pstlook(const char *name);
@@ -216,7 +219,7 @@ void rangechk(int32_t v, int32_t mask);
 void genb(int c, int a, unsigned n);
 void genw(int w, int a, unsigned n);
 void genl(int32_t l, int32_t a, unsigned n);
-void genlop(NODE *np, int flag), genwop(NODE *np, int flag), genbop(NODE *np, int flag);
+void genlop(NODE *np, int flag), genwop(NODE *np), genbop(NODE *np, int flag);
 void genaddr(NODE *np);
 void seekout(void);
 extern int subsw;

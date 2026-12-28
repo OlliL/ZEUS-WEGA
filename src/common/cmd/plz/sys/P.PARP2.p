@@ -30,6 +30,7 @@ TYPE
   PPOBJ ^POBJ
 
 EXTERNAL
+  badobj OBJ
   storew PROCEDURE (WORD PB)
   casepush PROCEDURE (WORD)
   casetable PROCEDURE (WORD WORD)
@@ -234,6 +235,7 @@ INTERNAL
     jumps := 0
     casepush(0)
     size := WORD typesize(t)
+    IF size = 0 THEN errorp(113) FI  ! a structure !
     swref, swpc := casejump(size)
     total := 0
     DO
@@ -353,7 +355,7 @@ GLOBAL
     FI
     IF tok
     CASE KTHEN THEN
-      IF t <> POBJ 1 ORIF err = 1 THEN
+      IF t <> #badobj ORIF err = 1 THEN
         isif := 1
         IF nerr = nerrors THEN errorp(111) FI
       ELSE
@@ -393,7 +395,7 @@ GLOBAL
         errorp(31)
       FI
     CASE KCASE THEN
-      IF (t = NIL ORIF t = POBJ 1 ORIF basetype(t) = BPTR ORIF err = 1) ANDIF nerr = nerrors THEN
+      IF (t = NIL ORIF t = #badobj ORIF basetype(t) = BPTR ORIF err = 1) ANDIF nerr = nerrors THEN
         errorp(110)
       FI
       selectstmt(t)

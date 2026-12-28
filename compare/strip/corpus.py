@@ -19,8 +19,8 @@ SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 
 
-# the host build has no rcopy (8 bit files); its temporary file and errors are not those of WEGA
-NATIVE_NA = ['eight-bit', 'short', 'full-*']
+# the temporary file of the host build and its errors are not those of WEGA
+NATIVE_NA = ['full-*']
 
 
 def generate(g):

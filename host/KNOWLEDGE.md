@@ -418,8 +418,7 @@ The source of the WEGA developers was `ld.c` of 4.3BSD (1986; 171, 2026-12-16), 
 
 `gld.c` writes the same files and messages as `/bin/gld` (`make -C host/ld check`). `gld` is a loader of its own, not the `sld` with another
 mapping: no `-i -r -R -z -M n -d`, no relocation output, no stack segment entry; fixed mapping text segments 0-31, data 32-63, bss and
-commons 64-95. Options (the letters of one argument are scanned one by one): `-L` (a directory attached: `-Ldir`; the rest of the argument
-is not looked at), `-M` (prints the file names and, with a tab, the loaded members), `-e sym`, `-l x`, `-o file`, `-s`, `-t`, `-w`; `-X -i -x
+commons 64-95. Options (the letters of one argument are scanned one by one): `-L` (a directory attached: `-Ldir`), `-M` (prints the file names and, with a tab, the loaded members), `-e sym`, `-l x`, `-o file`, `-s`, `-t`, `-w`; `-X -i -x
 -z` are accepted and ignored. All messages go to the standard output. Facts:
 
 - **Messages.** `error(level, text)`: "gld:" in front of the first message only (until an error or warning has set the status), then the
@@ -442,18 +441,16 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   name, an existing executable file keeps its mode).
 - **Symbols.** The first definition wins; a common is replaced by a definition of another type (a definition of type text is ignored
   when the common has a non-zero size). Archive: with a table of contents (`__.SYMDEF`) the entries are scanned repeatedly while symbols
-  were added; the name is the C string at `e+4` of the 12 byte entry (so long names never match); an entry whose symbol is defined by a
+  were added (long names go on in the entries behind, as `ranlib` writes them); an entry whose symbol is defined by a
   plain object gives "- warning  symbol (x) redefined" (not with `-w`). Without a table every member is tried once in order; a member
   is loaded when it defines a symbol that is undefined or a common. A table older than the archive: "warning: table of contents is out
   of date" and the members are tried as without a table (the table itself skipped). The member `Library.SC` is skipped. Pass 2 warns
   "   name: gld:file:  - warning: multiply defined" (`-w` silences) when a definition differs from the first one.
-- **Relocation.** Same word format as `ld`/`sld` (kind 0 offset, 1 segment, 2 short, 3 12 bit relative, 4 16 bit relative). Kind 3 and 4
-  against an external symbol print "extern 12bit rel. adr. name" (16bit: "extern 16bit rel. adr. name") on every use, fail with "external
-  relativ adress(12|16) to another segment" and (12 bit) "relativ adress(12) to large". Kinds 2-4 of an internal reference only print
-  "aufgeloeste short seg adress", "aufgeloeste 12bit rel. adress", "aufgeloeste 16bit rel.adress" and change nothing.
-- **Not reproduced.** The original writes undefined data when no object was loaded at all (the table of segments is allocated with the
-  first object: `gld libq.a` alone gives a header with segment number 127 and sizes of unrelated memory); the host stops with an error.
-  The original hangs (or runs very long) when a single section comes near 64K (`gld` with one 60000 byte text); not investigated.
+- **Relocation.** Same word format as `ld`/`sld` (kind 0 offset, 1 segment, 2 short, 3 12 bit relative, 4 16 bit relative). Kind 3 (CALR: half
+  the way back) and 4 against an external symbol fail with "external relativ adress(12|16) to another segment" and (12 bit) "relativ adress(12) to large";
+  a short address over 255: "short segmented offset too large"; a relative address of another section of the module: an error. `cas` writes no kind 3 and 4.
+- **Limits.** A section has at most 0xFFFE bytes ("section too large"); no object at all: "nothing to load". What the program of WEGA 3.1 did wrong here
+  (issues #12, #110 to #114) is gone since 3.3.
 
 ## The compiler, cas and sld of the update of ZEUS 3.21 (increment 286)
 
@@ -1767,11 +1764,11 @@ What differs from the original source besides the K&R to ANSI conversion (each i
 ### cparse host version (`host/cc/cparse`, ANSI C)
 
 Taken over anew from `src/common/cmd/cc/cparse` (same files; `scparse` is the same source with `-DSEG`; `cgram1.y` for `bison -y`, K&R definitions converted by `host/tools/kr2ansi.py`, prototypes in `cpproto.h`). Corpus (`compare/cparse`, `compare/scparse`): 287 of 287 inputs identical for each (cpp output of every C source of the tree, the `.I`, `.D` and `.S` file compared), also built with `-fsanitize=address,undefined`; `-Wall -Wextra` fgets. The rules it needed are in `HANDOFF_wega_disasm.md` ("Front end of the compiler"); the places where the original reads outside its data are in the quirks table.
-Since increment 210 (2026-12-22) it follows ZEUS 3.21's cparse, a segmented program: the heap model `zalloc.c` has the slibc's sizes
-(words of 4 bytes, blocks of 2048; `struct symtab` 26, `struct fcon` 14 bytes). `rval` (int) and `rsym` (the symbol of a NAME) share
+Since increment 210 (2026-12-22) it follows ZEUS 3.21's cparse, a segmented program. The model of the slibc's heap (`zalloc.c`) is gone since 310: cparse no longer reads memory it has freed (issues #155, #819).
+`rval` (int) and `rsym` (the symbol of a NAME) share
 one place as in the original: `rval` is the high word of the pointer there, 0 when there is no symbol; the host aligns `rval` to 8 so
 that it lies on `rsym` and `right`. Corpora against ZEUS: 1136 of 1136 for both; of these 20 where the original dies and the host gives
-a message (issue #154, and no `-E`). The tag number of a structure that is never defined is undefined in the original and not compared.
+a message (issue #154, and no `-E`).
 - `cprint` writes an address constant in 16 bits (`.addr -32768+6`); `prtree` writes 2 for a `NAME` without symbol (`*(int *)0x4002`, issue #705: the messages of ZEUS 3.21 follow); the name of `-E` may have 1021 characters (47 in the original).
 
 
@@ -1909,7 +1906,7 @@ Language Zilog) is a family: PLZ/ASM (the assembler `as`) and PLZ/SYS (`plzsys`,
 - **Tables of the kernel**: with `INET` an entry of `proc` is 4 bytes longer, of `file` 2, of `tty` 20, and `USIZE` is 14, not 12; what was there before keeps its place. A program that reads them looks for `_netoff` in the kernel (`NETKERN`: ps, killall, pstat, crash).
 - **`boot` of WEGA** runs at 070000 when there is memory, else at 030000; a kernel must end below it.
 - **Arguments through a pointer to a function** (`pr_usrreq`, `pr_ctloutput`, `if_ioctl`): neither compiler nor `host/tools/netlint.py` checks them. A plain `0` or an `int` for a pointer shifts all that follow in the segmented ABI: cast every one.
-- **An executable of `sld -i`** (E611) with several segments has code and data segment by segment. The boot programs of both systems load it so; `z8k-emu` expects the code of all segments first (`compare/uts/netstack/reorder.py`).
+- **An executable of `sld -i`** (E611) with several segments has code and data segment by segment. The boot programs, `exec` of the kernel and `z8k-emu` load it so (`z8k-emu` since issue #822).
 - **cpp**: the headers of the network need more than 16000 bytes for the names and values of the macros (`SBSIZE`; measured up to 21 KB). The `cpp` of ZEUS 3.21 with its update has 32000: they pass (2026-12-28; the preprocessor of our own, `netcpp`, is gone).
 - **The compiler of the network** is the `cc` and `scc` of the system, as for everything (SRC-9). Older ones could not do it: a too small symbol table (`main.c`, `sys1.c`) and string table (`tcp_usrreq.c`); that of WEGA 3.1 gave a damaged `tcp_input.o` without a message.
 - **The Makefiles of uts** know no sources of an object: after a change remove the object.

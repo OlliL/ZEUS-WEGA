@@ -20,12 +20,43 @@ struct p2seg {
 	int16_t atr;
 	char pad[4];
 	int16_t segidx;
-	struct p2seg *nxt;
-	struct p2seg *prv;
+	struct p2seg *nxt;	/* in the order of the numbers */
 	int16_t torig;
 	int16_t dorig;
 	int16_t borig;
+	int16_t home;		/* the segment its sections are meant for, -1: a segment of -R or of the stack */
+	int16_t had;		/* the kinds of its sections before an overlay was made */
+	int16_t moved;		/* the addresses of the options do not count */
+	int16_t tfirst;		/* the blocks of its text (xtnext) and of its data (datnext) */
+	int16_t tlast;
+	int16_t dfirst;
+	int16_t dlast;
 };
+/* bits of atr */
+#define ATEXT	1
+#define ADATA	2
+#define ABSS	4
+#define ASTACK	8
+#define AORG	0x10	/* the text has an address; << 1: the data, << 2: the bss */
+
+#define SEGMAX	0xfffe		/* the most bytes of a segment */
+#define NP2SEG	256		/* entries of p2tab */
+#define NMLIST	50		/* files of -M */
+#define NLIB	1024		/* entries of the library list */
+#define NSYMB	0x0ffa		/* symbols */
+#define NHASH	4092		/* slots of the hash table */
+#define NLOCAL	4081		/* undefined symbols of an object */
+#define NCMDARG	2000		/* words of a command file */
+#define NCMDBUF	10000		/* their characters */
+#define NAMEMAX	126		/* characters of a symbol */
+#define LIBNAME	64		/* the longest NAME of -lNAME */
+
+/* stksegn: the segment of the stack; -1: one of its own behind the last one */
+#define NOSTACK	-2		/* _stkseg is not used */
+#define LASTSEG	-3		/* the last segment of the program */
+
+/* a segmented address: the number of the segment and an offset */
+#define SEGADDR(p, off)	(((int32_t)(p)->segidx << 24) + (uint16_t)(off))
 /* segment table entry of an object file: the first 16 bytes of a p1seg */
 struct fseg {
 	char segno;
@@ -65,12 +96,6 @@ struct symbol {
 	char sxtra;
 	int16_t sseg;
 	char sname[8];
-};
-/* symbol of a nonsegmented object file (Plexus ld: symbol; 12 bytes) */
-struct fsym {
-	char fname[8];
-	int16_t ftype;
-	uint16_t fvalue;
 };
 /* symbol of a segmented object file (14 bytes) */
 struct ssym {
@@ -131,12 +156,8 @@ struct stream {
 	int16_t size;
 	struct page *pno;
 };
-/* reservation list of the segments (dump_res: txtptr, datptr, bssptr, res); one row per segment number */
-struct reslist { int16_t txtptr; int16_t datptr; int16_t bssptr; int16_t res; };
 /* entry of the list of files of -M (mlist_add): the segments for t, d, b of a file name */
-struct mlist { int16_t mtext; int16_t mdata; int16_t mbss; int16_t mnext; char *mname; };
-/* the areas of a section while it is placed (place_sec): kind, start, size, end */
-struct areas { char kind; uint16_t tstart; uint16_t tsize; uint16_t tend; };
+struct mlist { int16_t mtext; int16_t mdata; int16_t mbss; char *mname; };
 /* pass one segment table entry (one per segment of an input file; dump strings: s_code, ctrel, ncoff, ncode, xtnext ...) */
 struct p1seg {
 	char segno;
@@ -161,21 +182,17 @@ struct p1seg {
 	int32_t dbase;
 	int16_t xtnext;
 	int16_t datnext;
-	int16_t bssnext;
 };
 
 /* variables */
-extern int16_t cmpmode;
 extern struct p1seg **blktab;
 extern int16_t delarg;
 extern int16_t nundef;
 extern int16_t arflag;
 extern int16_t rflag;
-extern char tmpname[];
 extern char tfname[];
 extern char *ofilename;
 extern struct local local[];
-extern int16_t ncopied;
 extern int16_t sflag;
 extern int16_t xflag;
 extern struct buf soutb;
@@ -184,19 +201,16 @@ extern struct buf toutb;
 extern uint16_t nsym;
 extern struct symbol *symtab;
 extern struct p2seg p2tab[];
-extern int16_t maxseg;
 extern struct buf tmpoutb;
 extern struct buf doutb;
 extern struct buf troutb;
 extern struct buf droutb;
-extern struct reslist reslist[];
 extern struct symbol *lastsym;
 extern struct symbol **symhash[];
 extern int16_t ctrel;
 extern int16_t cdrel;
 extern int16_t cbrel;
 extern struct p2seg *p2head;
-extern struct p2seg *p2tail;
 extern int16_t wflag;
 extern int16_t ofilfnd;
 extern int16_t errlev;
@@ -215,12 +229,9 @@ extern struct page fpage;
 extern struct stream text;
 extern struct stream reloc;
 extern struct archdr archdr;
-extern struct fsym fsym;
-/* cursym is followed by lnbuf in memory: the continuation entries of a long name are read behind it */
-struct curbuf { struct symbol sym; char more[128]; };
-extern struct curbuf curbuf;
-#define cursym (curbuf.sym)
-#define lnbuf (curbuf.more)
+extern struct symbol curbuf[];	/* the current symbol and the rest of its name */
+#define cursym	curbuf[0]
+#define lnbuf	((char *)&curbuf[1])
 extern struct filhdr filhdr;
 extern int16_t maxblk;
 extern int16_t nblks;
@@ -232,10 +243,6 @@ extern char *rlbuf;
 extern struct symbol *p_edata;
 extern int16_t infil;
 extern int16_t np2seg;
-extern struct p2seg nullseg;
-extern struct p2seg *dsplseg;
-extern struct p2seg *bsplseg;
-extern int16_t fsegflg;
 extern int16_t segobj;
 extern char cmdbuf[];
 extern char libname[];
@@ -249,10 +256,10 @@ extern int16_t fblk;
 extern int16_t nblk;
 extern struct rlent *rltab;
 extern int16_t rlcnt;
-extern char secspec;
+extern int16_t secspec;
 extern int16_t iflag;
 extern uint16_t secorg[][5];
-extern char liblist[];
+extern int32_t liblist[];
 extern struct p2seg *lastt;
 extern struct p2seg *lastd;
 extern struct p2seg *lastb;
@@ -262,7 +269,6 @@ extern int16_t Sflag;
 extern int16_t Xflag;
 extern int16_t nsymf;
 extern int16_t segmode;
-extern int16_t mlhead;
 extern struct mlist mlist[];
 extern struct symbol *hshtab[];
 extern int16_t symbytes;
@@ -278,18 +284,12 @@ extern char **curarg;
 extern int16_t incmd;
 extern int16_t mcnt;
 extern int16_t dflag;
-extern char **cmdfile;
+extern char *cmdfile;
 extern struct symbol *p_etext;
 extern struct symbol *p_end;
 extern struct symbol *p_stkseg;
-extern int32_t comsize;
 extern char secflg[][5];
-extern struct areas areas[];
-extern int16_t dsplf;
-extern int16_t bsplf;
-extern int16_t placekd;
 extern char *secnam[];
-extern int16_t np2new;
 extern int16_t mlcnt;
 extern char symdef[];
 extern char premeof[];

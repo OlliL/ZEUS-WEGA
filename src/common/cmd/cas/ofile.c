@@ -216,13 +216,12 @@ unsigned char tag;
 	register long v;
 	char type;
 	char sect;
+	char c;
 
-	p = stabname;
-	*p = sgetb();
-	while (*p != 0) {
-		p++;
-		*p = sgetb();
-	}
+	for (p = stabname; (c = sgetb()) != 0; )
+		if (p < stabname + NAMEMAX)
+			*p++ = c;
+	*p = 0;
 	switch (tag) {
 	case 0x2a:
 		np = sgetnode();
@@ -339,6 +338,10 @@ ofinish()
 			perror(outname);
 			done(-1);
 		}
+	}
+	if (ferror(relf) || ferror(osymf) || fflush(outf) == EOF || ferror(outf)) {
+		perror(outname);
+		done(-1);
 	}
 }
 

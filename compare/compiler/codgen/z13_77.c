@@ -98,7 +98,7 @@ L2:
 				la[i-1] %= fl();
 				for (i = 100; i <= n; i -= 3) {
 					u = ((gm[i][k+2] < -17) && (*s) ? *s : ('\0' | n));
-					y->dd %= (double)la[y->arr[i+1]];
+					y->dd /= (double)la[y->arr[i+1]];
 					gpf = g;
 					*y++ = x;
 				}

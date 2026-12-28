@@ -44,6 +44,7 @@ file 644 t.c as given
 == members-scc
 step 0 /bin/ar: exit=0
 step 1 /bin/scc: exit=0
+ -- stderr
  _symscan sld: /lib/slibc.a(symscan.o): - warning: symbol redefined in archive
  _readsym sld: /lib/slibc.a(readsym.o): - warning: symbol redefined in archive
  _abs	 sld: /lib/slibc.a(abs.o): - warning: symbol redefined in archive

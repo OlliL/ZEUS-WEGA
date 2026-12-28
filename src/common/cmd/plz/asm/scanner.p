@@ -7,7 +7,6 @@ scanner MODULE
 
 CONSTANT
   TRUE := %FF
-  HILO := 1
   FALSE := 0
 
 TYPE
@@ -463,10 +462,6 @@ GLOBAL
           IF len = 0 THEN EXIT FI
           p := INC p
         OD
-        IF HILO <> 1 THEN
-          nextsection := nextsection / 256 + nextsection * 256
-          nextslocation := nextslocation / 256 + nextslocation * 256
-        FI
         EXIT
       CASE 1 THEN
         nexttok := %7D

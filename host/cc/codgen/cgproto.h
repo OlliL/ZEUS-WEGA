@@ -149,6 +149,7 @@ void recl2(NODE *p);
 void reclaim(NODE *p, int rewrite, int cookie);
 void regreset(int flag);
 void regtabinit(void);
+int regshared(int reg, int type, int n);
 void rfree(int reg, int type);
 void rfreeall(int flag);
 void rmove(int to, int from, int type);
@@ -158,7 +159,6 @@ void rsinit(void);
 void rsinsert(struct rs *n, int mode);
 void rsrelease(struct rs *l);
 void rsreturn(int cls, int reg);
-void rwprint(int rw);
 void scmd(int n);
 void setrew(void);
 void sortsyms(void);
@@ -180,8 +180,9 @@ void upput(NODE *p);
 void walkf(NODE *p, void (*f)(NODE *));
 int werror(char *s, ...);
 void zzzcode(NODE *p, char c);
-/* common.2.5 (shared with cparse) */
+/* common (shared with cparse) */
 void tfree1(NODE *p);
 void where(int c);
 void rdline(void);
 void rnforget(void);
+void lowword(NODE *p);

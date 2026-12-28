@@ -73,11 +73,22 @@ SOPTS = (
        '-o t /lib/scrt0.o a.o b.o u.o -lm -lc', '-o t /lib/scrt0.o a.o libs1.a libs1.a u.o -lc']
     + ['-o t ' + x for x in ('gx1.o', 'gx2.o', 'gx3.o', 'gx4.o', 'gx1.o gx2.o gx3.o gx4.o', 'bad0.o', 'bad1.o', 'bad2.o', 'bad3.o', 'bad4.o', 'badsym.o', 'badlib2.a', 'a.o badlib2.a')]
 )
-# what sld leaves undefined (not for the host program): no segment at all (128 KB of its stack behind the header; compared: the size and the
-# header), a number with something behind it (sscanf stores the %c where no argument stands: in the text of the message)
+# no object at all, bad files, bad numbers, sections that overlap (undefined in 3.21)
 SUNDEF = ['-l -o t', '-o t', '-r -o t', '-o t -f cf3', '-o t bad5.o', '-o t badlib1.a', '-o t libs1.a', '-o t a.c', '-t 5z -o t a.o', '-t 0x -o t a.o',
           # SIGSEGV: a section option without a number (scanf), -td and -bd with sections that overlap (load1 writes into the text)
           '-t xyz -o t /lib/scrt0.o a.o b.o u.o -lc', '-Mt5:t zz -o t /lib/scrt0.o a.o b.o u.o -lc',
           '-td 0x100 -o t /lib/scrt0.o a.o b.o u.o big1.o big2.o -lc', '-td 0x8000 -o t /lib/scrt0.o a.o b.o u.o big1.o big2.o -lc',
           '-bd 0x1000 -o t /lib/scrt0.o a.o b.o u.o big1.o big2.o -lc']
 SOPTS = [l for l in SOPTS if l not in SUNDEF]
+# the layout: -i with text and bss for one segment, overflow behind segments of -M, the numbers and addresses of -M, a stack behind an overflow, -R, names of
+# more than 8 characters with -u and -e, -As behind -u, short segmented addresses of externals and absolute ones (ss1.s, ss2.s)
+_X = ' /lib/scrt0.o a.o b.o u.o'
+_N = '_averylongnameofasymbol1'
+SMORE = [
+    '-i -Mt0 -Md2 -o t a.o -Mt1 b.o u.o', '-i -Mt1 -o t' + _X + ' -lc', '-i -Mt4 -o t' + _X + ' big1.o big2.o big3.o big4.o -Mt5 -lc',
+    '-Mt4 -Md4 -Mb4 -o t /lib/scrt0.o big1.o big2.o big3.o -Mt5 a.o -Mt6:b 0x1000 b.o u.o -lc', '-i -Mt3:b 0x400 -Md4:b 0x300 -Mb5:t 0x8000 -o t' + _X + ' -lc',
+    '-Mt3:b 0x100 -o t /lib/scrt0.o big1.o big2.o big3.o a.o b.o u.o -lc', '-i -Ms9 -Mt8 -o t' + _X + ' big1.o big2.o big3.o -lc', '-i -R2 -R3 -o t' + _X + ' big1.o big2.o big3.o -lc',
+    '-R0 -o t' + _X + ' -lc', '-i -Mt127 -o t' + _X + ' -lc', '-i -M127 -o t a.o', '-u %s -o t ln1.o ln2.o' % _N, '-e %s -o t ln1.o ln2.o' % _N,
+    '-u _' + 'n' * 130 + ' -o t a.o', '-u _printf -As 3000 -e start -o t' + _X + ' -lc', '-u _printf -As 1 -o t a.o', '-o l.out' + _X + ' -lc', '-o t a.o -l' + 'x' * 70,
+    '-M5 + a.o + -Mt6 + a.o + -o t' + _X + ' -lc', '-M5:t', '-M5 +', '-Mt3 -o t ss1.o ss2.o', '-r -o t ss1.o ss2.o', '-b 0xff80 -o t a.o b.o u.o',
+]

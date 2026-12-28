@@ -22,68 +22,52 @@ NODE *list;
 	register int ncc;
 	register int type;
 	int sym;
-	int idx;
-	int res;
 	long off;
 
 	ncc = 0;
-	for (p = list; ; p = p->n_next) {
-		if (p == 0)
-			goto done;
-		switch (p->n_type) {
-		case 0x37:
-			if (tok == 0x52)
-				error(2, "Invalid operand combination\n");
-			ncc++;
-			continue;
-		default:
-		plain:
-			jpput(tok, list);
-			return (0);
-		case 0x57:
-			break;
-		}
-		e = p->n_u.p;
-		type = exprtype(e);
-		switch (e->n_type) {
-		case 3:
-			goto plain;
-		case 7:
-			sym = e->n_u.pw.w;
-			off = 0;
-			break;
-		case 0x19:
-			if (type != 7 && type != 1) {
-				goto plain;
-			}
-			sym = (e->n_u.cp.p1)->n_u.pw.w;
-			off = (e->n_u.cp.p2)->n_u.l;
-			if (e->n_u.cc.c2 == 0x1b)
-				off = -off;
-			break;
-		default:
-			error(2, "Expressions used in jpr must be constant\n");
-		}
+	for (p = list; p != 0 && p->n_type == 0x37; p = p->n_next)
+		ncc++;
+	/* a condition (jpr only) and one address */
+	if (p == 0 || p->n_next != 0 || ncc > (tok == 0x51)) {
+		error(2, "Invalid operand combination\n");
+		return;
 	}
-done:
+	e = p->n_u.p;
+	if (p->n_type != 0x57 || e->n_type == 3) {
+		jpput(tok, list);
+		return;
+	}
+	type = exprtype(e);
+	switch (e->n_type) {
+	case 7:
+		sym = e->n_u.pw.w;
+		off = 0;
+		break;
+	case 0x19:
+		if (type != 7 && type != 1) {
+			jpput(tok, list);
+			return;
+		}
+		sym = (e->n_u.cp.p1)->n_u.pw.w;
+		off = (e->n_u.cp.p2)->n_u.l;
+		if (e->n_u.cc.c2 == 0x1b)
+			off = -off;
+		break;
+	default:
+		error(2, "Expressions used in jpr must be constant\n");
+		return;
+	}
 	if (type == 1) {
-		res = jprange(tok, sym, off);
-		switch (res) {
+		switch (jprange(tok, sym, off)) {
 		case 0:
 			jrput(tok, list);
 			return;
 		case 1:
 			jpput(tok, list);
 			return;
-		case 2:
-			break;
-		default:
-			return;
 		}
 	}
-	idx = jprnew(tok, sym, off);
-	jprput(idx, tok, ncc, list);
-	return;
+	jprput(jprnew(tok, sym, off), tok, ncc, list);
 }
 
 /* a new entry of the itable for a jpr that is not decided yet; returns its index */
@@ -95,7 +79,7 @@ long off;
 	register struct jent *p;
 
 	p = (struct jent *)italloc(14);
-	p->j_0 = (cursec << 8) & cursub;
+	p->j_0 = AREA;
 	p->j_2 = (int)lctab[cursec][cursub];
 	p->j_4 = sym;
 	p->j_6 = off;
@@ -130,6 +114,8 @@ long off;
 	sp = stabp(sym);
 	n0 = sp->s_0;
 	ip = itabp(sp->s_8);
+	if (ip->s_0 != AREA)		/* in another section or subsection */
+		return (1);
 	target = ip->s_2;
 	here = lctab[cursec][cursub];
 	n1 = lcaux[cursec][cursub].la_0;
@@ -139,21 +125,18 @@ long off;
 	else
 		grow = (unsigned)((n1 - n0) << 1);
 	d2 = d1 - grow;
-	switch (tok) {
-	case 0x51:
+	if (tok == 0x51) {
 		if (d1 <= 256L && d1 >= -254L && d2 <= 256L && d2 >= -254L)
 			return (0);
 		if ((d1 > 256L || d1 < -254L) && (d2 > 256L || d2 < -254L))
 			return (1);
 		return (2);
-	case 0x52:
-		if (d1 <= 4098L && d1 >= -4092L && d2 <= 4098L && d2 >= -4092L)
-			return (0);
-		if ((d1 > 4098L || d1 < -4092L) && (d2 > 4098L || d2 < -4092L))
-			return (1);
-		return (2);
 	}
-	/* no return: r2 still holds tok (sic) */
+	if (d1 <= 4098L && d1 >= -4092L && d2 <= 4098L && d2 >= -4092L)
+		return (0);
+	if ((d1 > 4098L || d1 < -4092L) && (d2 > 4098L || d2 < -4092L))
+		return (1);
+	return (2);
 }
 
 /* the record of the jpr for the second pass: tag 38 (jpr) or 39 (callr), entry, number of conditions, operands */

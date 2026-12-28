@@ -238,19 +238,10 @@
    "uerror": {
     "reached": "16/18"
    },
-   "uerror2": {
-    "reached": "0/18"
-   },
    "cerror": {
     "reached": "24/37"
    },
-   "cerror2": {
-    "reached": "0/37"
-   },
    "werror": {
-    "reached": "0/17"
-   },
-   "werror2": {
     "reached": "0/17"
    },
    "talloc": {
@@ -1371,14 +1362,6 @@
    "note": "",
    "symptoms": []
   },
-  "uerror2": {
-   "file": "comm3.c",
-   "orig": "0x8370",
-   "size_orig": 60,
-   "status": "exact",
-   "note": "",
-   "symptoms": []
-  },
   "cerror": {
    "file": "comm3.c",
    "orig": "0x83ac",
@@ -1387,25 +1370,9 @@
    "note": "",
    "symptoms": []
   },
-  "cerror2": {
-   "file": "comm3.c",
-   "orig": "0x842a",
-   "size_orig": 126,
-   "status": "exact",
-   "note": "",
-   "symptoms": []
-  },
   "werror": {
    "file": "comm3.c",
    "orig": "0x84a8",
-   "size_orig": 60,
-   "status": "exact",
-   "note": "",
-   "symptoms": []
-  },
-  "werror2": {
-   "file": "comm3.c",
-   "orig": "0x84e4",
    "size_orig": 60,
    "status": "exact",
    "note": "",

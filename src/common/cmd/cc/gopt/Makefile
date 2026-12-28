@@ -77,9 +77,9 @@ quads2.o: quads2.c $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) quads2.c
 debug2.o: debug2.c $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) debug2.c
-rdr2.o: rdr2.c ../mip/rdr.2.4 $(HEADERS)
+rdr2.o: rdr2.c ../mip/rdr $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) rdr2.c
-comm2.o: comm2.c ../mip/common.2.4 $(HEADERS)
+comm2.o: comm2.c ../mip/common $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) comm2.c
 wrtil2.o: wrtil2.c $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) wrtil2.c

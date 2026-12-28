@@ -61,3 +61,6 @@ a) The update tape; b) the full release with the update in it: the installation 
 - 2026-12-28: the native build of ZEUS stopped in `old/cas` ("sld: parser.o: unrecognized relocation address type"): no fault of the tree but of MAME. A CHD with a parent (the `.dif` beside a compressed disk) loses a write of zeros
   to a hunk (4096 bytes) not yet in the `.dif` (`chd_file::write_hunk`, `src/lib/util/chd.cpp`: "if it's all zeros, do nothing more"); the old contents of the parent are read on, here blocks of the free list. Damaged: `parser.o`, `ntable.o`
   and the `codgen` of v1c. Remedy: a disk without a parent, `chdman copy -i X.dif -ip X.chd -c none -o NEW.chd`; the damaged files deleted, the same `make` again.
+- 2026-12-28 (owner): `CHANGELOG.md` has a section of its own for the update, "3.21 update", against 3.21; the section "3.21" is that of `zeus321` again. Checked in detail (ISS-9) up to `2c9760d17`. Measured for it with the
+  original tools of 3.21 and of the update under the emulator: the new `malloc.o` repairs a memory fault (the non-segmented malloc still has it: issue #815), `sld` a segment of exactly 64 KiB of commons, `-me` was incomplete on
+  ZEUS 3.21. The numbers `co25` and `co26` come from `get` only (`p_ixuser` is set nowhere else).
