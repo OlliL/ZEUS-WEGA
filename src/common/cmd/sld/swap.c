@@ -2,6 +2,7 @@
  * swap.c - part of sld (WEGA 3.1), reconstructed from /bin/sld; the code range is in tools/module_ranges.txt.
  */
 
+#include <stdio.h>
 #include "ld.h"
 
 static char sccsid[] = "@[$]swap.c\t2.1  08/30/84 09:17:54 - Zilog Inc";

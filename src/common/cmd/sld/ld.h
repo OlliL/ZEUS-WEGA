@@ -16,12 +16,43 @@ struct p2seg {
 	int atr;
 	char pad[4];
 	int segidx;
-	struct p2seg *nxt;
-	struct p2seg *prv;
+	struct p2seg *nxt;	/* in the order of the numbers */
 	int torig;
 	int dorig;
 	int borig;
+	int home;		/* the segment its sections are meant for, -1: a segment of -R or of the stack */
+	int had;		/* the kinds of its sections before an overlay was made */
+	int moved;		/* the addresses of the options do not count */
+	int tfirst;		/* the blocks of its text (xtnext) and of its data (datnext) */
+	int tlast;
+	int dfirst;
+	int dlast;
 };
+/* bits of atr */
+#define ATEXT	1
+#define ADATA	2
+#define ABSS	4
+#define ASTACK	8
+#define AORG	0x10	/* the text has an address; << 1: the data, << 2: the bss */
+
+#define SEGMAX	0xfffeL		/* the most bytes of a segment */
+#define NP2SEG	256		/* entries of p2tab */
+#define NMLIST	50		/* files of -M */
+#define NLIB	1024		/* entries of the library list */
+#define NSYMB	0x0ffa		/* symbols */
+#define NHASH	4092		/* slots of the hash table */
+#define NLOCAL	4081		/* undefined symbols of an object */
+#define NCMDARG	2000		/* words of a command file */
+#define NCMDBUF	10000		/* their characters */
+#define NAMEMAX	126		/* characters of a symbol */
+#define LIBNAME	64		/* the longest NAME of -lNAME */
+
+/* stksegn: the segment of the stack; -1: one of its own behind the last one */
+#define NOSTACK	-2		/* _stkseg is not used */
+#define LASTSEG	-3		/* the last segment of the program */
+
+/* a segmented address: the number of the segment and an offset */
+#define SEGADDR(p, off)	(((long)(p)->segidx << 24) + (unsigned)(off))
 /* segment table entry of an object file: the first 16 bytes of a p1seg */
 struct fseg {
 	char segno;
@@ -61,12 +92,6 @@ struct symbol {
 	char sxtra;
 	int sseg;
 	char sname[8];
-};
-/* symbol of a nonsegmented object file (Plexus ld: symbol; 12 bytes) */
-struct fsym {
-	char fname[8];
-	int ftype;
-	unsigned fvalue;
 };
 /* symbol of a segmented object file (14 bytes) */
 struct ssym {
@@ -126,12 +151,8 @@ struct stream {
 	int size;
 	struct page *pno;
 };
-/* reservation list of the segments (dump_res: txtptr, datptr, bssptr, res); one row per segment number */
-struct reslist { int txtptr; int datptr; int bssptr; int res; };
 /* entry of the list of files of -M (mlist_add): the segments for t, d, b of a file name */
-struct mlist { int mtext; int mdata; int mbss; int mnext; char *mname; };
-/* the areas of a section while it is placed (place_sec): kind, start, size, end */
-struct areas { char kind; unsigned tstart; unsigned tsize; unsigned tend; };
+struct mlist { int mtext; int mdata; int mbss; char *mname; };
 /* pass one segment table entry (one per segment of an input file; dump strings: s_code, ctrel, ncoff, ncode, xtnext ...) */
 struct p1seg {
 	char segno;
@@ -156,7 +177,6 @@ struct p1seg {
 	long dbase;
 	int xtnext;
 	int datnext;
-	int bssnext;
 };
 
 /* functions */
@@ -179,13 +199,21 @@ int close();
 int put_name();
 int write();
 struct p1seg *get_block();
-int copy_blocks();
+struct p1seg *obj_block();
+unsigned copy_blocks();
+struct p2seg *new_seg();
+struct p2seg *find_seg();
+struct p2seg *split_seg();
+struct p2seg *seg_of();
+struct mlist *find_file();
+long origin();
+long fill_page();
+int number();
 int copy_segs();
 int copy();
 int put_all();
 int unlink();
 int link();
-int patch_hdr();
 int delexit();
 int open();
 int error();
@@ -197,17 +225,9 @@ int load1();
 int creat();
 int mput();
 int swap_pair();
-int putchar();
-int printf();
-int free();
 int getfile();
 int load2();
-struct p2seg *table32_entry();
-int trunc_name();
-int dump_sym();
 int warn_sym_redef();
-int cvt_fsym();
-int alloc_segment();
 int half();
 int resv_seg();
 struct symbol **pslookup();
@@ -233,8 +253,6 @@ struct symbol *lookloc();
 int index16();
 int swab();
 int make_blk();
-int eq();
-int seg_pad();
 int enter();
 int symreloc();
 int add();
@@ -243,7 +261,6 @@ int strcpy();
 int strcat();
 int strncmp();
 int fstat();
-int copy_leafname();
 int mktemp();
 int tcreat();
 int init_entry();
@@ -264,33 +281,19 @@ int atoi();
 char *strrchr();
 int mlist_add();
 int high_byte();
-int split_seg();
-struct p2seg *ins_block();
 int place_sec();
-int alloc_resv();
-int list_move_after();
-swab12();
-pack_entry();
-walk_entries();
-limit_msg();
 int put_pad();
 int main();
-int dmp_p1();
-int dump_p2();
-int dump_res();
 
 /* variables */
-extern int cmpmode;
 extern struct p1seg **blktab;
 extern int delarg;
 extern int nundef;
 extern int arflag;
 extern int rflag;
-extern char tmpname[];
 extern char tfname[];
 extern char *ofilename;
 extern struct local local[];
-extern int ncopied;
 extern int sflag;
 extern int xflag;
 extern struct buf soutb;
@@ -299,19 +302,16 @@ extern struct buf toutb;
 extern unsigned nsym;
 extern struct symbol *symtab;
 extern struct p2seg p2tab[];
-extern int maxseg;
 extern struct buf tmpoutb;
 extern struct buf doutb;
 extern struct buf troutb;
 extern struct buf droutb;
-extern struct reslist reslist[];
 extern struct symbol *lastsym;
 extern struct symbol **symhash[];
 extern int ctrel;
 extern int cdrel;
 extern int cbrel;
 extern struct p2seg *p2head;
-extern struct p2seg *p2tail;
 extern int wflag;
 extern int ofilfnd;
 extern int errlev;
@@ -330,8 +330,9 @@ extern struct pghdr fpage;
 extern struct stream text;
 extern struct stream reloc;
 extern struct archdr archdr;
-extern struct fsym fsym;
-extern struct symbol cursym;
+extern struct symbol curbuf[];	/* the current symbol and the rest of its name */
+#define cursym	curbuf[0]
+#define lnbuf	((char *)&curbuf[1])
 extern struct filhdr filhdr;
 extern int maxblk;
 extern int nblks;
@@ -343,9 +344,6 @@ extern long rlbuf;
 extern struct symbol *p_edata;
 extern int infil;
 extern int np2seg;
-extern struct p2seg *dsplseg;
-extern struct p2seg *bsplseg;
-extern int fsegflg;
 extern int segobj;
 extern char cmdbuf[];
 extern char libname[];
@@ -359,10 +357,10 @@ extern int fblk;
 extern int nblk;
 extern struct rlent *rltab;
 extern int rlcnt;
-extern char secspec;
+extern int secspec;
 extern int iflag;
-extern int secorg[][5];
-extern char liblist[];
+extern unsigned secorg[][5];
+extern long liblist[];
 extern struct p2seg *lastt;
 extern struct p2seg *lastd;
 extern struct p2seg *lastb;
@@ -372,7 +370,6 @@ extern int Sflag;
 extern int Xflag;
 extern int nsymf;
 extern int segmode;
-extern int mlhead;
 extern struct mlist mlist[];
 extern struct symbol *hshtab[];
 extern int symbytes;
@@ -388,24 +385,12 @@ extern char **curarg;
 extern int incmd;
 extern int mcnt;
 extern int dflag;
-extern char **cmdfile;
+extern char *cmdfile;
 extern struct symbol *p_etext;
 extern struct symbol *p_end;
 extern struct symbol *p_stkseg;
-extern long comsize;
 extern char secflg[][5];
-extern struct areas areas[];
-extern int dsplf;
-extern int bsplf;
-extern int placekd;
 extern char *secnam[];
-extern int np2new;
 extern int mlcnt;
-extern char lnbuf[];
 extern char symdef[];
 extern char premeof[];
-
-/* names that are part of a larger variable (same address in the original) */
-extern char _ctype[];
-#define tab42b4 ((char *)secflg)
-#define ctab (_ctype + 1)

@@ -24,7 +24,7 @@ CFLAGS = -O
 PREFIX = /
 STRIP = strip
 
-COBJS = copyname.o dump.o ext.o ld.o ldm.o printname.o swap.o symbols.o
+COBJS = copyname.o ext.o ld.o ldm.o printname.o swap.o symbols.o
 
 all: sld
 
@@ -40,9 +40,6 @@ install: sld
 
 copyname.o: copyname.c ld.h
 	$(SCC) $(CFLAGS) -c $(INC) copyname.c
-
-dump.o: dump.c ld.h
-	$(SCC) $(CFLAGS) -c $(INC) dump.c
 
 ext.o: ext.c ld.h
 	$(SCC) $(CFLAGS) -c $(INC) ext.c
@@ -63,7 +60,7 @@ symbols.o: symbols.c ld.h
 	$(SCC) $(CFLAGS) -c $(INC) symbols.c
 
 clean:
-	rm -f copyname.o dump.o ext.o ld.o ldm.o printname.o swap.o symbols.o sld
+	rm -f copyname.o ext.o ld.o ldm.o printname.o swap.o symbols.o sld
 
 # the library of /lib is not made here
 /lib/libc.a /lib/slibc.a:

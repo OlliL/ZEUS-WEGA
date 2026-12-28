@@ -2,18 +2,12 @@
  * copyname.c - part of sld (WEGA 3.1), reconstructed from /bin/sld; the code range is in tools/module_ranges.txt.
  */
 
+#include <stdio.h>
 #include "ld.h"
 
 static char sccsid[] = "@[$]copyname.c\t3.3  08/30/84 09:06:51 - Zilog Inc";
 
-/*
- * The global variables of sld (all uninitialized ones; the initialized ones are defined in the file that owns them).
- * sld allocates the commons in the order of its global symbol table, i.e. in the order of the first mention in the objects
- * in link order. copyname.c is the first object of the program, so the order of this list is the order of the allocation: the
- * variables of the segment with the large tables first, then those of the segment of the data (tools/order_vars.py sorts them).
- */
 /* the global variables of sld */
-/* 2:0000 is _environ, the common of the start-up code (scrt0.s.in) */
 struct page page[2];
 struct pghdr fpage;
 struct stream text;
@@ -22,13 +16,12 @@ int segtsz;
 int hdrsz;
 struct archdr archdr;
 struct filhdr filhdr;
-struct symbol cursym;
-char lnbuf[128];
+struct symbol curbuf[10];
 int symindex;
 struct symbol *lastsym;
-struct symbol **symhash[4090];
-struct symbol *hshtab[4092];
-struct local local[4081];
+struct symbol **symhash[NSYMB];
+struct symbol *hshtab[NHASH];
+struct local local[NLOCAL];
 struct symbol *symtab;
 struct symbol *p_etext;
 struct symbol *p_edata;
@@ -48,7 +41,6 @@ int tbflag;
 int xflag;
 int Xflag;
 int zflag;
-int fsegflg;
 int segobj;
 int segmode;
 int swapflg;
@@ -56,7 +48,6 @@ int wflag;
 int ofilfnd;
 int infil;
 char *filname;
-long comsize;
 int symbytes;
 int ctrel;
 int cdrel;
@@ -70,47 +61,37 @@ struct buf routb;
 struct buf troutb;
 struct buf soutb;
 int nsymf;
-int dsplf;
-int bsplf;
-struct p2seg *dsplseg;
-struct p2seg *bsplseg;
 int nblk;
 struct p2seg *p2head;
-struct reslist reslist[128];
-struct p2seg p2tab[256];
+struct p2seg p2tab[NP2SEG];
 int fblk;
 int np2seg;
 struct p2seg *lastd;
 struct p2seg *lastt;
 struct p2seg *lastb;
-struct p2seg *p2tail;
 long tsize;
 long dsize;
 long bsize;
-struct mlist mlist[50];
-int ncopied;
+struct mlist mlist[NMLIST];
 int dseg;
 int tseg;
 int bseg;
-int maxseg;
 struct rlent *rltab;
 int rlcnt;
-char liblist[4096];
-struct areas areas[5];
-char secspec;
+long liblist[NLIB];
+int secspec;
 char secflg[128][5];
-int secorg[128][5];
-int placekd;
+unsigned secorg[128][5];
 char **curarg;
 int errlev;
-char **cmdfile;
+char *cmdfile;
 char **cmdav;
 int cmdac;
 int incmd;
-char *cmdargv[2000];
-char cmdbuf[10000];
-char libname[30];
-char libpath[40];
+char *cmdargv[NCMDARG + 1];
+char cmdbuf[NCMDBUF];
+char libname[LIBNAME + 12];
+char libpath[LIBNAME + 20];
 long rlbuf;
 
 /* unpack_run: copy the name field of a symbol (8 or 14 bytes, or the long form with length byte 0x80|n) zero padded; returns the number of
@@ -131,9 +112,7 @@ char *dst;
 		ch &= 0x7f;
 		n = (ch - 9) / 14 + 1;
 		ch = n * 14 + 8;
-	} else if (cmpmode > 0)
-		ch = 14;
-	else
+	} else
 		ch = 8;
 	while (ch-- != 0) {
 		if ((*d++ = *s) != 0)
@@ -158,9 +137,12 @@ char *to;
 	cnt = 0;
 	while (*f++)
 		cnt++;
+	if (f - from > NAMEMAX + 1)
+		error(2, "name too long: %.40s...", from);
 	if (cnt <= 8)
 		unpack_run(q, t);
 	else {
+		cnt++;				/* the length counts its own byte */
 		*t++ = cnt | 0x80;
 		f--;
 		while (q < f)
@@ -173,21 +155,3 @@ char *to;
 	}
 }
 
-/* trunc_name: copy a name into the 8 character field; warns "symbol name truncated" when it is longer (0x0178..0x01d2 of /bin/sld) */
-trunc_name(src, dst)
-char *src;
-char *dst;
-{
-	register char *s;
-
-	s = src;
-	if (*src & 0x80) {
-		if ((*s++ & 0x7f) > 8) {
-			s--;
-			put_name(s);
-			error(1, "-- symbol name truncated\n");
-			s++;
-		}
-	}
-	unpack_run(s, dst);
-}

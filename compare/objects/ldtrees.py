@@ -77,6 +77,9 @@ LONGSRC = {
     'sh1.s': '\t.seg\n\t.psec\n\t.code\n_f::\n\tld r1,|_g|\n\tld r1,|_d|\n\tcalr _f\n\t.word ^S _d\n\t.word ^O _d\n\t.word ^S _f\n\tldl rr2,#_d\n'
              '\tlda rr2,_d(r1)\n\tldr r1,_f\n\tret\n_g::\n\tret\n\t.data\n_d::\n\t.long _f\n\t.long _d\n\t.addr _b\n\t.bss\n_b::\n\t.blkb 4\n',
     'sh2.s': '\t.seg\n\t.psec\n\t.code\n_h::\n\tld r1,|_far|\n\tret\n\t.data\n\t.blkb 600\n_far::\n\t.word 1\n',
+    # short addresses of an external with an offset
+    'ss1.s': '\t.seg\n\t.psec\n\t.code\n_f::\n\tld r1,|_tab|\n\tld r1,|_tab+4|\n\tld r1,_tab+4\n\tret\n',
+    'ss2.s': '\t.seg\n\t.psec\n\t.data\n\t.blkb 130\n_tab::\n\t.word 1,2,3\n',
 }
 
 
