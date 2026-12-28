@@ -11,7 +11,7 @@ step 0 which: exit=0
  /bin/who
 == missing (zeus)
 step 0 which: exit=0
- no nosuch in . /bin /usr/bin /etc .
+ no nosuch in . /bin /usr/bin /etc /z/bin .
  /bin/cat
 == none (zeus)
 step 0 which: exit=0
@@ -32,7 +32,7 @@ d 755 d3/tool
 file 644 d3/tool/x as given
 == pattern (zeus)
 step 0 which: exit=0
- no c* in . /bin /usr/bin /etc .
+ no c* in . /bin /usr/bin /etc /z/bin .
 == with-directory (zeus)
 step 0 which: exit=0
  ./f

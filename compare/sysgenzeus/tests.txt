@@ -1,5 +1,5 @@
 # The cases of the corpus of sysgen of ZEUS (compare/sysgenzeus/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/sysgen.c.
-# ver.o and z.o of a case are there (empty), sld, scc and make are scripts that print their arguments.
+# The package net is installed: each case that asks answers the question for the network. ver.o and z.o of a case are there (empty), sld, scc and make are scripts that print their arguments.
 
 == machine tools default
 -- case
@@ -381,6 +381,7 @@ n
 n
 n
 n
+n
 -- sld
 : tool
 echo sld "$@"
@@ -505,6 +506,7 @@ n
 n
 n
 n
+n
 -- sld
 : tool
 echo sld "$@"
@@ -539,6 +541,7 @@ n
 y
 y
 y
+n
 y
 y
 y
@@ -583,6 +586,7 @@ n
 n
 n
 n
+n
 -- sld
 : tool
 echo sld "$@"
@@ -615,6 +619,7 @@ step: ls
 -- a
 n
 y
+n
 n
 n
 x
@@ -665,6 +670,7 @@ n
 n
 n
 n
+n
 y
 a.o
 ../dev/b.o
@@ -702,6 +708,7 @@ step: ls
 -- a
 n
 y
+n
 n
 n
 n
@@ -752,6 +759,7 @@ n
 n
 n
 n
+n
 y
 y
 z
@@ -775,3 +783,76 @@ host: /bin/chmod 755 conf/sld conf/size conf/chmod
 host: touch conf/ver.o conf/z.o
 step: sh -c 'cd conf; exec /etc/sysgen'
 stdin: a
+
+== network
+# src: y for the network (asked when /z/net/LIB1 is there): the modules of /z/net, their segments, no -Ns, z.c compiled with INET, the name /z/net/zeus
+-- a
+n
+y
+n
+n
+maybe
+y
+n
+n
+n
+n
+n
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen
+stdin: a
+step: ls
+expect: output contains 'sld -o /z/net/zeus'
+expect: output contains 'scc -c -DINET z.c'
+
+== network-option
+# src: -n: the network without a question; -f names the kernel
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -n -d 21
+step: sysgen -n -f new.kernel -d 21
+step: ls
+expect: output contains 'sld -o new.kernel'

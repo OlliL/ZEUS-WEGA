@@ -6,12 +6,13 @@
 
 0
 x
-10
+11
 -- case
 step: /etc/package
 stdin: in
 signal: KILL after 2
 expect: output contains '9.) crash.'
+expect: output contains '10.) net.'
 
 == drive
 # src: a drive without a device is refused, drive 1 is there; /usr/spool/reserv is there: the text about reserv(1)

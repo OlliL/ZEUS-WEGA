@@ -21,7 +21,8 @@ step 3 /etc/package: exit=1
  7.) plzasm.
  8.) games.
  9.) crash.
- Enter the package number you wish to install (1-9): 
+ 10.) net.
+ Enter the package number you wish to install (1-10): 
  Installing the sccs package.
  
  The sccs package requires 537 free
@@ -374,7 +375,8 @@ step 2 /etc/package: exit=0
  7.) plzasm.
  8.) games.
  9.) crash.
- Enter the package number you wish to install (1-9): 
+ 10.) net.
+ Enter the package number you wish to install (1-10): 
  Installing the acct package.
  
  The acct package requires 53 free
@@ -745,10 +747,11 @@ step 2 /etc/package: exit=-9
  7.) plzasm.
  8.) games.
  9.) crash.
- Enter the package number you wish to install (1-9): Invalid package number, try again.
- Enter the package number you wish to install (1-9): Invalid package number, try again.
- Enter the package number you wish to install (1-9): Invalid package number, try again.
- Enter the package number you wish to install (1-9): 
+ 10.) net.
+ Enter the package number you wish to install (1-10): Invalid package number, try again.
+ Enter the package number you wish to install (1-10): Invalid package number, try again.
+ Enter the package number you wish to install (1-10): Invalid package number, try again.
+ Enter the package number you wish to install (1-10): 
 \ no newline
 file 644 in as given
 file 644 r.img
@@ -1095,7 +1098,8 @@ step 3 /etc/package: exit=1
  7.) plzasm.
  8.) games.
  9.) crash.
- Enter the package number you wish to install (1-9): 
+ 10.) net.
+ Enter the package number you wish to install (1-10): 
  Installing the sccs package.
  
  The sccs package requires 537 free
