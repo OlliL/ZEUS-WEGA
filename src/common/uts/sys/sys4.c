@@ -75,9 +75,9 @@ stime()
 
 setuid()
 {
-	register uid;
+	register unsigned uid;
 	register struct a {
-		int	uid;
+		unsigned uid;
 	} *uap;
 
 	uap = (struct a *)u.u_ap;
@@ -102,9 +102,9 @@ getuid()
 
 setgid()
 {
-	register gid;
+	register unsigned gid;
 	register struct a {
-		int	gid;
+		unsigned gid;
 	} *uap;
 
 	uap = (struct a *)u.u_ap;
@@ -457,7 +457,7 @@ sprofil()
 	} *uap;
 
 	uap = (struct a *)u.u_ap;
-	if(!uap->segno) {
+	if(!uap->segno && !uap->pcscale) {	/* segment 0 can be profiled too: only with the scale 0 it ends */
 		u.u_prof[0].pr_scale = 0;
 	} else {
 		if(u.u_nprof == 10) {
@@ -650,7 +650,7 @@ ulimit()
 
 	case 3:
 		if (u.u_segmented) {
-			seg = u.u_segno[u.u_nsegs - 1];
+			seg = (u.u_segno[u.u_nsegs - 1] & 0x7f) << 8;	/* an address, as mkseg gives it */
 			brk1 = 256;
 		} else {
 			seg = 0;
@@ -660,7 +660,7 @@ ulimit()
 		brk = min(brk2,brk1);
 
 		u.u_r.r_val1 = seg;
-		u.u_r.r_val2 = brk<<8;
+		u.u_r.r_val2 = brk >= 256 ? 0xfffe : brk<<8;	/* the end of a segment has no address */
 		break;
 	}
 }

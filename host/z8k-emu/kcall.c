@@ -271,9 +271,13 @@ int kcall(Z8K *c, unsigned n)	/* -2: not one of these */
 		c->prof_next = npr ? c->icount + TICK : UINT64_MAX;
 		return sc_ok(c, c->r[4]);
 	case 51: e = sysacct(c, a_ptr(&a)); break;
-	case 52:	/* sprofil(segment, buffer, size, offset, scale): a buffer per segment, 10 at most; segment 0 ends it */
+	case 52:	/* sprofil(segment, buffer, size, offset, scale): a buffer per segment, 10 at most; segment 0 with the scale 0 ends it */
 		i = a_int(&a);
-		if (!i) { kc_prof_reset(c); return sc_ok(c, c->r[4]); }
+		if (!i) {
+			Args b = a;
+			a_int(&b); a_int(&b); a_int(&b); a_int(&b);
+			if (!a_int(&b)) { kc_prof_reset(c); return sc_ok(c, c->r[4]); }
+		}
 		if (npr == 10) return sc_err(c, 37);	/* ENOPROF */
 		pr[npr].seg = i > 0x7F ? i >> 8 & 0x7F : i;
 		pr[npr].base.seg = a_int(&a) >> 8 & 0x7F; pr[npr].base.off = a_int(&a);

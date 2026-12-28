@@ -376,6 +376,7 @@ fsc
 echo2
 hyphen
 timex
+kern
 dfilter
 printenv
 450

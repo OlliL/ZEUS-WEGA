@@ -19,31 +19,29 @@ mkseg()
 	register unsigned segno;
 	register unsigned size;
 	register struct proc *pp;
-	char i, j;
+	register int i, j;
 
 	pp = u.u_procp;
 	segno = ((saddr_t *)u.u_ap)->left & 0x7f;
 	size = lbtoc((long)((saddr_t *)u.u_ap)->right);
 
-	if (!segno){
-		i = 4;
-loop:	
-		for (j=0; j<u.u_nsegs; j++)
-			if ((u.u_segno[j]&0x7f) == i)
-				if (++i > STAK){
-					u.u_error = ENOSEG;
-					return;
-				}
-				else
-					goto loop;
-		segno = (unsigned char)i;
+	if (!segno) {
+		for (i = 4; i <= STAK; i++)
+			if (!segused(i))
+				break;
+		if (i > STAK) {
+			u.u_error = ENOSEG;
+			return;
+		}
+		segno = i;
+	} else if (segused(segno)) {
+		u.u_error = ENOSEG;
+		return;
 	}
-	else
-		for (j=0; j<u.u_nsegs; j++)
-			if (segno == u.u_segno[j]){
-				u.u_error = ENOSEG;
-				return;
-			}
+	if (u.u_nsegs >= NUSEGS-1) {	/* the last entry of u_segmts is the stack */
+		u.u_error = ENOSEG;
+		return;
+	}
 	j = u.u_nsegs;
 	if (u.u_tsize+u.u_dsize+size+u.u_ssize+USIZE > umemory){
 		u.u_error = ENOMEM;
@@ -58,6 +56,20 @@ loop:
 	shufflecore(pp->p_size+size, pp->p_size, u.u_ssize);
 	u.u_r.r_val1 = segno<<8;
 	u.u_r.r_val2 = 0;
+}
+
+/* does the process have the segment n, as one of its table or as its stack? */
+segused(n)
+register int n;
+{
+	register int j;
+
+	if (n == u.u_stakseg)
+		return(1);
+	for (j = 0; j < u.u_nsegs; j++)
+		if ((u.u_segno[j] & 0x7f) == n)
+			return(1);
+	return(0);
 }
 
 /* sgstat is defined here; it is directly never used */

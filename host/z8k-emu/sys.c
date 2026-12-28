@@ -742,7 +742,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			u_limit = v;
 		}
 		if (cmd == 1 || cmd == 2) return sc_long(c, u_limit);
-		if (cmd == 3) return c->segmode ? sc_ok2(c, mainseg, 0) : sc_ok2(c, 0, (256 - c->ssize) << 8);
+		if (cmd == 3) return c->segmode ? sc_ok2(c, mainseg << 8, 0xFFFE) : sc_ok2(c, 0, (256 - c->ssize) << 8);
 		return sc_ok(c, 0); }
 	case 67:	/* getsw(struct sysconf *), syscon of libc: the values of the WEGA kernel on a P8000 with 1 MB (measured in MAME) */
 		p = a_ptr(&a);
