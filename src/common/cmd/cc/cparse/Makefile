@@ -87,13 +87,13 @@ pftn1.o: ../../pftn1.c
 	$(SCC) $(CFLAGS) -c $(INC) ../../pftn1.c
 trees1.o: ../../trees1.c
 	$(SCC) $(CFLAGS) -c $(INC) ../../trees1.c
-optim1.o: ../../optim1.c ../../../mip/optim.2.5
+optim1.o: ../../optim1.c ../../../mip/optim.c
 	$(SCC) $(CFLAGS) -c $(INC) ../../optim1.c
 code1.o: ../../code1.c
 	$(SCC) $(CFLAGS) -c $(INC) ../../code1.c
 local1.o: ../../local1.c
 	$(SCC) $(CFLAGS) -c $(INC) ../../local1.c
-comm1.o: ../../comm1.c ../../../mip/common.2.5
+comm1.o: ../../comm1.c ../../../mip/common
 	$(SCC) $(CFLAGS) -c $(INC) ../../comm1.c
 vinit1.o: ../../vinit1.c
 	$(SCC) $(CFLAGS) -c $(INC) ../../vinit1.c

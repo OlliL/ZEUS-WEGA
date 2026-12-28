@@ -1,16 +1,20 @@
 /*
- * common.2.4: the unit common 2.4 (its SCCS line below), in the original in gopt (comm2.c 1.1); the text of
- * common.2.5 (cparse and codgen), so that a diff of the two shows what the version changes. gopt takes most of what
- * 2.5 has for codgen only (PASS3 there); its declarations beyond mfile2.h are in comm2.c.
+ * common: what the passes share, included by their comm1.c (cparse), comm2.c (gopt) and comm3.c (codgen), as in pcc: errors, the tree
+ * pool, walks over trees, the table of the operators, sizes. PASS1, PASS2, PASS3: defined in the header of the pass. What only
+ * one pass needs is in its comm?.c.
  */
-static char sccsid2[] = "@[$]common\t2.4  03/04/83 15:24:28 Copr. 1981 Zilog Inc.";
+static char sccsid2[] = "@(#)common\t1.2  8/28/84 - Zilog Inc";
 
 # ifndef EXIT
 # define EXIT exit
 # endif
 
 int nerrors = 0;  /* number of errors */
+# ifdef PASS2
 static NODE nodinit;	/* talloc gives a node cleared with it */
+# endif
+
+NODE *lastfree;  /* pointer to last free node; (for allocator) */
 
 uerror( s, a ) char *s; { /* nonfatal error message */
 	/* the routine where is different for pass 1 and pass 2;
@@ -59,17 +63,18 @@ tinit(){ /* initialize expression tree search */
 NODE *
 talloc(){
 	NODE *p, *q;
-	int x;
 
 	q = lastfree;
 	for( p = TNEXT(q); p!=q; p= TNEXT(p))
 		if( p->in.op ==FREE ){
+# ifdef PASS3
+			p->in.sname = 0;
+# endif
+# ifdef PASS2
 			*p = nodinit;
+# endif
 			return(lastfree=p);
 			}
-	q = lastfree;
-	for( p = TNEXT(q); p!=q; p= TNEXT(p))
-		printf( "talloc: opcode = %d\n", p->in.op );
 
 	cerror( "out of tree space; simplify expression");
 	/* NOTREACHED */
@@ -93,7 +98,7 @@ tfree( p )  NODE *p; {
 	}
 
 tfree1(p)  NODE *p; {
-	if( p == 0 ) cerror( " freeing blank tree!");
+	if( p == 0 ) cerror( "freeing blank tree!");
 	else p->in.op = FREE;
 	}
 
@@ -135,6 +140,8 @@ walkf( t, f ) register NODE *t;  int (*f)(); {
 
 
 
+int dope[ DSIZE ];
+char *opst[DSIZE];
 
 struct dopest { int dopeop; char opst[8]; int dopeval; } indope[] = {
 
@@ -207,12 +214,17 @@ struct dopest { int dopeop; char opst[8]; int dopeval; } indope[] = {
 	TYPE, "TYPE", LTYPE,
 	LB, "\"[\"", BITYPE,
 	CBRANCH, "CBRANCH", BITYPE,
+# ifdef PASS3
+	FLD, "FLD", UTYPE,
+# else
 	FLD, "FLD", BITYPE,
+# endif
 	PMCONV, "PMCONV", BITYPE,
 	PVCONV, "PVCONV", BITYPE,
 	RETURN, "RETURN", BITYPE|ASGFLG|ASGOPFLG,
 	CAST, "CAST", BITYPE|ASGFLG|ASGOPFLG,
 	GOTO, "GOTO", UTYPE,
+	IBRANCH, "IBRANCH", UTYPE,
 	STASG, "STASG", BITYPE|ASGFLG,
 	STARG, "STARG", UTYPE,
 	STCALL, "STCALL", BITYPE|CALLFLG,
@@ -231,6 +243,14 @@ struct dopest { int dopeop; char opst[8]; int dopeval; } indope[] = {
 -1,	0
 };
 
+char *rnames[] = {	/* the names of the registers (WEGA: in the data, not used by pass 1) */
+#ifdef SEG
+	"r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "sp", "fp",
+#else
+	"r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "fp",
+#endif
+	"f0", "f1", "f2", "f3", "f4", "f5", "f6", "f7",
+	};
 
 mkdope(){
 	register struct dopest *q;
@@ -240,36 +260,6 @@ mkdope(){
 		opst[q->dopeop] = q->opst;
 		}
 	}
-
-tprint( t, fp )  TWORD t; FILE *fp; { /* output a nice description of the type of t */
-
-	static char * tnames[] = {
-		"undef", "farg", "char", "short", "int", "long", "float", "double", "strty", "unionty", "enumty", "moety",
-		"uchar", "ushort", "unsigned", "ulong", "?", "?"
-		};
-
-	for(;; t = DECREF(t) ){
-
-		if( ISPTR(t) ) fprintf( fp, "PTR " );
-		else if( ISFTN(t) ) fprintf( fp, "FTN " );
-		else if( ISARY(t) ) fprintf( fp, "ARY " );
-		else {
-			if( t > 17 ) t = 17;
-			fprintf( fp, tnames[t] );
-			return;
-			}
-		}
-	}
-
-
-char *rnames[] = {	/* the names of the registers (WEGA: in the data, not used by pass 1) */
-#ifdef SEG
-	"r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "sp", "fp",
-#else
-	"r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "fp",
-#endif
-	"f0", "f1", "f2", "f3", "f4", "f5", "f6", "f7",
-	};
 
 bsize( t ) register t; { /* the size of a scalar type in bits */
 	switch( t ){
@@ -298,18 +288,14 @@ szty( t ) TWORD t; { /* the size of a scalar type in words */
 		return( SZLONG/SZINT );
 	case DOUBLE:
 		return( SZDOUBLE/SZINT );
+	case INT:
+	case ENUMTY:
+	case UNSIGNED:
+		return( 1 );
+	default:
+		if( ISPTR(t) ) return( SZPOINT/SZINT );
 		}
-	if( ISPTR(t) ) return( SZPOINT/SZINT );
 	return( 1 );
-	}
-
-argsize( p ) register NODE *p; { /* the size of an argument in words */
-	int t;
-
-	if( p->in.op == STARG ) return( p->stn.stsize / 2 );
-	if( p->in.op == NAME && p->in.type == STRTY ) return( p->in.sname->ssize / 16 );
-	t = szty( p->in.type == FLOAT ? DOUBLE : p->in.type );
-	return( t );
 	}
 
 where(c){ /* print the location of an error */
@@ -324,27 +310,23 @@ tbytes( t ) TWORD t; { /* the size of a scalar type in bytes, at most 4 */
 	case CHAR:
 	case UCHAR:
 		return( 1 );
+	case SHORT:
+	case USHORT:
+		return( SZSHORT/SZCHAR );
+	default:
+		if( ISPTR(t) ) return( SZPOINT/SZCHAR );
 		}
-	if( ISPTR(t) ) return( SZPOINT/SZCHAR );
 	return( SZINT/SZCHAR );
 	}
 
-	/* mapping relationals when the sides are reversed (not used in gopt) */
-static int revrel[] ={ EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
-
-dexit( v ){
+dexit(){	/* the exit status is always 3 */
 	fflush( stdout );
-	exit( v );
-	}
-
-branch( n ) register n; { /* the jump to label n */
-	printf( "\tjpr\tL%d\n", n );
+	exit( 3 );
 	}
 
 ncopy( q, p ) register NODE *q, *p; {
 	/* copy the contents of p into q, without any feeling for
 	   the contents */
-	register i;
 
 	*q = *p;
 	}
@@ -358,6 +340,20 @@ tcopy( p ) register NODE *p; {
 
 	ncopy( q=talloc(), p );
 	r = p->tn.rval;
+# ifdef PASS3
+	if (p->in.op == REG)
+		rbusy(r, p->in.type, p->in.sname, p->tn.lval);
+	else if (p->in.op == OREG) {
+		if (R2TEST(r)) {
+			rbusy(R2UPK2(r), PTR|INT, p->in.sname, p->tn.lval);
+			if (r & 0xFF)
+				rbusy(R2UPK1(r), INT);
+		} else if (p->tn.lval != 0 || p->in.sname != 0 || (p->in.op == OREG && p->stn.stsize < 0))
+			rbusy(r, INT, p->in.sname, p->tn.lval);
+		else
+			rbusy(r, PTR|INT, p->in.sname, p->tn.lval);
+	}
+# endif
 
 	switch( optype(q->in.op) ){
 
@@ -379,99 +375,9 @@ ispow2( c ) register CONSZ c; {
 
 nncon( p ) register NODE *p; {
 	/* is p a constant without a name */
+# ifdef PASS1
+	return( p->in.op == ICON && p->sn.rsym == NONAME );
+# else
 	return( p->in.op == ICON && p->in.sname == 0 && p->tn.rval >= 0 );
+# endif
 	}
-
-
-/* the areas of the tables: each has a segment of its own (area 1 may move to another one) */
-#define NAREA	11
-#define STEP	2000
-#define SEGMASK	0x7f000000L
-static char *arlim[NAREA] = { 0 };	/* end of the memory of the area */
-static char *arptr[NAREA] = { 0 };	/* the next free byte */
-
-/* n bytes of the area a, cleared; the memory grows by at least STEP bytes (names taballoc, tabfree, tabavail guessed) */
-char *
-taballoc(n, a)
-	register int n;
-	int a;
-{
-	int m, seg;
-	register char *p;
-	int *q;
-
-	if (arptr[a] == 0) {
-		arptr[a] = mkseg(0, STEP);
-		arlim[a] = arptr[a] + STEP;
-	}
-	n++;
-	n &= ~1;
-	if (arptr[a] + n >= arlim[a]) {
-		if (n > STEP)
-			m = n;
-		else
-			m = STEP;
-		seg = ((long)arptr[a] >> 24) & 0x7f;
-		if ((long)ssgbrk(seg, m) == -1L) {
-			if (a != 1)
-				cerror("C Optimizer: out of space\n");
-			arptr[a] = arlim[a] = mkseg(0, m);
-			if ((long)arptr[a] == -1L)
-				cerror("C Optimizer: out of space\n");
-		}
-		arlim[a] += m;
-	}
-	p = arptr[a];
-	arptr[a] += n;
-	if (arptr[a] > arhigh[a])
-		arhigh[a] = arptr[a];
-	for (q = (int *)p; q < (int *)arptr[a]; q++)
-		*q = 0;
-	return p;
-}
-
-/* give the memory of the area a back down to p (0: to the start of its segment) */
-void
-tabfree(a, p)
-	int a;
-	char *p;
-{
-	int s1, s2;
-
-	s1 = ((long)arptr[a] >> 24) & 0x7f;
-	s2 = ((long)p >> 24) & 0x7f;
-	if (p == 0)
-		p = (char *)((long)arptr[a] & SEGMASK);
-	else if (s1 != s2) {
-		if (a != 1)
-			cerror("deallocation error in table area %d\n", a);
-		else {
-			if (qflag)
-				printf("// sgbrk(%X)\n", (long)arptr[a] & SEGMASK);
-			sgbrk((long)arptr[a] & SEGMASK);
-			if (qflag)
-				printf("// sgbrk(%X)\n", p);
-			sgbrk(p);
-			arlim[a] = p;
-		}
-	}
-	arptr[a] = p;
-}
-
-/* is there room for n bytes in the area a (it is allocated and given back) */
-int
-tabavail(n, a)
-	int n, a;
-{
-	char *p, *q;
-	int r;
-
-	p = taballoc(0, a);
-	q = taballoc(n, a);
-	if (q == (char *)0x7F00FFFFL)
-		r = 0;
-	else
-		r = 1;
-	tabfree(a, p);
-	return r;
-}

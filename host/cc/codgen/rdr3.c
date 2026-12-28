@@ -41,17 +41,6 @@ rd32(FILE *f)
 	return (int32_t)((uint32_t)(h & 0xFFFF) << 16 | (rd16(f) & 0xFFFF));
 }
 
-/* getw of the original libc: two bytes, the first one the high one; -1 at the end of the file */
-static int
-getw16(FILE *f)
-{
-	int h = getc(f);
-
-	if (feof(f))
-		return -1;
-	return (short)(h << 8 | getc(f));
-}
-
 /* a record of the symbol table file (22 bytes, big endian) into a symbol */
 static void
 symdecode(struct sym *q, const unsigned char *r)
@@ -87,4 +76,120 @@ rdsyms22(struct sym *tab, int n, FILE *f)
 	return x;
 }
 
-#include "../mip/rdr.2.5"
+#include "../mip/rdr"
+
+/* copy a section of the data file to the output */
+int
+rddata(void)
+{
+	long n;
+	int got, chunk;
+	char buf[512];
+
+	n = rdin2(10, dfile);
+	if (getc(dfile) != '\n')
+		cerror("data file format error\n");
+	for (; n > 0; ) {
+		if (n > 0x200) {
+			chunk = 0x200;
+			n -= 0x200;
+		} else {
+			chunk = (int)n;
+			n = 0;
+		}
+		got = fread(buf, 1, chunk, dfile);
+		if (got != chunk)
+			return 0;
+		got = fwrite(buf, 1, chunk, stdout);
+		if (got != chunk)
+			return 0;
+	}
+	return 1;
+}
+
+/* a leaf of the tree from the file */
+void
+mapnm(NODE *p)
+{
+	int n, t, ot;
+	NODE *m;
+	long ofs;
+
+	if (p == 0)		/* gswitch passes the word lval of a REG node as a pointer: the original reads address 0, which is no NAME */
+		return;
+	if (eflag > 1)
+		printf("mapnm, p->in.op=%d, p->tn.rval=%d\n", p->in.op, p->tn.rval);
+	if (p->in.op == NAME && p->tn.rval >= 0) {
+		mapsym(p);
+		if (p->in.sname->sclass == REGISTER) {
+			if (rflag) {
+				n = p->in.sname->sbyte5;
+				t = p->in.sname->stype;
+				if (t == FLOAT || t == DOUBLE)
+#ifdef SEG
+					n -= 13;
+#else
+					n -= 12;
+#endif
+				else
+					n -= 7;
+			}
+			if (rflag && regvar[n].sym != p->in.sname)
+				p->in.sname->sclass = regvar[n].rcls;
+			else {
+				n = p->in.sname->sbyte5;
+				if (!rflag)
+					n = getreg(rclass(p->in.type, n), n, RJAM, p->in.sname);
+				p->in.op = REG;
+				p->tn.rval = n;
+				p->tn.lval = 0;
+			}
+		}
+		if (eflag > 1)
+			printf("mapnm, p->in.sname = %d, p->global=%d\n", (int)(long)p->in.sname, SFISGLOBAL(p->in.sname->sflags));
+		return;
+	}
+	if (p->in.op == ICON) {
+		if (p->in.sname == fpsym1 || p->in.sname == fpsym2 || p->in.sname == symtab0)
+			return;
+	} else if (p->in.op == TEMP) {
+		fixtemp(p);
+		return;
+	} else if (p->in.op == FLD) {
+		m = p->in.right;
+		mapsym(m);
+		mapnm(p->in.left);
+		ot = p->in.left->in.type;
+		fixfld(p);
+		ofs = m->in.sname->soffset / SZINT * (SZINT / SZCHAR);
+		p->tn.rval = PKFIELD(m->in.sname->sclass & 0x3F, m->in.sname->soffset % SZINT);
+		if (p->in.left->in.op == NAME)
+			p->in.left->tn.lval += ofs;
+		else if (ofs != 0) {
+			t = INCREF(m->in.sname->stype);
+			p->in.left->in.type = t;
+			if (!ISPTR(ot) && p->in.left->in.op == UNARY MUL) {
+				p->in.left->in.op = FREE;
+				p->in.left = clocal(makeblock(PLUS, p->in.left->in.left, bcon(ofs << 3), t));
+			} else
+				p->in.left = clocal(makeblock(PLUS, p->in.left, bcon(ofs << 3), t));
+			p->in.left = buildstar(UNARY MUL, p->in.left, 0);
+		}
+		m->in.op = FREE;
+		return;
+	}
+	p->in.sname = 0;
+}
+
+/* the first entries of the symbol table */
+void
+mkhash(void)
+{
+	symtab = (struct sym *)getmem(3 * sizeof (struct sym));	/* 0x42 bytes in the original */
+	symtab0 = symtab;
+	fpsym1 = symtab + 1;	/* +0x16 */
+	fpsym2 = symtab + 2;	/* +0x2C */
+	symtab->nameoff = 0;
+	symtab[1].nameoff = 5;
+	symtab[2].nameoff = 9;
+}

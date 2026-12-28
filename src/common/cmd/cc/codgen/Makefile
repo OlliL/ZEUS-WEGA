@@ -70,7 +70,7 @@ $(NONSEG_OBJS) $(SEG_OBJS): ../../mfile3 ../../../mip/manifest ../../../mip/rdr.
 
 reader3.o: ../../reader3.c
 	$(CC) $(CFLAGS) -c $(INC) ../../reader3.c
-rdr3.o: ../../rdr3.c ../../../mip/rdr.2.5
+rdr3.o: ../../rdr3.c ../../../mip/rdr
 	$(CC) $(CFLAGS) -c $(INC) ../../rdr3.c
 local3.o: ../../local3.c
 	$(CC) $(CFLAGS) -c $(INC) ../../local3.c
@@ -82,7 +82,7 @@ allo3.o: ../../allo3.c
 	$(CC) $(CFLAGS) -c $(INC) ../../allo3.c
 regallo3.o: ../../regallo3.c
 	$(CC) $(CFLAGS) -c $(INC) ../../regallo3.c
-comm3.o: ../../comm3.c ../../../mip/common.2.5
+comm3.o: ../../comm3.c ../../../mip/common
 	$(CC) $(CFLAGS) -c $(INC) ../../comm3.c
 wrt3.o: ../../wrt3.c
 	$(CC) $(CFLAGS) -c $(INC) ../../wrt3.c
@@ -92,7 +92,7 @@ lcl3.o: ../../lcl3.c
 	$(CC) $(CFLAGS) -c $(INC) ../../lcl3.c
 tr3.o: ../../tr3.c
 	$(CC) $(CFLAGS) -c $(INC) ../../tr3.c
-optim3.o: ../../optim3.c ../../../mip/optim.2.5
+optim3.o: ../../optim3.c ../../../mip/optim.c
 	$(CC) $(CFLAGS) -c $(INC) ../../optim3.c
 table3.o: ../../table3.c ../../table3.nzcc.c ../../table3.szcc.c
 	$(CC) $(CFLAGS) -c $(INC) ../../table3.c

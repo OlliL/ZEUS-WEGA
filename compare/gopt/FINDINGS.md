@@ -247,7 +247,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | where | the form file:line |
 | tbytes | not in the base |
 | dexit | stdout flushed, the status of the caller |
-| branch | the record B of the intermediate file; jpr in common.2.4 |
+| branch | the record B of the intermediate file; jpr in common |
 | ncopy | not in the base |
 | tcopy | rbusy with the name and the offset of the value; none in gopt |
 | ispow2 | a register for the argument |

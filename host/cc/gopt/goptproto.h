@@ -257,9 +257,9 @@ struct quad *labquad(int x);
 struct quad *jmpquad(int x);
 void mapall(NODE *p);
 int rdsym(void);
-void readsyms(int n, struct sym *tab, int kind);
+void readsyms(int n, struct sym *tab, int kind, int off);
 void readtab(char *buf, long n);
-void readnums(int n);
+void readnums(int n, int off);
 void readmems(int n);
 void sortsyms(void);
 void prtags(void);
@@ -326,6 +326,6 @@ void prtcounts(void);
 void fwalk(union ndu *p, void (*f)(union ndu *, int, int *, int *), int down);
 void walkf(union ndu *p, void (*f)(union ndu *));
 char *tabbase(int a);
-/* common.2.4 */
+/* common */
 void tfree1(NODE *p);
 void where(int c);

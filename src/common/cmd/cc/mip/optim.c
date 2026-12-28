@@ -1,8 +1,9 @@
 /*
- * optim.2.5 (host): the port of src/common/cmd/cc/mip/optim.2.5 for cparse (optim1.c) and codgen (optim3.c); codgen's own
- * parts under PASS3 (mfile3), as there.
+ * optim.c: the unit optim 2.5 (its SCCS line below), shared in the original by cparse/scparse (optim1.c) and
+ * codgen/scodgen (optim3.c); the text of cparse (near the optim of System III). What codgen has of its own stands
+ * under PASS3 (defined in mfile3), cparse's in the # else; the declarations a pass needs are in its wrapper.
  */
-static char sccsid2[] __attribute__((unused)) = "@(#)optim\t1.2  8/28/84 - Zilog Inc";
+static char sccsid2[] = "@(#)optim\t1.2  8/28/84 - Zilog Inc";
 
 # define SWAP(p,q) {sp=p; p=q; q=sp;}
 # define RCON(p) (p->in.right->in.op==ICON)
@@ -13,8 +14,8 @@ static char sccsid2[] __attribute__((unused)) = "@(#)optim\t1.2  8/28/84 - Zilog
 # define LV(p) p->in.left->tn.lval
 
 # ifndef PASS3
-NODE *fortarg(NODE *p)
-{
+NODE *
+fortarg( p ) register NODE *p; {
 	/* fortran function arguments */
 
 	if( p->in.op == CM ){
@@ -30,16 +31,15 @@ NODE *fortarg(NODE *p)
 	}
 # endif
 
-NODE *optim(NODE *p)
-{
+NODE *
+optim(p) register NODE *p; {
 	/* local optimizations, most of which are probably machine independent */
 
-	int o, ty;
-	register NODE *a;
-	register NODE *b;
-	int i __attribute__((unused));	/* (host: codgen does not use i and t) */
+	register o, ty;
+	register NODE *a, *b;
+	int i;
 	NODE *sp;
-	TWORD t __attribute__((unused));
+	TWORD t;
 
 # ifndef PASS3
 	if( (t=BTYPE(p->in.type))==ENUMTY || t==MOETY ) econvert(p);
@@ -149,7 +149,6 @@ NODE *optim(NODE *p)
 		RV(p) = -RV(p);
 		o = p->in.op = PLUS;
 
-	/* fall through */
 	case MUL:
 	case PLUS:
 	case AND:
@@ -157,7 +156,7 @@ NODE *optim(NODE *p)
 	case ER:
 		/* commutative ops; for now, just collect constants */
 		/* someday, do it right */
-		if( (nncon(p->in.left) && ( !ISPTR(p->in.left->in.type) || LO(p) != ICON )) ||
+		if( nncon(p->in.left) && ( !ISPTR(p->in.left->in.type) || LO(p) != ICON ) ||
 				( LCON(p) && !RCON(p) && !( RO(p) == REG && p->in.right->tn.rval == 15 ) &&
 				!ISPTR(p->in.type) ) ) SWAP( p->in.left, p->in.right );
 		if( (o == MINUS || o == PLUS) && nncon(p->in.right) && RV(p) == 0 ) goto zapright;
@@ -238,7 +237,6 @@ NODE *optim(NODE *p)
 # ifndef PASS3
 		if( nncon( p->in.right ) && p->in.right->tn.lval == 1 ) goto zapright;
 # endif
-	/* fall through */
 	case ASG DIV:
 	case MOD:
 	case ASG MOD:	/* WEGA: unsigned by a power of 2 as a shift or an and */
@@ -304,8 +302,7 @@ NODE *optim(NODE *p)
 	}
 
 
-int conval(NODE *p, int o, NODE *q)
-{
+conval( p, o, q ) register NODE *p, *q; {
 	/* apply the op o to the lval part of p; if binary, rhs is val */
 	int i, u;
 	CONSZ val;
@@ -340,18 +337,17 @@ int conval(NODE *p, int o, NODE *q)
 #ifdef SEG
 		if( ISPTR(p->in.type) ){
 # ifdef PASS3
-			/* ZEUS 3.21: with a name the whole sum */
-			if( p->in.sname ) p->tn.lval = (CONSZ)((uint32_t)p->tn.lval + (uint32_t)val);
-			else p->tn.lval = (CONSZ)((uint32_t)(val & 0xffff) + (uint32_t)p->tn.lval) & 0x7f00ffffL;
+			if( p->in.sname ) p->tn.lval += val;	/* ZEUS 3.21: with a name the whole sum */
+			else p->tn.lval = ((unsigned)val + p->tn.lval) & 0x7f00ffffL;
 # else
-			if( p->sn.rsym ) p->tn.lval = (CONSZ)((uint32_t)p->tn.lval + (uint32_t)val);
-			else p->tn.lval = (CONSZ)((uint32_t)p->tn.lval + (uint32_t)(uint16_t)val) & 0x7f00ffffL;
+			if( p->sn.rsym ) p->tn.lval += val;
+			else p->tn.lval = (p->tn.lval + (unsigned)val) & 0x7f00ffffL;
 # endif
 			}
 		else
 #endif
 			{
-			p->tn.lval = (CONSZ)((uint32_t)p->tn.lval + (uint32_t)val);	/* host: wraps as the Z8000 */
+			p->tn.lval += val;
 			if( nncon(p) && (ISPTR(q->in.type) || !nncon(q)) ){	/* a number + an address */
 				p->in.type = q->in.type;
 # ifdef PASS3
@@ -366,23 +362,23 @@ int conval(NODE *p, int o, NODE *q)
 		break;
 	case MINUS:
 #ifdef SEG
-		if( ISPTR(p->in.type) ) p->tn.lval = (CONSZ)(((uint32_t)p->tn.lval - (uint32_t)val) & 0xffffL) | (ISPTR(q->in.type) ? 0L : p->tn.lval & 0x7f000000L);
+		if( ISPTR(p->in.type) ) p->tn.lval = (CONSZ)(((unsigned long)p->tn.lval - (unsigned long)val) & 0xffffL) | (ISPTR(q->in.type) ? 0L : p->tn.lval & 0x7f000000L);
 		else
 #endif
-		p->tn.lval = (CONSZ)((uint32_t)p->tn.lval - (uint32_t)val);
+		p->tn.lval = (CONSZ)((unsigned long)p->tn.lval - (unsigned long)val);
 		break;
 	case MUL:
-		p->tn.lval = (CONSZ)((uint32_t)p->tn.lval * (uint32_t)val);
+		p->tn.lval *= val;
 		break;
 	case DIV:
 		if( val == 0 ) uerror( "division by 0" );
-		else if( u ) p->tn.lval = (CONSZ)((uint32_t)p->tn.lval / (uint32_t)val);
-		else if( val == -1 ) p->tn.lval = (CONSZ)(0 - (uint32_t)p->tn.lval);
+		else if( u ) p->tn.lval = (CONSZ)((unsigned long)p->tn.lval / (unsigned long)val);
+		else if( val == -1 ) p->tn.lval = (CONSZ)(0 - (unsigned long)p->tn.lval);
 		else p->tn.lval /= val;
 		break;
 	case MOD:
 		if( val == 0 ) uerror( "division by 0" );
-		else if( u ) p->tn.lval = (CONSZ)((uint32_t)p->tn.lval % (uint32_t)val);
+		else if( u ) p->tn.lval = (CONSZ)((unsigned long)p->tn.lval % (unsigned long)val);
 		else p->tn.lval = val == -1 ? 0 : p->tn.lval % val;
 		break;
 	case AND:
@@ -396,16 +392,16 @@ int conval(NODE *p, int o, NODE *q)
 		break;
 	case LS:
 		i = val;
-		p->tn.lval = (CONSZ)((uint32_t)p->tn.lval << i);	/* host: a negative value shifted as the Z8000 */
+		p->tn.lval <<= i;
 		break;
 	case RS:
 		i = val;
-		if( u ) p->tn.lval = (CONSZ)((uint32_t)p->tn.lval >> i);
+		if( u ) p->tn.lval = (CONSZ)((unsigned long)p->tn.lval >> i);
 		else p->tn.lval >>= i;
 		break;
 
 	case UNARY MINUS:
-		p->tn.lval = (CONSZ)(0u - (uint32_t)p->tn.lval);	/* host: wraps as the Z8000 */
+		p->tn.lval = - p->tn.lval;
 		break;
 	case COMPL:
 		p->tn.lval = ~p->tn.lval;
@@ -432,16 +428,16 @@ int conval(NODE *p, int o, NODE *q)
 		p->tn.lval = p->tn.lval >= val;
 		goto rel;
 	case ULT:
-		p->tn.lval = (uint32_t)p->tn.lval < (uint32_t)val;
+		p->tn.lval = (unsigned long)p->tn.lval < (unsigned long)val;
 		goto rel;
 	case ULE:
-		p->tn.lval = (uint32_t)p->tn.lval <= (uint32_t)val;
+		p->tn.lval = (unsigned long)p->tn.lval <= (unsigned long)val;
 		goto rel;
 	case UGT:
-		p->tn.lval = (uint32_t)p->tn.lval > (uint32_t)val;
+		p->tn.lval = (unsigned long)p->tn.lval > (unsigned long)val;
 		goto rel;
 	case UGE:
-		p->tn.lval = (uint32_t)p->tn.lval >= (uint32_t)val;
+		p->tn.lval = (unsigned long)p->tn.lval >= (unsigned long)val;
 		goto rel;
 	rel:
 		p->in.type = INT;	/* also of two longs */
@@ -456,9 +452,8 @@ int conval(NODE *p, int o, NODE *q)
 	return(1);
 	}
 
-int treeeq(NODE *p, NODE *q)
-{ /* are the trees p and q equal */
-	int o;
+treeeq( p, q ) register NODE *p, *q; { /* are the trees p and q equal */
+	register o;
 
 	if( (o = p->in.op) != q->in.op ) return( 0 );
 	switch( optype(o) ){
@@ -473,15 +468,14 @@ int treeeq(NODE *p, NODE *q)
 
 	case BITYPE:
 		if( !treeeq( p->in.right, q->in.right ) ) return( 0 );
-		/* fall through */
 	case UTYPE:
 		return( treeeq( p->in.left, q->in.left ) );
 		}
 	return( 0 );
 	}
 
-NODE *rmconv(NODE *p, char c)
-{ /* drop a conversion that changes nothing: c 'r' of the right side, 'l' of the left side, else of p */
+NODE *
+rmconv( p, c ) register NODE *p; char c; { /* drop a conversion that changes nothing: c 'r' of the right side, 'l' of the left side, else of p */
 	register NODE *q, *r;
 
 	if( c == 'r' ){
@@ -512,7 +506,6 @@ NODE *rmconv(NODE *p, char c)
 	return( p );
 	}
 
-int notflt(TWORD t)
-{ /* is t not a floating type */
+notflt( t ) register TWORD t; { /* is t not a floating type */
 	return( t == FLOAT || t == DOUBLE ? 0 : 1 );
 	}

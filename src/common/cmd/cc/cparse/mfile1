@@ -1,5 +1,6 @@
 
 # include "../z8000/macdefs"
+# define PASS1		/* what mip/common has for cparse only */
 # include "../mip/manifest"
 
 /*	storage classes  */

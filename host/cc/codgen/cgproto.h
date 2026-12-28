@@ -180,7 +180,7 @@ void upput(NODE *p);
 void walkf(NODE *p, void (*f)(NODE *));
 int werror(char *s, ...);
 void zzzcode(NODE *p, char c);
-/* common.2.5 (shared with cparse) */
+/* common (shared with cparse) */
 void tfree1(NODE *p);
 void where(int c);
 void rdline(void);

@@ -832,7 +832,7 @@
    ]
   },
   "fortarg": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x6cf6",
    "size_orig": 92,
    "status": "exact",
@@ -844,7 +844,7 @@
    ]
   },
   "optim": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x6d52",
    "size_orig": 1852,
    "status": "exact",
@@ -862,7 +862,7 @@
    ]
   },
   "conval": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x748e",
    "size_orig": 706,
    "status": "exact",
@@ -878,7 +878,7 @@
    ]
   },
   "treeeq": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x7750",
    "size_orig": 142,
    "status": "exact",
@@ -890,7 +890,7 @@
    ]
   },
   "rmconv": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x77de",
    "size_orig": 344,
    "status": "exact",
@@ -902,7 +902,7 @@
    ]
   },
   "notflt": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x7936",
    "size_orig": 38,
    "status": "exact",
@@ -1366,7 +1366,7 @@
    ]
   },
   "uerror": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9c84",
    "size_orig": 80,
    "status": "exact",
@@ -1378,7 +1378,7 @@
    ]
   },
   "uerror2": {
-   "file": "common.2.5",
+   "file": "comm1.c",
    "orig": "0x9cd4",
    "size_orig": 80,
    "status": "exact",
@@ -1386,7 +1386,7 @@
    "symptoms": []
   },
   "cerror": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9d24",
    "size_orig": 164,
    "status": "exact",
@@ -1397,16 +1397,8 @@
     }
    ]
   },
-  "cerror2": {
-   "file": "common.2.5",
-   "orig": "0x9dc8",
-   "size_orig": 168,
-   "status": "exact",
-   "note": "A second copy of cerror, not called; the name is a guess.",
-   "symptoms": []
-  },
   "werror": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9e70",
    "size_orig": 78,
    "status": "exact",
@@ -1418,7 +1410,7 @@
    ]
   },
   "werror2": {
-   "file": "common.2.5",
+   "file": "comm1.c",
    "orig": "0x9ebe",
    "size_orig": 82,
    "status": "exact",
@@ -1426,7 +1418,7 @@
    "symptoms": []
   },
   "tinit": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9f10",
    "size_orig": 54,
    "status": "exact",
@@ -1438,7 +1430,7 @@
    ]
   },
   "talloc": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9f46",
    "size_orig": 96,
    "status": "exact",
@@ -1450,7 +1442,7 @@
    ]
   },
   "tcheck": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9fa6",
    "size_orig": 70,
    "status": "exact",
@@ -1462,37 +1454,37 @@
    ]
   },
   "tfree": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9fec",
    "size_orig": 28,
    "status": "exact"
   },
   "tfree1": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa008",
    "size_orig": 32,
    "status": "exact"
   },
   "fwalk": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa028",
    "size_orig": 168,
    "status": "exact"
   },
   "walkf": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa0d0",
    "size_orig": 96,
    "status": "exact"
   },
   "mkdope": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa130",
    "size_orig": 76,
    "status": "exact"
   },
   "bsize": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa17c",
    "size_orig": 84,
    "status": "exact",
@@ -1504,7 +1496,7 @@
    ]
   },
   "szty": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa1d0",
    "size_orig": 52,
    "status": "exact",
@@ -1516,7 +1508,7 @@
    ]
   },
   "argsize": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa204",
    "size_orig": 108,
    "status": "exact",
@@ -1528,7 +1520,7 @@
    ]
   },
   "where": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa270",
    "size_orig": 44,
    "status": "exact",
@@ -1540,7 +1532,7 @@
    ]
   },
   "tbytes": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa29c",
    "size_orig": 52,
    "status": "exact",
@@ -1552,7 +1544,7 @@
    ]
   },
   "dexit": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa2d0",
    "size_orig": 22,
    "status": "exact",
@@ -1564,19 +1556,19 @@
    ]
   },
   "branch": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa2e6",
    "size_orig": 40,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "the record B of the intermediate file; jpr in common.2.4"
+     "reason": "the record B of the intermediate file; jpr in common"
     }
    ]
   },
   "ncopy": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa30e",
    "size_orig": 36,
    "status": "exact",
@@ -1588,7 +1580,7 @@
    ]
   },
   "tcopy": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa332",
    "size_orig": 106,
    "status": "exact",
@@ -1604,7 +1596,7 @@
    ]
   },
   "ispow2": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa39c",
    "size_orig": 76,
    "status": "exact",
@@ -1616,7 +1608,7 @@
    ]
   },
   "nncon": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa3e8",
    "size_orig": 28,
    "status": "exact",
@@ -2356,9 +2348,6 @@
    },
    "cerror": {
     "reached": "31/38"
-   },
-   "cerror2": {
-    "reached": "0/39"
    },
    "talloc": {
     "reached": "26/28"

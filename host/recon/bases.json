@@ -739,28 +739,7 @@
  "src/common/cmd/cc/gopt/wrtil2.c": {
   "base": null
  },
- "src/common/cmd/cc/mip/common.2.4": {
-  "base": "4.3BSD usr/src/lib/mip/common.c",
-  "other": {
-   "szty": "sys3 usr/src/cmd/cc/pcc/mdp/local2.c",
-   "where": "sys3 usr/src/cmd/cc/vax/pcc/code.c",
-   "dexit": "sys3 usr/src/cmd/cc/pcc/mdp/code.c",
-   "branch": "sysv-pdp11 src/common/cmd/cc/pcc/pdp11/code.c",
-   "tcopy": "sys3 usr/src/cmd/cc/pcc/mip/allo.c",
-   "ispow2": "sys3 usr/src/cmd/cc/vax/mip/optim.c",
-   "nncon": "sys3 usr/src/cmd/cc/vax/mip/optim.c"
-  },
-  "none": [
-   "bsize",
-   "argsize",
-   "tbytes",
-   "ncopy",
-   "taballoc",
-   "tabfree",
-   "tabavail"
-  ]
- },
- "src/common/cmd/cc/mip/common.2.5": {
+ "src/common/cmd/cc/mip/common": {
   "base": "4.3BSD usr/src/lib/mip/common.c",
   "other": {
    "szty": "sys3 usr/src/cmd/cc/pcc/mdp/local2.c",
@@ -782,7 +761,7 @@
    "allocinit"
   ]
  },
- "src/common/cmd/cc/mip/optim.2.5": {
+ "src/common/cmd/cc/mip/optim.c": {
   "base": "sys3 usr/src/cmd/cc/vax/mip/optim.c",
   "other": {
    "conval": "sys3 usr/src/cmd/cc/vax/mip/trees.c"
@@ -793,27 +772,7 @@
    "notflt"
   ]
  },
- "src/common/cmd/cc/mip/rdr.2.4": {
-  "base": "sys3 usr/src/cmd/cc/vax/mip/reader.c",
-  "none": [
-   "rdsym",
-   "readsyms",
-   "readtab",
-   "readnums",
-   "readmems",
-   "sortsyms",
-   "prtags",
-   "tagfind",
-   "mapn",
-   "mapsym",
-   "mapnm",
-   "mkhash",
-   "nlcheck",
-   "rdin",
-   "rdin2"
-  ]
- },
- "src/common/cmd/cc/mip/rdr.2.5": {
+ "src/common/cmd/cc/mip/rdr": {
   "base": "sys3 usr/src/cmd/cc/vax/mip/reader.c",
   "none": [
    "d3slook",

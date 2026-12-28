@@ -59,9 +59,9 @@ void setposition(int cls, struct qa *p, int *X, int *Y)
 			altab[nal++] = v - symtab;
 		} else
 			symtab[p->w4].sx14 = v->sx14;
-		for (i = v->sx12; numtab[i].tag > 0; i++) {
-			if (tagfind(numtab[i].tag) != -1) {
-				t.w4 = mapn(numtab[i].tag) - symtab;
+		for (i = v->sx12; numtab[i] > 0; i++) {
+			if (tagfind(numtab[i]) != -1) {
+				t.w4 = mapn(numtab[i]) - symtab;
 				t.b2 = OANAME;
 				if (!itfind(&t))
 					setposition(cls, &t, X, Y);

@@ -1518,36 +1518,6 @@
     "S-QUIRK"
    ]
   },
-  "uerror2": {
-   "file": "comm3.c",
-   "orig": "0x7ff2",
-   "size_orig": 60,
-   "status": "exact",
-   "note": "ZEUS 3.21: common.2.5 has uerror, cerror and werror twice, each copy behind its original with its own strings; the copies are called nowhere (names guessed)",
-   "symptoms": [
-    "S-QUIRK"
-   ]
-  },
-  "cerror2": {
-   "file": "comm3.c",
-   "orig": "0x80ac",
-   "size_orig": 126,
-   "status": "exact",
-   "note": "see uerror2",
-   "symptoms": [
-    "S-QUIRK"
-   ]
-  },
-  "werror2": {
-   "file": "comm3.c",
-   "orig": "0x8166",
-   "size_orig": 60,
-   "status": "exact",
-   "note": "see uerror2",
-   "symptoms": [
-    "S-QUIRK"
-   ]
-  },
   "delay1": {
    "file": "reader3.c",
    "orig": "0x097e",
@@ -1930,19 +1900,10 @@
    "uerror": {
     "reached": "16/18"
    },
-   "uerror2": {
-    "reached": "0/18"
-   },
    "cerror": {
     "reached": "24/37"
    },
-   "cerror2": {
-    "reached": "0/37"
-   },
    "werror": {
-    "reached": "0/17"
-   },
-   "werror2": {
     "reached": "0/17"
    },
    "talloc": {

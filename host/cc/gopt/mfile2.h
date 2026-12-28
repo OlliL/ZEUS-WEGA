@@ -11,7 +11,12 @@
 #include <unistd.h>
 #include "../z8000/macdefs"
 #include "../mip/manifest"
-#define MAXASCII	0x1194	/* the ascii table (the names of the symbols); codgen of ZEUS 3.21 has 0x1964 */
+#define PASS2		/* what mip/common and mip/rdr have for gopt only */
+#define RDFILE	infile	/* mip/rdr */
+#define RDSYMS	1
+#define RDNAMES	"GLOBAL"
+#define RDNLEN	7
+#define SYMMEM(n)	tabzalloc((n) * (int)sizeof(struct sym), (n) * SYMSZ, 0)
 #include "../mip/rdr.h"
 
 union ndu {
@@ -184,7 +189,7 @@ int rd16(FILE *f);
 long rd32(FILE *f);
 int rdsyms22(struct sym *tab, int n, FILE *f);
 FILE *fopenrw(char *name);
-struct nument { int tag; int x; };	/* numtab: the tags of the members (4 bytes) */
+extern int numtab[];	/* the members of the structures: the numbers of their symbols, 0 behind the last one */
 #define L32(x)	((long)(int32_t)(uint32_t)(x))	/* host: a long of the Z8000 (32 bits, wraps) */
 extern unsigned zseg0[];
 void brecinit(struct brec *r);
@@ -246,7 +251,6 @@ extern int nfconst;
 extern NODE node[];
 extern int nptr;
 extern int ntl;
-extern struct nument numtab[];
 extern int qflag;
 extern struct quad *qfree;
 extern struct quad *qhead;

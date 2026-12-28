@@ -1,6 +1,7 @@
 /*
- * common.2.5 (host): the port of src/common/cmd/cc/mip/common.2.5 for cparse (comm1.c) and codgen (comm3.c); codgen's own
- * parts under PASS3 (mfile3), as there.
+ * common: what the passes share, included by their comm1.c (cparse), comm2.c (gopt) and comm3.c (codgen), as in pcc: errors, the tree
+ * pool, walks over trees, the table of the operators, sizes. PASS1, PASS2, PASS3: defined in the header of the pass. What only
+ * one pass needs is in its comm?.c.
  */
 static char sccsid2[] __attribute__((unused)) = "@(#)common\t1.2  8/28/84 - Zilog Inc";
 
@@ -9,8 +10,8 @@ static char sccsid2[] __attribute__((unused)) = "@(#)common\t1.2  8/28/84 - Zilo
 # endif
 
 int nerrors = 0;  /* number of errors */
-# ifdef NCUNUSED
-int cunused[NCUNUSED] = { 0 };	/* zeros in the data, not referenced (cparse 16 bytes at 0x357e); meaning open; not in codgen of ZEUS 3.21 */
+# ifdef PASS2
+static NODE nodinit;	/* talloc gives a node cleared with it */
 # endif
 
 NODE *lastfree;  /* pointer to last free node; (for allocator) */
@@ -85,6 +86,9 @@ NODE *talloc(void)
 		if( p->in.op ==FREE ){
 # ifdef PASS3
 			p->in.sname = 0;
+# endif
+# ifdef PASS2
+			*p = nodinit;
 # endif
 			return(lastfree=p);
 			}
@@ -240,7 +244,7 @@ struct dopest { int dopeop; char opst[8]; int dopeval; } indope[] = {
 	{ RETURN, "RETURN", BITYPE|ASGFLG|ASGOPFLG },
 	{ CAST, "CAST", BITYPE|ASGFLG|ASGOPFLG },
 	{ GOTO, "GOTO", UTYPE },
-	{ IBRANCH, "IBRANCH", UTYPE },	/* ZEUS 3.21 */
+	{ IBRANCH, "IBRANCH", UTYPE },
 	{ STASG, "STASG", BITYPE|ASGFLG },
 	{ STARG, "STARG", UTYPE },
 	{ STCALL, "STCALL", BITYPE|CALLFLG },
@@ -317,31 +321,6 @@ int szty(TWORD t)
 	return( 1 );
 	}
 
-# ifdef PASS3
-int
-argsize(NODE *p)
-{
-	int t;
-
-	if (p->in.op == STARG)
-		return (unsigned)p->stn.stsize >> 1;
-	if (p->in.op == NAME && (p->in.type == STRTY || p->in.type == UNIONTY))
-		return p->in.sname->ssize / SZINT;
-	t = p->in.type == FLOAT ? szty(DOUBLE) : szty(p->in.type);
-	return t;
-}
-# else
-int argsize(NODE *p)
-{ /* the size of an argument in words */
-	int t;
-
-	if( p->in.op == STARG )
-		return( (tsize( STRTY, p->in.left->fn.cdim, p->in.left->fn.csiz ) + 7) / SZINT );
-	t = p->in.type == FLOAT ? szty( DOUBLE ) : szty( p->in.type );
-	return( t );
-	}
-# endif
-
 void where(int c)
 {
 	(void) c; /* print the location of an error */
@@ -366,40 +345,12 @@ int tbytes(TWORD t)
 	return( SZINT/SZCHAR );
 	}
 
-# ifdef PASS3
-/* the register of the value of a call: f0 for a float, r2 (rr2) otherwise */
-int
-callreg(NODE *p)
-{
-	if (p && (p->in.type == DOUBLE || p->in.type == FLOAT))
-		return F0;
-	return R2;
-}
-# endif
-
 void dexit(int v)
 {	/* ZEUS 3.21: the exit status is always 3 */
 	v = 3;
 	fflush( stdout );
 	exit( v );
 	}
-
-# ifdef PASS3
-void branch(int n)
-{ /* the jump to label n */
-	printf( "\tjpr\tL%d\n", n );
-	}
-# else
-extern FILE *outfile;
-
-void branch(int n)
-{ /* a branch record of the intermediate file */
-	fprintf( outfile, "B%d\t\n", n );
-	}
-
-	/* mapping relationals when the sides are reversed (optim) */
-short revrel[] ={ EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
-# endif
 
 void ncopy(NODE *q, NODE *p)
 {
@@ -447,10 +398,10 @@ NODE *tcopy(NODE *p)
 	return(q);
 	}
 
-# ifdef PASS3
-int ispow2(long c)	/* a long of the host, as tn.lval of codgen */
-# else
+# ifdef PASS1
 int ispow2(CONSZ c)
+# else
+int ispow2(long c)	/* a long of the host, as tn.lval of codgen */
 # endif
 {
 	int i;
@@ -462,47 +413,9 @@ int ispow2(CONSZ c)
 int nncon(NODE *p)
 {
 	/* is p a constant without a name */
-# ifdef PASS3
-	return( p->in.op == ICON && p->in.sname == 0 && p->tn.rval >= 0 );
-# else
+# ifdef PASS1
 	return( p->in.op == ICON && p->sn.rsym == NONAME );
+# else
+	return( p->in.op == ICON && p->in.sname == 0 && p->tn.rval >= 0 );
 # endif
 	}
-
-
-# ifdef PASS3
-int revrel[] = { EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
-/*
- * The allocator of the original: a bump allocator on the break (sbrk), the symbol tables are reserved one behind the other and
- * allocinit() sets the break back. Here one arena replaces the break (malloc of the host uses the break itself); the blocks are
- * rounded to 8 bytes, a multiple of the size of the structures, so that tables stay contiguous.
- */
-static char arena[4 << 20] __attribute__((aligned(16)));
-static char *endbrk = arena + sizeof arena, *curbrk = arena;
-
-char *
-getmem(int n)
-{
-	register char *p;
-
-	n = (n + 7) & ~7;
-	if (curbrk + n >= endbrk)
-		cerror("Code generator: out of space\n");
-	p = curbrk;
-	curbrk += n;
-	return p;
-}
-
-/* does p point into the arena (a symbol) and not at a number that a node holds in its sname word, a label for instance? */
-int
-inarena(const void *p)
-{
-	return (const char *)p >= arena && (const char *)p < arena + sizeof arena;
-}
-
-void
-allocinit(char *base)
-{
-	curbrk = base;
-}
-# endif
