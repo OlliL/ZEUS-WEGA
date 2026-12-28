@@ -166,7 +166,7 @@ Economy (what costs context is the output of the tools, not the thinking):
 - **ISS-8** The changelog holds the changes of each release against the one before (owner 2026-12-25, 2026-12-28): section "3.21" against WEGA 3.1, section "3.21 update" against 3.21, section "3.3" against the 3.21 update. For the section "3.21": Known Limitations are only what worked in 3.1 and fails in 3.21, measured on the build without -DSHIPPED. Not there: a fault 3.1 had too, a fault of a
   program 3.1 did not have, all of `src/zeus` (its tar, dump, restor, sysgen are new; those of WEGA are its own). Those are issues only.
 - **ISS-9** A check of `CHANGELOG.md` in detail goes over all since the last one: commits, installed files and modes, the recorded results that changed, the issues. While a release is in work, date and commit of the last check stand in the
-  head of `CHANGELOG.md` (owner 2026-12-28); with the release they go into the file of the increment that makes it (3.21: 275; 3.3: 350): a commit of the branch means nothing after the squashed merge (owner 2026-12-28).
+  head of `CHANGELOG.md`, and both the entries and the commit are brought up to date after every commit (owner 2026-12-28); with the release they go into the file of the increment that makes it (3.21: 275; 3.3: 350): a commit of the branch means nothing after the squashed merge (owner 2026-12-28).
 
 ## 10 Documents (DOC)
 
