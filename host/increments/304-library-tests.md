@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28.
+done 2026-12-28.
 
 ## Goal
 
@@ -43,3 +43,4 @@ The functions of the libraries no program uses get small test programs with a co
 ## Log
 
 - 2026-12-28: corpora of libm, libc, libacu (with dial), libmp, libPW, libl (with liby), libcisam, libcurses, libscreen, libtermlib, libp, libdm, libz8000; taper in reserv. Faults found: #769 to #783, more on #706 and #760; all of them are for 310.
+- 2026-12-28: `checkall.sh -b` of the last commit: all installed files of WEGA (1817) and ZEUS (1859) byte for byte those of the last green full run (301); no full run (CHECK-14). The new corpora ran alone, on both systems.
