@@ -1,5 +1,20 @@
+== end-of-input (zeus)
+step 0 wump: exit=0
+ Instructions? (y-n) You are in room 18
+ There are tunnels to 1 11 12
+ Move or shoot (m-s) which room? 
+\ no newline
+file 644 t.in as given
+== end-of-input-room (zeus)
+step 0 wump: exit=0
+ Instructions? (y-n) You are in room 18
+ There are tunnels to 1 11 12
+ Move or shoot (m-s) which room? You hit the wall
+ Move or shoot (m-s) 
+\ no newline
+file 644 t.in as given
 == intro (zeus)
-step 0 wump: exit=162
+step 0 wump: exit=0
  Instructions? (y-n) 
  Welcome to 'Hunt the Wumpus.'
  
@@ -70,7 +85,7 @@ step 0 wump: exit=162
 \ no newline
 file 644 t.in as given
 == play (zeus)
-step 0 wump: exit=140
+step 0 wump: exit=0
  Instructions? (y-n) You are in room 18
  There are tunnels to 1 11 12
  Move or shoot (m-s) which room? You hit the wall
@@ -91,7 +106,7 @@ step 0 wump: exit=140
 \ no newline
 file 644 t.in as given
 == shoot (zeus)
-step 0 wump: exit=51
+step 0 wump: exit=0
  Instructions? (y-n) You are in room 7
  I smell a wumpus
  There are tunnels to 4 12 17
