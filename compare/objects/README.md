@@ -1,4 +1,4 @@
-The test files of the corpora that stand in for files of a system root (increment 305). Made once by `sh make.sh ROOT` with the native tools of 3.3 below ROOT; the same bytes at every run. No source of the tree in it.
+The test files of the corpora that stand in for files of a system root (increment 301). Made once by `sh make.sh ROOT` with the native tools of 3.3 below ROOT; the same bytes at every run. No source of the tree in it.
 
 | here | in place of |
 |---|---|

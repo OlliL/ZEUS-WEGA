@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """mktrees.py ROOT OUT: the prepared directories of the corpora of size, nm, strip, ranlib (OUT/binutils), ld, sld and gld (OUT/ld, sld, gld), made once
-(increment 305): with cc, scc, cas, ar, ranlib, strip, ld below ROOT (an installed tree of 3.3) and the small libc of out/ in the place of its libraries.
+(increment 301): with cc, scc, cas, ar, ranlib, strip, ld below ROOT (an installed tree of 3.3) and the small libc of out/ in the place of its libraries.
 What is made does not depend on the day and the user: the dates and owners in the archives are set to fixed ones. Needs make.sh first."""
 import glob
 import importlib.util

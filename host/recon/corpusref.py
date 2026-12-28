@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""corpusref.py - the corpora against their recorded results (increment 305): no original program is run or read.
+"""corpusref.py - the corpora against their recorded results (increment 301): no original program is run or read.
 
   corpusref.py check  [-s SYSTEM] [-f CASE] [-v] [-n] CORPUS ...   run the programs of 3.3 and compare with compare/CORPUS/expected.txt;
                       a corpus with a host program (CANDIDATES 'host'): that one against the native one, on the same inputs (-n: not)

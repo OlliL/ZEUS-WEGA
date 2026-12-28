@@ -1,5 +1,5 @@
 """The cases of the corpora of the passes of the compilers (cpp, cparse, scparse, gopt, codgen, scodgen, popt, spopt, cas, as, plzsys, plzcg): the checked in
-inputs of compare/compiler/PASS (made for the branches of the pass, increment 305), with the options of PASS/runs. A C file goes through the passes in front of
+inputs of compare/compiler/PASS (made for the branches of the pass, increment 301), with the options of PASS/runs. A C file goes through the passes in front of
 the pass in the case itself, all of the system built; only what the pass under test writes is left for the result: every run under a name of its own, NN.FILE.
 PASS/loops: FILE LEVEL ...: gopt never ends on it with these levels. PASS/skip: runs whose result the program leaves undefined (FILE, pass, arguments); no case for them."""
 import glob

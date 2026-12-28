@@ -294,13 +294,13 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 ## 13 Release 3.3 (V33)
 
 Only on the branch `zeus33` (increment 300); there these rules come before those they name. They stand in a chapter of their own as long as `zeus321` and `zeus321update` are worked on, so that the merges stay
-without conflicts; at the end of 300 they go into the other chapters and what they replace goes. What is not named here holds as before.
+without conflicts; in 302 they go into the other chapters and what they replace goes. What is not named here holds as before.
 
 - **V33-1** Byte identity with ZEUS 3.21 is no goal any more, `cmp` with an original no proof (owner 2026-12-27; replaces GEN-1, GEN-3, CHECK-2, `host/OPEN_ZEUS`). The proof is the corpora. 3.21 stays buildable from its tag.
 - **V33-2** One build only: the compiler, libraries, headers and start-up files of the system itself, by the C99 tools of `host/` or natively (replaces SRC-9). There is no shipped build beside it and no `SHIPPED`: what stood under it becomes the
   only text or goes (replaces SRC-7, SRC-8, SRC-12, SRC-13, ISS-4). A program is linked with the start-up file of the system (`$(CRT0)`, `$(SCRT0)`): no `crt0-NAME`, no
-  `crt0.list`, no tool that patches a program after the link. No new use of `old/`; `old/` itself is deleted at the very end (300, step 8). Chapters 3, 4 and 6 are for 3.21.
-- **V33-3** The aim: no original binary is needed, neither to build nor to test (owner 2026-12-27). A root that a tool or a corpus needs is made from the programs of 3.3. The corpora compare with the recorded results `compare/NAME/expected.txt` (305).
+  `crt0.list`, no tool that patches a program after the link. No new use of `old/`; `old/` itself is deleted in 302. Chapters 3, 4 and 6 are for 3.21.
+- **V33-3** The aim: no original binary is needed, neither to build nor to test (owner 2026-12-27). A root that a tool or a corpus needs is made from the programs of 3.3. The corpora compare with the recorded results `compare/NAME/expected.txt` (301).
   No corpus uses a source of the tree or a file of a root as its input: test objects and libraries stand in `compare/objects`, the inputs of the compiler passes in `compare/compiler`, with what made them (owner 2026-12-27).
   What must fit together at run time is tested together, both parts from `src/` as built: the kernel with the programs that read its memory or its core files (adb, ps, pstat, killall, kdb, whodo, timex, crash), the start-up code of
   `cc -p` with prof. No frozen file stands in for either part (owner 2026-12-27).

@@ -49,7 +49,7 @@ Decided (owner, 2026-11-08): every program is checked by its corpus, not by an o
 target in a Makefile. Design and decisions (owner 2026-11-15): `host/increments/110-corpus-architecture.md`; the case format: the head comment of `host/recon/corpusrun.py`;
 the recorded results: that of `host/recon/corpusref.py`.
 
-- `compare/NAME/` holds what belongs to a program besides its source: `corpus.py` (the corpus), `cases/CASE/{case,in/}` or `tests.txt` (the cases), `expected.txt` (the recorded results, increment 305),
+- `compare/NAME/` holds what belongs to a program besides its source: `corpus.py` (the corpus), `cases/CASE/{case,in/}` or `tests.txt` (the cases), `expected.txt` (the recorded results, increment 301),
   `progcfg.py` (the settings of the reconstruction tools only), `findings.json`, `FINDINGS.md` (generated), `SYSIII.md`. Test objects of several corpora: `compare/objects`; the inputs of the
   compiler passes: `compare/compiler`.
 - The native program in the root of its system (made by `make install`) against the recorded results; a host program (`CANDIDATES` in `corpus.py`: only the compiler chain) against the native one.

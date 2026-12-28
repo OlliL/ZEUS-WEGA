@@ -68,9 +68,13 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 288 | [ZEUS 3.21 UPDATE: SCCS, the backends, -me](288-update-programs.md) | done (branch `zeus321update`) |
 | 290 | [ZEUS 3.21 UPDATE: the kernel](290-update-kernel.md) | done (branch `zeus321update`) |
 | 292 | [ZEUS 3.21 UPDATE: the tapes, the full release, the tag](292-update-release.md) | active (branch `zeus321update`) |
-| 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | active (branch `zeus33`) |
-| 305 | [ZEUS/WEGA 3.3: the expectations of the corpora in git](305-corpus-references.md) | active |
-| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 305) |
+| 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers](300-shipped-toolchain.md) | active (branch `zeus33`) |
+| 301 | [ZEUS/WEGA 3.3: the expectations of the corpora in git](301-corpus-references.md) | active |
+| 302 | [ZEUS/WEGA 3.3: `old/` is deleted](302-delete-old.md) | open (next) |
+| 304 | [ZEUS/WEGA 3.3: tests for what no corpus reaches](304-library-tests.md) | open |
+| 306 | [ZEUS/WEGA 3.3: the sources written plainly again](306-plain-sources.md) | open |
+| 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | open |
+| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 308) |
 | 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | open (after 310) |
 | 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (at the end) |
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""parts.py LAYER ROOT: what sysgen made, against what the system was delivered with (increment 305): the kernel, the boot program and dev/LIB2 in words, so that
+"""parts.py LAYER ROOT: what sysgen made, against what the system was delivered with (increment 301): the kernel, the boot program and dev/LIB2 in words, so that
 the recorded result does not change with every change of the kernel. No addresses, no sizes: they move with it."""
 import os
 import sys

@@ -1,8 +1,8 @@
-# 305 ZEUS/WEGA 3.3: the expectations of the corpora in git
+# 301 ZEUS/WEGA 3.3: the expectations of the corpora in git
 
 ## Status
 
-active; the steps 1 to 5 are done, 6 in part. Before 310 (owner 2026-12-27).
+active; the steps 1 to 5 are done, 6 in part. Until 2026-12-28 its number was 305 (so in the commits up to then). 302 follows.
 
 ## Goal
 

@@ -1,4 +1,4 @@
-The inputs of the corpora of the compiler passes and assemblers (increment 305): cpp, cparse, scparse, gopt, codgen, scodgen, popt, spopt, cas, as, plzsys, plzcg. No source of the tree in it.
+The inputs of the corpora of the compiler passes and assemblers (increment 301): cpp, cparse, scparse, gopt, codgen, scodgen, popt, spopt, cas, as, plzsys, plzcg. No source of the tree in it.
 
 | here | what |
 |---|---|
@@ -7,4 +7,4 @@ The inputs of the corpora of the compiler passes and assemblers (increment 305):
 | passes.py | makes the cases of them; the native passes before the one under test prepare its input |
 | tools/ | how the files were found: `covset.py` (branches reached, by gcov, of the host passes built with `--coverage` in `build/`, not in git), `gen.py`, `genplz.py`; what they were chosen from: `cas/`, `as/`, `plzsys/` (the generators and tables of the corpora up to 3.21; `as/mk*.py` measured them on the originals). No corpus runs any of it |
 
-Branches reached: `host/increments/305-corpus-references.md`. The coverage is raised again in 315.
+Branches reached: `host/increments/301-corpus-references.md`. The coverage is raised again in 315.
