@@ -2,7 +2,7 @@
 """mktape.py: the installation tape of ZEUS 3.21 as a SIMH .tap (increment 270) from the install tree of the ZEUS build, the tables
 in install/ and, for the old versions only the tape has, the files in missing/ (README.md).
 
-Usage: mktape.py --tree INSTALL.zeus --out TAP [--update] [--compare TAP]
+Usage: mktape.py --tree INSTALL.zeus --out TAP [--update] [--changed] [--compare TAP]
 
 --compare: the original tape; the first difference of every file of the tape is named. Exit status 1: a file is missing in
 the tree, or the tapes differ. A file of missing/ that the tree has too, byte for byte, is named: empty its column "source"
@@ -11,6 +11,7 @@ and delete it.
 --update: the tape of 3.21 with its update in it (increment 292), which never existed: the tables stay those of the original, and what INSTALL of the update
 does is laid over them (class Update): its files with mode, owner and date of update/update.csv, LIB1 and slibc.a with the member replaced, a kernel of the
 same day as the last file, new files with new i-nodes in the level 0 dump, the link of scc; the dates of the dumps are moved behind the last file.
+--changed: the tape of 3.3: the manual pages packed in the tree (NAME.z, src/packman.sh) take the places of the plain ones.
 Without --update and with the root of 3.21 as TREE it is still the original.
 
 The lists .contents of upkeep(M), one in each directory, are not taken from anywhere: they are made from the tables, for a dump every entry of
@@ -30,8 +31,8 @@ HEADER = 40			# the header of a nonsegmented s.out file with one segment
 
 
 class Files:
-    def __init__(self, tree, built):
-        self.tree, self.built, self.bad, self.used = tree, built, [], set()
+    def __init__(self, tree, built, new):
+        self.tree, self.built, self.new, self.bad, self.used = tree, built, new, [], set()
 
     def top(self, name):
         """a file of the tape itself: what "make tape" built, else the one in missing/"""
@@ -58,6 +59,27 @@ class Files:
         except OSError:
             self.bad.append(source or path)
             return b''
+
+    def changed(self, rows):
+        """for a system after 3.21 (--changed): the rows of files with another size than in the tables, and of manual pages packed in the tree
+        (NAME.z, src/packman.sh), brought to what the tree has"""
+        for r in rows if self.new else ():
+            p = os.path.join(self.tree, r['path'])
+            if r['source'] or not r['path'] or os.path.basename(r['path']) == '.contents' or r.get('link') or int(r['mode'], 8) & Z.IFMT not in (0, Z.IFREG):
+                continue
+            z = '/man/' in r['path'] and not os.path.exists(p) and os.path.isfile(p + '.z')
+            if z:
+                p, r['path'] = p + '.z', r['path'] + '.z'
+            elif not os.path.isfile(p) or 'size' not in r or os.path.getsize(p) == int(r['size']):
+                continue
+            size = os.path.getsize(p)
+            r['slack'] = ''
+            if 'addr' in r:		# the block numbers are only looked at for being there: restor gives new ones
+                n = -(-size // 512)
+                n = min(n, 10) + (n > 10) + (n > 138)
+                r.update(size=str(size), addr=(bytes.fromhex(r['addr'])[:3] * n).ljust(40, b'\0').hex())
+            if z:
+                yield r
 
 
 def table(name):
@@ -187,6 +209,14 @@ def dump(files, t, known, upd=None):
                 r['nlink'] = int(r['nlink']) + upd.directory(fs, p, dirs[i], entries.setdefault(p, []), upd.inos[fs])
         date += upd.shift
         ddate += upd.shift if ddate else 0
+    packed = {int(r['ino']): os.path.basename(r['path']) for r in files.changed(rows)}
+    for ino, b in dirs.items():
+        for o in range(0, len(b), 16):
+            i, = struct.unpack_from('>H', b, o)
+            if i in packed:
+                b[o + 2:o + 16] = packed[i].encode().ljust(14, b'\0')
+    for l in entries.values():
+        l[:] = [(i, packed.get(i, n)) for i, n in l]
     known.update({int(r['ino']): owner(r) for r in rows})
     d = Z.Dump(date, ddate, t['label'])
     inos = {int(r['ino']) for r in rows}
@@ -227,6 +257,7 @@ def tar(files, t, upd=None):
     a, rows = Z.Tar(), table(t['name'])
     if upd:
         upd.change(rows)
+    list(files.changed(rows))
     for r in rows:
         d, name = os.path.split(r['path'])
         if name == '.contents' and not r['source']:
@@ -265,8 +296,9 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--compare')
     ap.add_argument('--update', action='store_true')
+    ap.add_argument('--changed', action='store_true', help='take files of another size and packed manual pages as the tree has them (3.3)')
     a = ap.parse_args()
-    files, out, known = Files(a.tree, a.built), [], {'root': {}, 'usr': {}}
+    files, out, known = Files(a.tree, a.built, a.changed), [], {'root': {}, 'usr': {}}
     upd = Update() if a.update else None
     for t in table('tape'):
         kind, name, rec = t['kind'], t['name'], int(t['record'])

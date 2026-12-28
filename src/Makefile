@@ -61,7 +61,7 @@ install::
 	cd $(VARIANT)/uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
 	cd common/etc  ; $(MAKE) dirs PREFIX=$(PREFIX) VARIANT=$(VARIANT)
 
-# the manual pages packed (pack), about a third of /usr/man less; not part of install: the floppies of WEGA pack them, ZEUS is delivered with plain ones
+# the manual pages packed (pack), about a third of /usr/man less; not part of install: the release packs them for the floppies of WEGA and the tape of ZEUS
 packman::
 	sh packman.sh $(PREFIX)/usr/man
 

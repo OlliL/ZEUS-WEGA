@@ -2,7 +2,7 @@
 
 ## Status
 
-steps 2 to 5 done 2026-12-28 (`make clean` on copies of both built trees: exactly the files of git are left); step 1 waits for the owner's choice (the list under Decisions).
+steps 2 to 5 done 2026-12-28 (`make clean` on copies of both built trees: exactly the files of git are left); step 1 decided 2026-12-28 (the owner takes the proposals (a), (b), (c) under Decisions), to be done after the merge into `zeus40`.
 
 ## Goal
 
@@ -44,4 +44,4 @@ What was written only for an old compiler or for the byte identity is written pl
   gttytype.o, ugetty.o); after `make clean` both trees hold the files of git only. Step 5: no warning with gcc and clang; one was a fault of the port: `zzzcode`, case T of a constant, read `u` in the place of `ut`. The corpora of codgen and
   scodgen as recorded, host and native.
 - 2026-12-28: `checkall.sh -b` (NAME=33i) against the build before: only the four sources in `/usr/src` differ, on both systems; no full run (CHECK-14). The native build of both systems (NAME=33i; 498 s, 476 s): all files as in the tree of the checkall; the only faults were those four sources against the lists of the release, written anew with 308.
-  Open: step 1 (the owner's choice, the list above).
+  Open: step 1.

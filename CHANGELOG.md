@@ -22,6 +22,14 @@ Against 3.21.
 
 - **getNAME**, **man**, **whereis**: manual pages packed by `pack` (`ls.1.z`) are read as they are, `makewhatis` takes them in as well. Pages others take in by `.so` must stay unpacked.
 
+### zeus: src/zeus, the sources only ZEUS has
+
+#### zeus/man
+
+##### Changed Behaviour
+
+- The manual pages are packed on the installation tape (`ls.1.z`) and stay so on the disk, which leaves about 880 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source.
+
 ### wega: src/wega, the sources only WEGA has
 
 #### wega/cmd

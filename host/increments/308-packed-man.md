@@ -17,12 +17,13 @@ The manual pages stay packed on the disk, `man` unpacks them itself.
 
 1. [x] (2026-12-28, not yet the time in MAME) The manual pages stay packed on the disk (owner 2026-12-25): `new.install` unpacks them no more, `man` unpacks a page itself before it formats it (`.z`, as `pcat` does). It saves about 1060 blocks in /usr
    (measured with 3.21; the partitions stay as they are). Measure how much longer the first call of a page takes (short, middle, long page; on the P8000 in MAME, not only in the emulator); later calls take the formatted page in
-   `/tmp/man`. See who else reads `/usr/man`: makewhatis, whereis, the script `text`. ZEUS delivers its pages unpacked: the same `man` must read both.
+   `/tmp/man`. See who else reads `/usr/man`: makewhatis, whereis, the script `text`. ZEUS too (owner 2026-12-28; until then its pages were delivered plain).
 
 ## Decisions
 
 - 2026-12-28 (owner): already fixed on the branch `zeus40`; the solution is taken over from there (not checked yet).
 - 2026-12-28 (owner): an increment of its own, until then step 10 of 300.
+- 2026-12-28 (owner): the pages are packed on both systems, all but those others take in by `.so`.
 
 ## Log
 
@@ -37,3 +38,6 @@ The manual pages stay packed on the disk, `man` unpacks them itself.
   and the last message were never tested).
   The lists and the checksum of the tape are written anew: WEGA 9 files, ZEUS 8 (whereis, man, getNAME, man.1, new.install of WEGA, the four sources of `/usr/src` of 306).
 - 2026-12-28: the full run (`checkall-full`, NAME=33) ALL OK; `make release`: the install trees, the tape and the disks as in the lists, 18 ZIPs.
+- 2026-12-28: ZEUS packed as well: `zeus-images.sh` packs a copy of the install tree by `src/packman.sh`, `mktape.py --changed` (from `zeus40`, without its package net) puts the pages into the places of the plain ones: 390 of 548 pages, 2940 blocks before, 2057 now.
+  New: `mkexpected.py --zeus holds TAPE TREE` restores the tape and holds it against the packed tree (1942 files, all as there). `expected-zeus321.csv` describes the install tree, so its pages stay plain; the checksum of the tape is new.
+  No program changed: no full run (CHECK-14), a release run.
