@@ -111,8 +111,9 @@ wbin:
 	(cd .. && git ls-files -co --exclude-standard -- src host | tar cf - -T -) | (cd $(SELF)/tree && tar xf -)
 	{ sh tools/selfbuild.sh tools $(SELF) $(SELF)/tree $(EMU) && sh tools/selfbuild.sh boot $(SELF) $(SYS) $(SELF)/tree ; } > $(SELF)/tools.log 2>&1 || { tail -5 $(SELF)/tools.log; exit 1; }
 
+# MAKEFLAGS empty: SYS of the command line would reach the Makefiles of the kernels, where it names a directory of its own
 src: wbin
-	sh tools/selfbuild.sh make $(SELF) $(SYS) .. lib cmds uts
+	MAKEFLAGS= sh tools/selfbuild.sh make $(SELF) $(SYS) .. lib cmds uts
 
 clean:
 	$(MAKE) -C cc clean
