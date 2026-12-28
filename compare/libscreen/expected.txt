@@ -57,7 +57,13 @@ step 2 sh: exit=0
  line 27
  line 28
  line 29
-~\x1b[7mType ^f for next page\x0d\x1b[m
+~\x1b[7mType ^f for next page\x0d\x1b[m?                    \x0d?\x1b[1;1Hhelp 1
+ help 2
+ 
+        
+\ 19 lines more, as the 1 above over and over
+~ \x08\x1b[A
+~\x1b[7mType <CR> to continue\x0d\x1b[m                     \x1b[2;4H\x1b[24;1H
  forword 4
  forword 9
  forword, next line 100
@@ -107,13 +113,16 @@ step 2 sh: exit=0
  a page from line 3 <line 10>
  its last line <line 29>
  the prompt <Type ^f for next page>
+ getkey ? 63
+ help, no memory 0
+ behind it 103
  result: 0 wrong
 host 3: exit=0
 file 644 helpfile
  help 1
  help 2
 file 644 in
-~abkl\x0d?\x0d\x0dq\x0d?\x0d\x06q
+~abkl\x0d?\x0d\x0dq\x0d?\x0d\x06q?\x0d\x0d
 \ no newline
 file 644 long
  line 10
@@ -206,7 +215,13 @@ step 2 sh: exit=0
  line 27
  line 28
  line 29
-~\x1b[7mType ^f for next page\x0d\x1b[m
+~\x1b[7mType ^f for next page\x0d\x1b[m?                    \x0d?\x1b[1;1Hhelp 1
+ help 2
+ 
+        
+\ 19 lines more, as the 1 above over and over
+~ \x08\x1b[A
+~\x1b[7mType <CR> to continue\x0d\x1b[m                     \x1b[2;4H\x1b[24;1H
  forword 4
  forword 9
  forword, next line 100
@@ -256,13 +271,16 @@ step 2 sh: exit=0
  a page from line 3 <line 10>
  its last line <line 29>
  the prompt <Type ^f for next page>
+ getkey ? 63
+ help, no memory 0
+ behind it 103
  result: 0 wrong
 host 3: exit=0
 file 644 helpfile
  help 1
  help 2
 file 644 in
-~abkl\x0d?\x0d\x0dq\x0d?\x0d\x06q
+~abkl\x0d?\x0d\x0dq\x0d?\x0d\x06q?\x0d\x0d
 \ no newline
 file 644 long
  line 10

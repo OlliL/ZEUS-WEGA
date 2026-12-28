@@ -2,7 +2,7 @@
    case: libs: -lscreen -lcurses -ltermlib
    case: env: TERM=tt
    case: env: TERMCAP=tt|mytt|my terminal:co#80:li#24:am:bs:cl=\E[H\E[J:cm=\E[%i%d;%dH:up=\E[A:so=\E[7m:se=\E[m:
-   case: host: printf 'help 1\nhelp 2\n' > helpfile; for i in 1 2 3; do for j in 0 1 2 3 4 5 6 7 8 9; do echo line $i$j; done; done > long; printf 'abkl\r?\r\rq\r?\r\006q' > in
+   case: host: printf 'help 1\nhelp 2\n' > helpfile; for i in 1 2 3; do for j in 0 1 2 3 4 5 6 7 8 9; do echo line $i$j; done; done > long; printf 'abkl\r?\r\rq\r?\r\006q?\r\r' > in
    case: stdin: in */
 #include <curses.h>
 #include <screen.h>
@@ -33,6 +33,7 @@ at(n, y, x) char *n; { num(n, stdscr->_cury * 100 + stdscr->_curx, y * 100 + x);
 main() {
 	char b[80];
 	int i;
+	char *malloc();
 	FILE *f;
 
 	My_term = TRUE; Def_term = "tt"; initscr();	/* the output is no terminal: initscr takes Def_term */
@@ -52,6 +53,8 @@ main() {
 	num("getkey ?", getkey(), HELP); num("help, no file", help("nofile"), 0); line("help, no file", 23, "Cannot open nofile");
 	f = fopen("long", "r"); pagefor(f, 0); fclose(f); line("the second page", 0, "line 33"); line("its end", 6, "line 39"); line("behind it", 7, "");
 	f = fopen("long", "r"); pagefor(f, 3); fclose(f); line("a page from line 3", 3, "line 10"); line("its last line", 22, "line 29"); line("the prompt", 23, "Type ^f for next page");
+	move(1, 3); while (malloc(4000)) ; while (malloc(100)) ; while (malloc(8)) ; scrnflg = 0;	/* no memory to save the screen: issue #23 */
+	num("getkey ?", getkey(), HELP); num("help, no memory", help("helpfile"), 0); at("behind it", 1, 3);
 	gonormal(); move(23, 0); refresh(); endwin();
 	printf("\n%s", out); printf("result: %d wrong\n", bad);
 	return 0;
