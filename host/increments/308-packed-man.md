@@ -25,3 +25,8 @@ The manual pages stay packed on the disk, `man` unpacks them itself.
 - 2026-12-28 (owner): an increment of its own, until then step 10 of 300.
 
 ## Log
+
+- 2026-12-28, read, nothing changed yet: the solution is commit `6fa937510` of `zeus40` (man.c, getNAME.c, whereis.c, `src/packman.sh`, new.install.sh, man.1 of WEGA, `host/floppies/manifest.csv`, the cases of man, getNAME, whereis).
+  It applies here but for `src/Makefile` and `compare/man/corpus.py` (one line each, by hand: the target `packman`, ROOT_WRITES with `usr/man/man1/`). The manifest: pages others take in by `.so` lie plain on the floppies.
+  To do besides: the case packed-pages of `compare/newinstall` (new.install unpacks no more), record man, getNAME, whereis (ours, meant), CHANGELOG, `checkall -b`, the full run, then the lists of the release and the checksums anew
+  (they also lack the four sources of `/usr/src` changed in 306). `mktape.py --changed` is only needed when ZEUS is to be delivered packed too: the plan says unpacked.

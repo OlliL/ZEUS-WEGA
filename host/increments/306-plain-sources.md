@@ -43,3 +43,5 @@ What was written only for an old compiler or for the byte identity is written pl
 - 2026-12-28: step 2: the four copies in `src/common/cmd/remote/usr.src` are deleted, `make install` puts the sources of the programs into `/usr/src` (only the SCCS line differs). Step 4: ten files (vdef of six directories, egrep.c, expr.c,
   gttytype.o, ugetty.o); after `make clean` both trees hold the files of git only. Step 5: no warning with gcc and clang; one was a fault of the port: `zzzcode`, case T of a constant, read `u` in the place of `ut`. The corpora of codgen and
   scodgen as recorded, host and native.
+- 2026-12-28: `checkall.sh -b` (NAME=33i) against the build before: only the four sources in `/usr/src` differ, on both systems; no full run (CHECK-14). The native build of both systems (NAME=33i) was started, its result is not looked at yet.
+  Open: that result, step 1 (the owner's choice, the list above).
