@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `b5e523340`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `825fa91c0`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -216,6 +216,10 @@ Against the 3.21 update.
 ##### Changed Behaviour
 
 - The manual pages are packed on the installation tape (`ls.1.z`) and stay so on the disk, which leaves about 880 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source.
+
+##### Fixed Bugs
+
+- **ulimit(2)**: the page says what the system does: the limit is 0 until it is set, and a write beyond it is not refused ([#637](https://github.com/OlliL/ZEUS-WEGA/issues/637)).
 
 #### zeus/uts
 
