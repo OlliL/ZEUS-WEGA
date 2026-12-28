@@ -402,8 +402,10 @@ badoff:
 		goto badoff;
 	}
 
-	if (devopen(file) == -1)
-		return(-1);		/* the slot stays in use (issue #721) */
+	if (devopen(file) == -1) {
+		file->i_flgs = 0;
+		return(-1);
+	}
 	cp++;
 	if (*cp == '\0') {
 		file->i_flgs |= how+1;

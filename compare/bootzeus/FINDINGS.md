@@ -18,17 +18,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | bozo4 |  | dead code: nobody calls it; its name is guessed from its text |
 | bozo5 |  | dead code: nobody calls it; its name is guessed from its text |
 | getb0 |  | an unused local; `dp` in an inner block, not at the top: its place in the frame |
-| gets |  | no limit: issue #721 |
-| loadit |  | the condition of the entry segment is the wrong way round: issue #721; the switch without a branch for N_MAGIC1 |
-| loadmem |  | "Not enough memory to boot" does not stop it: issue #721 |
+| gets |  | no limit: mended in 3.3, issue #721 |
+| loadit |  | the condition of the entry segment is the wrong way round: mended in 3.3, issue #721; the switch without a branch for N_MAGIC1 |
+| loadmem |  | "Not enough memory to boot" does not stop it: mended in 3.3, issue #721 |
 | mdopen |  | returns no value at its end |
-| mdstrategy |  | an argument is missing in the message of the fatal error: issue #721; an unused local |
-| mtcommand |  | `retry` is never set: issue #721; an unused register variable (the saved registers) |
-| open |  | a failed devopen leaves the slot in use: issue #721 |
+| mdstrategy |  | an argument is missing in the message of the fatal error: mended in 3.3, issue #721; an unused local |
+| mtcommand |  | `retry` is never set: mended in 3.3, issue #721; an unused register variable (the saved registers) |
+| open |  | a failed devopen leaves the slot in use: mended in 3.3, issue #721 |
 | printfv |  | the search for an even argument as a while with continue: the copy of the test at the top |
-| sendit |  | an unused local; int against 0x3ffff: issue #721 |
-| smdopen |  | int against 0x3ffff: no time limit: issue #721 |
-| smdstrategy |  | the restore is never started: issue #721 |
+| sendit |  | an unused local; int against 0x3ffff: mended in 3.3, issue #721 |
+| smdopen |  | int against 0x3ffff: no time limit: mended in 3.3, issue #721 |
+| smdstrategy |  | the restore is never started: mended in 3.3, issue #721 |
 | ttyinit |  | 52 bytes of the frame are not used (`spare`) |
 
 ## Differences from the base

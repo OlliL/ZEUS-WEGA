@@ -78,7 +78,7 @@
   "loadit": {
    "file": "boot/boot.c",
    "status": "exact",
-   "note": "the condition of the entry segment is the wrong way round: issue #721; the switch without a branch for N_MAGIC1",
+   "note": "the condition of the entry segment is the wrong way round: mended in 3.3, issue #721; the switch without a branch for N_MAGIC1",
    "symptoms": []
   },
   "gethdr": {
@@ -102,7 +102,7 @@
   "loadmem": {
    "file": "boot/boot.c",
    "status": "exact",
-   "note": "\"Not enough memory to boot\" does not stop it: issue #721",
+   "note": "\"Not enough memory to boot\" does not stop it: mended in 3.3, issue #721",
    "symptoms": []
   },
   "setmmu": {
@@ -362,7 +362,7 @@
   "open": {
    "file": "boot/SYS.c",
    "status": "exact",
-   "note": "a failed devopen leaves the slot in use: issue #721",
+   "note": "a failed devopen leaves the slot in use: mended in 3.3, issue #721",
    "symptoms": []
   },
   "close": {
@@ -482,7 +482,7 @@
   "gets": {
    "file": "boot/misc.c",
    "status": "exact",
-   "note": "no limit: issue #721",
+   "note": "no limit: mended in 3.3, issue #721",
    "symptoms": []
   },
   "strcpy": {
@@ -568,7 +568,7 @@
   "smdopen": {
    "file": "boot/smd.c",
    "status": "exact",
-   "note": "int against 0x3ffff: no time limit: issue #721",
+   "note": "int against 0x3ffff: no time limit: mended in 3.3, issue #721",
    "symptoms": []
   },
   "sizing": {
@@ -580,13 +580,13 @@
   "sendit": {
    "file": "boot/smd.c",
    "status": "exact",
-   "note": "an unused local; int against 0x3ffff: issue #721",
+   "note": "an unused local; int against 0x3ffff: mended in 3.3, issue #721",
    "symptoms": []
   },
   "smdstrategy": {
    "file": "boot/smd.c",
    "status": "exact",
-   "note": "the restore is never started: issue #721",
+   "note": "the restore is never started: mended in 3.3, issue #721",
    "symptoms": []
   },
   "smdcommand": {
@@ -616,7 +616,7 @@
   "mtcommand": {
    "file": "boot/mt.c",
    "status": "exact",
-   "note": "`retry` is never set: issue #721; an unused register variable (the saved registers)",
+   "note": "`retry` is never set: mended in 3.3, issue #721; an unused register variable (the saved registers)",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -630,7 +630,7 @@
   "mdstrategy": {
    "file": "boot/md.c",
    "status": "exact",
-   "note": "an argument is missing in the message of the fatal error: issue #721; an unused local",
+   "note": "an argument is missing in the message of the fatal error: mended in 3.3, issue #721; an unused local",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
