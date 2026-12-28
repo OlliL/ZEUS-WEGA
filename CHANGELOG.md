@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `cebbeee27`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `77cf8b8a7`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -103,6 +103,12 @@ Against the 3.21 update.
   a symbol of an unknown type is marked `?` ([#227]). Many long names give a message instead of a crash.
 - **nroffv7**, **troffv7**: words are hyphenated by the right table ([#441]).
 - (WEGA only) **plz**: takes up to 99 options, libraries and files of a kind; before, more than nine options wrote over other data. An error of `as` or `uimage` ends the run before the link. `-E` keeps the `#` lines, `-P` leaves them out. Messages about files that cannot be removed are printed ([#456]).
+- (WEGA only) **plzcg**: after an error the object file is empty, not half written ([#467]). `-t` shows the names of the operators `sll` and `srl` ([#468]). A command line of up to 256 characters is taken, a longer one gives error 4; `-o` without a
+  name gives error 3; the files written are no longer executable ([#832]). Nothing changes in use: [#466], [#470], [#472].
+- (WEGA only) **plzsys**: the `^` under a line stands where the error is, and all errors of a line are shown, not only one ([#461]). A module with more than 1024 names gives error 228, a CASE with too many values error 232, where the compiler ran
+  without end or wrote over the code ([#462], [#463]). After an error the compiler goes on with defined values, so it no longer hangs, crashes or reports errors that are none ([#469], [#507]), and the Z code file is empty ([#467]).
+- (WEGA only) **plzsys**: `+` before a variable or a call works ([#464]); IF with CASE and an array or a record gives error 113 ([#465]); both ended in an internal error of `plzcg`. Without a source it says "no file name"; long command lines and file
+  names are taken whole, the files written are no longer executable ([#832]).
 - **prs**, **admin**, **rmchg**, **get**, **delta**: with `-` an empty line in the list of the files no longer ends it ([#621]).
 - **setmnt**: more lines than the table holds no longer write rubbish into /etc/mnttab ([#551]).
 - **sh**: a script without `#!` started by its name runs whatever the size of the environment; before, the shell could run the entries of the directory as commands instead ([#567]).
@@ -801,6 +807,17 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#456]: https://github.com/OlliL/ZEUS-WEGA/issues/456
 [#458]: https://github.com/OlliL/ZEUS-WEGA/issues/458
 [#459]: https://github.com/OlliL/ZEUS-WEGA/issues/459
+[#461]: https://github.com/OlliL/ZEUS-WEGA/issues/461
+[#462]: https://github.com/OlliL/ZEUS-WEGA/issues/462
+[#463]: https://github.com/OlliL/ZEUS-WEGA/issues/463
+[#464]: https://github.com/OlliL/ZEUS-WEGA/issues/464
+[#465]: https://github.com/OlliL/ZEUS-WEGA/issues/465
+[#466]: https://github.com/OlliL/ZEUS-WEGA/issues/466
+[#467]: https://github.com/OlliL/ZEUS-WEGA/issues/467
+[#468]: https://github.com/OlliL/ZEUS-WEGA/issues/468
+[#469]: https://github.com/OlliL/ZEUS-WEGA/issues/469
+[#470]: https://github.com/OlliL/ZEUS-WEGA/issues/470
+[#472]: https://github.com/OlliL/ZEUS-WEGA/issues/472
 [#496]: https://github.com/OlliL/ZEUS-WEGA/issues/496
 [#497]: https://github.com/OlliL/ZEUS-WEGA/issues/497
 [#498]: https://github.com/OlliL/ZEUS-WEGA/issues/498
@@ -811,6 +828,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#504]: https://github.com/OlliL/ZEUS-WEGA/issues/504
 [#505]: https://github.com/OlliL/ZEUS-WEGA/issues/505
 [#506]: https://github.com/OlliL/ZEUS-WEGA/issues/506
+[#507]: https://github.com/OlliL/ZEUS-WEGA/issues/507
 [#508]: https://github.com/OlliL/ZEUS-WEGA/issues/508
 [#510]: https://github.com/OlliL/ZEUS-WEGA/issues/510
 [#513]: https://github.com/OlliL/ZEUS-WEGA/issues/513
@@ -976,3 +994,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#828]: https://github.com/OlliL/ZEUS-WEGA/issues/828
 [#829]: https://github.com/OlliL/ZEUS-WEGA/issues/829
 [#830]: https://github.com/OlliL/ZEUS-WEGA/issues/830
+[#832]: https://github.com/OlliL/ZEUS-WEGA/issues/832
