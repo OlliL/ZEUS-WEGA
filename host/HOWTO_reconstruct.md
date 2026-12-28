@@ -251,7 +251,7 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 - **ISS-6** Its place: src/common, src/wega or src/zeus as its source ("(ZEUS only)", "(WEGA only)" in front for what an `#ifdef` makes); there cmd, lib, uts or etc; in the order of the alphabet. Issues as `#N`,
   then `host/tools/changelog_links.py`.
 - **ISS-7** Written for a user who does not know the source: what he can do now, what goes wrong no more, what does not work and what happens when he tries it. Under New Features only what is new, nothing "as before".
-- **ISS-8** The changelog holds changes against 3.1 only (owner 2026-12-25). Known Limitations: only what worked in 3.1 and fails in 3.21, measured on the build without -DSHIPPED. Not there: a fault 3.1 had too, a fault of a
+- **ISS-8** The changelog holds the changes of each release against the one before (owner 2026-12-25, 2026-12-28): section "3.21" against WEGA 3.1, section "3.21 update" against 3.21. For the section "3.21": Known Limitations are only what worked in 3.1 and fails in 3.21, measured on the build without -DSHIPPED. Not there: a fault 3.1 had too, a fault of a
   program 3.1 did not have, all of `src/zeus` (its tar, dump, restor, sysgen are new; those of WEGA are its own). Those are issues only.
 - **ISS-9** A check of `CHANGELOG.md` in detail goes over all since the last one: commits, installed files and modes, the marks of `differs.wega.json`, the issues. Its date and commit stand in the file of the increment that
   makes the release (3.21: 275), not in the changelog: a commit of the branch means nothing after the squashed merge (owner 2026-12-28).
