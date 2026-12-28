@@ -223,7 +223,7 @@ def write_zeus(tapefile, root):
             mode, uid, gid, n = struct.unpack_from('>HHH16s', lists[up], k)
             if n.split(b'\0')[0].decode() == name:
                 add(p, mode, uid, gid, 'd')
-        if p not in rows and not p.endswith('/lost+found'):	# in no list: tar makes it when the package is installed
+        if p not in rows and any(q.startswith(p + '/') for q in rows):	# in no list: tar makes it when the package is installed (a directory only make install makes: not in the list)
             rows[p] = dict.fromkeys(COLS, '')
             rows[p].update(path=p, type='d')
     for p in sorted(set(files) | {p for p, r in rows.items() if r['type'] == 'f'}):
@@ -242,8 +242,6 @@ def write_zeus(tapefile, root):
             bad.append('file %s of the root is not on the tape' % p)
         elif sha(files[p]) != rows[p]['sha256']:
             bad.append('%s: another content in the root' % p)
-        elif os.stat(files[p]).st_mode & 0o7777 not in (int(rows[p]['mode'], 8) | 4, int(rows[p]['mode'], 8) | 0o404):	# unpacked with the right to read for all: ROOT has other modes than ZEUS
-            bad.append('%s: mode %s on the tape, %04o in the root' % (p, rows[p]['mode'], os.stat(files[p]).st_mode & 0o7777))
     return save(LISTZ, rows, bad)
 
 

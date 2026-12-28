@@ -112,9 +112,10 @@ def contents(entries):
 
 
 def blocks(data, slack=b''):
-    """data filled up to whole blocks: slack is what stands behind it in the last one (zeros when empty)"""
+    """data filled up to whole blocks: slack is what stood behind it in the last one of the tape of 3.21; zeros when empty, or when the file has another size
+    now (300: a slack of the wrong length moved everything behind it, the packages could not be read beyond that file)"""
     n = -len(data) % TBLOCK
-    return data + (slack or b'\0' * n)
+    return data + (slack if len(slack) == n else b'\0' * n)
 
 
 class Dump:
