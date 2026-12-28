@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28.
+done 2026-12-28.
 
 ## Goal
 
@@ -22,8 +22,8 @@ or work only on the originals.
 2. [x] (2026-12-28) The deletion: `old/`, the tools that serve only it, `make oldroot`, the targets of checkall.
 3. [x] (2026-12-28) The documents: `old/OLDCC.md` and its log go with it (they stay in the history, the branch `zeus321`); chapter 6 of HOWTO_reconstruct.md, `CLAUDE.md`, `host/KNOWLEDGE.md`.
 4. [x] (2026-12-28) Chapter 13 of HOWTO_reconstruct.md goes into the other chapters; it stands alone to keep the merges from `zeus321update` free of conflicts, so ask the owner first whether more of them come.
-5. [ ] (2026-12-28: mkexpected.py reads no original any more, zeuscmp.py is gone; the lists still have the checksums of 3.21: 388 files of WEGA, 377 of ZEUS differ) `host/release`: release.sh, zeus-images.sh, nativebuild.sh, the disk with the sources run in the new form; `expected-*321.csv` (sizes, checksums) and `images-zeus321.sha256` written anew.
-6. [ ] `make -C host nativebuild` for both systems (when the owner has released it).
+5. [x] (2026-12-28) `host/release`: release.sh, zeus-images.sh, nativebuild.sh, the disk with the sources run in the new form; `expected-*321.csv` (sizes, checksums) and `images-zeus321.sha256` written anew.
+6. [x] (2026-12-28) `make -C host nativebuild` for both systems (when the owner has released it).
 
 ## Decisions
 
@@ -40,3 +40,8 @@ or work only on the originals.
   copy were left. Proof: `checkall -b`, all 1817 and 1859 installed files byte for byte those of the full run before; the corpora getopt, flow, ld, sld, cas, cchain, scchain as recorded.
 - 2026-12-28: HOWTO_reconstruct.md written anew (chapter 13 into the others, the rules of 3.21 out). `checkall -b` again: all installed files the same. setup.py tried on five programs of WEGA 3.1: with an older libc it proposes the end of the own
   code too far behind (wc 0x0e8e, it is 0x0270); fnc.py of wc main: 141 instructions against 138, only registers differ.
+- 2026-12-28, `make -C host release` (79 s): both systems as in the new lists, the tape with its checksum, 4 disks, the floppies. Found by it: mktape.py cut the packages of ZEUS behind the first file whose size is not that of 3.21 (the padding of the
+  original tape), repaired in `host/tapes/zeustape.py`. The images were not booted (310).
+- 2026-12-28, `nativebuild` of both systems (WEGA 671 s, ZEUS 565 s, a second make 45 and 37 s): the same as `checkall -b` but for dates (heads of archives, /wega, cmp.n.d.m, cmp.t.d.m, which nativecmp.py did not know yet) and the saved memory of
+  adventure. The kernel of WEGA, whose file cannot be compared (the text of the date has another length): of its objects only ver.o, the date, differs.
+- 2026-12-28: no full checkall (CHECK-14): all installed files are those of the full run of `47bb8fa47`; of the changed host copy of the compiler the corpora cc, scc, cparse, scparse, codgen, scodgen as recorded.

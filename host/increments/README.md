@@ -70,8 +70,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 292 | [ZEUS 3.21 UPDATE: the tapes, the full release, the tag](292-update-release.md) | active (branch `zeus321update`) |
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers](300-shipped-toolchain.md) | done 2026-12-28 (branch `zeus33`) |
 | 301 | [ZEUS/WEGA 3.3: the expectations of the corpora in git](301-corpus-references.md) | done 2026-12-28 |
-| 302 | [ZEUS/WEGA 3.3: `old/` is deleted](302-delete-old.md) | active |
-| 304 | [ZEUS/WEGA 3.3: tests for what no corpus reaches](304-library-tests.md) | open |
+| 302 | [ZEUS/WEGA 3.3: `old/` is deleted](302-delete-old.md) | done 2026-12-28 |
+| 304 | [ZEUS/WEGA 3.3: tests for what no corpus reaches](304-library-tests.md) | open (next) |
 | 306 | [ZEUS/WEGA 3.3: the sources written plainly again](306-plain-sources.md) | open |
 | 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | open |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 308) |
