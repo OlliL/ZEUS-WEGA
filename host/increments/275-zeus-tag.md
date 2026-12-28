@@ -31,7 +31,9 @@ Floppies of WEGA 3.21 (facts: Known):
 
 Release:
 
-7. [x] The changelog checked against all commits, its head moved on (ISS-9). Done 2026-12-26, up to `570168b9e`.
+7. [x] The changelog checked against all commits (ISS-9). Done 2026-12-26, up to `570168b9e`; again 2026-12-28, up to `04d52e24a`: since then only Makefiles and the build changed, no delivered file, so no new line. The issues
+   #758 to #803 are no limitations of 3.21: WEGA 3.1 has the fault too, or it lies in a new function (dial, libdm), in the update, 3.3 or 4.0. For the compilers measured: the 219 tests of `compare/ccrun` (branch zeus33), each alone, cc and
+   scc, without -O, -O and -O1 to -O5, WEGA 3.1 against 3.21: nothing that was right in 3.1 is wrong in 3.21.
 8. [x] The full run (CHECK-4), repeated after a repair until it is green (owner 2026-12-26). Green 2026-12-26 on `570168b9e`, again 2026-12-27 on `08b2f4354`.
 9. [x] The images of the release from that commit: `make release`; both systems boot in MAME. Done 2026-12-26: 18 ZIPs from `570168b9e`, again 2026-12-27 from `08b2f4354` (not booted in MAME). All four disks booted in MAME as built from `f49d20bcc`; since then only the version texts of the kernel of WEGA changed, those disks the owner boots.
 
