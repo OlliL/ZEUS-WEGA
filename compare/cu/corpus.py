@@ -1,5 +1,5 @@
 """Corpus of cu (host/recon/corpusrun.py): /usr/bin/cu (src/common/cmd/cu), on the cases of
-compare/cu/tests.txt (host/recon/casefile.py): the man page (cu.1) and every message and option of the source (Plexus cu.c with the changes of WEGA (3.6), -Dddt, the shipped cc, libc-v15)."""
+compare/cu/tests.txt (host/recon/casefile.py): the man page (cu.1) and every message and option of the source (Plexus cu.c with the changes of WEGA (3.6), -Dddt, the shipped cc)."""
 import os
 import re
 import sys

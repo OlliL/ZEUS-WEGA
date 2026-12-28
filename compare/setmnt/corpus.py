@@ -1,5 +1,5 @@
 """Corpus of setmnt (host/recon/corpusrun.py): /etc/setmnt (src/common/cmd/setmnt.c: System III
-setmnt.c as WEGA changed it, ccv1, libc-v9.a), on the cases of compare/setmnt/tests.txt (host/recon/casefile.py): the
+setmnt.c as WEGA changed it), on the cases of compare/setmnt/tests.txt (host/recon/casefile.py): the
 man page (setmnt.M) and every message, exit status and path of the source; the table /etc/mnttab it writes."""
 import os
 import sys

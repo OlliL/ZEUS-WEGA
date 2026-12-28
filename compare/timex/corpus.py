@@ -1,5 +1,5 @@
 """Corpus of timex (host/recon/corpusrun.py): /usr/bin/timex (src/common/cmd/timex), on the cases of
-compare/timex/tests.txt (host/recon/casefile.py): the man page (timex.1) and every message and option of the source (System III sa/timex.c with the changes of WEGA, ccv1, libc-v9)."""
+compare/timex/tests.txt (host/recon/casefile.py): the man page (timex.1) and every message and option of the source (System III sa/timex.c with the changes of WEGA)."""
 import os
 import re
 import sys

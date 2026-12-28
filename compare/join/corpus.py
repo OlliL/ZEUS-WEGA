@@ -1,5 +1,5 @@
 """Corpus of join (host/recon/corpusrun.py): /usr/bin/join (src/common/cmd/join), on the cases of
-compare/join/tests.txt (host/recon/casefile.py): the man page (join.1) and every message, option and path of the source (System III join.c, ccv0 PLZ, libc-v1)."""
+compare/join/tests.txt (host/recon/casefile.py): the man page (join.1) and every message, option and path of the source (System III join.c)."""
 import os
 import sys
 

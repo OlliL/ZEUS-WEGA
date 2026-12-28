@@ -1,5 +1,5 @@
 """Corpus of chmod (host/recon/corpusrun.py): /bin/chmod (src/common/cmd/chmod, chmod.c of System
-III with the WEGA sccsid, ccv0, libc-v1.a), on the cases of compare/chmod/tests.txt (host/recon/casefile.py): octal and
+III with the WEGA sccsid), on the cases of compare/chmod/tests.txt (host/recon/casefile.py): octal and
 symbolic modes (who, op, permissions, u g o as copies, several clauses), every message of the source. Every mode keeps
 the read bit of the owner (the listing of the files afterwards reads them). Not in the corpus: "can't change" (a file of
 another owner)."""

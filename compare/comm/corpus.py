@@ -1,5 +1,5 @@
 """Corpus of comm (host/recon/corpusrun.py): /usr/bin/comm (src/common/cmd/comm), on the cases of
-compare/comm/tests.txt (host/recon/casefile.py): the man page (comm.1) and every message, option and path of the source (System III comm.c, ccvm, the shipped libc)."""
+compare/comm/tests.txt (host/recon/casefile.py): the man page (comm.1) and every message, option and path of the source (System III comm.c, the shipped libc)."""
 import os
 import sys
 

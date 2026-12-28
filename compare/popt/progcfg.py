@@ -10,4 +10,4 @@ OWN_OBJ = r'^(crt0|bss|z20|z21|z22|z23|crt0-popt)'
 
 MODULES = ['z20', 'z21', 'z22', 'z23']
 TABLES = []
-D18 = True          # the old cc writes 0(fp) for @fp (v0, OLD_D18)
+D18 = True          # the cc of the original wrote 0(fp) for @fp

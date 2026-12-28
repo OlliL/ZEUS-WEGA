@@ -1,5 +1,5 @@
 """Corpus of ct (host/recon/corpusrun.py): /usr/bin/ct (src/common/cmd/ct), on the cases of
-compare/ct/tests.txt (host/recon/casefile.py): the man page (ct.1) and every message and option of the source (System III ct.c with the changes of WEGA, ccv1, oldv7, libc-v9)."""
+compare/ct/tests.txt (host/recon/casefile.py): the man page (ct.1) and every message and option of the source (System III ct.c with the changes of WEGA)."""
 import os
 import sys
 

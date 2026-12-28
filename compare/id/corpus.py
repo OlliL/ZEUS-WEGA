@@ -1,5 +1,5 @@
 """Corpus of id (host/recon/corpusrun.py): /usr/bin/id (src/common/cmd/id), on the cases of
-compare/id/tests.txt (host/recon/casefile.py): the man page (id.1) and every message, option and path of the source (System III id.c, ccv1, libc-v6)."""
+compare/id/tests.txt (host/recon/casefile.py): the man page (id.1) and every message, option and path of the source (System III id.c)."""
 import os
 import sys
 

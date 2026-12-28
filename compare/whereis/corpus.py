@@ -1,5 +1,4 @@
-"""Corpus of whereis (host/recon/corpusrun.py): /bin/whereis (src/common/cmd/whereis.c: 2.9BSD as WEGA changed it,
-ccv0, libc-v1.a), on the cases of compare/whereis/tests.txt (host/recon/casefile.py): the options, names found in /bin and /usr/man, a missing name."""
+"""Corpus of whereis (host/recon/corpusrun.py): /bin/whereis (src/common/cmd/whereis.c: 2.9BSD as WEGA changed it), on the cases of compare/whereis/tests.txt (host/recon/casefile.py): the options, names found in /bin and /usr/man, a missing name."""
 import os
 import sys
 

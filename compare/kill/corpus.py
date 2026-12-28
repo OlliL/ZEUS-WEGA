@@ -1,5 +1,5 @@
 """Corpus of kill (host/recon/corpusrun.py): /bin/kill (src/common/cmd/kill, kill.c of System III
-with the WEGA sccsid, ccv0, libc-v1.a), on the cases of compare/kill/tests.txt (host/recon/casefile.py): the arguments
+with the WEGA sccsid), on the cases of compare/kill/tests.txt (host/recon/casefile.py): the arguments
 and messages of the source. Only numbers that no guest process has (corpusrun sets Z8K_KILLLOG: z8k-emu grants such a
 signal and writes it down; a signal number of 20 and above: "no such process") and the usage: no signal reaches a
 process, and no pid 0 or below (the emulator would give it to the host)."""

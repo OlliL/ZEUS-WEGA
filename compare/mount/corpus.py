@@ -1,5 +1,5 @@
 """Corpus of mount (host/recon/corpusrun.py): /etc/mount (src/common/cmd/mount.c: System III
-mount.c as WEGA changed it, ccv1, libc-v6.a), on the cases of compare/mount/tests.txt (host/recon/casefile.py): the man
+mount.c as WEGA changed it), on the cases of compare/mount/tests.txt (host/recon/casefile.py): the man
 page (mount.M) and every message, exit status and path of the source; the table /etc/mnttab it rewrites (a copy in the
 layer over the tree, ROOT_COPY). A file system to mount: an image of the case (wegafs.py) as md4."""
 import os

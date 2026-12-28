@@ -1,5 +1,5 @@
 """Corpus of wtmpfix (host/recon/corpusrun.py): /usr/lib/acct/wtmpfix (src/common/cmd/acct/wtmpfix.c:
-System III's with the WEGA sccsid, ccv1q, libc-v10), on the cases of compare/wtmpfix/tests.txt (host/recon/casefile.py):
+System III's with the WEGA sccsid), on the cases of compare/wtmpfix/tests.txt (host/recon/casefile.py):
 wtmpfix [file ...]: utmp records of the files (or stdin) to stdout, the times before a date change ("|", "{") adjusted; a bad record stops it."""
 import os
 import sys

@@ -1,5 +1,5 @@
 """Corpus of test (host/recon/corpusrun.py): /bin/test (src/common/cmd/test.c: V7 test.c with the
-operators of System III sh/test.c, the WEGA sccsid, ccv1, libc-v6.a), on the cases of compare/test/tests.txt
+operators of System III sh/test.c, the WEGA sccsid), on the cases of compare/test/tests.txt
 (host/recon/casefile.py): every operator of the source, the errors, -a/-o/!/( ), the exit status."""
 import os
 import sys

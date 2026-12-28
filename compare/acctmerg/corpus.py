@@ -1,5 +1,5 @@
 """Corpus of acctmerg (host/recon/corpusrun.py): /usr/lib/acct/acctmerg (src/common/cmd/acct/acctmerg.c:
-System III's with the WEGA sccsid, ccv1r, libc-v10, lib/a.a; not byte-identical yet), on the cases of compare/acctmerg/tests.txt (host/recon/casefile.py):
+System III's with the WEGA sccsid, lib/a.a; not byte-identical yet), on the cases of compare/acctmerg/tests.txt (host/recon/casefile.py):
 acctmerg [-aiptuv] [file ...]: merges tacct records (binary, -i ASCII) by uid; -a ASCII output."""
 import os
 import sys

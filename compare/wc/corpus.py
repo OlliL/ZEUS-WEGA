@@ -1,5 +1,5 @@
 """Corpus of wc (host/recon/corpusrun.py): /usr/bin/wc (src/common/cmd/wc), on the cases of
-compare/wc/tests.txt (host/recon/casefile.py): the man page (wc.1) and every message, option and path of the source (V7 wc.c with the WEGA sccsid, ccv0)."""
+compare/wc/tests.txt (host/recon/casefile.py): the man page (wc.1) and every message, option and path of the source (V7 wc.c with the WEGA sccsid)."""
 import os
 import sys
 

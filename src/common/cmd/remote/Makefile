@@ -47,12 +47,13 @@ getfile.o: getfile.c
 local.o: local.c
 	$(CC) $(CFLAGS) -c $(INC) local.c
 
-# usr.src: the files of /usr/src as ZEUS 3.21 delivers them, only copied; the programs are built from the sources here
+# /usr/src gets the sources the programs are built from; its Makefile is usr.src/Makefile
 install: $(PROGS)
 	sh ../../../mkdirs.sh $(PREFIX)/bin
 	for f in $(PROGS) ; do cp $$f $(PREFIX)/bin/$$f ; $(STRIP) $(PREFIX)/bin/$$f ; done
 	sh ../../../mkdirs.sh $(PREFIX)/usr/src
-	for f in Makefile local.c remote.c getfile.c putfile.c ; do cp usr.src/$$f $(PREFIX)/usr/src/$$f ; chmod 664 $(PREFIX)/usr/src/$$f ; done
+	cp usr.src/Makefile $(PREFIX)/usr/src/Makefile ; chmod 664 $(PREFIX)/usr/src/Makefile
+	for f in local.c remote.c getfile.c putfile.c ; do cp $$f $(PREFIX)/usr/src/$$f ; chmod 664 $(PREFIX)/usr/src/$$f ; done
 
 clean:
 	rm -f local.o getfile.o putfile.o remote.o $(PROGS)

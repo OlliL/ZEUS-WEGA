@@ -1,5 +1,5 @@
 """Corpus of mesg (host/recon/corpusrun.py): /usr/bin/mesg (src/common/cmd/mesg), on the cases of
-compare/mesg/tests.txt (host/recon/casefile.py): the man page (mesg.1) and every message, option and path of the source (System III mesg.c, ccv0; the console of the machine is the terminal)."""
+compare/mesg/tests.txt (host/recon/casefile.py): the man page (mesg.1) and every message, option and path of the source (System III mesg.c; the console of the machine is the terminal)."""
 import os
 import sys
 

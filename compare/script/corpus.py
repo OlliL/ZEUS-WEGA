@@ -1,4 +1,4 @@
-"""Corpus of script (host/recon/corpusrun.py): /usr/bin/script (src/common/cmd/script.c: 3BSD script.c with the WEGA shell from /etc/passwd, ccv0, libc-v1), on the cases of
+"""Corpus of script (host/recon/corpusrun.py): /usr/bin/script (src/common/cmd/script.c: 3BSD script.c with the WEGA shell from /etc/passwd), on the cases of
 compare/script/tests.txt (host/recon/casefile.py): the man page (script.1) and the paths of the source."""
 import os
 import sys

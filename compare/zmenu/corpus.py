@@ -1,5 +1,5 @@
 """Corpus of zmenu (host/recon/corpusrun.py): /usr/bin/zmenu (src/common/cmd/zmenu/zmenu.c, written from
-the binary; ccv0, libcurses-v1, libtermlib-v1, libc-v1), on the cases of compare/zmenu/tests.txt (host/recon/casefile.py):
+the binary), on the cases of compare/zmenu/tests.txt (host/recon/casefile.py):
 the man pages (zmenu.1, dotmenu.5, menupath.5) and the messages of the source. The date and time in the head are masked."""
 import os
 import re

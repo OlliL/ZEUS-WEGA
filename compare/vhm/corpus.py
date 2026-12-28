@@ -1,5 +1,5 @@
 """Corpus of vhm (host/recon/corpusrun.py): /usr/games/vhm (src/common/cmd/games/vhm.c,
-vhm.init.c, vhm.strings.c, written from the binary; ccv0, libcurses-v1, libtermlib-v1, libc-v1), on the cases of
+vhm.init.c, vhm.strings.c, written from the binary), on the cases of
 compare/vhm/tests.txt (host/recon/casefile.py). There is no man page: the help text of the game and its messages are the source of
 the expectations. vhm draws on a terminal: every case runs on the console of the machine (machine: console), the keys are its
 standard input. The word is taken by chance: srand gets the time, which is fixed for each case (machine: time)."""

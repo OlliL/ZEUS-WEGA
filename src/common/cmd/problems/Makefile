@@ -55,6 +55,6 @@ install: str
 	cp strfile $(PREFIX)/usr/lib/problems/strfile ; chmod 666 $(PREFIX)/usr/lib/problems/strfile
 
 clean:
-	rm -f str $(OBJS)
+	rm -f str $(OBJS) vdef
 
 .PHONY: all install clean

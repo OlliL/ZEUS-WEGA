@@ -1,5 +1,5 @@
 """Corpus of icheck (host/recon/corpusrun.py): /etc/icheck (src/common/cmd/icheck.c: V7 icheck.c
-as WEGA changed it, ccv1, libc-v6), on the cases of compare/icheck/tests.txt (host/recon/casefile.py): file system images
+as WEGA changed it), on the cases of compare/icheck/tests.txt (host/recon/casefile.py): file system images
 of host/tools/wegafs.py, compared after the run (-s writes the free list)."""
 import os
 import sys

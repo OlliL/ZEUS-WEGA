@@ -1,5 +1,5 @@
 """Corpus of crpost (host/recon/corpusrun.py): /usr/lib/cref/crpost (src/common/cmd/cref/crpost.c:
-System III's, ccv0, libc-v1), on the cases of compare/crpost/tests.txt (host/recon/casefile.py): the sorted output of cref
+System III's), on the cases of compare/crpost/tests.txt (host/recon/casefile.py): the sorted output of cref
 (fields split by tabs) printed with repeated leading fields left out; to stdout. main ends with exit() without an argument:
 the exit status is not compared."""
 import os

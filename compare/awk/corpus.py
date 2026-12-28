@@ -1,5 +1,5 @@
 """Corpus of awk (host/recon/corpusrun.py): /usr/bin/awk (src/common/cmd/awk: the awk of V7 with the
-WEGA sccsids; ccv1, libm, libc-v6), on the cases of compare/awk/tests.txt
+WEGA sccsids, libm), on the cases of compare/awk/tests.txt
 (host/recon/casefile.py): the man page (the awk of V7) and every message of the source."""
 import os
 import sys

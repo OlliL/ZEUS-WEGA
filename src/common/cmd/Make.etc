@@ -278,9 +278,9 @@ install: $(PROGS)
 
 clean:
 	rm -f $(PROGS)
-	rm -f unlink.o link.o chroot.o devnm.o dcheck.o clri.o setmnt.o update.o cron.o umount.o
+	rm -f unlink.o link.o chroot.o devnm.o dcheck.o clri.o setmnt.o update.o cron.o umount.o vdef
 	rm -f wall.o mknod.o labelit.o ncheck.o mount.o getty.o mkfs.o init.o fsdb.o fsck.o
-	rm -f icheck.o setlp.o kdb.o ttyconfig.o chmog.o datem.o UGETTY.o shut.o upkeep.o killall.o ff.o
+	rm -f icheck.o setlp.o kdb.o ttyconfig.o chmog.o datem.o gttytype.o ugetty.o shut.o upkeep.o killall.o ff.o
 
 .PHONY: all install clean
 

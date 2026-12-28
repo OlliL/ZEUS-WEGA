@@ -1,5 +1,5 @@
 """Corpus of echo2 (host/recon/corpusrun.py): /bin/echo2 (src/common/cmd/echo2.c: the echo of V7 on
-stderr, ccv0, libc-v1.a), on the cases of compare/echo2/tests.txt (host/recon/casefile.py): words, -n, no arguments."""
+stderr), on the cases of compare/echo2/tests.txt (host/recon/casefile.py): words, -n, no arguments."""
 import os
 import sys
 

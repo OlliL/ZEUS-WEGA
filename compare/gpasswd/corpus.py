@@ -1,5 +1,5 @@
 """Corpus of gpasswd (host/recon/corpusrun.py): /bin/gpasswd (src/common/cmd/gpasswd.c, written
-from /bin/gpasswd, the shipped cc, libc-v12.a), on the cases of compare/gpasswd/tests.txt (host/recon/casefile.py): a user and
+from /bin/gpasswd, the shipped cc), on the cases of compare/gpasswd/tests.txt (host/recon/casefile.py): a user and
 root change the password of a group on the terminal, the mail to its members; /etc is in the layer of the case."""
 import os
 import sys

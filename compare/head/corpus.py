@@ -1,4 +1,4 @@
-"""Corpus of head (host/recon/corpusrun.py): /usr/bin/head (src/common/cmd/head.c: 3BSD head.c with the WEGA sccsid, ccvm), on the cases of
+"""Corpus of head (host/recon/corpusrun.py): /usr/bin/head (src/common/cmd/head.c: 3BSD head.c with the WEGA sccsid), on the cases of
 compare/head/tests.txt (host/recon/casefile.py): the man page (head.1) and the paths of the source."""
 import os
 import sys

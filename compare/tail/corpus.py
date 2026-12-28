@@ -1,5 +1,5 @@
 """Corpus of tail (host/recon/corpusrun.py): /bin/tail (src/common/cmd/tail, tail.c of System III
-with the WEGA sccsid and the order of its globals, ccv0, libc-v1.a), on the cases of compare/tail/tests.txt
+with the WEGA sccsid and the order of its globals), on the cases of compare/tail/tests.txt
 (host/recon/casefile.py): -n and +n with l, b and c, a file and the standard input (a pipe: piped), the messages. Not
 in the corpus: -f (loops for ever)."""
 import os

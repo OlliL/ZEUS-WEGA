@@ -1,5 +1,5 @@
 """Corpus of lint2 (host/recon/corpusrun.py): /usr/lib/lint2 (src/common/cmd/lint: System III's
-lpass2.c, lerror2.c, msgbuf2.c, mip/messages.c with the WEGA sccsids, ccv1, libc-v9), at its place in the tree (INSTALLED);
+lpass2.c, lerror2.c, msgbuf2.c, mip/messages.c with the WEGA sccsids), at its place in the tree (INSTALLED);
 the cases (compare/lint2/tests.txt, host/recon/casefile.py) run the script /usr/bin/lint, which runs the lint1 of the tree
 and then lint2 on the intermediate file: the checks across files (arguments, values, multiple definitions, library)."""
 import os

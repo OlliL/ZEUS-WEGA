@@ -1,5 +1,5 @@
 """Corpus of unpack (host/recon/corpusrun.py): /usr/bin/unpack (src/common/cmd/unpack), on the cases of
-compare/unpack/tests.txt (host/recon/casefile.py): the man page (unpack.1) and every message, option and path of the source (System III unpack.c, ccv0p; the .z files are made by the original pack)."""
+compare/unpack/tests.txt (host/recon/casefile.py): the man page (unpack.1) and every message, option and path of the source (System III unpack.c; the .z files are made by the original pack)."""
 import os
 import sys
 

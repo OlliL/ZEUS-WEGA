@@ -1,5 +1,5 @@
 """Corpus of logname (host/recon/corpusrun.py): /usr/bin/logname (src/common/cmd/logname), on the cases of
-compare/logname/tests.txt (host/recon/casefile.py): the man page (logname.1) and every message, option and path of the source (System III logname.c with the WEGA message, ccv1, libPW)."""
+compare/logname/tests.txt (host/recon/casefile.py): the man page (logname.1) and every message, option and path of the source (System III logname.c with the WEGA message, libPW)."""
 import os
 import sys
 

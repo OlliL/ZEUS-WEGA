@@ -1,5 +1,5 @@
 """Corpus of datem (host/recon/corpusrun.py): /etc/datem (src/common/cmd/datem.c: written from the
-binary, ccv1, libc-v6), on the cases of compare/datem/tests.txt (host/recon/casefile.py): the date and time typed on
+binary), on the cases of compare/datem/tests.txt (host/recon/casefile.py): the date and time typed on
 stdin (MM/DD/YY or DD-mon-YY, HH:MM), every message of the checks, and the argument datem gives /bin/date: in every
 case /bin/date of the case's layer is a copy of the original /bin/echo, which prints it (MMDDhhmmYY).
 Not in the corpus: the timeout (SIGALRM after 2 minutes of real time without input) and the end of the input (gets

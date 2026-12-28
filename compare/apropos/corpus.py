@@ -1,4 +1,4 @@
-"""Corpus of apropos (host/recon/corpusrun.py): /usr/bin/apropos (src/common/cmd/apropos.c: 3BSD apropos.c with the WEGA sccsid, ccv0, oldv7, libc-v11), on the cases of
+"""Corpus of apropos (host/recon/corpusrun.py): /usr/bin/apropos (src/common/cmd/apropos.c: 3BSD apropos.c with the WEGA sccsid), on the cases of
 compare/apropos/tests.txt (host/recon/casefile.py): the man page (apropos.1) and the paths of the source."""
 import os
 import sys

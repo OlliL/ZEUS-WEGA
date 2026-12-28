@@ -9,7 +9,7 @@ declaration order, words even) and `grep -lw` over the modules (column Modules);
 
 | Range | Content |
 |---|---|
-| 0x0000..0x46e8 | the resident modules: crt0, extlib, smain, dsasov.c, libc-v20, zdriver, plzio, unixio, sstpage, soverlay, version, fio, pst (the permanent symbols), cmdline, symstore, cmdio, tables, longmath |
+| 0x0000..0x46e8 | the resident modules: crt0, extlib, smain, dsasov.c, libc, zdriver, plzio, unixio, sstpage, soverlay, version, fio, pst (the permanent symbols), cmdline, symstore, cmdio, tables, longmath |
 | 0x46e8..0x59f4 | cpu.p: the global data of as, the same for pass 1 and pass 2 (below) |
 | 0x59f4..0x6d00 | the data of the overlay: pass 1 (p1main.p .. end.one.p) or, read in by the loader (saszov), pass 2 (/lib/as2d) |
 | 0x6d00.. | the bss (`_environ`) and the memory of getmem (the blocks of the symbol space) |

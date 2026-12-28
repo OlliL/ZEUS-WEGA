@@ -1,5 +1,5 @@
 """Corpus of yacc (host/recon/corpusrun.py): /usr/bin/yacc (src/common/cmd/yacc: y1.c .. y4.c of
-System III with Zilog's sccsids; sccv1, slibc-v11), on the cases of compare/yacc/tests.txt (host/recon/casefile.py):
+System III with Zilog's sccsids), on the cases of compare/yacc/tests.txt (host/recon/casefile.py):
 grammars with the options -v (y.output), -d (y.tab.h), the skeleton /usr/lib/yaccpar of the tree, the conflicts and the
 messages of the grammar reader (error, errori, errorc, errorii)."""
 import os

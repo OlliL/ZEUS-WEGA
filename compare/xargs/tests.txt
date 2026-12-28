@@ -90,7 +90,7 @@ step: xargs -s12 -x echo
 stdin: t.in
 
 == exit-status
-# src: lcall returns -1 after every command (quirk: the test of retcode<<8 reads the flags of the compare before it, ccv1
+# src: lcall returns -1 after every command (quirk: the test of retcode<<8 reads the flags of the compare before it
 # `ldb rh2,rl2; clrb rl2; jr ne`), so every run prints "not executed or returned -1" through ermsg, which walks the stack
 # from &messages (register arguments: the rest of the frame up to a null word), and ends with 1
 a

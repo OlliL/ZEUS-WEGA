@@ -200,7 +200,7 @@ fpinc(unsigned tot)
 static void
 prolog(int a, long sz, int b, long w, int tot)
 {
-	int lab;
+	int lab = 0;
 
 	deflab(entlab);
 	fpdec(tot);
@@ -1026,7 +1026,7 @@ zzzcode(NODE *p, char c)
 			return;
 #endif
 		case ICON:
-			p->in.type = (int)u;
+			p->in.type = ut;
 			return;
 		default:
 			cerror("Illegal ZT type conversion");

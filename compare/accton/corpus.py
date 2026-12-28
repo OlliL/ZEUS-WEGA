@@ -1,5 +1,5 @@
 """Corpus of accton (host/recon/corpusrun.py): /usr/lib/acct/accton (src/common/cmd/acct/accton.c:
-System III's with three perror calls, ccv1j, libc-v10), on the cases of compare/accton/tests.txt (host/recon/casefile.py).
+System III's with three perror calls), on the cases of compare/accton/tests.txt (host/recon/casefile.py).
 /usr/adm/pacct is made by a step of the case (cp into the layer)."""
 import os
 import sys

@@ -1,5 +1,4 @@
-"""Corpus of who (host/recon/corpusrun.py): /bin/who (src/common/cmd/who.c: System III who.c with -g,
-ccvm and libc), on the cases of compare/who/tests.txt (host/recon/casefile.py): /etc/utmp of the root, a utmp
+"""Corpus of who (host/recon/corpusrun.py): /bin/who (src/common/cmd/who.c: System III who.c with -g), on the cases of compare/who/tests.txt (host/recon/casefile.py): /etc/utmp of the root, a utmp
 file of the case, -g, an illegal option, who am i (no terminal)."""
 import os
 import sys

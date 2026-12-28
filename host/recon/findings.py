@@ -83,8 +83,8 @@ def write_md(d, path, prog):
             d['binary'], d['compiler'], ', commit ' + d['measured_at'] if 'measured_at' in d else '', len(fn),
             len(st('exact')), len(st('masked')), len(st('open'))))
         if 'measured_at' in d:
-            o.write('exact: no difference in the comparison, jump and call targets included. masked: strictly equal, `call` against `calr` differs (the old cas, `OLDCC.md` '
-                    'D17). open: strictly different.\n\n')
+            o.write('exact: no difference in the comparison, jump and call targets included. masked: strictly equal, `call` against `calr` differs (the cas of '
+                    'its time). open: strictly different.\n\n')
         else:
             o.write('exact: the program is byte-identical with the original (`host/tools/checkall.sh`).\n\n')
         for s, title in (('open', 'Open'), ('masked', 'Masked')):

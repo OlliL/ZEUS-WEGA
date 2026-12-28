@@ -1,5 +1,5 @@
 """Corpus of date (host/recon/corpusrun.py): /bin/date (src/common/cmd/date.c: System III date.c as WEGA
-changed it, ccv1, libc-v6.a), on the cases of compare/date/tests.txt (host/recon/casefile.py): the output (the emulator's
+changed it), on the cases of compare/date/tests.txt (host/recon/casefile.py): the output (the emulator's
 clock), -u, every format character, a bad format character, the usage, setting the time (no permission as a user)."""
 import os
 import sys

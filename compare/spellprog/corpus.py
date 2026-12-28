@@ -1,5 +1,5 @@
 """Corpus of spellprog (host/recon/corpusrun.py): /usr/lib/spell (src/common/cmd/spell/spell.c: V7's
-spell.c, ccv0, libc-v1), on the cases of compare/spell/tests.txt (host/recon/casefile.py): the words on stdin, the hash
+spell.c), on the cases of compare/spell/tests.txt (host/recon/casefile.py): the words on stdin, the hash
 tables of the WEGA root (/usr/dict/hlista, hlistb, hstop), the flags -v, -x, -b and a table that does not load."""
 import os
 import sys

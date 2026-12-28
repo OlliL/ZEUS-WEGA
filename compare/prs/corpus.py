@@ -1,5 +1,5 @@
 """Corpus of prs (host/recon/corpusrun.py): /usr/bin/prs (src/common/cmd/sccs/prs), at its place in the tree
-(INSTALLED), on the cases of compare/prs/tests.txt (System III sccs/src/prs.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
+(INSTALLED), on the cases of compare/prs/tests.txt (System III sccs/src/prs.c). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
 import sys

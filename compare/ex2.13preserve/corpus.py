@@ -1,5 +1,5 @@
 """Corpus of ex2.13preserve (host/recon/corpusrun.py): /usr/lib/ex2.13preserve (src/common/cmd/ex:
-expreserve.c of Plexus with the WEGA sccsid, ccv0 without -O, libc-v11), at its place in the tree (INSTALLED), on the cases
+expreserve.c of Plexus with the WEGA sccsid), at its place in the tree (INSTALLED), on the cases
 of compare/ex2.13preserve/tests.txt (host/recon/casefile.py). expreserve saves the editor buffers of /tmp (Ex*) to
 /usr/preserve and mails their owners; with no argument it saves the buffer on its standard input."""
 import os

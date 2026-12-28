@@ -1,6 +1,6 @@
 /* common.c: reading a chkfile and making a version from it (WEGA qcv(5), no System III source; reconstructed from
-   /bin/chkout and /bin/chkin, the names are guessed). chkout has the copy of 07/82 (-DCHKOUT, ccv0), chkin that of
-   09/83 (cc); the source is the same. */
+   /bin/chkout and /bin/chkin, the names are guessed). chkout has the copy of 07/82 (-DCHKOUT), chkin that of
+   09/83; the source is the same. */
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/types.h>

@@ -34,7 +34,7 @@ scgov.c and the .s files.
 
 ## The link
 
-crt0 (kind zilog), cg0, libc-v20.a, END.RES.p, the overlay; the bss at 0xa600 in every pass. `ovbase` (END.RES.p, %8E38) is
+crt0 (kind zilog), cg0, libc, END.RES.p, the overlay; the bss at 0xa600 in every pass. `ovbase` (END.RES.p, %8E38) is
 the start of the overlay data; scgov.c reads the data file from there on and execs the code file. The overlays define the
 same entry names (openall, prochdr, procdata, procpet, pass2, pass3), empty where the pass does not do them. Zilog's
 `ld -r` rounded each group up to 256 bytes: pad.s gives these bytes (2 behind cg0, 250 behind cg2, 74 before and 20 behind

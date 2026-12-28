@@ -45,7 +45,7 @@ install: m4
 	rm -f $(PREFIX)/usr/bin/m4 ; cp m4 $(PREFIX)/usr/bin/m4 ; $(STRIP) $(PREFIX)/usr/bin/m4 ; chmod 751 $(PREFIX)/usr/bin/m4
 
 clean:
-	rm -f m4 m4.o m4y.c m4y.o y.tab.c
+	rm -f m4 m4.o m4y.c m4y.o y.tab.c vdef
 
 .PHONY: all install clean
 

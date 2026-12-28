@@ -1,5 +1,5 @@
 """Corpus of fsdb (host/recon/corpusrun.py): /etc/fsdb (src/common/cmd/fsdb.c: System III fsdb.c
-as WEGA changed it, ccv1; open: the library is not the original one), on the cases of compare/fsdb/tests.txt
+as WEGA changed it; open: the library is not the original one), on the cases of compare/fsdb/tests.txt
 (host/recon/casefile.py): commands on stdin against a file system image of host/tools/wegafs.py, which is compared after
 the run; every case ends with q."""
 import os

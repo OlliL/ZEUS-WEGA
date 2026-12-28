@@ -1,5 +1,5 @@
 """Corpus of ex2.13recover (host/recon/corpusrun.py): /usr/lib/ex2.13recover (src/common/cmd/ex:
-exrecover.c of Plexus with the WEGA sccsid, ccv0p, libc-v11), at its place in the tree (INSTALLED), on the cases of
+exrecover.c of Plexus with the WEGA sccsid), at its place in the tree (INSTALLED), on the cases of
 compare/ex2.13recover/tests.txt (host/recon/casefile.py). exrecover lists the editor buffers saved in /usr/preserve (-r)
 and writes one of them back to its standard output (DIR NAME, as ex -r and :recover call it); the buffers of the cases are
 made by the original ex (:preserve runs the original /usr/lib/ex2.13preserve)."""

@@ -1,5 +1,5 @@
 """Corpus of acctdisk (host/recon/corpusrun.py): /usr/lib/acct/acctdisk (src/common/cmd/acct/acctdisk.c:
-System III's, ccv1r, libc-v10), on the cases of compare/acctdisk/tests.txt (host/recon/casefile.py): lines "uid<TAB>login<TAB>
+System III's), on the cases of compare/acctdisk/tests.txt (host/recon/casefile.py): lines "uid<TAB>login<TAB>
 blocks" on stdin become tacct records (binary) on stdout. main ends without exit: the exit status is not compared."""
 import os
 import sys

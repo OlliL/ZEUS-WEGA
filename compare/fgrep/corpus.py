@@ -1,5 +1,5 @@
 """Corpus of fgrep (host/recon/corpusrun.py): /usr/bin/fgrep (src/common/cmd/fgrep), on the cases of
-compare/fgrep/tests.txt (host/recon/casefile.py): the man page (fgrep.1) and every message, option and path of the source (System III fgrep.c with the -e of WEGA, ccvm, the shipped libc)."""
+compare/fgrep/tests.txt (host/recon/casefile.py): the man page (fgrep.1) and every message, option and path of the source (System III fgrep.c with the -e of WEGA, the shipped libc)."""
 import os
 import sys
 

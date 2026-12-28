@@ -1,5 +1,5 @@
 """Corpus of deroff (host/recon/corpusrun.py): /usr/bin/deroff (src/common/cmd/deroff), on the cases of
-compare/deroff/tests.txt (host/recon/casefile.py): the man page (deroff.1) and every message and option of the source (System III deroff.c with the WEGA sccsid, ccv0, oldv7, libc-v1)."""
+compare/deroff/tests.txt (host/recon/casefile.py): the man page (deroff.1) and every message and option of the source (System III deroff.c with the WEGA sccsid)."""
 import os
 import sys
 

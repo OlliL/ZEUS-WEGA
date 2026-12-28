@@ -1,5 +1,5 @@
 """Corpus of comb (host/recon/corpusrun.py): /usr/bin/comb (src/common/cmd/sccs/comb), at its place in the tree
-(INSTALLED), on the cases of compare/comb/tests.txt (System III sccs/src/comb.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
+(INSTALLED), on the cases of compare/comb/tests.txt (System III sccs/src/comb.c). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
 import sys

@@ -1,5 +1,5 @@
 """Corpus of gets (host/recon/corpusrun.py): /bin/gets (src/common/cmd/gets, reconstructed from
-the binary: setbuf, gets, printf; ccv0, libc-v1.a with the gets of 07/82), on the cases of compare/gets/tests.txt
+the binary: setbuf, gets, printf with the gets of 07/82), on the cases of compare/gets/tests.txt
 (host/recon/casefile.py): one line of the standard input, the end of the input with and without an argument."""
 import os
 import sys

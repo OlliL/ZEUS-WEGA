@@ -1,5 +1,5 @@
 """Corpus of kdb (host/recon/corpusrun.py): /etc/kdb (src/common/cmd/kdb.c: written from the
-binary, ccvm, libc-v8) and the memory of the machine, on the cases of compare/kdb/tests.txt (host/recon/casefile.py)."""
+binary) and the memory of the machine, on the cases of compare/kdb/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
 

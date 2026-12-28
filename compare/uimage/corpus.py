@@ -1,5 +1,5 @@
 """Corpus of uimage (host/recon/corpusrun.py): /usr/bin/uimage (src/common/cmd/plz/uimage, ztoc.1.c
-written from the binary, ccv0 without -O), on the cases of compare/uimage/tests.txt (host/recon/casefile.py): zobj files made
+written from the binary), on the cases of compare/uimage/tests.txt (host/recon/casefile.py): zobj files made
 by the original plzsys and plzcg (the test modules of host/recon/plzcat.d, segmented and not) and by as -z (PLZ/ASM), -v, -o,
 and the messages of the command line."""
 import os

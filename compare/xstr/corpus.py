@@ -1,5 +1,5 @@
 """Corpus of xstr (host/recon/corpusrun.py): /usr/bin/xstr (src/common/cmd/xstr, xstr.c of Plexus
-(UCB) with the WEGA sccsid; ccv0p with the bss in PLZ order, libc-v11.a), on the cases of compare/xstr/tests.txt
+(UCB) with the WEGA sccsid with the bss in PLZ order), on the cases of compare/xstr/tests.txt
 (host/recon/casefile.py): -c into the file strings (new, hashed, appended, suffixes), a single file (x.c and xs.c through
 the temporary /tmp/xstr*), "-" for stdin, xstr alone (xs.c), -v, the escapes of strings and characters, comments, the
 messages."""

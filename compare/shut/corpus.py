@@ -1,5 +1,5 @@
 """Corpus of shut (host/recon/corpusrun.py): /etc/shut (src/common/cmd/shut.c: written from the
-binary, ccv1, libc-v13), on the cases of compare/shut/tests.txt (host/recon/casefile.py): the arguments and the questions
+binary), on the cases of compare/shut/tests.txt (host/recon/casefile.py): the arguments and the questions
 of the times, every message of the checks, the first warning on the console and to the terminals of /etc/utmp (a file
 /dev/ttyN of the case's layer stands for a terminal). The tree has no /etc/utmp: a case that needs one writes it into
 its layer.

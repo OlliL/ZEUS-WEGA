@@ -3,7 +3,7 @@ I and D, stripped; the tools with WEGA_ROOT=$ZEUS_ROOT, compiled by the scc of t
 
 cparse is pass 1 of cc (PCC front end): it reads the cpp output from stdin and writes base.I (intermediate text for
 codgen), base.D (data and string literals as cas text) and base.S (symbol table) for `cparse -E base`. WEGA 3.1's was a
-nonsegmented program built by ccv0p (tag v3.1-wega); ZEUS built it segmented with its scc (increment 210).
+nonsegmented program (tag v3.1-wega); ZEUS built it segmented with its scc (increment 210).
 """
 import os
 import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../host/tools')); import paths

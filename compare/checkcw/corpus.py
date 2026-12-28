@@ -1,5 +1,5 @@
 """Corpus of checkcw (host/recon/corpusrun.py): /usr/bin/checkcw (src/common/cmd/checkcw), on the cases of
-compare/checkcw/tests.txt (host/recon/casefile.py): the man page (checkcw.1) and every message, option and path of the source (System III checkcw.c, ccv1, libc-v9)."""
+compare/checkcw/tests.txt (host/recon/casefile.py): the man page (checkcw.1) and every message, option and path of the source (System III checkcw.c)."""
 import os
 import sys
 

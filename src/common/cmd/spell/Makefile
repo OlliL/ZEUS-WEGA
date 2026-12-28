@@ -80,7 +80,7 @@ install: all
 /lib/libc.a:
 
 clean:
-	rm -f spellin spellout spellin.o spellout.o hlist hlista hlistb hstop spellprog spell.o
+	rm -f spellin spellout spellin.o spellout.o hlist hlista hlistb hstop spellprog spell.o vdef
 
 .PHONY: all install clean
 

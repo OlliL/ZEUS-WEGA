@@ -1,5 +1,5 @@
 """Corpus of plz (host/recon/corpusrun.py): /usr/bin/plz (src/common/cmd/plz/nplz.c written from
-the binary, ccv0 without -O), on the cases of compare/plz/tests.txt (host/recon/casefile.py): the driver over the original
+the binary), on the cases of compare/plz/tests.txt (host/recon/casefile.py): the driver over the original
 cpp, plzsys, plzcg, uimage, as and ld of the tree: compile, link, -v, -c, -z, -t, -L, -E, -P, -D, -I, -U, -l, -e, -o, .s, .z,
 .t and capital suffixes, and its messages."""
 import os

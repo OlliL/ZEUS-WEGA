@@ -1,5 +1,5 @@
 """Corpus of regcmp (host/recon/corpusrun.py): /bin/regcmp (src/common/cmd/regcmp.c of System III with
-the WEGA changes, ccv1, libPW, libc-v4.a), on the cases of compare/regcmp/tests.txt (host/recon/casefile.py): files of
+the WEGA changes, libPW), on the cases of compare/regcmp/tests.txt (host/recon/casefile.py): files of
 regular expressions (the .i file or stdout with -), the errors of the input and of the expressions."""
 import os
 import sys

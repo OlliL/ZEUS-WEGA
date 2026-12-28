@@ -12,7 +12,7 @@ jpr/*.s     fixed sources, each with its purpose in the comment at the top: the 
                                       entries that jump over each other, so that the growth of one decides the others
             offsets, parity, sections the offset label+n, odd and even lengths, several sections
             operands, extern_*, operr_*   all operand forms; one error in a file (an error of this kind ends the assembly)
-            old_block, old_max, old_label the special rules of the old cas (compare/casold only, OLD_ENTBLK 176 at a {, OLD_ENTMAX 255,
+            old_block, old_max, old_label blocks and entries beyond the limits of the cas of 1983 (176 entries at a {, 255 in all,
                                           a jpr at its label): the shipped cas stops on old_max with "Not enough core"
 Every jpr/NAME.s is assembled nonsegmented and with a .seg in front (jpr:NAME) and with the options -l -d -r -t -i -m -v -^ (opt:NAME).
 The compiler output (cc -S -O and scc -S -O of the sources in src/common/cmd and src/common/lib/libc, 230 files each) is input too (c:PATH).

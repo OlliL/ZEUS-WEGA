@@ -1,5 +1,5 @@
 """Corpus of ptx (host/recon/corpusrun.py): /usr/bin/ptx (src/common/cmd/ptx), on the cases of
-compare/ptx/tests.txt (host/recon/casefile.py): the man page (ptx.1) and every message, option and path of the source (System III ptx.c with the eign of WEGA, ccv0 PLZ, libc-v1)."""
+compare/ptx/tests.txt (host/recon/casefile.py): the man page (ptx.1) and every message, option and path of the source (System III ptx.c with the eign of WEGA)."""
 import os
 import sys
 

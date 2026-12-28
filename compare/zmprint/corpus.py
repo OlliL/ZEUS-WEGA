@@ -1,5 +1,5 @@
 """Corpus of zmprint (host/recon/corpusrun.py): /usr/bin/zmprint (src/common/cmd/zmenu/zmprint.c,
-written from the binary; ccv0, libc-v1), on the cases of compare/zmprint/tests.txt (host/recon/casefile.py): the man page
+written from the binary), on the cases of compare/zmprint/tests.txt (host/recon/casefile.py): the man page
 (mkmenu.1, dotmenu.5, menupath.5) and the messages of the source. zmprint reads no input. The date and time of the head
 are masked."""
 import os

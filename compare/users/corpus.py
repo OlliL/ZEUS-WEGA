@@ -1,5 +1,5 @@
 """Corpus of users (host/recon/corpusrun.py): /usr/bin/users (src/common/cmd/users.c:
-4BSD users.c with the WEGA sccsid, ccv0, oldv7, libc-v1), on the cases of compare/users/tests.txt (host/recon/casefile.py):
+4BSD users.c with the WEGA sccsid), on the cases of compare/users/tests.txt (host/recon/casefile.py):
 the man page (users.1) and the paths of the source."""
 import os
 import sys

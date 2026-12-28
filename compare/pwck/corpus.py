@@ -1,5 +1,5 @@
 """Corpus of pwck (host/recon/corpusrun.py): /usr/bin/pwck (src/common/cmd/pwck), on the cases of
-compare/pwck/tests.txt (host/recon/casefile.py): the man page (pwck.1) and every message, option and path of the source (System III pwck.c, ccv0)."""
+compare/pwck/tests.txt (host/recon/casefile.py): the man page (pwck.1) and every message, option and path of the source (System III pwck.c)."""
 import os
 import sys
 

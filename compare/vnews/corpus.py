@@ -1,5 +1,5 @@
 """Corpus of vnews (host/recon/corpusrun.py): /usr/bin/vnews (src/common/cmd/screen/vnews.c, written
-from the binary; ccv0, libscreen-v1, libcurses-v1, libtermlib-v1, libc-v1), on the cases of compare/vnews/tests.txt
+from the binary), on the cases of compare/vnews/tests.txt
 (host/recon/casefile.py): the man page (vnews.1), the help text (/usr/lib/screen/vnewshelp) and the messages of the source.
 The items are those of the tree (/usr/lib/news: news, wega) and those a case puts into the layer (the layer's directory is
 listed with the tree's); the modification times are those of the tree, so the date of the head of an item is masked."""

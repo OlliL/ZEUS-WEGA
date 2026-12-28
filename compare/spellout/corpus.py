@@ -1,5 +1,5 @@
 """Corpus of spellout (host/recon/corpusrun.py): /usr/bin/spellout (src/common/cmd/spell/spellout), on the cases of
-compare/spellout/tests.txt (host/recon/casefile.py): the man page (spellout.1) and every message, option and path of the source (System III spellout.c, ccv0)."""
+compare/spellout/tests.txt (host/recon/casefile.py): the man page (spellout.1) and every message, option and path of the source (System III spellout.c)."""
 import os
 import sys
 

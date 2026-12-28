@@ -1,5 +1,5 @@
 """Corpus of cw (host/recon/corpusrun.py): /usr/bin/cw (src/common/cmd/cw), on the cases of
-compare/cw/tests.txt (host/recon/casefile.py): the man page (cw.1) and every message and option of the source (System III cw.c with the WEGA sccsid, the shipped cc, libc-v12)."""
+compare/cw/tests.txt (host/recon/casefile.py): the man page (cw.1) and every message and option of the source (System III cw.c with the WEGA sccsid, the shipped cc)."""
 import os
 import sys
 

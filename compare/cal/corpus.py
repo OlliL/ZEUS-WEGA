@@ -1,5 +1,5 @@
 """Corpus of cal (host/recon/corpusrun.py): /usr/bin/cal (src/common/cmd/cal), on the cases of
-compare/cal/tests.txt (host/recon/casefile.py): the man page (cal.1) and every message, option and path of the source (System III cal.c, ccv0)."""
+compare/cal/tests.txt (host/recon/casefile.py): the man page (cal.1) and every message, option and path of the source (System III cal.c)."""
 import os
 import sys
 

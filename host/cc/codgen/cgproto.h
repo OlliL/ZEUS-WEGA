@@ -51,7 +51,7 @@ int rclass(int type, int reg);
 int rddata(void);
 int rdsym(void);
 int regforsym(int reg, struct sym *s, int type, long off);
-int regjam(int cls, int reg, int flag, struct sym *sym);
+int regjam(int cls, int reg, struct sym *sym);
 int roverlap(int cls, int reg, struct rs *n);
 int setasg(NODE *p);
 int setasop(NODE *p);

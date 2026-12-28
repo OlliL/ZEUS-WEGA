@@ -1,6 +1,6 @@
 """Corpus of expr (host/recon/corpusrun.py): /usr/bin/expr (src/common/cmd/expr), on the cases of
 compare/expr/tests.txt (host/recon/casefile.py): the man page (expr.1) and every message and operator of the source (V7 expr.y with the
-%union and the fixes of WEGA, yacc, ccvm, the shipped libc)."""
+%union and the fixes of WEGA, yacc, the shipped libc)."""
 import os
 import sys
 

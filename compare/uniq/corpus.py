@@ -1,5 +1,5 @@
 """Corpus of uniq (host/recon/corpusrun.py): /usr/bin/uniq (src/common/cmd/uniq), on the cases of
-compare/uniq/tests.txt (host/recon/casefile.py): the man page (uniq.1) and every message, option and path of the source (System III uniq.c, ccvm, the shipped libc)."""
+compare/uniq/tests.txt (host/recon/casefile.py): the man page (uniq.1) and every message, option and path of the source (System III uniq.c, the shipped libc)."""
 import os
 import sys
 

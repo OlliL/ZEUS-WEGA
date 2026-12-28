@@ -1,5 +1,5 @@
 """Corpus of sed (host/recon/corpusrun.py): /usr/bin/sed (src/common/cmd/sed: System III sed0.c,
-sed1.c, sed.h with the WEGA sccsids and <regexp.h>; ccvm, /lib/libc.a), on the cases of compare/sed/tests.txt
+sed1.c, sed.h with the WEGA sccsids and <regexp.h>, /lib/libc.a), on the cases of compare/sed/tests.txt
 (host/recon/casefile.py): the man page (sed.1) and every message of the source."""
 import os
 import sys
