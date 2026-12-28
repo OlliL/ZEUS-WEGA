@@ -7,6 +7,7 @@ extern char *getmem();
 extern int firstsect;
 extern long gasciibytes;
 extern int gnumbytes;
+extern int gnumcount;
 extern long gsymbytes;
 extern long nasciibytes;
 extern int nglob;

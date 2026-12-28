@@ -318,7 +318,8 @@ symuse(struct sym *s)
 		if (s && s == n->sym) {
 			if ((s == fpsym1 || s == fpsym2) && n->off != s->soffset)
 				continue;
-			if (n->busy <= 0) {
+			/* a register in use has the old value: p = p->next (issue #824) */
+			if (n->busy <= 0 || (n->kind != RKTEMP && n->cls != RCVBYTE && n->cls != RCVWORD && n->cls != RCVPAIR && n->cls != RCVFLOAT)) {
 				n->off = 0;
 				n->sym = 0;
 			}

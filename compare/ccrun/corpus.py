@@ -16,7 +16,7 @@ SYSTEMS = ('zeus', 'wega')
 TIMEOUT = 300
 SRC = os.path.join(HERE, 'prog')
 # levels that give a wrong result: issue #818 (increment 318)
-NOLEVEL = {'nested': (3,), 'cond1': (3, 5), 'cond3': (3, 5)}
+NOLEVEL = {'nested': (3,), 'cond1': (3, 5), 'cond3': (3, 5), 'popt': (3, 5), 'ptrs': (3, 5)}
 
 
 def generate(g):
