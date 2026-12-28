@@ -1,8 +1,5 @@
 # Changelog
 
-**Last checked in detail: 2026-12-27, up to commit `148a5c1e7`** (branch `zeus321update`, from the tag `v3.1-wega` = `d618be3e` on): the commit texts and changed sources, the installed files and their modes against
-WEGA 3.1, the cases of the corpora in which WEGA 3.21 behaves differently from 3.1, all issues. The next check begins behind this commit.
-
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
 - New Features: what a user can do now. Changed Behaviour: what works differently. Fixed Bugs: what went wrong in the release before.
