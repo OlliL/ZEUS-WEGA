@@ -25,14 +25,5 @@ NATIVE_NA = [n for n in (l[3:].strip() for l in open(os.path.join(HERE, 'tests.t
              if not n.startswith('p1-')]
 
 
-def host_fixed(name, orig, host, kept, d):
-    """p1-null-pstk (issue #573): the original reads the initializer through the null pointer and gives up, the host
-    program says "illegal initialization" and goes on"""
-    if name != 'p1-null-pstk':
-        return None
-    s = host['steps'][0]
-    return 'null-pstk' if 'illegal initialization' in s and 'cannot recover' in orig['steps'][0] else None
-
-
 def generate(g):
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), '/usr/bin/lint', prefix=PRE)

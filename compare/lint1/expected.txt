@@ -522,10 +522,20 @@ step 0 /usr/bin/lint: exit=0
  (1)  syntax error
  (1)  warning: old-fashioned initialization: use =
  (1)  warning: undeclared initializer name a
- (1)  cannot recover from earlier errors: goodbye!
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: old-fashioned initialization: use =
+ warning: argument unused in function:
+     (1)  c in f
+     (1)  a in g
+     (1)  b in i
+     (1)  c in i
  
  
  ==============
+ name used but not defined
+     a   	a.c(1)
  name defined but never used
      f   	a.c(1)
      g   	a.c(1)
@@ -653,7 +663,39 @@ step 0 /usr/bin/lint: exit=0
  (1)  syntax error
  (1)  warning: old-fashioned initialization: use =
  (1)  q undefined
- (1)  cannot recover from earlier errors: goodbye!
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  z undefined
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  y undefined
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  w undefined
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  u undefined
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  warning: d unused in function f
+ (1)  warning: r unused in function f
+ (1)  warning: s unused in function f
  
  
  ==============
@@ -758,12 +800,31 @@ step 0 /usr/bin/lint: exit=0
  (1)  syntax error
  (1)  warning: old-fashioned initialization: use =
  (1)  warning: undeclared initializer name i
- (1)  cannot recover from earlier errors: goodbye!
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  illegal type combination
+ (1)  illegal type combination
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: undeclared initializer name t
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: old-fashioned initialization: use =
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  illegal type combination
  
  
  ==============
+ name used but not defined
+     i   	a.c(1)
+     t   	a.c(1)
  name defined but never used
-     a   	a.c(1)
      b   	a.c(1)
      c   	a.c(1)
      d   	a.c(1)
@@ -771,6 +832,10 @@ step 0 /usr/bin/lint: exit=0
      f   	a.c(1)
      g   	a.c(1)
      h   	a.c(1)
+     j   	a.c(1)
+     k   	a.c(1)
+     l   	a.c(1)
+     m   	a.c(1)
 file 644 a.c as given
 == bad-undefs
 step 0 /usr/bin/lint: exit=0
@@ -1197,6 +1262,8 @@ step 0 /usr/bin/lint: exit=0
  (42)  syntax error
  (42)  warning: old-fashioned initialization: use =
  (42)  warning: old-fashioned initialization: use =
+ (42)  illegal initialization
+ (42)  unknown size
  (42)  cannot recover from earlier errors: goodbye!
  
  
@@ -3212,8 +3279,8 @@ step 0 lint1: exit=0
 step 1 rm: exit=0
 file 644 t.i as given
 == p1-null-pstk
-step 0 lint1: exit=2
- -- stderr
+step 0 lint1: exit=0
+~\x01\x00t.c\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80x\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x04\x00\x00-- stderr
  
  t.c
  ==============
@@ -3221,7 +3288,8 @@ step 0 lint1: exit=2
  (1)  warning: old-fashioned initialization: use =
  (1)  warning: old-fashioned initialization: use =
  (2)  warning: undeclared initializer name x
- (2)  cannot recover from earlier errors: goodbye!
+ (2)  illegal initialization
+ (2)  unknown size
 step 1 rm: exit=0
 file 644 t.i as given
 == p1-port
@@ -3306,7 +3374,25 @@ step 0 /usr/bin/lint: exit=0
  (1)  warning: old-fashioned initialization: use =
  (1)  warning: old-fashioned initialization: use =
  (1)  warning: old-fashioned initialization: use =
- (1)  cannot recover from earlier errors: goodbye!
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: old-fashioned initialization: use =
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: undeclared initializer name b
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: old-fashioned initialization: use =
+ 
+ 
+ ==============
+ name used but not defined
+     b   	a.c(1)
 file 644 a.c as given
 == syn-brace
 step 0 /usr/bin/lint: exit=0
@@ -3377,6 +3463,24 @@ step 0 /usr/bin/lint: exit=0
  ==============
  (1)  syntax error
  (1)  warning: old-fashioned initialization: use =
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: undeclared initializer name a
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: undeclared initializer name s
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  syntax error
  (1)  cannot recover from earlier errors: goodbye!
 file 644 a.c as given
 == syn-deep
@@ -3447,7 +3551,21 @@ step 0 /usr/bin/lint: exit=0
  (1)  warning: old-fashioned initialization: use =
  (1)  warning: old-fashioned initialization: use =
  (1)  warning: old-fashioned initialization: use =
- (1)  cannot recover from earlier errors: goodbye!
+ (1)  illegal initialization
+ (1)  unknown size
+ (1)  syntax error
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: old-fashioned initialization: use =
+ (1)  warning: undeclared initializer name x
+ (1)  unknown size
+ (1)  operands of = have incompatible types
+ (1)  illegal initialization
+ (1)  unknown size
+ 
+ 
+ ==============
+ name used but not defined
+     x   	a.c(1)
 file 644 a.c as given
 == syn-linectl
 step 0 /usr/bin/lint: exit=0

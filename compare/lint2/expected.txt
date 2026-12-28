@@ -507,6 +507,7 @@ step 0 /usr/bin/lint: exit=0
  function argument ( number ) used inconsistently
      fs( arg 1 )   	a.c(2) :: b.c(5)
      fv( arg 1 )   	a.c(3) :: b.c(5)
+     fv( arg 1 )   	a.c(3) :: b.c(6)
  function value type must be declared before use
      uf   	a.c(4) :: b.c(7)
      sf   	a.c(5) :: b.c(7)
@@ -523,6 +524,7 @@ step 1 /usr/bin/lint: exit=0
  function argument ( number ) used inconsistently
      fs( arg 1 )   	a.c(2) :: b.c(5)
      fv( arg 1 )   	a.c(3) :: b.c(5)
+     fv( arg 1 )   	a.c(3) :: b.c(6)
  function value type must be declared before use
      uf   	a.c(4) :: b.c(7)
      sf   	a.c(5) :: b.c(7)
