@@ -1286,14 +1286,8 @@
  "src/common/cmd/ex/ex_vwind.c": {
   "base": "plexus cmd/plx/ex/ex_vwind.c"
  },
- "src/common/cmd/ex/exbss.c": {
-  "base": null
- },
  "src/common/cmd/ex/expreserve.c": {
   "base": "plexus cmd/plx/ex/expreserve.c"
- },
- "src/common/cmd/ex/exrecbss.c": {
-  "base": null
  },
  "src/common/cmd/ex/exrecover.c": {
   "base": "plexus cmd/plx/ex/exrecover.c"

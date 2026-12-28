@@ -24,5 +24,5 @@ names are a guess). The rest of the last block of glorkz in the stdio buffer sho
 
 ## The order of the bss (solved)
 
-`advbss.c`, linked first, sets it (owner 2026-12-24; as `exbss.c` of ex): every address of the bss is that of the original. With `-H` alone 133 of 137 commons stand right; holdng, saved, knfloc and
+(Until 306; gone in 3.3.) `advbss.c`, linked first, sets it (owner 2026-12-24; as `exbss.c` of ex): every address of the bss is that of the original. With `-H` alone 133 of 137 commons stand right; holdng, saved, knfloc and
 gaveup do not: as if the slots 65, 370, 676, 1956 of the table of the assembler were taken before the first name (model, asorder.py). The names are not guessed.

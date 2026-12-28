@@ -381,11 +381,8 @@ strings.o: texts
 version.o: version.c
 	$(CC) -c $(INC) version.c
 
-exbss.o: exbss.c
-	$(CC) -c $(INC) exbss.c
-
-ex: objs exbss.o version.o $(TERMLIB) $(LIBC)
-	$(LD) -i -e start -o $@ $(CRT0) exbss.o ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o \
+ex: objs version.o $(TERMLIB) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o \
 		ex_set.o ex_subr.o ex_temp.o ex_tty.o ex_unix.o ex_v.o ex_vadj.o ex_vget.o ex_vmain.o ex_voper.o ex_vops.o ex_vops2.o \
 		ex_vops3.o ex_vput.o ex_vwind.o printf.o strings.o version.o $(TERMLIB) $(LIBC)
 
@@ -399,11 +396,8 @@ expreserve.o: expreserve.c
 	$(CC) -c $(INC) expreserve.s ; rm -f expreserve.s
 
 # ex2.13recover: exrecover.c of Plexus with the WEGA sccsid
-ex$(VERSION)recover: exrecbss.o exrecover.o $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) exrecbss.o exrecover.o $(LIBC)
-
-exrecbss.o: exrecbss.c
-	$(CC) -c $(INC) exrecbss.c
+ex$(VERSION)recover: exrecover.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) exrecover.o $(LIBC)
 
 exrecover.o: exrecover.c
 	$(CC) -O -S $(INC) exrecover.c
@@ -426,7 +420,7 @@ clean:
 		xex_vwind.c xprintf.c xs.c xs.s strings texts objs ex.o ex_addr.o \
 		ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o ex_set.o ex_subr.o \
 		ex_temp.o ex_tty.o ex_unix.o ex_v.o ex_vadj.o ex_vget.o ex_vmain.o ex_voper.o ex_vops.o ex_vops2.o \
-		ex_vops3.o ex_vput.o ex_vwind.o exbss.o version.o expreserve.o exrecbss.o exrecover.o printf.o strings.o ex$(VERSION)preserve expreserve.s ex$(VERSION)recover \
+		ex_vops3.o ex_vput.o ex_vwind.o version.o expreserve.o exrecover.o printf.o strings.o ex$(VERSION)preserve expreserve.s ex$(VERSION)recover \
 		exrecover.s
 	rm -f yex.c yex_addr.c yex_cmds.c yex_cmds2.c yex_cmdsub.c yex_data.c yex_get.c yex_io.c yex_put.c yex_re.c yex_set.c yex_subr.c yex_temp.c \
 		yex_tty.c yex_unix.c yex_v.c yex_vadj.c yex_vget.c yex_vmain.c yex_voper.c yex_vops.c yex_vops2.c yex_vops3.c yex_vput.c yex_vwind.c yprintf.c
