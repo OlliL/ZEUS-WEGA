@@ -2,7 +2,7 @@
 
 ## Status
 
-in work since 2026-12-28: step 2, both parts done, its full run (CHECK-4) to come.
+in work since 2026-12-28: step 2 done; pause for `zeus40`, then step 3.
 
 ## Goal
 
@@ -18,7 +18,7 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
 
 1. [x] The issues sorted (742 open on 2026-12-28; 75 closed that 300 to 308 have mended or that spoke of files that are gone; 667 open): `310-inventory.md`, by step and weight. Its last chapter, "Stays as it is", waits for step 7.
    Dead code goes out of the source when its program is worked on in its step.
-2. [ ] The compiler and the tools.
+2. [x] The compiler and the tools.
    - 2a. [x] What makes code: cparse, codgen, gopt, popt, cas, ld, sld; issue #760 is the first. Then `nativebuild` of both systems (the new compiler compiles itself).
    - 2b. [x] The others: as, plz, nm, strip, yacc, lex, lint, ...
 3. [ ] The libraries.
@@ -47,3 +47,5 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
 - 2026-12-28 (2a): `nativebuild` of both systems: every program the same as from the host tools.
 - 2026-12-28 (2b): ld, gld, nm, strip, size, yacc, lex, lint, uimage, plz, plzsys, plzcg, as. plzsys and plzcg give the results of their C99 ports now, without an exception. Left for step 7: #471 (`plzcg -s`, a section record missing), #831 (plz),
   and of #460 (as) the four digits of a statement number in the listing and the value of a true comparison (%00FF): the port in `host/PLZ`, a repository of its own, does the same.
+- 2026-12-28: the full run at the end of step 2 (edda7ce4c): nine corpora with other results, all looked at: eight meant (the mended compiler, the warnings of sld), one a fault of backgammon (#833), mended and recorded again with 2a69307b2; both
+  systems built again, only backgammon differs from the full run (CHECK-14). `nativebuild` of both systems from that build: every file the same but the dates in the kernel and in two macro files, and leftover bytes in the data of adventure.
