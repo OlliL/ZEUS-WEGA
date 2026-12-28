@@ -79,6 +79,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 315) |
 | 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | open (the last one) |
 
+2026-12-28 (owner): 304, 306 and 308 one after the other, a full checkall released for each; then a pause before 310: the branch `zeus40` takes over the state of `zeus33` first.
+
 ## For the next session (written 2026-12-24; take out what is done)
 
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:

@@ -344,6 +344,7 @@ tty
 getopt
 libacu
 libm
+libmp
 banner
 mesg
 pwck
