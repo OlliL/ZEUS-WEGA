@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `7f6588d42`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `2016dd847`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -37,6 +37,20 @@ Against the 3.21 update.
 - **cc**, **scc**: `t[i][(j = k)]`, an assignment inside the second index of an array, takes the right element ([#150]). The difference of an unsigned and an int constant is unsigned ([#187]); with `-O1` and more the constant 0x80000000L is no longer 0 ([#351]).
 - **cc**, **scc**: a structure can be assigned from a register pointer everywhere, as in `t[n] = *p`: no "rbusy: register to be made busy not found on rslist" any more ([#760]). `m = *m.p`, a structure assigned through its
   own member, copies to the right place ([#785]).
+- **cc**, **scc**: assignment operators work on bit fields and on elements with a computed index (`c.f *= i`, `b[i-2].f = i`, `l[i-2] /= i`), at every level ([#786], [#787], [#788], [#790], [#707]). **scc** takes any number of
+  structure assignments in a function ([#789]) and no longer mixes up two values it keeps in the frame ([#791]).
+- **cc**, **scc**: a conversion no longer changes the operation in it: `(unsigned) (i / 2)` with a negative i, `(long) (ul % 16)` and `(int) (u >> 1)` are divided and shifted with the sign of their operands ([#816]).
+- **cc**, **scc**: constant expressions have the right type: `g(4312L + 3)` passes a long, `2L > 1L` is an int, unsigned constants are compared, divided and shifted as unsigned ones, pointer constants are subtracted rightly
+  ([#119], [#706], [#814]). `%=` with a floating operand is an error ([#813]).
+- **cc**, **scc**: `*p /= d`, `*p *= i`, `*p = structure` can be used as a value; a long remainder, quotient or product works next to other values of the same expression ([#806], [#809]); expressions that stopped with "reclaim dest reg
+  not free", "cannot find register free", "register to be made busy not found" or "compiler loop" compile ([#808], [#810], [#811]).
+- **cc**, **scc** with `-O1` and `-O2`: programs do what they do without it. Mended: a structure assigned to a variable ([#795]); `*(*p)++`, `*++q->p = v`, `*(x ? p : q) = v` ([#796]); `return *p++` ([#797]); `x >= y` with
+  equal floating values ([#798]); a function that begins with a `goto` ([#799]); a loop entered by a `goto` ([#800]); constants computed at compile time, with unsigned, long, char and floating values ([#792], [#793], [#340], [#506]).
+- **cc**, **scc** with `-O1` to `-O5`: the compiler ends on `x: goto x;` ([#505]) and on code that is never reached ([#514], [#801]), compiles long functions it refused with "out of tree space" ([#802]) or "islive: variable not
+  found" ([#803]), and reports a function with too many blocks instead of writing outside its table ([#581]).
+- **cc**, **scc** with `-O3` to `-O5`: some faults of loops and of variables in registers are mended: `for (...) a[i] = i + 1` and bit fields ([#794]), two global variables taken for one ([#804]), `a[i*2][n]` ([#805]), loops that stopped the
+  compiler ([#807]), `register` pointers as parameters ([#57]), variables of type char ([#503]) and unsigned long ([#817]). These levels are still not to be relied on, see Known Limitations.
+- **gopt**: its debug output prints what it says, and missing arguments and values never set are gone; nothing changes in use ([#342], [#343], [#347], [#348], [#349], [#350]).
 - **cc**, **scc** with `-O1` and more: the result no longer depends on values the optimizer had never set ([#341], [#558], [#559]).
 - **chkin**, **chkout**, **who -g**: a user or a group that is not in /etc/passwd or /etc/group no longer crashes them ([#510], [#547], [#548]).
 - **codgen**, **gopt**, **ld**, **sld**: unused code and variables are gone, codgen has the `errno` of its own library; nothing changes in use ([#101], [#105], [#117], [#123], [#124], [#179], [#345]).
@@ -68,6 +82,10 @@ Against the 3.21 update.
 - **wump**: no longer writes behind the table of the rooms ([#684]).
 - **yacc**: negative numbers in the tables of y.tab.c have their sign in front of the digits ([#609]).
 - **zmenu**, **zmprint**: the hour with ZMTIME=AMPM ([#565]).
+
+##### Known Limitations
+
+- **cc**, **scc** with `-O3`, `-O4` and `-O5`: programs with nested loops can give wrong results ([#818]). Use `-O`, `-O1` or `-O2`. The system itself is not built with these levels.
 
 #### common/lib
 
@@ -567,12 +585,14 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#32]: https://github.com/OlliL/ZEUS-WEGA/issues/32
 [#43]: https://github.com/OlliL/ZEUS-WEGA/issues/43
 [#54]: https://github.com/OlliL/ZEUS-WEGA/issues/54
+[#57]: https://github.com/OlliL/ZEUS-WEGA/issues/57
 [#64]: https://github.com/OlliL/ZEUS-WEGA/issues/64
 [#65]: https://github.com/OlliL/ZEUS-WEGA/issues/65
 [#78]: https://github.com/OlliL/ZEUS-WEGA/issues/78
 [#101]: https://github.com/OlliL/ZEUS-WEGA/issues/101
 [#105]: https://github.com/OlliL/ZEUS-WEGA/issues/105
 [#117]: https://github.com/OlliL/ZEUS-WEGA/issues/117
+[#119]: https://github.com/OlliL/ZEUS-WEGA/issues/119
 [#123]: https://github.com/OlliL/ZEUS-WEGA/issues/123
 [#124]: https://github.com/OlliL/ZEUS-WEGA/issues/124
 [#150]: https://github.com/OlliL/ZEUS-WEGA/issues/150
@@ -596,8 +616,15 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#326]: https://github.com/OlliL/ZEUS-WEGA/issues/326
 [#328]: https://github.com/OlliL/ZEUS-WEGA/issues/328
 [#335]: https://github.com/OlliL/ZEUS-WEGA/issues/335
+[#340]: https://github.com/OlliL/ZEUS-WEGA/issues/340
 [#341]: https://github.com/OlliL/ZEUS-WEGA/issues/341
+[#342]: https://github.com/OlliL/ZEUS-WEGA/issues/342
+[#343]: https://github.com/OlliL/ZEUS-WEGA/issues/343
 [#345]: https://github.com/OlliL/ZEUS-WEGA/issues/345
+[#347]: https://github.com/OlliL/ZEUS-WEGA/issues/347
+[#348]: https://github.com/OlliL/ZEUS-WEGA/issues/348
+[#349]: https://github.com/OlliL/ZEUS-WEGA/issues/349
+[#350]: https://github.com/OlliL/ZEUS-WEGA/issues/350
 [#351]: https://github.com/OlliL/ZEUS-WEGA/issues/351
 [#353]: https://github.com/OlliL/ZEUS-WEGA/issues/353
 [#355]: https://github.com/OlliL/ZEUS-WEGA/issues/355
@@ -613,8 +640,12 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#459]: https://github.com/OlliL/ZEUS-WEGA/issues/459
 [#497]: https://github.com/OlliL/ZEUS-WEGA/issues/497
 [#501]: https://github.com/OlliL/ZEUS-WEGA/issues/501
+[#503]: https://github.com/OlliL/ZEUS-WEGA/issues/503
+[#505]: https://github.com/OlliL/ZEUS-WEGA/issues/505
+[#506]: https://github.com/OlliL/ZEUS-WEGA/issues/506
 [#510]: https://github.com/OlliL/ZEUS-WEGA/issues/510
 [#513]: https://github.com/OlliL/ZEUS-WEGA/issues/513
+[#514]: https://github.com/OlliL/ZEUS-WEGA/issues/514
 [#522]: https://github.com/OlliL/ZEUS-WEGA/issues/522
 [#523]: https://github.com/OlliL/ZEUS-WEGA/issues/523
 [#524]: https://github.com/OlliL/ZEUS-WEGA/issues/524
@@ -658,6 +689,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#564]: https://github.com/OlliL/ZEUS-WEGA/issues/564
 [#565]: https://github.com/OlliL/ZEUS-WEGA/issues/565
 [#567]: https://github.com/OlliL/ZEUS-WEGA/issues/567
+[#581]: https://github.com/OlliL/ZEUS-WEGA/issues/581
 [#586]: https://github.com/OlliL/ZEUS-WEGA/issues/586
 [#591]: https://github.com/OlliL/ZEUS-WEGA/issues/591
 [#592]: https://github.com/OlliL/ZEUS-WEGA/issues/592
@@ -679,6 +711,8 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
 [#682]: https://github.com/OlliL/ZEUS-WEGA/issues/682
 [#684]: https://github.com/OlliL/ZEUS-WEGA/issues/684
+[#706]: https://github.com/OlliL/ZEUS-WEGA/issues/706
+[#707]: https://github.com/OlliL/ZEUS-WEGA/issues/707
 [#714]: https://github.com/OlliL/ZEUS-WEGA/issues/714
 [#727]: https://github.com/OlliL/ZEUS-WEGA/issues/727
 [#729]: https://github.com/OlliL/ZEUS-WEGA/issues/729
@@ -700,4 +734,35 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#766]: https://github.com/OlliL/ZEUS-WEGA/issues/766
 [#767]: https://github.com/OlliL/ZEUS-WEGA/issues/767
 [#785]: https://github.com/OlliL/ZEUS-WEGA/issues/785
+[#786]: https://github.com/OlliL/ZEUS-WEGA/issues/786
+[#787]: https://github.com/OlliL/ZEUS-WEGA/issues/787
+[#788]: https://github.com/OlliL/ZEUS-WEGA/issues/788
+[#789]: https://github.com/OlliL/ZEUS-WEGA/issues/789
+[#790]: https://github.com/OlliL/ZEUS-WEGA/issues/790
+[#791]: https://github.com/OlliL/ZEUS-WEGA/issues/791
+[#792]: https://github.com/OlliL/ZEUS-WEGA/issues/792
+[#793]: https://github.com/OlliL/ZEUS-WEGA/issues/793
+[#794]: https://github.com/OlliL/ZEUS-WEGA/issues/794
+[#795]: https://github.com/OlliL/ZEUS-WEGA/issues/795
+[#796]: https://github.com/OlliL/ZEUS-WEGA/issues/796
+[#797]: https://github.com/OlliL/ZEUS-WEGA/issues/797
+[#798]: https://github.com/OlliL/ZEUS-WEGA/issues/798
+[#799]: https://github.com/OlliL/ZEUS-WEGA/issues/799
+[#800]: https://github.com/OlliL/ZEUS-WEGA/issues/800
+[#801]: https://github.com/OlliL/ZEUS-WEGA/issues/801
+[#802]: https://github.com/OlliL/ZEUS-WEGA/issues/802
+[#803]: https://github.com/OlliL/ZEUS-WEGA/issues/803
+[#804]: https://github.com/OlliL/ZEUS-WEGA/issues/804
+[#805]: https://github.com/OlliL/ZEUS-WEGA/issues/805
+[#806]: https://github.com/OlliL/ZEUS-WEGA/issues/806
+[#807]: https://github.com/OlliL/ZEUS-WEGA/issues/807
+[#808]: https://github.com/OlliL/ZEUS-WEGA/issues/808
+[#809]: https://github.com/OlliL/ZEUS-WEGA/issues/809
+[#810]: https://github.com/OlliL/ZEUS-WEGA/issues/810
+[#811]: https://github.com/OlliL/ZEUS-WEGA/issues/811
+[#813]: https://github.com/OlliL/ZEUS-WEGA/issues/813
+[#814]: https://github.com/OlliL/ZEUS-WEGA/issues/814
 [#815]: https://github.com/OlliL/ZEUS-WEGA/issues/815
+[#816]: https://github.com/OlliL/ZEUS-WEGA/issues/816
+[#817]: https://github.com/OlliL/ZEUS-WEGA/issues/817
+[#818]: https://github.com/OlliL/ZEUS-WEGA/issues/818
