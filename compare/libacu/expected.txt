@@ -46,6 +46,11 @@ step 3 sh: exit=0
  SP default 0
  bld_telno <ATDT9551234\015>
  bld_telno outside <ATDT9,5551234\015>
+ getconfig tty7 1
+ md_addr <4A>
+ getconfig the start of a name 0
+ agetent the second name 1
+ agetent the start of a name 0
  getconfig no line 0
  getconfig no unit 0
  result: 0 wrong
@@ -57,10 +62,16 @@ file 644 /usr/acu/acucap
  r8|rm8|UDS RM-8:IF=S:SC=\002:EC=\003:AB=\002\004:\
  	TA=\072:PA=;:LD=?:RD=ab\003c:RC=C:\
  	RW=5:RA=7:SP=1200:FL:ST=long
+ urp|other:SC=x:
  ur|US Robotics:SC=ATDT:LD=\015:TA=,:
 file 644 /usr/acu/acutype
+ PN=acu00
+ TY=ur: another
+ MD=tty40.9F: tty40
+ 
  PN=acu0
  TY=r8: the first
+ MD=tty77.6C: tty77
  MD=tty7.4A: tty7
  MD=tty40.5B: tty40
  
@@ -116,6 +127,11 @@ step 3 sh: exit=0
  SP default 0
  bld_telno <ATDT9551234\015>
  bld_telno outside <ATDT9,5551234\015>
+ getconfig tty7 1
+ md_addr <4A>
+ getconfig the start of a name 0
+ agetent the second name 1
+ agetent the start of a name 0
  getconfig no line 0
  getconfig no unit 0
  result: 0 wrong
@@ -127,10 +143,16 @@ file 644 /usr/acu/acucap
  r8|rm8|UDS RM-8:IF=S:SC=\002:EC=\003:AB=\002\004:\
  	TA=\072:PA=;:LD=?:RD=ab\003c:RC=C:\
  	RW=5:RA=7:SP=1200:FL:ST=long
+ urp|other:SC=x:
  ur|US Robotics:SC=ATDT:LD=\015:TA=,:
 file 644 /usr/acu/acutype
+ PN=acu00
+ TY=ur: another
+ MD=tty40.9F: tty40
+ 
  PN=acu0
  TY=r8: the first
+ MD=tty77.6C: tty77
  MD=tty7.4A: tty7
  MD=tty40.5B: tty40
  
@@ -157,14 +179,15 @@ step 4 sh: exit=0
 ~world 0\x0d
 ~lock gone -1\x0d
 ~a direct line 0\x0d
-~issue #775: an unknown line after a known one: -8, not -9\x0d
+~an unknown line after a known one -9\x0d
+~no attr 0\x0d
 ~result: 0 wrong\x0d
 host 5: exit=0
 file 644 acu
  expect \002
  expect 5551
  expect \003
-~send \{C*255}
+ send C
 \ no newline
 file 644 acu.log
  == call 1
@@ -177,6 +200,8 @@ file 644 peer.log
  == call 1
  hello\r
  == call 2
+ not seen: hello\r
+ == call 3
  not seen: hello\r
 --- the tree (layer) ---
 file 644 /usr/acu/acucap
@@ -208,14 +233,15 @@ step 4 sh: exit=0
 ~world 0\x0d
 ~lock gone -1\x0d
 ~a direct line 0\x0d
-~issue #775: an unknown line after a known one: -8, not -9\x0d
+~an unknown line after a known one -9\x0d
+~no attr 0\x0d
 ~result: 0 wrong\x0d
 host 5: exit=0
 file 644 acu
  expect \002
  expect 5551
  expect \003
-~send \{C*255}
+ send C
 \ no newline
 file 644 acu.log
  == call 1
@@ -228,6 +254,8 @@ file 644 peer.log
  == call 1
  hello\r
  == call 2
+ not seen: hello\r
+ == call 3
  not seen: hello\r
 --- the tree (layer) ---
 file 644 /usr/acu/acucap

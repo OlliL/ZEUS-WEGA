@@ -383,17 +383,25 @@ FILE *file;
 			pad = width - len;
 		else
 			pad = 0;
-		if (!left)
+		if (base == -10 && val.l < 0)
+			*str = '-';
+		if (!left) {
+			/* the sign and 0x stand in front of the zeros */
+			if (fill == '0' && pad) {
+				n = 0;
+				if (*str == '-' || *str == '+' || *str == ' ')
+					n = 1;
+				else if (base == 16 && alt && val.l != 0)
+					n = 2;
+				for (len -= n; n > 0; n--) {
+					putc((int)*str++, file);
+					count++;
+				}
+			}
 			while (pad--) {
 				putc(fill, file);
 				count++;
 			}
-		if (base == -10 && val.l < 0) {
-			val.l *= -1;
-			putc('-', file);
-			count++;
-			str++;
-			len--;
 		}
 		while (len--) {
 			putc((int)*str++, file);
@@ -420,7 +428,7 @@ int *result;
 	neg = 0;
 	left = len;
 	if (len && *str == '-') {
-		len--;
+		left--;
 		str++;
 		neg = 1;
 	}

@@ -93,8 +93,7 @@ procs() {
 	num("ids", (long)child(f_ids), 0L); num("root", (long)child(f_root), 0L); num("exit", (long)child(f_exit), 5L << 8); num("abort", (long)(child(f_abort) & 0177), (long)SIGIOT);
 	err("wait", (long)wait(&s), ECHILD);
 	num("getpid", (long)(getpid() > 1), 1L); num("getppid", (long)(getppid() != getpid()), 1L); s = setpgrp();
-	if (sizeof(char *) == 2) { num("setpgrp", (long)(s == getpid()), 1L); num("getpgrp", (long)(getpgrp() == getpid()), 1L); }
-	else printf("issue #475: setpgrp makes a group: %d\n", s == getpid());
+	num("setpgrp", (long)(s == getpid()), 1L); num("getpgrp", (long)(getpgrp() == getpid()), 1L);
 	signal(SIGUSR1, catch); num("kill", (long)kill(getpid(), SIGUSR1), 0L); num("caught", (long)hit, (long)SIGUSR1);
 	signal(SIGALRM, catch); alarm(1); pause(); num("alarm, pause", (long)hit, (long)SIGALRM); errno = 0; alarm(50); num("alarm rest", (long)(alarm(0) > 40), 1L);
 	num("nice", (long)(nice(1) != -1), 1L); now = time((long *)0); time(&t); num("time", (long)(t - now <= 1), 1L); ftime(&tb); num("ftime", (long)(tb.time - t <= 1), 1L);
@@ -104,8 +103,23 @@ procs() {
 	sleep(1); num("sleep", (long)(time((long *)0) - t >= 1), 1L);
 }
 
+int status;
+once(n) { hit = n; }
+
+/* the stubs of signal, wait, mdmctl (issues #240, #473, #474) */
+stubs() {
+	long l; int (*f)();
+
+	num("signal first", (long)(signal(SIGUSR2, once) == SIG_DFL), 1L); num("signal old", (long)(signal(SIGUSR2, once) == once), 1L);
+	kill(getpid(), SIGUSR2); num("signal behind its action", (long)(signal(SIGUSR2, SIG_IGN) == SIG_DFL), 1L); num("signal ignored", (long)(signal(SIGUSR2, SIG_DFL) == SIG_IGN), 1L);
+	errno = 0; f = signal(SIGKILL, once); err("signal SIGKILL", (long)(int)f, EINVAL); errno = 0; f = signal(-1, once); err("signal -1", (long)(int)f, EINVAL);
+	fflush(stdout); if (fork() == 0) _exit(7);
+	wait(&status); num("wait, a global", (long)status, 7L << 8);
+	errno = 0; err("mdmctl", (long)mdmctl(0, &l, 999), ENODEV);
+}
+
 main() {
-	files(); procs(); system("rm -rf new");
+	files(); procs(); stubs(); system("rm -rf new");
 	printf("result: %d wrong\n", bad);
 	return 0;
 }

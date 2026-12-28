@@ -23,7 +23,7 @@ FILE *stream;
 	struct s_nlist sym;
 	char rest[128];		/* behind sym: readsym() reads the rest of a long name there */
 	char c;
-	int k;
+	int k, len;
 
 	p->nl_type = 0;
 	n = 0;
@@ -42,17 +42,14 @@ FILE *stream;
 			}
 		} while (n >= 0);
 	} else {
+		len = n;
 		c = n + 1;
 		k = (c + 5) / 14;
 		c |= 0200;
 		do {
 			if ((n = readsym(&sym, stream)) == k) {
 				if (sym.sn_name[0] == c) {
-					s = p->nl_name;
-					t = &sym.sn_name[1];
-					while (*s++ && *t++ && *t)
-						;
-					if (*t == 0)
+					if (strncmp(p->nl_name, &sym.sn_name[1], len) == 0)
 						break;
 				}
 			}

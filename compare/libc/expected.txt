@@ -88,6 +88,14 @@ step 1 sh: exit=0
  ulimit break 1
  issue #637: ulimit(1) 0, ulimit(2, 100) 100, then 100
  sleep 1
+ signal first 1
+ signal old 1
+ signal behind its action 1
+ signal ignored 1
+ signal SIGKILL -1 errno 22
+ signal -1 -1 errno 22
+ wait, a global 1792
+ mdmctl -1 errno 19
  result: 0 wrong
 host 2: exit=0
 file 644 calls.c as given
@@ -165,7 +173,8 @@ step 1 sh: exit=0
  wait -1 errno 10
  getpid 1
  getppid 1
- issue #475: setpgrp makes a group: 0
+ setpgrp 1
+ getpgrp 1
  kill 0
  caught 16
  alarm, pause 14
@@ -180,6 +189,14 @@ step 1 sh: exit=0
  ulimit break 1
  issue #637: ulimit(1) 0, ulimit(2, 100) 100, then 100
  sleep 1
+ signal first 1
+ signal old 1
+ signal behind its action 1
+ signal ignored 1
+ signal SIGKILL -1 errno 22
+ signal -1 -1 errno 22
+ wait, a global 1792
+ mdmctl -1 errno 19
  result: 0 wrong
 host 2: exit=0
 file 644 calls.c as given
@@ -353,24 +370,38 @@ host 2: exit=0
 file 644 data.c as given
 == lsearch_cc
 step 0 /bin/cc: exit=0
-step 1 sh: exit=1
+step 1 sh: exit=0
  300: entry 2, n 3
  0x4142: entry 3, n 4, value 4142
- the search runs past the end of the table
+ 7: entry 4, n 5, value 7
+ result: 0 wrong
 host 2: exit=0
 file 644 lsearch.c as given
 == lsearch_scc
 step 0 /bin/scc: exit=0
-step 1 sh: exit=1
+step 1 sh: exit=0
  300: entry 2, n 3
  0x4142: entry 3, n 4, value 4142
- the search runs past the end of the table
+ 7: entry 4, n 5, value 7
+ result: 0 wrong
 host 2: exit=0
 file 644 lsearch.c as given
+== malloc_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ result: 0 wrong
+host 2: exit=0
+file 644 malloc.c as given
+== malloc_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ result: 0 wrong
+host 2: exit=0
+file 644 malloc.c as given
 == ssignal_cc
 step 0 /bin/cc: exit=0
 step 1 sh: exit=0
- issue #769: 3 entries written in front of the table
+ entries written in front of the table(0) 0
  gsignal default(1) 0
  ssignal first(1) 1
  gsignal default(2) 0
@@ -456,7 +487,7 @@ file 644 ssignal.c as given
 == ssignal_scc
 step 0 /bin/scc: exit=0
 step 1 sh: exit=0
- issue #769: 3 entries written in front of the table
+ entries written in front of the table(0) 0
  gsignal default(1) 0
  ssignal first(1) 1
  gsignal default(2) 0
@@ -602,10 +633,14 @@ step 1 sh: exit=0
  tell 7
  fdopen 73
  fileno 1
- issue #772: <00-42> <00-2.5>
- issue #773: <1.23e4>
- issue #771: the buffer of a closed stream is used: 1
- issue #771: <fscratch>, written was <scratch>
+ sprintf %05d <-0042|-002.5|-0042|+0042|-42  |-12345|  -42>
+ sprintf %#06x <0x001f|0x1f|-2147483648>
+ sprintf %e <1.23e+04|0.000000e+00|5e-07|-1.5E+100>
+ sprintf %g <11.3906|33.3333|0.0001|1e-05|123457>
+ sprintf %.3g <0|100|1.5e+06|0.667|1E-10>
+ gcvt <-1234.57>
+ buffer of a closed stream 0
+ written behind it <scratch>
  result: 0 wrong
 host 2: exit=0
 file 644 stdio.c as given
@@ -672,10 +707,14 @@ step 1 sh: exit=0
  tell 7
  fdopen 73
  fileno 1
- issue #772: <00-42> <00-2.5>
- issue #773: <1.23e4>
- issue #771: the buffer of a closed stream is used: 1
- issue #771: <fscratch>, written was <scratch>
+ sprintf %05d <-0042|-002.5|-0042|+0042|-42  |-12345|  -42>
+ sprintf %#06x <0x001f|0x1f|-2147483648>
+ sprintf %e <1.23e+04|0.000000e+00|5e-07|-1.5E+100>
+ sprintf %g <11.3906|33.3333|0.0001|1e-05|123457>
+ sprintf %.3g <0|100|1.5e+06|0.667|1E-10>
+ gcvt <-1234.57>
+ buffer of a closed stream 0
+ written behind it <scratch>
  result: 0 wrong
 host 2: exit=0
 file 644 stdio.c as given
@@ -908,3 +947,49 @@ file 644 /etc/passwd
  root::0:0:The Root:/:/bin/csh
  anna:Xy12abcdEFGH.,M.z8:7:3:Anna, room 4:/z/anna:
  bert:*:200:3::/z/bert:/bin/sh
+== zone_cc
+step 0 /bin/cc: exit=0
+ -- stderr
+ _ftime	 ld: /lib/libc.a(ftime.o): - warning: symbol redefined in archive
+step 1 sh: exit=0
+ 0: 0 <GMT> <>
+ 300: 18000 <EST> <EDT>
+ 600: 36000 <AST> <ADT>
+ 660: 39600 <BST> <BDT>
+ -60: -3600 <MEZ> <MES>
+ -540: -32400 <> <>
+ 1500: 90000 <> <>
+ sys_nerr 39
+ 38: Text segment number too big
+ symscan _longname1  1
+ symscan _longname2  1
+ symscan _longname3  0
+ symscan _a_name_of_21_letters1  1
+ symscan _a_name_of_21_letters2  1
+ symscan _bad  1
+ result: 0 wrong
+host 2: exit=0
+file 644 zone.c as given
+== zone_scc
+step 0 /bin/scc: exit=0
+ -- stderr
+ _ftime	 sld: /lib/slibc.a(ftime.o): - warning: symbol redefined in archive
+step 1 sh: exit=0
+ 0: 0 <GMT> <>
+ 300: 18000 <EST> <EDT>
+ 600: 36000 <AST> <ADT>
+ 660: 39600 <BST> <BDT>
+ -60: -3600 <MEZ> <MES>
+ -540: -32400 <> <>
+ 1500: 90000 <> <>
+ sys_nerr 39
+ 38: Text segment number too big
+ symscan _longname1  1
+ symscan _longname2  1
+ symscan _longname3  0
+ symscan _a_name_of_21_letters1  1
+ symscan _a_name_of_21_letters2  1
+ symscan _bad  1
+ result: 0 wrong
+host 2: exit=0
+file 644 zone.c as given

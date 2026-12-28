@@ -1,6 +1,6 @@
 /* process groups by the numbers of "pids" (tests/pgrp.machine): kill(-GROUP) and kill(0) reach the processes of the group and nobody else; the
    waits are 20 times as fast ("pace 20 2": a sleep of 10 seconds, an alarm over a read of 2); dup2 over the descriptor of an open directory: the file is
-   read, not the directory. setpgrp of slibc.a makes no group (it calls getpgrp: KNOWLEDGE.md): there the leader passes the signal on */
+   read, not the directory */
 #include <stdio.h>
 #include <signal.h>
 
@@ -30,19 +30,18 @@ main()
 		hit = 0;
 		signal(SIGTERM, caught);
 		while (!hit) sleep(1);
-		if (getpgrp() != getpid()) kill(c, SIGTERM);
 		wait(&st);
 		sleep(5);	/* the line of the parent first */
 		printf("group: its child ended, status %x\n", st);
 		exit(5);
 	}
-	g = sizeof(char *) == 2 ? -p : p;
+	g = -p;
 	if ((q = fork()) == 0) child(6);	/* in the group of the step */
 	sleep(5);
 	printf("kill -group %d\n", kill(g, SIGTERM));
 	r = wait(&st);
 	printf("first %s status %d\n", r == p ? "the leader" : "another", st >> 8 & 0377);
-	printf("kill -group again %d\n", g < 0 ? kill(g, SIGTERM) : -1);
+	printf("kill -group again %d\n", kill(g, SIGTERM));
 	printf("the other %d\n", kill(q, SIGTERM));
 	r = wait(&st);
 	printf("then %s status %d\n", r == q ? "the other" : "another", st >> 8 & 0377);

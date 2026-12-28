@@ -3,10 +3,10 @@ step 0 units: exit=0
  Initializing the units table
  430 units; 3148 bytes
  
- you have: you want: 	* 6.323974e4
- 	/ 1.581284e-5
- you have: you want: 	* 1.609344e0
- 	/ 6.213712e-1
+ you have: you want: 	* 6.323974e+04
+ 	/ 1.581284e-05
+ you have: you want: 	* 1.609344e+00
+ 	/ 6.213712e-01
  you have: 
 file 644 t.in as given
 == conformability
@@ -15,11 +15,11 @@ step 0 units: exit=0
  430 units; 3148 bytes
  
  you have: you want: conformability
- 	1.000000e0 m
- 	1.000000e0 sec
+ 	1.000000e+00 m
+ 	1.000000e+00 sec
  you have: you want: conformability
- 	1.000000e0 kg
- 	1.000000e0 m2
+ 	1.000000e+00 kg
+ 	1.000000e+00 m2
  you have: 
 file 644 t.in as given
 == constants
@@ -27,19 +27,19 @@ step 0 units: exit=0
  Initializing the units table
  430 units; 3148 bytes
  
- you have: you want: 	* 3.141593e0
- 	/ 3.183099e-1
- you have: you want: 	* 2.997925e8
- 	/ 3.335640e-9
- you have: you want: 	* 1.495979e8
- 	/ 6.684587e-9
- you have: you want: 	* 6.022169e23
+ you have: you want: 	* 3.141593e+00
+ 	/ 3.183099e-01
+ you have: you want: 	* 2.997925e+08
+ 	/ 3.335640e-09
+ you have: you want: 	* 1.495979e+08
+ 	/ 6.684587e-09
+ you have: you want: 	* 6.022169e+23
  	/ 1.660531e-24
- you have: you want: 	* 2.000000e0
- 	/ 5.000000e-1
+ you have: you want: 	* 2.000000e+00
+ 	/ 5.000000e-01
  you have: you want: conformability
- 	8.854724e-2 kg/m2-sec2
- 	1.000000e0 kg/m-sec2
+ 	8.854724e-02 kg/m2-sec2
+ 	1.000000e+00 kg/m-sec2
  you have: 
 file 644 t.in as given
 == dump
@@ -47,21 +47,21 @@ step 0 units: exit=0
  Initializing the units table
  14 units; 50 bytes
  
- 	1.000000e0 
- *i*	1.000000e0 *i*
- m	1.000000e0 m
- s	1.000000e0 s
- *h*	1.000000e0 *h*
- *g*	1.000000e0 *g*
- *f*	1.000000e0 *f*
- *e*	1.000000e0 *e*
- hr	3.600000e3 s
- *d*	1.000000e0 *d*
- *c*	1.000000e0 *c*
- km	1.000000e3 m
- *b*	1.000000e0 s
- *a*	1.000000e0 m
- *j*	1.000000e0 *j*
+ 	1.000000e+00 
+ *i*	1.000000e+00 *i*
+ m	1.000000e+00 m
+ s	1.000000e+00 s
+ *h*	1.000000e+00 *h*
+ *g*	1.000000e+00 *g*
+ *f*	1.000000e+00 *f*
+ *e*	1.000000e+00 *e*
+ hr	3.600000e+03 s
+ *d*	1.000000e+00 *d*
+ *c*	1.000000e+00 *c*
+ km	1.000000e+03 m
+ *b*	1.000000e+00 s
+ *a*	1.000000e+00 m
+ *j*	1.000000e+00 *j*
  you have: 
 file 644 t.in as given
 file 644 tab as given
@@ -71,10 +71,10 @@ step 0 units: exit=0
  430 units; 3148 bytes
  
  you have: you want: conformability
- 	2.540000e-2 m
- 	1.000000e0 
- you have: you want: 	* 2.000000e0
- 	/ 5.000000e-1
+ 	2.540000e-02 m
+ 	1.000000e+00 
+ you have: you want: 	* 2.000000e+00
+ 	/ 5.000000e-01
  you have: 
 file 644 t.in as given
 == inch-cm
@@ -82,8 +82,8 @@ step 0 units: exit=0
  Initializing the units table
  430 units; 3148 bytes
  
- you have: you want: 	* 2.540000e0
- 	/ 3.937008e-1
+ you have: you want: 	* 2.540000e+00
+ 	/ 3.937008e-01
  you have: 
 file 644 t.in as given
 == kg-force-newton
@@ -91,8 +91,8 @@ step 0 units: exit=0
  Initializing the units table
  430 units; 3148 bytes
  
- you have: you want: 	* 3.432327e1
- 	/ 2.913475e-2
+ you have: you want: 	* 3.432327e+01
+ 	/ 2.913475e-02
  you have: 
 file 644 t.in as given
 == no-table
@@ -106,14 +106,14 @@ step 0 units: exit=0
  
  you have: you want: conformability
  	6.169283e-57 m-coul3
- 	1.000000e3 m
- you have: you want: 	* 4.000000e1
- 	/ 2.500000e-2
- you have: you want: 	* 4.400000e2
- 	/ 2.272727e-3
+ 	1.000000e+03 m
+ you have: you want: 	* 4.000000e+01
+ 	/ 2.500000e-02
+ you have: you want: 	* 4.400000e+02
+ 	/ 2.272727e-03
  you have: you want: conformability
  	4.069567e-21 m-coul
- 	1.000000e-3 m
+ 	1.000000e-03 m
  you have: 
 file 644 t.in as given
 == overflow
@@ -131,8 +131,8 @@ step 0 units: exit=0
  redefinition km
  16 units; 59 bytes
  
- you have: you want: 	* 4.470400e-1
- 	/ 2.236936e0
+ you have: you want: 	* 4.470400e-01
+ 	/ 2.236936e+00
  you have: 
 file 644 t.in as given
 file 644 tab as given
@@ -141,12 +141,12 @@ step 0 units: exit=0
  Initializing the units table
  430 units; 3148 bytes
  
- you have: you want: 	* 1.000000e3
- 	/ 1.000000e-3
- you have: you want: 	* 3.600000e7
- 	/ 2.777778e-8
- you have: you want: 	* 3.333333e-1
- 	/ 3.000000e0
+ you have: you want: 	* 1.000000e+03
+ 	/ 1.000000e-03
+ you have: you want: 	* 3.600000e+07
+ 	/ 2.777778e-08
+ you have: you want: 	* 3.333333e-01
+ 	/ 3.000000e+00
  you have: 
 file 644 t.in as given
 == prefixes
@@ -154,12 +154,12 @@ step 0 units: exit=0
  Initializing the units table
  430 units; 3148 bytes
  
- you have: you want: 	* 1.000000e5
- 	/ 1.000000e-5
- you have: you want: 	* 1.000000e3
- 	/ 1.000000e-3
- you have: you want: 	* 1.000000e3
- 	/ 1.000000e-3
+ you have: you want: 	* 1.000000e+05
+ 	/ 1.000000e-05
+ you have: you want: 	* 1.000000e+03
+ 	/ 1.000000e-03
+ you have: you want: 	* 1.000000e+03
+ 	/ 1.000000e-03
  you have: 
 file 644 t.in as given
 == unknown
@@ -168,8 +168,8 @@ step 0 units: exit=0
  430 units; 3148 bytes
  
  you have: cannot recognize furlongx
- you have: you want: 	* 4.400000e2
- 	/ 2.272727e-3
+ you have: you want: 	* 4.400000e+02
+ 	/ 2.272727e-03
  you have: 
 file 644 t.in as given
 == zero
@@ -177,7 +177,7 @@ step 0 units: exit=0
  Initializing the units table
  430 units; 3148 bytes
  
- you have: you want: 	* 1.000000e2
- 	/ 1.000000e-2
+ you have: you want: 	* 1.000000e+02
+ 	/ 1.000000e-02
  you have: 
 file 644 t.in as given

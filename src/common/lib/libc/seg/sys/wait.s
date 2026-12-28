@@ -13,7 +13,7 @@ $segmented
 	sc	#7
 	ldl	rr2,rr4
 	jp	c,cerror
-	test	r6
+	testl	rr6
 	ret	z
 	ld	@rr6,r3
 	ret

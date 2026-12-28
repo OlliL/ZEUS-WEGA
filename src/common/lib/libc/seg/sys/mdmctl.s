@@ -14,7 +14,9 @@ $segmented
 	ld	r1,r4
 	ld	r2,r5
 	sc	#62
-	ret	nc
-	jp	cerror
+	ld	r2,r4
+	jp	c,cerror
+	xor	r2,r2
+	ret
     end _mdmctl
 end mdmctl

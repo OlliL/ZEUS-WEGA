@@ -109,9 +109,14 @@ char c;
 	int decpt, sign;
 
 	b = buf;
+	if (c == 'G')
+		c = 'g';
 	if (ndigit < 0)
 		ndigit = 6;
-	mode = c == 'f' ? -ndigit : ndigit + 1;
+	if (c == 'g')
+		mode = ndigit ? ndigit : (ndigit = 1);	/* significant digits */
+	else
+		mode = c == 'f' ? -ndigit : ndigit + 1;
 	p = ecvt(number, mode, &decpt, &sign);
 	if (sign)
 		*b++ = '-';
@@ -119,10 +124,8 @@ char c;
 		strcpy(b, p);
 		return(buf);
 	}
-	if (c == 'g' && -ndigit / 2 <= decpt && (ndigit < 6 ? 6 : ndigit) >= decpt && decpt + ndigit <= 19) {
-		mode = -ndigit;
-		p = ecvt(number, mode, &decpt, &sign);
-	}
+	if (c == 'g' && decpt >= -3 && decpt <= ndigit)
+		mode = 0;	/* style f, with the digits there are */
 	if (*p == '0' && p[1] == 0) {
 		if (c == 'g') {
 			mode = 0;
@@ -159,22 +162,24 @@ char c;
 		*b++ = *p++;
 		i++;
 	}
+	if (c == 'g') {		/* no zeros at the end */
+		while (b[-1] == '0')
+			b--;
+		if (b[-1] == '.')
+			b--;
+	} else if (mode == 0)
+		b--;
 	if (mode > 0) {
 		*b++ = 'e';
-		decpt--;
-		i = _cnvt(b, -10, (long)decpt);
-		b[i] = 0;
-	} else if (mode < 0) {
-		*b = 0;
-		if (c == 'g') {
-			while (*--b == '0')
-				*b = 0;
-			if (*b == '.')
-				*b = 0;
-		}
-	} else {
-		--b;
-		*b = 0;
+		if (--decpt < 0) {
+			*b++ = '-';
+			decpt = -decpt;
+		} else
+			*b++ = '+';
+		if (decpt < 10)
+			*b++ = '0';
+		b += _cnvt(b, 10, (long)decpt);
 	}
+	*b = 0;
 	return(buf);
 }

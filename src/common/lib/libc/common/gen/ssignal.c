@@ -20,8 +20,8 @@ int (*ssignal (sig, fn))()
 	register int (*savefn)();
 
 	if (sig >= MINSIG && sig <= MAXSIG) {
-		savefn = sigs[sig+MINSIG];
-		sigs[sig+MINSIG] = fn;
+		savefn = sigs[sig-MINSIG];
+		sigs[sig-MINSIG] = fn;
 	} else
 		savefn = SIG_DFL;
 
@@ -33,12 +33,12 @@ int gsignal (sig)
 {
 	register int (*sigfn)();
 	if (sig < MINSIG || sig > MAXSIG
-	 || (sigfn = sigs[sig+MINSIG]) == SIG_DFL)
+	 || (sigfn = sigs[sig-MINSIG]) == SIG_DFL)
 		return 0;
 	else if (sigfn == SIG_IGN)
 		return 1;
 	else {
-		sigs[sig+MINSIG] = SIG_DFL;
+		sigs[sig-MINSIG] = SIG_DFL;
 		return (*sigfn)(sig);
 	}
 }

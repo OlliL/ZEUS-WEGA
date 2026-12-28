@@ -89,6 +89,7 @@ CALL call;
 #endif
 
 	saverr = 0;
+	found = 0;
 	savint = signal(SIGINT, intcatch);
 	savhup = signal(SIGHUP, hupcatch);
 	(void)signal(SIGALRM, alrmcatch);
@@ -168,7 +169,7 @@ CALL *call;
 	unsigned u;
 	int er=0, dum, fdac, fd=0, t, w, x=0;
 	int i;
-	char *p, sp_code, b[30], c=0;
+	char *p, sp_code, b[100], c=0;
 
 #ifdef ddt
 	if(_debug == YES) {
@@ -214,9 +215,14 @@ CALL *call;
 		er = L_PROB;
 		goto RTN;
 	}
-	if(!call->attr)
+	if(!call->attr) {
 		lvp = &lv;
-	else
+		if(ioctl(fd, TCGETA, lvp) < 0) {
+			perror("stty for remote");
+			er = L_PROB;
+			goto RTN;
+		}
+	} else
 		lvp = call->attr;
 	lvp->c_cflag |= (CREAD | HUPCL);
 	if(!(lvp->c_cflag & CSIZE))
@@ -327,7 +333,7 @@ CALL *call;
 			lvp->c_cc[VQUIT] = 034;
 			lvp->c_cc[VERASE] = 010;
 			lvp->c_cc[VKILL] = 030;
-			lvp->c_cc[6] = 1;
+			lvp->c_cc[VMIN] = 1;
 			lvp->c_cc[VTIME] = 0377;
 			lvp->c_cc[7] = 0;
 			lvp->c_cc[6] = 0;
@@ -359,19 +365,18 @@ CALL *call;
 				if(i != RA-1 && RW > 0)
 					(void)sleep(RW);
 			}
-			(void)close(fdac);
 #ifdef ddt
-			/* b[0]: the first character of the number, not the answer c (issue #588) */
-			if(_debug == YES && errno != EINTR)
-				say(stderr, "`%c' was returned\n", b[0]);
+			if(_debug == YES && x != EINTR)
+				say(stderr, "`%c' was returned\n", c);
 #endif
 			if((errno = x) == EINTR) {
 				er = D_HUNG;
 				say(stderr, "dial interrupted\n");
-				/* fdac is closed already (issue #587) */
 				(void)write(fdac, AB, strlen(AB));
+				(void)close(fdac);
 				goto RTN;
 			}
+			(void)close(fdac);
 			if(c != RC) {
 				er = A_PROB;
 				goto RTN;

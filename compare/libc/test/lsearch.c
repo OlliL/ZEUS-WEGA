@@ -1,7 +1,4 @@
-/* lsearch with a table of integers: a key with a byte of 0 in it (lsearch(3): "a pointer to the datum")
-   case: known: issue #770
-   case: expect: output contains 'the search runs past the end of the table'
-   case: expect: exit 1 */
+/* lsearch with a table of integers: a key with a byte of 0 in it (lsearch(3): "a pointer to the datum") (issue #770) */
 #include <stdio.h>
 char *lsearch();
 int tab[10] = { 1, 2, 300 };

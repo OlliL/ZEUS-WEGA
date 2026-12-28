@@ -39,6 +39,7 @@ char	*sys_errlist[] = {
 	"Deadlock imminent",
 	"No such segment",
 	"Profiling failed",
+	"Text segment number too big",
 };
 int	sys_nerr = { sizeof sys_errlist/sizeof sys_errlist[0] };
 

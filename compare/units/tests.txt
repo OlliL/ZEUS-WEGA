@@ -12,7 +12,7 @@ cm
 -- case
 step: units
 stdin: t.in
-expect: output contains '2.540000e0'
+expect: output contains '2.540000e+00'
 expect: exit 0
 
 == kg-force-newton
@@ -22,7 +22,7 @@ newton
 -- case
 step: units
 stdin: t.in
-expect: output contains '3.432327e1'
+expect: output contains '3.432327e+01'
 
 == constants
 # man: pi, c, e, g, force, mole, water, au
