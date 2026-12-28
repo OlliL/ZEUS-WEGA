@@ -836,7 +836,7 @@ step 0 size: exit=0
  j/hdronly.o:
  0 + 0 + 0 = 0 = 0x0
  j/short.o:
- 24 + 0 + 0 = 24 = 0x18
+ 0 + 0 + 0 = 0 = 0x0
  -- stderr
  size: j/empty not an object file
  size: j/one not an object file

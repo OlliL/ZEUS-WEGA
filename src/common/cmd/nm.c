@@ -19,7 +19,7 @@ static char sccsid[] = "@[$]nm.c\t2.6 11/18/83 13:50:10 - Zilog Inc";
 #define	SELECT	arch_flg ? arp.ar_name : fname
 #define	NAMES	8000
 
-char	names[NAMES + 20];
+char	names[NAMES];
 unsigned namoff = 0;
 
 char	numsort_flg;
@@ -30,7 +30,7 @@ char	nosort_flg;
 char	arch_flg;
 char	prep_flg;
 char	size_flg;
-char	swap_flg;	/* sic: the int of goodmagic; only its high byte is tested */
+extern int swap_flg;	/* goodmagic: the file has the other byte order */
 char	v_flg;
 char	l_flg;
 char	sep_id;
@@ -48,12 +48,11 @@ char	*realloc();
 
 char	*progname;
 char	*fname;
-struct	s_nlist	sym;
-char	symrest[LONGNAME + 1];	/* the entries that follow sym for a long name (name guessed) */
+struct	s_nlist	symbuf[(LONGNAME + 1) / sizeof (struct s_nlist) + 2];	/* an entry and those that follow it for a long name */
+#define	sym	symbuf[0]
 
 extern	int optind;
 char	*basename();
-unsigned datasize();
 
 main(argc, argv)
 char **argv;
@@ -121,7 +120,7 @@ char **argv;
 	}
 	if (argc == optind) {
 		argc = optind + 1;
-		argv[optind] = swap_flg ? "s.out" : "a.out";
+		argv[optind] = "a.out";
 	}
 	narg = argc - optind;
 	while (optind < argc) {
@@ -133,15 +132,14 @@ char **argv;
 		}
 		off = 2L;
 		fread(&exp, sizeof(exp.s_magic), 1, fi);	/* try for an archive magic # */
-		if (exp.s_magic == ARMAG)
-			arch_flg++;
+		arch_flg = exp.s_magic == ARMAG;
+		if (arch_flg)
+			;
 		else if (!goodmagic(exp.s_magic)) {
 			fprintf(stderr, "nm: %s-- bad format\n", fname);
 			fclose(fi);
 			continue;
 		}
-		if ((exp.s_magic == S_MAGIC3 || exp.s_magic == N_MAGIC3 || exp.s_magic == X_MAGIC3) && size_flg)
-			sep_id++;
 		fseek(fi, 0L, 0);
 		if (arch_flg) {
 			nextel(fi);
@@ -156,21 +154,31 @@ char **argv;
 			struct s_nlist *end;
 			struct s_nlist *sp;
 			unsigned dsize;
+			struct segt seg;
 
 			symp = NULL;
-			fread(&exp, sizeof(struct s_exec), 1, fi);
-			if (!goodmagic(exp.s_magic))	/* archive element not in  */
+			if (fread(&exp, sizeof(struct s_exec), 1, fi) != 1 || !goodmagic(exp.s_magic))	/* archive element not in  */
 				continue;		/* proper format - skip it */
 			if (swap_flg)
 				swaphdr(&exp);
 			o = (long) exp.s_imsize;
 			if ((exp.s_flag & 01) == 0)
 				o *= 2;
-			o += exp.s_segt;
+			sep_id = size_flg && (exp.s_magic == N_MAGIC3 || exp.s_magic == X_MAGIC3);
+			dsize = 0;		/* data and bss */
+			for (n = exp.s_segt / sizeof(seg); n > 0; n--) {
+				if (fread(&seg, sizeof(seg), 1, fi) != 1)
+					break;
+				if (swap_flg)
+					swab(&seg, &seg, sizeof(seg));
+				dsize += seg.sg_data;
+			}
 			fseek(fi, o, 1);
 			n = exp.s_syms / sizeof(struct s_nlist);
 			if (n == 0) {
 				fprintf(stderr, "nm: %s-- no name list\n", SELECT);
+				if (l_flg)
+					lines();
 				continue;
 			}
 			if ((exp.s_magic == S_MAGIC1 || exp.s_magic == S_MAGIC3 || exp.s_magic == S_MAGIC4) && size_flg) {
@@ -188,6 +196,8 @@ char **argv;
 				nlen = SHORTNAME;
 				if (sym.sn_name[0] & LONGBIT) {
 					nlen = sym.sn_name[0] & LONGMASK;
+					if (nlen == 0)
+						nlen++;
 					end = (struct s_nlist *)&sym.sn_name[nlen];
 					for (sp = &sym; ++sp < end; ) {
 						fread(sp, sizeof(struct s_nlist), 1, fi);
@@ -197,7 +207,9 @@ char **argv;
 				}
 				if (globl_flg && (sym.sn_type & N_EXT) == 0)
 					continue;
-				if (symp == NULL)
+				if (i + 1 > (unsigned)65535 / sizeof(struct s_nlist))
+					symp = NULL;
+				else if (symp == NULL)
 					symp = (struct s_nlist *)malloc(sizeof(struct s_nlist));
 				else
 					symp = (struct s_nlist *)realloc(symp, (i+1)*sizeof(struct s_nlist));
@@ -205,28 +217,35 @@ char **argv;
 					fprintf(stderr, "nm: out of memory on %s\n", fname);
 					exit(2);
 				}
-				if (nlen > SHORTNAME)
+				if (sym.sn_name[0] & LONGBIT)
 					savename(nlen);
 				symp[i++] = sym;
 			}
 			if (nosort_flg == 0) {
-				qsort(symp, i, sizeof(struct s_nlist), compare);
-				if (size_flg) {
-					dsize = datasize(fname);
+				if (size_flg) {		/* up to the next symbol, the last one of a part up to its end */
+					o = revsort_flg;
+					revsort_flg = 1;
+					qsort(symp, i, sizeof(struct s_nlist), compare);
+					revsort_flg = o;
+					o = exp.s_imsize - dsize;	/* the end of the code */
 					dsize += exp.s_bss;
 					for (n = 0; n < i; n++) {
-						if ((c = symp[n+1].sn_value - symp[n].sn_value) < 0)
-							c = -c;
-						if (sep_id && (symp[n+1].sn_type & N_CODE)) {
-							c = dsize - symp[n].sn_value;
-							sep_id = dsize = 0;
-						}
-						if (n == i - 1)
-							c = exp.s_imsize + exp.s_bss - symp[n].sn_value;
-						symp[n].sn_value = c;
+						if ((symp[n].sn_type & N_TYPE) == N_UNDF)
+							continue;	/* the size of a common stands there */
+						for (c = n + 1; c < i && (symp[c].sn_type & N_TYPE) == N_UNDF; c++)
+							;
+						if (c == i || (sep_id && (symp[n].sn_type & N_TYPE) != N_CODE && (symp[c].sn_type & N_TYPE) == N_CODE)) {
+							if (sep_id)
+								c = ((symp[n].sn_type & N_TYPE) == N_CODE ? (unsigned)o : dsize) - symp[n].sn_value;
+							else
+								c = exp.s_imsize + exp.s_bss - symp[n].sn_value;
+						} else
+							c = symp[c].sn_value - symp[n].sn_value;
+						symp[n].sn_value = (unsigned)c;
 					}
-					qsort(symp, i, sizeof(struct s_nlist), compare);
+					sep_id = 0;
 				}
+				qsort(symp, i, sizeof(struct s_nlist), compare);
 			}
 			if ((arch_flg || narg > 1) && prep_flg == 0)
 				printf("\n%s:\n", SELECT);
@@ -386,6 +405,10 @@ char **argv;
 						continue;
 					c = 'd';
 					break;
+
+				default:
+					c = '?';
+					break;
 				}
 				if (undef_flg && c != 'u')
 					continue;
@@ -406,25 +429,34 @@ char **argv;
 			if (symp)
 				free((char *)symp);
 			namoff = 0;
+			if (l_flg)
+				lines();
 		} while (arch_flg && nextel(fi));
-		if (l_flg) {
-			register i;
-			struct v_lines line;
-
-			if (exp.s_lines == 0)
-				fprintf(stderr, "nm:%s -- no line table\n", fname);
-			else for (i = 0; i < exp.s_lines; i++) {
-				if (fread(&line, sizeof(line), 1, fi) != 1) {
-					fprintf(stderr, "WARNING: Premature EOF. %s Missing %d line entries\n", fname, exp.s_lines - i + 1);
-					break;
-				}
-				printf(line.l_addr & 0xffff0000 ? "%08lx" : "    %04x", line.l_addr);
-				printf("\t %u\n", line.l_num);
-			}
-		}
 		fclose(fi);
 	}
 	exit(0);
+}
+
+/* -l: the line table, behind the symbols */
+lines()
+{
+	register i;
+	struct v_lines line;
+
+	if (exp.s_lines == 0) {
+		fprintf(stderr, "nm:%s -- no line table\n", SELECT);
+		return;
+	}
+	for (i = 0; i < exp.s_lines; i++) {
+		if (fread(&line, sizeof(line), 1, fi) != 1) {
+			fprintf(stderr, "WARNING: Premature EOF. %s Missing %d line entries\n", SELECT, exp.s_lines - i);
+			return;
+		}
+		if (swap_flg)
+			swab(&line, &line, sizeof(line));
+		printf(line.l_addr & 0xffff0000 ? "%08lx" : "    %04x", line.l_addr);
+		printf("\t %u\n", line.l_num);
+	}
 }
 
 compare(p1, p2)
@@ -436,9 +468,9 @@ struct s_nlist *p1, *p2;
 	int x;
 
 	if (sep_id) {
-		if ((p1->sn_type & N_CODE) && (p2->sn_type & N_CODE) == 0)
+		if ((p1->sn_type & N_TYPE) == N_CODE && (p2->sn_type & N_TYPE) != N_CODE)
 			return(revsort_flg);
-		if ((p2->sn_type & N_CODE) && (p1->sn_type & N_CODE) == 0)
+		if ((p2->sn_type & N_TYPE) == N_CODE && (p1->sn_type & N_TYPE) != N_CODE)
 			return(-revsort_flg);
 	}
 	if (numsort_flg) {
@@ -485,6 +517,10 @@ char len;
 	register char *to, *from;
 	char n;
 
+	if (namoff + len > NAMES) {
+		fprintf(stderr, "%s: too many long names\n", progname);
+		exit(2);
+	}
 	n = len;
 	to = &names[namoff];
 	from = &sym.sn_name[1];
@@ -493,10 +529,6 @@ char len;
 	sym.sn_name[1] = namoff & 0377;
 	sym.sn_name[2] = namoff >> 8;
 	namoff += len;
-	if (namoff > NAMES) {
-		fprintf(stderr, "%s: too many long names\n", progname, fname);	/* sic: one argument too many */
-		exit(2);
-	}
 }
 
 nextel(af)
@@ -576,24 +608,4 @@ char *cp;
 	}
 	if (trunc)
 		printf("...");
-}
-
-/* the size of the data of the segments of a file (sic: the sum is not set to 0 first) */
-unsigned
-datasize(name)
-char *name;
-{
-	struct segt seg;
-	FILE *f;
-	int i;
-	unsigned sum;
-
-	f = fopen(name, "r");
-	fseek(f, (long)sizeof(struct s_exec), 0);
-	for (i = 1; i <= exp.s_segt / sizeof(struct segt); i++) {
-		fread(&seg, sizeof(struct segt), 1, f);
-		sum += seg.sg_data;
-	}
-	fclose(f);
-	return(sum);
 }
