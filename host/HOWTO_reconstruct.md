@@ -155,8 +155,10 @@ Economy (what costs context is the output of the tools, not the thinking):
 
 - **ISS-1** Every bug, oddity or dead code found becomes an issue of github.com/OlliL/ZEUS-WEGA while working. Title `ORIGIN/PROGRAM: ...`; labels: the origin `common`, `wega` or `zeus` (only ZEUS has it),
   `area:lib|toolchain|kernel|cmd`, `prog:NAME`. Body: what the program does, what it should do, the evidence.
-- **ISS-2** What is learned later goes into the issue. A source, a corpus or a finding names it as "issue #N".
+- **ISS-2** What is learned later goes into the issue. A source, a corpus or a finding names it as "issue #N". A text on GitHub says only what stays true: the commit and the branch, never the state of the moment
+  ("not pushed yet", "not merged"; owner 2026-12-28).
 - **ISS-3** Closed only when the source no longer has the fault, on both systems, in every program it names, its corpus shows it, and its line stands in `CHANGELOG.md` when a user can notice it (ISS-5; dead code and the like: none). Fixed for one system or some programs only: it stays open.
+- **ISS-10** An issue closed by a fix gets the label of its release, `version:3.3`; one left for ZEUS/WEGA 4.0 has `version:4.0` (owner 2026-12-28).
 - **ISS-5** What changes for a user: one short line in `CHANGELOG.md` under "New Features", "Changed Behaviour", "Fixed Bugs" (with its issue) or "Known Limitations".
 - **ISS-6** Its place: src/common, src/wega or src/zeus as its source ("(ZEUS only)", "(WEGA only)" in front for what an `#ifdef` makes); there cmd, lib, uts or etc; in the order of the alphabet. Issues as `#N`,
   then `host/tools/changelog_links.py`.
