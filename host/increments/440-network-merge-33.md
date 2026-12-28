@@ -37,8 +37,9 @@ active since 2026-12-28 on `zeus40`; three merges of `zeus33` are made (302; 304
    - [x] 2026-12-28: after 302 (its checkall green), before the fixes of 310: the large one. The Makefiles of the network take `cc` and `scc`. A fault of `cc`, `scc`, `ld` or `sld` that shows is reported at once, so that 3.3 can still mend it.
    - [x] (2026-12-28) after 304, 308 and 306 without its step 1 (`0d3fdb624`); that step, the odd forms, comes with a merge of its own
    - [x] (2026-12-28) 306 finished (its step 1; `1baa7c59a`)
-   - [ ] in 310, after the libraries and the kernel
-   - [ ] in 310, after the tool chain
+   - [ ] in 310, after the compiler: the two ways around #760 in the network go; the network is built by the mended compiler
+   - [ ] in 310, after the libraries
+   - [ ] in 310, after the kernel: then both kernels with the network in MAME, one after the other
    - [ ] in 310, after the commands
    - [ ] after 350: the last one; then steps 3 to 5
 2. [ ] After the first merge: the compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
@@ -57,6 +58,7 @@ active since 2026-12-28 on `zeus40`; three merges of `zeus33` are made (302; 304
 ## Not part of it
 
 New functions of the network.
+- 2026-12-28 (owner): 310 on `zeus33` goes compiler, libraries, kernel, commands; after each of the four a merge into `zeus40`.
 
 ## Log
 
