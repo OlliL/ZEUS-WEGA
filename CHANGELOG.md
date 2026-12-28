@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `6da48647a`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `db41a1dfd`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -171,7 +171,7 @@ Against the 3.21 update.
 - **libc**: `printf` prints the sign of a negative number only where one is printed; before, a `-` could appear in front of `%s` or `%c` ([#543](https://github.com/OlliL/ZEUS-WEGA/issues/543)).
 - **libc**: `malloc` keeps off memory another part of the program has taken with `sbrk` ([#561](https://github.com/OlliL/ZEUS-WEGA/issues/561)).
 - **libc**: `libc.a` is an ordinary archive of `ar`, also in its fill byte ([#171](https://github.com/OlliL/ZEUS-WEGA/issues/171)).
-- **libcisam**: closing a file frees that file, whichever was used last ([#19](https://github.com/OlliL/ZEUS-WEGA/issues/19)); `isperror` has the texts of `EFNAME` and `ENOLOK` ([#20](https://github.com/OlliL/ZEUS-WEGA/issues/20)); no byte 0 in the message of a fatal error ([#18](https://github.com/OlliL/ZEUS-WEGA/issues/18)).
+- **libcisam**: `isperror` has the texts of `EFNAME` and `ENOLOK` ([#20](https://github.com/OlliL/ZEUS-WEGA/issues/20)); no byte 0 in the message of a fatal error ([#18](https://github.com/OlliL/ZEUS-WEGA/issues/18)). Nothing changes in use: [#19](https://github.com/OlliL/ZEUS-WEGA/issues/19).
 - **libcurses**: `scanw`, `wscanw` store all items, not only the first ([#602](https://github.com/OlliL/ZEUS-WEGA/issues/602)); programs with `mvscanw`, `mvwscanw` link ([#603](https://github.com/OlliL/ZEUS-WEGA/issues/603)); `delch` draws the rest of the line at the next refresh ([#601](https://github.com/OlliL/ZEUS-WEGA/issues/601)); `unctrl` of `curses(3)` is in `curses.h` ([#781](https://github.com/OlliL/ZEUS-WEGA/issues/781)).
 - **libdm**: programs link again ([#605](https://github.com/OlliL/ZEUS-WEGA/issues/605)); `read` from the terminal stores bytes, not words ([#607](https://github.com/OlliL/ZEUS-WEGA/issues/607)), and works segmented ([#606](https://github.com/OlliL/ZEUS-WEGA/issues/606)); `symscan` compares long names, not only their length ([#608](https://github.com/OlliL/ZEUS-WEGA/issues/608)).
 - **libm** `exp`: works up to 709.78, before to 709 ([#51](https://github.com/OlliL/ZEUS-WEGA/issues/51)).
