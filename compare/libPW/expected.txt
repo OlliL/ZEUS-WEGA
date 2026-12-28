@@ -1,0 +1,251 @@
+== files_cc
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 sh: exit=0
+ fatal -1
+ Ffunc <said>
+ fatal message -7
+ Ffunc 1
+ Ffunc <said>
+ Ffile -7
+ msgs 0
+ longret from fatal
+ jump 0
+ xcreat 1
+ xwrite 5
+ xopen 1
+ fdfopen <text
+ >
+ xopen missing -1
+ xcreat no directory -1
+ xpipe 0
+ xwrite closed -1
+ opens 0
+ xlink 0
+ the link 0
+ xlink there -1
+ xunlink 0
+ xunlink missing -1
+ rename 0
+ renamed 0
+ old name -1
+ links 0
+ issue #778: userdir <Anna>, not </z/anna>
+ userdir none 1
+ username <anna>
+ username none <55>
+ users 0
+ logname <anna>
+ login 0
+ curdir 0
+ curdir is pwd 0
+ curdir </usr/lib>
+ still there 0
+ dir 0
+ xalloc takes the free block 1
+ xalloc <second>
+ memory 0
+ lockit 0
+ its pid 1
+ unlockit wrong -1
+ unlockit 0
+ lock gone -1
+ lock 0
+ regcmp 1
+ regex <, room 412>
+ $0 <anna>
+ __loc1 <user=anna, room 412>
+ regex ^ < user=anna, room 412>
+ regex none 1
+ regex $ 1
+ {3} <412>
+ regcmp wrong 1
+ match 0
+ two values <ann>
+ two values <a>
+ two 0
+ result: 0 wrong
+ -- stderr
+ ERROR: said
+ ERROR [name]: said
+ ERROR: `nosuch' nonexistent (ut4)
+ ERROR: directory `no' nonexistent (ut1)
+ ERROR: `no/such' nonexistent (ut4)
+ ERROR: errno = 9, function = `xwrite' (ut11)
+ ERROR: can't link `b' to `a' (111)
+ ERROR: `b' nonexistent (ut4)
+host 3: exit=0
+file 644 files.c as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:0:The Root:/:/bin/csh
+ anna::7:3:Anna:/z/anna:/bin/csh
+== files_scc
+host 0: exit=0
+step 1 /bin/scc: exit=0
+step 2 sh: exit=0
+ fatal -1
+ Ffunc <said>
+ fatal message -7
+ Ffunc 1
+ Ffunc <said>
+ Ffile -7
+ msgs 0
+ longret from fatal
+ jump 0
+ xcreat 1
+ xwrite 5
+ xopen 1
+ fdfopen <text
+ >
+ xopen missing -1
+ xcreat no directory -1
+ xpipe 0
+ xwrite closed -1
+ opens 0
+ xlink 0
+ the link 0
+ issue #779: links: status 11
+ issue #778: userdir <Anna>, not </z/anna>
+ userdir none 1
+ username <anna>
+ username none <55>
+ users 0
+ issue #779: login: status 11
+ curdir 0
+ curdir is pwd 0
+ curdir </usr/lib>
+ still there 0
+ dir 0
+ xalloc takes the free block 1
+ xalloc <second>
+ memory 0
+ issue #779: lock: status 11
+ regcmp 1
+ regex <, room 412>
+ $0 <anna>
+ __loc1 <user=anna, room 412>
+ regex ^ < user=anna, room 412>
+ regex none 1
+ regex $ 1
+ {3} <412>
+ regcmp wrong 1
+ match 0
+ issue #49: two: status 11
+ result: 0 wrong
+ -- stderr
+ ERROR: said
+ ERROR [name]: said
+ ERROR: `nosuch' nonexistent (ut4)
+ ERROR: directory `(null)' nonexistent (ut1)
+ ERROR: `no/such' nonexistent (ut4)
+ ERROR: errno = 9, function = `xwrite' (ut11)
+host 3: exit=0
+file 644 a links=2 empty
+file 644 b links=2 empty
+file 644 files.c as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:0:The Root:/:/bin/csh
+ anna::7:3:Anna:/z/anna:/bin/csh
+== strings_cc
+step 0 /bin/cc: exit=0
+ -- stderr
+ _index	 ld: /lib/libc.a(index.o): - warning: symbol redefined in archive
+step 1 sh: exit=0
+ any 1
+ any none 0
+ anystr 2
+ anystr none -1
+ balbrk 7
+ balbrk unmatched -1
+ balbrk nested 7
+ balbrk end 3
+ imatch 1
+ imatch no 0
+ index 3
+ index none -1
+ index again 1
+ verify 4
+ verify none -1
+ look 0
+ cat <one>
+ cat 3 <onetwothree>
+ cat 7 <1234567>
+ repeat <ababab>
+ repeat 0 <>
+ sname <who>
+ sname simple <who>
+ strend 3
+ trnslat <boNoNo>
+ repl <a+b+c>
+ zero 1
+ zeropad <00012 3>
+ dname </bin>
+ dname root </>
+ dname simple <.>
+ move <.abcdefg........>
+ move 2 <.abcdefg..xy....>
+ substr <cde>
+ substr all <def>
+ change 0
+ patoi 1234
+ patoi bad -1
+ patol 1234567
+ patol bad -1
+ satoi <abc>
+ satoi int 42
+ numbers 0
+ result: 0 wrong
+host 2: exit=0
+file 644 strings.c as given
+== strings_scc
+step 0 /bin/scc: exit=0
+ _index	 sld: /lib/slibc.a(index.o): - warning: symbol redefined in archive
+step 1 sh: exit=0
+ any 1
+ any none 0
+ anystr 2
+ anystr none -1
+ balbrk 7
+ balbrk unmatched -1
+ balbrk nested 7
+ balbrk end 3
+ imatch 1
+ imatch no 0
+ index 3
+ index none -1
+ index again 1
+ verify 4
+ verify none -1
+ look 0
+ cat <one>
+ cat 3 <onetwothree>
+ cat 7 <1234567>
+ repeat <ababab>
+ repeat 0 <>
+ sname <who>
+ sname simple <who>
+ strend 3
+ trnslat <boNoNo>
+ repl <a+b+c>
+ zero 1
+ zeropad <00012 3>
+ dname </bin>
+ dname root </>
+ dname simple <.>
+ move <.abcdefg........>
+ move 2 <.abcdefg..xy....>
+ substr <cde>
+ substr all <def>
+ change 0
+ patoi 1234
+ patoi bad -1
+ patol 1234567
+ patol bad -1
+ satoi <abc>
+ satoi int 42
+ numbers 0
+ result: 0 wrong
+host 2: exit=0
+file 644 strings.c as given

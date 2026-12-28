@@ -345,6 +345,7 @@ getopt
 libacu
 libm
 libmp
+libPW
 banner
 mesg
 pwck
