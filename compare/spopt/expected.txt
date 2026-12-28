@@ -214,23 +214,22 @@ file 644 00.p.s
  	ldk	r2,#10
  	ldir	@rr6,@rr4,r2
  	sub	r5,#20
- 	ldl	rr6,#_x
- 	ldl	rr2,_p
- 	ldk	r0,#10
- 	ldir	@rr2,@rr6,r0
- 	sub	r7,#20
+ 	ldl	rr2,#_x
+ 	ldl	rr4,_p
+ 	ldk	r6,#10
+ 	ldir	@rr4,@rr2,r6
+ 	sub	r3,#20
  	ldl	rr4,_p
  	ldl	rr6,#_x
  	ldk	r2,#10
  	ldir	@rr6,@rr4,r2
  	sub	r5,#20
- 	ldl	rr0,_q
- 	ldl	rr4,rr0
+ 	ldl	rr4,_q
  	ldl	rr6,#_sa+20
  	ldk	r2,#10
  	ldir	@rr6,@rr4,r2
  	sub	r5,#20
- 	ldl	rr2,rr0
+ 	ldl	rr2,_q
  	ldl	rr4,_p
  	ldk	r6,#10
  	ldir	@rr4,@rr2,r6
@@ -439,17 +438,18 @@ file 644 00.p.s
  	ldl	rr4,#L53
  	ldl	|_stkseg|(fp),rr4
  	ldl	rr6,#_x
- 	lda	rr2,|_stkseg+4|(fp)
- 	and	r2,#%7f00
+ 	lda	rr0,|_stkseg+4|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
  	ldk	r4,#10
  	ldir	@rr2,@rr6,r4
  	sub	r7,#20
- 	ldl	rr6,#_x
- 	ldl	|_stkseg+24|(fp),rr6
- 	ldl	rr2,#_ia
- 	ldl	|_stkseg+28|(fp),rr2
- 	ldl	rr4,#_im+8
- 	ldl	|_stkseg+32|(fp),rr4
+ 	ldl	rr2,#_x
+ 	ldl	|_stkseg+24|(fp),rr2
+ 	ldl	rr4,#_ia
+ 	ldl	|_stkseg+28|(fp),rr4
+ 	ldl	rr6,#_im+8
+ 	ldl	|_stkseg+32|(fp),rr6
  	ldl	rr0,#_g
  	ldl	|_stkseg+36|(fp),rr0
  	ldm	r4,L54,#4
@@ -3896,16 +3896,16 @@ file 644 00.p.s
  	sub	r5,#26
  	ldl	rr2,#_stkseg+~L1+92
  	add	r3,fp
- 	ld	r6,rr2(#6)
- 	sra	r6,#5
- 	and	r6,#7
- 	cp	r6,#8
+ 	ld	r4,rr2(#6)
+ 	sra	r4,#5
+ 	and	r4,#7
+ 	cp	r4,#8
  	jpr	ne,L10021
  	ldb	rl2,_stkseg+~L2+5(fp)
  	extsb	r2
- 	ldl	rr6,#_stkseg+~L1+82
- 	add	r7,fp
- 	ldb	rl3,rr6(r2)
+ 	ldl	rr4,#_stkseg+~L1+82
+ 	add	r5,fp
+ 	ldb	rl3,rr4(r2)
  	comb	rl3
  	extsb	r3
  	jpr	L10022
@@ -4530,8 +4530,9 @@ file 644 00.p.s
  	or	r7,@rr4
  	ld	@rr4,r7
  	ldl	rr6,rr10
- 	lda	rr2,|_stkseg|(fp)
- 	and	r2,#%7f00
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
  	ldk	r4,#13
  	ldir	@rr2,@rr6,r4
  	sub	r7,#26
@@ -5679,7 +5680,8 @@ file 644 01.p.s
  	sdal	rr4,r11
  	ldl	@rr2,rr4
  	ldl	rr6,_stkseg+~L2+16(fp)
- 	ldl	rr2,|_stkseg+~L1+92|(fp)
+ 	ldl	rr0,|_stkseg+~L1+92|(fp)
+ 	ldl	rr2,rr0
  	ldk	r4,#13
  	ldir	@rr2,@rr6,r4
  	sub	r7,#26
@@ -8875,16 +8877,16 @@ file 644 00.p.s
  	sub	r5,#26
  	ldl	rr2,#_stkseg+~L1+90
  	add	r3,fp
- 	ld	r6,rr2(#8)
- 	sra	r6,#7
- 	and	r6,#511
+ 	ld	r4,rr2(#8)
+ 	sra	r4,#7
+ 	and	r4,#511
  	ldk	r2,#0
- 	ld	r3,r6
- 	ldl	rr6,|_stkseg+~L1+18|(fp)
- 	ldl	rr0,@rr6
- 	and	r0,r2
- 	and	r1,r3
- 	testl	rr0
+ 	ld	r3,r4
+ 	ldl	rr4,|_stkseg+~L1+18|(fp)
+ 	ldl	rr6,@rr4
+ 	and	r6,r2
+ 	and	r7,r3
+ 	testl	rr6
  	jpr	ne,L63
  	ld	r2,|_stkseg+~L1+90|(fp)
  	or	r2,#-1
@@ -20832,12 +20834,12 @@ file 644 00.p.s
  	slal	rr4,#4
  	or	r5,_stkseg+~L1+86(fp)
  	ld	_stkseg+~L1+86(fp),r5
- 	ldl	rr6,_stkseg+~L2+16(fp)
- 	lda	rr2,|_stkseg|(fp)
- 	and	r2,#%7f00
+ 	ldl	rr2,_stkseg+~L2+16(fp)
+ 	lda	rr6,|_stkseg|(fp)
+ 	and	r6,#%7f00
  	ldk	r4,#13
- 	ldir	@rr2,@rr6,r4
- 	sub	r7,#26
+ 	ldir	@rr6,@rr2,r4
+ 	sub	r3,#26
  	ldl	rr2,#_stkseg+~L1+112
  	add	r3,fp
  	lda	rr6,|_stkseg+26|(fp)
@@ -21502,8 +21504,8 @@ file 644 00.p.s
  	add	r7,fp
  	lda	rr4,|_stkseg|(fp)
  	and	r4,#%7f00
- 	ldk	r2,#15
- 	ldir	@rr4,@rr6,r2
+ 	ldk	r0,#15
+ 	ldir	@rr4,@rr6,r0
  	sub	r7,#30
  	ldl	rr6,#2
  	ldl	_stkseg+~L1+444(fp),rr8
@@ -21519,8 +21521,8 @@ file 644 00.p.s
  	sub	r5,#6
  	ldl	rr2,#_gs
  	ldl	|_stkseg+6|(fp),rr2
- 	ldk	r6,#3
- 	ld	|_stkseg+10|(fp),r6
+ 	ldk	r4,#3
+ 	ld	|_stkseg+10|(fp),r4
  	ldl	rr2,#_gs
  	ldl	|_stkseg+12|(fp),rr2
  	ldl	_stkseg+~L1+444(fp),rr8
@@ -21774,10 +21776,11 @@ file 644 01.p.s
  	ldl	rr0,#_stkseg+~L1+402
  	add	r1,fp
  	ldl	rr4,rr0
- 	lda	rr6,|_stkseg|(fp)
- 	and	r6,#%7f00
- 	ldk	r2,#15
- 	ldir	@rr6,@rr4,r2
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr2,@rr4,r6
  	sub	r5,#30
  	ldl	rr6,#2
  	ldl	_stkseg+~L1+444(fp),rr8
@@ -21789,8 +21792,9 @@ file 644 01.p.s
  	ldl	rr2,_stkseg+~L1+-1275(fp)
  	ldl	_stkseg+~L1+440(fp),rr2
  	ldl	rr6,#_gb
- 	lda	rr2,|_stkseg|(fp)
- 	and	r2,#%7f00
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
  	ldk	r4,#3
  	ldir	@rr2,@rr6,r4
  	sub	r7,#6
@@ -22116,9 +22120,9 @@ file 644 00.p.s
  	ld	@rr4,r6
  	ldl	rr6,#_stkseg+~L1+392
  	add	r7,fp
- 	ldl	rr6,rr12
+ 	ldl	rr4,rr12
  	ldk	r0,#15
- 	ldir	@rr6,@rr6,r0
+ 	ldir	@rr4,@rr6,r0
  	sub	r7,#30
  	ld	r2,_gi
  	ld	|_stkseg+~L1+28|(fp),r2
@@ -24297,12 +24301,12 @@ file 644 00.p.s
  	sra	r2,#7
  	and	r2,#511
  	ld	|_stkseg+6|(fp),r2
- 	ldl	rr6,#_gb
- 	lda	rr4,|_stkseg+8|(fp)
- 	and	r4,#%7f00
+ 	ldl	rr4,#_gb
+ 	lda	rr6,|_stkseg+8|(fp)
+ 	and	r6,#%7f00
  	ldk	r2,#3
- 	ldir	@rr4,@rr6,r2
- 	sub	r7,#6
+ 	ldir	@rr6,@rr4,r2
+ 	sub	r5,#6
  	ldl	|_stkseg+14|(fp),rr8
  	callr	_fl
  	jpr	L64
@@ -29124,8 +29128,9 @@ file 644 00.p.s
  	jp	@rr4
  L93:
  	ldl	rr6,#_gb
- 	lda	rr2,|_stkseg|(fp)
- 	and	r2,#%7f00
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
  	ldk	r4,#3
  	ldir	@rr2,@rr6,r4
  	sub	r7,#6
@@ -29297,8 +29302,9 @@ file 644 00.p.s
  	ldl	rr2,|_stkseg+~L1+6|(fp)
  	ldl	_stkseg+~L1+152(fp),rr2
  	ldl	rr6,#_gb
- 	lda	rr2,|_stkseg|(fp)
- 	and	r2,#%7f00
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
  	ldk	r4,#3
  	ldir	@rr2,@rr6,r4
  	sub	r7,#6
@@ -34703,9 +34709,9 @@ file 644 01.p.s
  	ldl	rr2,#_stkseg+~L1+28
  	add	r3,fp
  	ldl	rr0,_gb
- 	ldl	rr2,rr0
+ 	ldl	rr4,rr0
  	ldk	r6,#3
- 	ldir	@rr2,@rr2,r6
+ 	ldir	@rr4,@rr2,r6
  	sub	r3,#6
  L62:
  	ldl	rr2,#_stkseg+~L1+120
@@ -34808,10 +34814,11 @@ file 644 01.p.s
  	ldl	_stkseg+~L1+158(fp),rr2
  	ldl	rr4,#_stkseg+~L1+120
  	add	r5,fp
- 	lda	rr6,|_stkseg|(fp)
- 	and	r6,#%7f00
- 	ldk	r2,#15
- 	ldir	@rr6,@rr4,r2
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr2,@rr4,r6
  	sub	r5,#30
  	ldl	rr2,#2
  	ldl	|_stkseg+30|(fp),rr2
@@ -38984,8 +38991,9 @@ file 644 00.p.s
  	jp	@rr4
  L84:
  	ldl	rr6,#_guu
- 	lda	rr2,_stkseg+~L1+136(fp)
- 	and	r2,#%7f00
+ 	lda	rr0,_stkseg+~L1+136(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
  	ldk	r4,#4
  	ldir	@rr2,@rr6,r4
  	sub	r7,#8
@@ -39171,8 +39179,9 @@ file 644 00.p.s
  	ld	L58,r2
  L98:
  	ldl	rr6,#_gb
- 	lda	rr2,|_stkseg|(fp)
- 	and	r2,#%7f00
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
  	ldk	r4,#3
  	ldir	@rr2,@rr6,r4
  	sub	r7,#6
@@ -40547,10 +40556,11 @@ file 644 00.p.s
  	ldl	_stkseg+~L1+150(fp),rr4
  	ldl	rr2,#_stkseg+~L1+112
  	add	r3,fp
- 	lda	rr6,|_stkseg|(fp)
- 	and	r6,#%7f00
- 	ldk	r4,#15
- 	ldir	@rr6,@rr2,r4
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr4,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr4,@rr2,r6
  	sub	r3,#30
  	callr	_f0
  	sla	r2,#2
@@ -41041,8 +41051,9 @@ file 644 00.p.s
  	testl	rr2
  	jpr	ne,L69
  	ldl	rr6,#_gb
- 	lda	rr2,|_stkseg|(fp)
- 	and	r2,#%7f00
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
  	ldk	r4,#3
  	ldir	@rr2,@rr6,r4
  	sub	r7,#6
@@ -43240,10 +43251,11 @@ file 644 01.p.s
  	jpr	uge,L54
  	ldl	rr4,#_stkseg+~L1+406
  	add	r5,fp
- 	lda	rr6,|_stkseg|(fp)
- 	and	r6,#%7f00
- 	ldk	r2,#15
- 	ldir	@rr6,@rr4,r2
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr2,@rr4,r6
  	sub	r5,#30
  	ldl	rr2,_stkseg+~L2+-1275(fp)
  	ldl	|_stkseg+30|(fp),rr2

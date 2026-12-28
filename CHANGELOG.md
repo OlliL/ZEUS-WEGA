@@ -34,6 +34,8 @@ Against 3.21.
 - **cas**: a big source with several sections no longer crashes it ([#54]).
 - **cc**, **scc**: "void function NAME cannot return value" names the function ([#501]); a pointer to a structure that is never defined no longer damages other data of the compiler ([#154]).
 - **cc**, **scc**: `t[i][(j = k)]`, an assignment inside the second index of an array, takes the right element ([#150]). The difference of an unsigned and an int constant is unsigned ([#187]); with `-O1` and more the constant 0x80000000L is no longer 0 ([#351]).
+- **cc**, **scc**: a structure can be assigned from a register pointer everywhere, as in `t[n] = *p`: no "rbusy: register to be made busy not found on rslist" any more ([#760]). `m = *m.p`, a structure assigned through its
+  own member, copies to the right place ([#785]).
 - **chkin**, **chkout**, **who -g**: a user or a group that is not in /etc/passwd or /etc/group no longer crashes them ([#510], [#547], [#548]).
 - **dcheck**: `-i` with ten numbers reports every inode once ([#549]).
 - **error**: the marks `e ---^---` and `E - ...` of the Pascal compiler are recognized ([#383]).
@@ -558,3 +560,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#760]: https://github.com/OlliL/ZEUS-WEGA/issues/760
 [#761]: https://github.com/OlliL/ZEUS-WEGA/issues/761
 [#764]: https://github.com/OlliL/ZEUS-WEGA/issues/764
+[#785]: https://github.com/OlliL/ZEUS-WEGA/issues/785

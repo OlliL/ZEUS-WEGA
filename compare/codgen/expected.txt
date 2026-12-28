@@ -93026,13 +93026,13 @@ step 3 codgen: exit=0
  	ldir	@r4,@r3,r2
  	sub	r3,#18
  /* 060 */
- 	ld	r4,#_x
+ 	ld	r2,#_x
  /* 060 */
- 	ld	r2,_p
+ 	ld	r3,_p
  /* 122 */
- 	ldk	r5,#9
- 	ldir	@r2,@r4,r5
- 	sub	r4,#18
+ 	ldk	r4,#9
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#18
  /* 122 */
  /* 060 */
  	ld	r3,_p
@@ -93043,19 +93043,19 @@ step 3 codgen: exit=0
  	sub	r3,#18
  /* 122 */
  /* 060 */
- 	ld	r5,_q
+ 	ld	r3,_q
  /* 076 */
- 	ld	r3,#_sa+18
+ 	ld	r4,#_sa+18
  	ldk	r2,#9
- 	ldir	@r3,@r5,r2
- 	sub	r5,#18
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#18
  /* 060 */
- 	ld	r2,r5
+ 	ld	r2,_q
  /* 060 */
- 	ld	r4,_p
+ 	ld	r3,_p
  /* 122 */
- 	ldk	r6,#9
- 	ldir	@r4,@r2,r6
+ 	ldk	r4,#9
+ 	ldir	@r3,@r2,r4
  	sub	r2,#18
  /* 108 */
  	ld	r2,_q
@@ -93376,26 +93376,26 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,#_x
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#9
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#18
  /* 060 */
- 	ld	r4,#_x
+ 	ld	r2,#_x
  /* 068 */
- 	ld	18(fp),r4
+ 	ld	18(fp),r2
  /* 060 */
- 	ld	r5,#_ia
+ 	ld	r3,#_ia
  /* 068 */
- 	ld	20(fp),r5
+ 	ld	20(fp),r3
  /* 060 */
- 	ld	r2,#_im+8
+ 	ld	r4,#_im+8
  /* 068 */
- 	ld	22(fp),r2
+ 	ld	22(fp),r4
  /* 060 */
- 	ld	r3,#_g
+ 	ld	r5,#_g
  /* 068 */
- 	ld	24(fp),r3
+ 	ld	24(fp),r5
  /* 071 */
  	ldm	r4,L54,#4
  	ldm	26(fp),r4,#4
@@ -94009,13 +94009,13 @@ step 7 codgen: exit=0
  	ldir	@r4,@r3,r2
  	sub	r3,#18
  /* 060 */
- 	ld	r4,#_x
+ 	ld	r2,#_x
  /* 060 */
- 	ld	r2,_p
+ 	ld	r3,_p
  /* 122 */
- 	ldk	r5,#9
- 	ldir	@r2,@r4,r5
- 	sub	r4,#18
+ 	ldk	r4,#9
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#18
  /* 122 */
  /* 060 */
  	ld	r3,_p
@@ -94026,19 +94026,19 @@ step 7 codgen: exit=0
  	sub	r3,#18
  /* 122 */
  /* 060 */
- 	ld	r5,_q
+ 	ld	r3,_q
  /* 076 */
- 	ld	r3,#_sa+18
+ 	ld	r4,#_sa+18
  	ldk	r2,#9
- 	ldir	@r3,@r5,r2
- 	sub	r5,#18
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#18
  /* 060 */
- 	ld	r2,r5
+ 	ld	r2,_q
  /* 060 */
- 	ld	r4,_p
+ 	ld	r3,_p
  /* 122 */
- 	ldk	r6,#9
- 	ldir	@r4,@r2,r6
+ 	ldk	r4,#9
+ 	ldir	@r3,@r2,r4
  	sub	r2,#18
  /* 108 */
  	ld	r2,_q
@@ -94369,26 +94369,26 @@ step 7 codgen: exit=0
  /* 060 */
  	ld	r4,#_x
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#9
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#18
  /* 060 */
- 	ld	r4,#_x
+ 	ld	r2,#_x
  /* 068 */
- 	ld	18(fp),r4
+ 	ld	18(fp),r2
  /* 060 */
- 	ld	r5,#_ia
+ 	ld	r3,#_ia
  /* 068 */
- 	ld	20(fp),r5
+ 	ld	20(fp),r3
  /* 060 */
- 	ld	r2,#_im+8
+ 	ld	r4,#_im+8
  /* 068 */
- 	ld	22(fp),r2
+ 	ld	22(fp),r4
  /* 060 */
- 	ld	r3,#_g
+ 	ld	r5,#_g
  /* 068 */
- 	ld	24(fp),r3
+ 	ld	24(fp),r5
  /* 071 */
  	ldm	r4,L54,#4
  	ldm	26(fp),r4,#4
@@ -99060,18 +99060,18 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r5,~L2+2(fp)
  /* 060 */
- 	ld	r2,fp
+ 	ld	r6,fp
  	ldk	r4,#13
- 	ldir	@r2,@r5,r4
+ 	ldir	@r6,@r5,r4
  	sub	r5,#26
  /* 091 */
- 	lda	r4,~L1+122(fp)
+ 	lda	r2,~L1+122(fp)
  /* 122 */
  /* 075 */
- 	lda	r2,26(fp)
- 	ldk	r5,#13
- 	ldir	@r2,@r4,r5
- 	sub	r4,#26
+ 	lda	r4,26(fp)
+ 	ldk	r3,#13
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#26
  /* 120 */
  	callr	_fs
  /* 060 */
@@ -105003,9 +105003,9 @@ step 7 codgen: exit=3
  	ldir	@r4,@r2,r3
  	sub	r2,#26
  /* 060 */
- 	ld	r5,~L2+2(fp)
+ 	ld	r2,~L2+2(fp)
  /* 066 */
- 	cpb	6(r5),#0
+ 	cpb	6(r2),#0
  	jpr	eq,L69
  	jpr	L67
  L69:
@@ -106651,9 +106651,9 @@ step 11 codgen: exit=3
  	ldir	@r4,@r2,r3
  	sub	r2,#26
  /* 060 */
- 	ld	r5,~L2+2(fp)
+ 	ld	r2,~L2+2(fp)
  /* 066 */
- 	cpb	6(r5),#0
+ 	cpb	6(r2),#0
  	jpr	eq,L69
  	jpr	L15001
  L69:
@@ -108302,9 +108302,9 @@ step 15 codgen: exit=3
  	ldir	@r4,@r2,r3
  	sub	r2,#26
  /* 060 */
- 	ld	r5,~L2+2(fp)
+ 	ld	r2,~L2+2(fp)
  /* 066 */
- 	cpb	6(r5),#0
+ 	cpb	6(r2),#0
  	jpr	eq,L69
  	jpr	L15001
  L69:
@@ -112829,21 +112829,21 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r2,~L1+24(fp)
  /* 060 */
- 	ld	r4,~L1+100(fp)
+ 	ld	r3,~L1+100(fp)
  /* 024 */
- 	sra	r4,#7
+ 	sra	r3,#7
  /* 089 */
- 	and	r4,#511
+ 	and	r3,#511
  /* 040 */
- 	ldk	r6,#0
- 	ld	r7,r4
+ 	ldk	r4,#0
+ 	ld	r5,r3
  /* 060 */
- 	ldl	rr4,@r2
+ 	ldl	rr6,@r2
  /* 117c*/
- 	ldl	rr0,rr4
- 	and	r0,r6
- 	and	r1,r7
- 	ldl	rr4,rr0
+ 	ldl	rr0,rr6
+ 	and	r0,r4
+ 	and	r1,r5
+ 	ldl	rr6,rr0
  	cpl	rr0,#0
  	jpr	eq,L65
  	jpr	L63
@@ -114796,22 +114796,22 @@ step 7 codgen: exit=3
  /* 060 */
  	ld	r2,~L1+24(fp)
  /* 060 */
- 	ld	r5,~L1+100(fp)
+ 	ld	r3,~L1+100(fp)
  /* 024 */
- 	sra	r5,#7
+ 	sra	r3,#7
  /* 089 */
- 	and	r5,#511
+ 	and	r3,#511
  /* 040 */
- 	ldk	r6,#0
- 	ld	r7,r5
+ 	ldk	r4,#0
+ 	ld	r5,r3
  /* 060 */
- 	ldl	rr0,@r2
+ 	ldl	rr6,@r2
  /* 117c*/
- 	ldl	rr2,rr0
- 	and	r2,r6
- 	and	r3,r7
- 	ldl	rr0,rr2
- 	cpl	rr2,#0
+ 	ldl	rr0,rr6
+ 	and	r0,r4
+ 	and	r1,r5
+ 	ldl	rr6,rr0
+ 	cpl	rr0,#0
  	jpr	eq,L65
  	jpr	L63
  L65:
@@ -116278,22 +116278,22 @@ step 11 codgen: exit=3
  /* 060 */
  	ld	r2,~L1+24(fp)
  /* 060 */
- 	ld	r5,~L1+100(fp)
+ 	ld	r3,~L1+100(fp)
  /* 024 */
- 	sra	r5,#7
+ 	sra	r3,#7
  /* 089 */
- 	and	r5,#511
+ 	and	r3,#511
  /* 040 */
- 	ldk	r6,#0
- 	ld	r7,r5
+ 	ldk	r4,#0
+ 	ld	r5,r3
  /* 060 */
- 	ldl	rr0,@r2
+ 	ldl	rr6,@r2
  /* 117c*/
- 	ldl	rr2,rr0
- 	and	r2,r6
- 	and	r3,r7
- 	ldl	rr0,rr2
- 	cpl	rr2,#0
+ 	ldl	rr0,rr6
+ 	and	r0,r4
+ 	and	r1,r5
+ 	ldl	rr6,rr0
+ 	cpl	rr0,#0
  	jpr	eq,L65
  	jpr	L63
  L65:
@@ -117794,22 +117794,22 @@ step 15 codgen: exit=3
  /* 060 */
  	ld	r2,~L1+24(fp)
  /* 060 */
- 	ld	r5,~L1+100(fp)
+ 	ld	r3,~L1+100(fp)
  /* 024 */
- 	sra	r5,#7
+ 	sra	r3,#7
  /* 089 */
- 	and	r5,#511
+ 	and	r3,#511
  /* 040 */
- 	ldk	r6,#0
- 	ld	r7,r5
+ 	ldk	r4,#0
+ 	ld	r5,r3
  /* 060 */
- 	ldl	rr0,@r2
+ 	ldl	rr6,@r2
  /* 117c*/
- 	ldl	rr2,rr0
- 	and	r2,r6
- 	and	r3,r7
- 	ldl	rr0,rr2
- 	cpl	rr2,#0
+ 	ldl	rr0,rr6
+ 	and	r0,r4
+ 	and	r1,r5
+ 	ldl	rr6,rr0
+ 	cpl	rr0,#0
  	jpr	eq,L65
  	jpr	L63
  L65:
@@ -119050,8 +119050,8 @@ step 3 codgen: exit=0
  	ldir	@r4,@r3,r2
  	sub	r3,#26
  /* 003 */
- 	ldl	rr4,#256
- 	ldl	~L1+24(fp),rr4
+ 	ldl	rr2,#256
+ 	ldl	~L1+24(fp),rr2
  L80:
  /* 060 */
  	ld	r2,~L1+20(fp)
@@ -122083,10 +122083,10 @@ step 3 codgen: exit=3
  	ld	r1,~L2+2(fp)
  /* 122 */
  /* 060 */
- 	ld	r1,r0
+ 	ld	r6,r0
  	ldk	r7,#13
- 	ldir	@r1,@r1,r7
- 	sub	r1,#26
+ 	ldir	@r1,@r6,r7
+ 	sub	r6,#26
  /* 060 */
  	ld	r3,~L1+8(fp)
  /* 060 */
@@ -123732,10 +123732,10 @@ step 7 codgen: exit=3
  	ld	r1,~L2+2(fp)
  /* 122 */
  /* 060 */
- 	ld	r1,r0
+ 	ld	r6,r0
  	ldk	r7,#13
- 	ldir	@r1,@r1,r7
- 	sub	r1,#26
+ 	ldir	@r1,@r6,r7
+ 	sub	r6,#26
  /* 060 */
  	ld	r2,~L1+8(fp)
  /* 060 */
@@ -125441,10 +125441,10 @@ step 11 codgen: exit=3
  	ld	r1,~L2+2(fp)
  /* 122 */
  /* 060 */
- 	ld	r1,r0
+ 	ld	r6,r0
  	ldk	r7,#13
- 	ldir	@r1,@r1,r7
- 	sub	r1,#26
+ 	ldir	@r1,@r6,r7
+ 	sub	r6,#26
  /* 060 */
  	ld	r2,~L1+8(fp)
  /* 060 */
@@ -127182,10 +127182,10 @@ step 15 codgen: exit=3
  	ld	r1,~L2+2(fp)
  /* 122 */
  /* 060 */
- 	ld	r1,r0
+ 	ld	r6,r0
  	ldk	r7,#13
- 	ldir	@r1,@r1,r7
- 	sub	r1,#26
+ 	ldir	@r1,@r6,r7
+ 	sub	r6,#26
  /* 060 */
  	ld	r2,~L1+8(fp)
  /* 060 */
@@ -140346,9 +140346,9 @@ step 3 codgen: exit=0
  	lda	r3,~L1+86(fp)
  /* 122 */
  /* 060 */
- 	ld	r4,fp
- 	ldk	r2,#13
- 	ldir	@r4,@r3,r2
+ 	ld	r5,fp
+ 	ldk	r4,#13
+ 	ldir	@r5,@r3,r4
  	sub	r3,#26
  /* 068 */
  	ld	26(fp),r14
@@ -143068,6 +143068,7162 @@ step 15 codgen: exit=3
 host 16: exit=0
 host 17: exit=0
 file 644 r_35.c as given
+== structreg1_c
+step 0 /bin/sh: exit=0
+step 1 /bin/sh: exit=0
+host 2: exit=0
+step 3 codgen: exit=0
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	16,	_x;
+ .comm	16,	_y;
+ .comm	64,	_t;
+ .comm	2,	_h;
+ .comm	2,	_k;
+ .comm	16,	_out;
+ .comm	12,	_m;
+ .comm	12,	_n;
+ L21:
+ 	.byte	%25,%73,%3d,%25,%64,%20,%0
+     .even
+ /*~~pr:*/
+ 	.code
+ 	_pr::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 060 */
+ 	ld	r7,#L21
+ /* 060 */
+ 	ld	r6,~L1+2(fp)
+ /* 060 */
+ 	ld	r5,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ L19:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _pr */
+ 
+ 	.data
+ 
+ /*~~stale:*/
+ 	.code
+ 	_stale::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r13,#1
+ /* 011 */
+ 	ld	r2,_t+16
+ 	ld	_k,r2
+ /* 060 */
+ 	ld	r3,r13
+ /* 024 */
+ 	sla	r3,#4
+ /* 088 */
+ 	add	r3,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r5,r14
+ 	ldk	r4,#8
+ 	ldir	@r3,@r5,r4
+ 	sub	r5,#16
+ /* 060 */
+ 	ld	r2,_t+16
+ 	jpr	L23
+ L23:
+ L10005:
+ 	ldm	r13,4(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ldm	4(fp),r13,#2
+ 	jpr	L10004
+ 
+ 	~L1 := 0
+ 	~L2 := 8
+ 
+ 	}	/* _stale */
+ 
+ 	.data
+ 
+ /*~~stal2:*/
+ 	.code
+ 	_stal2::
+ 	{
+ 
+ 	jpr	L10006
+ L10007:
+ /* 007 */
+ 	ld	r14,#_y
+ /* 011 */
+ 	ld	r2,_x
+ 	ld	_k,r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ /* 076 */
+ 	ld	r5,#_x
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,_x
+ /* 086 */
+ 	add	r2,_k
+ 	jpr	L25
+ L25:
+ L10008:
+ 	ld	r14,2(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10006:
+ 	dec	fp,#~L2
+ 	ld	2(fp),r14
+ 	jpr	L10007
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _stal2 */
+ 
+ 	.data
+ 
+ /*~~self:*/
+ 	.code
+ 	_self::
+ 	{
+ 
+ 	jpr	L10009
+ L10010:
+ /* 007 */
+ 	ld	_m,#_n
+ /* 007 */
+ 	ld	_n,#_m
+ /* 007 */
+ 	ld	_m+2,#1
+ /* 007 */
+ 	ld	_n+2,#2
+ /* 122 */
+ /* 060 */
+ 	ld	r3,_m
+ /* 076 */
+ 	ld	r4,#_m
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 060 */
+ 	ld	r2,_m
+ /* 094 */
+ 	ld	r5,2(r2)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 086 */
+ 	add	r5,_m+2
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L27
+ L27:
+ L10011:
+ 	inc	fp,#~L2
+ 	ret
+ L10009:
+ 	dec	fp,#~L2
+ 	jpr	L10010
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _self */
+ 
+ 	.data
+ 
+ /*~~byval:*/
+ 	.code
+ 	_byval::
+ 	{
+ 
+ 	jpr	L10012
+ L10013:
+ /* 094 */
+ 	ld	r3,r7
+ 	mult	rr2,#100
+ /* 041 */
+ /* 094 */
+ 	ld	r5,~L2+2(fp)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 086 */
+ 	add	r3,r5
+ /* 086 */
+ 	add	r3,~L2+18(fp)
+ /* 086 */
+ 	add	r3,~L2+16(fp)
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L29
+ L29:
+ L10014:
+ 	inc	fp,#~L2
+ 	ret
+ L10012:
+ 	dec	fp,#~L2
+ 	ld	@fp,r7
+ 	jpr	L10013
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _byval */
+ 
+ 	.data
+ 
+ /*~~arg:*/
+ 	.code
+ 	_arg::
+ 	{
+ 
+ 	jpr	L10015
+ L10016:
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r13,#1
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r2,_x
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r7,_k
+ /* 120 */
+ 	callr	_byval
+ /* 064 */
+ 	ld	~L1+4(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 091 */
+ 	lda	r2,2(r13)
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 091 */
+ 	lda	r7,1(r13)
+ /* 120 */
+ 	callr	_byval
+ /* 086 */
+ 	add	r2,~L1+4(fp)
+ 	jpr	L31
+ L31:
+ L10017:
+ 	ldm	r13,24(fp),#2
+ 	add	fp,#~L2
+ 	ret
+ L10015:
+ 	sub	fp,#~L2
+ 	ldm	24(fp),r13,#2
+ 	jpr	L10016
+ 
+ 	~L1 := 18
+ 	~L2 := 28
+ 
+ 	}	/* _arg */
+ 
+ 	.data
+ 
+ 	.bss
+ L34:	.=.+16
+ 	.data
+ /*~~ret:*/
+ 	.code
+ 	_ret::
+ 	{
+ 
+ 	jpr	L10018
+ L10019:
+ 	ld	r14,r7
+ /* 060 */
+ 	ld	r2,r14
+ 	jpr	L33
+ L33:
+ 	ld	r4,#L34
+ 	ld	r1,#8
+ 	ldir	@r4,@r2,r1
+ 	ld	r2,#L34
+ 	ld	r14,4(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10018:
+ 	dec	fp,#~L2
+ 	ld	4(fp),r14
+ 	jpr	L10019
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _ret */
+ 
+ 	.data
+ 
+ /*~~loop:*/
+ 	.code
+ 	_loop::
+ 	{
+ 
+ 	jpr	L10021
+ L10022:
+ /* 004 */
+ 	ldk	r13,#0
+ /* 009 */
+ 	ld	r14,_h
+ L39:
+ /* 066 */
+ 	cp	r14,#0
+ 	jpr	eq,L38
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 055 - threw opltype away */
+ /* 077 */
+ 	inc	r13,#1
+ L37:
+ /* 004 */
+ 	ldk	r14,#0
+ 	jpr	L39
+ L38:
+ /* 060 */
+ 	ld	r2,_t
+ 	jpr	L36
+ L36:
+ L10023:
+ 	ldm	r13,2(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10021:
+ 	dec	fp,#~L2
+ 	ldm	2(fp),r13,#2
+ 	jpr	L10022
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _loop */
+ 
+ 	.data
+ 
+ /*~~idx:*/
+ 	.code
+ 	_idx::
+ 	{
+ 
+ 	jpr	L10024
+ L10025:
+ /* 024 */
+ 	sla	r6,#4
+ /* 088 */
+ 	add	r6,#_t
+ /* 084 */
+ 	inc	r7,#1
+ /* 024 */
+ 	sla	r7,#4
+ /* 088 */
+ 	add	r7,#_t
+ /* 122 */
+ 	ldk	r2,#8
+ 	ldir	@r7,@r6,r2
+ 	sub	r6,#16
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ /* 084 */
+ 	inc	r2,#1
+ /* 024 */
+ 	sla	r2,#4
+ /* 060 */
+ 	ld	r3,_t(r2)
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L41
+ L41:
+ L10026:
+ 	inc	fp,#~L2
+ 	ret
+ L10024:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10025
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _idx */
+ 
+ 	.data
+ 
+ .comm	14,	_ff;
+ /*~~canon:*/
+ 	.code
+ 	_canon::
+ 	{
+ 
+ 	jpr	L10027
+ L10028:
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r13,#0
+ L47:
+ /* 049 */
+ 	cp	r13,#1
+ 	jpr	ge,L46
+ /* 091 */
+ 	lda	r2,6(r14)
+ /* 122 */
+ 	ldl	rr4,@r2
+ 	ldl	10(r14),rr4
+ L45:
+ /* 055 - threw opltype away */
+ /* 077 */
+ 	inc	r13,#1
+ 	jpr	L47
+ L46:
+ /* 060 */
+ 	ld	r2,12(r14)
+ 	jpr	L44
+ L44:
+ L10029:
+ 	ldm	r13,4(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10027:
+ 	dec	fp,#~L2
+ 	ldm	4(fp),r13,#2
+ 	jpr	L10028
+ 
+ 	~L1 := 0
+ 	~L2 := 8
+ 
+ 	}	/* _canon */
+ 
+ 	.data
+ 
+ /*~~two:*/
+ 	.code
+ 	_two::
+ 	{
+ 
+ 	jpr	L10030
+ L10031:
+ 	ld	r13,r6
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r12,#2
+ /* 060 */
+ 	ld	r2,r12
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 091 */
+ 	lda	r2,1(r12)
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r13
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 122 */
+ /* 060 */
+ 	ld	r3,r13
+ /* 075 */
+ 	lda	r4,16(r14)
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 094 */
+ 	ld	r3,_t+32
+ 	mult	rr2,#10
+ /* 041 */
+ /* 086 */
+ 	add	r3,_t+48
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L49
+ L49:
+ L10032:
+ 	ldm	r12,6(fp),#3
+ 	inc	fp,#~L2
+ 	ret
+ L10030:
+ 	dec	fp,#~L2
+ 	ldm	6(fp),r12,#3
+ 	jpr	L10031
+ 
+ 	~L1 := 0
+ 	~L2 := 12
+ 
+ 	}	/* _two */
+ 
+ 	.data
+ 
+ L55:
+ 	.byte	%73,%74,%61,%6c,%65,%0
+     .even
+ L56:
+ 	.byte	%6b,%0
+     .even
+ L57:
+ 	.byte	%73,%74,%61,%6c,%32,%0
+     .even
+ L58:
+ 	.byte	%73,%65,%6c,%66,%0
+     .even
+ L59:
+ 	.byte	%61,%72,%67,%0
+     .even
+ L60:
+ 	.byte	%72,%65,%74,%0
+     .even
+ L61:
+ 	.byte	%6c,%6f,%6f,%70,%0
+     .even
+ L62:
+ 	.byte	%69,%64,%78,%0
+     .even
+ L63:
+ 	.byte	%63,%61,%6e,%6f,%6e,%0
+     .even
+ L64:
+ 	.byte	%74,%77,%6f,%0
+     .even
+ L65:
+ 	.byte	%75,%31,%0
+     .even
+ L66:
+ 	.byte	%a,%0
+     .even
+ /*~~main:*/
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10033
+ L10034:
+ /* 007 */
+ 	ld	_x,#3
+ /* 007 */
+ 	ld	_y,#4
+ /* 005 */
+ 	clr	~L1(fp)
+ L54:
+ /* 049 */
+ 	cp	~L1(fp),#7
+ 	jpr	ge,L53
+ /* 060 */
+ 	ld	r2,~L1(fp)
+ /* 024 */
+ 	sla	r2,#1
+ /* 011 */
+ 	ld	r3,~L1(fp)
+ 	ld	_y+2(r2),r3
+ /* 060 */
+ 	ld	r2,~L1(fp)
+ /* 024 */
+ 	sla	r2,#1
+ /* 007 */
+ 	ld	_x+2(r2),r3
+ L52:
+ /* 055 - threw opltype away */
+ /* 077 */
+ 	inc	~L1(fp),#1
+ 	jpr	L54
+ L53:
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_x
+ /* 076 */
+ 	ld	r4,#_t
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_y
+ /* 076 */
+ 	ld	r4,#_t+16
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 005 */
+ 	clr	_k
+ /* 007 */
+ 	ld	_t+16,#9
+ /* 060 */
+ 	ld	r7,#_x
+ /* 120 */
+ 	callr	_stale
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L55
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L56
+ /* 060 */
+ 	ld	r6,_k
+ /* 120 */
+ 	callr	_pr
+ /* 120 */
+ 	callr	_stal2
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L57
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_x,#5
+ /* 120 */
+ 	callr	_self
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L58
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#_y
+ /* 120 */
+ 	callr	_arg
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L59
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#_y
+ /* 120 */
+ 	callr	_ret
+ /* 122 */
+ /* 075 */
+ 	lda	r4,~L1+2(fp)
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r6,~L1+2(fp)
+ /* 086 */
+ 	add	r6,~L1+16(fp)
+ /* 060 */
+ 	ld	r7,#L60
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_h,#_y
+ /* 120 */
+ 	callr	_loop
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L61
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_t+48,#8
+ /* 059 */
+ 	ldk	r7,#1
+ /* 059 */
+ 	ldk	r6,#3
+ /* 120 */
+ 	callr	_idx
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L62
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_ff+8,#77
+ /* 060 */
+ 	ld	r7,#_ff
+ /* 120 */
+ 	callr	_canon
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L63
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	~L1+18(fp),#1
+ /* 007 */
+ 	ld	_y,#6
+ /* 091 */
+ 	lda	r7,~L1+18(fp)
+ /* 060 */
+ 	ld	r6,#_y
+ /* 120 */
+ 	callr	_two
+ /* 064 */
+ 	ld	~L1+50(fp),r2
+ /* 060 */
+ 	ld	r7,#L64
+ /* 060 */
+ 	ld	r6,~L1+50(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L65
+ /* 060 */
+ 	ld	r6,~L1+34(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L66
+ /* 120 */
+ 	callr	_printf
+ /* 057 */
+ 	sub	r2,r2
+ 	jpr	L51
+ L51:
+ L10035:
+ 	add	fp,#~L2
+ 	ret
+ L10033:
+ 	sub	fp,#~L2
+ 	jpr	L10034
+ 
+ 	~L1 := 0
+ 	~L2 := 52
+ 
+ 	}	/* _main */
+ 
+ 	.data
+ 
+host 4: exit=0
+step 5 /bin/sh: exit=0
+host 6: exit=0
+step 7 codgen: exit=0
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	16,	_x;
+ .comm	16,	_y;
+ .comm	64,	_t;
+ .comm	2,	_h;
+ .comm	2,	_k;
+ .comm	16,	_out;
+ .comm	12,	_m;
+ .comm	12,	_n;
+ L21:
+ 	.byte	%25,%73,%3d,%25,%64,%20,%0
+     .even
+ /*~~pr:*/
+ 	.code
+ 	_pr::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 060 */
+ 	ld	r7,#L21
+ /* 060 */
+ 	ld	r6,~L1+2(fp)
+ /* 060 */
+ 	ld	r5,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ L19:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _pr */
+ 
+ 	.data
+ 
+ /*~~stale:*/
+ 	.code
+ 	_stale::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r13,#1
+ /* 011 */
+ 	ld	r2,_t+16
+ 	ld	_k,r2
+ /* 060 */
+ 	ld	r3,r13
+ /* 024 */
+ 	sla	r3,#4
+ /* 088 */
+ 	add	r3,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r5,r14
+ 	ldk	r4,#8
+ 	ldir	@r3,@r5,r4
+ 	sub	r5,#16
+ /* 060 */
+ 	ld	r2,_t+16
+ 	jpr	L23
+ L23:
+ L10005:
+ 	ldm	r13,4(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ldm	4(fp),r13,#2
+ 	jpr	L10004
+ 
+ 	~L1 := 0
+ 	~L2 := 8
+ 
+ 	}	/* _stale */
+ 
+ 	.data
+ 
+ /*~~stal2:*/
+ 	.code
+ 	_stal2::
+ 	{
+ 
+ 	jpr	L10006
+ L10007:
+ /* 007 */
+ 	ld	r14,#_y
+ /* 011 */
+ 	ld	r2,_x
+ 	ld	_k,r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ /* 060 */
+ 	ld	r5,_x
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,_x
+ /* 086 */
+ 	add	r2,_k
+ 	jpr	L25
+ L25:
+ L10008:
+ 	ld	r14,2(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10006:
+ 	dec	fp,#~L2
+ 	ld	2(fp),r14
+ 	jpr	L10007
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _stal2 */
+ 
+ 	.data
+ 
+ /*~~self:*/
+ 	.code
+ 	_self::
+ 	{
+ 
+ 	jpr	L10009
+ L10010:
+ /* 007 */
+ 	ld	_m,#_n
+ /* 007 */
+ 	ld	_n,#_m
+ /* 007 */
+ 	ld	_m+2,#1
+ /* 007 */
+ 	ld	_n+2,#2
+ /* 122 */
+ /* 060 */
+ 	ld	r3,_m
+ /* 060 */
+ 	ld	r4,_m
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 060 */
+ 	ld	r2,_m
+ /* 094 */
+ 	ld	r5,2(r2)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 086 */
+ 	add	r5,_m+2
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L27
+ L27:
+ L10011:
+ 	inc	fp,#~L2
+ 	ret
+ L10009:
+ 	dec	fp,#~L2
+ 	jpr	L10010
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _self */
+ 
+ 	.data
+ 
+ /*~~byval:*/
+ 	.code
+ 	_byval::
+ 	{
+ 
+ 	jpr	L10012
+ L10013:
+ /* 094 */
+ 	ld	r3,r7
+ 	mult	rr2,#100
+ /* 041 */
+ /* 094 */
+ 	ld	r5,~L2+2(fp)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 086 */
+ 	add	r3,r5
+ /* 086 */
+ 	add	r3,~L2+18(fp)
+ /* 086 */
+ 	add	r3,~L2+16(fp)
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L29
+ L29:
+ L10014:
+ 	inc	fp,#~L2
+ 	ret
+ L10012:
+ 	dec	fp,#~L2
+ 	ld	@fp,r7
+ 	jpr	L10013
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _byval */
+ 
+ 	.data
+ 
+ /*~~arg:*/
+ 	.code
+ 	_arg::
+ 	{
+ 
+ 	jpr	L10015
+ L10016:
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r13,#1
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r2,_x
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r7,_k
+ /* 120 */
+ 	callr	_byval
+ /* 064 */
+ 	ld	~L1+4(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 091 */
+ 	lda	r2,2(r13)
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 091 */
+ 	lda	r7,1(r13)
+ /* 120 */
+ 	callr	_byval
+ /* 086 */
+ 	add	r2,~L1+4(fp)
+ 	jpr	L31
+ L31:
+ L10017:
+ 	ldm	r13,24(fp),#2
+ 	add	fp,#~L2
+ 	ret
+ L10015:
+ 	sub	fp,#~L2
+ 	ldm	24(fp),r13,#2
+ 	jpr	L10016
+ 
+ 	~L1 := 18
+ 	~L2 := 28
+ 
+ 	}	/* _arg */
+ 
+ 	.data
+ 
+ 	.bss
+ L34:	.=.+16
+ 	.data
+ /*~~ret:*/
+ 	.code
+ 	_ret::
+ 	{
+ 
+ 	jpr	L10018
+ L10019:
+ 	ld	r14,r7
+ /* 060 */
+ 	ld	r2,r14
+ 	jpr	L33
+ L33:
+ 	ld	r4,#L34
+ 	ld	r1,#8
+ 	ldir	@r4,@r2,r1
+ 	ld	r2,#L34
+ 	ld	r14,4(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10018:
+ 	dec	fp,#~L2
+ 	ld	4(fp),r14
+ 	jpr	L10019
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _ret */
+ 
+ 	.data
+ 
+ /*~~loop:*/
+ 	.code
+ 	_loop::
+ 	{
+ 
+ 	jpr	L10021
+ L10022:
+ /* 004 */
+ 	ldk	r13,#0
+ /* 009 */
+ 	ld	r14,_h
+ L39:
+ /* 066 */
+ 	cp	r14,#0
+ 	jpr	eq,L38
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 104 */
+ 	inc	r13,#1
+ /* 004 */
+ 	ldk	r14,#0
+ 	jpr	L39
+ L38:
+ /* 060 */
+ 	ld	r2,_t
+ 	jpr	L36
+ L36:
+ L10023:
+ 	ldm	r13,2(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10021:
+ 	dec	fp,#~L2
+ 	ldm	2(fp),r13,#2
+ 	jpr	L10022
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _loop */
+ 
+ 	.data
+ 
+ /*~~idx:*/
+ 	.code
+ 	_idx::
+ 	{
+ 
+ 	jpr	L10024
+ L10025:
+ /* 024 */
+ 	sla	r6,#4
+ /* 088 */
+ 	add	r6,#_t
+ /* 084 */
+ 	inc	r7,#1
+ /* 024 */
+ 	sla	r7,#4
+ /* 088 */
+ 	add	r7,#_t
+ /* 122 */
+ 	ldk	r2,#8
+ 	ldir	@r7,@r6,r2
+ 	sub	r6,#16
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ /* 084 */
+ 	inc	r2,#1
+ /* 024 */
+ 	sla	r2,#4
+ /* 060 */
+ 	ld	r3,_t(r2)
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L41
+ L41:
+ L10026:
+ 	inc	fp,#~L2
+ 	ret
+ L10024:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10025
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _idx */
+ 
+ 	.data
+ 
+ .comm	14,	_ff;
+ /*~~canon:*/
+ 	.code
+ 	_canon::
+ 	{
+ 
+ 	jpr	L10027
+ L10028:
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r13,#0
+ L47:
+ /* 049 */
+ 	cp	r13,#1
+ 	jpr	ge,L46
+ /* 091 */
+ 	lda	r2,6(r14)
+ /* 122 */
+ 	ldl	rr4,@r2
+ 	ldl	10(r14),rr4
+ /* 104 */
+ 	inc	r13,#1
+ 	jpr	L47
+ L46:
+ /* 060 */
+ 	ld	r2,12(r14)
+ 	jpr	L44
+ L44:
+ L10029:
+ 	ldm	r13,4(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10027:
+ 	dec	fp,#~L2
+ 	ldm	4(fp),r13,#2
+ 	jpr	L10028
+ 
+ 	~L1 := 0
+ 	~L2 := 8
+ 
+ 	}	/* _canon */
+ 
+ 	.data
+ 
+ /*~~two:*/
+ 	.code
+ 	_two::
+ 	{
+ 
+ 	jpr	L10030
+ L10031:
+ 	ld	r13,r6
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r12,#2
+ /* 060 */
+ 	ld	r2,r12
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 091 */
+ 	lda	r2,1(r12)
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r13
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 122 */
+ /* 060 */
+ 	ld	r3,r13
+ /* 075 */
+ 	lda	r4,16(r14)
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 094 */
+ 	ld	r3,_t+32
+ 	mult	rr2,#10
+ /* 041 */
+ /* 086 */
+ 	add	r3,_t+48
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L49
+ L49:
+ L10032:
+ 	ldm	r12,6(fp),#3
+ 	inc	fp,#~L2
+ 	ret
+ L10030:
+ 	dec	fp,#~L2
+ 	ldm	6(fp),r12,#3
+ 	jpr	L10031
+ 
+ 	~L1 := 0
+ 	~L2 := 12
+ 
+ 	}	/* _two */
+ 
+ 	.data
+ 
+ L55:
+ 	.byte	%73,%74,%61,%6c,%65,%0
+     .even
+ L56:
+ 	.byte	%6b,%0
+     .even
+ L57:
+ 	.byte	%73,%74,%61,%6c,%32,%0
+     .even
+ L58:
+ 	.byte	%73,%65,%6c,%66,%0
+     .even
+ L59:
+ 	.byte	%61,%72,%67,%0
+     .even
+ L60:
+ 	.byte	%72,%65,%74,%0
+     .even
+ L61:
+ 	.byte	%6c,%6f,%6f,%70,%0
+     .even
+ L62:
+ 	.byte	%69,%64,%78,%0
+     .even
+ L63:
+ 	.byte	%63,%61,%6e,%6f,%6e,%0
+     .even
+ L64:
+ 	.byte	%74,%77,%6f,%0
+     .even
+ L65:
+ 	.byte	%75,%31,%0
+     .even
+ L66:
+ 	.byte	%a,%0
+     .even
+ /*~~main:*/
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10033
+ L10034:
+ /* 007 */
+ 	ld	_x,#3
+ /* 007 */
+ 	ld	_y,#4
+ /* 005 */
+ 	clr	~L1(fp)
+ L54:
+ /* 049 */
+ 	cp	~L1(fp),#7
+ 	jpr	ge,L53
+ /* 060 */
+ 	ld	r2,~L1(fp)
+ /* 024 */
+ 	sla	r2,#1
+ /* 011 */
+ 	ld	r3,~L1(fp)
+ 	ld	_y+2(r2),r3
+ /* 060 */
+ 	ld	r2,~L1(fp)
+ /* 024 */
+ 	sla	r2,#1
+ /* 011 */
+ 	ld	r4,~L1(fp)
+ 	ld	_x+2(r2),r4
+ /* 104 */
+ 	inc	~L1(fp),#1
+ 	jpr	L54
+ L53:
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_x
+ /* 076 */
+ 	ld	r4,#_t
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_y
+ /* 076 */
+ 	ld	r4,#_t+16
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 005 */
+ 	clr	_k
+ /* 007 */
+ 	ld	_t+16,#9
+ /* 060 */
+ 	ld	r7,#_x
+ /* 120 */
+ 	callr	_stale
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L55
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L56
+ /* 060 */
+ 	ld	r6,_k
+ /* 120 */
+ 	callr	_pr
+ /* 120 */
+ 	callr	_stal2
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L57
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_x,#5
+ /* 120 */
+ 	callr	_self
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L58
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#_y
+ /* 120 */
+ 	callr	_arg
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L59
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#_y
+ /* 120 */
+ 	callr	_ret
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+2(fp)
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r6,~L1+2(fp)
+ /* 086 */
+ 	add	r6,~L1+16(fp)
+ /* 060 */
+ 	ld	r7,#L60
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_h,#_y
+ /* 120 */
+ 	callr	_loop
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L61
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_t+48,#8
+ /* 059 */
+ 	ldk	r7,#1
+ /* 059 */
+ 	ldk	r6,#3
+ /* 120 */
+ 	callr	_idx
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L62
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_ff+8,#77
+ /* 060 */
+ 	ld	r7,#_ff
+ /* 120 */
+ 	callr	_canon
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L63
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	~L1+18(fp),#1
+ /* 007 */
+ 	ld	_y,#6
+ /* 091 */
+ 	lda	r7,~L1+18(fp)
+ /* 060 */
+ 	ld	r6,#_y
+ /* 120 */
+ 	callr	_two
+ /* 064 */
+ 	ld	~L1+50(fp),r2
+ /* 060 */
+ 	ld	r7,#L64
+ /* 060 */
+ 	ld	r6,~L1+50(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L65
+ /* 060 */
+ 	ld	r6,~L1+34(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L66
+ /* 120 */
+ 	callr	_printf
+ /* 057 */
+ 	sub	r2,r2
+ 	jpr	L51
+ L51:
+ L10035:
+ 	add	fp,#~L2
+ 	ret
+ L10033:
+ 	sub	fp,#~L2
+ 	jpr	L10034
+ 
+ 	~L1 := 0
+ 	~L2 := 52
+ 
+ 	}	/* _main */
+ 
+ 	.data
+ 
+host 8: exit=0
+step 9 /bin/sh: exit=0
+host 10: exit=0
+step 11 codgen: exit=0
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	16,	_x;
+ .comm	16,	_y;
+ .comm	64,	_t;
+ .comm	2,	_h;
+ .comm	2,	_k;
+ .comm	16,	_out;
+ .comm	12,	_m;
+ .comm	12,	_n;
+ L21:
+ 	.byte	%25,%73,%3d,%25,%64,%20,%0
+     .even
+ /*~~pr:*/
+ 	.code
+ 	_pr::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 060 */
+ 	ld	r7,#L21
+ /* 060 */
+ 	ld	r6,~L1+2(fp)
+ /* 060 */
+ 	ld	r5,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ L19:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _pr */
+ 
+ 	.data
+ 
+ /*~~stale:*/
+ 	.code
+ 	_stale::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ /* 004 */
+ 	ldk	r14,#1
+ /* 007 */
+ 	ld	@fp,#_t
+ /* 060 */
+ 	ld	r6,@fp
+ /* 084 */
+ 	inc	r6,#16
+ /* 007 */
+ 	ld	2(fp),r6
+ /* 060 */
+ 	ld	r6,2(fp)
+ /* 009 */
+ 	ld	r13,@r6
+ /* 060 */
+ 	ld	r6,r7
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,@fp
+ /* 122 */
+ 	ldk	r3,#8
+ 	ldir	@r2,@r6,r3
+ 	sub	r6,#16
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L23
+ L23:
+ /* rvstore */
+ 	ld	_k,r13
+ L10005:
+ 	ldm	r13,8(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ldm	8(fp),r13,#2
+ 	ld	~L1+12(fp),r7
+ 	jpr	L10004
+ 
+ 	~L1 := 4
+ 	~L2 := 12
+ 
+ 	}	/* _stale */
+ 
+ 	.data
+ 
+ /*~~stal2:*/
+ 	.code
+ 	_stal2::
+ 	{
+ 
+ 	jpr	L10006
+ L10007:
+ /* 007 */
+ 	ld	r14,#_y
+ /* 009 */
+ 	ld	r13,_x
+ /* 122 */
+ /* 060 */
+ 	ld	r3,r14
+ /* 060 */
+ 	ld	r4,_x
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 060 */
+ 	ld	r2,_x
+ /* 086 */
+ 	add	r2,r13
+ 	jpr	L25
+ L25:
+ /* rvstore */
+ 	ld	_k,r13
+ L10008:
+ 	ldm	r13,2(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10006:
+ 	dec	fp,#~L2
+ 	ldm	2(fp),r13,#2
+ 	jpr	L10007
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _stal2 */
+ 
+ 	.data
+ 
+ /*~~self:*/
+ 	.code
+ 	_self::
+ 	{
+ 
+ 	jpr	L10009
+ L10010:
+ /* 007 */
+ 	ld	@fp,#_m
+ /* 011 */
+ 	ld	r2,@fp
+ 	ld	2(fp),r2
+ /* 007 */
+ 	ld	4(fp),#_n
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 011 */
+ 	ld	r3,4(fp)
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 011 */
+ 	ld	r3,@fp
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,@fp
+ /* 007 */
+ 	ld	2(r2),#1
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 007 */
+ 	ld	2(r2),#2
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,_m
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 007 */
+ 	ld	6(fp),#_m
+ /* 060 */
+ 	ld	r2,6(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 094 */
+ 	ld	r5,2(r3)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 060 */
+ 	ld	r4,6(fp)
+ /* 086 */
+ 	add	r5,2(r4)
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L27
+ L27:
+ L10011:
+ 	inc	fp,#~L2
+ 	ret
+ L10009:
+ 	dec	fp,#~L2
+ 	jpr	L10010
+ 
+ 	~L1 := 8
+ 	~L2 := 10
+ 
+ 	}	/* _self */
+ 
+ 	.data
+ 
+ /*~~byval:*/
+ 	.code
+ 	_byval::
+ 	{
+ 
+ 	jpr	L10012
+ L10013:
+ /* 091 */
+ 	lda	r6,~L2+2(fp)
+ /* 007 */
+ 	ld	@fp,r6
+ /* 060 */
+ 	ld	r2,@fp
+ /* 094 */
+ 	ld	r5,@r2
+ 	mult	rr4,#10
+ /* 041 */
+ /* 094 */
+ 	ld	r3,r7
+ 	mult	rr2,#100
+ /* 041 */
+ /* 086 */
+ 	add	r3,r5
+ /* 086 */
+ 	add	r3,~L2+18(fp)
+ /* 060 */
+ 	ld	r2,@fp
+ /* 086 */
+ 	add	r3,14(r2)
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L29
+ L29:
+ L10014:
+ 	inc	fp,#~L2
+ 	ret
+ L10012:
+ 	dec	fp,#~L2
+ 	ld	~L1+0(fp),r7
+ 	jpr	L10013
+ 
+ 	~L1 := 2
+ 	~L2 := 6
+ 
+ 	}	/* _byval */
+ 
+ 	.data
+ 
+ /*~~arg:*/
+ 	.code
+ 	_arg::
+ 	{
+ 
+ 	jpr	L10015
+ L10016:
+ /* 004 */
+ 	ldk	r14,#1
+ /* 060 */
+ 	ld	r6,r14
+ /* 024 */
+ 	sla	r6,#4
+ /* 088 */
+ 	add	r6,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r3,fp
+ 	ldk	r2,#8
+ 	ldir	@r3,@r6,r2
+ 	sub	r6,#16
+ /* 060 */
+ 	ld	r2,_x
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r7,_k
+ /* 120 */
+ 	callr	_byval
+ /* 064 */
+ 	ld	~L1+4(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 091 */
+ 	lda	r2,2(r14)
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 091 */
+ 	lda	r7,1(r14)
+ /* 120 */
+ 	callr	_byval
+ /* 086 */
+ 	add	r2,~L1+4(fp)
+ 	jpr	L31
+ L31:
+ L10017:
+ 	ld	r14,24(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10015:
+ 	sub	fp,#~L2
+ 	ld	24(fp),r14
+ 	ld	~L1+26(fp),r7
+ 	jpr	L10016
+ 
+ 	~L1 := 18
+ 	~L2 := 26
+ 
+ 	}	/* _arg */
+ 
+ 	.data
+ 
+ 	.bss
+ L34:	.=.+16
+ 	.data
+ /*~~ret:*/
+ 	.code
+ 	_ret::
+ 	{
+ 
+ 	jpr	L10018
+ L10019:
+ /* 060 */
+ 	ld	r2,~L1+-1275(fp)
+ 	jpr	L33
+ L33:
+ 	ld	r4,#L34
+ 	ld	r1,#8
+ 	ldir	@r4,@r2,r1
+ 	ld	r2,#L34
+ 	inc	fp,#~L2
+ 	ret
+ L10018:
+ 	dec	fp,#~L2
+ 	ld	~L1+4(fp),r7
+ 	jpr	L10019
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _ret */
+ 
+ 	.data
+ 
+ /*~~loop:*/
+ 	.code
+ 	_loop::
+ 	{
+ 
+ 	jpr	L10021
+ L10022:
+ /* rvrestore */
+ 	ld	r14,~L1+-1275(fp)
+ /* rvrestore */
+ 	ld	r13,~L1+-1275(fp)
+ /* 004 */
+ 	ldk	r14,#0
+ /* 009 */
+ 	ld	r13,_h
+ L39:
+ /* 066 */
+ 	cp	r13,#0
+ 	jpr	eq,L38
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r13
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 104 */
+ 	inc	r14,#1
+ /* 004 */
+ 	ldk	r13,#0
+ 	jpr	L39
+ L38:
+ /* 060 */
+ 	ld	r2,_t
+ 	jpr	L36
+ L36:
+ L10023:
+ 	ldm	r13,2(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10021:
+ 	dec	fp,#~L2
+ 	ldm	2(fp),r13,#2
+ 	jpr	L10022
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _loop */
+ 
+ 	.data
+ 
+ /*~~idx:*/
+ 	.code
+ 	_idx::
+ 	{
+ 
+ 	jpr	L10024
+ L10025:
+ /* 007 */
+ 	ld	@fp,#_t
+ /* 084 */
+ 	inc	r7,#1
+ /* 024 */
+ 	sla	r7,#4
+ /* 088 */
+ 	add	r7,@fp
+ /* 007 */
+ 	ld	2(fp),r7
+ /* 024 */
+ 	sla	r6,#4
+ /* 088 */
+ 	add	r6,@fp
+ /* 060 */
+ 	ld	r7,2(fp)
+ /* 122 */
+ 	ldk	r2,#8
+ 	ldir	@r7,@r6,r2
+ 	sub	r6,#16
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L41
+ L41:
+ L10026:
+ 	inc	fp,#~L2
+ 	ret
+ L10024:
+ 	dec	fp,#~L2
+ 	ldl	~L1+0(fp),rr6
+ 	jpr	L10025
+ 
+ 	~L1 := 4
+ 	~L2 := 10
+ 
+ 	}	/* _idx */
+ 
+ 	.data
+ 
+ .comm	14,	_ff;
+ /*~~canon:*/
+ 	.code
+ 	_canon::
+ 	{
+ 
+ 	jpr	L10027
+ L10028:
+ /* rvrestore */
+ 	ld	r14,~L1+-1275(fp)
+ /* 004 */
+ 	ldk	r14,#0
+ L47:
+ /* 049 */
+ 	cp	r14,#1
+ 	jpr	ge,L46
+ /* 060 */
+ 	ld	r2,~L1+-1275(fp)
+ /* 084 */
+ 	inc	r2,#6
+ /* 060 */
+ 	ld	r3,~L1+-1275(fp)
+ /* 084 */
+ 	inc	r3,#10
+ /* 122 */
+ 	ldl	rr4,@r2
+ 	ldl	@r3,rr4
+ /* 104 */
+ 	inc	r14,#1
+ 	jpr	L47
+ L46:
+ /* 060 */
+ 	ld	r2,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r3,12(r2)
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L44
+ L44:
+ L10029:
+ 	ld	r14,4(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10027:
+ 	dec	fp,#~L2
+ 	ld	4(fp),r14
+ 	ld	~L1+6(fp),r7
+ 	jpr	L10028
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _canon */
+ 
+ 	.data
+ 
+ /*~~two:*/
+ 	.code
+ 	_two::
+ 	{
+ 
+ 	jpr	L10030
+ L10031:
+ /* 004 */
+ 	ldk	r14,#2
+ /* 007 */
+ 	ld	@fp,#_t
+ /* 060 */
+ 	ld	r2,r7
+ /* 060 */
+ 	ld	r3,r14
+ /* 024 */
+ 	sla	r3,#4
+ /* 088 */
+ 	add	r3,@fp
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r2,~L1+-1275(fp)
+ /* 091 */
+ 	lda	r3,1(r14)
+ /* 024 */
+ 	sla	r3,#4
+ /* 088 */
+ 	add	r3,@fp
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r2,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r3,~L1+-1275(fp)
+ /* 084 */
+ 	inc	r3,#16
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r2,@fp
+ /* 094 */
+ 	ld	r5,32(r2)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 060 */
+ 	ld	r4,@fp
+ /* 086 */
+ 	add	r5,48(r4)
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L49
+ L49:
+ L10032:
+ 	ld	r14,8(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10030:
+ 	dec	fp,#~L2
+ 	ld	8(fp),r14
+ 	ldl	~L1+10(fp),rr6
+ 	jpr	L10031
+ 
+ 	~L1 := 2
+ 	~L2 := 10
+ 
+ 	}	/* _two */
+ 
+ 	.data
+ 
+ L55:
+ 	.byte	%73,%74,%61,%6c,%65,%0
+     .even
+ L56:
+ 	.byte	%6b,%0
+     .even
+ L57:
+ 	.byte	%73,%74,%61,%6c,%32,%0
+     .even
+ L58:
+ 	.byte	%73,%65,%6c,%66,%0
+     .even
+ L59:
+ 	.byte	%61,%72,%67,%0
+     .even
+ L60:
+ 	.byte	%72,%65,%74,%0
+     .even
+ L61:
+ 	.byte	%6c,%6f,%6f,%70,%0
+     .even
+ L62:
+ 	.byte	%69,%64,%78,%0
+     .even
+ L63:
+ 	.byte	%63,%61,%6e,%6f,%6e,%0
+     .even
+ L64:
+ 	.byte	%74,%77,%6f,%0
+     .even
+ L65:
+ 	.byte	%75,%31,%0
+     .even
+ L66:
+ 	.byte	%a,%0
+     .even
+ /*~~main:*/
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10033
+ L10034:
+ /* rvrestore */
+ 	ld	r14,~L1+0(fp)
+ /* 007 */
+ 	ld	_x,#3
+ /* 007 */
+ 	ld	_y,#4
+ /* 004 */
+ 	ldk	r14,#0
+ L54:
+ /* 049 */
+ 	cp	r14,#7
+ 	jpr	ge,L53
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#1
+ /* 007 */
+ 	ld	@fp,r2
+ /* 060 */
+ 	ld	r2,@fp
+ /* 007 */
+ 	ld	_y+2(r2),r14
+ /* 060 */
+ 	ld	r2,@fp
+ /* 007 */
+ 	ld	_x+2(r2),r14
+ /* 104 */
+ 	inc	r14,#1
+ 	jpr	L54
+ L53:
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_x
+ /* 076 */
+ 	ld	r4,#_t
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_y
+ /* 076 */
+ 	ld	r4,#_t+16
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 005 */
+ 	clr	_k
+ /* 007 */
+ 	ld	_t+16,#9
+ /* 060 */
+ 	ld	r7,#_x
+ /* 120 */
+ 	callr	_stale
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L55
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L56
+ /* 060 */
+ 	ld	r6,_k
+ /* 120 */
+ 	callr	_pr
+ /* 120 */
+ 	callr	_stal2
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L57
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_x,#5
+ /* 120 */
+ 	callr	_self
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L58
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#_y
+ /* 120 */
+ 	callr	_arg
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L59
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#_y
+ /* 120 */
+ 	callr	_ret
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+2(fp)
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#16
+ /* 091 */
+ 	lda	r2,~L1+2(fp)
+ /* 007 */
+ 	ld	2(fp),r2
+ /* 060 */
+ 	ld	r3,2(fp)
+ /* 060 */
+ 	ld	r6,2(fp)
+ /* 060 */
+ 	ld	r7,@r6
+ /* 086 */
+ 	add	r7,14(r3)
+ /* rmove */
+ 	ld	r6,r7
+ /* 060 */
+ 	ld	r7,#L60
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_h,#_y
+ /* 120 */
+ 	callr	_loop
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L61
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_t+48,#8
+ /* 059 */
+ 	ldk	r7,#1
+ /* 059 */
+ 	ldk	r6,#3
+ /* 120 */
+ 	callr	_idx
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L62
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_ff+8,#77
+ /* 060 */
+ 	ld	r7,#_ff
+ /* 120 */
+ 	callr	_canon
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L63
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	~L1+18(fp),#1
+ /* 007 */
+ 	ld	_y,#6
+ /* 091 */
+ 	lda	r2,~L1+18(fp)
+ /* 007 */
+ 	ld	4(fp),r2
+ /* 060 */
+ 	ld	r7,4(fp)
+ /* 060 */
+ 	ld	r6,#_y
+ /* 120 */
+ 	callr	_two
+ /* 064 */
+ 	ld	~L1+50(fp),r2
+ /* 060 */
+ 	ld	r7,#L64
+ /* 060 */
+ 	ld	r6,~L1+50(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r6,4(fp)
+ /* 060 */
+ 	ld	r7,16(r6)
+ /* rmove */
+ 	ld	r6,r7
+ /* 060 */
+ 	ld	r7,#L65
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L66
+ /* 120 */
+ 	callr	_printf
+ /* 057 */
+ 	sub	r2,r2
+ 	jpr	L51
+ L51:
+ L10035:
+ 	ld	r14,58(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10033:
+ 	sub	fp,#~L2
+ 	ld	58(fp),r14
+ 	jpr	L10034
+ 
+ 	~L1 := 6
+ 	~L2 := 60
+ 
+ 	}	/* _main */
+ 
+ 	.data
+ 
+host 12: exit=0
+step 13 /bin/sh: exit=0
+host 14: exit=0
+step 15 codgen: exit=0
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	16,	_x;
+ .comm	16,	_y;
+ .comm	64,	_t;
+ .comm	2,	_h;
+ .comm	2,	_k;
+ .comm	16,	_out;
+ .comm	12,	_m;
+ .comm	12,	_n;
+ L21:
+ 	.byte	%25,%73,%3d,%25,%64,%20,%0
+     .even
+ /*~~pr:*/
+ 	.code
+ 	_pr::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 060 */
+ 	ld	r7,#L21
+ /* 060 */
+ 	ld	r6,~L1+2(fp)
+ /* 060 */
+ 	ld	r5,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ L19:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _pr */
+ 
+ 	.data
+ 
+ /*~~stale:*/
+ 	.code
+ 	_stale::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ /* 004 */
+ 	ldk	r14,#1
+ /* 007 */
+ 	ld	@fp,#_t
+ /* 060 */
+ 	ld	r6,@fp
+ /* 084 */
+ 	inc	r6,#16
+ /* 007 */
+ 	ld	2(fp),r6
+ /* 060 */
+ 	ld	r6,2(fp)
+ /* 009 */
+ 	ld	r13,@r6
+ /* 060 */
+ 	ld	r6,r7
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#4
+ /* 088 */
+ 	add	r2,@fp
+ /* 122 */
+ 	ldk	r3,#8
+ 	ldir	@r2,@r6,r3
+ 	sub	r6,#16
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L23
+ L23:
+ /* rvstore */
+ 	ld	_k,r13
+ L10005:
+ 	ldm	r13,8(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ldm	8(fp),r13,#2
+ 	ld	~L1+12(fp),r7
+ 	jpr	L10004
+ 
+ 	~L1 := 4
+ 	~L2 := 12
+ 
+ 	}	/* _stale */
+ 
+ 	.data
+ 
+ /*~~stal2:*/
+ 	.code
+ 	_stal2::
+ 	{
+ 
+ 	jpr	L10006
+ L10007:
+ /* 007 */
+ 	ld	r14,#_y
+ /* 009 */
+ 	ld	r13,_x
+ /* 122 */
+ /* 060 */
+ 	ld	r3,r14
+ /* 060 */
+ 	ld	r4,_x
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 060 */
+ 	ld	r2,_x
+ /* 086 */
+ 	add	r2,r13
+ 	jpr	L25
+ L25:
+ /* rvstore */
+ 	ld	_k,r13
+ L10008:
+ 	ldm	r13,2(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10006:
+ 	dec	fp,#~L2
+ 	ldm	2(fp),r13,#2
+ 	jpr	L10007
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _stal2 */
+ 
+ 	.data
+ 
+ /*~~self:*/
+ 	.code
+ 	_self::
+ 	{
+ 
+ 	jpr	L10009
+ L10010:
+ /* 007 */
+ 	ld	@fp,#_m
+ /* 011 */
+ 	ld	r2,@fp
+ 	ld	2(fp),r2
+ /* 007 */
+ 	ld	4(fp),#_n
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 011 */
+ 	ld	r3,4(fp)
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 011 */
+ 	ld	r3,@fp
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,@fp
+ /* 007 */
+ 	ld	2(r2),#1
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 007 */
+ 	ld	2(r2),#2
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,_m
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 007 */
+ 	ld	6(fp),#_m
+ /* 060 */
+ 	ld	r2,6(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 094 */
+ 	ld	r5,2(r3)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 060 */
+ 	ld	r4,6(fp)
+ /* 086 */
+ 	add	r5,2(r4)
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L27
+ L27:
+ L10011:
+ 	inc	fp,#~L2
+ 	ret
+ L10009:
+ 	dec	fp,#~L2
+ 	jpr	L10010
+ 
+ 	~L1 := 8
+ 	~L2 := 10
+ 
+ 	}	/* _self */
+ 
+ 	.data
+ 
+ /*~~byval:*/
+ 	.code
+ 	_byval::
+ 	{
+ 
+ 	jpr	L10012
+ L10013:
+ /* 091 */
+ 	lda	r6,~L2+2(fp)
+ /* 007 */
+ 	ld	@fp,r6
+ /* 060 */
+ 	ld	r2,@fp
+ /* 094 */
+ 	ld	r5,@r2
+ 	mult	rr4,#10
+ /* 041 */
+ /* 094 */
+ 	ld	r3,r7
+ 	mult	rr2,#100
+ /* 041 */
+ /* 086 */
+ 	add	r3,r5
+ /* 086 */
+ 	add	r3,~L2+18(fp)
+ /* 060 */
+ 	ld	r2,@fp
+ /* 086 */
+ 	add	r3,14(r2)
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L29
+ L29:
+ L10014:
+ 	inc	fp,#~L2
+ 	ret
+ L10012:
+ 	dec	fp,#~L2
+ 	ld	~L1+0(fp),r7
+ 	jpr	L10013
+ 
+ 	~L1 := 2
+ 	~L2 := 6
+ 
+ 	}	/* _byval */
+ 
+ 	.data
+ 
+ /*~~arg:*/
+ 	.code
+ 	_arg::
+ 	{
+ 
+ 	jpr	L10015
+ L10016:
+ /* 004 */
+ 	ldk	r14,#1
+ /* 060 */
+ 	ld	r6,r14
+ /* 024 */
+ 	sla	r6,#4
+ /* 088 */
+ 	add	r6,#_t
+ /* 122 */
+ /* 060 */
+ 	ld	r3,fp
+ 	ldk	r2,#8
+ 	ldir	@r3,@r6,r2
+ 	sub	r6,#16
+ /* 060 */
+ 	ld	r2,_x
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r7,_k
+ /* 120 */
+ 	callr	_byval
+ /* 064 */
+ 	ld	~L1+4(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 091 */
+ 	lda	r2,2(r14)
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 091 */
+ 	lda	r7,1(r14)
+ /* 120 */
+ 	callr	_byval
+ /* 086 */
+ 	add	r2,~L1+4(fp)
+ 	jpr	L31
+ L31:
+ L10017:
+ 	ld	r14,24(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10015:
+ 	sub	fp,#~L2
+ 	ld	24(fp),r14
+ 	ld	~L1+26(fp),r7
+ 	jpr	L10016
+ 
+ 	~L1 := 18
+ 	~L2 := 26
+ 
+ 	}	/* _arg */
+ 
+ 	.data
+ 
+ 	.bss
+ L34:	.=.+16
+ 	.data
+ /*~~ret:*/
+ 	.code
+ 	_ret::
+ 	{
+ 
+ 	jpr	L10018
+ L10019:
+ /* 060 */
+ 	ld	r2,~L1+-1275(fp)
+ 	jpr	L33
+ L33:
+ 	ld	r4,#L34
+ 	ld	r1,#8
+ 	ldir	@r4,@r2,r1
+ 	ld	r2,#L34
+ 	inc	fp,#~L2
+ 	ret
+ L10018:
+ 	dec	fp,#~L2
+ 	ld	~L1+4(fp),r7
+ 	jpr	L10019
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _ret */
+ 
+ 	.data
+ 
+ /*~~loop:*/
+ 	.code
+ 	_loop::
+ 	{
+ 
+ 	jpr	L10021
+ L10022:
+ /* rvrestore */
+ 	ld	r14,~L1+-1275(fp)
+ /* rvrestore */
+ 	ld	r13,~L1+-1275(fp)
+ /* rvrestore */
+ 	ld	r11,~L1+2(fp)
+ /* 004 */
+ 	ldk	r14,#0
+ /* 009 */
+ 	ld	r13,_h
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#4
+ /* 007 */
+ 	ld	r11,r2
+ /* 007 */
+ 	ld	r12,#_t
+ L39:
+ /* 066 */
+ 	cp	r13,#0
+ 	jpr	eq,L38
+ /* 060 */
+ 	ld	r2,r12
+ /* 086 */
+ 	add	r2,r11
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r13
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 104 */
+ 	inc	r14,#1
+ /* 104 */
+ 	inc	r11,#16
+ /* 004 */
+ 	ldk	r13,#0
+ 	jpr	L39
+ L38:
+ /* 060 */
+ 	ld	r2,_t
+ 	jpr	L36
+ L36:
+ L10023:
+ 	ldm	r11,6(fp),#4
+ 	inc	fp,#~L2
+ 	ret
+ L10021:
+ 	dec	fp,#~L2
+ 	ldm	6(fp),r11,#4
+ 	jpr	L10022
+ 
+ 	~L1 := 4
+ 	~L2 := 14
+ 
+ 	}	/* _loop */
+ 
+ 	.data
+ 
+ /*~~idx:*/
+ 	.code
+ 	_idx::
+ 	{
+ 
+ 	jpr	L10024
+ L10025:
+ /* 007 */
+ 	ld	@fp,#_t
+ /* 084 */
+ 	inc	r7,#1
+ /* 024 */
+ 	sla	r7,#4
+ /* 088 */
+ 	add	r7,@fp
+ /* 007 */
+ 	ld	2(fp),r7
+ /* 024 */
+ 	sla	r6,#4
+ /* 088 */
+ 	add	r6,@fp
+ /* 060 */
+ 	ld	r7,2(fp)
+ /* 122 */
+ 	ldk	r2,#8
+ 	ldir	@r7,@r6,r2
+ 	sub	r6,#16
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L41
+ L41:
+ L10026:
+ 	inc	fp,#~L2
+ 	ret
+ L10024:
+ 	dec	fp,#~L2
+ 	ldl	~L1+0(fp),rr6
+ 	jpr	L10025
+ 
+ 	~L1 := 4
+ 	~L2 := 10
+ 
+ 	}	/* _idx */
+ 
+ 	.data
+ 
+ .comm	14,	_ff;
+ /*~~canon:*/
+ 	.code
+ 	_canon::
+ 	{
+ 
+ 	jpr	L10027
+ L10028:
+ /* rvrestore */
+ 	ld	r14,~L1+-1275(fp)
+ /* 004 */
+ 	ldk	r14,#0
+ /* 084 */
+ 	inc	r7,#6
+ /* 060 */
+ 	ld	r6,~L1+-1275(fp)
+ /* 084 */
+ 	inc	r6,#10
+ /* 122 */
+ 	ldl	rr2,@r7
+ 	ldl	@r6,rr2
+ L47:
+ /* 049 */
+ 	cp	r14,#1
+ 	jpr	ge,L46
+ /* 104 */
+ 	inc	r14,#1
+ 	jpr	L47
+ L46:
+ /* 060 */
+ 	ld	r2,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r3,12(r2)
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L44
+ L44:
+ L10029:
+ 	ld	r14,4(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10027:
+ 	dec	fp,#~L2
+ 	ld	4(fp),r14
+ 	ld	~L1+6(fp),r7
+ 	jpr	L10028
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _canon */
+ 
+ 	.data
+ 
+ /*~~two:*/
+ 	.code
+ 	_two::
+ 	{
+ 
+ 	jpr	L10030
+ L10031:
+ /* 004 */
+ 	ldk	r14,#2
+ /* 007 */
+ 	ld	@fp,#_t
+ /* 060 */
+ 	ld	r2,r7
+ /* 060 */
+ 	ld	r3,r14
+ /* 024 */
+ 	sla	r3,#4
+ /* 088 */
+ 	add	r3,@fp
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r2,~L1+-1275(fp)
+ /* 091 */
+ 	lda	r3,1(r14)
+ /* 024 */
+ 	sla	r3,#4
+ /* 088 */
+ 	add	r3,@fp
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r2,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r3,~L1+-1275(fp)
+ /* 084 */
+ 	inc	r3,#16
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ /* 060 */
+ 	ld	r2,@fp
+ /* 094 */
+ 	ld	r5,32(r2)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 060 */
+ 	ld	r4,@fp
+ /* 086 */
+ 	add	r5,48(r4)
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L49
+ L49:
+ L10032:
+ 	ld	r14,8(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10030:
+ 	dec	fp,#~L2
+ 	ld	8(fp),r14
+ 	ldl	~L1+10(fp),rr6
+ 	jpr	L10031
+ 
+ 	~L1 := 2
+ 	~L2 := 10
+ 
+ 	}	/* _two */
+ 
+ 	.data
+ 
+ L55:
+ 	.byte	%73,%74,%61,%6c,%65,%0
+     .even
+ L56:
+ 	.byte	%6b,%0
+     .even
+ L57:
+ 	.byte	%73,%74,%61,%6c,%32,%0
+     .even
+ L58:
+ 	.byte	%73,%65,%6c,%66,%0
+     .even
+ L59:
+ 	.byte	%61,%72,%67,%0
+     .even
+ L60:
+ 	.byte	%72,%65,%74,%0
+     .even
+ L61:
+ 	.byte	%6c,%6f,%6f,%70,%0
+     .even
+ L62:
+ 	.byte	%69,%64,%78,%0
+     .even
+ L63:
+ 	.byte	%63,%61,%6e,%6f,%6e,%0
+     .even
+ L64:
+ 	.byte	%74,%77,%6f,%0
+     .even
+ L65:
+ 	.byte	%75,%31,%0
+     .even
+ L66:
+ 	.byte	%a,%0
+     .even
+ /*~~main:*/
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10033
+ L10034:
+ /* rvrestore */
+ 	ld	r14,~L1+0(fp)
+ /* rvrestore */
+ 	ld	r12,~L1+2(fp)
+ /* 007 */
+ 	ld	_x,#3
+ /* 007 */
+ 	ld	_y,#4
+ /* 004 */
+ 	ldk	r14,#0
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#1
+ /* 007 */
+ 	ld	r12,r2
+ /* 007 */
+ 	ld	r13,#_x+2
+ /* 007 */
+ 	ld	r11,#_y+2
+ L54:
+ /* 049 */
+ 	cp	r14,#7
+ 	jpr	ge,L53
+ /* 060 */
+ 	ld	r2,r11
+ /* 086 */
+ 	add	r2,r12
+ /* 007 */
+ 	ld	@r2,r14
+ /* 060 */
+ 	ld	r2,r13
+ /* 086 */
+ 	add	r2,r12
+ /* 007 */
+ 	ld	@r2,r14
+ /* 104 */
+ 	inc	r14,#1
+ /* 104 */
+ 	inc	r12,#2
+ 	jpr	L54
+ L53:
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_x
+ /* 076 */
+ 	ld	r4,#_t
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_y
+ /* 076 */
+ 	ld	r4,#_t+16
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 005 */
+ 	clr	_k
+ /* 007 */
+ 	ld	_t+16,#9
+ /* 060 */
+ 	ld	r7,#_x
+ /* 120 */
+ 	callr	_stale
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L55
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L56
+ /* 060 */
+ 	ld	r6,_k
+ /* 120 */
+ 	callr	_pr
+ /* 120 */
+ 	callr	_stal2
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L57
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_x,#5
+ /* 120 */
+ 	callr	_self
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L58
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#_y
+ /* 120 */
+ 	callr	_arg
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L59
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#_y
+ /* 120 */
+ 	callr	_ret
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+2(fp)
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#16
+ /* 091 */
+ 	lda	r2,~L1+2(fp)
+ /* 007 */
+ 	ld	6(fp),r2
+ /* 060 */
+ 	ld	r3,6(fp)
+ /* 060 */
+ 	ld	r6,6(fp)
+ /* 060 */
+ 	ld	r7,@r6
+ /* 086 */
+ 	add	r7,14(r3)
+ /* rmove */
+ 	ld	r6,r7
+ /* 060 */
+ 	ld	r7,#L60
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_h,#_y
+ /* 120 */
+ 	callr	_loop
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L61
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_t+48,#8
+ /* 059 */
+ 	ldk	r7,#1
+ /* 059 */
+ 	ldk	r6,#3
+ /* 120 */
+ 	callr	_idx
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L62
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	_ff+8,#77
+ /* 060 */
+ 	ld	r7,#_ff
+ /* 120 */
+ 	callr	_canon
+ /* 064 */
+ 	ld	~L1+18(fp),r2
+ /* 060 */
+ 	ld	r7,#L63
+ /* 060 */
+ 	ld	r6,~L1+18(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 007 */
+ 	ld	~L1+18(fp),#1
+ /* 007 */
+ 	ld	_y,#6
+ /* 091 */
+ 	lda	r2,~L1+18(fp)
+ /* 007 */
+ 	ld	8(fp),r2
+ /* 060 */
+ 	ld	r7,8(fp)
+ /* 060 */
+ 	ld	r6,#_y
+ /* 120 */
+ 	callr	_two
+ /* 064 */
+ 	ld	~L1+50(fp),r2
+ /* 060 */
+ 	ld	r7,#L64
+ /* 060 */
+ 	ld	r6,~L1+50(fp)
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r6,8(fp)
+ /* 060 */
+ 	ld	r7,16(r6)
+ /* rmove */
+ 	ld	r6,r7
+ /* 060 */
+ 	ld	r7,#L65
+ /* 120 */
+ 	callr	_pr
+ /* 060 */
+ 	ld	r7,#L66
+ /* 120 */
+ 	callr	_printf
+ /* 057 */
+ 	sub	r2,r2
+ 	jpr	L51
+ L51:
+ L10035:
+ 	ldm	r11,62(fp),#4
+ 	add	fp,#~L2
+ 	ret
+ L10033:
+ 	sub	fp,#~L2
+ 	ldm	62(fp),r11,#4
+ 	jpr	L10034
+ 
+ 	~L1 := 10
+ 	~L2 := 70
+ 
+ 	}	/* _main */
+ 
+ 	.data
+ 
+host 16: exit=0
+host 17: exit=0
+file 644 structreg1.c as given
+== structreg3_c
+step 0 /bin/sh: exit=0
+step 1 /bin/sh: exit=0
+host 2: exit=0
+step 3 codgen: exit=0
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	16,	_x;
+ .comm	2,	_h;
+ .comm	6,	_tt;
+ .comm	24,	_uu;
+     .even
+ _k::
+ 	.word	%5
+     .even
+ .comm	4,	_lg;
+ /*~~f:*/
+ 	.code
+ 	_f::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 060 */
+ 	ld	r6,~L2+2(fp)
+ /* 024 */
+ 	sla	r6,#1
+ /* 086 */
+ 	add	r7,r6
+ /* 094 */
+ 	ld	r3,~L2+16(fp)
+ 	mult	rr2,#3
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* 060 */
+ 	ld	r6,~L2+18(fp)
+ /* 024 */
+ 	sla	r6,#2
+ /* 086 */
+ 	add	r7,r6
+ /* 094 */
+ 	ld	r3,~L2+20(fp)
+ 	mult	rr2,#5
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* 094 */
+ 	ld	r3,~L2+22(fp)
+ 	mult	rr2,#6
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* rmove */
+ 	ld	r2,r7
+ 	jpr	L17
+ L17:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	ld	@fp,r7
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _f */
+ 
+ 	.data
+ 
+ /*~~g:*/
+ 	.code
+ 	_g::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ 	ld	~L1+6(fp),r7
+ /* 041 */
+ /* 094 */
+ 	ld	r3,r5
+ 	mult	rr2,#3
+ /* 041 */
+ /* 032 */
+ 	ldb	rl2,~L1+7(fp)
+ 	extsb	r2
+ /* 024 */
+ 	sla	r2,#1
+ /* 032 */
+ 	ldb	rl6,~L1+6(fp)
+ 	extsb	r6
+ /* 086 */
+ 	add	r6,r2
+ /* 086 */
+ 	add	r6,r3
+ /* 041 */
+ /* 060 */
+ 	ld	r2,~L2+4(fp)
+ /* 024 */
+ 	sla	r2,#2
+ /* 086 */
+ 	add	r6,r2
+ /* 094 */
+ 	ld	r3,~L2+8(fp)
+ 	mult	rr2,#5
+ /* 041 */
+ /* 086 */
+ 	add	r6,r3
+ /* rmove */
+ 	ld	r2,r6
+ 	jpr	L19
+ L19:
+ L10005:
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr4
+ 	jpr	L10004
+ 
+ 	~L1 := 0
+ 	~L2 := 10
+ 
+ 	}	/* _g */
+ 
+ 	.data
+ 
+ 	.bss
+ L22:	.=.+16
+ 	.data
+ /*~~mk:*/
+ 	.code
+ 	_mk::
+ 	{
+ 
+ 	jpr	L10006
+ L10007:
+ /* 007 */
+ 	ld	~L1+2(fp),r7
+ /* 084 */
+ 	inc	r7,#1
+ /* 007 */
+ 	ld	~L1+16(fp),r7
+ /* 091 */
+ 	lda	r2,~L1+2(fp)
+ 	jpr	L21
+ L21:
+ 	ld	r4,#L22
+ 	ld	r1,#8
+ 	ldir	@r4,@r2,r1
+ 	ld	r2,#L22
+ 	add	fp,#~L2
+ 	ret
+ L10006:
+ 	sub	fp,#~L2
+ 	ld	@fp,r7
+ 	jpr	L10007
+ 
+ 	~L1 := 0
+ 	~L2 := 20
+ 
+ 	}	/* _mk */
+ 
+ 	.data
+ 
+ /*~~add:*/
+ 	.code
+ 	_add::
+ 	{
+ 
+ 	jpr	L10009
+ L10010:
+ /* 086 */
+ 	add	r7,r6
+ /* rmove */
+ 	ld	r2,r7
+ 	jpr	L24
+ L24:
+ L10011:
+ 	inc	fp,#~L2
+ 	ret
+ L10009:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10010
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _add */
+ 
+ 	.data
+ 
+ /*~~t1:*/
+ 	.code
+ 	_t1::
+ 	{
+ 
+ 	jpr	L10012
+ L10013:
+ 	ld	r13,r6
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r12,#2
+ /* 060 */
+ 	ld	r7,_k
+ /* 060 */
+ 	ld	r6,r12
+ /* 120 */
+ 	callr	_add
+ /* 064 */
+ 	ld	~L1+6(fp),r2
+ /* 059 */
+ 	ldk	r7,#1
+ /* 059 */
+ 	ldk	r6,#2
+ /* 120 */
+ 	callr	_add
+ /* 064 */
+ 	ld	~L1+8(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r13
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,~L1+8(fp)
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 068 */
+ 	ld	18(fp),r12
+ /* 059 */
+ 	ldk	r3,#3
+ /* 068 */
+ 	ld	20(fp),r3
+ /* 060 */
+ 	ld	r7,_k
+ /* 120 */
+ 	callr	_f
+ /* 064 */
+ 	ld	~L1+10(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,r12
+ /* 086 */
+ 	add	r2,_k
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r2,~L1+6(fp)
+ /* 068 */
+ 	ld	18(fp),r2
+ /* 060 */
+ 	ld	r3,_k
+ /* 068 */
+ 	ld	20(fp),r3
+ /* 094 */
+ 	ld	r5,r12
+ 	mult	rr4,r3
+ /* 041 */
+ /* rmove */
+ 	ld	r7,r5
+ /* 120 */
+ 	callr	_f
+ /* 086 */
+ 	add	r2,~L1+10(fp)
+ 	jpr	L26
+ L26:
+ L10014:
+ 	ldm	r12,34(fp),#3
+ 	add	fp,#~L2
+ 	ret
+ L10012:
+ 	sub	fp,#~L2
+ 	ldm	34(fp),r12,#3
+ 	jpr	L10013
+ 
+ 	~L1 := 22
+ 	~L2 := 40
+ 
+ 	}	/* _t1 */
+ 
+ 	.data
+ 
+ /*~~t2:*/
+ 	.code
+ 	_t2::
+ 	{
+ 
+ 	jpr	L10015
+ L10016:
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r13,#1
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#1
+ /* 088 */
+ 	add	r2,#_tt
+ /* 122 */
+ 	ld	r3,@r14
+ 	ld	@r2,r3
+ /* 091 */
+ 	lda	r2,2(r14)
+ /* 091 */
+ 	lda	r3,1(r13)
+ /* 024 */
+ 	sla	r3,#1
+ /* 088 */
+ 	add	r3,#_tt
+ /* 122 */
+ 	ld	r4,@r2
+ 	ld	@r3,r4
+ /* 060 */
+ 	ld	r2,#_uu
+ /* 060 */
+ 	ld	r3,r13
+ /* 024 */
+ 	sla	r3,#3
+ /* 088 */
+ 	add	r3,#_uu
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,#_uu
+ /* 091 */
+ 	lda	r3,1(r13)
+ /* 024 */
+ 	sla	r3,#3
+ /* 088 */
+ 	add	r3,#_uu
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 091 */
+ 	lda	r2,1(r13)
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,#_uu
+ /* 122 */
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r3,#4
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#8
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#1
+ /* 088 */
+ 	add	r2,#_tt
+ /* 125 */
+ 	ld	r7,@r2
+ /* 039 */
+ 	ld	r5,_k
+ 	exts	rr4
+ /* 120 */
+ 	callr	_g
+ 	jpr	L28
+ L28:
+ L10017:
+ 	ldm	r13,12(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10015:
+ 	dec	fp,#~L2
+ 	ldm	12(fp),r13,#2
+ 	jpr	L10016
+ 
+ 	~L1 := 8
+ 	~L2 := 16
+ 
+ 	}	/* _t2 */
+ 
+ 	.data
+ 
+ /*~~t3:*/
+ 	.code
+ 	_t3::
+ 	{
+ 
+ 	jpr	L10018
+ L10019:
+ /* 004 */
+ 	ldk	r14,#0
+ L33:
+ /* 049 */
+ 	cp	r14,#2
+ 	jpr	ge,L32
+ /* 060 */
+ 	ld	r7,r14
+ /* 086 */
+ 	add	r7,_k
+ /* 120 */
+ 	callr	_mk
+ /* 091 */
+ 	lda	r3,~L1(fp)
+ /* 060 */
+ 	ld	r4,r14
+ /* 024 */
+ 	sla	r4,#4
+ /* 086 */
+ 	add	r3,r4
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ L31:
+ /* 055 - threw opltype away */
+ /* 077 */
+ 	inc	r14,#1
+ 	jpr	L33
+ L32:
+ /* 059 */
+ 	ldk	r7,#3
+ /* 120 */
+ 	callr	_mk
+ /* 123 */
+ /* 075 */
+ 	lda	r4,~L1+34(fp)
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ /* 122 */
+ /* 075 */
+ 	lda	r3,~L1+34(fp)
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 059 */
+ 	ldk	r2,#2
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 059 */
+ 	ldk	r2,#3
+ /* 068 */
+ 	ld	18(fp),r2
+ /* 059 */
+ 	ldk	r2,#4
+ /* 068 */
+ 	ld	20(fp),r2
+ /* 059 */
+ 	ldk	r7,#1
+ /* 120 */
+ 	callr	_f
+ /* 060 */
+ 	ld	r3,~L1(fp)
+ /* 086 */
+ 	add	r3,~L1+30(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L30
+ L30:
+ L10020:
+ 	ld	r14,72(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10018:
+ 	sub	fp,#~L2
+ 	ld	72(fp),r14
+ 	jpr	L10019
+ 
+ 	~L1 := 22
+ 	~L2 := 74
+ 
+ 	}	/* _t3 */
+ 
+ 	.data
+ 
+ /*~~t4:*/
+ 	.code
+ 	_t4::
+ 	{
+ 
+ 	jpr	L10021
+ L10022:
+ 	ld	r14,r7
+ /* 007 */
+ 	ld	~L1+2(fp),r14
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 077 */
+ 	inc	r14,#16
+ /* 077 */
+ 	inc	~L1+2(fp),#16
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ /* 124 */
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,@r4
+ 	jpr	L35
+ L35:
+ L10023:
+ 	ld	r14,6(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10021:
+ 	dec	fp,#~L2
+ 	ld	6(fp),r14
+ 	jpr	L10022
+ 
+ 	~L1 := 0
+ 	~L2 := 8
+ 
+ 	}	/* _t4 */
+ 
+ 	.data
+ 
+ /*~~t5:*/
+ 	.code
+ 	_t5::
+ 	{
+ 
+ 	jpr	L10024
+ L10025:
+ 	ld	r14,r7
+ /* 091 */
+ 	lda	r2,48(r14)
+ /* 007 */
+ 	ld	r13,r2
+ L40:
+ /* 050 */
+ 	cp	r14,r13
+ 	jpr	uge,L39
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_x
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 077 */
+ 	inc	r14,#16
+ L38:
+ 	jpr	L40
+ L39:
+ /* 060 */
+ 	ld	r2,-16(r13)
+ 	jpr	L37
+ L37:
+ L10026:
+ 	ldm	r13,4(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10024:
+ 	dec	fp,#~L2
+ 	ldm	4(fp),r13,#2
+ 	jpr	L10025
+ 
+ 	~L1 := 0
+ 	~L2 := 8
+ 
+ 	}	/* _t5 */
+ 
+ 	.data
+ 
+ /*~~t6:*/
+ 	.code
+ 	_t6::
+ 	{
+ 
+ 	jpr	L10027
+ L10028:
+ 	ld	r14,r7
+ /* 083 */
+ 	bit	r6,#0
+ 	jpr	eq,L10030
+ /* 059 */
+ 	ldk	r7,#2
+ 	jpr	L10031
+ L10030:
+ /* 059 */
+ 	ldk	r7,#1
+ L10031:
+ /* 024 */
+ 	sla	r7,#3
+ /* 088 */
+ 	add	r7,#_uu
+ /* 122 */
+ /* 060 */
+ 	ld	r2,r14
+ 	ldk	r6,#4
+ 	ldir	@r7,@r2,r6
+ 	sub	r2,#8
+ /* 011 */
+ 	ldl	rr2,_uu+16
+ 	ldl	_lg,rr2
+ /* 122 */
+ /* 060 */
+ 	ld	r5,r14
+ /* 076 */
+ 	ld	r6,#_uu+16
+ 	ldk	r4,#4
+ 	ldir	@r6,@r5,r4
+ 	sub	r5,#8
+ /* 041 */
+ /* 060 */
+ 	ld	r2,_lg+2
+ /* 086 */
+ 	add	r2,_uu+20
+ 	jpr	L42
+ L42:
+ L10029:
+ 	ld	r14,6(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10027:
+ 	dec	fp,#~L2
+ 	ld	6(fp),r14
+ 	ld	@fp,r6
+ 	jpr	L10028
+ 
+ 	~L1 := 0
+ 	~L2 := 8
+ 
+ 	}	/* _t6 */
+ 
+ 	.data
+ 
+ L49:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L50:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L51:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L52:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L53:
+ 	.byte	%25,%64,%20,%25,%64,%20,%0
+     .even
+ L54:
+ 	.byte	%25,%64,%a,%0
+     .even
+ /*~~main:*/
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10032
+ L10033:
+ /* 005 */
+ 	clr	~L1+64(fp)
+ L47:
+ /* 049 */
+ 	cp	~L1+64(fp),#4
+ 	jpr	ge,L46
+ /* 060 */
+ 	ld	r7,~L1+64(fp)
+ /* 120 */
+ 	callr	_mk
+ /* 091 */
+ 	lda	r3,~L1(fp)
+ /* 060 */
+ 	ld	r4,~L1+64(fp)
+ /* 024 */
+ 	sla	r4,#4
+ /* 086 */
+ 	add	r3,r4
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ L45:
+ /* 055 - threw opltype away */
+ /* 077 */
+ 	inc	~L1+64(fp),#1
+ 	jpr	L47
+ L46:
+ /* 059 */
+ 	ldk	r7,#9
+ /* 120 */
+ 	callr	_mk
+ /* 122 */
+ /* 076 */
+ 	ld	r4,#_x
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#16
+ /* 007 */
+ 	ldb	_tt,#1
+ /* 007 */
+ 	ldb	_tt+1,#2
+ /* 003 */
+ 	ldl	rr2,#7
+ 	ldl	_uu,rr2
+ /* 007 */
+ 	ld	_uu+4,#8
+ /* 007 */
+ 	ld	_uu+6,#9
+ /* 091 */
+ 	lda	r7,~L1(fp)
+ /* 091 */
+ 	lda	r6,~L1+16(fp)
+ /* 120 */
+ 	callr	_t1
+ /* 064 */
+ 	ld	~L1+66(fp),r2
+ /* 060 */
+ 	ld	r7,#L49
+ /* 060 */
+ 	ld	r6,~L1+66(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 060 */
+ 	ld	r7,#_tt
+ /* 120 */
+ 	callr	_t2
+ /* 064 */
+ 	ld	~L1+66(fp),r2
+ /* 060 */
+ 	ld	r7,#L50
+ /* 060 */
+ 	ld	r6,~L1+66(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_t3
+ /* 064 */
+ 	ld	~L1+66(fp),r2
+ /* 060 */
+ 	ld	r7,#L51
+ /* 060 */
+ 	ld	r6,~L1+66(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 091 */
+ 	lda	r7,~L1(fp)
+ /* 120 */
+ 	callr	_t4
+ /* 064 */
+ 	ld	~L1+66(fp),r2
+ /* 060 */
+ 	ld	r7,#L52
+ /* 060 */
+ 	ld	r6,~L1+66(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 091 */
+ 	lda	r7,~L1(fp)
+ /* 120 */
+ 	callr	_t5
+ /* 064 */
+ 	ld	~L1+66(fp),r2
+ /* 060 */
+ 	ld	r7,#L53
+ /* 060 */
+ 	ld	r6,~L1+66(fp)
+ /* 060 */
+ 	ld	r5,~L1+48(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 060 */
+ 	ld	r7,#_uu
+ /* 059 */
+ 	ldk	r6,#1
+ /* 120 */
+ 	callr	_t6
+ /* 064 */
+ 	ld	~L1+66(fp),r2
+ /* 060 */
+ 	ld	r7,#L54
+ /* 060 */
+ 	ld	r6,~L1+66(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 057 */
+ 	sub	r2,r2
+ 	jpr	L44
+ L44:
+ L10034:
+ 	add	fp,#~L2
+ 	ret
+ L10032:
+ 	sub	fp,#~L2
+ 	jpr	L10033
+ 
+ 	~L1 := 0
+ 	~L2 := 68
+ 
+ 	}	/* _main */
+ 
+ 	.data
+ 
+host 4: exit=0
+step 5 /bin/sh: exit=0
+host 6: exit=0
+step 7 codgen: exit=3
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	16,	_x;
+ .comm	2,	_h;
+ .comm	6,	_tt;
+ .comm	24,	_uu;
+     .even
+ _k::
+ 	.word	%5
+     .even
+ .comm	4,	_lg;
+ /*~~f:*/
+ 	.code
+ 	_f::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 060 */
+ 	ld	r6,~L2+2(fp)
+ /* 024 */
+ 	sla	r6,#1
+ /* 086 */
+ 	add	r7,r6
+ /* 094 */
+ 	ld	r3,~L2+16(fp)
+ 	mult	rr2,#3
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* 060 */
+ 	ld	r6,~L2+18(fp)
+ /* 024 */
+ 	sla	r6,#2
+ /* 086 */
+ 	add	r7,r6
+ /* 094 */
+ 	ld	r3,~L2+20(fp)
+ 	mult	rr2,#5
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* 094 */
+ 	ld	r3,~L2+22(fp)
+ 	mult	rr2,#6
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* rmove */
+ 	ld	r2,r7
+ 	jpr	L17
+ L17:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	ld	@fp,r7
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 4
+ 
+ 	}	/* _f */
+ 
+ 	.data
+ 
+ /*~~g:*/
+ 	.code
+ 	_g::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ 	ld	~L1+6(fp),r7
+ /* 041 */
+ /* 094 */
+ 	ld	r3,r5
+ 	mult	rr2,#3
+ /* 041 */
+ /* 032 */
+ 	ldb	rl2,~L1+7(fp)
+ 	extsb	r2
+ /* 024 */
+ 	sla	r2,#1
+ /* 032 */
+ 	ldb	rl6,~L1+6(fp)
+ 	extsb	r6
+ /* 086 */
+ 	add	r6,r2
+ /* 086 */
+ 	add	r6,r3
+ /* 041 */
+ /* 060 */
+ 	ld	r2,~L2+4(fp)
+ /* 024 */
+ 	sla	r2,#2
+ /* 086 */
+ 	add	r6,r2
+ /* 094 */
+ 	ld	r3,~L2+8(fp)
+ 	mult	rr2,#5
+ /* 041 */
+ /* 086 */
+ 	add	r6,r3
+ /* rmove */
+ 	ld	r2,r6
+ 	jpr	L19
+ L19:
+ L10005:
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr4
+ 	jpr	L10004
+ 
+ 	~L1 := 0
+ 	~L2 := 10
+ 
+ 	}	/* _g */
+ 
+ 	.data
+ 
+ 	.bss
+ L22:	.=.+16
+ 	.data
+ /*~~mk:*/
+ 	.code
+ 	_mk::
+ 	{
+ 
+ 	jpr	L10006
+ L10007:
+ /* 007 */
+ 	ld	~L1+2(fp),r7
+ /* 084 */
+ 	inc	r7,#1
+ /* 007 */
+ 	ld	~L1+16(fp),r7
+ /* 091 */
+ 	lda	r2,~L1+2(fp)
+ 	jpr	L21
+ L21:
+ 	ld	r4,#L22
+ 	ld	r1,#8
+ 	ldir	@r4,@r2,r1
+ 	ld	r2,#L22
+ 	add	fp,#~L2
+ 	ret
+ L10006:
+ 	sub	fp,#~L2
+ 	ld	@fp,r7
+ 	jpr	L10007
+ 
+ 	~L1 := 0
+ 	~L2 := 20
+ 
+ 	}	/* _mk */
+ 
+ 	.data
+ 
+ /*~~add:*/
+ 	.code
+ 	_add::
+ 	{
+ 
+ 	jpr	L10009
+ L10010:
+ /* 086 */
+ 	add	r7,r6
+ /* rmove */
+ 	ld	r2,r7
+ 	jpr	L24
+ L24:
+ L10011:
+ 	inc	fp,#~L2
+ 	ret
+ L10009:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10010
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _add */
+ 
+ 	.data
+ 
+ /*~~t1:*/
+ 	.code
+ 	_t1::
+ 	{
+ 
+ 	jpr	L10012
+ L10013:
+ 	ld	r13,r6
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r12,#2
+ /* 060 */
+ 	ld	r7,_k
+ /* 060 */
+ 	ld	r6,r12
+ /* 120 */
+ 	callr	_add
+ /* 064 */
+ 	ld	~L1+6(fp),r2
+ /* 059 */
+ 	ldk	r7,#1
+ /* 059 */
+ 	ldk	r6,#2
+ /* 120 */
+ 	callr	_add
+ /* 064 */
+ 	ld	~L1+8(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r13
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,~L1+8(fp)
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 068 */
+ 	ld	18(fp),r12
+ /* 059 */
+ 	ldk	r3,#3
+ /* 068 */
+ 	ld	20(fp),r3
+ /* 060 */
+ 	ld	r7,_k
+ /* 120 */
+ 	callr	_f
+ /* 064 */
+ 	ld	~L1+10(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,r12
+ /* 086 */
+ 	add	r2,_k
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r2,~L1+6(fp)
+ /* 068 */
+ 	ld	18(fp),r2
+ /* 060 */
+ 	ld	r3,_k
+ /* 068 */
+ 	ld	20(fp),r3
+ /* 094 */
+ 	ld	r5,r12
+ 	mult	rr4,r3
+ /* 041 */
+ /* rmove */
+ 	ld	r7,r5
+ /* 120 */
+ 	callr	_f
+ /* 086 */
+ 	add	r2,~L1+10(fp)
+ 	jpr	L26
+ L26:
+ L10014:
+ 	ldm	r12,34(fp),#3
+ 	add	fp,#~L2
+ 	ret
+ L10012:
+ 	sub	fp,#~L2
+ 	ldm	34(fp),r12,#3
+ 	jpr	L10013
+ 
+ 	~L1 := 22
+ 	~L2 := 40
+ 
+ 	}	/* _t1 */
+ 
+ 	.data
+ 
+ /*~~t2:*/
+ 	.code
+ 	_t2::
+ 	{
+ 
+ 	jpr	L10015
+ L10016:
+ 	ld	r14,r7
+ /* 004 */
+ 	ldk	r13,#1
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#1
+ /* 088 */
+ 	add	r2,#_tt
+ /* 122 */
+ 	ld	r3,@r14
+ 	ld	@r2,r3
+ /* 091 */
+ 	lda	r2,2(r14)
+ /* 091 */
+ 	lda	r3,1(r13)
+ /* 024 */
+ 	sla	r3,#1
+ /* 088 */
+ 	add	r3,#_tt
+ /* 122 */
+ 	ld	r4,@r2
+ 	ld	@r3,r4
+ /* 060 */
+ 	ld	r2,#_uu
+ /* 060 */
+ 	ld	r3,r13
+ /* 024 */
+ 	sla	r3,#3
+ /* 088 */
+ 	add	r3,#_uu
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,#_uu
+ /* 091 */
+ 	lda	r3,1(r13)
+ /* 024 */
+ 	sla	r3,#3
+ /* 088 */
+ 	add	r3,#_uu
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 091 */
+ 	lda	r2,1(r13)
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,#_uu
+ /* 122 */
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r3,#4
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#8
+ /* 060 */
+ 	ld	r2,r13
+ /* 024 */
+ 	sla	r2,#1
+ /* 088 */
+ 	add	r2,#_tt
+ /* 125 */
+ 	ld	r7,@r2
+ /* 039 */
+ 	ld	r5,_k
+ 	exts	rr4
+ /* 120 */
+ 	callr	_g
+ 	jpr	L28
+ L28:
+ L10017:
+ 	ldm	r13,12(fp),#2
+ 	inc	fp,#~L2
+ 	ret
+ L10015:
+ 	dec	fp,#~L2
+ 	ldm	12(fp),r13,#2
+ 	jpr	L10016
+ 
+ 	~L1 := 8
+ 	~L2 := 16
+ 
+ 	}	/* _t2 */
+ 
+ 	.data
+ 
+ /*~~t3:*/
+ 	.code
+ 	_t3::
+ 	{
+ 
+ 	jpr	L10018
+ L10019:
+ /* 004 */
+ 	ldk	r14,#0
+ L33:
+ /* 049 */
+ 	cp	r14,#2
+ 	jpr	ge,L32
+ /* 060 */
+ 	ld	r7,r14
+ /* 086 */
+ 	add	r7,_k
+ /* 120 */
+ 	callr	_mk
+ /* 091 */
+ 	lda	r3,~L1(fp)
+ /* 060 */
+ 	ld	r4,r14
+ /* 024 */
+ 	sla	r4,#4
+ /* 086 */
+ 	add	r3,r4
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ /* 104 */
+ 	inc	r14,#1
+ 	jpr	L33
+ L32:
+ /* 059 */
+ 	ldk	r7,#3
+ /* 120 */
+ 	callr	_mk
+ /* 123 */
+ /* 060 */
+ 	ld	r4,~L1+34(fp)
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ /* 122 */
+ /* 060 */
+ 	ld	r3,~L1+34(fp)
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 059 */
+ 	ldk	r2,#2
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 059 */
+ 	ldk	r2,#3
+ /* 068 */
+ 	ld	18(fp),r2
+ /* 059 */
+ 	ldk	r2,#4
+ /* 068 */
+ 	ld	20(fp),r2
+ /* 059 */
+ 	ldk	r7,#1
+ /* 120 */
+ 	callr	_f
+ /* 060 */
+ 	ld	r3,~L1(fp)
+ /* 086 */
+ 	add	r3,~L1+30(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L30
+ L30:
+ L10020:
+ 	ld	r14,72(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10018:
+ 	sub	fp,#~L2
+ 	ld	72(fp),r14
+ 	jpr	L10019
+ 
+ 	~L1 := 22
+ 	~L2 := 74
+ 
+ 	}	/* _t3 */
+ 
+ 	.data
+ 
+ /*~~t4:*/
+ 	.code
+ 	_t4::
+ 	{
+ 
+ 	jpr	L10021
+ L10022:
+ 	ld	r14,r7
+ /* 007 */
+ 	ld	~L1+2(fp),r14
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 104 */
+ 	inc	r14,#16
+ /* 104 */
+ 	inc	~L1+2(fp),#16
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r14
+ 	ldk	r3,#8
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ -- stderr
+ "structreg3.c":9: compiler error: illegal bsize type: %8
+ 
+host 8: exit=0
+step 9 /bin/sh: exit=0
+host 10: exit=0
+step 11 codgen: exit=3
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	16,	_x;
+ .comm	2,	_h;
+ .comm	6,	_tt;
+ .comm	24,	_uu;
+     .even
+ _k::
+ 	.word	%5
+     .even
+ .comm	4,	_lg;
+ /*~~f:*/
+ 	.code
+ 	_f::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 091 */
+ 	lda	r6,~L2+2(fp)
+ /* 007 */
+ 	ld	@fp,r6
+ /* 060 */
+ 	ld	r2,@fp
+ /* 094 */
+ 	ld	r5,14(r2)
+ 	mult	rr4,#3
+ /* 041 */
+ /* 060 */
+ 	ld	r4,@fp
+ /* 060 */
+ 	ld	r2,@r4
+ /* 024 */
+ 	sla	r2,#1
+ /* 086 */
+ 	add	r7,r2
+ /* 086 */
+ 	add	r7,r5
+ /* 060 */
+ 	ld	r2,~L2+18(fp)
+ /* 024 */
+ 	sla	r2,#2
+ /* 086 */
+ 	add	r7,r2
+ /* 094 */
+ 	ld	r3,~L2+20(fp)
+ 	mult	rr2,#5
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* 094 */
+ 	ld	r3,~L2+22(fp)
+ 	mult	rr2,#6
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* rmove */
+ 	ld	r2,r7
+ 	jpr	L17
+ L17:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	ld	~L1+0(fp),r7
+ 	jpr	L10001
+ 
+ 	~L1 := 2
+ 	~L2 := 6
+ 
+ 	}	/* _f */
+ 
+ 	.data
+ 
+ /*~~g:*/
+ 	.code
+ 	_g::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ 	ld	~L1+6(fp),r7
+ /* 091 */
+ 	lda	r6,~L1+6(fp)
+ /* 007 */
+ 	ld	@fp,r6
+ /* 091 */
+ 	lda	r2,~L2+2(fp)
+ /* 007 */
+ 	ld	2(fp),r2
+ /* 041 */
+ /* 094 */
+ 	ld	r1,r5
+ 	mult	rr0,#3
+ /* 041 */
+ /* 060 */
+ 	ld	r3,@fp
+ /* 060 */
+ 	ldb	rl0,1(r3)
+ /* 031 */
+ 	extsb	r0
+ /* 024 */
+ 	sla	r0,#1
+ /* 060 */
+ 	ld	r2,@fp
+ /* 060 */
+ 	ldb	rl3,@r2
+ /* 031 */
+ 	extsb	r3
+ /* 086 */
+ 	add	r3,r0
+ /* 086 */
+ 	add	r3,r1
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ldl	rr4,@r2
+ /* 041 */
+ /* 024 */
+ 	sla	r5,#2
+ /* 086 */
+ 	add	r3,r5
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 094 */
+ 	ld	r5,6(r2)
+ 	mult	rr4,#5
+ /* 041 */
+ /* 086 */
+ 	add	r3,r5
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L19
+ L19:
+ L10005:
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ldl	~L1+0(fp),rr4
+ 	jpr	L10004
+ 
+ 	~L1 := 4
+ 	~L2 := 14
+ 
+ 	}	/* _g */
+ 
+ 	.data
+ 
+ 	.bss
+ L22:	.=.+16
+ 	.data
+ /*~~mk:*/
+ 	.code
+ 	_mk::
+ 	{
+ 
+ 	jpr	L10006
+ L10007:
+ /* 007 */
+ 	ld	~L1+2(fp),r7
+ /* 084 */
+ 	inc	r7,#1
+ /* 007 */
+ 	ld	~L1+16(fp),r7
+ /* 091 */
+ 	lda	r2,~L1+2(fp)
+ 	jpr	L21
+ L21:
+ 	ld	r4,#L22
+ 	ld	r1,#8
+ 	ldir	@r4,@r2,r1
+ 	ld	r2,#L22
+ 	add	fp,#~L2
+ 	ret
+ L10006:
+ 	sub	fp,#~L2
+ 	ld	@fp,r7
+ 	jpr	L10007
+ 
+ 	~L1 := 0
+ 	~L2 := 20
+ 
+ 	}	/* _mk */
+ 
+ 	.data
+ 
+ /*~~add:*/
+ 	.code
+ 	_add::
+ 	{
+ 
+ 	jpr	L10009
+ L10010:
+ /* 086 */
+ 	add	r7,r6
+ /* rmove */
+ 	ld	r2,r7
+ 	jpr	L24
+ L24:
+ L10011:
+ 	inc	fp,#~L2
+ 	ret
+ L10009:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10010
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _add */
+ 
+ 	.data
+ 
+ /*~~t1:*/
+ 	.code
+ 	_t1::
+ 	{
+ 
+ 	jpr	L10012
+ L10013:
+ /* 004 */
+ 	ldk	r14,#2
+ /* 060 */
+ 	ld	r7,_k
+ /* 060 */
+ 	ld	r6,r14
+ /* 120 */
+ 	callr	_add
+ /* 064 */
+ 	ld	~L1+6(fp),r2
+ /* 059 */
+ 	ldk	r7,#1
+ /* 059 */
+ 	ldk	r6,#2
+ /* 120 */
+ 	callr	_add
+ /* 064 */
+ 	ld	~L1+8(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,~L1+8(fp)
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 068 */
+ 	ld	18(fp),r14
+ /* 059 */
+ 	ldk	r3,#3
+ /* 068 */
+ 	ld	20(fp),r3
+ /* 060 */
+ 	ld	r7,_k
+ /* 120 */
+ 	callr	_f
+ /* 064 */
+ 	ld	~L1+10(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,r14
+ /* 086 */
+ 	add	r2,_k
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r2,~L1+6(fp)
+ /* 068 */
+ 	ld	18(fp),r2
+ /* 060 */
+ 	ld	r3,_k
+ /* 068 */
+ 	ld	20(fp),r3
+ /* 094 */
+ 	ld	r5,r14
+ 	mult	rr4,r3
+ /* 041 */
+ /* rmove */
+ 	ld	r7,r5
+ /* 120 */
+ 	callr	_f
+ /* 086 */
+ 	add	r2,~L1+10(fp)
+ 	jpr	L26
+ L26:
+ L10014:
+ 	ld	r14,34(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10012:
+ 	sub	fp,#~L2
+ 	ld	34(fp),r14
+ 	ldl	~L1+36(fp),rr6
+ 	jpr	L10013
+ 
+ 	~L1 := 22
+ 	~L2 := 36
+ 
+ 	}	/* _t1 */
+ 
+ 	.data
+ 
+ /*~~t2:*/
+ 	.code
+ 	_t2::
+ 	{
+ 
+ 	jpr	L10015
+ L10016:
+ /* 004 */
+ 	ldk	r14,#1
+ /* 007 */
+ 	ld	8(fp),#_tt
+ /* 060 */
+ 	ld	r6,r14
+ /* 024 */
+ 	sla	r6,#1
+ /* 088 */
+ 	add	r6,8(fp)
+ /* 007 */
+ 	ld	10(fp),r6
+ /* 060 */
+ 	ld	r6,r7
+ /* 060 */
+ 	ld	r2,10(fp)
+ /* 122 */
+ 	ld	r3,@r6
+ 	ld	@r2,r3
+ /* 091 */
+ 	lda	r2,1(r14)
+ /* 007 */
+ 	ld	12(fp),r2
+ /* 060 */
+ 	ld	r3,~L1+-1275(fp)
+ /* 084 */
+ 	inc	r3,#2
+ /* 060 */
+ 	ld	r4,12(fp)
+ /* 024 */
+ 	sla	r4,#1
+ /* 088 */
+ 	add	r4,8(fp)
+ /* 122 */
+ 	ld	r5,@r3
+ 	ld	@r4,r5
+ /* 007 */
+ 	ld	14(fp),#_uu
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,14(fp)
+ /* 007 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r2,14(fp)
+ /* 060 */
+ 	ld	r3,16(fp)
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 060 */
+ 	ld	r2,12(fp)
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,14(fp)
+ /* 007 */
+ 	ld	18(fp),r2
+ /* 060 */
+ 	ld	r2,16(fp)
+ /* 060 */
+ 	ld	r3,18(fp)
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 122 */
+ /* 060 */
+ 	ld	r3,18(fp)
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r2,#4
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#8
+ /* 039 */
+ 	ld	r5,_k
+ 	exts	rr4
+ /* 125 */
+ /* 060 */
+ 	ld	r2,10(fp)
+ 	ld	r7,@r2
+ /* 120 */
+ 	callr	_g
+ 	jpr	L28
+ L28:
+ L10017:
+ 	ld	r14,24(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10015:
+ 	sub	fp,#~L2
+ 	ld	24(fp),r14
+ 	ld	~L1+26(fp),r7
+ 	jpr	L10016
+ 
+ 	~L1 := 20
+ 	~L2 := 26
+ 
+ 	}	/* _t2 */
+ 
+ 	.data
+ 
+ /*~~t3:*/
+ 	.code
+ 	_t3::
+ 	{
+ 
+ 	jpr	L10018
+ L10019:
+ /* rvrestore */
+ 	ld	r14,~L1+-1275(fp)
+ /* 004 */
+ 	ldk	r14,#0
+ L33:
+ /* 049 */
+ 	cp	r14,#2
+ 	jpr	ge,L32
+ /* 060 */
+ 	ld	r7,r14
+ /* 086 */
+ 	add	r7,_k
+ /* 120 */
+ 	callr	_mk
+ /* 091 */
+ 	lda	r3,~L1(fp)
+ /* 060 */
+ 	ld	r4,r14
+ /* 024 */
+ 	sla	r4,#4
+ /* 086 */
+ 	add	r3,r4
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ /* 104 */
+ 	inc	r14,#1
+ 	jpr	L33
+ L32:
+ /* 091 */
+ 	lda	r2,~L1(fp)
+ /* 007 */
+ 	ld	22(fp),r2
+ /* 059 */
+ 	ldk	r7,#3
+ /* 120 */
+ 	callr	_mk
+ /* 123 */
+ /* 060 */
+ 	ld	r4,~L1+34(fp)
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ /* 122 */
+ /* 060 */
+ 	ld	r3,~L1+34(fp)
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 059 */
+ 	ldk	r2,#2
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 059 */
+ 	ldk	r2,#3
+ /* 068 */
+ 	ld	18(fp),r2
+ /* 059 */
+ 	ldk	r2,#4
+ /* 068 */
+ 	ld	20(fp),r2
+ /* 059 */
+ 	ldk	r7,#1
+ /* 120 */
+ 	callr	_f
+ /* 060 */
+ 	ld	r3,22(fp)
+ /* 060 */
+ 	ld	r4,22(fp)
+ /* 060 */
+ 	ld	r5,@r4
+ /* 086 */
+ 	add	r5,30(r3)
+ /* 086 */
+ 	add	r5,r2
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L30
+ L30:
+ L10020:
+ 	ld	r14,74(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10018:
+ 	sub	fp,#~L2
+ 	ld	74(fp),r14
+ 	jpr	L10019
+ 
+ 	~L1 := 24
+ 	~L2 := 76
+ 
+ 	}	/* _t3 */
+ 
+ 	.data
+ 
+ /*~~t4:*/
+ 	.code
+ 	_t4::
+ 	{
+ 
+ 	jpr	L10021
+ L10022:
+ /* rvrestore */
+ 	ld	r14,~L1+2(fp)
+ /* rvrestore */
+ 	ld	r13,~L1+-1275(fp)
+ /* rvrestore */
+ 	ld	r12,~L1+2(fp)
+ /* 007 */
+ 	ld	r12,r13
+ /* 122 */
+ /* 060 */
+ 	ld	r7,r13
+ /* 060 */
+ 	ld	r2,r12
+ 	ldk	r6,#8
+ 	ldir	@r2,@r7,r6
+ 	sub	r7,#16
+ /* 104 */
+ 	inc	r13,#16
+ /* 007 */
+ 	ld	r12,r13
+ /* 122 */
+ /* 060 */
+ 	ld	r3,r13
+ /* 060 */
+ 	ld	r4,r12
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ -- stderr
+ "structreg3.c":9: compiler error: illegal bsize type: %8
+ 
+host 12: exit=0
+step 13 /bin/sh: exit=0
+host 14: exit=0
+step 15 codgen: exit=3
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	16,	_x;
+ .comm	2,	_h;
+ .comm	6,	_tt;
+ .comm	24,	_uu;
+     .even
+ _k::
+ 	.word	%5
+     .even
+ .comm	4,	_lg;
+ /*~~f:*/
+ 	.code
+ 	_f::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 091 */
+ 	lda	r6,~L2+2(fp)
+ /* 007 */
+ 	ld	@fp,r6
+ /* 060 */
+ 	ld	r2,@fp
+ /* 094 */
+ 	ld	r5,14(r2)
+ 	mult	rr4,#3
+ /* 041 */
+ /* 060 */
+ 	ld	r4,@fp
+ /* 060 */
+ 	ld	r2,@r4
+ /* 024 */
+ 	sla	r2,#1
+ /* 086 */
+ 	add	r7,r2
+ /* 086 */
+ 	add	r7,r5
+ /* 060 */
+ 	ld	r2,~L2+18(fp)
+ /* 024 */
+ 	sla	r2,#2
+ /* 086 */
+ 	add	r7,r2
+ /* 094 */
+ 	ld	r3,~L2+20(fp)
+ 	mult	rr2,#5
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* 094 */
+ 	ld	r3,~L2+22(fp)
+ 	mult	rr2,#6
+ /* 041 */
+ /* 086 */
+ 	add	r7,r3
+ /* rmove */
+ 	ld	r2,r7
+ 	jpr	L17
+ L17:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	ld	~L1+0(fp),r7
+ 	jpr	L10001
+ 
+ 	~L1 := 2
+ 	~L2 := 6
+ 
+ 	}	/* _f */
+ 
+ 	.data
+ 
+ /*~~g:*/
+ 	.code
+ 	_g::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ 	ld	~L1+6(fp),r7
+ /* 091 */
+ 	lda	r6,~L1+6(fp)
+ /* 007 */
+ 	ld	@fp,r6
+ /* 091 */
+ 	lda	r2,~L2+2(fp)
+ /* 007 */
+ 	ld	2(fp),r2
+ /* 041 */
+ /* 094 */
+ 	ld	r1,r5
+ 	mult	rr0,#3
+ /* 041 */
+ /* 060 */
+ 	ld	r3,@fp
+ /* 060 */
+ 	ldb	rl0,1(r3)
+ /* 031 */
+ 	extsb	r0
+ /* 024 */
+ 	sla	r0,#1
+ /* 060 */
+ 	ld	r2,@fp
+ /* 060 */
+ 	ldb	rl3,@r2
+ /* 031 */
+ 	extsb	r3
+ /* 086 */
+ 	add	r3,r0
+ /* 086 */
+ 	add	r3,r1
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ldl	rr4,@r2
+ /* 041 */
+ /* 024 */
+ 	sla	r5,#2
+ /* 086 */
+ 	add	r3,r5
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 094 */
+ 	ld	r5,6(r2)
+ 	mult	rr4,#5
+ /* 041 */
+ /* 086 */
+ 	add	r3,r5
+ /* rmove */
+ 	ld	r2,r3
+ 	jpr	L19
+ L19:
+ L10005:
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ldl	~L1+0(fp),rr4
+ 	jpr	L10004
+ 
+ 	~L1 := 4
+ 	~L2 := 14
+ 
+ 	}	/* _g */
+ 
+ 	.data
+ 
+ 	.bss
+ L22:	.=.+16
+ 	.data
+ /*~~mk:*/
+ 	.code
+ 	_mk::
+ 	{
+ 
+ 	jpr	L10006
+ L10007:
+ /* 007 */
+ 	ld	~L1+2(fp),r7
+ /* 084 */
+ 	inc	r7,#1
+ /* 007 */
+ 	ld	~L1+16(fp),r7
+ /* 091 */
+ 	lda	r2,~L1+2(fp)
+ 	jpr	L21
+ L21:
+ 	ld	r4,#L22
+ 	ld	r1,#8
+ 	ldir	@r4,@r2,r1
+ 	ld	r2,#L22
+ 	add	fp,#~L2
+ 	ret
+ L10006:
+ 	sub	fp,#~L2
+ 	ld	@fp,r7
+ 	jpr	L10007
+ 
+ 	~L1 := 0
+ 	~L2 := 20
+ 
+ 	}	/* _mk */
+ 
+ 	.data
+ 
+ /*~~add:*/
+ 	.code
+ 	_add::
+ 	{
+ 
+ 	jpr	L10009
+ L10010:
+ /* 086 */
+ 	add	r7,r6
+ /* rmove */
+ 	ld	r2,r7
+ 	jpr	L24
+ L24:
+ L10011:
+ 	inc	fp,#~L2
+ 	ret
+ L10009:
+ 	dec	fp,#~L2
+ 	ldl	@fp,rr6
+ 	jpr	L10010
+ 
+ 	~L1 := 0
+ 	~L2 := 6
+ 
+ 	}	/* _add */
+ 
+ 	.data
+ 
+ /*~~t1:*/
+ 	.code
+ 	_t1::
+ 	{
+ 
+ 	jpr	L10012
+ L10013:
+ /* 004 */
+ 	ldk	r14,#2
+ /* 060 */
+ 	ld	r7,_k
+ /* 060 */
+ 	ld	r6,r14
+ /* 120 */
+ 	callr	_add
+ /* 064 */
+ 	ld	~L1+6(fp),r2
+ /* 059 */
+ 	ldk	r7,#1
+ /* 059 */
+ 	ldk	r6,#2
+ /* 120 */
+ 	callr	_add
+ /* 064 */
+ 	ld	~L1+8(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,~L1+8(fp)
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 068 */
+ 	ld	18(fp),r14
+ /* 059 */
+ 	ldk	r3,#3
+ /* 068 */
+ 	ld	20(fp),r3
+ /* 060 */
+ 	ld	r7,_k
+ /* 120 */
+ 	callr	_f
+ /* 064 */
+ 	ld	~L1+10(fp),r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+-1275(fp)
+ /* 060 */
+ 	ld	r5,fp
+ 	ldk	r3,#8
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#16
+ /* 060 */
+ 	ld	r2,r14
+ /* 086 */
+ 	add	r2,_k
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r2,~L1+6(fp)
+ /* 068 */
+ 	ld	18(fp),r2
+ /* 060 */
+ 	ld	r3,_k
+ /* 068 */
+ 	ld	20(fp),r3
+ /* 094 */
+ 	ld	r5,r14
+ 	mult	rr4,r3
+ /* 041 */
+ /* rmove */
+ 	ld	r7,r5
+ /* 120 */
+ 	callr	_f
+ /* 086 */
+ 	add	r2,~L1+10(fp)
+ 	jpr	L26
+ L26:
+ L10014:
+ 	ld	r14,34(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10012:
+ 	sub	fp,#~L2
+ 	ld	34(fp),r14
+ 	ldl	~L1+36(fp),rr6
+ 	jpr	L10013
+ 
+ 	~L1 := 22
+ 	~L2 := 36
+ 
+ 	}	/* _t1 */
+ 
+ 	.data
+ 
+ /*~~t2:*/
+ 	.code
+ 	_t2::
+ 	{
+ 
+ 	jpr	L10015
+ L10016:
+ /* 004 */
+ 	ldk	r14,#1
+ /* 007 */
+ 	ld	8(fp),#_tt
+ /* 060 */
+ 	ld	r6,r14
+ /* 024 */
+ 	sla	r6,#1
+ /* 088 */
+ 	add	r6,8(fp)
+ /* 007 */
+ 	ld	10(fp),r6
+ /* 060 */
+ 	ld	r6,r7
+ /* 060 */
+ 	ld	r2,10(fp)
+ /* 122 */
+ 	ld	r3,@r6
+ 	ld	@r2,r3
+ /* 091 */
+ 	lda	r2,1(r14)
+ /* 007 */
+ 	ld	12(fp),r2
+ /* 060 */
+ 	ld	r3,~L1+-1275(fp)
+ /* 084 */
+ 	inc	r3,#2
+ /* 060 */
+ 	ld	r4,12(fp)
+ /* 024 */
+ 	sla	r4,#1
+ /* 088 */
+ 	add	r4,8(fp)
+ /* 122 */
+ 	ld	r5,@r3
+ 	ld	@r4,r5
+ /* 007 */
+ 	ld	14(fp),#_uu
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,14(fp)
+ /* 007 */
+ 	ld	16(fp),r2
+ /* 060 */
+ 	ld	r2,14(fp)
+ /* 060 */
+ 	ld	r3,16(fp)
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 060 */
+ 	ld	r2,12(fp)
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,14(fp)
+ /* 007 */
+ 	ld	18(fp),r2
+ /* 060 */
+ 	ld	r2,16(fp)
+ /* 060 */
+ 	ld	r3,18(fp)
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 122 */
+ /* 060 */
+ 	ld	r3,18(fp)
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r2,#4
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#8
+ /* 039 */
+ 	ld	r5,_k
+ 	exts	rr4
+ /* 125 */
+ /* 060 */
+ 	ld	r2,10(fp)
+ 	ld	r7,@r2
+ /* 120 */
+ 	callr	_g
+ 	jpr	L28
+ L28:
+ L10017:
+ 	ld	r14,24(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10015:
+ 	sub	fp,#~L2
+ 	ld	24(fp),r14
+ 	ld	~L1+26(fp),r7
+ 	jpr	L10016
+ 
+ 	~L1 := 20
+ 	~L2 := 26
+ 
+ 	}	/* _t2 */
+ 
+ 	.data
+ 
+ /*~~t3:*/
+ 	.code
+ 	_t3::
+ 	{
+ 
+ 	jpr	L10018
+ L10019:
+ /* rvrestore */
+ 	ld	r14,~L1+-1275(fp)
+ /* rvrestore */
+ 	ld	r12,~L1+2(fp)
+ /* 004 */
+ 	ldk	r14,#0
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#4
+ /* 007 */
+ 	ld	r12,r2
+ /* 091 */
+ 	lda	r2,~L1(fp)
+ /* 007 */
+ 	ld	r13,r2
+ L33:
+ /* 049 */
+ 	cp	r14,#2
+ 	jpr	ge,L32
+ /* 060 */
+ 	ld	r7,r14
+ /* 086 */
+ 	add	r7,_k
+ /* 120 */
+ 	callr	_mk
+ /* 060 */
+ 	ld	r3,r13
+ /* 086 */
+ 	add	r3,r12
+ /* 122 */
+ 	ldk	r4,#8
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#16
+ /* 104 */
+ 	inc	r14,#1
+ /* 104 */
+ 	inc	r12,#16
+ 	jpr	L33
+ L32:
+ /* 091 */
+ 	lda	r2,~L1(fp)
+ /* 007 */
+ 	ld	26(fp),r2
+ /* 059 */
+ 	ldk	r7,#3
+ /* 120 */
+ 	callr	_mk
+ /* 123 */
+ /* 060 */
+ 	ld	r4,~L1+34(fp)
+ 	ldk	r3,#8
+ 	ldir	@r4,@r2,r3
+ /* 122 */
+ /* 060 */
+ 	ld	r3,~L1+34(fp)
+ /* 060 */
+ 	ld	r4,fp
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ /* 059 */
+ 	ldk	r2,#2
+ /* 068 */
+ 	ld	16(fp),r2
+ /* 059 */
+ 	ldk	r2,#3
+ /* 068 */
+ 	ld	18(fp),r2
+ /* 059 */
+ 	ldk	r2,#4
+ /* 068 */
+ 	ld	20(fp),r2
+ /* 059 */
+ 	ldk	r7,#1
+ /* 120 */
+ 	callr	_f
+ /* 060 */
+ 	ld	r3,26(fp)
+ /* 060 */
+ 	ld	r4,26(fp)
+ /* 060 */
+ 	ld	r5,@r4
+ /* 086 */
+ 	add	r5,30(r3)
+ /* 086 */
+ 	add	r5,r2
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L30
+ L30:
+ L10020:
+ 	ldm	r12,78(fp),#3
+ 	add	fp,#~L2
+ 	ret
+ L10018:
+ 	sub	fp,#~L2
+ 	ldm	78(fp),r12,#3
+ 	jpr	L10019
+ 
+ 	~L1 := 28
+ 	~L2 := 84
+ 
+ 	}	/* _t3 */
+ 
+ 	.data
+ 
+ /*~~t4:*/
+ 	.code
+ 	_t4::
+ 	{
+ 
+ 	jpr	L10021
+ L10022:
+ /* rvrestore */
+ 	ld	r14,~L1+2(fp)
+ /* rvrestore */
+ 	ld	r13,~L1+-1275(fp)
+ /* rvrestore */
+ 	ld	r12,~L1+2(fp)
+ /* 007 */
+ 	ld	r12,r13
+ /* 122 */
+ /* 060 */
+ 	ld	r7,r13
+ /* 060 */
+ 	ld	r2,r12
+ 	ldk	r6,#8
+ 	ldir	@r2,@r7,r6
+ 	sub	r7,#16
+ /* 104 */
+ 	inc	r13,#16
+ /* 007 */
+ 	ld	r12,r13
+ /* 122 */
+ /* 060 */
+ 	ld	r3,r13
+ /* 060 */
+ 	ld	r4,r12
+ 	ldk	r2,#8
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#16
+ -- stderr
+ "structreg3.c":9: compiler error: illegal bsize type: %8
+ 
+host 16: exit=0
+host 17: exit=0
+file 644 structreg3.c as given
+== structreg4_c
+step 0 /bin/sh: exit=0
+step 1 /bin/sh: exit=0
+host 2: exit=0
+step 3 codgen: exit=0
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	12,	_m;
+ .comm	12,	_n;
+ .comm	12,	_um;
+ .comm	12,	_un;
+ /*~~self:*/
+ 	.code
+ 	_self::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 007 */
+ 	ld	_m,#_n
+ /* 007 */
+ 	ld	_n,#_m
+ /* 007 */
+ 	ld	_m+2,#1
+ /* 007 */
+ 	ld	_n+2,#2
+ /* 122 */
+ /* 060 */
+ 	ld	r3,_m
+ /* 076 */
+ 	ld	r4,#_m
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 060 */
+ 	ld	r2,_m
+ /* 094 */
+ 	ld	r5,2(r2)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 086 */
+ 	add	r5,_m+2
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L15
+ L15:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _self */
+ 
+ 	.data
+ 
+ /*~~sel2:*/
+ 	.code
+ 	_sel2::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ /* 007 */
+ 	ld	_um,#_un
+ /* 007 */
+ 	ld	_un,#_m
+ /* 007 */
+ 	ld	_un+8,#6
+ /* 122 */
+ /* 060 */
+ 	ld	r3,_um
+ /* 076 */
+ 	ld	r4,#_um
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 049 */
+ 	cp	_um,#_m
+ 	jpr	ne,L10006
+ /* 049 */
+ 	cp	_um+8,#6
+ 	jpr	ne,L10006
+ /* 023 */
+ 	ldk	r2,#1
+ 	jpr	L10007
+ L10006:
+ 	ldk	r2,#0
+ L10007:
+ 	jpr	L17
+ L17:
+ L10005:
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	jpr	L10004
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _sel2 */
+ 
+ 	.data
+ 
+ 	.bss
+ L20:
+ 	.=.+12
+ 	.data
+ 	.bss
+ L21:
+ 	.=.+12
+ 	.data
+ /*~~sel3:*/
+ 	.code
+ 	_sel3::
+ 	{
+ 
+ 	jpr	L10008
+ L10009:
+ /* 007 */
+ 	ld	L20,#L21
+ /* 007 */
+ 	ld	L21+2,#5
+ /* 122 */
+ /* 060 */
+ 	ld	r3,L20
+ /* 076 */
+ 	ld	r4,#L20
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 060 */
+ 	ld	r2,L20+2
+ 	jpr	L19
+ L19:
+ L10010:
+ 	inc	fp,#~L2
+ 	ret
+ L10008:
+ 	dec	fp,#~L2
+ 	jpr	L10009
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _sel3 */
+ 
+ 	.data
+ 
+ /*~~sel4:*/
+ 	.code
+ 	_sel4::
+ 	{
+ 
+ 	jpr	L10011
+ L10012:
+ /* 091 */
+ 	lda	r2,~L1+12(fp)
+ /* 007 */
+ 	ld	~L1(fp),r2
+ /* 007 */
+ 	ld	~L1+14(fp),#6
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1(fp)
+ /* 075 */
+ 	lda	r5,~L1(fp)
+ 	ldk	r3,#6
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#12
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ 	jpr	L23
+ L23:
+ L10013:
+ 	add	fp,#~L2
+ 	ret
+ L10011:
+ 	sub	fp,#~L2
+ 	jpr	L10012
+ 
+ 	~L1 := 0
+ 	~L2 := 26
+ 
+ 	}	/* _sel4 */
+ 
+ 	.data
+ 
+ L27:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L28:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L29:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L30:
+ 	.byte	%25,%64,%a,%0
+     .even
+ /*~~main:*/
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10014
+ L10015:
+ /* 120 */
+ 	callr	_self
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L27
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel2
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L28
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel3
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L29
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel4
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L30
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 057 */
+ 	sub	r2,r2
+ 	jpr	L25
+ L25:
+ L10016:
+ 	inc	fp,#~L2
+ 	ret
+ L10014:
+ 	dec	fp,#~L2
+ 	jpr	L10015
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _main */
+ 
+ 	.data
+ 
+host 4: exit=0
+step 5 /bin/sh: exit=0
+host 6: exit=0
+step 7 codgen: exit=0
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	12,	_m;
+ .comm	12,	_n;
+ .comm	12,	_um;
+ .comm	12,	_un;
+ /*~~self:*/
+ 	.code
+ 	_self::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 007 */
+ 	ld	_m,#_n
+ /* 007 */
+ 	ld	_n,#_m
+ /* 007 */
+ 	ld	_m+2,#1
+ /* 007 */
+ 	ld	_n+2,#2
+ /* 122 */
+ /* 060 */
+ 	ld	r3,_m
+ /* 060 */
+ 	ld	r4,_m
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 060 */
+ 	ld	r2,_m
+ /* 094 */
+ 	ld	r5,2(r2)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 086 */
+ 	add	r5,_m+2
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L15
+ L15:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _self */
+ 
+ 	.data
+ 
+ /*~~sel2:*/
+ 	.code
+ 	_sel2::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ /* 007 */
+ 	ld	_um,#_un
+ /* 007 */
+ 	ld	_un,#_m
+ /* 007 */
+ 	ld	_un+8,#6
+ /* 122 */
+ /* 060 */
+ 	ld	r3,_um
+ /* 060 */
+ 	ld	r4,_um
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 049 */
+ 	cp	_um,#_m
+ 	jpr	ne,L10006
+ /* 023 */
+ L10006:
+ 	ldk	r2,#0
+ 	tcc	eq,r2
+ /* 007 */
+ 	ld	@fp,r2
+ /* 066 */
+ 	cp	@fp,#0
+ 	jpr	eq,L25000
+ /* 049 */
+ 	cp	_um+8,#6
+ 	jpr	ne,L10007
+ /* 023 */
+ L10007:
+ 	ldk	r2,#0
+ 	tcc	eq,r2
+ /* 007 */
+ 	ld	@fp,r2
+ L25000:
+ /* 060 */
+ 	ld	r2,@fp
+ 	jpr	L17
+ L17:
+ L10005:
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	jpr	L10004
+ 
+ 	~L1 := 2
+ 	~L2 := 4
+ 
+ 	}	/* _sel2 */
+ 
+ 	.data
+ 
+ 	.bss
+ L20:
+ 	.=.+12
+ 	.data
+ 	.bss
+ L21:
+ 	.=.+12
+ 	.data
+ /*~~sel3:*/
+ 	.code
+ 	_sel3::
+ 	{
+ 
+ 	jpr	L10008
+ L10009:
+ /* 007 */
+ 	ld	L20,#L21
+ /* 007 */
+ 	ld	L21+2,#5
+ /* 122 */
+ /* 060 */
+ 	ld	r3,L20
+ /* 060 */
+ 	ld	r4,L20
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 060 */
+ 	ld	r2,L20+2
+ 	jpr	L19
+ L19:
+ L10010:
+ 	inc	fp,#~L2
+ 	ret
+ L10008:
+ 	dec	fp,#~L2
+ 	jpr	L10009
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _sel3 */
+ 
+ 	.data
+ 
+ /*~~sel4:*/
+ 	.code
+ 	_sel4::
+ 	{
+ 
+ 	jpr	L10011
+ L10012:
+ /* 091 */
+ 	lda	r2,~L1+12(fp)
+ /* 007 */
+ 	ld	~L1(fp),r2
+ /* 007 */
+ 	ld	~L1+14(fp),#6
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1(fp)
+ /* 060 */
+ 	ld	r5,~L1(fp)
+ 	ldk	r3,#6
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#12
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ 	jpr	L23
+ L23:
+ L10013:
+ 	add	fp,#~L2
+ 	ret
+ L10011:
+ 	sub	fp,#~L2
+ 	jpr	L10012
+ 
+ 	~L1 := 0
+ 	~L2 := 26
+ 
+ 	}	/* _sel4 */
+ 
+ 	.data
+ 
+ L27:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L28:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L29:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L30:
+ 	.byte	%25,%64,%a,%0
+     .even
+ /*~~main:*/
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10014
+ L10015:
+ /* 120 */
+ 	callr	_self
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L27
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel2
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L28
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel3
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L29
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel4
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L30
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 057 */
+ 	sub	r2,r2
+ 	jpr	L25
+ L25:
+ L10016:
+ 	inc	fp,#~L2
+ 	ret
+ L10014:
+ 	dec	fp,#~L2
+ 	jpr	L10015
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _main */
+ 
+ 	.data
+ 
+host 8: exit=0
+step 9 /bin/sh: exit=0
+host 10: exit=0
+step 11 codgen: exit=0
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	12,	_m;
+ .comm	12,	_n;
+ .comm	12,	_um;
+ .comm	12,	_un;
+ /*~~self:*/
+ 	.code
+ 	_self::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 007 */
+ 	ld	@fp,#_m
+ /* 011 */
+ 	ld	r2,@fp
+ 	ld	2(fp),r2
+ /* 007 */
+ 	ld	4(fp),#_n
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 011 */
+ 	ld	r3,4(fp)
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 011 */
+ 	ld	r3,@fp
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,@fp
+ /* 007 */
+ 	ld	2(r2),#1
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 007 */
+ 	ld	2(r2),#2
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,_m
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 007 */
+ 	ld	6(fp),#_m
+ /* 060 */
+ 	ld	r2,6(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 094 */
+ 	ld	r5,2(r3)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 060 */
+ 	ld	r4,6(fp)
+ /* 086 */
+ 	add	r5,2(r4)
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L15
+ L15:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	jpr	L10001
+ 
+ 	~L1 := 8
+ 	~L2 := 10
+ 
+ 	}	/* _self */
+ 
+ 	.data
+ 
+ /*~~sel2:*/
+ 	.code
+ 	_sel2::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ /* 007 */
+ 	ld	2(fp),#_um
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 007 */
+ 	ld	@r2,#_un
+ /* 007 */
+ 	ld	4(fp),#_un
+ /* 007 */
+ 	ld	6(fp),#_m
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 011 */
+ 	ld	r3,6(fp)
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 007 */
+ 	ld	8(r2),#6
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,_um
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 007 */
+ 	ld	r14,#_um
+ /* 060 */
+ 	ld	r2,@r14
+ /* 050 */
+ 	cp	r2,6(fp)
+ 	jpr	ne,L10006
+ /* 023 */
+ L10006:
+ 	ldk	r2,#0
+ 	tcc	eq,r2
+ /* 007 */
+ 	ld	8(fp),r2
+ /* 066 */
+ 	cp	8(fp),#0
+ 	jpr	eq,L25000
+ /* 049 */
+ 	cp	8(r14),#6
+ 	jpr	ne,L10007
+ /* 023 */
+ L10007:
+ 	ldk	r2,#0
+ 	tcc	eq,r2
+ /* 007 */
+ 	ld	8(fp),r2
+ L25000:
+ /* 060 */
+ 	ld	r2,8(fp)
+ 	jpr	L17
+ L17:
+ L10005:
+ 	ld	r14,12(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ld	12(fp),r14
+ 	jpr	L10004
+ 
+ 	~L1 := 10
+ 	~L2 := 14
+ 
+ 	}	/* _sel2 */
+ 
+ 	.data
+ 
+ 	.bss
+ L20:
+ 	.=.+12
+ 	.data
+ 	.bss
+ L21:
+ 	.=.+12
+ 	.data
+ /*~~sel3:*/
+ 	.code
+ 	_sel3::
+ 	{
+ 
+ 	jpr	L10008
+ L10009:
+ /* 007 */
+ 	ld	@fp,#L21
+ /* 011 */
+ 	ld	r2,@fp
+ 	ld	L20,r2
+ /* 060 */
+ 	ld	r3,@fp
+ /* 007 */
+ 	ld	2(r3),#5
+ /* 122 */
+ /* 060 */
+ 	ld	r4,L20
+ /* 060 */
+ 	ld	r2,L20
+ 	ldk	r3,#6
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#12
+ /* 060 */
+ 	ld	r2,L20+2
+ 	jpr	L19
+ L19:
+ L10010:
+ 	inc	fp,#~L2
+ 	ret
+ L10008:
+ 	dec	fp,#~L2
+ 	jpr	L10009
+ 
+ 	~L1 := 2
+ 	~L2 := 4
+ 
+ 	}	/* _sel3 */
+ 
+ 	.data
+ 
+ /*~~sel4:*/
+ 	.code
+ 	_sel4::
+ 	{
+ 
+ 	jpr	L10011
+ L10012:
+ /* 091 */
+ 	lda	r2,~L1+12(fp)
+ /* 007 */
+ 	ld	@fp,r2
+ /* 011 */
+ 	ld	r3,@fp
+ 	ld	~L1(fp),r3
+ /* 060 */
+ 	ld	r4,@fp
+ /* 007 */
+ 	ld	2(r4),#6
+ /* 122 */
+ /* 060 */
+ 	ld	r3,~L1(fp)
+ /* 060 */
+ 	ld	r5,~L1(fp)
+ 	ldk	r4,#6
+ 	ldir	@r5,@r3,r4
+ 	sub	r3,#12
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ 	jpr	L23
+ L23:
+ L10013:
+ 	add	fp,#~L2
+ 	ret
+ L10011:
+ 	sub	fp,#~L2
+ 	jpr	L10012
+ 
+ 	~L1 := 2
+ 	~L2 := 28
+ 
+ 	}	/* _sel4 */
+ 
+ 	.data
+ 
+ L27:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L28:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L29:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L30:
+ 	.byte	%25,%64,%a,%0
+     .even
+ /*~~main:*/
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10014
+ L10015:
+ /* 120 */
+ 	callr	_self
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L27
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel2
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L28
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel3
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L29
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel4
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L30
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 057 */
+ 	sub	r2,r2
+ 	jpr	L25
+ L25:
+ L10016:
+ 	inc	fp,#~L2
+ 	ret
+ L10014:
+ 	dec	fp,#~L2
+ 	jpr	L10015
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _main */
+ 
+ 	.data
+ 
+host 12: exit=0
+step 13 /bin/sh: exit=0
+host 14: exit=0
+step 15 codgen: exit=0
+ 	sp		:= r15;
+ 	fp		:= r15;
+ 
+ 	.data
+ 
+ .comm	12,	_m;
+ .comm	12,	_n;
+ .comm	12,	_um;
+ .comm	12,	_un;
+ /*~~self:*/
+ 	.code
+ 	_self::
+ 	{
+ 
+ 	jpr	L10000
+ L10001:
+ /* 007 */
+ 	ld	@fp,#_m
+ /* 011 */
+ 	ld	r2,@fp
+ 	ld	2(fp),r2
+ /* 007 */
+ 	ld	4(fp),#_n
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 011 */
+ 	ld	r3,4(fp)
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 011 */
+ 	ld	r3,@fp
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,@fp
+ /* 007 */
+ 	ld	2(r2),#1
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 007 */
+ 	ld	2(r2),#2
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,_m
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 007 */
+ 	ld	6(fp),#_m
+ /* 060 */
+ 	ld	r2,6(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 094 */
+ 	ld	r5,2(r3)
+ 	mult	rr4,#10
+ /* 041 */
+ /* 060 */
+ 	ld	r4,6(fp)
+ /* 086 */
+ 	add	r5,2(r4)
+ /* rmove */
+ 	ld	r2,r5
+ 	jpr	L15
+ L15:
+ L10002:
+ 	inc	fp,#~L2
+ 	ret
+ L10000:
+ 	dec	fp,#~L2
+ 	jpr	L10001
+ 
+ 	~L1 := 8
+ 	~L2 := 10
+ 
+ 	}	/* _self */
+ 
+ 	.data
+ 
+ /*~~sel2:*/
+ 	.code
+ 	_sel2::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ /* 007 */
+ 	ld	2(fp),#_um
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 007 */
+ 	ld	@r2,#_un
+ /* 007 */
+ 	ld	4(fp),#_un
+ /* 007 */
+ 	ld	6(fp),#_m
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 011 */
+ 	ld	r3,6(fp)
+ 	ld	@r2,r3
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 007 */
+ 	ld	8(r2),#6
+ /* 060 */
+ 	ld	r2,2(fp)
+ /* 060 */
+ 	ld	r3,@r2
+ /* 122 */
+ /* 060 */
+ 	ld	r4,_um
+ 	ldk	r2,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#12
+ /* 007 */
+ 	ld	r14,#_um
+ /* 060 */
+ 	ld	r2,@r14
+ /* 050 */
+ 	cp	r2,6(fp)
+ 	jpr	ne,L10006
+ /* 023 */
+ L10006:
+ 	ldk	r2,#0
+ 	tcc	eq,r2
+ /* 007 */
+ 	ld	8(fp),r2
+ /* 066 */
+ 	cp	8(fp),#0
+ 	jpr	eq,L25000
+ /* 049 */
+ 	cp	8(r14),#6
+ 	jpr	ne,L10007
+ /* 023 */
+ L10007:
+ 	ldk	r2,#0
+ 	tcc	eq,r2
+ /* 007 */
+ 	ld	8(fp),r2
+ L25000:
+ /* 060 */
+ 	ld	r2,8(fp)
+ 	jpr	L17
+ L17:
+ L10005:
+ 	ld	r14,12(fp)
+ 	inc	fp,#~L2
+ 	ret
+ L10003:
+ 	dec	fp,#~L2
+ 	ld	12(fp),r14
+ 	jpr	L10004
+ 
+ 	~L1 := 10
+ 	~L2 := 14
+ 
+ 	}	/* _sel2 */
+ 
+ 	.data
+ 
+ 	.bss
+ L20:
+ 	.=.+12
+ 	.data
+ 	.bss
+ L21:
+ 	.=.+12
+ 	.data
+ /*~~sel3:*/
+ 	.code
+ 	_sel3::
+ 	{
+ 
+ 	jpr	L10008
+ L10009:
+ /* 007 */
+ 	ld	@fp,#L21
+ /* 011 */
+ 	ld	r2,@fp
+ 	ld	L20,r2
+ /* 060 */
+ 	ld	r3,@fp
+ /* 007 */
+ 	ld	2(r3),#5
+ /* 122 */
+ /* 060 */
+ 	ld	r4,L20
+ /* 060 */
+ 	ld	r2,L20
+ 	ldk	r3,#6
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#12
+ /* 060 */
+ 	ld	r2,L20+2
+ 	jpr	L19
+ L19:
+ L10010:
+ 	inc	fp,#~L2
+ 	ret
+ L10008:
+ 	dec	fp,#~L2
+ 	jpr	L10009
+ 
+ 	~L1 := 2
+ 	~L2 := 4
+ 
+ 	}	/* _sel3 */
+ 
+ 	.data
+ 
+ /*~~sel4:*/
+ 	.code
+ 	_sel4::
+ 	{
+ 
+ 	jpr	L10011
+ L10012:
+ /* 091 */
+ 	lda	r2,~L1+12(fp)
+ /* 007 */
+ 	ld	@fp,r2
+ /* 011 */
+ 	ld	r3,@fp
+ 	ld	~L1(fp),r3
+ /* 060 */
+ 	ld	r4,@fp
+ /* 007 */
+ 	ld	2(r4),#6
+ /* 122 */
+ /* 060 */
+ 	ld	r3,~L1(fp)
+ /* 060 */
+ 	ld	r5,~L1(fp)
+ 	ldk	r4,#6
+ 	ldir	@r5,@r3,r4
+ 	sub	r3,#12
+ /* 060 */
+ 	ld	r2,~L1+2(fp)
+ 	jpr	L23
+ L23:
+ L10013:
+ 	add	fp,#~L2
+ 	ret
+ L10011:
+ 	sub	fp,#~L2
+ 	jpr	L10012
+ 
+ 	~L1 := 2
+ 	~L2 := 28
+ 
+ 	}	/* _sel4 */
+ 
+ 	.data
+ 
+ L27:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L28:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L29:
+ 	.byte	%25,%64,%20,%0
+     .even
+ L30:
+ 	.byte	%25,%64,%a,%0
+     .even
+ /*~~main:*/
+ 	.code
+ 	_main::
+ 	{
+ 
+ 	jpr	L10014
+ L10015:
+ /* 120 */
+ 	callr	_self
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L27
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel2
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L28
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel3
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L29
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 120 */
+ 	callr	_sel4
+ /* 064 */
+ 	ld	~L1(fp),r2
+ /* 060 */
+ 	ld	r7,#L30
+ /* 060 */
+ 	ld	r6,~L1(fp)
+ /* 120 */
+ 	callr	_printf
+ /* 057 */
+ 	sub	r2,r2
+ 	jpr	L25
+ L25:
+ L10016:
+ 	inc	fp,#~L2
+ 	ret
+ L10014:
+ 	dec	fp,#~L2
+ 	jpr	L10015
+ 
+ 	~L1 := 0
+ 	~L2 := 2
+ 
+ 	}	/* _main */
+ 
+ 	.data
+ 
+host 16: exit=0
+host 17: exit=0
+file 644 structreg4.c as given
 == z101_79_ir
 host 0: exit=0
 step 1 codgen: exit=0
@@ -143559,9 +150715,9 @@ step 3 codgen: exit=0
  	add	r4,#_q16
  /* 122 */
  /* 060 */
- 	ld	r2,fp
+ 	ld	r6,fp
  	ldk	r5,#8
- 	ldir	@r2,@r4,r5
+ 	ldir	@r6,@r4,r5
  	sub	r4,#16
  /* 060 */
  	ld	r2,~L1+92(fp)
@@ -144143,9 +151299,9 @@ step 7 codgen: exit=0
  	add	r4,#_q16
  /* 122 */
  /* 060 */
- 	ld	r2,fp
+ 	ld	r6,fp
  	ldk	r5,#8
- 	ldir	@r2,@r4,r5
+ 	ldir	@r6,@r4,r5
  	sub	r4,#16
  /* 060 */
  	ld	r2,~L1+92(fp)
@@ -144389,7 +151545,7 @@ file 644 z101_92.c as given
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0
 host 2: exit=0
-step 3 codgen: exit=3
+step 3 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -144715,12 +151871,111 @@ step 3 codgen: exit=3
  /* 122 */
  /* 060 */
  	ld	r4,r11
- -- stderr
- "z102_145.c":34: compiler error: rbusy: register to be made busy not found on rslist
+ 	ld	r3,#17
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#34
+ /* 060 */
+ 	ld	r2,~L1+58(fp)
+ /* 024 */
+ 	sra	r2,#9
+ /* 089 */
+ 	and	r2,#127
+ /* 021 */
+ 	com	r2
+ 	jpr	eq,L10020
+ /* 039 */
+ 	ld	r3,r14
+ 	exts	rr2
+ /* 043 */
+ 	fldil	f0,rr2
+ 	jpr	L10021
+ L10020:
+ /* 066 */
+ 	cpb	~L1+17(fp),#0
+ 	jpr	eq,L10022
+ /* 046 */
+ /* 061 */
+ 	fldd	f0,_d1
+ 	jpr	L10023
+ L10022:
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#3
+ /* 061 */
+ 	fldd	f0,_da(r2)
+ L10023:
+ /* 018 */
+ 	fneg	f0,f0
+ L10021:
+ /* 018 */
+ 	fneg	f0,f0
+ /* 008 */
+ 	fldd	~L1+74(fp),f0
+ /* 060 */
+ 	ldl	rr6,rr12
+ /* 101 */
+ 	multl	rq4,~L1+4(fp)
+ /* 007 */
+ 	ldl	rr12,rr6
+ /* 060 */
+ 	ldl	rr2,_la+8
+ /* 028 */
+ 	ld	r4,~L1+82(fp)
+ 	neg	r4
+ 	sdal	rr2,r4
+ /* 022 */
+ 	com	r2
+ 	com	r3
+ /* 060 */
+ 	ld	r4,r14
+ /* 024 */
+ 	sla	r4,#2
+ /* 007 */
+ 	ldl	_la(r4),rr2
+ /* 060 */
+ 	ld	r2,_g2
+ /* 060 */
+ 	ldl	rr4,10(r2)
+ /* 050 */
+ 	cpl	rr4,#-131072
+ 	jpr	ne,L10024
+ /* 023 */
+ L10024:
+ 	ldk	r3,#0
+ 	tcc	eq,r3
+ /* 037 */
+ /* 112 */
+ 	xorb	rl3,~L2+49(fp)
+ 	ldb	~L2+49(fp),rl3
+ /* 058 */
+ 	ldl	rr2,#3
+ 	jpr	L55
+ L55:
+ L10019:
+ 	ldm	r8,108(fp),#7
+ 	fldd	f7,122(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10017:
+ 	sub	fp,#~L2
+ 	ldm	108(fp),r8,#7
+ 	fldd	122(fp),f7
+ 	ldl	~L1+4(fp),rr6
+ 	jpr	L10018
+ 
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 130
+ 
+ 	}	/* _h1 */
+ 
+ 	.data
+ 
 host 4: exit=0
 step 5 /bin/sh: exit=0
 host 6: exit=0
-step 7 codgen: exit=3
+step 7 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -145047,8 +152302,115 @@ step 7 codgen: exit=3
  /* 122 */
  /* 060 */
  	ld	r4,r11
- -- stderr
- "z102_145.c":34: compiler error: rbusy: register to be made busy not found on rslist
+ 	ld	r3,#17
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#34
+ /* 060 */
+ 	ld	r2,~L1+58(fp)
+ /* 024 */
+ 	sra	r2,#9
+ /* 089 */
+ 	and	r2,#127
+ /* 021 */
+ 	com	r2
+ 	jpr	eq,L25010
+ /* 039 */
+ 	ld	r3,r14
+ 	exts	rr2
+ /* 043 */
+ 	fldil	f0,rr2
+ /* 008 */
+ 	fldd	@fp,f0
+ 	jpr	L25011
+ L25010:
+ /* 066 */
+ 	cpb	~L1+17(fp),#0
+ 	jpr	eq,L25012
+ /* 046 */
+ /* 061 */
+ 	fldd	f0,_d1
+ /* 008 */
+ 	fldd	8(fp),f0
+ 	jpr	L25013
+ L25012:
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#3
+ /* 010 */
+ 	fldd	f0,_da(r2)
+ 	fldd	8(fp),f0
+ L25013:
+ /* 019 */
+ 	fnegd	f0,8(fp)
+ /* 008 */
+ 	fldd	@fp,f0
+ L25011:
+ /* 019 */
+ 	fnegd	f0,@fp
+ /* 008 */
+ 	fldd	~L1+74(fp),f0
+ /* 060 */
+ 	ldl	rr6,rr12
+ /* 101 */
+ 	multl	rq4,~L1+4(fp)
+ /* 007 */
+ 	ldl	rr12,rr6
+ /* 060 */
+ 	ldl	rr2,_la+8
+ /* 028 */
+ 	ld	r4,~L1+82(fp)
+ 	neg	r4
+ 	sdal	rr2,r4
+ /* 022 */
+ 	com	r2
+ 	com	r3
+ /* 060 */
+ 	ld	r4,r14
+ /* 024 */
+ 	sla	r4,#2
+ /* 007 */
+ 	ldl	_la(r4),rr2
+ /* 060 */
+ 	ld	r2,_g2
+ /* 060 */
+ 	ldl	rr4,10(r2)
+ /* 050 */
+ 	cpl	rr4,#-131072
+ 	jpr	ne,L10008
+ /* 023 */
+ L10008:
+ 	ldk	r3,#0
+ 	tcc	eq,r3
+ /* 037 */
+ /* 090 */
+ 	xorb	rl3,~L2+49(fp)
+ /* 007 */
+ 	ldb	~L2+49(fp),rl3
+ /* 058 */
+ 	ldl	rr2,#3
+ 	jpr	L55
+ L55:
+ L10007:
+ 	ldm	r8,124(fp),#7
+ 	fldd	f7,138(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10005:
+ 	sub	fp,#~L2
+ 	ldm	124(fp),r8,#7
+ 	fldd	138(fp),f7
+ 	ldl	~L1+4(fp),rr6
+ 	jpr	L10006
+ 
+ 	.extern	__fltuse
+ 	~L1 := 16
+ 	~L2 := 146
+ 
+ 	}	/* _h1 */
+ 
+ 	.data
+ 
 host 8: exit=0
 step 9 /bin/sh: exit=0
 host 10: exit=0
@@ -145396,10 +152758,10 @@ step 11 codgen: exit=0
  	com	r2
  	jpr	eq,L25010
  /* 039 */
- 	ld	r5,~L2+-1275(fp)
- 	exts	rr4
+ 	ld	r3,~L2+-1275(fp)
+ 	exts	rr2
  /* 043 */
- 	fldil	f3,rr4
+ 	fldil	f3,rr2
  /* 008 */
  	fldd	2(fp),f3
  /* rvstore */
@@ -145856,10 +153218,10 @@ step 15 codgen: exit=0
  	com	r2
  	jpr	eq,L25010
  /* 039 */
- 	ld	r5,~L2+-1275(fp)
- 	exts	rr4
+ 	ld	r3,~L2+-1275(fp)
+ 	exts	rr2
  /* 043 */
- 	fldil	f3,rr4
+ 	fldil	f3,rr2
  /* 008 */
  	fldd	2(fp),f3
  /* rvstore */
@@ -149007,9 +156369,9 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r5,~L1+26(fp)
  /* 075 */
- 	lda	r2,~L1+112(fp)
+ 	lda	r6,~L1+112(fp)
  	ldk	r4,#14
- 	ldir	@r2,@r5,r4
+ 	ldir	@r6,@r5,r4
  	sub	r5,#28
  /* 007 */
  	ld	~L1+38(fp),#1
@@ -149673,9 +157035,9 @@ step 7 codgen: exit=0
  /* 060 */
  	ld	r5,~L1+26(fp)
  /* 060 */
- 	ld	r2,~L1+112(fp)
+ 	ld	r6,~L1+112(fp)
  	ldk	r4,#14
- 	ldir	@r2,@r5,r4
+ 	ldir	@r6,@r5,r4
  	sub	r5,#28
  /* 007 */
  	ld	~L1+38(fp),#1
@@ -150364,7 +157726,9 @@ step 11 codgen: exit=0
  /* 060 */
  	ld	r1,r0
  /* 060 */
- 	ld	r7,~L1+112(fp)
+ 	ld	r0,~L1+112(fp)
+ /* 060 */
+ 	ld	r7,r0
  	ldk	r6,#14
  	ldir	@r7,@r1,r6
  	sub	r1,#28
@@ -151131,7 +158495,9 @@ step 15 codgen: exit=0
  /* 060 */
  	ld	r1,r0
  /* 060 */
- 	ld	r7,~L1+112(fp)
+ 	ld	r0,~L1+112(fp)
+ /* 060 */
+ 	ld	r7,r0
  	ldk	r6,#14
  	ldir	@r7,@r1,r6
  	sub	r1,#28
@@ -151146,11 +158512,11 @@ step 15 codgen: exit=0
  /* 007 */
  	ld	r13,r3
  /* 060 */
- 	ld	r1,4(fp)
+ 	ld	r2,4(fp)
  /* 024 */
- 	srl	r1,#-1
+ 	srl	r2,#-1
  /* 007 */
- 	ld	r12,r1
+ 	ld	r12,r2
  L98:
  /* 049 */
  	cp	r14,#100
@@ -154638,9 +162004,9 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,#_gb
  /* 075 */
- 	lda	r3,~L2+2(fp)
+ 	lda	r5,~L2+2(fp)
  	ldk	r2,#3
- 	ldir	@r3,@r4,r2
+ 	ldir	@r5,@r4,r2
  	sub	r4,#6
  L69:
  /* 055 - threw opltype away */
@@ -161582,14 +168948,14 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,#_gb
  /* 060 */
- 	ld	r3,fp
+ 	ld	r5,fp
  	ldk	r2,#3
- 	ldir	@r3,@r4,r2
+ 	ldir	@r5,@r4,r2
  	sub	r4,#6
  /* 091 */
- 	lda	r5,~L1+84(fp)
+ 	lda	r2,~L1+84(fp)
  /* 068 */
- 	ld	6(fp),r5
+ 	ld	6(fp),r2
  /* 060 */
  	ld	r7,~L1+12(fp)
  /* 060 */
@@ -162483,9 +169849,9 @@ step 3 codgen: exit=0
  	ldir	@r4,@r3,r2
  	sub	r3,#6
  /* 058 */
- 	ldl	rr4,#2
+ 	ldl	rr2,#2
  /* 068 */
- 	ldl	6(fp),rr4
+ 	ldl	6(fp),rr2
  /* 060 */
  	ld	r2,#L125
  /* 068 */
@@ -162774,14 +170140,14 @@ step 7 codgen: exit=3
  /* 060 */
  	ld	r4,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 091 */
- 	lda	r5,~L1+84(fp)
+ 	lda	r3,~L1+84(fp)
  /* 068 */
- 	ld	6(fp),r5
+ 	ld	6(fp),r3
  /* 060 */
  	ld	r7,~L1+12(fp)
  /* 060 */
@@ -165107,9 +172473,9 @@ step 1 codgen: exit=3
  	lda	r3,~L1+378(fp)
  /* 122 */
  /* 060 */
- 	ld	r4,fp
- 	ldk	r2,#14
- 	ldir	@r4,@r3,r2
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r3,r4
  	sub	r3,#28
  /* 120 */
  	callr	_fc
@@ -165360,9 +172726,9 @@ step 3 codgen: exit=3
  /* 060 */
  	ld	r6,#_gb
  /* 060 */
- 	ld	r4,fp
+ 	ld	r7,fp
  	ldk	r5,#3
- 	ldir	@r4,@r6,r5
+ 	ldir	@r7,@r6,r5
  	sub	r6,#6
  /* 120 */
  	callr	_f0
@@ -166123,9 +173489,11 @@ step 7 codgen: exit=3
  /* 060 */
  	ld	r7,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r0,fp
+ /* 060 */
+ 	ld	r1,r0
  	ldk	r6,#3
- 	ldir	@r2,@r7,r6
+ 	ldir	@r1,@r7,r6
  	sub	r7,#6
  /* 120 */
  	callr	_f0
@@ -166925,7 +174293,9 @@ step 11 codgen: exit=3
  /* 060 */
  	ld	r1,r0
  /* 060 */
- 	ld	r6,fp
+ 	ld	r0,fp
+ /* 060 */
+ 	ld	r6,r0
  	ldk	r7,#3
  	ldir	@r6,@r1,r7
  	sub	r1,#6
@@ -167763,9 +175133,11 @@ step 15 codgen: exit=3
  /* 060 */
  	ld	r7,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r0,fp
+ /* 060 */
+ 	ld	r1,r0
  	ldk	r6,#3
- 	ldir	@r2,@r7,r6
+ 	ldir	@r1,@r7,r6
  	sub	r7,#6
  /* 120 */
  	callr	_f0
@@ -167976,19 +175348,19 @@ step 15 codgen: exit=3
  	sub	r3,#6
  	jpr	L55
  /* 094 */
- 	ld	r7,_gi
- 	mult	rr6,#1
+ 	ld	r3,_gi
+ 	mult	rr2,#1
  /* 007 */
- 	ldl	28(fp),rr6
+ 	ldl	28(fp),rr2
  /* 041 */
  /* 011 */
  	ld	r2,30(fp)
  	ld	32(fp),r2
  /* 094 */
- 	ld	r7,_gi
- 	mult	rr6,r14
+ 	ld	r3,_gi
+ 	mult	rr2,r14
  /* 007 */
- 	ldl	34(fp),rr6
+ 	ldl	34(fp),rr2
  /* 041 */
  /* 009 */
  	ld	r13,36(fp)
@@ -170313,9 +177685,9 @@ step 3 codgen: exit=0
  	lda	r2,~L1+376(fp)
  /* 122 */
  /* 060 */
- 	ld	r4,fp
- 	ldk	r3,#14
- 	ldir	@r4,@r2,r3
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r2,r4
  	sub	r2,#28
  /* 060 */
  	ld	r2,~L2+16(fp)
@@ -171103,9 +178475,9 @@ step 11 codgen: exit=3
  /* 060 */
  	ld	r4,34(fp)
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#14
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#28
  /* 060 */
  	ld	r2,~L2+16(fp)
@@ -171463,9 +178835,9 @@ step 15 codgen: exit=3
  /* 060 */
  	ld	r4,34(fp)
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#14
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#28
  /* 060 */
  	ld	r2,~L2+16(fp)
@@ -172106,9 +179478,9 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,#_guu
  /* 075 */
- 	lda	r2,~L1+130(fp)
+ 	lda	r5,~L1+130(fp)
  	ldk	r3,#4
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#8
  	jpr	L80
  L83:
@@ -172121,29 +179493,29 @@ step 3 codgen: exit=0
  /* 105 */
  	dec	r11,#4
  /* 032 */
- 	ldb	rl2,~L1+1(fp)
- 	extsb	r2
+ 	ldb	rl3,~L1+1(fp)
+ 	extsb	r3
  /* 094 */
  	ld	r5,r9
- 	mult	rr4,r2
+ 	mult	rr4,r3
  /* 041 */
  /* 060 */
- 	ld	r4,~L1+6(fp)
+ 	ld	r3,~L1+6(fp)
  /* 024 */
- 	sla	r4,#1
+ 	sla	r3,#1
  /* 007 */
- 	ld	_ga(r4),r5
+ 	ld	_ga(r3),r5
  /* 049 */
  	cp	~L1+30(fp),#17
  	jpr	le,L10010
  /* 060 */
- 	ld	r2,~L1+108(fp)
+ 	ld	r3,~L1+108(fp)
  /* 024 */
- 	sra	r2,#5
+ 	sra	r3,#5
  /* 089 */
- 	and	r2,#7
+ 	and	r3,#7
  /* 089 */
- 	xor	r2,#255
+ 	xor	r3,#255
  	jpr	L10011
  L10010:
  /* 049 */
@@ -172151,70 +179523,70 @@ step 3 codgen: exit=0
  	jpr	le,L10012
  /* 023 */
  L10012:
- 	ldk	r2,#0
- 	tcc	gt,r2
+ 	ldk	r3,#0
+ 	tcc	gt,r3
  L10011:
  /* 032 */
- 	ldb	rl3,~L1+108(fp)
- 	extsb	r3
+ 	ldb	rl4,~L1+108(fp)
+ 	extsb	r4
  /* 086 */
- 	sub	r2,r3
+ 	sub	r3,r4
  /* 060 */
- 	ld	r3,~L1+36(fp)
+ 	ld	r4,~L1+36(fp)
  /* 024 */
- 	sla	r3,#2
+ 	sla	r4,#2
  /* 060 */
- 	ldl	rr4,_gla(r3)
+ 	ldl	rr6,_gla(r4)
  /* 026 */
- 	neg	r2
- 	sdal	rr4,r2
+ 	neg	r3
+ 	sdal	rr6,r3
  /* 007 */
- 	ldl	_gla(r3),rr4
+ 	ldl	_gla(r4),rr6
  /* 060 */
- 	ld	r2,r10
+ 	ld	r3,r10
  /* 085 */
- 	sub	r2,#_gsa
+ 	sub	r3,#_gsa
  /* 097 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	exts	rr4
  	div	rr4,#28
  /* 024 */
  	sla	r5,#1
  /* 091 */
- 	lda	r4,~L1+42(fp)
+ 	lda	r3,~L1+42(fp)
  /* 086 */
- 	add	r4,r5
+ 	add	r3,r5
  /* 060 */
- 	ld	r5,_gp
+ 	ld	r4,_gp
  /* 011 */
- 	ld	r2,@r4
- 	ld	@r5,r2
+ 	ld	r5,@r3
+ 	ld	@r4,r5
  	jpr	L86
  L87:
  L88:
  L89:
  /* 060 */
- 	ld	r2,r14
+ 	ld	r3,r14
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 098 */
  	ld	r5,_guu
  	exts	rr4
- 	div	rr4,_sta+2(r2)
+ 	div	rr4,_sta+2(r3)
  	ld	_guu,r5
  /* 049 */
  	cp	r5,#0
  	jpr	lt,L10013
  /* 078 */
- 	ldb	rl2,~L1+108(fp)
+ 	ldb	rl3,~L1+108(fp)
  	decb	~L1+108(fp),#1
  /* 049 */
- 	cpb	rl2,#0
+ 	cpb	rl3,#0
  	jpr	ge,L90
  L10013:
  /* 011 */
- 	ld	r2,@r11
- 	ld	~L1+130(fp),r2
+ 	ld	r3,@r11
+ 	ld	~L1+130(fp),r3
  	jpr	L67
  	jpr	L89
  L90:
@@ -173743,18 +181115,18 @@ step 3 codgen: exit=0
  	lda	r4,~L1+112(fp)
  /* 122 */
  /* 060 */
- 	ld	r2,fp
+ 	ld	r6,fp
  	ldk	r5,#14
- 	ldir	@r2,@r4,r5
+ 	ldir	@r6,@r4,r5
  	sub	r4,#28
  /* 122 */
  /* 060 */
- 	ld	r3,#_gb
+ 	ld	r4,#_gb
  /* 075 */
- 	lda	r4,28(fp)
- 	ldk	r2,#3
- 	ldir	@r4,@r3,r2
- 	sub	r3,#6
+ 	lda	r5,28(fp)
+ 	ldk	r3,#3
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#6
  /* 060 */
  	ld	r7,r14
  /* 024 */
@@ -174493,16 +181865,16 @@ step 7 codgen: exit=0
  	cp	_sa,#0
  	jpr	eq,L25003
  /* 060 */
- 	ld	r5,~L1+8(fp)
+ 	ld	r2,~L1+8(fp)
  /* 024 */
- 	sla	r5,#1
+ 	sla	r2,#1
  /* 091 */
- 	lda	r2,~L1+116(fp)
+ 	lda	r3,~L1+116(fp)
  /* 086 */
- 	add	r2,r5
+ 	add	r3,r2
  /* 011 */
- 	ld	r3,@r2
- 	ld	8(fp),r3
+ 	ld	r2,@r3
+ 	ld	8(fp),r2
  	jpr	L25004
  L25003:
  /* 060 */
@@ -174952,16 +182324,16 @@ step 11 codgen: exit=0
  	cp	_sa,#0
  	jpr	eq,L25003
  /* 060 */
- 	ld	r5,r13
+ 	ld	r2,r13
  /* 024 */
- 	sla	r5,#1
+ 	sla	r2,#1
  /* 091 */
- 	lda	r2,~L1+116(fp)
+ 	lda	r3,~L1+116(fp)
  /* 086 */
- 	add	r2,r5
+ 	add	r3,r2
  /* 011 */
- 	ld	r3,@r2
- 	ld	8(fp),r3
+ 	ld	r2,@r3
+ 	ld	8(fp),r2
  /* rvstore */
  	ld	~L1+8(fp),r13
  	jpr	L25004
@@ -175415,16 +182787,16 @@ step 15 codgen: exit=0
  	cp	_sa,#0
  	jpr	eq,L25003
  /* 060 */
- 	ld	r5,r12
+ 	ld	r2,r12
  /* 024 */
- 	sla	r5,#1
+ 	sla	r2,#1
  /* 091 */
- 	lda	r2,~L1+116(fp)
+ 	lda	r3,~L1+116(fp)
  /* 086 */
- 	add	r2,r5
+ 	add	r3,r2
  /* 011 */
- 	ld	r3,@r2
- 	ld	12(fp),r3
+ 	ld	r2,@r3
+ 	ld	12(fp),r2
  	jpr	L25004
  L25003:
  /* 011 */
@@ -178020,9 +185392,9 @@ step 3 codgen: exit=0
  /* 024 */
  	sla	r2,#1
  /* 060 */
- 	ld	r4,_sa(r2)
+ 	ld	r3,_sa(r2)
  /* 068 */
- 	ld	6(fp),r4
+ 	ld	6(fp),r3
  /* 060 */
  	ld	r2,#_gs
  /* 068 */
@@ -178073,9 +185445,9 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 061 */
  	fldd	f3,L82
@@ -178874,9 +186246,9 @@ step 7 codgen: exit=3
  /* 024 */
  	sla	r2,#1
  /* 060 */
- 	ld	r4,_sa(r2)
+ 	ld	r3,_sa(r2)
  /* 068 */
- 	ld	6(fp),r4
+ 	ld	6(fp),r3
  /* 060 */
  	ld	r2,#_gs
  /* 068 */
@@ -178943,9 +186315,9 @@ step 7 codgen: exit=3
  /* 060 */
  	ld	r4,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 061 */
  	fldd	f3,L82
@@ -179559,9 +186931,9 @@ step 11 codgen: exit=3
  /* 024 */
  	sla	r2,#1
  /* 060 */
- 	ld	r4,_sa(r2)
+ 	ld	r3,_sa(r2)
  /* 068 */
- 	ld	6(fp),r4
+ 	ld	6(fp),r3
  /* 060 */
  	ld	r2,#_gs
  /* 068 */
@@ -179628,9 +187000,9 @@ step 11 codgen: exit=3
  /* 060 */
  	ld	r4,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 061 */
  	fldd	f3,L82
@@ -180268,9 +187640,9 @@ step 15 codgen: exit=3
  /* 024 */
  	sla	r2,#1
  /* 060 */
- 	ld	r4,_sa(r2)
+ 	ld	r3,_sa(r2)
  /* 068 */
- 	ld	6(fp),r4
+ 	ld	6(fp),r3
  /* 060 */
  	ld	r2,#_gs
  /* 068 */
@@ -180337,9 +187709,9 @@ step 15 codgen: exit=3
  /* 060 */
  	ld	r4,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 061 */
  	fldd	f3,L82
@@ -182580,18 +189952,18 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r5,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r6,fp
  	ldk	r4,#3
- 	ldir	@r2,@r5,r4
+ 	ldir	@r6,@r5,r4
  	sub	r5,#6
  /* 059 */
- 	ldk	r4,#3
+ 	ldk	r3,#3
  /* 068 */
- 	ld	6(fp),r4
+ 	ld	6(fp),r3
  /* 060 */
- 	ld	r4,~L1+4(fp)
+ 	ld	r3,~L1+4(fp)
  /* 068 */
- 	ld	8(fp),r4
+ 	ld	8(fp),r3
  	ld	r1,~L1+140(fp)
  /* 118 */
  	call	@r1
@@ -183009,18 +190381,18 @@ step 7 codgen: exit=0
  /* 060 */
  	ld	r5,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r6,fp
  	ldk	r4,#3
- 	ldir	@r2,@r5,r4
+ 	ldir	@r6,@r5,r4
  	sub	r5,#6
  /* 059 */
- 	ldk	r4,#3
+ 	ldk	r3,#3
  /* 068 */
- 	ld	6(fp),r4
+ 	ld	6(fp),r3
  /* 060 */
- 	ld	r4,~L1+4(fp)
+ 	ld	r3,~L1+4(fp)
  /* 068 */
- 	ld	8(fp),r4
+ 	ld	8(fp),r3
  	ld	r1,~L1+140(fp)
  /* 118 */
  	call	@r1
@@ -183430,18 +190802,18 @@ step 11 codgen: exit=0
  /* 060 */
  	ld	r5,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r6,fp
  	ldk	r4,#3
- 	ldir	@r2,@r5,r4
+ 	ldir	@r6,@r5,r4
  	sub	r5,#6
  /* 059 */
- 	ldk	r4,#3
+ 	ldk	r3,#3
  /* 068 */
- 	ld	6(fp),r4
+ 	ld	6(fp),r3
  /* 060 */
- 	ld	r4,~L1+4(fp)
+ 	ld	r3,~L1+4(fp)
  /* 068 */
- 	ld	8(fp),r4
+ 	ld	8(fp),r3
  	ld	r1,~L1+140(fp)
  /* 118 */
  	call	@r1
@@ -184617,18 +191989,18 @@ step 3 codgen: exit=0
  	ldir	@r4,@r3,r5
  	sub	r3,#28
  /* 108 */
- 	ld	r2,~L1+12(fp)
- 	add	r2,#28
- 	ld	~L1+12(fp),r2
+ 	ld	r3,~L1+12(fp)
+ 	add	r3,#28
+ 	ld	~L1+12(fp),r3
  L99:
  /* 011 */
- 	ld	r2,_gi
- 	ld	~L1+8(fp),r2
+ 	ld	r3,_gi
+ 	ld	~L1+8(fp),r3
  L103:
  /* 060 */
- 	ld	r2,~L1+8(fp)
+ 	ld	r3,~L1+8(fp)
  /* 050 */
- 	cp	r2,~L2+8(fp)
+ 	cp	r3,~L2+8(fp)
  	jpr	gt,L102
  /* 060 */
  	ldl	rr4,_gl
@@ -184636,44 +192008,44 @@ step 3 codgen: exit=0
  	addl	rr4,~L1+28(fp)
  /* 041 */
  /* 060 */
- 	ld	r2,~L1+8(fp)
- /* 024 */
- 	sla	r2,#2
- /* 084 */
- 	inc	r2,#1
- /* 024 */
- 	sla	r2,#2
- /* 007 */
- 	ld	_sta+2(r2),r5
- /* 094 */
  	ld	r3,~L1+8(fp)
- 	mult	rr2,#28
+ /* 024 */
+ 	sla	r3,#2
+ /* 084 */
+ 	inc	r3,#1
+ /* 024 */
+ 	sla	r3,#2
+ /* 007 */
+ 	ld	_sta+2(r3),r5
+ /* 094 */
+ 	ld	r5,~L1+8(fp)
+ 	mult	rr4,#28
  /* 041 */
  /* 060 */
- 	ld	r2,~L1+12(fp)
+ 	ld	r3,~L1+12(fp)
  /* 086 */
- 	add	r2,r3
+ 	add	r3,r5
  /* 060 */
- 	ld	r3,@r2
+ 	ld	r4,@r3
  /* 050 */
- 	cp	r3,~L2+8(fp)
+ 	cp	r4,~L2+8(fp)
  	jpr	ne,L104
  /* 041 */
  /* 060 */
- 	ld	r2,~L1+128(fp)
+ 	ld	r3,~L1+128(fp)
  /* 091 */
- 	lda	r3,~L1+126(fp)
+ 	lda	r4,~L1+126(fp)
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 060 */
- 	ldb	rl4,@r3
+ 	ldb	rl5,@r4
  /* 035 */
- 	subb	rh4,rh4
+ 	subb	rh5,rh5
  /* 060 */
- 	ld	r3,~L2+10(fp)
+ 	ld	r4,~L2+10(fp)
  /* 107 */
- 	add	r4,@r3
- 	ld	@r3,r4
+ 	add	r5,@r4
+ 	ld	@r4,r5
  L104:
  /* 007 */
  	ld	~L1+24(fp),#-5
@@ -184682,18 +192054,18 @@ step 3 codgen: exit=0
  	cp	~L1+24(fp),#100
  	jpr	ge,L106
  /* 032 */
- 	ldb	rl2,~L1+127(fp)
- 	extsb	r2
+ 	ldb	rl3,~L1+127(fp)
+ 	extsb	r3
  /* 089 */
- 	xor	r2,#-17
+ 	xor	r3,#-17
  /* 060 */
- 	ld	r3,~L1+24(fp)
+ 	ld	r4,~L1+24(fp)
  /* 017 */
- 	neg	r3
+ 	neg	r4
  /* 024 */
- 	sla	r3,#1
+ 	sla	r4,#1
  /* 007 */
- 	ld	_sa(r3),r2
+ 	ld	_sa(r4),r3
  	jpr	L105
  L106:
  /* 060 */
@@ -184702,12 +192074,12 @@ step 3 codgen: exit=0
  	multl	rq4,#3
  /* 041 */
  /* 060 */
- 	ld	r6,~L1+8(fp)
+ 	ld	r3,~L1+8(fp)
  /* 024 */
- 	sla	r6,#1
+ 	sla	r3,#1
  /* 107 */
- 	add	r7,_ga(r6)
- 	ld	_ga(r6),r7
+ 	add	r7,_ga(r3)
+ 	ld	_ga(r3),r7
  L101:
  /* 104 */
  	inc	~L1+8(fp),#2
@@ -184720,37 +192092,37 @@ step 3 codgen: exit=0
  	ld	~L1+24(fp),#1
  L111:
  /* 077 */
- 	ld	r2,~L1+24(fp)
+ 	ld	r3,~L1+24(fp)
  	inc	~L1+24(fp),#1
  /* 050 */
- 	cp	r2,~L1+10(fp)
+ 	cp	r3,~L1+10(fp)
  	jpr	uge,L112
  /* 060 */
- 	ld	r2,~L1+24(fp)
+ 	ld	r3,~L1+24(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,#10
  /* 041 */
  /* 088 */
  	add	r5,#_gm
  /* 060 */
- 	ld	r4,~L2+10(fp)
+ 	ld	r3,~L2+10(fp)
  /* 060 */
- 	ld	r2,@r4
+ 	ld	r4,@r3
  /* 089 */
- 	and	r2,#128
+ 	and	r4,#128
  /* 049 */
- 	cp	r2,#0
+ 	cp	r4,#0
  	jpr	eq,L10016
  /* 023 */
  L10016:
- 	ldk	r2,#0
- 	tcc	ne,r2
+ 	ldk	r4,#0
+ 	tcc	ne,r4
  /* 107 */
- 	add	r2,4(r5)
- 	ld	4(r5),r2
+ 	add	r4,4(r5)
+ 	ld	4(r5),r4
  /* 077 */
  	inc	~L2+10(fp),#2
  /* 060 */
@@ -184759,32 +192131,32 @@ step 3 codgen: exit=0
  	multl	rq4,#3
  /* 041 */
  /* 094 */
- 	ld	r3,~L1+24(fp)
- 	mult	rr2,~L2+8(fp)
+ 	ld	r5,~L1+24(fp)
+ 	mult	rr4,~L2+8(fp)
  /* 041 */
  /* 094 */
- 	ld	r5,r3
- 	mult	rr4,#10
+ 	ld	r1,r5
+ 	mult	rr0,#10
  /* 041 */
  /* 088 */
- 	add	r5,#_gm
+ 	add	r1,#_gm
  /* 007 */
- 	ld	4(r5),r7
+ 	ld	4(r1),r7
  L115:
  /* 060 */
- 	ld	r2,~L1+26(fp)
+ 	ld	r3,~L1+26(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 060 */
- 	ld	r3,~L1+12(fp)
+ 	ld	r4,~L1+12(fp)
  /* 084 */
- 	inc	r3,#10
+ 	inc	r4,#10
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 060 */
- 	ld	r2,@r3
+ 	ld	r3,@r4
  /* 039 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	exts	rr4
  /* 043 */
  	fldil	f0,rr4
@@ -184795,93 +192167,93 @@ step 3 codgen: exit=0
  /* 008 */
  	fldd	~L1+14(fp),f3
  /* 094 */
- 	ld	r3,_gi
- 	mult	rr2,~L2+8(fp)
+ 	ld	r5,_gi
+ 	mult	rr4,~L2+8(fp)
  /* 041 */
  /* 039 */
- 	ld	r5,r3
- 	exts	rr4
+ 	ld	r7,r5
+ 	exts	rr6
  /* 043 */
- 	fldil	f3,rr4
+ 	fldil	f3,rr6
  /* 094 */
- 	ld	r3,~L1+26(fp)
- 	mult	rr2,~L2+8(fp)
+ 	ld	r5,~L1+26(fp)
+ 	mult	rr4,~L2+8(fp)
  /* 041 */
  /* 024 */
- 	sla	r3,#3
+ 	sla	r5,#3
  /* 061 */
- 	fldd	f0,_gda(r3)
+ 	fldd	f0,_gda(r5)
  /* 114 */
  	fadd	f0,f3
  /* 008 */
- 	fldd	_gda(r3),f0
+ 	fldd	_gda(r5),f0
  /* 060 */
- 	ldl	rr2,~L1+28(fp)
+ 	ldl	rr4,~L1+28(fp)
  /* 024 */
- 	slal	rr2,#1
+ 	slal	rr4,#1
  /* 041 */
  /* 060 */
- 	ld	r2,~L1+12(fp)
+ 	ld	r3,~L1+12(fp)
  /* 084 */
- 	inc	r2,#10
+ 	inc	r3,#10
  /* 086 */
- 	add	r2,r3
+ 	add	r3,r5
  /* 108 */
- 	ld	r3,@r2
- 	sub	r3,r10
- 	ld	@r2,r3
+ 	ld	r4,@r3
+ 	sub	r4,r10
+ 	ld	@r3,r4
  /* 015 */
- 	sla	r3,#5
- 	and	r3,#224
- 	ld	r2,~L1+104(fp)
- 	and	r2,#-225
- 	or	r2,r3
- 	ld	~L1+104(fp),r2
+ 	sla	r4,#5
+ 	and	r4,#224
+ 	ld	r3,~L1+104(fp)
+ 	and	r3,#-225
+ 	or	r3,r4
+ 	ld	~L1+104(fp),r3
  L114:
  /* 077 */
- 	ld	r2,r14
+ 	ld	r3,r14
  	inc	r14,#1
  /* 066 */
- 	cpb	@r2,#0
+ 	cpb	@r3,#0
  	jpr	ne,L115
  L113:
  /* 060 */
- 	ld	r2,~L1+24(fp)
+ 	ld	r3,~L1+24(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,#28
  /* 041 */
  /* 060 */
- 	ld	r4,_gsa(r5)
+ 	ld	r3,_gsa(r5)
  /* 037 */
  /* 060 */
- 	ld	r5,~L1+24(fp)
+ 	ld	r4,~L1+24(fp)
  /* 024 */
- 	sla	r5,#2
+ 	sla	r4,#2
  /* 007 */
- 	ldb	_gs+1(r5),rl4
+ 	ldb	_gs+1(r4),rl3
  	jpr	L111
  L112:
  /* 060 */
- 	ld	r2,~L1+24(fp)
+ 	ld	r3,~L1+24(fp)
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 084 */
- 	inc	r2,#1
+ 	inc	r3,#1
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 108 */
- 	ld	r3,_ga(r2)
- 	sub	r3,~L1+24(fp)
- 	ld	_ga(r2),r3
+ 	ld	r4,_ga(r3)
+ 	sub	r4,~L1+24(fp)
+ 	ld	_ga(r3),r4
  L109:
  /* 077 */
- 	ld	r2,r14
+ 	ld	r3,r14
  	inc	r14,#1
  /* 066 */
- 	cpb	@r2,#0
+ 	cpb	@r3,#0
  	jpr	ne,L110
  L108:
  L116:
@@ -184891,52 +192263,52 @@ step 3 codgen: exit=0
  	fcpz	f0
  	jpr	feq,L10017
  /* 032 */
- 	ldb	rl2,_sc
- 	extsb	r2
+ 	ldb	rl3,_sc
+ 	extsb	r3
  	jpr	L10018
  L10017:
  /* 060 */
- 	ld	r2,_su
+ 	ld	r3,_su
  L10018:
  /* 060 */
- 	ld	r3,~L1+26(fp)
+ 	ld	r4,~L1+26(fp)
  /* 084 */
- 	inc	r3,#2
+ 	inc	r4,#2
  /* 024 */
- 	sla	r3,#2
+ 	sla	r4,#2
  /* 060 */
- 	ldb	rl4,_sta(r3)
+ 	ldb	rl5,_sta(r4)
  /* 029 */
- 	sdab	rl4,r2
+ 	sdab	rl5,r3
  /* 007 */
- 	ldb	_sta(r3),rl4
+ 	ldb	_sta(r4),rl5
  /* 021 */
- 	comb	rl4
+ 	comb	rl5
  /* 031 */
- 	extsb	r4
+ 	extsb	r5
  /* 007 */
- 	ld	_si,r4
+ 	ld	_si,r5
  /* 113 */
- 	ld	r3,~L2+8(fp)
- 	xor	r3,~L1+24(fp)
- 	ld	~L2+8(fp),r3
+ 	ld	r4,~L2+8(fp)
+ 	xor	r4,~L1+24(fp)
+ 	ld	~L2+8(fp),r4
  	jpr	L90
  L118:
  L119:
  /* 060 */
- 	ld	r2,~L1+24(fp)
+ 	ld	r3,~L1+24(fp)
  /* 085 */
- 	dec	r2,#1
+ 	dec	r3,#1
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 091 */
- 	lda	r3,~L1+48(fp)
+ 	lda	r4,~L1+48(fp)
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 060 */
- 	ldl	rr4,@r3
+ 	ldl	rr6,@r4
  /* 024 */
- 	slal	rr4,#2
+ 	slal	rr6,#2
  	jpr	eq,L120
  /* 066 */
  	cp	~L1+10(fp),#0
@@ -184961,17 +192333,17 @@ step 3 codgen: exit=0
  	fldctlb	cmpflg
  	jpr	fle,L120
  /* 060 */
- 	ld	r2,~L2+10(fp)
+ 	ld	r3,~L2+10(fp)
  /* 060 */
- 	ld	r3,@r2
+ 	ld	r4,@r3
  /* 040 */
- 	ldk	r4,#0
- 	ld	r5,r3
+ 	ldk	r6,#0
+ 	ld	r7,r4
  /* 117b*/
- 	ldl	rr6,_gl
- 	and	r6,r4
- 	and	r7,r5
- 	ldl	_gl,rr6
+ 	ldl	rr4,_gl
+ 	and	r4,r6
+ 	and	r5,r7
+ 	ldl	_gl,rr4
  /* 007 */
  	ld	~L2+10(fp),#_ga
  L126:
@@ -184979,21 +192351,21 @@ step 3 codgen: exit=0
  	cp	~L2+10(fp),#_ga+20
  	jpr	uge,L125
  /* 060 */
- 	ld	r2,~L1+8(fp)
+ 	ld	r3,~L1+8(fp)
  /* 084 */
- 	inc	r2,#1
+ 	inc	r3,#1
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,#28
  /* 041 */
  /* 094 */
- 	ld	r3,~L1+8(fp)
- 	mult	rr2,#28
+ 	ld	r7,~L1+8(fp)
+ 	mult	rr6,#28
  /* 041 */
  /* 060 */
- 	ld	r2,_gsa(r3)
+ 	ld	r3,_gsa(r7)
  /* 039 */
- 	ld	r7,r2
+ 	ld	r7,r3
  	exts	rr6
  /* 050 */
  	cpl	rr6,_gsa+2(r5)
@@ -185007,13 +192379,13 @@ step 3 codgen: exit=0
  	jpr	L126
  L125:
  /* 091 */
- 	lda	r2,~L1+98(fp)
+ 	lda	r3,~L1+98(fp)
  /* 122 */
  /* 060 */
- 	ld	r4,fp
- 	ldk	r3,#14
- 	ldir	@r4,@r2,r3
- 	sub	r2,#28
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r3,r4
+ 	sub	r3,#28
  /* 091 */
  	lda	r7,~L1+98(fp)
  /* 059 */
@@ -189415,9 +196787,9 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r6,#_gb
  /* 060 */
- 	ld	r4,fp
+ 	ld	r7,fp
  	ldk	r5,#3
- 	ldir	@r4,@r6,r5
+ 	ldir	@r7,@r6,r5
  	sub	r6,#6
  /* 120 */
  	callr	_f0
@@ -190430,9 +197802,11 @@ step 7 codgen: exit=0
  /* 060 */
  	ld	r7,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r0,fp
+ /* 060 */
+ 	ld	r1,r0
  	ldk	r6,#3
- 	ldir	@r2,@r7,r6
+ 	ldir	@r1,@r7,r6
  	sub	r7,#6
  /* 120 */
  	callr	_f0
@@ -191479,7 +198853,9 @@ step 11 codgen: exit=0
  /* 060 */
  	ld	r1,r0
  /* 060 */
- 	ld	r6,fp
+ 	ld	r0,fp
+ /* 060 */
+ 	ld	r6,r0
  	ldk	r7,#3
  	ldir	@r6,@r1,r7
  	sub	r1,#6
@@ -192568,9 +199944,11 @@ step 15 codgen: exit=0
  /* 060 */
  	ld	r7,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r0,fp
+ /* 060 */
+ 	ld	r1,r0
  	ldk	r6,#3
- 	ldir	@r2,@r7,r6
+ 	ldir	@r1,@r7,r6
  	sub	r7,#6
  /* 120 */
  	callr	_f0
@@ -192781,19 +200159,19 @@ step 15 codgen: exit=0
  	sub	r3,#6
  	jpr	L55
  /* 094 */
- 	ld	r7,_gi
- 	mult	rr6,#1
+ 	ld	r3,_gi
+ 	mult	rr2,#1
  /* 007 */
- 	ldl	28(fp),rr6
+ 	ldl	28(fp),rr2
  /* 041 */
  /* 011 */
  	ld	r2,30(fp)
  	ld	32(fp),r2
  /* 094 */
- 	ld	r7,_gi
- 	mult	rr6,r14
+ 	ld	r3,_gi
+ 	mult	rr2,r14
  /* 007 */
- 	ldl	34(fp),rr6
+ 	ldl	34(fp),rr2
  /* 041 */
  /* 009 */
  	ld	r13,36(fp)
@@ -195595,22 +202973,22 @@ step 3 codgen: exit=0
  	ldir	@r4,@r2,r3
  	sub	r2,#28
  /* 113 */
- 	ld	r5,~L1+26(fp)
- 	and	r5,#65280
- 	ld	~L1+26(fp),r5
+ 	ld	r2,~L1+26(fp)
+ 	and	r2,#65280
+ 	ld	~L1+26(fp),r2
  /* 060 */
- 	ld	r5,~L1+26(fp)
+ 	ld	r2,~L1+26(fp)
  /* 089 */
- 	and	r5,#2
+ 	and	r2,#2
  /* 100 */
- 	ld	r3,~L1+18(fp)
- 	ldk	r2,#0
- 	div	rr2,r5
- 	ld	~L1+18(fp),r2
+ 	ld	r5,~L1+18(fp)
+ 	ldk	r4,#0
+ 	div	rr4,r2
+ 	ld	~L1+18(fp),r4
  /* 113 */
- 	ld	r5,_gb+2
- 	and	r5,#127
- 	ld	_gb+2,r5
+ 	ld	r2,_gb+2
+ 	and	r2,#127
+ 	ld	_gb+2,r2
  L56:
  /* 007 */
  	ld	r9,r9
@@ -197046,12 +204424,12 @@ step 3 codgen: exit=0
  	ld	6(fp),r2
  /* 122 */
  /* 060 */
- 	ld	r4,#_gb
+ 	ld	r3,#_gb
  /* 075 */
- 	lda	r3,8(fp)
+ 	lda	r4,8(fp)
  	ldk	r2,#3
- 	ldir	@r3,@r4,r2
- 	sub	r4,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#6
  /* 068 */
  	ld	14(fp),r12
  /* 120 */
@@ -197673,12 +205051,12 @@ step 7 codgen: exit=0
  	ld	6(fp),r2
  /* 122 */
  /* 060 */
- 	ld	r4,#_gb
+ 	ld	r3,#_gb
  /* 075 */
- 	lda	r3,8(fp)
+ 	lda	r4,8(fp)
  	ldk	r2,#3
- 	ldir	@r3,@r4,r2
- 	sub	r4,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#6
  /* 068 */
  	ld	14(fp),r12
  /* 120 */
@@ -200463,11 +207841,11 @@ step 15 codgen: exit=3
  /* 007 */
  	ld	@fp,r2
  /* 094 */
- 	ld	r7,~L1+18(fp)
- 	mult	rr6,#10
+ 	ld	r3,~L1+18(fp)
+ 	mult	rr2,#10
  /* 041 */
  /* 007 */
- 	ld	2(fp),r7
+ 	ld	2(fp),r3
  /* 007 */
  	ld	4(fp),#_gda
  /* 091 */
@@ -201494,17 +208872,17 @@ step 3 codgen: exit=3
  /* 060 */
  	ld	r4,#_gb
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 071 */
  	ldm	r4,L97,#4
  	ldm	6(fp),r4,#4
  /* 060 */
- 	ld	r2,@r11
+ 	ld	r3,@r11
  /* 068 */
- 	ld	14(fp),r2
+ 	ld	14(fp),r3
  /* 120 */
  	callr	_f0
  /* 060 */
@@ -202663,11 +210041,11 @@ step 3 codgen: exit=0
  	ldb	rl2,~L1+3(fp)
  	extsb	r2
  /* 091 */
- 	lda	r4,~L1+88(fp)
+ 	lda	r3,~L1+88(fp)
  /* 086 */
- 	add	r4,r2
+ 	add	r3,r2
  /* 060 */
- 	ldb	rl2,@r4
+ 	ldb	rl2,@r3
  /* 021 */
  	comb	rl2
  /* 031 */
@@ -203591,13 +210969,13 @@ step 3 codgen: exit=0
  	ldir	@r3,@r2,r5
  	sub	r2,#26
  /* 091 */
- 	lda	r3,~L1+122(fp)
+ 	lda	r2,~L1+122(fp)
  /* 122 */
  /* 075 */
  	lda	r4,26(fp)
- 	ldk	r2,#13
- 	ldir	@r4,@r3,r2
- 	sub	r3,#26
+ 	ldk	r3,#13
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#26
  /* 120 */
  	callr	_fs
  /* 037 */
@@ -205395,11 +212773,11 @@ step 7 codgen: exit=3
  	ldb	rl2,~L1+3(fp)
  	extsb	r2
  /* 091 */
- 	lda	r5,~L1+88(fp)
+ 	lda	r3,~L1+88(fp)
  /* 086 */
- 	add	r5,r2
+ 	add	r3,r2
  /* 060 */
- 	ldb	rl2,@r5
+ 	ldb	rl2,@r3
  /* 021 */
  	comb	rl2
  /* 031 */
@@ -206394,13 +213772,13 @@ step 11 codgen: exit=3
  /* 086 */
  	add	r2,r13
  /* 060 */
- 	ldb	rl5,@r2
+ 	ldb	rl3,@r2
  /* 021 */
- 	comb	rl5
+ 	comb	rl3
  /* 031 */
- 	extsb	r5
+ 	extsb	r3
  /* 007 */
- 	ld	14(fp),r5
+ 	ld	14(fp),r3
  	jpr	L25011
  L25010:
  /* 060 */
@@ -207376,13 +214754,13 @@ step 15 codgen: exit=3
  /* 086 */
  	add	r2,r13
  /* 060 */
- 	ldb	rl5,@r2
+ 	ldb	rl3,@r2
  /* 021 */
- 	comb	rl5
+ 	comb	rl3
  /* 031 */
- 	extsb	r5
+ 	extsb	r3
  /* 007 */
- 	ld	14(fp),r5
+ 	ld	14(fp),r3
  	jpr	L25011
  L25010:
  /* 060 */
@@ -213788,9 +221166,9 @@ step 3 codgen: exit=0
  	lda	r3,~L1+102(fp)
  /* 122 */
  /* 060 */
- 	ld	r4,fp
- 	ldk	r2,#14
- 	ldir	@r4,@r3,r2
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r3,r4
  	sub	r3,#28
  /* 061 */
  	flds	f0,~L1+26(fp)
@@ -214167,9 +221545,9 @@ step 7 codgen: exit=3
  	lda	r3,~L1+102(fp)
  /* 122 */
  /* 060 */
- 	ld	r4,fp
- 	ldk	r2,#14
- 	ldir	@r4,@r3,r2
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r3,r4
  	sub	r3,#28
  /* 061 */
  	flds	f0,~L1+26(fp)
@@ -217575,13 +224953,13 @@ step 3 codgen: exit=0
  /* 105 */
  	dec	~L1+4(fp),#1
  /* 060 */
- 	ld	r2,~L1+4(fp)
+ 	ld	r4,~L1+4(fp)
  /* 060 */
- 	ld	r4,@r5
+ 	ld	r2,@r5
  /* 029 */
- 	sda	r4,r2
+ 	sda	r2,r4
  /* 007 */
- 	ld	@r5,r4
+ 	ld	@r5,r2
  L56:
  /* 005 */
  	clr	~L1+26(fp)
@@ -218012,11 +225390,11 @@ step 7 codgen: exit=0
  	ldir	@r4,@r3,r2
  	sub	r3,#6
  /* 094 */
- 	ld	r7,~L1+26(fp)
- 	mult	rr6,#10
+ 	ld	r3,~L1+26(fp)
+ 	mult	rr2,#10
  /* 041 */
  /* 088 */
- 	add	r7,#_gm
+ 	add	r3,#_gm
  /* 060 */
  	ld	r2,~L1+26(fp)
  /* 084 */
@@ -218024,22 +225402,22 @@ step 7 codgen: exit=0
  /* 024 */
  	sla	r2,#1
  /* 086 */
- 	add	r7,r2
+ 	add	r3,r2
  /* 007 */
- 	ld	@fp,r7
+ 	ld	@fp,r3
  /* 105 */
  	dec	~L1+4(fp),#1
  /* 060 */
  	ld	r2,@fp
  /* 060 */
- 	ld	r5,@r2
+ 	ld	r3,@r2
  /* 030 */
  	ld	r2,~L1+4(fp)
- 	sda	r5,r2
+ 	sda	r3,r2
  /* 060 */
  	ld	r2,@fp
  /* 007 */
- 	ld	@r2,r5
+ 	ld	@r2,r3
  L56:
  /* 005 */
  	clr	~L1+26(fp)
@@ -218491,11 +225869,11 @@ step 11 codgen: exit=0
  	ldir	@r4,@r3,r2
  	sub	r3,#6
  /* 094 */
- 	ld	r7,~L1+26(fp)
- 	mult	rr6,#10
+ 	ld	r3,~L1+26(fp)
+ 	mult	rr2,#10
  /* 041 */
  /* 088 */
- 	add	r7,#_gm
+ 	add	r3,#_gm
  /* 060 */
  	ld	r2,~L1+26(fp)
  /* 084 */
@@ -218503,22 +225881,22 @@ step 11 codgen: exit=0
  /* 024 */
  	sla	r2,#1
  /* 086 */
- 	add	r7,r2
+ 	add	r3,r2
  /* 007 */
- 	ld	@fp,r7
+ 	ld	@fp,r3
  /* 105 */
  	dec	~L1+4(fp),#1
  /* 060 */
  	ld	r2,@fp
  /* 060 */
- 	ld	r5,@r2
+ 	ld	r3,@r2
  /* 030 */
  	ld	r2,~L1+4(fp)
- 	sda	r5,r2
+ 	sda	r3,r2
  /* 060 */
  	ld	r2,@fp
  /* 007 */
- 	ld	@r2,r5
+ 	ld	@r2,r3
  L56:
  /* rvrestore */
  	ld	r14,~L1+26(fp)
@@ -218972,11 +226350,11 @@ step 15 codgen: exit=0
  	ldir	@r4,@r3,r2
  	sub	r3,#6
  /* 094 */
- 	ld	r7,~L1+26(fp)
- 	mult	rr6,#10
+ 	ld	r3,~L1+26(fp)
+ 	mult	rr2,#10
  /* 041 */
  /* 088 */
- 	add	r7,#_gm
+ 	add	r3,#_gm
  /* 060 */
  	ld	r2,~L1+26(fp)
  /* 084 */
@@ -218984,22 +226362,22 @@ step 15 codgen: exit=0
  /* 024 */
  	sla	r2,#1
  /* 086 */
- 	add	r7,r2
+ 	add	r3,r2
  /* 007 */
- 	ld	@fp,r7
+ 	ld	@fp,r3
  /* 105 */
  	dec	~L1+4(fp),#1
  /* 060 */
  	ld	r2,@fp
  /* 060 */
- 	ld	r5,@r2
+ 	ld	r3,@r2
  /* 030 */
  	ld	r2,~L1+4(fp)
- 	sda	r5,r2
+ 	sda	r3,r2
  /* 060 */
  	ld	r2,@fp
  /* 007 */
- 	ld	@r2,r5
+ 	ld	@r2,r3
  L56:
  /* rvrestore */
  	ld	r14,~L1+26(fp)
@@ -220803,24 +228181,24 @@ step 3 codgen: exit=0
  	jpr	L66
  L67:
  /* 094 */
- 	ld	r3,~L1+24(fp)
- 	mult	rr2,#3
+ 	ld	r5,~L1+24(fp)
+ 	mult	rr4,#3
  /* 041 */
  /* 094 */
- 	ld	r5,r3
+ 	ld	r7,r5
+ 	mult	rr6,#28
+ /* 041 */
+ /* 094 */
+ 	ld	r5,~L1+24(fp)
  	mult	rr4,#28
  /* 041 */
- /* 094 */
- 	ld	r3,~L1+24(fp)
- 	mult	rr2,#28
- /* 041 */
- /* 088 */
- 	add	r3,r13
  /* 088 */
  	add	r5,r13
+ /* 088 */
+ 	add	r7,r13
  /* 011 */
- 	ld	r2,@r3
- 	ld	@r5,r2
+ 	ld	r3,@r5
+ 	ld	@r7,r3
  L64:
  /* 105 */
  	dec	~L1+32(fp),#1
@@ -220832,9 +228210,9 @@ step 3 codgen: exit=0
  	ld	~L1+36(fp),#1
  L74:
  /* 060 */
- 	ld	r2,~L1+36(fp)
+ 	ld	r3,~L1+36(fp)
  /* 050 */
- 	cp	r2,~L1+32(fp)
+ 	cp	r3,~L1+32(fp)
  	jpr	lt,L73
  /* 060 */
  	ldl	rr6,~L1+8(fp)
@@ -220842,11 +228220,11 @@ step 3 codgen: exit=0
  	multl	rq4,#3
  /* 041 */
  /* 060 */
- 	ld	r2,~L1+36(fp)
+ 	ld	r3,~L1+36(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,#10
  /* 041 */
  /* 088 */
@@ -220854,27 +228232,27 @@ step 3 codgen: exit=0
  /* 007 */
  	ld	4(r5),r7
  /* 060 */
- 	ld	r2,~L1+36(fp)
+ 	ld	r3,~L1+36(fp)
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 108 */
- 	ld	r3,_si
- 	add	r3,_sta+2(r2)
- 	ld	_si,r3
+ 	ld	r4,_si
+ 	add	r4,_sta+2(r3)
+ 	ld	_si,r4
  /* 060 */
- 	ld	r2,~L1+32(fp)
+ 	ld	r3,~L1+32(fp)
  /* 086 */
- 	sub	r2,~L1+36(fp)
+ 	sub	r3,~L1+36(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 091 */
- 	lda	r3,10(r13)
+ 	lda	r4,10(r13)
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 108 */
- 	ld	r2,_gi
- 	add	r2,@r3
- 	ld	_gi,r2
+ 	ld	r3,_gi
+ 	add	r3,@r4
+ 	ld	_gi,r3
  L72:
  /* 055 - threw opltype away */
  /* 078 */
@@ -220884,34 +228262,34 @@ step 3 codgen: exit=0
  	jpr	L53
  L75:
  /* 011 */
- 	ld	r2,~L1+32(fp)
- 	ld	~L1+38(fp),r2
+ 	ld	r3,~L1+32(fp)
+ 	ld	~L1+38(fp),r3
  L76:
  /* 078 */
- 	ld	r2,~L1+38(fp)
+ 	ld	r3,~L1+38(fp)
  	dec	~L1+38(fp),#1
  /* 066 */
- 	cp	r2,#0
+ 	cp	r3,#0
  	jpr	eq,L77
  /* 094 */
- 	ld	r3,~L1+38(fp)
- 	mult	rr2,~L1+32(fp)
+ 	ld	r5,~L1+38(fp)
+ 	mult	rr4,~L1+32(fp)
  /* 041 */
  /* 024 */
- 	sla	r3,#2
+ 	sla	r5,#2
  /* 091 */
- 	lda	r2,~L1+62(fp)
+ 	lda	r3,~L1+62(fp)
  /* 086 */
- 	add	r2,r3
+ 	add	r3,r5
  /* 001 */
  	subl	rr4,rr4
- 	ldl	@r2,rr4
+ 	ldl	@r3,rr4
  /* 060 */
- 	ld	r2,~L1+38(fp)
+ 	ld	r3,~L1+38(fp)
  /* 017 */
- 	neg	r2
+ 	neg	r3
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
  	ld	r5,~L1+38(fp)
  	mult	rr4,#10
@@ -220919,35 +228297,35 @@ step 3 codgen: exit=0
  /* 088 */
  	add	r5,#_gm
  /* 086 */
- 	add	r5,r2
+ 	add	r5,r3
  /* 060 */
- 	ld	r4,@r5
+ 	ld	r3,@r5
  /* 039 */
- 	ld	r3,r4
- 	exts	rr2
+ 	ld	r5,r3
+ 	exts	rr4
  /* 107 */
- 	addl	rr2,~L1+40(fp)
- 	ldl	~L1+40(fp),rr2
+ 	addl	rr4,~L1+40(fp)
+ 	ldl	~L1+40(fp),rr4
  /* 060 */
- 	ld	r2,~L1+38(fp)
+ 	ld	r3,~L1+38(fp)
  /* 085 */
- 	dec	r2,#1
+ 	dec	r3,#1
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,#28
  /* 041 */
  /* 094 */
- 	ld	r3,~L1+38(fp)
- 	mult	rr2,~L1+32(fp)
+ 	ld	r7,~L1+38(fp)
+ 	mult	rr6,~L1+32(fp)
  /* 041 */
  /* 088 */
  	add	r5,r13
  /* 007 */
- 	ld	@r5,r3
+ 	ld	@r5,r7
  /* 060 */
- 	ld	r2,~L1+36(fp)
+ 	ld	r3,~L1+36(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
  	ld	r5,~L1+38(fp)
  	mult	rr4,#10
@@ -220955,11 +228333,11 @@ step 3 codgen: exit=0
  /* 088 */
  	add	r5,#_gm
  /* 086 */
- 	add	r5,r2
+ 	add	r5,r3
  /* 060 */
- 	ld	r4,@r5
+ 	ld	r3,@r5
  /* 050 */
- 	cp	r4,~L1+32(fp)
+ 	cp	r3,~L1+32(fp)
  	jpr	le,L78
  	jpr	L76
  L78:
@@ -221510,24 +228888,24 @@ step 7 codgen: exit=3
  	jpr	L66
  L67:
  /* 094 */
- 	ld	r3,~L1+24(fp)
- 	mult	rr2,#3
+ 	ld	r5,~L1+24(fp)
+ 	mult	rr4,#3
  /* 041 */
  /* 094 */
- 	ld	r5,r3
+ 	ld	r7,r5
+ 	mult	rr6,#28
+ /* 041 */
+ /* 094 */
+ 	ld	r5,~L1+24(fp)
  	mult	rr4,#28
  /* 041 */
- /* 094 */
- 	ld	r3,~L1+24(fp)
- 	mult	rr2,#28
- /* 041 */
- /* 088 */
- 	add	r3,r13
  /* 088 */
  	add	r5,r13
+ /* 088 */
+ 	add	r7,r13
  /* 011 */
- 	ld	r2,@r3
- 	ld	@r5,r2
+ 	ld	r3,@r5
+ 	ld	@r7,r3
  /* 105 */
  	dec	~L1+32(fp),#1
  /* 066 */
@@ -221539,9 +228917,9 @@ step 7 codgen: exit=3
  	ld	~L1+36(fp),#1
  L74:
  /* 060 */
- 	ld	r2,~L1+36(fp)
+ 	ld	r3,~L1+36(fp)
  /* 050 */
- 	cp	r2,~L1+32(fp)
+ 	cp	r3,~L1+32(fp)
  	jpr	lt,L69
  /* 060 */
  	ldl	rr6,~L1+8(fp)
@@ -221549,11 +228927,11 @@ step 7 codgen: exit=3
  	multl	rq4,#3
  /* 041 */
  /* 060 */
- 	ld	r2,~L1+36(fp)
+ 	ld	r3,~L1+36(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,#10
  /* 041 */
  /* 088 */
@@ -221561,62 +228939,62 @@ step 7 codgen: exit=3
  /* 007 */
  	ld	4(r5),r7
  /* 060 */
- 	ld	r2,~L1+36(fp)
+ 	ld	r3,~L1+36(fp)
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 108 */
- 	ld	r3,_si
- 	add	r3,_sta+2(r2)
- 	ld	_si,r3
+ 	ld	r4,_si
+ 	add	r4,_sta+2(r3)
+ 	ld	_si,r4
  /* 060 */
- 	ld	r2,~L1+32(fp)
+ 	ld	r3,~L1+32(fp)
  /* 086 */
- 	sub	r2,~L1+36(fp)
+ 	sub	r3,~L1+36(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 091 */
- 	lda	r3,10(r13)
+ 	lda	r4,10(r13)
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 108 */
- 	ld	r2,_gi
- 	add	r2,@r3
- 	ld	_gi,r2
+ 	ld	r3,_gi
+ 	add	r3,@r4
+ 	ld	_gi,r3
  /* 105 */
  	dec	~L1+36(fp),#1
  	jpr	L74
  L75:
  /* 011 */
- 	ld	r2,~L1+32(fp)
- 	ld	~L1+38(fp),r2
+ 	ld	r3,~L1+32(fp)
+ 	ld	~L1+38(fp),r3
  L76:
  /* 011 */
- 	ld	r2,~L1+38(fp)
- 	ld	12(fp),r2
+ 	ld	r3,~L1+38(fp)
+ 	ld	12(fp),r3
  /* 105 */
  	dec	~L1+38(fp),#1
  /* 066 */
  	cp	12(fp),#0
  	jpr	eq,L69
  /* 094 */
- 	ld	r3,~L1+38(fp)
- 	mult	rr2,~L1+32(fp)
+ 	ld	r5,~L1+38(fp)
+ 	mult	rr4,~L1+32(fp)
  /* 041 */
  /* 024 */
- 	sla	r3,#2
+ 	sla	r5,#2
  /* 091 */
- 	lda	r2,~L1+62(fp)
+ 	lda	r3,~L1+62(fp)
  /* 086 */
- 	add	r2,r3
+ 	add	r3,r5
  /* 001 */
  	subl	rr4,rr4
- 	ldl	@r2,rr4
+ 	ldl	@r3,rr4
  /* 060 */
- 	ld	r2,~L1+38(fp)
+ 	ld	r3,~L1+38(fp)
  /* 017 */
- 	neg	r2
+ 	neg	r3
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
  	ld	r5,~L1+38(fp)
  	mult	rr4,#10
@@ -221624,35 +229002,35 @@ step 7 codgen: exit=3
  /* 088 */
  	add	r5,#_gm
  /* 086 */
- 	add	r5,r2
+ 	add	r5,r3
  /* 060 */
- 	ld	r4,@r5
+ 	ld	r3,@r5
  /* 039 */
- 	ld	r3,r4
- 	exts	rr2
+ 	ld	r5,r3
+ 	exts	rr4
  /* 107 */
- 	addl	rr2,~L1+40(fp)
- 	ldl	~L1+40(fp),rr2
+ 	addl	rr4,~L1+40(fp)
+ 	ldl	~L1+40(fp),rr4
  /* 060 */
- 	ld	r2,~L1+38(fp)
+ 	ld	r3,~L1+38(fp)
  /* 085 */
- 	dec	r2,#1
+ 	dec	r3,#1
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,#28
  /* 041 */
  /* 094 */
- 	ld	r3,~L1+38(fp)
- 	mult	rr2,~L1+32(fp)
+ 	ld	r7,~L1+38(fp)
+ 	mult	rr6,~L1+32(fp)
  /* 041 */
  /* 088 */
  	add	r5,r13
  /* 007 */
- 	ld	@r5,r3
+ 	ld	@r5,r7
  /* 060 */
- 	ld	r2,~L1+36(fp)
+ 	ld	r3,~L1+36(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
  	ld	r5,~L1+38(fp)
  	mult	rr4,#10
@@ -221660,11 +229038,11 @@ step 7 codgen: exit=3
  /* 088 */
  	add	r5,#_gm
  /* 086 */
- 	add	r5,r2
+ 	add	r5,r3
  /* 060 */
- 	ld	r4,@r5
+ 	ld	r3,@r5
  /* 050 */
- 	cp	r4,~L1+32(fp)
+ 	cp	r3,~L1+32(fp)
  	jpr	le,L76
  	jpr	L76
  L54:
@@ -222167,28 +229545,28 @@ step 11 codgen: exit=3
  	jpr	L66
  L67:
  /* 094 */
- 	ld	r3,~L1+24(fp)
- 	mult	rr2,#3
+ 	ld	r5,~L1+24(fp)
+ 	mult	rr4,#3
  /* 041 */
  /* 094 */
- 	ld	r5,r3
+ 	ld	r7,r5
+ 	mult	rr6,#28
+ /* 041 */
+ /* 060 */
+ 	ld	r3,~L1+-1275(fp)
+ /* 094 */
+ 	ld	r5,~L1+24(fp)
  	mult	rr4,#28
  /* 041 */
  /* 060 */
  	ld	r4,~L1+-1275(fp)
- /* 094 */
- 	ld	r3,~L1+24(fp)
- 	mult	rr2,#28
- /* 041 */
- /* 060 */
- 	ld	r2,~L1+-1275(fp)
- /* 086 */
- 	add	r2,r3
  /* 086 */
  	add	r4,r5
+ /* 086 */
+ 	add	r3,r7
  /* 011 */
- 	ld	r3,@r2
- 	ld	@r4,r3
+ 	ld	r5,@r4
+ 	ld	@r3,r5
  /* 105 */
  	dec	r11,#1
  /* 066 */
@@ -222212,37 +229590,37 @@ step 11 codgen: exit=3
  	multl	rq4,#3
  /* 041 */
  /* 060 */
- 	ld	r6,r13
+ 	ld	r3,r13
  /* 024 */
- 	sla	r6,#1
+ 	sla	r3,#1
  /* 094 */
- 	ld	r3,r6
- 	mult	rr2,#10
+ 	ld	r5,r3
+ 	mult	rr4,#10
  /* 041 */
  /* 088 */
- 	add	r3,#_gm
+ 	add	r5,#_gm
  /* 007 */
- 	ld	4(r3),r7
+ 	ld	4(r5),r7
  /* 060 */
- 	ld	r2,r13
+ 	ld	r3,r13
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 106 */
- 	add	r14,_sta+2(r2)
+ 	add	r14,_sta+2(r3)
  /* 060 */
- 	ld	r2,r11
+ 	ld	r3,r11
  /* 086 */
- 	sub	r2,r13
+ 	sub	r3,r13
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 060 */
- 	ld	r3,~L1+-1275(fp)
+ 	ld	r4,~L1+-1275(fp)
  /* 084 */
- 	inc	r3,#10
+ 	inc	r4,#10
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 106 */
- 	add	r12,@r3
+ 	add	r12,@r4
  /* 105 */
  	dec	r13,#1
  /* rvstore */
@@ -222267,30 +229645,30 @@ step 11 codgen: exit=3
  	cp	16(fp),#0
  	jpr	eq,L69
  /* 094 */
- 	ld	r3,r14
- 	mult	rr2,r11
+ 	ld	r5,r14
+ 	mult	rr4,r11
  /* 041 */
  /* 007 */
- 	ld	18(fp),r3
+ 	ld	18(fp),r5
  /* 060 */
- 	ld	r2,18(fp)
+ 	ld	r3,18(fp)
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 091 */
- 	lda	r3,~L1+62(fp)
+ 	lda	r4,~L1+62(fp)
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 001 */
- 	subl	rr4,rr4
- 	ldl	@r3,rr4
+ 	subl	rr6,rr6
+ 	ldl	@r4,rr6
  /* 007 */
  	ld	20(fp),#_gm
  /* 060 */
- 	ld	r2,r14
+ 	ld	r3,r14
  /* 017 */
- 	neg	r2
+ 	neg	r3
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
  	ld	r5,r14
  	mult	rr4,#10
@@ -222298,33 +229676,33 @@ step 11 codgen: exit=3
  /* 088 */
  	add	r5,20(fp)
  /* 086 */
- 	add	r5,r2
+ 	add	r5,r3
  /* 060 */
- 	ld	r4,@r5
+ 	ld	r3,@r5
  /* 039 */
- 	ld	r3,r4
- 	exts	rr2
+ 	ld	r5,r3
+ 	exts	rr4
  /* 106 */
- 	addl	rr10,rr2
+ 	addl	rr10,rr4
  /* 060 */
- 	ld	r2,r14
+ 	ld	r3,r14
  /* 085 */
- 	dec	r2,#1
+ 	dec	r3,#1
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,#28
  /* 041 */
  /* 060 */
- 	ld	r4,~L1+-1275(fp)
+ 	ld	r3,~L1+-1275(fp)
  /* 086 */
- 	add	r4,r5
+ 	add	r3,r5
  /* 011 */
- 	ld	r5,18(fp)
- 	ld	@r4,r5
+ 	ld	r4,18(fp)
+ 	ld	@r3,r4
  /* 060 */
- 	ld	r2,r13
+ 	ld	r3,r13
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
  	ld	r5,r14
  	mult	rr4,#10
@@ -222332,7 +229710,7 @@ step 11 codgen: exit=3
  /* 088 */
  	add	r5,20(fp)
  /* 086 */
- 	add	r5,r2
+ 	add	r5,r3
  /* 050 */
  	cp	r11,@r5
  	jpr	ge,L76
@@ -222808,76 +230186,76 @@ step 15 codgen: exit=3
  	ldir	@r7,@r4,r5
  	sub	r4,#28
  /* 060 */
- 	ld	r2,_gb+2
+ 	ld	r3,_gb+2
  /* 084 */
- 	inc	r2,#5
+ 	inc	r3,#5
  /* 007 */
- 	ld	r12,r2
+ 	ld	r12,r3
  /* 060 */
- 	ld	r2,~L1+24(fp)
+ 	ld	r3,~L1+24(fp)
  /* 086 */
- 	add	r2,~L1+38(fp)
+ 	add	r3,~L1+38(fp)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 088 */
- 	add	r2,32(fp)
+ 	add	r3,32(fp)
  /* 007 */
- 	ld	36(fp),r2
+ 	ld	36(fp),r3
  /* 060 */
- 	ld	r2,32(fp)
+ 	ld	r3,32(fp)
  /* 084 */
- 	inc	r2,#6
+ 	inc	r3,#6
  /* 007 */
- 	ld	38(fp),r2
+ 	ld	38(fp),r3
  /* 060 */
- 	ld	r2,~L1+24(fp)
+ 	ld	r3,~L1+24(fp)
  /* 060 */
- 	ldb	rl3,_gs+1(r2)
+ 	ldb	rl4,_gs+1(r3)
  /* 097 */
- 	ldb	rl5,rl3
- 	extsb	r5
- 	exts	rr4
- 	div	rr4,#128
+ 	ldb	rl7,rl4
+ 	extsb	r7
+ 	exts	rr6
+ 	div	rr6,#128
  /* 007 */
- 	ld	40(fp),r5
+ 	ld	40(fp),r7
  /* 007 */
  	ld	42(fp),#_sta
  /* 007 */
  	ld	44(fp),#_sa
  L62:
  /* 096 */
- 	ld	r3,r11
- 	mult	rr2,#127
- 	ld	r11,r3
+ 	ld	r5,r11
+ 	mult	rr4,#127
+ 	ld	r11,r5
  /* 050 */
  	cp	r9,r11
  	jpr	eq,L25000
  /* 060 */
- 	ld	r2,38(fp)
+ 	ld	r3,38(fp)
  /* 060 */
- 	ld	r3,@r2
+ 	ld	r4,@r3
  /* 089 */
- 	and	r3,#128
+ 	and	r4,#128
  /* 089 */
- 	and	r3,40(fp)
+ 	and	r4,40(fp)
  /* 007 */
- 	ld	46(fp),r3
+ 	ld	46(fp),r4
  	jpr	L25001
  L25000:
  /* 060 */
- 	ldb	rl2,@r13
+ 	ldb	rl3,@r13
  /* 086 */
- 	subb	rl2,_guc
+ 	subb	rl3,_guc
  /* 007 */
- 	ldb	48(fp),rl2
+ 	ldb	48(fp),rl3
  /* 011 */
- 	ldb	rl2,48(fp)
- 	ldb	@r13,rl2
+ 	ldb	rl3,48(fp)
+ 	ldb	@r13,rl3
  /* 032 */
- 	ldb	rl2,48(fp)
- 	extsb	r2
+ 	ldb	rl3,48(fp)
+ 	extsb	r3
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,r12
  /* 041 */
  /* 007 */
@@ -222886,9 +230264,9 @@ step 15 codgen: exit=3
  /* 009 */
  	ld	r9,46(fp)
  /* 060 */
- 	ld	r2,36(fp)
+ 	ld	r3,36(fp)
  /* 007 */
- 	ld	@r2,r10
+ 	ld	@r3,r10
  /* 007 */
  	ld	r14,#100
  L66:
@@ -222900,60 +230278,60 @@ step 15 codgen: exit=3
  	cp	50(fp),#100
  	jpr	ge,L67
  /* 060 */
- 	ld	r2,r14
+ 	ld	r3,r14
  /* 086 */
- 	add	r2,r8
+ 	add	r3,r8
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 084 */
- 	inc	r2,#2
+ 	inc	r3,#2
  /* 060 */
- 	ld	r3,42(fp)
+ 	ld	r4,42(fp)
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 050 */
- 	cp	r8,@r3
+ 	cp	r8,@r4
  	jpr	ne,L68
  	jpr	L69
  L68:
  /* 091 */
- 	lda	r2,1(r14)
+ 	lda	r3,1(r14)
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 060 */
- 	ld	r3,44(fp)
+ 	ld	r4,44(fp)
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 049 */
- 	cp	@r3,#0
+ 	cp	@r4,#0
  	jpr	ne,L70
  	jpr	L67
  L70:
  	jpr	L66
  L67:
  /* 094 */
- 	ld	r3,~L1+24(fp)
- 	mult	rr2,#3
+ 	ld	r5,~L1+24(fp)
+ 	mult	rr4,#3
  /* 041 */
  /* 094 */
- 	ld	r5,r3
+ 	ld	r7,r5
+ 	mult	rr6,#28
+ /* 041 */
+ /* 060 */
+ 	ld	r3,~L1+-1275(fp)
+ /* 094 */
+ 	ld	r5,~L1+24(fp)
  	mult	rr4,#28
  /* 041 */
  /* 060 */
  	ld	r4,~L1+-1275(fp)
- /* 094 */
- 	ld	r3,~L1+24(fp)
- 	mult	rr2,#28
- /* 041 */
- /* 060 */
- 	ld	r2,~L1+-1275(fp)
- /* 086 */
- 	add	r2,r3
  /* 086 */
  	add	r4,r5
+ /* 086 */
+ 	add	r3,r7
  /* 011 */
- 	ld	r3,@r2
- 	ld	@r4,r3
+ 	ld	r5,@r4
+ 	ld	@r3,r5
  /* 105 */
  	dec	r8,#1
  /* 106 */
@@ -222972,30 +230350,30 @@ step 15 codgen: exit=3
  /* 004 */
  	ldk	r14,#1
  /* 060 */
- 	ld	r2,r14
+ 	ld	r3,r14
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 007 */
- 	ld	r11,r2
+ 	ld	r11,r3
  /* 041 */
  /* 007 */
  	ld	r10,r12
  /* 060 */
- 	ld	r2,r14
+ 	ld	r3,r14
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 007 */
- 	ld	r9,r2
+ 	ld	r9,r3
  /* 007 */
  	ld	58(fp),#_gm
  /* 007 */
  	ld	60(fp),#_sta
  /* 060 */
- 	ld	r2,~L1+-1275(fp)
+ 	ld	r3,~L1+-1275(fp)
  /* 084 */
- 	inc	r2,#10
+ 	inc	r3,#10
  /* 007 */
- 	ld	62(fp),r2
+ 	ld	62(fp),r3
  L74:
  /* 050 */
  	cp	r14,~L1+32(fp)
@@ -223006,33 +230384,33 @@ step 15 codgen: exit=3
  	multl	rq4,#3
  /* 041 */
  /* 060 */
- 	ld	r6,58(fp)
+ 	ld	r3,58(fp)
  /* 086 */
- 	add	r6,r10
+ 	add	r3,r10
  /* 007 */
- 	ld	4(r6),r7
+ 	ld	4(r3),r7
  /* 091 */
- 	lda	r2,2(r9)
+ 	lda	r3,2(r9)
  /* 060 */
- 	ld	r3,60(fp)
- /* 086 */
- 	add	r3,r2
- /* 106 */
- 	add	r8,@r3
- /* 060 */
- 	ld	r3,~L1+32(fp)
- /* 086 */
- 	sub	r3,r14
- /* 024 */
- 	sla	r3,#1
- /* 060 */
- 	ld	r4,62(fp)
+ 	ld	r4,60(fp)
  /* 086 */
  	add	r4,r3
+ /* 106 */
+ 	add	r8,@r4
+ /* 060 */
+ 	ld	r4,~L1+32(fp)
+ /* 086 */
+ 	sub	r4,r14
+ /* 024 */
+ 	sla	r4,#1
+ /* 060 */
+ 	ld	r5,62(fp)
+ /* 086 */
+ 	add	r5,r4
  /* 108 */
- 	ld	r3,_gi
- 	add	r3,@r4
- 	ld	_gi,r3
+ 	ld	r4,_gi
+ 	add	r4,@r5
+ 	ld	_gi,r4
  /* 105 */
  	dec	r14,#1
  /* 105 */
@@ -223063,30 +230441,30 @@ step 15 codgen: exit=3
  	cp	64(fp),#0
  	jpr	eq,L69
  /* 094 */
- 	ld	r3,r13
- 	mult	rr2,r8
+ 	ld	r5,r13
+ 	mult	rr4,r8
  /* 041 */
  /* 007 */
- 	ld	66(fp),r3
+ 	ld	66(fp),r5
  /* 060 */
- 	ld	r2,66(fp)
+ 	ld	r3,66(fp)
  /* 024 */
- 	sla	r2,#2
+ 	sla	r3,#2
  /* 091 */
- 	lda	r3,~L1+62(fp)
+ 	lda	r4,~L1+62(fp)
  /* 086 */
- 	add	r3,r2
+ 	add	r4,r3
  /* 001 */
- 	subl	rr4,rr4
- 	ldl	@r3,rr4
+ 	subl	rr6,rr6
+ 	ldl	@r4,rr6
  /* 007 */
  	ld	68(fp),#_gm
  /* 060 */
- 	ld	r2,r13
+ 	ld	r3,r13
  /* 017 */
- 	neg	r2
+ 	neg	r3
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
  	ld	r5,r13
  	mult	rr4,#10
@@ -223094,33 +230472,33 @@ step 15 codgen: exit=3
  /* 088 */
  	add	r5,68(fp)
  /* 086 */
- 	add	r5,r2
+ 	add	r5,r3
  /* 060 */
- 	ld	r4,@r5
+ 	ld	r3,@r5
  /* 039 */
- 	ld	r3,r4
- 	exts	rr2
+ 	ld	r5,r3
+ 	exts	rr4
  /* 106 */
- 	addl	rr10,rr2
+ 	addl	rr10,rr4
  /* 060 */
- 	ld	r2,r13
+ 	ld	r3,r13
  /* 085 */
- 	dec	r2,#1
+ 	dec	r3,#1
  /* 094 */
- 	ld	r5,r2
+ 	ld	r5,r3
  	mult	rr4,#28
  /* 041 */
  /* 060 */
- 	ld	r4,~L1+-1275(fp)
+ 	ld	r3,~L1+-1275(fp)
  /* 086 */
- 	add	r4,r5
+ 	add	r3,r5
  /* 011 */
- 	ld	r5,66(fp)
- 	ld	@r4,r5
+ 	ld	r4,66(fp)
+ 	ld	@r3,r4
  /* 060 */
- 	ld	r2,r14
+ 	ld	r3,r14
  /* 024 */
- 	sla	r2,#1
+ 	sla	r3,#1
  /* 094 */
  	ld	r5,r13
  	mult	rr4,#10
@@ -223128,7 +230506,7 @@ step 15 codgen: exit=3
  /* 088 */
  	add	r5,68(fp)
  /* 086 */
- 	add	r5,r2
+ 	add	r5,r3
  /* 050 */
  	cp	r8,@r5
  	jpr	ge,L76
@@ -223422,9 +230800,9 @@ step 3 codgen: exit=0
  /* 075 */
  	lda	r4,~L1+688(fp)
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ld	r3,#150
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#300
  /* 060 */
  	ld	r6,_lp
@@ -223485,17 +230863,17 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r7,_g2
  /* 060 */
- 	ld	r2,2(r7)
+ 	ld	r6,2(r7)
  /* 024 */
- 	sra	r2,#3
+ 	sra	r6,#3
  /* 089 */
- 	and	r2,#8191
+ 	and	r6,#8191
  /* 017 */
- 	neg	r2
+ 	neg	r6
  /* 021 */
- 	com	r2
+ 	com	r6
  /* rmove */
- 	ld	r7,r2
+ 	ld	r7,r6
  /* 120 */
  	callr	_fl
  /* 122 */
@@ -223593,24 +230971,24 @@ step 7 codgen: exit=0
  	ld	r3,#150
  	ldir	@r4,@r2,r3
  /* 060 */
- 	ld	r5,_pf
+ 	ld	r2,_pf
  /* 064 */
- 	ld	~L1+988(fp),r5
+ 	ld	~L1+988(fp),r2
  /* 122 */
  /* 060 */
- 	ld	r3,~L1+688(fp)
+ 	ld	r4,~L1+688(fp)
  /* 060 */
- 	ld	r4,fp
- 	ld	r2,#150
- 	ldir	@r4,@r3,r2
- 	sub	r3,#300
+ 	ld	r5,fp
+ 	ld	r3,#150
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#300
  /* 060 */
  	ld	r6,_lp
  /* 060 */
- 	ldl	rr4,@r6
+ 	ldl	rr2,@r6
  /* 020 */
  	subl	rr6,rr6
- 	subl	rr6,rr4
+ 	subl	rr6,rr2
  /* 022 */
  	com	r6
  	com	r7
@@ -223663,17 +231041,17 @@ step 7 codgen: exit=0
  /* 060 */
  	ld	r7,_g2
  /* 060 */
- 	ld	r2,2(r7)
+ 	ld	r6,2(r7)
  /* 024 */
- 	sra	r2,#3
+ 	sra	r6,#3
  /* 089 */
- 	and	r2,#8191
+ 	and	r6,#8191
  /* 017 */
- 	neg	r2
+ 	neg	r6
  /* 021 */
- 	com	r2
+ 	com	r6
  /* rmove */
- 	ld	r7,r2
+ 	ld	r7,r6
  /* 120 */
  	callr	_fl
  /* 122 */
@@ -223715,7 +231093,7 @@ step 7 codgen: exit=0
 host 8: exit=0
 step 9 /bin/sh: exit=0
 host 10: exit=0
-step 11 codgen: exit=3
+step 11 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -223778,24 +231156,24 @@ step 11 codgen: exit=3
  	ld	r3,#150
  	ldir	@r4,@r2,r3
  /* 060 */
- 	ld	r5,_pf
+ 	ld	r2,_pf
  /* 064 */
- 	ld	~L1+988(fp),r5
+ 	ld	~L1+988(fp),r2
  /* 122 */
  /* 060 */
- 	ld	r3,~L1+688(fp)
+ 	ld	r4,~L1+688(fp)
  /* 060 */
- 	ld	r4,fp
- 	ld	r2,#150
- 	ldir	@r4,@r3,r2
- 	sub	r3,#300
+ 	ld	r5,fp
+ 	ld	r3,#150
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#300
  /* 060 */
  	ld	r6,_lp
  /* 060 */
- 	ldl	rr4,@r6
+ 	ldl	rr2,@r6
  /* 020 */
  	subl	rr6,rr6
- 	subl	rr6,rr4
+ 	subl	rr6,rr2
  /* 022 */
  	com	r6
  	com	r7
@@ -223843,17 +231221,17 @@ step 11 codgen: exit=3
  /* 060 */
  	ld	r7,_g2
  /* 060 */
- 	ld	r2,2(r7)
+ 	ld	r6,2(r7)
  /* 024 */
- 	sra	r2,#3
+ 	sra	r6,#3
  /* 089 */
- 	and	r2,#8191
+ 	and	r6,#8191
  /* 017 */
- 	neg	r2
+ 	neg	r6
  /* 021 */
- 	com	r2
+ 	com	r6
  /* rmove */
- 	ld	r7,r2
+ 	ld	r7,r6
  /* 120 */
  	callr	_fl
  /* 060 */
@@ -223861,12 +231239,41 @@ step 11 codgen: exit=3
  /* 122 */
  /* 060 */
  	ld	r4,r14
- -- stderr
- "z61_14.c":20: compiler error: rbusy: register to be made busy not found on rslist
+ 	ld	r3,#150
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#300
+ /* 106 */
+ 	add	r14,#300
+ /* 061 */
+ 	flds	f0,_f1
+ 	jpr	L53
+ L53:
+ /* rvstore */
+ 	ld	_p300,r14
+ L10002:
+ 	ld	r14,1296(fp)
+ 	fldd	f7,1298(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10000:
+ 	sub	fp,#~L2
+ 	ld	1296(fp),r14
+ 	fldd	1298(fp),f7
+ 	ldm	~L1+0(fp),r5,#3
+ 	jpr	L10001
+ 
+ 	.extern	__fltuse
+ 	~L1 := 306
+ 	~L2 := 1306
+ 
+ 	}	/* _h0 */
+ 
+ 	.data
+ 
 host 12: exit=0
 step 13 /bin/sh: exit=0
 host 14: exit=0
-step 15 codgen: exit=3
+step 15 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -223929,24 +231336,24 @@ step 15 codgen: exit=3
  	ld	r3,#150
  	ldir	@r4,@r2,r3
  /* 060 */
- 	ld	r5,_pf
+ 	ld	r2,_pf
  /* 064 */
- 	ld	~L1+988(fp),r5
+ 	ld	~L1+988(fp),r2
  /* 122 */
  /* 060 */
- 	ld	r3,~L1+688(fp)
+ 	ld	r4,~L1+688(fp)
  /* 060 */
- 	ld	r4,fp
- 	ld	r2,#150
- 	ldir	@r4,@r3,r2
- 	sub	r3,#300
+ 	ld	r5,fp
+ 	ld	r3,#150
+ 	ldir	@r5,@r4,r3
+ 	sub	r4,#300
  /* 060 */
  	ld	r6,_lp
  /* 060 */
- 	ldl	rr4,@r6
+ 	ldl	rr2,@r6
  /* 020 */
  	subl	rr6,rr6
- 	subl	rr6,rr4
+ 	subl	rr6,rr2
  /* 022 */
  	com	r6
  	com	r7
@@ -223994,17 +231401,17 @@ step 15 codgen: exit=3
  /* 060 */
  	ld	r7,_g2
  /* 060 */
- 	ld	r2,2(r7)
+ 	ld	r6,2(r7)
  /* 024 */
- 	sra	r2,#3
+ 	sra	r6,#3
  /* 089 */
- 	and	r2,#8191
+ 	and	r6,#8191
  /* 017 */
- 	neg	r2
+ 	neg	r6
  /* 021 */
- 	com	r2
+ 	com	r6
  /* rmove */
- 	ld	r7,r2
+ 	ld	r7,r6
  /* 120 */
  	callr	_fl
  /* 060 */
@@ -224012,8 +231419,37 @@ step 15 codgen: exit=3
  /* 122 */
  /* 060 */
  	ld	r4,r14
- -- stderr
- "z61_14.c":20: compiler error: rbusy: register to be made busy not found on rslist
+ 	ld	r3,#150
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#300
+ /* 106 */
+ 	add	r14,#300
+ /* 061 */
+ 	flds	f0,_f1
+ 	jpr	L53
+ L53:
+ /* rvstore */
+ 	ld	_p300,r14
+ L10002:
+ 	ld	r14,1296(fp)
+ 	fldd	f7,1298(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10000:
+ 	sub	fp,#~L2
+ 	ld	1296(fp),r14
+ 	fldd	1298(fp),f7
+ 	ldm	~L1+0(fp),r5,#3
+ 	jpr	L10001
+ 
+ 	.extern	__fltuse
+ 	~L1 := 306
+ 	~L2 := 1306
+ 
+ 	}	/* _h0 */
+ 
+ 	.data
+ 
 host 16: exit=0
 host 17: exit=0
 file 644 z61_14.c as given
@@ -224108,16 +231544,16 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,r11
  /* 075 */
- 	lda	r2,~L1+14(fp)
+ 	lda	r5,~L1+14(fp)
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 056 */
  	subl	rr2,rr2
  /* 028 */
- 	ld	r6,~L1+44(fp)
- 	neg	r6
- 	sdal	rr2,r6
+ 	ld	r4,~L1+44(fp)
+ 	neg	r4
+ 	sdal	rr2,r4
  /* 060 */
  	ldl	rr6,~L1(fp)
  /* 103 */
@@ -229289,14 +236725,14 @@ step 15 codgen: exit=3
  	ldir	@r4,@r2,r3
  	sub	r2,#20
  /* 032 */
- 	ldb	rl5,14(fp)
- 	extsb	r5
+ 	ldb	rl2,14(fp)
+ 	extsb	r2
  /* 060 */
- 	ld	r2,16(fp)
+ 	ld	r3,16(fp)
  /* 007 */
- 	ld	@r2,r5
+ 	ld	@r3,r2
  /* 060 */
- 	ld	r5,_g2
+ 	ld	r2,_g2
  -- stderr
  "z61_38.c":19: compiler error: illegal bsize type: %8
  
@@ -229455,16 +236891,16 @@ step 3 codgen: exit=0
  	ldl	rr2,@r4
  	ldl	_a4,rr2
  /* 060 */
- 	ld	r5,~L1+56(fp)
+ 	ld	r2,~L1+56(fp)
  /* 060 */
- 	ld	r2,_cp
+ 	ld	r3,_cp
  /* 086 */
- 	add	r2,r5
+ 	add	r3,r2
  /* 066 */
- 	cpb	@r2,#0
+ 	cpb	@r3,#0
  	jpr	eq,L10008
  /* 060 */
- 	ldl	rr2,_ul1
+ 	ldl	rr4,_ul1
  	jpr	L10009
  L10008:
  /* 041 */
@@ -229472,8 +236908,8 @@ step 3 codgen: exit=0
  	cp	_ul1+2,#0
  	jpr	eq,L10010
  /* 040 */
- 	ldk	r2,#0
- 	ld	r3,_u1
+ 	ldk	r4,#0
+ 	ld	r5,_u1
  	jpr	L10011
  L10010:
  /* 060 */
@@ -229486,21 +236922,21 @@ step 3 codgen: exit=0
  	cp	r2,#0
  	jpr	eq,L10012
  /* 058 */
- 	ldl	rr2,#8
+ 	ldl	rr4,#8
  	jpr	L10013
  L10012:
  /* 060 */
- 	ld	r2,_lp
+ 	ld	r4,_lp
  /* 060 */
- 	ldl	rr4,@r2
+ 	ldl	rr2,@r4
  /* rmove */
- 	ldl	rr2,rr4
+ 	ldl	rr4,rr2
  L10013:
  L10011:
  L10009:
  /* 020 */
- 	subl	rr4,rr4
- 	subl	rr4,rr2
+ 	subl	rr2,rr2
+ 	subl	rr2,rr4
  	jpr	eq,L56
  /* 060 */
  	ld	r2,r11
@@ -229732,17 +237168,17 @@ step 7 codgen: exit=0
  	ldl	rr2,@r4
  	ldl	_a4,rr2
  /* 060 */
- 	ld	r5,~L1+56(fp)
+ 	ld	r2,~L1+56(fp)
  /* 060 */
- 	ld	r2,_cp
+ 	ld	r3,_cp
  /* 086 */
- 	add	r2,r5
+ 	add	r3,r2
  /* 066 */
- 	cpb	@r2,#0
+ 	cpb	@r3,#0
  	jpr	eq,L25004
  /* 011 */
- 	ldl	rr2,_ul1
- 	ldl	12(fp),rr2
+ 	ldl	rr4,_ul1
+ 	ldl	12(fp),rr4
  	jpr	L25005
  L25004:
  /* 041 */
@@ -230001,7 +237437,7 @@ file 644 z61_399.c as given
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0
 host 2: exit=0
-step 3 codgen: exit=3
+step 3 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -230038,12 +237474,128 @@ step 3 codgen: exit=3
  	lda	r3,~L1+24(fp)
  /* 124 */
  /* 060 */
- 	ld	r4,r13
+ 	ld	r5,r13
+ 	ldk	r4,#4
+ 	ldir	@r5,@r3,r4
+ 	sub	r3,#8
+ /* 122 */
+ /* 060 */
+ 	ld	r4,fp
  	ldk	r2,#4
  	ldir	@r4,@r3,r2
  	sub	r3,#8
- -- stderr
- "z61_39.c":17: compiler error: rbusy: register to be made busy not found on rslist
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#3
+ /* 061 */
+ 	fldd	f0,_da(r2)
+ /* 018 */
+ 	fneg	f0,f0
+ /* 018 */
+ 	fneg	f0,f0
+ /* rmove */
+ 	fldd	f2,f0
+ /* 020 */
+ 	subl	rr6,rr6
+ 	subl	rr6,_g1+12
+ /* 022 */
+ 	com	r6
+ 	com	r7
+ /* 042 */
+ 	fldil	f0,~L1(fp)
+ /* 018 */
+ 	fneg	f0,f0
+ /* 018 */
+ 	fneg	f0,f0
+ /* rmove */
+ 	fldd	f3,f0
+ /* 120 */
+ 	callr	_f8
+ /*067b*/
+ 	fcpz	f7
+ 	jpr	feq,L54
+ /* 060 */
+ 	ld	r2,~L1+42(fp)
+ /* 024 */
+ 	sra	r2,#7
+ /* 089 */
+ 	and	r2,#511
+\ 6 lines more, as the 6 above over and over
+ /* 104 */
+ 	inc	r2,#1
+ /* 015 */
+ 	sla	r2,#7
+ 	and	r2,#65408
+ 	ld	r3,~L1+42(fp)
+ 	and	r3,#-65409
+ 	or	r3,r2
+ 	ld	~L1+42(fp),r3
+ L54:
+ /* 060 */
+ 	ld	r2,#_a8
+ /* 105 */
+ 	dec	_p8,#8
+ /* 060 */
+ 	ld	r3,_p8
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 061 */
+ 	fldd	f2,_d1
+ /* 044 */
+ 	fldtl	rr2,f2
+ /* 041 */
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#4
+ /* 015 */
+ 	sla	r3,#4
+ 	and	r3,#65520
+ 	ld	r4,_g3(r2)
+ 	and	r4,#-65521
+ 	or	r4,r3
+ 	ld	_g3(r2),r4
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,#_q8
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r13
+ 	ldk	r3,#4
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#8
+ /* 061 */
+ 	flds	f0,_f1
+ 	jpr	L53
+ L53:
+ L10002:
+ 	ldm	r8,92(fp),#7
+ 	fldd	f6,106(fp)
+ 	fldd	f7,114(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10000:
+ 	sub	fp,#~L2
+ 	ldm	92(fp),r8,#7
+ 	fldd	106(fp),f6
+ 	fldd	114(fp),f7
+ 	ldl	~L1+0(fp),rr6
+ 	jpr	L10001
+ 
+ 	.extern	__fltuse
+ 	~L1 := 8
+ 	~L2 := 122
+ 
+ 	}	/* _h0 */
+ 
+ 	.data
+ 
 host 4: exit=0
 step 5 /bin/sh: exit=0
 host 6: exit=0
@@ -230194,7 +237746,7 @@ file 644 z61_39.c as given
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0
 host 2: exit=0
-step 3 codgen: exit=3
+step 3 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -230506,8 +238058,96 @@ step 3 codgen: exit=3
  /* 122 */
  /* 060 */
  	ld	r2,r14
- -- stderr
- "z61_408.c":45: compiler error: rbusy: register to be made busy not found on rslist
+ 	ld	r7,#17
+ 	ldir	@r6,@r2,r7
+ 	sub	r2,#34
+ /* 041 */
+ /* 039 */
+ 	ld	r3,r13
+ 	exts	rr2
+ /* 043 */
+ 	fldil	f0,rr2
+ /* 043 */
+ 	fldil	f1,rr12
+ /* 061 */
+ 	fldd	f2,L61
+ /* 087 */
+ 	fadd	f2,f1
+ /* 087 */
+ 	fmul	f0,f2
+ /* 018 */
+ 	fneg	f0,f0
+ /* 039 */
+ 	ld	r3,~L1+122(fp)
+ 	exts	rr2
+ /* 043 */
+ 	fldil	f2,rr2
+ /* 087 */
+ 	fmul	f2,f0
+ /* 044 */
+ 	fldtl	rr2,f2
+ /* 041 */
+ /* 060 */
+ 	ld	r2,~L1+102(fp)
+ /* 024 */
+ 	sra	r2,#1
+ /* 089 */
+ 	and	r2,#32767
+ /* 098 */
+ 	ld	r5,r2
+ 	ldk	r4,#0
+ 	div	rr4,r3
+ 	ld	r2,r5
+ /* 015 */
+ 	sla	r5,#1
+ 	and	r5,#65534
+ 	ld	r4,~L1+102(fp)
+ 	and	r4,#-65535
+ 	or	r4,r5
+ 	ld	~L1+102(fp),r4
+ /* 091 */
+ 	lda	r7,~L1+136(fp)
+ /* 046 */
+ /* 061 */
+ 	fldd	f2,_d1
+ /* 042 */
+ 	fldil	f0,~L2+30(fp)
+ /* 087 */
+ 	fsub	f2,f0
+ /* rmove */
+ 	fldd	f3,f2
+ /* 120 */
+ 	callr	_fl
+ /* 060 */
+ 	ldb	rl2,#-19
+ 	jpr	L60
+ L60:
+ L10018:
+ 	ldm	r11,146(fp),#4
+ 	fldd	f4,154(fp)
+ 	fldd	f5,162(fp)
+ 	fldd	f6,170(fp)
+ 	fldd	f7,178(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10016:
+ 	sub	fp,#~L2
+ 	ldm	146(fp),r11,#4
+ 	fldd	154(fp),f4
+ 	fldd	162(fp),f5
+ 	fldd	170(fp),f6
+ 	fldd	178(fp),f7
+ 	ld	@fp,r7
+ 	jpr	L10017
+ 
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 186
+ 
+ 	}	/* _h2 */
+ 
+ 	.data
+ 
 host 4: exit=0
 step 5 /bin/sh: exit=0
 host 6: exit=0
@@ -231009,9 +238649,9 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,r11
  /* 076 */
- 	ld	r2,#_a5
+ 	ld	r5,#_a5
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 061 */
  	fld	f3,f7
@@ -231275,17 +238915,17 @@ step 7 codgen: exit=0
  	cp	_u1,#0
  	jpr	eq,L25006
  /* 060 */
- 	ld	r7,~L1+64(fp)
+ 	ld	r2,~L1+64(fp)
  /* 060 */
- 	ld	r2,_cp
+ 	ld	r3,_cp
  /* 086 */
- 	add	r2,r7
+ 	add	r3,r2
  /* 060 */
- 	ldb	rl3,@r2
+ 	ldb	rl4,@r3
  /* 031 */
- 	extsb	r3
+ 	extsb	r4
  /* 007 */
- 	ld	16(fp),r3
+ 	ld	16(fp),r4
  	jpr	L25007
  L25006:
  /* 060 */
@@ -231437,9 +239077,9 @@ step 7 codgen: exit=0
  /* 060 */
  	ld	r4,r11
  /* 060 */
- 	ld	r2,_a5
+ 	ld	r5,_a5
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 120 */
  	callr	_fc
@@ -231703,17 +239343,17 @@ step 11 codgen: exit=0
  	cp	_u1,#0
  	jpr	eq,L25006
  /* 060 */
- 	ld	r7,~L1+64(fp)
+ 	ld	r2,~L1+64(fp)
  /* 060 */
- 	ld	r2,_cp
+ 	ld	r3,_cp
  /* 086 */
- 	add	r2,r7
+ 	add	r3,r2
  /* 060 */
- 	ldb	rl3,@r2
+ 	ldb	rl4,@r3
  /* 031 */
- 	extsb	r3
+ 	extsb	r4
  /* 007 */
- 	ld	16(fp),r3
+ 	ld	16(fp),r4
  	jpr	L25007
  L25006:
  /* 060 */
@@ -231866,9 +239506,9 @@ step 11 codgen: exit=0
  /* 060 */
  	ld	r4,~L1+-1275(fp)
  /* 060 */
- 	ld	r2,_a5
+ 	ld	r5,_a5
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 120 */
  	callr	_fc
@@ -232126,17 +239766,17 @@ step 15 codgen: exit=0
  	cp	_u1,#0
  	jpr	eq,L25006
  /* 060 */
- 	ld	r7,~L1+64(fp)
+ 	ld	r2,~L1+64(fp)
  /* 060 */
- 	ld	r2,_cp
+ 	ld	r3,_cp
  /* 086 */
- 	add	r2,r7
+ 	add	r3,r2
  /* 060 */
- 	ldb	rl3,@r2
+ 	ldb	rl4,@r3
  /* 031 */
- 	extsb	r3
+ 	extsb	r4
  /* 007 */
- 	ld	16(fp),r3
+ 	ld	16(fp),r4
  	jpr	L25007
  L25006:
  /* 060 */
@@ -232291,9 +239931,9 @@ step 15 codgen: exit=0
  /* 060 */
  	ld	r4,~L1+-1275(fp)
  /* 060 */
- 	ld	r2,_a5
+ 	ld	r5,_a5
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 120 */
  	callr	_fc
@@ -232656,9 +240296,9 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r3,#_q7+16
  /* 060 */
- 	ld	r4,r14
+ 	ld	r6,r14
  	ldk	r2,#4
- 	ldir	@r4,@r3,r2
+ 	ldir	@r6,@r3,r2
  	sub	r3,#8
  /* 077 */
  	inc	r14,#8
@@ -232670,9 +240310,9 @@ step 3 codgen: exit=0
  	add	r2,r14
  /* 122 */
  /* 060 */
- 	ld	r5,r14
- 	ldk	r4,#4
- 	ldir	@r5,@r2,r4
+ 	ld	r4,r14
+ 	ldk	r3,#4
+ 	ldir	@r4,@r2,r3
  	sub	r2,#8
  /* 061 */
  	flds	f0,_f1
@@ -232966,9 +240606,9 @@ step 7 codgen: exit=0
  /* 060 */
  	ld	r3,#_q7+16
  /* 060 */
- 	ld	r4,r14
+ 	ld	r6,r14
  	ldk	r2,#4
- 	ldir	@r4,@r3,r2
+ 	ldir	@r6,@r3,r2
  	sub	r3,#8
  /* 104 */
  	inc	r14,#8
@@ -232980,9 +240620,9 @@ step 7 codgen: exit=0
  	add	r2,r14
  /* 122 */
  /* 060 */
- 	ld	r5,r14
- 	ldk	r4,#4
- 	ldir	@r5,@r2,r4
+ 	ld	r4,r14
+ 	ldk	r3,#4
+ 	ldir	@r4,@r2,r3
  	sub	r2,#8
  /* 061 */
  	flds	f0,_f1
@@ -233277,9 +240917,11 @@ step 11 codgen: exit=0
  /* 060 */
  	ld	r3,#_q7+16
  /* 060 */
- 	ld	r4,r14
+ 	ld	r0,r14
+ /* 060 */
+ 	ld	r1,r0
  	ldk	r2,#4
- 	ldir	@r4,@r3,r2
+ 	ldir	@r1,@r3,r2
  	sub	r3,#8
  /* 104 */
  	inc	r14,#8
@@ -233291,9 +240933,9 @@ step 11 codgen: exit=0
  	add	r2,r14
  /* 122 */
  /* 060 */
- 	ld	r5,r14
- 	ldk	r4,#4
- 	ldir	@r5,@r2,r4
+ 	ld	r4,r14
+ 	ldk	r3,#4
+ 	ldir	@r4,@r2,r3
  	sub	r2,#8
  /* 061 */
  	flds	f0,_f1
@@ -233590,9 +241232,11 @@ step 15 codgen: exit=0
  /* 060 */
  	ld	r3,#_q7+16
  /* 060 */
- 	ld	r4,r14
+ 	ld	r0,r14
+ /* 060 */
+ 	ld	r1,r0
  	ldk	r2,#4
- 	ldir	@r4,@r3,r2
+ 	ldir	@r1,@r3,r2
  	sub	r3,#8
  /* 104 */
  	inc	r14,#8
@@ -233604,9 +241248,9 @@ step 15 codgen: exit=0
  	add	r2,r14
  /* 122 */
  /* 060 */
- 	ld	r5,r14
- 	ldk	r4,#4
- 	ldir	@r5,@r2,r4
+ 	ld	r4,r14
+ 	ldk	r3,#4
+ 	ldir	@r4,@r2,r3
  	sub	r2,#8
  /* 061 */
  	flds	f0,_f1
@@ -235846,32 +243490,32 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,#_q300+600
  /* 075 */
- 	lda	r3,~L1+30(fp)
+ 	lda	r5,~L1+30(fp)
  	ld	r2,#150
- 	ldir	@r3,@r4,r2
+ 	ldir	@r5,@r4,r2
  	sub	r4,#300
  /* 060 */
- 	ld	r5,_ep
+ 	ld	r2,_ep
  /* 060 */
- 	ld	r2,_cp
+ 	ld	r3,_cp
  /* 060 */
- 	ldb	rl3,@r2
+ 	ldb	rl4,@r3
  /* 031 */
- 	extsb	r3
+ 	extsb	r4
  /* 017 */
- 	neg	r3
+ 	neg	r4
  /* 050 */
- 	cp	r3,@r5
+ 	cp	r4,@r2
  	jpr	ne,L10022
  /* 023 */
  L10022:
  	ldk	r2,#0
  	tcc	eq,r2
  /* 039 */
- 	ld	r7,r2
- 	exts	rr6
+ 	ld	r5,r2
+ 	exts	rr4
  /* rmove */
- 	ldl	rr2,rr6
+ 	ldl	rr2,rr4
  /* 060 */
  	ld	r1,_g2
  /* 060 */
@@ -236984,7 +244628,7 @@ file 644 z62_35.c as given
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0
 host 2: exit=0
-step 3 codgen: exit=3
+step 3 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -237009,12 +244653,536 @@ step 3 codgen: exit=3
  /* 122 */
  /* 060 */
  	ld	r4,r13
- -- stderr
- "z62_394.c":16: compiler error: rbusy: register to be made busy not found on rslist
+ 	ldk	r3,#5
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#10
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_q10+20
+ /* 075 */
+ 	lda	r4,~L1+8(fp)
+ 	ldk	r2,#5
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#10
+ L53:
+ L10002:
+ 	ldm	r8,90(fp),#7
+ 	fldd	f5,104(fp)
+ 	fldd	f6,112(fp)
+ 	fldd	f7,120(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10000:
+ 	sub	fp,#~L2
+ 	ldm	90(fp),r8,#7
+ 	fldd	104(fp),f5
+ 	fldd	112(fp),f6
+ 	fldd	120(fp),f7
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 128
+ 
+ 	}	/* _h0 */
+ 
+ 	.data
+ 
+ L59: 
+ 	.word	%3ff8
+ 	.word	%0
+ 	.word	%0
+ 	.word	%0
+ L61: 
+ 	.word	%0
+ 	.word	%0
+ 	.word	%0
+ 	.word	%0
+ /*~~h1:*/
+ 	.code
+ 	_h1::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ 	ldl	rr12,rr6
+ /* 060 */
+ 	ld	r2,_pf
+ /* 064 */
+ 	ld	~L1+82(fp),r2
+ /* 041 */
+ /* 039 */
+ 	ld	r5,r13
+ 	exts	rr4
+ /* 058 */
+ 	ldl	rr6,#-100001
+ /* 086 */
+ 	subl	rr6,rr4
+ 	ld	r1,~L1+82(fp)
+ /* 118 */
+ 	call	@r1
+ L56:
+ /* 066 */
+ 	cpb	~L1+21(fp),#0
+ 	jpr	eq,L10006
+ /* 020 */
+ 	subl	rr2,rr2
+ 	subl	rr2,_ul1
+ /* 020 */
+ 	subl	rr4,rr4
+ 	subl	rr4,rr2
+ 	jpr	L10007
+ L10006:
+ /* 060 */
+ 	ld	r4,_g1
+ /* 024 */
+ 	sra	r4,#14
+ /* 089 */
+ 	and	r4,#3
+ 	jpr	eq,L10010
+ /* 060 */
+ 	ld	r7,r14
+ /* 060 */
+ 	ldl	rr4,rr12
+ /* 120 */
+ 	callr	_fi
+ /* 066 */
+ 	cp	r2,#0
+ 	jpr	ne,L10009
+ 	jpr	L10008
+ L10010:
+ /* 066 */
+ 	cp	~L1+62(fp),#0
+ 	jpr	eq,L10008
+ L10009:
+ /* 060 */
+ 	ld	r2,_g2
+ /* 060 */
+ 	ld	r3,2(r2)
+ /* 024 */
+ 	sra	r3,#10
+ /* 089 */
+ 	and	r3,#63
+ /* 039 */
+ 	ld	r5,r3
+ 	exts	rr4
+ /* 088 */
+ 	addl	rr4,~L1+16(fp)
+ 	jpr	L10011
+ L10008:
+ /* 060 */
+ 	ldl	rr4,rr12
+ L10011:
+ L10007:
+ /* 022 */
+ 	com	r4
+ 	com	r5
+ /* 067 */
+ 	cpl	rr4,#0
+ 	jpr	eq,L57
+ /* 060 */
+ 	ld	r2,_g2
+ /* 060 */
+ 	ldl	rr4,6(r2)
+ /* 028 */
+ 	ld	r6,r14
+ 	neg	r6
+ 	sdal	rr4,r6
+ /* 050 */
+ 	cpl	rr4,_l1
+ 	jpr	le,L10012
+ /* 023 */
+ L10012:
+ 	ldk	r3,#0
+ 	tcc	gt,r3
+ /* 094 */
+ 	ld	r5,r14
+ 	mult	rr4,#10
+ /* 041 */
+ /* 015 */
+ 	sla	r3,#5
+ 	and	r3,#16352
+ 	ld	r4,_g3(r5)
+ 	and	r4,#-16353
+ 	or	r4,r3
+ 	ld	_g3(r5),r4
+ /* 061 */
+ 	fld	f3,f7
+ /* 061 */
+ 	fldd	f2,~L1+4(fp)
+ /* 121 */
+ 	callr	_fd
+ /* 065 */
+ 	fldd	~L1+82(fp),f0
+ /* 061 */
+ 	fldd	f0,~L1+82(fp)
+ /* 087 */
+ 	faddd	f0,~L1+4(fp)
+ /* 061 */
+ 	fld	f3,f7
+ /* 087 */
+ 	fdiv	f3,f0
+ /* 061 */
+ 	fld	f0,f7
+ /* 087 */
+ 	fmul	f0,f3
+ /* 087 */
+ 	fdivd	f0,L59
+ 	jpr	feq,L58
+ 	jpr	L57
+ L58:
+ 	jpr	L56
+ L57:
+ /* 019 */
+ 	fnegd	f0,_d2
+ /* 061 */
+ 	fldd	f3,_d1
+ /* 087 */
+ 	fmul	f3,f0
+ /* 018 */
+ 	fneg	f3,f3
+ 	jpr	feq,L60
+ /* 094 */
+ 	ld	r3,r14
+ 	mult	rr2,#10
+ /* 041 */
+ /* 014 */
+ 	set	_g3(r3),#14
+ 	res	_g3(r3),#15
+ L60:
+ /* 061 */
+ 	fldd	f3,~L1+4(fp)
+ /* 052 */
+ 	fld dbl,	f3,f3
+ 	fcpxs	f3,_f1
+ 	fldctlb	cmpflg
+ 	jpr	fle,L10013
+ /* 060 */
+ 	ld	r2,#-257
+ 	jpr	L10014
+ L10013:
+ /* 041 */
+ /* 060 */
+ 	ld	r2,_l1+2
+ L10014:
+ /* 024 */
+ 	sla	r2,#2
+ /* 088 */
+ 	add	r2,#_q4
+ /* 122 */
+ 	ldl	rr4,@r2
+ 	ldl	_a4,rr4
+ /* 061 */
+ 	fldd	f3,L61
+ /* 044 */
+ 	fldtl	rr2,f3
+ /* 041 */
+ /* 106 */
+ 	add	r14,r3
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#1
+ /* 091 */
+ 	lda	r3,~L1+62(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* 066 */
+ 	cp	@r3,#0
+ 	jpr	eq,L10015
+ /* 060 */
+ 	ld	r7,r14
+ /* 060 */
+ 	ldl	rr4,rr12
+ /* 120 */
+ 	callr	_fi
+ /* 066 */
+ 	cp	r2,#0
+ 	jpr	eq,L10016
+ /* 061 */
+ 	fldd	f3,_d1
+ 	jpr	L10017
+ L10016:
+ /* 061 */
+ 	flds	f3,_f1
+ L10017:
+ 	jpr	L10018
+ L10015:
+ /* 066 */
+ 	cp	r14,#0
+ 	jpr	eq,L10019
+ /* 043 */
+ 	fldil	f3,rr12
+ 	jpr	L10020
+ L10019:
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#3
+ /* 061 */
+ 	fldd	f3,_da(r2)
+ L10020:
+ L10018:
+ /* 065 */
+ 	fldd	~L1+82(fp),f3
+ /* 034 */
+ 	subl	rr2,rr2
+ 	ldb	rl3,_uc1
+ /* 043 */
+ 	fldil	f0,rr2
+ /* 018 */
+ 	fneg	f0,f0
+\ 4 lines more, as the 2 above over and over
+ /* 019 */
+ 	fnegd	f2,~L1+82(fp)
+ /* 087 */
+ 	fmul	f2,f0
+ /* rmove */
+ 	fldd	f0,f2
+ 	jpr	L55
+ L55:
+ L10005:
+ 	ldm	r8,90(fp),#7
+ 	fldd	f7,104(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10003:
+ 	sub	fp,#~L2
+ 	ldm	90(fp),r8,#7
+ 	fldd	104(fp),f7
+ 	fldd	~L1+4(fp),f3
+ 	jpr	L10004
+ 
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 112
+ 
+ 	}	/* _h1 */
+ 
+ 	.data
+ 
+ /*~~h2:*/
+ 	.code
+ 	_h2::
+ 	{
+ 
+ 	jpr	L10021
+ L10022:
+ L64:
+ /* 077 */
+ 	ld	r2,_lp
+ 	inc	_lp,#4
+ /* 060 */
+ 	ldl	rr4,@r2
+ /* 022 */
+ 	com	r4
+ 	com	r5
+ /* 050 */
+ 	cpl	rr4,#-11
+ 	jpr	le,L65
+ /* 060 */
+ 	ld	r2,r11
+ /* 024 */
+ 	sla	r2,#1
+ /* 091 */
+ 	lda	r3,~L1+64(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* 011 */
+ 	ld	r2,@r3
+ 	ld	_u1,r2
+ 	jpr	L65
+ L66:
+ 	jpr	L64
+ L65:
+ /* 094 */
+ 	ld	r3,r11
+ 	mult	rr2,#10
+ /* 041 */
+ /* 088 */
+ 	add	r3,r14
+ /* 094 */
+ 	ld	r5,r11
+ 	mult	rr4,#10
+ /* 041 */
+ /* 088 */
+ 	add	r5,#_q10
+ /* 122 */
+ 	ldk	r2,#5
+ 	ldir	@r5,@r3,r2
+ 	sub	r3,#10
+ /* 060 */
+ 	ld	r2,_u1
+ /* 021 */
+ 	com	r2
+ 	jpr	eq,L10024
+ /* 049 */
+ 	cp	_e1,#3
+ 	jpr	ne,L10025
+ /* 023 */
+ L10025:
+ 	ldk	r2,#0
+ 	tcc	eq,r2
+ 	jpr	L10026
+ L10024:
+ /* 036 */
+ 	ldk	r2,#0
+ 	ldb	rl2,~L1+11(fp)
+ L10026:
+ /* 094 */
+ 	ld	r5,r2
+ 	mult	rr4,#10
+ /* 041 */
+ /* 088 */
+ 	add	r5,#_q10
+ /* 105 */
+ 	dec	_p10,#10
+ /* 060 */
+ 	ld	r4,_p10
+ /* 122 */
+ 	ldk	r2,#5
+ 	ldir	@r4,@r5,r2
+ 	sub	r5,#10
+ /* 077 */
+ 	ld	r2,_cp
+ 	inc	_cp,#1
+ /* 066 */
+ 	cpb	@r2,#0
+ 	jpr	eq,L10027
+ /* 066 */
+ 	cp	~L1+68(fp),#0
+ 	jpr	eq,L10029
+ /* 058 */
+ 	ldl	rr2,#3
+ 	jpr	L10030
+ L10029:
+ /* 058 */
+ 	ldl	rr2,#100000
+ L10030:
+ /* 050 */
+ 	cpl	rr2,#8
+ 	jpr	ge,L10028
+ /* 060 */
+ 	ldl	rr2,~L1+50(fp)
+ /* 022 */
+ 	com	r2
+ 	com	r3
+ /* 020 */
+ 	subl	rr4,rr4
+ 	subl	rr4,rr2
+ 	jpr	L10031
+ L10028:
+ /* 060 */
+ 	ldl	rr6,~L1(fp)
+ /* 120 */
+ 	callr	_ful
+ /* rmove */
+ 	ldl	rr4,rr2
+ L10031:
+ 	jpr	L10032
+ L10027:
+ /* 060 */
+ 	ldl	rr4,rr12
+ /* 024 */
+ 	sral	rr4,#31
+ L10032:
+ /* 106 */
+ 	subl	rr12,rr4
+ /* 060 */
+ 	ldl	rr6,rr12
+ /* 060 */
+ 	ld	r5,r11
+ /* 120 */
+ 	callr	_fl
+ /* 043 */
+ 	fldil	f0,rr2
+ /* 061 */
+ 	fldd	f1,_da+16
+ /* 114 */
+ 	fmul	f1,f0
+ /* 008 */
+ 	fldd	_da+16,f1
+ /* 094 */
+ 	ld	r3,r11
+ 	mult	rr2,#10
+ /* 041 */
+ /* 088 */
+ 	add	r3,#_q10
+ /* 122 */
+ /* 075 */
+ 	lda	r4,~L1+12(fp)
+ 	ldk	r2,#5
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#10
+ L67:
+ /* 060 */
+ 	ld	r2,r11
+ /* 024 */
+ 	sla	r2,#1
+ /* 091 */
+ 	lda	r3,~L1+64(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* 060 */
+ 	ld	r2,@r3
+ /* 017 */
+ 	neg	r2
+ 	jpr	eq,L68
+ /* 060 */
+ 	ld	r2,~L1+62(fp)
+ /* 024 */
+ 	sla	r2,#1
+ /* 016 */
+ 	ld	r3,_ea(r2)
+ 	sla	r3,#10
+ 	and	r3,#64512
+ 	ld	r4,_g3+12
+ 	and	r4,#-64513
+ 	or	r4,r3
+ 	ld	_g3+12,r4
+ /* 060 */
+ 	ld	r2,~L1+62(fp)
+ /* 024 */
+ 	sla	r2,#1
+ /* 066 */
+ 	cp	_ea(r2),#0
+ 	jpr	eq,L69
+ 	jpr	L68
+ L69:
+ 	jpr	L67
+ L68:
+ /* 061 */
+ 	fld	f3,f7
+ /* 061 */
+ 	flds	f2,~L1+6(fp)
+ /* 121 */
+ 	callr	_fd
+ 	jpr	L63
+ L63:
+ L10023:
+ 	ldm	r8,84(fp),#7
+ 	fldd	f6,98(fp)
+ 	fldd	f7,106(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10021:
+ 	sub	fp,#~L2
+ 	ldm	84(fp),r8,#7
+ 	fldd	98(fp),f6
+ 	fldd	106(fp),f7
+ 	jpr	L10022
+ 
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 114
+ 
+ 	}	/* _h2 */
+ 
+ 	.data
+ 
 host 4: exit=0
 step 5 /bin/sh: exit=0
 host 6: exit=0
-step 7 codgen: exit=3
+step 7 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -237039,8 +245207,578 @@ step 7 codgen: exit=3
  /* 122 */
  /* 060 */
  	ld	r4,r13
- -- stderr
- "z62_394.c":16: compiler error: rbusy: register to be made busy not found on rslist
+ 	ldk	r3,#5
+ 	ldir	@r2,@r4,r3
+ 	sub	r4,#10
+ /* 122 */
+ /* 060 */
+ 	ld	r3,#_q10+20
+ /* 060 */
+ 	ld	r4,~L1+8(fp)
+ 	ldk	r2,#5
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#10
+ L53:
+ L10002:
+ 	ldm	r8,90(fp),#7
+ 	fldd	f5,104(fp)
+ 	fldd	f6,112(fp)
+ 	fldd	f7,120(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10000:
+ 	sub	fp,#~L2
+ 	ldm	90(fp),r8,#7
+ 	fldd	104(fp),f5
+ 	fldd	112(fp),f6
+ 	fldd	120(fp),f7
+ 	jpr	L10001
+ 
+ 	~L1 := 0
+ 	~L2 := 128
+ 
+ 	}	/* _h0 */
+ 
+ 	.data
+ 
+ L59: 
+ 	.word	%3ff8
+ 	.word	%0
+ 	.word	%0
+ 	.word	%0
+ L61: 
+ 	.word	%0
+ 	.word	%0
+ 	.word	%0
+ 	.word	%0
+ /*~~h1:*/
+ 	.code
+ 	_h1::
+ 	{
+ 
+ 	jpr	L10003
+ L10004:
+ 	ldl	rr12,rr6
+ /* 060 */
+ 	ld	r2,_pf
+ /* 064 */
+ 	ld	~L1+82(fp),r2
+ /* 041 */
+ /* 039 */
+ 	ld	r5,r13
+ 	exts	rr4
+ /* 058 */
+ 	ldl	rr6,#-100001
+ /* 086 */
+ 	subl	rr6,rr4
+ 	ld	r1,~L1+82(fp)
+ /* 118 */
+ 	call	@r1
+ L56:
+ /* 066 */
+ 	cpb	~L1+21(fp),#0
+ 	jpr	eq,L25000
+ /* 020 */
+ 	subl	rr2,rr2
+ 	subl	rr2,_ul1
+ /* 020 */
+ 	subl	rr4,rr4
+ 	subl	rr4,rr2
+ /* 007 */
+ 	ldl	@fp,rr4
+ 	jpr	L25001
+ L25000:
+ /* 060 */
+ 	ld	r2,_g1
+ /* 024 */
+ 	sra	r2,#14
+ /* 089 */
+ 	and	r2,#3
+ 	jpr	eq,L25004
+ /* 060 */
+ 	ld	r7,r14
+ /* 060 */
+ 	ldl	rr4,rr12
+ /* 120 */
+ 	callr	_fi
+ /* 007 */
+ 	ld	4(fp),r2
+ 	jpr	L25005
+ L25004:
+ /* 011 */
+ 	ld	r2,~L1+62(fp)
+ 	ld	4(fp),r2
+ L25005:
+ /* 066 */
+ 	cp	4(fp),#0
+ 	jpr	eq,L25002
+ /* 060 */
+ 	ld	r2,_g2
+ /* 060 */
+ 	ld	r3,2(r2)
+ /* 024 */
+ 	sra	r3,#10
+ /* 089 */
+ 	and	r3,#63
+ /* 039 */
+ 	ld	r5,r3
+ 	exts	rr4
+ /* 088 */
+ 	addl	rr4,~L1+16(fp)
+ /* 007 */
+ 	ldl	6(fp),rr4
+ 	jpr	L25003
+ L25002:
+ /* 007 */
+ 	ldl	6(fp),rr12
+ L25003:
+ /* 011 */
+ 	ldl	rr2,6(fp)
+ 	ldl	@fp,rr2
+ L25001:
+ /* 060 */
+ 	ldl	rr2,@fp
+ /* 022 */
+ 	com	r2
+ 	com	r3
+ /* 067 */
+ 	cpl	rr2,#0
+ 	jpr	eq,L57
+ /* 060 */
+ 	ld	r2,_g2
+ /* 060 */
+ 	ldl	rr4,6(r2)
+ /* 028 */
+ 	ld	r6,r14
+ 	neg	r6
+ 	sdal	rr4,r6
+ /* 050 */
+ 	cpl	rr4,_l1
+ 	jpr	le,L10006
+ /* 023 */
+ L10006:
+ 	ldk	r3,#0
+ 	tcc	gt,r3
+ /* 094 */
+ 	ld	r5,r14
+ 	mult	rr4,#10
+ /* 041 */
+ /* 015 */
+ 	sla	r3,#5
+ 	and	r3,#16352
+ 	ld	r4,_g3(r5)
+ 	and	r4,#-16353
+ 	or	r4,r3
+ 	ld	_g3(r5),r4
+ /* 061 */
+ 	fld	f3,f7
+ /* 061 */
+ 	fldd	f2,~L1+4(fp)
+ /* 121 */
+ 	callr	_fd
+ /* 065 */
+ 	fldd	~L1+82(fp),f0
+ /* 061 */
+ 	fldd	f0,~L1+82(fp)
+ /* 087 */
+ 	faddd	f0,~L1+4(fp)
+ /* 061 */
+ 	fld	f3,f7
+ /* 087 */
+ 	fdiv	f3,f0
+ /* 061 */
+ 	fld	f0,f7
+ /* 087 */
+ 	fmul	f0,f3
+ /* 087 */
+ 	fdivd	f0,L59
+ 	jpr	feq,L56
+ 	jpr	L57
+ L57:
+ /* 019 */
+ 	fnegd	f0,_d2
+ /* 061 */
+ 	fldd	f3,_d1
+ /* 087 */
+ 	fmul	f3,f0
+ /* 018 */
+ 	fneg	f3,f3
+ 	jpr	feq,L60
+ /* 094 */
+ 	ld	r3,r14
+ 	mult	rr2,#10
+ /* 041 */
+ /* 014 */
+ 	set	_g3(r3),#14
+ 	res	_g3(r3),#15
+ L60:
+ /* 061 */
+ 	fldd	f3,~L1+4(fp)
+ /* 052 */
+ 	fld dbl,	f3,f3
+ 	fcpxs	f3,_f1
+ 	fldctlb	cmpflg
+ 	jpr	fle,L25006
+ /* 007 */
+ 	ld	10(fp),#-257
+ 	jpr	L25007
+ L25006:
+ /* 041 */
+ /* 011 */
+ 	ld	r2,_l1+2
+ 	ld	10(fp),r2
+ L25007:
+ /* 060 */
+ 	ld	r2,10(fp)
+ /* 024 */
+ 	sla	r2,#2
+ /* 088 */
+ 	add	r2,#_q4
+ /* 122 */
+ 	ldl	rr4,@r2
+ 	ldl	_a4,rr4
+ /* 061 */
+ 	fldd	f3,L61
+ /* 044 */
+ 	fldtl	rr2,f3
+ /* 041 */
+ /* 106 */
+ 	add	r14,r3
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#1
+ /* 091 */
+ 	lda	r3,~L1+62(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* 066 */
+ 	cp	@r3,#0
+ 	jpr	eq,L25008
+ /* 060 */
+ 	ld	r7,r14
+ /* 060 */
+ 	ldl	rr4,rr12
+ /* 120 */
+ 	callr	_fi
+ /* 066 */
+ 	cp	r2,#0
+ 	jpr	eq,L25010
+ /* 010 */
+ 	fldd	f3,_d1
+ 	fldd	12(fp),f3
+ 	jpr	L25011
+ L25010:
+ /* 010 */
+ 	flds	f3,_f1
+ 	fldd	12(fp),f3
+ L25011:
+ /* 010 */
+ 	fldd	f3,12(fp)
+ 	fldd	20(fp),f3
+ 	jpr	L25009
+ L25008:
+ /* 066 */
+ 	cp	r14,#0
+ 	jpr	eq,L25012
+ /* 043 */
+ 	fldil	f3,rr12
+ /* 008 */
+ 	fldd	28(fp),f3
+ 	jpr	L25013
+ L25012:
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#3
+ /* 010 */
+ 	fldd	f3,_da(r2)
+ 	fldd	28(fp),f3
+ L25013:
+ /* 010 */
+ 	fldd	f3,28(fp)
+ 	fldd	20(fp),f3
+ L25009:
+ /* 034 */
+ 	subl	rr2,rr2
+ 	ldb	rl3,_uc1
+ /* 043 */
+ 	fldil	f3,rr2
+ /* 018 */
+ 	fneg	f3,f3
+\ 4 lines more, as the 2 above over and over
+ /* 019 */
+ 	fnegd	f0,20(fp)
+ /* 087 */
+ 	fmul	f0,f3
+ 	jpr	L55
+ L55:
+ L10005:
+ 	ldm	r8,126(fp),#7
+ 	fldd	f7,140(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10003:
+ 	sub	fp,#~L2
+ 	ldm	126(fp),r8,#7
+ 	fldd	140(fp),f7
+ 	fldd	~L1+4(fp),f3
+ 	jpr	L10004
+ 
+ 	.extern	__fltuse
+ 	~L1 := 36
+ 	~L2 := 148
+ 
+ 	}	/* _h1 */
+ 
+ 	.data
+ 
+ /*~~h2:*/
+ 	.code
+ 	_h2::
+ 	{
+ 
+ 	jpr	L10007
+ L10008:
+ L64:
+ /* 011 */
+ 	ld	r2,_lp
+ 	ld	@fp,r2
+ /* 104 */
+ 	inc	_lp,#4
+ /* 060 */
+ 	ld	r2,@fp
+ /* 060 */
+ 	ldl	rr4,@r2
+ /* 022 */
+ 	com	r4
+ 	com	r5
+ /* 050 */
+ 	cpl	rr4,#-11
+ 	jpr	le,L65
+ /* 060 */
+ 	ld	r2,r11
+ /* 024 */
+ 	sla	r2,#1
+ /* 091 */
+ 	lda	r3,~L1+64(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* 011 */
+ 	ld	r2,@r3
+ 	ld	_u1,r2
+ 	jpr	L65
+ L65:
+ /* 094 */
+ 	ld	r3,r11
+ 	mult	rr2,#10
+ /* 041 */
+ /* 088 */
+ 	add	r3,r14
+ /* 094 */
+ 	ld	r5,r11
+ 	mult	rr4,#10
+ /* 041 */
+ /* 088 */
+ 	add	r5,#_q10
+ /* 122 */
+ 	ldk	r2,#5
+ 	ldir	@r5,@r3,r2
+ 	sub	r3,#10
+ /* 060 */
+ 	ld	r2,_u1
+ /* 021 */
+ 	com	r2
+ 	jpr	eq,L25014
+ /* 049 */
+ 	cp	_e1,#3
+ 	jpr	ne,L10010
+ /* 023 */
+ L10010:
+ 	ldk	r2,#0
+ 	tcc	eq,r2
+ /* 007 */
+ 	ld	2(fp),r2
+ 	jpr	L25015
+ L25014:
+ /* 036 */
+ 	ldk	r2,#0
+ 	ldb	rl2,~L1+11(fp)
+ /* 007 */
+ 	ld	2(fp),r2
+ L25015:
+ /* 105 */
+ 	dec	_p10,#10
+ /* 094 */
+ 	ld	r3,2(fp)
+ 	mult	rr2,#10
+ /* 041 */
+ /* 088 */
+ 	add	r3,#_q10
+ /* 060 */
+ 	ld	r2,_p10
+ /* 122 */
+ 	ldk	r4,#5
+ 	ldir	@r2,@r3,r4
+ 	sub	r3,#10
+ /* 011 */
+ 	ld	r2,_cp
+ 	ld	4(fp),r2
+ /* 104 */
+ 	inc	_cp,#1
+ /* 060 */
+ 	ld	r2,4(fp)
+ /* 066 */
+ 	cpb	@r2,#0
+ 	jpr	eq,L25016
+ /* 066 */
+ 	cp	~L1+68(fp),#0
+ 	jpr	eq,L25020
+ /* 003 */
+ 	ldl	rr2,#3
+ 	ldl	6(fp),rr2
+ 	jpr	L25021
+ L25020:
+ /* 003 */
+ 	ldl	rr2,#100000
+ 	ldl	6(fp),rr2
+ L25021:
+ /* 060 */
+ 	ldl	rr2,6(fp)
+ /* 050 */
+ 	cpl	rr2,#8
+ 	jpr	ge,L25018
+ /* 060 */
+ 	ldl	rr2,~L1+50(fp)
+ /* 022 */
+ 	com	r2
+ 	com	r3
+ /* 020 */
+ 	subl	rr4,rr4
+ 	subl	rr4,rr2
+ /* 007 */
+ 	ldl	10(fp),rr4
+ 	jpr	L25019
+ L25018:
+ /* 060 */
+ 	ldl	rr6,~L1(fp)
+ /* 120 */
+ 	callr	_ful
+ /* 007 */
+ 	ldl	10(fp),rr2
+ L25019:
+ /* 011 */
+ 	ldl	rr2,10(fp)
+ 	ldl	14(fp),rr2
+ 	jpr	L25017
+ L25016:
+ /* 060 */
+ 	ldl	rr2,rr12
+ /* 024 */
+ 	sral	rr2,#31
+ /* 007 */
+ 	ldl	14(fp),rr2
+ L25017:
+ /* 106 */
+ 	subl	rr12,14(fp)
+ /* 007 */
+ 	ld	18(fp),#_da+16
+ /* 060 */
+ 	ldl	rr6,rr12
+ /* 060 */
+ 	ld	r5,r11
+ /* 120 */
+ 	callr	_fl
+ /* 043 */
+ 	fldil	f0,rr2
+ /* 065 */
+ 	fldd	~L1+84(fp),f0
+ /* 060 */
+ 	ld	r2,18(fp)
+ /* 061 */
+ 	fldd	f1,@r2
+ /* 087 */
+ 	fmuld	f1,~L1+84(fp)
+ /* 060 */
+ 	ld	r2,18(fp)
+ /* 008 */
+ 	fldd	@r2,f1
+ /* 094 */
+ 	ld	r3,r11
+ 	mult	rr2,#10
+ /* 041 */
+ /* 088 */
+ 	add	r3,#_q10
+ /* 122 */
+ /* 060 */
+ 	ld	r4,~L1+12(fp)
+ 	ldk	r2,#5
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#10
+ L67:
+ /* 060 */
+ 	ld	r2,r11
+ /* 024 */
+ 	sla	r2,#1
+ /* 091 */
+ 	lda	r3,~L1+64(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* 060 */
+ 	ld	r2,@r3
+ /* 017 */
+ 	neg	r2
+ 	jpr	eq,L68
+ /* 060 */
+ 	ld	r2,~L1+62(fp)
+ /* 024 */
+ 	sla	r2,#1
+ /* 016 */
+ 	ld	r3,_ea(r2)
+ 	sla	r3,#10
+ 	and	r3,#64512
+ 	ld	r4,_g3+12
+ 	and	r4,#-64513
+ 	or	r4,r3
+ 	ld	_g3+12,r4
+ /* 060 */
+ 	ld	r2,~L1+62(fp)
+ /* 024 */
+ 	sla	r2,#1
+ /* 066 */
+ 	cp	_ea(r2),#0
+ 	jpr	eq,L67
+ 	jpr	L68
+ L68:
+ /* 061 */
+ 	fld	f3,f7
+ /* 061 */
+ 	flds	f2,~L1+6(fp)
+ /* 121 */
+ 	callr	_fd
+ 	jpr	L63
+ L63:
+ L10009:
+ 	ldm	r8,112(fp),#7
+ 	fldd	f6,126(fp)
+ 	fldd	f7,134(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10007:
+ 	sub	fp,#~L2
+ 	ldm	112(fp),r8,#7
+ 	fldd	126(fp),f6
+ 	fldd	134(fp),f7
+ 	jpr	L10008
+ 
+ 	.extern	__fltuse
+ 	~L1 := 20
+ 	~L2 := 142
+ 
+ 	}	/* _h2 */
+ 
+ 	.data
+ 
 host 8: exit=0
 step 9 /bin/sh: exit=0
 host 10: exit=0
@@ -237075,12 +245813,12 @@ step 11 codgen: exit=3
  	sub	r2,#10
  /* 122 */
  /* 060 */
- 	ld	r4,#_q10+20
+ 	ld	r3,#_q10+20
  /* 060 */
- 	ld	r2,~L1+8(fp)
- 	ldk	r3,#5
- 	ldir	@r2,@r4,r3
- 	sub	r4,#10
+ 	ld	r4,~L1+8(fp)
+ 	ldk	r2,#5
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#10
  L53:
  /* rvstore */
  	ld	_p10,r14
@@ -237351,12 +246089,12 @@ step 15 codgen: exit=3
  	sub	r2,#10
  /* 122 */
  /* 060 */
- 	ld	r4,#_q10+20
+ 	ld	r3,#_q10+20
  /* 060 */
- 	ld	r2,~L1+8(fp)
- 	ldk	r3,#5
- 	ldir	@r2,@r4,r3
- 	sub	r4,#10
+ 	ld	r4,~L1+8(fp)
+ 	ldk	r2,#5
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#10
  L53:
  /* rvstore */
  	ld	_p10,r14
@@ -237858,11 +246596,11 @@ step 3 codgen: exit=0
  	ldb	rl4,~L1+43(fp)
  	extsb	r4
  /* 038b*/
- 	ld	r6,r11
+ 	ld	r5,r11
  /* 031 */
- 	extsb	r6
+ 	extsb	r5
  /* 089 */
- 	xor	r4,r6
+ 	xor	r4,r5
  /* 039 */
  	ld	r7,r4
  	exts	rr6
@@ -238459,37 +247197,37 @@ step 7 codgen: exit=0
  	ldir	@r5,@r2,r4
  	sub	r2,#6
  /* 060 */
- 	ld	r4,_g2
+ 	ld	r2,_g2
  /* 060 */
- 	ld	r2,@r4
+ 	ld	r3,@r2
  /* 024 */
- 	sra	r2,#4
+ 	sra	r3,#4
  /* 083 */
- 	bit	r2,#0
+ 	bit	r3,#0
  	jpr	eq,L25006
  /* 060 */
- 	ldl	rr2,_ul2
+ 	ldl	rr4,_ul2
  /* 086 */
- 	subl	rr2,~L1+62(fp)
+ 	subl	rr4,~L1+62(fp)
  /* 024 */
- 	srll	rr2,#-1
+ 	srll	rr4,#-1
  /* 032 */
- 	ldb	rl6,~L1+43(fp)
- 	extsb	r6
+ 	ldb	rl3,~L1+43(fp)
+ 	extsb	r3
  /* 038b*/
- 	ld	r7,r11
+ 	ld	r6,r11
  /* 031 */
- 	extsb	r7
+ 	extsb	r6
  /* 089 */
- 	xor	r6,r7
+ 	xor	r3,r6
  /* 039 */
- 	ld	r1,r6
- 	exts	rr0
+ 	ld	r7,r3
+ 	exts	rr6
  /* 116b*/
- 	xor	r2,r0
- 	xor	r3,r1
+ 	xor	r4,r6
+ 	xor	r5,r7
  /* 007 */
- 	ldl	2(fp),rr2
+ 	ldl	2(fp),rr4
  	jpr	L25007
  L25006:
  /* 060 */
@@ -239049,7 +247787,7 @@ file 644 z62_408.c as given
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0
 host 2: exit=0
-step 3 codgen: exit=3
+step 3 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -239081,12 +247819,12 @@ step 3 codgen: exit=3
  /* 066 */
  	cp	~L1+64(fp),#0
  	jpr	eq,L10003
- /* 060 */
- 	ldb	rl7,~L1+1(fp)
  /* 021 */
- 	comb	rl7
+ 	comb	rl3
  /* 031 */
- 	extsb	r7
+ 	extsb	r3
+ /* rmove */
+ 	ld	r7,r3
  	jpr	L10004
  L10003:
  /* 038b*/
@@ -239454,8 +248192,279 @@ step 3 codgen: exit=3
  	ldk	r3,#4
  	ldir	@r4,@r2,r3
  	sub	r2,#8
- -- stderr
- "z62_430.c":32: compiler error: rbusy: register to be made busy not found on rslist
+ /* 122 */
+ /* 060 */
+ 	ld	r4,r13
+ 	ldk	r3,#4
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#8
+ /* 077 */
+ 	inc	r13,#8
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#3
+ /* 088 */
+ 	add	r2,r13
+ /* 105 */
+ 	dec	_p8,#8
+ /* 060 */
+ 	ld	r3,_p8
+ /* 122 */
+ 	ldk	r4,#4
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#8
+ /* 033 */
+ 	ldb	rl3,~L2+19(fp)
+ 	extsb	r3
+ 	exts	rr2
+ /* 067 */
+ 	cpl	rr2,#0
+ 	jpr	eq,L61
+ /* 060 */
+ 	ld	r2,r14
+ /* 024 */
+ 	sla	r2,#1
+ /* 091 */
+ 	lda	r3,~L1+58(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* 007 */
+ 	ld	@r3,#1
+ L61:
+ L62:
+ /* 060 */
+ 	ldl	rr6,rr10
+ /* 060 */
+ 	ld	r5,r14
+ /* 120 */
+ 	callr	_fl
+ /* 022 */
+ 	com	r2
+ 	com	r3
+ /* 067 */
+ 	cpl	rr2,#0
+ 	jpr	eq,L63
+ /* 060 */
+ 	ld	r7,r14
+ /* 060 */
+ 	ldl	rr4,rr10
+ /* 120 */
+ 	callr	_fi
+ /* 091 */
+ 	lda	r3,~L1+70(fp)
+ /* 086 */
+ 	add	r3,r14
+ /* 060 */
+ 	ldb	rl4,@r3
+ /* 031 */
+ 	extsb	r4
+ /* 089 */
+ 	and	r2,r4
+ 	jpr	eq,L10028
+ /* 060 */
+ 	ldl	rr6,rr10
+ /* 060 */
+ 	ld	r5,r14
+ /* 120 */
+ 	callr	_fl
+ /* rmove */
+ 	ldl	rr6,rr2
+ /* 061 */
+ 	fldd	f0,_d1
+ /* 044 */
+ 	fldtl	rr2,f0
+ /* 041 */
+ /* 039 */
+ 	ld	r5,r3
+ 	exts	rr4
+ /* rmove */
+ 	ldl	rr2,rr4
+ /* 102 */
+ 	extsl	rq4
+ 	divl	rq4,rr2
+ /* 022 */
+ 	com	r6
+ 	com	r7
+ /* 041 */
+ 	jpr	L10029
+ L10028:
+ /* 060 */
+ 	ld	r7,_ep
+ /* 066 */
+ 	cp	@r7,#0
+ 	jpr	eq,L10030
+ /* 060 */
+ 	ld	r6,r14
+ /* 024 */
+ 	sla	r6,#2
+ /* 060 */
+ 	ldl	rr2,_la(r6)
+ /* 041 */
+ /* rmove */
+ 	ld	r7,r3
+ 	jpr	L10031
+ L10030:
+ /* 060 */
+ 	ld	r7,~L1+58(fp)
+ /* 021 */
+ 	com	r7
+ L10031:
+ L10029:
+ /* 064 */
+ 	ld	~L1+78(fp),r7
+ /* 009 */
+ 	ld	r14,~L1+78(fp)
+ /* 061 */
+ 	fld	f3,f7
+ /* 061 */
+ 	flds	f2,~L1+12(fp)
+ /* 121 */
+ 	callr	_fd
+ /*067b*/
+ 	fcpz	f0
+ 	jpr	feq,L64
+ 	jpr	L63
+ L64:
+ 	jpr	L62
+ L63:
+ L60:
+ L10021:
+ 	ldm	r8,94(fp),#7
+ 	fldd	f6,108(fp)
+ 	fldd	f7,116(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10019:
+ 	sub	fp,#~L2
+ 	ldm	94(fp),r8,#7
+ 	fldd	108(fp),f6
+ 	fldd	116(fp),f7
+ 	jpr	L10020
+ 
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 124
+ 
+ 	}	/* _h1 */
+ 
+ 	.data
+ 
+ /*~~h2:*/
+ 	.code
+ 	_h2::
+ 	{
+ 
+ 	jpr	L10032
+ L10033:
+ 	ld	r11,~L2+72(fp)
+ 	fldd	f7,~L2+64(fp)
+ 	ldl	rr12,~L2+42(fp)
+ 	ld	r14,~L2+40(fp)
+ /* 094 */
+ 	ld	r3,r11
+ 	mult	rr2,#34
+ /* 041 */
+ /* 088 */
+ 	add	r3,r14
+ /* 060 */
+ 	ld	r2,_p34
+ /* 122 */
+ 	ld	r4,#17
+ 	ldir	@r2,@r3,r4
+ 	sub	r3,#34
+ /* 094 */
+ 	ld	r3,r11
+ 	mult	rr2,#34
+ /* 041 */
+ /* 088 */
+ 	add	r3,r14
+ /* 094 */
+ 	ld	r5,r11
+ 	mult	rr4,#34
+ /* 041 */
+ /* 088 */
+ 	add	r5,#_q34
+ /* 122 */
+ 	ld	r2,#17
+ 	ldir	@r5,@r3,r2
+ 	sub	r3,#34
+ /* 060 */
+ 	ld	r2,_g2
+ /* 014 */
+ 	ld	r3,@r2
+ 	and	r3,#-65409
+ 	ld	@r2,r3
+ /* 060 */
+ 	ldl	rr6,~L2+36(fp)
+ /* 120 */
+ 	callr	_ful
+ /* 020 */
+ 	subl	rr4,rr4
+ 	subl	rr4,rr2
+ /* 060 */
+ 	ld	r6,_g2
+ /* 060 */
+ 	ldl	rr2,12(r6)
+ /* rmove */
+ 	ldl	rr6,rr2
+ /* 101 */
+ 	multl	rq4,rr4
+ /* 064 */
+ 	ldl	~L1+98(fp),rr6
+ /* 060 */
+ 	ldl	rr6,~L2+36(fp)
+ /* 120 */
+ 	callr	_ful
+ /* 115 */
+ 	ld	r5,~L1+100(fp)
+ 	and	r2,~L1+98(fp)
+ 	and	r3,r5
+ /* 060 */
+ 	ldl	rr4,_la+8
+ /* 028 */
+ 	ld	r6,~L1+76(fp)
+ 	neg	r6
+ 	sdal	rr4,r6
+ /* 024 */
+ 	sral	rr4,#8
+ /* 041 */
+ /* 039 */
+ 	ld	r7,r5
+ 	exts	rr6
+ /* 086 */
+ 	subl	rr2,rr6
+ /* 041 */
+ /* 060 */
+ 	ldl	rr4,_ul1
+ /* 025 */
+ 	neg	r3
+ 	sdll	rr4,r3
+ /* 007 */
+ 	ldl	_ul1,rr4
+ /* 061 */
+ 	fldd	f0,~L1+68(fp)
+ 	jpr	L66
+ L66:
+ L10034:
+ 	ldm	r8,102(fp),#7
+ 	fldd	f7,116(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10032:
+ 	sub	fp,#~L2
+ 	ldm	102(fp),r8,#7
+ 	fldd	116(fp),f7
+ 	jpr	L10033
+ 
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 124
+ 
+ 	}	/* _h2 */
+ 
+ 	.data
+ 
 host 4: exit=0
 step 5 /bin/sh: exit=0
 host 6: exit=0
@@ -239529,27 +248538,27 @@ step 7 codgen: exit=3
  	ldir	@r4,@r2,r3
  /* 125 */
  /* 060 */
- 	ld	r4,~L1+86(fp)
- 	ldm	r4,@r4,#4
+ 	ld	r2,~L1+86(fp)
+ 	ldm	r4,@r2,#4
  /* 060 */
  	ld	r2,2(fp)
  /* 060 */
- 	ldl	rr6,@r2
+ 	ldl	rr4,@r2
  /* 024 */
- 	sral	rr6,#31
+ 	sral	rr4,#31
  /* rmove */
- 	ldl	rr2,rr6
+ 	ldl	rr2,rr4
  /* 060 */
- 	ld	r5,~L1+64(fp)
+ 	ld	r4,~L1+64(fp)
  /* 024 */
- 	sla	r5,#2
+ 	sla	r4,#2
  /* 061 */
- 	flds	f3,_fa(r5)
+ 	flds	f3,_fa(r4)
  /* 039 */
- 	ld	r7,r13
- 	exts	rr6
+ 	ld	r5,r13
+ 	exts	rr4
  /* 043 */
- 	fldil	f2,rr6
+ 	fldil	f2,rr4
  /* 018 */
  	fneg	f2,f2
  /* 018 */
@@ -242596,8 +251605,8 @@ step 3 codgen: exit=0
  /* 091 */
  	lda	r2,4(r14)
  /* 122 */
- 	ldl	rr4,@r2
- 	ldl	@fp,rr4
+ 	ldl	rr0,@r2
+ 	ldl	@fp,rr0
  /* 034 */
  	subl	rr2,rr2
  	ldb	rl3,_uc1
@@ -244002,24 +253011,24 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,_p20
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#10
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#20
  /* 039 */
  	ld	r3,r13
  	exts	rr2
  /* 028 */
- 	ld	r6,r13
- 	neg	r6
- 	sdal	rr2,r6
+ 	ld	r4,r13
+ 	neg	r4
+ 	sdal	rr2,r4
  /* 068 */
  	ldl	20(fp),rr2
  /* 036 */
- 	ldk	r5,#0
- 	ldb	rl5,_uc1
+ 	ldk	r2,#0
+ 	ldb	rl2,_uc1
  /* 017 */
- 	neg	r5
+ 	neg	r2
  	jpr	eq,L10003
  /* 039 */
  	ld	r3,r13
@@ -246945,8 +255954,8 @@ step 3 codgen: exit=0
  /* 122 */
  /* 060 */
  	ld	r3,#_a34
- /* 074 */
- 	ld	r4,r3
+ /* 076 */
+ 	ld	r4,#_a34
  	ld	r2,#17
  	ldir	@r4,@r3,r2
  	sub	r3,#34
@@ -246954,23 +255963,23 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r2,_ul2+2
  /* 039 */
- 	ld	r7,r2
- 	exts	rr6
+ 	ld	r5,r2
+ 	exts	rr4
  /* 060 */
- 	ld	r5,_lp
+ 	ld	r3,_lp
  /* 107 */
- 	addl	rr6,@r5
- 	ldl	@r5,rr6
+ 	addl	rr4,@r3
+ 	ldl	@r3,rr4
  /* 060 */
- 	ld	r6,_p34
+ 	ld	r4,_p34
  /* 108 */
- 	ld	r7,_p34
- 	sub	r7,#34
- 	ld	_p34,r7
+ 	ld	r5,_p34
+ 	sub	r5,#34
+ 	ld	_p34,r5
  /* 122 */
- 	ld	r0,#17
- 	ldir	@r7,@r6,r0
- 	sub	r6,#34
+ 	ld	r6,#17
+ 	ldir	@r5,@r4,r6
+ 	sub	r4,#34
  /* 108 */
  	ld	r2,_p34
  	add	r2,#34
@@ -247146,24 +256155,24 @@ step 3 codgen: exit=0
  	subl	rr2,rr2
  	ldb	rl3,_uc1
  /* 043 */
- 	fldil	f3,rr2
+ 	fldil	f0,rr2
  /* 034 */
  	subl	rr2,rr2
  	ldb	rl3,_uc1
  /* 043 */
- 	fldil	f2,rr2
+ 	fldil	f3,rr2
  /* 087 */
- 	fmul	f3,f2
+ 	fmul	f0,f3
  /* 019 */
- 	fnegd	f2,_d1
+ 	fnegd	f3,_d1
  /* 051 */
- 	fcpfx	f2,f3
+ 	fcpfx	f3,f0
  	jpr	fge,L10008
  /* 066 */
  	cp	~L1+68(fp),#0
  	jpr	eq,L10009
  /* 061 */
- 	fldd	f3,L56
+ 	fldd	f0,L56
  	jpr	L10010
  L10009:
  /* 060 */
@@ -247171,27 +256180,29 @@ step 3 codgen: exit=0
  /* 024 */
  	sla	r2,#3
  /* 061 */
- 	fldd	f3,_da(r2)
+ 	fldd	f0,_da(r2)
  L10010:
  	jpr	L10011
  L10008:
  /* 046 */
  /* 061 */
- 	fldd	f3,_d1
+ 	fldd	f0,_d1
  /* 061 */
- 	fldd	f0,L57
+ 	fldd	f3,L57
  /* 087 */
- 	fdiv	f0,f3
+ 	fdiv	f3,f0
  /* rmove */
- 	fldd	f3,f0
+ 	fldd	f0,f3
  L10011:
  /* 034 */
  	subl	rr2,rr2
  	ldb	rl3,_uc1
  /* 043 */
- 	fldil	f0,rr2
+ 	fldil	f3,rr2
  /* 087 */
- 	fsub	f0,f3
+ 	fsub	f3,f0
+ /* rmove */
+ 	fldd	f0,f3
  	jpr	L55
  L55:
  L10005:
@@ -247377,20 +256388,20 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r4,#_g1
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#5
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#10
  /* 041 */
  /* 060 */
- 	ld	r5,~L1+94(fp)
+ 	ld	r2,~L1+94(fp)
  /* 068 */
- 	ld	10(fp),r5
+ 	ld	10(fp),r2
  /* 039 */
- 	ld	r3,r11
- 	exts	rr2
+ 	ld	r5,r11
+ 	exts	rr4
  /* 043 */
- 	fldil	f0,rr2
+ 	fldil	f0,rr4
  /* 087 */
  	fdivd	f0,~L1+84(fp)
  /* 070 */
@@ -247472,25 +256483,25 @@ step 7 codgen: exit=3
  /* 060 */
  	ld	r2,_ul2+2
  /* 039 */
- 	ld	r7,r2
- 	exts	rr6
+ 	ld	r5,r2
+ 	exts	rr4
  /* 060 */
- 	ld	r5,_lp
+ 	ld	r3,_lp
  /* 107 */
- 	addl	rr6,@r5
- 	ldl	@r5,rr6
+ 	addl	rr4,@r3
+ 	ldl	@r3,rr4
  /* 108 */
- 	ld	r6,_p34
- 	sub	r6,#34
- 	ld	_p34,r6
+ 	ld	r4,_p34
+ 	sub	r4,#34
+ 	ld	_p34,r4
  /* 060 */
- 	ld	r6,_p34
+ 	ld	r4,_p34
  /* 060 */
- 	ld	r7,r6
+ 	ld	r5,r4
  /* 122 */
- 	ld	r0,#17
- 	ldir	@r7,@r6,r0
- 	sub	r6,#34
+ 	ld	r6,#17
+ 	ldir	@r5,@r4,r6
+ 	sub	r4,#34
  /* 108 */
  	ld	r2,_p34
  	add	r2,#34
@@ -247696,23 +256707,23 @@ step 11 codgen: exit=3
  /* 060 */
  	ld	r2,_ul2+2
  /* 039 */
- 	ld	r7,r2
- 	exts	rr6
+ 	ld	r5,r2
+ 	exts	rr4
  /* 060 */
- 	ld	r5,_lp
+ 	ld	r3,_lp
  /* 107 */
- 	addl	rr6,@r5
- 	ldl	@r5,rr6
+ 	addl	rr4,@r3
+ 	ldl	@r3,rr4
  /* 106 */
  	sub	r14,#34
  /* 122 */
  /* 060 */
- 	ld	r7,r14
+ 	ld	r5,r14
  /* 060 */
- 	ld	r2,r14
- 	ld	r6,#17
- 	ldir	@r2,@r7,r6
- 	sub	r7,#34
+ 	ld	r6,r14
+ 	ld	r4,#17
+ 	ldir	@r6,@r5,r4
+ 	sub	r5,#34
  /* 106 */
  	add	r14,#34
  /* 060 */
@@ -247864,23 +256875,23 @@ step 15 codgen: exit=3
  /* 060 */
  	ld	r2,_ul2+2
  /* 039 */
- 	ld	r7,r2
- 	exts	rr6
+ 	ld	r5,r2
+ 	exts	rr4
  /* 060 */
- 	ld	r5,_lp
+ 	ld	r3,_lp
  /* 107 */
- 	addl	rr6,@r5
- 	ldl	@r5,rr6
+ 	addl	rr4,@r3
+ 	ldl	@r3,rr4
  /* 106 */
  	sub	r14,#34
  /* 122 */
  /* 060 */
- 	ld	r7,r14
+ 	ld	r5,r14
  /* 060 */
- 	ld	r2,r14
- 	ld	r6,#17
- 	ldir	@r2,@r7,r6
- 	sub	r7,#34
+ 	ld	r6,r14
+ 	ld	r4,#17
+ 	ldir	@r6,@r5,r4
+ 	sub	r5,#34
  /* 106 */
  	add	r14,#34
  /* 060 */
@@ -248537,9 +257548,9 @@ step 3 codgen: exit=0
  	lda	r5,~L1+34(fp)
  /* 122 */
  /* 060 */
- 	ld	r2,fp
- 	ldk	r4,#7
- 	ldir	@r2,@r5,r4
+ 	ld	r7,fp
+ 	ldk	r6,#7
+ 	ldir	@r7,@r5,r6
  	sub	r5,#14
  /* 122 */
  /* 060 */
@@ -248555,9 +257566,9 @@ step 3 codgen: exit=0
  	ld	22(fp),r2
  /* 041 */
  /* 060 */
- 	ld	r4,_g1+12
+ 	ld	r3,_g1+12
  /* 068 */
- 	ld	24(fp),r4
+ 	ld	24(fp),r3
  /* 060 */
  	ld	r7,#L56
  /* 120 */
@@ -248868,9 +257879,9 @@ step 7 codgen: exit=0
  	lda	r5,~L1+34(fp)
  /* 122 */
  /* 060 */
- 	ld	r2,fp
- 	ldk	r4,#7
- 	ldir	@r2,@r5,r4
+ 	ld	r7,fp
+ 	ldk	r6,#7
+ 	ldir	@r7,@r5,r6
  	sub	r5,#14
  /* 122 */
  /* 060 */
@@ -248886,9 +257897,9 @@ step 7 codgen: exit=0
  	ld	22(fp),r2
  /* 041 */
  /* 060 */
- 	ld	r4,_g1+12
+ 	ld	r3,_g1+12
  /* 068 */
- 	ld	24(fp),r4
+ 	ld	24(fp),r3
  /* 060 */
  	ld	r7,#L56
  /* 120 */
@@ -249243,10 +258254,10 @@ step 3 codgen: exit=0
  	ldir	@r4,@r3,r2
  	sub	r3,#6
  /* 039 */
- 	ld	r5,~L1+14(fp)
- 	exts	rr4
+ 	ld	r3,~L1+14(fp)
+ 	exts	rr2
  /* 043 */
- 	fldil	f0,rr4
+ 	fldil	f0,rr2
  /* 060 */
  	ld	r2,~L1+14(fp)
  /* 024 */
@@ -250129,10 +259140,10 @@ step 7 codgen: exit=3
  	ldir	@r4,@r3,r2
  	sub	r3,#6
  /* 039 */
- 	ld	r7,~L1+14(fp)
- 	exts	rr6
+ 	ld	r3,~L1+14(fp)
+ 	exts	rr2
  /* 043 */
- 	fldil	f0,rr6
+ 	fldil	f0,rr2
  /* 060 */
  	ld	r2,~L1+14(fp)
  /* 024 */
@@ -250569,10 +259580,10 @@ step 11 codgen: exit=3
  	ldir	@r4,@r3,r2
  	sub	r3,#6
  /* 039 */
- 	ld	r7,r10
- 	exts	rr6
+ 	ld	r3,r10
+ 	exts	rr2
  /* 043 */
- 	fldil	f0,rr6
+ 	fldil	f0,rr2
  /* 060 */
  	ld	r2,r10
  /* 024 */
@@ -250930,45 +259941,45 @@ step 15 codgen: exit=3
  /* 060 */
  	ld	r4,#_gb
  /* 060 */
- 	ld	r2,~L2+2(fp)
+ 	ld	r5,~L2+2(fp)
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  /* 060 */
- 	ld	r3,~L1+12(fp)
+ 	ld	r2,~L1+12(fp)
  /* 024 */
- 	sla	r3,#3
+ 	sla	r2,#3
  /* 007 */
- 	ld	4(fp),r3
+ 	ld	4(fp),r2
  /* 060 */
- 	ld	r3,~L1+12(fp)
+ 	ld	r2,~L1+12(fp)
  /* 024 */
- 	sla	r3,#1
+ 	sla	r2,#1
  /* 088 */
- 	add	r3,2(fp)
+ 	add	r2,2(fp)
  /* 007 */
- 	ld	@fp,r3
+ 	ld	@fp,r2
  /* 060 */
- 	ld	r3,~L1+-1275(fp)
+ 	ld	r2,~L1+-1275(fp)
  /* 084 */
- 	inc	r3,#10
+ 	inc	r2,#10
  /* 007 */
- 	ld	6(fp),r3
+ 	ld	6(fp),r2
  /* 011 */
- 	ld	r3,~L1+90(fp)
- 	ld	8(fp),r3
+ 	ld	r2,~L1+90(fp)
+ 	ld	8(fp),r2
+ /* 091 */
+ 	lda	r2,~L1+40(fp)
+ /* 007 */
+ 	ld	10(fp),r2
  /* 091 */
  	lda	r3,~L1+40(fp)
  /* 007 */
- 	ld	10(fp),r3
+ 	ld	12(fp),r3
  /* 091 */
- 	lda	r5,~L1+40(fp)
+ 	lda	r4,~L1+30(fp)
  /* 007 */
- 	ld	12(fp),r5
- /* 091 */
- 	lda	r6,~L1+30(fp)
- /* 007 */
- 	ld	14(fp),r6
+ 	ld	14(fp),r4
  /* 007 */
  	ld	16(fp),#_gda
  /* 007 */
@@ -251479,31 +260490,31 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r5,#_g1
  /* 075 */
- 	lda	r2,10(fp)
+ 	lda	r6,10(fp)
  	ldk	r4,#6
- 	ldir	@r2,@r5,r4
+ 	ldir	@r6,@r5,r4
  	sub	r5,#12
  /* 050 */
  	cpl	rr12,#8
  	jpr	ge,L10007
  /* 023 */
  L10007:
- 	ldk	r4,#0
- 	tcc	lt,r4
+ 	ldk	r2,#0
+ 	tcc	lt,r2
  /* 021 */
- 	com	r4
+ 	com	r2
  /* 068 */
- 	ld	22(fp),r4
+ 	ld	22(fp),r2
  /* 060 */
- 	ld	r4,r11
+ 	ld	r2,r11
  /* 024 */
- 	sla	r4,#1
+ 	sla	r2,#1
  /* 091 */
- 	lda	r2,~L1+42(fp)
+ 	lda	r3,~L1+42(fp)
  /* 086 */
- 	add	r2,r4
+ 	add	r3,r2
  /* 066 */
- 	cp	@r2,#0
+ 	cp	@r3,#0
  	jpr	eq,L10009
  /* 061 */
  	flds	f1,_ff1
@@ -254248,10 +263259,10 @@ step 3 codgen: exit=0
  /* 091 */
  	lda	r7,~L1+80(fp)
  /* 077 */
- 	ld	r2,_p4
+ 	ld	r6,_p4
  	inc	_p4,#4
  /* 125 */
- 	ldl	rr4,@r2
+ 	ldl	rr4,@r6
  /* 120 */
  	callr	_f4
  /* 120 */
@@ -257417,14 +266428,14 @@ step 3 codgen: exit=0
  	ldir	@r4,@r3,r2
  	sub	r3,#16
  /* 020 */
- 	subl	rr4,rr4
- 	subl	rr4,rr12
+ 	subl	rr2,rr2
+ 	subl	rr2,rr12
  /* 028 */
- 	ld	r6,r14
- 	neg	r6
- 	sdal	rr4,r6
+ 	ld	r4,r14
+ 	neg	r4
+ 	sdal	rr2,r4
  /* 068 */
- 	ldl	16(fp),rr4
+ 	ldl	16(fp),rr2
  /* 043 */
  	fldil	f0,rr12
  /* 070 */
@@ -257984,17 +266995,17 @@ step 7 codgen: exit=3
  /* 060 */
  	ld	r4,#_g1
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#8
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#16
  /* 020 */
  	subl	rr2,rr2
  	subl	rr2,rr12
  /* 028 */
- 	ld	r6,r14
- 	neg	r6
- 	sdal	rr2,r6
+ 	ld	r4,r14
+ 	neg	r4
+ 	sdal	rr2,r4
  /* 068 */
  	ldl	16(fp),rr2
  /* 043 */
@@ -258504,9 +267515,9 @@ step 11 codgen: exit=3
  /* 060 */
  	ld	r4,32(fp)
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#8
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#16
  /* 020 */
  	subl	rr2,rr2
@@ -259032,9 +268043,9 @@ step 15 codgen: exit=3
  /* 060 */
  	ld	r4,32(fp)
  /* 060 */
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#8
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#16
  /* 020 */
  	subl	rr2,rr2
@@ -261014,7 +270025,7 @@ file 644 z82_576.c as given
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0
 host 2: exit=0
-step 3 codgen: exit=3
+step 3 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -261624,24 +270635,156 @@ step 3 codgen: exit=3
  	sub	r3,#6
  /* 122 */
  /* 060 */
- 	ld	r4,_p5
+ 	ld	r3,_p5
  /* 060 */
- 	ld	r3,r14
+ 	ld	r4,r14
  	ldk	r2,#3
- 	ldir	@r3,@r4,r2
- 	sub	r4,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#6
  /* 077 */
  	inc	r14,#6
  /* 091 */
- 	lda	r5,~L1+48(fp)
+ 	lda	r2,~L1+48(fp)
  /* 124 */
  /* 060 */
- 	ld	r3,r14
- 	ldk	r2,#3
- 	ldir	@r3,@r5,r2
- 	sub	r5,#6
- -- stderr
- "z83_221.c":49: compiler error: rbusy: register to be made busy not found on rslist
+ 	ld	r4,r14
+ 	ldk	r3,#3
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#6
+ /* 094 */
+ 	ld	r5,r11
+ 	mult	rr4,#6
+ /* 041 */
+ /* 088 */
+ 	add	r5,#_q5
+ /* 122 */
+ 	ldk	r3,#3
+ 	ldir	@r5,@r2,r3
+ 	sub	r2,#6
+ /* 060 */
+ 	ld	r2,_g2
+ /* 060 */
+ 	ld	r3,4(r2)
+ /* 024 */
+ 	sra	r3,#6
+ /* 089 */
+ 	and	r3,#127
+ 	jpr	eq,L10034
+ /* 060 */
+ 	ld	r3,_lp
+ /* 060 */
+ 	ldl	rr4,@r3
+ /* 028 */
+ 	ld	r6,~L1+80(fp)
+ 	neg	r6
+ 	sdal	rr4,r6
+ 	jpr	L10035
+ L10034:
+ /* 060 */
+ 	ldl	rr4,_la+8
+ L10035:
+ /* 117b*/
+ 	ldl	rr2,_ul1
+ 	xor	r2,r4
+ 	xor	r3,r5
+ 	ldl	_ul1,rr2
+ /* 077 */
+ 	ld	r2,_lp
+ 	inc	_lp,#4
+ /* 040 */
+ 	ldk	r6,#0
+ 	ld	r7,_u1
+ /* 022 */
+ 	com	r6
+ 	com	r7
+ /* 050 */
+ 	cpl	rr6,@r2
+ 	jpr	ule,L10036
+ /* 039 */
+ 	ld	r3,r11
+ 	exts	rr2
+ /* 043 */
+ 	fldil	f3,rr2
+ /* 042 */
+ 	fldil	f0,~L1+20(fp)
+ /* 087 */
+ 	fdiv	f0,f3
+ /* 042 */
+ 	fldil	f3,~L1+20(fp)
+ /* 087 */
+ 	fsub	f3,f0
+ 	jpr	L10037
+ L10036:
+ /* 060 */
+ 	ld	r2,r11
+ /* 024 */
+ 	sla	r2,#1
+ /* 091 */
+ 	lda	r3,~L1+82(fp)
+ /* 086 */
+ 	add	r3,r2
+ /* 066 */
+ 	cp	@r3,#0
+ 	jpr	eq,L10038
+ /* 039 */
+ 	ld	r3,r11
+ 	exts	rr2
+ /* 043 */
+ 	fldil	f3,rr2
+ 	jpr	L10039
+ L10038:
+ /* 060 */
+ 	ld	r2,~L1+80(fp)
+ /* 024 */
+ 	sla	r2,#2
+ /* 061 */
+ 	flds	f3,_fa(r2)
+ L10039:
+ /* 061 */
+ 	fldd	f0,~L1+12(fp)
+ /* 087 */
+ 	fdivs	f0,_ff1
+ /* 087 */
+ 	fsub	f3,f0
+ L10037:
+ /* 065 */
+ 	fldd	~L1+102(fp),f3
+ /* 034 */
+ 	subl	rr2,rr2
+ 	ldb	rl3,_uc1
+ /* 043 */
+ 	fldil	f0,rr2
+ /* 087 */
+ 	faddd	f0,_d1
+ /* 018 */
+ 	fneg	f0,f0
+ /* 087 */
+ 	faddd	f0,~L1+102(fp)
+ 	jpr	L61
+ L61:
+ L10033:
+ 	ldm	r11,110(fp),#4
+ 	fldd	f6,118(fp)
+ 	fldd	f7,126(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10031:
+ 	sub	fp,#~L2
+ 	ldm	110(fp),r11,#4
+ 	fldd	118(fp),f6
+ 	fldd	126(fp),f7
+ 	fldd	~L1+12(fp),f3
+ 	ldl	~L1+8(fp),rr6
+ 	jpr	L10032
+ 
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 134
+ 
+ 	}	/* _h2 */
+ 
+ 	.data
+ 
 host 4: exit=0
 step 5 /bin/sh: exit=0
 host 6: exit=0
@@ -261725,9 +270868,11 @@ step 11 codgen: exit=3
  /* 060 */
  	ld	r3,#_q300+600
  /* 060 */
- 	ld	r4,_a300
+ 	ld	r0,_a300
+ /* 060 */
+ 	ld	r1,r0
  	ld	r2,#150
- 	ldir	@r4,@r3,r2
+ 	ldir	@r1,@r3,r2
  	sub	r3,#300
  /* 105 */
  	dec	~L1+670(fp),#1
@@ -261783,9 +270928,11 @@ step 15 codgen: exit=3
  /* 060 */
  	ld	r3,#_q300+600
  /* 060 */
- 	ld	r4,_a300
+ 	ld	r0,_a300
+ /* 060 */
+ 	ld	r1,r0
  	ld	r2,#150
- 	ldir	@r4,@r3,r2
+ 	ldir	@r1,@r3,r2
  	sub	r3,#300
  /* 105 */
  	dec	~L1+670(fp),#1
@@ -262238,9 +271385,9 @@ step 1 codgen: exit=3
  	lda	r3,~L1+378(fp)
  /* 122 */
  /* 060 */
- 	ld	r4,fp
- 	ldk	r2,#14
- 	ldir	@r4,@r3,r2
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r3,r4
  	sub	r3,#28
  /* 120 */
  	callr	_fc
@@ -264394,11 +273541,11 @@ step 3 codgen: exit=3
  /* 060 */
  	ld	r2,~L1+44(fp)
  /* 060 */
- 	ld	r4,_cp
+ 	ld	r3,_cp
  /* 086 */
- 	add	r4,r2
+ 	add	r3,r2
  /* 066 */
- 	cpb	@r4,#0
+ 	cpb	@r3,#0
  	jpr	eq,L10003
  /* 077 */
  	ld	r2,_lp
@@ -264537,17 +273684,17 @@ step 7 codgen: exit=3
  /* 060 */
  	ld	r2,~L1+44(fp)
  /* 060 */
- 	ld	r5,_cp
+ 	ld	r3,_cp
  /* 086 */
- 	add	r5,r2
+ 	add	r3,r2
  /* 066 */
- 	cpb	@r5,#0
+ 	cpb	@r3,#0
  	jpr	eq,L25000
  /* 060 */
- 	ld	r5,_lp
+ 	ld	r3,_lp
  /* 011 */
- 	ldl	rr6,@r5
- 	ldl	@fp,rr6
+ 	ldl	rr4,@r3
+ 	ldl	@fp,rr4
  /* 104 */
  	inc	_lp,#4
  	jpr	L25001
@@ -264634,9 +273781,9 @@ step 7 codgen: exit=3
  /* 058 */
  	ldl	rr4,#1
  /* 060 */
- 	ldl	rr0,rr4
+ 	ldl	rr6,rr4
  /* 060 */
- 	ldl	rr4,rr0
+ 	ldl	rr4,rr6
  /* 060 */
 \ 1985 lines more, as the 4 above over and over
  -- stderr
@@ -264691,19 +273838,19 @@ step 11 codgen: exit=0
  	ldir	@r3,@r2,r6
  	sub	r2,#12
  /* 060 */
- 	ld	r4,~L1+44(fp)
+ 	ld	r2,~L1+44(fp)
  /* 060 */
- 	ld	r5,_cp
+ 	ld	r3,_cp
  /* 086 */
- 	add	r5,r4
+ 	add	r3,r2
  /* 066 */
- 	cpb	@r5,#0
+ 	cpb	@r3,#0
  	jpr	eq,L25000
  /* 060 */
- 	ld	r5,_lp
+ 	ld	r3,_lp
  /* 011 */
- 	ldl	rr6,@r5
- 	ldl	@fp,rr6
+ 	ldl	rr4,@r3
+ 	ldl	@fp,rr4
  /* 104 */
  	inc	_lp,#4
  	jpr	L25001
@@ -265223,19 +274370,19 @@ step 15 codgen: exit=0
  	ldir	@r3,@r2,r6
  	sub	r2,#12
  /* 060 */
- 	ld	r4,~L1+44(fp)
+ 	ld	r2,~L1+44(fp)
  /* 060 */
- 	ld	r5,_cp
+ 	ld	r3,_cp
  /* 086 */
- 	add	r5,r4
+ 	add	r3,r2
  /* 066 */
- 	cpb	@r5,#0
+ 	cpb	@r3,#0
  	jpr	eq,L25000
  /* 060 */
- 	ld	r5,_lp
+ 	ld	r3,_lp
  /* 011 */
- 	ldl	rr6,@r5
- 	ldl	@fp,rr6
+ 	ldl	rr4,@r3
+ 	ldl	@fp,rr4
  /* 104 */
  	inc	_lp,#4
  	jpr	L25001
@@ -266716,21 +275863,21 @@ step 3 codgen: exit=0
  	jpr	feq,L56
  L10009:
  /* 060 */
- 	ld	r4,~L1+18(fp)
+ 	ld	r3,~L1+18(fp)
  /* 024 */
- 	sra	r4,#3
+ 	sra	r3,#3
  /* 089 */
- 	and	r4,#8191
+ 	and	r3,#8191
 \ 6 lines more, as the 6 above over and over
  /* 105 */
- 	dec	r4,#1
+ 	dec	r3,#1
  /* 015 */
- 	sla	r4,#3
- 	and	r4,#65528
- 	ld	r5,~L1+18(fp)
- 	and	r5,#-65529
- 	or	r5,r4
- 	ld	~L1+18(fp),r5
+ 	sla	r3,#3
+ 	and	r3,#65528
+ 	ld	r4,~L1+18(fp)
+ 	and	r4,#-65529
+ 	or	r4,r3
+ 	ld	~L1+18(fp),r4
  L56:
  /* 060 */
  	ld	r4,_g2
@@ -267569,7 +276716,7 @@ file 644 z94_157.ir as given
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0
 host 2: exit=0
-step 3 codgen: exit=3
+step 3 codgen: exit=0
  	sp		:= r15;
  	fp		:= r15;
  
@@ -267855,10 +277002,10 @@ step 3 codgen: exit=3
  	ldk	r4,#0
  	tcc	ugt,r4
  /* 039 */
- 	ld	r7,r4
- 	exts	rr6
+ 	ld	r3,r4
+ 	exts	rr2
  /* rmove */
- 	ldl	rr4,rr6
+ 	ldl	rr4,rr2
  /* 060 */
  	ldl	rr6,_ul1
  /* 101 */
@@ -267870,19 +277017,19 @@ step 3 codgen: exit=3
  /* 024 */
  	sla	r2,#1
  /* 091 */
- 	lda	r4,~L1+366(fp)
+ 	lda	r3,~L1+366(fp)
  /* 086 */
- 	add	r4,r2
+ 	add	r3,r2
  /* 060 */
- 	ld	r2,@r4
+ 	ld	r2,@r3
  /* 024 */
  	sra	r2,#8
  /* 007 */
- 	ld	@r4,r2
+ 	ld	@r3,r2
  /* 061 */
- 	fldd	f0,_d1
+ 	fldd	f2,_d1
  /* 044 */
- 	fldtl	rr4,f0
+ 	fldtl	rr2,f2
  /* 041 */
  /* 060 */
  	ld	r2,~L1+336(fp)
@@ -267891,23 +277038,23 @@ step 3 codgen: exit=3
  /* 089 */
  	and	r2,#1
  /* 111 */
- 	xor	r2,r5
+ 	xor	r2,r3
  /* 015 */
  	sla	r2,#15
  	and	r2,#32768
- 	ld	r4,~L1+336(fp)
- 	and	r4,#-32769
- 	or	r4,r2
- 	ld	~L1+336(fp),r4
+ 	ld	r3,~L1+336(fp)
+ 	and	r3,#-32769
+ 	or	r3,r2
+ 	ld	~L1+336(fp),r3
  /* 060 */
  	ld	r2,r14
  /* 024 */
  	sla	r2,#2
  /* 019 */
- 	fnegd	f1,~L1+356(fp)
+ 	fnegd	f0,~L1+356(fp)
  /* 045 */
  /* 008 */
- 	flds	_fa(r2),f1
+ 	flds	_fa(r2),f0
  /* 060 */
  	ldl	rr6,~L1+4(fp)
  /* 101 */
@@ -267925,10 +277072,10 @@ step 3 codgen: exit=3
  /* 029 */
  	sdal	rr6,r14
  /* 040 */
- 	ldk	r4,#0
- 	ld	r5,_u1
+ 	ldk	r2,#0
+ 	ld	r3,_u1
  /* 050 */
- 	cpl	rr6,rr4
+ 	cpl	rr6,rr2
  	jpr	ule,L10023
  /* 023 */
  L10023:
@@ -268062,8 +277209,41 @@ step 3 codgen: exit=3
  	ldk	r3,#5
  	ldir	@r4,@r2,r3
  	sub	r2,#10
- -- stderr
- "z94_278.c":46: compiler error: rbusy: register to be made busy not found on rslist
+ /* 122 */
+ /* 075 */
+ 	lda	r4,10(r13)
+ 	ldk	r3,#5
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#10
+ /* 011 */
+ 	ldl	rr2,_ul1
+ 	ldl	_l1,rr2
+ /* 044 */
+ 	fldtl	rr2,f7
+ 	jpr	L61
+ L61:
+ L10026:
+ 	ldm	r10,96(fp),#5
+ 	fldd	f6,106(fp)
+ 	fldd	f7,114(fp)
+ 	add	fp,#~L2
+ 	ret
+ L10024:
+ 	sub	fp,#~L2
+ 	ldm	96(fp),r10,#5
+ 	fldd	106(fp),f6
+ 	fldd	114(fp),f7
+ 	fldd	~L1+2(fp),f3
+ 	jpr	L10025
+ 
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 122
+ 
+ 	}	/* _h2 */
+ 
+ 	.data
+ 
 host 4: exit=0
 step 5 /bin/sh: exit=0
 host 6: exit=0
@@ -268382,10 +277562,10 @@ step 7 codgen: exit=-11
  	ldk	r4,#0
  	tcc	ugt,r4
  /* 039 */
- 	ld	r7,r4
- 	exts	rr6
+ 	ld	r3,r4
+ 	exts	rr2
  /* rmove */
- 	ldl	rr4,rr6
+ 	ldl	rr4,rr2
  /* 060 */
  	ldl	rr6,_ul1
  /* 101 */
@@ -268395,26 +277575,26 @@ step 7 codgen: exit=-11
  /* 091 */
  	lda	r2,~L1+366(fp)
  /* 060 */
- 	ld	r4,r14
+ 	ld	r3,r14
  /* 024 */
- 	sla	r4,#1
+ 	sla	r3,#1
  /* 086 */
- 	add	r2,r4
+ 	add	r2,r3
  /* 007 */
  	ld	@fp,r2
  /* 060 */
  	ld	r2,@fp
  /* 060 */
- 	ld	r4,@r2
+ 	ld	r3,@r2
  /* 024 */
- 	sra	r4,#8
+ 	sra	r3,#8
  /* 007 */
- 	ld	2(fp),r4
+ 	ld	2(fp),r3
  /* 060 */
  	ld	r2,@fp
  /* 011 */
- 	ld	r4,2(fp)
- 	ld	@r2,r4
+ 	ld	r3,2(fp)
+ 	ld	@r2,r3
  /* 060 */
  	ld	r2,~L1+336(fp)
  /* 024 */
@@ -268422,25 +277602,25 @@ step 7 codgen: exit=-11
  /* 089 */
  	and	r2,#1
  /* 061 */
- 	fldd	f0,_d1
+ 	fldd	f2,_d1
  /* 044 */
- 	fldtl	rr4,f0
+ 	fldtl	rr4,f2
  /* 041 */
  /* 089 */
  	xor	r2,r5
  /* 060 */
- 	ld	r4,2(fp)
+ 	ld	r3,2(fp)
  /* 007 */
- 	ld	@r4,r2
+ 	ld	@r3,r2
  /* 060 */
  	ld	r2,r14
  /* 024 */
  	sla	r2,#2
  /* 019 */
- 	fnegd	f1,~L1+356(fp)
+ 	fnegd	f0,~L1+356(fp)
  /* 045 */
  /* 008 */
- 	flds	_fa(r2),f1
+ 	flds	_fa(r2),f0
  /* 060 */
  	ldl	rr6,~L1+4(fp)
  /* 101 */
@@ -268458,10 +277638,10 @@ step 7 codgen: exit=-11
  /* 029 */
  	sdal	rr6,r14
  /* 040 */
- 	ldk	r4,#0
- 	ld	r5,_u1
+ 	ldk	r2,#0
+ 	ld	r3,_u1
  /* 050 */
- 	cpl	rr6,rr4
+ 	cpl	rr6,rr2
  	jpr	ule,L10009
  /* 023 */
  L10009:
@@ -269242,11 +278422,11 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r6,_lp
  /* 060 */
- 	ldl	rr4,@r6
+ 	ldl	rr2,@r6
  /* 024 */
- 	sral	rr4,#1
+ 	sral	rr2,#1
  /* rmove */
- 	ldl	rr6,rr4
+ 	ldl	rr6,rr2
  /* 033 */
  	ldb	rl5,~L1+5(fp)
  	extsb	r5
@@ -269254,19 +278434,19 @@ step 3 codgen: exit=0
  /* 060 */
  	ld	r2,_cp
  /* 060 */
- 	ldb	rl0,@r2
+ 	ldb	rl3,@r2
  /* 033 */
- 	ldb	rl3,rl0
- 	extsb	r3
- 	exts	rr2
+ 	ldb	rl1,rl3
+ 	extsb	r1
+ 	exts	rr0
  /* 086 */
- 	subl	rr4,rr2
+ 	subl	rr4,rr0
  /* 020 */
- 	subl	rr2,rr2
- 	subl	rr2,rr4
+ 	subl	rr0,rr0
+ 	subl	rr0,rr4
  /* 041 */
  /* 039 */
- 	ld	r5,r3
+ 	ld	r5,r1
  	exts	rr4
  /* 101 */
  	multl	rq4,rr4

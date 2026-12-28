@@ -483,7 +483,6 @@ register struct tty *tp;
 	register char *cbp;
 	register int c;
 	register int nc;
-	struct tty *xp;		/* issue #760: scc stops at a structure from a register pointer */
 
 	dvi(tp);
 	if ((tp->t_rawq.c_cc) == 0)
@@ -502,8 +501,7 @@ register struct tty *tp;
 		sleep(tp, TTIPRI);
 	}
 	if (!(tp->t_lflag&ICANON)) {
-		xp = tp;
-		xp->t_canq = xp->t_rawq;
+		tp->t_canq = tp->t_rawq;
 		tp->t_rawq = ttnulq;
 		tp->t_delct=0;
 		evi();

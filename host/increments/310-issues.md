@@ -42,3 +42,5 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
 - 2026-12-28 (owner): the order of the steps, the runs and pauses between them; the sorting begun.
 - 2026-12-28: the sorting done from the text of the issues; those that blame an old compiler or library were measured with the systems of today: #74, #668 and #706 still show, #150, #187, #351, #756 and others are gone (of #362, xargs, only the wrong test of the status; the rest of it stays open).
 - 2026-12-28 (owner): "stays as it is" is talked through only behind step 6, issue by issue (step 7); until then the label `needs-decision`.
+- 2026-12-28 (2a): #760 fixed, with it #785 (`m = *m.p` copied to the wrong place, in all compilers so far); the ways around #760 in `sld/ld.c` and both `tty.c` taken back. Seen beside them and to be looked at with gopt: with `-O1` and more a value
+  kept across the store of a structure is wrong, and some of the test programs stop codgen ("illegal bsize type", "register jam", "reclaim dest reg not free").

@@ -882,6 +882,7 @@ zzzcode(NODE *p, char c)
 				}
 			}
 		}
+		rnforget();
 		if (c == 's')
 			p->in.type = p->in.left->in.type;
 		return;

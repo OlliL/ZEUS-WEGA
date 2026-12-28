@@ -12,6 +12,7 @@ ORIG = 'lib/scodgen'
 PROG = 'scodgen'
 CANDIDATES = {'host': 'host/cc/codgen/scodgen'}
 HOST_KNOWN = {x: 'issue #503' for x in ('r_13_c', 'r_11_c', 'z102_145_c', 'z1_235_c', 'z1_2_c', 'z41_375_c', 'z61_19_c', 'z94_364_c')}
+HOST_KNOWN['r_21_c'] = 'issue #504'	# after gopt -1: the recursion ends at the stack of the native one, at NRECUR on the host
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 120

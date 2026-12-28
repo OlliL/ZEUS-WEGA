@@ -426,6 +426,22 @@ rnnullall()
 		rnnull(i, 5);
 }
 
+/* a structure was stored, perhaps over a variable that a register still holds: forget what is known of the
+   registers (issue #760). Register variables and temporaries keep their names, what is in use stays in use */
+void
+rnforget()
+{
+	register struct rs *n;
+
+	for (n = rsuse; n; n = n->next) {
+		if (n->kind == RKTEMP || n->cls == RCVBYTE || n->cls == RCVWORD || n->cls == RCVPAIR || n->cls == RCVFLOAT)
+			continue;
+		n->sym = 0;
+		n->off = 0;
+		n->flags &= ~RSCONST;
+	}
+}
+
 static void
 rnnulll(r)
 	register int r;
@@ -623,7 +639,7 @@ regforsym(reg, s, type, off)
 	}
 	if (s == fpsym1 || s == fpsym2)
 		return symreg(s, off);
-	if (type != s->stype)
+	if (type != s->stype || type == STRTY || type == UNIONTY)	/* a register holds a member, never the structure */
 		return -1;
 	if (reg != -1 && reg != s->sbyte5)
 		return -1;

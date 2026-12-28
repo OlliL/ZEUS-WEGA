@@ -199,25 +199,25 @@ file 644 00.p.s
  	ldk	r2,#9
  	ldir	@r4,@r3,r2
  	sub	r3,#18
- 	ld	r4,#_x
- 	ld	r2,_p
- 	ldk	r5,#9
- 	ldir	@r2,@r4,r5
- 	sub	r4,#18
+ 	ld	r2,#_x
+ 	ld	r3,_p
+ 	ldk	r4,#9
+ 	ldir	@r3,@r2,r4
+ 	sub	r2,#18
  	ld	r3,_p
  	ld	r4,#_x
  	ldk	r2,#9
  	ldir	@r4,@r3,r2
  	sub	r3,#18
- 	ld	r5,_q
- 	ld	r3,#_sa+18
+ 	ld	r3,_q
+ 	ld	r4,#_sa+18
  	ldk	r2,#9
- 	ldir	@r3,@r5,r2
- 	sub	r5,#18
- 	ld	r2,r5
- 	ld	r4,_p
- 	ldk	r6,#9
- 	ldir	@r4,@r2,r6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#18
+ 	ld	r2,_q
+ 	ld	r3,_p
+ 	ldk	r4,#9
+ 	ldir	@r3,@r2,r4
  	sub	r2,#18
  	ld	r2,_q
  	add	r2,#18
@@ -392,18 +392,18 @@ file 644 00.p.s
  	ld	r2,_fp
  	ld	~L1(fp),r2
  	ld	r4,#_x
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#9
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#18
- 	ld	r4,#_x
- 	ld	18(fp),r4
- 	ld	r5,#_ia
- 	ld	20(fp),r5
- 	ld	r2,#_im+8
- 	ld	22(fp),r2
- 	ld	r3,#_g
- 	ld	24(fp),r3
+ 	ld	r2,#_x
+ 	ld	18(fp),r2
+ 	ld	r3,#_ia
+ 	ld	20(fp),r3
+ 	ld	r4,#_im+8
+ 	ld	22(fp),r4
+ 	ld	r5,#_g
+ 	ld	24(fp),r5
  	ldm	r4,L54,#4
  	ldm	26(fp),r4,#4
  	ldk	r7,#1
@@ -3576,9 +3576,9 @@ file 644 00.p.s
  	jpr	ne,L10021
  	ldb	rl2,~L1+3(fp)
  	extsb	r2
- 	lda	r4,~L1+88(fp)
- 	add	r4,r2
- 	ldb	rl2,@r4
+ 	lda	r3,~L1+88(fp)
+ 	add	r3,r2
+ 	ldb	rl2,@r3
  	comb	rl2
  	extsb	r2
  	jpr	L10022
@@ -4171,11 +4171,11 @@ file 644 00.p.s
  	ldk	r5,#13
  	ldir	@r3,@r2,r5
  	sub	r2,#26
- 	lda	r3,~L1+122(fp)
+ 	lda	r2,~L1+122(fp)
  	lda	r4,26(fp)
- 	ldk	r2,#13
- 	ldir	@r4,@r3,r2
- 	sub	r3,#26
+ 	ldk	r3,#13
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#26
  	callr	_fs
  	ldb	rl3,1(r13)
  	subb	rh3,rh3
@@ -5243,10 +5243,10 @@ file 644 01.p.s
  	jpr	ne,L25010
  	ld	r2,r14
  	add	r2,r13
- 	ldb	rl5,@r2
- 	comb	rl5
- 	extsb	r5
- 	ld	14(fp),r5
+ 	ldb	rl3,@r2
+ 	comb	rl3
+ 	extsb	r3
+ 	ld	14(fp),r3
  	jpr	L25011
  L25010:
  	ld	r2,~L1+150(fp)
@@ -8193,16 +8193,16 @@ file 644 00.p.s
  	ldir	@r4,@r3,r2
  	sub	r3,#26
  	ld	r2,~L1+24(fp)
- 	ld	r4,~L1+100(fp)
- 	sra	r4,#7
- 	and	r4,#511
- 	ldk	r6,#0
- 	ld	r7,r4
- 	ldl	rr4,@r2
- 	ldl	rr0,rr4
- 	and	r0,r6
- 	and	r1,r7
- 	ldl	rr4,rr0
+ 	ld	r3,~L1+100(fp)
+ 	sra	r3,#7
+ 	and	r3,#511
+ 	ldk	r4,#0
+ 	ld	r5,r3
+ 	ldl	rr6,@r2
+ 	ldl	rr0,rr6
+ 	and	r0,r4
+ 	and	r1,r3
+ 	ldl	rr6,rr0
  	testl	rr0
  	jpr	ne,L63
  	ld	r2,~L1+92(fp)
@@ -9375,17 +9375,17 @@ file 644 01.p.s
  	ldir	@r4,@r3,r2
  	sub	r3,#26
  	ld	r2,~L1+24(fp)
- 	ld	r5,~L1+100(fp)
- 	sra	r5,#7
- 	and	r5,#511
- 	ldk	r6,#0
- 	ld	r7,r5
- 	ldl	rr0,@r2
- 	ldl	rr2,rr0
- 	and	r2,r6
- 	and	r3,r5
- 	ldl	rr0,rr2
- 	testl	rr2
+ 	ld	r3,~L1+100(fp)
+ 	sra	r3,#7
+ 	and	r3,#511
+ 	ldk	r4,#0
+ 	ld	r5,r3
+ 	ldl	rr6,@r2
+ 	ldl	rr0,rr6
+ 	and	r0,r4
+ 	and	r1,r3
+ 	ldl	rr6,rr0
+ 	testl	rr0
  	jpr	ne,L63
  	lda	r2,~L1+92(fp)
  	ld	68(fp),r2
@@ -10101,8 +10101,8 @@ file 644 00.p.s
  	ldk	r2,#13
  	ldir	@r4,@r3,r2
  	sub	r3,#26
- 	ldl	rr4,#256
- 	ldl	~L1+24(fp),rr4
+ 	ldl	rr2,#256
+ 	ldl	~L1+24(fp),rr2
  	jpr	L80
  L20019:
  	ldk	r13,#0
@@ -11698,11 +11698,11 @@ file 644 00.p.s
  	ldk	r1,#13
  	ldir	@r3,@r2,r1
  	sub	r2,#26
- 	lda	r3,~L1+124(fp)
+ 	lda	r2,~L1+124(fp)
  	lda	r4,26(fp)
- 	ldk	r2,#13
- 	ldir	@r4,@r3,r2
- 	sub	r3,#26
+ 	ldk	r3,#13
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#26
  	callr	_fs
  	fldd	f3,L59
  	fmuld	f3,~L1+12(fp)
@@ -20961,16 +20961,15 @@ file 644 00.p.s
  	slal	rr4,#4
  	or	r5,~L1+90(fp)
  	ld	~L1+90(fp),r5
- 	ld	r4,r2
- 	ld	r2,fp
+ 	ld	r4,fp
  	ldk	r3,#13
- 	ldir	@r2,@r4,r3
- 	sub	r4,#26
- 	lda	r5,~L1+116(fp)
- 	lda	r2,26(fp)
- 	ldk	r4,#13
- 	ldir	@r2,@r5,r4
- 	sub	r5,#26
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#26
+ 	lda	r2,~L1+116(fp)
+ 	lda	r4,26(fp)
+ 	ldk	r3,#13
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#26
  	callr	_fs
  	ldm	r8,196(fp),#7
  	add	fp,#~L2
@@ -21592,9 +21591,10 @@ file 644 00.p.s
  	fldd	~L1+12(fp),f3
  	ld	~L1+426(fp),r12
  	lda	r6,~L1+390(fp)
- 	ld	r2,fp
+ 	ld	r0,fp
+ 	ld	r1,r0
  	ldk	r7,#14
- 	ldir	@r2,@r6,r7
+ 	ldir	@r1,@r6,r7
  	sub	r6,#28
  	ldl	rr6,#2
  	ld	r1,~L1+426(fp)
@@ -21607,8 +21607,8 @@ file 644 00.p.s
  	sub	r3,#6
  	ld	r2,#_gs
  	ld	6(fp),r2
- 	ldk	r4,#3
- 	ld	8(fp),r4
+ 	ldk	r3,#3
+ 	ld	8(fp),r3
  	ld	r2,#_gs
  	ld	10(fp),r2
  	ld	r1,~L1+426(fp)
@@ -21834,11 +21834,12 @@ file 644 01.p.s
  	faddd	f7,L53
  	ld	r6,~L1+-1275(fp)
  	ld	~L1+426(fp),r6
- 	lda	r2,~L1+390(fp)
- 	ld	r3,fp
+ 	lda	r6,~L1+390(fp)
+ 	ld	r0,fp
+ 	ld	r7,r0
  	ldk	r1,#14
- 	ldir	@r3,@r2,r1
- 	sub	r2,#28
+ 	ldir	@r7,@r6,r1
+ 	sub	r6,#28
  	ldl	rr6,#2
  	ld	r1,~L1+426(fp)
  	call	@r1
@@ -21846,16 +21847,16 @@ file 644 01.p.s
  	ld	r2,~L1+-1275(fp)
  	ld	~L1+426(fp),r2
  	ld	r4,#_gb
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
- 	ld	r5,28(fp)
- 	ld	6(fp),r5
- 	ldk	r5,#3
- 	ld	8(fp),r5
- 	ld	r5,28(fp)
- 	ld	10(fp),r5
+ 	ld	r2,28(fp)
+ 	ld	6(fp),r2
+ 	ldk	r2,#3
+ 	ld	8(fp),r2
+ 	ld	r2,28(fp)
+ 	ld	10(fp),r2
  	ld	r1,~L1+426(fp)
  	call	@r1
  L51:
@@ -24094,11 +24095,11 @@ file 644 00.p.s
  	sra	r2,#7
  	and	r2,#511
  	ld	6(fp),r2
- 	ld	r4,#_gb
- 	lda	r3,8(fp)
+ 	ld	r3,#_gb
+ 	lda	r4,8(fp)
  	ldk	r2,#3
- 	ldir	@r3,@r4,r2
- 	sub	r4,#6
+ 	ldir	@r4,@r3,r2
+ 	sub	r3,#6
  	ld	14(fp),r12
  	callr	_fl
  	jpr	L64
@@ -28320,12 +28321,12 @@ file 644 00.p.s
  	jp	@r2
  L93:
  	ld	r4,#_gb
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
- 	lda	r5,~L1+94(fp)
- 	ld	6(fp),r5
+ 	lda	r3,~L1+94(fp)
+ 	ld	6(fp),r3
  	ldk	r7,#3
  	callr	_f0
  L95:
@@ -28485,14 +28486,14 @@ file 644 00.p.s
  	ld	r2,~L1+6(fp)
  	ld	~L1+138(fp),r2
  	ld	r4,#_gb
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  	ldl	rr2,#2
  	ldl	6(fp),rr2
- 	ld	r5,~L1+10(fp)
- 	ld	10(fp),r5
+ 	ld	r2,~L1+10(fp)
+ 	ld	10(fp),r2
  	ld	r1,~L1+138(fp)
  	call	@r1
  	ld	r5,r2
@@ -30343,9 +30344,9 @@ file 644 01.p.s
  	lda	r2,~L1+94(fp)
  	ld	6(fp),r2
  	ld	r4,#_gb
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
  	ld	r7,6(fp)
  	fldd	f3,L50
@@ -31220,9 +31221,9 @@ file 644 00.p.s
  	jpr	L10002
  L63:
  	lda	r2,~L1+102(fp)
- 	ld	r4,fp
- 	ldk	r3,#14
- 	ldir	@r4,@r2,r3
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r2,r4
  	sub	r2,#28
  	callr	_f0
  	ld	r14,r2
@@ -32791,29 +32792,29 @@ file 644 00.p.s
  	ldir	@r5,@r3,r4
  	sub	r3,#6
  L62:
- 	ld	r2,~L1+112(fp)
- 	sra	r2,#5
- 	and	r2,#7
- 	ld	r3,r8
- 	add	r3,r8
- 	add	r3,r9
- 	ld	r4,@r12
- 	sub	r4,@r3
- 	sla	r4,#15
- 	add	r2,r4
+ 	ld	r3,~L1+112(fp)
+ 	sra	r3,#5
+ 	and	r3,#7
+ 	ld	r4,r8
+ 	add	r4,r8
+ 	add	r4,r9
+ 	ld	r5,@r12
+ 	sub	r5,@r4
+ 	sla	r5,#15
+ 	add	r3,r5
  	ld	r5,~L1+32(fp)
  	exts	rr4
- 	div	rr4,r2
+ 	div	rr4,r3
  	ld	~L1+32(fp),r5
- 	ld	r2,~L1+112(fp)
- 	sra	r2,#5
- 	and	r2,#7
- 	ld	r3,_gsp
- 	ld	r4,26(r3)
- 	ld	r5,@r4
- 	neg	r2
- 	sda	r5,r2
- 	ld	@r4,r5
+ 	ld	r3,~L1+112(fp)
+ 	sra	r3,#5
+ 	and	r3,#7
+ 	ld	r4,_gsp
+ 	ld	r5,26(r4)
+ 	ld	r6,@r5
+ 	neg	r3
+ 	sda	r6,r3
+ 	ld	@r5,r6
  	jpr	L53
  L63:
  	inc	~L1+30(fp),#1
@@ -33077,34 +33078,34 @@ file 644 01.p.s
  	ldir	@r5,@r3,r4
  	sub	r3,#6
  L62:
- 	ld	r2,~L1+112(fp)
- 	sra	r2,#5
- 	and	r2,#7
- 	ld	r3,r13
- 	add	r3,r13
- 	ld	r4,L-10201
- 	add	r4,r3
- 	ld	r3,~L1+-1275(fp)
- 	ld	r5,@r3
- 	sub	r5,@r4
- 	sla	r5,#15
- 	add	r2,r5
- 	ld	r5,r12
- 	exts	rr4
- 	div	rr4,r2
- 	ld	r12,r5
- 	ld	r2,_gsp
- 	ld	r4,26(r2)
- 	ld	60(fp),r4
- 	ld	r4,~L1+112(fp)
- 	sra	r4,#5
- 	and	r4,#7
- 	ld	r5,60(fp)
- 	ld	r6,@r5
- 	neg	r4
- 	sda	r6,r4
- 	ld	r7,r5
- 	ld	@r7,r6
+ 	ld	r3,~L1+112(fp)
+ 	sra	r3,#5
+ 	and	r3,#7
+ 	ld	r4,r13
+ 	add	r4,r13
+ 	ld	r5,L-10201
+ 	add	r5,r4
+ 	ld	r4,~L1+-1275(fp)
+ 	ld	r6,@r4
+ 	sub	r6,@r5
+ 	sla	r6,#15
+ 	add	r3,r6
+ 	ld	r7,r12
+ 	exts	rr6
+ 	div	rr6,r3
+ 	ld	r12,r7
+ 	ld	r3,_gsp
+ 	ld	r5,26(r3)
+ 	ld	60(fp),r5
+ 	ld	r5,~L1+112(fp)
+ 	sra	r5,#5
+ 	and	r5,#7
+ 	ld	r6,60(fp)
+ 	ld	r7,@r6
+ 	neg	r5
+ 	sda	r7,r5
+ 	ld	r5,r6
+ 	ld	@r5,r7
  	jpr	L53
  L63:
  	inc	r11,#1
@@ -33173,9 +33174,9 @@ file 644 01.p.s
  	ld	r2,~L1+-1275(fp)
  	ld	~L1+142(fp),r2
  	lda	r3,~L1+106(fp)
- 	ld	r4,fp
- 	ldk	r2,#14
- 	ldir	@r4,@r3,r2
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r3,r4
  	sub	r3,#28
  	ldl	rr2,#2
  	ldl	28(fp),rr2
@@ -37013,55 +37014,55 @@ file 644 00.p.s
  	jp	@r3
  L84:
  	ld	r5,#_guu
- 	lda	r2,~L1+132(fp)
+ 	lda	r6,~L1+132(fp)
  	ldk	r4,#4
- 	ldir	@r2,@r5,r4
+ 	ldir	@r6,@r5,r4
  	sub	r5,#8
  	jpr	L82
  L20005:
  	ldl	rr6,~L1+132(fp)
  	jpr	L10012
  L85:
- 	ld	r2,r11
- 	sla	r2,#2
- 	ld	r3,_sta+2(r2)
- 	add	r3,r3
- 	ld	r2,~L1+24(fp)
- 	add	r2,r3
- 	dec	@r2,#1
- 	ld	r3,@r2
- 	ld	r2,~L1+24(fp)
- 	ld	r5,2(r2)
- 	exts	rr4
- 	div	rr4,r3
- 	ld	2(r2),r5
+ 	ld	r4,r11
+ 	sla	r4,#2
+ 	ld	r5,_sta+2(r4)
+ 	add	r5,r5
+ 	ld	r4,~L1+24(fp)
+ 	add	r4,r5
+ 	dec	@r4,#1
+ 	ld	r5,@r4
+ 	ld	r4,~L1+24(fp)
+ 	ld	r7,2(r4)
+ 	exts	rr6
+ 	div	rr6,r5
+ 	ld	2(r4),r7
  L86:
- 	ldb	rl2,~L1+3(fp)
- 	subb	rh2,rh2
- 	sub	r2,#256
- 	ld	r3,_gsp
- 	ld	r4,26(r3)
- 	and	r2,@r4
- 	ld	@r4,r2
+ 	ldb	rl4,~L1+3(fp)
+ 	subb	rh4,rh4
+ 	sub	r4,#256
+ 	ld	r5,_gsp
+ 	ld	r6,26(r5)
+ 	and	r4,@r6
+ 	ld	@r6,r4
  	jpr	L82
  L87:
- 	ld	r2,~L1+26(fp)
- 	add	r2,r2
- 	lda	r3,~L1+114(fp)
- 	add	r3,r2
- 	ld	r2,@r3
- 	ld	r5,r2
- 	exts	rr4
- 	fldil	f1,rr4
- 	ld	r2,~L1+26(fp)
- 	sla	r2,#3
- 	fldd	_gda(r2),f1
+ 	ld	r4,~L1+26(fp)
+ 	add	r4,r4
+ 	lda	r5,~L1+114(fp)
+ 	add	r5,r4
+ 	ld	r4,@r5
+ 	ld	r7,r4
+ 	exts	rr6
+ 	fldil	f1,rr6
+ 	ld	r4,~L1+26(fp)
+ 	sla	r4,#3
+ 	fldd	_gda(r4),f1
  L88:
- 	ldb	rl2,~L2+11(fp)
- 	extsb	r2
- 	ld	r5,r2
- 	mult	rr4,#28
- 	ldl	rr2,_gsa+2(r5)
+ 	ldb	rl4,~L2+11(fp)
+ 	extsb	r4
+ 	ld	r7,r4
+ 	mult	rr6,#28
+ 	ldl	rr2,_gsa+2(r7)
  	ldl	rr6,~L1+30(fp)
  	extsl	rq4
  	divl	rq4,rr2
@@ -37190,12 +37191,12 @@ file 644 00.p.s
  	ld	L58,r2
  L98:
  	ld	r4,#_gb
- 	ld	r2,fp
+ 	ld	r5,fp
  	ldk	r3,#3
- 	ldir	@r2,@r4,r3
+ 	ldir	@r5,@r4,r3
  	sub	r4,#6
- 	ld	r5,#_gs
- 	ld	6(fp),r5
+ 	ld	r3,#_gs
+ 	ld	6(fp),r3
  	callr	_fc
  	extsb	r2
  	ld	r5,r11
@@ -38431,9 +38432,9 @@ file 644 00.p.s
  	divl	rq4,#-1
  	ldl	~L1+136(fp),rr4
  	lda	r2,~L1+100(fp)
- 	ld	r4,fp
+ 	ld	r6,fp
  	ldk	r3,#14
- 	ldir	@r4,@r2,r3
+ 	ldir	@r6,@r2,r3
  	sub	r2,#28
  	callr	_f0
  	sla	r2,#2
@@ -38827,15 +38828,15 @@ file 644 00.p.s
  	testl	rr2
  	jpr	ne,L69
  	ld	r5,#_gb
- 	ld	r2,fp
+ 	ld	r6,fp
  	ldk	r4,#3
- 	ldir	@r2,@r5,r4
+ 	ldir	@r6,@r5,r4
  	sub	r5,#6
- 	lda	r4,~L1+390(fp)
- 	lda	r2,6(fp)
- 	ldk	r5,#14
- 	ldir	@r2,@r4,r5
- 	sub	r4,#28
+ 	lda	r2,~L1+390(fp)
+ 	lda	r4,6(fp)
+ 	ldk	r3,#14
+ 	ldir	@r4,@r2,r3
+ 	sub	r2,#28
  	ldm	r4,L67,#4
  	ldm	34(fp),r4,#4
  	ld	42(fp),r10
@@ -40605,9 +40606,9 @@ file 644 00.p.s
  	cp	r11,#_sa+10
  	jpr	uge,L54
  	lda	r3,~L1+402(fp)
- 	ld	r4,fp
- 	ldk	r2,#14
- 	ldir	@r4,@r3,r2
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r3,r4
  	sub	r3,#28
  	ld	28(fp),r11
  	callr	_f0
@@ -41011,9 +41012,9 @@ file 644 01.p.s
  	cp	r10,#_sa+10
  	jpr	uge,L54
  	lda	r3,~L1+402(fp)
- 	ld	r4,fp
- 	ldk	r2,#14
- 	ldir	@r4,@r3,r2
+ 	ld	r5,fp
+ 	ldk	r4,#14
+ 	ldir	@r5,@r3,r4
  	sub	r3,#28
  	ld	28(fp),r10
  	callr	_f0
