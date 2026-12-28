@@ -7,7 +7,7 @@ getconfig(phone, modem)
 char	*phone, *modem;
 {
 	char	buf[80];
-	char	*p;
+	char	*p, *v;
 	int	found;
 	int	mfound;
 	FILE	*fp;
@@ -17,35 +17,28 @@ char	*phone, *modem;
 	mfound = 0;
 	found = 0;
 	while (fgets(buf, 80, fp) != NULL) {
-		if (strcmp(p = strtok(buf, "=:"), "PN") == 0) {
+		if ((p = strtok(buf, "=:\n")) == NULL || (v = strtok(NULL, "=:\n")) == NULL)
+			continue;
+		if (strcmp(p, "PN") == 0) {
 			if (found)
 				break;
-			if (strncmp(phone, strtok(NULL, "=:"), strlen(phone)) == 0)
+			if (strcmp(phone, v) == 0)
 				found++;
 		}
-		else if (strcmp(p, "TY") == 0) {
-			if (found)
-				strcpy(acutype, strtok(NULL, "=:"));
-		}
-		else if (strcmp(p, "DO") == 0) {
-			if (found)
-				strcpy(do_num, strtok(NULL, "=:"));
-		}
-		else if (strcmp(p, "MD") == 0) {
-			if (found && strncmp(modem, p = strtok(NULL, "=:"), strlen(modem)) == 0) {
+		else if (!found)
+			continue;
+		else if (strcmp(p, "TY") == 0)
+			strncpy(acutype, v, 4);
+		else if (strcmp(p, "DO") == 0)
+			strncpy(do_num, v, 4);
+		else if (strcmp(p, "MD") == 0) {	/* line or line.address */
+			for (p = v; *p != '.' && *p != '\0'; p++)
+				;
+			if (*p == '.')
+				*p++ = '\0';
+			if (strcmp(modem, v) == 0) {
 				mfound++;
-				for (;;) {
-					if (*p == '.') {
-						p++;
-						strcpy(md_addr, p);
-						break;
-					}
-					if (*p == '\n') {
-						*md_addr = '\0';
-						break;
-					}
-					p++;
-				}
+				strncpy(md_addr, p, 14);
 				break;
 			}
 		}

@@ -19,11 +19,10 @@ int	port;
 	return((char)val);
 }
 
-/* a word for each character, whatever the caller has (issue #607) */
 _intty(fd, buf, n)
 register int	fd;
 register int	n;
-register int	*buf;
+register char	*buf;
 {
 	register int	i;
 
@@ -37,10 +36,7 @@ register int	*buf;
 			break;
 		if (*next == '\r')
 			*next = '\n';
-		*buf = *next;
-		/* slibdm.a: the segment word of next is incremented, not the offset (issue #606) */
-		(*(int *)&next)++;
-		buf++;
+		*buf++ = *next++;
 	}
 	return(i);
 }

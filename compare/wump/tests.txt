@@ -30,6 +30,7 @@ m
 -- case
 step: wump
 stdin: t.in
+expect: exit 0
 
 == intro
 # the instructions
@@ -42,6 +43,7 @@ m
 machine: time 500000099
 step: wump
 stdin: t.in
+expect: exit 0
 
 == shoot
 # all arrows
@@ -94,3 +96,25 @@ m
 machine: time 500001234
 step: wump
 stdin: t.in
+expect: exit 0
+
+== end-of-input
+# the end of the input ends the game, at a question (issue #685)
+n
+m
+-- case
+machine: time 500000000
+step: wump
+stdin: t.in
+expect: exit 0
+
+== end-of-input-room
+# and in the middle of the number of a room
+n
+m
+x
+-- case
+machine: time 500000000
+step: wump
+stdin: t.in
+expect: exit 0

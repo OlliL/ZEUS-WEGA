@@ -44,7 +44,7 @@ files() {
 	f = fopen("f", "r"); setbuf(f, big); fseek(f, 32L, 0);
 	n = fscanf(f, "%d %s", &i, b); num("fscanf", (long)n, 2L); num("fscanf %d", (long)i, 42L); str("fscanf %s", b, "end"); fclose(f);
 	f = fopen("f", "r+"); fseek(f, 6L, 0); fputs("LINE", f); fseek(f, 6L, 0); str("r+", fgets(b, 80, f), "LINE one\n"); fclose(f);
-	f = fopen("f", "r"); putc('x', f); fflush(f); num("ferror", (long)(putc('x', f) == EOF || ferror(f)), 1L); fclose(f);
+	f = fopen("f", "r"); /* issue #836 */ putc('x', f); fflush(f); num("ferror", (long)(putc('x', f) == EOF || ferror(f)), 1L); fclose(f);
 	i = open("f", 2); lseek(i, 7L, 0); num("tell", tell(i), 7L);
 	f = fdopen(i, "r"); num("fdopen", (long)getc(f), (long)'I'); num("fileno", (long)(fileno(f) == i), 1L); fclose(f);
 	unlink("f");
@@ -97,18 +97,29 @@ input() {
 	fputs("_strout ", stdout); _strout("-12", 3, -2, stdout, '0'); _strout("ab", 2, 3, stdout, '.'); putchar('\n');
 }
 
-/* faults that have an issue: what happens today, not counted */
-known() {
+/* the numbers with a sign, an exponent, significant digits: printf(3) (issues #772, #773, #835) */
+numbers() {
+	char b[120];
+
+	sprintf(b, "%05d|%06.1f|%05ld|%+05d|%-5d|%05d|%5d", -42, -2.5, -42L, 42, -42, -12345, -42); str("sprintf %05d", b, "-0042|-002.5|-0042|+0042|-42  |-12345|  -42");
+	sprintf(b, "%#06x|%#x|%08ld", 31, 31, 0x80000000L); str("sprintf %#06x", b, "0x001f|0x1f|-2147483648");
+	sprintf(b, "%.2e|%e|%.0e|%.1E", 12345.678, 0.0, 5e-7, -1.5e100); str("sprintf %e", b, "1.23e+04|0.000000e+00|5e-07|-1.5E+100");
+	sprintf(b, "%g|%g|%g|%g|%g", 11.390625, 100.0 / 3, 0.0001, 0.00001, 123456.7); str("sprintf %g", b, "11.3906|33.3333|0.0001|1e-05|123457");
+	sprintf(b, "%g|%g|%g|%.3g|%G", 0.0, 100.0, 1500000.0, 2.0 / 3, 1e-10); str("sprintf %.3g", b, "0|100|1.5e+06|0.667|1E-10");
+	sprintf(b, "%s%lz|%d%l", "old text", 5); str("sprintf %lz", b, "old textlz|5");
+	gcvt(-1234.5678, 6, b); str("gcvt", b, "-1234.57");
+}
+
+/* the stream behind a closed one with a buffer of its own (issue #771) */
+buffers() {
 	static char big[BUFSIZ];
 	FILE *f;
 	char b[80];
 
-	printf("issue #772: <%05d> <%06.1f>\n", -42, -2.5);
-	printf("issue #773: <%.2e>\n", 12345.678);
 	f = fopen("in", "r"); setbuf(f, big); fclose(f);
-	f = fopen("in", "r"); getc(f); printf("issue #771: the buffer of a closed stream is used: %d\n", f->_base == big); fclose(f);
+	f = fopen("in", "r"); getc(f); num("buffer of a closed stream", (long)(f->_base == big), 0L); fclose(f);
 	f = fopen("g", "w"); fputs("scratch", f); fclose(f);
-	f = fopen("g", "r"); printf("issue #771: <%s>, written was <scratch>\n", fgets(b, 80, f)); fclose(f);
+	f = fopen("g", "r"); str("written behind it", fgets(b, 80, f), "scratch"); fclose(f);
 	unlink("g");
 }
 
@@ -117,7 +128,7 @@ main() {
 
 	f = fopen("in", "w"); fputs("first line\nsecond line\n", f); fclose(f);
 	freopen("in", "r", stdin);
-	input(); format(); temp(); pipes(); files(); known();
+	input(); format(); temp(); pipes(); files(); numbers(); buffers();
 	unlink("in");
 	printf("result: %d wrong\n", bad);
 	return 0;

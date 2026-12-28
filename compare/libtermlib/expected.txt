@@ -1,6 +1,7 @@
 == termcap_cc
-step 0 /bin/cc: exit=0
-step 1 sh: exit=0
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 sh: exit=0
  tgetent 1
  co 80
  li 24
@@ -23,12 +24,28 @@ step 1 sh: exit=0
  the delay 50
  a delay a line 6
  no speed 1
+ tc= in forty calls 40
+ co 40
+ li of the other 10
+ tc= without a colon 1
+ co 50
+ li of the other 10
+ tc= of itself 0
  result: 0 wrong
-host 2: exit=0
+ -- stderr
+ Infinite tc= loop
+host 3: exit=0
 file 644 termcap.c as given
+--- the tree (layer) ---
+file 644 /etc/termcap
+ aa|one:co#40:tc=bb:
+ bb|two:li#10:
+ cc|three:co#50:tc=bb
+ dd|four:tc=dd:
 == termcap_scc
-step 0 /bin/scc: exit=0
-step 1 sh: exit=0
+host 0: exit=0
+step 1 /bin/scc: exit=0
+step 2 sh: exit=0
  tgetent 1
  co 80
  li 24
@@ -51,6 +68,21 @@ step 1 sh: exit=0
  the delay 50
  a delay a line 6
  no speed 1
+ tc= in forty calls 40
+ co 40
+ li of the other 10
+ tc= without a colon 1
+ co 50
+ li of the other 10
+ tc= of itself 0
  result: 0 wrong
-host 2: exit=0
+ -- stderr
+ Infinite tc= loop
+host 3: exit=0
 file 644 termcap.c as given
+--- the tree (layer) ---
+file 644 /etc/termcap
+ aa|one:co#40:tc=bb:
+ bb|two:li#10:
+ cc|three:co#50:tc=bb
+ dd|four:tc=dd:

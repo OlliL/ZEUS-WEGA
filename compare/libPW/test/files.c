@@ -25,14 +25,13 @@ str(s, x, v) char *s, *x, *v; {
 	fflush(stdout);
 }
 
-/* f in a child: a fault ends only it; issue: the one that explains it in a segmented program */
-run(s, f, issue) char *s; int (*f)(); {
+/* f in a child: a fault ends only it */
+run(s, f) char *s; int (*f)(); {
 	int st;
 
 	if (fork() == 0) { bad = 0; (*f)(); fflush(stdout); _exit(bad); }
 	wait(&st);
-	if (issue && sizeof(char *) == 4) printf("issue #%d: %s: status %d\n", issue, s, st);
-	else num(s, (long)st, 0L);
+	num(s, (long)st, 0L);
 	fflush(stdout);
 }
 
@@ -59,7 +58,7 @@ opens() {
 	Fflags = FTLMSG;
 	f = xcreat("f", 0644); num("xcreat", (long)(f > 2), 1L); num("xwrite", (long)xwrite(f, "text\n", 5), 5L); close(f);
 	f = xopen("f", 0); num("xopen", (long)(f > 2), 1L); o = fdfopen(f, 0); str("fdfopen", o ? fgets(b, 20, o) : 0, "text\n"); fclose(o);
-	num("xopen missing", (long)xopen("nosuch", 0), -1L); num("xcreat no directory", (long)xcreat("no/such", 0644), -1L);	/* segmented the message has (null): issue #779 */
+	num("xopen missing", (long)xopen("nosuch", 0), -1L); num("xcreat no directory", (long)xcreat("no/such", 0644), -1L);
 	
 	num("xpipe", (long)xpipe(p), 0L); num("xwrite closed", (long)xwrite(17, "x", 1), -1L);
 	unlink("f");
@@ -75,7 +74,7 @@ links() {
 }
 
 users() {
-	printf("issue #778: userdir <%s>, not </z/anna>\n", userdir(7)); num("userdir none", (long)(userdir(55) == 0), 1L);
+	str("userdir", userdir(7), "/z/anna"); str("userdir again", userdir(7), "/z/anna"); num("userdir none", (long)(userdir(55) == 0), 1L);
 	str("username", username(7), "anna"); str("username none", username(55), "55");
 }
 login() { str("logname", logname(), "anna"); }
@@ -92,6 +91,11 @@ dir() {
 memory() {
 	char *a, *b, *c, *xalloc();
 
+	int i;
+
+	a = xalloc(100); b = xalloc(100); c = xalloc(100); xfree(a); xfree(b); num("two free blocks are joined, the second behind the first", (long)(xalloc(200) == a), 1L); xfree(c); xfree(a);
+	for (i = 0; i < 12; i++) { a = xalloc(3000); zero(a, 3000); b = xalloc(700); zero(b, 700); xfree(a); }
+	xfreeall();
 	a = xalloc(100); b = xalloc(50); strcpy(a, "first"); strcpy(b, "second"); xfree(a); c = xalloc(40); num("xalloc takes the free block", (long)(c == a), 1L); str("xalloc", b, "second"); xfree(b); xfree(c); xfreeall();
 }
 
@@ -102,7 +106,7 @@ locks() {
 	num("unlockit wrong", (long)unlockit("l", 1), -1L); num("unlockit", (long)unlockit("l", getpid()), 0L); num("lock gone", (long)access("l", 0), -1L);
 }
 
-extern char *__loc1;	/* regex(3) has _loc1: issue #780 */
+extern char *__loc1;
 match() {
 	char *e, *r, a[20], b[20];
 	static char s[] = "to user=anna, room 412";
@@ -115,13 +119,17 @@ match() {
 }
 
 two() {
-	char *e, *r, a[20], b[20];
+	char *e, *r, a[20], b[20], v[6][4];
+	int i;
 
 	e = regcmp("(a.*n)$0(a)$1", (char *)0); a[0] = b[0] = 0; r = regex(e, "to user=anna, room 412", a, b); str("two values", a, "ann"); str("two values", b, "a");
+	e = regcmp("a", "b+", "c", "d", "e", "f", "[g]", "h", (char *)0); r = regex(e, "xabbcdefghij"); str("an expression in eight parts", r, "ij");
+	e = regcmp("(a)$0(b)$1(c)$2(d)$3(e)$4(f)$5", (char *)0); r = regex(e, "abcdefg", v[0], v[1], v[2], v[3], v[4], v[5]); str("six values", r, "g");
+	for (i = 0; i < 6; i++) { b[0] = 'a' + i; b[1] = 0; str("a value", v[i], b); }
 }
 
 main() {
-	run("msgs", msgs, 0); run("jump", jump, 0); run("opens", opens, 0); run("links", links, 779); run("users", users, 0); run("login", login, 779); run("dir", dir, 0); run("memory", memory, 0); run("lock", locks, 779); run("match", match, 0); run("two", two, 49);
+	run("msgs", msgs); run("jump", jump); run("opens", opens); run("links", links); run("users", users); run("login", login); run("dir", dir); run("memory", memory); run("lock", locks); run("match", match); run("two", two);
 	printf("result: %d wrong\n", bad);
 	return 0;
 }

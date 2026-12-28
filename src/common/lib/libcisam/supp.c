@@ -24,7 +24,7 @@ register struct open	*op;
 {
 	if (op->o_filep)
 		freefile(op->o_filep);
-	openp->o_flags = 0;
+	op->o_flags = 0;
 }
 
 struct file *
@@ -73,7 +73,7 @@ freefile(fp)
 struct file	*fp;
 {
 	if (!--fp->f_refcnt) {
-		bfignor(filep->f_fileid);
+		bfignor(fp->f_fileid);
 		if (fp->f_flags & 04)
 			close(fp->f_audfd);
 		fp->f_flags = 0;

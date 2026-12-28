@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | _doprnt |  | Only in slibdm.a; from src/common/cmd/csh/printf.c, with the file descriptor, %l and the signed base -10. |
-| _intty |  | slibdm.a increments the segment word of the pointer next (issue #606); each character is stored as a word (issue #607). |
+| _intty |  | The original of slibdm.a increments the segment word of the pointer next (issue #606), both store each character as a word (issue #607). |
 | _pdpreq |  | slibdm.a: the three arguments go into a structure that is declared behind the registers, libdm.a: six into an array in front, and an unused int behind. |
 | atoi |  | A `?:` in the store: `*ip = neg ? -val : val` (an if/else stores twice). |
 | cnvt |  | Two functions, by SEG: the nonsegmented one divides by the base, the segmented one is _cnvt of the libc with decimal. The buffer has 14 bytes (13 to 14 fit). |
@@ -21,7 +21,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | printf |  | libdm.a: formats itself, no %l; slibdm.a: printf and fprintf over _doprnt. |
 | read |  | A second return(ret) behind the first: only so the default arm keeps its jump to the next instruction (14 forms of the switch tried). |
 | swap |  | The argument is a structure of two characters: an int, a union or a char array stores the register by `ld @r15,r7`, the structure by `ld 0(r15),r7`. |
-| symscan |  | The entry with a name of 136 bytes (guessed from the frame). A long name is compared by its length only (issue #608). |
+| symscan |  | The entry with a name of 136 bytes (guessed from the frame). The original compares a long name by its length only (issue #608). |
 | write |  | As read. |
 
 ## Differences from the base

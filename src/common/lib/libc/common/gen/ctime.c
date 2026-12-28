@@ -322,13 +322,6 @@ tzset()
 	}
 	else {
 		ftime(&tb);
-#ifdef ZEUS
-		/* the original: the index is not bounded, a zone east of Greenwich reads in front of tz (issue #586); the
-		   product is an int, 10 hours and more overflow (issue #632) */
-		timezone = tb.timezone * 60;
-		tzname[0] = tz[tb.timezone / 60][0];
-		tzname[1] = tz[tb.timezone / 60][1];
-#else
 		timezone = (long)tb.timezone * 60;
 		n = tb.timezone / 60;
 		if (tb.timezone == -60) {
@@ -339,7 +332,6 @@ tzset()
 			tzname[1] = tz[n][1];
 		} else
 			tzname[0] = tzname[1] = "";
-#endif
 		daylight = tb.dstflag;
 	}
 }

@@ -13,7 +13,7 @@
 #include "wtermcap.h"
 
 #define	BUFSIZ		1024
-#define MAXHOP	32	/* max number of tc= indirections */
+#define MAXHOP	8	/* max number of tc= indirections: each takes 2 kB of a stack of 64 kB at most */
 
 #include <ctype.h>
 #define E_TERMCAP "/etc/termcap"	/* host: from local/uparm.h of WEGA */
@@ -106,7 +106,7 @@ int tgetent(char *bp, char *name)
 				}
 				break;
 			}
-			if (cp >= bp+BUFSIZ) {
+			if (cp >= bp+BUFSIZ-1) {
 				msg("Termcap entry too long\n", 23);
 				break;
 			} else
@@ -149,16 +149,21 @@ int tnchktc(void)
 	/* p now points to beginning of last field */
 	if (p[0] != 't' || p[1] != 'c')
 		return(1);
-	strcpy(tcname,p+3);
+	strncpy(tcname, p+3, sizeof tcname - 1);
+	tcname[sizeof tcname - 1] = 0;
 	q = tcname;
-	while (q && *q != ':')
+	while (*q && *q != ':')
 		q++;
 	*q = 0;
-	if (++hopcount > MAXHOP) {
+	if (hopcount >= MAXHOP) {
 		msg("Infinite tc= loop\n", 18);
 		return (0);
 	}
-	if (tgetent(tcbuf, tcname) != 1)
+	hopcount++;		/* the depth, not the number of all calls */
+	l = tgetent(tcbuf, tcname);
+	hopcount--;
+	tbuf = holdtbuf;
+	if (l != 1)
 		return(0);
 	for (q=tcbuf; *q != ':'; q++)
 		;
@@ -168,7 +173,6 @@ int tnchktc(void)
 		q[BUFSIZ - (p-tbuf)] = 0;
 	}
 	strcpy(p, q+1);
-	tbuf = holdtbuf;
 	return(1);
 }
 

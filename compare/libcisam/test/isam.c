@@ -70,6 +70,7 @@ main() {
 	isclose(fd); fd = isopen("file", ISINOUT + ISEXCLLOCK); no("isdelindex", (long)isdelindex(fd, &name), 0L); fail("isdelindex primary", isdelindex(fd, &num), EBADKEY); isindexinfo(fd, (struct keydesc *)&di, 0); no("keys", (long)di.di_nkeys, 1L); no("records", di.di_nrecords, 199L);
 	isclose(fd); fail("closed", isread(fd, r, ISFIRST), ENOTOPEN);
 	no("isrename", (long)isrename("file", "new"), 0L); no("iserase", (long)iserase("new"), 0L); no("index gone", (long)access("new.idx", 0), -1L); no("data gone", (long)access("new.dat", 0), -1L); unlink("trail"); 
+	iserrno = 114; isperror("a name"); iserrno = 115; isperror("a lock"); iserrno = 116; isperror("none");
 	printf("result: %d wrong\n", bad);
 	return 0;
 }

@@ -95,11 +95,11 @@ expect: exit 7
 host: rm -f iotest iotest.o
 
 == bgetseq
-# issue #782: no ret behind the call of the read or write: the program runs on into the next member of the library
 -- b.p
 b MODULE
 EXTERNAL
   BGETSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+  PUTSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
 INTERNAL
   text ARRAY [* BYTE] := 'one%0D'
   n WORD
@@ -108,16 +108,16 @@ GLOBAL
   main PROCEDURE
   ENTRY
     n, rc := BGETSEQ(0, #text[0], 4)
+    n, rc := PUTSEQ(1, #text[0], n)
   END main
 END b
 -- case
 step: plz b.p -o b
-step: sh -c 'exec ./b < /dev/null'
-expect: exit -11
+step: sh -c 'echo abcdef | ./b; echo'
+expect: output contains 'abcd'
 host: rm -f b b.o
 
 == bputseq
-# issue #782: no ret behind the call of the read or write: the program runs on into the next member of the library
 -- b.p
 b MODULE
 EXTERNAL
@@ -134,6 +134,7 @@ GLOBAL
 END b
 -- case
 step: plz b.p -o b
-step: sh -c 'exec ./b < /dev/null'
+step: sh -c './b; echo behind it'
+expect: output contains 'behind it'
 expect: output contains 'one'
 host: rm -f b b.o

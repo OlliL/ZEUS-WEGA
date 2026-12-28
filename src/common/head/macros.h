@@ -9,7 +9,7 @@
 # define min(a,b) 		(a>b ? b : a)
 # define abs(x)			(x>=0 ? x : -(x))
 
-# define copy(srce,dest)	cat(dest,srce,0)
+# define copy(srce,dest)	cat(dest,srce,(char *)0)
 # define compare(str1,str2)	strcmp(str1,str2)
 # define equal(str1,str2)	!strcmp(str1,str2)
 # define length(str)		strlen(str)

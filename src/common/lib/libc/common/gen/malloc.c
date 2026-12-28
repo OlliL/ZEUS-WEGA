@@ -17,7 +17,8 @@
  *	slibc (SEG): the arena is a segment of its own (mkseg), grown by ssgbrk
  *	in units of BLOCK bytes (at most 32 blocks per call); when it cannot
  *	grow, a new segment is made. This is the malloc.o of the update of ZEUS 3.21:
- *	a grown arena ends one unit later than before, at the end of the segment.
+ *	a grown arena ends one unit later than before, at the end of the segment
+ *	(in libc too since 3.3, issue #815).
  */
 
 #ifndef SEG
@@ -153,11 +154,7 @@ register unsigned nbytes;
 		grown = 1;
 	} else {
 		p = last;
-#ifndef SEG
-		q = alloct + temp*(BLOCK/WORD) - 1;
-#else
 		q = alloct + temp*(BLOCK/WORD);
-#endif
 	}
 	q->ptr = setbusy(allocs);
 	q->ptr = q->ptr;

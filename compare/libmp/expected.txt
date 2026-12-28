@@ -8,8 +8,14 @@ step 2 sh: exit=0
  777
  0
  mout: status 0
+ behind the number in f: x, in stdin: 45
+ -12
+ 0 / 7: 0, 0, length 0
  result: 0 wrong
 host 3: exit=0
+file 644 f
+ -12x34
+\ no newline
 file 644 in
  123456789012345678901234567890
  -42
@@ -19,9 +25,20 @@ file 644 mout.c as given
 host 0: exit=0
 step 1 /bin/scc: exit=0
 step 2 sh: exit=0
- issue #777: status 11
+ 1234567890 1234567890 1234567890
+ -42
+ 1411
+ 777
+ 0
+ mout: status 0
+ behind the number in f: x, in stdin: 45
+ -12
+ 0 / 7: 0, 0, length 0
  result: 0 wrong
 host 3: exit=0
+file 644 f
+ -12x34
+\ no newline
 file 644 in
  123456789012345678901234567890
  -42

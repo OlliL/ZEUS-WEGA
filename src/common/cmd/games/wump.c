@@ -1,4 +1,4 @@
-#
+#include <stdio.h>
 
 /*
  *	wumpus
@@ -284,6 +284,7 @@ done:
 			goto setup;
 		goto init;
 	}
+	exit(0);
 }
 
 tunnel(i)
@@ -310,13 +311,13 @@ loop:
 
 rline()
 {
-	register char c, r;
+	register c, r;
 
 	while((c=getchar()) == ' ');
 	r = c;
 	while(c != '\n' && c != ' ') {
-		if(c == '\0')
-			exit();
+		if(c == '\0' || c == EOF)
+			exit(0);
 		c = getchar();
 	}
 	tchar = c;
@@ -343,8 +344,8 @@ rin()
 	while(c != '\n' && c != ' ') {
 		if(c<'0' || c>'9') {
 			while(c != '\n') {
-				if(c == 0)
-					exit();
+				if(c == 0 || c == EOF)
+					exit(0);
 				c = getchar();
 			}
 			return(0);

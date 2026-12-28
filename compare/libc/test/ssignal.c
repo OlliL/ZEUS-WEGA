@@ -10,21 +10,21 @@ num(s, n, x, v) char *s; {
 	printf("\n");
 }
 
-/* the words in front of the table (its entry 0 is signal 4, found from the end of the memory), before the first call for 1, 2, 3 and after it */
+/* issue #769: the words in front of the table (its entry 0 is signal -4, found from the end of the memory), before the first call for 1, 2, 3 and after it */
 extern int end, edata;
 front() {
 	register char *p;
 	register int i, n;
 	int act();
 
-	ssignal(4, act);
+	ssignal(-4, act);
 	for (p = (char *)&end - sizeof(int (*)()); p > (char *)&edata; p -= 2) if (*(int (**)())p == act) break;
-	ssignal(4, SIG_DFL);
+	ssignal(-4, SIG_DFL);
 	for (i = n = 0; i < 3; i++) n += ((int (**)())p)[i - 3] != 0;
 	for (i = 1; i <= 3; i++) ssignal(i, act);
 	for (i = 0; i < 3; i++) n += ((int (**)())p)[i - 3] == act;
 	for (i = 1; i <= 3; i++) ssignal(i, SIG_DFL);
-	printf("issue #769: %d entries written in front of the table\n", n);
+	num("entries written in front of the table", 0, n, 0);
 }
 
 act(n) { got = n; return n + 100; }

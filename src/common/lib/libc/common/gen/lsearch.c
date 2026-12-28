@@ -16,9 +16,10 @@ int	(*compar)();		/* Comparison function */
 {
 	POINTER	test = base;	/* Points to table elements */
 	POINTER	next = base+(*nelp)*width;	/* End of table */
-	POINTER	strncpy();
+	register int	i;
 
-	strncpy(next, key, width);
+	for(i = 0; i < width; i++)	/* any bytes, not a string */
+		next[i] = key[i];
 
 	while((*compar)(key, test) != 0)
 		test += width;

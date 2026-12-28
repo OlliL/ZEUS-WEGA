@@ -40,7 +40,7 @@ m_in(a,b,f) MINT *a; FILE *f;
 			continue;
 		}
 		else
-		{	VOID ungetc(c,stdin);
+		{	VOID ungetc(c,f);
 			a->len *= sign;
 			return(0);
 		}
@@ -51,7 +51,7 @@ m_out(a,b,f) MINT *a; FILE *f;
 {	int sign,xlen,i;
 	short r;
 	MINT x;
-	char *obuf;
+	char *obuf, *malloc();
 	register char *bp;
 	sign=1;
 	xlen=a->len;
@@ -66,7 +66,7 @@ m_out(a,b,f) MINT *a; FILE *f;
 	x.len=xlen;
 	x.val=xalloc(xlen,"m_out");
 	for(i=0;i<xlen;i++) x.val[i]=a->val[i];
-	obuf=(char *)malloc(7*xlen);
+	obuf=malloc(7*xlen);
 	bp=obuf+7*xlen-1;
 	*bp--=0;
 	while(x.len>0)
@@ -117,7 +117,7 @@ s_div(a,n,q,r) MINT *a,*q; short *r;
 		x=x%n;
 	}
 	*r=x;
-	if(qval[qlen-1]==0) qlen--;
+	if(qlen && qval[qlen-1]==0) qlen--;
 	q->len=qlen;
 	q->val=qval;
 	if(qlen==0) shfree(qval);

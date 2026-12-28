@@ -30,7 +30,8 @@ step 2 sh: exit=0
  renamed 0
  old name -1
  links 0
- issue #778: userdir <Anna>, not </z/anna>
+ userdir </z/anna>
+ userdir again </z/anna>
  userdir none 1
  username <anna>
  username none <55>
@@ -42,6 +43,7 @@ step 2 sh: exit=0
  curdir </usr/lib>
  still there 0
  dir 0
+ two free blocks are joined, the second behind the first 1
  xalloc takes the free block 1
  xalloc <second>
  memory 0
@@ -63,6 +65,14 @@ step 2 sh: exit=0
  match 0
  two values <ann>
  two values <a>
+ an expression in eight parts <ij>
+ six values <g>
+ a value <a>
+ a value <b>
+ a value <c>
+ a value <d>
+ a value <e>
+ a value <f>
  two 0
  result: 0 wrong
  -- stderr
@@ -105,22 +115,36 @@ step 2 sh: exit=0
  opens 0
  xlink 0
  the link 0
- issue #779: links: status 11
- issue #778: userdir <Anna>, not </z/anna>
+ xlink there -1
+ xunlink 0
+ xunlink missing -1
+ rename 0
+ renamed 0
+ old name -1
+ links 0
+ userdir </z/anna>
+ userdir again </z/anna>
  userdir none 1
  username <anna>
  username none <55>
  users 0
- issue #779: login: status 11
+ logname <anna>
+ login 0
  curdir 0
  curdir is pwd 0
  curdir </usr/lib>
  still there 0
  dir 0
+ two free blocks are joined, the second behind the first 1
  xalloc takes the free block 1
  xalloc <second>
  memory 0
- issue #779: lock: status 11
+ lockit 0
+ its pid 1
+ unlockit wrong -1
+ unlockit 0
+ lock gone -1
+ lock 0
  regcmp 1
  regex <, room 412>
  $0 <anna>
@@ -131,18 +155,28 @@ step 2 sh: exit=0
  {3} <412>
  regcmp wrong 1
  match 0
- issue #49: two: status 11
+ two values <ann>
+ two values <a>
+ an expression in eight parts <ij>
+ six values <g>
+ a value <a>
+ a value <b>
+ a value <c>
+ a value <d>
+ a value <e>
+ a value <f>
+ two 0
  result: 0 wrong
  -- stderr
  ERROR: said
  ERROR [name]: said
  ERROR: `nosuch' nonexistent (ut4)
- ERROR: directory `(null)' nonexistent (ut1)
+ ERROR: directory `no' nonexistent (ut1)
  ERROR: `no/such' nonexistent (ut4)
  ERROR: errno = 9, function = `xwrite' (ut11)
+ ERROR: can't link `b' to `a' (111)
+ ERROR: `b' nonexistent (ut4)
 host 3: exit=0
-file 644 a links=2 empty
-file 644 b links=2 empty
 file 644 files.c as given
 --- the tree (layer) ---
 file 644 /etc/passwd

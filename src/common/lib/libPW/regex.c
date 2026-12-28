@@ -57,7 +57,7 @@ char *addrc, *addrl, *a1, *args;
 	regs[2] = a3;
 	regs[3] = a4;
 #endif
-	_zregex(addrc, addrl, regs, &args);
+	return(_zregex(addrc, addrl, regs, &args));
 }
 
 char *
@@ -80,10 +80,10 @@ char **stk;
 	adx = regs;
 	for(in=0;in<NBRA;in++) {
 		if ((p1 = __braslist[in]) && (__bravar[in] >= 0)) {
-			if (__bravar[in] <= NREGS)
+			if (__bravar[in] < NREGS)
 				p2 = (char *)adx[__bravar[in]];
 			else
-				p2 = stk[__bravar[in-NREGS]];
+				p2 = stk[__bravar[in]-NREGS];
 			while(p1 < __braelist[in]) *p2++ = *p1++;
 			*p2 = '\0';
 		}
@@ -189,7 +189,7 @@ char *alp, *aep;
 	case TGRP|A768:
 	case TGRP|A512:
 	case TGRP|A256:
-		i = (((ep[-1]&03)<<8) + (*ep)&0377);
+		i = (((ep[-1]&03)<<8) + (*ep&0377));
 		ep++;
 		__xpush(0,ep + i + 2);
 		gflg = 1;

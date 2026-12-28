@@ -1,14 +1,13 @@
-/* curses(3): what the functions leave in the windows; printed after endwin. Known faults: #601 (wdelch), #602 (scanw), #603 (mvscanw does not link: not called)
+/* curses(3): what the functions leave in the windows; printed after endwin.
    case: libs: -lcurses -ltermlib
    case: env: TERM=tt
    case: env: TERMCAP=tt|mytt|my terminal:co#80:li#24:am:bs:cl=\E[H\E[J:cm=\E[%i%d;%dH:up=\E[A:so=\E[7m:se=\E[m:
-   case: host: printf 'typed line\n12 word\nq' > in
+   case: host: printf 'typed line\n12 word\n1 2 3 4 5 6 7\n8 nine\nq' > in
    case: stdin: in */
 #include <curses.h>
 WINDOW *w, *v, *s;
 char *longname(), *strcpy();
 extern char ttytype[];
-extern char *_unctrl[];	/* curses(3) has unctrl(ch), no header defines it */
 char out[8000], *op = out;
 int bad;
 
@@ -32,7 +31,7 @@ num(n, x, want) char *n; {
 
 main() {
 	char b[80];
-	int y, x, i;
+	int y, x, i, a[7];
 
 	My_term = TRUE; Def_term = "tt"; initscr();	/* the output is no terminal: initscr takes Def_term */
 	
@@ -59,14 +58,14 @@ main() {
 	touchwin(w); wrefresh(w); wrefresh(v); refresh();
 	noecho(); wgetstr(stdscr, b); num("getstr", strcmp(b, "typed line"), 0);
 	fflush(stdout);
-	if (fork() == 0) {	/* reads its line from the buffer of stdin, the parent reads it again */
-		i = 0; b[0] = 0; scanw("%d %s", &i, b); _exit(i == 12 ? strcmp(b, "word") ? 1 : 0 : 2);
-	}
-	wait(&i); sprintf(op, "issue #602: scanw: status %d\n", i); op += strlen(op);
-	wgetstr(stdscr, b); num("the next line", strcmp(b, "12 word"), 0);
+	i = 0; b[0] = 0; num("scanw", scanw("%d %s", &i, b), 2); num("the number", i, 12); num("the word", strcmp(b, "word"), 0);
+	for (i = 0; i < 7; i++) a[i] = 0;
+	num("mvscanw", mvscanw(21, 0, "%d %d %d %d %d %d %d", &a[0], &a[1], &a[2], &a[3], &a[4], &a[5], &a[6]), 7); for (i = 0; i < 7; i++) num("a number", a[i], i + 1);
+	num("mvwscanw", mvwscanw(w, 0, 0, "%d %s", &i, b), 2); num("the number", i, 8); num("the word", strcmp(b, "nine"), 0);
 	num("getch", wgetch(stdscr), 'q');
+	wmove(w, 0, 0); waddstr(w, "abcdefgh"); wrefresh(w); mvwaddch(w, 0, 0, 'X'); wmove(w, 0, 2); wdelch(w); num("delch marks the line to its end", w->_lastch[0], w->_maxx - 1);
 	werase(w); line("erase", w, 0, ""); wclear(v); line("clear", v, 1, "");
-	num("unctrl", strcmp(_unctrl['\001'], "^A"), 0); num("unctrl", strcmp(_unctrl['a'], "a"), 0);
+	num("unctrl", strcmp(unctrl(1), "^A"), 0); num("unctrl", strcmp(unctrl('a' + 0200), "a"), 0);
 	delwin(v); delwin(w); move(23, 0); refresh(); endwin();
 	printf("\n%s", out); printf("result: %d wrong\n", bad);
 	return 0;

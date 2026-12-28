@@ -31,7 +31,7 @@ main() {
 	struct { struct s_nlist s; char extra[128]; } e; struct nlist nl; struct s_exec h; FILE *f; long pos;
 
 	num("abs", (long)abs(-5), 5L); num("abs", (long)abs(7), 7L);
-	i = 0; num("atoi", (long)atoi("123x", 4, &i), 3L); num("its value", (long)i, 123L); i = atoi("-456", 3, &sv); printf("issue #783: atoi(\"-456\", 3): %d, value %d, not 3, value -45\n", i, sv); atoi("6789", 2, &i); num("two characters", (long)i, 67L);
+	i = 0; num("atoi", (long)atoi("123x", 4, &i), 3L); num("its value", (long)i, 123L); num("atoi -", (long)atoi("-456", 3, &sv), 3L); num("its value", (long)sv, -45L); atoi("6789", 2, &i); num("two characters", (long)i, 67L);
 	num("length", (long)length("abcd"), 4L); num("length 0", (long)length(""), 0L);
 	conv("decimal", DEC, 1234567L, "1234567"); conv("negative", DEC, -98765L, "-98765"); conv("zero", DEC, 0L, "0"); conv("octal", 8, 0777L, "777"); conv("hexadecimal", 16, 0x1abcL, HEX);
 	for (i = 0; i < 20; i++) b[i] = 0; swab(from, b, 6); num("swab", (long)strcmp(b, "badcfe"), 0L);
@@ -40,7 +40,8 @@ main() {
 	f = fopen("t", "r"); fread((char *)&h, sizeof h, 1, f); pos = h.s_imsize * ((h.s_flag & SF_STRIP) ? 1L : 2L) + (long)(unsigned)(h.s_segt + sizeof h); fseek(f, pos, 0); num("readsym", (long)(readsym(&e, f) >= 0), 1L);
 	fseek(f, pos, 0); nl.nl_name = "_shortn"; symscan(&nl, f); num("symscan", (long)(nl.nl_type != 0 && (int)nl.nl_value == (int)(long)(char *)&shortn), 1L);
 	fseek(f, pos, 0); nl.nl_name = "_nothe"; symscan(&nl, f); num("symscan none", (long)nl.nl_type, 0L);
-	fseek(f, pos, 0); nl.nl_name = "_longname9"; symscan(&nl, f); printf("issue #608: symscan of a long name that is not there: %s\n", nl.nl_type ? "found" : "not found");
+	fseek(f, pos, 0); nl.nl_name = "_longname9"; symscan(&nl, f); num("symscan of a long name that is not there", (long)nl.nl_type, 0L);
+	fseek(f, pos, 0); nl.nl_name = "_longname1"; symscan(&nl, f); num("symscan of a long name", (long)(nl.nl_type != 0 && (int)nl.nl_value == (int)(long)(char *)&longname1), 1L);
 	printf("result: %d wrong\n", bad);
 	return 0;
 }
@@ -83,7 +84,7 @@ main() {
 	struct { struct s_nlist s; char extra[128]; } e; struct nlist nl; struct s_exec h; FILE *f; long pos;
 
 	num("abs", (long)abs(-5), 5L); num("abs", (long)abs(7), 7L);
-	i = 0; num("atoi", (long)atoi("123x", 4, &i), 3L); num("its value", (long)i, 123L); i = atoi("-456", 3, &sv); printf("issue #783: atoi(\"-456\", 3): %d, value %d, not 3, value -45\n", i, sv); atoi("6789", 2, &i); num("two characters", (long)i, 67L);
+	i = 0; num("atoi", (long)atoi("123x", 4, &i), 3L); num("its value", (long)i, 123L); num("atoi -", (long)atoi("-456", 3, &sv), 3L); num("its value", (long)sv, -45L); atoi("6789", 2, &i); num("two characters", (long)i, 67L);
 	num("length", (long)length("abcd"), 4L); num("length 0", (long)length(""), 0L);
 	conv("decimal", DEC, 1234567L, "1234567"); conv("negative", DEC, -98765L, "-98765"); conv("zero", DEC, 0L, "0"); conv("octal", 8, 0777L, "777"); conv("hexadecimal", 16, 0x1abcL, HEX);
 	for (i = 0; i < 20; i++) b[i] = 0; swab(from, b, 6); num("swab", (long)strcmp(b, "badcfe"), 0L);
@@ -92,7 +93,8 @@ main() {
 	f = fopen("t", "r"); fread((char *)&h, sizeof h, 1, f); pos = h.s_imsize * ((h.s_flag & SF_STRIP) ? 1L : 2L) + (long)(unsigned)(h.s_segt + sizeof h); fseek(f, pos, 0); num("readsym", (long)(readsym(&e, f) >= 0), 1L);
 	fseek(f, pos, 0); nl.nl_name = "_shortn"; symscan(&nl, f); num("symscan", (long)(nl.nl_type != 0 && (int)nl.nl_value == (int)(long)(char *)&shortn), 1L);
 	fseek(f, pos, 0); nl.nl_name = "_nothe"; symscan(&nl, f); num("symscan none", (long)nl.nl_type, 0L);
-	fseek(f, pos, 0); nl.nl_name = "_longname9"; symscan(&nl, f); printf("issue #608: symscan of a long name that is not there: %s\n", nl.nl_type ? "found" : "not found");
+	fseek(f, pos, 0); nl.nl_name = "_longname9"; symscan(&nl, f); num("symscan of a long name that is not there", (long)nl.nl_type, 0L);
+	fseek(f, pos, 0); nl.nl_name = "_longname1"; symscan(&nl, f); num("symscan of a long name", (long)(nl.nl_type != 0 && (int)nl.nl_value == (int)(long)(char *)&longname1), 1L);
 	printf("result: %d wrong\n", bad);
 	return 0;
 }
@@ -103,3 +105,85 @@ step: sh -c ./t
 expect: exit 0
 expect: output contains 'result: 0 wrong'
 host: rm -f t *.o
+
+== terminal-cc
+# read and getchar of the terminal, with a monitor of the test: a character is a byte, one after the other
+-- t.c
+\043include <stdio.h>
+struct file { int in, out, flag; } _openfile[11];
+int bad, lines;
+num(s, x, v) char *s; { printf("%s %d", s, x); if (x != v) { printf(" WRONG, not %d", v); bad++; } printf("\n"); }
+_inline(port, buf, n) char *buf; { static char *l[] = { "abc\r", "defg\r" }; strcpy(buf, l[lines]); return strlen(l[lines++]); }
+_inchar(port) { return 0; }
+_outcha(port, c) { }
+\043undef getchar
+char getchar();
+main() {
+	char b[8]; int i;
+
+	_openfile[0].in = sizeof(char *) == 2 ? 0xFDC : 0xAD8; _openfile[0].flag = 1;
+	for (i = 0; i < 8; i++) b[i] = '-';
+	num("read", read(0, &b[1], 2), 2); num("the bytes", strncmp(b, "-ab-----", 8), 0);
+	num("getchar", getchar(), 'c'); num("getchar", getchar(), '\n'); num("the next line", getchar(), 'd');
+	num("read the rest", read(0, b, 8), 4); num("the bytes", strncmp(b, "efg\n----", 8), 0);
+	printf("result: %d wrong\n", bad);
+	return 0;
+}
+-- case
+step: /bin/ar x /usr/lib/libdm.a drivers.o proto.o tabs.o read.o getchar.o
+step: /bin/cc -O -o t t.c drivers.o proto.o tabs.o read.o getchar.o
+step: sh -c ./t
+expect: exit 0
+expect: output contains 'result: 0 wrong'
+host: rm -f t *.o
+
+== link-cc
+# a program for the bare machine links (issue #605)
+-- p.c
+main() { int c; c = getchar(); printf("%d %c\n", c, c); write(1, "x", 1); }
+-- case
+step: /bin/cc -O -c p.c
+step: /bin/ld -e startup -o p p.o /usr/lib/libdm.a
+expect: exit 0
+host: rm -f p p.o
+
+== terminal-scc
+# read and getchar of the terminal, with a monitor of the test: a character is a byte, one after the other
+-- t.c
+\043include <stdio.h>
+struct file { int in, out, flag; } _openfile[11];
+int bad, lines;
+num(s, x, v) char *s; { printf("%s %d", s, x); if (x != v) { printf(" WRONG, not %d", v); bad++; } printf("\n"); }
+_inline(port, buf, n) char *buf; { static char *l[] = { "abc\r", "defg\r" }; strcpy(buf, l[lines]); return strlen(l[lines++]); }
+_inchar(port) { return 0; }
+_outcha(port, c) { }
+\043undef getchar
+char getchar();
+main() {
+	char b[8]; int i;
+
+	_openfile[0].in = sizeof(char *) == 2 ? 0xFDC : 0xAD8; _openfile[0].flag = 1;
+	for (i = 0; i < 8; i++) b[i] = '-';
+	num("read", read(0, &b[1], 2), 2); num("the bytes", strncmp(b, "-ab-----", 8), 0);
+	num("getchar", getchar(), 'c'); num("getchar", getchar(), '\n'); num("the next line", getchar(), 'd');
+	num("read the rest", read(0, b, 8), 4); num("the bytes", strncmp(b, "efg\n----", 8), 0);
+	printf("result: %d wrong\n", bad);
+	return 0;
+}
+-- case
+step: /bin/ar x /usr/lib/slibdm.a drivers.o proto.o tabs.o read.o getchar.o
+step: /bin/scc -O -o t t.c drivers.o proto.o tabs.o read.o getchar.o
+step: sh -c ./t
+expect: exit 0
+expect: output contains 'result: 0 wrong'
+host: rm -f t *.o
+
+== link-scc
+# a program for the bare machine links (issue #605)
+-- p.c
+main() { int c; c = getchar(); printf("%d %c\n", c, c); write(1, "x", 1); }
+-- case
+step: /bin/scc -O -c p.c
+step: /bin/sld -e start -o p p.o /usr/lib/slibdm.a
+expect: exit 0
+host: rm -f p p.o

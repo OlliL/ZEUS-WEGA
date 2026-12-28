@@ -3,7 +3,7 @@ step 0 awk: exit=0
  7 12 -1 0
  13 30 7 1
  2.5 0 2.5 2.5
- 3 15.5 5.166667 7 4
+ 3 15.5 5.16667 7 4
  4 1 0 1000000 0.3
 file 644 prog as given
 file 644 t.in as given
@@ -119,14 +119,14 @@ file 644 t.in as given
 step 0 awk: exit=0
  7.5 -1.5 13.5 3 -3 3
  8.5 -0.5 3 4.5
- 1.333333
+ 1.33333
  3 3
  alpha 8 4.5 x
  alpha 8 4.5 x
  4
  -7 -7 0 -2 7 -7
  -6 -6 -7 0
- -4.444444
+ -4.44444
  -7 -7
  beta -2 0 y
  beta -2 0 y
@@ -140,7 +140,7 @@ step 0 awk: exit=0
  4
  0 0 0 0 0 
  1 1 0 0
- 2.246914
+ 2.24691
  0 0
  
  
@@ -181,7 +181,7 @@ step 6 awk: exit=2
  -- stderr
  awk: division by zero
 step 7 awk: exit=0
- 3.5 2 -1 1e30 1e-30 1.234568e11 0.1 100000000 2.147484e9 -2.147484e9 3 1e12
+ 3.5 2 -1 1e+30 1e-30 1.23457e+11 0.1 100000000 2.14748e+09 -2.14748e+09 3 1e+12
 step 8 awk: exit=0
  7
  3 12
@@ -1158,12 +1158,12 @@ step 2 awk: exit=2
  awk: illegal reference to array a
   record number 1
 step 3 awk: exit=0
-~alpha|     alpha|alpha     |al|\x00c|0|3|3|3|3|3|3|3.000000e0|4.50|4.5|%
-~beta|      beta|beta      |be|\x00c|0|-7|-7|-7|fff9|177771|-7|-7.000000e0|0.00|0|%
-~gamma|     gamma|gamma     |ga|\x00c|0|12|12|12|c|14|12|1.200000e1|1000.00|1000|%
-~|          |          ||\x00c|0|0|0|0|0|0|0|0.000000e0|0.00|0|%
-~delta|     delta|delta     |de|\x00c|0|0|0|0|0|0|0|0.000000e0|0.00|0|%
-~a.b+c|     a.b+c|a.b+c     |a.|\x00c|0|0|0|0|0|0|0|0.000000e0|0.00|0|%
+~alpha|     alpha|alpha     |al|\x00c|0|3|3|3|3|3|3|3.000000e+00|4.50|4.5|%
+~beta|      beta|beta      |be|\x00c|0|-7|-7|-7|fff9|177771|-7|-7.000000e+00|0.00|0|%
+~gamma|     gamma|gamma     |ga|\x00c|0|12|12|12|c|14|12|1.200000e+01|1000.00|1000|%
+~|          |          ||\x00c|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
+~delta|     delta|delta     |de|\x00c|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
+~a.b+c|     a.b+c|a.b+c     |a.|\x00c|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
 step 4 awk: exit=0
 ~100000 303240 186a0 hhd \x00c
 \ 5 lines more, as the 1 above over and over
@@ -1191,7 +1191,7 @@ step 10 awk: exit=0
  a.b+c-(x) 9
  alpha-3beta--7gamma-12-delta-0a.b+c-(x)
 step 11 awk: exit=0
- 5 0 -3 0 1.414214 2.718282 2.302585 1.701412e38 -1.701412e38 -1.701412e38 NAN(400000)
+ 5 0 -3 0 1.41421 2.71828 2.30259 1.70141e+38 -1.70141e+38 -1.70141e+38 NAN(400000)
 step 12 awk: exit=0
  1 2 2 3 3 4 
  5

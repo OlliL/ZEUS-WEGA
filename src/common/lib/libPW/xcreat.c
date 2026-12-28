@@ -16,8 +16,9 @@ int mode;
 {
 	register int fd;
 	register char *d;
+	char *xalloc(), *dname();
 
-	d = (char *)xalloc(size(name));
+	d = xalloc(size(name));
 	copy(name,d);
 	if (!exists(dname(d))) {
 		sprintf(Error,"directory `%s' nonexistent (ut1)",d);

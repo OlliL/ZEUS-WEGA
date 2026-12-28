@@ -39,7 +39,7 @@ active since 2026-12-28 on `zeus40`; five merges of `zeus33` are made (302; 304,
    - [x] (2026-12-28) 306 finished (its step 1; `1baa7c59a`)
    - [x] (2026-12-28) in 310, the first part of its step 2a: #760 and #785 (`9f7db804f`); the two ways around #760 in the network are gone
    - [x] (2026-12-28, `e80f127cc`) in 310, after its step 2 (compiler, `cas`, `ld`, `sld`, the other tools): the network is built by the mended compiler
-   - [ ] in 310, after its step 3 (libraries)
+   - [x] (2026-12-28, `c687a7bdf`) in 310, after its step 3 (libraries): `setpgrp` of `slibnet` is gone, that of `slibc` works (#475)
    - [ ] in 310, after its step 4 (kernel): then both kernels with the network in MAME, one after the other
    - [ ] in 310, after its step 5 (commands that can lose data)
    - [ ] in 310, after its step 6 (the other commands)
@@ -91,3 +91,5 @@ New functions of the network.
   Found by the way: the corpora `sysgen`, `sysgenzeus`, `package`, `whodo` and `which` were still those of 3.3 and failed since the first merge. The cases answer the new question of `sysgen` for the network (n: the lines of 3.3), there are new ones with y and `-n`; `package` has ten packages; `ps` under `whodo` takes 0:01, as already recorded for `ps`; the path under `which` has /z/bin. Recorded again.
   The full run behind it (below) found one more.
 - 2026-12-28: the full run (owner; `4557e4400`, NAME=z40): 395 of 396 corpora as recorded; `mfs` lists `/z`, where `net` and `bin` are new: meant, its case `umount` recorded again. All installed files as in the lists. With it `zeus40` is the green state the next merge is held against (CHECK-14). Not in it: a corpus of the network programs (420), MAME, `nativebuild`.
+- 2026-12-28: the sixth merge (`zeus33` at `c687a7bdf`: step 3 of 310, the libraries mended). No conflict. `checkall.sh -b` (z40): ALL OK, the lists written anew; both kernels with the network are byte for byte as before. What does not belong to the network is byte for byte as in the last build of `zeus33` (33p), so its corpora hold here too (CHECK-14); as recorded are also those of the programs that differ (`login`, `su`, `ps`, `pstat`, `killall`, `whodo`, `which`, `mfs`, `crash`, `sysgen`, `sysgenzeus`, `package`, `adb`, `kdb`, `timex`, `init`) and `wump`, `prof`, `fc`. The test of the stack is ok on both systems.
+  `setpgrp` of our own in `libnet/netseg.s` is deleted; a segmented program linked with `-lnet` makes its own process group on both systems. The next merge is after step 4 (kernel), with both kernels in MAME.
