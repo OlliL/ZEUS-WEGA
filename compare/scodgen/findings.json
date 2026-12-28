@@ -1747,7 +1747,7 @@
    "orig": "0x97e8",
    "size_orig": 42,
    "status": "exact",
-   "note": "",
+   "note": "No longer called for the store of a structure: it cleared the registers of the operands too (issue #760).",
    "symptoms": []
   },
   "rnnulll": {
@@ -1795,7 +1795,7 @@
    "orig": "0xa0f4",
    "size_orig": 140,
    "status": "exact",
-   "note": "",
+   "note": "never a register for a whole structure (issue #785)",
    "symptoms": []
   },
   "fixname": {
@@ -1972,6 +1972,12 @@
    "size_orig": 34,
    "status": "exact",
    "note": "",
+   "symptoms": []
+  },
+  "rnforget": {
+   "file": "regs3.c",
+   "status": "exact",
+   "note": "Ours (issue #760): behind the store of a structure what is known of the registers is forgotten; what is in use stays in use.",
    "symptoms": []
   }
  }

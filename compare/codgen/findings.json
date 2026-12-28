@@ -1209,7 +1209,7 @@
   "regforsym": {
    "file": "regs3.c",
    "status": "exact",
-   "note": "symreg without type",
+   "note": "symreg without type; never a register for a whole structure (issue #785)",
    "symptoms": [],
    "orig": "0x9d46",
    "size_orig": 140
@@ -1662,7 +1662,7 @@
    "orig": "0x943a",
    "size_orig": 42,
    "status": "exact",
-   "note": "ZEUS 3.21 UPDATE: the long registers are forgotten one by one; in 3.21 the loop had an empty body and only the last call was made (with i = 8).",
+   "note": "ZEUS 3.21 UPDATE: the long registers are forgotten one by one; in 3.21 the loop had an empty body and only the last call was made (with i = 8). No longer called for the store of a structure: it cleared the registers of the operands too (issue #760).",
    "symptoms": []
   },
   "rnnulll": {
@@ -1687,6 +1687,12 @@
    "size_orig": 70,
    "status": "exact",
    "note": "",
+   "symptoms": []
+  },
+  "rnforget": {
+   "file": "regs3.c",
+   "status": "exact",
+   "note": "Ours (issue #760): behind the store of a structure what is known of the registers is forgotten; what is in use stays in use.",
    "symptoms": []
   }
  },

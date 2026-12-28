@@ -184,3 +184,4 @@ void zzzcode(NODE *p, char c);
 void tfree1(NODE *p);
 void where(int c);
 void rdline(void);
+void rnforget(void);

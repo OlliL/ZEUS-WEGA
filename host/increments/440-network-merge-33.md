@@ -11,7 +11,7 @@ active since 2026-12-28 on `zeus40`; three merges of `zeus33` are made (302; 304
 ## Done when
 
 - `zeus33` with the finished 3.3 (350) is merged into `zeus40`; the full run is green.
-- The local help is gone: `netcpp` (done 2026-12-28), the `sed` for `mch.s`; the two places of issue #760 under `#ifdef Z8000` (`in.c`, `tcp_subr.c`), when codgen is mended (310).
+- The local help is gone: `netcpp` (done 2026-12-28), the `sed` for `mch.s`; the two places of issue #760 under `#ifdef Z8000` (`in.c`, `tcp_subr.c`; done 2026-12-28).
 - The names of 2.11BSD stand in the sources again (the list under Known), except where our kernel has another function of that name.
 - `make release` makes tape, disks and floppies of 4.0 with their expected lists and checksums.
 - The issues with the label `version:4.0` are closed (`gh issue list --label version:4.0`).
@@ -37,7 +37,8 @@ active since 2026-12-28 on `zeus40`; three merges of `zeus33` are made (302; 304
    - [x] 2026-12-28: after 302 (its checkall green), before the fixes of 310: the large one. The Makefiles of the network take `cc` and `scc`. A fault of `cc`, `scc`, `ld` or `sld` that shows is reported at once, so that 3.3 can still mend it.
    - [x] (2026-12-28) after 304, 308 and 306 without its step 1 (`0d3fdb624`); that step, the odd forms, comes with a merge of its own
    - [x] (2026-12-28) 306 finished (its step 1; `1baa7c59a`)
-   - [ ] in 310, after its step 2 (compiler, `cas`, `ld`, `sld`, the other tools): the two ways around #760 in the network go; the network is built by the mended compiler
+   - [x] (2026-12-28) in 310, the first part of its step 2a: #760 and #785 (`9f7db804f`); the two ways around #760 in the network are gone
+   - [ ] in 310, after its step 2 (compiler, `cas`, `ld`, `sld`, the other tools): the network is built by the mended compiler
    - [ ] in 310, after its step 3 (libraries)
    - [ ] in 310, after its step 4 (kernel): then both kernels with the network in MAME, one after the other
    - [ ] in 310, after its step 5 (commands that can lose data)
@@ -79,3 +80,5 @@ New functions of the network.
 - 2026-12-28: the first merge had brought 145 made files below `old/` into git (ignored before, until 302 took their lines out of `.gitignore`): deleted.
 - 2026-12-28: the third merge (`zeus33` at `1baa7c59a`: 306 done). Four conflicts: `ps.c`, `sysgen.c` (an unused variable beside one of the network) and the two lists. The kernel sources both sides changed merged by themselves, `zeus33` had only taken out unused variables.
   `checkall.sh -b` (z40): ALL OK; the lists written anew, against 3.3 only the programs, headers and kernels of the network differ. As recorded: ps, pstat, login, su, killall, crash, man, whereis, getNAME, libc, ld, sld, codgen, scodgen; the test of the stack on both systems. Not booted in MAME.
+- 2026-12-28: the fourth merge (`zeus33` at `9f7db804f`: codgen mended, #760 and #785). One conflict (`.gitignore`). `in_control()` and `tcp_respond()` are those of 2.11BSD again. `checkall.sh -b` (z40): ALL OK; 18 files of each system changed in their contents (the passes, `adb`, `sld`, `awk`, `dump`, `restor`, programs and modules of the network,
+  the kernels), the lists written anew. As recorded: codgen, scodgen, gopt, sld, adb, awk, dump, dumpdir, restor, dumpzeus, restorzeus, ps, pstat, crash, login, su; the test of the stack on both systems. Not booted in MAME.

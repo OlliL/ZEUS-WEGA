@@ -420,3 +420,9 @@
 /net/inetd/inetd
 /net/telnetd/telnetd
 /net/ftpd/ftpd
+/300
+/300s
+/450
+/clear
+/last
+/leave

@@ -1301,7 +1301,7 @@ argprep(NODE *p, int cookie)
 		p->in.left->in.op = STASG;
 		p->in.left->in.type = INCREF(p->in.left->in.type);
 		p->in.left->in.right = copy;
-		fake.nx = 0x20;
+		fake.nx = 0;
 		fake.needs = 0x100;
 		if (!allo(p, &fake))
 			cerror("bad STASG allocation");

@@ -847,7 +847,7 @@ fixstarg(NODE *p)
 	struct optab q;
 
 	q.needs = NPTEMP;
-	q.nx = 0x20;
+	q.nx = 0;
 	q.cstring = "/* dummy from fixstarg */\n";
 	if (!allo(p, &q))
 		cerror("bad STARG allocation");

@@ -316,6 +316,7 @@ extern int negrel[];
 extern void nlcheck();
 extern int nosuffix;
 extern void nxwork();
+extern void rnforget();
 extern void offstar();
 extern NODE *optim();
 extern void order();

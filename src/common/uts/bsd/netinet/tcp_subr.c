@@ -106,11 +106,7 @@ tcp_template(tp)
  */
 tcp_respond(tp, ti, ack, seq, flags)
 	struct tcpcb *tp;
-#ifdef Z8000	/* issue #760: a structure through a register pointer */
-	struct tcpiphdr *ti;
-#else
 	register struct tcpiphdr *ti;
-#endif
 	tcp_seq ack, seq;
 	int flags;
 {

@@ -463,7 +463,8 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   Compiled with the scc of the update: `copysym` (sym1.c) has `*q = **pp` in front of a call, and the scodgen of the update (table entries 122 to 124, 0x20 for 0x12) takes other registers behind it.
 - codgen, scodgen: a string as condition is true (issue #555); an unsigned value `>= 0`, `< 0` is evaluated; all long registers are forgotten (rnnullall).
 - sld: 1024 entries in the list of the members loaded (512); a segment of commons ends at 0xFFFE (0x10000). Built by sccvz with the slibc.a of the update.
-- New fault (issue #760): `t[n] = *p` of a structure with a register pointer `p` ends codgen with "rbusy: register to be made busy not found"; `src/common/cmd/sld/ld.c` and `old/sld/ld.c` have the form.
+- New fault of the update (issue #760), fixed in 3.3: `t[n] = *p` of a structure with a register pointer `p` ended codgen with "rbusy: register to be made busy not found". The 0x20 of the three STASG entries stands in the field `nx`
+  (what to do behind the template), not in `needs`: nxwork calls `rnnullall`, which also takes the registers of the operands out of use. Now `0x12` again, and `rnforget` (regs3.c) forgets behind the copy what the registers held.
 - New fault (issue #761): `refid` calls itself for ever for a union or enum member with the name of a later structure tag (in 3.21 only for a structure member); `text/roffv7.d/t6.c` is hit.
 - vx (`old/`) stays the compiler of 3.21 without the update, with the faults named here.
 

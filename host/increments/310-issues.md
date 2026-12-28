@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 300). Planned 2026-12-25 (owner).
+in work since 2026-12-28: step 2a.
 
 ## Goal
 
@@ -10,14 +10,25 @@ As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed f
 
 ## Done when
 
-- Every open issue is fixed and closed (ISS-3: on both systems, with its line in `CHANGELOG.md`) or has a word of the owner why it stays.
+- Every open issue without the label `version:4.0` (those are for `zeus40`, owner 2026-12-28) is fixed and closed (ISS-3: on both systems, with its line in `CHANGELOG.md`) or has a word of the owner why it stays.
 
 ## Steps
 
-1. [ ] The issues sorted: by area (`area:lib`, `kernel`, `toolchain`, `cmd`) and by weight (data lost, crash, wrong result, message, dead code); what is an oddity only and stays.
-2. [ ] The libraries and the kernel first (one fix there mends many programs), then the tool chain, then the commands, package by package.
-3. [ ] For each fix: the case in the corpus that shows it, the difference to the original marked with its issue (CORP-4), the changelog.
-4. [ ] The boot of both systems in MAME, with the kernels as they are after the fixes (owner 2026-12-28; the native build in MAME: 350).
+Order of the owner (2026-12-28): the compiler first, because a fix there can change every program; behind each of the steps 2 to 6 the full run (CHECK-4), then a pause: `zeus40` merges.
+
+1. [x] The issues sorted (742 open on 2026-12-28; 75 closed that 300 to 308 have mended or that spoke of files that are gone; 667 open): `310-inventory.md`, by step and weight. Its last chapter, "Stays as it is", waits for step 7.
+   Dead code goes out of the source when its program is worked on in its step.
+2. [ ] The compiler and the tools.
+   - 2a. What makes code: cparse, codgen, gopt, popt, cas, ld, sld; issue #760 is the first. Then `nativebuild` of both systems (the new compiler compiles itself).
+   - 2b. The others: as, plz, nm, strip, yacc, lex, lint, ...
+3. [ ] The libraries.
+4. [ ] The kernel; at its end the boot of both systems in MAME (CHECK-13), from disks without a parent image (292, Log).
+5. [ ] The commands that can lose data: tar, dump, restor, cpio, volcopy, doscopy, ...
+6. [ ] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
+7. [ ] The issues with the label `needs-decision` (32 on 2026-12-28: proposed to stay as they are) gone through with the owner one by one: closed as they are, or mended in a step 8 behind it. What turns up in the steps before and is the
+   owner's to decide gets the label too.
+
+For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-11), the changelog.
 
 ## Decisions
 
@@ -28,3 +39,8 @@ As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed f
 
 - 2026-12-25: planned.
 - 2026-12-27 (owner): the corpora are gone over once more behind the fixes, in an increment of its own (315).
+- 2026-12-28 (owner): the order of the steps, the runs and pauses between them; the sorting begun.
+- 2026-12-28: the sorting done from the text of the issues; those that blame an old compiler or library were measured with the systems of today: #74, #668 and #706 still show, #150, #187, #351, #756 and others are gone (of #362, xargs, only the wrong test of the status; the rest of it stays open).
+- 2026-12-28 (owner): "stays as it is" is talked through only behind step 6, issue by issue (step 7); until then the label `needs-decision`.
+- 2026-12-28 (2a): #760 fixed, with it #785 (`m = *m.p` copied to the wrong place, in all compilers so far); the ways around #760 in `sld/ld.c` and both `tty.c` taken back. Seen beside them and to be looked at with gopt: with `-O1` and more a value
+  kept across the store of a structure is wrong, and some of the test programs stop codgen ("illegal bsize type", "register jam", "reclaim dest reg not free").
