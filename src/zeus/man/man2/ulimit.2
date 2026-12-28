@@ -27,7 +27,7 @@ Get the process's file size limit.
 The limit is in units of 512-byte blocks
 and is inherited by child processes.
 Files of any size can be read.
-The default limit on writable file sizes is 5000 blocks.
+Before a limit has been set, the value is 0.
 .TP 5
 .B 2
 Set the process's file size limit to
@@ -55,6 +55,8 @@ Upon successful completion, a non-negative value is returned.
 Otherwise, a value of \-1 is returned and
 .B errno
 is set to indicate the error.
+.SH LIMITATIONS
+The limit is kept and inherited, but writing beyond it is not prevented.
 .SH SEE ALSO
 brk(2), write(2).
 .SH ASSEMBLER
