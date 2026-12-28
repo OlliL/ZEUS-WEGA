@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `074268388`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `dae6e3f36`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -92,7 +92,9 @@ Against the 3.21 update.
   error, no crash ([#107], [#508]).
 - **ld**: a program whose text, data or bss is larger than 64 KB is an error, before a wrong file was written ([#109]); the exit status is the one of the worst message ([#80]); a last block of one byte is copied ([#108]). The option `-v`, which was in no manual page
   and never worked, is gone ([#102]). Nothing changes in use: [#79], [#103], [#106], [#151].
+- **lex**: several input files are read one behind the other; before, a second one gave an error ([#412], [#577]). A file without `%%` ends with a message, no crash ([#570]).
 - **lint**: `char s[] = "abc"` gives no message ([#497]).
+- **lint**: an initializer behind a syntax error gives its own message and the check goes on ([#573]). A union handed to a function that expects another one is reported ([#745]).
 - **lint**: a BCD constant of 100 characters (an error here) no longer writes behind its buffer ([#572]).
 - **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756]).
 - **mm**: with the terminals 300, 300s and 450 the output comes; the filter `greek` it needs is there ([#335]).
@@ -176,6 +178,7 @@ Against the 3.21 update.
 
 - **dosdir**: the first letter of the first entry is right in every listing ([#544]).
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550]).
+- **gld**: a directory behind `-L` may hold the letters `e`, `l` and `o`; before, `-L/usr/lib` failed ([#110]). Functions with names of more than 8 characters are found in a library with a table of contents ([#111]). A library may stand in front of the first object ([#112]). Relative and short addresses to other modules and sections are resolved, without lines for debugging on the terminal ([#113]). A section may have up to 65534 bytes; from 32 KB on `gld` could hang. With no object it says "nothing to load" ([#114]). The size of a library member is rounded rightly ([#12]). A run that fails leaves no half-written file of `-o`.
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553]).
 
 #### wega/uts
@@ -622,6 +625,7 @@ All programs here are new. tar, dump, restor and sysgen of WEGA are programs of 
 WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 
 [#4]: https://github.com/OlliL/ZEUS-WEGA/issues/4
+[#12]: https://github.com/OlliL/ZEUS-WEGA/issues/12
 [#24]: https://github.com/OlliL/ZEUS-WEGA/issues/24
 [#25]: https://github.com/OlliL/ZEUS-WEGA/issues/25
 [#26]: https://github.com/OlliL/ZEUS-WEGA/issues/26
@@ -681,6 +685,11 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#107]: https://github.com/OlliL/ZEUS-WEGA/issues/107
 [#108]: https://github.com/OlliL/ZEUS-WEGA/issues/108
 [#109]: https://github.com/OlliL/ZEUS-WEGA/issues/109
+[#110]: https://github.com/OlliL/ZEUS-WEGA/issues/110
+[#111]: https://github.com/OlliL/ZEUS-WEGA/issues/111
+[#112]: https://github.com/OlliL/ZEUS-WEGA/issues/112
+[#113]: https://github.com/OlliL/ZEUS-WEGA/issues/113
+[#114]: https://github.com/OlliL/ZEUS-WEGA/issues/114
 [#116]: https://github.com/OlliL/ZEUS-WEGA/issues/116
 [#117]: https://github.com/OlliL/ZEUS-WEGA/issues/117
 [#118]: https://github.com/OlliL/ZEUS-WEGA/issues/118
@@ -778,6 +787,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#390]: https://github.com/OlliL/ZEUS-WEGA/issues/390
 [#398]: https://github.com/OlliL/ZEUS-WEGA/issues/398
 [#403]: https://github.com/OlliL/ZEUS-WEGA/issues/403
+[#412]: https://github.com/OlliL/ZEUS-WEGA/issues/412
 [#439]: https://github.com/OlliL/ZEUS-WEGA/issues/439
 [#440]: https://github.com/OlliL/ZEUS-WEGA/issues/440
 [#441]: https://github.com/OlliL/ZEUS-WEGA/issues/441
@@ -846,7 +856,10 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#565]: https://github.com/OlliL/ZEUS-WEGA/issues/565
 [#567]: https://github.com/OlliL/ZEUS-WEGA/issues/567
 [#569]: https://github.com/OlliL/ZEUS-WEGA/issues/569
+[#570]: https://github.com/OlliL/ZEUS-WEGA/issues/570
 [#572]: https://github.com/OlliL/ZEUS-WEGA/issues/572
+[#573]: https://github.com/OlliL/ZEUS-WEGA/issues/573
+[#577]: https://github.com/OlliL/ZEUS-WEGA/issues/577
 [#578]: https://github.com/OlliL/ZEUS-WEGA/issues/578
 [#579]: https://github.com/OlliL/ZEUS-WEGA/issues/579
 [#580]: https://github.com/OlliL/ZEUS-WEGA/issues/580
@@ -897,6 +910,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#738]: https://github.com/OlliL/ZEUS-WEGA/issues/738
 [#739]: https://github.com/OlliL/ZEUS-WEGA/issues/739
 [#744]: https://github.com/OlliL/ZEUS-WEGA/issues/744
+[#745]: https://github.com/OlliL/ZEUS-WEGA/issues/745
 [#747]: https://github.com/OlliL/ZEUS-WEGA/issues/747
 [#754]: https://github.com/OlliL/ZEUS-WEGA/issues/754
 [#755]: https://github.com/OlliL/ZEUS-WEGA/issues/755
