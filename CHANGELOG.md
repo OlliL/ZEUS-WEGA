@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `4430c55d9`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `ce218f713`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -48,7 +48,7 @@ Against the 3.21 update.
 - **cc**, **scc**: constant expressions have the right type: `g(4312L + 3)` passes a long, `2L > 1L` is an int, unsigned constants are compared, divided and shifted as unsigned ones, pointer constants are subtracted rightly
   ([#119], [#706], [#814]). `%=` with a floating operand is an error ([#813]).
 - **cc**, **scc**: `*p /= d`, `*p *= i`, `*p = structure` can be used as a value; a long remainder, quotient or product works next to other values of the same expression ([#806], [#809]); expressions that stopped with "reclaim dest reg
-  not free", "cannot find register free", "register to be made busy not found" or "compiler loop" compile ([#808], [#810], [#811]).
+  not free", "cannot find register free", "register to be made busy not found" or "compiler loop" compile ([#504], [#808], [#810], [#811]).
 - **cc**, **scc** with `-O1` and `-O2`: programs do what they do without it. Mended: a structure assigned to a variable ([#795]); `*(*p)++`, `*++q->p = v`, `*(x ? p : q) = v` ([#796]); `return *p++` ([#797]); `x >= y` with
   equal floating values ([#798]); a function that begins with a `goto` ([#799]); a loop entered by a `goto` ([#800]); constants computed at compile time, with unsigned, long, char and floating values ([#792], [#793], [#340], [#506]).
 - **cc**, **scc** with `-O1` to `-O5`: the compiler ends on `x: goto x;` ([#505]) and on code that is never reached ([#514], [#801]), compiles long functions it refused with "out of tree space" ([#802]) or "islive: variable not
@@ -61,7 +61,7 @@ Against the 3.21 update.
 - **cc**, **scc**: a `case` constant that does not fit an int gives a warning ([#156]). Messages instead of overwritten memory: a string constant longer than 799 characters ([#594]), more than 551 external names used in a source ([#820]), a file name of 100
   characters or more, an initializer behind a syntax error ([#502]), a parameter declared `extern` ([#584]).
 - **cc**, **scc**: the symbol file shows a name declared and used in a block as it was declared ([#155], [#819]). Other faults inside the compiler that nobody met in use are gone ([#154], [#181], [#182], [#185], [#593], [#595]).
-- **cc**, **scc** without `-O`: `x ? a : b` could give a wrong value when the two branches or the code behind them used the same pointer or array index ([#557]).
+- **cc**, **scc** without `-O`: `x ? a : b` could give a wrong value when the two branches or the code behind them used the same pointer or array index ([#557], [#693]).
 - **codgen**, **scodgen**: file names of 16 characters and more in `#line` ([#146]), `-l` without a file name ([#582]), `-F` with entry points that have parameters ([#589]) no longer overwrite or read other data. Faults
   inside the compiler that nobody met in use are gone ([#118], [#121], [#122], [#136], [#137], [#139], [#140], [#144], [#147], [#148], [#149], [#158], [#188], [#583]), and unused code; nothing changes in use ([#116], [#125], [#126],
   [#127], [#129], [#131], [#133], [#134], [#135], [#141], [#145]).
@@ -93,6 +93,7 @@ Against the 3.21 update.
 - **ld**: a program whose text, data or bss is larger than 64 KB is an error, before a wrong file was written ([#109]); the exit status is the one of the worst message ([#80]); a last block of one byte is copied ([#108]). The option `-v`, which was in no manual page
   and never worked, is gone ([#102]). Nothing changes in use: [#79], [#103], [#106], [#151].
 - **lint**: `char s[] = "abc"` gives no message ([#497]).
+- **lint**: a BCD constant of 100 characters (an error here) no longer writes behind its buffer ([#572]).
 - **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756]).
 - **mm**: with the terminals 300, 300s and 450 the output comes; the filter `greek` it needs is there ([#335]).
 - **mount**: without an argument the exit status is 0 ([#545]).
@@ -102,7 +103,7 @@ Against the 3.21 update.
 - **sh**: a script without `#!` started by its name runs whatever the size of the environment; before, the shell could run the entries of the directory as commands instead ([#567]).
 - **sld**: programs with several segments are laid out rightly: with `-i` and `-M` the bss no longer lies in a code segment without memory ([#823]); large sections go on in the next segment without gaps or overlap, also when `-M` changes between
   the files or begins at an address ([#83], [#85], [#92]); `_etext`, `_edata` and `_end` are the ends of the sections in memory ([#82], [#84]). `-td` and `-bd` with sections that overlap work instead of crashing ([#508]).
-- **sld**: `-b` rounds an address up to a multiple of 256, as its manual page says; an address above 0xff00 is an error.
+- **sld**: `-b` rounds an address up to a multiple of 256, as `-M` does (its manual page); an address above 0xff00 is an error.
 - **sld**: short segmented addresses of an external and of a fixed address reach the right place ([#86], [#87]).
 - **sld**: messages go to the standard error output, no longer to the standard output. Without any object to load it says "nothing to load" and writes no file ([#91], [#499]); a damaged object gives "Bad format". `-Ms` without a stack in the program
   only warns ([#88]). Command files of 2000 words no longer damage other data ([#580]).
@@ -777,6 +778,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#501]: https://github.com/OlliL/ZEUS-WEGA/issues/501
 [#502]: https://github.com/OlliL/ZEUS-WEGA/issues/502
 [#503]: https://github.com/OlliL/ZEUS-WEGA/issues/503
+[#504]: https://github.com/OlliL/ZEUS-WEGA/issues/504
 [#505]: https://github.com/OlliL/ZEUS-WEGA/issues/505
 [#506]: https://github.com/OlliL/ZEUS-WEGA/issues/506
 [#508]: https://github.com/OlliL/ZEUS-WEGA/issues/508
@@ -829,6 +831,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#564]: https://github.com/OlliL/ZEUS-WEGA/issues/564
 [#565]: https://github.com/OlliL/ZEUS-WEGA/issues/565
 [#567]: https://github.com/OlliL/ZEUS-WEGA/issues/567
+[#572]: https://github.com/OlliL/ZEUS-WEGA/issues/572
 [#578]: https://github.com/OlliL/ZEUS-WEGA/issues/578
 [#579]: https://github.com/OlliL/ZEUS-WEGA/issues/579
 [#580]: https://github.com/OlliL/ZEUS-WEGA/issues/580
@@ -866,6 +869,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
 [#682]: https://github.com/OlliL/ZEUS-WEGA/issues/682
 [#684]: https://github.com/OlliL/ZEUS-WEGA/issues/684
+[#693]: https://github.com/OlliL/ZEUS-WEGA/issues/693
 [#705]: https://github.com/OlliL/ZEUS-WEGA/issues/705
 [#706]: https://github.com/OlliL/ZEUS-WEGA/issues/706
 [#707]: https://github.com/OlliL/ZEUS-WEGA/issues/707
