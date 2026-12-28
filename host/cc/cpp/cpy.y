@@ -1,6 +1,6 @@
 %{
 #include <stdint.h>
-#define YYSTYPE int16_t	/* the value stack of the WEGA yacc holds 16 bit ints */
+#define YYSTYPE int32_t		/* long of the Z8000 */
 #include <string.h>
 #define z8000 1			/* as in cpp.c */
 
@@ -16,47 +16,40 @@ char *skipbl(char *);
 void pperror(char *, ...);
 int yylex(void);
 int yyerror(char *, ...);
-static int tobinary(char *, int);
+static int32_t tobinary(char *, int);
 
-/*
- * The expression arithmetic of the original is 16 bit and the Z8000 gives these results for the cases
- * that C leaves undefined: DIV leaves the register pair unchanged when the divisor is 0 or the quotient
- * does not fit (-32768 / -1), so the quotient is the dividend and the remainder its sign (0 or -1);
- * the shift count is the low byte of the right operand as a signed number: below 0 it shifts the other way,
- * 16 or more shifts everything out.
- */
-static int16_t
-div16(int a, int b)
+/* what C leaves undefined: a division by 0 gives 0 (both sides of && and || are computed), a shift by 32 or more shifts everything out */
+static int32_t
+quot(int32_t a, int32_t b)
 {
-	if (b == 0 || (a == -32768 && b == -1))
-		return (int16_t)a;
-	return (int16_t)(a / b);
+	if (b == 0)
+		return (0);
+	return (b == -1 ? (int32_t)-(uint32_t)a : a / b);
 }
 
-static int16_t
-mod16(int a, int b)
+static int32_t
+rem(int32_t a, int32_t b)
 {
-	if (b == 0 || (a == -32768 && b == -1))
-		return a < 0 ? -1 : 0;
-	return (int16_t)(a % b);
+	if (b == 0 || b == -1)
+		return (0);
+	return (a % b);
 }
 
-/* c > 0 shifts left, c < 0 right; the count is the low byte of the right operand (signed) */
-static int16_t
-shift16(int a, int b, int left)
+static int32_t
+shleft(int32_t a, int32_t n)
 {
-	int c = (signed char)b;
-
-	if (!left)
-		c = (signed char)-c;		/* the count is negated in a byte */
-	if (c >= 0)
-		return c >= 16 ? 0 : (int16_t)((unsigned)a << c);
-	c = -c;
-	return c >= 16 ? (a < 0 ? -1 : 0) : (int16_t)(a >> c);
+	if (n < 0 || n > 31)
+		return (0);
+	return ((int32_t)((uint32_t)a << n));
 }
 
-#define shl16(a, b)	shift16(a, b, 1)
-#define shr16(a, b)	shift16(a, b, 0)
+static int32_t
+shright(int32_t a, int32_t n)
+{
+	if (n < 0 || n > 31)
+		n = 31;
+	return (a >> n);
+}
 %}
 %token number stop DEFINED
 %token EQ NE LE GE LS RS
@@ -76,23 +69,23 @@ shift16(int a, int b, int left)
 %right '!' '~' UMINUS
 %left '(' '.'
 %%
-S:	e stop	{return($1);}
+S:	e stop	{return($1 != 0);}
 
 
 e:	  e '*' e
-		{$$ = $1 * $3;}
+		{$$ = (uint32_t)$1 * $3;}
 	| e '/' e
-		{$$ = div16($1, $3);}
+		{$$ = quot($1, $3);}
 	| e '%' e
-		{$$ = mod16($1, $3);}
+		{$$ = rem($1, $3);}
 	| e '+' e
-		{$$ = $1 + $3;}
+		{$$ = (uint32_t)$1 + $3;}
 	| e '-' e
-		{$$ = $1 - $3;}
+		{$$ = (uint32_t)$1 - $3;}
 	| e LS e
-		{$$ = shl16($1, $3);}
+		{$$ = shleft($1, $3);}
 	| e RS e
-		{$$ = shr16($1, $3);}
+		{$$ = shright($1, $3);}
 	| e '<' e
 		{$$ = $1 < $3;}
 	| e '>' e
@@ -123,7 +116,7 @@ e:	  e '*' e
 		{$$ = $1;}
 term:
 	  '-' term %prec UMINUS
-		{$$ = -$2;}
+		{$$ = -(uint32_t)$2;}
 	| '!' term
 		{$$ = !$2;}
 	| '~' term

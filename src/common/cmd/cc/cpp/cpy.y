@@ -1,3 +1,7 @@
+%{
+#define YYSTYPE long		/* the numbers of #if */
+long	quot(), rem(), shleft(), shright();
+%}
 %term number stop DEFINED
 %term EQ NE LE GE LS RS
 %term ANDAND OROR
@@ -16,23 +20,23 @@
 %right '!' '~' UMINUS
 %left '(' '.'
 %%
-S:	e stop	={return($1);}
+S:	e stop	={return($1 != 0);}
 
 
 e:	  e '*' e
 		={$$ = $1 * $3;}
 	| e '/' e
-		={$$ = $1 / $3;}
+		={$$ = quot($1, $3);}
 	| e '%' e
-		={$$ = $1 % $3;}
+		={$$ = rem($1, $3);}
 	| e '+' e
 		={$$ = $1 + $3;}
 	| e '-' e
 		={$$ = $1 - $3;}
 	| e LS e
-		={$$ = $1 << $3;}
+		={$$ = shleft($1, $3);}
 	| e RS e
-		={$$ = $1 >> $3;}
+		={$$ = shright($1, $3);}
 	| e '<' e
 		={$$ = $1 < $3;}
 	| e '>' e
@@ -79,3 +83,40 @@ term:
 %%
 static char Sccsid[] = "@[$]cpy.y\t1.3  02/11/85 12:08:14 Copr. 1981 Zilog Inc.";
 # include "yylex.c"
+
+/* what C leaves undefined: a division by 0 gives 0 (both sides of && and || are computed), a shift by 32 or more shifts everything out */
+long
+quot(a, b)
+long	a, b;
+{
+	if (b == 0)
+		return (0);
+	return (b == -1 ? -a : a / b);
+}
+
+long
+rem(a, b)
+long	a, b;
+{
+	if (b == 0 || b == -1)
+		return (0);
+	return (a % b);
+}
+
+long
+shleft(a, n)
+long	a, n;
+{
+	if (n < 0 || n > 31)
+		return (0);
+	return (a << (int)n);
+}
+
+long
+shright(a, n)
+long	a, n;
+{
+	if (n < 0 || n > 31)
+		n = 31;
+	return (a >> (int)n);
+}

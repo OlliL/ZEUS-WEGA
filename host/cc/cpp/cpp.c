@@ -109,6 +109,7 @@ char	*savch	= sbf;
 # define WARN DROP
 # define SAME 0
 # define MAXINC 10
+# define MAXDIR 32	/* max -I options */
 # define MAXFRE 14	/* max buffers of macro pushback */
 # define MAXFRM 31	/* max number of formals/actuals to a macro */
 
@@ -127,7 +128,7 @@ STATIC	FILE	*fout;		/* = stdout, set in main */
 STATIC	int	nd	= 1;
 STATIC	int	needsay	= 0;	/* WEGA: an escaped newline in a quotation: sayline at the next line */
 STATIC	int	basicflag	= 0;	/* WEGA: the lines in the form of LINE */
-# define NPREDEF 20
+# define NPREDEF 100
 extern char *prespc[];
 STATIC	char **predef = prespc;
 extern char *punspc[];
@@ -207,7 +208,7 @@ int fins[MAXINC];
 int pflag;	/* don't put out lines "# 12 foo.c" */
 int trulvl;
 char _sobuf[BUFSZ];
-char *dirs[11];	/* -I and <> directories; host: 10 in WEGA, eight -I fill dirs[10] with the 0 at the end (issue #578) */
+char *dirs[MAXDIR+2];	/* the file, -I, the standard ones, 0 */
 char *macforw;	/* pointer which must be exceeded to decrease nesting level */
 char *fnames[MAXINC];
 char *bufstack[MAXFRE], *instack[MAXFRE];
@@ -591,14 +592,14 @@ doincl(char *p) {
 # ifdef gimpel
 			if (*inp=='.' && !intss()) *inp='#';
 # endif
-			while (inp<p) *cp++= *inp++;
+			while (inp<p) {if (cp<&filname[BUFSZ-1]) *cp++= *inp; ++inp;}
 		}
 	} else if (inp[-1]=='"') {/* regular "" syntax */
 		inctype=0;
 # ifdef gimpel
 		while (inp<p) {if (*inp=='.' && !intss()) *inp='#'; *cp++= *inp++;}
 # else
-		while (inp<p) *cp++= *inp++;
+		while (inp<p) {if (cp<&filname[BUFSZ-1]) *cp++= *inp; ++inp;}
 # endif
 		if (*--cp=='"') *cp='\0';
 	} else {pperror("bad include syntax",0); inctype=2;}
@@ -609,9 +610,10 @@ doincl(char *p) {
 	if (ifno+1 >=MAXINC) {
 		pperror("Unreasonable include nesting",0); return(p);
 	}
-	if((nfil=savch)>sbf+SBSIZE-BUFSZ) {pperror("no space"); exit(exfail);}
+	nfil=savch;
 	filok=0;
 	for (dirp=dirs+inctype; *dirp; ++dirp) {
+		if (nfil+2*(strlen(*dirp)+strlen(filname)+2)>sbf+SBSIZE) {pperror("no space"); exit(exfail);}	/* the name and its directory */
 		if (
 # if gcos
 			strdex(filname, '/')
@@ -692,6 +694,9 @@ dodef(char *p) {/* process '#define' */
 			} else if (pf>= &formal[MAXFRM]) {
 				c= *p; *p='\0'; pperror("too many formals: %s",pin); *p=c;
 			} else {
+				if (cf+(p-pin)>= &formtxt[BUFSZ]) {
+					pperror("%s: formals too long",np->name); break;
+				}
 				*pf++=cf; while (pin<p) *cf++= *pin++; *cf++='\0'; ++params;
 			}
 		}
@@ -705,6 +710,7 @@ dodef(char *p) {/* process '#define' */
 		outp=inp=p; p=cotoken(p); pin=inp;
 		if (*pin=='\\' && pin[1]=='\n') {putc('\n',fout); continue;}	/* ignore escaped lf */
 		if (*pin=='\n') break;
+		if (psav+2*(p-pin)+4>sbf+SBSIZE) {pperror("too much defining"); exit(exfail);}
 		if (params) {/* mark the appearance of formals in the definiton */
 			if ((toktyp+COFF)[(int)*pin]==IDENT) {
 				for (qf=pf; --qf>=formal; ) {
@@ -812,6 +818,7 @@ stsym(char *s) {
 
 	/* make definition look exactly like end of #define line */
 	/* copy to avoid running off end of world when param list is at end */
+	if (strlen(s)>BUFSZ-4) {pperror("option too long: %s",s); exit(8);}
 	p=buf; while ((*p++= *s++));
 	p=buf; while (isid(*p++)); /* skip first identifier */
 	if (*--p=='=') {*p++=' '; while (*p++);}
@@ -923,7 +930,7 @@ subst(char *p, struct symtab *sp) {
 /* top: (label not used) */
 	if (0==(vp=sp->value)) return(p);
 	if ((p-macforw)<=macdam) {
-		if (++maclvl>symsiz && !rflag) {
+		if (++maclvl>(rflag ? 30000 : symsiz)) {
 			pperror("%s: macro recursion",sp->name); return(p);
 		}
 	} else maclvl=0;	/* level decreased */
@@ -953,9 +960,11 @@ subst(char *p, struct symtab *sp) {
 					if (*inp=='(') ++plvl;
 					if (*inp==')' && --plvl==0) {--params; break;}
 					if (plvl==1 && *inp==',') {--params; break;}
-					while (inp<p) {if (ca<= &acttxt[BUFSZ]) *ca++= *inp; inp++;}
-					if (ca> &acttxt[BUFSZ])
-						pperror("%s: actuals too long",sp->name);
+					for (; inp<p; inp++)
+						if (ca<= &acttxt[BUFSZ]) {
+							*ca++= *inp;
+							if (ca> &acttxt[BUFSZ]) pperror("%s: actuals too long",sp->name);
+						}
 				}
 				if (pa>= &actual[MAXFRM]) ppwarn(match,sp->name);
 				else *pa++=ca;
@@ -1093,7 +1102,7 @@ main(int argc, char **argv)
 				case 'B': ++basicflag; continue;
 				case 'C': passcom++; continue;
 				case 'D':
-					if (predef>prespc+NPREDEF) {
+					if (predef>=prespc+NPREDEF) {
 						pperror("too many -D options, ignoring %s",argv[i]);
 						continue;
 					}
@@ -1101,14 +1110,14 @@ main(int argc, char **argv)
 					if (*(argv[i]+2)) *predef++ = argv[i]+2;
 					continue;
 				case 'U':
-					if (prund>punspc+NPREDEF) {
+					if (prund>=punspc+NPREDEF) {
 						pperror("too many -U options, ignoring %s",argv[i]);
 						continue;
 					}
 					*prund++ = argv[i]+2;
 					continue;
 				case 'I':
-					if (nd>8) pperror("excessive -I file (%s) ignored",argv[i]);
+					if (nd>MAXDIR) pperror("excessive -I file (%s) ignored",argv[i]);
 					else dirs[nd++] = argv[i]+2;
 					continue;
 				case '\0': continue;
