@@ -324,7 +324,7 @@ passes()
 	if (aborted == 0) {
 		aliasm();
 		if (fdebug > 4) {
-			printf("// quads before aliasm");
+			printf("// quads before aliasm\n");
 			prquads();
 		}
 		if (aliasmat() && fdebug > 4)

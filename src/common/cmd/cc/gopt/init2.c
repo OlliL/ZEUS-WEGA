@@ -6,7 +6,8 @@ static char sccsid[] = "@[$]init2.c\t1.3  02/07/83 15:53:16 Copr. 1981 Zilog Inc
 
 char ftitle[100] = {0};
 int zflag = 0, nlabrm = 0, njmprm = 0, ndeadrm = 0, hascall = 0, qflag = 0, aflag = 0, bdebug = 0, ddebug = 0, ldebug = 0, pdebug = 0, fdebug = 0;
-int dflag = 0, tflag = 0, eflag = 0, rdebug = 0, sdebug = 0, maxtmp = 0, baseoff = 0;
+int dflag = 0, tflag = 0, eflag = 0, rdebug = 0, sdebug = 0, maxtmp = 0;
+long baseoff = 0;
 
 extern long stpos;
 extern char *strcpy(), *strcat();

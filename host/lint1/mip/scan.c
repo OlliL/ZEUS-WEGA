@@ -52,7 +52,7 @@ int asm_esc = 0; /* asm escaped used in file */
 
 	/* text buffer */
 # define LXTSZ 100
-char yytext[LXTSZ+1];	/* host: one more: a BCD constant writes its end mark behind the last byte (issue #572) */
+char yytext[LXTSZ+1];	/* a BCD constant writes its end mark behind the last byte */
 char * lxgcp;
 
 
