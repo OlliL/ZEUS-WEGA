@@ -232093,7 +232093,7 @@ step 3 scodgen: exit=0
  	ldb	rl6,_gc
  	extsb	r6
  /* 054a*/
- 	ldb	rl5,rl6
+ 	ldb	rl5,_gc
  /* 019 */
  	slab	rl5,#1
  /* 006b*/
@@ -437130,7 +437130,7 @@ step 3 scodgen: exit=0
  	sub	r7,#34
  	ld	_p34+2,r7
  /* 054a*/
- 	ldl	rr6,rr4
+ 	ldl	rr6,_p34
  /* 121 */
  	ld	r0,#17
  	ldir	@rr6,@rr4,r0
@@ -457116,7 +457116,7 @@ step 3 scodgen: exit=0
  /* 101 */
  	dec	_p2+2,#2
  /* 054a*/
- 	ldl	rr4,rr2
+ 	ldl	rr4,_p2
  /* 121 */
  	ld	r6,@rr2
  	ld	@rr4,r6

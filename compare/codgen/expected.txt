@@ -217386,7 +217386,7 @@ step 3 codgen: exit=0
  	ldb	rl6,_gc
  	extsb	r6
  /* 060 */
- 	ldb	rl5,rl6
+ 	ldb	rl5,_gc
  /* 024 */
  	slab	rl5,#1
  /* 007 */
@@ -427202,7 +427202,7 @@ step 3 codgen: exit=0
  /* 105 */
  	dec	_p2,#2
  /* 060 */
- 	ld	r3,r2
+ 	ld	r3,_p2
  /* 122 */
  	ld	r4,@r2
  	ld	@r3,r4
