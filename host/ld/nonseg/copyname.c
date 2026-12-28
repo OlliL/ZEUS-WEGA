@@ -1,5 +1,5 @@
 
-#include <stdint.h>
+#include "ld.h"
 
 static char sccsid[] __attribute__((unused)) = "@[$]copyname.c\t1.3  05/26/84 22:23:00 - Zilog Inc";
 
@@ -44,30 +44,21 @@ void cp8c(char *from, char *to)
 	q = from;
 	t = to;
 	cnt = 0;
-	goto test0;
-body0:
-	cnt++;
-test0:
-	if (*f++)
-		goto body0;
+	while (*f++)
+		cnt++;
+	if (f - from > NAMEMAX + 1)
+		error(2, "name too long: %.40s...", from);
 	if (cnt <= 8)
 		unpack_run(q, t);
 	else {
+		cnt++;				/* the length counts its own byte */
 		*t++ = cnt | 0x80;
 		f--;
-		goto test1;
-body1:
-		*t++ = *q++;
-test1:
-		if (q < f)
-			goto body1;
+		while (q < f)
+			*t++ = *q++;
 		cnt -= 8;
-		goto test2;
-body2:
-		cnt -= 14;
-test2:
-		if (cnt > 0)
-			goto body2;
+		while (cnt > 0)
+			cnt -= 14;
 		while (cnt-- != 0)
 			*t++ = 0;
 	}

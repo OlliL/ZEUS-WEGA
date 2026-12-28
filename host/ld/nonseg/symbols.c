@@ -38,8 +38,7 @@ test:
 	return k;
 }
 
-/* ldrsym: define the linker symbol p with value v and type c; "Multiply defined" when it is defined already. x is not
-   used and not passed by the callers; the parameter order follows the frame of the original (sld ldrsym, Plexus
+/* ldrsym: define the linker symbol p with value v and type c; "Multiply defined" when it is defined already. (sld ldrsym, Plexus
    ldrsym; 0x2502..0x25a2 of /bin/ld) */
 void ldrsym(struct symbol *asp, int32_t v, char c)
 {
@@ -120,7 +119,7 @@ l2:
 		if (!flag)
 			break;
 		slot++;
-		if (slot >= hshtab + 2341)	/* the end of hshtab (the table `local` follows it in memory) */
+		if (slot >= &hshtab[NHASH])
 			slot = hshtab;
 	}
 	return slot;
@@ -156,7 +155,8 @@ int16_t enter(struct symbol **hp)
 	int16_t n;
 
 	if (*hp == 0) {
-		if (symindex >= 0x0923)
+		n = cursym.sname[0] & 0x80 ? ((cursym.sname[0] & 0x7f) + 5) / 14 : 0;	/* entries for a long name */
+		if (symindex + n >= NSYMB)
 			error(2, "Symbol table overflow");
 		symhash[symindex] = hp;
 		*hp = lastsym = sp = table16_entry(symindex++);
@@ -205,6 +205,7 @@ int16_t put_sym(struct buf *a, struct symbol *b)
 	register int16_t k;
 
 	p = b;
+	p->sxtra = 0;			/* the segment: none */
 	if (swapflg)
 		longswap(p);
 	mput(a, p, 14);
@@ -251,11 +252,11 @@ void warn_sym_redef(struct symbol *p, struct symbol *a)
 		return;
 	if (p != 0) {
 		c = p->stype;
-		if ((!c) & 0x20 || c == 0x20)
+		if ((c & 0x20) == 0 || c == 0x20)
 			return;
 	}
 	c = a->stype;
-	if ((!c) & 0x20 || c == 0x20)
+	if ((c & 0x20) == 0 || c == 0x20)
 		return;
 	s = a->sname;
 	if (*s & 0x80)
@@ -303,7 +304,7 @@ struct symbol *table16_entry(uint16_t x)
 {
 	if (x < 0x258)
 		return sym16 + x;
-	if (x > 0x923)
+	if (x > NSYMB)
 		error(2, "Symbol table overflow");
 	if (symtab == 0) {
 		/* 64 entries more: the continuation entries of a long name behind the last symbol */

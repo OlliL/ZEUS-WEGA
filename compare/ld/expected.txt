@@ -317,12 +317,12 @@ file 755 t
  0007d0  0000 0000 0432 2200 8a5f 5f63 6c65 616e  .....2"..__clean
  0007e0  7570 0000 0000 0000 0000 0000 0000 0000  up..............
  0007f0  04d8 2300 5f74 696f 6200 0000 0000 0232  ..#._tiob......2
- 000800  225f 5f5f 646f 7072 6e74 0000 03ac 2265  "___doprnt...."e
- 000810  5f5f 666c 7362 7566 0000 0450 2267 5f73  __flsbuf...P"g_s
+ 000800  2200 5f5f 646f 7072 6e74 0000 03ac 2200  ".__doprnt....".
+ 000810  5f5f 666c 7362 7566 0000 0450 2200 5f73  __flsbuf...P"._s
  000820  7472 6c65 6e00 0000 0594 2400 5f5f 7463  trlen.....$.__tc
- 000830  6f75 6e74 0000 03f2 2272 5f66 666c 7573  ount...."r_fflus
- 000840  6800 0000 0468 226f 5f77 7269 7465 0000  h....h"o_write..
- 000850  0000 0596 2474 5f5f 736f 6275 6600 0000  ....$t__sobuf...
+ 000830  6f75 6e74 0000 03f2 2200 5f66 666c 7573  ount...."._fflus
+ 000840  6800 0000 0468 2200 5f77 7269 7465 0000  h....h"._write..
+ 000850  0000 0596 2400 5f5f 736f 6275 6600 0000  ....$.__sobuf...
  000860  0478 2200 6365 7272 6f72 0000 0000 056a  .x".cerror.....j
  000870  2300 5f64 6576 6572 7200 0000 0568 2300  #._deverr....h#.
  000880  5f65 7272 6e6f 0000                      _errno..
@@ -1126,12 +1126,12 @@ file 755 t
  0006a0  008c 2200 5f64 3100 0000 0000 0000 0432  .."._d1........2
  0006b0  2200 8a5f 5f63 6c65 616e 7570 0000 0000  "..__cleanup....
  0006c0  0000 0000 0000 0000 0000 04d8 2300 5f74  ............#._t
- 0006d0  696f 6200 0000 0000 0232 225f 5f5f 646f  iob......2"___do
- 0006e0  7072 6e74 0000 03ac 2265 5f5f 666c 7362  prnt...."e__flsb
- 0006f0  7566 0000 0450 2267 5f73 7472 6c65 6e00  uf...P"g_strlen.
+ 0006d0  696f 6200 0000 0000 0232 2200 5f5f 646f  iob......2".__do
+ 0006e0  7072 6e74 0000 03ac 2200 5f5f 666c 7362  prnt....".__flsb
+ 0006f0  7566 0000 0450 2200 5f73 7472 6c65 6e00  uf...P"._strlen.
  000700  0000 0594 2400 5f5f 7463 6f75 6e74 0000  ....$.__tcount..
- 000710  03f2 2272 5f66 666c 7573 6800 0000 0468  .."r_fflush....h
- 000720  226f 5f77 7269 7465 0000 0000 0596 2474  "o_write......$t
+ 000710  03f2 2200 5f66 666c 7573 6800 0000 0468  .."._fflush....h
+ 000720  2200 5f77 7269 7465 0000 0000 0596 2400  "._write......$.
  000730  5f5f 736f 6275 6600 0000 0478 2200 6365  __sobuf....x".ce
  000740  7272 6f72 0000 0000 056a 2300 5f64 6576  rror.....j#._dev
  000750  6572 7200 0000 0568 2300 5f65 7272 6e6f  err....h#._errno
@@ -1286,12 +1286,12 @@ file 755 t
  000760  0000 0000 0432 2200 8a5f 5f63 6c65 616e  .....2"..__clean
  000770  7570 0000 0000 0000 0000 0000 0000 0000  up..............
  000780  04d8 2300 5f74 696f 6200 0000 0000 0232  ..#._tiob......2
- 000790  225f 5f5f 646f 7072 6e74 0000 03ac 2265  "___doprnt...."e
- 0007a0  5f5f 666c 7362 7566 0000 0450 2267 5f73  __flsbuf...P"g_s
+ 000790  2200 5f5f 646f 7072 6e74 0000 03ac 2200  ".__doprnt....".
+ 0007a0  5f5f 666c 7362 7566 0000 0450 2200 5f73  __flsbuf...P"._s
  0007b0  7472 6c65 6e00 0000 0594 2400 5f5f 7463  trlen.....$.__tc
- 0007c0  6f75 6e74 0000 03f2 2272 5f66 666c 7573  ount...."r_fflus
- 0007d0  6800 0000 0468 226f 5f77 7269 7465 0000  h....h"o_write..
- 0007e0  0000 0596 2474 5f5f 736f 6275 6600 0000  ....$t__sobuf...
+ 0007c0  6f75 6e74 0000 03f2 2200 5f66 666c 7573  ount...."._fflus
+ 0007d0  6800 0000 0468 2200 5f77 7269 7465 0000  h....h"._write..
+ 0007e0  0000 0596 2400 5f5f 736f 6275 6600 0000  ....$.__sobuf...
  0007f0  0478 2200 6365 7272 6f72 0000 0000 056a  .x".cerror.....j
  000800  2300 5f64 6576 6572 7200 0000 0568 2300  #._deverr....h#.
  000810  5f65 7272 6e6f 0000                      _errno..
@@ -1445,12 +1445,12 @@ file 755 t
  000760  0000 0000 0432 2200 8a5f 5f63 6c65 616e  .....2"..__clean
  000770  7570 0000 0000 0000 0000 0000 0000 0000  up..............
  000780  04d8 2300 5f74 696f 6200 0000 0000 0232  ..#._tiob......2
- 000790  225f 5f5f 646f 7072 6e74 0000 03ac 2265  "___doprnt...."e
- 0007a0  5f5f 666c 7362 7566 0000 0450 2267 5f73  __flsbuf...P"g_s
+ 000790  2200 5f5f 646f 7072 6e74 0000 03ac 2200  ".__doprnt....".
+ 0007a0  5f5f 666c 7362 7566 0000 0450 2200 5f73  __flsbuf...P"._s
  0007b0  7472 6c65 6e00 0000 0594 2400 5f5f 7463  trlen.....$.__tc
- 0007c0  6f75 6e74 0000 03f2 2272 5f66 666c 7573  ount...."r_fflus
- 0007d0  6800 0000 0468 226f 5f77 7269 7465 0000  h....h"o_write..
- 0007e0  0000 0596 2474 5f5f 736f 6275 6600 0000  ....$t__sobuf...
+ 0007c0  6f75 6e74 0000 03f2 2200 5f66 666c 7573  ount...."._fflus
+ 0007d0  6800 0000 0468 2200 5f77 7269 7465 0000  h....h"._write..
+ 0007e0  0000 0596 2400 5f5f 736f 6275 6600 0000  ....$.__sobuf...
  0007f0  0478 2200 6365 7272 6f72 0000 0000 056a  .x".cerror.....j
  000800  2300 5f64 6576 6572 7200 0000 0568 2300  #._deverr....h#.
  000810  5f65 7272 6e6f 0000                      _errno..
@@ -2025,12 +2025,12 @@ file 755 t
  000840  2200 5f64 3100 0000 0000 0000 0432 2200  "._d1........2".
  000850  8a5f 5f63 6c65 616e 7570 0000 0000 0000  .__cleanup......
  000860  0000 0000 0000 0000 0050 2300 5f74 696f  .........P#._tio
- 000870  6200 0000 0000 0232 225f 5f5f 646f 7072  b......2"___dopr
- 000880  6e74 0000 03ac 2265 5f5f 666c 7362 7566  nt...."e__flsbuf
- 000890  0000 0450 2267 5f73 7472 6c65 6e00 0000  ...P"g_strlen...
+ 000870  6200 0000 0000 0232 2200 5f5f 646f 7072  b......2".__dopr
+ 000880  6e74 0000 03ac 2200 5f5f 666c 7362 7566  nt....".__flsbuf
+ 000890  0000 0450 2200 5f73 7472 6c65 6e00 0000  ...P"._strlen...
  0008a0  010c 2400 5f5f 7463 6f75 6e74 0000 03f2  ..$.__tcount....
- 0008b0  2272 5f66 666c 7573 6800 0000 0468 226f  "r_fflush....h"o
- 0008c0  5f77 7269 7465 0000 0000 010e 2474 5f5f  _write......$t__
+ 0008b0  2200 5f66 666c 7573 6800 0000 0468 2200  "._fflush....h".
+ 0008c0  5f77 7269 7465 0000 0000 010e 2400 5f5f  _write......$.__
  0008d0  736f 6275 6600 0000 0478 2200 6365 7272  sobuf....x".cerr
  0008e0  6f72 0000 0000 00e2 2300 5f64 6576 6572  or......#._dever
  0008f0  7200 0000 00e0 2300 5f65 7272 6e6f 0000  r.....#._errno..
@@ -4256,137 +4256,137 @@ file 755 r3.o as given
 file 755 r4.o as given
 file 755 t
  000000  e707 0000 0560 0000 00e2 0010 02d8 0000  .....`..........
- 000010  9000 0001 0000 0000 0090 0000 047e 00e2  .............~..
+ 000010  8900 0001 0000 0000 0089 0000 047e 00e2  .............~..
  000020  00e2 0017 0000 0000 21f7 76f6 0002 a175  ........!.v....u
- 000030  a950 8155 8165 6f05 9560 5f00 9022 a127  .P.U.eo..`_..".'
- 000040  93f7 5f00 9098 97f0 7f01 abf7 1df6 6102  .._...........a.
- 000050  9578 6f02 9612 a173 5f00 9066 6f02 9566  .xo....s_..fo..f
- 000060  2107 948c 6106 9480 2105 9482 2104 9642  !...a...!...!..B
- 000070  2103 947e 2102 9560 5f00 909e 6102 9488  !..~!..`_...a...
+ 000030  a950 8155 8165 6f05 8e60 5f00 8922 a127  .P.U.eo..`_..".'
+ 000040  93f7 5f00 8998 97f0 7f01 abf7 1df6 6102  .._...........a.
+ 000050  8e78 6f02 8f12 a173 5f00 8966 6f02 8e66  .xo....s_..fo..f
+ 000060  2107 8d8c 6106 8d80 2105 8d82 2104 8f42  !...a...!...!..B
+ 000070  2103 8d7e 2102 8e60 5f00 899e 6102 8d88  !..~!..`_...a...
  000080  6ff2 0006 bd71 a121 1f10 a9f7 9e08 abf3  o....q.!........
- 000090  2ff7 6e0f 961b a173 b12a 5d02 9582 a176  /.n....s.*]....v
- 0000a0  5f00 908c 61f3 0000 4103 949c 8123 a132  _...a...A....#.2
+ 000090  2ff7 6e0f 8f1b a173 b12a 5d02 8e82 a176  /.n....s.*]....v
+ 0000a0  5f00 898c 61f3 0000 4103 8d9c 8123 a132  _...a...A....#.2
  0000b0  a9f3 9e08 abf3 2ff7 a970 a172 a9f3 9e08  ....../..p.r....
- 0000c0  5f00 9428 9e08 030f 0026 6ffe 0024 1cf9  _..(.....&o..$..
+ 0000c0  5f00 8d28 9e08 030f 0026 6ffe 0024 1cf9  _..(.....&o..$..
  0000d0  0205 6ff6 000c 6ff5 000e 6ff4 0010 6ff3  ..o...o...o...o.
  0000e0  0012 6ff2 0014 bde0 a1e2 81e2 76f3 0028  ..o.........v..(
  0000f0  76e4 0005 8144 76f5 000c 8123 8145 2132  v....Dv....#.E!2
  000100  2f52 a9e0 0b0e 0006 e1ef 76f6 000c 61f7  /R........v...a.
- 000110  000a 2105 94cc 5f00 9228 6102 94d0 0702  ..!..._..(a.....
+ 000110  000a 2105 8dcc 5f00 8b28 6102 8dd0 0702  ..!..._..(a.....
  000120  0001 61fe 0024 010f 0026 9e08 030f 002c  ..a..$...&.....,
  000130  6ffe 002a 1cf9 0403 bde0 61f3 0002 b12a  o..*......a....*
  000140  54f6 0004 9244 9a24 76f4 0008 81e4 605a  T....D.$v.....`Z
- 000150  949e 2e4a a9e0 61f3 0002 b12a 54f6 0004  ...J..a....*T...
+ 000150  8d9e 2e4a a9e0 61f3 0002 b12a 54f6 0004  ...J..a....*T...
  000160  9244 9a24 5df6 0004 9c68 e60c e8e6 abe0  .D.$]....h......
  000170  76f7 0008 81e7 207e a0ef b170 61f6 0000  v..... ~...pa...
- 000180  5f00 93a2 0b0e 0000 eaf2 61fe 002a 010f  _.........a..*..
- 000190  002c 9e08 abf9 6ffe 0008 6102 963e 4302  .,....o...a..>C.
- 0001a0  963c b329 ffff a12e 0b02 0005 e906 0702  .<.)............
+ 000180  5f00 8ca2 0b0e 0000 eaf2 61fe 002a 010f  _.........a..*..
+ 000190  002c 9e08 abf9 6ffe 0008 6102 8f3e 4302  .,....o...a..>C.
+ 0001a0  8f3c b329 ffff a12e 0b02 0005 e906 0702  .<.)............
  0001b0  0001 0b02 0001 e601 a9e0 76e2 0001 0b02  ..........v.....
- 0001c0  0005 e91f 76e3 0001 8133 6104 963c 8134  ....v....3a..<.4
+ 0001c0  0005 e91f 76e3 0001 8133 6104 8f3c 8134  ....v....3a..<.4
  0001d0  2143 a135 b14a b34d 0010 a1e3 81e3 6106  !C.5.J.M......a.
- 0001e0  963c 8136 2163 bd60 a137 8564 8535 5df4  .<.6!c.`.7.d.5].
- 0001f0  0000 a1e3 81e3 4103 963c a933 6f03 963e  ......A..<.3o..>
+ 0001e0  8f3c 8136 2163 bd60 a137 8564 8535 5df4  .<.6!c.`.7.d.5].
+ 0001f0  0000 a1e3 81e3 4103 8f3c a933 6f03 8f3e  ......A..<.3o..>
  000200  e821 0b0e 0005 e901 bde5 a1e2 81e2 6103  .!............a.
- 000210  963c 8123 2132 a125 b14a b34d 0010 76e2  .<.#!2.%.J.M..v.
- 000220  0001 8122 6103 963c 8123 2132 bd60 8564  ..."a..<.#!2.`.d
- 000230  8525 5df4 0000 a1e2 81e2 4102 963c a923  .%].......A..<.#
- 000240  6f02 963e 54f2 0000 61fe 0008 a9f9 9e08  o..>T...a.......
+ 000210  8f3c 8123 2132 a125 b14a b34d 0010 76e2  .<.#!2.%.J.M..v.
+ 000220  0001 8122 6103 8f3c 8123 2132 bd60 8564  ..."a..<.#!2.`.d
+ 000230  8525 5df4 0000 a1e2 81e2 4102 8f3c a923  .%].......A..<.#
+ 000240  6f02 8f3e 54f2 0000 61fe 0008 a9f9 9e08  o..>T...a.......
  000250  030f 0014 5cf9 0c02 000e 1cf9 0501 a17e  ....\..........~
- 000260  6f06 963e 6f06 963c 5e08 9386 a1d7 61f6  o..>o..<^.....a.
- 000270  0000 5f00 93a2 5e08 9386 0b0d 0025 eef6  .._...^......%..
+ 000260  6f06 8f3e 6f06 8f3c 5e08 8c86 a1d7 61f6  o..>o..<^.....a.
+ 000270  0000 5f00 8ca2 5e08 8c86 0b0d 0025 eef6  .._...^......%..
  000280  4df8 0006 bdc0 e80f 0ce1 3939 ea0f 61f3  M.........99..a.
  000290  0006 1902 000a 20ea b120 8123 0303 0030  ...... .. .#...0
  0002a0  6ff3 0006 a9e0 0ce1 3030 e9ee 0ce1 6c6c  o.......00....ll
  0002b0  ee02 a9c0 a9e0 20eb b130 a13d a132 a9e0  ...... ..0.=.2..
- 0002c0  2103 94b0 2104 0007 bb34 0426 eecf 8144  !...!....4.&...D
- 0002d0  8d42 6142 94ca 1e28 8dc4 e604 d0a5 5df2  .BaB...(......].
- 0002e0  0008 e812 0b0d 0064 ee06 6102 963e 2123  .......d..a..>!#
- 0002f0  a135 b14a e805 6102 963e 2123 bd40 a135  .5.J..a..>!#.@.5
- 000300  5df4 0008 6901 963e 0b0d 0064 ee11 54f2  ]...i..>...d..T.
+ 0002c0  2103 8db0 2104 0007 bb34 0426 eecf 8144  !...!....4.&...D
+ 0002d0  8d42 6142 8dca 1e28 8dc4 e604 d0a5 5df2  .BaB...(......].
+ 0002e0  0008 e812 0b0d 0064 ee06 6102 8f3e 2123  .......d..a..>!#
+ 0002f0  a135 b14a e805 6102 8f3e 2123 bd40 a135  .5.J..a..>!#.@.5
+ 000300  5df4 0008 6901 8f3e 0b0d 0064 ee11 54f2  ]...i..>...d..T.
  000310  0008 1002 0000 0000 e90b 2107 002d 61f6  ..........!..-a.
- 000320  0000 5f00 93a2 9222 52f2 0008 5df2 0008  .._...."R...]...
+ 000320  0000 5f00 8ca2 9222 52f2 0008 5df2 0008  .._...."R...]...
  000330  0b0d 0078 ee03 2105 0010 e806 0b0d 006f  ...x..!........o
  000340  ee02 bd58 e801 bd5a 54f6 0008 61f4 0000  ...X...ZT...a...
- 000350  d113 e82d 6107 963e 6901 963e 2176 a167  ...-a..>i..>!v.g
- 000360  e886 6102 963e 2123 6ff3 000c 6901 963e  ..a..>!#o...i..>
- 000370  a137 5f00 9446 a12d e807 2107 0020 61f6  .7_..F.-..!.. a.
- 000380  0000 5f00 93a2 a9d0 4bfd 0006 e1f6 e80b  .._.....K.......
+ 000350  d113 e82d 6107 8f3e 6901 8f3e 2176 a167  ...-a..>i..>!v.g
+ 000360  e886 6102 8f3e 2123 6ff3 000c 6901 8f3e  ..a..>!#o...i..>
+ 000370  a137 5f00 8d46 a12d e807 2107 0020 61f6  .7_..F.-..!.. a.
+ 000380  0000 5f00 8ca2 a9d0 4bfd 0006 e1f6 e80b  .._.....K.......
  000390  61f7 000c 69f0 000c 207b a0bf b170 61f6  a...i... {...pa.
- 0003a0  0000 5f00 93a2 61f2 000c 0c24 eef1 a1e2  .._...a....$....
- 0003b0  a9e0 202b b130 a13d 8d34 5e0e 9252 5cf1  .. +.0.=.4^..R\.
+ 0003a0  0000 5f00 8ca2 61f2 000c 0c24 eef1 a1e2  .._...a....$....
+ 0003b0  a9e0 202b b130 a13d 8d34 5e0e 8b52 5cf1  .. +.0.=.4^..R\.
  0003c0  0c02 000e 010f 0014 9e08 abf7 6ffe 0006  ............o...
  0003d0  6ff7 0002 a16e 61e6 0002 76e2 0008 8162  o....na...v....b
- 0003e0  2e2f 69e0 0002 6900 958a 4de1 0002 0040  ./i...i...M....@
+ 0003e0  2e2f 69e0 0002 6900 8e8a 4de1 0002 0040  ./i...i...M....@
  0003f0  e606 0b07 000a ee06 67e1 0004 e603 a1e7  ........g.......
  000400  dff9 e802 61f2 0002 61fe 0006 a9f7 9e08  ....a...a.......
  000410  abf7 5cf9 0d01 0004 a17e 61ed 0002 4de8  ..\......~a...M.
- 000420  0002 6900 9640 8dd4 e60d 76e6 0008 21e7  ..i..@....v...!.
- 000430  a1d5 5f00 945e 8b2d e605 65e0 0004 2102  .._..^.-..e...!.
+ 000420  0002 6900 8f40 8dd4 e60d 76e6 0008 21e7  ..i..@....v...!.
+ 000430  a1d5 5f00 8d5e 8b2d e605 65e0 0004 2102  .._..^.-..e...!.
  000440  ffff e801 8322 5cf1 0d01 0004 a9f7 9e08  ....."\.........
- 000450  abf1 2ffe 210e 94cc e804 a1e7 d027 010e  ../.!........'..
- 000460  0048 0b0e 955c e7f9 21fe a9f1 9e08 abf7  .H...\..!.......
+ 000450  abf1 2ffe 210e 8dcc e804 a1e7 d027 010e  ../.!........'..
+ 000460  0048 0b0e 8e5c e7f9 21fe a9f1 9e08 abf7  .H...\..!.......
  000470  a171 bd30 e801 a930 a112 a910 0c24 eefb  .q.0...0.....$..
  000480  a132 a9f7 9e08 a170 a161 a152 7f04 a142  .2.....p.a.R...B
- 000490  9e0f 5e08 946e 6f02 955c 6f05 955e 1402  ..^..no..\o..^..
+ 000490  9e0f 5e08 8d6e 6f02 8e5c 6f05 8e5e 1402  ..^..no..\o..^..
  0004a0  ffff ffff 9e08 0000 0005 6865 6c6c 6f00  ..........hello.
- 0004b0  9066 9562 2564 2025 7320 2578 2025 7820  .f.b%d %s %x %x 
+ 0004b0  8966 8e62 2564 2025 7320 2578 2025 7820  .f.b%d %s %x %x 
  0004c0  2578 0a00 0007 3031 3233 3435 3637 3839  %x....0123456789
  0004d0  6162 6364 6566 0000 0000 0063 0064 006f  abcdef.....c.d.o
- 0004e0  0073 0075 0078 9396 932c 92b0 92b0 933a  .s.u.x...,.....:
- 0004f0  92b0 92b0 0001 0000 0000 0000 0000 0000  ................
+ 0004e0  0073 0075 0078 8c96 8c2c 8bb0 8bb0 8c3a  .s.u.x...,.....:
+ 0004f0  8bb0 8bb0 0001 0000 0000 0000 0000 0000  ................
  000500  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
  000530  0000 0000 0000 0000 0000 0000 0002 0000  ................
  000540  0002 0000 0000 0000 0000 0000 0000 0000  ................
  000550  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
- 000580  0000 0000 0000 0000 0000 9000 1f00 6372  ..............cr
+ 000580  0000 0000 0000 0000 0000 8900 1f00 6372  ..............cr
  000590  7430 2e6f 0000 0000 0000 1e00 6d63 7274  t0.o........mcrt
  0005a0  305f 7000 0000 0000 1e00 6d63 7274 305f  0_p.......mcrt0_
- 0005b0  6400 0000 9022 1f00 612e 6f00 0000 0000  d...."..a.o.....
- 0005c0  0000 9066 1f00 622e 6f00 0000 0000 0000  ...f..b.o.......
- 0005d0  908c 1f00 752e 6f00 0000 0000 0000 9098  ....u.o.........
- 0005e0  1f00 6361 6c6c 6578 2e6f 0000 909e 1f00  ..callex.o......
- 0005f0  7072 696e 7466 2e6f 0000 9104 1f00 646f  printf.o......do
- 000600  7072 6e74 2e6f 0000 93a2 1f00 666c 7362  prnt.o......flsb
- 000610  7566 2e6f 0000 9446 1f00 6461 7461 2e6f  uf.o...F..data.o
- 000620  0000 0000 9446 1f00 7374 726c 656e 2e6f  .....F..strlen.o
- 000630  0000 945e 1f00 7772 6974 652e 6f00 0000  ...^..write.o...
+ 0005b0  6400 0000 8922 1f00 612e 6f00 0000 0000  d...."..a.o.....
+ 0005c0  0000 8966 1f00 622e 6f00 0000 0000 0000  ...f..b.o.......
+ 0005d0  898c 1f00 752e 6f00 0000 0000 0000 8998  ....u.o.........
+ 0005e0  1f00 6361 6c6c 6578 2e6f 0000 899e 1f00  ..callex.o......
+ 0005f0  7072 696e 7466 2e6f 0000 8a04 1f00 646f  printf.o......do
+ 000600  7072 6e74 2e6f 0000 8ca2 1f00 666c 7362  prnt.o......flsb
+ 000610  7566 2e6f 0000 8d46 1f00 6461 7461 2e6f  uf.o...F..data.o
+ 000620  0000 0000 8d46 1f00 7374 726c 656e 2e6f  .....F..strlen.o
+ 000630  0000 8d5e 1f00 7772 6974 652e 6f00 0000  ...^..write.o...
  000640  0000 1e00 6d77 7269 7465 5f70 0000 0000  ....mwrite_p....
- 000650  1e00 6d77 7269 7465 5f64 0000 946e 1f00  ..mwrite_d...n..
+ 000650  1e00 6d77 7269 7465 5f64 0000 8d6e 1f00  ..mwrite_d...n..
  000660  6365 7272 6f72 2e6f 0000 0000 1e00 8a6d  cerror.o.......m
  000670  6365 7272 6f72 5f70 0000 0000 0000 0000  cerror_p........
  000680  0000 0000 0000 0000 1e00 8a6d 6365 7272  ...........mcerr
  000690  6f72 5f64 0000 0000 0000 0000 0000 0000  or_d............
- 0006a0  0000 9098 2200 5f5f 6361 6c6c 6578 0000  ....".__callex..
- 0006b0  9000 2200 7374 6172 7400 0000 0000 9560  ..".start......`
- 0006c0  2400 5f65 6e76 6972 6f6e 0000 9022 2200  $._environ..."".
- 0006d0  5f6d 6169 6e00 0000 0000 9562 2400 5f67  _main......b$._g
- 0006e0  636f 6d31 0000 0000 9564 2400 5f67 636f  com1.....d$._gco
- 0006f0  6d32 0000 0000 9480 2300 5f67 696e 6974  m2......#._ginit
- 000700  0000 0000 9482 2300 5f67 7374 7200 0000  ......#._gstr...
- 000710  0000 9488 2300 5f66 7000 0000 0000 0000  ....#._fp.......
- 000720  9066 2200 5f62 3100 0000 0000 0000 948a  .f"._b1.........
- 000730  2300 5f70 7472 0000 0000 0000 9578 2400  #._ptr.......x$.
- 000740  5f62 6300 0000 0000 0000 9642 2400 5f65  _bc........B$._e
- 000750  6e64 0000 0000 0000 947e 2200 5f65 7465  nd.......~"._ete
- 000760  7874 0000 0000 9560 2300 5f65 6461 7461  xt.....`#._edata
- 000770  0000 0000 909e 2200 5f70 7269 6e74 6600  ......"._printf.
- 000780  0000 957a 2400 5f6c 636f 6d00 0000 0000  ...z$._lcom.....
- 000790  949c 2300 5f62 6461 7400 0000 0000 908c  ..#._bdat.......
- 0007a0  2200 5f75 6e64 6566 5f66 0000 9428 2200  "._undef_f...(".
+ 0006a0  0000 8998 2200 5f5f 6361 6c6c 6578 0000  ....".__callex..
+ 0006b0  8900 2200 7374 6172 7400 0000 0000 8e60  ..".start......`
+ 0006c0  2400 5f65 6e76 6972 6f6e 0000 8922 2200  $._environ..."".
+ 0006d0  5f6d 6169 6e00 0000 0000 8e62 2400 5f67  _main......b$._g
+ 0006e0  636f 6d31 0000 0000 8e64 2400 5f67 636f  com1.....d$._gco
+ 0006f0  6d32 0000 0000 8d80 2300 5f67 696e 6974  m2......#._ginit
+ 000700  0000 0000 8d82 2300 5f67 7374 7200 0000  ......#._gstr...
+ 000710  0000 8d88 2300 5f66 7000 0000 0000 0000  ....#._fp.......
+ 000720  8966 2200 5f62 3100 0000 0000 0000 8d8a  .f"._b1.........
+ 000730  2300 5f70 7472 0000 0000 0000 8e78 2400  #._ptr.......x$.
+ 000740  5f62 6300 0000 0000 0000 8f42 2400 5f65  _bc........B$._e
+ 000750  6e64 0000 0000 0000 8d7e 2200 5f65 7465  nd.......~"._ete
+ 000760  7874 0000 0000 8e60 2300 5f65 6461 7461  xt.....`#._edata
+ 000770  0000 0000 899e 2200 5f70 7269 6e74 6600  ......"._printf.
+ 000780  0000 8e7a 2400 5f6c 636f 6d00 0000 0000  ...z$._lcom.....
+ 000790  8d9c 2300 5f62 6461 7400 0000 0000 898c  ..#._bdat.......
+ 0007a0  2200 5f75 6e64 6566 5f66 0000 8d28 2200  "._undef_f...(".
  0007b0  8a5f 5f63 6c65 616e 7570 0000 0000 0000  .__cleanup......
- 0007c0  0000 0000 0000 0000 94cc 2300 5f74 696f  ..........#._tio
- 0007d0  6200 0000 0000 9228 2200 5f5f 646f 7072  b......(".__dopr
- 0007e0  6e74 0000 93a2 2200 5f5f 666c 7362 7566  nt....".__flsbuf
- 0007f0  0000 9446 2200 5f73 7472 6c65 6e00 0000  ...F"._strlen...
- 000800  958a 2400 5f5f 7463 6f75 6e74 0000 93e8  ..$.__tcount....
- 000810  2200 5f66 666c 7573 6800 0000 945e 2200  "._fflush....^".
- 000820  5f77 7269 7465 0000 0000 958c 2400 5f5f  _write......$.__
- 000830  736f 6275 6600 0000 946e 2200 6365 7272  sobuf....n".cerr
- 000840  6f72 0000 0000 955e 2300 5f64 6576 6572  or.....^#._dever
- 000850  7200 0000 955c 2300 5f65 7272 6e6f 0000  r....\#._errno..
+ 0007c0  0000 0000 0000 0000 8dcc 2300 5f74 696f  ..........#._tio
+ 0007d0  6200 0000 0000 8b28 2200 5f5f 646f 7072  b......(".__dopr
+ 0007e0  6e74 0000 8ca2 2200 5f5f 666c 7362 7566  nt....".__flsbuf
+ 0007f0  0000 8d46 2200 5f73 7472 6c65 6e00 0000  ...F"._strlen...
+ 000800  8e8a 2400 5f5f 7463 6f75 6e74 0000 8ce8  ..$.__tcount....
+ 000810  2200 5f66 666c 7573 6800 0000 8d5e 2200  "._fflush....^".
+ 000820  5f77 7269 7465 0000 0000 8e8c 2400 5f5f  _write......$.__
+ 000830  736f 6275 6600 0000 8d6e 2200 6365 7272  sobuf....n".cerr
+ 000840  6f72 0000 0000 8e5e 2300 5f64 6576 6572  or.....^#._dever
+ 000850  7200 0000 8e5c 2300 5f65 7272 6e6f 0000  r....\#._errno..
 file 644 u.c as given
 file 644 u.o as given
 == f032
@@ -4962,11 +4962,11 @@ file 755 r3.o as given
 file 755 r4.o as given
 file 755 t
  000000  e707 0000 000c 0000 0000 0010 002a 0000  .............*..
- 000010  2000 0001 0000 0000 0020 0000 000a 0002   ........ ......
- 000020  0000 0017 0000 0000 abf1 6102 200a a9f1  ..........a. ...
- 000030  9e08 0009 0000 2000 1f00 642e 6f00 0000  ...... ...d.o...
- 000040  0000 0000 200a 2300 5f62 6300 0000 0000  .... .#._bc.....
- 000050  0000 2000 2200 5f64 3100 0000 0000       .. ."._d1.....
+ 000010  1f00 0001 0000 0000 001f 0000 000a 0002  ................
+ 000020  0000 0017 0000 0000 abf1 6102 1f0a a9f1  ..........a.....
+ 000030  9e08 0009 0000 1f00 1f00 642e 6f00 0000  ..........d.o...
+ 000040  0000 0000 1f0a 2300 5f62 6300 0000 0000  ......#._bc.....
+ 000050  0000 1f00 2200 5f64 3100 0000 0000       ...."._d1.....
 file 644 u.c as given
 file 644 u.o as given
 == f037
@@ -5272,7 +5272,9 @@ file 644 u.c as given
 file 644 u.o as given
 == f046
 host 0: exit=0
-step 1 ld: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: -t abc: bad address
 host 2: exit=0
 file 644 a.c as given
 file 644 a.o as given
@@ -5299,13 +5301,6 @@ file 755 r1.o as given
 file 755 r2.o as given
 file 755 r3.o as given
 file 755 r4.o as given
-file 755 t
- 000000  e707 0000 000c 0000 0000 0010 002a 0000  .............*..
- 000010  0000 0001 0000 0000 0000 0000 000a 0002  ................
- 000020  0000 0017 0000 0000 abf1 6102 000a a9f1  ..........a.....
- 000030  9e08 0009 0000 0000 1f00 642e 6f00 0000  ..........d.o...
- 000040  0000 0000 000a 2300 5f62 6300 0000 0000  ......#._bc.....
- 000050  0000 0000 2200 5f64 3100 0000 0000       ...."._d1.....
 file 644 u.c as given
 file 644 u.o as given
 == f047
@@ -5405,11 +5400,11 @@ file 755 r3.o as given
 file 755 r4.o as given
 file 755 t
  000000  e707 0000 000c 0000 0000 0010 002a 0000  .............*..
- 000010  0e00 0001 0000 0000 000e 0000 000a 0002  ................
- 000020  0000 0017 0000 0000 abf1 6102 0e0a a9f1  ..........a.....
- 000030  9e08 0009 0000 0e00 1f00 642e 6f00 0000  ..........d.o...
- 000040  0000 0000 0e0a 2300 5f62 6300 0000 0000  ......#._bc.....
- 000050  0000 0e00 2200 5f64 3100 0000 0000       ...."._d1.....
+ 000010  0d00 0001 0000 0000 000d 0000 000a 0002  ................
+ 000020  0000 0017 0000 0000 abf1 6102 0d0a a9f1  ..........a.....
+ 000030  9e08 0009 0000 0d00 1f00 642e 6f00 0000  ..........d.o...
+ 000040  0000 0000 0d0a 2300 5f62 6300 0000 0000  ......#._bc.....
+ 000050  0000 0d00 2200 5f64 3100 0000 0000       ...."._d1.....
 file 644 u.c as given
 file 644 u.o as given
 == f050
@@ -5443,11 +5438,11 @@ file 755 r3.o as given
 file 755 r4.o as given
 file 755 t
  000000  e707 0000 000c 0000 0000 0010 002a 0000  .............*..
- 000010  1000 0001 0000 0000 0010 0000 000a 0002  ................
- 000020  0000 0017 0000 0000 abf1 6102 100a a9f1  ..........a.....
- 000030  9e08 0009 0000 1000 1f00 642e 6f00 0000  ..........d.o...
- 000040  0000 0000 100a 2300 5f62 6300 0000 0000  ......#._bc.....
- 000050  0000 1000 2200 5f64 3100 0000 0000       ...."._d1.....
+ 000010  0f00 0001 0000 0000 000f 0000 000a 0002  ................
+ 000020  0000 0017 0000 0000 abf1 6102 0f0a a9f1  ..........a.....
+ 000030  9e08 0009 0000 0f00 1f00 642e 6f00 0000  ..........d.o...
+ 000040  0000 0000 0f0a 2300 5f62 6300 0000 0000  ......#._bc.....
+ 000050  0000 0f00 2200 5f64 3100 0000 0000       ...."._d1.....
 file 644 u.c as given
 file 644 u.o as given
 == f051
@@ -6164,6 +6159,619 @@ file 755 t
  000230  6f00 0000 0000 0000 0200 2300 5f62 6300  o.........#._bc.
  000240  0000 0000 0000 0100 2200 5f64 3100 0000  ........"._d1...
  000250  0000                                     ..
+file 644 u.c as given
+file 644 u.o as given
+== m000
+host 0: exit=0
+step 1 ld: exit=0
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 755 t
+ 000000  e707 0000 0064 0000 003a 0010 0126 0000  .....d...:...&..
+ 000010  0000 0001 0000 0000 0000 0000 004e 0016  .............N..
+ 000020  003a 0007 0000 0000 abf1 6102 0066 4102  .:........a..fA.
+ 000030  0064 a9f1 9e08 abf1 6102 0060 4102 006a  .d......a..`A..j
+ 000040  a9f1 9e08 abf3 2ff7 6e0f 007d a173 b12a  ....../.n..}.s.*
+ 000050  5d02 0074 a176 5f00 0042 61f3 0000 4103  ]..t.v_..Ba...A.
+ 000060  0062 8123 a132 a9f3 9e08 abf3 2ff7 a970  .b.#.2....../..p
+ 000070  a172 a9f3 9e08 3ff8 0000 0000 0000 005a  .r....?........Z
+ 000080  005d 6162 0063 6400 0003 0007 0000 0000  .]ab.cd.........
+ 000090  1f00 632e 6f00 0000 0000 0000 001c 1f00  ..c.o...........
+ 0000a0  622e 6f00 0000 0000 0000 0042 1f00 752e  b.o........B..u.
+ 0000b0  6f00 0000 0000 0000 0060 2300 aa5f 615f  o........`#.._a_
+ 0000c0  7665 7279 5f6c 6f6e 675f 7379 6d62 6f6c  very_long_symbol
+ 0000d0  5f6e 616d 655f 6865 7265 5f66 6f72 5f74  _name_here_for_t
+ 0000e0  6573 7469 6e67 0000 0000 0000 0000 0000  esting..........
+ 0000f0  0064 2400 5f67 636f 6d31 0000 0000 004e  .d$._gcom1.....N
+ 000100  2300 5f64 6400 0000 0000 0000 0056 2300  #._dd........V#.
+ 000110  5f6e 616d 6573 0000 0000 0000 2200 5f63  _names......"._c
+ 000120  3100 0000 0000 0000 0066 2400 5f62 6300  1........f$._bc.
+ 000130  0000 0000 0000 0068 2400 b05f 616e 6f74  .......h$.._anot
+ 000140  6865 725f 6578 7472 656d 656c 795f 6c6f  her_extremely_lo
+ 000150  6e67 5f67 6c6f 6261 6c5f 6e61 6d65 5f74  ng_global_name_t
+ 000160  7765 6e74 795f 6e69 6e65 0000 0000 000e  wenty_nine......
+ 000170  2200 5f63 3200 0000 0000 0000 006c 2400  "._c2........l$.
+ 000180  5f6c 636f 6d00 0000 0000 0062 2300 5f62  _lcom......b#._b
+ 000190  6461 7400 0000 0000 001c 2200 5f62 3100  dat......."._b1.
+ 0001a0  0000 0000 0000 0042 2200 5f75 6e64 6566  .......B"._undef
+ 0001b0  5f66                                     _f
+file 644 u.c as given
+file 644 u.o as given
+== m001
+host 0: exit=0
+step 1 ld: exit=1
+ -- stderr
+ ld: Entry point not in text
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m002
+host 0: exit=0
+step 1 ld: exit=1
+ -- stderr
+ Undefined:
+ _a_name_that_nothing_defines
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m003
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: name too long: _nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m004
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: /z/bin/lib/libabcdefghi.a: cannot open
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m005
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: /z/bin/lib/libabcdefghij.a: cannot open
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m006
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: /z/bin/lib/libabcdefghijk.a: cannot open
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m007
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: -lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: library name too long
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m008
+host 0: exit=0
+step 1 ld: exit=0
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 755 l.out
+ 000000  e707 0000 000c 0000 0000 0010 002a 0000  .............*..
+ 000010  0000 0001 0000 0000 0000 0000 000a 0002  ................
+ 000020  0000 0007 0000 0000 abf1 6102 000a a9f1  ..........a.....
+ 000030  9e08 0009 0000 0000 1f00 642e 6f00 0000  ..........d.o...
+ 000040  0000 0000 000a 2300 5f62 6300 0000 0000  ......#._bc.....
+ 000050  0000 0000 2200 5f64 3100 0000 0000       ...."._d1.....
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m009
+host 0: exit=0
+step 1 ld: exit=0
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 755 a.out
+ 000000  e707 0000 000c 0000 0000 0010 002a 0000  .............*..
+ 000010  0000 0001 0000 0000 0000 0000 000a 0002  ................
+ 000020  0000 0007 0000 0000 abf1 6102 000a a9f1  ..........a.....
+ 000030  9e08 0009 0000 0000 1f00 642e 6f00 0000  ..........d.o...
+ 000040  0000 0000 000a 2300 5f62 6300 0000 0000  ......#._bc.....
+ 000050  0000 0000 2200 5f64 3100 0000 0000       ...."._d1.....
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m010
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: -t 08: bad address
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m011
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: -t 70000: bad address
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m012
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: -t -5: bad address
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m013
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: -t 0xfffg: bad address
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m014
+host 0: exit=0
+step 1 ld: exit=4
+ -- stderr
+ ld: -v: bad flag
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 644 u.c as given
+file 644 u.o as given
+== m015
+host 0: exit=0
+step 1 ld: exit=0
+ -- stderr
+ ld: -b?:warning, ? top or bottom rounded to 0x0
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
+file 755 t
+ 000000  e707 0000 000c 0000 0000 0010 002a 0000  .............*..
+ 000010  0000 0001 0000 0000 0000 0000 000a 0002  ................
+ 000020  0000 0017 0000 0000 abf1 6102 000a a9f1  ..........a.....
+ 000030  9e08 0009 0000 0000 1f00 642e 6f00 0000  ..........d.o...
+ 000040  0000 0000 000a 2300 5f62 6300 0000 0000  ......#._bc.....
+ 000050  0000 0000 2200 5f64 3100 0000 0000       ...."._d1.....
+file 644 u.c as given
+file 644 u.o as given
+== m016
+host 0: exit=0
+step 1 ld: exit=1
+ -- stderr
+ ld: text area wrap around
+ __doprnt /lib/libc.a(doprnt.o): - Multiply defined
+ __flsbuf /lib/libc.a(flsbuf.o): - Multiply defined
+ _fflush	 /lib/libc.a(flsbuf.o): - Multiply defined
+ __cleanup /lib/libc.a(flsbuf.o): - Multiply defined
+ _strlen	 /lib/libc.a(strlen.o): - Multiply defined
+ _write	 /lib/libc.a(write.o): - Multiply defined
+ cerror	 /lib/libc.a(cerror.o): - Multiply defined
+host 2: exit=0
+file 644 a.c as given
+file 644 a.o as given
+file 644 a2.c as given
+file 644 a2.o as given
+file 644 b.c as given
+file 644 b.o as given
+file 644 c.c as given
+file 644 c.o as given
+file 644 d.c as given
+file 644 d.o as given
+file 644 e.c as given
+file 644 e.o as given
+file 644 f.c as given
+file 644 f.o as given
+file 644 lc.a as given
+file 644 lcr.a as given
+file 644 librx.a as given
+file 644 libs1.a as given
+file 644 libs2.a as given
+file 644 libx.a as given
+file 644 liby.a as given
+file 755 r1.o as given
+file 755 r2.o as given
+file 755 r3.o as given
+file 755 r4.o as given
 file 644 u.c as given
 file 644 u.o as given
 == r071
@@ -6951,11 +7559,11 @@ file 755 t
  000400  0000 0000 0022 2200 5f75 6e64 6566 5f66  .....""._undef_f
  000410  0000 00ba 2200 8a5f 5f63 6c65 616e 7570  ...."..__cleanup
  000420  0000 0000 0000 0000 0000 0000 0000 0034  ...............4
- 000430  2265 5f5f 666c 7362 7566 0000 0002 2067  "e__flsbuf.... g
+ 000430  2200 5f5f 666c 7362 7566 0000 0002 2000  ".__flsbuf.... .
  000440  5f5f 7463 6f75 6e74 0000 007a 2200 5f66  __tcount...z"._f
- 000450  666c 7573 6800 0000 00d8 2272 5f77 7269  flush....."r_wri
- 000460  7465 0000 0000 0120 236f 5f74 696f 6200  te..... #o_tiob.
- 000470  0000 0000 0080 2074 5f5f 736f 6275 6600  ...... t__sobuf.
+ 000450  666c 7573 6800 0000 00d8 2200 5f77 7269  flush....."._wri
+ 000460  7465 0000 0000 0120 2300 5f74 696f 6200  te..... #._tiob.
+ 000470  0000 0000 0080 2000 5f5f 736f 6275 6600  ...... .__sobuf.
  000480  0000 00e8 2200 6365 7272 6f72 0000 0000  ....".cerror....
  000490  01b2 2300 5f64 6576 6572 7200 0000 01b0  ..#._deverr.....
  0004a0  2300 5f65 7272 6e6f 0000 0000 01b4 2300  #._errno......#.
@@ -7308,12 +7916,12 @@ file 755 t
  000250  5f67 696e 6974 0000 0000 00a6 2300 5f67  _ginit......#._g
  000260  7374 7200 0000 0000 00ac 2300 5f66 7000  str.......#._fp.
  000270  0000 0000 0000 0072 2200 5f62 3100 0000  .......r"._b1...
- 000280  0000 0000 00ae 235f 5f70 7472 0000 0000  ......#__ptr....
- 000290  0000 00c2 2365 5f62 6300 0000 0000 0000  ....#e_bc.......
- 0002a0  0000 2067 5f65 6e64 0000 0000 0000 0000  .. g_end........
- 0002b0  2000 5f65 7465 7874 0000 0000 0000 2072   ._etext...... r
- 0002c0  5f65 6461 7461 0000 0000 0000 206f 5f70  _edata...... o_p
- 0002d0  7269 6e74 6600 0000 0066 2274 5f75 6e64  rintf....f"t_und
+ 000280  0000 0000 00ae 2300 5f70 7472 0000 0000  ......#._ptr....
+ 000290  0000 00c2 2300 5f62 6300 0000 0000 0000  ....#._bc.......
+ 0002a0  0000 2000 5f65 6e64 0000 0000 0000 0000  .. ._end........
+ 0002b0  2000 5f65 7465 7874 0000 0000 0000 2000   ._etext...... .
+ 0002c0  5f65 6461 7461 0000 0000 0000 2000 5f70  _edata...... ._p
+ 0002d0  7269 6e74 6600 0000 0066 2200 5f75 6e64  rintf....f"._und
  0002e0  6566 5f66 0000 0010 2000 5f6c 636f 6d00  ef_f.... ._lcom.
  0002f0  0000 0000 00c0 2300 5f62 6461 7400 0000  ......#._bdat...
  000300  0000 0098 2200 5f64 3100 0000 0000       ...."._d1.....
@@ -9906,16 +10514,16 @@ file 755 t
  000700  636f 6d00 0000 0000 0000 2300 5f62 6461  com.......#._bda
  000710  7400 0000 0000 0000 2200 5f62 3100 0000  t......."._b1...
  000720  0000 0000 0030 2200 5f75 6e64 6566 5f66  .....0"._undef_f
- 000730  0000 0026 225f 5f64 3100 0000 0000 0000  ...&"__d1.......
- 000740  0032 2365 5f74 696f 6200 0000 0000 01c6  .2#e_tiob.......
- 000750  2267 5f5f 646f 7072 6e74 0000 0340 2200  "g__doprnt...@".
- 000760  5f5f 666c 7362 7566 0000 03e4 2272 5f73  __flsbuf...."r_s
- 000770  7472 6c65 6e00 0000 00d8 245f 5f5f 7463  trlen.....$___tc
- 000780  6f75 6e74 0000 0386 2265 5f66 666c 7573  ount...."e_fflus
- 000790  6800 0000 03fc 2267 5f77 7269 7465 0000  h....."g_write..
+ 000730  0000 0026 2200 5f64 3100 0000 0000 0000  ...&"._d1.......
+ 000740  0032 2300 5f74 696f 6200 0000 0000 01c6  .2#._tiob.......
+ 000750  2200 5f5f 646f 7072 6e74 0000 0340 2200  ".__doprnt...@".
+ 000760  5f5f 666c 7362 7566 0000 03e4 2200 5f73  __flsbuf...."._s
+ 000770  7472 6c65 6e00 0000 00d8 2400 5f5f 7463  trlen.....$.__tc
+ 000780  6f75 6e74 0000 0386 2200 5f66 666c 7573  ount...."._fflus
+ 000790  6800 0000 03fc 2200 5f77 7269 7465 0000  h....."._write..
  0007a0  0000 03c6 2200 8a5f 5f63 6c65 616e 7570  ...."..__cleanup
  0007b0  0000 0000 0000 0000 0000 0000 0000 00da  ................
- 0007c0  246f 5f5f 736f 6275 6600 0000 040c 2274  $o__sobuf....."t
+ 0007c0  2400 5f5f 736f 6275 6600 0000 040c 2200  $.__sobuf.....".
  0007d0  6365 7272 6f72 0000 0000 00c4 2300 5f64  cerror......#._d
  0007e0  6576 6572 7200 0000 00c2 2300 5f65 7272  everr.....#._err
  0007f0  6e6f 0000                                no..
