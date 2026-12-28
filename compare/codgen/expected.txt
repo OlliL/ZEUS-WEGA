@@ -5069,9 +5069,9 @@ step 2 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  	.line	6	"g_expr.c"	
@@ -5079,9 +5079,9 @@ step 2 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  	.line	6	"g_expr.c"	
@@ -5089,9 +5089,9 @@ step 2 codgen: exit=0
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -8389,9 +8389,9 @@ step 2 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  	.line	68	"g_expr.c"	
@@ -8400,9 +8400,9 @@ step 2 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  	.line	68	"g_expr.c"	
@@ -8414,9 +8414,9 @@ step 2 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -12271,27 +12271,27 @@ step 3 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -15393,9 +15393,9 @@ step 3 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -15403,9 +15403,9 @@ step 3 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -15416,9 +15416,9 @@ step 3 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -19019,27 +19019,27 @@ step 4 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -21961,9 +21961,9 @@ step 4 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -21971,9 +21971,9 @@ step 4 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -21984,9 +21984,9 @@ step 4 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -25416,27 +25416,27 @@ step 5 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -28358,9 +28358,9 @@ step 5 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -28368,9 +28368,9 @@ step 5 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -28381,9 +28381,9 @@ step 5 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -31813,27 +31813,27 @@ step 6 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -34755,9 +34755,9 @@ step 6 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -34765,9 +34765,9 @@ step 6 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -34778,9 +34778,9 @@ step 6 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -38214,27 +38214,27 @@ step 7 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -41216,9 +41216,9 @@ step 7 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -41226,9 +41226,9 @@ step 7 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -41239,9 +41239,9 @@ step 7 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -44728,27 +44728,27 @@ step 8 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -47670,9 +47670,9 @@ step 8 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -47680,9 +47680,9 @@ step 8 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -47693,9 +47693,9 @@ step 8 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -51125,27 +51125,27 @@ step 9 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -54067,9 +54067,9 @@ step 9 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -54077,9 +54077,9 @@ step 9 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -54090,9 +54090,9 @@ step 9 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -57555,9 +57555,9 @@ step 10 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  	.line	6	"g_expr.c"	
@@ -57565,9 +57565,9 @@ step 10 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  	.line	6	"g_expr.c"	
@@ -57575,9 +57575,9 @@ step 10 codgen: exit=0
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -61055,9 +61055,9 @@ step 10 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  	.line	68	"g_expr.c"	
@@ -61066,9 +61066,9 @@ step 10 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  	.line	68	"g_expr.c"	
@@ -61080,9 +61080,9 @@ step 10 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -65096,27 +65096,27 @@ step 11 codgen: exit=1
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -68038,9 +68038,9 @@ step 11 codgen: exit=1
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -68048,9 +68048,9 @@ step 11 codgen: exit=1
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -68061,9 +68061,9 @@ step 11 codgen: exit=1
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -71499,27 +71499,27 @@ step 14 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -74441,9 +74441,9 @@ step 14 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -74451,9 +74451,9 @@ step 14 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -74464,9 +74464,9 @@ step 14 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -77899,27 +77899,27 @@ step 18 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  L22:
@@ -80987,9 +80987,9 @@ step 18 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  /* 097 */
@@ -80997,9 +80997,9 @@ step 18 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	_r,rr4
  /* 032 */
@@ -81010,9 +81010,9 @@ step 18 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 007 */
  	ldl	_r,rr2
  L150:
@@ -82083,7 +82083,7 @@ step 18 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 012b*/
+ /* 007 */
  	ldb	_arc+2,rl5
  L188:
  L10336:
@@ -84618,27 +84618,27 @@ step 22 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  L22:
@@ -88243,9 +88243,9 @@ step 22 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,@fp
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  /* 097 */
@@ -88253,9 +88253,9 @@ step 22 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  /* 097 */
@@ -88263,9 +88263,9 @@ step 22 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,@fp
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  L150:
@@ -89480,7 +89480,7 @@ step 22 codgen: exit=0
  	div	rr4,@fp
  /* 060 */
  	ld	r4,2(fp)
- /* 012b*/
+ /* 007 */
  	ldb	@r4,rl5
  L188:
  L10336:
@@ -92330,27 +92330,27 @@ step 26 codgen: exit=0
  	ld	r3,_i
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  /* 097 */
  	ld	r3,_i
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  /* 097 */
  	ld	r3,_ari+4
  	exts	rr2
  	div	rr2,_j
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  L22:
@@ -95955,9 +95955,9 @@ step 26 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,@fp
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  /* 097 */
@@ -95965,9 +95965,9 @@ step 26 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,#3
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  /* 097 */
@@ -95975,9 +95975,9 @@ step 26 codgen: exit=0
  	extsb	r3
  	exts	rr2
  	div	rr2,@fp
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r3
+ 	exts	rr4
  /* 007 */
  	ldl	rr8,rr4
  L150:
@@ -97192,7 +97192,7 @@ step 26 codgen: exit=0
  	div	rr4,@fp
  /* 060 */
  	ld	r4,2(fp)
- /* 012b*/
+ /* 007 */
  	ldb	@r4,rl5
  L188:
  L10336:
@@ -125349,9 +125349,9 @@ step 3 codgen: exit=0
  	ld	r5,r2
  	exts	rr4
  	div	rr4,#8
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 043 */
  	fldil	f3,rr2
  /* 008 */
@@ -128965,9 +128965,9 @@ step 7 codgen: exit=0
  	ld	r5,r2
  	exts	rr4
  	div	rr4,#8
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 043 */
  	fldil	f3,rr2
  /* 008 */
@@ -133119,9 +133119,9 @@ step 11 codgen: exit=0
  	ld	r5,r2
  	exts	rr4
  	div	rr4,#8
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 043 */
  	fldil	f3,rr2
  /* 008 */
@@ -137475,9 +137475,9 @@ step 15 codgen: exit=0
  	ld	r5,r2
  	exts	rr4
  	div	rr4,#8
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r5
+ 	exts	rr2
  /* 043 */
  	fldil	f3,rr2
  /* 008 */
@@ -143895,7 +143895,7 @@ step 7 codgen: exit=0
  	lda	r6,~L1+80(fp)
  /* 086 */
  	add	r6,r3
- /* 012b*/
+ /* 007 */
  	ldb	@r6,rl7
  /* 108 */
  	ldl	rr4,~L1+4(fp)
@@ -145643,7 +145643,7 @@ step 11 codgen: exit=0
  	ld	r4,34(fp)
  /* 086 */
  	add	r4,r0
- /* 012b*/
+ /* 007 */
  	ldb	@r4,rl1
  /* 106 */
  	addl	rr12,#1
@@ -147407,7 +147407,7 @@ step 15 codgen: exit=0
  	div	rr6,r2
  /* 060 */
  	ld	r6,62(fp)
- /* 012b*/
+ /* 007 */
  	ldb	@r6,rl7
  /* 106 */
  	addl	rr12,#1
@@ -179529,9 +179529,9 @@ step 3 codgen: exit=0
  	ld	r7,r4
  	exts	rr6
  	div	rr6,#8
- /* 040 */
- 	ldk	r4,#0
+ /* 039 */
  	ld	r5,r7
+ 	exts	rr4
  /* 060 */
  	ldl	rr6,~L1+20(fp)
  /* 024 */
@@ -180818,7 +180818,7 @@ step 7 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 012b*/
+ /* 007 */
  	ldb	~L1+98(fp),rl5
  /* 007 */
  	ld	~L1+106(fp),#3
@@ -181598,7 +181598,7 @@ step 11 codgen: exit=0
  	div	rr6,r3
  /* 060 */
  	ld	r3,12(fp)
- /* 012b*/
+ /* 007 */
  	ldb	@r3,rl7
  /* 060 */
  	ld	r3,10(fp)
@@ -182402,7 +182402,7 @@ step 15 codgen: exit=0
  	div	rr6,r3
  /* 060 */
  	ld	r3,12(fp)
- /* 012b*/
+ /* 007 */
  	ldb	@r3,rl7
  /* 060 */
  	ld	r3,10(fp)
@@ -214871,6 +214871,8 @@ step 3 codgen: exit=0
  	ldk	r4,#0
  	div	rr4,@r2
  	ldb	~L1+27(fp),rl5
+ /* 035 */
+ 	subb	rh5,rh5
  /* 032 */
  	ldb	rl3,~L1+3(fp)
  	extsb	r3
@@ -219532,7 +219534,7 @@ step 7 codgen: exit=0
  	lda	r6,~L1+88(fp)
  /* 086 */
  	add	r6,r3
- /* 012b*/
+ /* 007 */
  	ldb	@r6,rl7
  L151:
  /* 066 */
@@ -222758,7 +222760,7 @@ step 11 codgen: exit=0
  	ld	r6,22(fp)
  /* 086 */
  	add	r6,r3
- /* 012b*/
+ /* 007 */
  	ldb	@r6,rl7
  L151:
  /* 066 */
@@ -226097,7 +226099,7 @@ step 15 codgen: exit=0
  	ld	r6,22(fp)
  /* 086 */
  	add	r6,r3
- /* 012b*/
+ /* 007 */
  	ldb	@r6,rl7
  L151:
  /* 066 */
@@ -263923,7 +263925,7 @@ step 7 codgen: exit=0
  	extsb	r5
  	exts	rr4
  	div	rr4,r2
- /* 012b*/
+ /* 007 */
  	ldb	~L1+96(fp),rl5
  L53:
  /* 105 */
@@ -264750,7 +264752,7 @@ step 11 codgen: exit=0
  	ld	r0,46(fp)
  /* 060 */
  	ld	r4,r0
- /* 012b*/
+ /* 007 */
  	ldb	@r4,rl1
  L53:
  /* rvrestore */
@@ -265600,7 +265602,7 @@ step 15 codgen: exit=0
  	ld	r0,46(fp)
  /* 060 */
  	ld	r4,r0
- /* 012b*/
+ /* 007 */
  	ldb	@r4,rl1
  L53:
  /* rvrestore */
@@ -331343,9 +331345,9 @@ step 3 codgen: exit=0
  	ld	r3,r6
  	exts	rr2
  	div	rr2,#28
- /* 040 */
- 	ldk	r6,#0
+ /* 039 */
  	ld	r7,r3
+ 	exts	rr6
  /* 040 */
  	ldk	r2,#0
  	ld	r3,r13
@@ -332645,9 +332647,9 @@ step 7 codgen: exit=0
  	ld	r3,r6
  	exts	rr2
  	div	rr2,#28
- /* 040 */
- 	ldk	r6,#0
+ /* 039 */
  	ld	r7,r3
+ 	exts	rr6
  /* 040 */
  	ldk	r2,#0
  	ld	r3,r13
@@ -334068,9 +334070,9 @@ step 11 codgen: exit=0
  	ld	r3,r6
  	exts	rr2
  	div	rr2,#28
- /* 040 */
- 	ldk	r6,#0
+ /* 039 */
  	ld	r7,r3
+ 	exts	rr6
  /* 040 */
  	ldk	r2,#0
  	ld	r3,~L2+-1275(fp)
@@ -335716,9 +335718,9 @@ step 15 codgen: exit=0
  	ld	r3,r6
  	exts	rr2
  	div	rr2,#28
- /* 040 */
- 	ldk	r6,#0
+ /* 039 */
  	ld	r7,r3
+ 	exts	rr6
  /* 040 */
  	ldk	r2,#0
  	ld	r3,~L2+-1275(fp)
@@ -380049,9 +380051,9 @@ step 3 codgen: exit=0
  	ld	r7,r2
  	exts	rr6
  	div	rr6,r5
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r7
+ 	exts	rr2
  /* 060 */
  	ldl	rr6,_ul1
  /* 102 */
@@ -380467,9 +380469,9 @@ step 7 codgen: exit=0
  	ld	r7,r2
  	exts	rr6
  	div	rr6,r5
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r7
+ 	exts	rr2
  /* 060 */
  	ldl	rr6,_ul1
  /* 102 */
@@ -380895,9 +380897,9 @@ step 11 codgen: exit=0
  	ld	r7,r2
  	exts	rr6
  	div	rr6,r5
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r7
+ 	exts	rr2
  /* 060 */
  	ldl	rr6,_ul1
  /* 102 */
@@ -381318,9 +381320,9 @@ step 15 codgen: exit=0
  	ld	r7,r2
  	exts	rr6
  	div	rr6,r5
- /* 040 */
- 	ldk	r2,#0
+ /* 039 */
  	ld	r3,r7
+ 	exts	rr2
  /* 060 */
  	ldl	rr6,_ul1
  /* 102 */
@@ -420115,7 +420117,7 @@ step 7 codgen: exit=0
  	lda	r3,~L1+80(fp)
  /* 086 */
  	add	r3,r2
- /* 012b*/
+ /* 007 */
  	ldb	@r3,rl7
  /* 060 */
  	ld	r7,r11
@@ -421063,7 +421065,7 @@ step 11 codgen: exit=0
  	div	rr6,r3
  /* 060 */
  	ld	r6,24(fp)
- /* 012b*/
+ /* 007 */
  	ldb	@r6,rl7
  /* 060 */
  	ld	r7,~L1+-1275(fp)
@@ -422001,7 +422003,7 @@ step 15 codgen: exit=0
  	div	rr6,r3
  /* 060 */
  	ld	r6,24(fp)
- /* 012b*/
+ /* 007 */
  	ldb	@r6,rl7
  /* 060 */
  	ld	r7,~L1+-1275(fp)

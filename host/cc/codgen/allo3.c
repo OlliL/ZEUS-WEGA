@@ -427,9 +427,8 @@ found:
 			p->tn.rval = want;
 			if (p->in.type == LONG)
 				p->in.type = INT;
-			else if (p->in.type == ULONG) {
-			}
-			p->in.type = UNSIGNED;		/* sic: also after the LONG case (the original jumps to this store) */
+			else if (p->in.type == ULONG)
+				p->in.type = UNSIGNED;
 			if (p->in.rall & MUSTDO)
 				want = p->in.rall & ~MUSTDO;
 		} else if (remin6)
