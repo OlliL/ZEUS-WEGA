@@ -33,6 +33,8 @@ unsigned pid;
 	extern int errno;
 	static char tempfile[512];
 	char	dir_name[512];
+	char	*dname();
+	long	time();
 
 	copy(lockfile,dir_name);
 	sprintf(tempfile,"%s/%u.%ld",dname(dir_name),pid,time((long *)0));

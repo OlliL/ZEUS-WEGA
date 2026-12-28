@@ -10,7 +10,7 @@ int	*ip;
 	neg = 0;
 	cnt = n;
 	if (cnt && *p == '-') {
-		n--;
+		cnt--;
 		p++;
 		neg = 1;
 	}

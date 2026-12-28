@@ -1,4 +1,4 @@
-! as cuts __outchar to 8 characters, the C members ask for the whole name (issue #605) !
+! as cuts __outchar to 8 characters: dm.h gives the C members the short name !
 sexit module
 
 $segmented

@@ -4,7 +4,7 @@
 #include <errno.h>
 extern int errno;
 extern int signgam;
-double gamma(), pow(), exp(), log(), log10(), asin(), acos(), tan(), yn(), y0(), y1(), sqrt(), hypot();
+double gamma(), pow(), exp(), log(), log10(), asin(), acos(), tan(), yn(), y0(), y1(), sqrt(), hypot(), floor();
 int bad;
 
 t(s, x, v, e) char *s; double x, v; {
@@ -20,12 +20,15 @@ t(s, x, v, e) char *s; double x, v; {
 }
 
 main() {
+	double x;
+
 	errno = 0;
 	t("gamma(-2)", gamma(-2.), HUGE, EDOM);
 	t("gamma(0)", gamma(0.), HUGE, EDOM);
 	t("pow(-2,.5)", pow(-2., .5), 0., EDOM);
 	t("pow(0,0)", pow(0., 0.), 0., EDOM);
 	t("pow(0,-1)", pow(0., -1.), 0., EDOM);
+	x = exp(709.5); t("exp(709.5)", floor(log(x) * 1000. + .5), 709500., 0);
 	t("exp(710)", exp(710.), HUGE, ERANGE);
 	t("exp(-10000)", exp(-10000.), 0., 0);
 	t("log(0)", log(0.), -HUGE, EDOM);

@@ -5,6 +5,7 @@
 */
 
 xunlink(f)
+char *f;
 {
 	if (unlink(f))
 		return(xmsg(f,"xunlink"));

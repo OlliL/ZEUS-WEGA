@@ -1,13 +1,13 @@
 == bgetseq (wega)
 step 0 plz: exit=0
-step 1 sh: exit=-11
+step 1 sh: exit=0
+ abcd
 host 2: exit=0
 file 644 b.p as given
 == bputseq (wega)
 step 0 plz: exit=0
-step 1 sh: exit=4
-~one\x0d
-\ no newline
+step 1 sh: exit=0
+~one\x0dbehind it
 host 2: exit=0
 file 644 b.p as given
 == io (wega)

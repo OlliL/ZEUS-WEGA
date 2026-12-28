@@ -97,7 +97,7 @@ char	*s;
 {
 	int	n;
 
-	write(2, ERRMSG, sizeof(ERRMSG));
+	write(2, ERRMSG, sizeof(ERRMSG) - 1);
 	n = stleng(s);
 	write(2, s, n);
 	write(2, "\r\n", 2);

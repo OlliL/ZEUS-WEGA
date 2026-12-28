@@ -84,10 +84,10 @@ char *cs1,*cs2,*cs3,*cs4,*cs5,*cs6,*cs7,*cs8,*cs9,*cs10;
 	n = f = 0;
 	while(*adx) {
 		i += __size(*adx++);
-		if (++n > NREGS && !f) {
+		if (++n >= NREGS && !f) {
 			f = 1;
 #ifndef SEG
-			adx = (PINT *)&regs[5];
+			adx = (PINT *)&cs7;
 #else
 			adx = (PINT *)&cs4;
 #endif
@@ -112,10 +112,10 @@ char *cs1,*cs2,*cs3,*cs4,*cs5,*cs6,*cs7,*cs8,*cs9,*cs10;
 		if ((c = *sp++) == EOF) {
 			if (*adx) {
 				sp = (char *)*adx++;
-				if (++n > NREGS && !f) {
+				if (++n >= NREGS && !f) {
 					f = 1;
 #ifndef SEG
-					adx = (PINT *)&regs[5];
+					adx = (PINT *)&cs7;
 #else
 					adx = (PINT *)&cs4;
 #endif
@@ -123,7 +123,7 @@ char *cs1,*cs2,*cs3,*cs4,*cs5,*cs6,*cs7,*cs8,*cs9,*cs10;
 				continue;
 			}
 			*ep++ = CEOF;
-			if (--nbra > NBRA || *__sp_ != -1)
+			if (nbra > NBRA || *__sp_ != -1)
 				goto cerror;
 			__i_size = ep - sep;
 			return(sep);
@@ -275,7 +275,7 @@ PINT __rpop() {
 }
 __rpush(ptr) char *ptr;
 {
-	if (++__sp_ > (PINT *)__stmax) return(0);
+	if (++__sp_ >= (PINT *)__stmax) return(0);
 	*__sp_ = (PINT)ptr;
 	return(1);
 }

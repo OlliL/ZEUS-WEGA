@@ -7,19 +7,51 @@
  * 1/26/81 (Berkeley) @(#)mvscanw.c	1.1
  */
 
-mvscanw(y, x, fmt, args)
+#ifndef SEG
+mvscanw(y, x, fmt, a1, a2, a3, a4, a5, args)
+#else
+mvscanw(y, x, fmt, a1, a2, args)
+#endif
 reg int		y, x;
 char		*fmt;
-int		args; {
+#ifndef SEG
+int	*a3, *a4, *a5;
+#endif
+int	*a1, *a2, *args; {
 
-	return move(y, x) == OK ? _sscanw(stdscr, fmt, &args) : ERR;
+	struct { int *r0, *r1, *r2, *r3, *r4; } regs;
+
+	regs.r0 = a1;
+	regs.r1 = a2;
+#ifndef SEG
+	regs.r2 = a3;
+	regs.r3 = a4;
+	regs.r4 = a5;
+#endif
+	return move(y, x) == OK ? _sscans(stdscr, fmt, &regs, &args) : ERR;
 }
 
-mvwscanw(win, y, x, fmt, args)
+#ifndef SEG
+mvwscanw(win, y, x, fmt, a1, a2, a3, a4, a5, args)
+#else
+mvwscanw(win, y, x, fmt, a1, a2, args)
+#endif
 reg WINDOW	*win;
 reg int		y, x;
 char		*fmt;
-int		args; {
+#ifndef SEG
+int	*a3, *a4, *a5;
+#endif
+int	*a1, *a2, *args; {
 
-	return wmove(win, y, x) == OK ? _sscanw(win, fmt, &args) : ERR;
+	struct { int *r0, *r1, *r2, *r3, *r4; } regs;
+
+	regs.r0 = a1;
+	regs.r1 = a2;
+#ifndef SEG
+	regs.r2 = a3;
+	regs.r3 = a4;
+	regs.r4 = a5;
+#endif
+	return wmove(win, y, x) == OK ? _sscans(win, fmt, &regs, &args) : ERR;
 }

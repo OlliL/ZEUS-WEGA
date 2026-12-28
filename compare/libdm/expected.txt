@@ -1,3 +1,13 @@
+== link-cc
+step 0 /bin/cc: exit=0
+step 1 /bin/ld: exit=0
+host 2: exit=0
+file 644 p.c as given
+== link-scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sld: exit=0
+host 2: exit=0
+file 644 p.c as given
 == members-cc
 step 0 /bin/ar: exit=0
 step 1 /bin/cc: exit=0
@@ -17,7 +27,8 @@ step 2 sh: exit=0
  abs 7
  atoi 3
  its value 123
- issue #783: atoi("-456", 3): 2, value -456, not 3, value -45
+ atoi - 3
+ its value -45
  two characters 67
  length 4
  length 0 0
@@ -37,7 +48,8 @@ step 2 sh: exit=0
  readsym 1
  symscan 1
  symscan none 0
- issue #608: symscan of a long name that is not there: found
+ symscan of a long name that is not there 0
+ symscan of a long name 1
  result: 0 wrong
 host 3: exit=0
 file 644 t.c as given
@@ -45,6 +57,7 @@ file 644 t.c as given
 step 0 /bin/ar: exit=0
 step 1 /bin/scc: exit=0
  -- stderr
+ Warning: line 614: Value too large
  _symscan sld: /lib/slibc.a(symscan.o): - warning: symbol redefined in archive
  _readsym sld: /lib/slibc.a(readsym.o): - warning: symbol redefined in archive
  _abs	 sld: /lib/slibc.a(abs.o): - warning: symbol redefined in archive
@@ -60,7 +73,8 @@ step 2 sh: exit=0
  abs 7
  atoi 3
  its value 123
- issue #783: atoi("-456", 3): 2, value -456, not 3, value -45
+ atoi - 3
+ its value -45
  two characters 67
  length 4
  length 0 0
@@ -80,7 +94,42 @@ step 2 sh: exit=0
  readsym 1
  symscan 1
  symscan none 0
- issue #608: symscan of a long name that is not there: found
+ symscan of a long name that is not there 0
+ symscan of a long name 1
+ result: 0 wrong
+host 3: exit=0
+file 644 t.c as given
+== terminal-cc
+step 0 /bin/ar: exit=0
+step 1 /bin/cc: exit=0
+ -- stderr
+ _getchar ld: /lib/libc.a(getchar.o): - warning: symbol redefined in archive
+ _read	 ld: /lib/libc.a(read.o): - warning: symbol redefined in archive
+step 2 sh: exit=0
+ read 2
+ the bytes 0
+ getchar 99
+ getchar 10
+ the next line 100
+ read the rest 4
+ the bytes 0
+ result: 0 wrong
+host 3: exit=0
+file 644 t.c as given
+== terminal-scc
+step 0 /bin/ar: exit=0
+step 1 /bin/scc: exit=0
+ -- stderr
+ _getchar sld: /lib/slibc.a(getchar.o): - warning: symbol redefined in archive
+ _read	 sld: /lib/slibc.a(read.o): - warning: symbol redefined in archive
+step 2 sh: exit=0
+ read 2
+ the bytes 0
+ getchar 99
+ getchar 10
+ the next line 100
+ read the rest 4
+ the bytes 0
  result: 0 wrong
 host 3: exit=0
 file 644 t.c as given

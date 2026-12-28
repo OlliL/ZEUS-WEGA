@@ -17,7 +17,8 @@ static double	q1	= .3277251518082914423057964422e6;
 static double	q2	= .1749287689093076403844945335e4;
 static double	log2e	= 1.4426950408889634073599247;
 static double	sqrt2	= 1.4142135623730950488016887;
-static double	maxf	= 709;
+static double	maxf	= 709.7827128933839;	/* log(HUGE) */
+static double	minf	= -709;
 
 double
 exp(arg)
@@ -29,7 +30,7 @@ double arg;
 
 	if(arg == 0.)
 		return(1.);
-	if(arg < -maxf)
+	if(arg < minf)
 		return(0.);
 	if(arg > maxf) {
 		errno = ERANGE;

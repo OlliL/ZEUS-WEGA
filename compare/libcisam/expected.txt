@@ -70,6 +70,10 @@ step 1 sh: exit=0
  index gone -1
  data gone -1
  result: 0 wrong
+ -- stderr
+ a name: File name too long
+ a lock: Can't create lock file
+ none: Unknown error
 host 2: exit=0
 file 644 isam.c as given
 == isam_scc
@@ -144,5 +148,9 @@ step 1 sh: exit=0
  index gone -1
  data gone -1
  result: 0 wrong
+ -- stderr
+ a name: File name too long
+ a lock: Can't create lock file
+ none: Unknown error
 host 2: exit=0
 file 644 isam.c as given

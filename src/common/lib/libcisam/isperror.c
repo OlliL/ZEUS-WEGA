@@ -12,9 +12,11 @@ char	*is_errlist[] = {
 	"End/begin of file",
 	"No record found",
 	"No current record",
-	"File locked"
+	"File locked",
+	"File name too long",
+	"Can't create lock file"
 };
-int	is_nerr = 14;
+int	is_nerr = sizeof is_errlist / sizeof is_errlist[0];
 int	is_ferror = 100;
 
 int	iserrno;

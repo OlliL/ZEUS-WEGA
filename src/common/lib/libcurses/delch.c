@@ -18,7 +18,7 @@ reg WINDOW	*win; {
 	while (temp1 < end)
 		*temp1++ = *temp2++;
 	*temp1 = ' ';
-	win->_lastch[win->_cury] == win->_maxx - 1;
+	win->_lastch[win->_cury] = win->_maxx - 1;
 	if (win->_firstch[win->_cury] == _NOCHANGE ||
 	    win->_firstch[win->_cury] > win->_curx)
 		win->_firstch[win->_cury] = win->_curx;

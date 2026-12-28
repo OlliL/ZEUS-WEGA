@@ -8,10 +8,7 @@ step 2 sh: exit=0
     |--------|
     li
      ab-7
-~   \x1b[7mS\x1b[5;14H\x1b[13;31H\x1b[m|--------|\x1b[14;31H| hi     |\x1b[15;31H|--------|\x1b[14;35H\x1b[H\x1b[J\x1b[11;11Hsub\x1b[21;1H5.z
- 
- 
- 
+~   \x1b[7mS\x1b[5;14H\x1b[13;31H\x1b[m|--------|\x1b[14;31H| hi     |\x1b[15;31H|--------|\x1b[14;35H\x1b[H\x1b[J\x1b[11;11Hsub\x1b[21;1H5.z\x1b[3;4Habcdefgh\x1b[24;1H
  LINES 24
  COLS 80
  ttytype 0
@@ -45,9 +42,22 @@ step 2 sh: exit=0
  moved 1230
  scroll <| hi     |>
  getstr 0
- issue #602: scanw: status 256
- the next line 0
+ scanw 2
+ the number 12
+ the word 0
+ mvscanw 7
+ a number 1
+ a number 2
+ a number 3
+ a number 4
+ a number 5
+ a number 6
+ a number 7
+ mvwscanw 2
+ the number 8
+ the word 0
  getch 113
+ delch marks the line to its end 19
  erase <>
  clear <>
  unctrl 0
@@ -57,6 +67,8 @@ host 3: exit=0
 file 644 in
  typed line
  12 word
+ 1 2 3 4 5 6 7
+ 8 nine
  q
 \ no newline
 file 644 window.c as given
@@ -70,10 +82,7 @@ step 2 sh: exit=0
     |--------|
     li
      ab-7
-~   \x1b[7mS\x1b[5;14H\x1b[13;31H\x1b[m|--------|\x1b[14;31H| hi     |\x1b[15;31H|--------|\x1b[14;35H\x1b[H\x1b[J\x1b[11;11Hsub\x1b[21;1H5.z
- 
- 
- 
+~   \x1b[7mS\x1b[5;14H\x1b[13;31H\x1b[m|--------|\x1b[14;31H| hi     |\x1b[15;31H|--------|\x1b[14;35H\x1b[H\x1b[J\x1b[11;11Hsub\x1b[21;1H5.z\x1b[3;4Habcdefgh\x1b[24;1H
  LINES 24
  COLS 80
  ttytype 0
@@ -107,9 +116,22 @@ step 2 sh: exit=0
  moved 1230
  scroll <| hi     |>
  getstr 0
- issue #602: scanw: status 11
- the next line 0
+ scanw 2
+ the number 12
+ the word 0
+ mvscanw 7
+ a number 1
+ a number 2
+ a number 3
+ a number 4
+ a number 5
+ a number 6
+ a number 7
+ mvwscanw 2
+ the number 8
+ the word 0
  getch 113
+ delch marks the line to its end 19
  erase <>
  clear <>
  unctrl 0
@@ -119,6 +141,8 @@ host 3: exit=0
 file 644 in
  typed line
  12 word
+ 1 2 3 4 5 6 7
+ 8 nine
  q
 \ no newline
 file 644 window.c as given

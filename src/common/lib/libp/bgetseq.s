@@ -17,6 +17,7 @@ ENTRY
 _BGETSEQ:
 	ld r3,#_read
 	call bstream
+	ret
 END _bgetseq
 
 END Bgetseq

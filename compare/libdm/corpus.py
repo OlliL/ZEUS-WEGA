@@ -1,7 +1,6 @@
 """Corpus of libdm (host/recon/corpusrun.py): the members of /usr/lib/libdm.a, /usr/lib/slibdm.a that run in a program of the system: abs atoi cnvt decimal length swab swap
-goodmagic readsym symscan, taken out of the library and linked by name, on the cases of compare/libdm/tests.txt. The others (startup, exit, tabs, defs, io, chario, drivers,
-proto and what calls them: read write open lseek close getc putc printf) are for a program that runs on the machine alone, with the terminal and a host behind its lines:
-they cannot be tested here, and nothing links with them (issue #605)."""
+goodmagic readsym symscan, taken out of the library and linked by name; the terminal (read, getchar, drivers) with a monitor of the test; a program for the bare machine is
+only linked: the others (startup, exit, io, chario, proto and what calls them) run on the machine alone, with the monitor of its PROM and a host behind its lines."""
 import os
 import sys
 

@@ -7,6 +7,7 @@
 # include	"errno.h"
 
 xlink(f1,f2)
+char *f1, *f2;
 {
 	extern errno;
 	extern char Error[];
