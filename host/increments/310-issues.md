@@ -16,8 +16,8 @@ As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed f
 
 Order of the owner (2026-12-28): the compiler first, because a fix there can change every program; behind each of the steps 2 to 6 the full run (CHECK-4), then a pause: `zeus40` merges.
 
-1. [ ] The issues sorted (742 open on 2026-12-28: toolchain 237, lib 54, kernel 30, cmd 421): what 300 to 308 have fixed already is closed (ISS-3); a list "stays as it is" (oddities, dead code) for the owner; the rest by weight (data lost,
-   crash, wrong result, message).
+1. [ ] The issues sorted (742 open on 2026-12-28; 75 closed that 300 to 308 have mended or that spoke of files that are gone; 667 open): `310-inventory.md`, by step and weight. Left: the word of the owner on its last chapter, "Stays as it is".
+   Dead code goes out of the source when its program is worked on in its step.
 2. [ ] The compiler and the tools.
    - 2a. What makes code: cparse, codgen, gopt, popt, cas, ld, sld; issue #760 is the first. Then `nativebuild` of both systems (the new compiler compiles itself).
    - 2b. The others: as, plz, nm, strip, yacc, lex, lint, ...
@@ -38,3 +38,4 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
 - 2026-12-25: planned.
 - 2026-12-27 (owner): the corpora are gone over once more behind the fixes, in an increment of its own (315).
 - 2026-12-28 (owner): the order of the steps, the runs and pauses between them; the sorting begun.
+- 2026-12-28: the sorting done from the text of the issues; those that blame an old compiler or library were measured with the systems of today: #74, #668 and #706 still show, #150, #187, #351, #756 and others are gone (of #362, xargs, only the wrong test of the status; the rest of it stays open).
