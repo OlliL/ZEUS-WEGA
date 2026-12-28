@@ -4,7 +4,7 @@ signal: child 127, 16
 written 5678 errno 0
 outside -1 errno 5
 no request -1 errno 5
-registers at 9d8, errno 0
+registers at bd8, errno 0
 write pc errno 0
 write uid errno 5
 step: child 127, 5
