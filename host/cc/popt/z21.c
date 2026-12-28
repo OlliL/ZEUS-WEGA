@@ -748,7 +748,7 @@ iterate(void)
 			p1 = p->forw;
 			while (p1 && p1->op == KCOMMENT)	/* host: p1 0 at the end of the input */
 				p1 = p1->forw;
-			if (p1 && p1->op == JP) {
+			if (p1 && p1->op == JP && p->ref) {
 				rp = p->ref;
 				do
 					rp = rp->back;

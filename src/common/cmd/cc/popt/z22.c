@@ -872,10 +872,13 @@ void
 decref(p)
 register struct node *p;
 {
+	if (p == 0)		/* a jump without its label */
+		return;
 	if (--p->refc <= 0) {
 		nrlab++;
 		p->back->forw = p->forw;
-		p->forw->back = p->back;
+		if (p->forw)
+			p->forw->back = p->back;
 	}
 }
 
