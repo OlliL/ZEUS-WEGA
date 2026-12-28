@@ -7,13 +7,13 @@ The issues of github.com/OlliL/ZEUS-WEGA open on 2026-12-28 (667), sorted from t
 | 2a what makes code | 0 | 68 | 37 | 18 | 22 | 145 |
 | 2b the other tools | 1 | 18 | 12 | 3 | 3 | 37 |
 | 3 the libraries | 1 | 15 | 28 | 6 | 0 | 50 |
-| 4 the kernels, boot | 1 | 9 | 10 | 6 | 0 | 26 |
+| 4 the kernels, boot | 1 | 8 | 10 | 6 | 0 | 25 |
 | 5 commands that can lose data (file systems, tapes, SCCS, passwd) | 41 | 24 | 22 | 21 | 2 | 110 |
 | 6a shell, make, everyday commands | 0 | 27 | 31 | 28 | 3 | 89 |
 | 6b documents | 0 | 14 | 4 | 3 | 1 | 22 |
 | 6c uucp, cu, mail, terminals | 1 | 10 | 20 | 12 | 0 | 43 |
 | 6d spooler | 1 | 8 | 2 | 11 | 0 | 22 |
-| 6e programming tools | 1 | 4 | 11 | 12 | 0 | 28 |
+| 6e programming tools | 1 | 4 | 10 | 12 | 0 | 27 |
 | 6f administration | 1 | 14 | 13 | 16 | 0 | 44 |
 | 6g games, learn | 0 | 7 | 3 | 3 | 0 | 13 |
 | 6h the rest | 0 | 0 | 1 | 4 | 0 | 5 |
@@ -43,7 +43,7 @@ The issues of github.com/OlliL/ZEUS-WEGA open on 2026-12-28 (667), sorted from t
 ## 4 the kernels, boot
 
 - **data lost or damaged**: other #766
-- **crash, endless loop, foreign memory**: boot #721; kernel #492 #728 #753 #759; other #709 #712 #716 #717
+- **crash, endless loop, foreign memory**: boot #721; kernel #492 #728 #753; other #709 #712 #716 #717
 - **wrong result**: kernel #56 #194 #734 #735; other #710 #715 #718; sprofil #476; wega #192 #193
 - **message, exit status, tidiness**: kernel #733 #741; other #637 #711 #713 #714
 
@@ -87,7 +87,7 @@ The issues of github.com/OlliL/ZEUS-WEGA open on 2026-12-28 (667), sorted from t
 
 - **data lost or damaged**: objsu #421
 - **crash, endless loop, foreign memory**: adb #11; fse #266; lex #570; zmenu #425
-- **wrong result**: adb #1 #520 #758; cxref #333; error #404; fse #262 #263 #264 #265 #267; zmprint #428
+- **wrong result**: adb #1 #520; cxref #333; error #404; fse #262 #263 #264 #265 #267; zmprint #428
 - **message, exit status, tidiness**: cref #443; ctags #436; dfilter #418; error #384; flow #424; fsc #16; fse #268; lex #412; objdu #419; objhdr #420; sprof #422; xstr #372
 
 ## 6f administration
@@ -118,4 +118,6 @@ Behaviour that is meant, or that of the program it comes from:
   #334 sccsdiff begins with `#!sh`; #361 tty does not check its arguments; #399 ls and the i-node number 65535; #481 `prof -v` is for the plot, which is not built; #491 newgrp asks for the password of a group as V7 does.
 
 Open until it is run on a Mac: #585 (`make -C host release`).
+
+Not for 3.3 but for ZEUS 4.0 (label `version:4.0`, owner 2026-12-28), left alone here: #758 (adb and the larger user structure of the network kernel), #759 (the search in the list of free buffers).
 

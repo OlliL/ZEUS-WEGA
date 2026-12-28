@@ -10,7 +10,7 @@ As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed f
 
 ## Done when
 
-- Every open issue is fixed and closed (ISS-3: on both systems, with its line in `CHANGELOG.md`) or has a word of the owner why it stays.
+- Every open issue without the label `version:4.0` (those are for `zeus40`, owner 2026-12-28) is fixed and closed (ISS-3: on both systems, with its line in `CHANGELOG.md`) or has a word of the owner why it stays.
 
 ## Steps
 
