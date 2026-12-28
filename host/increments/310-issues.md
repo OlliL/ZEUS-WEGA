@@ -2,7 +2,7 @@
 
 ## Status
 
-in work since 2026-12-28: step 2a.
+in work since 2026-12-28: step 2, both parts done, its full run (CHECK-4) to come.
 
 ## Goal
 
@@ -19,8 +19,8 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
 1. [x] The issues sorted (742 open on 2026-12-28; 75 closed that 300 to 308 have mended or that spoke of files that are gone; 667 open): `310-inventory.md`, by step and weight. Its last chapter, "Stays as it is", waits for step 7.
    Dead code goes out of the source when its program is worked on in its step.
 2. [ ] The compiler and the tools.
-   - 2a. What makes code: cparse, codgen, gopt, popt, cas, ld, sld; issue #760 is the first. Then `nativebuild` of both systems (the new compiler compiles itself).
-   - 2b. The others: as, plz, nm, strip, yacc, lex, lint, ...
+   - 2a. [x] What makes code: cparse, codgen, gopt, popt, cas, ld, sld; issue #760 is the first. Then `nativebuild` of both systems (the new compiler compiles itself).
+   - 2b. [x] The others: as, plz, nm, strip, yacc, lex, lint, ...
 3. [ ] The libraries.
 4. [ ] The kernel; at its end the boot of both systems in MAME (CHECK-13), from disks without a parent image (292, Log).
 5. [ ] The commands that can lose data: tar, dump, restor, cpio, volcopy, doscopy, ...
@@ -44,3 +44,6 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
 - 2026-12-28 (owner): "stays as it is" is talked through only behind step 6, issue by issue (step 7); until then the label `needs-decision`.
 - 2026-12-28 (2a): #760 fixed, with it #785 (`m = *m.p` copied to the wrong place, in all compilers so far); the ways around #760 in `sld/ld.c` and both `tty.c` taken back. Seen beside them and to be looked at with gopt: with `-O1` and more a value
   kept across the store of a structure is wrong, and some of the test programs stop codgen ("illegal bsize type", "register jam", "reclaim dest reg not free").
+- 2026-12-28 (2a): `nativebuild` of both systems: every program the same as from the host tools.
+- 2026-12-28 (2b): ld, gld, nm, strip, size, yacc, lex, lint, uimage, plz, plzsys, plzcg, as. plzsys and plzcg give the results of their C99 ports now, without an exception. Left for step 7: #471 (`plzcg -s`, a section record missing), #831 (plz),
+  and of #460 (as) the four digits of a statement number in the listing and the value of a true comparison (%00FF): the port in `host/PLZ`, a repository of its own, does the same.
