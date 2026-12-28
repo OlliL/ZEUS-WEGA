@@ -1,7 +1,8 @@
 # ZEUS-WEGA
 
-The sources of WEGA 3.1 and ZEUS 3.21 (planned), rebuilt so that they give the shipped systems again byte for byte,
-together with a cross tool chain that builds them on Linux and macOS.
+The sources of WEGA and ZEUS, release 3.3 (in work), together with a cross tool chain that builds both systems on Linux and macOS.
+They were rebuilt so that they gave the shipped systems again byte for byte: WEGA 3.1 (tag `v3.1-wega`) and ZEUS 3.21 (branch `zeus321`).
+Since 3.3 the systems are built by their own compiler, libraries and headers, and tested by the corpora (`compare/`).
 
 ## What WEGA and ZEUS are
 
@@ -10,22 +11,21 @@ together with a cross tool chain that builds them on Linux and macOS.
   a Z8001).
 
 The sources are based on sources from various sources (TUHS UNIX archive for example) where they fit or written anew
-from the binaries where nothing else was there; every program is compared with its original (`compare/`).
+from the binaries where nothing else was there.
 
 ## The tree
 
 | Directory | What it holds |
 |---|---|
 | `src/` | the system: `common/` (both systems), `wega/` and `zeus/` (what only that system has, the kernel `wega/uts`); `src/Makefile` builds it |
-| `old/` | the old tool chain: the compiler versions a program of 3.1 was built with (`old/cc`, switches `OLD_...`), the old `cas`, the old libraries; gone after ZEUS 3.21 |
 | `contrib/` | third-party sources that are not part of the system build |
 | `host/` | the cross tools (C99), the emulator `z8k-emu`, the release (`host/release`), the floppies (`host/floppies`), MAME scripts (`host/mame`), the tools of the work (`host/tools`, `host/recon`), the plan (`host/increments`) |
-| `compare/` | one corpus per program: cases run with the original and with the build, compared (`compare/README.md`) |
+| `compare/` | one corpus per program: cases run with the build, compared with the recorded results (`compare/README.md`) |
 | `build/` | what a build makes (not in git): `build/wega/root` the installed tree, `build/out/wega` the images |
-| `tmp/` | the originals and scratch (not in git; a directory or a link): `tmp/wega31_root` and the like |
+| `tmp/` | scratch, the roots built, the originals to look things up (not in git; a directory or a link; no build and no test reads an original) |
 
-Documents: `host/KNOWLEDGE.md` (facts, formats), `host/HOWTO_reconstruct.md` (how a program is rebuilt), `host/SYMPTOMS.md`
-(what a difference looks like and what fixed it), `old/OLDCC.md` (the old compilers), `host/increments/` (the plan).
+Documents: `host/KNOWLEDGE.md` (facts, formats), `host/HOWTO_reconstruct.md` (the rules of the work), `host/SYMPTOMS.md`
+(what a difference to the original looked like and what fixed it), `host/increments/` (the plan).
 
 ## Building on Linux and macOS
 
@@ -66,14 +66,14 @@ make decides what these names are:
 
 A host tool needs no configuration: it finds what belongs to `host/` next to its own executable (the driver `cc` its passes),
 and the files of the WEGA system below `WEGA_ROOT` (`crt0`, `libc`, the headers, an absolute name such as `/lib/libc.a`).
-Each host tool is checked against its original by its corpus (`host/tools/corpus.sh --host NAME`).
+Each host tool is checked against the native program by its corpus (`host/tools/corpus.sh NAME`).
 
 
 ### Checks
 
     make -C host checkall NAME=x                  # both systems built and installed from the files of git
     make -C host checkall-full NAME=x WHY=REASON  # the same, then all corpora on that build
-    host/tools/corpus.sh [--wega|--host] NAME     # the corpus of one program
+    host/tools/corpus.sh [-s zeus|wega] NAME      # the corpus of one program
 
 ## Building under WEGA
 

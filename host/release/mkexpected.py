@@ -6,7 +6,7 @@
   mkexpected.py check TREE     compares an install tree (make install PREFIX=TREE) with the list: a file missing, one
                                too many, another size or checksum; exit status 1 then
   mkexpected.py names TREE     only the names: no file or directory missing, no file too many (checkall)
-  mkexpected.py --zeus write TAPE [ROOT]     the same for ZEUS 3.21 with its update: from the installation tape mktape.py --update made
+  mkexpected.py --zeus write TAPE ROOT       the same for ZEUS 3.21 with its update: from the installation tape mktape.py --update made
   mkexpected.py --zeus check|names TREE      (make install VARIANT=zeus PREFIX=TREE)
   mkexpected.py --zeus tape TAPE             a tape against its checksum (images-zeus321.sha256, by the name of the file)
 
@@ -16,7 +16,7 @@ has too those of its tape, owner 2026-12-23), what lies in the packages for /z a
 floppy (NAME.z) and unpacked in TREE and in the list. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
 i-node in the column links as `=PATH` on every further name.
 ZEUS: everything comes from the tape: the four dumps restored one over the other, then the nine packages; every file is held against ROOT
-(ZEUS_ROOT: 3.21 with the update installed) but the kernel (zeuscmp.py) as well, whose modes are not those of ZEUS: it was unpacked with the right to read for all (0751 is 0755 there, 366 files). check leaves out the devices and the lists .contents, which make install does not make (host/tools/zeuscmp.py), and lost+found. A directory without mode and owner: only a package needs it, tar makes it."""
+(the install tree the tape was made from) as well. check leaves out the devices and the lists .contents, which make install does not make, and lost+found. A directory without mode and owner: only a package needs it, tar makes it."""
 import csv
 import hashlib
 import io
@@ -28,7 +28,6 @@ import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
 import paths  # noqa: E402
-import zeuscmp  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIST = os.path.join(HERE, 'expected-wega321.csv')
@@ -241,7 +240,7 @@ def write_zeus(tapefile, root):
             bad.append('file %s of the tape is not in the root' % p)
         elif p not in rows:
             bad.append('file %s of the root is not on the tape' % p)
-        elif sha(files[p]) != rows[p]['sha256'] and p[1:] not in zeuscmp.KERNEL:
+        elif sha(files[p]) != rows[p]['sha256']:
             bad.append('%s: another content in the root' % p)
         elif os.stat(files[p]).st_mode & 0o7777 not in (int(rows[p]['mode'], 8) | 4, int(rows[p]['mode'], 8) | 0o404):	# unpacked with the right to read for all: ROOT has other modes than ZEUS
             bad.append('%s: mode %s on the tape, %04o in the root' % (p, rows[p]['mode'], os.stat(files[p]).st_mode & 0o7777))
@@ -289,8 +288,8 @@ def names(top, name=LIST):
 def main():
     a = sys.argv[1:]
     if a[:1] == ['--zeus']:
-        if a[1:2] == ['write'] and len(a) in (3, 4):
-            return write_zeus(a[2], a[3] if len(a) > 3 else paths.ZEUS_ROOT)
+        if a[1:2] == ['write'] and len(a) == 4:
+            return write_zeus(a[2], a[3])
         if a[1:2] == ['check'] and len(a) == 3:
             return check(a[2], LISTZ)
         if a[1:2] == ['names'] and len(a) == 3:

@@ -94,17 +94,16 @@ the reasons; a program without other findings has a `findings.json` with the cov
 related Z8000 UNIX): how many lines are equal, what WEGA added, and where the source had to take an unusual form to
 give the original bytes.
 
-Bugs found in an original program are *not* recorded here. They go into one central table, "Bugs and quirks of the
-originals", in `host/KNOWLEDGE.md`.
+Bugs found in an original program are *not* recorded here. They are the issues of
+github.com/OlliL/ZEUS-WEGA.
 
 ---
 
 ## 3. `progcfg.py`: settings of the reconstruction tools
 
-The tools in `host/recon/` (disassembly, function-by-function comparison, models of the old compilers) take a program
-by name and read its `progcfg.py`: the path of the original, where its own code ends and the library begins, the list of
-modules in link order, which compiler built it. `host/recon/README.md` explains the fields. The corpus does **not** use
-this file; it has its own `corpus.py`.
+The tools of the reconstruction took a program by name and read its `progcfg.py`: the path of the original, where its own code ends and the
+library begins, the modules in link order, the compiler. Those tools went in increment 302; `host/recon/basecmp.py` and `baserec.py` still read
+it (increment 306), then the files go too. The corpus does **not** use this file; it has its own `corpus.py`.
 
 ---
 

@@ -1,7 +1,7 @@
 # WEGA tool chain: instructions for Claude
 
-Project: rebuild the WEGA (Z8000/P8000) tool chain and system sources, output-identical to the
-originals. This checkout: branch `zeus33`, release 3.3 (increment 300; HOWTO_reconstruct.md, chapter 13). The project: branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squashed WEGA 3.1 `v3.1-wega`; the whole history up to it, with that of github.com/OlliL/P8000, is the branch `wega31`). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
+Project: the sources and the tool chain of WEGA and ZEUS (Z8000; P8000, System 8000), once rebuilt byte-identical to the
+originals. This checkout: branch `zeus33`, release 3.3 (increments 300 to 350; HOWTO_reconstruct.md, chapter 13). The project: branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squashed WEGA 3.1 `v3.1-wega`; the whole history up to it, with that of github.com/OlliL/P8000, is the branch `wega31`). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
 Read `host/HANDOFF_wega_disasm.md` (inventory, decisions), then `host/increments/README.md` (the plan: the increments, which is
 active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) where that file points.
 
@@ -13,7 +13,7 @@ All rules stand in `host/HOWTO_reconstruct.md` and only there (numbered, e.g. CH
 
 ## Local directories
 
-`tmp/` in the top of the repository (not in git: a directory or a symbolic link) holds the originals and the scratch. The paths of this host (Linux and macOS: HOME, /tmp, the case-sensitive
+`tmp/` in the top of the repository (not in git: a directory or a symbolic link) holds the roots built, the scratch and the originals (lookup only). The paths of this host (Linux and macOS: HOME, /tmp, the case-sensitive
 volume of macOS) come from one place only: `host/tools/paths.sh` (`paths.py` for Python), every variable can be set in the environment.
 No script spells a path of a machine or a user; a new script sources `paths.sh`.
 
@@ -54,9 +54,7 @@ image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mo
                                                   # logs (CHECK_KEEP=1 keeps it always; -b keeps it: install, install.zeus)
     host/tools/corpus.sh [-s zeus|wega] [-f CASE] [PROG ...]   # the corpus of a program against its recorded results (compare/PROG/corpus.py, expected.txt; host/recon/corpusref.py), the host program against the
                                                   # native one; corpus.sh record PROG only for a change that is meant (V33-7). compare/README.md
-    host/tools/coverage.py                            # host/COVERAGE.md: every file of the WEGA root, its source in src/, status (exact, partial, source, sys3, todo; checkall fails when an exact or partial file is not installed), compiler, libc (needs the install tree of checkall.sh -b)
-
-## Compile with the original tools (z8k-emu)
+## Compile with the native tools (z8k-emu)
 
     z8k-emu [-r ROOT] [-t|-T] [-v] [-e NAME=VALUE] [-0 ARGV0] PROGRAM [ARG...]
 
@@ -86,16 +84,12 @@ signal handlers run (`host/z8k-emu/README.md`, "Signals"); no core file is writt
 
 ## Compare
 
-- `host/recon/libc.py` the work with the libc of the old programs (which library, members, cut, fit, the tables): `host/recon/README.md`, "Work with the libc".
 - `host/tools/cmpins.py` compares code instruction by instruction, `host/tools/sdis.py` disassembles,
   `host/tools/war.py` reads archives, `host/tools/epu.py` EPU formats.
-- Nearest-version method: find the nearest git version of a source (the history:
-  `git log --follow` in this repository, which holds the whole history; the history of P8000 before the move had the paths below `WEGA/`),
-  build with the oracle, compare.
 
 ## Where to look things up
 
-- Tool facts, formats, syscall ABI, results: `host/KNOWLEDGE.md`; the old compilers: `old/OLDCC.md`; how a program is reconstructed: `host/HOWTO_reconstruct.md`;
+- Tool facts, formats, syscall ABI, results: `host/KNOWLEDGE.md`; the old compilers: gone since 302, `git show 99343be5c:old/OLDCC.md`; how a program is reconstructed: `host/HOWTO_reconstruct.md`;
   what a difference looks like and what fixed it: `host/SYMPTOMS.md`.
 - CPU instruction tables, segmented addressing: `tmp/cpu_docs`.
 - Man pages of the tools: `tmp/wega31_root/usr/man` (via `pcat`).

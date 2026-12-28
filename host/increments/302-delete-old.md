@@ -20,9 +20,9 @@ or work only on the originals.
 1. [x] (2026-12-28) Who still uses `old/` (nobody any more): Makefiles, `host/tools` (oldroot.sh, wbin.sh, checkall.sh), `host/recon` (oldcc.sh, matrix, libc.py).
    The matrix does not see `old/cc` and `old/cas` (not installed): a switch with 0 there (ccv0p, sccvc) may still be needed by them (`old/OLDCC_LOG.md`, 2026-12-23).
 2. [x] (2026-12-28) The deletion: `old/`, the tools that serve only it, `make oldroot`, the targets of checkall.
-3. [ ] The documents: `old/OLDCC.md` and its log go with it (they stay in the history, the branch `zeus321`); chapter 6 of HOWTO_reconstruct.md, `CLAUDE.md`, `host/KNOWLEDGE.md`.
+3. [ ] (in part 2026-12-28: README.md, CLAUDE.md, host/recon/README.md, compare/README*.md, KNOWLEDGE.md; to do: HANDOFF, README files of src, HOWTO with step 4) The documents: `old/OLDCC.md` and its log go with it (they stay in the history, the branch `zeus321`); chapter 6 of HOWTO_reconstruct.md, `CLAUDE.md`, `host/KNOWLEDGE.md`.
 4. [ ] Chapter 13 of HOWTO_reconstruct.md goes into the other chapters; it stands alone to keep the merges from `zeus321update` free of conflicts, so ask the owner first whether more of them come.
-5. [ ] `host/release`: release.sh, zeus-images.sh, nativebuild.sh, the disk with the sources run in the new form; `expected-*321.csv` (sizes, checksums) and `images-zeus321.sha256` written anew.
+5. [ ] (2026-12-28: mkexpected.py reads no original any more, zeuscmp.py is gone; the lists still have the checksums of 3.21: 388 files of WEGA, 377 of ZEUS differ) `host/release`: release.sh, zeus-images.sh, nativebuild.sh, the disk with the sources run in the new form; `expected-*321.csv` (sizes, checksums) and `images-zeus321.sha256` written anew.
 6. [ ] `make -C host nativebuild` for both systems (when the owner has released it).
 
 ## Decisions

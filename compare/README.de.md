@@ -91,17 +91,16 @@ schreibt `host/recon/findings.py`; die Notizen werden von Hand geschrieben.
 Plexus-Quellen, einem verwandten Z8000-UNIX): wie viele Zeilen gleich sind, was WEGA hinzugefügt hat und wo der
 Quelltext eine ungewöhnliche Form annehmen musste, damit die Original-Bytes herauskommen.
 
-Fehler, die in einem Originalprogramm gefunden werden, stehen *nicht* hier. Sie kommen in eine zentrale Tabelle,
-„Bugs and quirks of the originals", in `host/KNOWLEDGE.md`.
+Fehler, die in einem Originalprogramm gefunden werden, stehen *nicht* hier. Sie sind die Issues von
+github.com/OlliL/ZEUS-WEGA.
 
 ---
 
 ## 3. `progcfg.py`: Einstellungen der Rekonstruktionswerkzeuge
 
-Die Werkzeuge in `host/recon/` (Disassemblieren, Vergleich Funktion für Funktion, Modelle der alten Compiler) nehmen ein
-Programm beim Namen und lesen seine `progcfg.py`: den Pfad des Originals, wo sein eigener Code endet und die Bibliothek
-beginnt, die Liste der Module in Linkreihenfolge, welcher Compiler es gebaut hat. `host/recon/README.md` erklärt die
-Felder. Der Korpus benutzt diese Datei **nicht**; er hat seine eigene `corpus.py`.
+Die Werkzeuge der Rekonstruktion bekamen den Namen eines Programms und lasen seine `progcfg.py`: den Pfad des Originals, wo der eigene Code endet
+und die Bibliothek beginnt, die Module in Linkreihenfolge, den Compiler. Diese Werkzeuge sind mit Inkrement 302 weg; `host/recon/basecmp.py` und
+`baserec.py` lesen die Datei noch (Inkrement 306), danach geht auch sie. Der Corpus benutzt sie **nicht**, er hat seine eigene `corpus.py`.
 
 ---
 
