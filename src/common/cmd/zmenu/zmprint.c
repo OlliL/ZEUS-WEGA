@@ -45,16 +45,10 @@ int argc;
 char **argv;
 {
 	int i;
-	int c;
 	int j;
-	int unused1;
-	char buf[20];
-	int unused2;
 	int nhdr;
 	int nopts;
 	int line;
-	int sel;
-	int unused3;
 	char *cp;
 	FILE *fp;
 
@@ -388,7 +382,6 @@ FILE *fp;
 	int min;
 	char ap[3];
 	char field[27];
-	char line[54];
 	char *cp;
 	char date[29];
 	char tbuf[26];

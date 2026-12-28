@@ -376,7 +376,6 @@ dotty()
 	register int i;
 	register char *mesg;
 	struct tty *xsio;
-	int x;
 	long loc;
 
 	if ((nsio = getnum(SNSIO)) == 0) {

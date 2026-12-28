@@ -4,11 +4,10 @@ char sccsinit[] = "@[$]vhm.init.c	1.3 07/27/82 14:12:28 - Zilog, Inc";
 #include "vhm.h"
 
 int badinit = 0;
-long unused;			/* 4 bytes nothing uses, the name is a guess */
 
 border()
 {
-	register unsigned i, j;
+	register unsigned i;
 
 	box(stdscr, '|', '-');
 	for (i = 1; i < LINES - 1; i++) {
@@ -88,7 +87,6 @@ help()
 /* the list of words: the capitals come first */
 init()
 {
-	register int a;
 	register long t;
 	register long end;
 	long time(), ftell(), search();
@@ -118,7 +116,6 @@ long
 search(end)
 long end;
 {
-	register int a;
 	register long low, mid, high;
 	int done;
 

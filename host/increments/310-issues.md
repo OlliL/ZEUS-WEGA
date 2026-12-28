@@ -19,6 +19,11 @@ As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed f
 3. [ ] For each fix: the case in the corpus that shows it, the difference to the original marked with its issue (CORP-4), the changelog.
 4. [ ] The boot of both systems in MAME, with the kernels as they are after the fixes (owner 2026-12-28; the native build in MAME: 350).
 
+## Decisions
+
+- 2026-12-28 (owner, for `zeus40`): issue #760 (`scc` stops at the assignment of a structure through a register pointer) is among the first to be fixed: `zeus40` then takes back its two ways around it in the network code (`in_control()`, `tcp_respond()`);
+  so does `zeus33` with its own in `tty.c`.
+
 ## Log
 
 - 2026-12-25: planned.

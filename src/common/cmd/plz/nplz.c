@@ -9,12 +9,7 @@ static char sccsid[] = "@[$]/z/joseph/u/nplz.c\t1.2 12/10/81 18:15:23 - Zilog, I
 
 char	sfxs[] = "pPsSzZtoa";	/* the suffixes of the files plz takes */
 int	vflag = 0;
-int	unused1 = 0;
 int	lflag = 0;
-int	unused2 = 0;
-int	unused3 = 0;
-int	unused4 = 0;
-int	unused5 = 0;
 int	Eflag = 0;
 int	Pflag = 0;
 int	intr = 0;
@@ -22,7 +17,6 @@ int	cpponly = 0;
 int	zflag = 0;
 int	tflag = 0;
 int	cflag = 0;
-int	unused6 = 0;
 char	*nilstr = "nil";
 char	*target = "u8000ns";
 int	ndefs = 0;
@@ -44,7 +38,6 @@ char	**vec[51];
 char	*objs[50];
 char	*tfiles[50];
 char	*progname;
-char	*unused7[50];
 char	*sysargs[10];
 char	*pfiles[50];
 char	*zfiles[50];
@@ -55,7 +48,6 @@ char	**asp = asargs;
 char	**cgp = cgargs;
 char	**uip = uiargs;
 char	**ldp = ldargs;
-char	**unp = unused7;
 char	**pp = pfiles;
 char	**sp = sfiles;
 char	**zp = zfiles;
@@ -272,12 +264,10 @@ suffix(name, upper)
 register char *name;
 register int *upper;
 {
-	register char *s;
 	register int n;
 	register char *p, *q;
 	char c;
 	int up;
-	int x;
 
 	*upper = 0;
 	n = 0;
@@ -433,7 +423,7 @@ doload()
 	int err;
 	char ***v;
 
-	if (zflag || tflag || cflag || cpponly || unused6)
+	if (zflag || tflag || cflag || cpponly)
 		return;
 	nothing();
 	addobj("/usr/lib/libp.a");

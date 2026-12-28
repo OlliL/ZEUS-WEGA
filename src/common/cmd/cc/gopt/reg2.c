@@ -489,8 +489,7 @@ pickcolor(p, k)
 struct gn *p;
 int k;
 {
-	int again, j, x, c, hi, y;
-	int unused;	/* the frame of the original has one more word */
+	int again, j, x, c, hi;
 
 	if (p->x14 == 2)
 		k = 5;
@@ -571,7 +570,6 @@ savecolors()
 	struct gn *n;
 	struct quad *q;
 	char *r;
-	struct qa unused1, unused2;	/* 12 unused bytes in the frame of the original (two struct qa: a guess) */
 	int i, f, blk, x1, x2;
 	struct loop *hdr;
 	char *r2;
@@ -683,7 +681,7 @@ struct quad *p;
 {
 	struct quad *qq;
 	struct qa tmp;
-	int out, y;
+	int out;
 
 	if (rdebug) {
 		printf("addrestore : reg = %d rslt = ", reg);
@@ -747,10 +745,8 @@ void
 addsavequads()
 {
 	int b, r;
-	struct quad *q;	/* q, tmp, t: unused (the locals of propagate; the frame of the original has them) */
 	int e, s, c, out;
-	struct qa tmp;
-	struct qa *t, *pa, *pb;
+	struct qa *pa, *pb;
 
 	for (b = 0; b < blkno; b++) {
 		if (blks[b] == 0)

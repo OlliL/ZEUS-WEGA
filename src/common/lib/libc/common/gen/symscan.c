@@ -21,7 +21,7 @@ FILE *stream;
 	register n;
 	register char *s, *t;
 	struct s_nlist sym;
-	char rest[128];		/* the entries of a long name (readsym) */
+	char rest[128];		/* behind sym: readsym() reads the rest of a long name there */
 	char c;
 	int k;
 

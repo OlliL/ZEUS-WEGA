@@ -173,7 +173,6 @@ rduarea(c)
 	int	c;
 {
 	struct	proc	pbuf;
-	int	i;
 
 	if(c == -1) {
 		KSEEK(kmem, U);

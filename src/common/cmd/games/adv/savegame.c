@@ -7,12 +7,10 @@ char *sbrk();
 
 savegame(cmdfile,outfile)
 char *cmdfile,*outfile;
-{       register int i,fd;
+{       register int fd;
 	char *c;
-	int fdaout,size;
-	int counter;
-	int x[6];
-	char buff[1024],pwbuf[120];
+	int fdaout;
+	char buff[1024];
 	struct s_exec header;
 	struct segt seg;
 	int fs;

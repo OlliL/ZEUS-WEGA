@@ -278,8 +278,6 @@ FILE *in, *out;
 struct ver *vp;
 char *line;
 {
-	char *s;	/* not used */
-
 	if (vp->next == 0) {
 		if (*line == '&')
 			line = line + 1;

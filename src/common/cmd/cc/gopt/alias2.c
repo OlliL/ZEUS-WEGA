@@ -45,7 +45,6 @@ setposition(cls, p, X, Y)
 	struct qa *p;
 	int *X, *Y;
 {
-	struct sym *u;
 	int i;
 	struct sym *v;
 	struct qa t;
@@ -493,7 +492,6 @@ checkops(q, mode)
 		} else
 			fl.fd = 0;
 	} else {
-m1:
 		if (mode == 1) {
 			s = q->a;
 			if (s.b2 != OATEMP) {
@@ -781,7 +779,6 @@ initaffect()
 	struct quad *q;
 	struct qa s;
 	int cls;
-	int i;
 
 	affect = (int *)taballoc(affdim * 2 * matw, 6);
 	modval = (int *)taballoc(affdim * 2 * matw, 6);

@@ -916,7 +916,6 @@ vfdalign( n ) register OFFSZ n; { /* make inoff have the offset the next alignme
    left out by the preprocessor in the shipped build */
 NODE *
 argdebug( x ) register NODE *x; {
-	register a;
 
 	return( x );
 	}

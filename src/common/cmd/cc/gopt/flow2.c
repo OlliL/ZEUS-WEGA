@@ -22,7 +22,7 @@ int
 flow_graph()
 {
 	struct quad *q, *r;
-	int lb, i, x14, n;
+	int lb, i, n;
 	int nb, jmp;
 	int lab[512];
 	struct quad *last;
@@ -156,7 +156,7 @@ void
 optflow()
 {
 	int tab[512];
-	int i, j;
+	int i;
 	struct quad *q;
 
 	if (fdebug) {
@@ -440,7 +440,6 @@ void
 rm_deadblks()
 {
 	int i, x, again;
-	int *pp;
 
 	again = 1;
 	while (again) {

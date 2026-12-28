@@ -528,14 +528,14 @@ gotu:
 #ifdef NETKERN
 	datmap.f1 = ctob((long)(nl[3].nl_value ? 14 : USIZE))+addr;
 #else
-	datmap.f1 = ctob((long)(char *)USIZE)+addr;
+	datmap.f1 = ctob(USIZE)+addr;
 #endif
 	datmap.b2 = stackbas(stksiz);
 	datmap.e2 = stacktop(stksiz);
 #ifdef NETKERN
 	datmap.f2 = ctob((long)(nl[3].nl_value ? 14 : USIZE))+(datmap.e1-datmap.b1)+addr;
 #else
-	datmap.f2 = ctob((long)(char *)USIZE)+(datmap.e1-datmap.b1)+addr;
+	datmap.f2 = ctob(USIZE)+(datmap.e1-datmap.b1)+addr;
 #endif
 	/* the arguments: the user stack holds a pointer to them in its last word */
 	addr += ctob((long)mproc.p_size) - BSIZE;

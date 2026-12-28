@@ -36,18 +36,10 @@ optim(p) register NODE *p; {
 	/* local optimizations, most of which are probably machine independent */
 
 	register o, ty;
-# ifdef PASS3
 	register NODE *a, *b;
-# else
-	register NODE *a;
-# endif
 	int i;
 	NODE *sp;
 	TWORD t;
-# ifndef PASS3
-	NODE *t1;	/* ZEUS 3.21: one variable of the function in both places below (the frame of cparse) */
-# define b t1
-# endif
 
 # ifndef PASS3
 	if( (t=BTYPE(p->in.type))==ENUMTY || t==MOETY ) econvert(p);
@@ -168,11 +160,7 @@ optim(p) register NODE *p; {
 		if( (o == MINUS || o == PLUS) && nncon(p->in.right) && RV(p) == 0 ) goto zapright;
 		/* make ops tower to the left, not the right */
 		if( RO(p) == o && !ISPTR(p->in.type) && !ISPTR(p->in.right->in.left->in.type) ){
-# ifdef PASS3
 			NODE *t1, *t2, *t3;
-# else
-			NODE *t2, *t3;
-# endif
 			t1 = p->in.left;
 			sp = p->in.right;
 			t2 = sp->in.left;
@@ -311,9 +299,6 @@ optim(p) register NODE *p; {
 	return(p);
 	}
 
-# ifndef PASS3
-# undef b
-# endif
 
 conval( p, o, q ) register NODE *p, *q; {
 	/* apply the op o to the lval part of p; if binary, rhs is val */

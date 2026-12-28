@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28 on `zeus40`; two merges of `zeus33` are made (302; 304, 308 and 306 without its step 1), the next one comes when 306 is finished; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
+active since 2026-12-28 on `zeus40`; three merges of `zeus33` are made (302; 304, 308 and 306 without its step 1; the rest of 306), the next one comes in 310; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
 
 ## Goal
 
@@ -36,7 +36,7 @@ active since 2026-12-28 on `zeus40`; two merges of `zeus33` are made (302; 304, 
 1. [ ] The merges of `zeus33`, each with a `checkall.sh -b` (`NAME=z40`):
    - [x] 2026-12-28: after 302 (its checkall green), before the fixes of 310: the large one. The Makefiles of the network take `cc` and `scc`. A fault of `cc`, `scc`, `ld` or `sld` that shows is reported at once, so that 3.3 can still mend it.
    - [x] (2026-12-28) after 304, 308 and 306 without its step 1 (`0d3fdb624`); that step, the odd forms, comes with a merge of its own
-   - [ ] when 306 is finished (its step 1; owner 2026-12-28)
+   - [x] (2026-12-28) 306 finished (its step 1; `1baa7c59a`)
    - [ ] in 310, after the libraries and the kernel
    - [ ] in 310, after the tool chain
    - [ ] in 310, after the commands
@@ -74,3 +74,5 @@ New functions of the network.
   (the emulator must be built anew first: `lock`); the test of the stack on both systems. A tape with packed pages and the package net (`mktape.py --update --changed --net`) holds exactly the files of the tree (`mkexpected.py --zeus holds`).
   `images-zeus321.sha256` is that of 3.3 and wrong for 4.0: `zeus-images.sh` does not give `--net` yet; both with step 4.
 - 2026-12-28: the first merge had brought 145 made files below `old/` into git (ignored before, until 302 took their lines out of `.gitignore`): deleted.
+- 2026-12-28: the third merge (`zeus33` at `1baa7c59a`: 306 done). Four conflicts: `ps.c`, `sysgen.c` (an unused variable beside one of the network) and the two lists. The kernel sources both sides changed merged by themselves, `zeus33` had only taken out unused variables.
+  `checkall.sh -b` (z40): ALL OK; the lists written anew, against 3.3 only the programs, headers and kernels of the network differ. As recorded: ps, pstat, login, su, killall, crash, man, whereis, getNAME, libc, ld, sld, codgen, scodgen; the test of the stack on both systems. Not booted in MAME.

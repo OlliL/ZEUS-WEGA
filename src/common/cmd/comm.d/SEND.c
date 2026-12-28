@@ -24,7 +24,7 @@ char *s;
 {
 	int i;
 
-l:	if (n > 2)
+	if (n > 2)
 		n = 2;
 	for (i = 0; i < n; i++)
 		hbuf[i] = *s++;
@@ -56,7 +56,7 @@ int n;
 {
 	int i;
 
-l:	if (n > 4) {
+	if (n > 4) {
 		printf("9\r");
 		exit(1);
 	}

@@ -77,7 +77,6 @@ broadcast(msg)
 char *msg;
 {
 	int i;
-	int j;
 	struct utmp *u;
 	FILE *f, *tf;
 	int n;

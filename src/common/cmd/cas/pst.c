@@ -19,7 +19,6 @@ struct pst *
 pstlook(name)
 char *name;
 {
-	register struct pst *pp;
 	register int h;
 	register struct pbucket *bp;
 

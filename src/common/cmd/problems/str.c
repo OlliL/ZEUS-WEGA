@@ -153,7 +153,6 @@ char **argv;
 {
 	register char *p;
 	register int c;
-	register int unused;
 
 	init(argv);
 	printf("Would you like a copy of this trouble\nreport sent to you via mail(1)? (y/anything) ");
@@ -420,7 +419,6 @@ char *file;
 {
 	register FILE *fp;
 	struct lockblk lk;
-	int unused;
 	long r;
 	int seq;
 	char *s;
@@ -579,7 +577,6 @@ listing()
 {
 	register int pid;
 	int status;
-	int unused2;
 
 	if ((pid = fork()) == -1)
 		fatal("unable to start process", -31);
@@ -672,7 +669,6 @@ mailcopy()
 {
 	register int pid;
 	int status;
-	int unused;
 	char *cp;
 
 	if ((pid = fork()) == -1)

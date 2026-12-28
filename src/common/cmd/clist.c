@@ -10,7 +10,6 @@
 
 #include <stdio.h>
 
-char	buf[256];
 FILE	*outfile;
 char	cline[256];
 FILE	*infile;

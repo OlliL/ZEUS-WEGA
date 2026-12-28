@@ -86,7 +86,7 @@ struct symbol {
 	char sname[8];
 };
 extern struct symbol cursym;
-extern struct symbol sym16[600];
+extern struct symbol sym16[600 + 10];
 /* hash table of the symbols (sld: hshtab, indexed from 2; ld hashes with 0x0923), the name buffer of the
    current symbol (sld: lnbuf) and the flag of the -N option (sld: nlflag) */
 extern struct symbol *hshtab[];
@@ -168,7 +168,7 @@ extern int oflag, iflag, fttotal, fdtotal;
 extern struct symbol *entrypt;
 struct symbol **lookup_name();
 struct areas { char kind; char pad; int tstart; int tsize; int tend; };
-extern struct areas areas[4];
+extern struct areas areas[5];
 extern char secflg[5];
 extern char *secnam[4];
 extern int secorg[4];

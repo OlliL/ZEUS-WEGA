@@ -180382,7 +180382,7 @@ step 15 codgen: exit=3
  	sub	r3,~L1+426(fp)
  /* 037 */
  /* 007 */
- 	ldb	,rl3
+~	ldb	\x01,rl3
  /* 060 */
  	ld	r2,~L1+2(fp)
  /* 060 */
@@ -206734,10 +206734,10 @@ step 11 codgen: exit=3
  	callr	_fi
  /* 098 */
  	ldk	r5,#0
- 	ldb	rl5,
+~	ldb	rl5,\x01
  	ldk	r4,#0
  	div	rr4,r2
- 	ldb	,rl5
+~	ldb	\x01,rl5
  L62:
  /* 060 */
  	ld	r2,~L1+8(fp)
@@ -207806,10 +207806,10 @@ step 15 codgen: exit=3
  	callr	_fi
  /* 098 */
  	ldk	r5,#0
- 	ldb	rl5,c
+ 	ldb	rl5, register %d not free
  	ldk	r4,#0
  	div	rr4,r2
- 	ldb	c,rl5
+ 	ldb	 register %d not free,rl5
  L62:
  /* 060 */
  	ld	r2,~L1+8(fp)

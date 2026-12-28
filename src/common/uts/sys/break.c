@@ -87,7 +87,7 @@ register int l;
 register unsigned r;
 register int i;
 {
-	register int foo1,foo2,b;
+	register int b;
 	int size;
 	struct proc *p;
 	

@@ -17,7 +17,6 @@ int	nowdate;
 int	nowyear;
 int	cshflag;
 FILE	*fp;
-int	uniqno;		/* the name is a guess: a word of bss in the original that no code uses */
 
 main(argc, argv)
 char **argv;

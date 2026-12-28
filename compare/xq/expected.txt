@@ -3409,7 +3409,7 @@ step 13 xq: exit=undefined
  Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
  
  lpr             UNKNOWN UNKNOWN   
- lpr:1           OFFLINE          special00026
+ lpr:1           OFFLINE          special  
  
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
@@ -3505,7 +3505,7 @@ step 13 xq: exit=undefined
  Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
  
  lpr             UNKNOWN UNKNOWN   
- lpr:1           OFFLINE          special00026
+ lpr:1           OFFLINE          special  
  
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO

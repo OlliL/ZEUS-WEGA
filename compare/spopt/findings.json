@@ -275,7 +275,7 @@
    "file": "z22.c",
    "orig": "0x13ac",
    "size_orig": 3280,
-   "note": "Left: three jp in the original where ours has jr: the old cas, D17, as in popt.",
+   "note": "Left: three jp in the original where ours has jr: the old cas, D17, as in popt. 3.3 (306): the case CP is written without goto, in the order of Plexus.",
    "status": "exact",
    "symptoms": [
     "S-JUMP-FORM"

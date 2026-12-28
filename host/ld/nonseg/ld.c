@@ -37,7 +37,7 @@ int16_t hdrsz;
 struct archdr archdr;
 struct filhdr filhdr;
 struct curbuf curbuf;
-struct symbol sym16[600 + 10];	/* 10 entries (140 bytes) more: spare3212 of the original, a long name at the end spills into it */
+struct symbol sym16[600 + 10];	/* 600 and the rest of a long name that begins in the last one */
 struct symbol **symhash[2339];
 struct symbol *lastsym;
 int16_t symindex;
@@ -85,13 +85,12 @@ int16_t corigin;	/* start of the common symbols (Plexus) */
 struct rlent *rltab;
 int16_t rlcnt;
 int32_t liblist[256];
-struct areas areas[5];	/* areas[4] is spare7024 of the original: place_sec reads it for a kind of 4 (all zero) */
+struct areas areas[5];	/* the last one stays zero: place_sec reads it for a kind of 4 */
 char secspec;
 char secflg[5];	/* option letter (t or b) given for the area all, text, data, bss */
 int16_t secorg[4];
-char spare703c[2];
 int16_t errlev;
-char libpath[20 + 6];	/* the name "/z/bin/lib/libxxxxxxxx.a" is longer than the 20 bytes of the original: it runs into spare7054 */
+char libpath[30];	/* "/z/bin/lib/lib" and 10 characters, ".a" */
 
 /* delexit: the exit path of ld (also the handler of SIGINT and SIGTERM): the symbol count with -T, remove l.out,
    make the output executable when there was no error, remove it on an error, exit with delarg (Plexus delexit;

@@ -11,7 +11,6 @@ char sccsid[] = "@[$]prom.c	1.3  07/24/82 02:35:29 - Zilog Inc";
 
 long lowpos;			/* the places of the two in the file */
 int swapped;			/* the bytes of the file are the other way round */
-int spare;
 long highpos;
 unsigned codend;
 struct s_exec hdr;
@@ -44,7 +43,6 @@ static int bflag = 0;		/* -b */
 static int odd = 0;		/* -b: the high bytes now */
 static int copied = 0;		/* the part is in the temporary file */
 static int found = 0;
-static int unused1 = 0;
 static char *whole = " ";
 static char *highbyte = "high byte";
 static char *lowbyte = "low byte";
@@ -250,7 +248,6 @@ skip()
 /* the part start to end into the temporary file */
 copy()
 {
-	long unused2[4];
 	unsigned from, to;
 
 	lseek(tfd, 0x28L, 0);
@@ -439,7 +436,6 @@ static int magic;
 static unsigned tsize;
 static unsigned dsize;
 static unsigned bsize;
-static int unused;
 static unsigned entry;
 
 puthex(n, digits, base)

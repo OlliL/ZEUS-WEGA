@@ -692,7 +692,7 @@ sheader(){ /* write the header of the .S file again */
 	}
 
 putrefsyms(){ /* the symbols that are used */
-	int a, b, i;
+	int i;
 
 	shdr.h_magic = 0;
 	for( i=0; i<nrefsym; ++i ) putsym( refsym[i] );
@@ -761,7 +761,6 @@ putnames(){ /* the names into the .S file */
 	}
 
 puttags(){ /* the member lists of the structures into the .S file */
-	int spare;
 
 	fwrite( taglist, 2, ntaglist, sfile );
 	shdr.h_tags = ntaglist * 2;
@@ -769,7 +768,6 @@ puttags(){ /* the member lists of the structures into the .S file */
 	}
 
 putrefs(){ /* the references into the .S file */
-	int spare;
 
 	fwrite( reftab, 6, nrefs, sfile );
 	shdr.h_refs = nrefs * 6;

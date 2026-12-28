@@ -46,10 +46,8 @@ pass2()
 p2tag(tag)
 unsigned char tag;
 {
-	long lv;
 	register int x;
 	register NODE *np;
-	register long l;
 
 	switch (tag) {
 	case 15:

@@ -56,7 +56,6 @@ marklpblocks(lp, n)
 struct loop *lp;
 int n;
 {
-	int k;
 	struct hrec *h;
 	struct bl *b;
 
@@ -934,12 +933,10 @@ int phblk;
 				--p->cnt;
 				if (x == p->bls) {
 					p->bls = (struct bl *)taballoc(6, 4);
-rl1:
 					p->bls->next = x;
 					y = p->bls;
 				} else {
 					y->next = (struct bl *)taballoc(6, 4);
-rl2:
 					y->next->next = x;
 					y = y->next;
 				}
@@ -1166,7 +1163,7 @@ void
 proceslp(lp)
 struct loop *lp;
 {
-	int blk, k1, k2;
+	int blk;
 	struct quad *q, *r;
 	struct bl *b;
 

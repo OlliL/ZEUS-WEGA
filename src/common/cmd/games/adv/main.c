@@ -9,7 +9,7 @@ main(argc,argv)
 int argc;
 char **argv;
 {       register int i;
-	int rval,fa;
+	int rval;
 	struct text *kk;
 	int ll;
 	extern trapdel();
@@ -30,7 +30,7 @@ char **argv;
 	if (setup==0) init(argv[0]);    /* set up initial variables     */
 	if (argc==1) startup();         /* prepare for a user           */
 	else                            /* restarting a saved game      */
-	{       int fd,fb;
+	{       int fd;
 		struct s_exec header;
 		struct segt seg;
 		fd=open(argv[1],0);

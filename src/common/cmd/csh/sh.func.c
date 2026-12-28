@@ -737,7 +737,6 @@ echo(sep, v)
 	register char *cp;
 	int nonl;
 	int n;
-	int x;
 	int val;
 	int esc;
 	int (*saveintr)();
@@ -833,7 +832,6 @@ echo(sep, v)
 }
 
 #ifndef	V6
-int	doumask(), dounsetenv();	/* two names in front of dosetenv (the frames) */
 char	**environ;
 
 dosetenv(v)

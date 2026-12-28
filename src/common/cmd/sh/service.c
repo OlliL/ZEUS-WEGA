@@ -10,9 +10,6 @@ static char sccsid[] = "@[$]service.c\t2.2  05/27/84 07:40:24 - Zilog Inc";
 
 #include	"defs.h"
 
-PROC VOID	prp();
-PROC VOID	prn();
-
 
 PROC VOID	gsort();
 

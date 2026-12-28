@@ -84,7 +84,7 @@ getlkpid(fd, off, lkoff)
 int fd;
 long off, lkoff;
 {
-	int pid, n;
+	int pid;
 	struct lockblk lk, lk2;
 	int ret;
 
@@ -146,7 +146,7 @@ int fd;
 long off;
 char *prog, *file;
 {
-	int pid, n;
+	int pid;
 	struct lockblk lk;
 	char buf[150];
 
@@ -219,7 +219,6 @@ int sev;
 {
 	long now;
 	struct tm *tm;
-	int pid;
 	char buf[150];
 	struct lockblk lk;
 	struct stat st;

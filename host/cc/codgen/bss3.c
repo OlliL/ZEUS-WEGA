@@ -12,7 +12,6 @@ int regtop;
 int regmask;
 int maxreg;
 int minreg;
-int unused1;
 FILE *stfile;	/* the symbol table file */
 FILE *dfile;	/* the data file */
 char ibuf[BUFSIZ];	/* the buffers of stdin, the symbol table file and the data file (ZEUS 3.21; the names are guesses) */
@@ -56,7 +55,6 @@ long nasciibytes;
 int nsyms;	/* the symbols read so far */
 int nmems;
 int nnums;
-int unused2;
 int gnumbytes;
 long gsymbytes;
 long gasciibytes;	/* the global section */
@@ -90,14 +88,12 @@ int argreg;	/* the next word register for an argument, counts down from 7 */
 int argfreg;	/* the next float register, counts down from 0x13 */
 #ifndef SEG
 int ordflag;	/* set to 0x14 while offstar orders a register that is not preferred */
-int unused3[23];
 #endif
 struct arg argl[11];
 int nargs;
 struct optab *rwdefault;	/* the entry with needs == REWRITE (the default rewrite entry) */
 struct optab *opptr[129];	/* the first table entry that can serve an operator */
 #ifdef SEG
-int unused3[24];
 #endif
 struct rs *rspool;
 struct rs pool[NPOOL];

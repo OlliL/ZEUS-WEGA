@@ -45,17 +45,8 @@ ino_t	ino, maxi, curino;
 int	mt;
 char	*magtape = "tape";
 char	mbuf[] = "ct(0,5)";	/* the first dump of the tape */
-int	is;			/* not used, nor the next two */
-int	pos = 1;
-char	s[] = "restor";
 char	place[30];
-int	ipos;			/* not used, nor the flags but the first, df, ofile, bpt */
 int	eflag;
-int	lflag;
-int	vflag;
-int	wflag;
-int	df, ofile;
-int	bpt;
 
 int	volno = 1;
 
@@ -134,7 +125,6 @@ char	root_disk[20] = "";
 char	sysbuf[10];
 unsigned syscon = 3;
 int	found = 0;
-int	i;			/* not used */
 int	fd, size;
 int	index;			/* the disk in dev_tbl */
 
@@ -148,9 +138,7 @@ daddr_t	balloc(), bmap();
 main(argc, argv)
 char *argv[];
 {
-	register char *cp;	/* not used, nor j, k, l, n */
-	register i, j, k, l;
-	int n;
+	register i;
 	char unit[2];
 	char *p;
 
@@ -418,7 +406,6 @@ get_answer()
 	return(0);
 }
 
-int	first = 0;		/* not used */
 
 /* the dump at the place of the tape into the file system fi */
 doit(command, argc, argv)
@@ -426,10 +413,9 @@ char	command;
 int	argc;
 char	*argv[];
 {
-	register i, k;
+	register i;
 	int	rstrfile(), rstrskip();
 	register struct dinode *ip, *ip1;
-	int n;			/* not used */
 
 	magtape = mbuf;
 	switch(command) {
@@ -598,7 +584,6 @@ readtape(b)
 char *b;
 {
 	register i;
-	char *cp;		/* not used */
 
 	if (bct >= blockfactor) {
 		for (i = 0; i < blockfactor; i++)
@@ -1084,7 +1069,6 @@ write_blk0()
 {
 	register struct b0_info *bp;
 	register root, rsize, tmp, f;
-	int i, j, n;		/* not used */
 
 	root = std_tbl[index].s_usr + std_tbl[index].s_swap;
 	rsize = std_tbl[index].s_root;
@@ -1154,7 +1138,6 @@ calc(ip, used, fd)
 struct dinode *ip;
 long *used;
 {
-	int i, j, k;
 	char *cp;
 	daddr_t bn;
 

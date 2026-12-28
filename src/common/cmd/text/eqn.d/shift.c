@@ -31,7 +31,7 @@ bshiftb(p1, dir, p2) int p1, dir, p2; {
 		/* 4/10 up main box */
 		d1 = VERT( (effps*6*2)/10 );
 		ebase[yyval] = b1;
-		shval = 0 - VERT( (4 * (h1-b1)) / 10 ) - b2;
+		shval = -VERT( (4 * (h1-b1)) / 10 ) - b2;
 		if( VERT(4*(h1-b1)/10) + h2 < h1-b1 )	/* raise little super */
 			shval = -(h1-b1) + h2-b2 - d1;
 		eht[yyval] = h1 + max(0, h2-VERT((6*(h1-b1))/10));
@@ -75,7 +75,7 @@ shift2(p1, p2, p3) int p1, p2, p3; {
 	subsh = -d1+h2-b2;
 	if( d1+b1 > h2 ) /* move little sub down */
 		subsh = b1-b2;
-	supsh = 0 - VERT( (4*(h1-b1))/10 ) - b3;
+	supsh = -VERT( (4*(h1-b1))/10 ) - b3;
 	d2 = VERT( (effps*6*2)/10 );
 	if( VERT(4*(h1-b1)/10)+h3 < h1-b1 )
 		supsh = -(h1-b1) + (h3-b3) - d2;

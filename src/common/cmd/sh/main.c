@@ -14,7 +14,6 @@ static char sccsid[] = "@[$]main.c\t2.1  05/27/84 07:35:17 - Zilog Inc";
 #include	<sys/types.h>
 #include	<sys/stat.h>
 #include	"dup.h"
-#include	<signal.h>	/* not used; which header of ZEUS stood here is a guess: one name more in front of exfile (the frame) */
 
 UFD		output = 2;
 LOCAL BOOL	beenhere = FALSE;

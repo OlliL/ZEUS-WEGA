@@ -21,11 +21,9 @@ char	*lname;
 char	gname[32];
 char	*tname;
 struct	lockblk lk;
-int	unused;			/* a word of the bss of the original between lk and gr */
 struct	group *gr, *grp;
 char	*pw;
 char	pwbuf[10];
-char	line[512];		/* 512 bytes of the bss of the original behind pwbuf, not used */
 
 struct	group *getgrent(), *getgrgid();
 char	*crypt(), *getpass(), *getlogin(), *mktemp();
@@ -35,8 +33,6 @@ catlist(s, list)
 char *s;
 char **list;
 {
-	int unused;	/* a word of the frame of the original, not used */
-
 	while (*list) {
 		strcat(s, *list++);
 		strcat(s, " ");
@@ -52,7 +48,6 @@ char **argv[];
 	long salt;
 	int u;
 	int g;
-	int x, y;	/* three words of the frame of the original, not used (also z) */
 	int insist;
 	long lkret;
 	int mode;

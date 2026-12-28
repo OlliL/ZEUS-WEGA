@@ -43,7 +43,6 @@ POS	chkget(n, space)
 ADDR	*n;
 {
 	REG INT		w;
-	INT		t;
 
 	w = get(n, space);
 	chkerr();
@@ -126,7 +125,6 @@ chkmap(adr,space)
 	REG INT		space;
 {
 	REG MAPPTR amap;
-	INT		i;
 	amap=((space&DSP?&datmap:&txtmap));
 	IF segflg ANDF adr->a_segno!=curseg ANDF adr->a_segno!=amap->seg
 	THEN IF !(space&DSP)

@@ -74,7 +74,7 @@ zdopen(dev, flag)
 dev_t dev;
 {
 	static int first = 0;
-	int i, j;		/* j: not used */
+	int i;
 
 	if (first == 0) {
 		first++;
@@ -161,7 +161,6 @@ zdstart()
 	register unsigned blk;
 	register unsigned n;
 	register int unit;
-	int x1, x2, x3;		/* not used */
 	int cnt;
 
 	if ((bp = zdnext) == (struct buf *)&zdtab)

@@ -78,7 +78,6 @@ icpopen(dev, flag)
 dev_t dev;
 {
 	register int d;
-	register int x1;		/* not used */
 
 	d = minor(dev);
 	if (d < 0 || d >= nicp) {
@@ -426,8 +425,6 @@ long d;
 icp_isdead(d)
 long d;
 {
-	/* odd form: a name more in the function, only its place in the symbol table of cparse counts (the frame) */
-	extern int x1;
 	register int i;
 
 	if (!(STATE(d) & ICP_ACK)) {

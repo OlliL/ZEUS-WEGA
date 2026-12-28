@@ -7,7 +7,6 @@
 static char sccsid[] = "@[$]ext.c\t3.3  08/30/84 09:08:08 - Zilog Inc";
 int nblks = -1;
 struct p1seg **blktab = 0;
-int unused3be = 0;
 
 /* get_block: allocate a block of the work area (malloc), fatal when it fails (0x06c6..0x0762 of /bin/sld) */
 struct p1seg *get_block(n)

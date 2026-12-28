@@ -132,8 +132,7 @@ char getc()
 
 
 byte getkey()      /* Funktionstaste einlesen */
-{ int i,j,c;
-  char f[4];
+{ int i,c;
 
   klau= 0;
   c= getc();

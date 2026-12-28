@@ -63,12 +63,9 @@ char **argv;
 {
 	int i;
 	int c;
-	int unused1;
-	int unused2;
 	char buf[20];
 	int nhdr;
 	int nopts;
-	int unused3;
 	int sel;
 	char *cp;
 	FILE *fp;
@@ -180,7 +177,6 @@ char **argv;
 		exit(1);
 	}
 	for (;;) {
-top:
 		rewind(fp);
 		vheader(nhdr, fp);
 		if (wrkdir[0]) {
@@ -538,7 +534,6 @@ FILE *fp;
 	int min;
 	char ap[3];
 	char field[27];
-	char line[54];
 	char *cp;
 	char date[29];
 	char tbuf[26];

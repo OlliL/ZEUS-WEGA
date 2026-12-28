@@ -148,7 +148,6 @@ struct	Iblk	*pIb, *Iblklist;
 long	nIb;
 long	maxIb;
 
-int	lpiece = 0;	/* not used */
 int	ipiece = 0;	/* the next piece of Ireqlist */
 int	dpiece = 0;	/* the next piece of Dblist */
 

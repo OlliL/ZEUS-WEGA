@@ -397,8 +397,6 @@ int n;
 struct symbol *table16_entry(x)
 unsigned x;
 {
-	int spare[4];	/* unused: the frame of the original has 8 more bytes */
-
 	if (x < nsym)
 		return symtab + x;
 	error(2, "Symbol table overflow --try -As option");
@@ -441,8 +439,6 @@ register struct symbol *p;
 int index16(x)
 struct symbol *x;
 {
-	int spare;	/* unused: the frame of the original has 2 more bytes */
-
 	if (symtab <= x && symtab + nsym > x)
 		return ((int)x - (int)symtab) >> 4;
 	error(2, "Error in getindex");
@@ -480,5 +476,4 @@ unsigned x;
 	error(2, "Pass 2 segment table overflow");
 }
 
-int unused15d8 = 0;
 unsigned rlsize = 0;

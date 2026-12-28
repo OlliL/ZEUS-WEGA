@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | opact | 0x1748 | ccv1: `(!(mt1 & MSTR)) & (!(mt2 & MSTR))` has both `!` values in r2 in the original (`and r2,r2`, the first value lost). No source form gives it (about 30 tried: &&, operand order, == 0, nested if, & 1, labels, casts, comma, 1-!!x, \|, ?:). Switch OLD_D3N (codgen v1, order3.c setbin; one witness, owner exception 2026-12-04); counter-witness fldcon (`!hflag & !pflag`). |
-| lprt | 0x751a | odd form: an unreferenced label `flgs:` in front of `lnp->flgs = ...` (codgen forgets lnp in r2; the value takes r2, lnp r3); a guess |
+| lprt | 0x751a | odd form: an unreferenced label `flgs:` in front of `lnp->flgs = ...` (codgen forgets lnp in r2; the value takes r2, lnp r3); a guess 3.3 (306): the label is gone, as System III. |
 
 ## Differences from the base
 

@@ -92,9 +92,7 @@ dev_t dev;
 {
 	static int first = 0;
 	int i, unit, code;
-	int x1, x2;		/* not used */
 	unsigned long pa;
-	long x3, x4;		/* not used */
 
 	if (minor(dev) >= nsmdvd) {
 		u.u_error = ENXIO;
@@ -206,7 +204,6 @@ register struct buf *bp;
 	register struct buf *ptr;
 	unsigned long pos;
 	daddr_t bn;
-	register x;		/* not used */
 	register unit;
 
 	if ((bp->b_paddr & 1) || (bp->b_bcount & 1)) {
@@ -254,7 +251,6 @@ smdstart(unit)
 register unit;
 {
 	register struct buf *bp;
-	long x1, x2;		/* not used */
 
 	if ((bp = smdnext[unit]) == (struct buf *)&smdtab[unit])
 		return;

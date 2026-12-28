@@ -52,7 +52,6 @@ getpage(in)
 {
 	char headbuf[BUFSIZ];
 	char linbuf[BUFSIZ];
-	register char *cp;
 	int i = 0;
 
 	for (;;) {

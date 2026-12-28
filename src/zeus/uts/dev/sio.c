@@ -122,7 +122,7 @@ static long brkpend = 0;
 sioopen(dev, flag)
 dev_t dev;
 {
-	register d, sw, addr, x;
+	register d, sw, addr;
 	register struct tty *tp;
 	int s;
 	char unit;
@@ -219,7 +219,6 @@ caddr_t addr;
 	register struct tty *tp;
 	int ret;
 	long set;
-	int y;
 
 	dev = minor(dev);
 	tp = &sio[dev];
@@ -775,7 +774,7 @@ register unsigned d;
 {
 	register addr;
 	register struct tty *tp;
-	char sccflg, unit;
+	char unit;
 
 	unit = UNIT(d);
 	addr = sioaddrs[unit].ctc;
@@ -910,7 +909,6 @@ getchar()
 {
 	register addr, s;
 	register struct tty *tp;
-	int x1;			/* not used: only the frame shows it */
 	char c;
 
 	s = dvi();

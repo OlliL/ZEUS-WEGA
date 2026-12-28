@@ -3,20 +3,6 @@ static char sccsid[] = "@[$]sed1.c\t1.2  11/18/83 14:26:09 - Zilog Inc";
 #include "sed.h"
 #include <regexp.h>
 
-struct spare1 {		/* unused: its entries give the frame words of ccvm (compare/sed/findings.json) */
-	int	s1_0;
-	int	s1_1;
-	int	s1_2;
-	int	s1_3;
-	int	s1_4;
-	int	s1_5;
-	int	s1_6;
-	int	s1_7;
-	int	s1_8;
-	int	s1_9;
-	int	s1_10;
-};
-
 char	*trans[040]  = {
 	"\\01",
 	"\\02",
@@ -207,20 +193,6 @@ union reptr	*ipc;
 	}
 	return(1);
 }
-
-struct spare2 {		/* unused: its entries give the frame words of ccvm (compare/sed/findings.json) */
-	int	s2_0;
-	int	s2_1;
-	int	s2_2;
-	int	s2_3;
-	int	s2_4;
-	int	s2_5;
-	int	s2_6;
-	int	s2_7;
-	int	s2_8;
-	int	s2_9;
-	int	s2_10;
-};
 
 dosub(rhsbuf)
 char	*rhsbuf;

@@ -91,8 +91,6 @@ runpcs(runmode, execsig)
 	return(rc);
 }
 
-extern INT	doexec();
-
 endpcs()
 {
 	REG BKPTR	bkptr;

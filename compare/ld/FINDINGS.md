@@ -13,7 +13,9 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x009c | Unused local num: Plexus main uses it (unsigned num). |
+| place_sec | 0x0d98 | 3.3 (306): areas has a fifth element that stays zero, read for the kind 4; in 3.21 an unused variable stood there. |
 | load2 | 0x1450 | `char *calloc();` in front of it (likewise strchr, strrchr and atoi in front of get, getfile, readhdr) is not used: it counts as a symbol entry. |
+| getfile | 0x1ce0 | 3.3 (306): libpath holds 30 bytes; the 20 of 3.21 were too few for /z/bin/lib/libNAME.a, the unused variable behind it took the rest. |
 | slookup | 0x2698 | As Plexus slookup: return(lookup_name()) (its return temporary is the frame word). |
 | enter | 0x26d4 | ZEUS 1.9 clears the hash slots of the entries a long name takes; WEGA 1.8 left them as they were. |
 | chk_ranlib | 0x294a | `if (q2 == 0) continue;` in front of the test of the type (as in sld); the register variable r and the local in front of e are not used: r14 and a frame word as the original. |

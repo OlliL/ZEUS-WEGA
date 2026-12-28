@@ -713,7 +713,6 @@ tstbit(map, n)
 register char *map;
 long n;
 {
-	register int old;
 	register int mask;
 
 	map += n >> 3;

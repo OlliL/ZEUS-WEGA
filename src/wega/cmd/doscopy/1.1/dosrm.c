@@ -27,7 +27,6 @@ char **argv;
  int status = 0,res;
  char upath[LMAX],dpath[LMAX];
  struct dosdisc dos;
- struct dostat dstat;
 
  argc--;
  if (argc == 0) {

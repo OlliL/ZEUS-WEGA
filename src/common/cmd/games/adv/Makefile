@@ -27,8 +27,7 @@ PREFIX = /
 GDIR = $(PREFIX)/`if [ $(VARIANT) = wega ]; then echo z; else echo usr; fi`/games
 LIBC = /lib/libc.a
 CRT0 = /lib/crt0.o
-# advbss.o: the order of the commons, first
-ADV = advbss.o done.o init.o io.o main.o save.o subr.o vocab.o wizard.o savegame.o
+ADV = done.o init.o io.o main.o save.o subr.o vocab.o wizard.o savegame.o
 
 # the environment of the run that writes advent (options of the emulator): environ, a stack address, is saved with the data. Only the
 # length is known (48 bytes more than the emulator gives); the names are a guess
@@ -79,9 +78,6 @@ $(ADV): hdr.h vdef
 .c.o:
 	$(CC) $(OPT) $(VDEF) -c $(INC) $*.c
 
-advbss.o: advbss.c
-	$(CC) $(OPT) -c $(INC) advbss.c
-
 /lib/libc.a:
 
 install: all
@@ -94,7 +90,7 @@ install: all
 	cp advsaver $(GDIR)/lib/advsaver ; chmod 644 $(GDIR)/lib/advsaver
 
 clean:
-	rm -rf adventure advsaver advent advheader advent.sav a.sav a.out tmp.foo.baz machine advbss.o advhdr.o advsaver.o \
+	rm -rf adventure advsaver advent advheader advent.sav a.sav a.out tmp.foo.baz machine advhdr.o advsaver.o \
 		done.o init.o io.o main.o okplay.o savegame.o save.o subr.o vocab.o wizard.o vdef
 
 # vdef is made new when the system changes: the paths differ (/usr/games, WEGA: /z/games)

@@ -6,7 +6,6 @@ static char Zid[] = "@[$]tar.c	2.9  05/28/84 20:37:34 - Zilog Inc";
 #include <sys/stat.h>
 #include <sys/dir.h>
 #include <signal.h>
-#include <sys/times.h>
 #include <ct.h>
 
 char	*sprintf();
@@ -368,7 +367,6 @@ char *shortname;
 	char buf[TBLOCK];
 	register char *cp, *cp2;
 	struct direct dbuf;
-	struct stat sbuf;
 	int i, j;
 
 	if (stat(shortname, &stbuf) == -1) {

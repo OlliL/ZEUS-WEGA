@@ -23,7 +23,6 @@ main(argc, argv)
 int argc;
 char *argv[];
 {
-	int j;
 	char prev, c;
 	int i;
 

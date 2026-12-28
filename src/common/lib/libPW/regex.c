@@ -68,12 +68,8 @@ char **stk;
 {
 	int in;
 	register PINT *adx;
-#ifdef SEG
-	char *spare;		/* unused, as spare2 and those below: the frames of ZEUS 3.21 (host/SYMPTOMS.md, S-FRAME-SIZE) */
-#endif
 	PINT cur;
 	register char *p1, *p2;
-	char *spare2[2];
 
 	for(in=0;in<NBRA;in++) {
 		__braslist[in] = 0;
@@ -141,9 +137,6 @@ PINT __advance(alp, aep)
 char *alp, *aep;
 {
 	register char *lp, *ep, *curlp;
-#ifdef SEG
-	char *spare;		/* unused */
-#endif
 	char *sep,*dp;
 	char *nextep;
 #ifndef SEG
@@ -329,9 +322,6 @@ char *aset;
 {
 	register char *set, c;
 	register n;
-#ifdef SEG
-	int spare;		/* unused */
-#endif
 
 	set = (char *)aset;
 	if ((c = ac) == 0)

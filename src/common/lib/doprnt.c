@@ -222,7 +222,6 @@ FILE *file;
 				count += 2;
 				goto fin;
 			}
-		lng:
 			if (nreg < 5)
 				_align(&nreg, &ap, stkap);
 			val.l = *(long *)ap;

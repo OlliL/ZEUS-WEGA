@@ -17,7 +17,6 @@
 static char sccsid[] __attribute__((unused)) = "@[$]ext.c\t3.3  08/07/84 21:21:34 - Zilog Inc";
 int16_t nblks = -1;
 struct p1seg **blktab = 0;
-int16_t unused3be = 0;
 
 /* get_block: allocate a block of the work area (malloc), fatal when it fails (0x06c6..0x0762 of /bin/sld) */
 /* the block of the index -1 (copy_blocks takes the segment of the successor of the last block): in the original it is read behind

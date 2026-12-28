@@ -553,34 +553,20 @@ rmove(void)
 		dualop(p);
 		ccinval(RT1);
 		ccinval(RT2);
-		if (p->op == CP) {
-			if (equstr(RT2, "#0")) {
-				goto cp_chk;
-			cp_tst:
+		if (p->op == CP && (equstr(RT1, "#0") || equstr(RT2, "#0"))) {
+			if (!equstr(RT2, "#0"))
+				strcpy(RT1, RT2);
+			if (p1->op == CJP && (p1->subop == JNE || p1->subop == JEQ) &&
+			    p1->forw->op != CJP) {
+				p->op = TST;
+				RT2[0] = 0;
+				p->code = copy(1, RT1, (char *)0);
+				nchange++;
+				nsaddr++;
 				repladdr(p, 0);
 				goto cc_clear;
 			}
-			if (equstr(RT1, "#0")) {
-				strcpy(RT1, RT2);
-				goto cp_chk;
-			}
-			goto cp_end;
-		cp_chk:
-			if (p1->op != CJP)
-				goto cp_end;
-			if (p1->subop != JNE && p1->subop != JEQ)
-				goto cp_end;
-			if (p1->forw->op == CJP)
-				goto cp_end;
-			p->op = TST;
-			RT2[0] = 0;
-			p->code = copy(1, RT1, (char *)0);
-			nchange++;
-			nsaddr++;
 		}
-	cp_end:
-		if (p->op == TST)
-			goto cp_tst;
 		dualop(p);
 		repladdr(p, 1);
 	cc_clear:

@@ -109,7 +109,6 @@ prod(addr, units, style, phys)
 {
 	register  int  i;
 	register  struct  prmode  *pp;
-	char	*cp;
 	int	n;
 	int	word;
 	long	lword;

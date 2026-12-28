@@ -165,7 +165,6 @@ setsymtable(q, which)
 	struct quad *q;
 	int which;
 {
-	char *unused;	/* the frame of the original has four more bytes here */
 	int t;
 	struct quad tq;
 	int cnt;
@@ -228,8 +227,6 @@ setsym(q, flag)
 	struct quad *q;
 	int flag;
 {
-	int x;
-
 	switch (flag) {
 	default:
 		goto bad;
@@ -415,7 +412,6 @@ int
 countreachdefs()
 {
 	struct quad *q;
-	int x, y;
 
 	if (ldebug > 2)
 		printf("countreachdefs()\n");
@@ -909,7 +905,7 @@ void
 initreach()
 {
 	struct quad *q;
-	int i, j;
+	int i;
 	int *pk;
 	struct lrec *r;
 
@@ -1064,7 +1060,6 @@ void
 confluence(kind, b)
 	int kind, b;
 {
-	long z;
 	struct lrec *r;
 	int e, pb;
 

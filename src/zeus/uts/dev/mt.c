@@ -100,8 +100,6 @@ struct mt_info {
 	evi()
 
 static int second = 0;
-static int x1 = 0;		/* not used */
-static int x2 = 0;		/* not used */
 
 extern unsigned nmtcntrlr;
 extern unsigned nmtu;
@@ -187,7 +185,6 @@ dev_t dev;
 {
 	register struct mt_info *ip;
 	register unsigned m;
-	register x;		/* not used */
 
 	m = minor(dev);
 	ip = &mt_info[DRV(m)][CTL(m)];
@@ -522,8 +519,7 @@ struct state *sp;
 	register struct buf *qp;
 	register struct buf *bp;
 	register struct mt_info *ip;
-	int ctl, unit, x1, m, id, st;	/* x1, x2: not used */
-	int x2;
+	int ctl, unit, m, id, st;
 
 	mt_flag--;
 	last_int_serv = MTINT;

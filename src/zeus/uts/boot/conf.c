@@ -63,7 +63,5 @@ struct {
 	0xff81, 0xffa1,
 	0xff83, 0xffa3
 };
-int	pdisk = 0;			/* not used */
 int	console = 1;
-int	ctioaddr = 0x40;			/* not used: ct has the number itself */
 unsigned zdioaddr = 0x8000;

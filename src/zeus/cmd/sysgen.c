@@ -6,7 +6,6 @@
 
 char	wstr[] = "@[$]sysgen.c		Rev : 4.16	08/20/84 11:34:56";
 
-char	verbose = 1;		/* not used */
 char	dflag = 0;		/* -d: the type of the system is given, no questions */
 char	smd = 0;		/* the disk drives of the system */
 char	zd = 0;
@@ -14,7 +13,6 @@ char	md = 0;
 char	vermade = 0;		/* ver.o was not there: made and removed */
 char	zmade = 0;		/* the same for z.o */
 char	net = 0;		/* the network is wanted (ZEUS 4.0): the modules of /z/net */
-char	machine[] = "ZEUS8000";	/* not used */
 char	name[80] = "zeus";
 
 /* the protocols: title, module, dummy */

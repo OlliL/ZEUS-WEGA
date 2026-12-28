@@ -2,7 +2,7 @@ agetstr(bp, id, buf)
 char	*bp, *id, *buf;
 {
 	char	*p;
-	int	c, i;
+	int	c;
 
 	while (*bp != ':')
 		bp++;

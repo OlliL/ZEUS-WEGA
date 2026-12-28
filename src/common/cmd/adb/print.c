@@ -209,7 +209,6 @@ printfregs(longpr)
 printregs()
 {
 	REG REGPTR	p;
-	ADDR		a;
 	INT		i;
 
 	FOR p=reglist; p->rname; p += 3

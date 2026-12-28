@@ -17,7 +17,6 @@ static int magic;
 static unsigned tsize;
 static unsigned dsize;
 static unsigned bsize;
-static int unused;
 static unsigned entry;
 
 struct s_exec hdr;
@@ -70,7 +69,7 @@ getack()
 cksum(a, n)
 register unsigned a, n;
 {
-	int i, sum, x;
+	int i, sum;
 
 	sum = 0;
 	for (i = 0; i <= 12; i += 4)

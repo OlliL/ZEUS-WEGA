@@ -179,7 +179,6 @@ putstrs(){ /* the string literals of the function into the .D file (name is a gu
 	char *s;
 	int n, i, c;
 	long end;
-	char *p;
 
 	end = ftell( strfile );
 	fseek( strfile, 0L, 0 );

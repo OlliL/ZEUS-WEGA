@@ -3,7 +3,6 @@ main()
 {
 	int n;
 	int start;
-	int fd;	/* not used */
 	long pos;
 	int i;
 	char buf[80];

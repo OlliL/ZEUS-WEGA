@@ -15,8 +15,7 @@ int nundef = 0;
 char tfname[] = "/tmp/ldaXXXXX";
 char *aoutnam = "a.out";
 
-/* bss of ld in the order of the original (addresses from 0x0abe): the order of these declarations is the link order
-   of the commons; the gaps are spare variables */
+/* the variables of ld */
 int vindex;
 struct overlay vnodes[16];
 struct page page[2];
@@ -29,8 +28,7 @@ struct archdr archdr;
 struct filhdr filhdr;
 struct symbol cursym;
 char lnbuf[126];
-struct symbol sym16[600];
-char spare3212[140];
+struct symbol sym16[600 + 10];	/* 600 and the rest of a long name that begins in the last one */
 struct symbol **symhash[2339];
 struct symbol *lastsym;
 int symindex;
@@ -78,15 +76,12 @@ int corigin;	/* start of the common symbols (Plexus) */
 struct rlent *rltab;
 int rlcnt;
 long liblist[256];
-struct areas areas[4];
-char spare7024[8];
+struct areas areas[5];	/* the last one stays zero: place_sec reads it for a kind of 4 */
 char secspec;
 char secflg[5];	/* option letter (t or b) given for the area all, text, data, bss */
 int secorg[4];
-char spare703c[2];
 int errlev;
-char libpath[20];
-char spare7054[6];
+char libpath[30];	/* "/z/bin/lib/lib" and 10 characters, ".a" */
 
 /* delexit: the exit path of ld (also the handler of SIGINT and SIGTERM): the symbol count with -T, remove l.out,
    make the output executable when there was no error, remove it on an error, exit with delarg (Plexus delexit;
@@ -921,7 +916,6 @@ char *acp;
 /* load2: pass two for one object: its local symbols into the local table, its global symbols checked against the
    table, then the text and the data with load2td. (sld load2,
    Plexus load2; 0x1452..0x172e of /bin/ld) */
-char *calloc();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 load2(a)
 long a;
 {
@@ -1154,7 +1148,6 @@ copy(buf)
 struct buf *buf;
 {
 	register f, n;
-	int spare;
 	unsigned char *q;
 
 	flush(buf);
@@ -1274,7 +1267,6 @@ int i;
 
 /* get: next word of the input stream p; "Premature EOF" when the stream is exhausted (sld get, Plexus get;
    0x1c6c..0x1ce2 of /bin/ld) */
-char *strchr();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 get(asp)
 struct stream *asp;
 {
@@ -1306,7 +1298,6 @@ static char pfx2[] = "/z/bin";
 /* getfile: open an input file; -lx searches /lib/libx.a (or .8), /usr/lib, /z/bin/lib; 0 for an object, 1 for an
    archive, 2 for an archive with a current __.SYMDEF, 3 for an outdated one (sld getfile, Plexus getfile;
    0x1ce2..0x1e86 of /bin/ld) */
-char *strrchr();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 getfile(acp)
 char *acp;
 {
@@ -1421,7 +1412,6 @@ int r;
 
 /* readhdr: read the header of the object at word offset a and set filhdr (sizes, entry, symbols, relocation flag) from
    its segment records (sld readhdr, Plexus readhdr; 0x1f64..0x21f2 of /bin/ld) */
-int atoi();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 readhdr(a)
 long a;
 {

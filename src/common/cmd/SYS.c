@@ -16,7 +16,6 @@ char sccsid[] = "@[$]SYS.c	1.1  07/23/82 21:57:36 - Zilog Inc";
 
 int fd = 0;			/* or the mode */
 int count = 0;
-int unused[4] = 0;
 char *name = 0;
 long offset = 0;
 

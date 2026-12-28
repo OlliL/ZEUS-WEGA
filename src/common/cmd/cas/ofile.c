@@ -346,7 +346,6 @@ ofinish()
 symadjust()
 {
 	register struct sym *sp;
-	register struct sym *xp;
 	register struct sym *ip;
 	unsigned i;
 	int sect, area;

@@ -38,7 +38,6 @@ char	*disk;
 char	*tape;
 char	*increm;
 char	incno;
-int	unused;
 int	uflag;
 int	aflag;
 int	wflag;
@@ -621,7 +620,6 @@ daddr_t d;
 flusht()
 {
 	char place[100];
-	int unused;
 	int n;
 	register i, si;
 	daddr_t d;

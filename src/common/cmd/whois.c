@@ -16,12 +16,6 @@ static char sccsid[] = "@[$]whois.c\t2.5  02/29/84 17:09:26 - Zilog Inc.";
 #include <ctype.h>
 #include <signal.h>
 #include <sys/lockblk.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <pwd.h>
-#include <grp.h>
-#include <sys/dir.h>
-#include <sgtty.h>
 #include <fatal.h>
 
 #define LOGIN	0
@@ -318,9 +312,9 @@ char c;
 	return (strlen(buf));
 }
 
-error(type, fmt, arg, arg2)
+error(type, fmt, arg)
 char type;
-char *fmt, *arg, *arg2;
+char *fmt, *arg;
 {
 	switch (type) {
 	case 's':
@@ -438,7 +432,7 @@ lookup(flag, name)
 int flag;
 char *name;
 {
-	register char *f, *x;
+	register char *f;
 	char *lname, *lf, *line;
 
 	getline(&line, db);
@@ -576,12 +570,6 @@ char *path;
 	copy(p, ++q);
 	return (buf);
 }
-
-/*
- * Seven unused externs: the cparse table entries the vm words of setstr and
- * update need (compare/whois/findings.json).
- */
-extern int	w0, w1, w2, w3, w4, w5, w6;
 
 find(flag, name)
 int flag;
@@ -733,9 +721,9 @@ char *entry, *name;
 	unlink(copyfile);
 }
 
-warning(type, s1, s2, s3)
+warning(type, s1, s2)
 char type;
-char *s1, *s2, *s3;
+char *s1, *s2;
 {
 	switch (type) {
 	case 's':
@@ -820,7 +808,7 @@ lock()
 	alarm(0);
 }
 
-unlock(n)
+unlock()
 {
 	if ((l1 = unlk(fileno(lfp), LKEXP | LKNOBLOCK, &lk)) == -1L)
 		error('s', "database can't be unlocked");

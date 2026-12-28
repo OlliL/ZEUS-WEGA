@@ -52,7 +52,7 @@ char **argv;
 	char cmdbuf[256];
 	long o;
 	struct s_nlist sym;
-	char more[128];
+	char more[128];		/* behind sym: readsym() reads the rest of a long name there */
 	register n;
 
 	av0 = trim(argv[0]);

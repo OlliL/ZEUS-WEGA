@@ -46,7 +46,6 @@ main (argc, argv)
 	char saltc[2];
 	long salt;
 	int u;
-	long unused;	/* 4 bytes of the frame of the original, not used */
 	int insist;
 	int ok, flags;
 	int c;

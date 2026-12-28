@@ -255,7 +255,7 @@ register unsigned nargc;
 	unsigned long bss_size;
 	int scn, nseg, cseg;
 	int segment;
-	int stackno,  offs;
+	int stackno;
 	char segno[NUSEGS];
 	int j;
 	unsigned int segmts[NUSEGS];
@@ -610,7 +610,6 @@ exit(rv)
 	register struct proc *p, *q;
 	struct file *fp;
 	struct rq *rq;
-	struct rq *rqp;	/* unused */
 
 	p = u.u_procp;
 	p->p_flag &= ~(SULOCK | STRC);

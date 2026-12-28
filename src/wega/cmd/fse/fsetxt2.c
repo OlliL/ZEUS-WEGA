@@ -295,7 +295,6 @@ byte b;
     case DELEOL:
          fcb.oldfpos= fcb.fpos;
          fcb.oldbpos= fcb.bpos;
-         del0eol :
          if ((p=next_ln(fcb.bpos))!=fcb.bpos)   { fcb.bpos=p;    modifyed= TRUE; }
          deleol1 :
          if (modifyed)

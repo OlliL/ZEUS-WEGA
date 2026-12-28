@@ -11,7 +11,6 @@ int mlhead = 0;
 int mlcnt = 0;
 long tcum = 0;
 long dcum = 0;
-int unused484 = 0;
 long *libp = (long *)liblist;
 char *aoutnam = "a.out";
 char *ofilename = "l.out";
@@ -719,7 +718,6 @@ int k;
 {
 	register int j;
 	register int i;
-	register int z;
 	register unsigned r8;
 	struct areas *q;
 	int a;
@@ -1389,7 +1387,6 @@ int *a;
 int an;
 {
 	register int k;
-	register int x;
 	register int *aloc;
 
 	aloc = a;
@@ -1585,7 +1582,6 @@ struct local *end;
 int a;
 {
 	register int k;
-	register int x;
 	register struct local *p;
 	register struct local *e;
 

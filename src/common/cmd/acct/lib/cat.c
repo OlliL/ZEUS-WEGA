@@ -6,8 +6,6 @@
 	returns destination.
 */
 
-# include	<sys/types.h>
-# include	<sys/stat.h>
 
 #ifndef SEG
 char *cat(dest, a1, a2, a3, a4, a5, args)

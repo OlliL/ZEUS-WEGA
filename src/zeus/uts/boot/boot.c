@@ -36,8 +36,6 @@ char	line[NCHAR] = 0;
 int	bootfd = 0;
 int	fppfd = 0;
 char	buffer[CLICK] = 0;
-int	x1 = 1;				/* not used, nor the next; the names are guessed */
-int	x2 = 0;
 int	nplus = 0;			/* a part of the program is loaded: the next one with a '+' */
 char	*disks[] = { "INVALID", "smd", "md", "zd" };	/* by two switches */
 char	b0name[50] = 0;
@@ -335,7 +333,6 @@ char *s;
 /* read block zero of the default disk: where the root is */
 getb0()
 {
-	int x1;				/* not used */
 	register fd;
 
 	{

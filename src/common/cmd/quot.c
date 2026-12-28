@@ -45,7 +45,6 @@ int	nmount;
 int	fi;
 unsigned	ino;
 unsigned	nfiles;
-int	checked;	/* not used (a word of the bss of the original; the name a guess, as in the quot of Ultrix) */
 
 struct	passwd	*getpwent();
 char	*malloc();

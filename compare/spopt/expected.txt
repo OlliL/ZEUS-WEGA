@@ -10104,8 +10104,9 @@ file 644 01.p.s
  	cp	r2,r3
  	ldk	r2,#0
  	tcc	ge,r2
- 	xorb	rl2,rewrite
- 	ldb	rewrite,rl2
+~xorb	rl2,'\x18L%d:
+~ldb	'\x18L%d:
+ 	,rl2
  	inc	|_stkseg+~L1+10|(fp),#1
  	jpr	L31
  L24:
@@ -12193,11 +12194,13 @@ file 644 01.p.s
  	fldil	f1,rr6
  	fadd	f0,f1
  	jpr	feq,L43
- 	cpb	rewrite,#0
+~cpb	'\x17L%d:
+ 	,#0
  	ldk	r4,#0
  	tcc	ne,r4
  	ld	|_stkseg+42|(fp),r4
- 	decb	rewrite,#1
+~decb	'\x17L%d:
+ 	,#1
  	test	|_stkseg+42|(fp)
  	jpr	eq,L25006
  	cp	_stkseg+~L1+90(fp),#0
@@ -12225,7 +12228,8 @@ file 644 01.p.s
  	ldl	rr2,#_stkseg+~L1+90
  	add	r3,fp
  	ldl	|_stkseg+52|(fp),rr2
- 	incb	rewrite,#1
+~incb	'\x19L%d:
+ 	,#1
  	ldl	rr2,#_stkseg+~L1+90
  	add	r3,fp
  	ld	r4,rr2(#8)
@@ -12238,10 +12242,11 @@ file 644 01.p.s
  	ld	r2,_gi
  	add	r2,#255
  	ldk	r6,#0
- 	ldb	rl6,rewrite
+~ldb	rl6,'\x19L%d:
  	or	r6,r2
  	or	r6,@rr4
  	or	r6,r3
+ 	ldl	rr4,|_stkseg+52|(fp)
  	ld	@rr4,r6
  L20003:
  	ld	_stkseg+~L1+10(fp),r13

@@ -20,8 +20,6 @@
 */
 
 # include "../hdr/defines.h"
-# include <sys/inode.h>
-# include <termio.h>
 # include "../hdr/had.h"
 
 static char sccsid[] = "@[$]prs.c	2.2  05/19/84 14:45:37 - Zilog Inc";

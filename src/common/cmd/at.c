@@ -10,7 +10,6 @@ static char sccsid[] = "@[$]at.c\t1.4  05/28/84 12:55:16 - Zilog Inc";
 #include <time.h>
 #include <signal.h>
 
-extern int	errno;
 
 #define HOUR 100
 #define HALFDAY	(12*HOUR)

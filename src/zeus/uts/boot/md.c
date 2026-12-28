@@ -232,7 +232,6 @@ register struct iob *io;
 mdstrategy(io, func)
 register struct iob *io;
 {
-	int x1;			/* not used */
 	long bn, addr;
 	register unsigned count, n;
 	register mask;

@@ -17,7 +17,7 @@ save(cmdfile,outfile)                   /* save core image              */
 char *cmdfile,*outfile;
 {       register int i,fd;
 	char *c;
-	int fdaout,size;
+	int fdaout;
 	int counter;
 	char buff[512],pwbuf[120];
 	struct s_exec header;
