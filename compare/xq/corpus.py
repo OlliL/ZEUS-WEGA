@@ -1,5 +1,5 @@
 """Corpus of xq (host/recon/corpusrun.py): /usr/bin/xq (src/common/cmd/queuer: xq.c written from
-the binary, the modules of dqueuer; ccvq), on the cases of
+the binary, the modules of dqueuer), on the cases of
 compare/xq/tests.txt (host/recon/casefile.py): the man page (xq.1) and the messages of the source. A case that needs the
 active configuration file starts the original /etc/dqueuer first (its child stays behind, the runner ends it after the
 last step; between the steps the runner waits until it sleeps); requests are made by the original /usr/bin/nq. The process numbers and the clock of

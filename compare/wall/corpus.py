@@ -1,5 +1,5 @@
 """Corpus of wall (host/recon/corpusrun.py): /etc/wall (src/common/cmd/wall.c: V7 wall.c with the
-SCCS line of WEGA, ccv0 with the PLZ order, libc-v1.a), on the cases of compare/wall/tests.txt (host/recon/casefile.py): the
+SCCS line of WEGA with the PLZ order), on the cases of compare/wall/tests.txt (host/recon/casefile.py): the
 man page (wall.M) and every message, exit status and path of the source. The terminals of the users are image files
 (machine: device ttyN image:FILE), /etc/utmp is made by the case in the layer over the tree (host/tools/mkutmp.py)."""
 import os

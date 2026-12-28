@@ -223,7 +223,7 @@ step: man -t
 step: man
 
 == packed
-# 4.0 (the original cannot do it: differs.SYSTEM.json): an entry packed by pack: -w prints its name, else pcat stands in front of nroff
+# an entry packed by pack: -w prints its name, else pcat stands in front of nroff
 -- L/usr/man/man1/zz.1
 .TH ZZ 1
 .SH NAME
@@ -306,7 +306,7 @@ step: man -w zz yy
 step: man -h zz ls
 
 == packed-beside-plain
-# 4.0: a plain entry is taken before a packed one of the same name
+# a plain entry is taken before a packed one of the same name
 -- L/usr/man/man1/zz.1
 .TH ZZ 1
 .SH NAME

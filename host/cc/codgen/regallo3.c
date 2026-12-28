@@ -3,16 +3,13 @@
  */
 #include "mfile3"
 
-extern struct rs *newnode();
 extern struct rs pool[];
 extern int rsdepth;
 extern int rsflag1;
 extern int rsflag2;
-extern void rsinsert();
 extern struct rs *rspool;
-extern void rsrelease();
 static char sccsid[] __attribute__((unused)) = "@(#)regallo3.c\t1.2  8/28/84 - Zilog Inc";
-static char rcname[][8] = {
+static char rcname[][8] __attribute__((unused)) = {
 	"TBYTE", "TWORD", "TLONG", "TFLOAT", "GBYTE", "GWORD", "GLONG", "GFLOAT", "RANY", "NULL"
 };
 
@@ -281,7 +278,7 @@ roverlap(int cls, int reg, struct rs *n)
  * node that can be split (regjam). Returns the register, or -1.
  */
 int
-regjam(int cls, int reg, int flag, struct sym *sym)
+regjam(int cls, int reg, struct sym *sym)
 {
 	register struct rs *n;
 	register struct rs *prev;
@@ -554,7 +551,7 @@ getreg(int cls, int reg, int flag, struct sym *sym)
 	if (cls == RCBYTE || cls == RCWORD || cls == RCVWORD)
 		goto split;
 fail:
-	return flag == RJAM ? regjam(cls, reg, flag, sym) : -1;
+	return flag == RJAM ? regjam(cls, reg, sym) : -1;
 }
 
 /*
@@ -669,6 +666,7 @@ rsfreeall(int flag)
 				continue;
 			if (n->kind == RKTEMP)
 				continue;
+			/* fall through */
 		case 3:
 ret:
 			rsreturn(n->cls, n->reg);

@@ -1,6 +1,6 @@
 """Corpus of nm (host/recon/corpusrun.py): the command lines of compare/binutils/tree.py on the corpus tree made there
 (objects, executables and libraries of the WEGA tree, byte swapped, damaged and odd files, archives); the original against the
-build (src/common/cmd/nm.c, ccvm)."""
+build (src/common/cmd/nm.c)."""
 import os
 import sys
 

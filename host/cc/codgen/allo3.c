@@ -234,22 +234,22 @@ freereg(NODE *p, int r, int cookie)
 	register struct sym *sym;
 	char side;
 
-	if (cookie & NASL | NBSL)	/* sic: always true (precedence), see the quirks table */
+	if ((cookie & NASL) | NBSL)	/* sic: always true (precedence), see the quirks table */
 		side = 'L';
-	else if (cookie & NASR | NBSR)
+	else if ((cookie & NASR) | NBSR)
 		side = 'R';
 	else
 		return -1;
 	ty = p->in.type;
 	sym = p->in.sname;
 	if (r == -1) {
-		if (cookie & NASL | NASR) {
+		if ((cookie & NASL) | NASR) {
 			for (reg = R0; reg <= R7; reg++)
 				if (usable(p, side, reg) > 0) {
 					rfree(reg, ty);
 					return getreg(rclass(ty, reg), reg, RJAM, sym);
 				}
-		} else if (cookie & NBSL | NBSR) {
+		} else if ((cookie & NBSL) | NBSR) {
 			for (reg = F0; ; reg++) {
 				if (reg > F3)
 					return -1;
@@ -461,8 +461,8 @@ found:
 			p->tn.rval = want;
 			if (p->in.type == LONG)
 				p->in.type = INT;
-			else if (p->in.type == ULONG)
-				;
+			else if (p->in.type == ULONG) {
+			}
 			p->in.type = UNSIGNED;		/* sic: also after the LONG case (the original jumps to this store) */
 			if (p->in.rall & MUSTDO)
 				want = p->in.rall & ~MUSTDO;

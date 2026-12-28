@@ -1,5 +1,5 @@
 """Corpus of ttyconfig (host/recon/corpusrun.py): /etc/ttyconfig (src/common/cmd/ttyconfig.c:
-written from the binary, ccvm, libc.a), on the cases of compare/ttyconfig/tests.txt (host/recon/casefile.py): the options,
+written from the binary, libc.a), on the cases of compare/ttyconfig/tests.txt (host/recon/casefile.py): the options,
 the port lists of the board of major 8, the switch between
 modem and terminal, and the errors."""
 import os

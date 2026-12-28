@@ -1,5 +1,5 @@
 """Corpus of pack (host/recon/corpusrun.py): /usr/bin/pack (src/common/cmd/pack), on the cases of
-compare/pack/tests.txt (host/recon/casefile.py): the man page (pack.1) and every message, option and path of the source (System III pack.c with the maskshuff of the Z8000, ccv0p PLZ, libc-v1 with fltioc 0_5)."""
+compare/pack/tests.txt (host/recon/casefile.py): the man page (pack.1) and every message, option and path of the source (System III pack.c with the maskshuff of the Z8000 with fltioc 0_5)."""
 import os
 import sys
 

@@ -1,5 +1,5 @@
 """Corpus of update (host/recon/corpusrun.py): /etc/update (src/common/cmd/update.c: written from
-the binary, ccv1, libc-v9.a), on the cases of compare/update/tests.txt (host/recon/casefile.py): the parent ends at once
+the binary), on the cases of compare/update/tests.txt (host/recon/casefile.py): the parent ends at once
 with exit 0, the child stays (it ignores the signals 1 .. 19) until SIGKILL; the process numbers fixed (machine: pids)."""
 import os
 import sys

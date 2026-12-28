@@ -1,0 +1,124 @@
+== window_cc
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 sh: exit=0
+~\x1b[H\x1b[J
+ 
+    | hi     |
+    |--------|
+    li
+     ab-7
+~   \x1b[7mS\x1b[5;14H\x1b[13;31H\x1b[m|--------|\x1b[14;31H| hi     |\x1b[15;31H|--------|\x1b[14;35H\x1b[H\x1b[J\x1b[11;11Hsub\x1b[21;1H5.z
+ 
+ 
+ 
+ LINES 24
+ COLS 80
+ ttytype 0
+ newwin 1
+ addstr <abcdef>
+ insch <abXcdef>
+ delch <bXcdef>
+ printw <line 5>
+ insertln <>
+ behind it <line 2>
+ the last <line 4>
+ deleteln <line 1>
+ deleteln <line 2>
+ deleteln <>
+ clrtoeol <line>
+ clrtobot <li>
+ clrtobot <>
+ mvwprintw < ab-7>
+ mvprintw <5.z>
+ getyx y 4
+ getyx x 5
+ tab <tab     x>
+ newline <y>
+ standout 211
+ box <|--------|>
+ box <|        |>
+ overlay <| hi     |>
+ overwrite <| hi     |>
+ subwin <          sub>
+ mvwin 1
+ moved 1230
+ scroll <| hi     |>
+ getstr 0
+ issue #602: scanw: status 256
+ the next line 0
+ getch 113
+ erase <>
+ clear <>
+ unctrl 0
+ unctrl 0
+ result: 0 wrong
+host 3: exit=0
+file 644 in
+ typed line
+ 12 word
+ q
+\ no newline
+file 644 window.c as given
+== window_scc
+host 0: exit=0
+step 1 /bin/scc: exit=0
+step 2 sh: exit=0
+~\x1b[H\x1b[J
+ 
+    | hi     |
+    |--------|
+    li
+     ab-7
+~   \x1b[7mS\x1b[5;14H\x1b[13;31H\x1b[m|--------|\x1b[14;31H| hi     |\x1b[15;31H|--------|\x1b[14;35H\x1b[H\x1b[J\x1b[11;11Hsub\x1b[21;1H5.z
+ 
+ 
+ 
+ LINES 24
+ COLS 80
+ ttytype 0
+ newwin 1
+ addstr <abcdef>
+ insch <abXcdef>
+ delch <bXcdef>
+ printw <line 5>
+ insertln <>
+ behind it <line 2>
+ the last <line 4>
+ deleteln <line 1>
+ deleteln <line 2>
+ deleteln <>
+ clrtoeol <line>
+ clrtobot <li>
+ clrtobot <>
+ mvwprintw < ab-7>
+ mvprintw <5.z>
+ getyx y 4
+ getyx x 5
+ tab <tab     x>
+ newline <y>
+ standout 211
+ box <|--------|>
+ box <|        |>
+ overlay <| hi     |>
+ overwrite <| hi     |>
+ subwin <          sub>
+ mvwin 1
+ moved 1230
+ scroll <| hi     |>
+ getstr 0
+ issue #602: scanw: status 11
+ the next line 0
+ getch 113
+ erase <>
+ clear <>
+ unctrl 0
+ unctrl 0
+ result: 0 wrong
+host 3: exit=0
+file 644 in
+ typed line
+ 12 word
+ q
+\ no newline
+file 644 window.c as given

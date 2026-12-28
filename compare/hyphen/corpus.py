@@ -1,5 +1,5 @@
 """Corpus of hyphen (host/recon/corpusrun.py): /usr/bin/hyphen (src/common/cmd/hyphen), on the cases of
-compare/hyphen/tests.txt (host/recon/casefile.py): the man page (hyphen.1) and every message, option and path of the source (System III hyphen.c, ccv1, libc-v4 with putchar)."""
+compare/hyphen/tests.txt (host/recon/casefile.py): the man page (hyphen.1) and every message, option and path of the source (System III hyphen.c with putchar)."""
 import os
 import sys
 

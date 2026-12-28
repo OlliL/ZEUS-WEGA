@@ -1,5 +1,5 @@
 """Corpus of mail (host/recon/corpusrun.py): /bin/mail (src/common/cmd/mail.c: System III mail.c
-as WEGA changed it, ccvm, libc-v12.a), on the cases of compare/mail/tests.txt (host/recon/casefile.py): the usage,
+as WEGA changed it), on the cases of compare/mail/tests.txt (host/recon/casefile.py): the usage,
 the box at the terminal with every command of the prompt, sending to users, by forwarding and by uux (a script of the case)."""
 import os
 import sys

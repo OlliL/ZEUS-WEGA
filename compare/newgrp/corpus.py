@@ -1,5 +1,5 @@
 """Corpus of newgrp (host/recon/corpusrun.py): /bin/newgrp (src/common/cmd/newgrp.c: V7 newgrp.c as WEGA
-changed it, the shipped cc, libc-v12.a), on the cases of compare/newgrp/tests.txt (host/recon/casefile.py): the usage, an
+changed it, the shipped cc), on the cases of compare/newgrp/tests.txt (host/recon/casefile.py): the usage, an
 unknown group, members and others, the password of a group; the shell started runs id on the terminal."""
 import os
 import sys

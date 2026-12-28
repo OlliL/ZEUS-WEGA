@@ -1,5 +1,5 @@
 """Corpus of units (host/recon/corpusrun.py): /usr/bin/units (src/common/cmd/units, units.c of
-System III with the WEGA changes; ccv1l, libc-v3 with fltioc 0_4), on the cases of compare/units/tests.txt
+System III with the WEGA changes with fltioc 0_4), on the cases of compare/units/tests.txt
 (host/recon/casefile.py): conversions with the table /usr/lib/units of the tree (prefixes, powers, quotients,
 conformability), a table of the case (the argument), the dump (-), the messages."""
 import os

@@ -1,4 +1,4 @@
-"""Corpus of strings (host/recon/corpusrun.py): /usr/bin/strings (src/common/cmd/strings.c: 3BSD strings.c for s.out, ccvm), on the cases of
+"""Corpus of strings (host/recon/corpusrun.py): /usr/bin/strings (src/common/cmd/strings.c: 3BSD strings.c for s.out), on the cases of
 compare/strings/tests.txt (host/recon/casefile.py): the man page (strings.1) and the paths of the source."""
 import os
 import sys

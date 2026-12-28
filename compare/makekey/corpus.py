@@ -1,5 +1,5 @@
 """Corpus of makekey (host/recon/corpusrun.py): /usr/lib/makekey (src/common/cmd/makekey.c: System III
-with the WEGA sccsid, ccv0, libc-v1 with crypt 0_2 cut from the original), on the cases of compare/makekey/tests.txt
+with the WEGA sccsid with crypt 0_2 cut from the original), on the cases of compare/makekey/tests.txt
 (host/recon/casefile.py). makekey reads 8 bytes of key and 2 of salt and writes the 13 characters of crypt()."""
 import os
 import sys

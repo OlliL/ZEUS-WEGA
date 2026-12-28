@@ -1,5 +1,5 @@
 """Corpus of banner (host/recon/corpusrun.py): /usr/bin/banner (src/common/cmd/banner), on the cases of
-compare/banner/tests.txt (host/recon/casefile.py): the man page (banner.1) and every message, option and path of the source (System III banner.c, ccv0)."""
+compare/banner/tests.txt (host/recon/casefile.py): the man page (banner.1) and every message, option and path of the source (System III banner.c)."""
 import os
 import sys
 

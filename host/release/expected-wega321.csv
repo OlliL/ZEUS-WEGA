@@ -1494,10 +1494,10 @@ path,type,mode,uid,gid,links,major,minor,size,sha256
 /usr/spool/uucppublic,d,0777,2,0,,,,,
 /usr/src,d,0775,3,0,,,,,
 /usr/src/Makefile,f,0664,3,0,1,,,2271,aa61bbac7eed94781157b30ad404421fbc9bf52edfca0063c11e6fd4082e5843
-/usr/src/getfile.c,f,0664,3,0,1,,,9814,7ae713703efe5ac2f377c36d66c4026ecea7cee83ede8a6e34608ded4262ad13
-/usr/src/local.c,f,0664,3,0,1,,,2207,f2b883ffd6e4fa3958cb52a80b55ff4ca991ee08aa6f43acbef128109d5e743e
-/usr/src/putfile.c,f,0664,3,0,1,,,8193,0387989be0e0294a13b4097dc93182a996da13632b9d61eddbca44ddf859b97c
-/usr/src/remote.c,f,0664,3,0,1,,,27525,f4706e7b00983b19f802b2a113a6b23ffff31faf260be1c8d6c24b548c762d43
+/usr/src/getfile.c,f,0664,3,0,1,,,9784,e65fa7e5efa381976d43587aa7c1bd81a89ab73bf297ddaf85cbd3c822934d8f
+/usr/src/local.c,f,0664,3,0,1,,,2177,59106617ff866eed8e1afa3421c34cec3b4e775ee24c8d3aa446616398252217
+/usr/src/putfile.c,f,0664,3,0,1,,,8163,920dd01ab77c1891b480bae426fbc89110b0788cb435c580b0f725eaeaf0ba7e
+/usr/src/remote.c,f,0664,3,0,1,,,27495,660bbd33f23ad0a7aa0ab2c69183382de065136a91bb81d162e0d1848fff9d59
 /usr/sys,d,0770,0,0,,,,,
 /usr/sys/conf,d,0775,3,0,,,,,
 /usr/sys/conf/BOOTLIB,f,0644,3,0,1,,,16620,16feecea6ee7151a02d5072f24d7a669baf1a4b452f8350079f3956792a4774e

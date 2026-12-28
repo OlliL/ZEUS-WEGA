@@ -1,5 +1,5 @@
 """Corpus of getfile (host/recon/corpusrun.py): /bin/getfile (src/common/cmd/remote/getfile.c: getfile.c of ZEUS set back to
-1.6, ccvm and libc), on the cases of compare/getfile/tests.txt (host/recon/casefile.py): the summary
+1.6), on the cases of compare/getfile/tests.txt (host/recon/casefile.py): the summary
 without files, the options, a transfer whose partner answers from the standard input (none, a refusal, a file)."""
 import os
 import sys

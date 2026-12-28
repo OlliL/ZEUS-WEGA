@@ -1,5 +1,5 @@
 """Corpus of neqn (host/recon/corpusrun.py): /usr/bin/neqn (src/common/cmd/text/neqn.d: System III
-neqn with the WEGA sccsids; ccv0, libc-v1), on the cases of compare/neqn/tests.txt (host/recon/casefile.py): the man page
+neqn with the WEGA sccsids), on the cases of compare/neqn/tests.txt (host/recon/casefile.py): the man page
 (eqn.1), every rule of the grammar and every message of the source."""
 import os
 import sys

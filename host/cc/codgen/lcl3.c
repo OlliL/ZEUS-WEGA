@@ -21,7 +21,7 @@ gswitch(NODE *p)
 	register long n;
 	register int dlab, tab;
 	register NODE *r, *l;
-	int reg, a6, save, t2, tlab, rb, ra, t, cnt;	/* ra: used by the nonsegmented version only */
+	int reg, a6, save, t2, tlab, rb, t, cnt;
 
 	l = p->in.left;
 	r = p->in.right;
@@ -202,7 +202,7 @@ NODE *
 clocal(NODE *p)
 {
 	register int pf, lf;
-	register struct sym *s;
+	register struct sym *s = 0;
 	register NODE *r, *l, *q;
 	int x;
 

@@ -1,5 +1,5 @@
 """Corpus of egrep (host/recon/corpusrun.py): /bin/egrep (src/common/cmd/egrep, egrep.y of System III by yacc,
-with the WEGA sccsid and the -e test of the usage; ccvm and libc.a), on the cases of compare/egrep/tests.txt
+with the WEGA sccsid and the -e test of the usage), on the cases of compare/egrep/tests.txt
 (host/recon/casefile.py): every option of the source (-b -c -e -f -l -n -v), several files, the standard input, the
 regular expressions of the grammar (| + ? * ( ) [ ] . ^ $, the newline) and the messages."""
 import os

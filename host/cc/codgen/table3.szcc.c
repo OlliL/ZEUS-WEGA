@@ -1,5 +1,5 @@
 /* the table of scodgen (table3.c includes it): 178 entries, found at data offset 0x3d00 */
-static char tabsccs[] = "@(#)table3.s.c\t1.2  8/28/84 - Zilog Inc";
+static char tabsccs[] __attribute__((unused)) = "@(#)table3.s.c\t1.2  8/28/84 - Zilog Inc";
 
 struct optab table[] = {
 	{ ASSIGN,	FOREFF|INAREG|INTAREG,		/* 0 */

@@ -1,5 +1,5 @@
 """Corpus of fwtmp (host/recon/corpusrun.py): /usr/lib/acct/fwtmp (src/common/cmd/acct/fwtmp.c:
-System III's with the WEGA sccsid, ccv1r, libc-v10), on the cases of compare/fwtmp/tests.txt (host/recon/casefile.py):
+System III's with the WEGA sccsid), on the cases of compare/fwtmp/tests.txt (host/recon/casefile.py):
 fwtmp [-ic]: utmp records binary to text (default), text to binary (-ic), text to text (-i)."""
 import os
 import sys

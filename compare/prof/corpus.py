@@ -1,5 +1,5 @@
 """Corpus of prof (host/recon/corpusrun.py): /usr/bin/prof (src/common/cmd/prof), on the cases of
-compare/prof/tests.txt (host/recon/casefile.py): the man page (prof.1) and every message, option and path of the source (V7 prof.c with the s.out of WEGA, ccv0p PLZ, libc-v1 (fltioc 0_5, qsort 0_4))."""
+compare/prof/tests.txt (host/recon/casefile.py): the man page (prof.1) and every message, option and path of the source (V7 prof.c with the s.out of WEGA (fltioc 0_5, qsort 0_4))."""
 import os
 import sys
 

@@ -2,7 +2,7 @@
 """mktape.py: the installation tape of ZEUS 3.21 as a SIMH .tap (increment 270) from the install tree of the ZEUS build, the tables
 in install/ and, for the old versions only the tape has, the files in missing/ (README.md).
 
-Usage: mktape.py --tree INSTALL.zeus --out TAP [--update] [--compare TAP]
+Usage: mktape.py --tree INSTALL.zeus --out TAP [--update] [--changed] [--net] [--compare TAP]
 
 --compare: the original tape; the first difference of every file of the tape is named. Exit status 1: a file is missing in
 the tree, or the tapes differ. A file of missing/ that the tree has too, byte for byte, is named: empty its column "source"
@@ -11,6 +11,7 @@ and delete it.
 --update: the tape of 3.21 with its update in it (increment 292), which never existed: the tables stay those of the original, and what INSTALL of the update
 does is laid over them (class Update): its files with mode, owner and date of update/update.csv, LIB1 and slibc.a with the member replaced, a kernel of the
 same day as the last file, new files with new i-nodes in the level 0 dump, the link of scc; the dates of the dumps are moved behind the last file.
+--changed: the tape of 3.3: the manual pages packed in the tree (NAME.z, src/packman.sh) take the places of the plain ones.
 Without --update and with the root of 3.21 as TREE it is still the original.
 
 The lists .contents of upkeep(M), one in each directory, are not taken from anywhere: they are made from the tables, for a dump every entry of
@@ -63,7 +64,6 @@ class Files:
         except OSError:
             self.bad.append(source or path)
             return b''
-
 
     def changed(self, rows):
         """for a system after 3.21 (--changed): the rows of files with another size than in the tables, and of manual pages packed in the tree
@@ -328,7 +328,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--compare')
     ap.add_argument('--update', action='store_true')
-    ap.add_argument('--changed', action='store_true', help='take files of another size and packed manual pages as the tree has them (4.0)')
+    ap.add_argument('--changed', action='store_true', help='take files of another size and packed manual pages as the tree has them (3.3)')
     ap.add_argument('--net', action='store_true', help='one more file: the package net (4.0)')
     a = ap.parse_args()
     files, out, known = Files(a.tree, a.built, a.changed), [], {'root': {}, 'usr': {}}

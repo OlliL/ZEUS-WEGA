@@ -161,6 +161,7 @@ icheck
 units
 fse
 sprof
+libc
 spellprog
 umount
 mount
@@ -341,6 +342,18 @@ upost
 crpost
 tty
 getopt
+libacu
+libm
+libmp
+libPW
+libl
+libcisam
+libcurses
+libscreen
+libtermlib
+libp
+libdm
+libz8000
 banner
 mesg
 pwck

@@ -1,6 +1,6 @@
 """Corpus of find (host/recon/corpusrun.py): /bin/find (src/common/cmd/find, find.c of System III
 with the WEGA changes: chdir(strlen(Pathname)? Pathname: "/"), the globals in the order of the original, the label in
-scomp; ccv0p, libc-v7.a), on the cases of compare/find/tests.txt (host/recon/casefile.py): the predicates of the source
+scomp), on the cases of compare/find/tests.txt (host/recon/casefile.py): the predicates of the source
 (-name -type -size -links -perm -user -group -inum -newer -mtime -atime -ctime -print -exec -o ! ( ) and scomp's + and -),
 the walk of a tree, the messages. The clock is fixed (time:); the times of the files are those of the case. Not in the
 corpus: -ok and -cpio (a terminal, a device)."""

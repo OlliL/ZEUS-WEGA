@@ -1,4 +1,4 @@
-"""Corpus of talk (host/recon/corpusrun.py): /usr/bin/talk (src/common/cmd/talk.c: V7 write.c with the WEGA sccsid and a handshake, ccv0, oldv7, libc-v1), on the cases of
+"""Corpus of talk (host/recon/corpusrun.py): /usr/bin/talk (src/common/cmd/talk.c: V7 write.c with the WEGA sccsid and a handshake), on the cases of
 compare/talk/tests.txt (host/recon/casefile.py): the man page (talk.1) and the paths of the source."""
 import os
 import sys

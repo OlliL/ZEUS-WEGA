@@ -1,5 +1,4 @@
-"""Corpus of lex (host/recon/corpusrun.py): /usr/bin/lex (src/common/cmd/lex: System III lex,
-ccv1l, libc-v3), on the cases of compare/lex/tests.txt (host/recon/casefile.py): specifications with definitions,
+"""Corpus of lex (host/recon/corpusrun.py): /usr/bin/lex (src/common/cmd/lex: System III lex), on the cases of compare/lex/tests.txt (host/recon/casefile.py): specifications with definitions,
 character classes, start conditions, trailing context, REJECT-free actions, the options -t -v -n -f -c -r, errors (unknown
 option, no input file, bad specification); the output lex.yy.c (or stdout with -t) and the statistics of -v."""
 import os

@@ -95,7 +95,7 @@ install: all
 
 clean:
 	rm -rf adventure advsaver advent advheader advent.sav a.sav a.out tmp.foo.baz machine advbss.o advhdr.o advsaver.o \
-		done.o init.o io.o main.o okplay.o savegame.o save.o subr.o vocab.o wizard.o
+		done.o init.o io.o main.o okplay.o savegame.o save.o subr.o vocab.o wizard.o vdef
 
 # vdef is made new when the system changes: the paths differ (/usr/games, WEGA: /z/games)
 vdef: FORCE

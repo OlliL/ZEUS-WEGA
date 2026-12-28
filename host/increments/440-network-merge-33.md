@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28 on `zeus40`; the first merge of `zeus33` is made, the next one comes after 306; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
+active since 2026-12-28 on `zeus40`; two merges of `zeus33` are made (302; 304, 308 and 306 without its step 1), the next one comes in 310; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
 
 ## Goal
 
@@ -35,7 +35,7 @@ active since 2026-12-28 on `zeus40`; the first merge of `zeus33` is made, the ne
 
 1. [ ] The merges of `zeus33`, each with a `checkall.sh -b` (`NAME=z40`):
    - [x] 2026-12-28: after 302 (its checkall green), before the fixes of 310: the large one. The Makefiles of the network take `cc` and `scc`. A fault of `cc`, `scc`, `ld` or `sld` that shows is reported at once, so that 3.3 can still mend it.
-   - [ ] after 306
+   - [x] (2026-12-28) after 304, 308 and 306 without its step 1 (`0d3fdb624`); that step, the odd forms, comes with the next merge
    - [ ] in 310, after the libraries and the kernel
    - [ ] in 310, after the tool chain
    - [ ] in 310, after the commands
@@ -68,3 +68,8 @@ New functions of the network.
   Checked: `checkall.sh -b`, `compare/uts/netstack` on both systems, the corpora man, getNAME, whereis, su, ps, pstat, login, killall, crash. Not yet: the native build.
 - 2026-12-28: both kernels with the network, compiled by the new `scc`, booted in MAME to multi-user, one after the other (disk1 of 3.3 with `netdisk.py`; tty2, CSLIP, 9600 baud). On each: `ps`, `pstat`, `ifconfig`, `netstat`; `ping` to lo0 and in both directions
   over the line without loss; telnet from Linux with login, commands and logout; ftp from Linux and from the machine, put and get, the files equal. No bad checksum, no mbuf refused. Not tried: a kernel linked by sysgen on the machine, a line of 19200 baud.
+- 2026-12-28: the second merge (`zeus33` at `0d3fdb624`, owner: 306 is not quite finished, the state is worth it). Ten conflicts, all from the packed manual pages both sides have (308 was taken from here): the sources are the same, for comments the side of `zeus33` is taken;
+  `CHANGELOG.md` has a chapter 4.0 against 3.3 and the chapter 3.3, where the packed pages now stand. `checkall.sh -b` (z40): ALL OK, all files as in the lists (WEGA 1926, ZEUS 1966). As recorded: man, getNAME, whereis, login, su, ps, pstat and the thirteen new corpora of the libraries
+  (the emulator must be built anew first: `lock`); the test of the stack on both systems. A tape with packed pages and the package net (`mktape.py --update --changed --net`) holds exactly the files of the tree (`mkexpected.py --zeus holds`).
+  `images-zeus321.sha256` is that of 3.3 and wrong for 4.0: `zeus-images.sh` does not give `--net` yet; both with step 4.
+- 2026-12-28: the first merge had brought 145 made files below `old/` into git (ignored before, until 302 took their lines out of `.gitignore`): deleted.

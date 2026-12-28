@@ -1,5 +1,5 @@
 """Corpus of atrun (host/recon/corpusrun.py): /usr/lib/atrun (src/common/cmd/atrun.c: V7 atrun with
-the edits of WEGA, ccv0, libc-v1), at its place in the tree (INSTALLED), on the cases of compare/atrun/tests.txt
+the edits of WEGA), at its place in the tree (INSTALLED), on the cases of compare/atrun/tests.txt
 (host/recon/casefile.py). atrun runs the jobs of /usr/spool/at whose time has come (names yy.ddd.hhmm.uu) and writes the
 time to /usr/spool/at/lasttimedone; a job file whose mode is not 0440 is removed with a message."""
 import os

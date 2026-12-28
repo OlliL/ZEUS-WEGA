@@ -1,0 +1,233 @@
+# The cases of libl and liby (compare/libl/corpus.py); the format: host/recon/casefile.py. Expectations: lex(1), yacc(1) and the sources of src/common/lib/libl, liby.
+
+== main-yywrap-cc
+# man: main calls yylex, yywrap ends the input
+-- w.l
+%%
+[a-z]+	printf("word %s\n", yytext);
+[0-9]+	printf("number %d\n", yyleng);
+[ \n]	;
+-- in
+abc 1234
+z
+-- case
+step: /usr/bin/lex w.l
+step: /bin/cc -O -o t lex.yy.c -ll
+step: sh -c './t < in'
+expect: output is 'word abc\nnumber 4\nword z\n'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== main-yywrap-scc
+# man: main calls yylex, yywrap ends the input
+-- w.l
+%%
+[a-z]+	printf("word %s\n", yytext);
+[0-9]+	printf("number %d\n", yyleng);
+[ \n]	;
+-- in
+abc 1234
+z
+-- case
+step: /usr/bin/lex w.l
+step: /bin/scc -O -o t lex.yy.c -ll
+step: sh -c './t < in'
+expect: output is 'word abc\nnumber 4\nword z\n'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== reject-cc
+# man: REJECT: the second choice; every she is a he too
+-- w.l
+%{
+int s, h;
+%}
+%%
+she	{ s++; REJECT; }
+he	{ h++; REJECT; }
+\n	|
+.	;
+%%
+yywrap() { printf("%d she, %d he\n", s, h); return 1; }
+-- in
+she sells shells, he said
+-- case
+step: /usr/bin/lex w.l
+step: /bin/cc -O -o t lex.yy.c -ll
+step: sh -c './t < in'
+expect: output is '2 she, 3 he\n'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== reject-scc
+# man: REJECT: the second choice; every she is a he too
+-- w.l
+%{
+int s, h;
+%}
+%%
+she	{ s++; REJECT; }
+he	{ h++; REJECT; }
+\n	|
+.	;
+%%
+yywrap() { printf("%d she, %d he\n", s, h); return 1; }
+-- in
+she sells shells, he said
+-- case
+step: /usr/bin/lex w.l
+step: /bin/scc -O -o t lex.yy.c -ll
+step: sh -c './t < in'
+expect: output is '2 she, 3 he\n'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== yyless-cc
+# man: yyless(n): all but n characters go back
+-- w.l
+%%
+[a-z]+	{ if (yyleng > 2) yyless(2); printf("<%s>", yytext); }
+\n	printf("\n");
+-- in
+abcde fg
+-- case
+step: /usr/bin/lex w.l
+step: /bin/cc -O -o t lex.yy.c -ll
+step: sh -c './t < in'
+expect: output is '<ab><cd><e> <fg>\n'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== yyless-scc
+# man: yyless(n): all but n characters go back
+-- w.l
+%%
+[a-z]+	{ if (yyleng > 2) yyless(2); printf("<%s>", yytext); }
+\n	printf("\n");
+-- in
+abcde fg
+-- case
+step: /usr/bin/lex w.l
+step: /bin/scc -O -o t lex.yy.c -ll
+step: sh -c './t < in'
+expect: output is '<ab><cd><e> <fg>\n'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== allprint-cc
+# src: allprint and sprint show the characters that do not print
+-- w.l
+%%
+.|\n	allprint(yytext[0]);
+%%
+-- in
+a b	c\001
+-- case
+step: /usr/bin/lex w.l
+step: /bin/cc -O -o t lex.yy.c -ll
+step: sh -c './t < in'
+expect: output contains 'c'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== allprint-scc
+# src: allprint and sprint show the characters that do not print
+-- w.l
+%%
+.|\n	allprint(yytext[0]);
+%%
+-- in
+a b	c\001
+-- case
+step: /usr/bin/lex w.l
+step: /bin/scc -O -o t lex.yy.c -ll
+step: sh -c './t < in'
+expect: output contains 'c'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== yacc-cc
+# man: main calls yyparse, yyerror prints the message
+-- g.y
+%{
+\043include <stdio.h>
+%}
+%token N
+%left '+'
+%left '*'
+%%
+l:	| l e '\n' { printf("%d\n", $2); };
+e:	e '+' e { $$ = $1 + $3; } | e '*' e { $$ = $1 * $3; } | N;
+%%
+yylex() { int c, n; c = getchar(); if (c < '0' || c > '9') return c == -1 ? 0 : c; for (n = 0; c >= '0' && c <= '9'; c = getchar()) n = n * 10 + c - '0'; ungetc(c, stdin); yylval = n; return N; }
+-- in
+2+3*4
+7
+-- case
+step: /usr/bin/yacc g.y
+step: /bin/cc -O -DX -o t y.tab.c -ly
+step: sh -c './t < in'
+expect: output is '14\n7\n'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== yacc-scc
+# man: main calls yyparse, yyerror prints the message
+-- g.y
+%{
+\043include <stdio.h>
+%}
+%token N
+%left '+'
+%left '*'
+%%
+l:	| l e '\n' { printf("%d\n", $2); };
+e:	e '+' e { $$ = $1 + $3; } | e '*' e { $$ = $1 * $3; } | N;
+%%
+yylex() { int c, n; c = getchar(); if (c < '0' || c > '9') return c == -1 ? 0 : c; for (n = 0; c >= '0' && c <= '9'; c = getchar()) n = n * 10 + c - '0'; ungetc(c, stdin); yylval = n; return N; }
+-- in
+2+3*4
+7
+-- case
+step: /usr/bin/yacc g.y
+step: /bin/scc -O -DX -o t y.tab.c -ly
+step: sh -c './t < in'
+expect: output is '14\n7\n'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== yyerror-cc
+# src: a wrong input: the message on the diagnostic output, status 1 of main
+-- g.y
+%token N
+%%
+l:	N;
+%%
+yylex() { return getchar() == 'x' ? 'x' : 0; }
+-- in
+x
+-- case
+step: /usr/bin/yacc g.y
+step: /bin/cc -O -o t y.tab.c -ly
+step: sh -c './t < in; echo status $?'
+expect: output contains 'syntax error'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*
+
+== yyerror-scc
+# src: a wrong input: the message on the diagnostic output, status 1 of main
+-- g.y
+%token N
+%%
+l:	N;
+%%
+yylex() { return getchar() == 'x' ? 'x' : 0; }
+-- in
+x
+-- case
+step: /usr/bin/yacc g.y
+step: /bin/scc -O -o t y.tab.c -ly
+step: sh -c './t < in; echo status $?'
+expect: output contains 'syntax error'
+expect: exit 0
+host: rm -f t t.o lex.yy.* y.tab.*

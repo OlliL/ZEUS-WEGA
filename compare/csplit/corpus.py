@@ -1,5 +1,5 @@
 """Corpus of csplit (host/recon/corpusrun.py): /usr/bin/csplit (src/common/cmd/csplit), on the cases of
-compare/csplit/tests.txt (host/recon/casefile.py): the man page (csplit.1) and every message and option of the source (System III csplit.c with the WEGA sccsid, ccvm, the shipped libc)."""
+compare/csplit/tests.txt (host/recon/casefile.py): the man page (csplit.1) and every message and option of the source (System III csplit.c with the WEGA sccsid, the shipped libc)."""
 import os
 import sys
 

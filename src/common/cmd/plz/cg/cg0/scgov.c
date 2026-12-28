@@ -1,7 +1,6 @@
 /*
  * scgov.c: /usr/bin/plzcg 0x0044..0x021a, the overlay loader of plzcg: reads the data of a pass (/usr/lib/plzcg2d,
- * plzcg3d) into the data space from base on and execs its code (/usr/lib/plzcg2, plzcg3). Written from the binary;
- * ccv0z without -O, as plz/asm/dsasov.c.
+ * plzcg3d) into the data space from base on and execs its code (/usr/lib/plzcg2, plzcg3). Written from the binary.
  */
 char sccsid[] = "@[$]/plz/cg/cg0/scgov.c	1.1 12/03/81 17:44:51 Zilog, Inc.";
 char *ovfiles[] = {
@@ -13,8 +12,7 @@ char *codefile;
 extern int errno;
 
 /*
- * The libc of the guest is larger than libc-v20.a: with its printf the code of plzcg2 does not fit into 64K. The same
- * messages by write.
+ * With the printf of the libc the code of plzcg2 does not fit into 64K: the messages by write.
  */
 static
 outs(s)

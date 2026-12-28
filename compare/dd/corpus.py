@@ -1,5 +1,5 @@
 """Corpus of dd (host/recon/corpusrun.py): /bin/dd (src/common/cmd/dd.c: System III dd.c as WEGA changed
-it, ccv1r, libc-v10.a), on the cases of compare/dd/tests.txt (host/recon/casefile.py): the block sizes, skip, seek, count,
+it), on the cases of compare/dd/tests.txt (host/recon/casefile.py): the block sizes, skip, seek, count,
 the conversions, the errors (a missing file, a bad argument, zero counts)."""
 import os
 import sys

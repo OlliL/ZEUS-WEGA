@@ -1,12 +1,11 @@
 /* common.c: reading a chkfile and making a version from it (WEGA qcv(5), no System III source; reconstructed from
-   /bin/chkout and /bin/chkin, the names are guessed). chkout has the copy of 07/82 (-DCHKOUT, ccv0), chkin that of
-   05/84 (ccvm); the source is the same. */
+   /bin/chkout and /bin/chkin, the names are guessed). chkout has the copy of 07/82 (-DCHKOUT), chkin that of
+   05/84; the source is the same. */
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <time.h>
-#include <pwd.h>		/* not used: its entries in the symbol table give the frame of keyword (ccvm) */
 #include "chkout.h"
 
 #ifdef CHKOUT

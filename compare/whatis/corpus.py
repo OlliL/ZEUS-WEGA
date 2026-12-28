@@ -1,5 +1,5 @@
 """Corpus of whatis (host/recon/corpusrun.py): /usr/bin/whatis (src/common/cmd/whatis), on the cases of
-compare/whatis/tests.txt (host/recon/casefile.py): the man page (whatis of Berkeley) and every message, option and path of the source (2BSD whatis.c, ccv0)."""
+compare/whatis/tests.txt (host/recon/casefile.py): the man page (whatis of Berkeley) and every message, option and path of the source (2BSD whatis.c)."""
 import os
 import sys
 

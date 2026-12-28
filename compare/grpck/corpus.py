@@ -1,5 +1,5 @@
 """Corpus of grpck (host/recon/corpusrun.py): /usr/bin/grpck (src/common/cmd/grpck), on the cases of
-compare/grpck/tests.txt (host/recon/casefile.py): the man page (grpck.1M) and every message, option and path of the source (System III grpck.c, ccv0 PLZ)."""
+compare/grpck/tests.txt (host/recon/casefile.py): the man page (grpck.1M) and every message, option and path of the source (System III grpck.c)."""
 import os
 import sys
 

@@ -1,5 +1,5 @@
 """Corpus of od (host/recon/corpusrun.py): /bin/od (src/common/cmd/od.c: System III od.c with the main
-of WEGA, ccv1r, libc-v3.a), also called as hd (ALIASES), on the cases of compare/od/tests.txt (host/recon/casefile.py): the
+of WEGA), also called as hd (ALIASES), on the cases of compare/od/tests.txt (host/recon/casefile.py): the
 formats -o -d -x -h -c -b and their mixes, hd's default, the offset +N, the repeated lines (*), a missing file."""
 import os
 import sys

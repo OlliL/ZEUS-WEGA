@@ -1,5 +1,5 @@
 """Corpus of str (host/recon/corpusrun.py): /usr/bin/str (src/common/cmd/problems: str.c, getfield.c,
-written from the binary of ZEUS 3.21; ccvm), on the cases of compare/str/tests.txt (host/recon/casefile.py): the man
+written from the binary of ZEUS 3.21), on the cases of compare/str/tests.txt (host/recon/casefile.py): the man
 pages (str.M, strfile.5) and the messages of the source. The answers are the standard input; the description ends with DEL
 (the delimiter of that field). /usr/lib/problems/seqno and strfile are copies of the tree's files in the layer (ROOT_COPY), the
 report NNN.prob is written there (ROOT_WRITES); the time and the process numbers of the guest are fixed (machine: time,

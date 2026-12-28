@@ -1,5 +1,5 @@
 """Corpus of upost (host/recon/corpusrun.py): /usr/lib/cref/upost (src/common/cmd/cref/upost.c:
-System III's, ccv0, libc-v1), on the cases of compare/upost/tests.txt (host/recon/casefile.py): the lines of the files
+System III's), on the cases of compare/upost/tests.txt (host/recon/casefile.py): the lines of the files
 (key TAB rest) whose key is not on the line before or after; to stdout. main ends with exit() without an argument: the exit
 status is not compared."""
 import os

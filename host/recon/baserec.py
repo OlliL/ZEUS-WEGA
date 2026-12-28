@@ -249,7 +249,7 @@ def main():
         if area and area not in find and rep.get('base'):
             j = os.path.join(COMP, area, 'findings.json')
             d = json.load(open(j)) if os.path.exists(j) else {'schema': 'functions: name -> file, status; only those that differ from the base (increment 171).',
-                                                              'compiler': {'libc': 'ccvl, sccvl', 'uts': 'scc'}.get(area, '?'), 'binary': area}
+                                                              'compiler': '?', 'binary': area}
             d['functions'] = {}
             find[area] = d
         progs = programs(find, f, own)

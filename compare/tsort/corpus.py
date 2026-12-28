@@ -1,5 +1,5 @@
 """Corpus of tsort (host/recon/corpusrun.py): /usr/bin/tsort (src/common/cmd/tsort), on the cases of
-compare/tsort/tests.txt (host/recon/casefile.py): the man page (tsort.1) and every message, option and path of the source (System III tsort.c, ccvm, the shipped libc)."""
+compare/tsort/tests.txt (host/recon/casefile.py): the man page (tsort.1) and every message, option and path of the source (System III tsort.c, the shipped libc)."""
 import os
 import sys
 

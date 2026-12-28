@@ -102,8 +102,7 @@ github.com/OlliL/ZEUS-WEGA.
 ## 3. `progcfg.py`: settings of the reconstruction tools
 
 The tools in `host/recon/` (disassembly, function-by-function comparison) take a program by name and read its `progcfg.py`: the path of the original,
-where its own code ends and the library begins, the modules in link order. `host/recon/README.md` lists them. A `CC` of an old compiler (`ccv1`) is
-history: it stands for the `cc` of today. The corpus does **not** use this file; it has its own `corpus.py`.
+where its own code ends and the library begins, the modules in link order. `host/recon/README.md` lists them. The corpus does **not** use this file; it has its own `corpus.py`.
 
 ---
 

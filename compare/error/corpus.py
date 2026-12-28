@@ -1,5 +1,5 @@
 """Corpus of error (host/recon/corpusrun.py): /usr/bin/error (src/common/cmd/error), on the cases of
-compare/error/tests.txt (host/recon/casefile.py): the man page (error.1) and every message and option of the source (the 4BSD error with richieccom of 4.1cBSD and unquote of WEGA, ccv1 (errorsubr.c ccv1l), oldv7, libc-v16)."""
+compare/error/tests.txt (host/recon/casefile.py): the man page (error.1) and every message and option of the source (the 4BSD error with richieccom of 4.1cBSD and unquote of WEGA)."""
 import os
 import sys
 

@@ -109,7 +109,7 @@ expect: exit 0
 step: getNAME /usr/man/man1/getname.1
 
 == packed
-# 4.0 (the original cannot do it: differs.SYSTEM.json): a page packed by pack comes through pcat, also beside a plain one; the original prints nothing for it
+# a page packed by pack comes through pcat, also beside a plain one
 -- zz.1
 .TH ZZ 1
 .SH NAME

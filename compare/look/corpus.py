@@ -1,4 +1,4 @@
-"""Corpus of look (host/recon/corpusrun.py): /usr/bin/look (src/common/cmd/look.c: V7 look.c with the WEGA changes, ccv1, libc-v9), on the cases of
+"""Corpus of look (host/recon/corpusrun.py): /usr/bin/look (src/common/cmd/look.c: V7 look.c with the WEGA changes), on the cases of
 compare/look/tests.txt (host/recon/casefile.py): the man page (look.1) and the paths of the source."""
 import os
 import sys

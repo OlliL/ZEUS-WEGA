@@ -1,5 +1,5 @@
 """Corpus of acctcon2 (host/recon/corpusrun.py): /usr/lib/acct/acctcon2 (src/common/cmd/acct/acctcon2.c:
-System III's with the WEGA sccsid, ccv1r, libc-v10), on the cases of compare/acctcon2/tests.txt (host/recon/casefile.py):
+System III's with the WEGA sccsid), on the cases of compare/acctcon2/tests.txt (host/recon/casefile.py):
 acctcon2: ctmp lines (dev, uid, name, prime, nonprime connect seconds, start) on stdin become tacct records (binary) on stdout."""
 import os
 import sys

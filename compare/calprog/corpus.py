@@ -1,5 +1,5 @@
 """Corpus of calprog (host/recon/corpusrun.py): /usr/lib/calprog (src/common/cmd/calprog.c: System
-III's, ccv0, libc-v1), on the cases of compare/calprog/tests.txt (host/recon/casefile.py): the egrep pattern of calendar for
+III's), on the cases of compare/calprog/tests.txt (host/recon/casefile.py): the egrep pattern of calendar for
 the clock of the machine. main ends without exit: the exit status is not compared."""
 import os
 import sys

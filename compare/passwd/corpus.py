@@ -1,5 +1,5 @@
 """Corpus of passwd (host/recon/corpusrun.py): /bin/passwd (src/common/cmd/passwd.c: System III
-passwd.c with the lock of WEGA, ccv1, libc-v4.a), on the cases of compare/passwd/tests.txt (host/recon/casefile.py): a user and
+passwd.c with the lock of WEGA), on the cases of compare/passwd/tests.txt (host/recon/casefile.py): a user and
 root change a password on the terminal, the rules, the age field, the errors; /etc is in the layer of the case."""
 import os
 import sys

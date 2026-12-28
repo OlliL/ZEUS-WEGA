@@ -1,6 +1,5 @@
 """Corpus of nl (host/recon/corpusrun.py): /bin/nl (src/common/cmd/nl, nl.c of System III with
-the WEGA changes: -nln, the digits 0 and 9 in the numbers of options, the sccsid; ccvm
-and libc.a), on the cases of compare/nl/tests.txt (host/recon/casefile.py): the options of the source and the
+the WEGA changes: -nln, the digits 0 and 9 in the numbers of options, the sccsid), on the cases of compare/nl/tests.txt (host/recon/casefile.py): the options of the source and the
 sections (\:\:\:, \:\:, \:)."""
 import os
 import sys

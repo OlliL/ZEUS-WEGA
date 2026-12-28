@@ -1,5 +1,5 @@
 """Corpus of tbl (host/recon/corpusrun.py): /usr/bin/tbl (src/common/cmd/text/tbl.d: System III
-tbl with the WEGA sccsids; ccvm, /lib/libc.a), on the cases of compare/tbl/tests.txt (host/recon/casefile.py): the man page
+tbl with the WEGA sccsids, /lib/libc.a), on the cases of compare/tbl/tests.txt (host/recon/casefile.py): the man page
 (tbl.1), the key letters and options of the format and every message of the source."""
 import os
 import sys

@@ -1,5 +1,5 @@
 """Corpus of nroffv7 (host/recon/corpusrun.py): /usr/bin/nroffv7 (src/common/cmd/text/roffv7.d: V7 troff
-with the WEGA sccsids and changes; ccvm), on the cases of compare/nroffv7/tests.txt (host/recon/casefile.py): the requests of the
+with the WEGA sccsids and changes), on the cases of compare/nroffv7/tests.txt (host/recon/casefile.py): the requests of the
 manual (NROFF/TROFF User's Manual), the options and the messages of the source."""
 import os
 import sys

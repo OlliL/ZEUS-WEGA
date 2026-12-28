@@ -1,5 +1,5 @@
 """Corpus of expand (host/recon/corpusrun.py): /usr/bin/expand (src/common/cmd/expand), on the cases of
-compare/expand/tests.txt (host/recon/casefile.py): the man page (expand.1) and every message, option and path of the source (2BSD expand.c, ccv0)."""
+compare/expand/tests.txt (host/recon/casefile.py): the man page (expand.1) and every message, option and path of the source (2BSD expand.c)."""
 import os
 import sys
 

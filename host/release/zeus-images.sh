@@ -1,6 +1,6 @@
 #!/bin/sh
 # zeus-images.sh TREE: the installation tape with the update in it and the two disks of ZEUS 3.21 (increments 270, 292) into
-# build/out/zeus, from TREE, the install tree of the ZEUS build (install.zeus of host/tools/checkall.sh -b). TREE is held against expected-zeus321.csv,
+# build/out/zeus, from TREE, the install tree of the ZEUS build (install.zeus of host/tools/checkall.sh -b). TREE is held against expected-zeus321.csv; the manual pages are packed on the tape and the disks;
 # the tape against images-zeus321.sha256: zeus-3.21-update-install.tap has no original, its checksum is the one of the release. A difference is an error.
 # The disks have the package plzasm (/bin/as: without it no source in PLZ/ASM can be assembled;
 # owner 2026-12-26), the others come from the tape (/etc/package).
@@ -18,8 +18,15 @@ mkdir -p $O/tape || exit 1
 [ -x ${ZPATH%%:*}/cas ] || { echo "zeus-images: no tools in $ZPATH: make -C host wbin SYS=zeus" >&2; exit 1; }
 (PATH=$ZPATH:$PATH; export PATH; make -s -C $ZSRC/zeus/cmd tape TAPE=$O/tape) || exit 1
 python3 $REPO/host/release/mkexpected.py --zeus check "$1" || exit 1
-python3 $REPO/host/tapes/mktape.py --tree "$1" --built $O/tape --update --out $O/zeus-3.21-update-install.tap || exit 1
+# the manual pages packed, in a copy of TREE (increment 308)
+K=$O/tree
+rm -rf $K && cp -a "$1" $K && make -s -C $REPO/host/pack || exit 1
+printf '#!/bin/sh\nshift\nexec %s "$@"\n' $REPO/host/pack/pack > $O/hpack && chmod +x $O/hpack || exit 1
+(RUN=$O/hpack; export RUN; sh $ZSRC/packman.sh $K/usr/man) || exit 1
+python3 $REPO/host/tapes/mktape.py --tree $K --built $O/tape --update --changed --out $O/zeus-3.21-update-install.tap || exit 1
+python3 $REPO/host/release/mkexpected.py --zeus holds $O/zeus-3.21-update-install.tap $K || exit 1
 python3 $REPO/host/release/mkexpected.py --zeus tape $O/zeus-3.21-update-install.tap || exit 1
+rm -rf $K $O/hpack
 # the PLZ/SYS compiler for the disk with the sources: ZEUS does not have it, its libp.a and plzcg2, plzcg3 are made with it (owner 2026-12-27)
 P=$O/plz
 rm -rf $P && mkdir -p $P || exit 1

@@ -33,7 +33,7 @@ step: whereis -B /etc -f init
 step: whereis nosuchthing
 
 == packed
-# 4.0 (the original cannot do it: differs.SYSTEM.json): packed pages (.z), also of a section with a letter; a source keeps its rule
+# packed pages (.z), also of a section with a letter; a source keeps its rule
 -- case
 host: mkdir d; touch d/zz.1.z d/yy.1C.z d/zz.1.zz d/zz.1.o
 step: whereis -m -M d -f zz yy

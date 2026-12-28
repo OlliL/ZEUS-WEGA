@@ -1,5 +1,5 @@
 """Corpus of tty (host/recon/corpusrun.py): /usr/bin/tty (src/common/cmd/tty), on the cases of
-compare/tty/tests.txt (host/recon/casefile.py): the man page (tty.1) and every message, option and path of the source (System III tty.c, ccv0)."""
+compare/tty/tests.txt (host/recon/casefile.py): the man page (tty.1) and every message, option and path of the source (System III tty.c)."""
 import os
 import sys
 

@@ -1,5 +1,5 @@
 """Corpus of acctcon1 (host/recon/corpusrun.py): /usr/lib/acct/acctcon1 (src/common/cmd/acct/acctcon1.c:
-System III's with the WEGA sccsid 1.4, ccv1, lib/a1.a, libc-v9; not byte-identical yet: the pnpsplit of WEGA reads a holidays file),
+System III's with the WEGA sccsid 1.4, lib/a1.a; not byte-identical yet: the pnpsplit of WEGA reads a holidays file),
 on the cases of compare/acctcon1/tests.txt (host/recon/casefile.py): wtmp records on stdin become ctmp lines on stdout."""
 import os
 import sys

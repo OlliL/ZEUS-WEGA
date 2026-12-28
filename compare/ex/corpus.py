@@ -1,5 +1,5 @@
 """Corpus of ex (host/recon/corpusrun.py): /bin/ex (src/common/cmd/ex: ex/vi 2.13 of Plexus with the
-edits of Zilog, ccv0a, the old cas, shrink.sh, libc-v23.a, libtermlib), on the cases of compare/ex/tests.txt
+edits of Zilog, the old cas, shrink.sh, libtermlib), on the cases of compare/ex/tests.txt
 (host/recon/casefile.py): ex in line mode with the commands on stdin (not a terminal: no prompt), the file of the case as
 t.in; vi and view with the minimal terminal (machine: console, TERM=P8 of /etc/termcap), the keys typed by the operator.
 EXINIT sets directory=. so that the temporary file lies in the case directory, not in the /tmp of the tree. A non-terminal

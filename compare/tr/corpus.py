@@ -1,5 +1,5 @@
 """Corpus of tr (host/recon/corpusrun.py): /bin/tr (src/common/cmd/tr.c: System III tr.c with the
-usage message of WEGA, the WEGA sccsid, ccv1, libc-v6.a), on the cases of compare/tr/tests.txt (host/recon/casefile.py):
+usage message of WEGA, the WEGA sccsid), on the cases of compare/tr/tests.txt (host/recon/casefile.py):
 the options -c -d -s, ranges, repeats [a*n], octal escapes, the usage message and the errors."""
 import os
 import sys

@@ -1,5 +1,5 @@
 """Corpus of mknod (host/recon/corpusrun.py): /etc/mknod (src/common/cmd/mknod.c: System III mknod.c
-as WEGA changed it, ccv1, libc-v9.a), on the cases of compare/mknod/tests.txt (host/recon/casefile.py): the man page
+as WEGA changed it), on the cases of compare/mknod/tests.txt (host/recon/casefile.py): the man page
 (mknod.M) and every message, exit status and branch of the source; the nodes it makes in the case directory."""
 import os
 import sys

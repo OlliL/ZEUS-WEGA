@@ -1,4 +1,4 @@
-"""Configuration of the recon toolkit (host/recon/progcfg.py) for cas (segmented, built by sccvz).
+"""Configuration of the recon toolkit (host/recon/progcfg.py) for cas (segmented).
 
 The corpus: compare/cas/corpus.py.
 """

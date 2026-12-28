@@ -1,5 +1,5 @@
 """Corpus of paste (host/recon/corpusrun.py): /usr/bin/paste (src/common/cmd/paste), on the cases of
-compare/paste/tests.txt (host/recon/casefile.py): the man page (paste.1) and every message, option and path of the source (System III paste.c, ccv0)."""
+compare/paste/tests.txt (host/recon/casefile.py): the man page (paste.1) and every message, option and path of the source (System III paste.c)."""
 import os
 import sys
 

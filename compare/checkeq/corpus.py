@@ -1,5 +1,5 @@
 """Corpus of checkeq (host/recon/corpusrun.py): /usr/bin/checkeq (src/common/cmd/checkeq), on the cases of
-compare/checkeq/tests.txt (host/recon/casefile.py): the man page (eqn.1) and every message, option and path of the source (System III checkeq.c, ccv1)."""
+compare/checkeq/tests.txt (host/recon/casefile.py): the man page (eqn.1) and every message, option and path of the source (System III checkeq.c)."""
 import os
 import sys
 

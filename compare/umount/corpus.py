@@ -1,5 +1,5 @@
 """Corpus of umount (host/recon/corpusrun.py): /etc/umount (src/common/cmd/umount.c: System III
-umount.c with the SCCS line of WEGA, ccv1, libc-v9.a), on the cases of compare/umount/tests.txt (host/recon/casefile.py):
+umount.c with the SCCS line of WEGA), on the cases of compare/umount/tests.txt (host/recon/casefile.py):
 the man page (umount.M) and every message, exit status and path of the source; the table /etc/mnttab it rewrites (a copy
 in the layer over the tree, ROOT_COPY). A file system to unmount: an image of the case (wegafs.py) as md4, mounted by the
 original /etc/mount in a step before."""

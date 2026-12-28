@@ -1,5 +1,5 @@
 """Corpus of diff3prog (host/recon/corpusrun.py): /usr/lib/diff3prog (src/common/cmd/diff3prog.c:
-System III's, ccv0, oldv7 stdio.h, libc-v1), on the cases of compare/diff3prog/tests.txt (host/recon/casefile.py). main ends
+System III's, oldv7 stdio.h), on the cases of compare/diff3prog/tests.txt (host/recon/casefile.py). main ends
 without exit: the exit status is not compared."""
 import os
 import sys

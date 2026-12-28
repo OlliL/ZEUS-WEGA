@@ -1,4 +1,4 @@
-# packman.sh DIR: packs the manual pages below DIR (.../usr/man) with pack; man, makewhatis and whereis read them so (ZEUS and WEGA 4.0).
+# packman.sh DIR: packs the manual pages below DIR (.../usr/man) with pack; man, makewhatis and whereis read them so.
 # RUN (wrun under the emulator) runs pack. A page another one takes in by .so stays as it is: nroff reads it itself.
 cd $1 || exit 1
 so=`cat man?/* | sed -n 's,^\.so /usr/man/,,p'`

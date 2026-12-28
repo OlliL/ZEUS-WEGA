@@ -1,5 +1,5 @@
 """Corpus of bcheck (host/recon/corpusrun.py): /usr/bin/bcheck (src/common/cmd/bcheck.c, written from
-the binary; ccv1, the shipped libcisam, libc-v9), on the cases of compare/bcheck/tests.txt (host/recon/casefile.py): its usage
+the binary, the shipped libcisam), on the cases of compare/bcheck/tests.txt (host/recon/casefile.py): its usage
 text and the messages of the source. The C-ISAM files come from data/ (made by data/mkisam.c with the shipped cc and
 libcisam: good 60 records, big 101; magic, short, node and rec are damaged copies); the answers are the standard input or
 -n, -y; the repaired files are compared."""

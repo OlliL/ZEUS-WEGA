@@ -1,5 +1,5 @@
 """Corpus of nice (host/recon/corpusrun.py): /bin/nice (src/common/cmd/nice.c: V7 nice.c with exit(2),
-the WEGA sccsid, ccv1, libc-v4.a), on the cases of compare/nice/tests.txt (host/recon/casefile.py): the usage, -n, the path
+the WEGA sccsid), on the cases of compare/nice/tests.txt (host/recon/casefile.py): the usage, -n, the path
 search of execvp (a command, a shell script, a missing command)."""
 import os
 import sys

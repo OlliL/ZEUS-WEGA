@@ -3,8 +3,7 @@ the tree (INSTALLED), on the cases of compare/newinstall/tests.txt. The file sys
 rmd2 /dev/rroot, rmd3 /dev/rtmp, rmd4 /dev/rz) and as block devices (usr, tmp, z) for /etc/mfs, which mounts them (read only: the
 model of z8k-emu); the script makes them with the original mkfs, names them with labelit, writes the boot block to /dev/rmd0 (the
 image of /usr) and makes lost+found, which are directories of the layer over the tree (/ and /usr), so that nothing is written into
-the tree. The man pages of man0 to man5 are symbolic links in the layer, a case packs some with the original pack, and unpack of
-the script unpacks them. What makelost+found writes into the mounted /tmp and /z is not kept (compare/README.md, section 12)."""
+the tree. A case puts a packed man page into /usr: it stays packed. What makelost+found writes into the mounted /tmp and /z is not kept (compare/README.md, section 12)."""
 import os
 import sys
 

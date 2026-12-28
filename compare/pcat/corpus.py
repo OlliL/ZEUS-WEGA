@@ -1,5 +1,5 @@
 """Corpus of pcat (host/recon/corpusrun.py): /usr/bin/pcat (src/common/cmd/pcat), on the cases of
-compare/pcat/tests.txt (host/recon/casefile.py): the man page (pcat.1) and every message, option and path of the source (System III pcat.c, ccv0p; the .z files are made by the original pack)."""
+compare/pcat/tests.txt (host/recon/casefile.py): the man page (pcat.1) and every message, option and path of the source (System III pcat.c; the .z files are made by the original pack)."""
 import os
 import sys
 

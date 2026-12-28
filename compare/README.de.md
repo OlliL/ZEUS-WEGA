@@ -99,8 +99,7 @@ github.com/OlliL/ZEUS-WEGA.
 ## 3. `progcfg.py`: Einstellungen der Rekonstruktionswerkzeuge
 
 Die Werkzeuge in `host/recon/` (Disassembler, Vergleich Funktion für Funktion) bekommen den Namen eines Programms und lesen seine `progcfg.py`: den
-Pfad des Originals, wo der eigene Code endet und die Bibliothek beginnt, die Module in Linkreihenfolge. `host/recon/README.md` zählt sie auf. Ein `CC`
-eines alten Compilers (`ccv1`) ist Geschichte: es steht für den heutigen `cc`. Der Corpus benutzt sie **nicht**, er hat seine eigene `corpus.py`.
+Pfad des Originals, wo der eigene Code endet und die Bibliothek beginnt, die Module in Linkreihenfolge. `host/recon/README.md` zählt sie auf. Der Corpus benutzt sie **nicht**, er hat seine eigene `corpus.py`.
 
 ---
 

@@ -1,5 +1,5 @@
 """Corpus of what (host/recon/corpusrun.py): /usr/bin/what (src/common/cmd/what), on the cases of
-compare/what/tests.txt (host/recon/casefile.py): the man page (what.1) and every message, option and path of the source (System III sccs/src/what.c, ccv1)."""
+compare/what/tests.txt (host/recon/casefile.py): the man page (what.1) and every message, option and path of the source (System III sccs/src/what.c)."""
 import os
 import sys
 

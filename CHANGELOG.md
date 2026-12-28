@@ -29,7 +29,6 @@ In preparation: changes against 3.3. The network is a package of its own: ZEUS h
 
 ##### Changed Behaviour
 
-- **man**, **makewhatis**, **whereis**: find and read manual pages packed by pack (NAME.z) too. The pages are installed packed, which leaves about 900 blocks of /usr more free.
 - **su**: the path of the new user also has /z/bin, as that of login.
 
 #### common/lib
@@ -75,15 +74,39 @@ In preparation: changes against 3.3. The network is a package of its own: ZEUS h
 
 - **sysgen**: asks whether the kernel is to have the network, when the floppy net2 is installed. Such a kernel is made in /z/net and is called /z/net/wega.
 
-##### Changed Behaviour
-
-- **new.install**: leaves the manual pages packed; man reads them so (about 1000 blocks of /usr stay free).
-
 #### wega/uts
 
 ##### New Features
 
 - **boot**: loads a kernel of more than 192 KB, such as the one with the network; the machine needs 512 KB of memory for it.
+
+## 3.3
+
+Against 3.21.
+
+### common: src/common, the sources of both systems
+
+#### common/cmd
+
+##### New Features
+
+- **getNAME**, **man**, **whereis**: manual pages packed by `pack` (`ls.1.z`) are read as they are, `makewhatis` takes them in as well. Pages others take in by `.so` must stay unpacked.
+
+### zeus: src/zeus, the sources only ZEUS has
+
+#### zeus/man
+
+##### Changed Behaviour
+
+- The manual pages are packed on the installation tape (`ls.1.z`) and stay so on the disk, which leaves about 880 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source.
+
+### wega: src/wega, the sources only WEGA has
+
+#### wega/cmd
+
+##### Changed Behaviour
+
+- **new.install**: the manual pages stay packed on the disk, which leaves about 1000 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source.
 
 ## 3.21
 

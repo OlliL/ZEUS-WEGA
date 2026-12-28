@@ -367,7 +367,7 @@ step: error -p
 
 == pascal-mark
 # src pi: the condition (*wordv[1] == 'e' || *wordv[1] == 'E') && piptr(wordv[2]), and the same before "-": behind the first comparison the
-# old cc (ccv1) has wordv[1] in the register where the rest takes wordv: "e -----^---" and "E - ..." are not known. The shipped build is right
+# the cc of 3.1 had wordv[1] in the register where the rest takes wordv: "e -----^---" and "E - ..." are not known. The shipped build is right
 -- errs
      3     x := 1
 e -------------^--- Inserted ';'

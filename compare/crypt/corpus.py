@@ -1,5 +1,5 @@
 """Corpus of crypt (host/recon/corpusrun.py): /usr/bin/crypt (src/common/cmd/crypt), on the cases of
-compare/crypt/tests.txt (host/recon/casefile.py): the man page (crypt.1) and every message, option and path of the source (System III crypt.c, ccv0p; the key by /usr/lib/makekey of the tree)."""
+compare/crypt/tests.txt (host/recon/casefile.py): the man page (crypt.1) and every message, option and path of the source (System III crypt.c; the key by /usr/lib/makekey of the tree)."""
 import os
 import sys
 

@@ -1,5 +1,5 @@
 """Corpus of code (host/recon/corpusrun.py): /usr/bin/code (src/common/cmd/code), on the cases of
-compare/code/tests.txt (host/recon/casefile.py): the man page (code.1) and every message, option and path of the source (WEGA's own code.c, written from the binary, ccv0)."""
+compare/code/tests.txt (host/recon/casefile.py): the man page (code.1) and every message, option and path of the source (WEGA's own code.c, written from the binary)."""
 import os
 import sys
 

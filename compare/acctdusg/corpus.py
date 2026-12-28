@@ -1,5 +1,5 @@
 """Corpus of acctdusg (host/recon/corpusrun.py): /usr/lib/acct/acctdusg (src/common/cmd/acct/acctdusg.c:
-System III's with the sccsid of ZEUS and NAMESZ 9, ccvm, lib/a.a, the libc of the system), on the cases of compare/acctdusg/tests.txt (host/recon/casefile.py):
+System III's with the sccsid of ZEUS and NAMESZ 9, lib/a.a, the libc of the system), on the cases of compare/acctdusg/tests.txt (host/recon/casefile.py):
 acctdusg [-u file] [-p passwd]: file names on stdin, their blocks charged to the owner of the home directory they lie in."""
 import os
 import sys

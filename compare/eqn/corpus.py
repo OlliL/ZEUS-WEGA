@@ -1,5 +1,5 @@
 """Corpus of eqn (host/recon/corpusrun.py): /usr/bin/eqn (src/common/cmd/text/eqn.d: System III
-eqn with the WEGA sccsids; ccv0, libc-v1), on the cases of compare/eqn/tests.txt (host/recon/casefile.py): the man page
+eqn with the WEGA sccsids), on the cases of compare/eqn/tests.txt (host/recon/casefile.py): the man page
 (eqn.1), every rule of the grammar and every message of the source."""
 import os
 import sys

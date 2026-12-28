@@ -1,5 +1,5 @@
 """Corpus of split (host/recon/corpusrun.py): /usr/bin/split (src/common/cmd/split), on the cases of
-compare/split/tests.txt (host/recon/casefile.py): the man page (split.1) and every message, option and path of the source (WEGA's split written from the binary on System III split.c, ccv0)."""
+compare/split/tests.txt (host/recon/casefile.py): the man page (split.1) and every message, option and path of the source (WEGA's split written from the binary on System III split.c)."""
 import os
 import sys
 

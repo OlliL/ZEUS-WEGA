@@ -1,5 +1,5 @@
 """Corpus of remote (host/recon/corpusrun.py): /bin/remote (src/common/cmd/remote/remote.c: remote.c
-of ZEUS set back to 2.8, ccvm and libc), on the cases of compare/remote/tests.txt (host/recon/casefile.py): the line
+of ZEUS set back to 2.8), on the cases of compare/remote/tests.txt (host/recon/casefile.py): the line
 database /usr/spool/uucp/remotelines (a file of the layer over the tree, made by the case) without the system asked
 for, with a line that cannot be parsed, empty; a connection over a line with a peer (machine: line), also a second WEGA on which
 getfile and putfile run."""

@@ -157,7 +157,7 @@ char esc[] = "\n\t\b\r\f\\\'\"\0\17\134377", ch = '\n', c2 = '\'', c3 = '\0', c4
 -- case
 step: /usr/bin/lint a.c
 step: /usr/bin/lint -abchvx a.c
-# getstr: the code of ccv1p compares a register that a char array has not loaded (issue #497)
+# getstr: the original compares a register that a char array has not loaded (issue #497)
 
 == good-stmt
 # cgram.y, pftn.c, trees.c, optim.c: the language: stmt

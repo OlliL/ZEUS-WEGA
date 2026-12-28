@@ -71,9 +71,9 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers](300-shipped-toolchain.md) | done 2026-12-28 (branch `zeus33`) |
 | 301 | [ZEUS/WEGA 3.3: the expectations of the corpora in git](301-corpus-references.md) | done 2026-12-28 |
 | 302 | [ZEUS/WEGA 3.3: `old/` is deleted](302-delete-old.md) | done 2026-12-28 |
-| 304 | [ZEUS/WEGA 3.3: tests for what no corpus reaches](304-library-tests.md) | open (next) |
-| 306 | [ZEUS/WEGA 3.3: the sources written plainly again](306-plain-sources.md) | open |
-| 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | open |
+| 304 | [ZEUS/WEGA 3.3: tests for what no corpus reaches](304-library-tests.md) | done 2026-12-28 |
+| 306 | [ZEUS/WEGA 3.3: the sources written plainly again](306-plain-sources.md) | done but step 1 (decided; after the merge into `zeus40`) |
+| 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | done 2026-12-28 (the time of the first `man` in MAME open) |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 308) |
 | 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | open (after 310) |
 | 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 315) |
@@ -85,6 +85,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 440 | [ZEUS/WEGA 4.0: together with 3.3, and the release](440-network-merge-33.md) | open (first merge after 302, the last after 350), next on `zeus40` |
 | 445 | [ZEUS/WEGA 4.0: the corpora of the network against expectations](445-network-expectations.md) | open (waits for the kept results of 3.3) |
 | 450 | [ZEUS/WEGA 4.0: Ethernet](450-network-ethernet.md) | open (the real card after 440) |
+
+2026-12-28 (owner): 304, 306 and 308 one after the other, a full checkall released for each; then a pause before 310: the branch `zeus40` takes over the state of `zeus33` first.
 
 ## For the next session (written 2026-12-24; take out what is done)
 

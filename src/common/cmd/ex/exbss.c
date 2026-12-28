@@ -4,7 +4,7 @@
  * Each is declared by its size only (the headers of ex define their variables, an #include would give the order of the
  * headers); its declaration in the sources is the comment. Not referenced by any code, their places guessed by their
  * neighbours: die, firstln, poffset, vmacbuf, tad1, slines, optname, vcntcol, xPC, precbksl, llimit, tabend, tabslack.
- * The order is mostly that of the PLZ assembler (the old cas -H: 250 of 280 with the headers of ex, increment 172);
+ * The order is mostly that of the PLZ assembler (250 of 280 with the headers of ex);
  * the rest is not explained, so this file sets it.
  */
 int	ichanged;	/* bool ichanged */

@@ -1,5 +1,5 @@
 """Corpus of nq (host/recon/corpusrun.py): the original /usr/bin/nq (lpr is a hard link of it) against the build
-(src/common/cmd/queuer: nq.c written from the binary, the modules of dqueuer; ccvq),
+(src/common/cmd/queuer: nq.c written from the binary, the modules of dqueuer),
 on the cases of compare/nq/tests.txt (host/recon/casefile.py): the man page (nq.1) and the messages of the source. A case
 that needs the active configuration file starts the original /etc/dqueuer first (its child stays behind, the runner ends
 it after the last step; between the steps the runner waits until it sleeps); the requests are shown by the original /usr/bin/xq and by the request

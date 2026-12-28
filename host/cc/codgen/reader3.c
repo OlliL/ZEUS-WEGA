@@ -59,7 +59,6 @@ p2init(int argc, char **argv)
 	register char *cp;
 	char buf[1024];	/* 50 in the original */
 	char *x;
-	extern char *strcpy(), *strcat();
 
 	for (i = 1; i < argc; i++) {
 		cp = argv[i];

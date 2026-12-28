@@ -1,5 +1,5 @@
 """Corpus of xargs (host/recon/corpusrun.py): /usr/bin/xargs (src/common/cmd/xargs), on the cases of
-compare/xargs/tests.txt (host/recon/casefile.py): the man page (xargs.1) and every message, option and path of the source (System III xargs.c, ccv1)."""
+compare/xargs/tests.txt (host/recon/casefile.py): the man page (xargs.1) and every message, option and path of the source (System III xargs.c)."""
 import os
 import sys
 

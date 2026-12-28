@@ -1,5 +1,5 @@
 """Corpus of mmchek (host/recon/corpusrun.py): /usr/bin/mmchek (src/common/cmd/text/mmchek: System III
-chekl.l and chekmain.c; lex, the shipped cc, libl, libc-v8), on the cases of compare/mmchek/tests.txt (host/recon/casefile.py):
+chekl.l and chekmain.c; lex, the shipped cc, libl), on the cases of compare/mmchek/tests.txt (host/recon/casefile.py):
 the man page (mmchek.1) and every message of chekl.l and chekmain.c."""
 import os
 import sys

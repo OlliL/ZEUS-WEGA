@@ -1,5 +1,5 @@
 """Corpus of m4 (host/recon/corpusrun.py): /usr/bin/m4 (src/common/cmd/m4), on the cases of
-compare/m4/tests.txt (host/recon/casefile.py): the man page (m4.1) and every message and option of the source (V7 m4.c and m4y.y with the WEGA sccsids and the name wega, ccv0, libc-v1)."""
+compare/m4/tests.txt (host/recon/casefile.py): the man page (m4.1) and every message and option of the source (V7 m4.c and m4y.y with the WEGA sccsids and the name wega)."""
 import os
 import sys
 

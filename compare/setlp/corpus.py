@@ -1,5 +1,5 @@
 """Corpus of setlp (host/recon/corpusrun.py): /etc/setlp (src/common/cmd/setlp.c: written from
-the binary, the shipped cc, libc-v12), on the cases of compare/setlp/tests.txt (host/recon/casefile.py): the options, the
+the binary, the shipped cc), on the cases of compare/setlp/tests.txt (host/recon/casefile.py): the options, the
 errors, the parameters shown and set on a printer of the machine (z8k-emu drv_lp.c)."""
 import os
 import sys

@@ -1,5 +1,5 @@
 """Corpus of putfile (host/recon/corpusrun.py): /bin/putfile (src/common/cmd/remote/putfile.c: putfile.c of ZEUS set back to
-1.5, ccvm and libc), on the cases of compare/putfile/tests.txt (host/recon/casefile.py): the summary,
+1.5), on the cases of compare/putfile/tests.txt (host/recon/casefile.py): the summary,
 the options, a missing and an empty file, a transfer whose partner answers from the standard input."""
 import os
 import re

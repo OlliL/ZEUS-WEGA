@@ -1474,8 +1474,7 @@ of a file and on some tokens (`<<`, `^$`, `5|3`); the test `exp.py` therefore le
 types where the width shows, nodes and symbol tables without pointers in longs, big endian binary files, `mkstemp`). Same options, messages, return codes, objects and
 listings as `/bin/cas`. Checks: the corpus `compare/cas` (`host/tools/corpus.sh cas`, inputs in `compare/compiler/cas`, chosen from what `compare/compiler/tools/cas/README` describes): all opcodes of the three address modes (`casgen.py`), operand patterns, jumps at 23 distances, the 230 compiler outputs and the fixed
 sources `compare/compiler/tools/cas/jpr/*.s` for the decision of `jpr` and `callr`, each also with the options `-l -d -r -t -i -m -v -^`. 643 of 643 inputs identical for both candidates.
-`compare/casold` runs `host/cas/casold` against the old cas of `src/common/cmd/cas/old` (installed as `/lib/old/cas` of OLDROOT; there is no original binary of the old cas) on the same inputs
-and on `old_block.s`, `old_max.s`, `old_label.s` (the rules of D17): 649 of 649 identical. The fixed sources were chosen with gcov and mutants of the host source (the thresholds of
+The fixed sources were chosen with gcov and mutants of the host source (the thresholds of
 `jdist`, `jiter`, `jdeps`, the growth in `jprange`: found; three mutants of the `d2` limits in `jprange` were not found, probably because the entry is then decided in `optim` and the object is the same; line coverage `jpr2.c` 100 %, `jpr.c` and `optim.c` all lines except the failure paths of `malloc` and the error of a non-constant operand).
 A source on which the original does not terminate, or whose result depends on leftover memory (`jpr eq` without a target), is no input.
 
@@ -1794,6 +1793,9 @@ the originals come out byte for byte.
   `utime` goes through `struct utimbuf`; the messages start with the base name of `argv[0]` (the corpus calls the host tool by its
   path). Everything else is kept: the `utime` on the `.z` name on an "already exists" path, a block device passes as a
   directory test (`st_mode & 040000`), the percentage `%.1f`.
+
+The manual pages (308): `man`, `getNAME` (for `makewhatis`) and `whereis` read a page packed as `NAME.z` through `/usr/bin/pcat`; a plain one of the same name comes first. A page that another one takes in by `.so` must stay plain: nroff opens it itself.
+Both systems are delivered with them packed: WEGA on the floppies and the disk (`host/floppies/manifest.csv`), ZEUS on the tape and the disks (`zeus-images.sh`, `mktape.py --changed`); `make install` installs plain ones, `make packman PREFIX=DIR` (`src/packman.sh`) packs them.
 
 ## The PLZ files of the root (increment 170, step 0.1, measured 2026-12-12)
 

@@ -1,5 +1,5 @@
 """Corpus of stty (host/recon/corpusrun.py): /bin/stty (src/common/cmd/stty, stty.c of System III with the
-WEGA tables, the shipped cc, libc-v15), on the cases of compare/stty/tests.txt (host/recon/casefile.py), on the console of the
+WEGA tables, the shipped cc), on the cases of compare/stty/tests.txt (host/recon/casefile.py), on the console of the
 emulator (machine: console, console keep: the console of the case, what a step sets a later one sees): every mode and speed of
 the tables set and the settings printed (-g), from sane and from raw; no argument, -a, the control characters, a shell
 with several stty, the messages."""

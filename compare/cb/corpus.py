@@ -1,5 +1,5 @@
 """Corpus of cb (host/recon/corpusrun.py): /usr/bin/cb (src/common/cmd/cb), on the cases of
-compare/cb/tests.txt (host/recon/casefile.py): the man page (cb.1) and every message, option and path of the source (System III cb.c, ccv0, libc-v1)."""
+compare/cb/tests.txt (host/recon/casefile.py): the man page (cb.1) and every message, option and path of the source (System III cb.c)."""
 import os
 import sys
 

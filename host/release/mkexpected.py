@@ -8,14 +8,16 @@
   mkexpected.py names TREE     only the names: no file or directory missing, no file too many (checkall)
   mkexpected.py --zeus write TAPE ROOT       the same for ZEUS 3.21 with its update: from the installation tape mktape.py --update made
   mkexpected.py --zeus check|names TREE      (make install VARIANT=zeus PREFIX=TREE)
+  mkexpected.py --zeus holds TAPE TREE       the tape, restored, has the files of TREE and no other (TREE with the manual pages packed: that of zeus-images.sh)
   mkexpected.py --zeus tape TAPE             a tape against its checksum (images-zeus321.sha256, by the name of the file)
 
 Columns: path, type (f d b c), mode (octal, with the set-user-id bits), uid, gid, links, major, minor, size, sha256.
 WEGA: contents (size, checksum) from TREE; mode, owner, devices and links from the manifest (the CONTENTS of the floppies; for what ZEUS
 has too those of its tape, owner 2026-12-23), what lies in the packages for /z as their INSTALL leaves it. A man page lies packed on the
-floppy (NAME.z) and unpacked in TREE and in the list. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
+floppy and on the disk (NAME.z; mkdisk.py) and unpacked in TREE and in the list. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
 i-node in the column links as `=PATH` on every further name.
-ZEUS: everything comes from the tape: the four dumps restored one over the other, then the nine packages; every file is held against ROOT
+ZEUS: the manual pages are packed on the tape, the list has them plain, as TREE: it is written from a tape that mktape.py makes of the plain tree.
+Everything comes from the tape: the four dumps restored one over the other, then the nine packages; every file is held against ROOT
 (the install tree the tape was made from) as well. check leaves out the devices and the lists .contents, which make install does not make, and lost+found. A directory without mode and owner: only a package needs it, tar makes it."""
 import csv
 import hashlib
@@ -53,7 +55,7 @@ def manifest(files):
         pre = '/usr' if r['floppy'].startswith('usr') else ''
         p = os.path.normpath(pre + '/' + os.path.join(r['dir'].lstrip('/'), r['diskname'] or r['name']))
         if p.endswith('.z') and r['name'].endswith('.z') and not r['diskname'] and p not in files:
-            p = p[:-2]                  # packed on the floppy, unpacked in the release
+            p = p[:-2]                  # packed on the floppy and the disk, unpacked in the tree
         if r['mode'] == 'l':
             link[p] = link.get(prev, prev)
             continue
@@ -169,7 +171,8 @@ def save(name, rows, bad):
     return 1 if bad else 0
 
 
-def write_zeus(tapefile, root):
+def write_zeus(tapefile, root, out=True):
+    """the list from the tape, held against root; without out only that"""
     sys.path[:0] = [HERE, os.path.join(HERE, '..', 'tapes')]
     import mkzeusdisk as M
     import wegafs as W
@@ -250,7 +253,12 @@ def write_zeus(tapefile, root):
             bad.append('file %s of the root is not on the tape' % p)
         elif sha(files[p]) != rows[p]['sha256']:
             bad.append('%s: another content in the root' % p)
-    return save(LISTZ, rows, bad)
+    if out:
+        return save(LISTZ, rows, bad)
+    for b in bad:
+        print(b)
+    print('%s: %d files, %d not as expected in %s' % (os.path.basename(tapefile), sum(r['type'] == 'f' for r in rows.values()), len(bad), root))
+    return 1 if bad else 0
 
 
 def check(top, name=LIST):
@@ -300,6 +308,8 @@ def main():
             return check(a[2], LISTZ)
         if a[1:2] == ['names'] and len(a) == 3:
             return names(a[2], LISTZ)
+        if a[1:2] == ['holds'] and len(a) == 4:
+            return write_zeus(a[2], a[3], False)
         if a[1:2] == ['tape'] and len(a) == 3:
             sums = {n: s for s, n in (l.split() for l in open(os.path.join(HERE, 'images-zeus321.sha256')))}
             ok = sha(a[2]) == sums.get(os.path.basename(a[2]))

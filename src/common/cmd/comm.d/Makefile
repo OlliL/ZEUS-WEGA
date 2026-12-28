@@ -56,7 +56,7 @@ install: all
 	rm -f $(PREFIX)/usr/bin/LOAD ; cp LOAD $(PREFIX)/usr/bin/LOAD ; $(STRIP) $(PREFIX)/usr/bin/LOAD ; chmod 751 $(PREFIX)/usr/bin/LOAD
 
 clean:
-	rm -f SEND SEND.o getch.o LOAD LOAD.o
+	rm -f SEND SEND.o getch.o LOAD LOAD.o vdef
 
 .PHONY: all install clean
 

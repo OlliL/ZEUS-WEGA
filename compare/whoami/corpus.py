@@ -1,4 +1,4 @@
-"""Corpus of whoami (host/recon/corpusrun.py): /usr/bin/whoami (src/common/cmd/whoami.c: 4BSD whoami.c with the WEGA sccsid, ccvm, libc), on the cases of
+"""Corpus of whoami (host/recon/corpusrun.py): /usr/bin/whoami (src/common/cmd/whoami.c: 4BSD whoami.c with the WEGA sccsid, libc), on the cases of
 compare/whoami/tests.txt (host/recon/casefile.py): the man page (whoami.1) and the paths of the source."""
 import os
 import sys

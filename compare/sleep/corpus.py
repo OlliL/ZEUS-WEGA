@@ -1,5 +1,5 @@
 """Corpus of sleep (host/recon/corpusrun.py): /bin/sleep (src/common/cmd/sleep, sleep.c of System
-III with the WEGA sccsid, ccv0, libc-v1.a with the V7 sleep of oldlibc), on the cases of compare/sleep/tests.txt
+III with the WEGA sccsid), on the cases of compare/sleep/tests.txt
 (host/recon/casefile.py): the argument and the messages of the source, short times only."""
 import os
 import sys

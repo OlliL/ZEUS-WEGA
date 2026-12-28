@@ -158,10 +158,11 @@ def main():
     pkg = tuple('/' + r['source'] for r in csv.DictReader(open(os.path.join(paths.REPO, 'host', 'floppies', 'packages.csv'))))
     rows = [r for r in csv.DictReader(open(mkdisk.LIST))	# the packages are installed by hand, from floppies of their own
             if not r['path'].startswith('/z/') and not any(r['path'] == p or r['path'].startswith(p + '/') for p in pkg)]
+    rows, pages = mkdisk.packed(rows, tree, os.path.join(paths.REPO, 'build', 'wega', 'tree', 'host', 'pack', 'pack'))
     kernel = os.path.join(tree, 'wega')
     parts = mkdisk.md_sizes(kernel)
     try:
-        mkdisk.check(back, [r for r in rows if r['path'] not in RUNTIME], parts, GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0}, tree)
+        mkdisk.check(back, [r for r in rows if r['path'] not in RUNTIME], parts, GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0}, tree, pages)
     except SystemExit as e:
         print(e)
         return 1

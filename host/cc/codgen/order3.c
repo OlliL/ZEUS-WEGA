@@ -363,7 +363,6 @@ orderadd(NODE *p)
 void
 offstar(NODE *p)
 {
-	register int spare;
 	register NODE *l;
 
 	if (p->in.op == UNARY MUL) {
@@ -831,7 +830,7 @@ argsort(void)
 	for (ai = argl; ai->node; ai++)
 		for (aj = ai + 1; aj->node; aj++)
 			if (ARGSU(ai->node) < ARGSU(aj->node) ||
-			    ARGSU(ai->node) == ARGSU(aj->node) && ai->node->in.fsu < aj->node->in.fsu) {
+			    (ARGSU(ai->node) == ARGSU(aj->node) && ai->node->in.fsu < aj->node->in.fsu)) {
 				r = aj->reg;
 				n = aj->node;
 				aj->reg = ai->reg;

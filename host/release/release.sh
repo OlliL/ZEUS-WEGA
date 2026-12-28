@@ -112,8 +112,8 @@ if (cd $B/tree/src/wega/uts/conf && PATH=$P:$PATH make disk2/wega) > $B/disks.lo
 	exit 1
 fi
 mkdir -p $B/images/disk1 $B/images/disk2
-python3 $HERE/mkdisk.py --tree $B/root --drive K5504 --out $B/images/disk1/disk1.raw >> $B/disks.log 2>&1 &&
-python3 $HERE/mkdisk.py --tree $B/root --drive MAME151 --kernel $B/tree/src/wega/uts/conf/disk2/wega --zgit \
+python3 $HERE/mkdisk.py --tree $B/root --pack $B/tree/host/pack/pack --drive K5504 --out $B/images/disk1/disk1.raw >> $B/disks.log 2>&1 &&
+python3 $HERE/mkdisk.py --tree $B/root --pack $B/tree/host/pack/pack --drive MAME151 --kernel $B/tree/src/wega/uts/conf/disk2/wega --zgit \
 	--out $B/images/disk2/disk2.raw >> $B/disks.log 2>&1 || { echo "release: the disks, see $B/disks.log" >&2; exit 1; }
 for d in disk1:1024,5,18 disk2:1024,16,18; do
 	"$CHDMAN" createhd -i $B/images/${d%%:*}/${d%%:*}.raw -o $B/images/${d%%:*}/${d%%:*}.chd -chs ${d#*:} -ss 512 -c none -f >> $B/disks.log 2>&1 ||

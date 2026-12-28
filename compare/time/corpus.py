@@ -1,5 +1,4 @@
-"""Corpus of time (host/recon/corpusrun.py): /bin/time (src/common/cmd/time.c, written from /bin/time,
-ccv1, libc-v4.a), on the cases of compare/time/tests.txt (host/recon/casefile.py): no command, -v, a command that fails, a
+"""Corpus of time (host/recon/corpusrun.py): /bin/time (src/common/cmd/time.c, written from /bin/time), on the cases of compare/time/tests.txt (host/recon/casefile.py): no command, -v, a command that fails, a
 missing command, the exit status passed on."""
 import os
 import sys

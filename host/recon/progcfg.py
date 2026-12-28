@@ -54,8 +54,6 @@ def load():
         m.ORIG_BIN = m.ORIG
     m.ROOT = paths.WEGA_ROOT        # the system whose compiler builds
     m.ORIG_ROOT = os.path.join(paths.REPO, os.environ.get('ORIG_ROOT') or getattr(m, 'ORIG_ROOT', None) or paths.ORIG_ROOT)
-    if '/bin/ccv' in getattr(m, 'CC', '') or '/bin/sccv' in getattr(m, 'CC', ''):
-        m.CC = '/bin/scc' if '/bin/s' in m.CC else '/bin/cc'     # a program of 3.21: its old compiler is gone (302)
     if not hasattr(m, 'LIBC_FROM'):
         m.LIBC_FROM = getattr(m, 'OWN_LIM', 0)
     cmd = os.path.join(HERE, '..', '..', 'src', 'common', 'cmd')

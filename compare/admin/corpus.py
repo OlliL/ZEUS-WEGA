@@ -1,5 +1,5 @@
 """Corpus of admin (host/recon/corpusrun.py): /usr/bin/admin (src/common/cmd/sccs/admin), at its place in the tree
-(INSTALLED), on the cases of compare/admin/tests.txt (System III sccs/src/admin.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
+(INSTALLED), on the cases of compare/admin/tests.txt (System III sccs/src/admin.c). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
 import sys

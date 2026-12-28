@@ -1,0 +1,910 @@
+== calls_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ creat 1
+ write 10
+ st_size 10
+ umask 420
+ link 0
+ st_nlink 2
+ unlink 0
+ chmod 0
+ chown 0
+ st_uid 7
+ st_gid 3
+ utime 0
+ st_atime 100000000
+ st_mtime 200000000
+ open missing -1 errno 2
+ close -1 errno 9
+ read -1 errno 9
+ lseek 7
+ read 3
+ read end 0
+ dup shares 10
+ dup2 15
+ dup2 shares 2
+ fcntl F_DUPFD 1
+ F_SETFD 0
+ F_GETFD 1
+ F_GETFL 2
+ lkdata 0
+ unlk 0
+ pipe 0
+ read a pipe 4
+ its end 0
+ mknod 0
+ a fifo 1
+ mount -1 errno 2
+ umount -1 errno 2
+ acct -1 errno 2
+ by execl
+ execl 0
+ by v
+ execv 0
+ by execlp
+ execlp 0
+ by v
+ execvp 0
+ 1 two
+ execle 0
+ two 1
+ execve 0
+ execl missing -1 errno 2
+ setgid 0
+ setuid 0
+ getuid 7
+ geteuid 7
+ getgid 3
+ getegid 3
+ setuid back -1 errno 1
+ chroot -1 errno 1
+ lock -1 errno 1
+ ids 0
+ mkdir 0
+ chroot 0
+ chdir 0
+ the file 0
+ no /bin -1 errno 2
+ root 0
+ exit 1280
+ abort 6
+ wait -1 errno 10
+ getpid 1
+ getppid 1
+ setpgrp 1
+ getpgrp 1
+ kill 0
+ caught 16
+ alarm, pause 14
+ alarm rest 1
+ nice 1
+ time 1
+ ftime 1
+ times 1
+ uname 1
+ lock 0
+ lock off 0
+ ulimit break 1
+ issue #637: ulimit(1) 0, ulimit(2, 100) 100, then 100
+ sleep 1
+ result: 0 wrong
+host 2: exit=0
+file 644 calls.c as given
+== calls_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ creat 1
+ write 10
+ st_size 10
+ umask 420
+ link 0
+ st_nlink 2
+ unlink 0
+ chmod 0
+ chown 0
+ st_uid 7
+ st_gid 3
+ utime 0
+ st_atime 100000000
+ st_mtime 200000000
+ open missing -1 errno 2
+ close -1 errno 9
+ read -1 errno 9
+ lseek 7
+ read 3
+ read end 0
+ dup shares 10
+ dup2 15
+ dup2 shares 2
+ fcntl F_DUPFD 1
+ F_SETFD 0
+ F_GETFD 1
+ F_GETFL 2
+ lkdata 0
+ unlk 0
+ pipe 0
+ read a pipe 4
+ its end 0
+ mknod 0
+ a fifo 1
+ mount -1 errno 2
+ umount -1 errno 2
+ acct -1 errno 2
+ by execl
+ execl 0
+ by v
+ execv 0
+ by execlp
+ execlp 0
+ by v
+ execvp 0
+ 1 two
+ execle 0
+ two 1
+ execve 0
+ execl missing -1 errno 2
+ setgid 0
+ setuid 0
+ getuid 7
+ geteuid 7
+ getgid 3
+ getegid 3
+ setuid back -1 errno 1
+ chroot -1 errno 1
+ lock -1 errno 1
+ ids 0
+ mkdir 0
+ chroot 0
+ chdir 0
+ the file 0
+ no /bin -1 errno 2
+ root 0
+ exit 1280
+ abort 6
+ wait -1 errno 10
+ getpid 1
+ getppid 1
+ issue #475: setpgrp makes a group: 0
+ kill 0
+ caught 16
+ alarm, pause 14
+ alarm rest 1
+ nice 1
+ time 1
+ ftime 1
+ times 1
+ uname 1
+ lock 0
+ lock off 0
+ ulimit break 1
+ issue #637: ulimit(1) 0, ulimit(2, 100) 100, then 100
+ sleep 1
+ result: 0 wrong
+host 2: exit=0
+file 644 calls.c as given
+== data_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ bsearch 1
+ bsearch 2
+ bsearch 3
+ bsearch 4
+ bsearch 5
+ bsearch before 1
+ bsearch between 1
+ bsearch behind 1
+ bsearch in none 1
+ lsearch found 2
+ lsearch n 5
+ lsearch added 5
+ lsearch n 6
+ lsearch entry <fox>
+ qsort in order 8
+ qsort first -200
+ qsort last 1000
+ strcspn 5
+ strcspn none 5
+ strcspn first 0
+ strspn 4
+ strpbrk <, world>
+ strpbrk none 1
+ strchr <bcabc>
+ strrchr <bc>
+ strchr end <>
+ index <cabc>
+ rindex <abc>
+ index none 1
+ strcat, strncat <abcdef>
+ strncpy <xy>
+ strncpy fills 0
+ strncpy stops 102
+ strcmp 1
+ strncmp 0
+ strlen 5
+ strtok 1 <one>
+ strtok 2 <two>
+ strtok 3 <three>
+ strtok end 1
+ swab <abcd>
+ abs 5
+ abs 5
+ atoi -123
+ atol 1234567
+ atol -70000
+ atof 125
+ atof -0.25
+ frexp 0.625
+ frexp exp 4
+ ldexp 10
+ modf 0.25
+ modf int 3
+ floor -2
+ ceil -1
+ fabs 1.5
+ ecvt <3142>
+ ecvt point 1
+ ecvt sign 0
+ fcvt <1235>
+ fcvt point 2
+ fcvt sign 1
+ gcvt <0.5>
+ gcvt <1234>
+ l64a <>
+ l64a </>
+ l64a <.7S>
+ a64l 4095
+ a64l 1
+ toupper 65
+ toupper 49
+ tolower 113
+ rand again 5
+ rand below 0 0
+ realloc keeps 100
+ calloc clears 100
+ crypt <abNANd1rDfiNc>
+ crypt <zzXUHfURnGg8I>
+ result: 0 wrong
+host 2: exit=0
+file 644 data.c as given
+== data_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ bsearch 1
+ bsearch 2
+ bsearch 3
+ bsearch 4
+ bsearch 5
+ bsearch before 1
+ bsearch between 1
+ bsearch behind 1
+ bsearch in none 1
+ lsearch found 2
+ lsearch n 5
+ lsearch added 5
+ lsearch n 6
+ lsearch entry <fox>
+ qsort in order 8
+ qsort first -200
+ qsort last 1000
+ strcspn 5
+ strcspn none 5
+ strcspn first 0
+ strspn 4
+ strpbrk <, world>
+ strpbrk none 1
+ strchr <bcabc>
+ strrchr <bc>
+ strchr end <>
+ index <cabc>
+ rindex <abc>
+ index none 1
+ strcat, strncat <abcdef>
+ strncpy <xy>
+ strncpy fills 0
+ strncpy stops 102
+ strcmp 1
+ strncmp 0
+ strlen 5
+ strtok 1 <one>
+ strtok 2 <two>
+ strtok 3 <three>
+ strtok end 1
+ swab <abcd>
+ abs 5
+ abs 5
+ atoi -123
+ atol 1234567
+ atol -70000
+ atof 125
+ atof -0.25
+ frexp 0.625
+ frexp exp 4
+ ldexp 10
+ modf 0.25
+ modf int 3
+ floor -2
+ ceil -1
+ fabs 1.5
+ ecvt <3142>
+ ecvt point 1
+ ecvt sign 0
+ fcvt <1235>
+ fcvt point 2
+ fcvt sign 1
+ gcvt <0.5>
+ gcvt <1234>
+ l64a <>
+ l64a </>
+ l64a <.7S>
+ a64l 4095
+ a64l 1
+ toupper 65
+ toupper 49
+ tolower 113
+ rand again 5
+ rand below 0 0
+ realloc keeps 100
+ calloc clears 100
+ crypt <abNANd1rDfiNc>
+ crypt <zzXUHfURnGg8I>
+ result: 0 wrong
+host 2: exit=0
+file 644 data.c as given
+== lsearch_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=1
+ 300: entry 2, n 3
+ 0x4142: entry 3, n 4, value 4142
+ the search runs past the end of the table
+host 2: exit=0
+file 644 lsearch.c as given
+== lsearch_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=1
+ 300: entry 2, n 3
+ 0x4142: entry 3, n 4, value 4142
+ the search runs past the end of the table
+host 2: exit=0
+file 644 lsearch.c as given
+== ssignal_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ issue #769: 3 entries written in front of the table
+ gsignal default(1) 0
+ ssignal first(1) 1
+ gsignal default(2) 0
+ ssignal first(2) 1
+ gsignal default(3) 0
+ ssignal first(3) 1
+ gsignal default(4) 0
+ ssignal first(4) 1
+ gsignal default(5) 0
+ ssignal first(5) 1
+ gsignal default(6) 0
+ ssignal first(6) 1
+ gsignal default(7) 0
+ ssignal first(7) 1
+ gsignal default(8) 0
+ ssignal first(8) 1
+ gsignal default(9) 0
+ ssignal first(9) 1
+ gsignal default(10) 0
+ ssignal first(10) 1
+ gsignal default(11) 0
+ ssignal first(11) 1
+ gsignal default(12) 0
+ ssignal first(12) 1
+ gsignal default(13) 0
+ ssignal first(13) 1
+ gsignal default(14) 0
+ ssignal first(14) 1
+ gsignal default(15) 0
+ ssignal first(15) 1
+ gsignal(1) 101
+ action(1) 1
+ gsignal reset(1) 0
+ gsignal(2) 102
+ action(2) 2
+ gsignal reset(2) 0
+ gsignal(3) 103
+ action(3) 3
+ gsignal reset(3) 0
+ gsignal(4) 104
+ action(4) 4
+ gsignal reset(4) 0
+ gsignal(5) 105
+ action(5) 5
+ gsignal reset(5) 0
+ gsignal(6) 106
+ action(6) 6
+ gsignal reset(6) 0
+ gsignal(7) 107
+ action(7) 7
+ gsignal reset(7) 0
+ gsignal(8) 108
+ action(8) 8
+ gsignal reset(8) 0
+ gsignal(9) 109
+ action(9) 9
+ gsignal reset(9) 0
+ gsignal(10) 110
+ action(10) 10
+ gsignal reset(10) 0
+ gsignal(11) 111
+ action(11) 11
+ gsignal reset(11) 0
+ gsignal(12) 112
+ action(12) 12
+ gsignal reset(12) 0
+ gsignal(13) 113
+ action(13) 13
+ gsignal reset(13) 0
+ gsignal(14) 114
+ action(14) 14
+ gsignal reset(14) 0
+ gsignal(15) 115
+ action(15) 15
+ gsignal reset(15) 0
+ gsignal ignored(5) 1
+ ssignal old(5) 1
+ ssignal illegal(17) 1
+ gsignal illegal(17) 0
+ result: 0 wrong
+host 2: exit=0
+file 644 ssignal.c as given
+== ssignal_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ issue #769: 3 entries written in front of the table
+ gsignal default(1) 0
+ ssignal first(1) 1
+ gsignal default(2) 0
+ ssignal first(2) 1
+ gsignal default(3) 0
+ ssignal first(3) 1
+ gsignal default(4) 0
+ ssignal first(4) 1
+ gsignal default(5) 0
+ ssignal first(5) 1
+ gsignal default(6) 0
+ ssignal first(6) 1
+ gsignal default(7) 0
+ ssignal first(7) 1
+ gsignal default(8) 0
+ ssignal first(8) 1
+ gsignal default(9) 0
+ ssignal first(9) 1
+ gsignal default(10) 0
+ ssignal first(10) 1
+ gsignal default(11) 0
+ ssignal first(11) 1
+ gsignal default(12) 0
+ ssignal first(12) 1
+ gsignal default(13) 0
+ ssignal first(13) 1
+ gsignal default(14) 0
+ ssignal first(14) 1
+ gsignal default(15) 0
+ ssignal first(15) 1
+ gsignal(1) 101
+ action(1) 1
+ gsignal reset(1) 0
+ gsignal(2) 102
+ action(2) 2
+ gsignal reset(2) 0
+ gsignal(3) 103
+ action(3) 3
+ gsignal reset(3) 0
+ gsignal(4) 104
+ action(4) 4
+ gsignal reset(4) 0
+ gsignal(5) 105
+ action(5) 5
+ gsignal reset(5) 0
+ gsignal(6) 106
+ action(6) 6
+ gsignal reset(6) 0
+ gsignal(7) 107
+ action(7) 7
+ gsignal reset(7) 0
+ gsignal(8) 108
+ action(8) 8
+ gsignal reset(8) 0
+ gsignal(9) 109
+ action(9) 9
+ gsignal reset(9) 0
+ gsignal(10) 110
+ action(10) 10
+ gsignal reset(10) 0
+ gsignal(11) 111
+ action(11) 11
+ gsignal reset(11) 0
+ gsignal(12) 112
+ action(12) 12
+ gsignal reset(12) 0
+ gsignal(13) 113
+ action(13) 13
+ gsignal reset(13) 0
+ gsignal(14) 114
+ action(14) 14
+ gsignal reset(14) 0
+ gsignal(15) 115
+ action(15) 15
+ gsignal reset(15) 0
+ gsignal ignored(5) 1
+ ssignal old(5) 1
+ ssignal illegal(17) 1
+ gsignal illegal(17) 0
+ result: 0 wrong
+host 2: exit=0
+file 644 ssignal.c as given
+== stdio_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ gets <first line>
+ getchar 115
+ scanf <econd>
+ freopen <first line>
+ puts
+ p
+ _strout -0012ab...
+ sprintf <   42|42   |00042|ff|10|65535|z|%>
+ sprintf %s <       abc|ab        |end>
+ sprintf long, double <123456789|12345678|   3.142|0.0001>
+ sscanf 4
+ sscanf %d 12
+ sscanf %ld 77777
+ sscanf %lf 35
+ sscanf %c 113
+ sscanf [ 2
+ sscanf [ <aabb>
+ sscanf %x 31
+ tmpnam differs 1
+ tmpnam length 18
+ tmpnam place 0
+ tmpnam free -1
+ tmpnam static 1
+ tmpfile 1
+ tmpfile <scratch>
+ mktemp 1
+ popen r <from the pipe
+ >
+ pclose 768
+ popen w
+ done
+ pclose 0
+ system 512
+ fopen missing 1
+ ftell 6
+ fwrite 3
+ fclose 0
+ getw 3
+ fgets <line one
+ >
+ fgets short <line>
+ getc 32
+ ungetc 35
+ fseek <line one
+ >
+ ftell 15
+ fread 3
+ feof 1
+ clearerr 0
+ rewind 0
+ getc end -1
+ fscanf 2
+ fscanf %d 42
+ fscanf %s <end>
+ r+ <LINE one
+ >
+ ferror 1
+ tell 7
+ fdopen 73
+ fileno 1
+ issue #772: <00-42> <00-2.5>
+ issue #773: <1.23e4>
+ issue #771: the buffer of a closed stream is used: 1
+ issue #771: <fscratch>, written was <scratch>
+ result: 0 wrong
+host 2: exit=0
+file 644 stdio.c as given
+== stdio_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ gets <first line>
+ getchar 115
+ scanf <econd>
+ freopen <first line>
+ puts
+ p
+ _strout -0012ab...
+ sprintf <   42|42   |00042|ff|10|65535|z|%>
+ sprintf %s <       abc|ab        |end>
+ sprintf long, double <123456789|12345678|   3.142|0.0001>
+ sscanf 4
+ sscanf %d 12
+ sscanf %ld 77777
+ sscanf %lf 35
+ sscanf %c 113
+ sscanf [ 2
+ sscanf [ <aabb>
+ sscanf %x 31
+ tmpnam differs 1
+ tmpnam length 18
+ tmpnam place 0
+ tmpnam free -1
+ tmpnam static 1
+ tmpfile 1
+ tmpfile <scratch>
+ mktemp 1
+ popen r <from the pipe
+ >
+ pclose 768
+ popen w
+ done
+ pclose 0
+ system 512
+ fopen missing 1
+ ftell 6
+ fwrite 3
+ fclose 0
+ getw 3
+ fgets <line one
+ >
+ fgets short <line>
+ getc 32
+ ungetc 35
+ fseek <line one
+ >
+ ftell 15
+ fread 3
+ feof 1
+ clearerr 0
+ rewind 0
+ getc end -1
+ fscanf 2
+ fscanf %d 42
+ fscanf %s <end>
+ r+ <LINE one
+ >
+ ferror 1
+ tell 7
+ fdopen 73
+ fileno 1
+ issue #772: <00-42> <00-2.5>
+ issue #773: <1.23e4>
+ issue #771: the buffer of a closed stream is used: 1
+ issue #771: <fscratch>, written was <scratch>
+ result: 0 wrong
+host 2: exit=0
+file 644 stdio.c as given
+== symbols_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ setret 0
+ setret 42
+ register variable 5
+ swap 13330
+ longswap 873625686
+ swapsegt 1
+ goodmagic e707 1
+ swap_flg 0
+ goodmagic e711 2
+ goodmagic e611 5
+ goodmagic 07e7 1
+ swap_flg 1
+ goodmagic none 0
+ nlist 0
+ nlist type 1
+ nlist none 0
+ nlist short name 1
+ nlist long name 1
+ fopen 1
+ readsym 3
+ readsym at the end -1
+ result: 0 wrong
+host 2: exit=0
+file 644 symbols.c as given
+== symbols_scc
+step 0 /bin/scc: exit=0
+ -- stderr
+ Warning: line 405: Value too large
+ Warning: line 417: Value too large
+step 1 sh: exit=0
+ setret 0
+ setret 42
+ register variable 5
+ swap 13330
+ longswap 873625686
+ swapsegt 1
+ goodmagic e707 1
+ swap_flg 0
+ goodmagic e711 2
+ goodmagic e611 5
+ goodmagic 07e7 1
+ swap_flg 1
+ goodmagic none 0
+ nlist 0
+ nlist type 1
+ nlist none 0
+ nlist short name 1
+ nlist long name 1
+ fopen 1
+ readsym 3
+ readsym at the end -1
+ result: 0 wrong
+host 2: exit=0
+file 644 symbols.c as given
+== system_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ stopped 1407
+ read 4660
+ write 0
+ read again 17185
+ go on 0
+ its status 1792
+ no child 3
+ kill 0
+ ended 1
+ stime of a user -1
+ errno 1
+ syscon 0
+ memory 1
+ getpass <secret12>
+ result: 0 wrong
+ -- stderr
+ Word:
+host 2: exit=0
+file 644 system.c as given
+== system_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ stopped 1407
+ read 4660
+ write 0
+ read again 17185
+ go on 0
+ its status 1792
+ no child 3
+ kill 0
+ ended 1
+ stime of a user -1
+ errno 1
+ syscon 0
+ memory 1
+ getpass <secret12>
+ result: 0 wrong
+ -- stderr
+ Word:
+host 2: exit=0
+file 644 system.c as given
+== users_cc
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/cc: exit=0
+step 3 sh: exit=0
+ root:::0:0:The Root:/:/bin/csh
+ anna:Xy12abcdEFGH.:M.z8:7:3:Anna, room 4:/z/anna:
+ bert:*::200:3::/z/bert:/bin/sh
+ getpwent 3
+ setpwent <root>
+ getpwnam </z/bert>
+ getpwnam none 1
+ getpwuid <anna>
+ getpwuid none 1
+ pw_passwd <Xy12abcdEFGH.>
+ pw_age <M.z8>
+ getpw 0
+ getpw <bert:*:200:3::/z/bert:/bin/sh>
+ getpw none 1
+ putpwent 0
+ putpwent 0
+ putpwent 0
+ putpwent line <root::0:0:The Root:/:/bin/csh
+ >
+ putpwent line <anna:Xy12abcdEFGH.,M.z8:7:3:Anna, room 4:/z/anna:
+ >
+ putpwent line <bert:*:200:3::/z/bert:/bin/sh
+ >
+ putpwent lines 3
+ system::0: root
+ user:pw:3: anna bert
+ empty::9:
+ getgrent 3
+ setgrent <system>
+ getgrnam 3
+ getgrnam none 1
+ getgrgid <user>
+ gr_mem <bert>
+ getgrgid none 1
+ getenv </z/anna>
+ getenv empty <>
+ getenv none 1
+ ctermid </dev/tty>
+ ctermid buffer 1
+ ctermid </dev/tty>
+ isatty 0
+ ttyname none 1
+ ttyslot none -1
+ getlogin none 1
+ cuserid <root>
+ cuserid buffer 1
+ cuserid <root>
+ result: 0 wrong
+host 4: exit=0
+file 644 users.c as given
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:root
+ user:pw:3:anna,bert
+ empty::9:
+file 644 /etc/passwd
+ root::0:0:The Root:/:/bin/csh
+ anna:Xy12abcdEFGH.,M.z8:7:3:Anna, room 4:/z/anna:
+ bert:*:200:3::/z/bert:/bin/sh
+== users_scc
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/scc: exit=0
+step 3 sh: exit=0
+ root:::0:0:The Root:/:/bin/csh
+ anna:Xy12abcdEFGH.:M.z8:7:3:Anna, room 4:/z/anna:
+ bert:*::200:3::/z/bert:/bin/sh
+ getpwent 3
+ setpwent <root>
+ getpwnam </z/bert>
+ getpwnam none 1
+ getpwuid <anna>
+ getpwuid none 1
+ pw_passwd <Xy12abcdEFGH.>
+ pw_age <M.z8>
+ getpw 0
+ getpw <bert:*:200:3::/z/bert:/bin/sh>
+ getpw none 1
+ putpwent 0
+ putpwent 0
+ putpwent 0
+ putpwent line <root::0:0:The Root:/:/bin/csh
+ >
+ putpwent line <anna:Xy12abcdEFGH.,M.z8:7:3:Anna, room 4:/z/anna:
+ >
+ putpwent line <bert:*:200:3::/z/bert:/bin/sh
+ >
+ putpwent lines 3
+ system::0: root
+ user:pw:3: anna bert
+ empty::9:
+ getgrent 3
+ setgrent <system>
+ getgrnam 3
+ getgrnam none 1
+ getgrgid <user>
+ gr_mem <bert>
+ getgrgid none 1
+ getenv </z/anna>
+ getenv empty <>
+ getenv none 1
+ ctermid </dev/tty>
+ ctermid buffer 1
+ ctermid </dev/tty>
+ isatty 0
+ ttyname none 1
+ ttyslot none -1
+ getlogin none 1
+ cuserid <root>
+ cuserid buffer 1
+ cuserid <root>
+ result: 0 wrong
+host 4: exit=0
+file 644 users.c as given
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:root
+ user:pw:3:anna,bert
+ empty::9:
+file 644 /etc/passwd
+ root::0:0:The Root:/:/bin/csh
+ anna:Xy12abcdEFGH.,M.z8:7:3:Anna, room 4:/z/anna:
+ bert:*:200:3::/z/bert:/bin/sh

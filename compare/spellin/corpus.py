@@ -1,5 +1,5 @@
 """Corpus of spellin (host/recon/corpusrun.py): /usr/bin/spellin (src/common/cmd/spell/spellin), on the cases of
-compare/spellin/tests.txt (host/recon/casefile.py): the man page (spellin.1) and every message, option and path of the source (System III spellin.c, ccv0)."""
+compare/spellin/tests.txt (host/recon/casefile.py): the man page (spellin.1) and every message, option and path of the source (System III spellin.c)."""
 import os
 import sys
 
