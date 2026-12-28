@@ -132,7 +132,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -740,7 +740,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -1060,7 +1060,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -1248,7 +1248,7 @@ file 644 y.tab.c empty
 file 644 yacc.acts empty
 file 644 yacc.tmp empty
 == noopt
-step 0 yacc: exit=-11
+step 0 yacc: exit=1
  -- stderr
  
   fatal error: illegal option: x, line 1
@@ -1333,7 +1333,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -1645,7 +1645,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -6665,7 +6665,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -7210,7 +7210,7 @@ file 644 1.y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -7551,7 +7551,7 @@ file 644 3.y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -7807,7 +7807,7 @@ file 644 4.y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -8185,7 +8185,7 @@ file 644 7.y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -8459,7 +8459,7 @@ file 644 8.y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -8758,7 +8758,7 @@ file 644 9.y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -8890,14 +8890,14 @@ step 1 yacc: exit=1
  -- stderr
  
   fatal error: cannot open input file, line 1
-step 2 yacc: exit=-11
+step 2 yacc: exit=1
  -- stderr
  
   fatal error: illegal option: x, line 1
 step 3 yacc: exit=0
  -- stderr
  `o' flag now default in yacc
-step 4 yacc: exit=-11
+step 4 yacc: exit=1
  -- stderr
  
   fatal error: Ratfor Yacc is dead: sorry...
@@ -8907,11 +8907,11 @@ step 5 yacc: exit=1
  
   fatal error: cannot open input file, line 1
 step 6 yacc: exit=0
-step 7 yacc: exit=-11
+step 7 yacc: exit=1
  -- stderr
  
   fatal error: illegal option: l, line 1
-step 8 yacc: exit=-11
+step 8 yacc: exit=1
  -- stderr
  
   fatal error: illegal option: t, line 1
@@ -8924,7 +8924,7 @@ host 10: exit=0
  mkdir: cannot create directory 'y.tab.h': File exists
 step 11 yacc: exit=0
 host 12: exit=0
-step 13 yacc: exit=-11
+step 13 yacc: exit=1
  -- stderr
  
   fatal error: cannot open table file, line 1
@@ -9570,7 +9570,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -10263,7 +10263,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -10565,7 +10565,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -11000,7 +11000,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -13070,7 +13070,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
@@ -15006,7 +15006,7 @@ file 644 y.tab.c
   yystack:    /* put a state and value onto the stack */
  
  	if( yydebug  ) printf( "state %d, char 0%o\n", yystate, yychar );
- 		if( ++yyps> &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
+ 		if( ++yyps>= &yys[YYMAXDEPTH] ) { yyerror( "yacc stack overflow" ); return(1); }
  		*yyps = yystate;
  		++yypv;
  		*yypv = yyval;
