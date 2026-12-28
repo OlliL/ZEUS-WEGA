@@ -161,7 +161,7 @@ Economy (what costs context is the output of the tools, not the thinking):
 - **ISS-10** An issue closed by a fix gets the label of its release, `version:3.3`; one left for ZEUS/WEGA 4.0 has `version:4.0` (owner 2026-12-28).
 - **ISS-5** What changes for a user: one short line in `CHANGELOG.md` under "New Features", "Changed Behaviour", "Fixed Bugs" (with its issue) or "Known Limitations".
 - **ISS-6** Its place: src/common, src/wega or src/zeus as its source ("(ZEUS only)", "(WEGA only)" in front for what an `#ifdef` makes); there cmd, lib, uts or etc; in the order of the alphabet. Issues as `#N`,
-  then `host/tools/changelog_links.py`.
+  then `host/tools/changelog_links.py`: it makes each a link where it stands (no list of links at the end; owner 2026-12-28) and sorts the chapters of the newest release. **[script]**
 - **ISS-7** Written for a user who does not know the source: what he can do now, what goes wrong no more, what does not work and what happens when he tries it. Under New Features only what is new, nothing "as before".
 - **ISS-8** The changelog holds the changes of each release against the one before (owner 2026-12-25, 2026-12-28): section "3.21" against WEGA 3.1, section "3.21 update" against 3.21, section "3.3" against the 3.21 update. For the section "3.21": Known Limitations are only what worked in 3.1 and fails in 3.21, measured on the build without -DSHIPPED. Not there: a fault 3.1 had too, a fault of a
   program 3.1 did not have, all of `src/zeus` (its tar, dump, restor, sysgen are new; those of WEGA are its own). Those are issues only.
