@@ -491,33 +491,6 @@ register struct node *n;
 	}
 }
 
-/* the node list on stderr */
-dumperr()
-{
-	int fd;
-
-	fd = stdout->_file;
-	fflush(stdout);
-	stdout->_file = stderr->_file;
-	dumpnodes();
-	fflush(stdout);
-	stdout->_file = fd;
-}
-
-/* one node on stderr */
-outerr(n)
-struct node *n;
-{
-	int fd;
-
-	fd = stdout->_file;
-	fflush(stdout);
-	stdout->_file = stderr->_file;
-	output(n);
-	fflush(stdout);
-	stdout->_file = fd;
-}
-
 char *
 copy(na, a, b)
 int na;
@@ -583,7 +556,10 @@ int opw;
 	q = tmpcc;
 	p = curlp;
 	while (*p && *p != '\n' && *p != ',')
-		*q++ = *p++;
+		if (q < &tmpcc[sizeof tmpcc - 1])
+			*q++ = *p++;
+		else
+			p++;
 	*q++ = 0;
 	if (*p != ',')
 		return opw;
@@ -623,7 +599,10 @@ oplook()
 	tmpop[0] = tmpop[1] = tmpop[2] = 0;
 	np = tmpop;
 	for (lp = line; *lp && *lp != ' ' && *lp != '\t';)
-		*np++ = *lp++;
+		if (np < &tmpop[sizeof tmpop - 1])
+			*np++ = *lp++;
+		else
+			lp++;		/* a long label */
 	*np++ = 0;
 	while (*lp == '\t' || *lp == ' ')
 		lp++;
@@ -638,21 +617,23 @@ oplook()
 	suffix = np[-2] == 'b' || np[-2] == 'l';
 	for (;;) {
 		o = *h;
-		np = o->opstring;
-		lp = tmpop;
-		while (*np++ == *lp)
-			if (*lp++ == 0) {
-				/* exact match */
-				if (((op = o->opcode) & 0xff) == JP)
-					return cclook(op);
-				if (op == JPX)
-					return JP;
-				return op;
-			}
-		if (*lp == 'l' && lp[1] == 0 && np[-1] == 0)
-			return o->opcode + (SLONG << 8);
-		if (*lp++ == 'b' && *lp++ == 0 && *--np == 0)
-			return o->opcode + (SBYTE << 8);
+		if (o) {	/* not an empty slot */
+			np = o->opstring;
+			lp = tmpop;
+			while (*np++ == *lp)
+				if (*lp++ == 0) {
+					/* exact match */
+					if (((op = o->opcode) & 0xff) == JP)
+						return cclook(op);
+					if (op == JPX)
+						return JP;
+					return op;
+				}
+			if (*lp == 'l' && lp[1] == 0 && np[-1] == 0)
+				return o->opcode + (SLONG << 8);
+			if (*lp++ == 'b' && *lp++ == 0 && *--np == 0)
+				return o->opcode + (SBYTE << 8);
+		}
 		h++;
 		if (h >= &ophash[OPHS])
 			h = ophash;
@@ -1028,7 +1009,7 @@ struct node *ap2;
 		while ((p1 = p1->back) && p1->op == LABEL)
 			continue;
 		p2 = p2->back;
-		if (!equop(p1, p2))
+		if (p1 == 0 || p2 == 0 || !equop(p1, p2))
 			return;
 		p3 = insertl(p1);
 		p2->back->forw = p2->forw;

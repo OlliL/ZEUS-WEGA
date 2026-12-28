@@ -42,11 +42,7 @@ procopt()
 	register struct node *ld1, *ld2;
 	register int r9, r8;
 	int op, k, n;
-#ifdef SPOPT
-	char b[14], a[8];
-#else
-	char b[15], a[8];
-#endif
+	char b[18], a[12];		/* also the last registers of rr and rq */
 	struct rent t[9];
 
 	ld1 = 0;
@@ -136,17 +132,6 @@ procopt()
 	fixldm(ld2, r8);
 }
 
-/* the register number of an operand, also behind an indirection */
-regof(s)
-char *s;
-{
-	register int r;
-
-	r = isreg(*s == '@' ? s + 1 : s);
-	return r;
-}
-
-
 /* rename registers in the code between the two ldm's */
 static void
 rename_regs(t, first_ldm, last_ldm)
@@ -161,13 +146,18 @@ struct node *last_ldm;
 	char changed;
 
 	for (p = first_ldm->forw; p != last_ldm; p = p->forw) {
-		if (p->op == LABEL || p->op == COMMENT)
+		if (p->op == LABEL || p->op == COMMENT || p->code == 0)
 			continue;
 		changed = 0;
 		for (e = t; e->len > 0; e++) {
 			q = e->s1;
 			for (r11 = p->code; *r11; r11++) {
-				if (strncmp(q, r11, e->len) == 0 && !isalnum(q[-1])) {
+				/* rrN too, but not a part of a name */
+				if (*r11 == '_' || *r11 == '~' || *r11 == 'L') {
+					while (*r11 == '_' || *r11 == '~' || isalnum(*r11))
+						r11++;
+					r11--;
+				} else if (strncmp(q, r11, e->len) == 0) {
 					r9 = r11;
 					if (*++r9 == '1' && isdigit(r9[1]))
 						r9++;
@@ -209,7 +199,8 @@ register int n;
 	switch (n) {
 	case 0:
 		p->back->forw = p->forw;
-		p->forw->back = p->back;
+		if (p->forw)
+			p->forw->back = p->back;
 		break;
 	case 1:
 		p->op = LD;
@@ -483,6 +474,8 @@ char *name;
 	char b[8];
 	int max;
 
+	if (text == 0)
+		return 0;
 	b1 = b + 1;
 	b2 = b + 2;
 	if (*name++ != 'r')
@@ -566,20 +559,6 @@ char *name;
 	}
 }
 
-/* is the operand a high byte register? */
-ishigh(s)
-register char *s;
-{
-	return *s == 'r' && s[1] == 'h';
-}
-
-/* the words of an operand of size type */
-nwords(type)
-int type;
-{
-	return type == SLONG ? 2 : 1;
-}
-
 /*
  * Record the registers named in operand s: a[n] for r0..r7 (and the
  * partners of long/quad registers), b[n] for the long registers r8..r14.
@@ -595,6 +574,8 @@ register char *a;
 	char flag;
 
 	flag = 0;
+	if (s == 0)
+		return;
 	p = s;
 	switch (*p) {
 	case '@':
@@ -629,7 +610,7 @@ register char *a;
 		if (n >= 10)
 			p++;
 		if (p[2] == '(')
-			markregs(p[3], b, a);
+			markregs(p + 3, b, a);
 		return;
 	}
 	while (*p) {

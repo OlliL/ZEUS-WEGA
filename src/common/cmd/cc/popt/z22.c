@@ -25,12 +25,12 @@ int nbrbr;
 char conval[64];
 char ccloc[64];		/* operand the condition codes describe */
 
-static int findreg();
-static int findbyte();
-static int findword();
-static int findlong();
-static int findcopy();
-static int memreg();
+static int conlen;		/* the bytes of conloc */
+static int based();
+static int split();
+static int shared();
+static void setmem();
+static void forget();
 static void setreg();
 static void makereg();
 static int dest();
@@ -116,7 +116,6 @@ int isused();
 
 
 
-struct node *rmnode;		/* the node rmove works on */
 
 /*
  * rmove: walk the code of the function and keep track of what the
@@ -128,13 +127,13 @@ rmove()
 {
 	register struct node *p, *p1;
 	register int r12, r11, r10;
+	struct node *tp;
 	int ty;
-	char b1[20], b2[20];
+	char b1[LSIZE], b2[LSIZE];
 	int t, r;
 
 	flag136a = 0;
 	for (p = first.forw; p; p = p->forw) {
-		rmnode = p;
 		p1 = p->forw;
 		switch (p->op) {
 		case LD:
@@ -207,7 +206,7 @@ rmove()
 			} else if (r11 >= 0)
 				savereg(r11, RT1, ty);
 			else
-				setcon(RT1, RT2);
+				setcon(RT1, RT2, dest(p));
 			ccinval(RT1);
 			continue;
 
@@ -284,7 +283,7 @@ rmove()
 			/* FALLTHROUGH */
 		case ADD: case SUB: case MUL: case DIV: case SDA: case SDL:
 			dualop(p);
-			if (p->op == AND && equstr(RT1, "#0") && p->subop == 0) {
+			if (p->op == AND && equstr(RT1, "#0") && p->subop == 0 && p1->op != CJP) {	/* ldk sets no flags */
 				p->op = LD;
 				p->subop = SLDK;
 				goto do_clr;
@@ -495,7 +494,7 @@ rmove()
 					savereg(r12, "#0", t);
 					continue;
 				}
-				setcon("#0", RT1);
+				setcon("#0", RT1, dest(p));
 				continue;
 			}
 			setcc(RT1);
@@ -545,23 +544,23 @@ rmove()
 				goto cc_clear;
 			if (p->back->op == TST) {
 				singop(p->back);
-				savereg(NRT2, "#0", 0);
+				strcpy(RT2, "#0");
 			} else
 				dualop(p->back);
 			ty = dest(p->back);
-			t = (int) findcon(NRT1, ty);
-			r = (int) findcon(NRT2, ty);
-			r12 = compare(p->subop, r, t);
+			r12 = compare(p->subop, findcon(RT2, ty), findcon(RT1, ty), ty);
 			if (r12 == 0) {
 				if (p1->op == CJP || p1->op == EXTS) {
 					p->back->forw = p1;
 					p1->back = p->back;
+					tp = p->back;
 				} else {
 					p->back->back->forw = p1;
 					p1->back = p->back->back;
+					tp = p->back->back;
 				}
 				decref(p->ref);
-				p = p->back->back;
+				p = tp;
 				nchange++;
 			} else if (r12 > 0) {
 				p->op = JP;
@@ -807,7 +806,7 @@ int op;
 	if (isreg(p) >= 0)
 		return 2;
 	while (*p == ' ')
-		s++;
+		s = ++p;
 	if (*p == '@')
 		return 2;
 #ifdef SPOPT
@@ -852,6 +851,8 @@ struct node *p2;
 	register struct node *p1;
 
 	p1 = ap1;
+	if (p1 == 0 || p2 == 0)
+		return 0;
 	if (p2->op != p1->op || p2->subop != p1->subop || p1->op > 0 && p1->op < 7)
 		return 0;
 	a = p1->code;
@@ -926,18 +927,40 @@ clearreg()
 	ccloc[0] = 0;
 }
 
-/* regs[a+b] := first operand of s (not when it is register indirect) */
+/* is s an operand behind a base register, r4(#2) or rr4(#2), that register n is (part of)? n < 0: any */
+static int
+based(s, n)
+char *s;
+int n;
+{
+	int r;
+
+	if (*s != 'r' || isreg(s) >= 0)
+		return 0;
+	r = atoi(s[1] == 'r' ? s + 2 : s + 1);
+	return n < 0 || n == r || (s[1] == 'r' && n == r + 1);
+}
+
+/* regs[a+b] := first operand of s (not when it is register indirect, or too long) */
 static void
 savereg(a, s, b)
 int a;
-register char *s;
+char *s;
 int b;
 {
 	register char *d, *d0;
 
 	d0 = d = regs[a + b];
 	ccinval(s);
+	if (based(s, a) || (b >= TL && based(s, a + 1))) {	/* ldl rr2,rr2(#4) */
+		*d0 = 0;
+		return;
+	}
 	for (;;) {
+		if (d >= d0 + sizeof regs[0]) {
+			*d0 = 0;
+			return;
+		}
 		if ((*d++ = *s) == 0)
 			break;
 		if ((*s == '@' || *s == '(') && s[1] == 'r') {
@@ -950,206 +973,97 @@ int b;
 	*--d = 0;
 }
 
-/* which register of class `base' holds the value s? */
+/*
+ * The offset in the memory operand s, "sym+off", "off(fp)", "~L1-off(fp)"; the operand without it goes to base (also without
+ * the "|" of a short address).
+ */
 static int
-findreg(base, s)
-register int base;
+split(s, base)
 char *s;
+char *base;
+{
+	int off, seen;
+
+	off = seen = 0;
+	while (*s) {
+		if (!seen && (isdigit(*s) || ((*s == '+' || *s == '-') && isdigit(s[1])))) {
+			seen = 1;
+			off = atoi(*s == '+' ? s + 1 : s);
+			s++;
+			while (isdigit(*s))
+				s++;
+			continue;
+		}
+		if (*s == '_' || *s == '~' || isalpha(*s)) {	/* a name with its digits */
+			while (*s == '_' || *s == '~' || isalnum(*s))
+				*base++ = *s++;
+			continue;
+		}
+		if (*s != '|')
+			*base++ = *s;
+		s++;
+	}
+	*base = 0;
+	return off;
+}
+
+/* do the memory operands a and b with na and nb bytes share a byte? */
+static int
+shared(a, na, b, nb)
+char *a;
+int na;
+char *b;
+int nb;
+{
+	static char ba[LSIZE], bb[LSIZE];
+	int oa, ob;
+
+	oa = split(a, ba);
+	ob = split(b, bb);
+	/* the arguments of a call off(fp), the variables ~L1+off(fp) and the parameters ~L2+off(fp) lie apart */
+	return equstr(ba, bb) && oa < ob + nb && ob < oa + na;
+}
+
+/* the memory operand s with n bytes changed: forget the registers and the constant that stand for it */
+static void
+setmem(s, n)
+char *s;
+int n;
 {
 	register int i;
 	register char *p;
 
-	p = regs[base];
-	for (i = 0; i < 15; p += 32, i++) {
-		if (*p && equstr(p, s))
-			return (base == 0 && i > 8) ? i - 8 : i;
+	for (i = 0; i < NREGS; i++) {
+		p = regs[i];
+		if (*p && *p != '#' && isreg(p) < 0 && (based(p, -1) || shared(s, n, p, i < TW ? 1 : i < TL ? 2 : 4)))
+			*p = 0;
 	}
-	return -1;
-}
-
-static char hi[] = "rhx", lo[] = "rlx";
-
-static int
-findbyte(n)
-int n;
-{
-	int r;
-
-	hi[2] = (char)n + '0';
-	r = findreg(0, hi);
-	if (r >= 0)
-		return r;
-	lo[2] = (char)n + '0';
-	return findreg(0, lo);
-}
-
-static char pat[] = "rxx";
-
-static int
-findword(n)
-int n;
-{
-	int r;
-
-	if (n < 10) {
-		pat[1] = (char)n + '0';
-		pat[2] = 0;
-	} else {
-		pat[1] = '1';
-		pat[2] = (char)((n - 10) & 0xf) + '0';
-	}
-	r = findreg(TW, pat);
-	if (r >= 0)
-		return r;
-	if (n < 8)
-		return findbyte(n);
-	return -1;
-}
-
-static char lpat[] = "rrxx";
-
-static int
-findlong(n)
-int n;
-{
-	int r;
-
-	if (n < 10) {
-		lpat[2] = (char)n + '0';
-		lpat[3] = 0;
-	} else {
-		lpat[2] = '1';
-		lpat[3] = (char)((n - 10) & 0xf) + '0';
-	}
-	r = findreg(TL, lpat);
-	if (r >= 0)
-		return r;
-	r = findword(n);
-	if (r >= 0)
-		return r;
-	return findword(n + 1);
-}
-
-/* find a register holding a copy of the register named s */
-static int
-findcopy(s, type)
-char *s;
-int type;
-{
-	int r;
-
-	r = isreg(s);
-	if (r < 0)
-		return -1;
-	switch (type) {
-	case TB:
-	case TW:
-		return findword(r);
-	case TQ:
-		r += 2;
-	case TL:
-		return findlong(r);
-	}
-	return -1;
-}
-
-/*
- * Does a register hold (part of) the memory item s?  Memory items are
- * "sym+off"; a register holding sym+k covers bytes k.. k+size-1.
- * Result: register number, plus 0x100 for a word register, 0x200 for a
- * long register; -1 when none.
- */
-static int
-memreg(s, size)
-register char *s;
-int size;
-{
-	register int i, len;
-	register char *p;
-	register int off, roff, n;
-
-	len = off = roff = 0;
-	for (p = s; *p; len++, p++) {
-		if (*p == '+' && p[1] != '$') {
-			off = atoi(p + 1);
-			break;
-		}
-	}
-	n = size == 0 ? 1 : size / 8;
-	for (i = 0; i < 15; i++) {
-		if (regs[TL + i][0] == 0)
-			continue;
-		if (strncmp(s, regs[TL + i], len) != 0)
-			continue;
-		if (regs[TL + i][len] == '+')
-			roff = atoi(&regs[TL + i][len + 1]);
-		if (off > roff + 3 || roff >= off + n)
-			continue;
-		return i + 0x200;
-	}
-	for (i = 0; i < 15; i++) {
-		if (regs[TW + i][0] == 0)
-			continue;
-		if (strncmp(s, regs[TW + i], len) != 0)
-			continue;
-		if (regs[TW + i][len] == '+')
-			roff = atoi(&regs[TW + i][len + 1]);
-		if (off > roff + 1 || roff >= off + n)
-			continue;
-		return i + 0x100;
-	}
-	for (i = 0; i < 15; i++) {
-		if (regs[TB + i][0] == 0)
-			continue;
-		if (strncmp(s, regs[TB + i], len) != 0)
-			continue;
-		if (regs[TB + i][len] == '+')
-			roff = atoi(&regs[TB + i][len + 1]);
-		if (off > roff || roff >= off + n)
-			continue;
-		return i;
-	}
-	return -1;
+	if (conloc[0] && isreg(conloc) < 0 && shared(s, n, conloc, conlen))
+		conloc[0] = 0;
 }
 
 /* the location s of class `type' was modified: forget what it affects */
 static void
 setreg(s, type)
-register char *s;
+char *s;
 int type;
 {
-	register int c, r;
-	register char *s0;
-	char name[6];
+	register int r;
+	register char *p;
 
-	s0 = s;
 	ccinval(s);
 	if ((r = isreg(s)) >= 0) {
 		killreg(r, type);
-		for (;;) {
-			if ((c = findcopy(s, type)) < 0)
-				break;
-			if (type == TW || type == TB)
-				killreg(c, TW);
-			else if (type == TL || type == TQ)
-				killreg(c, TL);
-		}
+		return;
 	}
-	while (*s) {
-		if (*s == '(' || *s == '@') {
-			if (s[1] == 'f' && s[2] == 'p')
+	for (p = s; *p; p++)
+		if (*p == '(' || *p == '@') {
+			if (p[1] == 'f' && p[2] == 'p')
 				break;
 			cleargroup(NREGS, 1);
 			return;
 		}
-		s++;
-	}
-	if ((r = memreg(s0, type)) < 0)
-		return;
-	type = (r & 0x0ff0) >> 4;
-	c = r & 0xf;
-	makereg(c, name, type);
-	setreg(name, type);
+	setmem(s, type == TB ? 1 : type == TW ? 2 : type == TL ? 4 : 8);
 }
 
 /* name of register n of the class `type' */
@@ -1188,7 +1102,7 @@ register struct node *p;
 	case EXTS:
 		if (sub == 0)
 			sub = SLONG;
-		else if (sub == 0)
+		else if (sub == SBYTE)	/* extsb sets the whole word */
 			sub = 0;
 		break;
 	case LDA:
@@ -1209,15 +1123,33 @@ register struct node *p;
 	return TW;
 }
 
-/* forget register n of class `type' and everything that overlaps it */
+/* no register holds a copy of register n, or of memory behind it, any more */
+static void
+forget(n)
+int n;
+{
+	register int i, r;
+	register char *p;
+
+	for (i = 0; i < NREGS; i++) {
+		p = regs[i];
+		if (based(p, n))
+			*p = 0;
+		if (*p != 'r' || (r = isreg(p)) < 0)
+			continue;
+		if (p[1] == 'h')
+			r -= 8;
+		if (n >= r && n < r + (p[1] == 'r' ? 2 : p[1] == 'q' ? 4 : 1))
+			*p = 0;
+	}
+}
+
+/* forget register n of class `type', everything that overlaps it and its copies */
 static void
 killreg(n, type)
 int n;
 int type;
 {
-	int r;
-	char name[6];
-
 	switch (type) {
 	case TB:
 		regs[n][0] = 0;
@@ -1255,30 +1187,9 @@ int type;
 		regs[n + TW + 1][0] = 0;
 		break;
 	}
-	makereg(n / 4, name, TQ);
-	r = findslot(name, TQ);
-	if (r >= 0) {
-		killreg(r, TQ);
-		return;
-	}
-	makereg(n % 1, name, TL);
-	r = findslot(name, TL);
-	if (r >= 0) {
-		killreg(r, TL);
-		return;
-	}
-	makereg(n, name, TW);
-	r = findslot(name, TW);
-	if (r >= 0) {
-		killreg(r, TW);
-		return;
-	}
-	if (n < 8) {
-		makereg(n, name, TB);
-		r = findslot(name, TB);
-		if (r >= 0)
-			killreg(r, TB);
-	}
+	forget(n);
+	if (type == TL || type == TQ)
+		forget(n + 1);
 }
 
 /* forget the first n registers (but keep "#const" ones when keep) */
@@ -1301,7 +1212,7 @@ struct node *p;
 {
 	register char *s, *d;
 
-	s = p->code;
+	s = p->code ? p->code : "";
 	d = RT1;
 	while ((*d++ = *s++))
 		;
@@ -1321,7 +1232,7 @@ struct node *ap;
 	register char *q;
 
 	p = ap;
-	s = p->code;
+	s = p->code ? p->code : "";
 	d = RT1;
 	while (*s && *s != ',')
 		*d++ = *s++;
@@ -1424,7 +1335,7 @@ int f;
 	register int op;
 	int rd, t;
 	char *pfx;
-	static char buf1[50], buf2[50];
+	static char buf1[LSIZE + 1], buf2[LSIZE];
 
 	t = dest(p);
 	if (f)
@@ -1493,7 +1404,8 @@ movedat()
 	register char *prev;
 	struct node hd;
 
-	*prev = 0;		/* sic: prev is not set, and hd.forw is not cleared (quirk table) */
+	prev = "";
+	hd.forw = 0;
 	if (first.forw == 0)
 		return;
 	r10 = &hd;
@@ -1541,7 +1453,7 @@ movedat()
 					r14 = r13;
 				}
 			}
-			if (r14->subop == cur && equstr(prev, r14->code)) {
+			if (r14->subop == cur && equstr(prev, r14->code ? r14->code : "")) {
 				if (r14->forw->op == r14->subop)
 					r13 = r14->forw->forw;
 				else
@@ -1550,7 +1462,7 @@ movedat()
 				r13->back = r14->back;
 				r14 = r14->back;
 			} else {
-				prev = r14->code;
+				prev = r14->code ? r14->code : "";
 				cur = r14->subop;
 			}
 		}
@@ -1565,6 +1477,7 @@ movedat()
 	if (first.forw == 0)
 		return;
 	r7 = &hd;
+	hd.forw = 0;
 	for (r1 = first.forw; r1; r1 = r1->forw) {
 		if (r1->op != DATA)
 			continue;
@@ -1632,20 +1545,22 @@ register struct node *p;
 	if ((t = p->ref) == 0)
 		return;
 	t = nonlab(t);
+	if (t == 0)
+		return;
 	if (t->op == TST) {
 		singop(t);
-		savereg(NRT2, "#0", 0);
+		strcpy(RT2, "#0");
 	} else if (t->op == CP)
 		dualop(t);
 	else
 		return;
-	if (t->forw->op != CJP)
+	if (t->forw == 0 || t->forw->op != CJP)
 		return;
 	ty = dest(t);
-	a = findcon(NRT1, ty);
-	b = findcon(NRT2, ty);
+	a = findcon(RT1, ty);
+	b = findcon(RT2, ty);
 	t = t->forw;
-	if (compare(t->subop, b, a) <= 0)
+	if (compare(t->subop, b, a, ty) <= 0)
 		return;
 	nredunj++;
 	nchange++;
@@ -1657,14 +1572,12 @@ register struct node *p;
 
 /* known value of the operand held in regs[n] */
 static char *
-findcon(n, t)
-int n;
+findcon(p, t)
+register char *p;
 int t;
 {
-	register char *p;
 	register int r;
 
-	p = regs[n];
 	if (*p == '#')
 		return p;
 	r = isreg(p);
@@ -1680,12 +1593,13 @@ int t;
  * "#n" or "#n+sym"): 1 true, 0 false, -1 unknown.
  */
 static int
-compare(cc, a, b)
+compare(cc, a, b, type)
 int cc;
 register char *a;
 register char *b;
+int type;
 {
-	register int va, vb;
+	long va, vb;
 
 	if (*a++ != '#' || *b++ != '#')
 		return -1;
@@ -1710,6 +1624,21 @@ register char *b;
 		if (!*b++)
 			break;
 	}
+	if (cc >= 6) {			/* unsigned: made comparable as signed longs */
+		if (type == TL) {
+			va ^= 0x80000000L;
+			vb ^= 0x80000000L;
+		} else {
+			va &= type == TB ? 0xffL : 0xffffL;
+			vb &= type == TB ? 0xffL : 0xffffL;
+		}
+	} else if (type == TB) {
+		va = (char)va;
+		vb = (char)vb;
+	} else if (type != TL) {
+		va = (short)va;
+		vb = (short)vb;
+	}
 	switch (cc) {
 	case 0: return va == vb;
 	case 1: return va != vb;
@@ -1717,24 +1646,26 @@ register char *b;
 	case 3: return va >= vb;
 	case 4: return va < vb;
 	case 5: return va > vb;
-	case 6: return (unsigned short)va < (unsigned short)vb;
-	case 7: return (unsigned short)va > (unsigned short)vb;
-	case 8: return (unsigned short)va <= (unsigned short)vb;
-	case 9: return (unsigned short)va >= (unsigned short)vb;
+	case 6: return va < vb;
+	case 7: return va > vb;
+	case 8: return va <= vb;
+	case 9: return va >= vb;
 	}
 	return -1;
 }
 
 static void
-setcon(val, loc)
+setcon(val, loc, type)
 char *val;
 char *loc;
+int type;
 {
 	register char *l, *v, *d;
 
 	l = loc;
 	v = val;
-	if (*v == '#' && natural(l)) {
+	if (*v == '#' && natural(l) && strlen(l) < sizeof conloc && strlen(v) < sizeof conval) {
+		conlen = type == TB ? 1 : type == TW ? 2 : 4;
 		for (d = conloc; *d++ = *l++;)
 			;
 		for (d = conval; *d++ = *v++;)
@@ -1761,7 +1692,7 @@ register char *s;
 {
 	register char *q;
 
-	if (!natural(s))
+	if (!natural(s) || strlen(s) >= sizeof ccloc)
 		ccloc[0] = 0;
 	else
 		for (q = ccloc; *q++ = *s++;)
@@ -1777,7 +1708,7 @@ register char *s;
 		return 0;
 	while (*s++)
 		;
-	s--;
+	s -= 2;
 	if (*s == ')') {
 		if (*--s != 'p')
 			return 0;
