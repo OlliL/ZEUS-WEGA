@@ -293,7 +293,7 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 
 ## 13 Release 3.3 (V33)
 
-Only on the branch `zeus33` (increment 300); there these rules come before those they name. They stand in a chapter of their own as long as `zeus321` and `zeus321update` are worked on, so that the merges stay
+Only on the branch `zeus33` (increments 300 to 350); there these rules come before those they name. They stand in a chapter of their own as long as `zeus321` and `zeus321update` are worked on, so that the merges stay
 without conflicts; in 302 they go into the other chapters and what they replace goes. What is not named here holds as before.
 
 - **V33-1** Byte identity with ZEUS 3.21 is no goal any more, `cmp` with an original no proof (owner 2026-12-27; replaces GEN-1, GEN-3, CHECK-2, `host/OPEN_ZEUS`). The proof is the corpora. 3.21 stays buildable from its tag.
@@ -304,11 +304,14 @@ without conflicts; in 302 they go into the other chapters and what they replace 
   No corpus uses a source of the tree or a file of a root as its input: test objects and libraries stand in `compare/objects`, the inputs of the compiler passes in `compare/compiler`, with what made them (owner 2026-12-27).
   What must fit together at run time is tested together, both parts from `src/` as built: the kernel with the programs that read its memory or its core files (adb, ps, pstat, killall, kdb, whodo, timex, crash), the start-up code of
   `cc -p` with prof. No frozen file stands in for either part (owner 2026-12-27).
+  `WEGA_ROOT` and `ZEUS_ROOT` of `paths.sh` are the systems built here (`tmp/root.wega`, `tmp/root.zeus`; replaces GEN-13, second sentence). There is no `host/VERSIONS.md` any more (END-1, END-3).
 - **V33-4** checkall builds, each system once, then the corpora run on that very build; nothing is built again in between, nothing compared by `cmp`. `-b`: only the build (owner 2026-12-27; replaces CHECK-1 to CHECK-3).
   A changed program: its corpus alone (CORP-6).
-- **V33-5** The compiler chain: the host programs against the native ones on the same cases (`compare/compiler`), the native ones against the recorded results, which show a fault both have; the native build (CHECK-11) before a release.
-- **V33-6** The libraries are proven by the corpora of the programs that use them; a function no program uses gets a small test program with a corpus. The kernels: the owner boots them in MAME.
+- **V33-5** The compiler chain: the host programs against the native ones on the same cases (`compare/compiler`), the native ones against the recorded results, which show a fault both have; the native build (CHECK-11) before a release. In SRC-11 it is `host/tools/corpus.sh NAME`,
+  which runs both; there is no `--host`.
+- **V33-6** The libraries are proven by the corpora of the programs that use them; a function no program uses gets a small test program with a corpus (304). The kernels are booted in MAME in 310, with the fixes of
+  their issues (Claude may do it; owner 2026-12-28).
 - **V33-7** A recorded result (`compare/NAME/expected.txt`, in full, never only a checksum) is changed only for a change that is meant, with its reason and its issue in the commit: `corpus.sh record -f CASE NAME`
-  (replaces CORP-1, CORP-4 and the `fixed:` lines and marks of CORP-5). A program outside the tree (CORP-6): a root of its own, `SHIP_ZEUS`, `SHIP_WEGA`. A difference between the host program and the native one that is known stands in `HOST_KNOWN` of corpus.py with its issue.
+  (replaces CORP-1, CORP-4, the `fixed:` lines and marks of CORP-5, the marks in ISS-9). A result must not depend on the host: its file system, its user, its load. A program outside the tree (CORP-6): a root of its own, `SHIP_ZEUS`, `SHIP_WEGA`. A difference between the host program and the native one that is known stands in `HOST_KNOWN` of corpus.py with its issue.
 - **V33-8** checkall always with `NAME=33`: `/tmp/wega_check` is shared by all checkouts. Never two large runs at the same time; a full run and `nativebuild` only when the owner has released it (owner 2026-12-27; replaces the full run of CHECK-4, END-3).
-  Processes that are not ours are left alone; native builds in MAME: the owner alone.
+  Processes that are not ours are left alone. The native build in MAME comes only at the very end, in 350, and the owner alone starts it (owner 2026-12-28).

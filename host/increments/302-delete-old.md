@@ -13,7 +13,7 @@ or work only on the originals.
 
 - `old/` is gone; nothing in `src/`, `host/` and the Makefiles names it, `OLDROOT` or an old version; checkall without them is green.
 - The `#ifdef OLD_*` are out of the passes of the shipped compiler; the passes stay byte-identical with those before.
-- The release scripts run in the new form; both systems boot in MAME and build themselves there (the native builds in MAME: the owner).
+- The release scripts run in the new form; both systems build themselves under the emulator (`make -C host nativebuild`).
 
 ## Steps
 
@@ -23,11 +23,12 @@ or work only on the originals.
 3. [ ] The documents: `old/OLDCC.md` and its log go with it (they stay in the history, the branch `zeus321`); chapter 6 of HOWTO_reconstruct.md, `CLAUDE.md`, `host/KNOWLEDGE.md`.
 4. [ ] Chapter 13 of HOWTO_reconstruct.md goes into the other chapters; it stands alone to keep the merges from `zeus321update` free of conflicts, so ask the owner first whether more of them come.
 5. [ ] `host/release`: release.sh, zeus-images.sh, nativebuild.sh, the disk with the sources run in the new form; `expected-*321.csv` (sizes, checksums) and `images-zeus321.sha256` written anew.
-6. [ ] The boot in MAME; `make -C host nativebuild` for both systems (when the owner has released it).
+6. [ ] `make -C host nativebuild` for both systems (when the owner has released it).
 
 ## Decisions
 
 - 2026-12-28 (owner): an increment of its own, until then steps 7 to 9 of 300; done next, not at the very end.
 - What 306 needs of `old/` (which form was written for which compiler) stands in `host/SYMPTOMS.md` (S-ODD-FORM) and the `findings.json`: looked at before the deletion.
+- 2026-12-28 (owner): no MAME here, it costs too much time: the boot is tested in 310, the native build in MAME only at the very end, in 350.
 
 ## Log

@@ -19,8 +19,9 @@ No script spells a path of a machine or a user; a new script sources `paths.sh`.
 
 | Path                                             | Content                                              | Use                                                 |
 | ------------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------- |
-| `tmp/wega31_root`           | extracted WEGA 3.1 file tree (`bin/ etc/ lib/ usr/`) | ROOT for `z8k-emu -r`; originals to compare against |
-| `host/z8k-emu/z8k-emu` | z8k Emulator (oracle)                                | run original WEGA binaries                          |
+| `tmp/root.wega`, `tmp/root.zeus` | links to the roots of the last checkall: the systems built here | ROOT for `z8k-emu -r` (`WEGA_ROOT`, `ZEUS_ROOT`) |
+| `tmp/wega31_root`           | extracted WEGA 3.1 file tree (`bin/ etc/ lib/ usr/`) | lookup; no build and no test reads it (V33-3) |
+| `host/z8k-emu/z8k-emu` | z8k Emulator                                         | run the programs of ZEUS and WEGA                   |
 | `tmp/wega31_root/usr/man`   | man pages                                            | read with `pcat` under the emulator                 |
 | `tmp/wega31_books`          | WEGA manuals and handbooks (scans, OCR text)         | lookup                                              |
 | `tmp/cpu_docs`              | Z8000/Z8001/Z8002 CPU manuals (PDF + OCR text)       | instruction sets, formats                           |

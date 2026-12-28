@@ -2,7 +2,7 @@
 
 ## Status
 
-active; the steps 1 to 5 are done, 6 in part. Until 2026-12-28 its number was 305 (so in the commits up to then). 302 follows.
+active; the steps 1 to 6 are done. Until 2026-12-28 its number was 305 (so in the commits up to then). 302 follows.
 
 ## Goal
 
@@ -41,9 +41,9 @@ expectation where everybody can see it (V33-7).
 4. [x] The runner: `host/recon/corpusrun.py` runs a case, `host/recon/corpusref.py` records and compares; the host programs against the native ones on the same case, known differences in `HOST_KNOWN`. The store `.corpus`, the marks
    `differs.*.json`, the `fixed:` lines and the side of the originals are gone.
 5. [x] The recording, from the state of 300, step 3e, that passed against the originals: 382 corpora. The inputs: `compare/objects`, `compare/compiler`.
-6. [ ] The originals out of `paths.sh`, checkall and the documents. checkall and the corpora are done; left: `paths.sh`, `host/tools/versions.py` and `host/VERSIONS.md` (they compare with 3.21), the tools of `host/recon` that work on originals (they
-   go with `old/`), `libc.a` and the like in `host/release`.
-7. [ ] A full checkall in the new form, green on both systems.
+6. [x] The originals out of `paths.sh`, checkall and the documents (2026-12-28): `WEGA_ROOT` and `ZEUS_ROOT` are the systems built here; `versions.py` and `VERSIONS.md` are gone. What still compares with an original (`host/recon`,
+   coverage.py, zeuspkg.py, wegaroot.sh, `mkexpected.py write`) goes or changes in 302 and needs it named until then.
+7. [ ] A full checkall in the new form, green on both systems, where the directories of the originals are empty.
 
 ## Decisions
 
@@ -117,3 +117,7 @@ expectation where everybody can see it (V33-7).
     `compare/objects/make.sh` makes the same bytes at the new place.
   - The host programs run on the same cases as the native ones, not on the sources of the tree any more. That found places where popt and spopt of the host died and the native ones went on (#167): the host port tests the pointers now, no
     finding of the sanitizers left but one, on which both die (r_11_c).
+- 2026-12-28, the first full checkall in the new form: both builds and the tests of z8k-emu green, 23 of 382 corpora not as recorded. No fault of a program: the order of the entries of a directory was that of the
+  file system of the host, recorded in /dev/shm (tmpfs), run in /tmp (ext4). z8k-emu now has an order of its own (by a hash of the name, not the alphabet: a program that has to sort is seen when it does not).
+  The results that changed were recorded on both file systems, byte for byte the same, and compared with the old ones: only the order, and what follows from it (which file the next answer of `rm -i` meets).
+  The total line of the host's `ls -l` (at, upkeep, uusend) and one empty line behind the interrupt key (learn) went for the same reason: they are the host's.

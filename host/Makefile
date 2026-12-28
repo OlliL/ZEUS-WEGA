@@ -1,7 +1,7 @@
 
 # WEGA tool chain, Linux side. Everything in here runs on the Linux host:
 #
-#   z8k-emu/   emulator that runs the original WEGA binaries (the oracle)
+#   z8k-emu/   emulator that runs the programs of ZEUS and WEGA
 #   tools/     analysis scripts (disassembler, object and archive readers)
 #   cc/        the WEGA cc and scc drivers built for Linux (cross tools)
 #   ar/        the WEGA ar built for Linux (cross tool)
@@ -24,10 +24,8 @@
 #   make src [SYS=zeus]   the same, then ../src in the working tree
 #
 
-# WEGA: the original WEGA 3.1 file tree (ROOT of the emulator); default: WEGA_ROOT of tools/paths.sh
+# WEGA: the file tree of WEGA (ROOT of the emulator), as built here; default: WEGA_ROOT of tools/paths.sh
 WEGA := $(shell PATHS_MODE=print sh tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
-# the complete root of WEGA of this host (tools/wegaroot.sh: macOS gets getty, GETTY, init, INIT)
-WEGAABS = $(shell WEGA_ROOT=$(abspath $(WEGA)) sh tools/wegaroot.sh)
 EMU  = $(abspath z8k-emu/z8k-emu)
 
 # the tools and roots of the build (not in git)

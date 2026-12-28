@@ -5,12 +5,11 @@
 #   PATHS_MODE=print sh paths.sh                          NAME=VALUE, one per line (host/tools/paths.py reads that)
 #
 # Every variable can be set in the environment before; that value wins.
-#   REPO         the top of the repository; tmp/ in it (not in git, a directory or a symbolic link) holds the originals and the scratch
-#   WEGA_ROOT    the WEGA 3.1 file tree (ROOT of z8k-emu -r); $WEGA is taken too. macOS: the complete copy on the case-sensitive
-#                volume once host/tools/wegaroot.sh has made it (the checkout lacks getty/GETTY, init/INIT)
-#   ZEUS_ROOT    the file tree of ZEUS 3.21 with its update installed (the reference of checkall; made by host/tools/zeusupdate.py, increment 280);
-#                macOS: its complete copy on the volume (host/tools/wegaroot.sh zeus), as WEGA_ROOT
-#   ZEUS321_ROOT the file tree of ZEUS 3.21 as its installation tape has it (increment 207)
+#   REPO         the top of the repository; tmp/ in it (not in git, a directory or a symbolic link) holds the roots built and the scratch
+#   WEGA_ROOT, ZEUS_ROOT  the file trees of the two systems (ROOT of z8k-emu -r; $WEGA is taken too): those built here, links to root.wega and root.zeus of a
+#                checkall (or host/tools/mkroot.py). No original is a default (HOWTO_reconstruct.md, V33-3): what still compares with one (host/recon, zeuspkg.py,
+#                coverage.py; they go in increment 302) needs it named: WEGA_ROOT=tmp/wega31_root, ZEUS_ROOT=tmp/zeus321update_root
+#   ZEUS321_ROOT the file tree of ZEUS 3.21 as its installation tape has it (increment 207; goes in 302)
 #   OLDROOT      the tree of the old compilers (make -C host oldroot)
 #   WBIN         the tools of the build for the PATH of make (make -C host wbin: selfbuild.sh; they read WEGA_ROOT=tmp/self/boot.wega)
 #   EMU          the emulator
@@ -38,12 +37,10 @@ else
 	[ -n "$RECON_TMP" ] || RECON_TMP=$REPO/tmp/tmp
 fi
 if [ -z "$WEGA_ROOT" ]; then
-	WEGA_ROOT=${WEGA:-$REPO/tmp/wega31_root}
-	[ "$_pu" != Darwin ] || WEGA_ROOT=`WEGA_ROOT=$WEGA_ROOT sh "$REPO/host/tools/wegaroot.sh"`
+	WEGA_ROOT=${WEGA:-$REPO/tmp/root.wega}
 fi
 if [ -z "$ZEUS_ROOT" ]; then
-	ZEUS_ROOT=$REPO/tmp/zeus321update_root
-	[ "$_pu" != Darwin ] || ZEUS_ROOT=`ZEUS_ROOT=$ZEUS_ROOT sh "$REPO/host/tools/wegaroot.sh" zeus`
+	ZEUS_ROOT=$REPO/tmp/root.zeus
 fi
 [ -n "$ZEUS321_ROOT" ] || ZEUS321_ROOT=$REPO/tmp/zeus321_root
 [ -n "$OLDROOT" ] || OLDROOT=$REPO/tmp/self/oldroot
