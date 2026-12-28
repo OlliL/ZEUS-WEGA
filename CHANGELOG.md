@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `056fb0220`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `6da48647a`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -158,7 +158,8 @@ Against the 3.21 update.
 - **libc** `lsearch`: keys with a byte 0 in them, such as small numbers, no longer make it run past the table ([#770](https://github.com/OlliL/ZEUS-WEGA/issues/770)).
 - **libc** `malloc`: a block that fills new memory to its end no longer destroys the list of the blocks; before, a later call could end with a memory fault or never ([#815](https://github.com/OlliL/ZEUS-WEGA/issues/815)).
 - **libc** `mdmctl`: after a failure `errno` is the error ([#473](https://github.com/OlliL/ZEUS-WEGA/issues/473)).
-- **libc** `perror`: the error 38 has its text, "Text segment number too big" ([#731](https://github.com/OlliL/ZEUS-WEGA/issues/731)).
+- **libc** `perror`: the error 38 has its text, "Text segment number too big", and its name `ETSN2BIG` in `errno.h` ([#731](https://github.com/OlliL/ZEUS-WEGA/issues/731)).
+- **libc** `printf`: `%l` with a letter it does not know prints the two characters and no longer repeats old text behind them ([#838](https://github.com/OlliL/ZEUS-WEGA/issues/838)).
 - **libc** `printf`: with `%05d` the sign of a negative number stands in front of the zeros: `-0042`, before `00-42` ([#772](https://github.com/OlliL/ZEUS-WEGA/issues/772)). Nothing changes in use: [#174](https://github.com/OlliL/ZEUS-WEGA/issues/174).
 - **libc** `putc`: writing to a stream opened for reading is reported as an error ([#836](https://github.com/OlliL/ZEUS-WEGA/issues/836)).
 - **libc** `setpgrp`: in segmented programs it makes a process group; before, it only returned the old one ([#475](https://github.com/OlliL/ZEUS-WEGA/issues/475)).
