@@ -138,6 +138,8 @@ Economy (what costs context is the output of the tools, not the thinking):
 | **CHECK-3** | a program | its corpus alone (CORP-6) |
 | **CHECK-4** | the end of an increment, or the owner says so | the full run: `make -C host checkall-full NAME=... WHY='REASON'`: the same build, then all corpora on it. Only when the owner has released it, as `nativebuild` (owner 2026-12-27) |
 
+- **CHECK-14** No full run when `checkall.sh -b` gives the same files, byte for byte, for WEGA and ZEUS as the last green full run (`diff -rq --no-dereference` of `install` and `install.zeus` with those of that run, or its `expected-*.csv`): the results
+  of the corpora are then the same (owner 2026-12-28). What a corpus takes besides the programs is looked at with `git diff`: for a changed host tool, emulator, runner or case the corpora it concerns run alone (CORP-6).
 - **CHECK-5** A full run at any other time is a mistake, also "to be sure"; `checkall.sh` without `-b` and without a reason refuses to run. **[script]**
 - **CHECK-6** Before a check is started, one line to the owner: which of CHECK-1 to CHECK-4 it is.
 - **CHECK-7** What is ready while a checkall runs waits; the next one takes all changes made meanwhile together.
@@ -185,4 +187,4 @@ Economy (what costs context is the output of the tools, not the thinking):
 
 - **END-1 A program.** The proof of REC-8; its corpus with its line in `compare/CORPORA`; Makefile target and install; its line in `CHANGELOG.md` (ISS-5); `findings.json` with the names of the functions, `findings.py NAME`; report, commit.
 - **END-2 A session.** The plan names what the next session finds.
-- **END-3 An increment.** "Done when" of its file holds, the full run (CHECK-4) is green, status and table of `increments/README.md` are updated.
+- **END-3 An increment.** "Done when" of its file holds, the full run (CHECK-4) is green or not needed (CHECK-14), status and table of `increments/README.md` are updated.
