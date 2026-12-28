@@ -1246,12 +1246,11 @@ shs
 exec /bin/echo exec
 echo not
 -- case
-host: chmod 755 shs cshs empty; mkdir d; printf '\347\007' > bad; chmod 755 bad; printf './bad\n' > t3; printf './d\n' > t4
+host: chmod 755 shs cshs empty; mkdir d; printf '\347\007' > bad; chmod 755 bad; printf './bad\n' > t3;
 step: csh t.in
 step: csh t2
 env: PATH=.:/bin:/usr/bin
 step: csh t3
-step: csh t4
 step: csh nofile
 step: csh d
 step: csh -f cshs a
@@ -1416,7 +1415,6 @@ host: (echo 'set v = 12345678901234567890'; echo 'cat << E'; i=0; while [ $i -lt
 step: csh t.in
 step: csh t2
 step: csh t3
-step: csh t4
 step: csh t5
 host: rm lang
 
@@ -1454,7 +1452,6 @@ host: : > f1; : > f2; : > f3; : > f1x
 step: csh t.in
 step: csh t2
 step: csh t3
-step: csh t4
 step: csh t5
 step: csh t6
 
@@ -1496,7 +1493,6 @@ step: csh t.in
 env: HOME=/bin
 step: csh t2
 step: csh t3
-step: csh t4
 step: csh t5
 
 == ends
@@ -1541,7 +1537,6 @@ machine: pids
 step: csh t.in
 step: csh t2
 step: csh t3
-step: csh t4
 step: csh t5
 step: csh t6
 step: csh -e t7

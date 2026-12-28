@@ -70,4 +70,3 @@ host: mkdir -p h/s && head -c 300000 /dev/zero > h/s/f
 step: acctdusg -p pw
 stdin: n
 expect: exit 0
-fixed: output '	     75' '	    592'

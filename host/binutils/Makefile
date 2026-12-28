@@ -3,7 +3,7 @@
 # ../../src/common/cmd/{ranlib,strip,size}.c; helpers in ../tools/lib (sobj, exedir).
 #
 #   make                 build ranlib, strip, size
-#   test                 ../tools/corpus.sh --host ranlib strip size   (the corpora of ../../compare/NAME, no make target)
+#   test                 ../tools/corpus.sh ranlib strip size   (the corpora of ../../compare/NAME, no make target)
 
 HOSTCC = cc
 CFLAGS = -O2 -Wall -Wextra

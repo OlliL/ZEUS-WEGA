@@ -148,9 +148,8 @@ char **argv;
 	g_cmd = argv[0];
 	g_path = "";
 	ifile = NULL;
-#ifdef SHIPPED	/* not set: what the stack holds, another value than in the original (corpus frec) */
+	/* not set: what the stack holds, another value than in the original (corpus frec) */
 	filect = 0;
-#endif
 	while ((c=getopt(argc,argv,"f:p:l:")) != EOF)
 		switch (c) {
 		case 'f':
@@ -770,9 +769,8 @@ struct	Ireq	*pi;
 		time_t	modtime;
 		} ft;
 
-#ifdef SHIPPED	/* the same */
+	/* the same */
 	fp = 0;
-#endif
 	exist = (stat(pi->fp,&statb) != -1);
 	switch(dip->di_mode&IFMT) {
 

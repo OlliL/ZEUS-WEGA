@@ -1,6 +1,5 @@
 # eqn: the program /usr/bin/eqn, the eqn for troff: System III text/eqn.d (e.y and 20 files, 1.1 of 07/23/82) with the
-# WEGA sccsids; yacc -d e.y (y.tab.h is e.def), ccv0, libc-v1.a (07/82); text and data separate (ld -i).
-# The order of the commons: the PLZ order of the old cas -H (increment 172).
+# WEGA sccsids; yacc -d e.y (y.tab.h is e.def) (07/82); text and data separate (ld -i).
 # See compare/eqn/findings.json.
 #
 #   make                       build ./eqn
@@ -8,7 +7,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -17,34 +16,22 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv0
-# the symbols in the order of the PLZ assembler (the old cas -H, old/OLDCC.md D17); make shipped: empty
-PLZ = -:a-H
-CAS = casvw
-LD = ldvw
+CC = cc
+LD = ld
 YACC = yacc
-CFLAGS = -O -I../../../../../old/head/oldv7
-# eqn, not eqn (integral.c); not in CFLAGS: make shipped sets those
+CFLAGS = -O
+# eqn, not eqn (integral.c)
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../../old/lib/libc-v1.a
-CRT = ../../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 OBJS = e.o diacrit.o eqnbox.o font.o fromto.o funny.o glob.o integral.o io.o lex.o lookup.o mark.o matrix.o move.o \
 	over.o paren.o pile.o shift.o size.o sqrt.o text.o
 
 all: eqn
 
-eqn: crt0.o $(OBJS)
-	$(LD) -i -e start -o $@ crt0.o $(OBJS) $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh eqn > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+eqn: $(OBJS)
+	$(LD) -i -e start -o $@ $(CRT0) $(OBJS) $(LIBC)
 
 # one rule makes both files (a rule with two targets runs twice under make -j)
 e.c: e.y
@@ -55,16 +42,16 @@ e.def: e.c
 $(OBJS): e.h e.def
 
 .c.o:
-	$(CC) $(PLZ) $(CFLAGS) -c $(INC) $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 install: eqn
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin
 	cp eqn $(PREFIX)/usr/bin/eqn ; $(STRIP) $(PREFIX)/usr/bin/eqn ; chmod 751 $(PREFIX)/usr/bin/eqn
 
 clean:
-	rm -f eqn crt0.o diacrit.o e.o eqnbox.o font.o fromto.o funny.o glob.o integral.o io.o lex.o lookup.o mark.o matrix.o move.o over.o paren.o pile.o shift.o size.o sqrt.o text.o crt0.s e.c e.def y.tab.c y.tab.h
+	rm -f eqn diacrit.o e.o eqnbox.o font.o fromto.o funny.o glob.o integral.o io.o lex.o lookup.o mark.o matrix.o move.o over.o paren.o pile.o shift.o size.o sqrt.o text.o e.c e.def y.tab.c y.tab.h
 
 .PHONY: all install clean
 
-# the library of /lib is not made here (make shipped)
+# the library of /lib is not made here
 /lib/libc.a:

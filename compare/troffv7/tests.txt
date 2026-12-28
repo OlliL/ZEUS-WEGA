@@ -2200,6 +2200,7 @@ step: troffv7 -t -m t.in
 stdin: t.in
 step: troffv7 -t -mxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx t.in
 stdin: t.in
+host: mkdir -p $Z8K_OVERLAY/usr/lib/tmac && cp $CORPUS_OBJECTS/man/an $Z8K_OVERLAY/usr/lib/tmac/tmac.an
 step: troffv7 -t -man t.in
 stdin: t.in
 step: troffv7 -t -c t.in

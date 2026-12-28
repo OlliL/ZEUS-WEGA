@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """inventory.py [BINARY] - function starts and call graph of an original program (configuration: progcfg.py).
 
-BINARY defaults to progcfg ORIG_BIN below the WEGA root. Nonsegmented programs start at 0; segmented ones (progcfg SEG)
+BINARY defaults to progcfg ORIG_BIN below ORIG_ROOT. Nonsegmented programs start at 0; segmented ones (progcfg SEG)
 at the target of the `jr` at 0 (scrt0 jumps over its text), only segment 0 is followed.
 
 Recursive descent over the code segment from the entry points: the start code (the `jr` at 0 jumps
@@ -21,7 +21,7 @@ sys.path.insert(0, progcfg.TOOLS)
 import z8k  # noqa: E402
 from sout import SOut  # noqa: E402
 
-DEFAULT = os.path.join(CFG.ROOT, CFG.ORIG_BIN)
+DEFAULT = os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN)
 
 
 def target_of(ins, pc):

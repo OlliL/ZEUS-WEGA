@@ -1,0 +1,13 @@
+== arguments
+step 0 logname: exit=0
+ x
+== empty
+step 0 logname: exit=0
+ 
+== set
+step 0 logname: exit=0
+ oliver
+== unset
+step 0 logname: exit=1
+ -- stderr
+ LOGNAME not set

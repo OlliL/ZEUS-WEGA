@@ -1,4 +1,4 @@
-"""Corpus of getty (host/recon/corpusrun.py): the original /etc/getty against the build (src/common/cmd/getty.c: Plexus getty.c
+"""Corpus of getty (host/recon/corpusrun.py): /etc/getty (src/common/cmd/getty.c: Plexus getty.c
 as ZEUS 3.21 has it, 2.9, with ttytype.c and the termcap of libtermlib), on the cases of
 compare/getty/tests.txt (host/recon/casefile.py), all on the console (machine: console: isatty, ttyname, the tty ioctls).
 getty writes its line into /etc/utmp and /usr/adm/wtmp (new files in the layer, ROOT_WRITES), prompts with the clear string of
@@ -14,7 +14,6 @@ import casefile  # noqa: E402
 NAME = 'getty'
 ORIG = 'etc/getty'
 PROG = 'getty'
-CANDIDATES = {'wega': 'src/common/cmd/getty'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 120

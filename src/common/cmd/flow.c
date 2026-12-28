@@ -4,7 +4,7 @@ static char sccsid[] = "@[$]flow.c\t2.4  05/27/84 09:25:36 - Zilog Inc";
  * flow - the call graph of C programs (CALLS, CALLEDBY, RESIDES).
  * No source known: written from the binary (/usr/bin/flow of WEGA, a program of Zilog).
  * The names are guessed. <sys/param.h> is not used: its entries in the symbol table of the compiler place the unused
- * frame words of the register locals (old/OLDCC_REGSLOTS.md), as does the static of mktrace behind its register locals.
+ * frame words of the register locals, as does the static of mktrace behind its register locals.
  */
 
 #include <stdio.h>

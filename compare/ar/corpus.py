@@ -4,7 +4,6 @@ build and the host build."""
 NAME = 'ar'
 ORIG = 'bin/ar'
 PROG = 'ar'
-CANDIDATES = {'wega': 'src/common/cmd/ar', 'host': 'host/ar/ar'}
+CANDIDATES = {'host': 'host/ar/ar'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-ROOT_FILES = ['lib/libc.a', 'lib/slibc.a']

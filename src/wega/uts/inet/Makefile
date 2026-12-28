@@ -16,9 +16,7 @@ INC = -DINET $(HEAD)
 SHELL = /bin/sh
 
 AS = as
-# the segmented compiler of 3.21, as in the common part
 SCC = scc
-SCCVK = sccvk
 AR = ar
 SLD = sld
 CFLAGS = -O
@@ -52,7 +50,7 @@ LIB2: $(DEVZ) $(DEVW) koppel.o
 	$(AR) rc LIB2 $(DEVZ) $(DEVW) $(DEVO)
 
 $(DEVZ):
-	sh $(NET)/kcc.sh $(SCCVK) ../dev/`basename $@ .o`.c "$(CFLAGS) $(INC)"
+	sh $(NET)/kcc.sh $(SCC) ../dev/`basename $@ .o`.c "$(CFLAGS) $(INC)"
 
 $(DEVW):
 	sh $(NET)/kcc.sh $(SCC) ../dev/`basename $@ .o`.c "$(CFLAGS) $(INC)"

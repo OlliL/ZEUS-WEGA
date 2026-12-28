@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]swap.c\t2.1  08/07/84 21:31:12 - Zilog Inc";
+static char sccsid[] = "@[$]swap.c\t2.1  08/30/84 09:17:54 - Zilog Inc";
 
 /* swap_bytes: swap the bytes of a word in place (0x65c6..0x65ec of /bin/sld) */
 int swap_bytes(x)

@@ -1,0 +1,242 @@
+== add (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uusub: exit=0
+step 2 /usr/lib/uucp/uusub: exit=0
+step 3 /usr/lib/uucp/uusub: exit=0
+step 4 /usr/lib/uucp/uusub: exit=0
+ sysname	#call	#ok	latest-oktime	#noacu	#login	#nack	#other
+ other	0	0	(1/5-11:40)	0	0	0	0
+ third	0	0	(1/5-11:40)	0	0	0	0
+step 5 sh: exit=0
+ 0000000   o   t   h   e   r  \0  \0  \0  \0  \0  \0  \0  \0  \0   # 303
+ 0000020   F  \0  \0  \0  \0  \0  \0  \0  \0  \0   t   h   i   r   d  \0
+ 0000040  \0  \0  \0  \0  \0  \0  \0  \0   # 303   F  \0  \0  \0  \0  \0
+ 0000060  \0  \0  \0  \0
+ 0000064
+ LOGFILE
+ remotelines
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_sub
+ 000000  6f74 6865 7200 0000 0000 0000 0000 23c3  other.........#.
+ 000010  4600 0000 0000 0000 0000 7468 6972 6400  F.........third.
+ 000020  0000 0000 0000 0000 23c3 4600 0000 0000  ........#.F.....
+ 000030  0000 0000                                ....
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== add-root (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uusub: exit=2
+ -- stderr
+ Only uucp or root is allowed to use -a option
+step 2 /usr/lib/uucp/uusub: exit=255
+ -- stderr
+ File /usr/lib/uucp/L_sub access denied
+step 3 /usr/lib/uucp/uusub: exit=2
+ -- stderr
+ Only uucp or root is allowed to use -f option
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== add-user (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uusub: exit=2
+ -- stderr
+ Only uucp or root is allowed to use -a option
+step 2 /usr/lib/uucp/uusub: exit=2
+ -- stderr
+ Only uucp or root is allowed to use -d option
+step 3 /usr/lib/uucp/uusub: exit=2
+ -- stderr
+ Only uucp or root is allowed to use -f option
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== call (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uusub: exit=0
+step 2 /usr/lib/uucp/uusub: exit=243
+step 3 /usr/lib/uucp/uusub: exit=0
+step 4 /usr/lib/uucp/uusub: exit=0
+ sysname	#call	#ok	latest-oktime	#noacu	#login	#nack	#other
+ other	2	0	(1/5-11:40)	0	0	0	2
+step 5 sh: exit=0
+ other	600000000	02
+ LOGFILE
+ remotelines
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub
+ 000000  6f74 6865 7200 0000 0000 0002 0000 23c3  other.........#.
+ 000010  4600 0000 0000 0000 0002                 F.........
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ uucp other (1/5-11:40-24051) WRONG TIME TO CALL (other)
+ uucp other (1/5-11:40-24051) FAILED (call to other )
+ uucp other (1/5-11:40-24051) WRONG TIME TO CALL (other)
+ uucp other (1/5-11:40-24051) FAILED (call to other )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== debug (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uusub: exit=0
+ -- stderr
+ Add system other to subnetwork
+  Enter us_open, file: /usr/lib/uucp/L_sub
+  normal return from us_open.c 
+ system other is added
+step 2 /usr/lib/uucp/uusub: exit=0
+ sysname	sfile	sbyte	rfile	rbyte
+ other	1	1200	1	40000
+ -- stderr
+ Update R_sub file
+  Enter us_open, file: /usr/lib/uucp/L_sub
+  normal return from us_open.c 
+  Enter us_open, file: /usr/lib/uucp/R_sub
+  normal return from us_open.c 
+  Flush file /usr/lib/uucp/R_sub
+  l.sys: other
+  Enter us_open, file: /usr/spool/uucp/SYSLOG
+  normal return from us_open.c 
+  Enter us_open, file: /usr/lib/uucp/R_sub
+  normal return from us_open.c 
+  Rmt: other  s_r: sent bytes: 1200  oldtick: 599999000
+  other inside the time
+ other is written
+  Rmt: other  s_r: received bytes: 40000  oldtick: 599999100
+  other inside the time
+ other is written
+  Rmt: third  s_r: sent bytes: 70  oldtick: 599999200
+  third inside the time
+  Rmt: other  s_r: sent bytes: 5  oldtick: 599500000
+  Rmt: nosys  s_r: sent bytes: 70  oldtick: 599999200
+  nosys inside the time
+  Enter us_open, file: /usr/lib/uucp/R_sub
+  normal return from us_open.c 
+step 3 /usr/lib/uucp/uusub: exit=255
+ -- stderr
+ Delete system other from subnetwork
+ enter edit, flag: 100
+  Enter us_open, file: /usr/spool/uucp/lsub.100
+  normal return from us_open.c 
+  Enter us_open, file: /usr/lib/uucp/L_sub
+  normal return from us_open.c 
+  Enter us_open, file: /usr/lib/uucp/L_sub
+  normal return from us_open.c 
+  Enter us_open, file: /usr/spool/uucp/lsub.100
+  normal return from us_open.c 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/R_sub
+ 000000  6f74 6865 7200 0000 0000 0001 0000 04b0  other...........
+ 000010  0001 0000 9c40                           .....@
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/SYSLOG as L/usr/spool/uucp/SYSLOG given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== delete (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uusub: exit=0
+step 2 /usr/lib/uucp/uusub: exit=0
+step 3 /usr/lib/uucp/uusub: exit=255
+step 4 /usr/lib/uucp/uusub: exit=255
+step 5 /usr/lib/uucp/uusub: exit=0
+ sysname	#call	#ok	latest-oktime	#noacu	#login	#nack	#other
+ third	0	0	(1/5-11:40)	0	0	0	0
+step 6 /usr/lib/uucp/uusub: exit=255
+step 7 /usr/lib/uucp/uusub: exit=0
+ sysname	#call	#ok	latest-oktime	#noacu	#login	#nack	#other
+ third	0	0	(1/5-11:40)	0	0	0	0
+step 8 sh: exit=0
+ 0000000   t   h   i   r   d  \0  \0  \0  \0  \0  \0  \0  \0  \0   # 303
+ 0000020   F  \0  \0  \0  \0  \0  \0  \0  \0  \0
+ 0000032
+ LOGFILE
+ remotelines
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_sub
+ 000000  7468 6972 6400 0000 0000 0000 0000 23c3  third.........#.
+ 000010  4600 0000 0000 0000 0000                 F.........
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== no-files (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uusub: exit=255
+ -- stderr
+ File /usr/lib/uucp/L_sub access denied
+step 2 /usr/lib/uucp/uusub: exit=255
+ -- stderr
+ File /usr/lib/uucp/R_sub access denied
+step 3 /usr/lib/uucp/uusub: exit=255
+ -- stderr
+ File /usr/lib/uucp/L_sub access denied
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== report (zeus)
+host 0: exit=0
+step 1 /usr/lib/uucp/uusub: exit=0
+step 2 /usr/lib/uucp/uusub: exit=0
+step 3 /usr/lib/uucp/uusub: exit=0
+step 4 /usr/lib/uucp/uusub: exit=0
+ sysname	sfile	sbyte	rfile	rbyte
+ other	1	1200	1	40000
+ third	1	70	0	0
+step 5 /usr/lib/uucp/uusub: exit=0
+ sysname	sfile	sbyte	rfile	rbyte
+ other	2	1205	1	40000
+ third	1	70	0	0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_sub
+ 000000  6f74 6865 7200 0000 0000 0000 0000 23c3  other.........#.
+ 000010  4600 0000 0000 0000 0000 7468 6972 6400  F.........third.
+ 000020  0000 0000 0000 0000 23c3 4600 0000 0000  ........#.F.....
+ 000030  0000 0000                                ....
+file 644 /usr/lib/uucp/R_sub
+ 000000  6f74 6865 7200 0000 0000 0002 0000 04b5  other...........
+ 000010  0001 0000 9c40 7468 6972 6400 0000 0000  .....@third.....
+ 000020  0001 0000 0046 0000 0000 0000            .....F......
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/SYSLOG as L/usr/spool/uucp/SYSLOG given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== usage (zeus)
+step 0 /usr/lib/uucp/uusub: exit=2
+ -- stderr
+ Usage: uusub -a* -d* -c* -u* -r -l -f
+step 1 /usr/lib/uucp/uusub: exit=2
+ -- stderr
+ /usr/lib/uucp/uusub: illegal option -- z
+ Usage: uusub -a* -d* -c* -u* -r -l -f
+--- the tree (layer) ---
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200

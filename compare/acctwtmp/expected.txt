@@ -1,0 +1,16 @@
+== long
+step 0 acctwtmp: exit=undefined
+~averylonaverylon\x19\x08\xb1\x00
+\ no newline
+== name
+step 0 acctwtmp: exit=undefined
+~~\x00\x00\x00\x00\x00\x00\x00runacct\x00\x18t\x1e\xa0
+\ no newline
+== nameline
+step 0 acctwtmp: exit=undefined
+~tty3\x00\x00\x00\x00oliver\x00\x00\x18t\x1e\xa0
+\ no newline
+== noargs
+step 0 acctwtmp: exit=undefined
+~~\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x18t\x1e\xa0
+\ no newline

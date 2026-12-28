@@ -1,4 +1,4 @@
-"""Corpus of man.dbmgr (host/recon/corpusrun.py): the original csh script /etc/man.dbmgr against src/common/cmd/man.dbmgr.sh, at its
+"""Corpus of man.dbmgr (host/recon/corpusrun.py): /etc/man.dbmgr (src/common/cmd/man.dbmgr.sh), at its
 place in the tree (INSTALLED), on the cases of compare/mandbmgr/tests.txt. /dev/tmp is an image of the case with a WEGA file system
 (host/tools/wegafs.py: its number of free blocks decides the largest size of the database); the memory of the machine (/dev/kmem) is the minimal one
 that df -f needs (the machine's memory: machine: kernel, host/tools/mkmachine.py); /tmp is a directory of the layer (the whole guest /tmp: the tmp/man of the tree is not seen)."""
@@ -12,7 +12,6 @@ import casefile  # noqa: E402
 NAME = 'mandbmgr'
 ORIG = 'etc/man.dbmgr'
 PROG = 'man.dbmgr'
-CANDIDATES = {'wega': 'src/common/cmd/man.dbmgr.sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

@@ -1,4 +1,4 @@
-"""Corpus of sh (host/recon/corpusrun.py): the original /bin/sh against the build. The cases are the blocks of
+"""Corpus of sh (host/recon/corpusrun.py): /bin/sh. The cases are the blocks of
 compare/sh/tests.txt (host/recon/casefile.py: the format; the default step is sh t.in: a script). They cover WEGA's
 changes (unset, the type of a script by its first line, the login flag) and the Bourne shell: variables, parameters,
 quoting, control structures, functions of test, here documents, redirections, traps, set options and the errors.
@@ -13,7 +13,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'sh'
 ORIG = 'bin/sh'
 PROG = 'sh'
-CANDIDATES = {'wega': 'src/common/cmd/sh/sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True	# it starts itself (/bin/sh)

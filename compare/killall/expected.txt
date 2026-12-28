@@ -1,0 +1,118 @@
+== first-group
+host 0: exit=0
+step 1 /etc/killall: exit=0
+host 2: exit=0
+ 20 9 101 9 131 9 150 9 
+\ no newline
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7931 0000 0000 626f 6200  #.F.tty1....bob.
+ 000020  0000 0000 23c3 4600 7474 7932 0000 0000  ....#.F.tty2....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.
+== first-group-args
+host 0: exit=0
+step 1 /etc/killall: exit=0
+host 2: exit=0
+ 131 9 132 9 150 9 160 9 
+\ no newline
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7931 0000 0000 626f 6200  #.F.tty1....bob.
+ 000020  0000 0000 23c3 4600 7474 7932 0000 0000  ....#.F.tty2....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.
+== init-second
+host 0: exit=0
+step 1 /etc/killall: exit=0
+host 2: exit=0
+ logged
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7931 0000 0000 626f 6200  #.F.tty1....bob.
+ 000020  0000 0000 23c3 4600 7474 7932 0000 0000  ....#.F.tty2....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.
+== live-run
+host 0: exit=0
+step 1 /etc/killall: exit=0
+host 2: exit=0
+ 131 9 132 9 
+\ no newline
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7931 0000 0000 626f 6200  #.F.tty1....bob.
+ 000020  0000 0000 23c3 4600 7474 7932 0000 0000  ....#.F.tty2....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.
+== nothing
+host 0: exit=0
+step 1 /etc/killall: exit=0
+host 2: exit=0
+ no-log
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7931 0000 0000 626f 6200  #.F.tty1....bob.
+ 000020  0000 0000 23c3 4600 7474 7932 0000 0000  ....#.F.tty2....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.
+== own-terminal
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/killall: exit=0
+host 3: exit=0
+ 101 9 131 9 
+\ no newline
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7933 0000 0000 626f 6200 0000 0000  tty3....bob.....
+ 000010  23c3 4600 7474 7934 0000 0000 616d 7900  #.F.tty4....amy.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== second-group
+host 0: exit=0
+step 1 /etc/killall: exit=0
+host 2: exit=0
+ 22 9 25 9 101 9 130 9 131 9 
+\ no newline
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7931 0000 0000 626f 6200  #.F.tty1....bob.
+ 000020  0000 0000 23c3 4600 7474 7932 0000 0000  ....#.F.tty2....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.
+== second-group-signal
+host 0: exit=0
+step 1 /etc/killall: exit=0
+host 2: exit=0
+ 22 15 
+\ no newline
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7931 0000 0000 626f 6200  #.F.tty1....bob.
+ 000020  0000 0000 23c3 4600 7474 7932 0000 0000  ....#.F.tty2....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.
+== signal
+host 0: exit=0
+step 1 /etc/killall: exit=0
+host 2: exit=0
+ logged
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7931 0000 0000 626f 6200  #.F.tty1....bob.
+ 000020  0000 0000 23c3 4600 7474 7932 0000 0000  ....#.F.tty2....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.
+== user
+host 0: exit=0
+step 1 /etc/killall: exit=126
+ -- stderr
+ z8k-emu: /etc/killall: Permission denied
+host 2: exit=0
+ no-log
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7931 0000 0000 626f 6200  #.F.tty1....bob.
+ 000020  0000 0000 23c3 4600 7474 7932 0000 0000  ....#.F.tty2....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.

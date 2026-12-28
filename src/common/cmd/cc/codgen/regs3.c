@@ -317,7 +317,7 @@ symuse(s)
 }
 
 
-/* idle registers go back to the free list (flag 0: only the ones that hold no symbol; 5: v0 OLD_D3K2; 6: v0 OLD_D3KQ) */
+/* idle registers go back to the free list (flag 0: only the ones that hold no symbol) */
 void
 rfreeall(flag)
 	int flag;
@@ -423,8 +423,7 @@ rnnullall()
 	for (i = R0; i <= R7; i++)
 		rnnull(i, 4);
 	for (i = R0; i <= R6; i += 2)
-		;
-	rnnull(i, 5);
+		rnnull(i, 5);
 }
 
 static void
@@ -627,7 +626,7 @@ regforsym(reg, s, type, off)
 	if (type != s->stype)
 		return -1;
 	if (reg != -1 && reg != s->sbyte5)
-		return -1;	/* (OLD_D3P: the register that holds it also when another one is wanted, a copy follows) */
+		return -1;
 	return symreg(s, 0L);
 }
 

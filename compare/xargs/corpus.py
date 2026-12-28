@@ -1,4 +1,4 @@
-"""Corpus of xargs (host/recon/corpusrun.py): the original /usr/bin/xargs against the build (src/common/cmd/xargs), on the cases of
+"""Corpus of xargs (host/recon/corpusrun.py): /usr/bin/xargs (src/common/cmd/xargs), on the cases of
 compare/xargs/tests.txt (host/recon/casefile.py): the man page (xargs.1) and every message, option and path of the source (System III xargs.c, ccv1)."""
 import os
 import sys
@@ -10,11 +10,9 @@ import casefile  # noqa: E402
 NAME = 'xargs'
 ORIG = 'usr/bin/xargs'
 PROG = 'xargs'
-CANDIDATES = {'wega': 'src/common/cmd/xargs'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
-
 
 
 FIRST = ['#lines must be positive int: ', '0 < max-cmd-line-size <= 470: ', '#args must be positive int: ',

@@ -11,6 +11,6 @@
 - Linked with the shipped libPW (xalloc with `printf("out of space \n")`) and libc-v9.a: a command of 07/83.
 - comobj: `src/common/cmd/sccs/lib`, WEGA's changes in the head of its Makefile.
 
-## ZEUS 3.21
+## ZEUS 3.21 with its update
 
-The tree holds the version 2.3 of 06/01/84: the source as before; ccvm, lib/comobj.a (rdmod.c of System III), libPW and libc of the system. Byte-identical (2026-12-23).
+The tree holds the version 2.3 of 05/24/84 (3.21 without the update: 2.3 of 06/01/84, the same source); ccvw, lib/comobj.a (rdmod.c 5.5: its own what string, the help numbers co25, co26, issue #764), libPW-v3.a, libc-v27.a (_NFILE 20; tzset, issue #763), not stripped (ld -X). Byte-identical (2026-12-27).

@@ -1,4 +1,4 @@
-"""Corpus of mm (host/recon/corpusrun.py): the original script /usr/bin/mm against src/common/cmd/mm.sh, at its place in the tree
+"""Corpus of mm (host/recon/corpusrun.py): /usr/bin/mm (src/common/cmd/mm.sh), at its place in the tree
 (INSTALLED), on the cases of compare/mm/tests.txt. mm formats a text with the macros of the memorandum package (-cm or, with -y, -mm) by nroff, for the terminal of the option -T (default 450); it can call tbl (-t), neqn (-e), col and greek."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'mm'
 ORIG = 'usr/bin/mm'
 PROG = 'mm'
-CANDIDATES = {'wega': 'src/common/cmd/mm.sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

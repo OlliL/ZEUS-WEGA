@@ -1,0 +1,83 @@
+== balanced
+step 0 checkeq: exit=undefined
+ t.in:
+file 644 t.in as given
+== delim
+step 0 checkeq: exit=undefined
+ t.in:
+    New delims $$, line 2
+    2 line $$, lines 5-6
+file 644 t.in as given
+== delim-in-eq
+step 0 checkeq: exit=undefined
+ t.in:
+    New delims $$, line 2
+    EQ in $$, line 5
+    $$ in EQ, line 6
+    3 line $$, lines 4-6
+file 644 t.in as given
+== delim-off
+step 0 checkeq: exit=undefined
+ t.in:
+    New delims $$, line 2
+    Delim off, line 3
+file 644 t.in as given
+== delim-strange
+step 0 checkeq: exit=undefined
+ t.in:
+    Strange delimiters at line 2
+    New delims $$, line 2
+file 644 t.in as given
+== empty
+step 0 checkeq: exit=undefined
+ t.in:
+file 644 t.in as given
+== long-line
+host 0: exit=0
+step 1 checkeq: exit=undefined
+ t.in:
+file 644 t.in
+ .EQ
+~\{a*700}
+ .EN
+== no-file
+step 0 checkeq: exit=undefined
+ Can't open nosuch
+file 644 t.in as given
+== option-d
+step 0 checkeq: exit=undefined
+ t.in:
+    3 line %%, lines 2-4
+file 644 t.in as given
+== option-other
+step 0 checkeq: exit=undefined
+ t.in:
+file 644 t.in as given
+== spurious-eq
+step 0 checkeq: exit=undefined
+ t.in:
+    Spurious EQ, line 2
+file 644 t.in as given
+== stdin
+step 0 checkeq: exit=undefined
+    Spurious EN, line 4
+file 644 t.in as given
+== two-files
+step 0 checkeq: exit=undefined
+ t.in:
+    Unfinished EQ
+ b.in:
+    Spurious EN, line 1
+file 644 b.in as given
+file 644 t.in as given
+== unfinished-delim
+step 0 checkeq: exit=undefined
+ t.in:
+    New delims @@, line 2
+    Unfinished @@
+file 644 t.in as given
+== unfinished-eq
+step 0 checkeq: exit=undefined
+ t.in:
+    Unfinished EQ
+file 644 t.in as given

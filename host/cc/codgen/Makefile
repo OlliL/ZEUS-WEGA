@@ -3,7 +3,7 @@
 # -DSEG (table3.c then includes table3.szcc.c).
 #
 #   make                 build ./codgen and ./scodgen
-#   test                 ../../tools/corpus.sh --host codgen scodgen   (the corpora of ../../../compare/codgen and scodgen, no make target)
+#   test                 ../../tools/corpus.sh codgen scodgen   (the corpora of ../../../compare/codgen and scodgen, no make target)
 #   make clean
 
 HOSTCC = cc

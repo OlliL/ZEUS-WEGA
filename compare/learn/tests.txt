@@ -871,7 +871,8 @@ host: mkdir play
 step: sh
 env: HOME=.
 env: PATH=/bin:/usr/bin:/z/bin
-expect: output contains 'Leaving learn.'
+expect-zeus: output contains 'Leaving learn.'
+expect-wega: output contains 'learn wird verlassen.'
 operator: at '# ' type 'learn -. sub 0\n'
 operator: at '$ ' type 'cat -u f -\n'
 operator: at 'laeuft' type '\177'
@@ -939,7 +940,8 @@ step: sh -c 'mkdir play C; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/
 step: learn -. C 0
 stdin: t.in
 env: PATH=:/bin:/usr/bin
-expect: output contains '--Lesson 1.1a done.'
+expect-zeus: output contains '--Lesson 1.1a done.'
+expect-wega: output contains 'Lektion 1.1a ist geschafft.'
 step: rm -rf C newpage lcount tee Linfo Xinfo
 
 == wega-C-object
@@ -968,7 +970,8 @@ step: sh -c 'mkdir play C; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/
 step: learn -. C 14.2b
 stdin: t.in
 env: PATH=:/bin:/usr/bin
-expect: output contains '--Lesson 15.1a done.'
+expect-zeus: output contains '--Lesson 15.1a done.'
+expect-wega: output contains 'Lektion 15.1a ist geschafft.'
 step: rm -rf C newpage lcount tee Linfo Xinfo
 
 == wega-morefiles

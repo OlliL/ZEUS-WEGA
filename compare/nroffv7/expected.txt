@@ -1,0 +1,2191 @@
+== chars (wega)
+step 0 nroffv7: exit=0
+~abab _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d _\x08w_\x08o_\x08r_\x08d_\x08s _\x08h_\x08e_\x08r_\x08e _\x08c_\x08o_\x08n_\x08t_\x08i_\x08n_\x08u_\x08o_\x08u_\x08s__\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e__\x08h_\x08e_\x08r_\x08e
+~.cc .c2 !  !br .c2 x\\y . hyphen a-b  ab  ab  a b  a     b  a\x1b9\x1b9b\x1b7  a\x1b8b
+~\x1b9__________  __________ a\x08_ a\x08b 72 abc72 line joined .eo 1560 .ec 1560
+ .ec % %n(.l .ec
+ 
+\ 61 lines more, as the 1 above over and over
+file 644 t.in as given
+== cond (wega)
+step 0 nroffv7: exit=0
+ one notzero same nroff odd yes more no more three between
+ 
+\ 64 lines more, as the 1 above over and over
+file 644 t.in as given
+== divert (wega)
+step 0 nroffv7: exit=0
+ 
+                               head
+ 
+ diverted line one                               diverted line two
+ size 80 408 diverted line one diverted line two appended  one two
+ input trap three filler text
+ 
+\ 18 lines more, as the 1 above over and over
+                              foot 1
+ 
+\ 4 lines more, as the 1 above over and over
+                               head
+ 
+ more filler text the end macro
+ 
+\ 20 lines more, as the 1 above over and over
+                              foot 2
+ 
+ 
+ 
+ 
+file 644 t.in as given
+== env (wega)
+step 0 nroffv7: exit=0
+      In  environment  one  the
+      line length is thirty and
+      the indent is five places
+      wide.
+ Back in environment zero with the old line length.
+ one two
+ 
+ 
+ 
+ after no space
+ 
+        numbered line
+      2 numbered line
+        not numbered
+        numbered line
+ a line with a margin character                                     |
+ 
+\ 23 lines more, as the 1 above over and over
+file 644 t.in as given
+== errors (wega)
+step 0 nroffv7: exit=2
+ -- stderr
+ can't open file nofile
+file 644 t.in as given
+== files (wega)
+step 0 nroffv7: exit=0
+ from the included file
+ before from the next file
+ 
+\ 63 lines more, as the 1 above over and over
+ -- stderr
+ a message to the terminal
+step 1 nroffv7: exit=0
+ from the included file
+ before from the next file
+ 
+\ 63 lines more, as the 1 above over and over
+ -- stderr
+ a message to the terminal
+step 2 nroffv7: exit=2
+ -- stderr
+ Cannot open nofile
+step 3 nroffv7: exit=0
+ from the included file
+ before from the next file
+ 
+\ 63 lines more, as the 1 above over and over
+ -- stderr
+ a message to the terminal
+file 644 inc.in as given
+file 644 next.in as given
+file 644 t.in as given
+== fill (wega)
+step 0 nroffv7: exit=0
+ This is a paragraph of text that is long enough to be filled over
+ more  than  one  output  line, so that the adjusting of the words
+ shows in the output of the program.
+ A break.
+ 
+ 
+                            centred one
+                            centred two
+ no fill
+    keeps   blanks
+ Not adjusted text that is again long enough to run over the end
+ of the line and so shows the ragged right margin.  Right adjusted
+    text that is again long enough to run over the end of the line
+   length of the page.  Centre adjusted text that is again long
+ enough to run over the end of the line length of the page.
+ 
+\ 50 lines more, as the 1 above over and over
+step 1 nroffv7: exit=0
+ This is a paragraph of text that is long enough to be filled over
+ more  than  one  output  line, so that the adjusting of the words
+ shows in the output of the program.
+ A break.
+ 
+ 
+                            centred one
+                            centred two
+ no fill
+    keeps   blanks
+ Not adjusted text that is again long enough to run over the end
+ of the line and so shows the ragged right margin.  Right adjusted
+    text that is again long enough to run over the end of the line
+   length of the page.  Centre adjusted text that is again long
+ enough to run over the end of the line length of the page.
+ 
+\ 50 lines more, as the 1 above over and over
+file 644 t.in as given
+== hyphen (wega)
+step 0 nroffv7: exit=0
+ representation
+ international   com-
+ munication   charac-
+ teristically  hyphe-
+ nation
+ extraordinary    ex-
+ traordinary extraor-
+ dinary
+ manuscript     manu-
+ script manuscript
+ representation
+ international
+ communication
+ establishment   con-
+ siderable   alterna-
+ tively
+ 
+\ 49 lines more, as the 1 above over and over
+file 644 t.in as given
+== macros (wega)
+step 0 nroffv7: exit=0
+ arg1=a arg2=b n=2 arg1=one two arg2=three n=3 arg1= arg2= n=0 ap-
+ pended  a  string  and more arg1=x arg2= n=1 appended 5 7 9 7 vii
+ VII G 007 22 4
+ 
+\ 62 lines more, as the 1 above over and over
+file 644 t.in as given
+== options (wega)
+step 0 nroffv7: exit=0
+ page 2 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+step 1 nroffv7: exit=0
+ page 1 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+ page 3 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+ page 4 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+step 2 nroffv7: exit=0
+ page 1 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+ page 2 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+step 3 nroffv7: exit=0
+ page 3 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+ page 4 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+step 4 nroffv7: exit=0
+ page 3 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+ page 4 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+step 5 nroffv7: exit=0
+ page 5 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+ page 6 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+ page 7 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+ page 8 reg 0
+ 
+\ 8 lines more, as the 1 above over and over
+step 6 nroffv7: exit=0
+ page 1 reg 7
+ 
+\ 8 lines more, as the 1 above over and over
+ page 2 reg 7
+ 
+\ 8 lines more, as the 1 above over and over
+ page 3 reg 7
+ 
+\ 8 lines more, as the 1 above over and over
+ page 4 reg 7
+ 
+\ 8 lines more, as the 1 above over and over
+step 7 nroffv7: exit=2
+ -- stderr
+ Cannot open /usr/lib/tmac/tmac.nofile
+file 644 t.in as given
+== page (wega)
+step 0 nroffv7: exit=0
+      A hanging paragraph that is filled to  a
+          line  length  of  forty and so takes
+          some lines of the page here.  Double
+ 
+          spaced  lines of text that take more
+ 
+          room on the short page and so  reach
+ 
+\ 12 lines more, as the 1 above over and over
+      left        centre       right
+          the next one soon enough.
+ 
+\ 17 lines more, as the 1 above over and over
+      page 7                     end
+          Last.
+ 
+\ 17 lines more, as the 1 above over and over
+file 644 t.in as given
+== page-list-long (wega)
+step 0 nroffv7: exit=253
+the case directory has the mode 0
+file 644 t.in as given
+== pm-loop (wega)
+step 0 nroffv7: exit=-999
+ timeout
+file 644 t.in as given
+== tabs (wega)
+step 0 nroffv7: exit=0
+ a         b         c         d
+ a        b         c          d
+ a........b
+ a--------b
+~left\x08\x08centre\x08\x08\x08right
+ 
+\ 60 lines more, as the 1 above over and over
+file 644 t.in as given
+== terminals (wega)
+step 0 nroffv7: exit=0
+~\x07Some text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold\x0d
+~words, a\x06\x0b\x0b\x0b\x0b\x061\x06
+ 
+ 
+ 
+~\x06 and b\x06
+ 
+ 
+ 
+~\x062\x06\x0b\x0b\x0b\x0b\x06 half lines.\x0d
+~a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d\x0d
+ 
+\ 62 lines more, as the 1 above over and over
+~\x07
+\ no newline
+step 1 nroffv7: exit=0
+~\x1b\x06Some text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and \x1bEbold\x0d
+~\x1bEwords, a\x1bH1\x1bh and b\x1bh2\x1bH half lines.\x0d
+~a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d\x0d
+ 
+\ 62 lines more, as the 1 above over and over
+~\x1b\x06
+\ no newline
+step 2 nroffv7: exit=0
+~\x1b4Some text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold\x0d
+~words, a\x1bD1\x1bU and b\x1bU2\x1bD half lines.\x0d
+~a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d\x0d
+ 
+\ 62 lines more, as the 1 above over and over
+~\x1b4
+\ no newline
+step 3 nroffv7: exit=0
+~\x07\x06
+ 
+~\x1b\x06Some text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold\x0d
+~\x06
+ 
+~\x1b\x06words, a\x06\x0b\x0b\x0b\x061\x06
+ 
+ 
+~\x06 and b\x06
+ 
+ 
+~\x062\x06\x0b\x0b\x0b\x06 half lines.\x0d
+~\x06
+ 
+~\x1b\x06a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d\x0d
+ 
+\ 83 lines more, as the 1 above over and over
+~\x07
+\ no newline
+step 4 nroffv7: exit=0
+~Some text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold
+ words, a1 and b2 half lines.
+~a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d
+ 
+\ 62 lines more, as the 1 above over and over
+step 5 nroffv7: exit=0
+~Some text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold
+ words, a1 and b2 half lines.
+~a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d
+ 
+\ 62 lines more, as the 1 above over and over
+step 6 nroffv7: exit=0
+~\x1bNSome text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold\x0d
+~words, a\x1b81\x1b9 and b\x1b92\x1b8 half lines.\x0d
+~a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d\x0d
+ 
+\ 62 lines more, as the 1 above over and over
+~\x1bN
+\ no newline
+step 7 nroffv7: exit=0
+~\x1bRSome text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold\x0d
+~words, a\x1bS1\x1bB and b\x1bB2\x1bS half lines.\x0d
+~a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d\x0d
+ 
+\ 62 lines more, as the 1 above over and over
+~\x1bR
+\ no newline
+step 8 nroffv7: exit=0
+~Some text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold
+~words, a\x1b81\x1b9 and b\x1b92\x1b8 half lines.
+~a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d
+ 
+\ 62 lines more, as the 1 above over and over
+step 9 nroffv7: exit=0
+~Some text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold
+~words, a\x1b81\x1b9 and b\x1b92\x1b8 half lines.
+~a       b       c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d
+ 
+\ 62 lines more, as the 1 above over and over
+step 10 nroffv7: exit=0
+~Some text with _\x08i_\x08t_\x08a_\x08l_\x08i_\x08c and bold
+~words, a\x1b81\x1b9 and b\x1b92\x1b8 half lines.
+~a	b	c _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d
+ 
+\ 62 lines more, as the 1 above over and over
+step 11 nroffv7: exit=0
+step 12 nroffv7: exit=255
+ -- stderr
+ Cannot open /usr/lib/termv7/tabnone
+file 644 t.in as given
+== tmac (wega)
+host 0: exit=0
+step 1 nroffv7: exit=0
+ 
+ 
+ TEST(1)                    Test Manual                    TEST(1)
+ 
+ 
+ NAME
+      test - a manual page
+ 
+ SYNOPSIS
+~     test [ _\x08f_\x08i_\x08l_\x08e ]
+ 
+ DESCRIPTION
+      A short text for the macros of the manual.
+ 
+\ 48 lines more, as the 1 above over and over
+                                                                 1
+ 
+ 
+ 
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /usr/lib/tmac/tmac.an
+ .\" an: small macros for a manual page, for the test cases of nroff and troff
+ .nr LM 5n
+ .nr PD 1v
+ .de TH
+ .ds ]T \\$1(\\$2)
+ .ds ]D \\$3
+ .wh 0 }H
+ .wh -1i }F
+ .ie n .ll 65n
+ .el .ll 6.5i
+ .in \\n(LMu
+ .ad b
+ ..
+ .de }H
+ 'sp .3i
+ .tl '\\*(]T'Test Manual'\\*(]T'
+ 'sp .3i
+ .ns
+ ..
+ .de }F
+ 'sp .3i
+ .tl '\\*(]D''%'
+ 'bp
+ ..
+ .de SH
+ .}X
+ .sp \\n(PDu
+ .ne 4
+ .ti 0
+ .ft B
+ \\$1 \\$2 \\$3 \\$4
+ .br
+ .ft R
+ .ns
+ ..
+ .de }X
+ .br
+ .ft R
+ .in \\n(LMu
+ .fi
+ ..
+ .de PP
+ .}X
+ .sp \\n(PDu
+ .ne 2
+ ..
+ .de TP
+ .br
+ .sp \\n(PDu
+ .in \\n(LMu+8n
+ .ti -8n
+ .it 1 }T
+ ..
+ .de }T
+ .br
+ ..
+ .de IP
+ .br
+ .sp \\n(PDu
+ .in \\n(LMu+8n
+ .ti -8n
+ .ta 8n
+ \\$1\t\c
+ ..
+ .de RS
+ .nr LM +5n
+ .in \\n(LMu
+ ..
+ .de RE
+ .nr LM -5n
+ .in \\n(LMu
+ ..
+ .de B
+ .ie \\n(.$ \fB\\$1 \\$2 \\$3 \\$4\fR
+ .el \{.ft B
+ .it 1 }R\}
+ ..
+ .de I
+ .ie \\n(.$ \fI\\$1 \\$2 \\$3 \\$4\fR
+ .el \{.ft I
+ .it 1 }R\}
+ ..
+ .de }R
+ .ft R
+ ..
+ .de BR
+ \fB\\$1\fR\\$2\fB\\$3\fR\\$4
+ ..
+ .de BI
+ \fB\\$1\fI\\$2\fB\\$3\fI\\$4\fR
+ ..
+ .de SM
+ \s-2\\$1\s0
+ ..
+== x-abort (wega)
+step 0 nroffv7: exit=0
+ -- stderr
+ the end
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-blocks (wega)
+step 0 nroffv7: exit=0
+ nroff
+ odd
+ not even
+ one
+ not zero
+ equal
+ not equal
+ quoted
+ special
+ then
+ else
+ inner else
+ more
+ d
+ e
+ 
+ 
+ 5
+ 5-1
+ 5-1-1
+ 5-1-1-1
+ 5-1-1-1-1
+ 5-1-1-1-1-1
+ 10 a b c 9 |
+ 0    |
+ 1 open   |
+ 
+\ 39 lines more, as the 1 above over and over
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-draw (wega)
+step 0 nroffv7: exit=0
+~____________________ .......... __________ ----------\x08\x08\x08\x08_____
+~a\x1b9\x1b9|\x08\x1b9\x1b9|\x08\x1b9\x1b9|b
+~c|\x08\x1b7|\x08\x1b7|\x1b7d
+~e\x1b9\x1b9|\x08\x1b9\x1b9|f
+ 
+~|\x08
+~|\x08
+~|\x08
+~|\x08
+ |x
+~\x1b7a\x08
+~b\x08
+~c\x1b7\x1b7 |\x08\x1b9\x1b9|\x08\x1b9\x1b9|\x1b7 x\x08
+~e\x08' a\x08b\x08c\x08d\x08e\x08f\x08g\x08h o\x08o
+~a\x08b []\x08\x08x
+~abcd\x08\x08\x08X   y\x08z           w            v
+~ a\x1b8b\x1b9c a\x1b9\x1b9b\x1b7c\x1b9\x1b9\x1b9\x1b9\x1b9\x1b9\x1b9\x1b9\x1b9\x1b9\x1b9\x1b9 d
+~\x1b7\x1b7\x1b7\x1b7\x1b7extra before
+ 
+ 72 24 0 24
+ 24 joined'`-_\.xconcealed
+~ \x1b8c\x1b9 \x1b8r\x1b9 \x0eA\x0f \x0eZ\x0f 1/2 - o\x08+ |\x08- fi ff
+ small x big 12a 9y
+~bold _\x08i_\x08t_\x08a_\x08l none x b
+    g
+ 
+\ 46 lines more, as the 1 above over and over
+step 1 nroffv7: exit=0
+~____________________ .......... __________ ----------\x08\x08\x08\x08_____
+ a
+~ |\x08
+~ |\x08
+  |b
+~c|\x08\x1b7|\x08\x1b7|\x1b7d
+ e
+~ |\x08
+  |f
+ 
+~|\x08
+~|\x08
+~|\x08
+~|\x08
+ |x
+~\x1b7a\x08
+~b\x08
+~c\x1b7\x1b7 |\x08
+~  |\x08
+~  |\x1b7 x\x08
+~e\x08' a\x08b\x08c\x08d\x08e\x08f\x08g\x08h o\x08o
+~a\x08b []\x08\x08x
+~abcd\x08\x08\x08X   y\x08z           w            v
+  abc a
+~      b\x1b7c
+ 
+\ 4 lines more, as the 1 above over and over
+          d
+~\x1b7\x1b7\x1b7\x1b7\x1b7extra before
+ 
+ 72 24 0 24
+ 24 joined'`-_\.xconcealed
+~ c\x08O r\x08O    - o\x08+  fi ff
+ small x big 12a 9y
+~bold _\x08i_\x08t_\x08a_\x08l none x b
+    g
+ 
+\ 46 lines more, as the 1 above over and over
+step 2 nroffv7: exit=0
+~\x07____________________ ..........	__________ ----------\x08\x08\x08\x08_____\x0d
+~a\x06
+ 
+ 
+ 
+~\x06\x06
+ 
+ 
+ 
+~\x06|\x08\x06
+ 
+ 
+ 
+\ 12 lines more, as the 8 above over and over
+~\x06|b\x0d
+~c|\x08\x0b|\x08\x0b|\x0bd\x0d
+~e\x06
+ 
+ 
+ 
+~\x06\x06
+ 
+ 
+ 
+~\x06|\x08\x06
+ 
+ 
+ 
+~\x06\x06
+ 
+ 
+ 
+~\x06|f\x0d
+ 
+~|\x08
+~|\x08
+~|\x08
+~|\x08
+~|x\x0d
+~\x0ba\x08
+~b\x08
+~c\x0b\x0b |\x08\x06
+ 
+ 
+ 
+~\x06\x06
+ 
+ 
+ 
+~\x06|\x08\x06
+ 
+ 
+ 
+~\x06\x06
+ 
+ 
+ 
+~\x06|\x0b x\x08\x0d
+~e\x08' a\x08b\x08c\x08d\x08e\x08f\x08g\x08h o\x08o\x0d
+~a\x08b []\x08\x08x\x0d
+~abcd\x08\x08\x08X   y\x08z		 w	      v\x0d
+~ a\x06\x0b\x0b\x0b\x0b\x06b\x06
+ 
+ 
+ 
+~\x06c a\x06
+ 
+ 
+ 
+~\x06\x06
+ 
+ 
+ 
+~\x06b\x0bc\x06
+ 
+ 
+ 
+~\x06\x06
+ 
+ 
+ 
+\ 40 lines more, as the 4 above over and over
+~\x06 d\x0d
+~\x0b\x0b\x0b\x0b\x0bextra before\x0d
+ 
+~72 24 0	24\x0d
+~24 joined'`-_\\.xconcealed\x0d
+~ c\x08O r\x08O \x06\x08c  (\x08\x1b\x06  \x06O
+ 
+~\x08-  -\x08\x0b\x0b\x1b\x06  1/2 - o\x08+ |\x08- fi ff\x0d
+~small x	big 12a	9y\x0d
+~bold _\x08i_\x08t_\x08a_\x08l none x b\x0d
+~   g\x0d
+ 
+\ 46 lines more, as the 1 above over and over
+~\x07
+\ no newline
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-fields (wega)
+step 0 nroffv7: exit=0
+ left           right           centred       rightx
+ one    two     three
+~no pad\{  *17}a too long field that does not fit into the width of the tab stop at all\{\x08\x08*26}\x08x
+ open           field
+ left           right
+ #off@#
+ a         b    c   d         e          f       g
+~          right\x08\x08\x08\x08\x08\x08\x08centred text         x
+ ab
+ a*******b*******c
+ a       b
+ abc
+ ab
+ 1         2         3         4         5         6         7         8         9         10
+ a    b
+ 
+\ 50 lines more, as the 1 above over and over
+step 1 nroffv7: exit=0
+ left           right           centred       rightx
+ one    two     three
+~no pad\{  *17}a too long field that does not fit into the width of the tab stop at all\{\x08\x08*26}\x08x
+ open           field
+ left           right
+ #off@#
+ a         b    c   d         e          f       g
+~          right\x08\x08\x08\x08\x08\x08\x08centred text         x
+ ab
+ a*******b*******c
+ a       b
+ abc
+ ab
+ 1         2         3         4         5         6         7         8         9         10
+ a    b
+ 
+\ 50 lines more, as the 1 above over and over
+step 2 nroffv7: exit=0
+~\x07left	       right	       centred	     rightx\x0d
+~one    \x06   \x1b\x06two    \x06   \x1b\x06three\x0d
+~no pad					a too long field that does not fit into	the width of the tab stop at all\{\x08\x08*26}\x08x\x0d
+~open	       field\x0d
+~left	       right\x0d
+~#off@#\x0d
+~a	  b    c   d	     \x06   \x1b\x06e         \x06   \x1b\x06f	 g\x0d
+~	  right\x08\x08\x08\x08\x08\x08\x08centred	text	     \x06   \x1b\x06x\x0d
+~ab\x0d
+~a*******b*******c\x0d
+~a	b\x0d
+~abc\x0d
+~ab\x0d
+~1	  2	    3	      4		5	  6	    7	      8		9	  10\x0d
+~a    b\x0d
+ 
+\ 50 lines more, as the 1 above over and over
+~\x07
+\ no newline
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-fonts (wega)
+step 0 nroffv7: exit=0
+~\x1b8bold text fi ff fl ffi ffl back three twelve huge word space wide
+~\x1b8constant  spacing emboldened \x0eA\x0f\x0eB\x0f fi ff fl ffi ffl fi ff fl ffi ffl
+~\x1b8fi ff fl ffi ffl small by fz _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d _\x08o_\x08n_\x08e _\x08t_\x08w_\x08o _\x08w_\x08i_\x08t_\x08h  _\x08b_\x08o_\x08l_\x08d  three
+~\x1b8_\x08c_\x08o_\x08n_\x08t_\x08i_\x08n_\x08u_\x08o_\x08u_\x08s__\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e__\x08h_\x08e_\x08r_\x08e _\x08t_\x08w_\x08o _\x08o_\x08n_\x08e none
+ 
+\ 63 lines more, as the 1 above over and over
+step 1 nroffv7: exit=0
+ bold text fi ff fl ffi ffl back three twelve huge word space wide
+ constant spacing emboldened  fi ff fl ffi ffl fi ff fl ffi ffl fi
+~ff fl ffi ffl small by fz _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d  _\x08o_\x08n_\x08e  _\x08t_\x08w_\x08o  _\x08w_\x08i_\x08t_\x08h  _\x08b_\x08o_\x08l_\x08d  three
+~_\x08c_\x08o_\x08n_\x08t_\x08i_\x08n_\x08u_\x08o_\x08u_\x08s__\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e__\x08h_\x08e_\x08r_\x08e _\x08t_\x08w_\x08o _\x08o_\x08n_\x08e none
+ 
+\ 61 lines more, as the 1 above over and over
+step 2 nroffv7: exit=0
+~\x07\x06\x0b\x0b\x0b\x0b\x06\x06\x0b\x0b\x0b\x1b\x06bold text fi ff	fl ffi ffl back	three twelve huge word space wide\x0d
+~\x06\x0b\x0b\x0b\x0b\x06\x06\x0b\x0b\x0b\x1b\x06constant  spacing emboldened \x06\x08c  (\x08\x1b\x06 \x06B\x08\x08
+ 
+~|  \x0b\x0b\x1b\x06 	fi ff fl ffi ffl fi ff fl ffi ffl\x0d
+~\x06\x0b\x0b\x0b\x0b\x06\x06\x0b\x0b\x0b\x1b\x06fi ff fl ffi ffl small by fz _\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e_\x08d	_\x08o_\x08n_\x08e _\x08t_\x08w_\x08o	_\x08w_\x08i_\x08t_\x08h  _\x08b_\x08o_\x08l_\x08d  three\x0d
+~\x06\x0b\x0b\x0b\x0b\x06\x06\x0b\x0b\x0b\x1b\x06_\x08c_\x08o_\x08n_\x08t_\x08i_\x08n_\x08u_\x08o_\x08u_\x08s__\x08u_\x08n_\x08d_\x08e_\x08r_\x08l_\x08i_\x08n_\x08e__\x08h_\x08e_\x08r_\x08e _\x08t_\x08w_\x08o _\x08o_\x08n_\x08e none\x0d
+ 
+\ 64 lines more, as the 1 above over and over
+~\x06
+ 
+ 
+ 
+~\x06\x07
+\ no newline
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-input (wega)
+step 0 nroffv7: exit=2
+ included text
+ 
+\ 64 lines more, as the 1 above over and over
+ -- stderr
+ a message
+ 
+ can't open file nofile
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-limits (wega)
+step 0 nroffv7: exit=0
+ wordwordwordwordwordwordwordwordwordwordwordwordwordwordwordword-
+ wordwordwordwordwordwordwordwordwordwordwordwordwordwordwordword-
+ wordwordwordwordwordwordwordwordwordword<=
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<=
+~\{long line *67}long lin
+ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy<=
+ 
+\ 7 lines more, as the 1 above over and over
+ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+\ 8 lines more, as the 1 above over and over
+ 
+\ 42 lines more, as the 1 above over and over
+ -- stderr
+ Word overflow.
+ Word overflow.
+ Line overflow.
+ Word overflow.
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-limits-2 (wega)
+host 0: exit=0
+step 1 nroffv7: exit=0
+ x
+ 
+\ 64 lines more, as the 1 above over and over
+ -- stderr
+ Exception word list full.
+step 2 nroffv7: exit=0
+ abc
+ 
+\ 64 lines more, as the 1 above over and over
+ -- stderr
+ Zero field width.
+ Zero field width.
+step 3 nroffv7: exit=2
+ -- stderr
+ Cannot divert.
+file 644 di.in as given
+file 644 fc.in as given
+file 644 hw.in
+ .hw wo-rd0 wo-rd1 wo-rd2 wo-rd3 wo-rd4 wo-rd5 wo-rd6 wo-rd7 wo-rd8 wo-rd9 wo-rd10 wo-rd11 wo-rd12 wo-rd13 wo-rd14 wo-rd15 wo-rd16 wo-rd17 wo-rd18 wo-rd19 wo-rd20 wo-rd21 wo-rd22 wo-rd23 wo-rd24 wo-rd25 wo-rd26 wo-rd27 wo-rd28 wo-rd29 wo-rd30 wo-rd31 wo-rd32 wo-rd33 wo-rd34 wo-rd35 wo-rd36 wo-rd37 wo-rd38 wo-rd39 wo-rd40 wo-rd41 wo-rd42 wo-rd43 wo-rd44 wo-rd45 wo-rd46 wo-rd47 wo-rd48 wo-rd49 wo-rd50 wo-rd51 wo-rd52 wo-rd53 wo-rd54 wo-rd55 wo-rd56 wo-rd57 wo-rd58 wo-rd59 wo-rd60 wo-rd61 wo-rd62 wo-rd63 wo-rd64 wo-rd65 wo-rd66 wo-rd67 wo-rd68 wo-rd69 wo-rd70 wo-rd71 wo-rd72 wo-rd73 wo-rd74 wo-rd75 wo-rd76 wo-rd77 wo-rd78 wo-rd79 wo-rd80 wo-rd81 wo-rd82 wo-rd83 wo-rd84 wo-rd85 wo-rd86 wo-rd87 wo-rd88 wo-rd89 wo-rd90 wo-rd91 wo-rd92 wo-rd93 wo-rd94 wo-rd95 wo-rd96 wo-rd97 wo-rd98 wo-rd99 wo-rd100 wo-rd101 wo-rd102 wo-rd103 wo-rd104 wo-rd105 wo-rd106 wo-rd107 wo-rd108 wo-rd109 wo-rd110 wo-rd111 wo-rd112 wo-rd113 wo-rd114 wo-rd115 wo-rd116 wo-rd117 wo-rd118 wo-rd119 wo-rd120 wo-rd121 wo-rd122 wo-rd123 wo-rd124 wo-rd125 wo-rd126 wo-rd127 wo-rd128 wo-rd129 wo-rd130 wo-rd131 wo-rd132 wo-rd133 wo-rd134 wo-rd135 wo-rd136 wo-rd137 wo-rd138 wo-rd139 wo-rd140 wo-rd141 wo-rd142 wo-rd143 wo-rd144 wo-rd145 wo-rd146 wo-rd147 wo-rd148 wo-rd149 wo-rd150 wo-rd151 wo-rd152 wo-rd153 wo-rd154 wo-rd155 wo-rd156 wo-rd157 wo-rd158 wo-rd159 wo-rd160 wo-rd161 wo-rd162 wo-rd163 wo-rd164 wo-rd165 wo-rd166 wo-rd167 wo-rd168 wo-rd169 wo-rd170 wo-rd171 wo-rd172 wo-rd173 wo-rd174 wo-rd175 wo-rd176 wo-rd177 wo-rd178 wo-rd179 wo-rd180 wo-rd181 wo-rd182 wo-rd183 wo-rd184 wo-rd185 wo-rd186 wo-rd187 wo-rd188 wo-rd189 wo-rd190 wo-rd191 wo-rd192 wo-rd193 wo-rd194 wo-rd195 wo-rd196 wo-rd197 wo-rd198 wo-rd199
+ x
+== x-manynames (wega)
+step 0 nroffv7: exit=4
+ -- stderr
+ Too many string/macro names.
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-names (wega)
+step 0 nroffv7: exit=32
+ first second one two w threew
+ .br is te t one two \*(ab @*(ab \*(ab one two  abab  a b  e ample
+ hyphenation
+ e ample
+ internation-
+ al   charac-
+ teristics
+ responsibil-
+ ity  e ample
+ hyphenation
+ internation-
+ al   charac-
+ teristics
+ responsibil-
+ ity  charac-
+\ 8 lines more, as the 3 above over and over
+ ity
+ characteristics
+ responsibility
+ character-
+ istics   in-
+ ternational
+ supercali-
+ fragilistic
+ characteristics
+ in two
+ 
+\ 32 lines more, as the 1 above over and over
+ -- stderr
+ Cannot do ev.
+step 1 nroffv7: exit=32
+ first second one two w threew
+ .br is te t one two \*(ab @*(ab \*(ab one two  abab  a b  e ample
+ hyphenation
+ e ample
+ internation-
+ al   charac-
+ teristics
+ responsibil-
+ ity  e ample
+ hyphenation
+ internation-
+ al   charac-
+ teristics
+ responsibil-
+ ity  charac-
+\ 8 lines more, as the 3 above over and over
+ ity
+ characteristics
+ responsibility
+ character-
+ istics   in-
+ ternational
+ supercali-
+ fragilistic
+ characteristics
+ in two
+ 
+\ 32 lines more, as the 1 above over and over
+ -- stderr
+ Cannot do ev.
+step 2 nroffv7: exit=32
+~\x07first second one two w threew\x0d
+~.br is te t one	two \\*(ab @*(ab	\\*(ab one two  abab  a b  e ample\x0d
+~hyphenation\x0d
+~e ample\x0d
+~internation-\x0d
+~al   charac-\x0d
+~teristics\x0d
+~responsibil-\x0d
+~ity  e ample\x0d
+~hyphenation\x0d
+~internation-\x0d
+~al   charac-\x0d
+~teristics\x0d
+~responsibil-\x0d
+~ity  charac-\x0d
+\ 8 lines more, as the 3 above over and over
+~ity\x0d
+~characteristics\x0d
+~responsibility\x0d
+~character-\x0d
+~istics	 in-\x0d
+~ternational\x0d
+~supercali-\x0d
+~fragilistic\x0d
+~characteristics\x0d
+~in two\x0d
+ 
+\ 32 lines more, as the 1 above over and over
+~\x07-- stderr
+ Cannot do ev.
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-next (wega)
+step 0 nroffv7: exit=0
+ text included text
+ 
+\ 64 lines more, as the 1 above over and over
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-numbers (wega)
+step 0 nroffv7: exit=0
+ 5 7 9 7 10 40 1560 0 0 2640 2640 | 1 24 0 20 2 1 0 1 0 0 24 0 0 0 -24 185 1
+ vii ga
+ VII ga
+ MCMXCIV
+ MMMCMXCIX
+ MW
+ mw
+ ewv ga
+ aa
+ aaa
+ AAA ga
+ ZX
+ 0
+ 000 ga
+ -10617
+ -10617 ga g(zz 0
+ 5
+ 80
+ 14
+ 1
+ 0
+ 1
+ 0
+ 1
+ 1
+ 0
+ 1
+ -1
+ 264
+ 360
+ 0
+ 0
+ 7
+ 10
+ 0
+ -7937
+ -7937
+ 0
+ 1520 0 0 0 0 0 0 1 456
+ 
+\ 26 lines more, as the 1 above over and over
+ -- stderr
+ Divide by zero.
+step 1 nroffv7: exit=0
+ 5 7 9 7 10 40 1560 0 0 2640 2640 | 1 24 1 40 2 1 0 1 0 0 24 0 0 0 -24 185 1
+ vii ga
+ VII ga
+ MCMXCIV
+ MMMCMXCIX
+ MW
+ mw
+ ewv ga
+ aa
+ aaa
+ AAA ga
+ ZX
+ 0
+ 000 ga
+ -10617
+ -10617 ga g(zz 0
+ 5
+ 80
+ 14
+ 1
+ 0
+ 1
+ 0
+ 1
+ 1
+ 0
+ 1
+ -1
+ 264
+ 360
+ 0
+ 0
+ 7
+ 10
+ 0
+ -7937
+ -7937
+ 0
+ 1520 0 0 0 0 0 0 1 456
+ 
+\ 26 lines more, as the 1 above over and over
+ -- stderr
+ Divide by zero.
+step 2 nroffv7: exit=0
+~\x075 7 9 7	10 40 1560 0 0 2640 2640 | 1 4 1 5 2 1 0 1 0 0 24 0 0 0	24 185 1\x0d
+~vii ga\x0d
+~VII ga\x0d
+~MCMXCIV\x0d
+~MMMCMXCIX\x0d
+~MW\x0d
+~mw\x0d
+~ewv ga\x0d
+~aa\x0d
+~aaa\x0d
+~AAA ga\x0d
+~ZX\x0d
+~0\x0d
+~000 ga\x0d
+~-10617\x0d
+~-10617 ga g(zz 0\x0d
+~5\x0d
+~80\x0d
+~14\x0d
+~1\x0d
+~0\x0d
+~1\x0d
+~0\x0d
+~1\x0d
+~1\x0d
+~0\x0d
+~1\x0d
+~-1\x0d
+~264\x0d
+~360\x0d
+~0\x0d
+~0\x0d
+~7\x0d
+~10\x0d
+~0\x0d
+~-7937\x0d
+~-7937\x0d
+~0\x0d
+~1520 0 0 0 0 0 0 1 456\x0d
+ 
+\ 26 lines more, as the 1 above over and over
+~\x07-- stderr
+ Divide by zero.
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-options (wega)
+step 0 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 1 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 2 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 3 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 4 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 5 nroffv7: exit=0
+ 5 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 5 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 6 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 7 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 8 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 9 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+step 10 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 11 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+step 12 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+step 13 nroffv7: exit=0
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 14 nroffv7: exit=0
+step 15 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+step 16 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 17 nroffv7: exit=253
+the case directory has the mode 0
+step 18 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 19 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 20 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 21 nroffv7: exit=0
+step 22 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 23 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 24 nroffv7: exit=255
+ -- stderr
+ Cannot open /usr/lib/termv7/tabnone
+step 25 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 26 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 27 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 28 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 29 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 30 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 31 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 32 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 33 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 34 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 35 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 36 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 37 nroffv7: exit=2
+ -- stderr
+ Cannot open /usr/lib/tmac/tmac.none
+step 38 nroffv7: exit=2
+ -- stderr
+ Cannot open /usr/lib/tmac/tmac.
+step 39 nroffv7: exit=255
+ -- stderr
+ Cannot open xxxxxxxxxxxxx
+host 40: exit=0
+step 41 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 42 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 43 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 44 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 45 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 46 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 47 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+step 48 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+step 49 nroffv7: exit=0
+ 2 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 2 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 50 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 51 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+\ 66 lines more, as the 66 above over and over
+step 52 nroffv7: exit=2
+ -- stderr
+ Cannot open nofile
+step 53 nroffv7: exit=0
+ 0 0 x
+ 
+\ 64 lines more, as the 1 above over and over
+ page two bold
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 0 0 x
+ 
+\ 63 lines more, as the 1 above over and over
+ page two bold
+ 
+\ 64 lines more, as the 1 above over and over
+ three
+ 
+\ 64 lines more, as the 1 above over and over
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /usr/lib/tmac/tmac.an
+ .\" an: small macros for a manual page, for the test cases of nroff and troff
+ .nr LM 5n
+ .nr PD 1v
+ .de TH
+ .ds ]T \\$1(\\$2)
+ .ds ]D \\$3
+ .wh 0 }H
+ .wh -1i }F
+ .ie n .ll 65n
+ .el .ll 6.5i
+ .in \\n(LMu
+ .ad b
+ ..
+ .de }H
+ 'sp .3i
+ .tl '\\*(]T'Test Manual'\\*(]T'
+ 'sp .3i
+ .ns
+ ..
+ .de }F
+ 'sp .3i
+ .tl '\\*(]D''%'
+ 'bp
+ ..
+ .de SH
+ .}X
+ .sp \\n(PDu
+ .ne 4
+ .ti 0
+ .ft B
+ \\$1 \\$2 \\$3 \\$4
+ .br
+ .ft R
+ .ns
+ ..
+ .de }X
+ .br
+ .ft R
+ .in \\n(LMu
+ .fi
+ ..
+ .de PP
+ .}X
+ .sp \\n(PDu
+ .ne 2
+ ..
+ .de TP
+ .br
+ .sp \\n(PDu
+ .in \\n(LMu+8n
+ .ti -8n
+ .it 1 }T
+ ..
+ .de }T
+ .br
+ ..
+ .de IP
+ .br
+ .sp \\n(PDu
+ .in \\n(LMu+8n
+ .ti -8n
+ .ta 8n
+ \\$1\t\c
+ ..
+ .de RS
+ .nr LM +5n
+ .in \\n(LMu
+ ..
+ .de RE
+ .nr LM -5n
+ .in \\n(LMu
+ ..
+ .de B
+ .ie \\n(.$ \fB\\$1 \\$2 \\$3 \\$4\fR
+ .el \{.ft B
+ .it 1 }R\}
+ ..
+ .de I
+ .ie \\n(.$ \fI\\$1 \\$2 \\$3 \\$4\fR
+ .el \{.ft I
+ .it 1 }R\}
+ ..
+ .de }R
+ .ft R
+ ..
+ .de BR
+ \fB\\$1\fR\\$2\fB\\$3\fR\\$4
+ ..
+ .de BI
+ \fB\\$1\fI\\$2\fB\\$3\fI\\$4\fR
+ ..
+ .de SM
+ \s-2\\$1\s0
+ ..
+== x-pipe (wega)
+step 0 nroffv7: exit=0
+ text
+ 
+\ 64 lines more, as the 1 above over and over
+ -- stderr
+ Pipe not created.
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-pipe2 (wega)
+step 0 nroffv7: exit=0
+ text
+ more
+ 
+\ 63 lines more, as the 1 above over and over
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-pm (wega)
+step 0 nroffv7: exit=0
+ left                            1                           right
+ a                               %                               b
+ 
+ 
+ a       b
+ 
+\ 60 lines more, as the 1 above over and over
+ -- stderr
+ 0
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-restricted (wega)
+step 0 nroffv7: exit=0
+         The quick brown fox jumps over the lazy dog and runs away
+      from  the  angry  farmer  who  sleeps under an old tree. The
+      quick brown fox jumps over the lazy dog and runs  away  from
+      the angry farmer who sleeps under an old tree.
+ The quick brown fox jumps over the lazy dog and  runs  away  from
+      the angry farmer who sleeps under an old tree.
+ The
+ quick
+ brown
+ fox
+ jumps
+ over
+ the
+ lazy
+ dog
+ and
+ runs
+ away
+ from
+ the
+ angry
+ farm-
+ er
+ who
+ sleeps
+ under
+ an
+ old
+ tree.
+ The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the an-
+~left part\x08\x08\x08\x08the centre\x08\x08\x08\x08\x08right part
+ gry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree.
+                                                 one
+                                                 two
+                                                three
+                                                 four
+ a.  b!  c?  d.) e.
+  leading blank
+    three
+ 
+ empty above
+~\x1b7\x1b7\x1b7
+ 
+\ 4 lines more, as the 1 above over and over
+~\{\x1b7*44}
+ 
+\ 130 lines more, as the 1 above over and over
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-sizes (wega)
+step 0 nroffv7: exit=0
+~underlined one two .literal 'literal .one text small by fz \x0eA\x0f bold
+ text small
+ 
+\ 63 lines more, as the 1 above over and over
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-traps (wega)
+step 0 nroffv7: exit=0
+ 
+ head                            1                              40
+ 
+ line one line two [trap at 120 next 280]
+ line three a
+ b
+~\x1b7\x1b7c
+~\x1b7\x1b7
+ 
+ no space held it
+ 
+ 
+        The quick brown fox jumps over the lazy dog and  runs  away  from
+    2   the  angry  farmer  who sleeps under an old tree. The quick brown
+        fox [trap at 400 next 640]
+    4   jumps over the lazy dog and runs away from the angry  farmer  who
+        sleeps under an old tree. The quick brown fox jumps over the lazy
+    6   dog and runs away from the angry farmer who sleeps under  an  old
+        tree.  The  quick brown fox jumps over the lazy dog and runs away
+        from the angry farmer who sleeps under an  old  tree.  The  quick
+        brown  fox  jumps  over the lazy dog and runs away from the angry
+        farmer who sleeps under an old tree. The quick  brown  fox  jumps
+   14   over  the lazy dog and runs away from the angry farmer who sleeps
+ under an old tree. The quick brown fox jumps over  the  lazy  dog  |
+ and runs away from the angry farmer who sleeps under an old tree.  |
+ The quick brown fox jumps over the lazy dog and  runs  away  from  |
+ the  angry  farmer  who sleeps under an old tree. The quick brown  -
+ fox jumps over the lazy dog and runs away from the  angry  farmer  -
+ who sleeps under an old tree. diverted one
+ diverted two
+ [trap at 960 next 32767]
+ diverted three
+ 
+ 
+ 
+ head                            2                              40
+ 
+ 160 1008
+ 
+\ 20 lines more, as the 1 above over and over
+ 1000                          - 2 -                          foot
+ 
+\ 4 lines more, as the 1 above over and over
+ head                            7                              40
+ 
+\ 22 lines more, as the 1 above over and over
+ 1000                          - 7 -                          foot
+ 
+\ 4 lines more, as the 1 above over and over
+ head                            9                              40
+ 
+\ 22 lines more, as the 1 above over and over
+ 1000                          - 9 -                          foot
+ 
+\ 4 lines more, as the 1 above over and over
+ head                           10                              40
+ 
+\ 22 lines more, as the 1 above over and over
+ 1000                         - 10 -                          foot
+ 
+\ 4 lines more, as the 1 above over and over
+ head                           11                              40
+ 
+ the end macro
+ 
+\ 56 lines more, as the 1 above over and over
+ 2440                         - 11 -                          foot
+ 
+ 
+ 
+ 
+step 1 nroffv7: exit=0
+ 
+ head                            1                              40
+ 
+ line one line two [trap at 120 next 280]
+ line three a
+ b
+~\x1b7\x1b7c
+~\x1b7\x1b7
+ 
+ no space held it
+ 
+ 
+        The quick brown fox jumps over the lazy dog and  runs  away  from
+    2   the  angry  farmer  who sleeps under an old tree. The quick brown
+        fox [trap at 400 next 640]
+    4   jumps over the lazy dog and runs away from the angry  farmer  who
+        sleeps under an old tree. The quick brown fox jumps over the lazy
+    6   dog and runs away from the angry farmer who sleeps under  an  old
+        tree.  The  quick brown fox jumps over the lazy dog and runs away
+        from the angry farmer who sleeps under an  old  tree.  The  quick
+        brown  fox  jumps  over the lazy dog and runs away from the angry
+        farmer who sleeps under an old tree. The quick  brown  fox  jumps
+   14   over  the lazy dog and runs away from the angry farmer who sleeps
+ under an old tree. The quick brown fox jumps over  the  lazy  dog  |
+ and runs away from the angry farmer who sleeps under an old tree.  |
+ The quick brown fox jumps over the lazy dog and  runs  away  from  |
+ the  angry  farmer  who sleeps under an old tree. The quick brown  -
+ fox jumps over the lazy dog and runs away from the  angry  farmer  -
+ who sleeps under an old tree. diverted one
+ diverted two
+ [trap at 960 next 32767]
+ diverted three
+ 
+ 
+ 
+ head                            2                              40
+ 
+ 160 1008
+ 
+\ 20 lines more, as the 1 above over and over
+ 1000                          - 2 -                          foot
+ 
+\ 4 lines more, as the 1 above over and over
+ head                            7                              40
+ 
+\ 22 lines more, as the 1 above over and over
+ 1000                          - 7 -                          foot
+ 
+\ 4 lines more, as the 1 above over and over
+ head                            9                              40
+ 
+\ 22 lines more, as the 1 above over and over
+ 1000                          - 9 -                          foot
+ 
+\ 4 lines more, as the 1 above over and over
+ head                           10                              40
+ 
+\ 22 lines more, as the 1 above over and over
+ 1000                         - 10 -                          foot
+ 
+\ 4 lines more, as the 1 above over and over
+ head                           11                              40
+ 
+ the end macro
+ 
+\ 56 lines more, as the 1 above over and over
+ 2440                         - 11 -                          foot
+ 
+ 
+ 
+ 
+step 2 nroffv7: exit=0
+~\x07
+~head				1			       40\x0d
+ 
+~line one line two [trap	at 120 next 280]\x0d
+~line three a\x0d
+~b\x0d
+~\x0b\x0bc\x0d
+~\x0b\x0b
+ 
+~no space held it\x0d
+ 
+ 
+~       The quick brown fox jumps over the lazy dog and	runs  away  from\x0d
+~   2   the  angry  farmer  who sleeps under an old tree. The quick brown\x0d
+~       fox [trap at 400	next 640]\x0d
+~   4   jumps over the lazy dog and runs	away from the angry  farmer  who\x0d
+~       sleeps under an old tree. The quick brown fox jumps over	the lazy\x0d
+~   6   dog and runs away from the angry	farmer who sleeps under	 an  old\x0d
+~       tree.  The  quick brown fox jumps over the lazy dog and runs away\x0d
+~       from the	angry farmer who sleeps	under an  old  tree.  The  quick\x0d
+~       brown  fox  jumps  over the lazy	dog and	runs away from the angry\x0d
+~       farmer who sleeps under an old tree. The	quick  brown  fox  jumps\x0d
+~  14   over  the lazy dog and runs away	from the angry farmer who sleeps\x0d
+~under an old tree. The quick brown fox jumps over  the	lazy  dog  |\x0d
+~and runs away from the angry farmer who	sleeps under an	old tree.  |\x0d
+~The quick brown	fox jumps over the lazy	dog and	 runs  away  from  |\x0d
+~the  angry  farmer  who	sleeps under an	old tree. The quick brown  -\x0d
+~fox jumps over the lazy	dog and	runs away from the  angry  farmer  -\x0d
+~who sleeps under an old	tree. diverted one\x0d
+~diverted two\x0d
+~[trap at 960 next 32767]\x0d
+~diverted three\x0d
+ 
+ 
+ 
+~head				2			       40\x0d
+ 
+~160 1008\x0d
+ 
+\ 20 lines more, as the 1 above over and over
+~1000			      -	2 -			     foot\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~head				7			       40\x0d
+ 
+\ 22 lines more, as the 1 above over and over
+~1000			      -	7 -			     foot\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~head				9			       40\x0d
+ 
+\ 22 lines more, as the 1 above over and over
+~1000			      -	9 -			     foot\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~head			       \x06   \x1b\x0610                             \x06   \x1b\x0640\x0d
+ 
+\ 22 lines more, as the 1 above over and over
+~1000			     \x06   \x1b\x06- 10 -                         \x06   \x1b\x06foot\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~head			       \x06   \x1b\x0611                             \x06   \x1b\x0640\x0d
+ 
+~the end	macro\x0d
+ 
+\ 56 lines more, as the 1 above over and over
+~2440			     \x06   \x1b\x06- 11 -                         \x06   \x1b\x06foot\x0d
+ 
+ 
+ 
+ 
+~\x07
+\ no newline
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given
+== x-unix (wega)
+step 0 nroffv7: exit=2
+ included text
+ .br
+ 
+\ 65 lines more, as the 1 above over and over
+ -- stderr
+ can't open file nofile
+file 644 answer as given
+file 644 inc.in as given
+file 644 t.in as given

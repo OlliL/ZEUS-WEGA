@@ -7,15 +7,16 @@
  * when its parent ends, it ends with the signal it stopped for, as in the kernel.
  *
  * The user block (requests 3, 6) is made for each request: the registers (struct state, u_state points to it), the floating
- * point state, the ids, the sizes, the handlers; the rest is 0. The offsets are those of host/tools/kernel_layout.json,
- * with the kernel of 3.21 (ZEUS, WEGA) those of kernel_layout.zeus.json (NOFILE is 40 there: what stands behind u_ofile lies 100 bytes higher; USIZE 12, UBASE 0x3E00F400). The high byte of the
+ * point state, the ids, the sizes, the handlers; the rest is 0. The offsets are those of ulayout.h, measured by host/tools/mklayout.py (with the
+ * kernel of WEGA 3.1 what stands behind u_ofile lies 100 bytes lower: NOFILE is 20 there; USIZE 10, UBASE 0x3E00F600). The high byte of the
  * FCW is that of a user program with the interrupts on (a guess), bit 1 (TRPBIT) is set behind a trap.
  * Not as in the kernel: no limit of a text that another process uses, no core file (status 0200), SIGKILL does not stop. */
 #include "wega.h"
+#include "ulayout.h"
 
-#define U_MAX 3072
-#define U_SIZE (kernel_321() ? 3072 : 2560)	/* USIZE clicks */
-#define U_AREA (kernel_321() ? 0x3E00F400UL : 0x3E00F600UL)	/* its place in the kernel */
+#define U_MAX (UL_USIZE * 256)
+#define U_SIZE (kernel_321() ? U_MAX : 2560)	/* USIZE clicks */
+#define U_AREA (kernel_321() ? UL_UBASE : 0x3E00F600UL)	/* its place in the kernel */
 #define U_REGS (U_SIZE - 40)		/* struct state: at the top of the kernel stack */
 
 enum { M_STOP = 1, M_REQ, M_ANS };
@@ -101,22 +102,23 @@ static void p2(uint8_t *p, unsigned v) { p[0] = v >> 8; p[1] = v; }
 
 static void user_block(Z8K *c, uint8_t *u)
 {
-	uint8_t *r = u + U_REGS, *v = u + (kernel_321() ? 100 : 0);
+	uint8_t *r = u + U_REGS;
+	const int back = kernel_321() ? 0 : 100;	/* WEGA 3.1: what stands behind u_ofile */
 	unsigned top = brkend && !c->segmode ? brkend : segsz[0];
 	int i;
 	memset(u, 0, U_SIZE);
-	p2(u + 24, um_on ? um_euid : geteuid()); p2(u + 26, um_on ? um_egid : getegid());
-	p2(u + 28, um_on ? um_ruid : getuid()); p2(u + 30, um_on ? um_rgid : getgid());
+	p2(u + UL_UID, um_on ? um_euid : geteuid()); p2(u + UL_GID, um_on ? um_egid : getegid());
+	p2(u + UL_RUID, um_on ? um_ruid : getuid()); p2(u + UL_RGID, um_on ? um_rgid : getgid());
 	if (!c->segmode) {		/* u_tsize, u_dsize, u_ssize: clicks of 256 bytes */
-		p2(v + 216, (segcode[0] + 255) >> 8);
-		p2(v + 218, ((top + 255) >> 8) - (c->sepid ? 0 : (segcode[0] + 255) >> 8));
-		p2(v + 220, 256 - (c->r[15] >> 8));
+		p2(u + UL_TSIZE - back, (segcode[0] + 255) >> 8);
+		p2(u + UL_DSIZE - back, ((top + 255) >> 8) - (c->sepid ? 0 : (segcode[0] + 255) >> 8));
+		p2(u + UL_SSIZE - back, 256 - (c->r[15] >> 8));
 	}
-	for (i = 1; i < 20; i++) { p2(v + 262 + 4 * (i - 1), sig_kernel[i] >> 16); p2(v + 264 + 4 * (i - 1), sig_kernel[i]); }
-	p2(v + 362, U_AREA >> 16); p2(v + 364, (U_AREA & 0xFFFF) + U_REGS);	/* u_state */
-	v[484] = c->sepid != 0;
-	v[544] = c->segmode != 0;
-	memcpy(v + 1246, c->fps, sizeof c->fps);
+	for (i = 1; i < 20; i++) { p2(u + UL_SIGNAL - back + 4 * (i - 1), sig_kernel[i] >> 16); p2(u + UL_SIGNAL - back + 2 + 4 * (i - 1), sig_kernel[i]); }
+	p2(u + UL_STATE - back, U_AREA >> 16); p2(u + UL_STATE - back + 2, (U_AREA & 0xFFFF) + U_REGS);	/* u_state */
+	u[UL_SEP - back] = c->sepid != 0;
+	u[UL_SEGMENTED - back] = c->segmode != 0;
+	memcpy(u + UL_FPSTATE - back, c->fps, sizeof c->fps);
 	for (i = 0; i < 16; i++) p2(r + 2 * i, c->r[i]);
 	p2(r + 34, (c->segmode ? 0x8000 : 0) | 0x1800 | c->fl | (trapped ? 2 : 0));
 	p2(r + 36, c->segmode ? c->pcseg << 8 : 0);

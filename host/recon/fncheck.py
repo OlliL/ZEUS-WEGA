@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fncheck.py - compile a C draft alone with the original cc and compare its code with a range of the original.
+"""fncheck.py - compile a C draft alone with the cc of the system and compare its code with a range of the original.
 
 Usage: fncheck.py DRAFT.c LO HI [NAME]    (LO as SEG:OFFSET for a program with several code segments, progcfg CODESEGS)
 
@@ -34,11 +34,11 @@ def compile_obj(src):
     tmp = tempfile.mkdtemp(prefix='fncheck', dir=paths.RECON_TMP)
     base = os.path.splitext(os.path.basename(src))[0]
     shutil.copy(src, os.path.join(tmp, base + '.c'))
-    for d in [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'old', 'head', 'oldv7')] * bool(os.environ.get('FNC_OLDV7')) + [CFG.SRCDIR]:
+    for d in [CFG.SRCDIR]:
         for f in os.listdir(d):
             if f.endswith('.h') or f in os.environ.get('FNC_EXTRA', '').split():    # FNC_EXTRA: files the draft includes
                 shutil.copy(os.path.join(d, f), tmp)
-    # FNC_ROOT / FNC_CC / FNC_FLAGS: another compiler root and compiler (the old compilers: OLDROOT, /bin/sccv1), more switches
+    # FNC_ROOT / FNC_CC / FNC_FLAGS: another compiler root and compiler, more switches
     r = subprocess.run([CFG.EMU, '-r', os.environ.get('FNC_ROOT', CFG.ROOT), os.environ.get('FNC_CC', CFG.CC)] + ['-O'] * (not os.environ.get('FNC_NOOPT'))
                        + os.environ.get('FNC_FLAGS', '').split() + ['-c', base + '.c'], cwd=tmp,
                        capture_output=True, text=True, timeout=900)
@@ -67,7 +67,7 @@ def main():
     if name:
         s = [x['value'] for x in o.symbols if x['name'] == '_' + name][0]
     e = min([t for t in starts if t > s] + [len(oc)])
-    g = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    g = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     nm = (lambda t: zcode.norm_masked(re.sub(r'<<\d+>>', '', t))) if getattr(CFG, 'CODESEGS', None) else zcode.norm_masked   # segment numbers differ in an object
     raw = [t for _, t in zcode.insns(oc, s, e, CFG.SEG)]
     if os.environ.get('FNC_DROPRAW'):    # FNC_DROPRAW=REGEX: the same on the unmasked lines (the value of an immediate counts)

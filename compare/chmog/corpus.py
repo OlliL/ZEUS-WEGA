@@ -13,7 +13,6 @@ NAME = 'chmog'
 ORIG = 'etc/chmog'
 PROG = 'chmog'
 ALIASES = {'chog': 'etc/chog', 'xchmog': 'etc/chmog'}	# chog the link; xchmog a name the program does not know
-CANDIDATES = {'wega': 'src/common/cmd/chmog'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

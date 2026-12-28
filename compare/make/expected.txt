@@ -1,0 +1,2566 @@
+== man-Makefile
+host 0: exit=0
+step 1 make: exit=0
+ 	echo from-Makefile
+ from-Makefile
+file 644 Makefile as given
+== man-at
+step 0 make: exit=0
+ quiet
+file 644 makefile as given
+== man-auto-macros
+step 0 make: exit=0
+ 	cp t.u t.v
+ 	echo t
+ t
+ 	echo x t.v y
+ x t.v y
+file 644 makefile as given
+file 644 t.u as given
+file 644 t.v as t.u given
+file 644 y as given
+== man-chain
+step 0 make: exit=0
+ 	cp a b
+ 	cp b c
+file 644 a as given
+file 644 b as a given
+file 644 c as a given
+file 644 makefile as given
+== man-continuation
+step 0 make: exit=0
+ 	echo one \
+ 	two
+ one two
+file 644 makefile as given
+== man-dash
+step 0 make: exit=0
+ 	sh -c "exit 3"
+ *** Error code 3 (ignored)
+ 	echo after
+ after
+file 644 makefile as given
+== man-default
+step 0 make: exit=0
+ 	echo default zz
+ default zz
+ 	echo t
+ t
+file 644 makefile as given
+== man-double-colon
+step 0 make: exit=0
+ 	echo first
+ first
+ 	echo second
+ second
+file 644 a as given
+file 644 b as given
+file 644 makefile as given
+== man-e
+step 0 make: exit=0
+ 	echo env
+ env
+file 644 makefile as given
+== man-error-stops
+step 0 make: exit=1
+ 	sh -c "exit 3"
+ *** Error code 3
+ -- stderr
+ 
+ Stop.
+file 644 makefile as given
+== man-f-file
+step 0 make: exit=0
+ 	echo other
+ other
+file 644 other.mk as given
+== man-f-stdin
+host 0: exit=0
+step 1 make: exit=0
+ 	echo stdin
+ stdin
+file 644 in.mk as given
+== man-i
+step 0 make: exit=0
+ 	sh -c "exit 3"
+ *** Error code 3 (ignored)
+ 	echo after
+ after
+file 644 makefile as given
+== man-ignore-entry
+step 0 make: exit=0
+ 	sh -c "exit 3"
+ *** Error code 3 (ignored)
+ 	echo after
+ after
+file 644 makefile as given
+== man-include
+step 0 make: exit=0
+ 	echo included
+ included
+file 644 inc.mk as given
+file 644 makefile as given
+== man-k
+step 0 make: exit=0
+ 	sh -c "exit 3"
+ *** Error code 3
+ 	echo b
+ b
+file 644 makefile as given
+== man-macro
+step 0 make: exit=0
+ 	echo hello world
+ hello world
+file 644 makefile as given
+== man-macro-command-line
+step 0 make: exit=0
+ 	echo line
+ line
+file 644 makefile as given
+== man-macro-env
+step 0 make: exit=0
+ 	echo file fromenv
+ file fromenv
+file 644 makefile as given
+== man-n
+step 0 make: exit=0
+ 	cp y x
+file 644 makefile as given
+file 644 y as given
+== man-named-target
+step 0 make: exit=0
+ 	echo second
+ second
+file 644 makefile as given
+== man-out-of-date
+host 0: exit=0
+host 1: exit=0
+step 2 make: exit=0
+ 	cp y x
+file 644 makefile as given
+file 644 x as y given
+file 644 y as given
+== man-p (wega)
+step 0 make: exit=0
+ 	TZ = EST5EDT
+ 	HOME = /
+ 	PATH = /bin:/usr/bin
+ 	CHKFLAGS = 
+ 	CHKOUT = chkout
+ 	PASFLAGS = 
+ 	PASCAL = pascal
+ 	PFLAGS = 
+ 	PLZ = plz
+ 	FFLAGS = -O
+ 	FC = f77
+ 	GFLAGS = 
+ 	GET = get
+ 	ASFLAGS = -u
+ 	AS = as
+ 	CFLAGS = -O
+ 	CC = cc
+ 	LDFLAGS = 
+ 	LD = ld
+ 	LFLAGS = 
+ 	LEX = lex
+ 	YFLAGS = 
+ 	YACC = yacc
+ 	MAKE = make
+ 	$ = $
+ 	MAKEFLAGS = bn
+ 
+ 
+ t:
+ 	echo t
+ 
+ 
+ .h~.h:
+ 	$(GET) $(GFLAGS) -p $< > $*.h
+ 
+ 
+ .s+.a:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	ar rv $@ $*.o
+ 	-rm -f $*.[so]
+ 
+ 
+ .s~.a:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	ar rv $@ $*.o
+ 	-rm -f $*.[so]
+ 
+ 
+ .c+.a:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) -c $(CFLAGS) $*.c
+ 	ar rv $@ $*.o
+ 	rm -f $*.[co]
+ 
+ 
+ .c~.a:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) -c $(CFLAGS) $*.c
+ 	ar rv $@ $*.o
+ 	rm -f $*.[co]
+ 
+ 
+ .c.a:
+ 	$(CC) -c $(CFLAGS) $<
+ 	ar rv $@ $*.o
+ 	rm -f $*.o
+ 
+ 
+ .y.c:
+ 	$(YACC) $(YFLAGS) $<
+ 	mv y.tab.c $@
+ 
+ 
+ .y+.c:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(YACC) $(YFLAGS) $*.y
+ 	mv y.tab.c $*.c
+ 	-rm -f $*.y
+ 
+ 
+ .y+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(YACC) $(YFLAGS) $*.y
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm -f y.tab.c $*.y
+ 	mv y.tab.o $*.o
+ 
+ 
+ .y~.c:
+ 	$(GET) $(GFLAGS) -p $< > $*.y
+ 	$(YACC) $(YFLAGS) $*.y
+ 	mv y.tab.c $*.c
+ 	-rm -f $*.y
+ 
+ 
+ .y~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.y
+ 	$(YACC) $(YFLAGS) $*.y
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm -f y.tab.c $*.y
+ 	mv y.tab.o $*.o
+ 
+ 
+ .y.o:
+ 	$(YACC) $(YFLAGS) $<
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm y.tab.c
+ 	mv y.tab.o $@
+ 
+ 
+ .s+.s:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .s+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(AS) $(ASFLAGS) -o $@ $*.s
+ 	-rm -f $*.s
+ 
+ 
+ .s~.s:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 
+ 
+ .s~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	-rm -f $*.s
+ 
+ 
+ .s.o:
+ 	$(AS) $(ASFLAGS) -o $@ $<
+ 
+ 
+ .h+.h:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .f+.f:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .f+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(FC) $(FFLAGS) -c $*.f
+ 	-rm -f $*.f
+ 
+ 
+ .f~.f:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 
+ 
+ .f~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 	$(FC) $(FFLAGS) -c $*.f
+ 	-rm -f $*.f
+ 
+ 
+ .f.o:
+ 	$(FC) $(FFLAGS) -c $<
+ 
+ 
+ .c+.c:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .c+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) $(CFLAGS) -c $*.c
+ 	-rm -f $*.c
+ 
+ 
+ .c~.c:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 
+ 
+ .c~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) $(CFLAGS) -c $*.c
+ 	-rm -f $*.c
+ 
+ 
+ .c.o:
+ 	$(CC) $(CFLAGS) -c $<
+ 
+ 
+ .h+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	-rm -f $*.h
+ 
+ 
+ .sh+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	cp $*.sh $@
+ 	-rm -f $*.sh
+ 
+ 
+ .sh~:
+ 	$(GET) $(GFLAGS) -p $< > $*.sh
+ 	cp $*.sh $*
+ 	-rm -f $*.sh
+ 
+ 
+ .sh:
+ 	cp $< $@
+ 
+ 
+ .f+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(FC) $(FFLAGS) $*.f -o $@
+ 	-rm -f $*.f
+ 
+ 
+ .f~:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 	$(FC) $(FFLAGS) $*.f -o $*
+ 	-rm -f $*.f
+ 
+ 
+ .f:
+ 	$(FC) $(FFLAGS) $(LDFLAGS) $< -o $@
+ 
+ 
+ .c+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) $(CFLAGS) $*.c -o $*
+ 	-rm -f $*.c
+ 
+ 
+ .c~:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) $(CFLAGS) $*.c -o $*
+ 	-rm -f $*.c
+ 
+ 
+ .c:
+ 	$(CC) $(CFLAGS) $(LDFLAGS) $< -o $@
+ 
+ 
+ .SUFFIXES: .o  .c  .c~  .c+  .y  .y~  .y+  .f  .f~  .f+  .p  .p~  .p+  .s  .s~  .s+  .sh  .sh~  .sh+  .h  .h~  .h+ 
+ 	echo t
+ -- stderr
+ Macros:
+   (MAIN NAME) commands:
+  commands:
+\ 28 lines more, as the 1 above over and over
+ 
+ 
+ .h~
+ 
+ .h commands:
+  commands:
+  commands:
+ 
+ 
+ .s+
+ 
+ .s~
+ 
+ .s
+ 
+ .p+
+ 
+ .p~
+ 
+ .p commands:
+  commands:
+  commands:
+ 
+ 
+ .y+
+ 
+ .y~
+ 
+ .y commands:
+  commands:
+  commands:
+ 
+ 
+ .o
+  depends on:
+\ no newline
+file 644 makefile as given
+== man-p (zeus)
+step 0 make: exit=0
+ 	TZ = PST8PDT
+ 	HOME = /
+ 	PATH = /bin:/usr/bin
+ 	CHKFLAGS = 
+ 	CHKOUT = chkout
+ 	PASFLAGS = 
+ 	PASCAL = pascal
+ 	PFLAGS = 
+ 	PLZ = plz
+ 	FFLAGS = -O
+ 	FC = f77
+ 	GFLAGS = 
+ 	GET = get
+ 	ASFLAGS = -u
+ 	AS = as
+ 	CFLAGS = -O
+ 	CC = cc
+ 	LDFLAGS = 
+ 	LD = ld
+ 	LFLAGS = 
+ 	LEX = lex
+ 	YFLAGS = 
+ 	YACC = yacc
+ 	MAKE = make
+ 	$ = $
+ 	MAKEFLAGS = bn
+ 
+ 
+ t:
+ 	echo t
+ 
+ 
+ .h~.h:
+ 	$(GET) $(GFLAGS) -p $< > $*.h
+ 
+ 
+ .s+.a:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	ar rv $@ $*.o
+ 	-rm -f $*.[so]
+ 
+ 
+ .s~.a:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	ar rv $@ $*.o
+ 	-rm -f $*.[so]
+ 
+ 
+ .c+.a:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) -c $(CFLAGS) $*.c
+ 	ar rv $@ $*.o
+ 	rm -f $*.[co]
+ 
+ 
+ .c~.a:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) -c $(CFLAGS) $*.c
+ 	ar rv $@ $*.o
+ 	rm -f $*.[co]
+ 
+ 
+ .c.a:
+ 	$(CC) -c $(CFLAGS) $<
+ 	ar rv $@ $*.o
+ 	rm -f $*.o
+ 
+ 
+ .y.c:
+ 	$(YACC) $(YFLAGS) $<
+ 	mv y.tab.c $@
+ 
+ 
+ .y+.c:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(YACC) $(YFLAGS) $*.y
+ 	mv y.tab.c $*.c
+ 	-rm -f $*.y
+ 
+ 
+ .y+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(YACC) $(YFLAGS) $*.y
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm -f y.tab.c $*.y
+ 	mv y.tab.o $*.o
+ 
+ 
+ .y~.c:
+ 	$(GET) $(GFLAGS) -p $< > $*.y
+ 	$(YACC) $(YFLAGS) $*.y
+ 	mv y.tab.c $*.c
+ 	-rm -f $*.y
+ 
+ 
+ .y~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.y
+ 	$(YACC) $(YFLAGS) $*.y
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm -f y.tab.c $*.y
+ 	mv y.tab.o $*.o
+ 
+ 
+ .y.o:
+ 	$(YACC) $(YFLAGS) $<
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm y.tab.c
+ 	mv y.tab.o $@
+ 
+ 
+ .s+.s:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .s+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(AS) $(ASFLAGS) -o $@ $*.s
+ 	-rm -f $*.s
+ 
+ 
+ .s~.s:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 
+ 
+ .s~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	-rm -f $*.s
+ 
+ 
+ .s.o:
+ 	$(AS) $(ASFLAGS) -o $@ $<
+ 
+ 
+ .h+.h:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .f+.f:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .f+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(FC) $(FFLAGS) -c $*.f
+ 	-rm -f $*.f
+ 
+ 
+ .f~.f:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 
+ 
+ .f~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 	$(FC) $(FFLAGS) -c $*.f
+ 	-rm -f $*.f
+ 
+ 
+ .f.o:
+ 	$(FC) $(FFLAGS) -c $<
+ 
+ 
+ .c+.c:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .c+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) $(CFLAGS) -c $*.c
+ 	-rm -f $*.c
+ 
+ 
+ .c~.c:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 
+ 
+ .c~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) $(CFLAGS) -c $*.c
+ 	-rm -f $*.c
+ 
+ 
+ .c.o:
+ 	$(CC) $(CFLAGS) -c $<
+ 
+ 
+ .h+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	-rm -f $*.h
+ 
+ 
+ .sh+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	cp $*.sh $@
+ 	-rm -f $*.sh
+ 
+ 
+ .sh~:
+ 	$(GET) $(GFLAGS) -p $< > $*.sh
+ 	cp $*.sh $*
+ 	-rm -f $*.sh
+ 
+ 
+ .sh:
+ 	cp $< $@
+ 
+ 
+ .f+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(FC) $(FFLAGS) $*.f -o $@
+ 	-rm -f $*.f
+ 
+ 
+ .f~:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 	$(FC) $(FFLAGS) $*.f -o $*
+ 	-rm -f $*.f
+ 
+ 
+ .f:
+ 	$(FC) $(FFLAGS) $(LDFLAGS) $< -o $@
+ 
+ 
+ .c+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) $(CFLAGS) $*.c -o $*
+ 	-rm -f $*.c
+ 
+ 
+ .c~:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) $(CFLAGS) $*.c -o $*
+ 	-rm -f $*.c
+ 
+ 
+ .c:
+ 	$(CC) $(CFLAGS) $(LDFLAGS) $< -o $@
+ 
+ 
+ .SUFFIXES: .o  .c  .c~  .c+  .y  .y~  .y+  .f  .f~  .f+  .p  .p~  .p+  .s  .s~  .s+  .sh  .sh~  .sh+  .h  .h~  .h+ 
+ 	echo t
+ -- stderr
+ Macros:
+   (MAIN NAME) commands:
+  commands:
+\ 28 lines more, as the 1 above over and over
+ 
+ 
+ .h~
+ 
+ .h commands:
+  commands:
+  commands:
+ 
+ 
+ .s+
+ 
+ .s~
+ 
+ .s
+ 
+ .p+
+ 
+ .p~
+ 
+ .p commands:
+  commands:
+  commands:
+ 
+ 
+ .y+
+ 
+ .y~
+ 
+ .y commands:
+  commands:
+  commands:
+ 
+ 
+ .o
+  depends on:
+\ no newline
+file 644 makefile as given
+== man-q-out-of-date
+step 0 make: exit=255
+file 644 makefile as given
+file 644 y as given
+== man-q-up-to-date
+host 0: exit=0
+host 1: exit=0
+step 2 make: exit=0
+file 644 makefile as given
+file 644 x as given
+file 644 y as given
+== man-r
+host 0: exit=0
+step 1 make: exit=1
+ -- stderr
+ No suffix list.
+ Make:  Don't know how to make x.o.  Stop.
+file 644 x.c as given
+== man-s
+step 0 make: exit=0
+ quiet
+file 644 makefile as given
+== man-semicolon
+step 0 make: exit=0
+ 	echo semi
+ semi
+file 644 makefile as given
+== man-silent-entry
+step 0 make: exit=0
+ quiet
+file 644 makefile as given
+== man-substitution
+step 0 make: exit=0
+ 	echo a.o b.o
+ a.o b.o
+file 644 makefile as given
+== man-t
+step 0 make: exit=0
+ touch(x)
+file 644 makefile as given
+file 644 y as given
+== man-target-missing
+step 0 make: exit=0
+ 	cp y x
+file 644 makefile as given
+file 644 x as y given
+file 644 y as given
+== man-up-to-date
+host 0: exit=0
+host 1: exit=0
+step 2 make: exit=0
+ `x' is up to date.
+file 644 makefile as given
+file 644 x as given
+file 644 y as given
+== src-dont-know
+step 0 make: exit=1
+ -- stderr
+ Make:  Don't know how to make missing.  Stop.
+file 644 makefile as given
+== src-f-missing
+step 0 make: exit=1
+ -- stderr
+ Make: Cannot open nofile.  Stop.
+== src-no-description
+host 0: exit=0
+step 1 make: exit=1
+ -- stderr
+ Make: No arguments or description file.  Stop.
+== src-separator
+step 0 make: exit=1
+ -- stderr
+ Make: Must be a separator on rules line 2.  Stop.
+file 644 makefile as given
+== src-unknown-flag
+step 0 make: exit=1
+ -- stderr
+ Make: Unknown flag argument z.  Stop.
+file 644 makefile as given
+== wega-builtin-c+
+host 0: exit=0
+step 1 make: exit=0
+ 	chkout  x.c+
+ 	echo compile
+file 644 makefile as given
+file 644 x.c+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ a0
+ int x;
+ .
+ &D
+== wega-csh
+step 0 make: exit=0
+ 	echo by csh
+ by csh
+file 644 makefile as given
+== wega-get-chkout
+host 0: exit=0
+step 1 make: exit=0
+ 	chkout  x.c+
+ 	Version 1.1
+ 	1 lines
+ 	No keywords substituted
+ 	cat x.c
+ checked out
+file 644 makefile as given
+file 444 x.c
+ checked out
+file 644 x.c+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ a0
+ checked out
+ .
+ &D
+== wega-interrupt-directory
+step 0 make: exit=2
+ 	mkdir d ; echo in d > d/f ; sleep 30
+ -- stderr
+ 
+ 
+d 755 d
+file 644 makefile as given
+file 644 d/f
+ in d
+== wega-interrupt-file
+step 0 make: exit=2
+ 	touch x ; sleep 30
+ -- stderr
+ ***  x removed.
+\ no newline
+file 644 makefile as given
+== wega-interrupt-precious
+step 0 make: exit=2
+ 	touch x ; sleep 30
+ -- stderr
+ 
+ 
+file 644 makefile as given
+file 644 x empty
+== wega-makefile+
+host 0: exit=0
+host 1: exit=0
+step 2 make: exit=0
+ 	Version 1.1
+ 	2 lines
+ 	No keywords substituted
+ 	echo from-chkout
+ from-chkout
+ -- stderr
+ + chkout makefile+ 
+file 644 makefile+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ a0
+ t:
+ 	echo from-chkout
+ .
+ &D
+== x-archive
+host 0: exit=0
+step 1 make: exit=0
+ 	cc -c -O a.c
+ 	ar rv lib.a a.o
+ a - a.o
+ 	rm -f a.o
+ 	cc -c b.c
+ 	ar rv lib.a b.o
+ a - b.o
+ lib.a b.o b b.c b.c b.c
+ lib done lib.a
+ -- stderr
+ ar: creating lib.a
+step 2 make: exit=0
+ `lib.a' is up to date.
+step 3 make: exit=0
+ 	cc -c -O b.c
+ 	ar rv lib.a b.o
+ r - b.o
+ 	rm -f b.o
+ 	echo entry
+ entry
+step 4 make: exit=1
+ -- stderr
+ Make: b.c is not an archive.  Stop.
+step 5 make: exit=1
+ -- stderr
+ Make:  Don't know how to make x.o.  Stop.
+host 6: exit=0
+step 7 make: exit=0
+ 	cc -c -O a.c
+ 	ar rv lib.a a.o
+ 	rm -f a.o
+ `lib.a' is up to date.
+step 8 make: exit=0
+ touch(lib.a)
+ `lib.a' is up to date.
+host 9: exit=0
+file 644 a.c as given
+file 644 b.c as given
+file 644 makefile as given
+== x-commands
+host 0: exit=0
+step 1 make: exit=0
+ 	echo a b  c	d
+ a b c d
+ quoted
+ 	nosuchprogram
+ *** Error code 1
+ 	nosuch | cat
+ *** Error code 1
+ 	exit 3
+ *** Error code 1
+ 	./script arg
+ script arg ./script
+ 	cd / ; pwd
+ /
+ 	pwd > /dev/null
+ *** Error code 1 (ignored)
+ 	./bad
+ *** Error code 1
+ `all' not remade because of errors
+ -- stderr
+ Make: Cannot load nosuchprogram.  Stop.
+ sh: nosuch: not found
+ Make: Cannot load exit.  Stop.
+ Make: Cannot load exit.  Stop.
+~./bad: \x01\x02: not found
+step 2 make: exit=0
+ 	echo a b  c	d
+ a b c d
+ quoted
+ 	nosuchprogram
+ *** Error code 1 (ignored)
+ 	nosuch | cat
+ *** Error code 1 (ignored)
+ 	exit 3
+ *** Error code 1 (ignored)
+ 	./script arg
+ script arg ./script
+ 	cd / ; pwd
+ /
+ 	pwd > /dev/null
+ *** Error code 1 (ignored)
+ 	./bad
+ *** Error code 1 (ignored)
+ -- stderr
+ Make: Cannot load nosuchprogram.  Stop.
+ sh: nosuch: not found
+ Make: Cannot load exit.  Stop.
+ Make: Cannot load exit.  Stop.
+~./bad: \x01\x02: not found
+step 3 make: exit=1
+ 	nosuchprogram
+ *** Error code 1
+ -- stderr
+ Make: Cannot load nosuchprogram.  Stop.
+ 
+ Stop.
+step 4 make: exit=1
+ 	exit 3
+ *** Error code 1
+ -- stderr
+ Make: Cannot load exit.  Stop.
+ 
+ Stop.
+step 5 make: exit=1
+ 	echo a ; echo b
+ *** Error code 1
+ -- stderr
+ Make: Couldn't load Shell.  Stop.
+ 
+ Stop.
+step 6 make: exit=1
+ 	kill -9 $$
+ *** Termination code 9
+ -- stderr
+ 
+ Stop.
+step 7 make: exit=0
+ 	echo w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70 w71 w72 w73 w74 w75 w76 w77 w78 w79 w80 w81 w82 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94 w95 w96 w97 w98 w99 w100 w101 w102 w103 w104 w105 w106 w107 w108 w109 w110 w111 w112 w113 w114 w115 w116 w117 w118 w119
+ w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70 w71 w72 w73 w74 w75 w76 w77 w78 w79 w80 w81 w82 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94 w95 w96 w97 w98 w99 w100 w101 w102 w103 w104 w105 w106 w107 w108 w109 w110 w111 w112 w113 w114 w115 w116 w117 w118 w119
+step 8 make: exit=1
+ 	cd / ; pwd
+ /
+ 	pwd > /dev/null
+ *** Error code 1 (ignored)
+ 	./bad
+ *** Error code 1
+ -- stderr
+ Make: Cannot load exit.  Stop.
+~./bad: \x01\x02: not found
+ 
+ Stop.
+step 9 make: exit=0
+ 	echo a b  c	d
+ a b c d
+ 	./script arg
+ script arg ./script
+step 10 make: exit=0
+ 	echo a b  c	d
+ a b c d
+file 755 bad
+ 000000  0102                                     ..
+file 644 m2 as given
+file 644 m3 as given
+file 644 m4 as given
+file 644 makefile as given
+file 755 script as given
+== x-flags (wega)
+step 0 make: exit=1
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 1 make: exit=0
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1 (ignored)
+ 	echo after
+ after
+ 	echo b
+ b
+ 	touch dep
+ 	touch c
+ all
+step 2 make: exit=0
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ `all' not remade because of errors
+step 3 make: exit=1
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 4 make: exit=0
+ 	echo silent
+ 	false
+ 	false
+ 	echo after
+ 	echo b
+ 	echo all
+step 5 make: exit=0
+ 	echo silent
+ 	false
+ 	false
+ 	echo after
+ 	echo b
+ 	echo all
+step 6 make: exit=1
+ silent
+ *** Error code -1 (ignored)
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 7 make: exit=0
+ silent
+ *** Error code -1 (ignored)
+ *** Error code -1 (ignored)
+ after
+ b
+ all
+step 8 make: exit=0
+ touch(a)
+ touch(b)
+ touch(all)
+step 9 make: exit=255
+step 10 make: exit=255
+step 11 make: exit=0
+ two b make
+step 12 make: exit=0
+ 	make -f m2 V=1
+ two b make
+step 13 make: exit=0
+ 	make -f m2 V=1
+ two bk make
+step 14 make: exit=0
+ two b make
+ -- stderr
+ Too many command lines for `all'
+step 15 make: exit=1
+ -- stderr
+ Make: No description argument after -f flag.  Stop.
+step 16 make: exit=1
+ -- stderr
+ Make: Unknown flag argument x.  Stop.
+step 17 make: exit=1
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 18 make: exit=0
+ two b make
+step 19 make: exit=0
+ two bB make
+step 20 make: exit=1
+ -- stderr
+ Make:  Don't know how to make none.  Stop.
+step 21 make: exit=0
+ two be make
+step 22 make: exit=0
+ 	TZ = EST5EDT
+ 	HOME = /
+ 	PATH = /bin:/usr/bin
+ 	$ = $
+ 	MAKEFLAGS = b
+ 
+ 
+ all:
+ 	@echo two $(MAKEFLAGS) $(MAKE)
+ 
+ two b
+ -- stderr
+ Macros:
+   (MAIN NAME) commands:
+ No suffix list.
+step 23 make: exit=1
+ -- stderr
+ Make: Cannot open nofile.  Stop.
+step 24 make: exit=1
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 25 make: exit=1
+ -- stderr
+ Make:  Don't know how to make nothing.  Stop.
+step 26 make: exit=1
+ -- stderr
+ Make:  Don't know how to make nothing.  Stop.
+step 27 make: exit=0
+ 	echo two bn make
+ two bn make
+step 28 make: exit=1
+ -- stderr
+ Make: Unknown flag argument -.  Stop.
+step 29 make: exit=1
+ -- stderr
+ Make: Unknown flag argument X.  Stop.
+step 30 make: exit=0
+ two b make
+step 31 make: exit=1
+ -- stderr
+ Make: line 1: syntax error.  Stop.
+file 644 c empty
+file 644 dep empty
+file 644 m2 as given
+file 644 makefile as given
+file 644 sub as given
+== x-flags (zeus)
+step 0 make: exit=1
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 1 make: exit=0
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1 (ignored)
+ 	echo after
+ after
+ 	echo b
+ b
+ 	touch dep
+ 	touch c
+ all
+step 2 make: exit=0
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ `all' not remade because of errors
+step 3 make: exit=1
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 4 make: exit=0
+ 	echo silent
+ 	false
+ 	false
+ 	echo after
+ 	echo b
+ 	echo all
+step 5 make: exit=0
+ 	echo silent
+ 	false
+ 	false
+ 	echo after
+ 	echo b
+ 	echo all
+step 6 make: exit=1
+ silent
+ *** Error code -1 (ignored)
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 7 make: exit=0
+ silent
+ *** Error code -1 (ignored)
+ *** Error code -1 (ignored)
+ after
+ b
+ all
+step 8 make: exit=0
+ touch(a)
+ touch(b)
+ touch(all)
+step 9 make: exit=255
+step 10 make: exit=255
+step 11 make: exit=0
+ two b make
+step 12 make: exit=0
+ 	make -f m2 V=1
+ two b make
+step 13 make: exit=0
+ 	make -f m2 V=1
+ two bk make
+step 14 make: exit=0
+ two b make
+ -- stderr
+ Too many command lines for `all'
+step 15 make: exit=1
+ -- stderr
+ Make: No description argument after -f flag.  Stop.
+step 16 make: exit=1
+ -- stderr
+ Make: Unknown flag argument x.  Stop.
+step 17 make: exit=1
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 18 make: exit=0
+ two b make
+step 19 make: exit=0
+ two bB make
+step 20 make: exit=1
+ -- stderr
+ Make:  Don't know how to make none.  Stop.
+step 21 make: exit=0
+ two be make
+step 22 make: exit=0
+ 	TZ = PST8PDT
+ 	HOME = /
+ 	PATH = /bin:/usr/bin
+ 	$ = $
+ 	MAKEFLAGS = b
+ 
+ 
+ all:
+ 	@echo two $(MAKEFLAGS) $(MAKE)
+ 
+ two b
+ -- stderr
+ Macros:
+   (MAIN NAME) commands:
+ No suffix list.
+step 23 make: exit=1
+ -- stderr
+ Make: Cannot open nofile.  Stop.
+step 24 make: exit=1
+ silent
+ 	false
+ *** Error code -1 (ignored)
+ 	false
+ *** Error code -1
+ -- stderr
+ 
+ Stop.
+step 25 make: exit=1
+ -- stderr
+ Make:  Don't know how to make nothing.  Stop.
+step 26 make: exit=1
+ -- stderr
+ Make:  Don't know how to make nothing.  Stop.
+step 27 make: exit=0
+ 	echo two bn make
+ two bn make
+step 28 make: exit=1
+ -- stderr
+ Make: Unknown flag argument -.  Stop.
+step 29 make: exit=1
+ -- stderr
+ Make: Unknown flag argument X.  Stop.
+step 30 make: exit=0
+ two b make
+step 31 make: exit=1
+ -- stderr
+ Make: line 1: syntax error.  Stop.
+file 644 c empty
+file 644 dep empty
+file 644 m2 as given
+file 644 makefile as given
+file 644 sub as given
+== x-macro-bad
+step 0 make: exit=0
+ 	echo 
+ 
+step 1 make: exit=1
+ 	echo 
+ 
+ -- stderr
+ Make: infinitely recursive macro?.  Stop.
+step 2 make: exit=1
+ -- stderr
+ Make: line 1: syntax error.  Stop.
+step 3 make: exit=1
+ -- stderr
+ Make: infinitely recursive macro?.  Stop.
+step 4 make: exit=0
+ 	echo 1111
+ 1111
+step 5 make: exit=0
+ 	echo  
+ 
+file 644 m2 as given
+file 644 m3 as given
+file 644 m4 as given
+file 644 m5 as given
+file 644 makefile as given
+== x-macros (wega)
+host 0: exit=0
+step 1 make: exit=0
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ one.o [.]
+ two.o [.]
+ three.c [.]
+ one.o two.o three.c|one.o two.o three.c nested one.c two.c three.c one.o two.o three.x one two three.c one.oo two.oo three.c one.o two.o three.c|spaces   around   |late|a b	c d|x:y=z||||$|
+ one.c two.c three.c late late latelate/latelate x:y=z
+ -- stderr
+ No suffix list.
+step 2 make: exit=1
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ -- stderr
+ No suffix list.
+ Make:  Don't know how to make cmd.  Stop.
+step 3 make: exit=0
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ one.o [.]
+ two.o [.]
+ three.c [.]
+ one.o two.o three.c|one.o two.o three.c nested one.c two.c three.c one.o two.o three.x one two three.c one.oo two.oo three.c one.o two.o three.c|spaces   around   |environment|a b	c d|x:y=z||||$|
+ one.c two.c three.c environment environment environmentenvironment/environmentenvironment x:y=z
+ -- stderr
+ No suffix list.
+step 4 make: exit=0
+ 	DEEP1 = $(D)$(E)
+ 	DEEP = $(DEEP1)/$(DEEP1)
+ 	X$(E) = computed
+ 	H = 
+ 	G = x:y=z
+ 	F = a b	c d
+ 	E = late
+ 	D = $(E)
+ 	C = spaces   around   
+ 	B = $A nested $(A:.o=.c) ${A:.c=.x} $(A:.o=) $(A:o=oo) $(A:zz=y)
+ 	A = one.o two.o three.c
+ 	TZ = EST5EDT
+ 	HOME = /
+ 	PATH = /bin:/usr/bin
+ 	CHKFLAGS = 
+ 	CHKOUT = chkout
+ 	PASFLAGS = 
+ 	PASCAL = pascal
+ 	PFLAGS = 
+ 	PLZ = plz
+ 	FFLAGS = -O
+ 	FC = f77
+ 	GFLAGS = 
+ 	GET = get
+ 	ASFLAGS = -u
+ 	AS = as
+ 	CFLAGS = -O
+ 	CC = cc
+ 	LDFLAGS = 
+ 	LD = ld
+ 	LFLAGS = 
+ 	LEX = lex
+ 	YFLAGS = 
+ 	YACC = yacc
+ 	MAKE = make
+ 	$ = $
+ 	MAKEFLAGS = b
+ 
+ 
+ three.c:
+ 	@echo "$@ [$(@D)]"
+ 
+ 
+ two.o:
+ 	@echo "$@ [$(@D)]"
+ 
+ 
+ one.o:
+ 	@echo "$@ [$(@D)]"
+ 
+ 
+ plain: d/a.c 
+ 	@echo "$@ $(@D) $(@F) $(?D) $(?F) $(*D)"
+ 
+ 
+ d/e/f.t: d/a.c  d/b.c 
+ 	@echo "$@ $(@D) $(@F) $? $(?D) $(?F) $* $(*D) $(*F) $< $(<D) $(<F) $% ${@D} ${@F:f=g} $(@)"
+ 
+ 
+ all: d/e/f.t  plain  one.o  two.o  three.c 
+ 	@echo "$A|$(B)|$(C)|$(D)|$(F)|$(G)|$(H)|$(Xlate)|$(UNDEF)|$$|$$HOME2"
+ 	@echo "$(A:.o=.c)" ${E} $E $(DEEP) "$(G:y=q)"
+ 
+ 
+ .h~.h:
+ 	$(GET) $(GFLAGS) -p $< > $*.h
+ 
+ 
+ .s+.a:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	ar rv $@ $*.o
+ 	-rm -f $*.[so]
+ 
+ 
+ .s~.a:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	ar rv $@ $*.o
+ 	-rm -f $*.[so]
+ 
+ 
+ .c+.a:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) -c $(CFLAGS) $*.c
+ 	ar rv $@ $*.o
+ 	rm -f $*.[co]
+ 
+ 
+ .c~.a:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) -c $(CFLAGS) $*.c
+ 	ar rv $@ $*.o
+ 	rm -f $*.[co]
+ 
+ 
+ .c.a:
+ 	$(CC) -c $(CFLAGS) $<
+ 	ar rv $@ $*.o
+ 	rm -f $*.o
+ 
+ 
+ .y.c:
+ 	$(YACC) $(YFLAGS) $<
+ 	mv y.tab.c $@
+ 
+ 
+ .y+.c:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(YACC) $(YFLAGS) $*.y
+ 	mv y.tab.c $*.c
+ 	-rm -f $*.y
+ 
+ 
+ .y+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(YACC) $(YFLAGS) $*.y
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm -f y.tab.c $*.y
+ 	mv y.tab.o $*.o
+ 
+ 
+ .y~.c:
+ 	$(GET) $(GFLAGS) -p $< > $*.y
+ 	$(YACC) $(YFLAGS) $*.y
+ 	mv y.tab.c $*.c
+ 	-rm -f $*.y
+ 
+ 
+ .y~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.y
+ 	$(YACC) $(YFLAGS) $*.y
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm -f y.tab.c $*.y
+ 	mv y.tab.o $*.o
+ 
+ 
+ .y.o:
+ 	$(YACC) $(YFLAGS) $<
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm y.tab.c
+ 	mv y.tab.o $@
+ 
+ 
+ .s+.s:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .s+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(AS) $(ASFLAGS) -o $@ $*.s
+ 	-rm -f $*.s
+ 
+ 
+ .s~.s:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 
+ 
+ .s~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	-rm -f $*.s
+ 
+ 
+ .s.o:
+ 	$(AS) $(ASFLAGS) -o $@ $<
+ 
+ 
+ .h+.h:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .f+.f:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .f+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(FC) $(FFLAGS) -c $*.f
+ 	-rm -f $*.f
+ 
+ 
+ .f~.f:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 
+ 
+ .f~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 	$(FC) $(FFLAGS) -c $*.f
+ 	-rm -f $*.f
+ 
+ 
+ .f.o:
+ 	$(FC) $(FFLAGS) -c $<
+ 
+ 
+ .c+.c:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .c+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) $(CFLAGS) -c $*.c
+ 	-rm -f $*.c
+ 
+ 
+ .c~.c:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 
+ 
+ .c~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) $(CFLAGS) -c $*.c
+ 	-rm -f $*.c
+ 
+ 
+ .c.o:
+ 	$(CC) $(CFLAGS) -c $<
+ 
+ 
+ .h+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	-rm -f $*.h
+ 
+ 
+ .sh+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	cp $*.sh $@
+ 	-rm -f $*.sh
+ 
+ 
+ .sh~:
+ 	$(GET) $(GFLAGS) -p $< > $*.sh
+ 	cp $*.sh $*
+ 	-rm -f $*.sh
+ 
+ 
+ .sh:
+ 	cp $< $@
+ 
+ 
+ .f+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(FC) $(FFLAGS) $*.f -o $@
+ 	-rm -f $*.f
+ 
+ 
+ .f~:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 	$(FC) $(FFLAGS) $*.f -o $*
+ 	-rm -f $*.f
+ 
+ 
+ .f:
+ 	$(FC) $(FFLAGS) $(LDFLAGS) $< -o $@
+ 
+ 
+ .c+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) $(CFLAGS) $*.c -o $*
+ 	-rm -f $*.c
+ 
+ 
+ .c~:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) $(CFLAGS) $*.c -o $*
+ 	-rm -f $*.c
+ 
+ 
+ .c:
+ 	$(CC) $(CFLAGS) $(LDFLAGS) $< -o $@
+ 
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ one.o [.]
+ two.o [.]
+ three.c [.]
+ one.o two.o three.c|one.o two.o three.c nested one.c two.c three.c one.o two.o three.x one two three.c one.oo two.oo three.c one.o two.o three.c|spaces   around   |late|a b	c d|x:y=z||||$|
+ one.c two.c three.c late late latelate/latelate x:y=z
+ -- stderr
+ Macros:
+ 
+ 
+ d/b.c
+ 
+ d/a.c commands:
+  commands:
+  commands:
+ 
+  depends on: commands:
+ 
+  depends on: commands:
+   (MAIN NAME)
+  depends on: commands:
+  commands:
+\ 28 lines more, as the 1 above over and over
+ 
+ 
+ .h~
+ 
+ .h commands:
+  commands:
+  commands:
+ 
+ 
+ .s+
+ 
+ .s~
+ 
+ .s
+ 
+ .p+
+ 
+ .p~
+ 
+ .p commands:
+  commands:
+  commands:
+ 
+ 
+ .y+
+ 
+ .y~
+ 
+ .y commands:
+  commands:
+  commands:
+ 
+ 
+ .o
+ 
+ .SUFFIXESNo suffix list.
+step 5 make: exit=0
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ one.o [.]
+ two.o [.]
+ three.c [.]
+ one.o two.o three.c|one.o two.o three.c|spaces   around   |late|a b	c d|x:y=z||||$|
+ one.c two.c three.c late late latelate/latelate x:y=z
+ -- stderr
+ No suffix list.
+d 755 d
+file 644 makefile as given
+d 755 d/e
+file 644 d/a.c empty
+file 644 d/b.c empty
+== x-macros (zeus)
+host 0: exit=0
+step 1 make: exit=0
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ one.o [.]
+ two.o [.]
+ three.c [.]
+ one.o two.o three.c|one.o two.o three.c nested one.c two.c three.c one.o two.o three.x one two three.c one.oo two.oo three.c one.o two.o three.c|spaces   around   |late|a b	c d|x:y=z||||$|
+ one.c two.c three.c late late latelate/latelate x:y=z
+ -- stderr
+ No suffix list.
+step 2 make: exit=1
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ -- stderr
+ No suffix list.
+ Make:  Don't know how to make cmd.  Stop.
+step 3 make: exit=0
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ one.o [.]
+ two.o [.]
+ three.c [.]
+ one.o two.o three.c|one.o two.o three.c nested one.c two.c three.c one.o two.o three.x one two three.c one.oo two.oo three.c one.o two.o three.c|spaces   around   |environment|a b	c d|x:y=z||||$|
+ one.c two.c three.c environment environment environmentenvironment/environmentenvironment x:y=z
+ -- stderr
+ No suffix list.
+step 4 make: exit=0
+ 	DEEP1 = $(D)$(E)
+ 	DEEP = $(DEEP1)/$(DEEP1)
+ 	X$(E) = computed
+ 	H = 
+ 	G = x:y=z
+ 	F = a b	c d
+ 	E = late
+ 	D = $(E)
+ 	C = spaces   around   
+ 	B = $A nested $(A:.o=.c) ${A:.c=.x} $(A:.o=) $(A:o=oo) $(A:zz=y)
+ 	A = one.o two.o three.c
+ 	TZ = PST8PDT
+ 	HOME = /
+ 	PATH = /bin:/usr/bin
+ 	CHKFLAGS = 
+ 	CHKOUT = chkout
+ 	PASFLAGS = 
+ 	PASCAL = pascal
+ 	PFLAGS = 
+ 	PLZ = plz
+ 	FFLAGS = -O
+ 	FC = f77
+ 	GFLAGS = 
+ 	GET = get
+ 	ASFLAGS = -u
+ 	AS = as
+ 	CFLAGS = -O
+ 	CC = cc
+ 	LDFLAGS = 
+ 	LD = ld
+ 	LFLAGS = 
+ 	LEX = lex
+ 	YFLAGS = 
+ 	YACC = yacc
+ 	MAKE = make
+ 	$ = $
+ 	MAKEFLAGS = b
+ 
+ 
+ three.c:
+ 	@echo "$@ [$(@D)]"
+ 
+ 
+ two.o:
+ 	@echo "$@ [$(@D)]"
+ 
+ 
+ one.o:
+ 	@echo "$@ [$(@D)]"
+ 
+ 
+ plain: d/a.c 
+ 	@echo "$@ $(@D) $(@F) $(?D) $(?F) $(*D)"
+ 
+ 
+ d/e/f.t: d/a.c  d/b.c 
+ 	@echo "$@ $(@D) $(@F) $? $(?D) $(?F) $* $(*D) $(*F) $< $(<D) $(<F) $% ${@D} ${@F:f=g} $(@)"
+ 
+ 
+ all: d/e/f.t  plain  one.o  two.o  three.c 
+ 	@echo "$A|$(B)|$(C)|$(D)|$(F)|$(G)|$(H)|$(Xlate)|$(UNDEF)|$$|$$HOME2"
+ 	@echo "$(A:.o=.c)" ${E} $E $(DEEP) "$(G:y=q)"
+ 
+ 
+ .h~.h:
+ 	$(GET) $(GFLAGS) -p $< > $*.h
+ 
+ 
+ .s+.a:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	ar rv $@ $*.o
+ 	-rm -f $*.[so]
+ 
+ 
+ .s~.a:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	ar rv $@ $*.o
+ 	-rm -f $*.[so]
+ 
+ 
+ .c+.a:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) -c $(CFLAGS) $*.c
+ 	ar rv $@ $*.o
+ 	rm -f $*.[co]
+ 
+ 
+ .c~.a:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) -c $(CFLAGS) $*.c
+ 	ar rv $@ $*.o
+ 	rm -f $*.[co]
+ 
+ 
+ .c.a:
+ 	$(CC) -c $(CFLAGS) $<
+ 	ar rv $@ $*.o
+ 	rm -f $*.o
+ 
+ 
+ .y.c:
+ 	$(YACC) $(YFLAGS) $<
+ 	mv y.tab.c $@
+ 
+ 
+ .y+.c:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(YACC) $(YFLAGS) $*.y
+ 	mv y.tab.c $*.c
+ 	-rm -f $*.y
+ 
+ 
+ .y+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(YACC) $(YFLAGS) $*.y
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm -f y.tab.c $*.y
+ 	mv y.tab.o $*.o
+ 
+ 
+ .y~.c:
+ 	$(GET) $(GFLAGS) -p $< > $*.y
+ 	$(YACC) $(YFLAGS) $*.y
+ 	mv y.tab.c $*.c
+ 	-rm -f $*.y
+ 
+ 
+ .y~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.y
+ 	$(YACC) $(YFLAGS) $*.y
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm -f y.tab.c $*.y
+ 	mv y.tab.o $*.o
+ 
+ 
+ .y.o:
+ 	$(YACC) $(YFLAGS) $<
+ 	$(CC) $(CFLAGS) -c y.tab.c
+ 	rm y.tab.c
+ 	mv y.tab.o $@
+ 
+ 
+ .s+.s:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .s+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(AS) $(ASFLAGS) -o $@ $*.s
+ 	-rm -f $*.s
+ 
+ 
+ .s~.s:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 
+ 
+ .s~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.s
+ 	$(AS) $(ASFLAGS) -o $*.o $*.s
+ 	-rm -f $*.s
+ 
+ 
+ .s.o:
+ 	$(AS) $(ASFLAGS) -o $@ $<
+ 
+ 
+ .h+.h:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .f+.f:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .f+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(FC) $(FFLAGS) -c $*.f
+ 	-rm -f $*.f
+ 
+ 
+ .f~.f:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 
+ 
+ .f~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 	$(FC) $(FFLAGS) -c $*.f
+ 	-rm -f $*.f
+ 
+ 
+ .f.o:
+ 	$(FC) $(FFLAGS) -c $<
+ 
+ 
+ .c+.c:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 
+ 
+ .c+.o:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) $(CFLAGS) -c $*.c
+ 	-rm -f $*.c
+ 
+ 
+ .c~.c:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 
+ 
+ .c~.o:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) $(CFLAGS) -c $*.c
+ 	-rm -f $*.c
+ 
+ 
+ .c.o:
+ 	$(CC) $(CFLAGS) -c $<
+ 
+ 
+ .h+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	-rm -f $*.h
+ 
+ 
+ .sh+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	cp $*.sh $@
+ 	-rm -f $*.sh
+ 
+ 
+ .sh~:
+ 	$(GET) $(GFLAGS) -p $< > $*.sh
+ 	cp $*.sh $*
+ 	-rm -f $*.sh
+ 
+ 
+ .sh:
+ 	cp $< $@
+ 
+ 
+ .f+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(FC) $(FFLAGS) $*.f -o $@
+ 	-rm -f $*.f
+ 
+ 
+ .f~:
+ 	$(GET) $(GFLAGS) -p $< > $*.f
+ 	$(FC) $(FFLAGS) $*.f -o $*
+ 	-rm -f $*.f
+ 
+ 
+ .f:
+ 	$(FC) $(FFLAGS) $(LDFLAGS) $< -o $@
+ 
+ 
+ .c+:
+ 	$(CHKOUT) $(CHKFLAGS) $<
+ 	$(CC) $(CFLAGS) $*.c -o $*
+ 	-rm -f $*.c
+ 
+ 
+ .c~:
+ 	$(GET) $(GFLAGS) -p $< > $*.c
+ 	$(CC) $(CFLAGS) $*.c -o $*
+ 	-rm -f $*.c
+ 
+ 
+ .c:
+ 	$(CC) $(CFLAGS) $(LDFLAGS) $< -o $@
+ 
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ one.o [.]
+ two.o [.]
+ three.c [.]
+ one.o two.o three.c|one.o two.o three.c nested one.c two.c three.c one.o two.o three.x one two three.c one.oo two.oo three.c one.o two.o three.c|spaces   around   |late|a b	c d|x:y=z||||$|
+ one.c two.c three.c late late latelate/latelate x:y=z
+ -- stderr
+ Macros:
+ 
+ 
+ d/b.c
+ 
+ d/a.c commands:
+  commands:
+  commands:
+ 
+  depends on: commands:
+ 
+  depends on: commands:
+   (MAIN NAME)
+  depends on: commands:
+  commands:
+\ 28 lines more, as the 1 above over and over
+ 
+ 
+ .h~
+ 
+ .h commands:
+  commands:
+  commands:
+ 
+ 
+ .s+
+ 
+ .s~
+ 
+ .s
+ 
+ .p+
+ 
+ .p~
+ 
+ .p commands:
+  commands:
+  commands:
+ 
+ 
+ .y+
+ 
+ .y~
+ 
+ .y commands:
+  commands:
+  commands:
+ 
+ 
+ .o
+ 
+ .SUFFIXESNo suffix list.
+step 5 make: exit=0
+ d/e/f.t d/e f.t d/a.c d/b.c          d/e f.t d/e/f.t
+ plain . plain   
+ one.o [.]
+ two.o [.]
+ three.c [.]
+ one.o two.o three.c|one.o two.o three.c|spaces   around   |late|a b	c d|x:y=z||||$|
+ one.c two.c three.c late late latelate/latelate x:y=z
+ -- stderr
+ No suffix list.
+d 755 d
+file 644 makefile as given
+d 755 d/e
+file 644 d/a.c empty
+file 644 d/b.c empty
+== x-rules
+host 0: exit=0
+step 1 make: exit=1
+ 	cc -O -c a.c
+ 	as -u -o b.o b.s
+ 	yacc  c.y
+ 	cc -O -c y.tab.c
+ 	rm y.tab.c
+ 	mv y.tab.o c.o
+ 	yacc  d.y
+ 	mv y.tab.c d.c
+ 	cc -O  prog.c -o prog
+ 	cp script.sh script
+ -- stderr
+ Make:  Don't know how to make e.o.  Stop.
+step 2 make: exit=0
+ 	get  -p s.h.c > h.c
+ 	cc -O -c h.c
+ 	rm -f h.c
+step 3 make: exit=0
+ 	get  -p s.g.c > g.c
+step 4 make: exit=0
+ 	get  -p s.i.s > i.s
+ 	as -u -o i.o i.s
+ 	rm -f i.s
+step 5 make: exit=0
+ 	get  -p s.i.s > i.s
+step 6 make: exit=0
+ 	get  -p s.j.h > j.h
+step 7 make: exit=0
+ 	get  -p s.k.sh > k.sh
+ 	cp k.sh k
+ 	rm -f k.sh
+step 8 make: exit=1
+ -- stderr
+ Make:  Don't know how to make l.o.  Stop.
+step 9 make: exit=1
+ -- stderr
+ Make:  Don't know how to make l.c.  Stop.
+step 10 make: exit=0
+ 	get  -p s.m.y > m.y
+ 	yacc  m.y
+ 	cc -O -c y.tab.c
+ 	rm -f y.tab.c m.y
+ 	mv y.tab.o m.o
+step 11 make: exit=0
+ 	get  -p s.m.y > m.y
+ 	yacc  m.y
+ 	mv y.tab.c m.c
+ 	rm -f m.y
+step 12 make: exit=0
+ 	chkout  n.c+
+ 	cc -O -c n.c
+ 	rm -f n.c
+step 13 make: exit=0
+ 	chkout  n.c+
+step 14 make: exit=0
+ 	chkout  o.s+
+ 	as -u -o o.o o.s
+ 	rm -f o.s
+step 15 make: exit=0
+ 	chkout  o.s+
+step 16 make: exit=0
+ 	chkout  p.y+
+ 	yacc  p.y
+ 	cc -O -c y.tab.c
+ 	rm -f y.tab.c p.y
+ 	mv y.tab.o p.o
+step 17 make: exit=0
+ 	chkout  p.y+
+ 	yacc  p.y
+ 	mv y.tab.c p.c
+ 	rm -f p.y
+step 18 make: exit=1
+ -- stderr
+ Make:  Don't know how to make q.o.  Stop.
+step 19 make: exit=1
+ -- stderr
+ Make:  Don't know how to make q.c.  Stop.
+step 20 make: exit=0
+ 	chkout  r.h+
+step 21 make: exit=0
+ 	chkout  t.sh+
+ 	cp t.sh t
+ 	rm -f t.sh
+step 22 make: exit=1
+ -- stderr
+ Make:  Don't know how to make lib.a.  Stop.
+step 23 make: exit=1
+ -- stderr
+ Make:  Don't know how to make u.o.  Stop.
+step 24 make: exit=1
+ -- stderr
+ Make:  Don't know how to make zz.  Stop.
+step 25 make: exit=0
+ 	echo -X -c a.c
+ -X -c a.c
+ 	echo -u -o b.o b.s
+ -u -o b.o b.s
+step 26 make: exit=0
+ 	cc -O -c a.c
+step 27 make: exit=0
+ 	cp script.sh script
+file 644 a.c as given
+file 644 a.o
+ 000000  e711 0000 0002 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 0002 0000  ................
+ 000020  0000 0001 0000 0000 9e08 0000 0000 0000  ................
+ 000030  2200 5f61 0000 0000 0000                 "._a......
+file 644 b.s as given
+file 644 c.y as given
+file 644 d.y as given
+file 644 e.l as given
+file 644 f.l as given
+file 644 makefile as given
+file 644 n.c+ empty
+file 644 o.s+ empty
+file 644 p.y+ empty
+file 644 prog.c as given
+file 644 q.l+ empty
+file 644 r.h+ empty
+file 644 s.g.c empty
+file 644 s.h.c empty
+file 644 s.i.s empty
+file 644 s.j.h empty
+file 644 s.k.sh empty
+file 644 s.l.l empty
+file 644 s.m.y empty
+file 644 script as script.sh given
+file 644 script.sh as given
+file 644 t.sh+ empty
+== x-signals
+step 0 make: exit=1
+ 	echo y > y ; exit 1
+ *** Error code 1
+ -- stderr
+ 
+ Stop.
+step 1 make: exit=1
+ 	touch x ; kill -2 $$
+ *** Error code 3
+ -- stderr
+ 
+ Stop.
+step 2 make: exit=0
+ `y' is up to date.
+ `x' is up to date.
+file 644 makefile as given
+file 644 x empty
+file 644 y
+ y
+== x-special (wega)
+step 0 make: exit=0
+ q to r x.q x.r x
+ single prog.q
+ default unknown unknown
+ a
+ one a
+ b
+ two b
+ three
+ *** Error code -1 (ignored)
+ all
+step 1 make: exit=0
+ default unknown unknown
+ a
+ one a
+ b
+ two b
+ three
+ *** Error code -1 (ignored)
+ all
+step 2 make: exit=0
+ 	echo 1
+ 1
+ -- stderr
+ Too many command lines for `a'
+step 3 make: exit=0
+ 	echo 1
+ 1
+ -- stderr
+ Inconsistent rules lines for `a'
+step 4 make: exit=0
+ 	echo self
+ self
+ -- stderr
+ $! nulled, predecessor circle
+step 5 make: exit=0
+ 	echo c
+ c
+ 	echo b
+ b
+ 	echo a
+ a
+ -- stderr
+ $! nulled, predecessor circle
+ $! nulled, predecessor circle
+ $! nulled, predecessor circle
+step 6 make: exit=0
+step 7 make: exit=0
+ 	false
+ *** Error code -1 (ignored)
+ 	echo on
+ on
+step 8 make: exit=0
+ default unknown unknown
+ a
+ one a
+ b
+ two b
+ three
+ *** Error code -1 (ignored)
+ all
+step 9 make: exit=0
+ 	TZ = EST5EDT
+ 	HOME = /
+ 	PATH = /bin:/usr/bin
+ 	$ = $
+ 	MAKEFLAGS = b
+ 
+ 
+ a: a 
+ 	echo self
+ 
+ 	echo self
+ self
+ -- stderr
+ Macros:
+   (MAIN NAME)
+  depends on: commands:
+ No suffix list.
+ $! nulled, predecessor circle
+file 644 m2 as given
+file 644 m3 as given
+file 644 m4 as given
+file 644 m5 as given
+file 644 m6 as given
+file 644 m7 as given
+file 644 makefile as given
+file 644 prog as prog.q given
+file 644 prog.q as given
+file 644 x.q as given
+file 644 x.r as x.q given
+== x-special (zeus)
+step 0 make: exit=0
+ q to r x.q x.r x
+ single prog.q
+ default unknown unknown
+ a
+ one a
+ b
+ two b
+ three
+ *** Error code -1 (ignored)
+ all
+step 1 make: exit=0
+ default unknown unknown
+ a
+ one a
+ b
+ two b
+ three
+ *** Error code -1 (ignored)
+ all
+step 2 make: exit=0
+ 	echo 1
+ 1
+ -- stderr
+ Too many command lines for `a'
+step 3 make: exit=0
+ 	echo 1
+ 1
+ -- stderr
+ Inconsistent rules lines for `a'
+step 4 make: exit=0
+ 	echo self
+ self
+ -- stderr
+ $! nulled, predecessor circle
+step 5 make: exit=0
+ 	echo c
+ c
+ 	echo b
+ b
+ 	echo a
+ a
+ -- stderr
+ $! nulled, predecessor circle
+ $! nulled, predecessor circle
+ $! nulled, predecessor circle
+step 6 make: exit=0
+step 7 make: exit=0
+ 	false
+ *** Error code -1 (ignored)
+ 	echo on
+ on
+step 8 make: exit=0
+ default unknown unknown
+ a
+ one a
+ b
+ two b
+ three
+ *** Error code -1 (ignored)
+ all
+step 9 make: exit=0
+ 	TZ = PST8PDT
+ 	HOME = /
+ 	PATH = /bin:/usr/bin
+ 	$ = $
+ 	MAKEFLAGS = b
+ 
+ 
+ a: a 
+ 	echo self
+ 
+ 	echo self
+ self
+ -- stderr
+ Macros:
+   (MAIN NAME)
+  depends on: commands:
+ No suffix list.
+ $! nulled, predecessor circle
+file 644 m2 as given
+file 644 m3 as given
+file 644 m4 as given
+file 644 m5 as given
+file 644 m6 as given
+file 644 m7 as given
+file 644 makefile as given
+file 644 prog as prog.q given
+file 644 prog.q as given
+file 644 x.q as given
+file 644 x.r as x.q given
+== x-syntax
+step 0 make: exit=0
+ a
+ b
+ 	echo "on the line" # no comment
+ on the line
+ 	echo second ; \
+ 	echo continued
+ second
+ continued
+step 1 make: exit=1
+ -- stderr
+ Make: Must be a separator on rules line 1.  Stop.
+step 2 make: exit=1
+ -- stderr
+ Make: line 1: syntax error.  Stop.
+step 3 make: exit=1
+ -- stderr
+ Make: line 1: syntax error.  Stop.
+step 4 make: exit=1
+ -- stderr
+ Make: line 1: syntax error.  Stop.
+step 5 make: exit=1
+ -- stderr
+ Make: line 1: syntax error.  Stop.
+step 6 make: exit=0
+ 	echo b c
+ b c
+step 7 make: exit=0
+ 	echo 1 
+ 1
+step 8 make: exit=1
+ -- stderr
+ Make: line 7: syntax error.  Stop.
+step 9 make: exit=0
+ 	echo inc
+ inc
+step 10 make: exit=1
+ -- stderr
+ Make: Cannot read or get nofile.  Stop.
+step 11 make: exit=1
+ -- stderr
+ Make: Must be a separator on rules line 2.  Stop.
+step 12 make: exit=1
+ -- stderr
+ Make:  Don't know how to make "a.  Stop.
+step 13 make: exit=1
+ -- stderr
+ Make: Must be a separator on rules line 1.  Stop.
+step 14 make: exit=1
+ -- stderr
+ Bad character & (octal 46), line 2Make: .  Stop.
+step 15 make: exit=1
+ -- stderr
+ Make: Cannot read or get $(INC).  Stop.
+step 16 make: exit=1
+ -- stderr
+ Make: No arguments or description file.  Stop.
+step 17 make: exit=1
+ -- stderr
+ Make: line too long.  Stop.
+step 18 make: exit=0
+ 	echo b c
+ b c
+file 644 inc1 as given
+file 644 inc2 as given
+file 644 m1 as given
+file 644 m10 as given
+file 644 m11 as given
+file 644 m12 as given
+file 644 m13 as given
+file 644 m14 as given
+file 644 m15 as given
+file 644 m16 as given
+file 644 m17 as given
+file 644 m2 as given
+file 644 m3 as given
+file 644 m4 as given
+file 644 m5 as given
+file 644 m6 as given
+file 644 m7 as given
+file 644 m8 as given
+file 644 m9 as given
+file 644 makefile as given
+== x-wild
+host 0: exit=0
+step 1 make: exit=0
+ .h.x 2.x 1.x d/b.y d/a.y b1 a1 a2 a1
+step 2 make: exit=0
+ 	echo ".h.x 2.x 1.x d/b.y d/a.y b1 a1 a2 a1"
+step 3 make: exit=255
+d 755 d
+file 644 .h.x empty
+file 644 1.x empty
+file 644 2.x empty
+file 644 a1 empty
+file 644 a2 empty
+file 644 b1 empty
+file 644 bb2 empty
+file 644 c1 empty
+file 644 makefile as given
+file 644 d/a.y empty
+file 644 d/b.y empty

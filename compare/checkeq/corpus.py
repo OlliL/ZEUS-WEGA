@@ -1,4 +1,4 @@
-"""Corpus of checkeq (host/recon/corpusrun.py): the original /usr/bin/checkeq against the build (src/common/cmd/checkeq), on the cases of
+"""Corpus of checkeq (host/recon/corpusrun.py): /usr/bin/checkeq (src/common/cmd/checkeq), on the cases of
 compare/checkeq/tests.txt (host/recon/casefile.py): the man page (eqn.1) and every message, option and path of the source (System III checkeq.c, ccv1)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'checkeq'
 ORIG = 'usr/bin/checkeq'
 PROG = 'checkeq'
-CANDIDATES = {'wega': 'src/common/cmd/checkeq'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

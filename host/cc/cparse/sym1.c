@@ -635,7 +635,8 @@ void refid(struct symtab *p)
 { /* note that the symbol p is used: it goes into the .S file */
 	int i, j;
 
-	if( (p->stype&BTMASK) == STRTY && p->sclass != STNAME && (struct symtab *) dimtab[p->sizoff+3] )
+	if( ( ((p->stype&BTMASK) == STRTY && p->sclass != STNAME) || ((p->stype&BTMASK) == UNIONTY && p->sclass != UNAME) ||
+		((p->stype&BTMASK) == ENUMTY && p->sclass != ENAME) ) && (struct symtab *) dimtab[p->sizoff+3] )
 		refid( (struct symtab *) dimtab[p->sizoff+3] );
 	if( !(p->sflags & SREF) ){
 		p->sflags |= SREF;

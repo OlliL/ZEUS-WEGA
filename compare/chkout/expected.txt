@@ -1,0 +1,124 @@
+== man-d-dir
+host 0: exit=0
+step 1 chkout: exit=0
+ 	Version 1.1
+ 	1 lines
+ 	No keywords substituted
+d 755 d
+file 644 a+ as given
+file 444 d/a
+ x
+== man-e-editable
+step 0 chkout: exit=0
+ 	Version 1.1
+ 	1 lines
+file 644 a
+ v $R$
+file 644 a+ as given
+file 444 a- empty
+== man-e-locked (wega)
+host 0: exit=0
+step 1 chkout: exit=1
+ -- stderr
+ chkout: a already checked out by wega on Tue Jan 12 05:23:45 1988
+file 644 a+ as given
+file 644 a- as given
+== man-e-locked (zeus)
+host 0: exit=0
+step 1 chkout: exit=1
+ -- stderr
+ chkout: a already checked out by zeus on Tue Jan 12 05:23:45 1988
+file 644 a+ as given
+file 644 a- as given
+== man-h-history
+step 0 chkout: exit=0
+ Version 1.2 by otto at Wed Jan 13 08:00:00 1988
+ second
+ more
+ 
+ Version 1.1 by hugo at Tue Jan 12 11:23:45 1988
+ first
+ 
+file 644 a+ as given
+== man-keywords
+step 0 chkout: exit=0
+ v 1.1 z @[$] m a
+ static char w[] = "@[$]a	1.1";
+file 644 a+ as given
+== man-keywords-date
+step 0 chkout: exit=0
+ d 06/27/89 14:38:13
+file 644 a+ as given
+== man-keywords-date-tz
+step 0 chkout: exit=0
+ d 06/27/89 20:38:13
+file 644 a+ as given
+== man-keywords-date-winter
+step 0 chkout: exit=0
+ d 01/05/89 05:40:00
+file 644 a+ as given
+== man-p-last-version
+step 0 chkout: exit=0
+ one
+ TWO
+ three
+file 644 a+ as given
+== man-p-one-version
+step 0 chkout: exit=0
+ first line
+ second line
+file 644 a+ as given
+== man-read-only-file
+step 0 chkout: exit=0
+ 	Version 1.1
+ 	2 lines
+ 	No keywords substituted
+file 444 a
+ one
+ two
+file 644 a+ as given
+== man-v-older-version
+step 0 chkout: exit=0
+ one
+ two
+ three
+file 644 a+ as given
+== man-version-not-found
+step 0 chkout: exit=1
+ -- stderr
+ chkout: a: version 1.5 not found
+file 644 a+ as given
+== man-writable-exists
+host 0: exit=0
+step 1 chkout: exit=1
+ -- stderr
+ chkout: writable a exists
+file 644 a as given
+file 644 a+ as given
+== src-bad-version
+step 0 chkout: exit=1
+ -- stderr
+ chkout: 0.1: bad version
+file 644 a+ as given
+== src-cannot-open
+step 0 chkout: exit=1
+ -- stderr
+ chkout: cannot open b+
+== src-delete-and-append
+step 0 chkout: exit=0
+ one
+ three
+ four
+file 644 a+ as given
+== src-two-files
+step 0 chkout: exit=0
+ a:
+ x
+ b:
+ y
+file 644 a+ as given
+file 644 b+ as given
+== src-usage
+step 0 chkout: exit=1
+ -- stderr
+ Usage: chkout [-e] [-p] [-h] [-v rel.lev] [-d dir] file ...

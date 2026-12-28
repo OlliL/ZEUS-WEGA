@@ -3,7 +3,7 @@
 # src/common/cmd/ar.c (port rules: ../HANDOFF_wega_disasm.md).
 #
 #   make                 build ./ar
-#   test                 ../tools/corpus.sh --host ar   (the corpus of ../../compare/ar, no make target)
+#   test                 ../tools/corpus.sh ar   (the corpus of ../../compare/ar, no make target)
 
 HOSTCC = cc
 CFLAGS = -O2 -Wall -Wextra

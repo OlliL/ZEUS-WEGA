@@ -5,9 +5,10 @@
                                host/floppies/manifest.csv, packages.csv; a later release writes it again on purpose, never by the way
   mkexpected.py check TREE     compares an install tree (make install PREFIX=TREE) with the list: a file missing, one
                                too many, another size or checksum; exit status 1 then
-  mkexpected.py --zeus write [TAPE] [ROOT]   the same for ZEUS 3.21: from the original installation tape (default: below MAME_S8000)
-  mkexpected.py --zeus check TREE            (make install VARIANT=zeus PREFIX=TREE)
-  mkexpected.py --zeus tape TAPE             a tape against the checksum of the original (images-zeus321.sha256)
+  mkexpected.py names TREE     only the names: no file or directory missing, no file too many (checkall)
+  mkexpected.py --zeus write TAPE ROOT       the same for ZEUS 3.21 with its update: from the installation tape mktape.py --update made
+  mkexpected.py --zeus check|names TREE      (make install VARIANT=zeus PREFIX=TREE)
+  mkexpected.py --zeus tape TAPE             a tape against its checksum (images-zeus321.sha256, by the name of the file)
 
 Columns: path, type (f d b c), mode (octal, with the set-user-id bits), uid, gid, links, major, minor, size, sha256.
 WEGA: contents (size, checksum) from TREE; mode, owner, devices and links from the manifest (the CONTENTS of the floppies; for what ZEUS
@@ -15,7 +16,7 @@ has too those of its tape, owner 2026-12-23), what lies in the packages for /z a
 floppy (NAME.z) and unpacked in TREE and in the list. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
 i-node in the column links as `=PATH` on every further name.
 ZEUS: everything comes from the tape: the four dumps restored one over the other, then the nine packages; every file is held against ROOT
-(ZEUS321_ROOT) as well, whose modes are not those of ZEUS: it was unpacked with the right to read for all (0751 is 0755 there, 366 files). check leaves out the devices and the lists .contents, which make install does not make (host/tools/zeuscmp.py), and lost+found. A directory without mode and owner: only a package needs it, tar makes it."""
+(the install tree the tape was made from) as well. check leaves out the devices and the lists .contents, which make install does not make, and lost+found. A directory without mode and owner: only a package needs it, tar makes it."""
 import csv
 import hashlib
 import io
@@ -85,6 +86,22 @@ def tree(root):
     return files, dirs
 
 
+def packages(root, rows, dirs, only='', own={}):
+    """the packages of host/floppies/packages.csv, as their INSTALL leaves them (ZEUS: the package net alone, with the modules own of its kernel), and their directories"""
+    sys.path.insert(0, os.path.dirname(MANIFEST))
+    import mkpkg
+    for r in csv.DictReader(open(os.path.join(os.path.dirname(MANIFEST), 'packages.csv'))):
+        if not r['floppy'].startswith(only) or not own.get(r['name'], r['name']):
+            continue
+        for _, f in mkpkg.files(root, own.get(r['name'], r['name']), own.get(r['source'], r['source'])):
+            p = '/' + os.path.relpath(f, root)
+            rows[p] = dict(path=p, type='f', mode='%04o' % mkpkg.mode(f), uid='0', gid='0', links='1', major='', minor='',
+                           size=str(os.path.getsize(f)), sha256=sha(f))
+    for p in dirs - set(rows):
+        if p.startswith('/z/') and not only or any(q.startswith(p + '/') for q in list(rows)):
+            rows[p] = dict(path=p, type='d', mode='0777' if p == '/z/learn/play' else '0755', uid='0', gid='0', links='', major='', minor='', size='', sha256='')
+
+
 def write(root):
     files, dirs = tree(root)
     ent, link = manifest(files)
@@ -128,17 +145,7 @@ def write(root):
     for first, k in n.items():
         if first in rows:
             rows[first]['links'] = str(k)
-    # the packages for /z (packages.csv): as their INSTALL leaves them
-    sys.path.insert(0, os.path.dirname(MANIFEST))
-    import mkpkg
-    for r in csv.DictReader(open(os.path.join(os.path.dirname(MANIFEST), 'packages.csv'))):
-        for _, f in mkpkg.files(root, r['name'], r['source']):
-            p = '/' + os.path.relpath(f, root)
-            rows[p] = dict(path=p, type='f', mode='%04o' % mkpkg.mode(f), uid='0', gid='0', links='1', major='', minor='',
-                           size=str(os.path.getsize(f)), sha256=sha(f))
-    for p in dirs:
-        if p.startswith('/z/'):
-            rows[p] = dict(path=p, type='d', mode='0777' if p == '/z/learn/play' else '0755', uid='0', gid='0', links='', major='', minor='', size='', sha256='')
+    packages(root, rows, dirs)
     for p in sorted(set(files) - set(rows)):
         bad.append('file %s of the root is not in the manifest' % p)
     for p in sorted(dirs - set(rows)):
@@ -222,10 +229,14 @@ def write_zeus(tapefile, root):
             mode, uid, gid, n = struct.unpack_from('>HHH16s', lists[up], k)
             if n.split(b'\0')[0].decode() == name:
                 add(p, mode, uid, gid, 'd')
-        if p not in rows and not p.endswith('/lost+found'):	# in no list: tar makes it when the package is installed
+        if p not in rows and any(q.startswith(p + '/') for q in rows):	# in no list: tar makes it when the package is installed (a directory only make install makes: not in the list)
             rows[p] = dict.fromkeys(COLS, '')
             rows[p].update(path=p, type='d')
+    import mktape
+    packages(root, rows, dirs, 'net', mktape.NETOWN)	# the network (4.0)
     for p in sorted(set(files) | {p for p, r in rows.items() if r['type'] == 'f'}):
+        if os.path.basename(p) == '.contents':	# made by mktape.py; INSTALL of the update leaves the old ones
+            continue
         if os.path.exists(files.get(p, '')) and not os.path.isfile(files[p]):
             if p not in rows or rows[p]['type'] not in 'bc':
                 bad.append('device %s of the root is not on the tape' % p)
@@ -239,8 +250,6 @@ def write_zeus(tapefile, root):
             bad.append('file %s of the root is not on the tape' % p)
         elif sha(files[p]) != rows[p]['sha256']:
             bad.append('%s: another content in the root' % p)
-        elif os.stat(files[p]).st_mode & 0o7777 != int(rows[p]['mode'], 8) | 4:	# unpacked with the right to read for all: ROOT has other modes than ZEUS
-            bad.append('%s: mode %s on the tape, %04o in the root' % (p, rows[p]['mode'], os.stat(files[p]).st_mode & 0o7777))
     return save(LISTZ, rows, bad)
 
 
@@ -269,19 +278,37 @@ def check(top, name=LIST):
     return 1 if bad else 0
 
 
+def names(top, name=LIST):
+    """only the names: every file and directory of the list is there, and no other file (checkall, CHECK-1)"""
+    exp = {r['path']: r['type'] for r in csv.DictReader(open(name)) if os.path.basename(r['path']) not in ('.contents', 'lost+found')}
+    files, dirs = tree(top)
+    files = {p for p in files if os.path.basename(p) != '.contents'}
+    bad = ['missing: %s' % p for p, t in sorted(exp.items()) if t == 'f' and p not in files or t == 'd' and p not in dirs and p not in ('/tmp', '/tmp/man')]
+    bad += ['not in %s: %s' % (os.path.basename(name), p) for p in sorted(files - set(exp))]
+    for b in bad:
+        print(b)
+    print('names: %d files, %d not as in %s' % (len(files), len(bad), os.path.basename(name)))
+    return 1 if bad else 0
+
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ['--zeus']:
-        if a[1:2] == ['write'] and len(a) <= 4:
-            return write_zeus(a[2] if len(a) > 2 else os.path.join(paths.MAME_S8000, 'tapes/images/zeus-3.21-install.tap'), a[3] if len(a) > 3 else paths.ZEUS321_ROOT)
+        if a[1:2] == ['write'] and len(a) == 4:
+            return write_zeus(a[2], a[3])
         if a[1:2] == ['check'] and len(a) == 3:
             return check(a[2], LISTZ)
+        if a[1:2] == ['names'] and len(a) == 3:
+            return names(a[2], LISTZ)
         if a[1:2] == ['tape'] and len(a) == 3:
-            ok = sha(a[2]) == open(os.path.join(HERE, 'images-zeus321.sha256')).read().split()[0]
-            print('%s: %s' % (os.path.basename(a[2]), 'the checksum of the original' if ok else 'NOT the original (images-zeus321.sha256)'))
+            sums = {n: s for s, n in (l.split() for l in open(os.path.join(HERE, 'images-zeus321.sha256')))}
+            ok = sha(a[2]) == sums.get(os.path.basename(a[2]))
+            print('%s: %s' % (os.path.basename(a[2]), 'the checksum as expected' if ok else 'NOT the checksum of images-zeus321.sha256'))
             return 0 if ok else 1
     if a[:1] == ['write'] and len(a) == 2:
         return write(a[1])
+    if a[:1] == ['names'] and len(a) == 2:
+        return names(a[1])
     if a[:1] == ['check'] and len(a) == 2:
         return check(a[1])
     sys.exit(__doc__.split('\n\n')[1])

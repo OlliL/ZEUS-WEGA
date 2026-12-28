@@ -1,0 +1,594 @@
+== alarm
+step 0 login: exit=1
+ WEGA login: 
+\ no newline
+== alarm-time
+host 0: exit=0
+step 1 login: exit=1
+ Password:
+\ no newline
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+== argv
+step 0 login: exit=0
+ Login incorrect
+ WEGA login: -- stderr
+ Password:
+file 644 t.in as given
+== argvdash
+step 0 login: exit=0
+ Login incorrect
+ WEGA login: -- stderr
+ Password:
+file 644 t.in as given
+== big-id
+host 0: exit=0
+step 1 login: exit=10
+~Password:\x0d
+~motd\x0d
+~$ id\x0d
+~uid=-536(hans) gid=7\x0d
+ $ 
+\ no newline
+step 2 login: exit=10
+~Password:\x0d
+~motd\x0d
+~$ id\x0d
+~uid=51(fritz) gid=-536\x0d
+ $ 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6672 6974 7a00 0000  console.fritz...
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 636f 6e73 6f6c 6500 6672 6974  #.F.console.frit
+ 000020  7a00 0000 23c3 4600                      z...#.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== blanks
+step 0 login: exit=0
+ WEGA login: Login incorrect
+ WEGA login: Login incorrect
+ WEGA login: Login incorrect
+ WEGA login: Login incorrect
+ WEGA login: -- stderr
+ Password:
+ Password:
+ Password:
+ Password:
+file 644 t.in as given
+== dash
+step 0 login: exit=0
+ WEGA login: Login incorrect
+ WEGA login: Login incorrect
+ WEGA login: -- stderr
+ Password:
+ Password:
+file 644 t.in as given
+== empty
+host 0: exit=0
+step 1 login: exit=0
+ WEGA login: WEGA login: WEGA login: WEGA login: 
+\ no newline
+file 644 t.in
+ 
+ 
+ 
+== eof
+step 0 login: exit=0
+ WEGA login: 
+\ no newline
+file 644 t.in as given
+== expired
+host 0: exit=0
+step 1 login: exit=0
+~WEGA login: hans\x0d
+~Password:\x0d
+~Your password has expired. Choose a new one\x0d
+~Old password:\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~hans:YNJAwYaKdBomg,/.UD:50:7::/usr/hans:/bin/sh\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ hans:YNJAwYaKdBomg,/.UD:50:7::/usr/hans:/bin/sh
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== hangup
+step 0 login: exit=0
+ Login incorrect
+ WEGA login: -- stderr
+ Password:
+file 644 t.in as given
+== motd-interrupt
+host 0: exit=0
+host 1: exit=0
+step 2 login: exit=0
+~Password:\x0d
+ $ 
+\ no newline
+--- the tree (layer) ---
+p 644 /etc/motd
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== no-directory
+host 0: exit=0
+step 1 login: exit=2
+~WEGA login: hans\x0d
+~Password:\x0d
+~No directory\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== no-entry
+host 0: exit=0
+step 1 login: exit=5
+~WEGA login: hans\x0d
+~Password:\x0d
+~No entry in utmp\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/adm/wtmp empty
+file 644 /usr/hans/x as L/usr/hans/x given
+== no-password
+host 0: exit=0
+step 1 login: exit=0
+~WEGA login: hans\x0d
+~You don't have a password.  Choose one.\x0d
+~New password:\x0d
+~Re-enter new password:\x0d
+step 2 cat: exit=0
+~hans:YNk6tP6bRwilM:50:7::/usr/hans:/bin/sh\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/passwd
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/opasswd as L/etc/passwd given
+file 644 /etc/passwd
+ hans:YNk6tP6bRwilM:50:7::/usr/hans:/bin/sh
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== no-shell
+host 0: exit=0
+step 1 login: exit=7
+~WEGA login: hans\x0d
+~Password:\x0d
+~motd\x0d
+~No shell\x0d
+step 2 login: exit=10
+~Password:\x0d
+~motd\x0d
+~$ id\x0d
+~uid=51(fritz) gid=7\x0d
+ $ 
+\ no newline
+file 644 t.in as given
+file 644 t2 as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6672 6974 7a00 0000  console.fritz...
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 636f 6e73 6f6c 6500 6672 6974  #.F.console.frit
+ 000020  7a00 0000 23c3 4600                      z...#.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== no-utmp
+host 0: exit=0
+step 1 login: exit=10
+~WEGA login: hans\x0d
+~Password:\x0d
+~motd\x0d
+~$ id\x0d
+~uid=50(hans) gid=7\x0d
+ $ 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/utmp
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+w /usr/adm/wtmp
+file 644 /usr/hans/x as L/usr/hans/x given
+== not-expired
+host 0: exit=0
+step 1 login: exit=10
+~WEGA login: hans\x0d
+~Password:\x0d
+~motd\x0d
+~$ id\x0d
+~uid=50(hans) gid=7\x0d
+ $ 
+\ no newline
+step 2 login: exit=10
+~Password:\x0d
+~motd\x0d
+~$ id\x0d
+~uid=51(fritz) gid=7\x0d
+ $ 
+\ no newline
+file 644 t.in as given
+file 644 t2 as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6672 6974 7a00 0000  console.fritz...
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 636f 6e73 6f6c 6500 6672 6974  #.F.console.frit
+ 000020  7a00 0000 23c3 4600                      z...#.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== nul
+step 0 login: exit=0
+ WEGA login: 
+ WEGA login: WEGA login: Login incorrect
+ WEGA login: Login incorrect
+ WEGA login: -- stderr
+ Password:
+ Password:
+file 644 t.in as given
+== root
+host 0: exit=0
+step 1 login: exit=10
+~Password:\x0d
+~motd\x0d
+~# id\x0d
+~uid=0(root) gid=0(system)\x0d
+ # 
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 726f 6f74 0000 0000  console.root....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 726f 6f74 0000 0000  console.root....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== second-entry (wega)
+host 0: exit=0
+step 1 login: exit=0
+~WEGA login: hans\x0d
+~Password:\x0d
+~motd\x0d
+ $ 
+\ no newline
+step 2 who: exit=0
+~root     tty3    Dec 31 19:00\x0d
+~hans     console Jan  5 05:40\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  7474 7933 0000 0000 726f 6f74 0000 0000  tty3....root....
+ 000010  0000 0000 636f 6e73 6f6c 6500 6861 6e73  ....console.hans
+ 000020  0000 0000 23c3 4600 0a                   ....#.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== second-entry (zeus)
+host 0: exit=0
+step 1 login: exit=0
+~WEGA login: hans\x0d
+~Password:\x0d
+~motd\x0d
+ $ 
+\ no newline
+step 2 who: exit=0
+~root     tty3    Dec 31 16:00\x0d
+~hans     console Jan  5 02:40\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  7474 7933 0000 0000 726f 6f74 0000 0000  tty3....root....
+ 000010  0000 0000 636f 6e73 6f6c 6500 6861 6e73  ....console.hans
+ 000020  0000 0000 23c3 4600 0a                   ....#.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== session (wega)
+host 0: exit=0
+step 1 login: exit=10
+~WEGA login: hans\x0d
+~Password:\x0d
+~Message of the day\x0d
+~$ echo $HOME $SHELL $PATH $LOGNAME $TERM $OTHER; pwd; id\x0d
+~/usr/hans /bin/sh :/bin:/usr/bin:/z/bin hans P8 o\x0d
+~/usr/hans\x0d
+~uid=50(hans) gid=7\x0d
+ $ 
+\ no newline
+step 2 ls: exit=0
+~crw--w--w- 2 hans     7         8,  1 Dec 31  1969 /dev/console\x0d
+step 3 who: exit=0
+~hans     console Jan  5 05:40\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== session (zeus)
+host 0: exit=0
+step 1 login: exit=10
+~WEGA login: hans\x0d
+~Password:\x0d
+~Message of the day\x0d
+~$ echo $HOME $SHELL $PATH $LOGNAME $TERM $OTHER; pwd; id\x0d
+~/usr/hans /bin/sh :/bin:/usr/bin:/z/bin hans vz o\x0d
+~/usr/hans\x0d
+~uid=50(hans) gid=7\x0d
+ $ 
+\ no newline
+step 2 ls: exit=0
+~crw--w--w- 2 hans     7         8,  1 Dec 31  1969 /dev/console\x0d
+step 3 who: exit=0
+~hans     console Jan  5 02:40\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== session-argv (wega)
+host 0: exit=0
+step 1 login: exit=0
+~Password:\x0d
+~\x1b:\x1e   ___       ___       ___     ____________       ________         ________\x0d
+~ /__ /!    /__ /!    /__ /!  /___________ /!    /_______ / \\     /_______ / \\\x0d
+~!###! !   !###! !   !###! ! !############! !  /##########\\ /!  /##########\\ /!\x0d
+~!###! !   !###! !   !###! ! !############!/  !############!/  !############! !\x0d
+~!###! !   !###! !   !###! ! !###! !____      !###! !   _____  !###! !__!###! !\x0d
+~!###! !   !###! !   !###! ! !###!/___ /!     !###! ! /____ /! !###!/___!###! !\x0d
+~!###! !   !###! !   !###! ! !########! !     !###! !!#####! ! !############! !\x0d
+~!###! !   !###! !   !###! ! !########!/      !###! !!#####! ! !############! !\x0d
+~!###!/ \\ _!###!/ \\ _!###! ! !###! !________  !###! !__!###! ! !###! !  !###! !\x0d
+~!####\\ /_/#####\\ /_/####!/  !###!/_______ /! !###!/___!###! ! !###! !  !###! !\x0d
+~ \\#####################/    !############! ! !############!/  !###! !  !###! !\x0d
+~   \\#######/ \\#######/   ___!############!/ __\\##########/    !###!/   !###!/\x0d
+~                       /_______ / \\       /______ /! \x0d
+~                      !#########\\ /!     !#######! !\x0d
+~                      !##########! !     !#######! !\x0d
+~                            _!###! !         !###! !\x0d
+~                          /__!###!/          !###! !\x0d
+~                         !######/ \\          !###! !\x0d
+~                         !######\\ /!         !###! !\x0d
+~                        _____!###! !   ___   !###! !\x0d
+~                      /______!###! ! /__ /!  !###! !\x0d
+~                     !###########!/ !###! !  !###! !\x0d
+~                     !##########/   !###!/   !###!/\x0d
+~$ echo one\x0d
+~one\x0d
+ $ 
+\ no newline
+step 2 login: exit=0
+~Password:\x0d
+~$ echo two\x0d
+~two\x0d
+ $ 
+\ no newline
+file 644 t.in as given
+file 644 t2 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 636f 6e73 6f6c 6500 6861 6e73  #.F.console.hans
+ 000020  0000 0000 23c3 4600                      ....#.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+file 644 /usr/spool/mail/hans empty
+== session-argv (zeus)
+host 0: exit=0
+step 1 login: exit=0
+~Password:\x0d
+~\x0d
+~The following are news items of current interest:\x0d
+~\x0d
+~zeus    Information on your new Zeus operating system.\x0d
+~news    Information on how to use this 'news' package.\x0d
+~\x0d
+~For information on any item type: news item(s)\x0d
+~\x0d
+~$ echo one\x0d
+~one\x0d
+ $ 
+\ no newline
+step 2 login: exit=0
+~Password:\x0d
+~$ echo two\x0d
+~two\x0d
+ $ 
+\ no newline
+file 644 t.in as given
+file 644 t2 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 636f 6e73 6f6c 6500 6861 6e73  #.F.console.hans
+ 000020  0000 0000 23c3 4600                      ....#.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+file 644 /usr/spool/mail/hans empty
+== session-quiet (wega)
+host 0: exit=0
+step 1 login: exit=0
+~WEGA login: hans\x0d
+~Password:\x0d
+~Login incorrect\x0d
+~WEGA login: nobody\x0d
+~Password:\x0d
+~Login incorrect\x0d
+~WEGA login: -hans\x0d
+~Password:\x0d
+~You have mail.\x0d
+~in .login\x0d
+~% echo $HOME $SHELL $TERM\x0d
+~/usr/hans /bin/csh P8\x0d
+~% exit\x0d
+~% logout\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/.login as L/usr/hans/.login given
+file 644 /usr/hans/x as L/usr/hans/x given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== session-quiet (zeus)
+host 0: exit=0
+step 1 login: exit=0
+~WEGA login: hans\x0d
+~Password:\x0d
+~Login incorrect\x0d
+~WEGA login: nobody\x0d
+~Password:\x0d
+~Login incorrect\x0d
+~WEGA login: -hans\x0d
+~Password:\x0d
+~You have mail.\x0d
+~in .login\x0d
+~% echo $HOME $SHELL $TERM\x0d
+~/usr/hans /bin/csh vz\x0d
+~% exit\x0d
+~% logout\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600 0a                             #.F..
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/hans/.login as L/usr/hans/.login given
+file 644 /usr/hans/x as L/usr/hans/x given
+file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
+== subsystem
+host 0: exit=0
+host 1: exit=0
+step 2 login: exit=0
+~Password:\x0d
+~No Root Directory\x0d
+~WEGA login: nobody\x0d
+~Password:\x0d
+~Login incorrect\x0d
+ WEGA login: 
+\ no newline
+step 3 login: exit=1
+~WEGA login: sub\x0d
+~Password:\x0d
+~Subsystem root: /sub\x0d
+~WEGA login: inner\x0d
+~You don't have a password.  Choose one.\x0d
+~$ echo in sub; echo /*\x0d
+~echo: not found\x0d
+~echo: not found\x0d
+ $ 
+\ no newline
+step 4 login: exit=11
+~Password:\x0d
+~Subsystem root: /empty\x0d
+~No login in /etc or /bin on root\x0d
+file 644 t.in as given
+file 644 t2 as given
+file 644 t3 as given
+--- the tree (layer) ---
+file 644 /etc/motd as L/etc/motd given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 656d 7074 7900 0000  console.empty...
+ 000010  23c3 4600 0a                             #.F..
+file 751 /sub/bin/login as /bin/login
+file 751 /sub/bin/sh as /bin/rsh
+file 644 /sub/etc/passwd as L/sub/etc/passwd given
+file 644 /usr/adm/wtmp
+ 000000  636f 6e73 6f6c 6500 6e6f 6e65 0000 0000  console.none....
+ 000010  23c3 4600 636f 6e73 6f6c 6500 7375 6200  #.F.console.sub.
+ 000020  0000 0000 23c3 4600 636f 6e73 6f6c 6500  ....#.F.console.
+ 000030  656d 7074 7900 0000 23c3 4600            empty...#.F.
+file 644 /usr/hans/x as L/usr/hans/x given
+== unknown
+step 0 login: exit=0
+ WEGA login: Login incorrect
+ WEGA login: Login incorrect
+ WEGA login: -- stderr
+ Password:
+ Password:
+file 644 t.in as given
+== wrongpw
+step 0 login: exit=0
+ WEGA login: Login incorrect
+ WEGA login: Login incorrect
+ WEGA login: -- stderr
+ Password:
+ Password:
+file 644 t.in as given

@@ -1,4 +1,4 @@
-"""Corpus of uuclear (host/recon/corpusrun.py): the original script /bin/uuclear against src/wega/cmd/uuclear.sh, at its place in the tree
+"""Corpus of uuclear (host/recon/corpusrun.py): /bin/uuclear (src/wega/cmd/uuclear.sh), at its place in the tree
 (INSTALLED), on the cases of compare/uuclear/tests.txt. The spool directory /usr/spool/uucp is a directory of the layer over the
 tree (made by the case, with the files that are there at the start); the original /usr/lib/uucp/uuclean runs in it."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'uuclear'
 ORIG = 'bin/uuclear'
 PROG = 'uuclear'
-CANDIDATES = {'wega': 'src/wega/cmd/uuclear.sh'}
 SYSTEMS = ('wega',)	# ZEUS does not have it
 INSTALLED = True
 TIMEOUT = 120

@@ -1,0 +1,522 @@
+== args
+step 0 zmprint: exit=0
+ .--------------------------------------------------------------------------------.
+ |A                          B                          Day Mon dd.     (hh:mm)|
+ |C                          D                            [other         ] Port: ??.|
+ |                                                                                |
+ |                        0. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Please make a selection:                             |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./other
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Exit          
+ 
+\ 47 lines more, as the 1 above over and over
+step 1 zmprint: exit=1
+ -- stderr
+ zmprint: argument list too long.
+step 2 zmprint: exit=1
+ -- stderr
+ zmprint: can't open ./fehlt.
+file 644 other as given
+== help
+step 0 zmprint: exit=1
+ .--------------------------------------------------------------------------------.
+ |A                          B                          Day Mon dd.     (hh:mm)|
+ |C                          D                            [.menu         ] Port: ??.|
+ |                                                                                |
+ |                        0. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Please make a selection:                             |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./.menu
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Exit          
+ 
+\ 47 lines more, as the 1 above over and over
+ ================================================================================
+ HELP SCREENS FOR ./.menu
+ 
+ .--------------------------------------------------------------------------------.
+ |Help for .menu. User = . Directory = ./                                         |
+ |                                                                                |
+ |Hilfezeile 1                                                                    |
+ |Hilfezeile 2                                                                    |
+ |Hilfezeile 3                                                                    |
+ |Hilfezeile 4                                                                    |
+ |Hilfezeile 5                                                                    |
+ |Hilfezeile 6                                                                    |
+ |Hilfezeile 7                                                                    |
+ |Hilfezeile 8                                                                    |
+ |Hilfezeile 9                                                                    |
+ |Hilfezeile 10                                                                   |
+ |Hilfezeile 11                                                                   |
+ |Hilfezeile 12                                                                   |
+ |Hilfezeile 13                                                                   |
+ |Hilfezeile 14                                                                   |
+ |Hilfezeile 15                                                                   |
+ |Hilfezeile 16                                                                   |
+ |Hilfezeile 17                                                                   |
+ |                                                                                |
+ |                                                                                |
+ |Depress RETURN for more ('b' will restart; 'x' will exit) :                     |
+ |                                                                                |
+ |                                                                                |
+ .--------------------------------------------------------------------------------.
+ 
+ .--------------------------------------------------------------------------------.
+ |Help for .menu. User = . Directory = ./                                         |
+ |                                                                                |
+ |Hilfezeile 18                                                                   |
+ |Hilfezeile 19                                                                   |
+ |Hilfezeile 20                                                                   |
+ |Hilfezeile 21                                                                   |
+ |Hilfezeile 22                                                                   |
+ |Hilfezeile 23                                                                   |
+ |Hilfezeile 24                                                                   |
+ |Hilfezeile 25                                                                   |
+ |Hilfezeile 26                                                                   |
+ |Hilfezeile 27                                                                   |
+ |Hilfezeile 28                                                                   |
+ |Hilfezeile 29                                                                   |
+ |Hilfezeile 30                                                                   |
+ |Hilfezeile 31                                                                   |
+ |Hilfezeile 32                                                                   |
+ |Hilfezeile 33                                                                   |
+ |Hilfezeile 34                                                                   |
+ |                                                                                |
+ |                                                                                |
+ |Depress RETURN for more ('b' will restart; 'x' will exit) :                     |
+ |                                                                                |
+ |                                                                                |
+ .--------------------------------------------------------------------------------.
+ ================================================================================
+ HELP SCREENS FOR ./.menu
+ 
+ .--------------------------------------------------------------------------------.
+ |Help for .menu. User = . Directory = ./                                         |
+ |                                                                                |
+ |Hilfezeile 35                                                                   |
+ |Hilfezeile 36                                                                   |
+ |Hilfezeile 37                                                                   |
+ |Hilfezeile 38                                                                   |
+ |Hilfezeile 39                                                                   |
+ |Hilfezeile 40                                                                   |
+ |                                                                                |
+\ 12 lines more, as the 1 above over and over
+ |Depress RETURN to continue ('b' will restart) :                                 |
+ |                                                                                |
+ |                                                                                |
+ .--------------------------------------------------------------------------------.
+file 644 .menu as given
+file 644 .menu.hlp as given
+== help17
+step 0 zmprint: exit=1
+ .--------------------------------------------------------------------------------.
+ |A                          B                          Day Mon dd.     (hh:mm)|
+ |C                          D                            [.menu         ] Port: ??.|
+ |                                                                                |
+ |                        0. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Please make a selection:                             |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./.menu
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Exit          
+ 
+\ 47 lines more, as the 1 above over and over
+ ================================================================================
+ HELP SCREENS FOR ./.menu
+ 
+ .--------------------------------------------------------------------------------.
+ |Help for .menu. User = . Directory = ./                                         |
+ |                                                                                |
+ |Zeile 1                                                                         |
+ |Zeile 2                                                                         |
+ |Zeile 3                                                                         |
+ |Zeile 4                                                                         |
+ |Zeile 5                                                                         |
+ |Zeile 6                                                                         |
+ |Zeile 7                                                                         |
+ |Zeile 8                                                                         |
+ |Zeile 9                                                                         |
+ |Zeile 10                                                                        |
+ |Zeile 11                                                                        |
+ |Zeile 12                                                                        |
+ |Zeile 13                                                                        |
+ |Zeile 14                                                                        |
+ |Zeile 15                                                                        |
+ |Zeile 16                                                                        |
+ |Zeile 17                                                                        |
+ |                                                                                |
+ |                                                                                |
+ |Depress RETURN for more ('b' will restart; 'x' will exit) :                     |
+ |                                                                                |
+ |                                                                                |
+ .--------------------------------------------------------------------------------.
+ 
+ .--------------------------------------------------------------------------------.
+ |Help for .menu. User = . Directory = ./                                         |
+ |                                                                                |
+\ 19 lines more, as the 1 above over and over
+ |Depress RETURN to continue ('b' will restart) :                                 |
+ |                                                                                |
+ |                                                                                |
+ .--------------------------------------------------------------------------------.
+step 1 zmprint: exit=1
+ .--------------------------------------------------------------------------------.
+ |A                          B                          Day Mon dd.     (hh:mm)|
+ |C                          D                            [m2            ] Port: ??.|
+ |                                                                                |
+ |                        0. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Please make a selection:                             |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./m2
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Exit          
+ 
+\ 47 lines more, as the 1 above over and over
+ ================================================================================
+ HELP SCREENS FOR ./m2
+ 
+ .--------------------------------------------------------------------------------.
+ |Help for m2. User = . Directory = ./                                            |
+ |                                                                                |
+ |xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  |
+ |xxxxxxxxxxxxxxxxxxxxx                                                           |
+ |kurz                                                                            |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ |Depress RETURN to continue ('b' will restart) :                                 |
+ |                                                                                |
+ |                                                                                |
+ .--------------------------------------------------------------------------------.
+file 644 .menu as given
+file 644 .menu.hlp as given
+file 644 m2 as given
+file 644 m2.hlp as given
+== helpempty
+step 0 zmprint: exit=1
+ .--------------------------------------------------------------------------------.
+ |A                          B                          Day Mon dd.     (hh:mm)|
+ |C                          D                            [.menu         ] Port: ??.|
+ |                                                                                |
+ |                        0. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Please make a selection:                             |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./.menu
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Exit          
+ 
+\ 47 lines more, as the 1 above over and over
+ Help file for this menu is empty.
+file 644 .menu as given
+file 644 .menu.hlp as given
+== menupath
+step 0 zmprint: exit=0
+ .--------------------------------------------------------------------------------.
+ |Aus                        Menupath                   Day Mon dd.     (hh:mm)|
+ |C                          D                            [.menu         ] Port: ??.|
+ |                                                                                |
+ |                        0. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Please make a selection:                             |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: m/.menu
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Exit          
+ 
+\ 47 lines more, as the 1 above over and over
+step 1 zmprint: exit=0
+ .--------------------------------------------------------------------------------.
+ |Aus                        MENUPATH                   Day Mon dd.     (hh:mm)|
+ |C                          D                            [.menu         ] Port: ??.|
+ |                                                                                |
+ |                        0. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Please make a selection:                             |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: n/.menu
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Exit          
+ 
+\ 47 lines more, as the 1 above over and over
+d 755 m
+d 755 n
+file 644 .menupath as given
+file 644 m/.menu as given
+file 644 n/.menu as given
+== simple
+step 0 zmprint: exit=0
+ .--------------------------------------------------------------------------------.
+ |Firma                      System                     Day Mon dd.     (hh:mm)|
+ |Abteilung                  Titel                        [.menu         ] Port: ??.|
+ |                                                                                |
+ |                        0. Eins                                                 |
+ |                                                                                |
+ |                        1. Csh                                                  |
+ |                                                                                |
+ |                        2. Untermenue                                           |
+ |                                                                                |
+ |                        3. Falsch                                               |
+ |                                                                                |
+ |                        4. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Please make a selection:                             |
+ |                                                                                |
+\ 7 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./.menu
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Bourne shell  echo eins
+    1    C shell       echo $shell
+    2    Menu          sub
+    3    Invalid       x
+    4    Exit          
+ 
+\ 43 lines more, as the 1 above over and over
+file 644 .menu as given
+== twocol
+step 0 zmprint: exit=0
+ .--------------------------------------------------------------------------------.
+ |A                          B                          Day Mon dd.     (hh:mm)|
+ |C                          D                            [.menu         ] Port: ??.|
+ |                                                                                |
+ | 0. Eins                                 5. Ende                                |
+ | 1. Zwei                                                                        |
+ | 2. Drei                                    Please make a selection:            |
+ | 3. Vier                                                                        |
+ | 4. Fuenf                                                                       |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./.menu
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Bourne shell  echo a
+    1    Bourne shell  echo b
+    2    Bourne shell  echo c
+    3    Bourne shell  echo d
+    4    Bourne shell  echo e
+    5    Exit          
+ 
+\ 42 lines more, as the 1 above over and over
+step 1 zmprint: exit=0
+ .--------------------------------------------------------------------------------.
+ |A                          B                          Day Mon dd.     (hh:mm)|
+ |C                          D                            [m2            ] Port: ??.|
+ |                                                                                |
+ | 0. Option 1                            12. Option 13                           |
+ | 1. Option 2                            13. Option 14                           |
+ | 2. Option 3                            14. Option 15                           |
+ | 3. Option 4                            15. Option 16                           |
+ | 4. Option 5                            16. Option 17                           |
+ | 5. Option 6                            17. Option 18                           |
+ | 6. Option 7                            18. Option 19                           |
+ | 7. Option 8                            19. Ende                                |
+ | 8. Option 9                                                                    |
+ | 9. Option 10                               Please make a selection:            |
+ |10. Option 11                                                                   |
+ |11. Option 12                                                                   |
+ |                                                                                |
+\ 8 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./m2
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Bourne shell  echo 1
+    1    Bourne shell  echo 2
+    2    Bourne shell  echo 3
+    3    Bourne shell  echo 4
+    4    Bourne shell  echo 5
+    5    Bourne shell  echo 6
+    6    Bourne shell  echo 7
+    7    Bourne shell  echo 8
+    8    Bourne shell  echo 9
+    9    Bourne shell  echo 10
+   10    Bourne shell  echo 11
+   11    Bourne shell  echo 12
+   12    Bourne shell  echo 13
+   13    Bourne shell  echo 14
+   14    Bourne shell  echo 15
+   15    Bourne shell  echo 16
+   16    Bourne shell  echo 17
+   17    Bourne shell  echo 18
+   18    Bourne shell  echo 19
+   19    Exit          
+ 
+\ 28 lines more, as the 1 above over and over
+file 644 .menu as given
+file 644 m2 as given
+== variables
+step 0 zmprint: exit=0
+ .--------------------------------------------------------------------------------.
+ |Links                                Mitte            Day Mon dd.     (hh:mm)|
+ |Unten                              Zentriert            [.menu         ] Port: ??.|
+ |                                                                                |
+ |                        0. Eins                                                 |
+ |                                                                                |
+ |                        1. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Wahl:                                                |
+ |                                                                                |
+\ 13 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./.menu
+ 
+ Menu Home Directory = User's home directory.
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Bourne shell  echo a
+    1    Exit          
+ 
+\ 46 lines more, as the 1 above over and over
+file 644 .menu as given
+== workdir
+step 0 zmprint: exit=1
+ .--------------------------------------------------------------------------------.
+ |A                          B                          Day Mon dd.     (hh:mm)|
+ |C                          D                            [.menu         ] Port: ??.|
+ |                                                                                |
+ |                        0. Ende                                                 |
+ |                                                                                |
+ |                                                                                |
+ |                                                                                |
+ |                           Please make a selection:                             |
+ |                                                                                |
+\ 15 lines more, as the 1 above over and over
+ .--------------------------------------------------------------------------------.
+ 
+\ 29 lines more, as the 1 above over and over
+ ================================================================================
+ DOCUMENTATION FOR: ./.menu
+ 
+ Menu Home Directory = /usr/tmp
+ 
+ Option  Command Type  Command                                                   
+ ------  ------------  ----------------------------------------------------------
+    0    Exit          
+ 
+\ 47 lines more, as the 1 above over and over
+ ================================================================================
+ HELP SCREENS FOR ./.menu
+ 
+ .--------------------------------------------------------------------------------.
+ |Help for .menu. User = . Directory = /usr/tmp                                   |
+ |                                                                                |
+ |Hilfe                                                                           |
+ |                                                                                |
+\ 17 lines more, as the 1 above over and over
+ |Depress RETURN to continue ('b' will restart) :                                 |
+ |                                                                                |
+ |                                                                                |
+ .--------------------------------------------------------------------------------.
+file 644 .menu as given
+file 644 .menu.hlp as given

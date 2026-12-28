@@ -128,7 +128,7 @@ results in r4 (r5), on an error the carry set and the error number in r4. Carrie
 exece, chdir, time, ftime, mknod, chmod, chown, break, ssgbrk, stat, fstat, fcntl, lseek, getpid (r5 the parent's number),
 getuid, getgid, setuid, setgid, alarm, pause, utime, access, nice, sync, kill, dup, dup2, pipe, times, signal,
 ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"; ustat: a mounted device has 10000 free blocks and 4000 free i-nodes), mount, umount, lkdata,
-unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`), ulimit (a value only, no write is checked: as both kernels, issue #637), getsw (syscon: the values of a P8000 with 1 MB). On ZEUS also 65 and 66 (sread, swrite: a read or write that tells another process by a pipe; volcopy). Another call prints `unimplemented system call N` and fails with EINVAL.
+unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`), ulimit (a value only, no write is checked: as both kernels, issue #637), getsw (syscon: the values of a P8000 with 1 MB). On ZEUS also 65 and 66 (sread, swrite: a read or write that tells another process by a pipe; volcopy). exec and exece take at most 5119 characters of arguments and environment, each string with its null byte (NCARGS, `sys1.c`; more: E2BIG); the first program of the run, started by the host, has no such limit. Another call prints `unimplemented system call N` and fails with EINVAL.
 
 ### Users
 
@@ -171,6 +171,12 @@ text that another process uses. halt outside of adb goes to the program's SIGILL
   terminal, the clock as its start; its time the instructions done, 500000 a second). A process sees in the table the
   description, itself and its ancestors: the processes that run beside it (the other stages of a pipe) read as empty
   entries, since whether they are there when it looks depends on the host's timing.
+
+### Order of a directory
+
+The entries of a directory come in an order of their own, by a hash of the name (`dirscan`, fs.c): that of the host depends on its file system (ext4, tmpfs, APFS), and
+the recorded results of the corpora hold what `find`, `tar` or `du` print in it. Not the alphabet: a program that has to sort is seen when it does not. What is
+made while a program has the directory open takes a free place or one at the end, as in the kernel. /dev: the order of the table.
 
 ### Counters of the kernel
 
@@ -316,6 +322,13 @@ kernel a read waits for a region another process holds exclusively, a write and 
 unlk and with its last close of the file. Not modelled: EDEADLOCK (two processes that wait for each other do so for ever) and the size of
 the lock table. Test: `tests/lock.c`. With `pids` a number of a process that an earlier step has left running (a daemon) is known to
 the later steps: kill reaches it, no new process gets it.
+
+## z8k-emu-native
+
+`make z8k-emu-native`: the same emulator with `-DTXTBSY` (`txtbsy.c`): a program with shared text cannot be opened for writing, created anew or removed
+while it runs (ETXTBSY), as in the kernel. For `host/tools/nativebuild.sh`. A binary of its own, so that `z8k-emu` keeps its bytes: they are in the keys of
+the corpora.
+And a name in a path is cut to 14 characters, without an error, as the kernel does (DIRSIZ): two longer names can be one file.
 
 ## Limitations
 

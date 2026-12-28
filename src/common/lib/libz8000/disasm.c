@@ -1,7 +1,7 @@
 /*
  * disasm.c: disasm, disinit (disasm(3)), the Z8000 disassembler of /usr/lib/libz8000.a and slibz8000.a of ZEUS 3.21.
- * No source is known: written from the members (disasm.c 1.5, 05/20/84; the 1.2 of WEGA's libu8000, ../../../../old/lib/oldlibu8000,
- * has the same code and 64 names of system calls); built by ccvw and sccvw without -O. The names of the static variables and
+ * No source is known: written from the members (disasm.c 1.5, 05/20/84; the 1.2 of WEGA's libu8000
+ * has the same code and 64 names of system calls); built without -O. The names of the static variables and
  * functions are not in the object.
  */
 #include	<disasm.h>
@@ -24,9 +24,6 @@ static char	*opp;
 static char	*opp2;
 static char	bad;
 static char	fpbad;
-#ifdef SHIPPED
-static char	align[2];	/* issue #755: the cparse of 3.21 loses the alignment behind a static char of odd size; this one sets it right (only with the shipped compilers: SRC-7 b) */
-#endif
 static unsigned	word;
 static unsigned	word2;
 static int	word3;

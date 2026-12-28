@@ -1,0 +1,17 @@
+c_arith.p	plzsys	-t u80 -l -e -o z.z t.p
+p_call_mix.p	plzsys	-t u80 -l -e -o z.z t.p
+p_conv_l.p	plzsys	-t u80 -l -e -o z.z t.p
+p_struct_rec.p	plzsys	-t u80 -l -e -o z.z t.p
+p_struct_size.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_1.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_100.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_114.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_123.p	plzsys	-t u8000ns -l -e -o n.z t.p
+z1_123.p	plzsys	-t u8000s -l -e -o s.z t.p
+z1_123.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_124.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_126.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_13.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_15.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_153.p	plzsys	-t u80 -l -e -o z.z t.p
+z1_2.p	plzsys	-t u80 -l -e -o z.z t.p

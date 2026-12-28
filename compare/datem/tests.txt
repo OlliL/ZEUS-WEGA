@@ -16,7 +16,7 @@ machine: time 436000000
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -29,7 +29,7 @@ expect: output contains 'Last known date and time: '
 4-JAN-86
 09:05
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -41,7 +41,7 @@ expect: output contains '0104090586'
 
 10:30
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -54,7 +54,7 @@ expect: output contains '1030 0'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -68,7 +68,7 @@ expect: output contains '0304134585'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -82,7 +82,7 @@ expect: output contains '0304134585'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -96,7 +96,7 @@ expect: output contains '0304134585'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -110,7 +110,7 @@ expect: output contains '0304134585'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -126,7 +126,7 @@ expect: output contains '0304134585'
 3/4/99
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -140,7 +140,7 @@ expect: output contains '0304134599'
 
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -155,7 +155,7 @@ expect: output contains '0304134585'
 -1:00
 23:59
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -169,7 +169,7 @@ expect: output contains '0304235985'
 12:60
 12:00
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -184,7 +184,7 @@ expect: output contains '0304120085'
 1:2:3:4
 12:5:7
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0

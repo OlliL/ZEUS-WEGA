@@ -1,0 +1,4 @@
+== arguments
+step 0 /usr/bin/true: exit=0
+== plain
+step 0 /usr/bin/true: exit=0

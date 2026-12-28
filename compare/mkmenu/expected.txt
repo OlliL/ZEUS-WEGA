@@ -1,0 +1,218 @@
+== empty-name
+step 0 /usr/bin/mkmenu: exit=0
+ Enter menu name: You must enter a name; try again ...
+ Enter menu name: 
+ Menu is /tmp/empty-name.0/second
+ 
+ 
+ suggested: Company Name
+ Enter menu header - line 1, field 1: 
+ suggested: System Name
+ Enter menu header - line 1, field 2: 
+ suggested: Division Name
+ Enter menu header - line 2, field 1: 
+ suggested: Menu Title
+ Enter menu header - line 2, field 2: 
+ Menu entry 0:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Are you done (y,n)? 
+\ no newline
+file 644 in as given
+file 644 second
+ A:
+ B:
+ C:
+ D:
+== menu-asked
+step 0 /usr/bin/mkmenu: exit=0
+ Enter menu name: 
+ Menu is /tmp/menu-asked.0/asked
+ 
+ 
+ suggested: Company Name
+ Enter menu header - line 1, field 1: 
+ suggested: System Name
+ Enter menu header - line 1, field 2: 
+ suggested: Division Name
+ Enter menu header - line 2, field 1: 
+ suggested: Menu Title
+ Enter menu header - line 2, field 2: 
+ Menu entry 0:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Menu name: 
+ Menu prompt: 
+ Menu entry 1:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Menu prompt: 
+ Menu entry 2:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Are you done (y,n)? 
+\ no newline
+host 1: exit=0
+ Acme:
+ Sys:
+ Div:
+ Title:
+ sub:0:Submenu
+ :0:Leave
+file 644 asked
+ Acme:
+ Sys:
+ Div:
+ Title:
+ sub:0:Submenu
+ :0:Leave
+file 644 in as given
+== menu-by-name
+step 0 /usr/bin/mkmenu: exit=0
+ Menu is mymenu
+ 
+ Menu is /tmp/menu-by-name.0/mymenu
+ 
+ 
+ suggested: Company Name
+ Enter menu header - line 1, field 1: 
+ suggested: System Name
+ Enter menu header - line 1, field 2: 
+ suggested: Division Name
+ Enter menu header - line 2, field 1: 
+ suggested: Menu Title
+ Enter menu header - line 2, field 2: 
+ Menu entry 0:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Shell command: 
+ Menu prompt: 
+ Menu entry 1:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Csh command: 
+ Menu prompt: 
+ Menu entry 2:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Are you done (y,n)? 
+\ no newline
+host 1: exit=0
+ Acme:
+ Sys:
+ Div:
+ Title:
+ ls:1:List files
+ date:2:Show date
+ 644
+file 644 in as given
+file 644 mymenu
+ Acme:
+ Sys:
+ Div:
+ Title:
+ ls:1:List files
+ date:2:Show date
+== not-done
+step 0 /usr/bin/mkmenu: exit=0
+ Menu is m
+ 
+ Menu is /tmp/not-done.0/m
+ 
+ 
+ suggested: Company Name
+ Enter menu header - line 1, field 1: 
+ suggested: System Name
+ Enter menu header - line 1, field 2: 
+ suggested: Division Name
+ Enter menu header - line 2, field 1: 
+ suggested: Menu Title
+ Enter menu header - line 2, field 2: 
+ Menu entry 0:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Are you done (y,n)? Menu entry 0:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Shell command: 
+ Menu prompt: 
+ Menu entry 1:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Are you done (y,n)? 
+\ no newline
+host 1: exit=0
+ A:
+ B:
+ C:
+ D:
+ cmd:1:prompt
+file 644 in as given
+file 644 m
+ A:
+ B:
+ C:
+ D:
+ cmd:1:prompt
+== overwrite
+step 0 /usr/bin/mkmenu: exit=0
+ Enter menu name: /tmp/overwrite.0/old exists; overwrite it (y/n)? 
+ Menu is /tmp/overwrite.0/old
+ 
+ 
+ suggested: Company Name
+ Enter menu header - line 1, field 1: 
+ suggested: System Name
+ Enter menu header - line 1, field 2: 
+ suggested: Division Name
+ Enter menu header - line 2, field 1: 
+ suggested: Menu Title
+ Enter menu header - line 2, field 2: 
+ Menu entry 0:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Are you done (y,n)? 
+\ no newline
+host 1: exit=0
+ A:
+ B:
+ C:
+ D:
+file 644 in as given
+file 644 old
+ A:
+ B:
+ C:
+ D:
+== overwrite-no
+step 0 /usr/bin/mkmenu: exit=0
+ Enter menu name: /tmp/overwrite-no.0/old exists; overwrite it (y/n)? Enter menu name: 
+ Menu is /tmp/overwrite-no.0/fresh
+ 
+ 
+ suggested: Company Name
+ Enter menu header - line 1, field 1: 
+ suggested: System Name
+ Enter menu header - line 1, field 2: 
+ suggested: Division Name
+ Enter menu header - line 2, field 1: 
+ suggested: Menu Title
+ Enter menu header - line 2, field 2: 
+ Menu entry 0:
+ Enter entry type -- 0 = next menu; 1 = sh cmd; 2 = csh cmd; 3 = exit;
+ <any-other-key> to quit: 
+ Are you done (y,n)? 
+\ no newline
+host 1: exit=0
+ old content
+ A:
+ B:
+ C:
+ D:
+file 644 fresh
+ A:
+ B:
+ C:
+ D:
+file 644 in as given
+file 644 old as given

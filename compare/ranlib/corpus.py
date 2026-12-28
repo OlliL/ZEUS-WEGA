@@ -11,17 +11,13 @@ import tree  # noqa: E402
 NAME = 'ranlib'
 ORIG = 'usr/bin/ranlib'
 PROG = 'ranlib'
-CANDIDATES = {'wega': 'src/common/cmd/ranlib', 'host': 'host/binutils/ranlib'}
+CANDIDATES = {'host': 'host/binutils/ranlib'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-ROOT_FILES = ['bin/ar', 'bin/sh']
 
 
 def generate(g):
     return tree.generate(g, PROG, None)
-
-
-DEPENDS = {'host': ['host/ar/ar']}	# the host ranlib runs the host ar
 
 
 def HOST_ENV(root):

@@ -1,0 +1,77 @@
+== creat-write-close (zeus)
+host 0: exit=0
+step 1 SYS: exit=0
+~x3xout\x000420\x00x*000000003\x00*x1x3\x006\x00xhello
+~*000000006\x00*x4x3\x00x*000000000\x00*\xff\xff
+\ no newline
+file 644 in
+ 000000  7833 786f 7574 0030 3432 3000 7878 3178  x3xout.0420.xx1x
+ 000010  3300 3600 7868 656c 6c6f 0a78 3478 3300  3.6.xhello.x4x3.
+ 000020  78                                       x
+file 644 out
+ hello
+== delete (zeus)
+host 0: exit=0
+step 1 SYS: exit=0
+~\x7f42data\x000*00000000/\x00*\x00\x7f
+\ no newline
+file 644 data as given
+file 644 in
+ 000000  7f34 3264 6174 6100 3000 7f34 307f 3300  .42data.0..40.3.
+ 000010  3300 78                                  3.x
+== eight-bit (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 SYS: exit=0
+~x2xdata\x000\x00x*000000003\x00*x0x3\x003\x00x*000000003\x00*(00/7?\xff\xff
+\ no newline
+file 644 data
+ 000000  80ff 7f                                  ...
+file 644 in
+ 000000  7832 7864 6174 6100 3000 7878 3078 3300  x2xdata.0.xx0x3.
+ 000010  3300 78                                  3.x
+== eof (zeus)
+step 0 SYS: exit=0
+~\xff\xff
+\ no newline
+== errors (zeus)
+host 0: exit=0
+step 1 SYS: exit=0
+~x2xmissing\x000\x00x*00000000/\x00*x4x9\x00x*00000000/\x00*x0x3\x00513\x00x*00000000/\x00*x1x3\x00600\x00x*00000000/\x00*\xff\xff
+\ no newline
+file 644 in
+ 000000  7832 786d 6973 7369 6e67 0030 0078 7834  x2xmissing.0.xx4
+ 000010  7839 0078 7830 7833 0035 3133 0078 7831  x9.xx0x3.513.xx1
+ 000020  7833 0036 3030 0078                      x3.600.x
+== not-a-digit (zeus)
+step 0 SYS: exit=0
+ xy
+\ no newline
+file 644 in as given
+== open-read (zeus)
+host 0: exit=0
+step 1 SYS: exit=0
+~x2xdata\x000\x00x*000000003\x00*x0x3\x005\x00x*000000005\x00*6162636465x5x3\x0020\x000\x00x*000000020\x00*x0x3\x00512\x00x*000000007\x00*75767778797:0:x4x3\x00x*000000000\x00*\xff\xff
+\ no newline
+file 644 data as given
+file 644 in
+ 000000  7832 7864 6174 6100 3000 7878 3078 3300  x2xdata.0.xx0x3.
+ 000010  3500 7878 3578 3300 3230 0030 0078 7830  5.xx5x3.20.0.xx0
+ 000020  7833 0035 3132 0078 7834 7833 0078       x3.512.xx4x3.x
+== terminal (zeus)
+host 0: exit=0
+step 1 SYS: exit=0
+~x4x9\x00x*00000000/\x00*\xff\xff
+\ no newline
+step 2 /bin/stty: exit=0
+ speed 9600 baud; -parity 
+ erase = #; kill = @; 
+ brkint -inpck icrnl -ixany onlcr 
+ echo echoe echok 
+file 644 in
+ 000000  7834 7839 0078                           x4x9.x
+== wrong-call (zeus)
+step 0 SYS: exit=0
+ x7x
+\ no newline
+file 644 in as given

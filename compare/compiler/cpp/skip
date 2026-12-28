@@ -1,0 +1,5 @@
+include.c	cpp	include.c
+include.c	cpp	-Isub include.c
+include.c	cpp	-Isub -I. include.c
+z2_1563.c	cpp	-I. -Iinclude z2_1563.c t.i
+z2_176.c	cpp	-I. -Iinclude z2_176.c t.i

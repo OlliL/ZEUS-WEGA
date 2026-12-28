@@ -72,7 +72,7 @@ def main():
     o = SOut(open(obj, 'rb').read())
     oc = bytes(o.image)[:o.segs[0]['code']]
     starts = sorted(set(s['value'] for s in o.symbols if s['type'] in (34, 2) and s['value'] < len(oc)))
-    g = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    g = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     gc = bytes(g.image)[:g.segs[0]['code']]
     fn = json.load(open(CFG.FINDINGS))['functions']
     same = diff = 0

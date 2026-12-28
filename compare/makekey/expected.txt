@@ -1,0 +1,30 @@
+== empty
+step 0 makekey: exit=0
+~\x00\x00qaynD1Gln3I
+\ no newline
+file 644 k as given
+== high-bits
+step 0 makekey: exit=0
+ QQnw6.cjhy5Z2
+\ no newline
+file 644 k as given
+== key-salt
+step 0 makekey: exit=0
+ abhv/ZnAzL36k
+\ no newline
+file 644 k as given
+== salt-dot
+step 0 makekey: exit=0
+ ./xZjzHv5vzVE
+\ no newline
+file 644 k as given
+== short-input
+step 0 makekey: exit=0
+~\x00\x00Z45LgWpCOVQ
+\ no newline
+file 644 k as given
+== short-key
+step 0 makekey: exit=0
+ XYPRL0FZ7S.EY
+\ no newline
+file 644 k as given

@@ -1,0 +1,53 @@
+== case (wega)
+step 0 /usr/bin/whatis: exit=undefined
+ zmprint (1)             - Menuedokumentation
+== case (zeus)
+step 0 /usr/bin/whatis: exit=undefined
+ zmprint (1)             - menu documentation utility
+== found (wega)
+step 0 /usr/bin/whatis: exit=undefined
+ zmprint (1)             - Menuedokumentation
+== found (zeus)
+step 0 /usr/bin/whatis: exit=undefined
+ zmprint (1)             - menu documentation utility
+== not-found
+step 0 /usr/bin/whatis: exit=undefined
+ nosuchname: not found
+== path (wega)
+step 0 /usr/bin/whatis: exit=undefined
+ zmprint (1)             - Menuedokumentation
+== path (zeus)
+step 0 /usr/bin/whatis: exit=undefined
+ zmprint (1)             - menu documentation utility
+== suffix (wega)
+step 0 /usr/bin/whatis: exit=undefined
+ acct (2)                - Ein- bzw. Ausschalten der Abrechnung
+ acct (5)                - Dateiformat fuer Prozessabrechnung
+ acct (M)                - Ueberblick ueber die Systembuchhaltung und deren Kommandos
+== suffix (zeus)
+step 0 /usr/bin/whatis: exit=undefined
+ acct (2)                - turn accounting on or off
+ acct (5)                - per-process accounting file format
+ acct (M)                - overview of accounting and miscellaneous accounting commands
+== twice (wega)
+step 0 /usr/bin/whatis: exit=undefined
+ acct (2)                - Ein- bzw. Ausschalten der Abrechnung
+ acct (5)                - Dateiformat fuer Prozessabrechnung
+ acct (M)                - Ueberblick ueber die Systembuchhaltung und deren Kommandos
+== twice (zeus)
+step 0 /usr/bin/whatis: exit=undefined
+ acct (2)                - turn accounting on or off
+ acct (5)                - per-process accounting file format
+ acct (M)                - overview of accounting and miscellaneous accounting commands
+== two (wega)
+step 0 /usr/bin/whatis: exit=undefined
+ alias (1C)              - ersetzt ein Wort durch ein Kommado oder eine Kommandokette
+ menu (5)                - Format der Menue-Spezifikationsdatei
+== two (zeus)
+step 0 /usr/bin/whatis: exit=undefined
+ alias (1C)              - substitute a word for a command or command string
+ menu: not found
+== usage
+step 0 /usr/bin/whatis: exit=undefined
+ -- stderr
+ whatis name ...

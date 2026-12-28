@@ -4,7 +4,7 @@
 # /usr/lib/yaccpar is read below $WEGA_ROOT.
 #
 #   make                 build ./yacc
-#   test                 ../tools/corpus.sh --host yacc
+#   test                 ../tools/corpus.sh yacc
 
 HOSTCC = cc
 CFLAGS = -O2 -Wall -Wextra -std=gnu99 -fsigned-char

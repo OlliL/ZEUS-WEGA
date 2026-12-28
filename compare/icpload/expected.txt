@@ -1,0 +1,45 @@
+== bad-number (zeus)
+step 0 icpload: exit=1
+ -- stderr
+ `1x' Invalid icp number
+== file-device (zeus)
+host 0: exit=0
+step 1 icpload: exit=1
+ -- stderr
+ Cannot open icp 0 (error 2)
+step 2 icpload: exit=1
+ -- stderr
+ Cannot open icp 0 (error 2)
+--- the tree (layer) ---
+file 644 /dev/icp0
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 011160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+== long-number (zeus)
+step 0 icpload: exit=1
+ -- stderr
+ Cannot open icp 2 (error 2)
+== negative (zeus)
+step 0 icpload: exit=1
+ -- stderr
+ `-1' Invalid icp number
+== no-device (zeus)
+step 0 icpload: exit=1
+ -- stderr
+ Cannot open icp 0 (error 2)
+== no-device-kernel (zeus)
+step 0 icpload: exit=1
+ -- stderr
+ Cannot open icp 1 (error 2)
+== none (zeus)
+step 0 icpload: exit=1
+ -- stderr
+ Usage: icpload icp# [ [-k kernel] [-c ports:type] protocol ....]
+== number-3 (zeus)
+step 0 icpload: exit=1
+ -- stderr
+ Cannot open icp 3 (error 2)
+== number-4 (zeus)
+step 0 icpload: exit=1
+ -- stderr
+ Invalid icp number: `4'

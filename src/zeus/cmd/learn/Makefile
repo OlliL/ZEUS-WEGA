@@ -2,6 +2,7 @@
 # ../../../common/cmd/learn with the other courses. WEGA has them in German: ../../../wega/cmd/learn
 #
 #   make install PREFIX=dir    install below dir/usr/lib/learn
+SHELL = /bin/sh
 
 PREFIX = /
 COURSES = C editor files morefiles
@@ -17,7 +18,7 @@ getnum.o: pdp11/getnum
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/learn
-	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(PREFIX)/usr/lib/learn/$$d ; cp lessons/$$d/* $(PREFIX)/usr/lib/learn/$$d ; chmod 644 $(PREFIX)/usr/lib/learn/$$d/* ; done
+	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(PREFIX)/usr/lib/learn/$$d ; for n in `ls lessons/$$d` ; do cp lessons/$$d/$$n $(PREFIX)/usr/lib/learn/$$d/$$n ; chmod 644 $(PREFIX)/usr/lib/learn/$$d/$$n ; done ; done
 	for f in Linfo Xinfo ; do cp lessons/$$f $(PREFIX)/usr/lib/learn/$$f ; chmod 644 $(PREFIX)/usr/lib/learn/$$f ; done
 	for f in getline.o getnum.o ; do cp $$f $(PREFIX)/usr/lib/learn/C/$$f ; chmod 644 $(PREFIX)/usr/lib/learn/C/$$f ; done
 	cd $(PREFIX)/usr/lib/learn ; chmod 755 . $(COURSES)

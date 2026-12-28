@@ -1,0 +1,1061 @@
+== addresses
+step 0 ed: exit=0
+ 8
+ b
+ d
+ a
+ b
+ a
+ a
+ b
+ c
+ d
+ a
+ b
+ a
+ b
+ c
+ d
+file 644 f as given
+file 644 t.in as given
+== append-insert-change
+step 0 ed: exit=0
+ 8
+ before one
+ one
+ after one
+ last
+ 30
+file 644 f
+ before one
+ one
+ after one
+ last
+file 644 t.in as given
+== big
+host 0: exit=0
+step 1 sh: exit=2
+ 124890
+ 3500
+ line 0 of a file that is so long
+ line 3499 of a file that is so long
+ line 99 of a file that is so long
+ line 2999 of a file that is so long
+ line 200 of a file that is so long
+ line 201 of a file that is so long
+ line 202 of a file that is so long
+ line 203 of a file that is so long
+ line 204 of a file that is so long
+ line 205 of a file that is so long
+ line 206 of a file that is so long
+ line 207 of a file that is so long
+ line 208 of a file that is so long
+ line 209 of a file that is so long
+ line 210 of a file that is so long
+ line 211 of a file that is so long
+ line 212 of a file that is so long
+ line 213 of a file that is so long
+ line 214 of a file that is so long
+ line 215 of a file that is so long
+ line 216 of a file that is so long
+ line 217 of a file that is so long
+ line 218 of a file that is so long
+ line 219 of a file that is so long
+ line 194 of a file that is so long
+ line 195 of a file that is so long
+ line 196 of a file that is so long
+ line 197 of a file that is so long
+ line 198 of a file that is so long
+ Line 199 of a file that is so long
+ 124890
+ ?
+ 127056
+host 2: exit=0
+ 2173954684 124890 g
+ 4095239185 127056 h
+file 644 t.in as given
+== changed
+step 0 sh: exit=2
+ 24
+ !
+ ?
+ possible concurrent update
+ ?
+ possible concurrent update
+ ?
+ warning: expecting `w'
+file 644 f
+ changed
+file 644 t as given
+file 644 t.in as given
+== dash-no-counts
+step 0 ed: exit=0
+ z
+file 644 f as given
+file 644 t.in as given
+== delete-join
+step 0 ed: exit=0
+ 8
+ c
+ ac
+ d
+ 5
+file 644 f
+ ac
+ d
+file 644 t.in as given
+== equals-number
+step 0 ed: exit=0
+ 8
+ 3
+ 2
+ 3
+ 2	y
+ 1	x
+ 2	y
+ t\01z
+file 644 f as given
+file 644 t.in as given
+== err-range
+step 0 ed: exit=2
+ 2
+ ?
+file 644 f as given
+file 644 t.in as given
+== err-search
+step 0 ed: exit=2
+ 2
+ ?
+file 644 f as given
+file 644 t.in as given
+== err-suffix
+step 0 ed: exit=2
+ 4
+ ?
+file 644 f as given
+file 644 t.in as given
+== err-unknown
+step 0 ed: exit=2
+ 2
+ ?
+file 644 f as given
+file 644 t.in as given
+== errors
+step 0 sh: exit=2
+ 24
+ ?
+ line out of range
+ ?
+ line out of range
+ ?
+ bad range
+ two
+ three
+ ?
+ line out of range
+ ?
+ line out of range
+ ?
+ mark not lower case
+ ?
+ mark not lower case
+ ?
+ line out of range
+ three
+ ?
+ Illegal address count
+ ?
+ the x command has become X (upper case)
+ ?
+ unknown command
+ three
+ ?
+ line out of range
+ four
+ four
+ ?
+ illegal suffix
+ 24
+ ?
+ no space after command
+ 24
+ ?nosuch
+ cannot open input file
+ ?
+ illegal or missing filename
+\ 7 lines more, as the 2 above over and over
+ maximum of 64 characters in file names
+ ?
+ cannot create output file
+ ?
+ illegal redirection
+ ?
+ illegal move destination
+ ?
+ illegal suffix
+ ?
+ illegal move destination
+\ 5 lines more, as the 2 above over and over
+ illegal suffix
+ ?
+ no match
+ ?
+ illegal or missing delimiter
+ ?
+ no match
+ ?
+ multiple globals not allowed
+ one
+ two
+ four
+ one
+ two
+ four
+ ?
+ illegal suffix
+ ?
+ incomplete global expression
+ one
+ ?
+ a, i, or c not allowed in G
+ one
+ ?
+ no remembered command
+ one
+ one
+ two
+ ?
+ end of line expected
+ ?
+ no remembered command
+ echo xfy % \a
+ xfy % a
+ !
+ echo xfy % \a
+ xfy % a
+ !
+ echo xfy % \az
+ xfy % az
+ !
+ ?
+ Illegal address count
+ *?
+ Illegal address count
+ ?
+\ 7 lines more, as the 2 above over and over
+file 644 f as given
+file 644 t.in as given
+== expressions
+step 0 sh: exit=2
+ 87
+ 1	ab
+ 2	b
+ 3	aaab
+ 4	a.b
+ 7	a$b
+ 8	abc
+ 13	aabbz
+ 14	abab
+ 15	ababab!
+ 16	ab*
+ 20	a/b
+ 3	aaab
+ 4	a.b
+ 7	a$b
+ 13	aabbz
+ 20	a/b
+ 4	a.b
+ 5	*a
+ 1	ab
+ 2	b
+ 3	aaab
+ 4	a.b
+ 7	a$b
+ 8	abc
+ 13	aabbz
+ 14	abab
+ 15	ababab!
+ 16	ab*
+ 20	a/b
+ 6	xyz
+ 7	a$b
+ 2	b
+ 1	ab
+ 2	b
+ 3	aaab
+ 8	abc
+ 13	aabbz
+ 14	abab
+ 15	ababab!
+ 16	ab*
+ 1	ab
+ 3	aaab
+ 5	*a
+ 14	abab
+ 19	aaaaa
+ 1	ab
+ 2	b
+ 3	aaab
+ 4	a.b
+ 7	a$b
+ 14	abab
+ 20	a/b
+ 1	ab
+ 2	b
+ 3	aaab
+ 4	a.b
+ 5	*a
+ 7	a$b
+ 8	abc
+ 10	a-c
+ 13	aabbz
+ 14	abab
+ 15	ababab!
+ 16	ab*
+ 19	aaaaa
+ 20	a/b
+ 4	a.b
+ 5	*a
+ 7	a$b
+ 9	123
+ 10	a-c
+ 11	x9y
+ 12	-
+ 15	ababab!
+ 16	ab*
+ 18	{2}
+ 20	a/b
+ 21	x]y
+ 5	*a
+ 9	123
+ 12	-
+ 18	{2}
+ 6	xyz
+ 10	a-c
+ 11	x9y
+ 12	-
+ 17	xx
+ 21	x]y
+ 6	xyz
+ 13	aabbz
+ 8	abc
+ 3	aaab
+ 13	aabbz
+ 14	abab
+ 15	ababab!
+ 13	aabbz
+ 15	ababab!
+ 19	aaaaa
+ 21	x]y
+ 14	abab
+ 15	ababab!
+ 15	ababab!
+ 16	ab*
+ 17	xx
+ 13	aabbz
+ 3	aaab
+ 13	aabbz
+ 1	ab
+ 8	abc
+ 13	aabbz
+ 14	abab
+ 15	ababab!
+ 16	ab*
+ 3	aaab
+ 19	aaaaa
+ 3	aaab
+ 13	aabbz
+ 14	abab
+ 15	ababab!
+ 3	aaab
+ 4	a.b
+ 7	a$b
+ 13	aabbz
+ 14	abab
+ 15	ababab!
+ 20	a/b
+ 1	ab
+ 3	aaab
+ 4	a.b
+ 7	a$b
+ 8	abc
+ 13	aabbz
+ 14	abab
+ 15	ababab!
+ 16	ab*
+ 20	a/b
+ 18	{2}
+ 20	a/b
+ a/b
+ ab*
+ ababab!
+ ?
+ ?
+ ?
+file 644 f as given
+file 644 t.in as given
+== expressions-bad
+step 0 sh: exit=2
+ 87
+ ?
+ '\( \)' imbalance
+ ?
+ '[ ]' imbalance
+ ?
+ '[ ]' imbalance
+ ab
+ ?
+ Too many `\(' s
+ ?
+ '\( \)' imbalance
+ ?
+ '\( \)' imbalance
+ ?
+ bad number
+ ?
+ Range endpoint too large
+ ?
+ more than 2 numbers given
+ ?
+ '\}' expected
+ ?
+ first number exceeds second
+ ?
+ `\digit' out of range
+ ?
+ `\digit' out of range
+ ?
+ bad number
+ ?
+ bad number
+ ?
+ regular expression overflow
+ ?
+ regular expression overflow
+ ?
+ search string not found
+ ?
+ illegal or missing delimiter
+\ 4 lines more, as the 2 above over and over
+ ab
+ aaab
+ a.b
+ *a
+ a$b
+ abc
+ a-c
+ aabbz
+ abab
+ ababab!
+ ab*
+ aaaaa
+ a/b
+ ?
+ incomplete global expression
+ ?
+ incomplete global expression
+ ab
+file 644 f as given
+file 644 t.in as given
+== files
+host 0: exit=0
+step 1 sh: exit=2
+ 24
+ 24
+ 8
+ 8
+ 32
+ 32
+ f
+ other
+ other
+ 32
+ 32
+ 15
+ one
+ two
+ one
+ two
+ three
+ four
+ five
+ from a command
+ one
+ two
+ one
+ two
+ three
+ four
+ five
+ from a command
+ 47
+ one
+ 4
+ ?
+ ?
+ ?
+ 47
+step 2 ed: exit=2
+ ?d/in/
+step 3 ed: exit=2
+ file name too long
+step 4 ed: exit=2
+ ?
+step 5 ed: exit=2
+ ?
+host 6: exit=0
+d 755 d
+d 755 dro
+file 644 f as given
+file 644 lk links=2
+ one
+ two
+ one
+ two
+ three
+ four
+ five
+file 644 lk2 links=2 as lk
+file 644 new as f given
+file 644 part
+ one
+ two
+file 644 q2 as given
+file 444 ro as given
+file 644 t.in as given
+file 644 d/a as given
+file 644 d/in as lk
+file 644 dro/x
+ one
+ two
+ one
+ two
+ three
+ four
+ five
+ from a command
+== fspec
+step 0 ed: exit=0
+ 77
+ <:t5,10,20 s30:>
+ a	b	c	d
+ 	x
+ a line that is longer than the thirty characters
+ <:t5,10,20 s30:>
+~a-\x08>b-\x08>c-\x08>d
+~-\x08>x
+ a line that is longer than the thirty characters
+ 14
+ <:t-8 d:>
+ a	b
+file 644 f as given
+file 644 g as given
+file 644 t.in as given
+== full
+host 0: exit=0
+step 1 sh: exit=2
+ 9490
+ ?
+ ?
+ ?
+host 2: exit=0
+file 644 24209
+ line 0 of a file that is long
+ line 1 of a file that is long
+ line 2 of a file that is long
+ line 3 of a file that is long
+ line 4 of a file that is long
+ line 5 of a file that is long
+ line 6 of a file that is long
+ line 7 of a file that is long
+ line 8 of a file that is long
+ line 9 of a file that is long
+ line 10 of a file that is long
+ line 11 of a file that is long
+ line 12 of a file that is long
+ line 13 of a file that is long
+ line 14 of a file that is long
+ line 15 of a file that is long
+ line 16 of a file that is long
+ line 17 of a file that is long
+ line 18 of a file that is long
+ line 19 of a file that is long
+ line 20 of a file that is long
+ line 21 of a file that is long
+ line 22 of a file that is long
+ line 23 of a file that is long
+ line 24 of a file that is long
+ line 25 of a file that is long
+ line 26 of a file that is long
+ line 27 of a file that is long
+ line 28 of a file that is long
+ line 29 of a file that is long
+ line 30 of a file that is long
+ line 31 of a file that is long
+ line 32 of a file that is long
+ line 33 of a file that is long
+ line 34 of a file that is long
+ line 35 of a file that is long
+ line 36 of a file that is long
+ line 37 of a file that is long
+ line 38 of a file that is long
+ line 39 of a file that is long
+ line 40 of a file that is long
+ line 41 of a file that is long
+ line 42 of a file that is long
+ line 43 of a file that is long
+ line 44 of a file that is long
+ line 45 of a file that is long
+ line 46 of a file that is long
+ line 47 of a file that is long
+ line 48 of a file that is long
+ line 49 of a file that is long
+ line 50 of a file that is long
+ line 51 of a file that is long
+ line 52 of a file that is long
+ line 53 of a file that is long
+ line 54 of a file that is long
+ line 55 of a file that is long
+ line 56 of a file that is long
+ line 57 of a file that is long
+ line 58 of a file that is long
+ line 59 of a file that is long
+ line 60 of a file that is long
+ line 61 of a file that is long
+ line 62 of a file that is long
+ line 63 of a file that is long
+ line 64 of a file that is long
+ line 65 of a file that is long
+ line 66 of a
+\ no newline
+file 644 t.in as given
+== global
+step 0 ed: exit=2
+ 12
+ ab
+ ba
+ ab
+ cd!
+ ba
+ dc!
+ cd!
+ dc!
+ ?
+file 644 f as given
+file 644 t.in as given
+== global-2
+step 0 sh: exit=0
+ 24
+ 1	one
+ 2	after
+ 3	two
+ 4	after
+ 5	three
+ 6	four
+ 7	after
+ 8	five
+ one
+ two
+ beforethree
+ four
+ beforefive
+ two
+ two
+ four
+ bEfOrefive
+ OnE
+ tw0
+ bEfOrethree
+ bEfOrethree
+ f0ur
+ 1	OnE
+ 2	bEfOrethree
+ 3	f0ur
+ 4	bEfOrefive
+ bEfOrefive
+ 32
+file 644 f
+ OnE
+ bEfOrethree
+ f0ur
+ bEfOrefive
+file 644 t.in as given
+== hangup
+step 0 ed: exit=0
+ 24
+ five
+host 1: exit=0
+ two
+ three
+ four
+ five
+step 2 ed: exit=0
+ 24
+ five
+step 3 ed: exit=0
+ 24
+ five
+step 4 ed: exit=-3
+ 24
+ five
+host 5: exit=0
+ f
+file 644 f as given
+== input
+host 0: exit=0
+step 1 sh: exit=2
+ 24
+ ?
+ ?
+ ?
+ ?
+ 3
+ 10
+ ?
+ 1	one
+ 2	two
+ 3	three
+ 4	four
+ 5	five
+ 6	.
+ 7	\..
+ 8	ab
+file 644 bin
+~\{0*500}
+~\xe4
+file 644 eight as given
+file 644 f as given
+file 644 long
+~\{0*599}1
+file 644 nonl
+ no newline
+\ no newline
+file 644 nul
+ 000000  6100 620a                                a.b.
+file 644 t.in as given
+== join-copy
+step 0 sh: exit=2
+ 24
+ ?
+ onetwo
+ ?
+ 1	onetwo
+ 2	five
+ 3	onetwo
+ 4	five
+ 5	onetwo
+ 6	five
+ 7	three
+ 8	four
+ 9	onetwo
+ 46
+ ?
+ ?
+ onetwofiveonetwofiveonetwofivethreefouronetwo
+file 644 f
+ onetwofiveonetwofiveonetwofivethreefouronetwo
+file 644 t.in as given
+== lists
+step 0 sh: exit=2
+ 216
+~a-\x08>b-\x08<c\\01d\\33
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ \\x
+ x
+~1	a	b\x08c\x01d\x1b
+~b-\x08>b-\x08<c\\01d\\33
+~2	b\{a*199}
+ ?
+ baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ 2
+~2	b\{a*199}
+ 1	\\x
+ 2
+ 2
+ ?
+file 644 f as given
+file 644 t.in as given
+== marks
+step 0 ed: exit=2
+ 6
+ c
+ b
+ a
+ ?
+file 644 f as given
+file 644 t.in as given
+== modified-warning
+step 0 ed: exit=2
+ 2
+ ?
+file 644 f as given
+file 644 t.in as given
+== move-copy
+step 0 ed: exit=2
+ 6
+ b
+ c
+ a
+ c
+ a
+ b
+ c
+ a
+ ?
+file 644 f as given
+file 644 t.in as given
+== new-file
+step 0 ed: exit=2
+ ?f
+file 644 t.in as given
+== no-temp
+step 0 sh: exit=0
+ 24
+ one
+file 644 f as given
+file 644 t.in as given
+== prompt-help
+step 0 ed: exit=2
+ 2
+ *a
+ *?
+ the x command has become X (upper case)
+file 644 f as given
+file 644 t.in as given
+== prompt-option
+step 0 ed: exit=0
+ 4
+ new> one
+ new> 
+\ no newline
+step 1 ed: exit=2
+ ed: -p arg missing
+file 644 f as given
+file 644 t.in as given
+== read-edit
+step 0 ed: exit=0
+ 3
+ 6
+ f1
+ g1
+ g2
+ 9
+ 6
+ g1
+ g2
+file 644 f
+ f1
+ g1
+ g2
+file 644 g as given
+file 644 t.in as given
+== read-print
+step 0 ed: exit=0
+ 14
+ one
+ two
+ three
+file 644 f as given
+file 644 t.in as given
+== restricted
+step 0 sh: exit=2
+ 24
+ ?
+ restricted shell
+\ 10 lines more, as the 2 above over and over
+ .
+ 24
+step 1 sh: exit=2
+ 24
+ ?
+ restricted shell
+\ 10 lines more, as the 2 above over and over
+ .
+ 24
+step 2 sh: exit=0
+ 24
+ ?
+ restricted shell
+\ 10 lines more, as the 2 above over and over
+ .
+ 24
+step 3 ed: exit=2
+ ?d/x
+file 644 f as given
+file 644 g as f given
+file 644 t.in as given
+== search
+step 0 ed: exit=0
+ 12
+ b1
+ b2
+ a1
+ c1
+file 644 f as given
+file 644 t.in as given
+== shell-escape
+step 0 ed: exit=0
+ 2
+ hi
+ !
+file 644 f as given
+file 644 t.in as given
+== substitute
+step 0 ed: exit=2
+ 22
+ f0o
+ f00
+ cc-aabcc-aa
+ f0o
+ f00
+ foo
+ cc-aabcc-aa
+ x
+ y
+ ?
+file 644 f as given
+file 644 t.in as given
+== substitute-2
+step 0 sh: exit=2
+ 24
+ tW
+ Xo
+ three
+ four
+ five
+ noon&e
+ ?
+ ?
+ ?
+ fiv
+ ?
+ >fiv!
+ ->-f-i-v-!-
+ ->-n-o-o-n-&-!- a
+ b
+ ->-t-W-!-
+ ->-X-o-!- a
+ b
+ ->-t-h-r-!-
+ ->-f-o-u-r-!- a
+ b
+ ->-f-i-v-!-
+file 644 f as given
+file 644 t.in as given
+== substitute-nth
+step 0 ed: exit=2
+ 27
+ a a X a
+ a Y X a
+ a Y
+ aaaaaaaaaaaZ
+ ?
+ ?
+step 1 ed: exit=2
+ 27
+ ?
+file 644 f as given
+file 644 t.in as given
+file 644 t2 as given
+== substitute-remembered
+step 0 sh: exit=2
+ 24
+ ?
+ no remembered replacement string
+file 644 f as given
+file 644 t.in as given
+== terminal
+step 0 ed: exit=2
+~24\x0d
+~1,$p\x0d
+~one\x0d
+~two\x0d
+~three\x0d
+~four\x0d
+~five\x0d
+~a\x0d
+~new\x0d
+~?\x0d
+~H\x0d
+~interrupt\x0d
+~,n\x0d
+~1       one\x0d
+~2       two\x0d
+~3       three\x0d
+~4       four\x0d
+~5       five\x0d
+~\x0d
+~?\x0d
+~interrupt\x0d
+~w\x0d
+~24\x0d
+~q\x0d
+file 644 f as given
+== undo
+step 0 ed: exit=2
+ 6
+ a
+ c
+ a
+ b
+ c
+ a
+ c
+ ?
+file 644 f as given
+file 644 t.in as given
+== unsaved
+step 0 sh: exit=2
+ 24
+ ?
+step 1 sh: exit=2
+ 24
+ ?
+step 2 sh: exit=2
+ 24
+ ?
+ 12
+ 12
+step 3 sh: exit=0
+file 644 e1 as given
+file 644 e2 as given
+file 644 e3 as given
+file 644 f as given
+file 644 g as given
+file 644 t.in as given
+== write-empty
+step 0 ed: exit=0
+ 8
+ 0
+step 1 sh: exit=0
+ -rw-r--r--
+       0 f
+file 644 f empty
+file 644 t.in as given
+== write-range-new
+step 0 ed: exit=0
+ 6
+ 4
+ f
+ h
+ 6
+file 644 f as given
+file 644 g
+ 2
+ 3
+file 644 h as f given
+file 644 t.in as given
+== yed
+step 0 sh: exit=undefined
+ 0000000  \0 003   2   4  \n   ?  \n   t   h   a   t       c   o   m   m
+ 0000020   a   n   d       c   o   n   f   u   s   e   s       y   e   d
+ 0000040  \n   ?  \n   t   h   a   t       c   o   m   m   a   n   d    
+ 0000060   c   o   n   f   u   s   e   s       y   e   d  \n   o   n   e
+ 0000100  \n  \0 004   o   n   e  \n  \0
+ 0000107
+file 644 f as given
+file 644 t.in as given

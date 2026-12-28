@@ -86,10 +86,12 @@ step: sh -c 'sprof nofile; echo " status $?"; rm -f t a.out; exit 0'
 
 == bad-format
 # src: a nonsegmented program is a bad format
+-- tiny < ns/tiny
 -- case
-step: sh -c 'cp /bin/sync s; sprof s; echo " status $?"; rm -f t a.out; exit 0'
+step: sh -c 'cp tiny s; sprof s; echo " status $?"; rm -f t a.out; exit 0'
 
 == no-symbols
 # src: a segmented program without symbols
+-- calcs < seg/calcs
 -- case
-step: sh -c 'cp /bin/sld s; sprof s; echo " status $?"; rm -f t a.out; exit 0'
+step: sh -c 'cp calcs s; sprof s; echo " status $?"; rm -f t a.out; exit 0'

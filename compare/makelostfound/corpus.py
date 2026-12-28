@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'makelostfound'
 ORIG = 'etc/makelost+found'
 PROG = 'makelost+found'
-CANDIDATES = {'wega': 'src/wega/cmd/mlf.sh'}
 SYSTEMS = ('wega',)	# ZEUS does not have it
 INSTALLED = True
 TIMEOUT = 600

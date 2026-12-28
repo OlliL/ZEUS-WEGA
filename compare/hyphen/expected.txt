@@ -1,0 +1,35 @@
+== cannot-open
+step 0 hyphen: exit=undefined
+ nofile:
+  
+ cannot open input file
+file 644 t.in as given
+== edge
+step 0 hyphen: exit=undefined
+ t.in:
+  
+ re-entry
+file 644 t.in as given
+== one-file
+step 0 hyphen: exit=undefined
+ t.in:
+  
+ exam-ple
+ hyphen-ated
+ a-nother
+ some-thing
+file 644 t.in as given
+== several
+step 0 hyphen: exit=undefined
+ t.in:
+  
+ fo-o
+ b.in:
+  
+ ba-r
+file 644 b.in as given
+file 644 t.in as given
+== stdin
+step 0 hyphen: exit=undefined
+ exam-ple
+file 644 t.in as given

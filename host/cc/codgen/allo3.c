@@ -19,8 +19,11 @@ rbusy(int reg, int type, struct sym *sym, long lv)
 	if (cls == RCVWORD || cls == RCVPAIR || cls == RCVFLOAT)
 		return;
 	for (n = rsuse; n; n = n->next)
-		if (n->cls == cls && n->reg == reg)
-			goto found;
+		if (n->cls == cls && n->reg == reg) {
+		found:
+			n->busy++;
+			return;
+		}
 	if (cls == RCWORD) {
 		if (reg & 1)			/* the long register that holds the word register */
 			l = reg - 1;
@@ -37,8 +40,6 @@ rbusy(int reg, int type, struct sym *sym, long lv)
 			}
 	}
 	cerror("rbusy: register to be made busy not found on rslist");
-found:
-	n->busy++;
 }
 
 /* ---- temporaries ------------------------------------------------------------------------------------ */

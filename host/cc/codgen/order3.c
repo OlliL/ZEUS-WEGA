@@ -232,7 +232,7 @@ rallo(NODE *p, int down)
 		if (p->in.left->in.type == LONG || p->in.left->in.type == ULONG) {
 			down1 = MUSTDO | R6;
 			if (p->in.right->in.op != REG)
-				down2 = MUSTDO | R4;	/* (OLD_D2U: v0 wants no register for the right operand) */
+				down2 = MUSTDO | R4;
 		}
 		break;
 	case ASG MUL:

@@ -329,7 +329,7 @@ q
 q
 -- case
 machine: eprom chip.bin e2716 board={board}
-host: cp $WEGA_ROOT/bin/sync prog
+host: cp $CORPUS_OBJECTS/ns/tiny prog
 step: pburn
 stdin: a
 expect: output contains 'program file prog to prom e2716'
@@ -347,7 +347,7 @@ q
 q
 -- case
 machine: eprom chip.bin e2716 board={board}
-host: cp $WEGA_ROOT/bin/sync prog
+host: cp $CORPUS_OBJECTS/ns/tiny prog
 step: pburn
 stdin: a
 expect: output contains '*** warning - break word-oriented files'

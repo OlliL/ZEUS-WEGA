@@ -1,0 +1,20 @@
+== noname (wega)
+step 0 fsc: exit=1
+ start of compilation
+ compilation ended with errors
+ Error in file nosuch.c: Cannot read file 'nosuch.c'
+== ok (wega)
+step 0 fsc: exit=0
+ start of compilation
+ compilation ok
+file 644 t.c as given
+file 644 t.o
+ 000000  e711 0000 0012 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 0012 0000  ................
+ 000020  0000 0001 0000 0000 e805 a970 a172 e800  ...........p.r..
+ 000030  a9f3 9e08 abf3 2ff7 e8f8 0000 0000 0000  ....../.........
+ 000040  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000050  2200 5f66 0000 0000 0000                 "._f......
+== usage (wega)
+step 0 fsc: exit=4
+ usage:  fsc [options] filename

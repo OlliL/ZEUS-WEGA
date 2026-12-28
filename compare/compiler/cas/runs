@@ -1,0 +1,24 @@
+jpr_b.s cas -u -l @
+jpr_b.s cas -u -d @
+jpr_b.s cas -u -r @
+jpr_b.s cas -u -t @
+jpr_b.s cas -u -i @
+jpr_b.s cas -u -m @
+jpr_b.s cas -u -v @
+jpr_b.s cas -u -^ @
+jpr_b.s cas -l @
+jpr_b.s cas -u -l -d @
+jpr_b.s cas -x @
+jpr_b.s cas -u -o /nodir/x @
+jpr_callr_dep2.s cas -u -l @
+jpr_callr_dep2.s cas -u -d @
+jpr_callr_dep2.s cas -u -r @
+jpr_callr_dep2.s cas -u -t @
+jpr_callr_dep2.s cas -u -i @
+jpr_callr_dep2.s cas -u -m @
+jpr_callr_dep2.s cas -u -v @
+jpr_callr_dep2.s cas -u -^ @
+jpr_callr_dep2.s cas -l @
+jpr_callr_dep2.s cas -u -l -d @
+jpr_callr_dep2.s cas -x @
+jpr_callr_dep2.s cas -u -o /nodir/x @

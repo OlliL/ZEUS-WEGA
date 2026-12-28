@@ -1,0 +1,137 @@
+== b
+step 0 diff: exit=1
+ 0a1
+ > zero
+ 2d2
+ < two
+ 6c6
+ < seven
+ ---
+ > SEVEN
+ 7a8
+ > nine
+file 644 b as given
+file 644 t.in as given
+== dir
+step 0 diff: exit=1
+ 1,7c1
+ < one
+ < two
+ < three
+ < four  five
+ < six
+ < seven
+ < eight
+ ---
+ > x
+d 755 d
+file 644 b as given
+file 644 t.in as given
+file 644 d/t.in as given
+== e
+step 0 diff: exit=1
+ 7a
+ nine
+ .
+ 6c
+ SEVEN
+ .
+ 4c
+ four five
+ .
+ 2d
+ 0a
+ zero
+ .
+file 644 b as given
+file 644 t.in as given
+== f
+step 0 diff: exit=1
+ a0
+ zero
+ .
+ d2
+ c4
+ four five
+ .
+ c6
+ SEVEN
+ .
+ a7
+ nine
+ .
+file 644 b as given
+file 644 t.in as given
+== h
+step 0 diff: exit=1
+ 1,$c1,$
+ < one
+ < two
+ < three
+ < four  five
+ < six
+ < seven
+ < eight
+ ---
+ > zero
+ > one
+ > three
+ > four five
+ > six
+ > SEVEN
+ > eight
+ > nine
+file 644 b as given
+file 644 t.in as given
+== missing
+step 0 diff: exit=2
+ -- stderr
+ diff: cannot open nofile
+file 644 b as given
+file 644 t.in as given
+== plain
+step 0 diff: exit=1
+ 0a1
+ > zero
+ 2d2
+ < two
+ 4c4
+ < four  five
+ ---
+ > four five
+ 6c6
+ < seven
+ ---
+ > SEVEN
+ 7a8
+ > nine
+file 644 b as given
+file 644 t.in as given
+== same
+step 0 diff: exit=0
+file 644 b as given
+file 644 t.in as given
+== stdin
+step 0 diff: exit=1
+ 0a1
+ > zero
+ 2d2
+ < two
+ 4c4
+ < four  five
+ ---
+ > four five
+ 6c6
+ < seven
+ ---
+ > SEVEN
+ 7a8
+ > nine
+file 644 b as given
+file 644 t.in as given
+== usage
+step 0 diff: exit=2
+ -- stderr
+ diff: arg count
+file 644 b as given
+file 644 t.in as given

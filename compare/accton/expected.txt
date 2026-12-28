@@ -1,0 +1,76 @@
+== no-pacct
+step 0 accton: exit=1
+ -- stderr
+ accton: cannot open /usr/adm/pacct, check turnacct
+== not-owner
+host 0: exit=0
+step 1 accton: exit=1
+ -- stderr
+ permission denied - you must be root or adm
+--- the tree (layer) ---
+file 644 /usr/adm/pacct empty
+== off-root
+step 0 /bin/cp: exit=0
+step 1 accton: exit=0
+file 644 in as given
+--- the tree (layer) ---
+file 644 /usr/adm/pacct empty
+== on-root (wega)
+step 0 /bin/cp: exit=0
+step 1 accton: exit=0
+step 2 /bin/echo: exit=0
+ hi
+step 3 accton: exit=1
+ -- stderr
+ accton: acctg not on
+step 4 accton: exit=0
+step 5 /bin/echo: exit=0
+ not counted
+step 6 /bin/acctcom: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ #accton    wega     ?        05:40:00 05:40:00     0.02    0.02    0.00
+ echo       wega     ?        05:40:00 05:40:00     0.02    0.02    0.00
+ #accton    wega     ?        05:40:00 05:40:00     0.02    0.02    0.00
+file 644 in as given
+--- the tree (layer) ---
+file 644 /usr/adm/pacct
+ 000000  0200 0000 0000 ffff 23c3 4600 0000 0000  ........#.F.....
+ 000010  0000 0000 0000 0000 6163 6374 6f6e 0000  ........accton..
+ 000020  0000 0000 0000 ffff 23c3 4600 0000 0000  ........#.F.....
+ 000030  0000 0000 0003 0000 6563 686f 0000 0000  ........echo....
+ 000040  0201 0000 0000 ffff 23c3 4600 0000 0000  ........#.F.....
+ 000050  0000 0000 0015 0000 6163 6374 6f6e 0000  ........accton..
+== on-root (zeus)
+step 0 /bin/cp: exit=0
+step 1 accton: exit=0
+step 2 /bin/echo: exit=0
+ hi
+step 3 accton: exit=1
+ -- stderr
+ accton: acctg not on
+step 4 accton: exit=0
+step 5 /bin/echo: exit=0
+ not counted
+step 6 /bin/acctcom: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ #accton    zeus     ?        02:40:00 02:40:00     0.02    0.02    0.00
+ echo       zeus     ?        02:40:00 02:40:00     0.02    0.02    0.00
+ #accton    zeus     ?        02:40:00 02:40:00     0.02    0.02    0.00
+file 644 in as given
+--- the tree (layer) ---
+file 644 /usr/adm/pacct
+ 000000  0200 0000 0000 ffff 23c3 4600 0000 0000  ........#.F.....
+ 000010  0000 0000 0000 0000 6163 6374 6f6e 0000  ........accton..
+ 000020  0000 0000 0000 ffff 23c3 4600 0000 0000  ........#.F.....
+ 000030  0000 0000 0003 0000 6563 686f 0000 0000  ........echo....
+ 000040  0201 0000 0000 ffff 23c3 4600 0000 0000  ........#.F.....
+ 000050  0000 0000 0015 0000 6163 6374 6f6e 0000  ........accton..
+== owner
+host 0: exit=0
+step 1 /bin/cp: exit=0
+step 2 accton: exit=0
+file 644 in as given
+--- the tree (layer) ---
+file 644 /usr/adm/pacct empty

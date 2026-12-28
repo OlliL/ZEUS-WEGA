@@ -1,0 +1,3742 @@
+== address
+step 0 sed: exit=0
+ 3
+step 1 sed: exit=0
+ 6
+step 2 sed: exit=0
+ 4
+ 5
+ 6
+step 3 sed: exit=0
+ 1
+ 5
+ 6
+step 4 sed: exit=0
+ 1
+ 6
+step 5 sed: exit=0
+ 4
+file 644 t.in as given
+== branch
+step 0 sed: exit=0
+ AAA
+ bAb
+ ccc
+step 1 sed: exit=0
+ Zaa
+ bab
+ Zcc
+step 2 sed: exit=0
+ ccc
+ ccc
+file 644 t.in as given
+== errors
+step 0 sed: exit=0
+step 1 sed: exit=0
+ Unknown flag: x
+step 2 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/b
+step 3 sed: exit=2
+ -- stderr
+ Unrecognized command: k
+step 4 sed: exit=2
+ -- stderr
+ Only one address allowed: 1,2=
+step 5 sed: exit=2
+ -- stderr
+ No addresses allowed: 1,2:x
+step 6 sed: exit=2
+ -- stderr
+ Undefined label: nowhere
+step 7 sed: exit=2
+ -- stderr
+ Too many }'s
+step 8 sed: exit=2
+ -- stderr
+ Too many {'s
+\ no newline
+step 9 sed: exit=2
+ -- stderr
+ Cannot open pattern-file: nosuchfile
+step 10 sed: exit=0
+step 11 sed: exit=2
+ -- stderr
+ sed: command garbled: y/ab/c/
+step 12 sed: exit=2
+ -- stderr
+ First RE may not be null
+step 13 sed: exit=0
+ -- stderr
+ Can't open -e
+ Can't open :a
+step 14 sed: exit=0
+ -- stderr
+ Can't open nosuchinput
+== hold
+step 0 sed: exit=2
+ -- stderr
+ sed: command garbled: H;${g;p}
+step 1 sed: exit=0
+ c
+ b
+ a
+step 2 sed: exit=0
+ 3
+step 3 sed: exit=0
+ a
+ b
+step 4 sed: exit=0
+ a
+ b
+step 5 sed: exit=0
+ 
+ a
+ b
+file 644 t.in as given
+== list
+host 0: exit=0
+step 1 sed: exit=0
+~tab-\x08>here\\01x
+ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\
+ yyyyyyyyyyyyyyyyy
+file 644 l.in
+~tab	here\x01x
+ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+== options
+host 0: exit=0
+step 1 sed: exit=0
+ b
+step 2 sed: exit=0
+ y
+ y
+step 3 sed: exit=0
+ x
+step 4 sed: exit=0
+ 3
+file 644 sc
+ s/x/y/
+file 644 t.in as given
+== rw
+host 0: exit=0
+step 1 sed: exit=0
+ one
+ inserted
+ two
+step 2 sed: exit=0
+ one
+ two
+step 3 sed: exit=0
+host 4: exit=0
+ one
+ two
+file 644 o1 as t.in given
+file 644 r.txt
+ inserted
+file 644 t.in as given
+== subst
+step 0 sed: exit=0
+ the cAT sat on the mat
+ one two three
+step 1 sed: exit=0
+ the cAT sAT on the mAT
+ one two three
+step 2 sed: exit=0
+ one 2 three
+step 3 sed: exit=0
+ the cat sat the on mat
+ two one three
+step 4 sed: exit=0
+ <the> <cat> <sat> <on> <the> <mat>
+ <one> <two> <three>
+step 5 sed: exit=0
+ the cXt sat on the mat
+ one two three
+host 6: exit=0
+ the cXt sat on the mat
+file 644 out
+ the cXt sat on the mat
+file 644 t.in as given
+== text
+step 0 sed: exit=0
+ changed
+ beta
+ after two
+   indented
+ before gamma
+ gamma
+file 644 script as given
+file 644 t.in as given
+== x-branches
+step 0 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa |
+ aaa bbb aaa |
+ (x) [y] {z} a.b a*b a\b |
+ (x) [y] {z} a.b a*b a\b |
+ one	tab |
+ one	tab |
+  |
+  |
+ The END 12345
+ a/b/c |
+ a/b/c |
+ xabcabcabcx |
+ xabcabcabcx |
+ a-b--c---d |
+ a-b--c---d |
+step 1 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 2 sed: exit=2
+ -- stderr
+ Undefined label: nolabel
+step 3 sed: exit=2
+ -- stderr
+ Undefined label: nolabel
+step 4 sed: exit=0
+ aaa bbb aaa |
+ (x) [y] {z} a.b a*b a\b |
+ one	tab |
+  |
+ The END 12345
+ a/b/c |
+ xabcabcabcx |
+ a-b--c---d |
+file 644 s1 as given
+file 644 s2 as given
+file 644 s3 as given
+file 644 s4 as given
+file 644 t.in as given
+== x-commands
+step 0 sed: exit=2
+ -- stderr
+ Unrecognized command: k
+step 1 sed: exit=2
+ -- stderr
+ sed: command garbled: p p
+step 2 sed: exit=2
+ -- stderr
+ sed: command garbled: px
+step 3 sed: exit=0
+ (x) [y] {z} a.b a*b a\b
+step 4 sed: exit=0
+ (x) [y] {z} a.b a*b a\b
+step 5 sed: exit=2
+ -- stderr
+ Unrecognized command: 3! d
+step 6 sed: exit=2
+ -- stderr
+ Only one address allowed: 1,2=
+step 7 sed: exit=0
+ 1
+ alpha beta gamma
+ 2
+ aaa bbb aaa
+ 3
+ (x) [y] {z} a.b a*b a\b
+ 4
+ one	tab
+ 5
+ 
+ 6
+ The End 12345
+ 7
+ a/b/c
+ 8
+ xabcabcabcx
+ 9
+ aXbXXcXXXd
+step 8 sed: exit=2
+ -- stderr
+ No addresses allowed: 1:a
+step 9 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 10 sed: exit=2
+ -- stderr
+ Label too long: :abcdefghi
+step 11 sed: exit=2
+ -- stderr
+ Duplicate labels: :a
+step 12 sed: exit=2
+ -- stderr
+ Undefined label: x
+step 13 sed: exit=2
+ -- stderr
+ Undefined label: x
+step 14 sed: exit=2
+ -- stderr
+ Label too long: babcdefghi
+step 15 sed: exit=2
+ -- stderr
+ Only one address allowed: 1,2a\
+ x
+step 16 sed: exit=2
+ -- stderr
+ sed: command garbled: a x
+step 17 sed: exit=2
+ -- stderr
+ sed: command garbled: a
+step 18 sed: exit=0
+ alpha beta gamma
+ x
+ aaa bbb aaa
+ x
+ (x) [y] {z} a.b a*b a\b
+ x
+ one	tab
+ x
+ 
+ x
+ The End 12345
+ x
+ a/b/c
+ x
+ xabcabcabcx
+ x
+ aXbXXcXXXd
+ x
+step 19 sed: exit=2
+ -- stderr
+ sed: command garbled: c x
+step 20 sed: exit=0
+ x
+\ 8 lines more, as the 1 above over and over
+step 21 sed: exit=0
+ x
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 22 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ x
+step 23 sed: exit=0
+ x
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ x
+\ 5 lines more, as the 1 above over and over
+step 24 sed: exit=2
+ -- stderr
+ Only one address allowed: 1,2i\
+ x
+step 25 sed: exit=2
+ -- stderr
+ sed: command garbled: i x
+step 26 sed: exit=0
+ x
+ y
+ alpha beta gamma
+ x
+ y
+ aaa bbb aaa
+ x
+ y
+ (x) [y] {z} a.b a*b a\b
+ x
+ y
+ one	tab
+ x
+ y
+ 
+ x
+ y
+ The End 12345
+ x
+ y
+ a/b/c
+ x
+ y
+ xabcabcabcx
+ x
+ y
+ aXbXXcXXXd
+step 27 sed: exit=0
+   lead
+   kept
+ alpha beta gamma
+   lead
+   kept
+ aaa bbb aaa
+   lead
+   kept
+ (x) [y] {z} a.b a*b a\b
+   lead
+   kept
+ one	tab
+   lead
+   kept
+ 
+   lead
+   kept
+ The End 12345
+   lead
+   kept
+ a/b/c
+   lead
+   kept
+ xabcabcabcx
+   lead
+   kept
+ aXbXXcXXXd
+step 28 sed: exit=2
+ -- stderr
+ Only one address allowed: 1,2r f
+step 29 sed: exit=2
+ -- stderr
+ sed: command garbled: rf
+step 30 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 31 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ aaa bbb aaa
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ (x) [y] {z} a.b a*b a\b
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ one	tab
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ 
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ The End 12345
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ a/b/c
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ xabcabcabcx
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 32 sed: exit=2
+ -- stderr
+ Only one address allowed: 1,2q
+step 33 sed: exit=0
+ alpha beta gamma
+step 34 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+step 35 sed: exit=2
+ -- stderr
+ sed: command garbled: w
+step 36 sed: exit=2
+ -- stderr
+ sed: command garbled: wout
+step 37 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 38 sed: exit=2
+ -- stderr
+ Cannot create /nodir/x
+step 39 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 40 sed: exit=2
+ -- stderr
+ Too many {'s
+\ no newline
+step 41 sed: exit=2
+ -- stderr
+ Too many {'s
+\ no newline
+step 42 sed: exit=2
+ -- stderr
+ Too many }'s
+step 43 sed: exit=2
+ -- stderr
+ sed: command garbled: {p}
+step 44 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 45 sed: exit=2
+ -- stderr
+ No addresses allowed: 1}
+step 46 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 47 sed: exit=0
+ aaa bbb aaa
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 48 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 49 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 50 sed: exit=2
+ -- stderr
+ sed: command garbled: /a
+step 51 sed: exit=2
+ -- stderr
+ sed: command garbled: /a/,
+step 52 sed: exit=2
+ -- stderr
+ sed: command garbled: /a/,x
+step 53 sed: exit=2
+ -- stderr
+ sed: command garbled: 1,
+step 54 sed: exit=2
+ -- stderr
+ sed: command garbled: 1,x
+step 55 sed: exit=2
+ -- stderr
+ First RE may not be null
+step 56 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 57 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 58 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 59 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 60 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 61 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 62 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 63 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 64 sed: exit=0
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 65 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 66 sed: exit=0
+ 
+\ 8 lines more, as the 1 above over and over
+step 67 sed: exit=0
+ alpha beta gamma
+ 
+ aaa bbb aaa
+ 
+ (x) [y] {z} a.b a*b a\b
+ 
+ one	tab
+ 
+ 
+ 
+ The End 12345
+ 
+ a/b/c
+ 
+ xabcabcabcx
+ 
+ aXbXXcXXXd
+ 
+step 68 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 69 sed: exit=0
+ 
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+step 70 sed: exit=0
+ 
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+step 71 sed: exit=0
+ 
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+step 72 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+~one-\x08>tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 73 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+step 74 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+step 75 sed: exit=0
+step 76 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 77 sed: exit=0
+step 78 sed: exit=0
+step 79 sed: exit=0
+step 80 sed: exit=0
+ alpha beta gamma
+ (x) [y] {z} a.b a*b a\b
+ 
+ a/b/c
+ aXbXXcXXXd
+step 81 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+host 82: exit=0
+step 83 sed: exit=2
+ -- stderr
+ Undefined label: .in
+host 84: exit=0
+step 85 sed: exit=2
+ -- stderr
+ Undefined label: .in
+step 86 sed: exit=2
+ -- stderr
+ Unrecognized command: p;#x
+step 87 sed: exit=0
+ blphb betb gbmmb
+ blphb betb gbmmb
+step 88 sed: exit=0
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+host 89: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+file 644 c1 as given
+file 644 c10 as given
+file 644 c11 as given
+file 644 c12 as given
+file 644 c13 as given
+file 644 c14 as given
+file 644 c15 as given
+file 644 c16
+ #n
+ p
+\ no newline
+file 644 c17
+ # comment
+ p
+\ no newline
+file 644 c2 as given
+file 644 c3 as given
+file 644 c4 as given
+file 644 c5 as given
+file 644 c6 as given
+file 644 c7 as given
+file 644 c8 as given
+file 644 c9 as given
+file 644 out
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+file 644 out2 as t.in given
+file 644 pad16 as given
+file 644 pad17 as given
+file 644 t.in as given
+== x-limits
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sed: exit=2
+ -- stderr
+ Too many commands, last: p
+step 4 sed: exit=2
+ -- stderr
+ Too many labels: :l49
+step 5 sed: exit=2
+ -- stderr
+ Too many labels: b l49
+step 6 sed: exit=2
+ -- stderr
+ Too many files in w commands
+step 7 sed: exit=2
+ -- stderr
+ Too many files in w commands
+step 8 sed: exit=2
+ -- stderr
+ sed: command garbled: s/abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz/zyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcba/
+step 9 sed: exit=0
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+\ 248 lines more, as the 31 above over and over
+step 10 sed: exit=0
+ -- stderr
+ Too many appends after line 1
+step 11 sed: exit=0
+ -- stderr
+ Too many reads after line1
+step 12 sed: exit=2
+ -- stderr
+ Too many {'s
+\ no newline
+step 13 sed: exit=2
+ -- stderr
+ Too many commands, last: s/a100/b/
+step 14 sed: exit=0
+ alpha beta gamma
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+ aaa bbb aaa
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+ (x) [y] {z} a.b a*b a\b
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+ one	tab
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+ 
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+ The End 12345
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+ a/b/c
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+ xabcabcabcx
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+ aXbXXcXXXd
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ end
+step 15 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ -- stderr
+ Too many appends after line 1
+step 16 sed: exit=0
+~y\{x*699}
+step 17 sed: exit=0
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\
+\ 8 lines more, as the 1 above over and over
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+~\{x*700}
+file 644 appends
+ a\
+ line 0\
+ line 1\
+ line 2\
+ line 3\
+ line 4\
+ line 5\
+ line 6\
+ line 7\
+ line 8\
+ line 9\
+ line 10\
+ line 11\
+ line 12\
+ line 13\
+ line 14\
+ line 15\
+ line 16\
+ line 17\
+ line 18\
+ line 19\
+ line 20\
+ line 21\
+ line 22\
+ line 23\
+ line 24\
+ line 25\
+ line 26\
+ line 27\
+ line 28\
+ line 29\
+ end
+file 644 big
+ s/abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz/zyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcba/
+\ 119 lines more, as the 1 above over and over
+file 644 blabels
+ b l1
+ b l2
+ b l3
+ b l4
+ b l5
+ b l6
+ b l7
+ b l8
+ b l9
+ b l10
+ b l11
+ b l12
+ b l13
+ b l14
+ b l15
+ b l16
+ b l17
+ b l18
+ b l19
+ b l20
+ b l21
+ b l22
+ b l23
+ b l24
+ b l25
+ b l26
+ b l27
+ b l28
+ b l29
+ b l30
+ b l31
+ b l32
+ b l33
+ b l34
+ b l35
+ b l36
+ b l37
+ b l38
+ b l39
+ b l40
+ b l41
+ b l42
+ b l43
+ b l44
+ b l45
+ b l46
+ b l47
+ b l48
+ b l49
+ b l50
+ b l51
+ b l52
+ b l53
+ b l54
+ b l55
+ b l56
+ b l57
+ b l58
+ b l59
+ b l60
+file 644 braces
+ {
+\ 29 lines more, as the 1 above over and over
+file 644 cmds
+ s/a1/b/
+ s/a2/b/
+ s/a3/b/
+ s/a4/b/
+ s/a5/b/
+ s/a6/b/
+ s/a7/b/
+ s/a8/b/
+ s/a9/b/
+ s/a10/b/
+ s/a11/b/
+ s/a12/b/
+ s/a13/b/
+ s/a14/b/
+ s/a15/b/
+ s/a16/b/
+ s/a17/b/
+ s/a18/b/
+ s/a19/b/
+ s/a20/b/
+ s/a21/b/
+ s/a22/b/
+ s/a23/b/
+ s/a24/b/
+ s/a25/b/
+ s/a26/b/
+ s/a27/b/
+ s/a28/b/
+ s/a29/b/
+ s/a30/b/
+ s/a31/b/
+ s/a32/b/
+ s/a33/b/
+ s/a34/b/
+ s/a35/b/
+ s/a36/b/
+ s/a37/b/
+ s/a38/b/
+ s/a39/b/
+ s/a40/b/
+ s/a41/b/
+ s/a42/b/
+ s/a43/b/
+ s/a44/b/
+ s/a45/b/
+ s/a46/b/
+ s/a47/b/
+ s/a48/b/
+ s/a49/b/
+ s/a50/b/
+ s/a51/b/
+ s/a52/b/
+ s/a53/b/
+ s/a54/b/
+ s/a55/b/
+ s/a56/b/
+ s/a57/b/
+ s/a58/b/
+ s/a59/b/
+ s/a60/b/
+ s/a61/b/
+ s/a62/b/
+ s/a63/b/
+ s/a64/b/
+ s/a65/b/
+ s/a66/b/
+ s/a67/b/
+ s/a68/b/
+ s/a69/b/
+ s/a70/b/
+ s/a71/b/
+ s/a72/b/
+ s/a73/b/
+ s/a74/b/
+ s/a75/b/
+ s/a76/b/
+ s/a77/b/
+ s/a78/b/
+ s/a79/b/
+ s/a80/b/
+ s/a81/b/
+ s/a82/b/
+ s/a83/b/
+ s/a84/b/
+ s/a85/b/
+ s/a86/b/
+ s/a87/b/
+ s/a88/b/
+ s/a89/b/
+ s/a90/b/
+ s/a91/b/
+ s/a92/b/
+ s/a93/b/
+ s/a94/b/
+ s/a95/b/
+ s/a96/b/
+ s/a97/b/
+ s/a98/b/
+ s/a99/b/
+ s/a100/b/
+ s/a101/b/
+ s/a102/b/
+ s/a103/b/
+ s/a104/b/
+ s/a105/b/
+ s/a106/b/
+ s/a107/b/
+ s/a108/b/
+ s/a109/b/
+ s/a110/b/
+ s/a111/b/
+ s/a112/b/
+ s/a113/b/
+ s/a114/b/
+ s/a115/b/
+ s/a116/b/
+ s/a117/b/
+ s/a118/b/
+ s/a119/b/
+ s/a120/b/
+ s/a121/b/
+ s/a122/b/
+ s/a123/b/
+ s/a124/b/
+ s/a125/b/
+ s/a126/b/
+ s/a127/b/
+ s/a128/b/
+ s/a129/b/
+ s/a130/b/
+ s/a131/b/
+ s/a132/b/
+ s/a133/b/
+ s/a134/b/
+ s/a135/b/
+ s/a136/b/
+ s/a137/b/
+ s/a138/b/
+ s/a139/b/
+ s/a140/b/
+ s/a141/b/
+ s/a142/b/
+ s/a143/b/
+ s/a144/b/
+ s/a145/b/
+ s/a146/b/
+ s/a147/b/
+ s/a148/b/
+ s/a149/b/
+ s/a150/b/
+ s/a151/b/
+ s/a152/b/
+ s/a153/b/
+ s/a154/b/
+ s/a155/b/
+ s/a156/b/
+ s/a157/b/
+ s/a158/b/
+ s/a159/b/
+ s/a160/b/
+ s/a161/b/
+ s/a162/b/
+ s/a163/b/
+ s/a164/b/
+ s/a165/b/
+ s/a166/b/
+ s/a167/b/
+ s/a168/b/
+ s/a169/b/
+ s/a170/b/
+ s/a171/b/
+ s/a172/b/
+ s/a173/b/
+ s/a174/b/
+ s/a175/b/
+ s/a176/b/
+ s/a177/b/
+ s/a178/b/
+ s/a179/b/
+ s/a180/b/
+ s/a181/b/
+ s/a182/b/
+ s/a183/b/
+ s/a184/b/
+ s/a185/b/
+ s/a186/b/
+ s/a187/b/
+ s/a188/b/
+ s/a189/b/
+ s/a190/b/
+file 644 f1 empty
+file 644 f2 empty
+file 644 f3 empty
+file 644 f4 empty
+file 644 f5 empty
+file 644 f6 empty
+file 644 f7 empty
+file 644 f8 empty
+file 644 f9 empty
+file 644 g1 empty
+file 644 g2 empty
+file 644 g3 empty
+file 644 g4 empty
+file 644 g5 empty
+file 644 g6 empty
+file 644 g7 empty
+file 644 g8 empty
+file 644 g9 empty
+file 644 labels
+ :l1
+ :l2
+ :l3
+ :l4
+ :l5
+ :l6
+ :l7
+ :l8
+ :l9
+ :l10
+ :l11
+ :l12
+ :l13
+ :l14
+ :l15
+ :l16
+ :l17
+ :l18
+ :l19
+ :l20
+ :l21
+ :l22
+ :l23
+ :l24
+ :l25
+ :l26
+ :l27
+ :l28
+ :l29
+ :l30
+ :l31
+ :l32
+ :l33
+ :l34
+ :l35
+ :l36
+ :l37
+ :l38
+ :l39
+ :l40
+ :l41
+ :l42
+ :l43
+ :l44
+ :l45
+ :l46
+ :l47
+ :l48
+ :l49
+ :l50
+ :l51
+ :l52
+ :l53
+ :l54
+ :l55
+ :l56
+ :l57
+ :l58
+ :l59
+ :l60
+file 644 lines.in
+ line of text number 0
+ line of text number 1
+ line of text number 2
+ line of text number 3
+ line of text number 4
+ line of text number 5
+ line of text number 6
+ line of text number 7
+ line of text number 8
+ line of text number 9
+ line of text number 10
+ line of text number 11
+ line of text number 12
+ line of text number 13
+ line of text number 14
+ line of text number 15
+ line of text number 16
+ line of text number 17
+ line of text number 18
+ line of text number 19
+ line of text number 20
+ line of text number 21
+ line of text number 22
+ line of text number 23
+ line of text number 24
+ line of text number 25
+ line of text number 26
+ line of text number 27
+ line of text number 28
+ line of text number 29
+ line of text number 30
+ line of text number 31
+ line of text number 32
+ line of text number 33
+ line of text number 34
+ line of text number 35
+ line of text number 36
+ line of text number 37
+ line of text number 38
+ line of text number 39
+ line of text number 40
+ line of text number 41
+ line of text number 42
+ line of text number 43
+ line of text number 44
+ line of text number 45
+ line of text number 46
+ line of text number 47
+ line of text number 48
+ line of text number 49
+ line of text number 50
+ line of text number 51
+ line of text number 52
+ line of text number 53
+ line of text number 54
+ line of text number 55
+ line of text number 56
+ line of text number 57
+ line of text number 58
+ line of text number 59
+ line of text number 60
+ line of text number 61
+ line of text number 62
+ line of text number 63
+ line of text number 64
+ line of text number 65
+ line of text number 66
+ line of text number 67
+ line of text number 68
+ line of text number 69
+ line of text number 70
+ line of text number 71
+ line of text number 72
+ line of text number 73
+ line of text number 74
+ line of text number 75
+ line of text number 76
+ line of text number 77
+ line of text number 78
+ line of text number 79
+ line of text number 80
+ line of text number 81
+ line of text number 82
+ line of text number 83
+ line of text number 84
+ line of text number 85
+ line of text number 86
+ line of text number 87
+ line of text number 88
+ line of text number 89
+ line of text number 90
+ line of text number 91
+ line of text number 92
+ line of text number 93
+ line of text number 94
+ line of text number 95
+ line of text number 96
+ line of text number 97
+ line of text number 98
+ line of text number 99
+ line of text number 100
+ line of text number 101
+ line of text number 102
+ line of text number 103
+ line of text number 104
+ line of text number 105
+ line of text number 106
+ line of text number 107
+ line of text number 108
+ line of text number 109
+ line of text number 110
+ line of text number 111
+ line of text number 112
+ line of text number 113
+ line of text number 114
+ line of text number 115
+ line of text number 116
+ line of text number 117
+ line of text number 118
+ line of text number 119
+ line of text number 120
+ line of text number 121
+ line of text number 122
+ line of text number 123
+ line of text number 124
+ line of text number 125
+ line of text number 126
+ line of text number 127
+ line of text number 128
+ line of text number 129
+ line of text number 130
+ line of text number 131
+ line of text number 132
+ line of text number 133
+ line of text number 134
+ line of text number 135
+ line of text number 136
+ line of text number 137
+ line of text number 138
+ line of text number 139
+ line of text number 140
+ line of text number 141
+ line of text number 142
+ line of text number 143
+ line of text number 144
+ line of text number 145
+ line of text number 146
+ line of text number 147
+ line of text number 148
+ line of text number 149
+ line of text number 150
+ line of text number 151
+ line of text number 152
+ line of text number 153
+ line of text number 154
+ line of text number 155
+ line of text number 156
+ line of text number 157
+ line of text number 158
+ line of text number 159
+ line of text number 160
+ line of text number 161
+ line of text number 162
+ line of text number 163
+ line of text number 164
+ line of text number 165
+ line of text number 166
+ line of text number 167
+ line of text number 168
+ line of text number 169
+ line of text number 170
+ line of text number 171
+ line of text number 172
+ line of text number 173
+ line of text number 174
+ line of text number 175
+ line of text number 176
+ line of text number 177
+ line of text number 178
+ line of text number 179
+ line of text number 180
+ line of text number 181
+ line of text number 182
+ line of text number 183
+ line of text number 184
+ line of text number 185
+ line of text number 186
+ line of text number 187
+ line of text number 188
+ line of text number 189
+ line of text number 190
+ line of text number 191
+ line of text number 192
+ line of text number 193
+ line of text number 194
+ line of text number 195
+ line of text number 196
+ line of text number 197
+ line of text number 198
+ line of text number 199
+ line of text number 200
+ line of text number 201
+ line of text number 202
+ line of text number 203
+ line of text number 204
+ line of text number 205
+ line of text number 206
+ line of text number 207
+ line of text number 208
+ line of text number 209
+ line of text number 210
+ line of text number 211
+ line of text number 212
+ line of text number 213
+ line of text number 214
+ line of text number 215
+ line of text number 216
+ line of text number 217
+ line of text number 218
+ line of text number 219
+ line of text number 220
+ line of text number 221
+ line of text number 222
+ line of text number 223
+ line of text number 224
+ line of text number 225
+ line of text number 226
+ line of text number 227
+ line of text number 228
+ line of text number 229
+ line of text number 230
+ line of text number 231
+ line of text number 232
+ line of text number 233
+ line of text number 234
+ line of text number 235
+ line of text number 236
+ line of text number 237
+ line of text number 238
+ line of text number 239
+ line of text number 240
+ line of text number 241
+ line of text number 242
+ line of text number 243
+ line of text number 244
+ line of text number 245
+ line of text number 246
+ line of text number 247
+ line of text number 248
+ line of text number 249
+ line of text number 250
+ line of text number 251
+ line of text number 252
+ line of text number 253
+ line of text number 254
+ line of text number 255
+ line of text number 256
+ line of text number 257
+ line of text number 258
+ line of text number 259
+ line of text number 260
+ line of text number 261
+ line of text number 262
+ line of text number 263
+ line of text number 264
+ line of text number 265
+ line of text number 266
+ line of text number 267
+ line of text number 268
+ line of text number 269
+ line of text number 270
+ line of text number 271
+ line of text number 272
+ line of text number 273
+ line of text number 274
+ line of text number 275
+ line of text number 276
+ line of text number 277
+ line of text number 278
+ line of text number 279
+ line of text number 280
+ line of text number 281
+ line of text number 282
+ line of text number 283
+ line of text number 284
+ line of text number 285
+ line of text number 286
+ line of text number 287
+ line of text number 288
+ line of text number 289
+ line of text number 290
+ line of text number 291
+ line of text number 292
+ line of text number 293
+ line of text number 294
+ line of text number 295
+ line of text number 296
+ line of text number 297
+ line of text number 298
+ line of text number 299
+ line of text number 300
+ line of text number 301
+ line of text number 302
+ line of text number 303
+ line of text number 304
+ line of text number 305
+ line of text number 306
+ line of text number 307
+ line of text number 308
+ line of text number 309
+ line of text number 310
+ line of text number 311
+ line of text number 312
+ line of text number 313
+ line of text number 314
+ line of text number 315
+ line of text number 316
+ line of text number 317
+ line of text number 318
+ line of text number 319
+ line of text number 320
+ line of text number 321
+ line of text number 322
+ line of text number 323
+ line of text number 324
+ line of text number 325
+ line of text number 326
+ line of text number 327
+ line of text number 328
+ line of text number 329
+ line of text number 330
+ line of text number 331
+ line of text number 332
+ line of text number 333
+ line of text number 334
+ line of text number 335
+ line of text number 336
+ line of text number 337
+ line of text number 338
+ line of text number 339
+ line of text number 340
+ line of text number 341
+ line of text number 342
+ line of text number 343
+ line of text number 344
+ line of text number 345
+ line of text number 346
+ line of text number 347
+ line of text number 348
+ line of text number 349
+ line of text number 350
+ line of text number 351
+ line of text number 352
+ line of text number 353
+ line of text number 354
+ line of text number 355
+ line of text number 356
+ line of text number 357
+ line of text number 358
+ line of text number 359
+ line of text number 360
+ line of text number 361
+ line of text number 362
+ line of text number 363
+ line of text number 364
+ line of text number 365
+ line of text number 366
+ line of text number 367
+ line of text number 368
+ line of text number 369
+ line of text number 370
+ line of text number 371
+ line of text number 372
+ line of text number 373
+ line of text number 374
+ line of text number 375
+ line of text number 376
+ line of text number 377
+ line of text number 378
+ line of text number 379
+ line of text number 380
+ line of text number 381
+ line of text number 382
+ line of text number 383
+ line of text number 384
+ line of text number 385
+ line of text number 386
+ line of text number 387
+ line of text number 388
+ line of text number 389
+ line of text number 390
+ line of text number 391
+ line of text number 392
+ line of text number 393
+ line of text number 394
+ line of text number 395
+ line of text number 396
+ line of text number 397
+ line of text number 398
+ line of text number 399
+ line of text number 400
+ line of text number 401
+ line of text number 402
+ line of text number 403
+ line of text number 404
+ line of text number 405
+ line of text number 406
+ line of text number 407
+ line of text number 408
+ line of text number 409
+ line of text number 410
+ line of text number 411
+ line of text number 412
+ line of text number 413
+ line of text number 414
+ line of text number 415
+ line of text number 416
+ line of text number 417
+ line of text number 418
+ line of text number 419
+ line of text number 420
+ line of text number 421
+ line of text number 422
+ line of text number 423
+ line of text number 424
+ line of text number 425
+ line of text number 426
+ line of text number 427
+ line of text number 428
+ line of text number 429
+ line of text number 430
+ line of text number 431
+ line of text number 432
+ line of text number 433
+ line of text number 434
+ line of text number 435
+ line of text number 436
+ line of text number 437
+ line of text number 438
+ line of text number 439
+ line of text number 440
+ line of text number 441
+ line of text number 442
+ line of text number 443
+ line of text number 444
+ line of text number 445
+ line of text number 446
+ line of text number 447
+ line of text number 448
+ line of text number 449
+ line of text number 450
+ line of text number 451
+ line of text number 452
+ line of text number 453
+ line of text number 454
+ line of text number 455
+ line of text number 456
+ line of text number 457
+ line of text number 458
+ line of text number 459
+ line of text number 460
+ line of text number 461
+ line of text number 462
+ line of text number 463
+ line of text number 464
+ line of text number 465
+ line of text number 466
+ line of text number 467
+ line of text number 468
+ line of text number 469
+ line of text number 470
+ line of text number 471
+ line of text number 472
+ line of text number 473
+ line of text number 474
+ line of text number 475
+ line of text number 476
+ line of text number 477
+ line of text number 478
+ line of text number 479
+ line of text number 480
+ line of text number 481
+ line of text number 482
+ line of text number 483
+ line of text number 484
+ line of text number 485
+ line of text number 486
+ line of text number 487
+ line of text number 488
+ line of text number 489
+ line of text number 490
+ line of text number 491
+ line of text number 492
+ line of text number 493
+ line of text number 494
+ line of text number 495
+ line of text number 496
+ line of text number 497
+ line of text number 498
+ line of text number 499
+file 644 long.in
+~\{x*700}
+file 644 many
+ p
+\ 209 lines more, as the 1 above over and over
+file 644 reads
+ a\
+ x
+\ 48 lines more, as the 2 above over and over
+file 644 reads2
+ r t.in
+\ 24 lines more, as the 1 above over and over
+file 644 sfiles
+ s/a/b/w g1
+ s/a/b/w g2
+ s/a/b/w g3
+ s/a/b/w g4
+ s/a/b/w g5
+ s/a/b/w g6
+ s/a/b/w g7
+ s/a/b/w g8
+ s/a/b/w g9
+ s/a/b/w g10
+ s/a/b/w g11
+file 644 t.in as given
+file 644 wfiles
+ w f1
+ w f2
+ w f3
+ w f4
+ w f5
+ w f6
+ w f7
+ w f8
+ w f9
+ w f10
+ w f11
+== x-list
+host 0: exit=0
+step 1 sed: exit=0
+~a\\01\\02\\03\\07-\x08<-\x08>\\33\\37\\177bc
+step 2 sed: exit=0
+~0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0\\
+~123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>01\\
+~23-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>012\\
+~3-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>0123-\x08>
+~\{0123	*40}
+ abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01a\
+ bcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01ab\
+ cdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abc\
+ defg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcdefg\01abcd\
+ efg\01abcdefg\01
+~\{abcdefg\x01*30}
+ xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177x\
+ yz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xy\
+ z\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\
+ \177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177xyz\177
+~\{xyz\x7f*40}
+step 3 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+~one-\x08>tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 4 sed: exit=0
+ -- stderr
+ Can't open nofile
+step 5 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+ -- stderr
+ Can't open nofile
+step 6 sed: exit=0
+ 1
+ alpha beta gamma
+ 2
+ aaa bbb aaa
+ 3
+ (x) [y] {z} a.b a*b a\b
+ 4
+ one	tab
+ 5
+ 
+ 6
+ The End 12345
+ 7
+ a/b/c
+ 8
+ xabcabcabcx
+ 9
+ aXbXXcXXXd
+step 7 sed: exit=0
+step 8 sed: exit=0
+step 9 sed: exit=0
+ ab
+ ab
+ c
+ c
+step 10 sed: exit=0
+step 11 sed: exit=0
+step 12 sed: exit=2
+ -- stderr
+ Unrecognized command: -n
+step 13 sed: exit=0
+ Unknown flag: x
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 14 sed: exit=2
+ -- stderr
+ Cannot open pattern-file: (null)
+step 15 sed: exit=2
+ -- stderr
+ Cannot open pattern-file: nofile
+step 16 sed: exit=2
+ -- stderr
+ Cannot open pattern-file: nofile
+step 17 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+step 18 sed: exit=0
+ alpha beta gamma
+ alpha beta gamma
+ aaa bbb aaa
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ one	tab
+ 
+ 
+ The End 12345
+ The End 12345
+ a/b/c
+ a/b/c
+ xabcabcabcx
+ xabcabcabcx
+ aXbXXcXXXd
+ aXbXXcXXXd
+step 19 sed: exit=0
+~a\x01\x02\x03\x07\x08	\x1b\x1f\x7fbc
+~a\x01\x02\x03\x07\x08	\x1b\x1f\x7fbc
+step 20 sed: exit=0
+ aXbXXcXXXd
+ xabcabcabcx
+ a/b/c
+ The End 12345
+ 
+ one	tab
+ (x) [y] {z} a.b a*b a\b
+ aaa bbb aaa
+ alpha beta gamma
+file 644 ctl
+ 000000  6101 0203 0708 091b 1f7f 6263 0a         a.........bc.
+file 644 empty empty
+file 644 longl
+ 000000  3031 3233 0930 3132 3309 3031 3233 0930  0123.0123.0123.0
+ 000010  3132 3309 3031 3233 0930 3132 3309 3031  123.0123.0123.01
+ 000020  3233 0930 3132 3309 3031 3233 0930 3132  23.0123.0123.012
+ 000030  3309 3031 3233 0930 3132 3309 3031 3233  3.0123.0123.0123
+ 000040  0930 3132 3309 3031 3233 0930 3132 3309  .0123.0123.0123.
+\ 7 lines more, as the 5 above over and over
+ 0000c0  3233 0930 3132 3309 0a61 6263 6465 6667  23.0123..abcdefg
+ 0000d0  0161 6263 6465 6667 0161 6263 6465 6667  .abcdefg.abcdefg
+ *
+ 0001b0  0161 6263 6465 6667 010a 7879 7a7f 7879  .abcdefg..xyz.xy
+ 0001c0  7a7f 7879 7a7f 7879 7a7f 7879 7a7f 7879  z.xyz.xyz.xyz.xy
+ *
+ 000250  7a7f 7879 7a7f 7879 7a7f 0a              z.xyz.xyz..
+file 644 nonl
+ no newline
+\ no newline
+file 644 nul
+ 000000  6100 620a 630a                           a.b.c.
+file 644 t.in as given
+== x-re
+step 0 sed: exit=0
+ <a>lpha beta gamma
+ <aaa> bbb aaa
+ <>(x) [y] {z} a.b a*b a\b
+ <>one	tab
+ <>
+ <>The End 12345
+ <a>/b/c
+ <>xabcabcabcx
+ <a>XbXXcXXXd
+step 1 sed: exit=0
+ <a>lpha beta gamma
+ <a>aa bbb aaa
+ <a>/b/c
+ <a>XbXXcXXXd
+step 2 sed: exit=0
+ alpha beta gamm<a>
+ aaa bbb aa<a>
+step 3 sed: exit=0
+ <>
+step 4 sed: exit=0
+ <a>lpha beta gamma
+ <a>aa bbb aaa
+ <(>x) [y] {z} a.b a*b a\b
+ <o>ne	tab
+ <T>he End 12345
+ <a>/b/c
+ <x>abcabcabcx
+ <a>XbXXcXXXd
+step 5 sed: exit=0
+ alph<a b>eta gamma
+ aa<a b>bb aaa
+ (x) [y] {z} <a.b> a*b a\b
+ <a/b>/c
+ <aXb>XXcXXXd
+step 6 sed: exit=0
+ (x) [y] {z} <a.b> a*b a\b
+step 7 sed: exit=0
+ (x) [y] {z} a.b <a*b> a\b
+step 8 sed: exit=0
+ <a>lpha beta gamma
+ <a>aa bbb aaa
+ (x) [y] {z} <a>.b a*b a\b
+ one	t<a>b
+ <a>/b/c
+ x<a>bcabcabcx
+ <a>XbXXcXXXd
+step 9 sed: exit=0
+ a<l>pha beta gamma
+ aaa< >bbb aaa
+ <(>x) [y] {z} a.b a*b a\b
+ <o>ne	tab
+ <T>he End 12345
+ a</>b/c
+ <x>abcabcabcx
+ a<X>bXXcXXXd
+step 10 sed: exit=0
+ <a>lpha beta gamma
+ <a>aa bbb aaa
+ (x) [y] {z} <a>.b a*b a\b
+ one	t<a>b
+ <a>/b/c
+ x<a>bcabcabcx
+ <a>XbXXcXXXd
+step 11 sed: exit=0
+ one<	>tab
+step 12 sed: exit=0
+ (<x>) [y] {z} a.b a*b a\b
+ <x>abcabcabcx
+step 13 sed: exit=0
+ <a>lpha beta gamma
+ <a>aa bbb aaa
+ <(>x) [y] {z} a.b a*b a\b
+ <o>ne	tab
+ <T>he End 12345
+ <a>/b/c
+ x<a>bcabcabcx
+ <a>XbXXcXXXd
+step 14 sed: exit=0
+ <a>lpha beta gamma
+ <a>aa bbb aaa
+ (x) [y] {z} <a>.b a*b a\b
+ one	t<a>b
+ <a>/b/c
+ x<a>bcabcabcx
+ <a>XbXXcXXXd
+step 15 sed: exit=0
+ <xabcabcabcx>
+step 16 sed: exit=0
+ <alpha> beta gamma
+ <aaa> bbb aaa
+ <>(x) [y] {z} a.b a*b a\b
+ <one>	tab
+ <>
+ <>The End 12345
+ <a>/b/c
+ <xabcabcabcx>
+ <a>XbXXcXXXd
+step 17 sed: exit=0
+ <(x>) [y] {z} a.b a*b a\b
+ <x>abcabcabcx
+step 18 sed: exit=0
+ <alpha beta gamma>
+ <aaa bbb aaa>
+ <(x) [y] {z} a.b a*b a\b>
+ <one	tab>
+ <>
+ <The End 12345>
+ <a/b/c>
+ <xabcabcabcx>
+ <aXbXXcXXXd>
+step 19 sed: exit=0
+ <alpha b>eta gamma
+ <aaa bbb> aaa
+ <(x) [y] {z} a.b a*b a\b>
+ <one	tab>
+ <a/b>/c
+ <xabcabcab>cx
+ <aXb>XXcXXXd
+step 20 sed: exit=0
+ alpha <beta gamma>
+ aaa <bbb aaa>
+ (x) [y] {z} a.<b a*b a>\b
+ xa<bcabca>bcx
+step 21 sed: exit=0
+ <alpha beta gamma>
+ <aaa bbb aaa>
+ <(x) [y] {z} a.b a*b a\b>
+ <one	tab>
+ <>
+ <The End 12345>
+ <a/b/c>
+ <xabcabcabcx>
+ <aXbXXcXXXd>
+step 22 sed: exit=0
+step 23 sed: exit=0
+ one	t<ab>
+ x<ab>cabcabcx
+step 24 sed: exit=0
+ alpha beta ga<mm>a
+ <aa>a bbb aaa
+ aXb<XX>cXXXd
+step 25 sed: exit=0
+ alpha beta g<amma>
+step 26 sed: exit=0
+ x<abcabc>abcx
+step 27 sed: exit=0
+ <>alpha beta gamma
+ <aa>a bbb aaa
+ <>(x) [y] {z} a.b a*b a\b
+ <>one	tab
+ <>
+ <>The End 12345
+ <>a/b/c
+ <>xabcabcabcx
+ <>aXbXXcXXXd
+step 28 sed: exit=0
+ aXb<XX>cXXXd
+step 29 sed: exit=0
+ aXb<XX>cXXXd
+step 30 sed: exit=0
+ a<X>bXXcXXXd
+step 31 sed: exit=0
+ aXb<XX>cXXXd
+step 32 sed: exit=0
+ aXb<XX>cXXXd
+step 33 sed: exit=0
+ <alpha> beta gamma
+ <aaa b>bb aaa
+ <(x) [>y] {z} a.b a*b a\b
+ <one	t>ab
+ <The E>nd 12345
+ <a/b/c>
+ <xabca>bcabcx
+ <aXbXX>cXXXd
+step 34 sed: exit=0
+ <a/b/c>
+ <xabc>abcabcx
+ a<XbXXc>XXXd
+step 35 sed: exit=0
+ x<abc>abcabcx
+step 36 sed: exit=0
+ The End <12345>
+step 37 sed: exit=0
+ The End <12>345
+step 38 sed: exit=0
+ <a>lpha beta gamma
+ <a>aa bbb aaa
+ (x) [y] {z} <a>.b a*b a\b
+ one	t<a>b
+ <a>/b/c
+ x<a>bcabcabcx
+ <a>XbXXcXXXd
+step 39 sed: exit=0
+ alpha <b>eta gamma
+ aaa <b>bb aaa
+ (x) [y] {z} a.<b> a*b a\b
+ one	ta<b>
+ a/<b>/c
+ xa<b>cabcabcx
+ aX<b>XXcXXXd
+step 40 sed: exit=0
+step 41 sed: exit=0
+ <a>lpha beta gamma
+ <aaa> bbb aaa
+ <>(x) [y] {z} a.b a*b a\b
+ <>one	tab
+ <>
+ <>The End 12345
+ <a>/b/c
+ <>xabcabcabcx
+ <a>XbXXcXXXd
+step 42 sed: exit=0
+step 43 sed: exit=0
+step 44 sed: exit=0
+step 45 sed: exit=0
+step 46 sed: exit=0
+ a</>b/c
+step 47 sed: exit=0
+ alpha beta gamma<>
+ aaa bbb aaa<>
+ (x) [y] {z} a.b a*b a\b<>
+ one	tab<>
+ <>
+ The End 12345<>
+ a/b/c<>
+ xabcabcabc<x>
+ aXbXXcXXXd<>
+step 48 sed: exit=0
+ alpha <b>eta gamma
+ aaa <bbb> aaa
+ (x) [y] {z} a.<b> a*b a\b
+ one	ta<b>
+ a</b/>c
+ xa<b>cabcabcx
+ a<XbX>XcXXXd
+step 49 sed: exit=0
+ (x) <[>y] {z} a.b a*b a\b
+step 50 sed: exit=0
+step 51 sed: exit=0
+step 52 sed: exit=0
+ <a>l<>p<>h<a> <>b<>e<>t<a> <>g<a>m<>m<a>
+ <aaa> <>b<>b<>b<> <aaa>
+ <>(<>x<>)<> <>[<>y<>]<> <>{<>z<>}<> <a>.<>b<> <a>*<>b<> <a>\<>b<>
+ <>o<>n<>e<>	<>t<a>b<>
+ <>
+ <>T<>h<>e<> <>E<>n<>d<> <>1<>2<>3<>4<>5<>
+ <a>/<>b<>/<>c<>
+ <>x<a>b<>c<a>b<>c<a>b<>c<>x<>
+ <a>X<>b<>X<>X<>c<>X<>X<>X<>d<>
+step 53 sed: exit=0
+ <a>lpha beta gamma
+ <a>aa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ <a>/b/c
+ xabcabcabcx
+ <a>XbXXcXXXd
+step 54 sed: exit=0
+ alpha beta gamm<a>
+ aaa bbb aa<a>
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 55 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ <>
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 56 sed: exit=0
+ <a><l><p><h><a>< ><b><e><t><a>< ><g><a><m><m><a>
+ <a><a><a>< ><b><b><b>< ><a><a><a>
+ <(><x><)>< ><[><y><]>< ><{><z><}>< ><a><.><b>< ><a><*><b>< ><a><\><b>
+ <o><n><e><	><t><a><b>
+ 
+ <T><h><e>< ><E><n><d>< ><1><2><3><4><5>
+ <a></><b></><c>
+ <x><a><b><c><a><b><c><a><b><c><x>
+ <a><X><b><X><X><c><X><X><X><d>
+step 57 sed: exit=0
+ alph<a b>eta gamma
+ aa<a b>bb aaa
+ (x) [y] {z} <a.b> <a*b> <a\b>
+ one	tab
+ 
+ The End 12345
+ <a/b>/c
+ xabcabcabcx
+ <aXb>XXcXXXd
+step 58 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} <a.b> a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 59 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b <a*b> a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 60 sed: exit=0
+ <a>lph<a> <b>et<a> g<a>mm<a>
+ <a><a><a> <b><b><b> <a><a><a>
+ (x) [y] {z} <a>.<b> <a>*<b> <a>\<b>
+ one	t<a><b>
+ 
+ The End 12345
+ <a>/<b>/<c>
+ x<a><b><c><a><b><c><a><b><c>x
+ <a>X<b>XX<c>XXXd
+step 61 sed: exit=0
+ a<l><p><h>a< >b<e><t>a< ><g>a<m><m>a
+ aaa< >bbb< >aaa
+ <(><x><)>< ><[><y><]>< ><{><z><}>< >a<.>b< >a<*>b< >a<\>b
+ <o><n><e><	><t>ab
+ 
+ <T><h><e>< ><E><n><d>< ><1><2><3><4><5>
+ a</>b</>c
+ <x>abcabcabc<x>
+ a<X>b<X><X>c<X><X><X><d>
+step 62 sed: exit=0
+ <a>lph<a> <b>et<a> g<a>mm<a>
+ <a><a><a> <b><b><b> <a><a><a>
+ (x) [y] {z} <a>.<b> <a>*<b> <a>\<b>
+ one	t<a><b>
+ 
+ The End 12345
+ <a>/<b>/<c>
+ x<a><b><c><a><b><c><a><b><c>x
+ <a>X<b>XX<c>XXXd
+step 63 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one<	>tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 64 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (<x>) [y<]> {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ <x>abcabcabc<x>
+ aXbXXcXXXd
+step 65 sed: exit=0
+ <a><l><p><h><a>< ><b><e><t><a>< ><g><a><m><m><a>
+ <a><a><a>< ><b><b><b>< ><a><a><a>
+ <(>x<)>< ><[><y>]< ><{><z><}>< ><a><.><b>< ><a><*><b>< ><a><\><b>
+ <o><n><e><	><t><a><b>
+ 
+ <T><h><e>< ><E><n><d>< ><1><2><3><4><5>
+ <a></><b></><c>
+ x<a><b><c><a><b><c><a><b><c>x
+ <a><X><b><X><X><c><X><X><X><d>
+step 66 sed: exit=0
+ <a>lph<a> bet<a> g<a>mm<a>
+ <a><a><a> bbb <a><a><a>
+ (x) [y] {z} <a>.b <a>*b <a>\b
+ one	t<a>b
+ 
+ The End 12345
+ <a>/b/c
+ x<a>bc<a>bc<a>bcx
+ <a>XbXXcXXXd
+step 67 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ <xabcabcabcx>
+ aXbXXcXXXd
+step 68 sed: exit=0
+ <alpha> <beta> <gamma>
+ <aaa> <bbb> <aaa>
+ <>(<x>)<> <>[<y>]<> <>{<z>}<> <a>.<b> <a>*<b> <a>\<b>
+ <one>	<tab>
+ <>
+ <>T<he> <>E<nd> <>1<>2<>3<>4<>5<>
+ <a>/<b>/<c>
+ <xabcabcabcx>
+ <a>X<b>X<>X<c>X<>X<>X<d>
+step 69 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ <(x>) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ <x>abcabcabc<x>
+ aXbXXcXXXd
+step 70 sed: exit=0
+ <alpha beta gamma>
+ <aaa bbb aaa>
+ <(x) [y] {z} a.b a*b a\b>
+ <one	tab>
+ <>
+ <The End 12345>
+ <a/b/c>
+ <xabcabcabcx>
+ <aXbXXcXXXd>
+step 71 sed: exit=0
+ <alpha b>eta gamma
+ <aaa bbb> aaa
+ <(x) [y] {z} a.b a*b a\b>
+ <one	tab>
+ 
+ The End 12345
+ <a/b>/c
+ <xabcabcab>cx
+ <aXb>XXcXXXd
+step 72 sed: exit=0
+ alpha <beta gamma>
+ aaa <bbb aaa>
+ (x) [y] {z} a.<b a*b a>\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xa<bcabca>bcx
+ aXbXXcXXXd
+step 73 sed: exit=0
+ <alpha beta gamma>
+ <aaa bbb aaa>
+ <(x) [y] {z} a.b a*b a\b>
+ <one	tab>
+ <>
+ <The End 12345>
+ <a/b/c>
+ <xabcabcabcx>
+ <aXbXXcXXXd>
+step 74 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 75 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	t<ab>
+ 
+ The End 12345
+ a/b/c
+ x<ab>c<ab>c<ab>cx
+ aXbXXcXXXd
+step 76 sed: exit=0
+ alpha beta ga<mm>a
+ <aa>a <bb>b <aa>a
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXb<XX>c<XX>Xd
+step 77 sed: exit=0
+ alpha beta g<amma>
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 78 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ x<abcabc>abcx
+ aXbXXcXXXd
+step 79 sed: exit=0
+ <>a<>l<>p<>h<>a<> <>b<>e<>t<>a<> <>g<>a<>m<>m<>a<>
+ <aa>a<> <>b<>b<>b<> <aa>a<>
+ <>(<>x<>)<> <>[<>y<>]<> <>{<>z<>}<> <>a<>.<>b<> <>a<>*<>b<> <>a<>\<>b<>
+ <>o<>n<>e<>	<>t<>a<>b<>
+ <>
+ <>T<>h<>e<> <>E<>n<>d<> <>1<>2<>3<>4<>5<>
+ <>a<>/<>b<>/<>c<>
+ <>x<>a<>b<>c<>a<>b<>c<>a<>b<>c<>x<>
+ <>a<>X<>b<>X<>X<>c<>X<>X<>X<>d<>
+step 80 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXb<XX>c<XX>Xd
+step 81 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXb<XX>c<XXX>d
+step 82 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ a<X>b<XX>c<XX><X>d
+step 83 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXb<XX>c<XX>Xd
+step 84 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXb<XX>c<XXX>d
+step 85 sed: exit=0
+ <alpha>< beta>< gamm>a
+ <aaa b><bb aa>a
+ <(x) [><y] {z><} a.b>< a*b >a\b
+ <one	t>ab
+ 
+ <The E><nd 12>345
+ <a/b/c>
+ <xabca><bcabc>x
+ <aXbXX><cXXXd>
+step 86 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ <a/b/c>
+ <xabc>a<bcabc>x
+ a<XbXXc>XXXd
+step 87 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ x<abc><abc><abc>x
+ aXbXXcXXXd
+step 88 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End <12345>
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 89 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End <12>345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 90 sed: exit=0
+ <a>lph<a> bet<a> g<a>mm<a>
+ <a><a><a> bbb <a><a><a>
+ (x) [y] {z} <a>.b <a>*b <a>\b
+ one	t<a>b
+ 
+ The End 12345
+ <a>/b/c
+ x<a>bc<a>bc<a>bcx
+ <a>XbXXcXXXd
+step 91 sed: exit=0
+ alpha <b>eta gamma
+ aaa <b>b<b> aaa
+ (x) [y] {z} a.<b> a*<b> a\<b>
+ one	ta<b>
+ 
+ The End 12345
+ a/<b>/c
+ xa<b>ca<b>ca<b>cx
+ aX<b>XXcXXXd
+step 92 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 93 sed: exit=0
+ <a>l<>p<>h<a> <>b<>e<>t<a> <>g<a>m<>m<a>
+ <aaa> <>b<>b<>b<> <aaa>
+ <>(<>x<>)<> <>[<>y<>]<> <>{<>z<>}<> <a>.<>b<> <a>*<>b<> <a>\<>b<>
+ <>o<>n<>e<>	<>t<a>b<>
+ <>
+ <>T<>h<>e<> <>E<>n<>d<> <>1<>2<>3<>4<>5<>
+ <a>/<>b<>/<>c<>
+ <>x<a>b<>c<a>b<>c<a>b<>c<>x<>
+ <a>X<>b<>X<>X<>c<>X<>X<>X<>d<>
+step 94 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 95 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 96 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 97 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 98 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a</>b</>c
+ xabcabcabcx
+ aXbXXcXXXd
+step 99 sed: exit=0
+ alpha beta gamma<>
+ aaa bbb aaa<>
+ (x) [y] {z} a.b a*b a\b<>
+ one	tab<>
+ <>
+ The End 12345<>
+ a/b/c<>
+ xabcabcabc<x>
+ aXbXXcXXXd<>
+step 100 sed: exit=0
+ alpha <b>eta gamma
+ aaa <bbb> aaa
+ (x) [y] {z} a.<b> a*<b> a\<b>
+ one	ta<b>
+ 
+ The End 12345
+ a</b/>c
+ xa<b><cabca>bcx
+ a<XbX>XcXXXd
+step 101 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) <[>y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 102 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 103 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+file 644 t.in as given
+== x-re-bad
+step 0 sed: exit=0
+ Xlpha beta gamma
+ Xaa bbb aaa
+ (x) [y] {z} X.b a*b a\b
+ one	tXb
+ 
+ The End 12345
+ X/b/c
+ xXbcabcabcx
+ XXbXXcXXXd
+step 1 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a\)/X/
+step 2 sed: exit=2
+ -- stderr
+ sed: command garbled: s/\(a\)\2/X/
+step 3 sed: exit=2
+ -- stderr
+ sed: command garbled: s/[a/X/
+step 4 sed: exit=2
+ -- stderr
+ sed: command garbled: s/[/X/
+step 5 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a\{/X/
+step 6 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a\{2/X/
+step 7 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a\{2,/X/
+step 8 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a\{2,1\}/X/
+step 9 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a\{300\}/X/
+step 10 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a\{2x\}/X/
+step 11 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a\{,2\}/X/
+step 12 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 13 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b aXb a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 14 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 15 sed: exit=2
+ -- stderr
+ sed: command garbled: s/\(\(\(\(\(\(\(\(\(a\)\)\)\)\)\)\)\)\)/X/
+step 16 sed: exit=2
+ -- stderr
+ sed: command garbled: s/\(\(\(\(\(\(\(\(\(\(a\)\)\)\)\)\)\)\)\)\)/X/
+step 17 sed: exit=2
+ -- stderr
+ sed: command garbled: s/\1a/X/
+step 18 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a\/X/
+step 19 sed: exit=2
+ -- stderr
+ sed: command garbled: s/\/X/
+step 20 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 21 sed: exit=2
+ -- stderr
+ sed: command garbled: /a\)/p
+step 22 sed: exit=2
+ -- stderr
+ sed: command garbled: /\(a\)\2/p
+step 23 sed: exit=2
+ -- stderr
+ sed: command garbled: /[a/p
+step 24 sed: exit=2
+ -- stderr
+ sed: command garbled: /[/p
+step 25 sed: exit=2
+ -- stderr
+ sed: command garbled: /a\{/p
+step 26 sed: exit=2
+ -- stderr
+ sed: command garbled: /a\{2/p
+step 27 sed: exit=2
+ -- stderr
+ sed: command garbled: /a\{2,/p
+step 28 sed: exit=2
+ -- stderr
+ sed: command garbled: /a\{2,1\}/p
+step 29 sed: exit=2
+ -- stderr
+ sed: command garbled: /a\{300\}/p
+step 30 sed: exit=2
+ -- stderr
+ sed: command garbled: /a\{2x\}/p
+step 31 sed: exit=2
+ -- stderr
+ sed: command garbled: /a\{,2\}/p
+step 32 sed: exit=0
+step 33 sed: exit=0
+ (x) [y] {z} a.b a*b a\b
+step 34 sed: exit=0
+step 35 sed: exit=2
+ -- stderr
+ sed: command garbled: /\(\(\(\(\(\(\(\(\(a\)\)\)\)\)\)\)\)\)/p
+step 36 sed: exit=2
+ -- stderr
+ sed: command garbled: /\(\(\(\(\(\(\(\(\(\(a\)\)\)\)\)\)\)\)\)\)/p
+step 37 sed: exit=2
+ -- stderr
+ sed: command garbled: /\1a/p
+step 38 sed: exit=2
+ -- stderr
+ sed: command garbled: /a\/p
+step 39 sed: exit=2
+ -- stderr
+ sed: command garbled: /\/p
+file 644 t.in as given
+== x-subst
+step 0 sed: exit=0
+ aalpha beta gamma
+ aaaa bbb aaa
+ (x) [y] {z} aa.b a*b a\b
+ one	taab
+ 
+ The End 12345
+ aa/b/c
+ xaabcabcabcx
+ aaXbXXcXXXd
+step 1 sed: exit=0
+ &lpha beta gamma
+ &aa bbb aaa
+ (x) [y] {z} &.b a*b a\b
+ one	t&b
+ 
+ The End 12345
+ &/b/c
+ x&bcabcabcx
+ &XbXXcXXXd
+step 2 sed: exit=0
+ la0pha beta gamma
+ aa0a bbb aaa
+ (x) [y] {z} .a0b a*b a\b
+ one	tba0
+ 
+ The End 12345
+ /a0b/c
+ xba0cabcabcx
+ Xa0bXXcXXXd
+step 3 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/\3/
+step 4 sed: exit=0
+ b
+ clpha beta gamma
+ b
+ caa bbb aaa
+ (x) [y] {z} b
+ c.b a*b a\b
+ one	tb
+ cb
+ 
+ The End 12345
+ b
+ c/b/c
+ xb
+ cbcabcabcx
+ b
+ cXbXXcXXXd
+step 5 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/b
+step 6 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ X/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 7 sed: exit=0
+ Alpha beta gamma
+ Aaa bbb aaa
+ (x) [y] {z} A.b a*b a\b
+ one	tAb
+ 
+ The End 12345
+ A/b/c
+ xAbcabcabcx
+ AXbXXcXXXd
+step 8 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/A
+step 9 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a
+step 10 sed: exit=0
+ blpha beta gamma
+ baa bbb aaa
+ (x) [y] {z} b.b a*b a\b
+ one	tbb
+ 
+ The End 12345
+ b/b/c
+ xbbcabcabcx
+ bXbXXcXXXd
+step 11 sed: exit=0
+ AlphA betA gAmmA
+ AAA bbb AAA
+ (x) [y] {z} A.b A*b A\b
+ one	tAb
+ 
+ The End 12345
+ A/b/c
+ xAbcAbcAbcx
+ AXbXXcXXXd
+step 12 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/A/pg
+step 13 sed: exit=0
+ Alpha beta gamma
+ Aaa bbb aaa
+ (x) [y] {z} A.b a*b a\b
+ one	tAb
+ 
+ The End 12345
+ A/b/c
+ xAbcabcabcx
+ AXbXXcXXXd
+step 14 sed: exit=0
+ AlphA betA gAmmA
+ AAA bbb AAA
+ (x) [y] {z} A.b A*b A\b
+ one	tAb
+ 
+ The End 12345
+ A/b/c
+ xAbcAbcAbcx
+ AXbXXcXXXd
+step 15 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/A/w
+step 16 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/A/wout
+step 17 sed: exit=0
+ Alpha beta gamma
+ Aaa bbb aaa
+ (x) [y] {z} A.b a*b a\b
+ one	tAb
+ 
+ The End 12345
+ A/b/c
+ xAbcabcabcx
+ AXbXXcXXXd
+step 18 sed: exit=2
+ -- stderr
+ cannot open /nodir/out
+step 19 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/A/x
+step 20 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/A/2
+step 21 sed: exit=0
+ alpha Zeta gamma
+ aaa ZZZ aaa
+ (x) [y] {z} a.Z a*Z a\Z
+ one	taZ
+ 
+ The End 12345
+ a/Z/c
+ xaZcaZcaZcx
+ aXZXXcXXXd
+step 22 sed: exit=0
+ -a-l-p-h-a- -b-e-t-a- -g-a-m-m-a-
+ -a-a-a- -b-b-b- -a-a-a-
+ -(-)- -[-y-]- -{-z-}- -a-.-b- -a-*-b- -a-\-b-
+ -o-n-e-	-t-a-b-
+ -
+ -T-h-e- -E-n-d- -1-2-3-4-5-
+ -a-/-b-/-c-
+ -a-b-c-a-b-c-a-b-c-
+ -a-X-b-X-X-c-X-X-X-d-
+step 23 sed: exit=0
+ -a-l-p-h-a- -e-t-a- -g-a-m-m-a-
+ -a-a-a- - -a-a-a-
+ -(-x-)- -[-y-]- -{-z-}- -a-.- -a-*- -a-\-
+ -o-n-e-	-t-a-
+ -
+ -T-h-e- -E-n-d- -1-2-3-4-5-
+ -a-/-/-c-
+ -x-a-c-a-c-a-c-x-
+ -a-X-X-X-c-X-X-X-d-
+step 24 sed: exit=0
+ alpha beta gamma end
+ aaa bbb aaa end
+ (x) [y] {z} a.b a*b a\b end
+ one	tab end
+  end
+ The End 12345 end
+ a/b/c end
+ xabcabcabcx end
+ aXbXXcXXXd end
+step 25 sed: exit=0
+ begin alpha beta gamma
+ begin aaa bbb aaa
+ begin (x) [y] {z} a.b a*b a\b
+ begin one	tab
+ begin 
+ begin The End 12345
+ begin a/b/c
+ begin xabcabcabcx
+ begin aXbXXcXXXd
+step 26 sed: exit=0
+ ////////////////
+ ///////////
+ ///////////////////////
+ ///////
+ 
+ /////////////
+ /////
+ ///////////
+ //////////
+step 27 sed: exit=0
+ alpha []eta gamma
+ aaa []b[] aaa
+ (x) [y] {z} a.[] a*[] a\[]
+ one	t[a]
+ 
+ The End 12345
+ a/[]/c
+ x[a]c[a]c[a]cx
+ aX[]XXcXXXd
+step 28 sed: exit=0
+ AlphA BetA gAmmA
+ AAA BBB AAA
+ (x) [y] {z} A.B A*B A\B
+ one	tAB
+ 
+ The End 12345
+ A/B/C
+ xABCABCABCx
+ AXBXXCXXXd
+step 29 sed: exit=2
+ -- stderr
+ sed: command garbled: y/abc/AB/
+step 30 sed: exit=2
+ -- stderr
+ sed: command garbled: y/ab/ABC/
+step 31 sed: exit=2
+ -- stderr
+ sed: command garbled: y/a\/b/123/
+step 32 sed: exit=0
+ 1lph1 3et1 g1mm1
+ 111 333 111
+ (x) [y] {z} 1.3 1*3 1\3
+ one	t13
+ 
+ The End 12345
+ 1/3/c
+ x13c13c13cx
+ 1X3XXcXXXd
+step 33 sed: exit=2
+ -- stderr
+ sed: command garbled: y/a/
+step 34 sed: exit=0
+ 1lph1 3et1 g1mm1
+ 111 333 111
+ (x) [y] {z} 1.3 1*3 123
+ one	t13
+ 
+ The End 12345
+ 1/3/4
+ x134134134x
+ 1X3XX4XXXd
+step 35 sed: exit=0
+ alpha beta gamma
+ aaa bbb aaa
+ (x) [y] {z} a.b a*b a\b
+ one	tab
+ 
+ The End 12345
+ a/b/c
+ xabcabcabcx
+ aXbXXcXXXd
+step 36 sed: exit=2
+ -- stderr
+ sed: command garbled: yaabacab
+step 37 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/A/;s/b/B/;;s/c/C/ ; p
+step 38 sed: exit=2
+ -- stderr
+ sed: command garbled: s/a/A/ p
+step 39 sed: exit=0
+ AlphA betA gAmmA
+ AAA bbb AAA
+ (x) [y] {z} A.b A*b A\b
+ one	tAb
+ 
+ The End 12345
+ A/b/c
+ xAbcAbcAbcx
+ AXbXXcXXXd
+step 40 sed: exit=0
+ Alpha beta gamma
+ Alpha Beta gamma
+ Aaa bbb aaa
+ Aaa Bbb aaa
+ (x) [y] {z} A.b a*b a\b
+ (x) [y] {z} A.B a*b a\b
+ one	tAb
+ one	tAB
+ A/b/c
+ A/B/c
+ xAbcabcabcx
+ xABcabcabcx
+ AXbXXcXXXd
+ AXBXXcXXXd
+step 41 sed: exit=0
+ Alpha beta gamma
+ Aaa bbb aaa
+ (x) [y] {z} A.b a*b a\b
+ one	tAb
+ A/b/c
+ xAbcabcabcx
+ AXbXXcXXXd
+host 42: exit=0
+ Alpha beta gamma
+ Aaa bbb aaa
+ (x) [y] {z} A.b a*b a\b
+ one	tAb
+ A/b/c
+ xAbcabcabcx
+ AXbXXcXXXd
+file 644 c1 as given
+file 644 c2 as given
+file 644 out
+ Alpha beta gamma
+ Aaa bbb aaa
+ (x) [y] {z} A.b a*b a\b
+ one	tAb
+ A/b/c
+ xAbcabcabcx
+ AXbXXcXXXd
+file 644 t.in as given
+== y
+step 0 sed: exit=0
+ he001 w1r0d
+step 1 sed: exit=2
+ -- stderr
+ sed: command garbled: y/abc/de/
+file 644 t.in as given

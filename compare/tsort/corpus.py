@@ -1,4 +1,4 @@
-"""Corpus of tsort (host/recon/corpusrun.py): the original /usr/bin/tsort against the build (src/common/cmd/tsort), on the cases of
+"""Corpus of tsort (host/recon/corpusrun.py): /usr/bin/tsort (src/common/cmd/tsort), on the cases of
 compare/tsort/tests.txt (host/recon/casefile.py): the man page (tsort.1) and every message, option and path of the source (System III tsort.c, ccvm, the shipped libc)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'tsort'
 ORIG = 'usr/bin/tsort'
 PROG = 'tsort'
-CANDIDATES = {'wega': 'src/common/cmd/tsort'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

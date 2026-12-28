@@ -294,6 +294,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 		if (((i & 3) != 0 || (i & 01400)) && !(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_MOD)))	/* writing: the layer, not ROOT */
 			return sc_err(c, errno);
+#ifdef TXTBSY
+		if ((i & 3) != 0 && txt_busy(hp)) return sc_err(c, ETXTBSY);
+#endif
 		if (i & 0400) {		/* FCREAT, FEXCL, FTRUNC of the kernel's open (sys2.c copen); the mode is the third argument */
 			int cm = a_int(&a);
 			k = open(hp, open_acc(i) | O_CREAT | ((i & 02000) ? O_EXCL : 0) | ((i & 01000) ? O_TRUNC : 0), cm & 0777);
@@ -311,6 +314,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 		if (!(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_MOD)))
 			return sc_err(c, errno);
+#ifdef TXTBSY
+		if (txt_busy(hp)) return sc_err(c, ETXTBSY);
+#endif
 		if ((k = lk_wait_path(hp))) return sc_err(c, k);
 		k = open(hp, O_WRONLY | O_CREAT | O_TRUNC, i & 07777);
 		tmplog("creat %s -> %d", gp, k < 0 ? -errno : k);
@@ -389,6 +395,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 				if (k == 0) layer_whiteout(hp);
 				return sc_res(c, k);
 			}
+#ifdef TXTBSY
+			if (lstat(hp, &st) == 0 && st.st_nlink == 1 && txt_busy(hp)) return sc_err(c, ETXTBSY);
+#endif
 			k = unlink(hp);
 			tmplog("unlink %s -> %d", gp, k < 0 ? -errno : 0);
 			if (k == 0) layer_whiteout(hp);
@@ -607,6 +616,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			if (stat(hp, &st) == 0 && spec_get(hp, &st, &sp))
 				return ((i & 7) & ~(st.st_mode & 7)) ? sc_err(c, EACCES) : sc_ok(c, 0);
 		}
+#ifdef TXTBSY
+		if ((i & 2) && txt_busy(hp)) return sc_err(c, ETXTBSY);
+#endif
 		return sc_res(c, access(hp, i & 7));
 	case 34: return sc_ok(c, 0);
 	case 36: sync(); return sc_ok(c, 0);

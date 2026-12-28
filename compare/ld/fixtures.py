@@ -1,51 +1,5 @@
-"""Fixtures of the corpus of ld: the test objects test/*.c (built with the original cc), archives (ar, ranlib, test/mklib.py), the fixed\ncommand lines FIXED and the command lines of rnd(n, seed) (a fixed seed gives the same lines every time)."""
-import os
+"""The command lines of the corpus of ld; the files they work on: objects/trees/ld (mktrees.py)"""
 import random
-import shutil
-import subprocess
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'host', 'recon'))
-import corpusc  # noqa: E402
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-TESTDIR = os.path.join(HERE, 'test')
-ROOT = None		# the file tree of the original system, EMU the emulator, W the work directory: set by progcfg.py before the use
-EMU = None
-W = None
-
-
-def orig(args, cwd, tool='ld'):
-    return corpusc.run(['/bin/' + tool] + args, cwd, base=[EMU, '-r', ROOT])
-
-
-
-def setup():
-    base = os.path.join(W, 'base')
-    os.makedirs(base)
-    for f in os.listdir(os.path.join(TESTDIR)):
-        if f.endswith('.c'):
-            shutil.copy(os.path.join(TESTDIR, f), base)
-    for f in sorted(os.listdir(base)):
-        r = orig(['-c', '-O', f], base, 'cc')
-        if r.returncode:
-            sys.exit('cc %s failed: %s' % (f, r.stderr.decode()))
-    mk = os.path.join(TESTDIR, 'mklib.py')
-    sh = lambda *a: subprocess.run(list(a), cwd=base, check=True, capture_output=True)
-    orig(['r', 'libx.a', 'b.o', 'c.o', 'd.o', 'u.o'], base, 'ar')
-    orig(['r', 'liby.a', 'd.o', 'c.o', 'u.o', 'b.o'], base, 'ar')
-    shutil.copy(os.path.join(base, 'libx.a'), os.path.join(base, 'librx.a'))
-    orig(['librx.a'], base, '../usr/bin/ranlib')
-    sh('python3', mk, 'libs1.a', 'b.o', 'c.o', 'd.o', 'u.o', 'e.o', 'f.o')
-    sh('python3', mk, 'libs2.a', 'a.o', 'c.o', 'b.o')
-    # the libc, with and without the table of contents (the original ranlib loses most long names)
-    shutil.copy(ROOT + '/lib/libc.a', os.path.join(base, 'lc.a'))
-    shutil.copy(ROOT + '/lib/libc.a', os.path.join(base, 'lcr.a'))
-    orig(['lcr.a'], base, '../usr/bin/ranlib')
-    # r*.o: relocatable outputs of the original ld, used as input
-    for name, opts, objs in (('r1.o', [], ['a.o', 'b.o']), ('r2.o', ['-i'], ['b.o', 'c.o', 'd.o']),
-                             ('r3.o', ['-d'], ['a.o', 'b.o', 'c.o', 'f.o']), ('r4.o', ['-x'], ['c.o', 'e.o'])):
-        orig(['-r'] + opts + ['-o', name] + objs, base)
 
 
 FIXED = [

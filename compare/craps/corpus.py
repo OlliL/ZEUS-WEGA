@@ -1,4 +1,4 @@
-"""Corpus of the craps of ZEUS 3.21 (host/recon/corpusrun.py): the original /usr/games/craps against the shipped build of src/common/cmd/games, on the
+"""Corpus of the craps of ZEUS 3.21 (host/recon/corpusrun.py): /usr/games/craps (src/common/cmd/games), on the
 cases of compare/craps/tests.txt (host/recon/casefile.py). The clock of the emulated machine stands (machine: time), so the dice are the same in
 both runs."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'craps'
 ORIG = 'usr/games/craps'
 PROG = 'craps'
-CANDIDATES = {'wega': 'src/common/cmd/games/craps'}
 SYSTEMS = ('zeus',)	# WEGA 3.1 has no games, it gets these
 VERSION = '3.21'
 TIMEOUT = 60

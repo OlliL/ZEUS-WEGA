@@ -15,7 +15,7 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvw
+CC = cc
 CFLAGS = -O
 PREFIX = /
 MACROS = mmn mmt vmca
@@ -48,6 +48,6 @@ install: all
 	if [ $(VARIANT) != wega ]; then for f in $(UCMP) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 644 $(PREFIX)/usr/lib/macros/$$f ; done ; fi
 
 clean:
-	rm -f $(MACROS) $(MACROS4) $(UCMP) ntar ntar.o NOCOMPACT*
+	rm -f $(MACROS) $(MACROS4) $(UCMP) ntar ntar.o
 
 .PHONY: all install clean

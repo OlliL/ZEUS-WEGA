@@ -281,14 +281,10 @@ FILE *fp;
 		for (i = currel; i < rel; i++)
 			wfprintf(fp, "&R\n");
 	if ((who = getlogin()) == NULL)
-#ifdef SHIPPED
 	{	/* a user not in /etc/passwd: the original reads the name through the null pointer (issue #510) */
 		struct passwd *pw = getpwuid(getuid());
 		who = pw ? pw->pw_name : "";
 	}
-#else
-		who = getpwuid(getuid())->pw_name;
-#endif
 	t = time(0);
 	wfprintf(fp, "&H %s at %s", who, ctime(&t));
 	if (comment) {

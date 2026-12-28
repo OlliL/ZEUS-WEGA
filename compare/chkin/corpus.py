@@ -1,4 +1,4 @@
-"""Corpus of chkin (host/recon/corpusrun.py): the original /bin/chkin against the build. The cases are the blocks of
+"""Corpus of chkin (host/recon/corpusrun.py): /bin/chkin. The cases are the blocks of
 compare/chkin/tests.txt (host/recon/casefile.py: the format; the default file is a, the default step chkin -c note a):
 the man pages chkin(1) and qcv(5) (a new chkfile, a new version with the lock file, -r, -b, -c, -d, the read-only file
 with its keywords) and what the source has besides (the messages and the exit status, -v). Every case has an expectation
@@ -15,7 +15,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'chkin'
 ORIG = 'bin/chkin'
 PROG = 'chkin'
-CANDIDATES = {'wega': 'src/common/cmd/zsc/chkin'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 ROOT_WRITES = ['bin/diff']	# the case no-diff

@@ -1,4 +1,4 @@
-"""Corpus of last (host/recon/corpusrun.py): the original /bin/last of ZEUS 3.21 against the build (src/common/cmd/last.c), on the
+"""Corpus of last (host/recon/corpusrun.py): /bin/last (src/common/cmd/last.c), on the
 cases of compare/last/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'last'
 ORIG = 'bin/last'
 PROG = 'last'
-CANDIDATES = {'wega': 'src/common/cmd/last'}
 SYSTEMS = ('zeus',)	# WEGA 3.1 has no such program
 INSTALLED = True	# called from a shell
 TIMEOUT = 60

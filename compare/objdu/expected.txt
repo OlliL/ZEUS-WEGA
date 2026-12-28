@@ -1,0 +1,343 @@
+== bad-option
+step 0 sh: exit=0
+  status 1
+ -- stderr
+ objdu: illegal option -- x
+ usage: objdu [-hr] filename
+== header
+step 0 sh: exit=0
+ File calci
+ Image size:	2130
+ Bss size:	964
+ Entry point:	0x0
+ Segment 0
+ Text size:	1792
+ Data size:	338
+ Bss size:	964
+  status 1
+file 755 calci as given
+== missing
+step 0 sh: exit=0
+ Cannot open nofile
+  status 2
+== no-file
+step 0 sh: exit=0
+  status 1
+ -- stderr
+ usage: objdu [-hr] filename
+== not-loadable
+step 0 sh: exit=0
+ Not a loadable file
+  status 4
+file 644 t.in as given
+== premature-eof
+step 0 sh: exit=0
+ File s
+ Image size:	60
+ Bss size:	0
+ Entry point:	0x0
+ Segment 0
+ Text size:	22
+ Data size:	38
+ Bss size:	0
+ Text+Data......
+ 
+ 0000:	  bd01  7601  0016  2102  0026  7f04  e702  bd00
+ 0010:	  7f01  bd01PREMATURE EOF
+  status 255
+file 644 s
+ 000000  e707 0000 003c 0000 0000 0010 0000 0000  .....<..........
+ 000010  0000 0001 0000 0000 0000 0000 0016 0026  ...............&
+ 000020  0000 0007 0000 0000 bd01 7601 0016 2102  ..........v...!.
+ 000030  0026 7f04 e702 bd00 7f01 bd01            .&..........
+file 755 tiny as given
+== reloc
+step 0 sh: exit=0
+ File crt0.o
+ Image size:	36
+ Bss size:	0
+ Entry point:	0x0
+ Segment 0
+ Text size:	34
+ Data size:	2
+ Bss size:	0
+ Text......
+ 
+ 0000:	  21f7  76f6  0002  a175  a950  8155  8165  6f05
+ 0010:	  0000  5f00  0000  a127  93f7  5f00  0000  97f0
+ 0020:	  7f01
+ Data......
+ 
+ 0000:	  0000
+ Relocation bits......
+ 
+ 0000:	
+   0000 res ref; nonseg absolute    bits 4-15 unused
+\ 7 lines more, as the 1 above over and over
+ 
+ 0010:	
+   0048 ext ref, offset or 16 bit #; symb# 4
+   0000 res ref; nonseg absolute    bits 4-15 unused
+   0058 ext ref, offset or 16 bit #; symb# 5
+   0000 res ref; nonseg absolute    bits 4-15 unused
+   0000 res ref; nonseg absolute    bits 4-15 unused
+   0000 res ref; nonseg absolute    bits 4-15 unused
+   0028 ext ref, offset or 16 bit #; symb# 2
+   0000 res ref; nonseg absolute    bits 4-15 unused
+ 
+ 0020:	
+   0000 res ref; nonseg absolute    bits 4-15 unused
+ 
+ 
+ 0000:	
+   0000 res ref; nonseg absolute    bits 4-15 unused
+ 
+  status 1
+file 644 crt0.o as given
+== reloc-stripped
+step 0 sh: exit=0
+ File tiny
+ Image size:	60
+ Bss size:	0
+ Entry point:	0x0
+ Warning: relocation bits stripped
+ Segment 0
+ Text size:	22
+ Data size:	38
+ Bss size:	0
+ Text+Data......
+ 
+ 0000:	  bd01  7601  0016  2102  0026  7f04  e702  bd00
+ 0010:	  7f01  bd01  7f01
+ 
+ 0016:	  7468  6520  736d  616c  6c20  7465  7374  2070
+ 0026:	  726f  6772  616d  206f  6620  7468  6520  636f
+ 0036:	  7270  6f72  610d
+  status 1
+file 755 tiny as given
+== segmented-header
+step 0 sh: exit=0
+ File calcs
+ Image size:	2816
+ Bss size:	1024
+ Entry point:	0x0
+ Segment 0
+ Text size:	2304
+ Data size:	0
+ Bss size:	0
+ Segment 5
+ Text size:	0
+ Data size:	512
+ Bss size:	0
+ Segment 7
+ Text size:	0
+ Data size:	0
+ Bss size:	1024
+  status 3
+file 755 calcs as given
+== separate
+step 0 sh: exit=0
+ File calcsi
+ Image size:	2130
+ Bss size:	964
+ Entry point:	0x0
+ Segment 0
+ Text size:	1792
+ Data size:	338
+ Bss size:	964
+ Text......
+ 
+ 0000:	  21f7  76f6  0002  a175  a950  8155  8165  6f05
+ 0010:	  0152  5f00  019c  a127  93f7  5f00  0434  97f0
+ 0020:	  7f01  abf9  e802  6900  01bc  6102  01bc  0c21
+ 0030:	  2020  e6f9  a123  0c31  0909  e6f5  202b  6efb
+ 0040:	  0001  0a0b  2828  ee3a  6900  01bc  bd71  dfa0
+ 0050:	  5df2  0002  6102  01bc  0c21  2929  ee03  6900
+ 0060:	  01bc  e829  2107  0016  5f00  0352  e824  4cf1
+ 0070:	  0001  3939  ea42  9222  5df2  0002  e817  a123
+ 0080:	  0c31  3939  ea18  54f6  0002  1804  0000  000a
+ 0090:	  6102  01bc  202b  a0bd  b150  b14a  9646  1206
+ 00a0:	  0000  0030  5df6  0002  6900  01bc  6102  01bc
+ 00b0:	  0c21  3030  e9e4  54f2  0002  e828  4cf1  0001
+ 00c0:	  2d2d  ee17  6900  01bc  d054  9244  9224  e80f
+ 00d0:	  4cf1  0001  7a7a  ea15  6900  01bc  60fa  0001
+ 00e0:	  b120  0302  0061  b329  0002  5424  0154  9442
+ 00f0:	  e80d  4cf1  0001  3030  e9ba  4cf1  0001  6161
+ 0100:	  e9e7  2107  0020  5f00  0352  9222  a9f9  9e08
+ 0110:	  abff  6ffe  000e  2ff7  d07c  5df2  0002  e802
+ 0120:	  6900  01bc  6102  01bc  0c21  2020  e6f9  210e
+ 0130:	  0002  e806  6102  01bc  202b  0aeb  e603  a9e3
+ 0140:	  0ce4  eef8  0ce4  e606  60ea  0001  b120  4bf2
+ 0150:	  0000  e903  54f2  0002  e81d  6900  01bc  60ef
+ 0160:	  0001  b170  a970  d02c  5df2  0006  4d04  01c0
+ 0170:	  e606  20ef  b170  54f4  0002  5f00  03e8  61e2
+ 0180:	  0002  6ff2  000a  54f6  0002  54f4  0006  a121
+ 0190:	  1f10  e8c3  61fe  000e  a9ff  9e08  abfd  6ffe
+ 01a0:	  000c  1df6  e816  2107  0034  5f00  0582  bd22
+ 01b0:	  e85a  6900  01c0  e80d  61f2  0004  0b02  0074
+ 01c0:	  e6f8  0b02  0076  eeef  1404  0000  001a  5d04
+ 01d0:	  01b8  61f7  0002  61f6  0000  2105  0030  5f00
+ 01e0:	  043a  6ff2  0004  0b02  ffff  eee6  6102  00ae
+ 01f0:	  4bf2  0002  e92d  6102  00ae  4bf2  0002  e92e
+ 0200:	  8122  61f6  0000  8126  2167  a176  2107  04a0
+ 0210:	  5f00  068c  2107  04a0  dfd6  6900  00ae  e8eb
+ 0220:	  76e6  04a0  8377  bd51  5f00  06ae  0b02  0001
+ 0230:	  ee13  4ce1  04a0  0a0a  e60f  6900  0506  a9e0
+ 0240:	  e808  4ce8  04a0  6900  0504  2107  04a0  dff1
+ 0250:	  bde0  0b0e  0063  e1e4  8de4  eef3  4d01  01be
+ 0260:	  0000  bd20  af2e  61fe  000c  a9fd  9e08  abf9
+ 0270:	  2ff7  6f07  01bc  4df5  0006  ffff  a176  0c61
+ 0280:	  6161  e112  0c71  7a7a  ea0f  61f2  0000  4c21
+ 0290:	  0001  3d3d  ee09  202b  b130  0303  0061  6ff3
+ 02a0:	  0006  a921  6f02  01bc  bd71  d0ce  5df2  0002
+ 02b0:	  6102  01bc  0c24  e604  2107  005e  5f00  0352
+ 02c0:	  4df1  0006  0000  e108  61f2  0006  b329  0002
+ 02d0:	  54f4  0002  5d24  0154  5402  0508  56f2  0002
+ 02e0:	  5d02  0508  54f6  0002  5f00  0364  61f2  0006
+ 02f0:	  a9f9  9e08  abfb  1cf9  0403  6900  050c  9646
+ 0300:	  9462  a9fb  9e08  abfb  1cf9  0403  6900  050e
+ 0310:	  9246  9462  a9fb  9e08  abfb  1cf9  0403  6900
+ 0320:	  0510  9844  9462  a9fb  9e08  abfb  1cf9  0403
+ 0330:	  6900  0512  9c48  ee05  2107  008e  dff6  9222
+ 0340:	  e806  54f6  0004  b147  5af4  0000  9462  a9fb
+ 0350:	  9e08  abf1  2ff7  6900  01be  a176  5f00  0582
+ 0360:	  a9f1  9e08  030f  0016  6ffe  0014  1df6  bded
+ 0370:	  76f2  0004  81e2  0c28  1006  0000  0000  bd20
+ 0380:	  af21  6ff2  0012  8d24  e604  9222  9262  5df2
+ 0390:	  0000  54f6  0000  b147  1a04  0000  000a  1604
+ 03a0:	  0000  0030  abe0  76f4  0004  81e4  2e4d  54f6
+ 03b0:	  0000  b147  1a04  0000  000a  5df6  0000  9c68
+ 03c0:	  eee8  4df4  0012  e606  abe0  76f2  0004  81e2
+ 03d0:	  0c25  2d2d  76f7  0004  81e7  5f00  0582  61fe
+ 03e0:	  0014  010f  0016  9e08  abfb  1cf9  0205  54f6
+ 03f0:	  0004  d048  61f2  000a  2103  00a0  2104  0003
+ 0400:	  bb34  0426  ee0e  8144  8d42  6142  00aa  1e28
+ 0410:	  6107  0070  e808  6107  0072  e805  6107  0074
+ 0420:	  e802  6107  0076  5f00  0582  54f6  0000  d066
+ 0430:	  a9fb  9e08  5f00  0644  9e08  abfb  5cf9  0d01
+ 0440:	  0008  1cf9  0502  4d01  00b0  0001  ee18  6104
+ 0450:	  00ae  8b74  e911  8144  a162  8142  2123  0c31
+ 0460:	  2d2d  ee0a  6102  00ae  8122  61f3  0002  8123
+ 0470:	  2132  4c24  0001  ee03  2102  ffff  e87d  6102
+ 0480:	  00b0  6103  00ae  8133  61f4  0002  8134  2143
+ 0490:	  8123  203c  b140  a14d  6f04  041a  0b0d  003a
+ 04a0:	  e608  61f7  0000  a1d6  5f00  0662  a12e  8d24
+ 04b0:	  ee1d  4d04  00ac  e604  2107  00b2  5f00  0582
+ 04c0:	  6900  00b0  6102  00b0  6103  00ae  8133  61f4
+ 04d0:	  0002  8134  2143  8123  0c34  ee05  6900  00ae
+ 04e0:	  4d05  00b0  0001  2102  003f  e846  a9e0  0ce1
+ 04f0:	  3a3a  ee2c  6102  00b0  a920  6103  00ae  8133
+ 0500:	  61f4  0002  8134  2143  8123  0c34  e60b  6102
+ 0510:	  00ae  8122  61f3  0002  8123  6102  00b0  a920
+ 0520:	  0132  e80c  6900  00ae  6102  00ae  4bf2  0004
+ 0530:	  e9d7  8122  61f3  0002  8123  2132  6f02  041c
+ 0540:	  6900  00ae  4d05  00b0  0001  e815  6900  00b0
+ 0550:	  6102  00b0  6103  00ae  8133  61f4  0002  8134
+ 0560:	  2143  8123  0c34  ee05  4d05  00b0  0001  6900
+ 0570:	  00ae  4d08  041c  a1d2  5cf1  0d01  0008  a9fb
+ 0580:	  9e08  abf5  6ffe  0004  a17e  0ce4  e60f  a1e7
+ 0590:	  a9e0  207e  a0ef  b170  2106  00be  5f00  05be
+ 05a0:	  0b02  0000  e9f2  2102  ffff  e805  bd7a  2106
+ 05b0:	  00be  5f00  05be  61fe  0004  a9f5  9e08  abf7
+ 05c0:	  6ffe  0006  6ff7  0002  a16e  61e6  0002  76e2
+ 05d0:	  0008  8162  2e2f  69e0  0002  6900  041e  4de1
+ 05e0:	  0002  0040  e606  0b07  000a  ee06  67e1  0004
+ 05f0:	  e603  a1e7  dff9  e802  61f2  0002  61fe  0006
+ 0600:	  a9f7  9e08  abf7  5cf9  0d01  0004  a17e  61ed
+ 0610:	  0002  4de8  0002  6900  0514  8dd4  e60d  76e6
+ 0620:	  0008  21e7  a1d5  5f00  06be  8b2d  e605  65e0
+ 0630:	  0004  2102  ffff  e801  8322  5cf1  0d01  0004
+ 0640:	  a9f7  9e08  abf1  2ffe  210e  00be  e804  a1e7
+ 0650:	  d027  010e  0048  0b0e  014e  e7f9  21fe  a9f1
+ 0660:	  9e08  abf7  6ffe  0006  2ff6  a17e  20ea  b120
+ 0670:	  4bf2  0000  ee02  a1e2  e805  a1e2  a9e0  0c24
+ 0680:	  eef5  8322  61fe  0006  a9f7  9e08  abf9  6ff7
+ 0690:	  0002  a161  a175  a112  a910  a153  a950  202c
+ 06a0:	  2e3c  8cc4  eef8  61f2  0002  a9f9  9e08  a170
+ 06b0:	  a161  a152  7f03  a142  9e0f  5e08  06ce  a170
+ 06c0:	  a161  a152  7f04  a142  9e0f  5e08  06ce  6f02
+ 06d0:	  014e  6f05  0150  1402  ffff  ffff  9e08  0000
+ 06e0:	  0000  0000  0000  0000  0000  0000  0000  0000
+ 06f0:	  0000  0000  0000  0000  0000  0000  0000  0000
+ Data......
+ 
+ 0000:	  0000  2b01  02f4  2d01  0306  2a02  0318  2f02
+ 0010:	  032a  0000  0000  6d69  7373  696e  6720  2900
+ 0020:	  7661  6c75  6520  6578  7065  6374  6564  0000
+ 0030:	  7476  3a00  7573  6167  653a  2063  616c  6320
+ 0040:	  5b2d  745d  205b  2d76  206e  5d20  5b65  7870
+ 0050:	  7265  7373  696f  6e20  2e2e  2e5d  0000  7265
+ 0060:	  7374  206f  6620  7468  6520  6c69  6e65  0000
+ 0070:	  0078  007d  0083  0089  706c  7573  006d  696e
+ 0080:	  7573  0074  696d  6573  006f  7665  7200  6469
+ 0090:	  7669  7369  6f6e  2062  7920  7a65  726f  0000
+ 00a0:	  002a  002b  002d  041c  0410  0416  0001  0001
+ 00b0:	  0001  6261  6420  6f70  7469  6f6e  0000  0001
+ 00c0:	  0000  0000  0000  0000  0000  0000  0000  0000
+ 00d0:	  0000  0000  0000  0000  0000  0000  0000  0000
+ 00e0:	  0000  0000  0000  0000  0000  0000  0000  0000
+ 00f0:	  0000  0000  0000  0000  0000  0000  0000  0000
+ 0100:	  0000  0000  0000  0002  0000  0002  0000  0000
+ 0110:	  0000  0000  0000  0000  0000  0000  0000  0000
+ 0120:	  0000  0000  0000  0000  0000  0000  0000  0000
+ 0130:	  0000  0000  0000  0000  0000  0000  0000  0000
+ 0140:	  0000  0000  0000  0000  0000  0000  0000  0000
+ 0150:	  0000
+  status 1
+file 755 calcsi as given
+== short
+step 0 sh: exit=0
+ Cannot read header
+  status 3
+file 644 s
+ x
+\ no newline
+file 644 t.in as given
+== swapped
+step 0 sh: exit=0
+ File s
+ Image size:	60
+ Bss size:	0
+ Entry point:	0x0
+ Segment 0
+ Text size:	22
+ Data size:	38
+ Bss size:	0
+ Text+Data......
+ 
+ 0000:	  bd01  7601  0016  2102  0026  7f04  e702  bd00
+ 0010:	  7f01  bd01  7f01
+ 
+ 0016:	  7468  6520  736d  616c  6c20  7465  7374  2070
+ 0026:	  726f  6772  616d  206f  6620  7468  6520  636f
+ 0036:	  7270  6f72  610d
+  status 1
+file 644 s
+ 000000  07e7 0000 3c00 0000 0000 1000 0000 0000  ....<...........
+ 000010  0000 0100 0000 0000 0000 0000 1600 2600  ..............&.
+ 000020  0000 0700 0000 0000 01bd 0176 1600 0221  ...........v...!
+ 000030  2600 047f 02e7 00bd 017f 01bd 017f 6874  &.............ht
+ 000040  2065 6d73 6c61 206c 6574 7473 7020 6f72   emsla lettsp or
+ 000050  7267 6d61 6f20 2066 6874 2065 6f63 7072  rgmao  fht eocpr
+ 000060  726f 0d61                                ro.a
+file 755 tiny as given
+== sync
+step 0 sh: exit=0
+ File tiny
+ Image size:	60
+ Bss size:	0
+ Entry point:	0x0
+ Segment 0
+ Text size:	22
+ Data size:	38
+ Bss size:	0
+ Text+Data......
+ 
+ 0000:	  bd01  7601  0016  2102  0026  7f04  e702  bd00
+ 0010:	  7f01  bd01  7f01
+ 
+ 0016:	  7468  6520  736d  616c  6c20  7465  7374  2070
+ 0026:	  726f  6772  616d  206f  6620  7468  6520  636f
+ 0036:	  7270  6f72  610d
+  status 1
+file 755 tiny as given

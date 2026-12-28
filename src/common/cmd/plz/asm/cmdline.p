@@ -115,10 +115,8 @@ INTERNAL
       puts(2, #msg0[0], 18)
     FI
     n := getword(#cbuf[0], NAMELEN)
-#ifdef SHIPPED
     ! a longer word: getword stops at NAMELEN + 1, one byte behind cbuf !
     IF n > NAMELEN THEN n := NAMELEN FI
-#endif
     puts(2, #cbuf[0], n)
     abort
   END error

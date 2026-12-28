@@ -1,0 +1,194 @@
+== bad-cmd-line
+step 0 clist: exit=1
+ -- stderr
+ loption: bad cmd line
+file 644 t.in as given
+== comments-dropped
+step 0 clist: exit=0
+step 1 cat: exit=0
+ /x kept
+ 	ret
+file 644 t.in as given
+file 644 t.out
+ /x kept
+ 	ret
+== dotline-prefix
+step 0 clist: exit=0
+step 1 cat: exit=0
+ // x1
+ // x2
+ 	.lineX2	"f.c"	
+ 	nop
+file 644 f.c as given
+file 644 t.in as given
+file 644 t.out
+ // x1
+ // x2
+ 	.lineX2	"f.c"	
+ 	nop
+== file-change
+step 0 clist: exit=0
+step 1 cat: exit=0
+ // f1
+ 	.line	1	"f.c"	
+ 	nop
+ // f2
+ // g1
+ // g2
+ 	.line	2	"g.c"	
+ 	ret
+ // g3
+file 644 f.c as given
+file 644 g.c as given
+file 644 t.in as given
+file 644 t.out
+ // f1
+ 	.line	1	"f.c"	
+ 	nop
+ // f2
+ // g1
+ // g2
+ 	.line	2	"g.c"	
+ 	ret
+ // g3
+== line-254
+host 0: exit=0
+step 1 clist: exit=0
+step 2 cat: exit=0
+~\{y*254}
+file 644 t.in
+~\{y*254}
+file 644 t.out as t.in
+== line-backwards
+step 0 clist: exit=0
+step 1 cat: exit=0
+ // a
+ // b
+ // c
+ 	.line	3	"f.c"	
+ 	.line	1	"f.c"	
+ 	nop
+file 644 f.c as given
+file 644 t.in as given
+file 644 t.out
+ // a
+ // b
+ // c
+ 	.line	3	"f.c"	
+ 	.line	1	"f.c"	
+ 	nop
+== line-quoted
+step 0 clist: exit=0
+step 1 cat: exit=0
+ // int a;
+ // int b;
+ // main()
+ 	.line	3	"f.c"	
+ 	ld	r2,r3
+ // {
+ // 	return a + b;
+ 	.line	5	"f.c"	
+ 	ret
+ // }
+file 644 f.c as given
+file 644 t.in as given
+file 644 t.out
+ // int a;
+ // int b;
+ // main()
+ 	.line	3	"f.c"	
+ 	ld	r2,r3
+ // {
+ // 	return a + b;
+ 	.line	5	"f.c"	
+ 	ret
+ // }
+== line-unquoted
+step 0 clist: exit=0
+step 1 cat: exit=0
+ // one
+ // two
+ 	.line	2	f.c x
+ 	nop
+ // three
+file 644 f.c as given
+file 644 t.in as given
+file 644 t.out
+ // one
+ // two
+ 	.line	2	f.c x
+ 	nop
+ // three
+== long-line
+host 0: exit=0
+step 1 clist: exit=1
+ -- stderr
+ loption: buffer too small
+file 644 t.in
+~\{x*300}
+file 644 t.out empty
+== no-args
+step 0 clist: exit=1
+ -- stderr
+ loption: bad cmd line
+== no-c-file
+step 0 clist: exit=1
+ -- stderr
+ loption: can't open C file
+file 644 t.in as given
+file 644 t.out empty
+== no-infile
+step 0 clist: exit=1
+ -- stderr
+ loption: can't open infile
+file 644 t.out empty
+== no-newline
+host 0: exit=0
+step 1 clist: exit=0
+step 2 cat: exit=0
+ 	nop
+\ no newline
+file 644 t.in
+ 	nop
+\ no newline
+file 644 t.out as t.in
+== no-outfile
+step 0 clist: exit=1
+ -- stderr
+ loption: can't open outfile
+file 644 t.in as given
+== plain
+step 0 clist: exit=0
+step 1 cat: exit=0
+ 	ld	r2,r3
+ 	ret
+file 644 t.in as given
+file 644 t.out as t.in given
+== rest-at-end
+step 0 clist: exit=0
+step 1 cat: exit=0
+ // 1
+ 	.line	1	"f.c"	
+ 	nop
+ // 2
+ // 3
+ // 4
+file 644 f.c as given
+file 644 t.in as given
+file 644 t.out
+ // 1
+ 	.line	1	"f.c"	
+ 	nop
+ // 2
+ // 3
+ // 4
+== unexpected-eof
+step 0 clist: exit=1
+ -- stderr
+ loption: unexpected EOF
+step 1 cat: exit=0
+ // only
+file 644 f.c as given
+file 644 t.in as given
+file 644 t.out
+ // only

@@ -37,7 +37,7 @@ def code_segments(s):
 
 
 def orig_segments():
-    g = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    g = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     return code_segments(g)
 
 

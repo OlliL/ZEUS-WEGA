@@ -1,0 +1,7 @@
+t MODULE
+GLOBAL
+tproc PROCEDURE
+ENTRY
+	REPEAT
+END tproc
+END t

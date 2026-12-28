@@ -1,4 +1,4 @@
-/* doprnt.c of ZEUS 3.21 (increment 210; WEGA 3.1's in old/lib/libc): the putc of stdio.h, no _pfile (ferror of the file),
+/* doprnt.c of ZEUS 3.21 (increment 210): the putc of stdio.h, no _pfile (ferror of the file),
  * base and val cleared, the arguments on the stack when nreg is 5, %ld of 0x80000000 by itself, the float arguments only
  * while nreg <= 5, the base of a negative number left at -10 */
 #ifndef SEG
@@ -91,11 +91,9 @@ FILE *file;
 		fmtlen--;
 		c = *fmt++;
 		width = 0;
-#ifdef SHIPPED
 		/* the sign at fin: below tests base and val, which only the number conversions set: without this a %s or %c
 		 * behind a stale -10 and a negative value prints a '-' and drops a character (issue #543) */
 		base = 0;
-#endif
 		prec = -1;
 		fill = ' ';
 		n = 0;

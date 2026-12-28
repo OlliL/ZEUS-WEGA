@@ -1,45 +1,39 @@
 """Corpus of gld (host/recon/corpusrun.py): the fixed and random command lines of fixtures.py on the segmented test objects of
 sld and the libraries and damaged objects of gld (made once by the original tools); the original against the WEGA
 build (src/wega/cmd/gld.c) and the host build."""
-import glob
 import importlib.util
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_s = importlib.util.spec_from_file_location('ld_corpus', os.path.join(HERE, '..', 'ld', 'corpus.py'))
-_ld = importlib.util.module_from_spec(_s)
-_s.loader.exec_module(_ld)
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
+import casefile  # noqa: E402
+
+_s = importlib.util.spec_from_file_location('fixtures_gld', os.path.join(HERE, 'fixtures.py'))
+fx = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(fx)
 
 NAME = 'gld'
 ORIG = 'bin/gld'
 PROG = 'gld'
-CANDIDATES = {'wega': 'src/wega/cmd/gld', 'host': 'host/ld/gld'}
+CANDIDATES = {'host': 'host/ld/gld'}
+HOST_KNOWN = {x: 'issue #114' for x in ('r062', 'r067', 'r071', 'r089')}
 SYSTEMS = ('wega',)	# ZEUS does not have it
-INPUT_FILES = ['lib/scrt0.o', 'lib/slibc.a', 'lib/slibib.a', 'usr/lib/slibib.a']	# what the cases work on: the original's on both sides
 TIMEOUT = 60
 NATIVE_NA = ['u*']	# fixtures.py OWNUNDEF
-ROOT_FILES = ['lib/scrt0.o', 'lib/slibc.a', 'lib/slibib.a', 'usr/lib/slibib.a', 'z/bin/lib/slibib.a']
-PREP_FILES = ['bin/scc', 'bin/cas', 'bin/ar', 'usr/bin/ranlib', 'lib/cpp', 'lib/scparse', 'lib/scodgen', 'lib/spopt',
-              'usr/include', 'usr/sys']
 
-
-def prepare(src, work):
-    return _ld.made_in(work, [(_ld.fixtures('sld'), 'setup_seg'), (_ld.fixtures('gld'), 'setup_gld'), (_ld.fixtures('gld'), 'setup_own')], 'sbase')
-
-
-def sources():
-    return sorted(glob.glob(os.path.join(HERE, '..', 'ld', 'test', '*'))) + \
-        [os.path.join(HERE, '..', 'sld', 'fixtures.py'), os.path.join(HERE, 'fixtures.py')]
+LIBS = {'lib/scrt0.o': 'seg/crt0.o', 'lib/slibc.a': 'seg/slibc.a', 'lib/slibm.a': 'trees/binutils/a/slibm.a'}	# the libraries and the start-up file of the case, not those of the system
+PRE, POST = 'host: chmod 444 ro; mv lib $Z8K_OVERLAY/lib\n', 'host: rm -r $Z8K_OVERLAY/lib\n'
+PREP = casefile.Tree('trees/gld', LIBS)
 
 
 def generate(g):
-    fx = _ld.fixtures('gld')
     lines = list(fx.GFIXED) + [' '.join(a) for a in fx.rnd_gld(50, 1)]
     for i, l in enumerate(lines):
         text = 'step: gld %s\n' % l
         if i == 1:
             text += 'expect: exit 0\nexpect: file t contains _main\n'
-        yield g.case(None, prepare, text, name='%s%03d' % ('f' if i < len(fx.GFIXED) else 'r', i),
-                     sources=sources(), prep_files=PREP_FILES)
+        yield g.case(None, PREP, PRE + text + POST, name='%s%03d' % ('f' if i < len(fx.GFIXED) else 'r', i),
+                     sources=[])
     for i, l in list(enumerate(fx.OWN)) + [('u%d' % i, l) for i, l in enumerate(fx.OWNUNDEF)]:
-        yield g.case(None, prepare, 'step: gld %s\n' % l, name='o%03d' % i if isinstance(i, int) else i, sources=sources(), prep_files=PREP_FILES)
+        yield g.case(None, PREP, PRE + 'step: gld %s\n' % l + POST, name='o%03d' % i if isinstance(i, int) else i, sources=[])

@@ -1,4 +1,4 @@
-"""Corpus of prs (host/recon/corpusrun.py): the original /usr/bin/prs against src/common/cmd/sccs/prs, at its place in the tree
+"""Corpus of prs (host/recon/corpusrun.py): /usr/bin/prs (src/common/cmd/sccs/prs), at its place in the tree
 (INSTALLED), on the cases of compare/prs/tests.txt (System III sccs/src/prs.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
@@ -11,10 +11,8 @@ import casefile  # noqa: E402
 NAME = 'prs'
 ORIG = 'usr/bin/prs'
 PROG = 'prs'
-CANDIDATES = {'wega': 'src/common/cmd/sccs/prs'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-INPUT_FILES = ['usr/bin/get']	# what the cases work on: the original's on both sides
 ROOT_WRITES = ['usr/bin/']	# the case without get
 INSTALLED = True
 TIMEOUT = 120

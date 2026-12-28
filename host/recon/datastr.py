@@ -21,7 +21,7 @@ from sout import SOut  # noqa: E402
 
 
 def load(path):
-    o = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    o = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     n = SOut(open(path, 'rb').read())
     return (bytes(o.image)[sum(x[1] for x in CFG.CODESEGS.values()):], bytes(n.image)[sum(s['code'] for s in n.segs):])
 

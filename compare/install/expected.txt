@@ -1,0 +1,131 @@
+== c-bad-args
+step 0 /etc/install: exit=2
+ install: -c option must have either 3 or 4 args!
+file 644 prog as given
+== c-exists
+host 0: exit=0
+step 1 /etc/install: exit=2
+ install: prog already exists in d
+d 755 d
+file 644 prog as given
+file 644 d/prog
+ old
+== c-new
+host 0: exit=0
+step 1 /etc/install: exit=0
+ prog installed as d/prog
+host 2: exit=0
+step 3 /bin/ls: exit=0
+ total 1
+ -rwxr-x--x 1 bin      system        4 Dec 31 18:00 prog
+d 755 d
+file 644 prog as given
+file 751 d/prog as prog given
+== c-with-f
+host 0: exit=0
+step 1 /etc/install: exit=2
+ install: -c option must have either 3 or 4 args!
+d 755 d
+file 644 prog as given
+== default-dirs
+host 0: exit=0
+step 1 /etc/install: exit=0
+ zzprog installed as /usr/bin/zzprog
+host 2: exit=0
+ new
+file 644 zzprog as given
+--- the tree (layer) ---
+file 644 /usr/bin/zzprog as zzprog given
+== default-place
+host 0: exit=0
+step 1 /etc/install: exit=0
+ prog installed as d/prog by default!
+host 2: exit=0
+ prog
+d 755 d
+file 644 prog as given
+file 751 d/prog as prog given
+== dir-needs-name
+host 0: exit=0
+step 1 /etc/install: exit=2
+ install: The -c, -f, -n options each require a directory following!
+d 755 d
+file 644 prog as given
+== f-new
+host 0: exit=0
+step 1 /etc/install: exit=0
+ prog installed as d/prog
+host 2: exit=0
+step 3 /bin/ls: exit=0
+ total 1
+ -rwxr-x--x 1 bin      system        4 Dec 31 18:00 prog
+d 755 d
+file 644 prog as given
+file 751 d/prog as prog given
+== f-old
+host 0: exit=0
+step 1 /etc/install: exit=0
+ prog moved to d/OLDprog
+ prog installed as d/prog
+d 755 d
+file 644 prog as given
+file 644 d/OLDprog
+ old
+file 644 d/prog as prog given
+== f-replace
+host 0: exit=0
+step 1 /etc/install: exit=0
+ prog installed as d/prog
+d 755 d
+file 644 prog as given
+file 600 d/prog as prog given
+== f-sticky
+host 0: exit=0
+step 1 /etc/install: exit=0
+ prog installed as d/prog
+host 2: exit=0
+ -rwxr-xr-t
+d 755 d
+file 644 prog as given
+file 1755 d/prog as prog given
+== not-found
+host 0: exit=0
+step 1 /etc/install: exit=2
+ install: prog was not found anywhere!
+d 755 d1
+file 644 prog as given
+== old-in-default
+host 0: exit=0
+step 1 /etc/install: exit=0
+ old zzprog moved to /usr/bin/OLDzzprog
+ zzprog installed as /usr/bin/zzprog
+host 2: exit=0
+ OLDzzprog zzprog old
+file 644 zzprog as given
+--- the tree (layer) ---
+file 644 /usr/bin/OLDzzprog
+ old
+file 644 /usr/bin/zzprog as zzprog given
+== option-after-file
+host 0: exit=0
+step 1 /etc/install: exit=2
+ usage: install [options] file [dir1 ...]
+d 755 d1
+file 644 prog as given
+== search
+host 0: exit=0
+step 1 /etc/install: exit=0
+ prog installed as d2/prog
+d 755 d1
+d 755 d2
+file 644 prog as given
+file 644 d2/prog as prog given
+== silent
+host 0: exit=0
+step 1 /etc/install: exit=0
+d 755 d
+file 644 prog as given
+file 751 d/prog as prog given
+== usage
+step 0 /etc/install: exit=2
+ usage: install [options] file [dir1 ...]

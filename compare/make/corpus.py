@@ -1,4 +1,4 @@
-"""Corpus of make (host/recon/corpusrun.py): the original /bin/make against the build. The cases are the blocks of
+"""Corpus of make (host/recon/corpusrun.py): /bin/make. The cases are the blocks of
 compare/make/tests.txt (host/recon/casefile.py: the format; the default file is makefile, the default step make): the man
 page make(1) of WEGA (the options, the description file, macros, suffix rules, .SILENT .IGNORE .DEFAULT .PRECIOUS, the
 interrupt) and what the source has besides (the messages, the exit status, the WEGA parts: the chkout tree of get(), the
@@ -16,7 +16,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'make'
 ORIG = 'bin/make'
 PROG = 'make'
-CANDIDATES = {'wega': 'src/common/cmd/make/make'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')

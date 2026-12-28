@@ -1,4 +1,4 @@
-"""Corpus of uux (host/recon/corpusrun.py): the original /bin/uux of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+"""Corpus of uux (host/recon/corpusrun.py): /bin/uux (src/common/cmd/uucp: the sources of
 System III with the changes of ZEUS, the shipped cc), on the cases of compare/uux/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'uux'
 ORIG = 'bin/uux'
 PROG = 'uux'
-CANDIDATES = {'wega': 'src/common/cmd/uucp/uux'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 ROOT_COPY = ['usr/spool/uucp/remotelines', 'usr/lib/uucp/L.sys']	# its directory in the layer: the lock and log files of uux go there, not into the tree

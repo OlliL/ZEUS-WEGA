@@ -1,7 +1,7 @@
 # Make.usr.lib: the single-file commands installed to /usr/lib (Makefile: "The parts"): calprog makekey atrun diff3prog diffh.
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../..
@@ -16,53 +16,40 @@ all: $(PROGS)
 
 # calprog: System III calprog.c (2.1 07/23/82) with the WEGA sccsid, the egrep pattern of the original (a tab in the class, %d/ without 0)
 calprog.o: calprog.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) calprog.c
+	$(CC) $(CFLAGS) -c $(INC) calprog.c
 
-calprog: crt0-calprog.o calprog.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-calprog.o calprog.o $(LIBC_V1)
+calprog: calprog.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) calprog.o $(LIBC)
 
-# makekey: System III makekey.c (1.1 07/24/82) with the WEGA sccsid, ccv0; libc-v1 with crypt 0_2 (cut from the original)
+# makekey: System III makekey.c (1.1 07/24/82) with the WEGA sccsid
 makekey.o: makekey.c
-	$(CCVM) $(CFLAGS) -c $(INC) makekey.c
+	$(CC) $(CFLAGS) -c $(INC) makekey.c
 
-makekey: crt0-makekey.o makekey.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-makekey.o makekey.o $(LIBC_SYS)
+makekey: makekey.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) makekey.o $(LIBC)
 
 # atrun: V7 atrun.c with the edits of WEGA (1.3 07/23/82: the mode check of the at file, csh or sh by its first character,
-# the close(fp) of a FILE pointer kept), ccv0; libc-v1 with scanf 0_3, doscan 0_5, nice, setgid. Open: main (the sixth
-# argument of sscanf goes through a temporary in every compiler, the original loads it directly) and innum of doscan
+# the close(fp) of a FILE pointer kept)
 atrun.o: atrun.c
-	$(CCVM) $(CFLAGS) -c $(INC) atrun.c
+	$(CC) $(CFLAGS) -c $(INC) atrun.c
 
-atrun: crt0-atrun.o atrun.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-atrun.o atrun.o $(LIBC_SYS)
+atrun: atrun.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) atrun.o $(LIBC)
 
-# diff3prog: System III diff3prog.c (1.1 07/23/82) with the WEGA sccsid; the stdio.h of the time (oldv7: the V7 getc)
+# diff3prog: System III diff3prog.c (1.1 07/23/82) with the WEGA sccsid
 diff3prog.o: diff3prog.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) diff3prog.c
+	$(CC) $(CFLAGS) -c $(INC) diff3prog.c
 
-diff3prog: crt0-diff3p.o diff3prog.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-diff3p.o diff3prog.o $(LIBC_V1)
+diff3prog: diff3prog.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) diff3prog.o $(LIBC)
 
 # diffh: System III diffh.c with the WEGA sccsid (1.3 01/26/83) and its changes: exit status 1 when the files differ, output()
 # without a value (each caller returns 1), cmp without the debug print
 diffh.o: diffh.c
-	$(CCV1) $(CFLAGS) -c $(INC) diffh.c
+	$(CC) $(CFLAGS) -c $(INC) diffh.c
 
-diffh: crt0-diffh.o diffh.o $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-diffh.o diffh.o $(LIBC_V4)
-
-crt0-calprog.s crt0-makekey.s crt0-atrun.s crt0-diff3p.s crt0-diffh.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
-
-crt0-calprog.o: crt0-calprog.s
-crt0-makekey.o: crt0-makekey.s
-crt0-atrun.o: crt0-atrun.s
-crt0-diff3p.o: crt0-diff3p.s
-crt0-diffh.o: crt0-diffh.s
-
-crt0-calprog.o crt0-makekey.o crt0-atrun.o crt0-diff3p.o crt0-diffh.o:
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+diffh: diffh.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) diffh.o $(LIBC)
 
 /lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
 
@@ -78,6 +65,5 @@ install: $(PROGS)
 clean:
 	rm -f $(PROGS)
 	rm -f calprog.o makekey.o atrun.o diff3prog.o diffh.o
-	rm -f crt0-calprog.o crt0-calprog.s crt0-makekey.o crt0-makekey.s crt0-atrun.o crt0-atrun.s crt0-diff3p.o crt0-diff3p.s crt0-diffh.o crt0-diffh.s
 
 .PHONY: all install clean

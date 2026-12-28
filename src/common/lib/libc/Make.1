@@ -1,15 +1,15 @@
 # Make.1: a part of the members of libc.a and slibc.a, made in build/V by Makefile (one file with all is too much for the make of WEGA:
 # ../../cmd/Makefile, "The parts").
+SHELL = /bin/sh
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-OLDH = -I../../../../../../old/head/oldv7
 
 NONSEG = __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o atof.o atoi.o atol.o brk.o bsearch.o cerror.o chdir.o \
 	chmod.o chown.o chroot.o close.o clrerr.o cnvt.o creat.o crypt.o ctermid.o ctime.o ctype_.o cuexit.o cuserid.o data.o \
@@ -71,13 +71,13 @@ cnvt.o: ../../common/gen/cnvt.c
 creat.o: ../../$(V)/sys/creat.s
 	$(AS) -o creat.o ../../$(V)/sys/creat.s
 crypt.o: ../../common/gen/crypt.c
-	$(CCZC) $(CFLAGS) -c $(INC) ../../common/gen/crypt.c
+	$(CC) $(CFLAGS) -c $(INC) ../../common/gen/crypt.c
 ctermid.o: ../../common/stdio/ctermid.c
 	$(CC) $(CFLAGS) -c $(INC) ../../common/stdio/ctermid.c
 dial.o: ../../common/gen/dial.c
-	$(CCW) $(CFLAGS) -c $(INC) ../../common/gen/dial.c
+	$(CC) $(CFLAGS) -c $(INC) ../../common/gen/dial.c
 ctime.o: ../../common/gen/ctime.c vdef
-	$(CCZ) $(CFLAGS) $(VDEF) -c $(INC) ../../common/gen/ctime.c
+	$(CC) $(CFLAGS) $(VDEF) -c $(INC) ../../common/gen/ctime.c
 ctype_.o: ../../common/gen/ctype_.c
 	$(CC) $(CFLAGS) -c $(INC) ../../common/gen/ctype_.c
 cuexit.o: ../../$(V)/gen/cuexit.s
@@ -91,7 +91,7 @@ decimal.o: ../../$(V)/gen/decimal.s
 doprnt.o: ../../common/stdio/doprnt.c
 	$(CC) $(CFLAGS) -c $(INC) ../../common/stdio/doprnt.c
 doscan.o: ../../common/stdio/doscan.c
-	$(CCZ) $(CFLAGS) -c $(INC) ../../common/stdio/doscan.c
+	$(CC) $(CFLAGS) -c $(INC) ../../common/stdio/doscan.c
 dup.o: ../../$(V)/sys/dup.s
 	$(AS) -o dup.o ../../$(V)/sys/dup.s
 dup2.o: ../../$(V)/sys/dup2.s
@@ -99,7 +99,7 @@ dup2.o: ../../$(V)/sys/dup2.s
 ecvt.o: ../../$(V)/gen/ecvt.s
 	$(AS) -f -o ecvt.o ../../$(V)/gen/ecvt.s
 endopen.o: ../../common/stdio/endopen.c
-	$(CCZ) $(CFLAGS) -c $(INC) ../../common/stdio/endopen.c
+	$(CC) $(CFLAGS) -c $(INC) ../../common/stdio/endopen.c
 errlst.o: ../../common/gen/errlst.c
 	$(CC) $(CFLAGS) -c $(INC) ../../common/gen/errlst.c
 execl.o: ../../$(V)/sys/execl.s

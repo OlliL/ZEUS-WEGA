@@ -42,4 +42,4 @@ cg3). The passes are linked with `ld -O` and split by ../asm/ovsplit.c (code rou
 come ctime, ftime and time of the libc.
 
 The bss begins where the data of pass 1 end (DataPad.p fills them up): the kernel takes the sum of data and bss for the size, so with a gap in front of it
-the bss lies behind the data space (SIGSEGV). In the shipped build (`make shipped` in src/cmd) scgov.c writes its messages without printf: with the printf of the guest's libc the code of plzcg2 is larger than 64K.
+the bss lies behind the data space (SIGSEGV). scgov.c writes its messages without printf: with the printf of the guest's libc the code of plzcg2 is larger than 64K.

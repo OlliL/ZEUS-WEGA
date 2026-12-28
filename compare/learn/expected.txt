@@ -1,0 +1,1413 @@
+== alternatives (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ Eins b.
+ $ $ 
+ --Richtig! Lektion 1b ist geschafft.
+ 
+ Eins a.
+ $ $ --Das ist leider nicht richtig. Wollen Sie es noch einmal versuchen (yes, no)?  
+ --Lektion 1a uebergangen.
+ 
+ --Herzlichen Glueckwunsch, Sie haben diesen Kurs erfolgreich beendet.
+ --learn wird verlassen.
+step 2 learn: exit=0
+ Eins c.
+ $ $ 
+ --Richtig! Lektion 1c ist geschafft.
+ 
+ --Herzlichen Glueckwunsch, Sie haben diesen Kurs erfolgreich beendet.
+ --learn wird verlassen.
+step 3 learn: exit=0
+ Eins a.
+ $ $ 
+ --Richtig! Lektion 1a ist geschafft.
+ 
+ Eins b.
+ $ $ Falsch.
+ --Das ist leider nicht richtig. Wollen Sie es noch einmal versuchen (yes, no)?  
+ --Lektion 1b uebergangen.
+ 
+ --Herzlichen Glueckwunsch, Sie haben diesen Kurs erfolgreich beendet.
+ --learn wird verlassen.
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L1b as given
+file 644 sub/L1c as given
+== alternatives (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ Eins b.
+ $ $ 
+ --Lesson 1b done.
+ 
+ Eins a.
+ $ $ --Sorry, that's not right. Want to try again?  
+ --Lesson 1a skipped.
+ 
+ --Congratulations for finishing the course.
+ --Leaving learn.
+step 2 learn: exit=0
+ Eins c.
+ $ $ 
+ --Lesson 1c done.
+ 
+ --Congratulations for finishing the course.
+ --Leaving learn.
+step 3 learn: exit=0
+ Eins a.
+ $ $ 
+ --Lesson 1a done.
+ 
+ Eins b.
+ $ $ Falsch.
+ --Sorry, that's not right. Want to try again?  
+ --Lesson 1b skipped.
+ 
+ --Congratulations for finishing the course.
+ --Leaving learn.
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L1b as given
+file 644 sub/L1c as given
+== answers (wega)
+host 0: exit=0
+step 1 learn: exit=1
+ --Um am Anfang zu beginnen, druecken Sie nur die
+ --Taste ENTER. Um einen Kurs fortzusetzen, geben Sie
+ --die Nummer der Lektion ein oder die der zuletzt
+ --bearbeiteten, gefolgt von ENTER.
+ Copy one to two.
+ $ $ --Das ist leider nicht richtig. Wollen Sie es noch einmal versuchen (yes, no)?  --Loesen Sie die Aufgabe noch einmal.
+ $ $ 
+ --Richtig! Lektion 1a ist geschafft.
+ 
+ What is two and two?
+ $ No, not five.
+ --Das ist leider nicht richtig. Wollen Sie es noch einmal versuchen (yes, no)?  --Geben Sie bitte yes, no oder bye ein:  
+ --Lektion 2a uebergangen.
+ 
+ The last one.
+ $ --Das ist leider nicht richtig. Wollen Sie es noch einmal versuchen (yes, no)?  --learn wird verlassen.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== answers (zeus)
+host 0: exit=0
+step 1 learn: exit=1
+ --To start at the beginning, simply press the
+ --(RETURN) key. To continue a course, type the
+ --appropriate lesson number, or the last lesson
+ --number you saw, followed by (RETURN).
+ Copy one to two.
+ $ $ --Sorry, that's not right. Want to try again?  --Try again...
+ $ $ 
+ --Lesson 1a done.
+ 
+ What is two and two?
+ $ No, not five.
+ --Sorry, that's not right. Want to try again?  --Please type yes, no or bye:  
+ --Lesson 2a skipped.
+ 
+ The last one.
+ $ --Sorry, that's not right. Want to try again?  --Leaving learn.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== ask (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ --Folgende Kurse sind verfuegbar:
+ sub: a small course
+ --Wuenschen Sie weitere Informationen ueber die Kurse,
+ --druecken Sie die Taste ENTER. Andernfalls geben Sie
+ --den Namen des Kurses ein, gefolgt von ENTER.
+ more about the courses
+ 
+ --Welcher Kurs?  --Um am Anfang zu beginnen, druecken Sie nur die
+ --Taste ENTER. Um einen Kurs fortzusetzen, geben Sie
+ --die Nummer der Lektion ein oder die der zuletzt
+ --bearbeiteten, gefolgt von ENTER.
+ --Auf dieser Stufe gibt es leider keine anderen Lektionen.
+ --Bitten Sie jemand um Hilfe.
+ --learn wird verlassen.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 Linfo as given
+file 644 Xinfo as given
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== ask (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ --The available courses are:
+ sub: a small course
+ --If you want more information about the courses,
+ --press the (RETURN) key. Otherwise type the name
+ --of the course you want, followed by (RETURN).
+ more about the courses
+ 
+ --Which subject?  --To start at the beginning, simply press the
+ --(RETURN) key. To continue a course, type the
+ --appropriate lesson number, or the last lesson
+ --number you saw, followed by (RETURN).
+ --Sorry, there are no alternative lessons here.
+ --See someone for help.
+ --Leaving learn.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 Linfo as given
+file 644 Xinfo as given
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== ask-info (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ --Folgende Kurse sind verfuegbar:
+ sub: a small course
+ --Wuenschen Sie weitere Informationen ueber die Kurse,
+ --druecken Sie die Taste ENTER. Andernfalls geben Sie
+ --den Namen des Kurses ein, gefolgt von ENTER.
+ more about the courses
+ 
+ --Welcher Kurs?  --Um am Anfang zu beginnen, druecken Sie nur die
+ --Taste ENTER. Um einen Kurs fortzusetzen, geben Sie
+ --die Nummer der Lektion ein oder die der zuletzt
+ --bearbeiteten, gefolgt von ENTER.
+ Copy one to two.
+ $ --learn wird verlassen.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 Linfo as given
+file 644 Xinfo as given
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== ask-info (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ --The available courses are:
+ sub: a small course
+ --If you want more information about the courses,
+ --press the (RETURN) key. Otherwise type the name
+ --of the course you want, followed by (RETURN).
+ more about the courses
+ 
+ --Which subject?  --To start at the beginning, simply press the
+ --(RETURN) key. To continue a course, type the
+ --appropriate lesson number, or the last lesson
+ --number you saw, followed by (RETURN).
+ Copy one to two.
+ $ --Leaving learn.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 Linfo as given
+file 644 Xinfo as given
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== course (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ --Um am Anfang zu beginnen, druecken Sie nur die
+ --Taste ENTER. Um einen Kurs fortzusetzen, geben Sie
+ --die Nummer der Lektion ein oder die der zuletzt
+ --bearbeiteten, gefolgt von ENTER.
+ Copy one to two.
+ $ $ 
+ --Richtig! Lektion 1a ist geschafft.
+ 
+ What is two and two?
+ $ Right.
+ 
+ --Richtig! Lektion 2a ist geschafft.
+ 
+ The last one.
+ $ Well done.
+ 
+ --Richtig! Lektion 3a ist geschafft.
+ 
+ --Auf dieser Stufe gibt es leider keine anderen Lektionen.
+ --Bitten Sie jemand um Hilfe.
+ --learn wird verlassen.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== course (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ --To start at the beginning, simply press the
+ --(RETURN) key. To continue a course, type the
+ --appropriate lesson number, or the last lesson
+ --number you saw, followed by (RETURN).
+ Copy one to two.
+ $ $ 
+ --Lesson 1a done.
+ 
+ What is two and two?
+ $ Right.
+ 
+ --Lesson 2a done.
+ 
+ The last one.
+ $ Well done.
+ 
+ --Lesson 3a done.
+ 
+ --Sorry, there are no alternative lessons here.
+ --See someone for help.
+ --Leaving learn.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== init (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ --Um am Anfang zu beginnen, druecken Sie nur die
+ --Taste ENTER. Um einen Kurs fortzusetzen, geben Sie
+ --die Nummer der Lektion ein oder die der zuletzt
+ --bearbeiteten, gefolgt von ENTER.
+ Copy one to two.
+ $ --learn wird verlassen.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ Init
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 755 sub/Init as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== init (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ --To start at the beginning, simply press the
+ --(RETURN) key. To continue a course, type the
+ --appropriate lesson number, or the last lesson
+ --number you saw, followed by (RETURN).
+ Copy one to two.
+ $ --Leaving learn.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ Init
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 755 sub/Init as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== interrupt (wega)
+host 0: exit=0
+step 1 sh: exit=3
+~# learn -. sub 0\x0d
+~Ein Text.\x0d
+~$ cat -u f -\x0d
+~laeuft\x0d
+~$ \x0d
+~--Unterbrechung. Weiter (yes, no)?  y\x0d
+~$ \x0d
+~--Unterbrechung. Weiter (yes, no)?  n\x0d
+~--learn wird verlassen.\x0d
+~# exit\x0d
+d 755 play
+d 755 sub
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+== interrupt (zeus)
+host 0: exit=0
+step 1 sh: exit=3
+~# learn -. sub 0\x0d
+~Ein Text.\x0d
+~$ cat -u f -\x0d
+~laeuft\x0d
+~$ \x0d
+~--Interrupt. Want to go on?  y\x0d
+~$ \x0d
+~--Interrupt. Want to go on?  n\x0d
+~--Leaving learn.\x0d
+~# exit\x0d
+d 755 play
+d 755 sub
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+== lesson (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ The last one.
+ $ $ $ --cd ist nicht erlaubt
+ $ --Sie arbeiten bereits mit learn
+ $ --learn wird verlassen.
+ -- stderr
+ sh: x: not found
+ sh: where: not found
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ Lz3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/Lz3a as given
+== lesson (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ The last one.
+ $ $ $ --cd not allowed
+ $ --you're already in learn
+ $ --Leaving learn.
+ -- stderr
+ sh: x: not found
+ sh: where: not found
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ Lz3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/Lz3a as given
+== match (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ What is two and two?
+ $ Right.
+ 
+ --Richtig! Lektion 2a ist geschafft.
+ 
+ The last one.
+ $ Well done.
+ 
+ --Richtig! Lektion 3a ist geschafft.
+ 
+ --Auf dieser Stufe gibt es leider keine anderen Lektionen.
+ --Bitten Sie jemand um Hilfe.
+ --learn wird verlassen.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ Lz2a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/Lz2a as given
+== match (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ What is two and two?
+ $ Right.
+ 
+ --Lesson 2a done.
+ 
+ The last one.
+ $ Well done.
+ 
+ --Lesson 3a done.
+ 
+ --Sorry, there are no alternative lessons here.
+ --See someone for help.
+ --Leaving learn.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ Lz2a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/Lz2a as given
+== mv-log (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ Mache die Datei neu.
+ $ $ eins
+ $ erste Antwort
+ aus dem Kurs
+ 
+ --Richtig! Lektion 1a ist geschafft.
+ 
+ --Auf dieser Stufe gibt es leider keine anderen Lektionen.
+ --Bitten Sie jemand um Hilfe.
+ --learn wird verlassen.
+ -- stderr
+ $ $ 
+\ no newline
+d 755 log
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L1a.neu as given
+== mv-log (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ Mache die Datei neu.
+ $ $ eins
+ $ erste Antwort
+ aus dem Kurs
+ 
+ --Lesson 1a done.
+ 
+ --Sorry, there are no alternative lessons here.
+ --See someone for help.
+ --Leaving learn.
+ -- stderr
+ $ $ 
+\ no newline
+d 755 log
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L1a.neu as given
+== no-play (wega)
+step 0 learn: exit=1
+ -- stderr
+ Kein Zugang zum Verzeichnis play
+host 1: exit=0
+step 2 learn: exit=1
+ nur dies
+ $ 
+ --Richtig! Lektion 1a ist geschafft.
+ 
+ $ 
+ --Richtig! Lektion 1b ist geschafft.
+ 
+ --learn wird verlassen.
+ -- stderr
+ Keine Lektion 9z
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L1b as given
+== no-play (zeus)
+step 0 learn: exit=1
+ -- stderr
+ Can't cd to playpen
+host 1: exit=0
+step 2 learn: exit=1
+ nur dies
+ $ 
+ --Lesson 1a done.
+ 
+ $ 
+ --Lesson 1b done.
+ 
+ --Leaving learn.
+ -- stderr
+ No lesson 9z
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L1b as given
+== nocleanup (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ Five.
+ $ keep
+ $ 
+ --Richtig! Lektion 5a ist geschafft.
+ 
+ Five b.
+ $ keep
+ $ 
+ --Richtig! Lektion 5b ist geschafft.
+ 
+ Five c.
+ $ $ 
+ --Richtig! Lektion 5c ist geschafft.
+ 
+ --Auf dieser Stufe gibt es leider keine anderen Lektionen.
+ --Bitten Sie jemand um Hilfe.
+ --learn wird verlassen.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ L5a
+ L5b
+ L5c
+ Lz5a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/L5a as given
+file 644 sub/L5b as given
+file 644 sub/L5c as given
+file 644 sub/Lz5a as given
+== nocleanup (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ Five.
+ $ keep
+ $ 
+ --Lesson 5a done.
+ 
+ Five b.
+ $ keep
+ $ 
+ --Lesson 5b done.
+ 
+ Five c.
+ $ $ 
+ --Lesson 5c done.
+ 
+ --Sorry, there are no alternative lessons here.
+ --See someone for help.
+ --Leaving learn.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ L5a
+ L5b
+ L5c
+ Lz5a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/L5a as given
+file 644 sub/L5b as given
+file 644 sub/L5c as given
+file 644 sub/Lz5a as given
+== nolesson (wega)
+host 0: exit=0
+step 1 learn: exit=1
+ --learn wird verlassen.
+ -- stderr
+ Keine Lektion 9z
+step 2 learn: exit=1
+ --Um am Anfang zu beginnen, druecken Sie nur die
+ --Taste ENTER. Um einen Kurs fortzusetzen, geben Sie
+ --die Nummer der Lektion ein oder die der zuletzt
+ --bearbeiteten, gefolgt von ENTER.
+ --learn wird verlassen.
+ -- stderr
+ Keine Lektion x
+step 3 learn: exit=1
+ --Es gibt leider keinen Kurs none.
+step 4 learn: exit=1
+ --Es gibt leider keinen Kurs none.
+step 5 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== nolesson (zeus)
+host 0: exit=0
+step 1 learn: exit=1
+ --Leaving learn.
+ -- stderr
+ No lesson 9z
+step 2 learn: exit=1
+ --To start at the beginning, simply press the
+ --(RETURN) key. To continue a course, type the
+ --appropriate lesson number, or the last lesson
+ --number you saw, followed by (RETURN).
+ --Leaving learn.
+ -- stderr
+ No lesson x
+step 3 learn: exit=1
+ --Sorry, there is no course named none. Bye.
+step 4 learn: exit=1
+ --Sorry, there is no course named none. Bye.
+step 5 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+== ok (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ Type ok.
+ $ 
+ --Richtig! Lektion 4a ist geschafft.
+ 
+ --Auf dieser Stufe gibt es leider keine anderen Lektionen.
+ --Bitten Sie jemand um Hilfe.
+ --learn wird verlassen.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ L4a
+ Lz4a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/L4a as given
+file 644 sub/Lz4a as given
+== ok (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ Type ok.
+ $ 
+ --Lesson 4a done.
+ 
+ --Sorry, there are no alternative lessons here.
+ --See someone for help.
+ --Leaving learn.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ L4a
+ Lz4a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/L4a as given
+file 644 sub/Lz4a as given
+== once-mv (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ Six.
+ once
+ $ hello
+ $ 
+ --Richtig! Lektion 6a ist geschafft.
+ 
+ --Auf dieser Stufe gibt es leider keine anderen Lektionen.
+ --Bitten Sie jemand um Hilfe.
+ --learn wird verlassen.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ L6a
+ Lz6a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/L6a as given
+file 644 sub/Lz6a as given
+== once-mv (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ Six.
+ once
+ $ hello
+ $ 
+ --Lesson 6a done.
+ 
+ --Sorry, there are no alternative lessons here.
+ --See someone for help.
+ --Leaving learn.
+step 2 ls: exit=0
+ 
+ play:
+ 
+ sub:
+ L0
+ L1a
+ L2a
+ L3a
+ L6a
+ Lz6a
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/L2a as given
+file 644 sub/L3a as given
+file 644 sub/L6a as given
+file 644 sub/Lz6a as given
+== pipe (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ der Text der Datei
+ --cd ist nicht erlaubt
+ wert
+ --Sie bearbeiten die Lektion 1a
+ $ gut
+ 
+ --Richtig! Lektion 1a ist geschafft.
+ 
+ --Auf dieser Stufe gibt es leider keine anderen Lektionen.
+ --Bitten Sie jemand um Hilfe.
+ --learn wird verlassen.
+ -- stderr
+ $ $ $ 
+\ no newline
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/text as given
+== pipe (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ der Text der Datei
+ --cd not allowed
+ wert
+ --you're in lesson 1a
+ $ gut
+ 
+ --Lesson 1a done.
+ 
+ --Sorry, there are no alternative lessons here.
+ --See someone for help.
+ --Leaving learn.
+ -- stderr
+ $ $ $ 
+\ no newline
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L1a as given
+file 644 sub/text as given
+== tee (zeus)
+host 0: exit=0
+step 1 learn: exit=0
+ Schreibe hallo.
+ $ hallo
+~$ \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00gut
+ 
+ --Lesson 1a done.
+ 
+ --Sorry, there are no alternative lessons here.
+ --See someone for help.
+ --Leaving learn.
+ -- stderr
+ $ $ 
+\ no newline
+step 2 learn: exit=-13
+ Schreibe hallo.
+ -- stderr
+ Tee exec failed
+\ no newline
+d 755 play
+d 755 sub
+file 644 L0 as given
+file 644 L1a as given
+file 644 t.in as given
+d 755 play/pl100a
+file 644 sub/L0 as L0 given
+file 644 sub/L1a as L1a given
+--- the tree (layer) ---
+file 644 /usr/lib/learn/kurs/L0 as L0 given
+file 644 /usr/lib/learn/kurs/L1a as L1a given
+== tee-wega (wega)
+host 0: exit=0
+step 1 learn: exit=0
+ Schreibe hallo.
+ $ hallo
+~$ \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00gut
+ 
+ --Richtig! Lektion 1a ist geschafft.
+ 
+ --Auf dieser Stufe gibt es leider keine anderen Lektionen.
+ --Bitten Sie jemand um Hilfe.
+ --learn wird verlassen.
+ -- stderr
+ $ $ 
+\ no newline
+step 2 learn: exit=-13
+ Schreibe hallo.
+ -- stderr
+ tee laesst sich nicht starten
+\ no newline
+d 755 play
+d 755 sub
+file 644 L0 as given
+file 644 L1a as given
+file 644 t.in as given
+d 755 play/pl100a
+file 644 sub/L0 as L0 given
+file 644 sub/L1a as L1a given
+--- the tree (layer) ---
+file 644 /z/learn/kurs/L0 as L0 given
+file 644 /z/learn/kurs/L1a as L1a given
+== wega-C (wega)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ 
+ 
+ 
+ 
+ Lektion 0.1a
+ Dieses Programm arbeitet in Anlehnung an das Material des 'The C Programming
+ Language' von Brian Kermingham und Dennis Ritchie (Prentice-Hall,1978).
+ Es wird sich im Verlaufe dieses Kurses als guenstig erweisen, wenn sie diese
+ Materialien zur Hand haben.
+ Wenn Sie sie haben, geben Sie bitte 'yes' ein, andernfalls 'no'!
+ $ Es wuerde Ihnen die Arbeit erleichtern, aber sie werden es auch so schaffen.
+ 
+ --Richtig! Lektion 0.1a ist geschafft.
+ 
+\ 4 lines more, as the 1 above over and over
+ Lektion 1.1a (- entsprechend Kapitel 1.1 im Buch)
+ Um ein C-Programm zu uebersetzen, gibt man den Befehl:
+                cc name.c
+ Dabei ist name der Name des files, in dem das Programm steht.
+ Um das Programm auszufuehren, ist
+ 		 a.out
+ einzugeben.
+ Als Beispiel hier ein kurzes C-Programm, welches das Wort 'hello' schreibt.
+ Geben Sie das Programm ein und lassen Sie es uebersetzen!
+ Der Name ist wahlfrei, nur muss .c am Ende stehen.
+ Quittieren Sie mit 'ready'!
+ 
+     
+ main()  
+ { 
+        printf("hello\n");
+ }
+ $ $ $ 
+ --Richtig! Lektion 1.1a ist geschafft.
+ 
+\ 4 lines more, as the 1 above over and over
+ Lektion 1.1b (- zu Kapitel 1.1)
+ Schreiben Sie ein Programm, welches zwei Zeilen druckt.
+ In der ersten Zeile soll 'Gruess Dich' stehen und in der zweiten 'Mach's gut'.
+ Vergessen Sie nicht das Newline-Zeichen!
+ Wenn Sie es uebersetzt und getestet haben, geben Sie bitte 'ready' ein.
+ $ --learn wird verlassen.
+step 2 rm: exit=0
+d 755 play
+file 644 hello.c as given
+file 644 t.in as given
+== wega-C-object (wega)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ 
+ 
+ 
+ 
+ Lektion 15.1a
+ Es soll ein Programm entstehen, welches jeweils eine Zeile liest und
+ diese Zeile wieder ausgibt, wenn sie eine ungerade Zeichenanzahl (ein-
+ sschliesslich des newline) enthaelt.
+ Sie koennen die Funktion getline benutzen.
+ $ $ $  #include <stdio.h>
+ main()
+ {
+       char line[500];
+       int n;
+       while ((n = getline(line,500)) > 0)
+              if (n % 2 == 1)
+                  printf("%s", line);
+ }
+ 
+ --Richtig! Lektion 15.1a ist geschafft.
+ 
+\ 4 lines more, as the 1 above over and over
+ Lektion 15.1b
+ Schreiben Sie ein Programm, welches zeilenweise einliest und sie in
+ umgekehrter Reihenfolge ausgibt. Das newline sollte allerdings am Zeilen-
+ ende sein.
+ Die Zeile:
+ keine Zeit
+ wuerde danach also
+ tieZ eniek
+ heissen.
+ $ --learn wird verlassen.
+step 2 rm: exit=0
+d 755 play
+file 644 odd.c as given
+file 644 t.in as given
+== wega-courses (wega)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ --Folgende Kurse sind verfuegbar:
+ 
+     files       Arbeit mit Files
+     morefiles   weitere Moeglichkeiten zur Filearbeit
+     editor      der zeilenorientierte Editor ed
+     C           die Programmiersprache C
+     ftuser      erste Schritte (englisch, Zusatzpaket Teil 2)
+     macros      die Makros -ms fuer nroff und troff (englisch, Teil 2)
+     eqn         Formeln setzen mit eqn und neqn (englisch, Teil 2)
+ 
+ --Wuenschen Sie weitere Informationen ueber die Kurse,
+ --druecken Sie die Taste ENTER. Andernfalls geben Sie
+ --den Namen des Kurses ein, gefolgt von ENTER.
+ 
+ Die Kurse files, morefiles, editor und C sind in deutscher Sprache, ftuser,
+ macros und eqn in englischer. Bearbeiten Sie die Kurse am besten in dieser
+ Reihenfolge: files, editor, morefiles; danach macros, eqn oder C.
+ 
+ Durch die Eingabe von "bye" (und Druecken der Taste ENTER) koennen
+ Sie die Arbeit mit "learn" jederzeit beenden!
+ Wenn "learn" Ihre Antwort nicht akzeptiert, obwohl Sie sicher sind,
+ dass Sie recht haben, dann antworten Sie mit "no" auf die Frage,
+ ob Sie es noch einmal versuchen wollen. Dann wird Ihnen die naechste
+ Aufgabe gestellt.
+ 
+ 
+ --Welcher Kurs?  --Um am Anfang zu beginnen, druecken Sie nur die
+ --Taste ENTER. Um einen Kurs fortzusetzen, geben Sie
+ --die Nummer der Lektion ein oder die der zuletzt
+ --bearbeiteten, gefolgt von ENTER.
+ In diesem Kurs lernen Sie die grundlegenden Kommandos zur Arbeit
+ mit Files kennen. Wir setzen voraus, dass Ihnen die Bedienung des
+ Terminals, einschliesslich der Korrektur von Tippfehlern bei noch
+ nicht abgeschickten Zeilen, erlaeutert wurde.
+ 
+ In jeder Lektion wird Ihnen ein Problem erlaeutert (meist an
+ Beispielen)  und anschliessend dazu eine Aufgabe gestellt, die Sie
+ in der angegebenen Weise beantworten sollen. Wird keine konkrete
+ Antwort, wie z.B. 'yes' oder 'no', gefordert, koennen Sie nach
+ Ausfuehrung der gestellten Aufgabe mit 'ready' zur naechsten Lektion
+ uebergehen.
+ 
+ Geben Sie jetzt 'ready' (ohne die Apostrophe) ein!
+ 
+ $ 
+ --Richtig! Lektion 0.1a ist geschafft.
+ 
+ Ausserdem sollten Ihnen einige einfache Kommandos bekannt sein.
+ Ein $-Zeichen auf dem Bildschirm  fordert Sie zu einer Eingabe
+ auf! Geben Sie dann z.B. das Kommando 'date' ein, gibt Ihnen der
+ Computer das aktuelle Datum und die Uhrzeit aus.
+ Erscheint das $-Zeichen und Sie geben 'who' ein, erfahren Sie,
+ wieviele WEGA-Nutzer z. Zt. aktiv sind.
+ 
+ Am Ende jeder Kommandozeile muessen Sie die Eingabetaste <ENTER>
+ druecken; damit schicken Sie das Kommando dem Computer zur
+ Verarbeitung.
+ Probieren Sie jetzt das Kommando "date" aus! Nachdem Ihnen der Computer
+ geantwortet hat, geben Sie bitte "ready" ein. Und vergessen Sie
+ nicht die <ENTER>-Taste.
+ $ --learn wird verlassen.
+step 2 rm: exit=0
+d 755 play
+file 644 t.in as given
+== wega-editor (wega)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ Dieser Kurs soll Ihnen dabei helfen, zunaechst den Umgang
+ mit dem zeilenorientierten Editor  ed  zu erlernen.
+ 
+ Generell setzen wir voraus, dass Sie wissen, was Files sind
+ und wie man damit arbeiten kann. Es gibt einen Learn-Kurs  files,
+ der Ihnen das notwendige Wissen vermitteln kann.
+ Ueberpruefen Sie nochmals Ihr Wissen:
+ Das aktuelle Verzeichnis enthaelt einige Files, deren Namen
+ mit "do" beginnen. Diese enthalten eine Aufgabe, die Sie ausfuehren
+ sollen. Finden Sie heraus, was zu tun ist, fuehren Sie diese
+ Aufgabe aus und geben Sie anschliessend "ready" ein.
+ $ --Das ist leider nicht richtig. Wollen Sie es noch einmal versuchen (yes, no)?  --Loesen Sie die Aufgabe noch einmal.
+ $ $ 
+ --Richtig! Lektion 1.1a ist geschafft.
+ 
+ Nun wollen wir noch ueberpruefen, ob Sie fehlerfrei
+ eingeben koennen:
+ Geben Sie die letzte Zeile dieses Textes exakt so wieder ein,
+ wie sie auf dem Bildschirm erscheint (einschliesslich der
+ Doppelpunkte). Anschliessend geben Sie "ready" ein.
+ 
+ : Fischers Fritze fischte frische Fische :
+ $ --learn wird verlassen.
+step 2 rm: exit=0
+d 755 play
+file 644 t.in as given
+== wega-eqn (wega)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ This script is designed to teach you the "eqn" language
+ for  typing  mathematics. There are two versions of the
+ program. "eqn"  is  for  use  on  the  phototypesetter;
+ "neqn"  is for use on a terminal like a DASI or GSI, or
+ a Model 37 teletype.  The lessons  are  mostly  written
+ under  the  assumption that you will be using neqn on a
+ DASI or GSI or teletype; a few things that are specific
+ to eqn on the typesetter are left to the end.
+ 
+ The terminal MUST be a DASI or GSI or teletype, or  you
+ will  get  some  rather  startling  results  from  this
+ script.
+ 
+ To verify that  everything  is  working,  this  message
+ should  come  out  with subscripts, superscripts, Greek
+ letters and so on.  If it doesn't, we're in trouble.
+ 
+~Summation sign: \x0eR\x0f
+ 
+~Letter pi: \x0eJ\x0f
+ 
+~Subscript and superscript: x\x1b9i\x1b8 = y\x1b8j
+ 
+~\x1b9If this looks ok, type yes.  Otherwise, type no.
+ $ 
+ --Richtig! Lektion 0.1a ist geschafft.
+ 
+ To properly print a file containing an equation,
+ you have to type a longer-than-usual command line.
+ If you are using a DASI or GSI, to print a file
+ "math" that contains mathematics, you must say
+ 
+   neqn math | nroff -Txxx
+ 
+ where "-Txxx" describes the terminal you are using.
+ This is usually one of
+   -T300
+   -T300S
+   -T450
+ It is very important that you get this line right.
+ If you don't, you'll not be happy with your output.
+ 
+ In this directory is a file called "Example"; print
+ it properly, using whichever command line is 
+ appropriate to your terminal.
+ Then type "ready".
+ $ --learn wird verlassen.
+step 2 rm: exit=0
+d 755 play
+file 644 t.in as given
+== wega-ftuser (wega)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ In this session, you learn to use ZEUS. Each lesson supplies
+ some information and gives you a chance to do some work on the
+ system. You respond to the prompt $ by typing in something
+ and then pressing the (RETURN) key. Try typing:   ok (RETURN)
+ 
+ $ 
+ --Richtig! Lektion 1 ist geschafft.
+ 
+ The "ok" response says you're ready for the next lesson.
+ All the other responses you type are commands to ZEUS.
+ For instance, display the date and time with:   date (RETURN)
+ Then type:   ok (RETURN)
+ 
+ $ Fri Mar 10 09:57:01 EST 1989
+ $ 
+ --Richtig! Lektion 1a ist geschafft.
+ 
+ A special C program has just been copied to your working directory.
+ To find out what the program does, run it by typing:   count (RETURN)
+ Then type:   ok (RETURN)
+ 
+ $ --learn wird verlassen.
+ -- stderr
+ stty: : Not a typewriter
+step 2 rm: exit=0
+d 755 play
+file 644 t.in as given
+== wega-macros (wega)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ This script deals with the use of the "-ms" macro
+ package to produce Bell Laboratories style documents.
+ Before trying it, you should be familiar with the
+ editor.  To test that, please enter the file
+~typed below, _______\x08\x08\x08\x08\x08\x08\x08exactly __\x08\x08as __\x08\x08is, into file "decl".  Then
+ type "ready".
+ 
+ .PP
+ When in the course of human events, it becomes
+ necessary for one people to dissolve the political bands which have
+ connected them with another, and to assume among the
+ powers of the earth the separate and equal station to which
+ the laws of Nature and of Nature's God entitle them, a decent
+ respect to the opinions of mankind requires that they should
+ declare the causes which impel them to the separation.
+ $ $ 
+ --Richtig! Lektion 1.1a ist geschafft.
+ 
+ When you have some document typed in "-ms" style,
+ you run it off on your terminal by saying:
+ 
+   nroff -ms file
+ 
+ where "file" is the name of the file it is on.  For example,
+ the file "decl" in this directory is in a suitable format
+ for running off this way.  Do so.  Then type "ready".
+ $ --learn wird verlassen.
+step 2 rm: exit=0
+d 755 play
+file 644 t.in as given
+== wega-morefiles (wega)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ Im Grundkurs 'files' haben Sie u. a. das 'ls'-Kommando
+ kennengelernt, mit dem man sich die Filenamen des aktuel-
+ len Verzeichnisses anzeigen lassen kann.
+ In den folgenden Lektionen erhalten Sie einen Ueberblick
+ ueber die zusaetzlichen Moeglichkeiten, die das 'ls'-
+ Kommando dem Nutzer bietet.
+ Im System WEGA werden eine Menge mehr Informationen ueber
+ ein File gespeichert als nur dessen Name.
+ Dazu gehoeren die Groesse eines Files, das Datum und die
+ Zeit der letzten Aenderung, die Nutzernummer des Eigen-
+ tuemers und einige andere Einzelheiten.
+ Wenn Sie diese 'lange' Informationsliste angezeigt haben
+ wollen, muessen sie das 'ls'-Kommando in der Form
+    ls -l
+ eingeben.
+ '-l' wird dabei als 'wahlfreies Argument' (flag) bezeich-
+ net, da es angegeben werden kann, aber nicht unbedingt
+ vorhanden sein muss.
+ 
+ Versuchen Sie zu Beginn nur ein 'ls -l' und geben Sie dann
+ 'ready' ein. Da Ihnen in der naechsten Lektion der Aufbau
+ einer Ausgabezeile dieses Kommandos erlaeutert wird, ist
+ es sinnvoll, wenn Sie sich eine der Ausgabezeilen vom
+ Bildschirm abschreiben.
+ $ total 1
+ -rw-r--r-- 1 owner group         23 date junk
+ $ 
+ --Richtig! Lektion 0.1a ist geschafft.
+ 
+ Die Angabe 'total N' in der ersten Zeile gibt die Menge
+ an Speicherplatz an (in Bloecken), der von den Files des
+ aktuellen Verzeichnisses belegt wird.
+ Ein weiterer Teil der Liste, der Angaben ueber die Lese-
+ und Schreiberlaubnis fuer die entsprechenden Files ent-
+ haelt, wird in der Form '-rw-rw-r--' ausgegeben.
+ Das zweite Feld einer Anzeigezeile entspricht der Anzahl
+ der 'links' fuer dieses File.
+ Diese beiden Angaben werden wir jetzt erst einmal ausser
+ Acht lassen.
+ Das Nutzerkennzeichen des Eigentuemers eines Files steht
+ im dritten Anzeigefeld. Das vierte Feld entspricht der
+ Anzahl der durch das File belegten Bytes; diese Angabe ist
+ oft sehr interessant. Der Rest einer Anzeigezeile enthaelt
+ das Datum und die Zeit der letzten Aenderung dieses Files
+ und dessen Name.
+ 
+ Welches ist das groesste File im aktuellen Verzeichnis?
+ (Benutzen Sie nicht die vorhergehende Liste - sie wurde
+ veraendert.) Geben Sie 'answer NAME' ein, wobei 'NAME'
+ der Name des groessten Files ist.
+ $ --learn wird verlassen.
+step 2 rm: exit=0
+d 755 play
+file 644 t.in as given

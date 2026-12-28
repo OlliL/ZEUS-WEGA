@@ -1,0 +1,1537 @@
+== block-boundary
+step 0 sh: exit=0
+step 1 /usr/bin/pack: exit=0
+ /usr/bin/pack: t.in: 33.6% Compression
+step 2 pcat: exit=0
+ abcdefghijklmnopqrstuvwxyz 0
+ abcdefghijklmnopqrstuvwxyz 1
+ abcdefghijklmnopqrstuvwxyz 2
+ abcdefghijklmnopqrstuvwxyz 3
+ abcdefghijklmnopqrstuvwxyz 4
+ abcdefghijklmnopqrstuvwxyz 5
+ abcdefghijklmnopqrstuvwxyz 6
+ abcdefghijklmnopqrstuvwxyz 7
+ abcdefghijklmnopqrstuvwxyz 8
+ abcdefghijklmnopqrstuvwxyz 9
+ abcdefghijklmnopqrstuvwxyz 10
+ abcdefghijklmnopqrstuvwxyz 11
+ abcdefghijklmnopqrstuvwxyz 12
+ abcdefghijklmnopqrstuvwxyz 13
+ abcdefghijklmnopqrstuvwxyz 14
+ abcdefghijklmnopqrstuvwxyz 15
+ abcdefghijklmnopqrstuvwxyz 16
+ abcdefghijklmnopqrstuvwxyz 17
+ abcdefghijklmnopqrstuvwxyz 18
+ abcdefghijklmnopqrstuvwxyz 19
+ abcdefghijklmnopqrstuvwxyz 20
+ abcdefghijklmnopqrstuvwxyz 21
+ abcdefghijklmnopqrstuvwxyz 22
+ abcdefghijklmnopqrstuvwxyz 23
+ abcdefghijklmnopqrstuvwxyz 24
+ abcdefghijklmnopqrstuvwxyz 25
+ abcdefghijklmnopqrstuvwxyz 26
+ abcdefghijklmnopqrstuvwxyz 27
+ abcdefghijklmnopqrstuvwxyz 28
+ abcdefghijklmnopqrstuvwxyz 29
+ abcdefghijklmnopqrstuvwxyz 30
+ abcdefghijklmnopqrstuvwxyz 31
+ abcdefghijklmnopqrstuvwxyz 32
+ abcdefghijklmnopqrstuvwxyz 33
+ abcdefghijklmnopqrstuvwxyz 34
+ abcdefghijklmnopqrstuvwxyz 35
+ abcdefghijklmnopqrstuvwxyz 36
+ abcdefghijklmnopqrstuvwxyz 37
+ abcdefghijklmnopqrstuvwxyz 38
+ abcdefghijklmnopqrstuvwxyz 39
+ abcdefghijklmnopqrstuvwxyz 40
+ abcdefghijklmnopqrstuvwxyz 41
+ abcdefghijklmnopqrstuvwxyz 42
+ abcdefghijklmnopqrstuvwxyz 43
+ abcdefghijklmnopqrstuvwxyz 44
+ abcdefghijklmnopqrstuvwxyz 45
+ abcdefghijklmnopqrstuvwxyz 46
+ abcdefghijklmnopqrstuvwxyz 47
+ abcdefghijklmnopqrstuvwxyz 48
+ abcdefghijklmnopqrstuvwxyz 49
+ abcdefghijklmnopqrstuvwxyz 50
+ abcdefghijklmnopqrstuvwxyz 51
+ abcdefghijklmnopqrstuvwxyz 52
+ abcdefghijklmnopqrstuvwxyz 53
+ abcdefghijklmnopqrstuvwxyz 54
+ abcdefghijklmnopqrstuvwxyz 55
+ abcdefghijklmnopqrstuvwxyz 56
+ abcdefghijklmnopqrstuvwxyz 57
+ abcdefghijklmnopqrstuvwxyz 58
+ abcdefghijklmnopqrstuvwxyz 59
+file 644 t.in.z
+ 000000  1f1e 0000 06fe 0800 0000 011b 0401 046d  ...............m
+ 000010  0a20 6162 6364 6566 6768 696a 6b6c 6e6f  . abcdefghijklno
+ 000020  7071 7273 7475 7677 7879 7a31 3233 3435  pqrstuvwxyz12345
+ 000030  3036 3738 3929 8e84 a96c 6b9f 0f8c a74a  06789)...lk....J
+ 000040  daf8 ceb7 ce90 0065 31d0 952d 8d73 e1f1  .......e1..-.s..
+ 000050  94e9 5b5f 19d6 f9d2 0432 98e8 4a96 c6b9  ..[_.....2..J...
+ 000060  f0f8 ca74 adaf 8ceb 7ce9 0319 4c74 254b  ...t....|...Lt%K
+ 000070  635c f87c 653a 56d7 c675 be74 820c a63a  c\.|e:V..u.t...:
+ 000080  12a5 b1ae 7c3e 329d 2b6b e33a df3a 4146  ....|>2.+k.:.:AF
+ 000090  531d 0952 d8d7 3e1f 194e 95b5 f19d 6f9d  S..R..>..N....o.
+ 0000a0  2031 94c7 4254 b635 cf87 c653 a56d 7c67   1..BT.5...S.m|g
+ 0000b0  5be7 4802 3298 e84a 96c6 b9f0 f8ca 74ad  [.H.2..J......t.
+ 0000c0  af8c eb7c e900 8653 1d09 52d8 d73e 1f19  ...|...S..R..>..
+ 0000d0  4e95 b5f1 9d6f 9d20 18ca 63a1 2a5b 1ae7  N....o. ..c.*[..
+ 0000e0  c3e3 29d2 b6be 33ad f3a4 0419 4c74 254b  ..)...3.....Lt%K
+ 0000f0  635c f87c 653a 56d7 c675 be74 8100 0ca6  c\.|e:V..u.t....
+ 000100  3a12 a5b1 ae7c 3e32 9d2b 6be3 3adf 3a40  :....|>2.+k.:.:@
+ 000110  8219 4c74 254b 635c f87c 653a 56d7 c675  ..Lt%Kc\.|e:V..u
+ 000120  be74 8106 3298 e84a 96c6 b9f0 f8ca 74ad  .t..2..J......t.
+ 000130  af8c eb7c e902 1065 31d0 952d 8d73 e1f1  ...|...e1..-.s..
+ 000140  94e9 5b5f 19d6 f9d2 0428 ca63 a12a 5b1a  ..[_.....(.c.*[.
+ 000150  e7c3 e329 d2b6 be33 adf3 a408 18ca 63a1  ...)...3......c.
+ 000160  2a5b 1ae7 c3e3 29d2 b6be 33ad f3a4 0804  *[....)...3.....
+ 000170  6531 d095 2d8d 73e1 f194 e95b 5f19 d6f9  e1..-.s....[_...
+ 000180  d204 0432 98e8 4a96 c6b9 f0f8 ca74 adaf  ...2..J......t..
+ 000190  8ceb 7ce9 0203 194c 7425 4b63 5cf8 7c65  ..|....Lt%Kc\.|e
+ 0001a0  3a56 d7c6 75be 7481 020c a63a 12a5 b1ae  :V..u.t....:....
+ 0001b0  7c3e 329d 2b6b e33a df3a 40c0 0653 1d09  |>2.+k.:.:@..S..
+ 0001c0  52d8 d73e 1f19 4e95 b5f1 9d6f 9d20 610c  R..>..N....o. a.
+ 0001d0  a63a 12a5 b1ae 7c3e 329d 2b6b e33a df3a  .:....|>2.+k.:.:
+ 0001e0  40c3 194c 7425 4b63 5cf8 7c65 3a56 d7c6  @..Lt%Kc\.|e:V..
+ 0001f0  75be 7481 8832 98e8 4a96 c6b9 f0f8 ca74  u.t..2..J......t
+ 000200  adaf 8ceb 7ce9 0314 6531 d095 2d8d 73e1  ....|...e1..-.s.
+ 000210  f194 e95b 5f19 d6f9 d206 0c65 31d0 952d  ...[_......e1..-
+ 000220  8d73 e1f1 94e9 5b5f 19d6 f9d2 0602 3298  .s....[_......2.
+ 000230  e84a 96c6 b9f0 f8ca 74ad af8c eb7c e903  .J......t....|..
+ 000240  0219 4c74 254b 635c f87c 653a 56d7 c675  ..Lt%Kc\.|e:V..u
+ 000250  be74 8181 8ca6 3a12 a5b1 ae7c 3e32 9d2b  .t....:....|>2.+
+ 000260  6be3 3adf 3a40 c106 531d 0952 d8d7 3e1f  k.:.:@..S..R..>.
+ 000270  194e 95b5 f19d 6f9d 2080 0329 8e84 a96c  .N....o. ..)...l
+ 000280  6b9f 0f8c a74a daf8 ceb7 ce90 4086 531d  k....J......@.S.
+ 000290  0952 d8d7 3e1f 194e 95b5 f19d 6f9d 2081  .R..>..N....o. .
+ 0002a0  8ca6 3a12 a5b1 ae7c 3e32 9d2b 6be3 3adf  ..:....|>2.+k.:.
+ 0002b0  3a41 0419 4c74 254b 635c f87c 653a 56d7  :A..Lt%Kc\.|e:V.
+ 0002c0  c675 be74 820a 3298 e84a 96c6 b9f0 f8ca  .u.t..2..J......
+ 0002d0  74ad af8c eb7c e904 0632 98e8 4a96 c6b9  t....|...2..J...
+ 0002e0  f0f8 ca74 adaf 8ceb 7ce9 0401 194c 7425  ...t....|....Lt%
+ 0002f0  4b63 5cf8 7c65 3a56 d7c6 75be 7482 010c  Kc\.|e:V..u.t...
+ 000300  a63a 12a5 b1ae 7c3e 329d 2b6b e33a df3a  .:....|>2.+k.:.:
+ 000310  4100 c653 1d09 52d8 d73e 1f19 4e95 b5f1  A..S..R..>..N...
+ 000320  9d6f 9d20 8083 298e 84a9 6c6b 9f0f 8ca7  .o. ..)...lk....
+ 000330  4ada f8ce b7ce 9050 0194 c742 54b6 35cf  J......P...BT.5.
+ 000340  87c6 53a5 6d7c 675b e748 2843 298e 84a9  ..S.m|g[.H(C)...
+ 000350  6c6b 9f0f 8ca7 4ada f8ce b7ce 9050 c653  lk....J......P.S
+ 000360  1d09 52d8 d73e 1f19 4e95 b5f1 9d6f 9d20  ..R..>..N....o. 
+ 000370  a20c a63a 12a5 b1ae 7c3e 329d 2b6b e33a  ...:....|>2.+k.:
+ 000380  df3a 4145 194c 7425 4b63 5cf8 7c65 3a56  .:AE.Lt%Kc\.|e:V
+ 000390  d7c6 75be 7482 8319 4c74 254b 635c f87c  ..u.t...Lt%Kc\.|
+ 0003a0  653a 56d7 c675 be74 8280 8ca6 3a12 a5b1  e:V..u.t....:...
+ 0003b0  ae7c 3e32 9d2b 6be3 3adf 3a41 4086 531d  .|>2.+k.:.:A@.S.
+ 0003c0  0952 d8d7 3e1f 194e 95b5 f19d 6f9d 20a0  .R..>..N....o. .
+ 0003d0  6329 8e84 a96c 6b9f 0f8c a74a daf8 ceb7  c)...lk....J....
+ 0003e0  ce90 5041 94c7 4254 b635 cf87 c653 a56d  ..PA..BT.5...S.m
+ 0003f0  7c67 5be7 480c 0065 31d0 952d 8d73 e1f1  |g[.H..e1..-.s..
+ 000400  94e9 5b5f 19d6 f9d2 0308 6531 d095 2d8d  ..[_......e1..-.
+ 000410  73e1 f194 e95b 5f19 d6f9 d203 0c65 31d0  s....[_......e1.
+ 000420  952d 8d73 e1f1 94e9 5b5f 19d6 f9d2 0310  .-.s....[_......
+ 000430  6531 d095 2d8d 73e1 f194 e95b 5f19 d6f9  e1..-.s....[_...
+ 000440  d203 1465 31d0 952d 8d73 e1f1 94e9 5b5f  ...e1..-.s....[_
+ 000450  19d6 f9d2 0306 3298 e84a 96c6 b9f0 f8ca  ......2..J......
+ 000460  74ad af8c eb7c e901 808c a63a 12a5 b1ae  t....|.....:....
+ 000470  7c3e 329d 2b6b e33a df3a 4060 4329 8e84  |>2.+k.:.:@`C)..
+ 000480  a96c 6b9f 0f8c a74a daf8 ceb7 ce90 1818  .lk....J........
+ 000490  ca63 a12a 5b1a e7c3 e329 d2b6 be33 adf3  .c.*[....)...3..
+ 0004a0  a406 0830 50                             ...0P
+== cannot-open
+step 0 pcat: exit=1
+ -- stderr
+ pcat: nofile.z: cannot open
+step 1 pcat: exit=3
+ -- stderr
+ pcat: nofile.z: cannot open
+ pcat: t.in.z: cannot open
+ pcat: other.z: cannot open
+file 644 t.in as given
+== name-too-long
+step 0 pcat: exit=1
+ -- stderr
+ pcat: abcdefghijklmn: file name too long
+step 1 pcat: exit=1
+ -- stderr
+ pcat: d/abcdefghijklm: file name too long
+== no-arguments
+step 0 pcat: exit=0
+== not-packed
+step 0 sh: exit=0
+step 1 pcat: exit=1
+ -- stderr
+ pcat: x.z: not in packed format
+file 644 t.in as given
+file 644 x.z as t.in given
+== one-file
+step 0 /usr/bin/pack: exit=0
+ /usr/bin/pack: t.in: 51.7% Compression
+step 1 pcat: exit=0
+ line 1 of a longer text with some repetition repetition repetition
+ line 2 of a longer text with some repetition repetition repetition
+ line 3 of a longer text with some repetition repetition repetition
+ line 4 of a longer text with some repetition repetition repetition
+ line 5 of a longer text with some repetition repetition repetition
+ line 6 of a longer text with some repetition repetition repetition
+ line 7 of a longer text with some repetition repetition repetition
+ line 8 of a longer text with some repetition repetition repetition
+ line 9 of a longer text with some repetition repetition repetition
+ line 10 of a longer text with some repetition repetition repetition
+ line 11 of a longer text with some repetition repetition repetition
+ line 12 of a longer text with some repetition repetition repetition
+ line 13 of a longer text with some repetition repetition repetition
+ line 14 of a longer text with some repetition repetition repetition
+ line 15 of a longer text with some repetition repetition repetition
+ line 16 of a longer text with some repetition repetition repetition
+ line 17 of a longer text with some repetition repetition repetition
+ line 18 of a longer text with some repetition repetition repetition
+ line 19 of a longer text with some repetition repetition repetition
+ line 20 of a longer text with some repetition repetition repetition
+ line 21 of a longer text with some repetition repetition repetition
+ line 22 of a longer text with some repetition repetition repetition
+ line 23 of a longer text with some repetition repetition repetition
+ line 24 of a longer text with some repetition repetition repetition
+ line 25 of a longer text with some repetition repetition repetition
+ line 26 of a longer text with some repetition repetition repetition
+ line 27 of a longer text with some repetition repetition repetition
+ line 28 of a longer text with some repetition repetition repetition
+ line 29 of a longer text with some repetition repetition repetition
+ line 30 of a longer text with some repetition repetition repetition
+ line 31 of a longer text with some repetition repetition repetition
+ line 32 of a longer text with some repetition repetition repetition
+ line 33 of a longer text with some repetition repetition repetition
+ line 34 of a longer text with some repetition repetition repetition
+ line 35 of a longer text with some repetition repetition repetition
+ line 36 of a longer text with some repetition repetition repetition
+ line 37 of a longer text with some repetition repetition repetition
+ line 38 of a longer text with some repetition repetition repetition
+ line 39 of a longer text with some repetition repetition repetition
+ line 40 of a longer text with some repetition repetition repetition
+ line 41 of a longer text with some repetition repetition repetition
+ line 42 of a longer text with some repetition repetition repetition
+ line 43 of a longer text with some repetition repetition repetition
+ line 44 of a longer text with some repetition repetition repetition
+ line 45 of a longer text with some repetition repetition repetition
+ line 46 of a longer text with some repetition repetition repetition
+ line 47 of a longer text with some repetition repetition repetition
+ line 48 of a longer text with some repetition repetition repetition
+ line 49 of a longer text with some repetition repetition repetition
+ line 50 of a longer text with some repetition repetition repetition
+ line 51 of a longer text with some repetition repetition repetition
+ line 52 of a longer text with some repetition repetition repetition
+ line 53 of a longer text with some repetition repetition repetition
+ line 54 of a longer text with some repetition repetition repetition
+ line 55 of a longer text with some repetition repetition repetition
+ line 56 of a longer text with some repetition repetition repetition
+ line 57 of a longer text with some repetition repetition repetition
+ line 58 of a longer text with some repetition repetition repetition
+ line 59 of a longer text with some repetition repetition repetition
+ line 60 of a longer text with some repetition repetition repetition
+ line 61 of a longer text with some repetition repetition repetition
+ line 62 of a longer text with some repetition repetition repetition
+ line 63 of a longer text with some repetition repetition repetition
+ line 64 of a longer text with some repetition repetition repetition
+ line 65 of a longer text with some repetition repetition repetition
+ line 66 of a longer text with some repetition repetition repetition
+ line 67 of a longer text with some repetition repetition repetition
+ line 68 of a longer text with some repetition repetition repetition
+ line 69 of a longer text with some repetition repetition repetition
+ line 70 of a longer text with some repetition repetition repetition
+ line 71 of a longer text with some repetition repetition repetition
+ line 72 of a longer text with some repetition repetition repetition
+ line 73 of a longer text with some repetition repetition repetition
+ line 74 of a longer text with some repetition repetition repetition
+ line 75 of a longer text with some repetition repetition repetition
+ line 76 of a longer text with some repetition repetition repetition
+ line 77 of a longer text with some repetition repetition repetition
+ line 78 of a longer text with some repetition repetition repetition
+ line 79 of a longer text with some repetition repetition repetition
+ line 80 of a longer text with some repetition repetition repetition
+ line 81 of a longer text with some repetition repetition repetition
+ line 82 of a longer text with some repetition repetition repetition
+ line 83 of a longer text with some repetition repetition repetition
+ line 84 of a longer text with some repetition repetition repetition
+ line 85 of a longer text with some repetition repetition repetition
+ line 86 of a longer text with some repetition repetition repetition
+ line 87 of a longer text with some repetition repetition repetition
+ line 88 of a longer text with some repetition repetition repetition
+ line 89 of a longer text with some repetition repetition repetition
+ line 90 of a longer text with some repetition repetition repetition
+ line 91 of a longer text with some repetition repetition repetition
+ line 92 of a longer text with some repetition repetition repetition
+ line 93 of a longer text with some repetition repetition repetition
+ line 94 of a longer text with some repetition repetition repetition
+ line 95 of a longer text with some repetition repetition repetition
+ line 96 of a longer text with some repetition repetition repetition
+ line 97 of a longer text with some repetition repetition repetition
+ line 98 of a longer text with some repetition repetition repetition
+ line 99 of a longer text with some repetition repetition repetition
+ line 100 of a longer text with some repetition repetition repetition
+ line 101 of a longer text with some repetition repetition repetition
+ line 102 of a longer text with some repetition repetition repetition
+ line 103 of a longer text with some repetition repetition repetition
+ line 104 of a longer text with some repetition repetition repetition
+ line 105 of a longer text with some repetition repetition repetition
+ line 106 of a longer text with some repetition repetition repetition
+ line 107 of a longer text with some repetition repetition repetition
+ line 108 of a longer text with some repetition repetition repetition
+ line 109 of a longer text with some repetition repetition repetition
+ line 110 of a longer text with some repetition repetition repetition
+ line 111 of a longer text with some repetition repetition repetition
+ line 112 of a longer text with some repetition repetition repetition
+ line 113 of a longer text with some repetition repetition repetition
+ line 114 of a longer text with some repetition repetition repetition
+ line 115 of a longer text with some repetition repetition repetition
+ line 116 of a longer text with some repetition repetition repetition
+ line 117 of a longer text with some repetition repetition repetition
+ line 118 of a longer text with some repetition repetition repetition
+ line 119 of a longer text with some repetition repetition repetition
+step 2 pcat: exit=0
+ line 1 of a longer text with some repetition repetition repetition
+ line 2 of a longer text with some repetition repetition repetition
+ line 3 of a longer text with some repetition repetition repetition
+ line 4 of a longer text with some repetition repetition repetition
+ line 5 of a longer text with some repetition repetition repetition
+ line 6 of a longer text with some repetition repetition repetition
+ line 7 of a longer text with some repetition repetition repetition
+ line 8 of a longer text with some repetition repetition repetition
+ line 9 of a longer text with some repetition repetition repetition
+ line 10 of a longer text with some repetition repetition repetition
+ line 11 of a longer text with some repetition repetition repetition
+ line 12 of a longer text with some repetition repetition repetition
+ line 13 of a longer text with some repetition repetition repetition
+ line 14 of a longer text with some repetition repetition repetition
+ line 15 of a longer text with some repetition repetition repetition
+ line 16 of a longer text with some repetition repetition repetition
+ line 17 of a longer text with some repetition repetition repetition
+ line 18 of a longer text with some repetition repetition repetition
+ line 19 of a longer text with some repetition repetition repetition
+ line 20 of a longer text with some repetition repetition repetition
+ line 21 of a longer text with some repetition repetition repetition
+ line 22 of a longer text with some repetition repetition repetition
+ line 23 of a longer text with some repetition repetition repetition
+ line 24 of a longer text with some repetition repetition repetition
+ line 25 of a longer text with some repetition repetition repetition
+ line 26 of a longer text with some repetition repetition repetition
+ line 27 of a longer text with some repetition repetition repetition
+ line 28 of a longer text with some repetition repetition repetition
+ line 29 of a longer text with some repetition repetition repetition
+ line 30 of a longer text with some repetition repetition repetition
+ line 31 of a longer text with some repetition repetition repetition
+ line 32 of a longer text with some repetition repetition repetition
+ line 33 of a longer text with some repetition repetition repetition
+ line 34 of a longer text with some repetition repetition repetition
+ line 35 of a longer text with some repetition repetition repetition
+ line 36 of a longer text with some repetition repetition repetition
+ line 37 of a longer text with some repetition repetition repetition
+ line 38 of a longer text with some repetition repetition repetition
+ line 39 of a longer text with some repetition repetition repetition
+ line 40 of a longer text with some repetition repetition repetition
+ line 41 of a longer text with some repetition repetition repetition
+ line 42 of a longer text with some repetition repetition repetition
+ line 43 of a longer text with some repetition repetition repetition
+ line 44 of a longer text with some repetition repetition repetition
+ line 45 of a longer text with some repetition repetition repetition
+ line 46 of a longer text with some repetition repetition repetition
+ line 47 of a longer text with some repetition repetition repetition
+ line 48 of a longer text with some repetition repetition repetition
+ line 49 of a longer text with some repetition repetition repetition
+ line 50 of a longer text with some repetition repetition repetition
+ line 51 of a longer text with some repetition repetition repetition
+ line 52 of a longer text with some repetition repetition repetition
+ line 53 of a longer text with some repetition repetition repetition
+ line 54 of a longer text with some repetition repetition repetition
+ line 55 of a longer text with some repetition repetition repetition
+ line 56 of a longer text with some repetition repetition repetition
+ line 57 of a longer text with some repetition repetition repetition
+ line 58 of a longer text with some repetition repetition repetition
+ line 59 of a longer text with some repetition repetition repetition
+ line 60 of a longer text with some repetition repetition repetition
+ line 61 of a longer text with some repetition repetition repetition
+ line 62 of a longer text with some repetition repetition repetition
+ line 63 of a longer text with some repetition repetition repetition
+ line 64 of a longer text with some repetition repetition repetition
+ line 65 of a longer text with some repetition repetition repetition
+ line 66 of a longer text with some repetition repetition repetition
+ line 67 of a longer text with some repetition repetition repetition
+ line 68 of a longer text with some repetition repetition repetition
+ line 69 of a longer text with some repetition repetition repetition
+ line 70 of a longer text with some repetition repetition repetition
+ line 71 of a longer text with some repetition repetition repetition
+ line 72 of a longer text with some repetition repetition repetition
+ line 73 of a longer text with some repetition repetition repetition
+ line 74 of a longer text with some repetition repetition repetition
+ line 75 of a longer text with some repetition repetition repetition
+ line 76 of a longer text with some repetition repetition repetition
+ line 77 of a longer text with some repetition repetition repetition
+ line 78 of a longer text with some repetition repetition repetition
+ line 79 of a longer text with some repetition repetition repetition
+ line 80 of a longer text with some repetition repetition repetition
+ line 81 of a longer text with some repetition repetition repetition
+ line 82 of a longer text with some repetition repetition repetition
+ line 83 of a longer text with some repetition repetition repetition
+ line 84 of a longer text with some repetition repetition repetition
+ line 85 of a longer text with some repetition repetition repetition
+ line 86 of a longer text with some repetition repetition repetition
+ line 87 of a longer text with some repetition repetition repetition
+ line 88 of a longer text with some repetition repetition repetition
+ line 89 of a longer text with some repetition repetition repetition
+ line 90 of a longer text with some repetition repetition repetition
+ line 91 of a longer text with some repetition repetition repetition
+ line 92 of a longer text with some repetition repetition repetition
+ line 93 of a longer text with some repetition repetition repetition
+ line 94 of a longer text with some repetition repetition repetition
+ line 95 of a longer text with some repetition repetition repetition
+ line 96 of a longer text with some repetition repetition repetition
+ line 97 of a longer text with some repetition repetition repetition
+ line 98 of a longer text with some repetition repetition repetition
+ line 99 of a longer text with some repetition repetition repetition
+ line 100 of a longer text with some repetition repetition repetition
+ line 101 of a longer text with some repetition repetition repetition
+ line 102 of a longer text with some repetition repetition repetition
+ line 103 of a longer text with some repetition repetition repetition
+ line 104 of a longer text with some repetition repetition repetition
+ line 105 of a longer text with some repetition repetition repetition
+ line 106 of a longer text with some repetition repetition repetition
+ line 107 of a longer text with some repetition repetition repetition
+ line 108 of a longer text with some repetition repetition repetition
+ line 109 of a longer text with some repetition repetition repetition
+ line 110 of a longer text with some repetition repetition repetition
+ line 111 of a longer text with some repetition repetition repetition
+ line 112 of a longer text with some repetition repetition repetition
+ line 113 of a longer text with some repetition repetition repetition
+ line 114 of a longer text with some repetition repetition repetition
+ line 115 of a longer text with some repetition repetition repetition
+ line 116 of a longer text with some repetition repetition repetition
+ line 117 of a longer text with some repetition repetition repetition
+ line 118 of a longer text with some repetition repetition repetition
+ line 119 of a longer text with some repetition repetition repetition
+file 644 t.in.z
+ 000000  1f1e 0000 1fa7 0900 0005 0202 0902 0700  ................
+ 000010  2065 696f 746e 726c 700a 6166 6768 6d73   eiotnrlp.afghms
+ 000020  7778 3132 3334 3536 3738 3930 3548 c23c  wx12345678905H.<
+ 000030  2b11 9b20 d15f 85f6 55e3 b271 11ac 3cf7  +.. ._..U..q..<.
+ 000040  dc8d 61e7 bee4 6b0f 3df7 2066 a918 5785  ..a...k.=. f..W.
+ 000050  6233 641a 2bf0 beca bc76 4e22 3587 9efb  b3d.+....vN"5...
+ 000060  91ac 3cf7 dc8d 61e7 bee4 0cd5 2301 7856  ..<...a.....#.xV
+ 000070  2336 41a2 bf0b ecab c764 e223 5879 efb9  #6A......d.#Xy..
+ 000080  1ac3 cf7d c8d6 1e7b ee40 cd52 3027 8562  ...}...{.@.R0'.b
+ 000090  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 0000a0  ac3c f7dc 8d61 e7be e40c d523 0378 5623  .<...a.....#.xV#
+ 0000b0  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 0000c0  c3cf 7dc8 d61e 7bee 40cd 5230 4785 6233  ..}...{.@.R0G.b3
+ 0000d0  641a 2bf0 beca bc76 4e22 3587 9efb 91ac  d.+....vN"5.....
+ 0000e0  3cf7 dc8d 61e7 bee4 0cd5 2305 7856 2336  <...a.....#.xV#6
+ 0000f0  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000100  cf7d c8d6 1e7b ee40 cd52 3067 8562 3364  .}...{.@.R0g.b3d
+ 000110  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000120  f7dc 8d61 e7be e40c d523 0778 5623 3641  ...a.....#.xV#6A
+ 000130  a2bf 0bec abc7 64e2 2358 79ef b91a c3cf  ......d.#Xy.....
+ 000140  7dc8 d61e 7bee 40cd 5230 8007 8562 3364  }...{.@.R0...b3d
+ 000150  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000160  f7dc 8d61 e7be e40c d523 0811 e158 8cd9  ...a.....#...X..
+ 000170  068a fc2f b2af 1d93 888d 61e7 bee4 6b0f  .../......a...k.
+ 000180  3df7 2358 79ef b903 3548 c205 7856 2336  =.#Xy...5H..xV#6
+ 000190  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 0001a0  cf7d c8d6 1e7b ee40 cd52 3080 2f0a c466  .}...{.@.R0./..f
+ 0001b0  c834 57e1 7d95 78ec 9c44 6b0f 3df7 2358  .4W.}.x..Dk.=.#X
+ 0001c0  79ef b91a c3cf 7dc8 19aa 4610 09e1 588c  y.....}...F...X.
+ 0001d0  d906 8afc 2fb2 af1d 9388 8d61 e7be e46b  ..../......a...k
+ 0001e0  0f3d f723 5879 efb9 0335 48c2 01bc 2b11  .=.#Xy...5H...+.
+ 0001f0  9b20 d15f 85f6 55e3 b271 11ac 3cf7 dc8d  . ._..U..q..<...
+ 000200  61e7 bee4 6b0f 3df7 2066 a918 4047 8562  a...k.=. f..@G.b
+ 000210  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 000220  ac3c f7dc 8d61 e7be e40c d523 080a f0ac  .<...a.....#....
+ 000230  466c 8345 7e17 d957 8ec9 c446 b0f3 df72  Fl.E~..W...F...r
+ 000240  3587 9efb 91ac 3cf7 dc81 9aa4 6101 9e15  5.....<.....a...
+ 000250  88cd 9068 afc2 fb2a f1d9 3888 d61e 7bee  ...h...*..8...{.
+ 000260  46b0 f3df 7235 879e fb90 3354 8c20 3bc2  F...r5....3T. ;.
+ 000270  b119 b20d 15f8 5f65 5e3b 2711 1ac3 cf7d  ......_e^;'....}
+ 000280  c8d6 1e7b ee46 b0f3 df72 066a 9185 003c  ...{.F...r.j...<
+ 000290  2b11 9b20 d15f 85f6 55e3 b271 11ac 3cf7  +.. ._..U..q..<.
+ 0002a0  dc8d 61e7 bee4 6b0f 3df7 2066 a918 508f  ..a...k.=. f..P.
+ 0002b0  0ac4 66c8 3457 e17d 9578 ec9c 446b 0f3d  ..f.4W.}.x..Dk.=
+ 0002c0  f723 5879 efb9 1ac3 cf7d c819 aa46 142b  .#Xy.....}...F.+
+ 0002d0  c2b1 19b2 0d15 f85f 655e 3b27 111a c3cf  ......._e^;'....
+ 0002e0  7dc8 d61e 7bee 46b0 f3df 7206 6a91 8501  }...{.F...r.j...
+ 0002f0  7856 2336 41a2 bf0b ecab c764 e223 5879  xV#6A......d.#Xy
+ 000300  efb9 1ac3 cf7d c8d6 1e7b ee40 cd52 30a0  .....}...{.@.R0.
+ 000310  4f0a c466 c834 57e1 7d95 78ec 9c44 6b0f  O..f.4W.}.x..Dk.
+ 000320  3df7 2358 79ef b91a c3cf 7dc8 19aa 4614  =.#Xy.....}...F.
+ 000330  0de1 588c d906 8afc 2fb2 af1d 9388 8d61  ..X...../......a
+ 000340  e7be e46b 0f3d f723 5879 efb9 0335 48c2  ...k.=.#Xy...5H.
+ 000350  823c 2b11 9b20 d15f 85f6 55e3 b271 11ac  .<+.. ._..U..q..
+ 000360  3cf7 dc8d 61e7 bee4 6b0f 3df7 2066 a918  <...a...k.=. f..
+ 000370  5057 8562 3364 1a2b f0be cabc 764e 2235  PW.b3d.+....vN"5
+ 000380  879e fb91 ac3c f7dc 8d61 e7be e40c d523  .....<...a.....#
+ 000390  0a0c f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 0003a0  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 0003b0  6141 de15 88cd 9068 afc2 fb2a f1d9 3888  aA.....h...*..8.
+ 0003c0  d61e 7bee 46b0 f3df 7235 879e fb90 3354  ..{.F...r5....3T
+ 0003d0  8c04 00f0 ac46 6c83 457e 17d9 578e c9c4  .....Fl.E~..W...
+ 0003e0  46b0 f3df 7235 879e fb91 ac3c f7dc 819a  F...r5.....<....
+ 0003f0  a460 211e 1588 cd90 68af c2fb 2af1 d938  .`!.....h...*..8
+ 000400  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000410  548c 042b c2b1 19b2 0d15 f85f 655e 3b27  T..+......._e^;'
+ 000420  111a c3cf 7dc8 d61e 7bee 46b0 f3df 7206  ....}...{.F...r.
+ 000430  6a91 8080 bc2b 119b 20d1 5f85 f655 e3b2  j....+.. ._..U..
+ 000440  7111 ac3c f7dc 8d61 e7be e46b 0f3d f720  q..<...a...k.=. 
+ 000450  66a9 1808 13c2 b119 b20d 15f8 5f65 5e3b  f..........._e^;
+ 000460  2711 1ac3 cf7d c8d6 1e7b ee46 b0f3 df72  '....}...{.F...r
+ 000470  066a 9180 81bc 2b11 9b20 d15f 85f6 55e3  .j....+.. ._..U.
+ 000480  b271 11ac 3cf7 dc8d 61e7 bee4 6b0f 3df7  .q..<...a...k.=.
+ 000490  2066 a918 0823 c2b1 19b2 0d15 f85f 655e   f...#......._e^
+ 0004a0  3b27 111a c3cf 7dc8 d61e 7bee 46b0 f3df  ;'....}...{.F...
+ 0004b0  7206 6a91 8082 bc2b 119b 20d1 5f85 f655  r.j....+.. ._..U
+ 0004c0  e3b2 7111 ac3c f7dc 8d61 e7be e46b 0f3d  ..q..<...a...k.=
+ 0004d0  f720 66a9 1808 33c2 b119 b20d 15f8 5f65  . f...3......._e
+ 0004e0  5e3b 2711 1ac3 cf7d c8d6 1e7b ee46 b0f3  ^;'....}...{.F..
+ 0004f0  df72 066a 9180 83bc 2b11 9b20 d15f 85f6  .r.j....+.. ._..
+ 000500  55e3 b271 11ac 3cf7 dc8d 61e7 bee4 6b0f  U..q..<...a...k.
+ 000510  3df7 2066 a918 1001 e158 8cd9 068a fc2f  =. f.....X...../
+ 000520  b2af 1d93 888d 61e7 bee4 6b0f 3df7 2358  ......a...k.=.#X
+ 000530  79ef b903 3548 c082 3c2b 119b 20d1 5f85  y...5H..<+.. ._.
+ 000540  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000550  0f3d f720 66a9 1810 5785 6233 641a 2bf0  .=. f...W.b3d.+.
+ 000560  beca bc76 4e22 3587 9efb 91ac 3cf7 dc8d  ...vN"5.....<...
+ 000570  61e7 bee4 0cd5 2302 0178 5623 3641 a2bf  a.....#..xV#6A..
+ 000580  0bec abc7 64e2 2358 79ef b91a c3cf 7dc8  ....d.#Xy.....}.
+ 000590  d61e 7bee 40cd 5230 2027 8562 3364 1a2b  ..{.@.R0 '.b3d.+
+ 0005a0  f0be cabc 764e 2235 879e fb91 ac3c f7dc  ....vN"5.....<..
+ 0005b0  8d61 e7be e40c d523 0203 7856 2336 41a2  .a.....#..xV#6A.
+ 0005c0  bf0b ecab c764 e223 5879 efb9 1ac3 cf7d  .....d.#Xy.....}
+ 0005d0  c8d6 1e7b ee40 cd52 3020 4785 6233 641a  ...{.@.R0 G.b3d.
+ 0005e0  2bf0 beca bc76 4e22 3587 9efb 91ac 3cf7  +....vN"5.....<.
+ 0005f0  dc8d 61e7 bee4 0cd5 2302 0578 5623 3641  ..a.....#..xV#6A
+ 000600  a2bf 0bec abc7 64e2 2358 79ef b91a c3cf  ......d.#Xy.....
+ 000610  7dc8 d61e 7bee 40cd 5230 2067 8562 3364  }...{.@.R0 g.b3d
+ 000620  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000630  f7dc 8d61 e7be e40c d523 0207 7856 2336  ...a.....#..xV#6
+ 000640  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000650  cf7d c8d6 1e7b ee40 cd52 3030 03c2 b119  .}...{.@.R00....
+ 000660  b20d 15f8 5f65 5e3b 2711 1ac3 cf7d c8d6  ...._e^;'....}..
+ 000670  1e7b ee46 b0f3 df72 066a 9181 8478 5623  .{.F...r.j...xV#
+ 000680  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 000690  c3cf 7dc8 d61e 7bee 40cd 5230 30af 0ac4  ..}...{.@.R00...
+ 0006a0  66c8 3457 e17d 9578 ec9c 446b 0f3d f723  f.4W.}.x..Dk.=.#
+ 0006b0  5879 efb9 1ac3 cf7d c819 aa46 0602 f0ac  Xy.....}...F....
+ 0006c0  466c 8345 7e17 d957 8ec9 c446 b0f3 df72  Fl.E~..W...F...r
+ 0006d0  3587 9efb 91ac 3cf7 dc81 9aa4 6060 4f0a  5.....<.....``O.
+ 0006e0  c466 c834 57e1 7d95 78ec 9c44 6b0f 3df7  .f.4W.}.x..Dk.=.
+ 0006f0  2358 79ef b91a c3cf 7dc8 19aa 4606 06f0  #Xy.....}...F...
+ 000700  ac46 6c83 457e 17d9 578e c9c4 46b0 f3df  .Fl.E~..W...F...
+ 000710  7235 879e fb91 ac3c f7dc 819a a460 608f  r5.....<.....``.
+ 000720  0ac4 66c8 3457 e17d 9578 ec9c 446b 0f3d  ..f.4W.}.x..Dk.=
+ 000730  f723 5879 efb9 1ac3 cf7d c819 aa46 060a  .#Xy.....}...F..
+ 000740  f0ac 466c 8345 7e17 d957 8ec9 c446 b0f3  ..Fl.E~..W...F..
+ 000750  df72 3587 9efb 91ac 3cf7 dc81 9aa4 6060  .r5.....<.....``
+ 000760  cf0a c466 c834 57e1 7d95 78ec 9c44 6b0f  ...f.4W.}.x..Dk.
+ 000770  3df7 2358 79ef b91a c3cf 7dc8 19aa 4606  =.#Xy.....}...F.
+ 000780  0ef0 ac46 6c83 457e 17d9 578e c9c4 46b0  ...Fl.E~..W...F.
+ 000790  f3df 7235 879e fb91 ac3c f7dc 819a a460  ..r5.....<.....`
+ 0007a0  8007 8562 3364 1a2b f0be cabc 764e 2235  ...b3d.+....vN"5
+ 0007b0  879e fb91 ac3c f7dc 8d61 e7be e40c d523  .....<...a.....#
+ 0007c0  0408 f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 0007d0  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 0007e0  6081 5e15 88cd 9068 afc2 fb2a f1d9 3888  `.^....h...*..8.
+ 0007f0  d61e 7bee 46b0 f3df 7235 879e fb90 3354  ..{.F...r5....3T
+ 000800  8c10 05e1 588c d906 8afc 2fb2 af1d 9388  ....X...../.....
+ 000810  8d61 e7be e46b 0f3d f723 5879 efb9 0335  .a...k.=.#Xy...5
+ 000820  48c1 009e 1588 cd90 68af c2fb 2af1 d938  H.......h...*..8
+ 000830  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000840  548c 100d e158 8cd9 068a fc2f b2af 1d93  T....X...../....
+ 000850  888d 61e7 bee4 6b0f 3df7 2358 79ef b903  ..a...k.=.#Xy...
+ 000860  3548 c101 1e15 88cd 9068 afc2 fb2a f1d9  5H.......h...*..
+ 000870  3888 d61e 7bee 46b0 f3df 7235 879e fb90  8...{.F...r5....
+ 000880  3354 8c10 15e1 588c d906 8afc 2fb2 af1d  3T....X...../...
+ 000890  9388 8d61 e7be e46b 0f3d f723 5879 efb9  ...a...k.=.#Xy..
+ 0008a0  0335 48c1 019e 1588 cd90 68af c2fb 2af1  .5H.......h...*.
+ 0008b0  d938 88d6 1e7b ee46 b0f3 df72 3587 9efb  .8...{.F...r5...
+ 0008c0  9033 548c 101d e158 8cd9 068a fc2f b2af  .3T....X...../..
+ 0008d0  1d93 888d 61e7 bee4 6b0f 3df7 2358 79ef  ....a...k.=.#Xy.
+ 0008e0  b903 3548 c140 0f0a c466 c834 57e1 7d95  ..5H.@...f.4W.}.
+ 0008f0  78ec 9c44 6b0f 3df7 2358 79ef b91a c3cf  x..Dk.=.#Xy.....
+ 000900  7dc8 19aa 460a 11e1 588c d906 8afc 2fb2  }...F...X...../.
+ 000910  af1d 9388 8d61 e7be e46b 0f3d f723 5879  .....a...k.=.#Xy
+ 000920  efb9 0335 48c1 42bc 2b11 9b20 d15f 85f6  ...5H.B.+.. ._..
+ 000930  55e3 b271 11ac 3cf7 dc8d 61e7 bee4 6b0f  U..q..<...a...k.
+ 000940  3df7 2066 a918 280b c2b1 19b2 0d15 f85f  =. f..(........_
+ 000950  655e 3b27 111a c3cf 7dc8 d61e 7bee 46b0  e^;'....}...{.F.
+ 000960  f3df 7206 6a91 8281 3c2b 119b 20d1 5f85  ..r.j...<+.. ._.
+ 000970  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000980  0f3d f720 66a9 1828 1bc2 b119 b20d 15f8  .=. f..(........
+ 000990  5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b ee46  _e^;'....}...{.F
+ 0009a0  b0f3 df72 066a 9182 823c 2b11 9b20 d15f  ...r.j...<+.. ._
+ 0009b0  85f6 55e3 b271 11ac 3cf7 dc8d 61e7 bee4  ..U..q..<...a...
+ 0009c0  6b0f 3df7 2066 a918 282b c2b1 19b2 0d15  k.=. f..(+......
+ 0009d0  f85f 655e 3b27 111a c3cf 7dc8 d61e 7bee  ._e^;'....}...{.
+ 0009e0  46b0 f3df 7206 6a91 8283 3c2b 119b 20d1  F...r.j...<+.. .
+ 0009f0  5f85 f655 e3b2 7111 ac3c f7dc 8d61 e7be  _..U..q..<...a..
+ 000a00  e46b 0f3d f720 66a9 1828 3bc2 b119 b20d  .k.=. f..(;.....
+ 000a10  15f8 5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b  .._e^;'....}...{
+ 000a20  ee46 b0f3 df72 066a 9183 001e 1588 cd90  .F...r.j........
+ 000a30  68af c2fb 2af1 d938 88d6 1e7b ee46 b0f3  h...*..8...{.F..
+ 000a40  df72 3587 9efb 9033 548c 1823 c2b1 19b2  .r5....3T..#....
+ 000a50  0d15 f85f 655e 3b27 111a c3cf 7dc8 d61e  ..._e^;'....}...
+ 000a60  7bee 46b0 f3df 7206 6a91 8305 7856 2336  {.F...r.j...xV#6
+ 000a70  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000a80  cf7d c8d6 1e7b ee40 cd52 3060 1785 6233  .}...{.@.R0`..b3
+ 000a90  641a 2bf0 beca bc76 4e22 3587 9efb 91ac  d.+....vN"5.....
+ 000aa0  3cf7 dc8d 61e7 bee4 0cd5 2306 0278 5623  <...a.....#..xV#
+ 000ab0  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 000ac0  c3cf 7dc8 d61e 7bee 40cd 5230 6037 8562  ..}...{.@.R0`7.b
+ 000ad0  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 000ae0  ac3c f7dc 8d61 e7be e40c d523 0604 7856  .<...a.....#..xV
+ 000af0  2336 41a2 bf0b ecab c764 e223 5879 efb9  #6A......d.#Xy..
+ 000b00  1ac3 cf7d c8d6 1e7b ee40 cd52 3060 5785  ...}...{.@.R0`W.
+ 000b10  6233 641a 2bf0 beca bc76 4e22 3587 9efb  b3d.+....vN"5...
+ 000b20  91ac 3cf7 dc8d 61e7 bee4 0cd5 2306 0678  ..<...a.....#..x
+ 000b30  5623 3641 a2bf 0bec abc7 64e2 2358 79ef  V#6A......d.#Xy.
+ 000b40  b91a c3cf 7dc8 d61e 7bee 40cd 5230 6077  ....}...{.@.R0`w
+ 000b50  8562 3364 1a2b f0be cabc 764e 2235 879e  .b3d.+....vN"5..
+ 000b60  fb91 ac3c f7dc 8d61 e7be e40c d523 0700  ...<...a.....#..
+ 000b70  3c2b 119b 20d1 5f85 f655 e3b2 7111 ac3c  <+.. ._..U..q..<
+ 000b80  f7dc 8d61 e7be e46b 0f3d f720 66a9 1838  ...a...k.=. f..8
+ 000b90  4785 6233 641a 2bf0 beca bc76 4e22 3587  G.b3d.+....vN"5.
+ 000ba0  9efb 91ac 3cf7 dc8d 61e7 bee4 0cd5 2307  ....<...a.....#.
+ 000bb0  0af0 ac46 6c83 457e 17d9 578e c9c4 46b0  ...Fl.E~..W...F.
+ 000bc0  f3df 7235 879e fb91 ac3c f7dc 819a a460  ..r5.....<.....`
+ 000bd0  e02f 0ac4 66c8 3457 e17d 9578 ec9c 446b  ./..f.4W.}.x..Dk
+ 000be0  0f3d f723 5879 efb9 1ac3 cf7d c819 aa46  .=.#Xy.....}...F
+ 000bf0  0e04 f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 000c00  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 000c10  60e0 6f0a c466 c834 57e1 7d95 78ec 9c44  `.o..f.4W.}.x..D
+ 000c20  6b0f 3df7 2358 79ef b91a c3cf 7dc8 19aa  k.=.#Xy.....}...
+ 000c30  460e 08f0 ac46 6c83 457e 17d9 578e c9c4  F....Fl.E~..W...
+ 000c40  46b0 f3df 7235 879e fb91 ac3c f7dc 819a  F...r5.....<....
+ 000c50  a460 e0af 0ac4 66c8 3457 e17d 9578 ec9c  .`....f.4W.}.x..
+ 000c60  446b 0f3d f723 5879 efb9 1ac3 cf7d c819  Dk.=.#Xy.....}..
+ 000c70  aa46 0e0c f0ac 466c 8345 7e17 d957 8ec9  .F....Fl.E~..W..
+ 000c80  c446 b0f3 df72 3587 9efb 91ac 3cf7 dc81  .F...r5.....<...
+ 000c90  9aa4 60e0 ef0a c466 c834 57e1 7d95 78ec  ..`....f.4W.}.x.
+ 000ca0  9c44 6b0f 3df7 2358 79ef b91a c3cf 7dc8  .Dk.=.#Xy.....}.
+ 000cb0  19aa 4610 0000 7856 2336 41a2 bf0b ecab  ..F...xV#6A.....
+ 000cc0  c764 e223 5879 efb9 1ac3 cf7d c8d6 1e7b  .d.#Xy.....}...{
+ 000cd0  ee40 cd52 3080 008f 0ac4 66c8 3457 e17d  .@.R0.....f.4W.}
+ 000ce0  9578 ec9c 446b 0f3d f723 5879 efb9 1ac3  .x..Dk.=.#Xy....
+ 000cf0  cf7d c819 aa46 1000 15e1 588c d906 8afc  .}...F....X.....
+ 000d00  2fb2 af1d 9388 8d61 e7be e46b 0f3d f723  /......a...k.=.#
+ 000d10  5879 efb9 0335 48c2 0000 5e15 88cd 9068  Xy...5H...^....h
+ 000d20  afc2 fb2a f1d9 3888 d61e 7bee 46b0 f3df  ...*..8...{.F...
+ 000d30  7235 879e fb90 3354 8c20 0009 e158 8cd9  r5....3T. ...X..
+ 000d40  068a fc2f b2af 1d93 888d 61e7 bee4 6b0f  .../......a...k.
+ 000d50  3df7 2358 79ef b903 3548 c200 00de 1588  =.#Xy...5H......
+ 000d60  cd90 68af c2fb 2af1 d938 88d6 1e7b ee46  ..h...*..8...{.F
+ 000d70  b0f3 df72 3587 9efb 9033 548c 2000 11e1  ...r5....3T. ...
+ 000d80  588c d906 8afc 2fb2 af1d 9388 8d61 e7be  X...../......a..
+ 000d90  e46b 0f3d f723 5879 efb9 0335 48c2 0001  .k.=.#Xy...5H...
+ 000da0  5e15 88cd 9068 afc2 fb2a f1d9 3888 d61e  ^....h...*..8...
+ 000db0  7bee 46b0 f3df 7235 879e fb90 3354 8c20  {.F...r5....3T. 
+ 000dc0  0019 e158 8cd9 068a fc2f b2af 1d93 888d  ...X...../......
+ 000dd0  61e7 bee4 6b0f 3df7 2358 79ef b903 3548  a...k.=.#Xy...5H
+ 000de0  c200 01de 1588 cd90 68af c2fb 2af1 d938  ........h...*..8
+ 000df0  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000e00  548c 2040 03c2 b119 b20d 15f8 5f65 5e3b  T. @........_e^;
+ 000e10  2711 1ac3 cf7d c8d6 1e7b ee46 b0f3 df72  '....}...{.F...r
+ 000e20  066a 9184 0811 e158 8cd9 068a fc2f b2af  .j.....X...../..
+ 000e30  1d93 888d 61e7 bee4 6b0f 3df7 2358 79ef  ....a...k.=.#Xy.
+ 000e40  b903 3548 c204 0af0 ac46 6c83 457e 17d9  ..5H.....Fl.E~..
+ 000e50  578e c9c4 46b0 f3df 7235 879e fb91 ac3c  W...F...r5.....<
+ 000e60  f7dc 819a a461 0200 bc2b 119b 20d1 5f85  .....a...+.. ._.
+ 000e70  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000e80  0f3d f720 66a9 1840 804f 0ac4 66c8 3457  .=. f..@.O..f.4W
+ 000e90  e17d 9578 ec9c 446b 0f3d f723 5879 efb9  .}.x..Dk.=.#Xy..
+ 000ea0  1ac3 cf7d c819 aa46 1020 1bc2 b119 b20d  ...}...F. ......
+ 000eb0  15f8 5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b  .._e^;'....}...{
+ 000ec0  ee46 b0f3 df72 066a 9184 0808 f0ac 466c  .F...r.j......Fl
+ 000ed0  8345 7e17 d957 8ec9 c446 b0f3 df72 3587  .E~..W...F...r5.
+ 000ee0  9efb 91ac 3cf7 dc81 9aa4 6102 02bc 2b11  ....<.....a...+.
+ 000ef0  9b20 d15f 85f6 55e3 b271 11ac 3cf7 dc8d  . ._..U..q..<...
+ 000f00  61e7 bee4 6b0f 3df7 2066 a918 4080 cf0a  a...k.=. f..@...
+ 000f10  c466 c834 57e1 7d95 78ec 9c44 6b0f 3df7  .f.4W.}.x..Dk.=.
+ 000f20  2358 79ef b91a c3cf 7dc8 19aa 4610 203b  #Xy.....}...F. ;
+ 000f30  c2b1 19b2 0d15 f85f 655e 3b27 111a c3cf  ......._e^;'....
+ 000f40  7dc8 d61e 7bee 46b0 f3df 7206 01         }...{.F...r..
+== truncated
+step 0 /usr/bin/pack: exit=0
+ /usr/bin/pack: t.in: 51.7% Compression
+step 1 sh: exit=0
+step 2 pcat: exit=1
+ -- stderr
+ pcat: c.z: unpacking error
+file 644 c.z
+ 000000  1f1e 0000 1fa7 0900 0005 0202 0902 0700  ................
+ 000010  2065 696f 746e 726c 700a 6166 6768 6d73   eiotnrlp.afghms
+ 000020  7778 3132 3334 3536 3738 3930 3548 c23c  wx12345678905H.<
+ 000030  2b11 9b20 d15f 85f6 55e3 b271 11ac 3cf7  +.. ._..U..q..<.
+ 000040  dc8d 61e7 bee4 6b0f 3df7 2066 a918 5785  ..a...k.=. f..W.
+ 000050  6233 641a 2bf0 beca bc76 4e22 3587 9efb  b3d.+....vN"5...
+ 000060  91ac 3cf7                                ..<.
+file 644 t.in.z
+ 000000  1f1e 0000 1fa7 0900 0005 0202 0902 0700  ................
+ 000010  2065 696f 746e 726c 700a 6166 6768 6d73   eiotnrlp.afghms
+ 000020  7778 3132 3334 3536 3738 3930 3548 c23c  wx12345678905H.<
+ 000030  2b11 9b20 d15f 85f6 55e3 b271 11ac 3cf7  +.. ._..U..q..<.
+ 000040  dc8d 61e7 bee4 6b0f 3df7 2066 a918 5785  ..a...k.=. f..W.
+ 000050  6233 641a 2bf0 beca bc76 4e22 3587 9efb  b3d.+....vN"5...
+ 000060  91ac 3cf7 dc8d 61e7 bee4 0cd5 2301 7856  ..<...a.....#.xV
+ 000070  2336 41a2 bf0b ecab c764 e223 5879 efb9  #6A......d.#Xy..
+ 000080  1ac3 cf7d c8d6 1e7b ee40 cd52 3027 8562  ...}...{.@.R0'.b
+ 000090  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 0000a0  ac3c f7dc 8d61 e7be e40c d523 0378 5623  .<...a.....#.xV#
+ 0000b0  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 0000c0  c3cf 7dc8 d61e 7bee 40cd 5230 4785 6233  ..}...{.@.R0G.b3
+ 0000d0  641a 2bf0 beca bc76 4e22 3587 9efb 91ac  d.+....vN"5.....
+ 0000e0  3cf7 dc8d 61e7 bee4 0cd5 2305 7856 2336  <...a.....#.xV#6
+ 0000f0  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000100  cf7d c8d6 1e7b ee40 cd52 3067 8562 3364  .}...{.@.R0g.b3d
+ 000110  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000120  f7dc 8d61 e7be e40c d523 0778 5623 3641  ...a.....#.xV#6A
+ 000130  a2bf 0bec abc7 64e2 2358 79ef b91a c3cf  ......d.#Xy.....
+ 000140  7dc8 d61e 7bee 40cd 5230 8007 8562 3364  }...{.@.R0...b3d
+ 000150  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000160  f7dc 8d61 e7be e40c d523 0811 e158 8cd9  ...a.....#...X..
+ 000170  068a fc2f b2af 1d93 888d 61e7 bee4 6b0f  .../......a...k.
+ 000180  3df7 2358 79ef b903 3548 c205 7856 2336  =.#Xy...5H..xV#6
+ 000190  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 0001a0  cf7d c8d6 1e7b ee40 cd52 3080 2f0a c466  .}...{.@.R0./..f
+ 0001b0  c834 57e1 7d95 78ec 9c44 6b0f 3df7 2358  .4W.}.x..Dk.=.#X
+ 0001c0  79ef b91a c3cf 7dc8 19aa 4610 09e1 588c  y.....}...F...X.
+ 0001d0  d906 8afc 2fb2 af1d 9388 8d61 e7be e46b  ..../......a...k
+ 0001e0  0f3d f723 5879 efb9 0335 48c2 01bc 2b11  .=.#Xy...5H...+.
+ 0001f0  9b20 d15f 85f6 55e3 b271 11ac 3cf7 dc8d  . ._..U..q..<...
+ 000200  61e7 bee4 6b0f 3df7 2066 a918 4047 8562  a...k.=. f..@G.b
+ 000210  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 000220  ac3c f7dc 8d61 e7be e40c d523 080a f0ac  .<...a.....#....
+ 000230  466c 8345 7e17 d957 8ec9 c446 b0f3 df72  Fl.E~..W...F...r
+ 000240  3587 9efb 91ac 3cf7 dc81 9aa4 6101 9e15  5.....<.....a...
+ 000250  88cd 9068 afc2 fb2a f1d9 3888 d61e 7bee  ...h...*..8...{.
+ 000260  46b0 f3df 7235 879e fb90 3354 8c20 3bc2  F...r5....3T. ;.
+ 000270  b119 b20d 15f8 5f65 5e3b 2711 1ac3 cf7d  ......_e^;'....}
+ 000280  c8d6 1e7b ee46 b0f3 df72 066a 9185 003c  ...{.F...r.j...<
+ 000290  2b11 9b20 d15f 85f6 55e3 b271 11ac 3cf7  +.. ._..U..q..<.
+ 0002a0  dc8d 61e7 bee4 6b0f 3df7 2066 a918 508f  ..a...k.=. f..P.
+ 0002b0  0ac4 66c8 3457 e17d 9578 ec9c 446b 0f3d  ..f.4W.}.x..Dk.=
+ 0002c0  f723 5879 efb9 1ac3 cf7d c819 aa46 142b  .#Xy.....}...F.+
+ 0002d0  c2b1 19b2 0d15 f85f 655e 3b27 111a c3cf  ......._e^;'....
+ 0002e0  7dc8 d61e 7bee 46b0 f3df 7206 6a91 8501  }...{.F...r.j...
+ 0002f0  7856 2336 41a2 bf0b ecab c764 e223 5879  xV#6A......d.#Xy
+ 000300  efb9 1ac3 cf7d c8d6 1e7b ee40 cd52 30a0  .....}...{.@.R0.
+ 000310  4f0a c466 c834 57e1 7d95 78ec 9c44 6b0f  O..f.4W.}.x..Dk.
+ 000320  3df7 2358 79ef b91a c3cf 7dc8 19aa 4614  =.#Xy.....}...F.
+ 000330  0de1 588c d906 8afc 2fb2 af1d 9388 8d61  ..X...../......a
+ 000340  e7be e46b 0f3d f723 5879 efb9 0335 48c2  ...k.=.#Xy...5H.
+ 000350  823c 2b11 9b20 d15f 85f6 55e3 b271 11ac  .<+.. ._..U..q..
+ 000360  3cf7 dc8d 61e7 bee4 6b0f 3df7 2066 a918  <...a...k.=. f..
+ 000370  5057 8562 3364 1a2b f0be cabc 764e 2235  PW.b3d.+....vN"5
+ 000380  879e fb91 ac3c f7dc 8d61 e7be e40c d523  .....<...a.....#
+ 000390  0a0c f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 0003a0  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 0003b0  6141 de15 88cd 9068 afc2 fb2a f1d9 3888  aA.....h...*..8.
+ 0003c0  d61e 7bee 46b0 f3df 7235 879e fb90 3354  ..{.F...r5....3T
+ 0003d0  8c04 00f0 ac46 6c83 457e 17d9 578e c9c4  .....Fl.E~..W...
+ 0003e0  46b0 f3df 7235 879e fb91 ac3c f7dc 819a  F...r5.....<....
+ 0003f0  a460 211e 1588 cd90 68af c2fb 2af1 d938  .`!.....h...*..8
+ 000400  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000410  548c 042b c2b1 19b2 0d15 f85f 655e 3b27  T..+......._e^;'
+ 000420  111a c3cf 7dc8 d61e 7bee 46b0 f3df 7206  ....}...{.F...r.
+ 000430  6a91 8080 bc2b 119b 20d1 5f85 f655 e3b2  j....+.. ._..U..
+ 000440  7111 ac3c f7dc 8d61 e7be e46b 0f3d f720  q..<...a...k.=. 
+ 000450  66a9 1808 13c2 b119 b20d 15f8 5f65 5e3b  f..........._e^;
+ 000460  2711 1ac3 cf7d c8d6 1e7b ee46 b0f3 df72  '....}...{.F...r
+ 000470  066a 9180 81bc 2b11 9b20 d15f 85f6 55e3  .j....+.. ._..U.
+ 000480  b271 11ac 3cf7 dc8d 61e7 bee4 6b0f 3df7  .q..<...a...k.=.
+ 000490  2066 a918 0823 c2b1 19b2 0d15 f85f 655e   f...#......._e^
+ 0004a0  3b27 111a c3cf 7dc8 d61e 7bee 46b0 f3df  ;'....}...{.F...
+ 0004b0  7206 6a91 8082 bc2b 119b 20d1 5f85 f655  r.j....+.. ._..U
+ 0004c0  e3b2 7111 ac3c f7dc 8d61 e7be e46b 0f3d  ..q..<...a...k.=
+ 0004d0  f720 66a9 1808 33c2 b119 b20d 15f8 5f65  . f...3......._e
+ 0004e0  5e3b 2711 1ac3 cf7d c8d6 1e7b ee46 b0f3  ^;'....}...{.F..
+ 0004f0  df72 066a 9180 83bc 2b11 9b20 d15f 85f6  .r.j....+.. ._..
+ 000500  55e3 b271 11ac 3cf7 dc8d 61e7 bee4 6b0f  U..q..<...a...k.
+ 000510  3df7 2066 a918 1001 e158 8cd9 068a fc2f  =. f.....X...../
+ 000520  b2af 1d93 888d 61e7 bee4 6b0f 3df7 2358  ......a...k.=.#X
+ 000530  79ef b903 3548 c082 3c2b 119b 20d1 5f85  y...5H..<+.. ._.
+ 000540  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000550  0f3d f720 66a9 1810 5785 6233 641a 2bf0  .=. f...W.b3d.+.
+ 000560  beca bc76 4e22 3587 9efb 91ac 3cf7 dc8d  ...vN"5.....<...
+ 000570  61e7 bee4 0cd5 2302 0178 5623 3641 a2bf  a.....#..xV#6A..
+ 000580  0bec abc7 64e2 2358 79ef b91a c3cf 7dc8  ....d.#Xy.....}.
+ 000590  d61e 7bee 40cd 5230 2027 8562 3364 1a2b  ..{.@.R0 '.b3d.+
+ 0005a0  f0be cabc 764e 2235 879e fb91 ac3c f7dc  ....vN"5.....<..
+ 0005b0  8d61 e7be e40c d523 0203 7856 2336 41a2  .a.....#..xV#6A.
+ 0005c0  bf0b ecab c764 e223 5879 efb9 1ac3 cf7d  .....d.#Xy.....}
+ 0005d0  c8d6 1e7b ee40 cd52 3020 4785 6233 641a  ...{.@.R0 G.b3d.
+ 0005e0  2bf0 beca bc76 4e22 3587 9efb 91ac 3cf7  +....vN"5.....<.
+ 0005f0  dc8d 61e7 bee4 0cd5 2302 0578 5623 3641  ..a.....#..xV#6A
+ 000600  a2bf 0bec abc7 64e2 2358 79ef b91a c3cf  ......d.#Xy.....
+ 000610  7dc8 d61e 7bee 40cd 5230 2067 8562 3364  }...{.@.R0 g.b3d
+ 000620  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000630  f7dc 8d61 e7be e40c d523 0207 7856 2336  ...a.....#..xV#6
+ 000640  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000650  cf7d c8d6 1e7b ee40 cd52 3030 03c2 b119  .}...{.@.R00....
+ 000660  b20d 15f8 5f65 5e3b 2711 1ac3 cf7d c8d6  ...._e^;'....}..
+ 000670  1e7b ee46 b0f3 df72 066a 9181 8478 5623  .{.F...r.j...xV#
+ 000680  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 000690  c3cf 7dc8 d61e 7bee 40cd 5230 30af 0ac4  ..}...{.@.R00...
+ 0006a0  66c8 3457 e17d 9578 ec9c 446b 0f3d f723  f.4W.}.x..Dk.=.#
+ 0006b0  5879 efb9 1ac3 cf7d c819 aa46 0602 f0ac  Xy.....}...F....
+ 0006c0  466c 8345 7e17 d957 8ec9 c446 b0f3 df72  Fl.E~..W...F...r
+ 0006d0  3587 9efb 91ac 3cf7 dc81 9aa4 6060 4f0a  5.....<.....``O.
+ 0006e0  c466 c834 57e1 7d95 78ec 9c44 6b0f 3df7  .f.4W.}.x..Dk.=.
+ 0006f0  2358 79ef b91a c3cf 7dc8 19aa 4606 06f0  #Xy.....}...F...
+ 000700  ac46 6c83 457e 17d9 578e c9c4 46b0 f3df  .Fl.E~..W...F...
+ 000710  7235 879e fb91 ac3c f7dc 819a a460 608f  r5.....<.....``.
+ 000720  0ac4 66c8 3457 e17d 9578 ec9c 446b 0f3d  ..f.4W.}.x..Dk.=
+ 000730  f723 5879 efb9 1ac3 cf7d c819 aa46 060a  .#Xy.....}...F..
+ 000740  f0ac 466c 8345 7e17 d957 8ec9 c446 b0f3  ..Fl.E~..W...F..
+ 000750  df72 3587 9efb 91ac 3cf7 dc81 9aa4 6060  .r5.....<.....``
+ 000760  cf0a c466 c834 57e1 7d95 78ec 9c44 6b0f  ...f.4W.}.x..Dk.
+ 000770  3df7 2358 79ef b91a c3cf 7dc8 19aa 4606  =.#Xy.....}...F.
+ 000780  0ef0 ac46 6c83 457e 17d9 578e c9c4 46b0  ...Fl.E~..W...F.
+ 000790  f3df 7235 879e fb91 ac3c f7dc 819a a460  ..r5.....<.....`
+ 0007a0  8007 8562 3364 1a2b f0be cabc 764e 2235  ...b3d.+....vN"5
+ 0007b0  879e fb91 ac3c f7dc 8d61 e7be e40c d523  .....<...a.....#
+ 0007c0  0408 f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 0007d0  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 0007e0  6081 5e15 88cd 9068 afc2 fb2a f1d9 3888  `.^....h...*..8.
+ 0007f0  d61e 7bee 46b0 f3df 7235 879e fb90 3354  ..{.F...r5....3T
+ 000800  8c10 05e1 588c d906 8afc 2fb2 af1d 9388  ....X...../.....
+ 000810  8d61 e7be e46b 0f3d f723 5879 efb9 0335  .a...k.=.#Xy...5
+ 000820  48c1 009e 1588 cd90 68af c2fb 2af1 d938  H.......h...*..8
+ 000830  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000840  548c 100d e158 8cd9 068a fc2f b2af 1d93  T....X...../....
+ 000850  888d 61e7 bee4 6b0f 3df7 2358 79ef b903  ..a...k.=.#Xy...
+ 000860  3548 c101 1e15 88cd 9068 afc2 fb2a f1d9  5H.......h...*..
+ 000870  3888 d61e 7bee 46b0 f3df 7235 879e fb90  8...{.F...r5....
+ 000880  3354 8c10 15e1 588c d906 8afc 2fb2 af1d  3T....X...../...
+ 000890  9388 8d61 e7be e46b 0f3d f723 5879 efb9  ...a...k.=.#Xy..
+ 0008a0  0335 48c1 019e 1588 cd90 68af c2fb 2af1  .5H.......h...*.
+ 0008b0  d938 88d6 1e7b ee46 b0f3 df72 3587 9efb  .8...{.F...r5...
+ 0008c0  9033 548c 101d e158 8cd9 068a fc2f b2af  .3T....X...../..
+ 0008d0  1d93 888d 61e7 bee4 6b0f 3df7 2358 79ef  ....a...k.=.#Xy.
+ 0008e0  b903 3548 c140 0f0a c466 c834 57e1 7d95  ..5H.@...f.4W.}.
+ 0008f0  78ec 9c44 6b0f 3df7 2358 79ef b91a c3cf  x..Dk.=.#Xy.....
+ 000900  7dc8 19aa 460a 11e1 588c d906 8afc 2fb2  }...F...X...../.
+ 000910  af1d 9388 8d61 e7be e46b 0f3d f723 5879  .....a...k.=.#Xy
+ 000920  efb9 0335 48c1 42bc 2b11 9b20 d15f 85f6  ...5H.B.+.. ._..
+ 000930  55e3 b271 11ac 3cf7 dc8d 61e7 bee4 6b0f  U..q..<...a...k.
+ 000940  3df7 2066 a918 280b c2b1 19b2 0d15 f85f  =. f..(........_
+ 000950  655e 3b27 111a c3cf 7dc8 d61e 7bee 46b0  e^;'....}...{.F.
+ 000960  f3df 7206 6a91 8281 3c2b 119b 20d1 5f85  ..r.j...<+.. ._.
+ 000970  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000980  0f3d f720 66a9 1828 1bc2 b119 b20d 15f8  .=. f..(........
+ 000990  5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b ee46  _e^;'....}...{.F
+ 0009a0  b0f3 df72 066a 9182 823c 2b11 9b20 d15f  ...r.j...<+.. ._
+ 0009b0  85f6 55e3 b271 11ac 3cf7 dc8d 61e7 bee4  ..U..q..<...a...
+ 0009c0  6b0f 3df7 2066 a918 282b c2b1 19b2 0d15  k.=. f..(+......
+ 0009d0  f85f 655e 3b27 111a c3cf 7dc8 d61e 7bee  ._e^;'....}...{.
+ 0009e0  46b0 f3df 7206 6a91 8283 3c2b 119b 20d1  F...r.j...<+.. .
+ 0009f0  5f85 f655 e3b2 7111 ac3c f7dc 8d61 e7be  _..U..q..<...a..
+ 000a00  e46b 0f3d f720 66a9 1828 3bc2 b119 b20d  .k.=. f..(;.....
+ 000a10  15f8 5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b  .._e^;'....}...{
+ 000a20  ee46 b0f3 df72 066a 9183 001e 1588 cd90  .F...r.j........
+ 000a30  68af c2fb 2af1 d938 88d6 1e7b ee46 b0f3  h...*..8...{.F..
+ 000a40  df72 3587 9efb 9033 548c 1823 c2b1 19b2  .r5....3T..#....
+ 000a50  0d15 f85f 655e 3b27 111a c3cf 7dc8 d61e  ..._e^;'....}...
+ 000a60  7bee 46b0 f3df 7206 6a91 8305 7856 2336  {.F...r.j...xV#6
+ 000a70  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000a80  cf7d c8d6 1e7b ee40 cd52 3060 1785 6233  .}...{.@.R0`..b3
+ 000a90  641a 2bf0 beca bc76 4e22 3587 9efb 91ac  d.+....vN"5.....
+ 000aa0  3cf7 dc8d 61e7 bee4 0cd5 2306 0278 5623  <...a.....#..xV#
+ 000ab0  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 000ac0  c3cf 7dc8 d61e 7bee 40cd 5230 6037 8562  ..}...{.@.R0`7.b
+ 000ad0  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 000ae0  ac3c f7dc 8d61 e7be e40c d523 0604 7856  .<...a.....#..xV
+ 000af0  2336 41a2 bf0b ecab c764 e223 5879 efb9  #6A......d.#Xy..
+ 000b00  1ac3 cf7d c8d6 1e7b ee40 cd52 3060 5785  ...}...{.@.R0`W.
+ 000b10  6233 641a 2bf0 beca bc76 4e22 3587 9efb  b3d.+....vN"5...
+ 000b20  91ac 3cf7 dc8d 61e7 bee4 0cd5 2306 0678  ..<...a.....#..x
+ 000b30  5623 3641 a2bf 0bec abc7 64e2 2358 79ef  V#6A......d.#Xy.
+ 000b40  b91a c3cf 7dc8 d61e 7bee 40cd 5230 6077  ....}...{.@.R0`w
+ 000b50  8562 3364 1a2b f0be cabc 764e 2235 879e  .b3d.+....vN"5..
+ 000b60  fb91 ac3c f7dc 8d61 e7be e40c d523 0700  ...<...a.....#..
+ 000b70  3c2b 119b 20d1 5f85 f655 e3b2 7111 ac3c  <+.. ._..U..q..<
+ 000b80  f7dc 8d61 e7be e46b 0f3d f720 66a9 1838  ...a...k.=. f..8
+ 000b90  4785 6233 641a 2bf0 beca bc76 4e22 3587  G.b3d.+....vN"5.
+ 000ba0  9efb 91ac 3cf7 dc8d 61e7 bee4 0cd5 2307  ....<...a.....#.
+ 000bb0  0af0 ac46 6c83 457e 17d9 578e c9c4 46b0  ...Fl.E~..W...F.
+ 000bc0  f3df 7235 879e fb91 ac3c f7dc 819a a460  ..r5.....<.....`
+ 000bd0  e02f 0ac4 66c8 3457 e17d 9578 ec9c 446b  ./..f.4W.}.x..Dk
+ 000be0  0f3d f723 5879 efb9 1ac3 cf7d c819 aa46  .=.#Xy.....}...F
+ 000bf0  0e04 f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 000c00  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 000c10  60e0 6f0a c466 c834 57e1 7d95 78ec 9c44  `.o..f.4W.}.x..D
+ 000c20  6b0f 3df7 2358 79ef b91a c3cf 7dc8 19aa  k.=.#Xy.....}...
+ 000c30  460e 08f0 ac46 6c83 457e 17d9 578e c9c4  F....Fl.E~..W...
+ 000c40  46b0 f3df 7235 879e fb91 ac3c f7dc 819a  F...r5.....<....
+ 000c50  a460 e0af 0ac4 66c8 3457 e17d 9578 ec9c  .`....f.4W.}.x..
+ 000c60  446b 0f3d f723 5879 efb9 1ac3 cf7d c819  Dk.=.#Xy.....}..
+ 000c70  aa46 0e0c f0ac 466c 8345 7e17 d957 8ec9  .F....Fl.E~..W..
+ 000c80  c446 b0f3 df72 3587 9efb 91ac 3cf7 dc81  .F...r5.....<...
+ 000c90  9aa4 60e0 ef0a c466 c834 57e1 7d95 78ec  ..`....f.4W.}.x.
+ 000ca0  9c44 6b0f 3df7 2358 79ef b91a c3cf 7dc8  .Dk.=.#Xy.....}.
+ 000cb0  19aa 4610 0000 7856 2336 41a2 bf0b ecab  ..F...xV#6A.....
+ 000cc0  c764 e223 5879 efb9 1ac3 cf7d c8d6 1e7b  .d.#Xy.....}...{
+ 000cd0  ee40 cd52 3080 008f 0ac4 66c8 3457 e17d  .@.R0.....f.4W.}
+ 000ce0  9578 ec9c 446b 0f3d f723 5879 efb9 1ac3  .x..Dk.=.#Xy....
+ 000cf0  cf7d c819 aa46 1000 15e1 588c d906 8afc  .}...F....X.....
+ 000d00  2fb2 af1d 9388 8d61 e7be e46b 0f3d f723  /......a...k.=.#
+ 000d10  5879 efb9 0335 48c2 0000 5e15 88cd 9068  Xy...5H...^....h
+ 000d20  afc2 fb2a f1d9 3888 d61e 7bee 46b0 f3df  ...*..8...{.F...
+ 000d30  7235 879e fb90 3354 8c20 0009 e158 8cd9  r5....3T. ...X..
+ 000d40  068a fc2f b2af 1d93 888d 61e7 bee4 6b0f  .../......a...k.
+ 000d50  3df7 2358 79ef b903 3548 c200 00de 1588  =.#Xy...5H......
+ 000d60  cd90 68af c2fb 2af1 d938 88d6 1e7b ee46  ..h...*..8...{.F
+ 000d70  b0f3 df72 3587 9efb 9033 548c 2000 11e1  ...r5....3T. ...
+ 000d80  588c d906 8afc 2fb2 af1d 9388 8d61 e7be  X...../......a..
+ 000d90  e46b 0f3d f723 5879 efb9 0335 48c2 0001  .k.=.#Xy...5H...
+ 000da0  5e15 88cd 9068 afc2 fb2a f1d9 3888 d61e  ^....h...*..8...
+ 000db0  7bee 46b0 f3df 7235 879e fb90 3354 8c20  {.F...r5....3T. 
+ 000dc0  0019 e158 8cd9 068a fc2f b2af 1d93 888d  ...X...../......
+ 000dd0  61e7 bee4 6b0f 3df7 2358 79ef b903 3548  a...k.=.#Xy...5H
+ 000de0  c200 01de 1588 cd90 68af c2fb 2af1 d938  ........h...*..8
+ 000df0  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000e00  548c 2040 03c2 b119 b20d 15f8 5f65 5e3b  T. @........_e^;
+ 000e10  2711 1ac3 cf7d c8d6 1e7b ee46 b0f3 df72  '....}...{.F...r
+ 000e20  066a 9184 0811 e158 8cd9 068a fc2f b2af  .j.....X...../..
+ 000e30  1d93 888d 61e7 bee4 6b0f 3df7 2358 79ef  ....a...k.=.#Xy.
+ 000e40  b903 3548 c204 0af0 ac46 6c83 457e 17d9  ..5H.....Fl.E~..
+ 000e50  578e c9c4 46b0 f3df 7235 879e fb91 ac3c  W...F...r5.....<
+ 000e60  f7dc 819a a461 0200 bc2b 119b 20d1 5f85  .....a...+.. ._.
+ 000e70  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000e80  0f3d f720 66a9 1840 804f 0ac4 66c8 3457  .=. f..@.O..f.4W
+ 000e90  e17d 9578 ec9c 446b 0f3d f723 5879 efb9  .}.x..Dk.=.#Xy..
+ 000ea0  1ac3 cf7d c819 aa46 1020 1bc2 b119 b20d  ...}...F. ......
+ 000eb0  15f8 5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b  .._e^;'....}...{
+ 000ec0  ee46 b0f3 df72 066a 9184 0808 f0ac 466c  .F...r.j......Fl
+ 000ed0  8345 7e17 d957 8ec9 c446 b0f3 df72 3587  .E~..W...F...r5.
+ 000ee0  9efb 91ac 3cf7 dc81 9aa4 6102 02bc 2b11  ....<.....a...+.
+ 000ef0  9b20 d15f 85f6 55e3 b271 11ac 3cf7 dc8d  . ._..U..q..<...
+ 000f00  61e7 bee4 6b0f 3df7 2066 a918 4080 cf0a  a...k.=. f..@...
+ 000f10  c466 c834 57e1 7d95 78ec 9c44 6b0f 3df7  .f.4W.}.x..Dk.=.
+ 000f20  2358 79ef b91a c3cf 7dc8 19aa 4610 203b  #Xy.....}...F. ;
+ 000f30  c2b1 19b2 0d15 f85f 655e 3b27 111a c3cf  ......._e^;'....
+ 000f40  7dc8 d61e 7bee 46b0 f3df 7206 01         }...{.F...r..
+== two-files
+step 0 /usr/bin/pack: exit=0
+ /usr/bin/pack: t.in: 51.7% Compression
+ /usr/bin/pack: b.in: 51.7% Compression
+step 1 pcat: exit=0
+ line 1 of a longer text with some repetition repetition repetition
+ line 2 of a longer text with some repetition repetition repetition
+ line 3 of a longer text with some repetition repetition repetition
+ line 4 of a longer text with some repetition repetition repetition
+ line 5 of a longer text with some repetition repetition repetition
+ line 6 of a longer text with some repetition repetition repetition
+ line 7 of a longer text with some repetition repetition repetition
+ line 8 of a longer text with some repetition repetition repetition
+ line 9 of a longer text with some repetition repetition repetition
+ line 10 of a longer text with some repetition repetition repetition
+ line 11 of a longer text with some repetition repetition repetition
+ line 12 of a longer text with some repetition repetition repetition
+ line 13 of a longer text with some repetition repetition repetition
+ line 14 of a longer text with some repetition repetition repetition
+ line 15 of a longer text with some repetition repetition repetition
+ line 16 of a longer text with some repetition repetition repetition
+ line 17 of a longer text with some repetition repetition repetition
+ line 18 of a longer text with some repetition repetition repetition
+ line 19 of a longer text with some repetition repetition repetition
+ line 20 of a longer text with some repetition repetition repetition
+ line 21 of a longer text with some repetition repetition repetition
+ line 22 of a longer text with some repetition repetition repetition
+ line 23 of a longer text with some repetition repetition repetition
+ line 24 of a longer text with some repetition repetition repetition
+ line 25 of a longer text with some repetition repetition repetition
+ line 26 of a longer text with some repetition repetition repetition
+ line 27 of a longer text with some repetition repetition repetition
+ line 28 of a longer text with some repetition repetition repetition
+ line 29 of a longer text with some repetition repetition repetition
+ line 30 of a longer text with some repetition repetition repetition
+ line 31 of a longer text with some repetition repetition repetition
+ line 32 of a longer text with some repetition repetition repetition
+ line 33 of a longer text with some repetition repetition repetition
+ line 34 of a longer text with some repetition repetition repetition
+ line 35 of a longer text with some repetition repetition repetition
+ line 36 of a longer text with some repetition repetition repetition
+ line 37 of a longer text with some repetition repetition repetition
+ line 38 of a longer text with some repetition repetition repetition
+ line 39 of a longer text with some repetition repetition repetition
+ line 40 of a longer text with some repetition repetition repetition
+ line 41 of a longer text with some repetition repetition repetition
+ line 42 of a longer text with some repetition repetition repetition
+ line 43 of a longer text with some repetition repetition repetition
+ line 44 of a longer text with some repetition repetition repetition
+ line 45 of a longer text with some repetition repetition repetition
+ line 46 of a longer text with some repetition repetition repetition
+ line 47 of a longer text with some repetition repetition repetition
+ line 48 of a longer text with some repetition repetition repetition
+ line 49 of a longer text with some repetition repetition repetition
+ line 50 of a longer text with some repetition repetition repetition
+ line 51 of a longer text with some repetition repetition repetition
+ line 52 of a longer text with some repetition repetition repetition
+ line 53 of a longer text with some repetition repetition repetition
+ line 54 of a longer text with some repetition repetition repetition
+ line 55 of a longer text with some repetition repetition repetition
+ line 56 of a longer text with some repetition repetition repetition
+ line 57 of a longer text with some repetition repetition repetition
+ line 58 of a longer text with some repetition repetition repetition
+ line 59 of a longer text with some repetition repetition repetition
+ line 60 of a longer text with some repetition repetition repetition
+ line 61 of a longer text with some repetition repetition repetition
+ line 62 of a longer text with some repetition repetition repetition
+ line 63 of a longer text with some repetition repetition repetition
+ line 64 of a longer text with some repetition repetition repetition
+ line 65 of a longer text with some repetition repetition repetition
+ line 66 of a longer text with some repetition repetition repetition
+ line 67 of a longer text with some repetition repetition repetition
+ line 68 of a longer text with some repetition repetition repetition
+ line 69 of a longer text with some repetition repetition repetition
+ line 70 of a longer text with some repetition repetition repetition
+ line 71 of a longer text with some repetition repetition repetition
+ line 72 of a longer text with some repetition repetition repetition
+ line 73 of a longer text with some repetition repetition repetition
+ line 74 of a longer text with some repetition repetition repetition
+ line 75 of a longer text with some repetition repetition repetition
+ line 76 of a longer text with some repetition repetition repetition
+ line 77 of a longer text with some repetition repetition repetition
+ line 78 of a longer text with some repetition repetition repetition
+ line 79 of a longer text with some repetition repetition repetition
+ line 80 of a longer text with some repetition repetition repetition
+ line 81 of a longer text with some repetition repetition repetition
+ line 82 of a longer text with some repetition repetition repetition
+ line 83 of a longer text with some repetition repetition repetition
+ line 84 of a longer text with some repetition repetition repetition
+ line 85 of a longer text with some repetition repetition repetition
+ line 86 of a longer text with some repetition repetition repetition
+ line 87 of a longer text with some repetition repetition repetition
+ line 88 of a longer text with some repetition repetition repetition
+ line 89 of a longer text with some repetition repetition repetition
+ line 90 of a longer text with some repetition repetition repetition
+ line 91 of a longer text with some repetition repetition repetition
+ line 92 of a longer text with some repetition repetition repetition
+ line 93 of a longer text with some repetition repetition repetition
+ line 94 of a longer text with some repetition repetition repetition
+ line 95 of a longer text with some repetition repetition repetition
+ line 96 of a longer text with some repetition repetition repetition
+ line 97 of a longer text with some repetition repetition repetition
+ line 98 of a longer text with some repetition repetition repetition
+ line 99 of a longer text with some repetition repetition repetition
+ line 100 of a longer text with some repetition repetition repetition
+ line 101 of a longer text with some repetition repetition repetition
+ line 102 of a longer text with some repetition repetition repetition
+ line 103 of a longer text with some repetition repetition repetition
+ line 104 of a longer text with some repetition repetition repetition
+ line 105 of a longer text with some repetition repetition repetition
+ line 106 of a longer text with some repetition repetition repetition
+ line 107 of a longer text with some repetition repetition repetition
+ line 108 of a longer text with some repetition repetition repetition
+ line 109 of a longer text with some repetition repetition repetition
+ line 110 of a longer text with some repetition repetition repetition
+ line 111 of a longer text with some repetition repetition repetition
+ line 112 of a longer text with some repetition repetition repetition
+ line 113 of a longer text with some repetition repetition repetition
+ line 114 of a longer text with some repetition repetition repetition
+ line 115 of a longer text with some repetition repetition repetition
+ line 116 of a longer text with some repetition repetition repetition
+ line 117 of a longer text with some repetition repetition repetition
+ line 118 of a longer text with some repetition repetition repetition
+ line 119 of a longer text with some repetition repetition repetition
+\ 119 lines more, as the 119 above over and over
+ more more more more more more more more more more more more more more
+file 644 b.in.z
+ 000000  1f1e 0000 1fed 0900 0005 0202 0902 0700  ................
+ 000010  2065 696f 746e 726c 700a 6166 6768 6d73   eiotnrlp.afghms
+ 000020  7778 3132 3334 3536 3738 3930 3548 c23c  wx12345678905H.<
+ 000030  2b11 9b20 d15f 85f6 55e3 b271 11ac 3cf7  +.. ._..U..q..<.
+ 000040  dc8d 61e7 bee4 6b0f 3df7 2066 a918 5785  ..a...k.=. f..W.
+ 000050  6233 641a 2bf0 beca bc76 4e22 3587 9efb  b3d.+....vN"5...
+ 000060  91ac 3cf7 dc8d 61e7 bee4 0cd5 2301 7856  ..<...a.....#.xV
+ 000070  2336 41a2 bf0b ecab c764 e223 5879 efb9  #6A......d.#Xy..
+ 000080  1ac3 cf7d c8d6 1e7b ee40 cd52 3027 8562  ...}...{.@.R0'.b
+ 000090  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 0000a0  ac3c f7dc 8d61 e7be e40c d523 0378 5623  .<...a.....#.xV#
+ 0000b0  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 0000c0  c3cf 7dc8 d61e 7bee 40cd 5230 4785 6233  ..}...{.@.R0G.b3
+ 0000d0  641a 2bf0 beca bc76 4e22 3587 9efb 91ac  d.+....vN"5.....
+ 0000e0  3cf7 dc8d 61e7 bee4 0cd5 2305 7856 2336  <...a.....#.xV#6
+ 0000f0  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000100  cf7d c8d6 1e7b ee40 cd52 3067 8562 3364  .}...{.@.R0g.b3d
+ 000110  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000120  f7dc 8d61 e7be e40c d523 0778 5623 3641  ...a.....#.xV#6A
+ 000130  a2bf 0bec abc7 64e2 2358 79ef b91a c3cf  ......d.#Xy.....
+ 000140  7dc8 d61e 7bee 40cd 5230 8007 8562 3364  }...{.@.R0...b3d
+ 000150  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000160  f7dc 8d61 e7be e40c d523 0811 e158 8cd9  ...a.....#...X..
+ 000170  068a fc2f b2af 1d93 888d 61e7 bee4 6b0f  .../......a...k.
+ 000180  3df7 2358 79ef b903 3548 c205 7856 2336  =.#Xy...5H..xV#6
+ 000190  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 0001a0  cf7d c8d6 1e7b ee40 cd52 3080 2f0a c466  .}...{.@.R0./..f
+ 0001b0  c834 57e1 7d95 78ec 9c44 6b0f 3df7 2358  .4W.}.x..Dk.=.#X
+ 0001c0  79ef b91a c3cf 7dc8 19aa 4610 09e1 588c  y.....}...F...X.
+ 0001d0  d906 8afc 2fb2 af1d 9388 8d61 e7be e46b  ..../......a...k
+ 0001e0  0f3d f723 5879 efb9 0335 48c2 01bc 2b11  .=.#Xy...5H...+.
+ 0001f0  9b20 d15f 85f6 55e3 b271 11ac 3cf7 dc8d  . ._..U..q..<...
+ 000200  61e7 bee4 6b0f 3df7 2066 a918 4047 8562  a...k.=. f..@G.b
+ 000210  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 000220  ac3c f7dc 8d61 e7be e40c d523 080a f0ac  .<...a.....#....
+ 000230  466c 8345 7e17 d957 8ec9 c446 b0f3 df72  Fl.E~..W...F...r
+ 000240  3587 9efb 91ac 3cf7 dc81 9aa4 6101 9e15  5.....<.....a...
+ 000250  88cd 9068 afc2 fb2a f1d9 3888 d61e 7bee  ...h...*..8...{.
+ 000260  46b0 f3df 7235 879e fb90 3354 8c20 3bc2  F...r5....3T. ;.
+ 000270  b119 b20d 15f8 5f65 5e3b 2711 1ac3 cf7d  ......_e^;'....}
+ 000280  c8d6 1e7b ee46 b0f3 df72 066a 9185 003c  ...{.F...r.j...<
+ 000290  2b11 9b20 d15f 85f6 55e3 b271 11ac 3cf7  +.. ._..U..q..<.
+ 0002a0  dc8d 61e7 bee4 6b0f 3df7 2066 a918 508f  ..a...k.=. f..P.
+ 0002b0  0ac4 66c8 3457 e17d 9578 ec9c 446b 0f3d  ..f.4W.}.x..Dk.=
+ 0002c0  f723 5879 efb9 1ac3 cf7d c819 aa46 142b  .#Xy.....}...F.+
+ 0002d0  c2b1 19b2 0d15 f85f 655e 3b27 111a c3cf  ......._e^;'....
+ 0002e0  7dc8 d61e 7bee 46b0 f3df 7206 6a91 8501  }...{.F...r.j...
+ 0002f0  7856 2336 41a2 bf0b ecab c764 e223 5879  xV#6A......d.#Xy
+ 000300  efb9 1ac3 cf7d c8d6 1e7b ee40 cd52 30a0  .....}...{.@.R0.
+ 000310  4f0a c466 c834 57e1 7d95 78ec 9c44 6b0f  O..f.4W.}.x..Dk.
+ 000320  3df7 2358 79ef b91a c3cf 7dc8 19aa 4614  =.#Xy.....}...F.
+ 000330  0de1 588c d906 8afc 2fb2 af1d 9388 8d61  ..X...../......a
+ 000340  e7be e46b 0f3d f723 5879 efb9 0335 48c2  ...k.=.#Xy...5H.
+ 000350  823c 2b11 9b20 d15f 85f6 55e3 b271 11ac  .<+.. ._..U..q..
+ 000360  3cf7 dc8d 61e7 bee4 6b0f 3df7 2066 a918  <...a...k.=. f..
+ 000370  5057 8562 3364 1a2b f0be cabc 764e 2235  PW.b3d.+....vN"5
+ 000380  879e fb91 ac3c f7dc 8d61 e7be e40c d523  .....<...a.....#
+ 000390  0a0c f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 0003a0  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 0003b0  6141 de15 88cd 9068 afc2 fb2a f1d9 3888  aA.....h...*..8.
+ 0003c0  d61e 7bee 46b0 f3df 7235 879e fb90 3354  ..{.F...r5....3T
+ 0003d0  8c04 00f0 ac46 6c83 457e 17d9 578e c9c4  .....Fl.E~..W...
+ 0003e0  46b0 f3df 7235 879e fb91 ac3c f7dc 819a  F...r5.....<....
+ 0003f0  a460 211e 1588 cd90 68af c2fb 2af1 d938  .`!.....h...*..8
+ 000400  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000410  548c 042b c2b1 19b2 0d15 f85f 655e 3b27  T..+......._e^;'
+ 000420  111a c3cf 7dc8 d61e 7bee 46b0 f3df 7206  ....}...{.F...r.
+ 000430  6a91 8080 bc2b 119b 20d1 5f85 f655 e3b2  j....+.. ._..U..
+ 000440  7111 ac3c f7dc 8d61 e7be e46b 0f3d f720  q..<...a...k.=. 
+ 000450  66a9 1808 13c2 b119 b20d 15f8 5f65 5e3b  f..........._e^;
+ 000460  2711 1ac3 cf7d c8d6 1e7b ee46 b0f3 df72  '....}...{.F...r
+ 000470  066a 9180 81bc 2b11 9b20 d15f 85f6 55e3  .j....+.. ._..U.
+ 000480  b271 11ac 3cf7 dc8d 61e7 bee4 6b0f 3df7  .q..<...a...k.=.
+ 000490  2066 a918 0823 c2b1 19b2 0d15 f85f 655e   f...#......._e^
+ 0004a0  3b27 111a c3cf 7dc8 d61e 7bee 46b0 f3df  ;'....}...{.F...
+ 0004b0  7206 6a91 8082 bc2b 119b 20d1 5f85 f655  r.j....+.. ._..U
+ 0004c0  e3b2 7111 ac3c f7dc 8d61 e7be e46b 0f3d  ..q..<...a...k.=
+ 0004d0  f720 66a9 1808 33c2 b119 b20d 15f8 5f65  . f...3......._e
+ 0004e0  5e3b 2711 1ac3 cf7d c8d6 1e7b ee46 b0f3  ^;'....}...{.F..
+ 0004f0  df72 066a 9180 83bc 2b11 9b20 d15f 85f6  .r.j....+.. ._..
+ 000500  55e3 b271 11ac 3cf7 dc8d 61e7 bee4 6b0f  U..q..<...a...k.
+ 000510  3df7 2066 a918 1001 e158 8cd9 068a fc2f  =. f.....X...../
+ 000520  b2af 1d93 888d 61e7 bee4 6b0f 3df7 2358  ......a...k.=.#X
+ 000530  79ef b903 3548 c082 3c2b 119b 20d1 5f85  y...5H..<+.. ._.
+ 000540  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000550  0f3d f720 66a9 1810 5785 6233 641a 2bf0  .=. f...W.b3d.+.
+ 000560  beca bc76 4e22 3587 9efb 91ac 3cf7 dc8d  ...vN"5.....<...
+ 000570  61e7 bee4 0cd5 2302 0178 5623 3641 a2bf  a.....#..xV#6A..
+ 000580  0bec abc7 64e2 2358 79ef b91a c3cf 7dc8  ....d.#Xy.....}.
+ 000590  d61e 7bee 40cd 5230 2027 8562 3364 1a2b  ..{.@.R0 '.b3d.+
+ 0005a0  f0be cabc 764e 2235 879e fb91 ac3c f7dc  ....vN"5.....<..
+ 0005b0  8d61 e7be e40c d523 0203 7856 2336 41a2  .a.....#..xV#6A.
+ 0005c0  bf0b ecab c764 e223 5879 efb9 1ac3 cf7d  .....d.#Xy.....}
+ 0005d0  c8d6 1e7b ee40 cd52 3020 4785 6233 641a  ...{.@.R0 G.b3d.
+ 0005e0  2bf0 beca bc76 4e22 3587 9efb 91ac 3cf7  +....vN"5.....<.
+ 0005f0  dc8d 61e7 bee4 0cd5 2302 0578 5623 3641  ..a.....#..xV#6A
+ 000600  a2bf 0bec abc7 64e2 2358 79ef b91a c3cf  ......d.#Xy.....
+ 000610  7dc8 d61e 7bee 40cd 5230 2067 8562 3364  }...{.@.R0 g.b3d
+ 000620  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000630  f7dc 8d61 e7be e40c d523 0207 7856 2336  ...a.....#..xV#6
+ 000640  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000650  cf7d c8d6 1e7b ee40 cd52 3030 03c2 b119  .}...{.@.R00....
+ 000660  b20d 15f8 5f65 5e3b 2711 1ac3 cf7d c8d6  ...._e^;'....}..
+ 000670  1e7b ee46 b0f3 df72 066a 9181 8478 5623  .{.F...r.j...xV#
+ 000680  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 000690  c3cf 7dc8 d61e 7bee 40cd 5230 30af 0ac4  ..}...{.@.R00...
+ 0006a0  66c8 3457 e17d 9578 ec9c 446b 0f3d f723  f.4W.}.x..Dk.=.#
+ 0006b0  5879 efb9 1ac3 cf7d c819 aa46 0602 f0ac  Xy.....}...F....
+ 0006c0  466c 8345 7e17 d957 8ec9 c446 b0f3 df72  Fl.E~..W...F...r
+ 0006d0  3587 9efb 91ac 3cf7 dc81 9aa4 6060 4f0a  5.....<.....``O.
+ 0006e0  c466 c834 57e1 7d95 78ec 9c44 6b0f 3df7  .f.4W.}.x..Dk.=.
+ 0006f0  2358 79ef b91a c3cf 7dc8 19aa 4606 06f0  #Xy.....}...F...
+ 000700  ac46 6c83 457e 17d9 578e c9c4 46b0 f3df  .Fl.E~..W...F...
+ 000710  7235 879e fb91 ac3c f7dc 819a a460 608f  r5.....<.....``.
+ 000720  0ac4 66c8 3457 e17d 9578 ec9c 446b 0f3d  ..f.4W.}.x..Dk.=
+ 000730  f723 5879 efb9 1ac3 cf7d c819 aa46 060a  .#Xy.....}...F..
+ 000740  f0ac 466c 8345 7e17 d957 8ec9 c446 b0f3  ..Fl.E~..W...F..
+ 000750  df72 3587 9efb 91ac 3cf7 dc81 9aa4 6060  .r5.....<.....``
+ 000760  cf0a c466 c834 57e1 7d95 78ec 9c44 6b0f  ...f.4W.}.x..Dk.
+ 000770  3df7 2358 79ef b91a c3cf 7dc8 19aa 4606  =.#Xy.....}...F.
+ 000780  0ef0 ac46 6c83 457e 17d9 578e c9c4 46b0  ...Fl.E~..W...F.
+ 000790  f3df 7235 879e fb91 ac3c f7dc 819a a460  ..r5.....<.....`
+ 0007a0  8007 8562 3364 1a2b f0be cabc 764e 2235  ...b3d.+....vN"5
+ 0007b0  879e fb91 ac3c f7dc 8d61 e7be e40c d523  .....<...a.....#
+ 0007c0  0408 f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 0007d0  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 0007e0  6081 5e15 88cd 9068 afc2 fb2a f1d9 3888  `.^....h...*..8.
+ 0007f0  d61e 7bee 46b0 f3df 7235 879e fb90 3354  ..{.F...r5....3T
+ 000800  8c10 05e1 588c d906 8afc 2fb2 af1d 9388  ....X...../.....
+ 000810  8d61 e7be e46b 0f3d f723 5879 efb9 0335  .a...k.=.#Xy...5
+ 000820  48c1 009e 1588 cd90 68af c2fb 2af1 d938  H.......h...*..8
+ 000830  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000840  548c 100d e158 8cd9 068a fc2f b2af 1d93  T....X...../....
+ 000850  888d 61e7 bee4 6b0f 3df7 2358 79ef b903  ..a...k.=.#Xy...
+ 000860  3548 c101 1e15 88cd 9068 afc2 fb2a f1d9  5H.......h...*..
+ 000870  3888 d61e 7bee 46b0 f3df 7235 879e fb90  8...{.F...r5....
+ 000880  3354 8c10 15e1 588c d906 8afc 2fb2 af1d  3T....X...../...
+ 000890  9388 8d61 e7be e46b 0f3d f723 5879 efb9  ...a...k.=.#Xy..
+ 0008a0  0335 48c1 019e 1588 cd90 68af c2fb 2af1  .5H.......h...*.
+ 0008b0  d938 88d6 1e7b ee46 b0f3 df72 3587 9efb  .8...{.F...r5...
+ 0008c0  9033 548c 101d e158 8cd9 068a fc2f b2af  .3T....X...../..
+ 0008d0  1d93 888d 61e7 bee4 6b0f 3df7 2358 79ef  ....a...k.=.#Xy.
+ 0008e0  b903 3548 c140 0f0a c466 c834 57e1 7d95  ..5H.@...f.4W.}.
+ 0008f0  78ec 9c44 6b0f 3df7 2358 79ef b91a c3cf  x..Dk.=.#Xy.....
+ 000900  7dc8 19aa 460a 11e1 588c d906 8afc 2fb2  }...F...X...../.
+ 000910  af1d 9388 8d61 e7be e46b 0f3d f723 5879  .....a...k.=.#Xy
+ 000920  efb9 0335 48c1 42bc 2b11 9b20 d15f 85f6  ...5H.B.+.. ._..
+ 000930  55e3 b271 11ac 3cf7 dc8d 61e7 bee4 6b0f  U..q..<...a...k.
+ 000940  3df7 2066 a918 280b c2b1 19b2 0d15 f85f  =. f..(........_
+ 000950  655e 3b27 111a c3cf 7dc8 d61e 7bee 46b0  e^;'....}...{.F.
+ 000960  f3df 7206 6a91 8281 3c2b 119b 20d1 5f85  ..r.j...<+.. ._.
+ 000970  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000980  0f3d f720 66a9 1828 1bc2 b119 b20d 15f8  .=. f..(........
+ 000990  5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b ee46  _e^;'....}...{.F
+ 0009a0  b0f3 df72 066a 9182 823c 2b11 9b20 d15f  ...r.j...<+.. ._
+ 0009b0  85f6 55e3 b271 11ac 3cf7 dc8d 61e7 bee4  ..U..q..<...a...
+ 0009c0  6b0f 3df7 2066 a918 282b c2b1 19b2 0d15  k.=. f..(+......
+ 0009d0  f85f 655e 3b27 111a c3cf 7dc8 d61e 7bee  ._e^;'....}...{.
+ 0009e0  46b0 f3df 7206 6a91 8283 3c2b 119b 20d1  F...r.j...<+.. .
+ 0009f0  5f85 f655 e3b2 7111 ac3c f7dc 8d61 e7be  _..U..q..<...a..
+ 000a00  e46b 0f3d f720 66a9 1828 3bc2 b119 b20d  .k.=. f..(;.....
+ 000a10  15f8 5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b  .._e^;'....}...{
+ 000a20  ee46 b0f3 df72 066a 9183 001e 1588 cd90  .F...r.j........
+ 000a30  68af c2fb 2af1 d938 88d6 1e7b ee46 b0f3  h...*..8...{.F..
+ 000a40  df72 3587 9efb 9033 548c 1823 c2b1 19b2  .r5....3T..#....
+ 000a50  0d15 f85f 655e 3b27 111a c3cf 7dc8 d61e  ..._e^;'....}...
+ 000a60  7bee 46b0 f3df 7206 6a91 8305 7856 2336  {.F...r.j...xV#6
+ 000a70  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000a80  cf7d c8d6 1e7b ee40 cd52 3060 1785 6233  .}...{.@.R0`..b3
+ 000a90  641a 2bf0 beca bc76 4e22 3587 9efb 91ac  d.+....vN"5.....
+ 000aa0  3cf7 dc8d 61e7 bee4 0cd5 2306 0278 5623  <...a.....#..xV#
+ 000ab0  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 000ac0  c3cf 7dc8 d61e 7bee 40cd 5230 6037 8562  ..}...{.@.R0`7.b
+ 000ad0  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 000ae0  ac3c f7dc 8d61 e7be e40c d523 0604 7856  .<...a.....#..xV
+ 000af0  2336 41a2 bf0b ecab c764 e223 5879 efb9  #6A......d.#Xy..
+ 000b00  1ac3 cf7d c8d6 1e7b ee40 cd52 3060 5785  ...}...{.@.R0`W.
+ 000b10  6233 641a 2bf0 beca bc76 4e22 3587 9efb  b3d.+....vN"5...
+ 000b20  91ac 3cf7 dc8d 61e7 bee4 0cd5 2306 0678  ..<...a.....#..x
+ 000b30  5623 3641 a2bf 0bec abc7 64e2 2358 79ef  V#6A......d.#Xy.
+ 000b40  b91a c3cf 7dc8 d61e 7bee 40cd 5230 6077  ....}...{.@.R0`w
+ 000b50  8562 3364 1a2b f0be cabc 764e 2235 879e  .b3d.+....vN"5..
+ 000b60  fb91 ac3c f7dc 8d61 e7be e40c d523 0700  ...<...a.....#..
+ 000b70  3c2b 119b 20d1 5f85 f655 e3b2 7111 ac3c  <+.. ._..U..q..<
+ 000b80  f7dc 8d61 e7be e46b 0f3d f720 66a9 1838  ...a...k.=. f..8
+ 000b90  4785 6233 641a 2bf0 beca bc76 4e22 3587  G.b3d.+....vN"5.
+ 000ba0  9efb 91ac 3cf7 dc8d 61e7 bee4 0cd5 2307  ....<...a.....#.
+ 000bb0  0af0 ac46 6c83 457e 17d9 578e c9c4 46b0  ...Fl.E~..W...F.
+ 000bc0  f3df 7235 879e fb91 ac3c f7dc 819a a460  ..r5.....<.....`
+ 000bd0  e02f 0ac4 66c8 3457 e17d 9578 ec9c 446b  ./..f.4W.}.x..Dk
+ 000be0  0f3d f723 5879 efb9 1ac3 cf7d c819 aa46  .=.#Xy.....}...F
+ 000bf0  0e04 f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 000c00  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 000c10  60e0 6f0a c466 c834 57e1 7d95 78ec 9c44  `.o..f.4W.}.x..D
+ 000c20  6b0f 3df7 2358 79ef b91a c3cf 7dc8 19aa  k.=.#Xy.....}...
+ 000c30  460e 08f0 ac46 6c83 457e 17d9 578e c9c4  F....Fl.E~..W...
+ 000c40  46b0 f3df 7235 879e fb91 ac3c f7dc 819a  F...r5.....<....
+ 000c50  a460 e0af 0ac4 66c8 3457 e17d 9578 ec9c  .`....f.4W.}.x..
+ 000c60  446b 0f3d f723 5879 efb9 1ac3 cf7d c819  Dk.=.#Xy.....}..
+ 000c70  aa46 0e0c f0ac 466c 8345 7e17 d957 8ec9  .F....Fl.E~..W..
+ 000c80  c446 b0f3 df72 3587 9efb 91ac 3cf7 dc81  .F...r5.....<...
+ 000c90  9aa4 60e0 ef0a c466 c834 57e1 7d95 78ec  ..`....f.4W.}.x.
+ 000ca0  9c44 6b0f 3df7 2358 79ef b91a c3cf 7dc8  .Dk.=.#Xy.....}.
+ 000cb0  19aa 4610 0000 7856 2336 41a2 bf0b ecab  ..F...xV#6A.....
+ 000cc0  c764 e223 5879 efb9 1ac3 cf7d c8d6 1e7b  .d.#Xy.....}...{
+ 000cd0  ee40 cd52 3080 008f 0ac4 66c8 3457 e17d  .@.R0.....f.4W.}
+ 000ce0  9578 ec9c 446b 0f3d f723 5879 efb9 1ac3  .x..Dk.=.#Xy....
+ 000cf0  cf7d c819 aa46 1000 15e1 588c d906 8afc  .}...F....X.....
+ 000d00  2fb2 af1d 9388 8d61 e7be e46b 0f3d f723  /......a...k.=.#
+ 000d10  5879 efb9 0335 48c2 0000 5e15 88cd 9068  Xy...5H...^....h
+ 000d20  afc2 fb2a f1d9 3888 d61e 7bee 46b0 f3df  ...*..8...{.F...
+ 000d30  7235 879e fb90 3354 8c20 0009 e158 8cd9  r5....3T. ...X..
+ 000d40  068a fc2f b2af 1d93 888d 61e7 bee4 6b0f  .../......a...k.
+ 000d50  3df7 2358 79ef b903 3548 c200 00de 1588  =.#Xy...5H......
+ 000d60  cd90 68af c2fb 2af1 d938 88d6 1e7b ee46  ..h...*..8...{.F
+ 000d70  b0f3 df72 3587 9efb 9033 548c 2000 11e1  ...r5....3T. ...
+ 000d80  588c d906 8afc 2fb2 af1d 9388 8d61 e7be  X...../......a..
+ 000d90  e46b 0f3d f723 5879 efb9 0335 48c2 0001  .k.=.#Xy...5H...
+ 000da0  5e15 88cd 9068 afc2 fb2a f1d9 3888 d61e  ^....h...*..8...
+ 000db0  7bee 46b0 f3df 7235 879e fb90 3354 8c20  {.F...r5....3T. 
+ 000dc0  0019 e158 8cd9 068a fc2f b2af 1d93 888d  ...X...../......
+ 000dd0  61e7 bee4 6b0f 3df7 2358 79ef b903 3548  a...k.=.#Xy...5H
+ 000de0  c200 01de 1588 cd90 68af c2fb 2af1 d938  ........h...*..8
+ 000df0  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000e00  548c 2040 03c2 b119 b20d 15f8 5f65 5e3b  T. @........_e^;
+ 000e10  2711 1ac3 cf7d c8d6 1e7b ee46 b0f3 df72  '....}...{.F...r
+ 000e20  066a 9184 0811 e158 8cd9 068a fc2f b2af  .j.....X...../..
+ 000e30  1d93 888d 61e7 bee4 6b0f 3df7 2358 79ef  ....a...k.=.#Xy.
+ 000e40  b903 3548 c204 0af0 ac46 6c83 457e 17d9  ..5H.....Fl.E~..
+ 000e50  578e c9c4 46b0 f3df 7235 879e fb91 ac3c  W...F...r5.....<
+ 000e60  f7dc 819a a461 0200 bc2b 119b 20d1 5f85  .....a...+.. ._.
+ 000e70  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000e80  0f3d f720 66a9 1840 804f 0ac4 66c8 3457  .=. f..@.O..f.4W
+ 000e90  e17d 9578 ec9c 446b 0f3d f723 5879 efb9  .}.x..Dk.=.#Xy..
+ 000ea0  1ac3 cf7d c819 aa46 1020 1bc2 b119 b20d  ...}...F. ......
+ 000eb0  15f8 5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b  .._e^;'....}...{
+ 000ec0  ee46 b0f3 df72 066a 9184 0808 f0ac 466c  .F...r.j......Fl
+ 000ed0  8345 7e17 d957 8ec9 c446 b0f3 df72 3587  .E~..W...F...r5.
+ 000ee0  9efb 91ac 3cf7 dc81 9aa4 6102 02bc 2b11  ....<.....a...+.
+ 000ef0  9b20 d15f 85f6 55e3 b271 11ac 3cf7 dc8d  . ._..U..q..<...
+ 000f00  61e7 bee4 6b0f 3df7 2066 a918 4080 cf0a  a...k.=. f..@...
+ 000f10  c466 c834 57e1 7d95 78ec 9c44 6b0f 3df7  .f.4W.}.x..Dk.=.
+ 000f20  2358 79ef b91a c3cf 7dc8 19aa 4610 203b  #Xy.....}...F. ;
+ 000f30  c2b1 19b2 0d15 f85f 655e 3b27 111a c3cf  ......._e^;'....
+ 000f40  7dc8 d61e 7bee 46b0 f3df 7206 4658 c8cb  }...{.F...r.FX..
+ 000f50  1919 6323 2c64 658c 8cb1 9196 3232 c646  ..c#,de.....22.F
+ 000f60  58c8 cb19 1963 232c 6465 8c8c b030 08    X....c#,de...0.
+file 644 t.in.z
+ 000000  1f1e 0000 1fa7 0900 0005 0202 0902 0700  ................
+ 000010  2065 696f 746e 726c 700a 6166 6768 6d73   eiotnrlp.afghms
+ 000020  7778 3132 3334 3536 3738 3930 3548 c23c  wx12345678905H.<
+ 000030  2b11 9b20 d15f 85f6 55e3 b271 11ac 3cf7  +.. ._..U..q..<.
+ 000040  dc8d 61e7 bee4 6b0f 3df7 2066 a918 5785  ..a...k.=. f..W.
+ 000050  6233 641a 2bf0 beca bc76 4e22 3587 9efb  b3d.+....vN"5...
+ 000060  91ac 3cf7 dc8d 61e7 bee4 0cd5 2301 7856  ..<...a.....#.xV
+ 000070  2336 41a2 bf0b ecab c764 e223 5879 efb9  #6A......d.#Xy..
+ 000080  1ac3 cf7d c8d6 1e7b ee40 cd52 3027 8562  ...}...{.@.R0'.b
+ 000090  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 0000a0  ac3c f7dc 8d61 e7be e40c d523 0378 5623  .<...a.....#.xV#
+ 0000b0  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 0000c0  c3cf 7dc8 d61e 7bee 40cd 5230 4785 6233  ..}...{.@.R0G.b3
+ 0000d0  641a 2bf0 beca bc76 4e22 3587 9efb 91ac  d.+....vN"5.....
+ 0000e0  3cf7 dc8d 61e7 bee4 0cd5 2305 7856 2336  <...a.....#.xV#6
+ 0000f0  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000100  cf7d c8d6 1e7b ee40 cd52 3067 8562 3364  .}...{.@.R0g.b3d
+ 000110  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000120  f7dc 8d61 e7be e40c d523 0778 5623 3641  ...a.....#.xV#6A
+ 000130  a2bf 0bec abc7 64e2 2358 79ef b91a c3cf  ......d.#Xy.....
+ 000140  7dc8 d61e 7bee 40cd 5230 8007 8562 3364  }...{.@.R0...b3d
+ 000150  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000160  f7dc 8d61 e7be e40c d523 0811 e158 8cd9  ...a.....#...X..
+ 000170  068a fc2f b2af 1d93 888d 61e7 bee4 6b0f  .../......a...k.
+ 000180  3df7 2358 79ef b903 3548 c205 7856 2336  =.#Xy...5H..xV#6
+ 000190  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 0001a0  cf7d c8d6 1e7b ee40 cd52 3080 2f0a c466  .}...{.@.R0./..f
+ 0001b0  c834 57e1 7d95 78ec 9c44 6b0f 3df7 2358  .4W.}.x..Dk.=.#X
+ 0001c0  79ef b91a c3cf 7dc8 19aa 4610 09e1 588c  y.....}...F...X.
+ 0001d0  d906 8afc 2fb2 af1d 9388 8d61 e7be e46b  ..../......a...k
+ 0001e0  0f3d f723 5879 efb9 0335 48c2 01bc 2b11  .=.#Xy...5H...+.
+ 0001f0  9b20 d15f 85f6 55e3 b271 11ac 3cf7 dc8d  . ._..U..q..<...
+ 000200  61e7 bee4 6b0f 3df7 2066 a918 4047 8562  a...k.=. f..@G.b
+ 000210  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 000220  ac3c f7dc 8d61 e7be e40c d523 080a f0ac  .<...a.....#....
+ 000230  466c 8345 7e17 d957 8ec9 c446 b0f3 df72  Fl.E~..W...F...r
+ 000240  3587 9efb 91ac 3cf7 dc81 9aa4 6101 9e15  5.....<.....a...
+ 000250  88cd 9068 afc2 fb2a f1d9 3888 d61e 7bee  ...h...*..8...{.
+ 000260  46b0 f3df 7235 879e fb90 3354 8c20 3bc2  F...r5....3T. ;.
+ 000270  b119 b20d 15f8 5f65 5e3b 2711 1ac3 cf7d  ......_e^;'....}
+ 000280  c8d6 1e7b ee46 b0f3 df72 066a 9185 003c  ...{.F...r.j...<
+ 000290  2b11 9b20 d15f 85f6 55e3 b271 11ac 3cf7  +.. ._..U..q..<.
+ 0002a0  dc8d 61e7 bee4 6b0f 3df7 2066 a918 508f  ..a...k.=. f..P.
+ 0002b0  0ac4 66c8 3457 e17d 9578 ec9c 446b 0f3d  ..f.4W.}.x..Dk.=
+ 0002c0  f723 5879 efb9 1ac3 cf7d c819 aa46 142b  .#Xy.....}...F.+
+ 0002d0  c2b1 19b2 0d15 f85f 655e 3b27 111a c3cf  ......._e^;'....
+ 0002e0  7dc8 d61e 7bee 46b0 f3df 7206 6a91 8501  }...{.F...r.j...
+ 0002f0  7856 2336 41a2 bf0b ecab c764 e223 5879  xV#6A......d.#Xy
+ 000300  efb9 1ac3 cf7d c8d6 1e7b ee40 cd52 30a0  .....}...{.@.R0.
+ 000310  4f0a c466 c834 57e1 7d95 78ec 9c44 6b0f  O..f.4W.}.x..Dk.
+ 000320  3df7 2358 79ef b91a c3cf 7dc8 19aa 4614  =.#Xy.....}...F.
+ 000330  0de1 588c d906 8afc 2fb2 af1d 9388 8d61  ..X...../......a
+ 000340  e7be e46b 0f3d f723 5879 efb9 0335 48c2  ...k.=.#Xy...5H.
+ 000350  823c 2b11 9b20 d15f 85f6 55e3 b271 11ac  .<+.. ._..U..q..
+ 000360  3cf7 dc8d 61e7 bee4 6b0f 3df7 2066 a918  <...a...k.=. f..
+ 000370  5057 8562 3364 1a2b f0be cabc 764e 2235  PW.b3d.+....vN"5
+ 000380  879e fb91 ac3c f7dc 8d61 e7be e40c d523  .....<...a.....#
+ 000390  0a0c f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 0003a0  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 0003b0  6141 de15 88cd 9068 afc2 fb2a f1d9 3888  aA.....h...*..8.
+ 0003c0  d61e 7bee 46b0 f3df 7235 879e fb90 3354  ..{.F...r5....3T
+ 0003d0  8c04 00f0 ac46 6c83 457e 17d9 578e c9c4  .....Fl.E~..W...
+ 0003e0  46b0 f3df 7235 879e fb91 ac3c f7dc 819a  F...r5.....<....
+ 0003f0  a460 211e 1588 cd90 68af c2fb 2af1 d938  .`!.....h...*..8
+ 000400  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000410  548c 042b c2b1 19b2 0d15 f85f 655e 3b27  T..+......._e^;'
+ 000420  111a c3cf 7dc8 d61e 7bee 46b0 f3df 7206  ....}...{.F...r.
+ 000430  6a91 8080 bc2b 119b 20d1 5f85 f655 e3b2  j....+.. ._..U..
+ 000440  7111 ac3c f7dc 8d61 e7be e46b 0f3d f720  q..<...a...k.=. 
+ 000450  66a9 1808 13c2 b119 b20d 15f8 5f65 5e3b  f..........._e^;
+ 000460  2711 1ac3 cf7d c8d6 1e7b ee46 b0f3 df72  '....}...{.F...r
+ 000470  066a 9180 81bc 2b11 9b20 d15f 85f6 55e3  .j....+.. ._..U.
+ 000480  b271 11ac 3cf7 dc8d 61e7 bee4 6b0f 3df7  .q..<...a...k.=.
+ 000490  2066 a918 0823 c2b1 19b2 0d15 f85f 655e   f...#......._e^
+ 0004a0  3b27 111a c3cf 7dc8 d61e 7bee 46b0 f3df  ;'....}...{.F...
+ 0004b0  7206 6a91 8082 bc2b 119b 20d1 5f85 f655  r.j....+.. ._..U
+ 0004c0  e3b2 7111 ac3c f7dc 8d61 e7be e46b 0f3d  ..q..<...a...k.=
+ 0004d0  f720 66a9 1808 33c2 b119 b20d 15f8 5f65  . f...3......._e
+ 0004e0  5e3b 2711 1ac3 cf7d c8d6 1e7b ee46 b0f3  ^;'....}...{.F..
+ 0004f0  df72 066a 9180 83bc 2b11 9b20 d15f 85f6  .r.j....+.. ._..
+ 000500  55e3 b271 11ac 3cf7 dc8d 61e7 bee4 6b0f  U..q..<...a...k.
+ 000510  3df7 2066 a918 1001 e158 8cd9 068a fc2f  =. f.....X...../
+ 000520  b2af 1d93 888d 61e7 bee4 6b0f 3df7 2358  ......a...k.=.#X
+ 000530  79ef b903 3548 c082 3c2b 119b 20d1 5f85  y...5H..<+.. ._.
+ 000540  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000550  0f3d f720 66a9 1810 5785 6233 641a 2bf0  .=. f...W.b3d.+.
+ 000560  beca bc76 4e22 3587 9efb 91ac 3cf7 dc8d  ...vN"5.....<...
+ 000570  61e7 bee4 0cd5 2302 0178 5623 3641 a2bf  a.....#..xV#6A..
+ 000580  0bec abc7 64e2 2358 79ef b91a c3cf 7dc8  ....d.#Xy.....}.
+ 000590  d61e 7bee 40cd 5230 2027 8562 3364 1a2b  ..{.@.R0 '.b3d.+
+ 0005a0  f0be cabc 764e 2235 879e fb91 ac3c f7dc  ....vN"5.....<..
+ 0005b0  8d61 e7be e40c d523 0203 7856 2336 41a2  .a.....#..xV#6A.
+ 0005c0  bf0b ecab c764 e223 5879 efb9 1ac3 cf7d  .....d.#Xy.....}
+ 0005d0  c8d6 1e7b ee40 cd52 3020 4785 6233 641a  ...{.@.R0 G.b3d.
+ 0005e0  2bf0 beca bc76 4e22 3587 9efb 91ac 3cf7  +....vN"5.....<.
+ 0005f0  dc8d 61e7 bee4 0cd5 2302 0578 5623 3641  ..a.....#..xV#6A
+ 000600  a2bf 0bec abc7 64e2 2358 79ef b91a c3cf  ......d.#Xy.....
+ 000610  7dc8 d61e 7bee 40cd 5230 2067 8562 3364  }...{.@.R0 g.b3d
+ 000620  1a2b f0be cabc 764e 2235 879e fb91 ac3c  .+....vN"5.....<
+ 000630  f7dc 8d61 e7be e40c d523 0207 7856 2336  ...a.....#..xV#6
+ 000640  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000650  cf7d c8d6 1e7b ee40 cd52 3030 03c2 b119  .}...{.@.R00....
+ 000660  b20d 15f8 5f65 5e3b 2711 1ac3 cf7d c8d6  ...._e^;'....}..
+ 000670  1e7b ee46 b0f3 df72 066a 9181 8478 5623  .{.F...r.j...xV#
+ 000680  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 000690  c3cf 7dc8 d61e 7bee 40cd 5230 30af 0ac4  ..}...{.@.R00...
+ 0006a0  66c8 3457 e17d 9578 ec9c 446b 0f3d f723  f.4W.}.x..Dk.=.#
+ 0006b0  5879 efb9 1ac3 cf7d c819 aa46 0602 f0ac  Xy.....}...F....
+ 0006c0  466c 8345 7e17 d957 8ec9 c446 b0f3 df72  Fl.E~..W...F...r
+ 0006d0  3587 9efb 91ac 3cf7 dc81 9aa4 6060 4f0a  5.....<.....``O.
+ 0006e0  c466 c834 57e1 7d95 78ec 9c44 6b0f 3df7  .f.4W.}.x..Dk.=.
+ 0006f0  2358 79ef b91a c3cf 7dc8 19aa 4606 06f0  #Xy.....}...F...
+ 000700  ac46 6c83 457e 17d9 578e c9c4 46b0 f3df  .Fl.E~..W...F...
+ 000710  7235 879e fb91 ac3c f7dc 819a a460 608f  r5.....<.....``.
+ 000720  0ac4 66c8 3457 e17d 9578 ec9c 446b 0f3d  ..f.4W.}.x..Dk.=
+ 000730  f723 5879 efb9 1ac3 cf7d c819 aa46 060a  .#Xy.....}...F..
+ 000740  f0ac 466c 8345 7e17 d957 8ec9 c446 b0f3  ..Fl.E~..W...F..
+ 000750  df72 3587 9efb 91ac 3cf7 dc81 9aa4 6060  .r5.....<.....``
+ 000760  cf0a c466 c834 57e1 7d95 78ec 9c44 6b0f  ...f.4W.}.x..Dk.
+ 000770  3df7 2358 79ef b91a c3cf 7dc8 19aa 4606  =.#Xy.....}...F.
+ 000780  0ef0 ac46 6c83 457e 17d9 578e c9c4 46b0  ...Fl.E~..W...F.
+ 000790  f3df 7235 879e fb91 ac3c f7dc 819a a460  ..r5.....<.....`
+ 0007a0  8007 8562 3364 1a2b f0be cabc 764e 2235  ...b3d.+....vN"5
+ 0007b0  879e fb91 ac3c f7dc 8d61 e7be e40c d523  .....<...a.....#
+ 0007c0  0408 f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 0007d0  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 0007e0  6081 5e15 88cd 9068 afc2 fb2a f1d9 3888  `.^....h...*..8.
+ 0007f0  d61e 7bee 46b0 f3df 7235 879e fb90 3354  ..{.F...r5....3T
+ 000800  8c10 05e1 588c d906 8afc 2fb2 af1d 9388  ....X...../.....
+ 000810  8d61 e7be e46b 0f3d f723 5879 efb9 0335  .a...k.=.#Xy...5
+ 000820  48c1 009e 1588 cd90 68af c2fb 2af1 d938  H.......h...*..8
+ 000830  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000840  548c 100d e158 8cd9 068a fc2f b2af 1d93  T....X...../....
+ 000850  888d 61e7 bee4 6b0f 3df7 2358 79ef b903  ..a...k.=.#Xy...
+ 000860  3548 c101 1e15 88cd 9068 afc2 fb2a f1d9  5H.......h...*..
+ 000870  3888 d61e 7bee 46b0 f3df 7235 879e fb90  8...{.F...r5....
+ 000880  3354 8c10 15e1 588c d906 8afc 2fb2 af1d  3T....X...../...
+ 000890  9388 8d61 e7be e46b 0f3d f723 5879 efb9  ...a...k.=.#Xy..
+ 0008a0  0335 48c1 019e 1588 cd90 68af c2fb 2af1  .5H.......h...*.
+ 0008b0  d938 88d6 1e7b ee46 b0f3 df72 3587 9efb  .8...{.F...r5...
+ 0008c0  9033 548c 101d e158 8cd9 068a fc2f b2af  .3T....X...../..
+ 0008d0  1d93 888d 61e7 bee4 6b0f 3df7 2358 79ef  ....a...k.=.#Xy.
+ 0008e0  b903 3548 c140 0f0a c466 c834 57e1 7d95  ..5H.@...f.4W.}.
+ 0008f0  78ec 9c44 6b0f 3df7 2358 79ef b91a c3cf  x..Dk.=.#Xy.....
+ 000900  7dc8 19aa 460a 11e1 588c d906 8afc 2fb2  }...F...X...../.
+ 000910  af1d 9388 8d61 e7be e46b 0f3d f723 5879  .....a...k.=.#Xy
+ 000920  efb9 0335 48c1 42bc 2b11 9b20 d15f 85f6  ...5H.B.+.. ._..
+ 000930  55e3 b271 11ac 3cf7 dc8d 61e7 bee4 6b0f  U..q..<...a...k.
+ 000940  3df7 2066 a918 280b c2b1 19b2 0d15 f85f  =. f..(........_
+ 000950  655e 3b27 111a c3cf 7dc8 d61e 7bee 46b0  e^;'....}...{.F.
+ 000960  f3df 7206 6a91 8281 3c2b 119b 20d1 5f85  ..r.j...<+.. ._.
+ 000970  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000980  0f3d f720 66a9 1828 1bc2 b119 b20d 15f8  .=. f..(........
+ 000990  5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b ee46  _e^;'....}...{.F
+ 0009a0  b0f3 df72 066a 9182 823c 2b11 9b20 d15f  ...r.j...<+.. ._
+ 0009b0  85f6 55e3 b271 11ac 3cf7 dc8d 61e7 bee4  ..U..q..<...a...
+ 0009c0  6b0f 3df7 2066 a918 282b c2b1 19b2 0d15  k.=. f..(+......
+ 0009d0  f85f 655e 3b27 111a c3cf 7dc8 d61e 7bee  ._e^;'....}...{.
+ 0009e0  46b0 f3df 7206 6a91 8283 3c2b 119b 20d1  F...r.j...<+.. .
+ 0009f0  5f85 f655 e3b2 7111 ac3c f7dc 8d61 e7be  _..U..q..<...a..
+ 000a00  e46b 0f3d f720 66a9 1828 3bc2 b119 b20d  .k.=. f..(;.....
+ 000a10  15f8 5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b  .._e^;'....}...{
+ 000a20  ee46 b0f3 df72 066a 9183 001e 1588 cd90  .F...r.j........
+ 000a30  68af c2fb 2af1 d938 88d6 1e7b ee46 b0f3  h...*..8...{.F..
+ 000a40  df72 3587 9efb 9033 548c 1823 c2b1 19b2  .r5....3T..#....
+ 000a50  0d15 f85f 655e 3b27 111a c3cf 7dc8 d61e  ..._e^;'....}...
+ 000a60  7bee 46b0 f3df 7206 6a91 8305 7856 2336  {.F...r.j...xV#6
+ 000a70  41a2 bf0b ecab c764 e223 5879 efb9 1ac3  A......d.#Xy....
+ 000a80  cf7d c8d6 1e7b ee40 cd52 3060 1785 6233  .}...{.@.R0`..b3
+ 000a90  641a 2bf0 beca bc76 4e22 3587 9efb 91ac  d.+....vN"5.....
+ 000aa0  3cf7 dc8d 61e7 bee4 0cd5 2306 0278 5623  <...a.....#..xV#
+ 000ab0  3641 a2bf 0bec abc7 64e2 2358 79ef b91a  6A......d.#Xy...
+ 000ac0  c3cf 7dc8 d61e 7bee 40cd 5230 6037 8562  ..}...{.@.R0`7.b
+ 000ad0  3364 1a2b f0be cabc 764e 2235 879e fb91  3d.+....vN"5....
+ 000ae0  ac3c f7dc 8d61 e7be e40c d523 0604 7856  .<...a.....#..xV
+ 000af0  2336 41a2 bf0b ecab c764 e223 5879 efb9  #6A......d.#Xy..
+ 000b00  1ac3 cf7d c8d6 1e7b ee40 cd52 3060 5785  ...}...{.@.R0`W.
+ 000b10  6233 641a 2bf0 beca bc76 4e22 3587 9efb  b3d.+....vN"5...
+ 000b20  91ac 3cf7 dc8d 61e7 bee4 0cd5 2306 0678  ..<...a.....#..x
+ 000b30  5623 3641 a2bf 0bec abc7 64e2 2358 79ef  V#6A......d.#Xy.
+ 000b40  b91a c3cf 7dc8 d61e 7bee 40cd 5230 6077  ....}...{.@.R0`w
+ 000b50  8562 3364 1a2b f0be cabc 764e 2235 879e  .b3d.+....vN"5..
+ 000b60  fb91 ac3c f7dc 8d61 e7be e40c d523 0700  ...<...a.....#..
+ 000b70  3c2b 119b 20d1 5f85 f655 e3b2 7111 ac3c  <+.. ._..U..q..<
+ 000b80  f7dc 8d61 e7be e46b 0f3d f720 66a9 1838  ...a...k.=. f..8
+ 000b90  4785 6233 641a 2bf0 beca bc76 4e22 3587  G.b3d.+....vN"5.
+ 000ba0  9efb 91ac 3cf7 dc8d 61e7 bee4 0cd5 2307  ....<...a.....#.
+ 000bb0  0af0 ac46 6c83 457e 17d9 578e c9c4 46b0  ...Fl.E~..W...F.
+ 000bc0  f3df 7235 879e fb91 ac3c f7dc 819a a460  ..r5.....<.....`
+ 000bd0  e02f 0ac4 66c8 3457 e17d 9578 ec9c 446b  ./..f.4W.}.x..Dk
+ 000be0  0f3d f723 5879 efb9 1ac3 cf7d c819 aa46  .=.#Xy.....}...F
+ 000bf0  0e04 f0ac 466c 8345 7e17 d957 8ec9 c446  ....Fl.E~..W...F
+ 000c00  b0f3 df72 3587 9efb 91ac 3cf7 dc81 9aa4  ...r5.....<.....
+ 000c10  60e0 6f0a c466 c834 57e1 7d95 78ec 9c44  `.o..f.4W.}.x..D
+ 000c20  6b0f 3df7 2358 79ef b91a c3cf 7dc8 19aa  k.=.#Xy.....}...
+ 000c30  460e 08f0 ac46 6c83 457e 17d9 578e c9c4  F....Fl.E~..W...
+ 000c40  46b0 f3df 7235 879e fb91 ac3c f7dc 819a  F...r5.....<....
+ 000c50  a460 e0af 0ac4 66c8 3457 e17d 9578 ec9c  .`....f.4W.}.x..
+ 000c60  446b 0f3d f723 5879 efb9 1ac3 cf7d c819  Dk.=.#Xy.....}..
+ 000c70  aa46 0e0c f0ac 466c 8345 7e17 d957 8ec9  .F....Fl.E~..W..
+ 000c80  c446 b0f3 df72 3587 9efb 91ac 3cf7 dc81  .F...r5.....<...
+ 000c90  9aa4 60e0 ef0a c466 c834 57e1 7d95 78ec  ..`....f.4W.}.x.
+ 000ca0  9c44 6b0f 3df7 2358 79ef b91a c3cf 7dc8  .Dk.=.#Xy.....}.
+ 000cb0  19aa 4610 0000 7856 2336 41a2 bf0b ecab  ..F...xV#6A.....
+ 000cc0  c764 e223 5879 efb9 1ac3 cf7d c8d6 1e7b  .d.#Xy.....}...{
+ 000cd0  ee40 cd52 3080 008f 0ac4 66c8 3457 e17d  .@.R0.....f.4W.}
+ 000ce0  9578 ec9c 446b 0f3d f723 5879 efb9 1ac3  .x..Dk.=.#Xy....
+ 000cf0  cf7d c819 aa46 1000 15e1 588c d906 8afc  .}...F....X.....
+ 000d00  2fb2 af1d 9388 8d61 e7be e46b 0f3d f723  /......a...k.=.#
+ 000d10  5879 efb9 0335 48c2 0000 5e15 88cd 9068  Xy...5H...^....h
+ 000d20  afc2 fb2a f1d9 3888 d61e 7bee 46b0 f3df  ...*..8...{.F...
+ 000d30  7235 879e fb90 3354 8c20 0009 e158 8cd9  r5....3T. ...X..
+ 000d40  068a fc2f b2af 1d93 888d 61e7 bee4 6b0f  .../......a...k.
+ 000d50  3df7 2358 79ef b903 3548 c200 00de 1588  =.#Xy...5H......
+ 000d60  cd90 68af c2fb 2af1 d938 88d6 1e7b ee46  ..h...*..8...{.F
+ 000d70  b0f3 df72 3587 9efb 9033 548c 2000 11e1  ...r5....3T. ...
+ 000d80  588c d906 8afc 2fb2 af1d 9388 8d61 e7be  X...../......a..
+ 000d90  e46b 0f3d f723 5879 efb9 0335 48c2 0001  .k.=.#Xy...5H...
+ 000da0  5e15 88cd 9068 afc2 fb2a f1d9 3888 d61e  ^....h...*..8...
+ 000db0  7bee 46b0 f3df 7235 879e fb90 3354 8c20  {.F...r5....3T. 
+ 000dc0  0019 e158 8cd9 068a fc2f b2af 1d93 888d  ...X...../......
+ 000dd0  61e7 bee4 6b0f 3df7 2358 79ef b903 3548  a...k.=.#Xy...5H
+ 000de0  c200 01de 1588 cd90 68af c2fb 2af1 d938  ........h...*..8
+ 000df0  88d6 1e7b ee46 b0f3 df72 3587 9efb 9033  ...{.F...r5....3
+ 000e00  548c 2040 03c2 b119 b20d 15f8 5f65 5e3b  T. @........_e^;
+ 000e10  2711 1ac3 cf7d c8d6 1e7b ee46 b0f3 df72  '....}...{.F...r
+ 000e20  066a 9184 0811 e158 8cd9 068a fc2f b2af  .j.....X...../..
+ 000e30  1d93 888d 61e7 bee4 6b0f 3df7 2358 79ef  ....a...k.=.#Xy.
+ 000e40  b903 3548 c204 0af0 ac46 6c83 457e 17d9  ..5H.....Fl.E~..
+ 000e50  578e c9c4 46b0 f3df 7235 879e fb91 ac3c  W...F...r5.....<
+ 000e60  f7dc 819a a461 0200 bc2b 119b 20d1 5f85  .....a...+.. ._.
+ 000e70  f655 e3b2 7111 ac3c f7dc 8d61 e7be e46b  .U..q..<...a...k
+ 000e80  0f3d f720 66a9 1840 804f 0ac4 66c8 3457  .=. f..@.O..f.4W
+ 000e90  e17d 9578 ec9c 446b 0f3d f723 5879 efb9  .}.x..Dk.=.#Xy..
+ 000ea0  1ac3 cf7d c819 aa46 1020 1bc2 b119 b20d  ...}...F. ......
+ 000eb0  15f8 5f65 5e3b 2711 1ac3 cf7d c8d6 1e7b  .._e^;'....}...{
+ 000ec0  ee46 b0f3 df72 066a 9184 0808 f0ac 466c  .F...r.j......Fl
+ 000ed0  8345 7e17 d957 8ec9 c446 b0f3 df72 3587  .E~..W...F...r5.
+ 000ee0  9efb 91ac 3cf7 dc81 9aa4 6102 02bc 2b11  ....<.....a...+.
+ 000ef0  9b20 d15f 85f6 55e3 b271 11ac 3cf7 dc8d  . ._..U..q..<...
+ 000f00  61e7 bee4 6b0f 3df7 2066 a918 4080 cf0a  a...k.=. f..@...
+ 000f10  c466 c834 57e1 7d95 78ec 9c44 6b0f 3df7  .f.4W.}.x..Dk.=.
+ 000f20  2358 79ef b91a c3cf 7dc8 19aa 4610 203b  #Xy.....}...F. ;
+ 000f30  c2b1 19b2 0d15 f85f 655e 3b27 111a c3cf  ......._e^;'....
+ 000f40  7dc8 d61e 7bee 46b0 f3df 7206 01         }...{.F...r..

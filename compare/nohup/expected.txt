@@ -1,0 +1,64 @@
+== echo
+step 0 nohup: exit=0
+ hello world
+== hangup
+step 0 nohup: exit=0
+ begin
+ end
+step 1 nohup: exit=0
+ begin
+ end
+== home
+host 0: exit=0
+step 1 nohup: exit=0
+~Sending output to h/nohup.out\x0d
+the case directory has the mode 555
+host 2: exit=0
+d 755 h
+file 644 h/nohup.out
+ x
+file 644 h/x as given
+== no-file
+host 0: exit=0
+step 1 nohup: exit=2
+~nohup: cannot open/create nohup.out\x0d
+the case directory has the mode 555
+host 2: exit=0
+== no-home
+host 0: exit=0
+step 1 env: exit=2
+~nohup: cannot open/create nohup.out\x0d
+the case directory has the mode 555
+host 2: exit=0
+== not-found
+step 0 nohup: exit=2
+== path
+step 0 nohup: exit=0
+ x
+== script
+host 0: exit=0
+step 1 nohup: exit=0
+ from script
+file 755 s as given
+== status
+step 0 nohup: exit=2
+ x
+ -- stderr
+ cat: cannot open nofile
+file 644 f as given
+== terminal
+step 0 nohup: exit=0
+~Sending output to nohup.out\x0d
+file 644 nohup.out
+ from before
+ nofile not found
+ nohup.out
+== terminal-not-found
+step 0 nohup: exit=2
+~Sending output to nohup.out\x0d
+~nosuchcommand: not found\x0d
+file 644 nohup.out empty
+== usage
+step 0 nohup: exit=2
+ -- stderr
+ usage: nohup command arg ...

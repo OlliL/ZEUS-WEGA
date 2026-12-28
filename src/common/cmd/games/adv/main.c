@@ -14,11 +14,9 @@ char **argv;
 	int ll;
 	extern trapdel();
 	static reenter = 0;
-#ifdef SHIPPED
-	/* localtime of the libc of today reads TZ: environ of the saved game points into a stack that is gone (only with the shipped libc) */
+	/* localtime of the libc of today reads TZ: environ of the saved game points into a stack that is gone */
 	extern char **environ;
 	char **env;
-#endif
 #ifdef WEGA
 	if ((datfd = open(reenter? "/z/games/lib/adventure": "a.out", 0)) < 0) {
 #else
@@ -44,16 +42,12 @@ char **argv;
 		read(fd,&header,sizeof header);
 		read(fd,&seg,sizeof seg);
 		brk(seg.sg_data);
-#ifdef SHIPPED
 		env = environ;
-#endif
 		if (read(fd,0,seg.sg_data)!=seg.sg_data)
 		{       write(2, "Read error (poof!)\n", 19);
 			exit(1);
 		}
-#ifdef SHIPPED
 		environ = env;
-#endif
 		close(fd);
 	}
 	signal(2,trapdel);

@@ -1,0 +1,182 @@
+== control-d
+host 0: exit=0
+step 1 talk: exit=0
+ Please wait .... ready
+host 2: exit=0
+ Message from me console...
+ ^G^G^GoneEOF
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07oneEOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== escape
+host 0: exit=0
+step 1 talk: exit=0
+ Please wait .... ready
+  
+ <
+\ no newline
+host 2: exit=0
+ Message from me console...
+ ^G^G^Gover
+ >and out
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07over
+ >and out
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== message
+host 0: exit=0
+step 1 talk: exit=0
+ Please wait .... ready
+host 2: exit=0
+ Message from me console...
+ ^G^G^Ghello there
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07hello there
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== name-unknown
+host 0: exit=0
+step 1 talk: exit=0
+ Please wait .... ready
+host 2: exit=0
+ Message from ??? console...
+ ^G^G^Ghi
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from ??? console...
+~\x07\x07\x07hi
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 626f 6200 0000 0000  tty2....bob.....
+ 000010  23c3 4600                                #.F.
+== no-shell-escape
+host 0: exit=0
+step 1 talk: exit=0
+ Please wait .... ready
+host 2: exit=0
+ Message from me console...
+ ^G^G^G!echo x
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07!echo x
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== no-such-tty
+host 0: exit=0
+step 1 talk: exit=1
+ Please wait .... /dev/tty9: No such tty
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== no-terminal
+host 0: exit=0
+step 1 talk: exit=1
+ Please wait .... Can't find your tty
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 626f 6200 0000 0000  tty2....bob.....
+ 000010  23c3 4600                                #.F.
+== no-utmp
+host 0: exit=0
+step 1 talk: exit=1
+ Please wait .... cannot open /etc/utmp
+ bob not logged in.
+--- the tree (layer) ---
+w /etc/utmp
+== not-logged-in
+host 0: exit=0
+step 1 talk: exit=1
+ Please wait .... alice not logged in.
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== not-on-tty
+host 0: exit=0
+step 1 talk: exit=0
+ Please wait .... ready
+file 644 t3
+ Message from me console...
+~\x07\x07\x07EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== tty-given
+host 0: exit=0
+step 1 talk: exit=0
+ Please wait .... ready
+host 2: exit=0
+ Message from me console...
+ ^G^G^Ghi
+ EOF
+file 644 hi as given
+file 644 t2 empty
+file 644 t3
+ Message from me console...
+~\x07\x07\x07hi
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600 7474 7933 0000 0000  ....#.F.tty3....
+ 000030  626f 6200 0000 0000 23c3 4600            bob.....#.F.
+== twice
+host 0: exit=0
+step 1 talk: exit=0
+ Please wait .... bob logged more than once
+ writing to tty2
+ ready
+host 2: exit=0
+ Message from me console...
+ ^G^G^Ghi
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07hi
+ EOF
+file 644 t3 empty
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600 7474 7933 0000 0000  ....#.F.tty3....
+ 000030  626f 6200 0000 0000 23c3 4600            bob.....#.F.
+== usage
+step 0 talk: exit=1
+ Please wait .... usage: write user [ttyname]

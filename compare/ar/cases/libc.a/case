@@ -1,5 +1,5 @@
-# ar: the table of contents of libc.a of the system
-host: cp $WEGA_ROOT/lib/libc.a .
+# ar: the table of contents of libc.a checked in
+host: cp $CORPUS_OBJECTS/ns/libc.a .
 step: ar tv libc.a
 variant:
 variant: TZ=MET-1MEST

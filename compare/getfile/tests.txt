@@ -31,6 +31,7 @@ stdin: in
 machine: time 600000000
 step: getfile f
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat f
 expect: output contains '1 successful transfers  0 unsuccessful'
@@ -43,6 +44,7 @@ expect: output contains '1 successful transfers  0 unsuccessful'
 machine: time 600000000
 step: getfile -b a/f a/g
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat f g
 expect: output contains '2 successful transfers'
@@ -55,6 +57,7 @@ expect: output contains '2 successful transfers'
 machine: time 600000000
 step: getfile -B -f f g
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat f g
 
@@ -68,6 +71,7 @@ y\006\006\006\002\000\004one\015\003i\004\006
 machine: time 600000000
 step: getfile -q f
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat f
 expect: output contains '1 successful'
@@ -80,6 +84,7 @@ expect: output contains '1 successful'
 machine: time 600000000
 step: getfile f g
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat f
 expect: output contains '1 successful transfers  1 unsuccessful'
@@ -92,6 +97,7 @@ expect: output contains '1 successful transfers  1 unsuccessful'
 machine: time 600000000
 step: getfile f
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat f
 expect: output contains '1 successful'
@@ -104,6 +110,7 @@ expect: output contains '1 successful'
 machine: time 600000000
 step: getfile f
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat f
 expect: output contains '1 unsuccessful'
@@ -116,6 +123,7 @@ expect: output contains '1 unsuccessful'
 machine: time 600000000
 step: getfile f g h
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat f g
 expect: output contains '0 successful transfers  2 unsuccessful'
@@ -129,6 +137,7 @@ machine: time 600000000
 host: mkdir dir
 step: getfile dir
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat in
 expect: output contains 'unable to open file on remote system'
@@ -142,6 +151,7 @@ machine: time 600000000
 machine: space . 0
 step: getfile f
 stdin: in
+host: touch -d @600000000 *
 step: ls -l
 step: cat f
 expect: output contains 'disk write error'

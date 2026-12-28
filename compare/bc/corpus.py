@@ -1,4 +1,4 @@
-"""Corpus of bc (host/recon/corpusrun.py): the original /bin/bc against the build. The cases are the blocks of
+"""Corpus of bc (host/recon/corpusrun.py): /bin/bc. The cases are the blocks of
 compare/bc/tests.txt (host/recon/casefile.py: the format; the default file is t.in, the default step bc t.in): the public
 interface of the man page (operators, scale, ibase, obase, statements, functions, arrays, -c, -l, files) and what the
 source has besides (-d, the messages, the reserved words by two letters, strings, the line continuation, bundle with more
@@ -16,7 +16,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'bc'
 ORIG = 'bin/bc'
 PROG = 'bc'
-CANDIDATES = {'wega': 'src/common/cmd/bc/bc'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')

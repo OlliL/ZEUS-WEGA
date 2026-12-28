@@ -1,0 +1,131 @@
+== end-of-file
+step 0 getNAME: exit=0
+ .TH C 1	c \- last
+file 644 c.1 as given
+== lower-case
+step 0 getNAME: exit=0
+ .th A 1	a \- the first
+file 644 a.1 as given
+== missing
+step 0 getNAME: exit=1
+ -- stderr
+ nosuch: No such file or directory
+== no-sh
+step 0 getNAME: exit=0
+file 644 e.1 as given
+== no-th
+step 0 getNAME: exit=0
+file 644 d.1 as given
+== none
+step 0 getNAME: exit=0
+== other-macros
+step 0 getNAME: exit=0
+ .TH B 1 WEGA	.B b \- bold
+file 644 b.1 as given
+== packed
+step 0 /usr/bin/pack: exit=0
+ /usr/bin/pack: zz.1: 42.5% Compression
+step 1 getNAME: exit=0
+ .TH ZZ 1	zz \- a page of the test
+file 644 zz.1.z
+ 000000  1f1e 0000 087f 0c00 0100 0703 0b02 0203  ................
+ 000010  0c09 0420 6567 6869 6e6f 7461 6670 0a2c  ... eghinotafp.,
+ 000020  2e62 636b 6c72 7375 784c 7731 3233 537a  .bcklrsuxLw123Sz
+ 000030  3034 3536 3738 3945 4849 4e50 4143 444f  0456789EHINPACDO
+ 000040  5254 595a 5d2d 4d5b 5c6d 1404 01d8 0a01  RTYZ]-M[\m......
+ 000050  5830 6282 80ec 1000 6002 0686 0b05 e006  X0b.....`.......
+ 000060  0019 f49d 97a4 76eb da97 618a 0a03 b050  ......v...a....P
+ 000070  0904 0030 220a 03c1 4182 c178 0172 7004  ...0"...A..x.rp.
+ 000080  5c05 8628 280e c028 1a0a 0080 1c0f 0440  \..((..(.......@
+ 000090  401e 0181 00c2 44ae 0dd2 3b75 ed4d be91  @.....D...;u.M..
+ 0000a0  dbc1 7a4e ca26 4d4b 6b34 633f 758c b85a  ..zN.&MKk4c?u..Z
+ 0000b0  2adf 49c7 2225 b8b1 4309 12b8 3f48 edd7  *.I."%..C...?H..
+ 0000c0  b536 fa47 6f05 e93b 2899 352d acd1 8cfd  .6.Go..;(.5-....
+ 0000d0  d632 e168 ab7d 271c 8896 e2c5 0c24 4ae0  .2.h.}'......$J.
+ 0000e0  9e91 dbaf 6a6d f48e de0b d276 5132 6a5b  ....jm.....vQ2j[
+ 0000f0  59a3 19fb ac65 c2d1 56fa 4e39 112d c58a  Y....e..V.N9.-..
+ 000100  1848 95c0 7e91 dbaf 6a6d f48e de0b d276  .H..~...jm.....v
+ 000110  5132 6a5b 59a3 19fb ac65 c2d1 56fa 4e39  Q2j[Y....e..V.N9
+ 000120  112d c58a 1848 95c0 8e91 dbaf 6a6d f48e  .-...H......jm..
+ 000130  de0b d276 5132 6a5b 59a3 19fb ac65 c2d1  ...vQ2j[Y....e..
+ 000140  56fa 4e39 112d c58a 1848 95c0 9e91 dbaf  V.N9.-...H......
+ 000150  6a6d f48e de0b d276 5132 6a5b 59a3 19fb  jm.....vQ2j[Y...
+ 000160  ac65 c2d1 56fa 4e39 112d c58a 1848 95c0  .e..V.N9.-...H..
+ 000170  ae91 dbaf 6a6d f48e de0b d276 5132 6a5b  ....jm.....vQ2j[
+ 000180  59a3 19fb ac65 c2d1 56fa 4e39 112d c58a  Y....e..V.N9.-..
+ 000190  1848 95c0 be91 dbaf 6a6d f48e de0b d276  .H......jm.....v
+ 0001a0  5132 6a5b 59a3 19fb ac65 c2d1 56fa 4e39  Q2j[Y....e..V.N9
+ 0001b0  112d c58a 1848 95c0 ce91 dbaf 6a6d f48e  .-...H......jm..
+ 0001c0  de0b d276 5132 6a5b 59a3 19fb ac65 c2d1  ...vQ2j[Y....e..
+ 0001d0  56fa 4e39 112d c58a 1848 95c1 806e 91db  V.N9.-...H...n..
+ 0001e0  af6a 6df4 8ede 0bd2 7651 326a 5b59 a319  .jm.....vQ2j[Y..
+ 0001f0  fbac 65c2 d156 fa4e 3911 2dc5 8a18 4895  ..e..V.N9.-...H.
+ 000200  c181 ba47 6ebd a9b7 d23b 782f 49d9 44c9  ...Gn....;x/I.D.
+ 000210  a96d 668c 67ee b197 0b45 5be9 38e4 44b7  .mf.g....E[.8.D.
+ 000220  1628 6122 5706 07e9 1dba f6a6 df48 ede0  .(a"W........H..
+ 000230  bd27 6513 26a5 b59a 319f bac6 5c2d 156f  .'e.&...1...\-.o
+ 000240  a4e3 9112 dc58 a184 895c 1813 d23b 75ed  .....X...\...;u.
+ 000250  4dbe 91db c17a 4eca 264d 4b6b 3463 3f75  M....zN.&MKk4c?u
+ 000260  8cb8 5a2a df49 c722 25b8 b143 0912 b830  ..Z*.I."%..C...0
+ 000270  0fd2 3b75 ed4d be91 dbc1 7a4e ca26 4d4b  ..;u.M....zN.&MK
+ 000280  6b34 633f 758c b85a 2adf 49c7 2225 b8b1  k4c?u..Z*.I."%..
+ 000290  4309 12b8 3011 d23b 75ed 4dbe 91db c17a  C...0..;u.M....z
+ 0002a0  4eca 264d 4b6b 3463 3f75 8cb8 5a2a df49  N.&MKk4c?u..Z*.I
+ 0002b0  c722 25b8 b143 0912 b830 13d2 3b75 ed4d  ."%..C...0..;u.M
+ 0002c0  be91 dbc1 7a4e ca26 4d4b 6b34 633f 758c  ....zN.&MKk4c?u.
+ 0002d0  b85a 2adf 49c7 2225 b8b1 4309 12b8 3015  .Z*.I."%..C...0.
+ 0002e0  d23b 75ed 4dbe 91db c17a 4eca 264d 4b6b  .;u.M....zN.&MKk
+ 0002f0  3463 3f75 8cb8 5a2a df49 c722 25b8 b143  4c?u..Z*.I."%..C
+ 000300  0912 b830 17d2 3b75 ed4d be91 dbc1 7a4e  ...0..;u.M....zN
+ 000310  ca26 4d4b 6b34 633f 758c b85a 2adf 49c7  .&MKk4c?u..Z*.I.
+ 000320  2225 b8b1 4309 12b8 3019 d23b 75ed 4dbe  "%..C...0..;u.M.
+ 000330  91db c17a 4eca 264d 4b6b 3463 3f75 8cb8  ...zN.&MKk4c?u..
+ 000340  5a2a df49 c722 25b8 b143 0912 b838 0dd2  Z*.I."%..C...8..
+ 000350  3b75 ed4d be91 dbc1 7a4e ca26 4d4b 6b34  ;u.M....zN.&MKk4
+ 000360  633f 758c b85a 2adf 49c7 2225 b8b1 4309  c?u..Z*.I."%..C.
+ 000370  12b8 3837 48ed d7b5 36fa 476f 05e9 3b28  ..87H...6.Go..;(
+ 000380  9935 2dac d18c fdd6 32e1 68ab 7d27 1c88  .5-.....2.h.}'..
+ 000390  96e2 c50c 244a e0e0 fd23 b75e d4db e91d  ....$J...#.^....
+ 0003a0  bc17 a4ec a264 d4b6 b346 33f7 58cb 85a2  .....d...F3.X...
+ 0003b0  adf4 9c72 225b 8b14 3091 2b83 827a 476e  ...r"[..0.+..zGn
+ 0003c0  bda9 b7d2 3b78 2f49 d944 c9a9 6d66 8c67  ....;x/I.D..mf.g
+ 0003d0  eeb1 970b 455b e938 e444 b716 2861 2257  ....E[.8.D..(a"W
+ 0003e0  0701 fa47 6ebd a9b7 d23b 782f 49d9 44c9  ...Gn....;x/I.D.
+ 0003f0  a96d 668c 67ee b197 0b45 5be9 38e4 44b7  .mf.g....E[.8.D.
+ 000400  1628 6122 5707 023a 476e bda9 b7d2 3b78  .(a"W..:Gn....;x
+ 000410  2f49 d944 c9a9 6d66 8c67 eeb1 970b 455b  /I.D..mf.g....E[
+ 000420  e938 e444 b716 2861 2257 0702 7a47 6ebd  .8.D..(a"W..zGn.
+ 000430  a9b7 d23b 782f 49d9 44c9 a96d 668c 67ee  ...;x/I.D..mf.g.
+ 000440  b197 0b45 5be9 38e4 44b7 1628 6122 5707  ...E[.8.D..(a"W.
+ 000450  02ba 476e bda9 b7d2 3b78 2f49 d944 c9a9  ..Gn....;x/I.D..
+ 000460  6d66 8c67 eeb1 970b 455b e938 e444 b716  mf.g....E[.8.D..
+ 000470  2861 2257 0702 fa47 6ebd a9b7 d23b 782f  (a"W...Gn....;x/
+ 000480  49d9 44c9 a96d 668c 67ee b197 0b45 5be9  I.D..mf.g....E[.
+ 000490  38e4 44b7 1628 6122 5707 033a 476e bda9  8.D..(a"W..:Gn..
+ 0004a0  b7d2 3b78 2f49 d944 c9a9 6d66 8c67 eeb1  ..;x/I.D..mf.g..
+ 0004b0  970b 455b e938 e444 b716 2861 2257 0480  ..E[.8.D..(a"W..
+ 0004c0  dd23 b75e d4db e91d bc17 a4ec a264 d4b6  .#.^.........d..
+ 0004d0  b346 33f7 58cb 85a2 adf4 9c72 225b 8b14  .F3.X......r"[..
+ 0004e0  3005                                     0.
+== page
+step 0 getNAME: exit=0
+ .TH LS 1	ls \- list contents of directory
+file 644 ls.1 as given
+== page-of-tree (wega)
+step 0 getNAME: exit=0
+ .TH GETNAME 1 WEGA	getNAME \- Ausgabe der Abschnitte NAME des Online-Manuals fuer whatis/apropos Datenbanken
+== page-of-tree (zeus)
+step 0 getNAME: exit=1
+ -- stderr
+ /usr/man/man1/getname.1: No such file or directory
+== several
+step 0 getNAME: exit=0
+ .TH LS 1	ls \- list
+ .TH C 1	c \- last
+file 644 c.1 as given
+file 644 ls.1 as given
+== t-flag
+step 0 getNAME: exit=1
+ -- stderr
+ -t: No such file or directory
+file 644 c.1 as given

@@ -30,7 +30,7 @@ describes its machine in text; host tools make the images.
 ```
                  compare/NAME/tests.txt (cases, machine: lines)
                                   |
-   host/tools/checkall.sh --> host/recon/corpusrun.py --writes--> run directory DIR (machine, ...)
+   host/tools/checkall.sh --> host/recon/corpusref.py, corpusrun.py --writes--> run directory DIR (machine, ...)
                                   |       \--calls--> host/tools/mkmachine.py --> DIR/mem.img, DIR/kernel,
                                   |                                               DIR/disk.md1, dumps
                                   | starts (per step, Z8K_MACHINE=DIR, Z8K_OVERLAY, -r ROOT)

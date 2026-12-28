@@ -1,0 +1,18 @@
+== arguments
+step 0 whoami: exit=0
+ bin
+== bin
+step 0 whoami: exit=0
+ bin
+== local
+step 0 whoami: exit=0
+ local
+== root (wega)
+step 0 whoami: exit=0
+ wega
+== root (zeus)
+step 0 whoami: exit=0
+ zeus
+== unknown
+step 0 whoami: exit=1
+ /etc/passwd file is corrupt

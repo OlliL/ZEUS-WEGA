@@ -1,0 +1,1915 @@
+== all (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ 1.2 D
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== all (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ 1.2 D
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== body (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+ 
+step 7 /bin/sh: exit=0
+ 
+ -- stderr
+ ERROR [s.a]: cannot execute 'get'
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== body (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+ 
+step 7 /bin/sh: exit=0
+ 
+ -- stderr
+ ERROR [s.a]: cannot execute 'get'
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== broken
+host 0: exit=0
+step 1 sh: exit=0
+ == s.a
+ 2.2 about it
+ (none)
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ 
+ 2.1 about it
+ (none)
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ 
+ 1.3 about it
+ (none)
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ 
+ 2.1mr5
+ mr5b
+ fifth
+ 
+ == s.b
+ ERROR [s.b]: format error at line 15 (co4)
+ ERROR [s.b]: format error at line 15 (co4)
+ == s.c
+ ERROR [s.c]: format error at line 44 (co4)
+ ERROR [s.c]: format error at line 44 (co4)
+ == s.d
+ ERROR [s.d]: premature eof (co5)
+ ERROR [s.d]: premature eof (co5)
+ == s.e
+ ERROR [s.e]: corrupted file (co6)
+ ERROR [s.e]: corrupted file (co6)
+ == s.f
+ ERROR [s.f]: format error at line 1 (co4)
+ ERROR [s.f]: format error at line 1 (co4)
+ == s.g
+ ERROR [s.g]: premature eof (co5)
+ ERROR [s.g]: premature eof (co5)
+ == s.h
+ ERROR [s.h]: premature eof (co5)
+ ERROR [s.h]: premature eof (co5)
+ == s.i
+ ERROR [s.i]: premature eof (co5)
+ ERROR [s.i]: premature eof (co5)
+ == s.j
+ ERROR [s.j]: format error at line 15 (co4)
+ ERROR [s.j]: format error at line 15 (co4)
+ == s.k
+ ERROR [s.k]: format error at line 11 (co4)
+ ERROR [s.k]: format error at line 11 (co4)
+ == s.l
+ ERROR [s.l]: format error at line 35 (co4)
+ ERROR [s.l]: premature eof (co5)
+ == s.o
+ ERROR [s.o]: format error at line 49 (co4)
+ ERROR [s.o]: format error at line 49 (co4)
+ == s.p
+ ERROR [s.p]: format error at line 11 (co4)
+ ERROR [s.p]: format error at line 11 (co4)
+ == s.q
+ 2.2 about it
+ (none)
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ 
+ 2.1 about it
+ (none)
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ 
+ 1.3 about it
+ (none)
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ 
+ 1.1.1.1 about it
+ (none)
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ 
+ 1.2 about it
+ (none)
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ 
+ 1.1 about it
+ (none)
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ 
+ 2.1mr5
+ mr5b
+ fifth
+ 
+ == s.r
+ ERROR [s.r]: format error at line 3 (co4)
+ ERROR [s.r]: format error at line 3 (co4)
+ == s.s
+ ERROR [s.s]: format error at line 10 (co4)
+ ERROR [s.s]: format error at line 10 (co4)
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.d as given
+file 644 s.e as given
+file 644 s.f as given
+file 644 s.g as given
+file 644 s.h as given
+file 644 s.i as given
+file 644 s.j as given
+file 644 s.k as given
+file 644 s.l as given
+file 644 s.m as given
+file 644 s.n as given
+file 644 s.o as given
+file 644 s.p as given
+file 644 s.q as given
+file 644 s.r as given
+file 644 s.s as given
+== default (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ s.a:
+ 
+ D 1.2 89/01/05 05:40:00 wega 2 1	00002/00001/00001
+ MRs:
+ COMMENTS:
+ second
+ 
+ D 1.1 89/01/05 05:40:00 wega 1 0	00002/00000/00000
+ MRs:
+ COMMENTS:
+ date and time created 89/01/05 05:40:00 by wega
+ 
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== default (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ s.a:
+ 
+ D 1.2 89/01/05 02:40:00 zeus 2 1	00002/00001/00001
+ MRs:
+ COMMENTS:
+ second
+ 
+ D 1.1 89/01/05 02:40:00 zeus 1 0	00002/00000/00000
+ MRs:
+ COMMENTS:
+ date and time created 89/01/05 02:40:00 by zeus
+ 
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== directory
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/prs -d:F: d
+ s.f
+ s.h
+ = 0
+ $ /usr/bin/prs -d:F: - < l
+ s.h
+ s.f
+ = 0
+ $ /usr/bin/prs -d:F: d/s.h d/s.f nofile d/x
+ ERROR [nofile]: not an SCCS file (co1)
+ ERROR [d/x]: not an SCCS file (co1)
+ s.h
+ s.f
+ = 1
+ $ /usr/bin/prs d/s.h d/s.f
+ d/s.h:
+ 
+ D 2.2 83/06/07 08:09:10 wega 6 5	00001/00000/00003
+ MRs:
+ mr6
+ COMMENTS:
+ sixth
+ second line
+ 
+ D 2.1 83/05/06 10:11:12 joe 5 2	00001/00000/00003
+ MRs:
+ mr5
+ mr5b
+ COMMENTS:
+ fifth
+ 
+ D 1.1.1.1 83/03/01 12:00:00 joe 3 1	00001/00000/00003
+ MRs:
+ COMMENTS:
+ comment
+ 
+ D 1.2 83/02/01 01:02:03 wega 2 1	00001/00000/00003
+ MRs:
+ mr2
+ COMMENTS:
+ comment
+ 
+ D 1.1 83/01/01 00:00:00 wega 1 0	00005/00000/00000
+ MRs:
+ COMMENTS:
+ date and time created 83/01/01 00:00:00 by wega
+ 
+ d/s.f:
+ 
+ D 2.2 83/06/07 08:09:10 wega 6 5	00001/00000/00003
+ MRs:
+ mr6
+ COMMENTS:
+ sixth
+ second line
+ 
+ D 2.1 83/05/06 10:11:12 joe 5 2	00001/00000/00003
+ MRs:
+ mr5
+ mr5b
+ COMMENTS:
+ fifth
+ 
+ D 1.1.1.1 83/03/01 12:00:00 joe 3 1	00001/00000/00003
+ MRs:
+ COMMENTS:
+ comment
+ 
+ D 1.2 83/02/01 01:02:03 wega 2 1	00001/00000/00003
+ MRs:
+ mr2
+ COMMENTS:
+ comment
+ 
+ D 1.1 83/01/01 00:00:00 wega 1 0	00005/00000/00000
+ MRs:
+ COMMENTS:
+ date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+d 755 d
+file 644 l as given
+file 644 s as given
+file 644 d/s.f as given
+file 644 d/s.h as given
+file 644 d/x as given
+== every-keyword (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+step 2 /usr/bin/admin: exit=0
+host 3: exit=0
+step 4 /bin/sh: exit=1
+ -- stderr
+ ERROR [s.a]: not authorized to make deltas (co14)
+ ERROR [s.a]: `p.a' nonexistent (ut4)
+ ERROR [s.a]: writable `a' exists (ge4)
+ ERROR [s.a]: `p.a' nonexistent (ut4)
+ ERROR [s.a]: nonexistent sid (ge5)
+ ERROR [s.a]: `p.a' nonexistent (ut4)
+host 5: exit=0
+step 6 /usr/bin/admin: exit=0
+step 7 /usr/bin/prs: exit=0
+ 1.1|1|1|||89/01/05|05:40:00|wega|date and time created 89/01/05 05:40:00 by wega
+ |typ|q1|yes|modul|@(#)modul	1.1|@(#)typ modul 1.1@(#)|@(#)|s.a
+step 8 /usr/bin/prs: exit=0
+ 00002/00000/00000|00002|00000|00000|D|89|01|05|05|40|00|1|0|||||1
+ |D 1.1 89/01/05 05:40:00 wega 1 0
+step 9 /usr/bin/prs: exit=0
+ 7|zeus
+ bin
+ |yes||yes|yes|1|9|1|yes|der Text
+ |branch
+ ceiling	9
+ default SID	1
+ floor	1
+ id keywd err/warn
+ joint edit
+ locked releases	7
+ module	modul
+ null delta
+ csect name	q1
+ type	typ
+ validate MRs	
+ 
+step 10 /usr/bin/prs: exit=0
+~\x01I 1
+ one
+ %I%
+~\x01E 1
+ 
+step 11 /usr/bin/prs: exit=1
+ -- stderr
+ ERROR [s.a]: nonexistent SID (prs1)
+step 12 /usr/bin/prs: exit=0
+ 
+~:	\x08\x0d\x0c\\\\q'|:X:|:XX:|::|:::|:|a:b
+step 13 /usr/bin/prs: exit=0
+ s.a:
+ 
+ D 1.1 89/01/05 05:40:00 wega 1 0	00002/00000/00000
+ MRs:
+ 1
+ COMMENTS:
+ date and time created 89/01/05 05:40:00 by wega
+ 
+file 644 a
+ zeile 2
+ zeile 3
+ zeile 4
+file 644 mk as given
+file 444 s.a
+~\x01h14373
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01m 1
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ zeus
+ bin
+~\x01U
+~\x01f b 
+~\x01f c 9
+~\x01f d 1
+~\x01f f 1
+~\x01f i 
+~\x01f j 
+~\x01f l 7
+~\x01f m modul
+~\x01f n 
+~\x01f q q1
+~\x01f t typ
+~\x01f v 
+~\x01t
+ der Text
+~\x01T
+~\x01I 1
+ one
+ %I%
+~\x01E 1
+file 644 text as given
+file 644 v as given
+== every-keyword (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+step 2 /usr/bin/admin: exit=0
+host 3: exit=0
+step 4 /bin/sh: exit=0
+host 5: exit=0
+step 6 /usr/bin/admin: exit=0
+step 7 /usr/bin/prs: exit=0
+ 1.2.1.1|1|2|1|1|89/01/05|02:40:00|zeus|d 4
+ |typ|q1|yes|modul|@(#)modul	1.2.1.1|@(#)typ modul 1.2.1.1@(#)|@(#)|s.a
+ 1.3|1|3|||89/01/05|02:40:00|zeus|d 3
+ |typ|q1|yes|modul|@(#)modul	1.3|@(#)typ modul 1.3@(#)|@(#)|s.a
+ 1.2|1|2|||89/01/05|02:40:00|zeus|d 2
+ |typ|q1|yes|modul|@(#)modul	1.2|@(#)typ modul 1.2@(#)|@(#)|s.a
+ 1.1|1|1|||89/01/05|02:40:00|zeus|date and time created 89/01/05 02:40:00 by zeus
+ |typ|q1|yes|modul|@(#)modul	1.1|@(#)typ modul 1.1@(#)|@(#)|s.a
+step 8 /usr/bin/prs: exit=0
+ 00001/00000/00003|00001|00000|00003|D|89|01|05|02|40|00|4|2|||||4
+ 9
+ |D 1.2.1.1 89/01/05 02:40:00 zeus 4 2
+ 00001/00000/00003|00001|00000|00003|D|89|01|05|02|40|00|3|2|||||3
+ 9
+ |D 1.3 89/01/05 02:40:00 zeus 3 2
+ 00001/00000/00002|00001|00000|00002|D|89|01|05|02|40|00|2|1|||||2
+ 9
+ |D 1.2 89/01/05 02:40:00 zeus 2 1
+ 00002/00000/00000|00002|00000|00000|D|89|01|05|02|40|00|1|0|||||1
+ |D 1.1 89/01/05 02:40:00 zeus 1 0
+step 9 /usr/bin/prs: exit=0
+ 7|zeus
+ bin
+ |yes||yes|yes|1|9|1|yes|der Text
+ |branch
+ ceiling	9
+ default SID	1
+ floor	1
+ id keywd err/warn
+ joint edit
+ locked releases	7
+ module	modul
+ null delta
+ csect name	q1
+ type	typ
+ validate MRs	
+ 
+step 10 /usr/bin/prs: exit=0
+~\x01I 1
+ one
+ %I%
+~\x01I 2
+ zeile 2
+~\x01I 4
+ zeile 4
+~\x01E 4
+~\x01I 3
+ zeile 3
+~\x01E 3
+~\x01E 2
+~\x01E 1
+ 
+step 11 /usr/bin/prs: exit=0
+ 
+ -- stderr
+ ERROR [s.a]: cannot execute 'get'
+step 12 /usr/bin/prs: exit=0
+ 
+~:	\x08\x0d\x0c\\\\q'|:X:|:XX:|::|:::|:|a:b
+step 13 /usr/bin/prs: exit=0
+ s.a:
+ 
+ D 1.2.1.1 89/01/05 02:40:00 zeus 4 2	00001/00000/00003
+ MRs:
+ 4
+ 9
+ COMMENTS:
+ d 4
+ 
+ D 1.3 89/01/05 02:40:00 zeus 3 2	00001/00000/00003
+ MRs:
+ 3
+ 9
+ COMMENTS:
+ d 3
+ 
+ D 1.2 89/01/05 02:40:00 zeus 2 1	00001/00000/00002
+ MRs:
+ 2
+ 9
+ COMMENTS:
+ d 2
+ 
+ D 1.1 89/01/05 02:40:00 zeus 1 0	00002/00000/00000
+ MRs:
+ 1
+ COMMENTS:
+ date and time created 89/01/05 02:40:00 by zeus
+ 
+file 644 mk as given
+file 444 s.a
+~\x01h28738
+~\x01s 00001/00000/00003
+~\x01d D 1.2.1.1 89/01/05 02:40:00 zeus 4 2
+~\x01m 4
+~\x01m 9
+~\x01c d 4
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.3 89/01/05 02:40:00 zeus 3 2
+~\x01m 3
+~\x01m 9
+~\x01c d 3
+~\x01e
+~\x01s 00001/00000/00002
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01m 2
+~\x01m 9
+~\x01c d 2
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01m 1
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ zeus
+ bin
+~\x01U
+~\x01f b 
+~\x01f c 9
+~\x01f d 1
+~\x01f f 1
+~\x01f i 
+~\x01f j 
+~\x01f l 7
+~\x01f m modul
+~\x01f n 
+~\x01f q q1
+~\x01f t typ
+~\x01f v 
+~\x01t
+ der Text
+~\x01T
+~\x01I 1
+ one
+ %I%
+~\x01I 2
+ zeile 2
+~\x01I 4
+ zeile 4
+~\x01E 4
+~\x01I 3
+ zeile 3
+~\x01E 3
+~\x01E 2
+~\x01E 1
+file 644 text as given
+file 644 v as given
+== flags (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/admin: exit=0
+step 7 /usr/bin/prs: exit=0
+ branch
+ ceiling	5
+ default SID	1.1
+ floor	1
+ id keywd err/warn
+ joint edit
+ locked releases	1
+ module	m
+ null delta
+ csect name	x
+ type	t
+ validate MRs	
+ 
+file 444 s.a
+~\x01h17387
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01f c 5
+~\x01f d 1.1
+~\x01f f 1
+~\x01f i 
+~\x01f j 
+~\x01f l 1
+~\x01f m m
+~\x01f n 
+~\x01f q x
+~\x01f t t
+~\x01f v 
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== flags (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/admin: exit=0
+step 7 /usr/bin/prs: exit=0
+ branch
+ ceiling	5
+ default SID	1.1
+ floor	1
+ id keywd err/warn
+ joint edit
+ locked releases	1
+ module	m
+ null delta
+ csect name	x
+ type	t
+ validate MRs	
+ 
+file 444 s.a
+~\x01h17483
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01f c 5
+~\x01f d 1.1
+~\x01f f 1
+~\x01f i 
+~\x01f j 
+~\x01f l 1
+~\x01f m m
+~\x01f n 
+~\x01f q x
+~\x01f t t
+~\x01f v 
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== invalid (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=1
+ -- stderr
+ ERROR: invalid sid (co8)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== invalid (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=1
+ -- stderr
+ ERROR: invalid sid (co8)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== keywords (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ 1.2 wega second
+ 
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== keywords (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ 1.2 zeus second
+ 
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== keywords-one
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/prs -d':I:|:R:|:L:|:B:|:S:|:D:|:T:|:P:|:C:|:Y:|:Q:|:J:|:M:|:W:|:A:|:Z:|:F:|:K:|:x:|:xy:|:::|::::|:I|:' s.h s.f
+ 2.2|2|2|||83/06/07|08:09:10|wega|sixth
+ second line
+ |||no|h|@(#)h	2.2|@(#) h 2.2@(#)|@(#)|s.h|:K:|:x:|:xy:|:::|::::|:I|:
+ 2.2|2|2|||83/06/07|08:09:10|wega|sixth
+ second line
+ |typ|sect|yes|modul|@(#)modul	2.2|@(#)typ modul 2.2@(#)|@(#)|s.f|:K:|:x:|:xy:|:::|::::|:I|:
+ = 0
+ $ /usr/bin/prs -r1.1.1.1 -d':B: :S: :MR::C:' s.h
+ 1 1 comment
+ 
+ = 0
+ $ /usr/bin/prs -d'a\n\:\t\b\r\f\\\'"'"'\q\z' s.h
+ a
+~:	\x08\x0d\x0c\\'\\q\\z
+ = 0
+ $ /usr/bin/prs -a -e -d':I: :MR: :C:' s.h
+ 2.2 mr6
+  sixth
+ second line
+ 
+ 2.1 mr5
+ mr5b
+  fifth
+ 
+ 1.3  removed
+ 
+ 1.1.1.1  comment
+ 
+ 1.2 mr2
+  comment
+ 
+ 1.1  date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+== keywords-two
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/prs -d':MR::UN::FD::BD::C:[DL :LD:][Li :iL:][Ld :dL:][Lu :uL:][DT :TD:][Dy :yD:][Dm :mD:][Dd :dD:][Th :hT:][Tm :mT:][Ts :sT:][DS :SD:][DP :PD:][DI :ID:][Dn :nD:][Dx :xD:][Dg :gD:][LK :KL:][MR :RM:][UN :NU:][MF :FM:][MP :PM:][KF :FK:][BF :FB:][FB :BF:][CB :BC:][Ds :sD:][ND :DN:][FD :DF:][BD :DB:][GB :BG:][PN :NP:][FL :LF:][Dt :tD:]' s.h
+ mr6
+ (none)
+ about it
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ sixth
+ second line
+ [DL :LD:][Li :iL:][Ld :dL:][Lu :uL:][DT :TD:][Dy :yD:][Dm :mD:][Dd :dD:][Th :hT:][Tm :mT:][Ts :sT:][DS :SD:][DP :PD:][DI :ID:][Dn :nD:][Dx :xD:][Dg :gD:][LK :KL:][MR :RM:][UN :NU:][MF :FM:][MP :PM:][KF :FK:][BF none][FB no][CB :BC:][Ds :sD:][ND :DN:][FD :DF:][BD :DB:][GB :BG:][PN :NP:][FL :LF:][Dt :tD:]
+ = 0
+ $ /usr/bin/prs -e -a -r2.2 -d':I: :ID:/:nD:/:xD:/:gD:/:LF:/:BG: :TD: :SD: :PD:' s.f
+ 2.2 :ID:/:nD:/:xD:/:gD:/:LF:/:BG: :TD: :SD: :PD:
+ 2.1 :ID:/:nD:/:xD:/:gD:/:LF:/:BG: :TD: :SD: :PD:
+ 1.3 :ID:/:nD:/:xD:/:gD:/:LF:/:BG: :TD: :SD: :PD:
+ 1.1.1.1 :ID:/:nD:/:xD:/:gD:/:LF:/:BG: :TD: :SD: :PD:
+ 1.2 :ID:/:nD:/:xD:/:gD:/:LF:/:BG: :TD: :SD: :PD:
+ 1.1 :ID:/:nD:/:xD:/:gD:/:LF:/:BG: :TD: :SD: :PD:
+ = 0
+ $ /usr/bin/prs -d':UN::FD:[DL :LD:][Li :iL:][Ld :dL:][Lu :uL:][DT :TD:][Dy :yD:][Dm :mD:][Dd :dD:][Th :hT:][Tm :mT:][Ts :sT:][DS :SD:][DP :PD:][DI :ID:][Dn :nD:][Dx :xD:][Dg :gD:][LK :KL:][UN :NU:][MF :FM:][MP :PM:][KF :FK:][BF :FB:][FB :BF:][CB :BC:][Ds :sD:][ND :DN:][FD :DF:][GB :BG:][PN :NP:][FL :LF:][Dt :tD:]' s.f
+ wega
+ joe
+ about it
+ [DL :LD:][Li :iL:][Ld :dL:][Lu :uL:][DT :TD:][Dy :yD:][Dm :mD:][Dd :dD:][Th :hT:][Tm :mT:][Ts :sT:][DS :SD:][DP :PD:][DI :ID:][Dn :nD:][Dx :xD:][Dg :gD:][LK :KL:][UN :NU:][MF :FM:][MP :PM:][KF :FK:][BF 1][FB yes][CB :BC:][Ds :sD:][ND :DN:][FD :DF:][GB :BG:][PN :NP:][FL :LF:][Dt :tD:]
+ = 0
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+== later (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ 1.2
+ 1.1
+step 7 /usr/bin/prs: exit=0
+ 1.2
+ 1.1
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== later (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ 1.2
+ 1.1
+step 7 /usr/bin/prs: exit=0
+ 1.2
+ 1.1
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== no-file
+host 0: exit=0
+step 1 /usr/bin/prs: exit=1
+ -- stderr
+ ERROR: missing file arg (cm3)
+file 644 a as given
+== no-flags (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/prs: exit=0
+ ||no|a|none|(none)
+ |no|none|no|no|none|none|none|no|(none)
+ |||||
+file 644 a as given
+file 444 s.a
+~\x01h07774
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01E 1
+== no-flags (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/prs: exit=0
+ ||no|a|none|(none)
+ |no|none|no|no|none|none|none|no|(none)
+ |||||
+file 644 a as given
+file 444 s.a
+~\x01h07838
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01E 1
+== no-get
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/prs -d:BG: s.h
+ :BG:
+ = 0
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+--- the tree (layer) ---
+w /usr/bin/get
+file 751 /usr/bin/xget as /usr/bin/get
+== no-process (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/prs: exit=1
+ -- stderr
+ ERROR [s.a]: cannot fork, try again
+file 644 a as given
+file 444 s.a
+~\x01h07774
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01E 1
+== no-process (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/prs: exit=1
+ -- stderr
+ ERROR [s.a]: cannot fork, try again
+file 644 a as given
+file 444 s.a
+~\x01h07838
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01E 1
+== nonexistent (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=1
+ -- stderr
+ ERROR [s.a]: nonexistent SID (prs1)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== nonexistent (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=1
+ -- stderr
+ ERROR [s.a]: nonexistent SID (prs1)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== options
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/prs -l1 s.h
+ ERROR: value after l arg (cm7)
+ = 1
+ $ /usr/bin/prs -e1 s.h
+ ERROR: value after e arg (cm7)
+ = 1
+ $ /usr/bin/prs -a1 s.h
+ ERROR: value after a arg (cm7)
+ = 1
+ $ /usr/bin/prs -d -d s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/prs -e -e s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/prs -z s.h
+ ERROR: unknown key letter (cm1)
+ = 1
+ $ /usr/bin/prs -r0 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/prs -r.1 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/prs -r1..2 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/prs -r1.02 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/prs -r123456.1 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/prs -r1.123456 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/prs -r1.2. s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/prs -r1 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/prs -r1.1.1 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/prs -r1.2.3.4.5 s.h
+ ERROR: invalid sid (co8)
+ = 1
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+== rsid (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ 1.1
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== rsid (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/prs: exit=0
+ 1.1
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== select
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/prs  -d:I: s.h
+ 2.2
+ = 0
+ $ /usr/bin/prs -a -d:I: s.h
+ 2.2
+ = 0
+ $ /usr/bin/prs -e -d:I: s.h
+ 2.2
+ 2.1
+ 1.1.1.1
+ 1.2
+ 1.1
+ = 0
+ $ /usr/bin/prs -l -d:I: s.h
+ 2.2
+ = 0
+ $ /usr/bin/prs -e -a -d:I: s.h
+ 2.2
+ 2.1
+ 1.3
+ 1.1.1.1
+ 1.2
+ 1.1
+ = 0
+ $ /usr/bin/prs -l -a -d:I: s.h
+ 2.2
+ = 0
+ $ /usr/bin/prs -r1.2 -e -d:I: s.h
+ 1.2
+ 1.1
+ = 0
+ $ /usr/bin/prs -r1.2 -l -d:I: s.h
+ 2.2
+ 2.1
+ 1.1.1.1
+ 1.2
+ = 0
+ $ /usr/bin/prs -r1.2 -l -a -d:I: s.h
+ 2.2
+ 2.1
+ 1.3
+ 1.1.1.1
+ 1.2
+ = 0
+ $ /usr/bin/prs -r1.3 -d:I: s.h
+ = 0
+ $ /usr/bin/prs -r1.3 -a -d:I: s.h
+ 1.3
+ = 0
+ $ /usr/bin/prs -r1.1.1.1 -e -d:I: s.h
+ 1.1.1.1
+ 1.2
+ 1.1
+ = 0
+ $ /usr/bin/prs -r1.1 -e -l -d:I: s.h
+ 2.2
+ 2.1
+ 1.1.1.1
+ 1.2
+ 1.1
+ = 0
+ $ /usr/bin/prs s.h
+ s.h:
+ 
+ D 2.2 83/06/07 08:09:10 wega 6 5	00001/00000/00003
+ MRs:
+ mr6
+ COMMENTS:
+ sixth
+ second line
+ 
+ D 2.1 83/05/06 10:11:12 joe 5 2	00001/00000/00003
+ MRs:
+ mr5
+ mr5b
+ COMMENTS:
+ fifth
+ 
+ D 1.1.1.1 83/03/01 12:00:00 joe 3 1	00001/00000/00003
+ MRs:
+ COMMENTS:
+ comment
+ 
+ D 1.2 83/02/01 01:02:03 wega 2 1	00001/00000/00003
+ MRs:
+ mr2
+ COMMENTS:
+ comment
+ 
+ D 1.1 83/01/01 00:00:00 wega 1 0	00005/00000/00000
+ MRs:
+ COMMENTS:
+ date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+ $ /usr/bin/prs -r s.h
+ D 2.2 83/06/07 08:09:10 wega 6 5	00001/00000/00003
+ MRs:
+ mr6
+ COMMENTS:
+ sixth
+ second line
+ 
+ = 0
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given

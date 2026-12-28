@@ -7,7 +7,7 @@
 #   make install PREFIX=dir    install below dir/usr/lib/term (mode 644)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../../..
@@ -16,7 +16,7 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvw
+CC = cc
 PREFIX = /
 FILES = tab2631 tab2631-e tab300 tab300-12 tab300s tab300s-12 tab37 tab382 tab4000A tab450 tab450-12 tab832 taba1 tablp tabtn300 tabX
 
@@ -26,11 +26,11 @@ all: tables
 # tables is the stamp
 tables: maketerms.c terms.hd tab2631.c tab2631-c.c tab2631-e.c tab300.c tab300-12.c tab300s.c tab300s-12.c tab37.c tab382.c tab4000A.c \
 	tab450.c tab450-12.c tab832.c taba1.c tablp.c tabtn300.c tabX.c
-	$(CC) $(SHIP) -DPART1 -o maketerms $(INC) maketerms.c
+	$(CC) -DPART1 -o maketerms $(INC) maketerms.c
 	$(RUN) ./maketerms
-	$(CC) $(SHIP) -DPART2 -o maketerms $(INC) maketerms.c
+	$(CC) -DPART2 -o maketerms $(INC) maketerms.c
 	$(RUN) ./maketerms
-	$(CC) $(SHIP) -DPART3 -o maketerms $(INC) maketerms.c
+	$(CC) -DPART3 -o maketerms $(INC) maketerms.c
 	$(RUN) ./maketerms
 	rm -f maketerms
 	touch tables

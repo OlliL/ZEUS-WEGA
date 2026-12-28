@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]ld.c\t3.10  08/07/84 21:22:02 - Zilog Inc";
+static char sccsid[] = "@[$]ld.c\t3.10  08/30/84 09:08:35 - Zilog Inc";
 int stksegn = -1;
 int cmpmode = 0;
 int mlhead = 0;
@@ -546,7 +546,7 @@ char *p;
 		while (ranlib_scan())
 			;
 		*libp = -1;
-		if (libp == (long *)&liblist[2044])
+		if (libp == (long *)&liblist[4092])
 			error(2, "internal error: liblist overrun");
 		libp++;
 		break;
@@ -568,7 +568,7 @@ long p;
 	dseek(&text, p, 0x1c);
 	if (text.size <= 0) {
 		*libp = -1;
-		if (libp == (long *)&liblist[2044])
+		if (libp == (long *)&liblist[4092])
 			error(2, "internal error: liblist overrun");
 		libp++;
 		return 0;
@@ -580,7 +580,7 @@ long p;
 	if (magic == 0xe707 || magic == 0xe711 || magic == 0xe607 || magic == 0xe611) {
 		if (load1(1, p + 13)) {
 			*libp = p;
-			if (libp == (long *)&liblist[2044])
+			if (libp == (long *)&liblist[4092])
 				error(2, "internal error: liblist overrun");
 			libp++;
 		}
@@ -924,7 +924,13 @@ int setupout()
 	filhdr.relflg = rflag ? 0 : 1;
 	n = 0;
 	for (p = p2head; p; p = p->nxt) {
-		*(struct fseg *)(arr + (n << 4)) = *(struct fseg *)p;
+		/* issue #760: scc stops at a structure from a register pointer to a computed address */
+		{
+			struct fseg *q;
+
+			q = (struct fseg *)p;
+			*(struct fseg *)(arr + (n << 4)) = *q;
+		}
 		if (swapflg)
 			swap_quad(arr + (n << 4));
 		n++;
@@ -1000,14 +1006,14 @@ char *acp;
 	} else {
 		lp = libp;
 		while (*lp != -1) {
-			if (lp == (long *)&liblist[2044])
+			if (lp == (long *)&liblist[4092])
 				break;
 			dseek(&text, *lp, 26);
 			mget(&archdr, 26);
 			load2(*lp + 13, (char *)&archdr);
 			lp++;
 		}
-		if (lp == (long *)&liblist[2044])
+		if (lp == (long *)&liblist[4092])
 			error(2, "internal error: liblist overrun");
 		lp++;
 		libp = lp;
@@ -1695,7 +1701,11 @@ register int kind;
 		if (nblk >= maxblk)
 			error(2, "pass one segment table overflow --Try -Ap option");
 		if (kind == 1) {
-			*(struct fseg *)blk = *src++;
+			/* issue #760 */
+			struct fseg *q;
+
+			q = src++;
+			*(struct fseg *)blk = *q;
 			if (filhdr.fmagic != 0xe707 && filhdr.fmagic != 0xe607)
 				error(0, "warning: nonsegmented object");
 			if (filhdr.fmagic == 0xe707 || filhdr.fmagic == 0xe607) {

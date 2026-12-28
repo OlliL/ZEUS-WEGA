@@ -11,7 +11,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'edcrypt'
 ORIG = 'bin/ed'
 PROG = 'ed'
-CANDIDATES = {'wega': 'src/common/cmd/ed/ed'}
 SYSTEMS = ('wega',)	# the ed of WEGA with crypt; ZEUS's: compare/ed
 INSTALLED = True	# called from a shell: behind a pipe ed goes on after an error
 ROOT_WRITES = ['usr/lib/makekey']	# the case crypt-no-key

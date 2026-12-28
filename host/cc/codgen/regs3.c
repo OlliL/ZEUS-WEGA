@@ -421,8 +421,7 @@ rnnullall(void)
 	for (i = R0; i <= R7; i++)
 		rnnull(i, 4);
 	for (i = R0; i <= R6; i += 2)
-		;
-	rnnull(i, 5);
+		rnnull(i, 5);
 }
 
 static void
@@ -617,7 +616,7 @@ regforsym(int reg, struct sym *s, int type, long off)
 	if (type != (int)s->stype)
 		return -1;
 	if (reg != -1 && reg != s->sbyte5)
-		return -1;	/* (OLD_D3P: the register that holds it also when another one is wanted, a copy follows) */
+		return -1;
 	return symreg(s, 0L);
 }
 

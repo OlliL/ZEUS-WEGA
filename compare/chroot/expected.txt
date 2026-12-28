@@ -1,0 +1,55 @@
+== args
+step 0 chroot: exit=0
+ a b c
+== command-not-found
+step 0 chroot: exit=1
+ /bin/x: not found
+d 755 r
+d 755 r/bin
+file 644 r/bin/y as given
+== missing-root
+step 0 chroot: exit=1
+ -- stderr
+ nothere: No such file or directory
+== not-root
+step 0 chroot: exit=126
+ -- stderr
+ z8k-emu: /etc/chroot: Permission denied
+d 755 r
+d 755 r/bin
+file 644 r/bin/x as given
+== of-the-tree
+step 0 chroot: exit=1
+ -- stderr
+ /acct/accton: cannot open /usr/adm/pacct, check turnacct
+step 1 chroot: exit=1
+ -- stderr
+ Cannot open /etc/utmp
+== root
+host 0: exit=0
+step 1 chroot: exit=0
+ bin
+ f
+step 2 chroot: exit=0
+ /
+step 3 chroot: exit=0
+ in the root
+step 4 chroot: exit=0
+ in the root
+d 755 r
+d 755 r/bin
+file 644 r/f as given
+file 751 r/bin/cat as /bin/cat
+file 751 r/bin/ls as /bin/ls
+file 751 r/bin/pwd as /bin/pwd
+== root-is-a-file
+step 0 chroot: exit=1
+ -- stderr
+ f: Not a directory
+file 644 f as given
+== usage-none
+step 0 chroot: exit=1
+ usage: chroot rootdir command arg ...
+== usage-one
+step 0 chroot: exit=1
+ usage: chroot rootdir command arg ...

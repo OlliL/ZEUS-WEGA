@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]ext.c\t3.3  08/07/84 21:21:34 - Zilog Inc";
+static char sccsid[] = "@[$]ext.c\t3.3  08/30/84 09:08:08 - Zilog Inc";
 int nblks = -1;
 struct p1seg **blktab = 0;
 int unused3be = 0;

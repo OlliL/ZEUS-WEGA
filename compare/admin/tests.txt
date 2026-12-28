@@ -1893,7 +1893,6 @@ done
 exit 0
 -- case
 # admin -h runs val: with its queue mended (-DSHIPPED, issue #451) it sees that the last \001E of s.d is missing
-fixed: output '== s.d\n== s.e\n' '== s.d\nERROR [s.d]: corrupted file (co6)\nERROR [s.d]: corrupted file (co6)\n== s.e\n'
 machine: pids
 step: sh s
 

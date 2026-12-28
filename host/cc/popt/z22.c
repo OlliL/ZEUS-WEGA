@@ -902,10 +902,13 @@ equop(struct node *ap1, struct node *p2)
 void
 decref(struct node *p)
 {
+	if (p == 0)	/* host: a jump without its label (the original counts in the memory at NULL) */
+		return;
 	if (--p->refc <= 0) {
 		nrlab++;
 		p->back->forw = p->forw;
-		p->forw->back = p->back;
+		if (p->forw)	/* host: the label is the last of the input */
+			p->forw->back = p->back;
 	}
 }
 

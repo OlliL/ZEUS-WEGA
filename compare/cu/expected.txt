@@ -1,0 +1,637 @@
+== acu-named
+step 0 cu: exit=8
+ -- stderr
+~Device "acu0" not known\x0d
+== acu-of-list
+host 0: exit=0
+step 1 cu: exit=0
+~call find_dev(tty2, , 300)\x0d
+~L-devices: DIR tty2 0 9600\x0d
+~\x0d
+~L-devices: ACU tty2 tty3 300\x0d
+~\x0d
+~call connect(/dev/tty2,/dev/tty2,12,300)\x0d\x0d
+~dialing 12\x0d\x0d
+~dialing complete\x0d
+~\x0ddevice status for fd=3\x0d
+~\x0dF_GETFL=2,iflag=`12045',oflag=`14005',cflag=`2367',lflag=`160',line=`0'\x0d\x0d
+~cc[0]=`177',[1]=`34',[2]=`0',[3]=`0',[4]=`1',[5]=`0',[6]=`0',[7]=`0',\x0d\x0d
+~connect ends with er=0, fd=3\x0d
+~call mode(1)\x0d\x0d
+~Connected\x0d
+ aaacddeeeeeiimnrrrrsssttttttv
+~login: ~.\x0d
+~call tilda(.)\x0d
+~\x0d
+~Disconnected\x0d
+~call die(0)\x0d
+ ()-0Laccddeeefiikkllllmnnoou
+file 644 acu as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ 12\r\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+ ACU tty2 tty3 300
+== bad-option
+step 0 cu: exit=1
+ -- stderr
+ cu: illegal option -- x
+ usage: cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e] telno | "dir"
+== bad-telno
+step 0 cu: exit=1
+ -- stderr
+ Only digits, '&', '', ' '(space) or '-'s in telno
+ usage: cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e] telno | "dir"
+== debug (wega)
+step 0 cu: exit=6
+ -- stderr
+ call find_dev(, tty4, 300)
+ L-devices: DIR tty4 tty4 9600
+ 
+~call connect(/dev/tty4,/dev/tty4,dir,9600)\x0d
+ /dev/tty4: No such device or address
+ connect ends with er=6, fd=-1
+~Connect failed: line problem\x0d
+~call die(6)\x0d
+ ()-0Laccddeeefiikkllllmnnoou
+== debug (zeus)
+step 0 cu: exit=6
+ -- stderr
+ call find_dev(, tty4, 300)
+ L-devices: DIR tty3 0 1200
+ 
+ L-devices: DIR tty4 0 1200
+ 
+~call connect(/dev/tty4,,dir,1200)\x0d
+ /dev/tty4: No such device or address
+ connect ends with er=6, fd=-1
+~Connect failed: line problem\x0d
+~call die(6)\x0d
+ ()-0Laccddeeefiikkllllmnnoou
+== debug-session
+host 0: exit=0
+step 1 cu: exit=0
+~call find_dev(, tty2, 300)\x0d
+~L-devices: DIR tty2 0 9600\x0d
+~\x0d
+~call connect(/dev/tty2,,dir,9600)\x0d\x0d
+~\x0ddevice status for fd=3\x0d
+~\x0dF_GETFL=2,iflag=`12045',oflag=`14005',cflag=`6375',lflag=`160',line=`0'\x0d\x0d
+~cc[0]=`177',[1]=`34',[2]=`0',[3]=`0',[4]=`1',[5]=`0',[6]=`0',[7]=`0',\x0d\x0d
+~connect ends with er=0, fd=3\x0d
+~call mode(1)\x0d\x0d
+~Connected\x0d
+ aaacddeeeeeiimnrrrrsssttttttv
+~login: ~t\x0d
+~call tilda(t)\x0d
+~\x0ddevice status for fd=0
+~\x0dF_GETFL=0,iflag=`2041',oflag=`14001',cflag=`6375',lflag=`160',line=`0'\x0d
+~cc[0]=`177',[1]=`34',[2]=`10',[3]=`30',[4]=`1',[5]=`0',[6]=`0',[7]=`0',\x0d
+~~l\x0d
+~call tilda(l)\x0d
+~\x0ddevice status for fd=3
+~\x0dF_GETFL=2,iflag=`12045',oflag=`14005',cflag=`6375',lflag=`160',line=`0'\x0d
+~cc[0]=`177',[1]=`34',[2]=`0',[3]=`0',[4]=`1',[5]=`0',[6]=`0',[7]=`0',\x0d
+~~!true\x0d
+~call tilda(!true)\x0d
+~call shell(!true)\x0d
+~call mode(0)\x0d
+~call mode(1)\x0d\x0d
+~\x0d!\x0d
+~~%b\x0d
+~call tilda(%b)\x0d
+~call dopercen("b")\x0d
+~\x0d
+~bye ~.\x0d
+~call tilda(.)\x0d
+~\x0d
+~Disconnected\x0d
+~call die(0)\x0d
+ ()-0Laccddeeefiikkllllmnnoou
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r\n
+ \000\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== dial
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 acu as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ 4711\r\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== dial-interrupt
+host 0: exit=0
+step 1 cu: exit=1
+~call find_dev(, , 300)\x0d
+~L-devices: ACU tty2 tty3 300\x0d
+~\x0d
+~call connect(/dev/tty2,/dev/tty2,1,300)\x0d\x0d
+~/dev/tty2: Interrupted system call\x0d
+~connect ends with er=1, fd=3\x0d
+~Connect failed: interrupt\x0d\x0d
+~call die(1)\x0d\x0d
+ ()-0Laccddeeefiikkllllmnnoou
+file 644 acu as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== dial-modem
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 acu as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r\rK47\r\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== dir-line
+step 0 cu: exit=6
+ -- stderr
+ /dev/tty4: No such device or address
+~Connect failed: line problem\x0d
+== dir-line-path
+step 0 cu: exit=6
+ -- stderr
+ /dev/tty4: No such device or address
+~Connect failed: line problem\x0d
+== dir-no-line
+step 0 cu: exit=1
+ -- stderr
+ usage: cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e] telno | "dir"
+== direct
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: \x0d
+~hello\x0d
+~$ ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ guest\r\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== escapes
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~x\x0d
+~Use `~~' to start line with `~'\x0d
+~~\x0d
+~got one ~%b\x0d
+~~%break\x0d
+~~%nostop\x0d
+~~%foo\x0d
+~~%foo unknown to cu\x0d
+~~%take\x0d
+~usage: ~%take from [to]\x0d
+~~%put\x0d
+~usage: ~%put from [to]\x0d
+~~%put none\x0d
+~Can not open: none\x0d
+~~ab\x0d
+~~%fox\x08o\x0d
+~~%foo unknown to cu\x0d
+~\x0d
+~bye ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ ~tilde\r\000\000\r\n
+ \r\n
+ last\r\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== hayes-telno
+step 0 cu: exit=8
+ -- stderr
+~No line known at 300 baud\x0d
+== line-and-acu
+step 0 cu: exit=8
+ -- stderr
+~"tty4" with "acu0" not known at 300 baud\x0d
+== lock-there
+host 0: exit=0
+step 1 cu: exit=8
+~No line available at 300 baud\x0d\x0d
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+file 644 /usr/spool/uucp/LCK..tty2 empty
+== lock-there-line
+host 0: exit=0
+step 1 cu: exit=8
+~Device "tty2" not available\x0d\x0d
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+file 644 /usr/spool/uucp/LCK..tty2 empty
+== lost
+host 0: exit=0
+step 1 cu: exit=1
+~Connected\x0d
+~\x0d
+ login: read from fd=3 returned 0: Error 0
+~\x0d
+~\x07Lost carrier\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== no-acu
+step 0 cu: exit=8
+ -- stderr
+~No line known at 300 baud\x0d
+== no-acu-speed
+step 0 cu: exit=8
+ -- stderr
+~No line known at 1200 baud\x0d
+== no-answer
+host 0: exit=0
+step 1 cu: exit=3
+~Connect failed: no answer\x0d\x0d
+file 644 acu as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== no-line
+step 0 cu: exit=8
+ -- stderr
+~Device "tty9" not known\x0d
+== no-list
+step 0 rm: exit=0
+step 1 cu: exit=1
+ -- stderr
+~Can not open: /usr/lib/uucp/L-devices\x0d
+--- the tree (layer) ---
+w /usr/lib/uucp/L-devices
+== parity-both
+step 0 cu: exit=1
+ -- stderr
+ usage: cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e] telno | "dir"
+== put
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~%put from to\x0d
+~10 lines/460 characters\x0d
+~~%put small\x0d
+~1 lines/4 characters\x0d
+~\x0d
+~bye ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 from as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ stty -echo; cat - > to; stty echo\r\n
+ line 0 with some words, \\\010 and \025 and # and @ x\r\n
+ line 1 with some words, \\\010 and \025 and # and @ x\r\n
+ line 2 with some words, \\\010 and \025 and # and @ x\r\n
+ line 3 with some words, \\\010 and \025 and # and @ x\r\n
+ line 4 with some words, \\\010 and \025 and # and @ x\r\n
+ line 5 with some words, \\\010 and \025 and # and @ x\r\n
+ line 6 with some words, \\\010 and \025 and # and @ x\r\n
+ line 7 with some words, \\\010 and \025 and # and @ x\r\n
+ line 8 with some words, \\\010 and \025 and # and @ x\r\n
+ line 9 with some words, \\\010 and \025 and # and @ x\r\n
+ \004stty -echo; cat - > small; stty echo\r\n
+ one\r\n
+ \004z\r\r\r\n
+ logout\r\r\n
+file 644 small as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== put-interrupted
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~%put from\x0d
+~file transmission interrupted\x0d
+~after N bytes\x0d
+~\x0d
+~now \x0d
+~bye ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 from as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ stty -echo; cat - > from; stty echo\r\n
+ \r\n
+ \004z\r\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== put-parity
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: echoed here\x0d\x0d
+~got ~%put from\x0d
+~parity problem\x0d
+~z\x0d\x0d
+~bye ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 from as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ echoed here\r\r\n
+ z\r\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== shell
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~!echo here; ls\x0d
+~\x0d!\x0d
+~~!\x0d
+~# echo in the shell\x0d
+~# exit\x0d
+~\x0d!\x0d
+~~$echo to the line\x0d
+~\x0d$\x0d
+~\x0d
+~bye ~..\x0d
+~\x0d
+~Disconnected\x0d
+ -- stderr
+ here
+ peer
+ in the shell
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r\n
+ \r\n
+ to the line\r\n
+ \r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== speed-110
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== speed-1200
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== speed-150
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== speed-19200
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== speed-4800
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== speed-kept (wega)
+step 0 cu: exit=6
+ -- stderr
+ call find_dev(, tty4, 1200)
+ L-devices: DIR tty4 tty4 9600
+ 
+~call connect(/dev/tty4,/dev/tty4,dir,1200)\x0d
+ /dev/tty4: No such device or address
+ connect ends with er=6, fd=-1
+~Connect failed: line problem\x0d
+~call die(6)\x0d
+ ()-0Laccddeeefiikkllllmnnoou
+== speed-kept (zeus)
+step 0 cu: exit=6
+ -- stderr
+ call find_dev(, tty4, 1200)
+ L-devices: DIR tty3 0 1200
+ 
+ L-devices: DIR tty4 0 1200
+ 
+~call connect(/dev/tty4,,dir,1200)\x0d
+ /dev/tty4: No such device or address
+ connect ends with er=6, fd=-1
+~Connect failed: line problem\x0d
+~call die(6)\x0d
+ ()-0Laccddeeefiikkllllmnnoou
+== take
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~%take from to\x0d
+~\x0d
+~~>:to\x0d
+~~>\x0d
+~2 lines/18 characters\x0d
+~first ~%take from\x0d
+~\x0d
+~~>>:to\x0d
+~~>\x0d
+~2 lines/19 characters\x0d
+~~>>new\x0d
+~~>\x0d
+~1 lines/2 characters\x0d
+~~>:no/dir\x0d
+~Can't divert no/dir\x0d
+~shown\x0d
+~~>\x0d
+ Can't divert ~>
+ 
+ n
+ 
+~ir\x0d
+~~>\x0d
+~1 lines/2 characters\x0d
+~\x0d
+~bye ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 ew
+ x
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ mesg n;echo '~>':to;cat from;echo '~>';mesg y\r\n
+ mesg n;echo '~>':from;cat from;echo '~>';mesg y\r\n
+ \r\r\n
+ logout\r\r\n
+file 644 to
+ line one
+ line two
+ line three
+ ~>queer
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== take-interrupted
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~%take from to\x0d
+~\x0d
+~now file transmission interrupted\x0d
+~\x0d
+~bye ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ mesg n;echo '~>':to;cat from;echo '~>';mesg y\r\n
+ \177echo '~>';mesg y\r\n
+ a\000\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== take-long
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: \x0d
+~~>:to\x0d
+~~>\x0d
+~2 lines/701 characters\x0d
+~\x0d
+~bye ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 long as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \r\r\n
+ logout\r\r\n
+file 644 to as long given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+== usage
+step 0 cu: exit=1
+ -- stderr
+ usage: cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e] telno | "dir"

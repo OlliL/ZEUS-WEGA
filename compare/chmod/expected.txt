@@ -1,0 +1,164 @@
+== a-plus-w
+host 0: exit=0
+step 1 chmod: exit=0
+file 666 t.in as given
+== bad-op
+host 0: exit=0
+step 1 chmod: exit=0
+file 644 t.in as given
+== bad-perm
+host 0: exit=0
+step 1 chmod: exit=255
+ -- stderr
+ chmod: invalid mode
+file 644 t.in as given
+== bad-who
+host 0: exit=0
+step 1 chmod: exit=255
+ -- stderr
+ chmod: invalid mode
+file 644 t.in as given
+== copy-g
+host 0: exit=0
+step 1 chmod: exit=0
+file 655 t.in as given
+== copy-u
+host 0: exit=0
+step 1 chmod: exit=0
+file 777 t.in as given
+== dev-not-owner
+step 0 chmod: exit=1
+ -- stderr
+ chmod: can't change /dev/null
+== dev-root
+step 0 chmod: exit=0
+step 1 /bin/ls: exit=0
+ crw------- 1 bin      system    6,  2 Dec 31  1969 /dev/null
+== directory
+host 0: exit=0
+host 1: exit=0
+step 2 chmod: exit=0
+d 711 d
+file 644 t.in as given
+== eq-empty
+host 0: exit=0
+step 1 chmod: exit=0
+file 700 t.in as given
+== g-minus-r
+host 0: exit=0
+step 1 chmod: exit=0
+file 604 t.in as given
+== missing
+host 0: exit=0
+step 1 chmod: exit=2
+ -- stderr
+ chmod: can't access nofile
+ chmod: can't access nofile2
+file 600 t.in as given
+== mode-from-file
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 chmod: exit=0
+file 620 t.in as given
+file 664 u as t.in given
+== no-who
+host 0: exit=0
+step 1 chmod: exit=0
+file 755 t.in as given
+== no-who-minus
+host 0: exit=0
+step 1 chmod: exit=0
+file 555 t.in as given
+== o-eq-r
+host 0: exit=0
+step 1 chmod: exit=0
+file 604 t.in as given
+== octal
+host 0: exit=0
+step 1 chmod: exit=0
+file 755 t.in as given
+== octal-bad
+host 0: exit=0
+step 1 chmod: exit=255
+ -- stderr
+ chmod: invalid mode
+file 644 t.in as given
+== octal-setuid
+host 0: exit=0
+step 1 chmod: exit=0
+file 4755 t.in as given
+== octal-small
+host 0: exit=0
+step 1 chmod: exit=0
+file 400 t.in as given
+== octal-sticky
+host 0: exit=0
+step 1 chmod: exit=0
+file 1644 t.in as given
+== ops-chained
+host 0: exit=0
+step 1 chmod: exit=0
+file 700 t.in as given
+== setid-a
+host 0: exit=0
+step 1 chmod: exit=0
+file 755 t.in as given
+== setid-g
+host 0: exit=0
+step 1 chmod: exit=0
+file 2755 t.in as given
+== setid-u
+host 0: exit=0
+step 1 chmod: exit=0
+file 4755 t.in as given
+== several
+host 0: exit=0
+step 1 chmod: exit=0
+file 744 t.in as given
+== several-files
+host 0: exit=0
+host 1: exit=0
+step 2 chmod: exit=0
+file 640 t.in as given
+file 640 u as t.in given
+== special-file (wega)
+step 0 /etc/mknod: exit=0
+host 1: exit=0
+step 2 chmod: exit=0
+step 3 /bin/ls: exit=0
+ crw------- 1 wega     system    6,  2 Nov  4  1985 d
+file 600 d
+ #z8k-emu special file c 006 002
+== special-file (zeus)
+step 0 /etc/mknod: exit=0
+host 1: exit=0
+step 2 chmod: exit=0
+step 3 /bin/ls: exit=0
+ crw------- 1 zeus     system    6,  2 Nov  4  1985 d
+file 600 d
+ #z8k-emu special file c 006 002
+== sticky
+host 0: exit=0
+step 1 chmod: exit=0
+file 1755 t.in as given
+== trailing-comma
+host 0: exit=0
+step 1 chmod: exit=0
+file 744 t.in as given
+== u-plus-x
+host 0: exit=0
+step 1 chmod: exit=0
+file 744 t.in as given
+== usage
+host 0: exit=0
+step 1 chmod: exit=255
+ -- stderr
+ Usage: chmod [ugoa][+-=][rwxstugo] file ...
+file 644 t.in as given
+== usage-none
+host 0: exit=0
+step 1 chmod: exit=255
+ -- stderr
+ Usage: chmod [ugoa][+-=][rwxstugo] file ...
+file 644 t.in as given

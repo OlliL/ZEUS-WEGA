@@ -4,9 +4,10 @@
 #   make                       build pburn
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and the program
+SHELL = /bin/sh
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -16,8 +17,8 @@ CPPFLAGS = $(INC)
 CC = cc
 # the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
 LD = ld
-LIBC_SYS = ../../../../common/lib/libc/build/nonseg/libc.a
-CRT0_SYS = ../../../../common/lib/libc/build/nonseg/crt0.o
+LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 PREFIX = /
 
 OBJECTS = pb.o pb.command.o pb.cmdline.o pb.file.o pb.buf.o pb.devud.o
@@ -25,7 +26,7 @@ OBJECTS = pb.o pb.command.o pb.cmdline.o pb.file.o pb.buf.o pb.devud.o
 all: pburn
 
 .c.o:
-	$(CC) $(SHIP) -c $(INC) $<
+	$(CC) -c $(INC) $<
 
 pb.buf.c.o: pb.buf.c
 pb.c.o: pb.c
@@ -34,8 +35,8 @@ pb.command.c.o: pb.command.c
 pb.devud.c.o: pb.devud.c
 pb.file.c.o: pb.file.c
 
-pburn: $(OBJECTS) $(CRT0_SYS) $(LIBC_SYS)
-	$(LD) -X -e start -o $@ $(CRT0_SYS) $(OBJECTS) $(LIBC_SYS)
+pburn: $(OBJECTS) $(CRT0) $(LIBC)
+	$(LD) -X -e start -o $@ $(CRT0) $(OBJECTS) $(LIBC)
 
 install: pburn
 	sh ../../../../mkdirs.sh $(PREFIX)/bin

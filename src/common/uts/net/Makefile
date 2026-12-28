@@ -13,9 +13,6 @@
 # The names netinet.o, netmbuf.o, netsock.o go to sld in the order of the alphabet: sld gives the segment of -Md or -Mb to another
 # file of the list when a file is named again and the list is not sorted (issue #94). After a change look at nm -n of the kernel.
 #
-# The preprocessor has not enough room for the headers of the network: netcpp is /lib/cpp with a larger SBSIZE (to go when the
-# compiler is improved, after 3.3).
-
 VARIANT = zeus
 VDEF = -DZEUS
 SRCTOP = ../../..
@@ -25,19 +22,13 @@ INL = inl.$(VARIANT).sed
 COM = $(SRCTOP)/common/uts
 NET = $(COM)/net
 BSD = $(COM)/bsd
-CPPD = $(SRCTOP)/common/cmd/cc/cpp
 HEAD = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 INC = -DINET $(VDEF) $(HEAD)
 
 SHELL = /bin/sh
 
-# the emulator; empty on the system itself
-RUN = wrun
-CC = cc
-YACC = yacc
-# the segmented compiler of 3.21: the old ones of the tree have too small tables for the network
+# RUN (of the environment): what runs a program of the system on a host; empty on the system itself
 SCC = scc
-SCCVL = sccvl
 AS = as
 AR = ar
 SLD = sld
@@ -71,39 +62,25 @@ netmbuf.o: s_mbuf.o
 netsock.o: $(NET2)
 	$(SLD) -r -o netsock.o $(NET2)
 
-netcpp: $(CPPD)/cpp.c $(CPPD)/cpy.y $(CPPD)/yylex.c
-	sed 's/^\(# define SBSIZE\) 16000/\1 28000/' $(CPPD)/cpp.c > ncpp.c
-	cp $(CPPD)/yylex.c yylex.c
-	$(YACC) $(CPPD)/cpy.y
-	mv y.tab.c ncpy.c
-	$(CC) -O -c $(HEAD) ncpp.c
-	$(CC) -O -c $(HEAD) ncpy.c
-	$(CC) -o netcpp ncpp.o ncpy.o
-	rm -f ncpp.? ncpy.? yylex.c
-
 $(OURS):
-	sh $(NET)/kcc.sh $(SCCVL) $(NET)/`basename $@ .o`.c "$(CFLAGS) $(INC)" $(COM)/sys/$(INL)
+	sh $(NET)/kcc.sh $(SCC) $(NET)/`basename $@ .o`.c "$(CFLAGS) $(INC)" $(COM)/sys/$(INL)
 
-$(SYS1) $(SYS2):
-	sh $(NET)/kcc.sh $(SCCVL) $(COM)/sys/`basename $@ .o`.c "$(CFLAGS) $(INC)" $(COM)/sys/$(INL)
-
-# the symbol table of sccvl is too small for these two with INET
-main.o sys1.o:
+$(SYS1) $(SYS2) main.o sys1.o:
 	sh $(NET)/kcc.sh $(SCC) $(COM)/sys/`basename $@ .o`.c "$(CFLAGS) $(INC)" $(COM)/sys/$(INL)
 
-$(NET1): netcpp
+$(NET1):
 	sh $(NET)/ncc.sh $(SCC) $(BSD) netinet/`basename $@ .o | sed 's/^i_//'` $@ "$(HEAD)" "$(RUN)"
 
-$(NETN): netcpp
+$(NETN):
 	sh $(NET)/ncc.sh $(SCC) $(BSD) net/`basename $@ .o | sed 's/^n_//'` $@ "$(HEAD)" "$(RUN)"
 
-$(NETU) s_mbuf.o: netcpp
+$(NETU) s_mbuf.o:
 	sh $(NET)/ncc.sh $(SCC) $(BSD) sys/`basename $@ .o | sed 's/^s_/uipc_/'` $@ "$(HEAD)" "$(RUN)"
 
-s_sys_socket.o: netcpp
+s_sys_socket.o:
 	sh $(NET)/ncc.sh $(SCC) $(BSD) sys/sys_socket $@ "$(HEAD)" "$(RUN)"
 
-z_netsub.o: netcpp
+z_netsub.o:
 	sh $(NET)/ncc.sh $(SCC) $(BSD) machine/netsub $@ "$(HEAD)" "$(RUN)"
 
 z_netasm.o:
@@ -116,7 +93,7 @@ slfast.o:
 	rm -f slfastk.s
 
 clean:
-	rm -f LIB1 netcpp *.o *.i *.s ncpp.* ncpy.* yylex.c [insz]_*
+	rm -f LIB1 *.o *.i *.s [insz]_*
 	rm -rf tmp.*
 
 .PHONY: all clean

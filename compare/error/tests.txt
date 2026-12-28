@@ -373,8 +373,6 @@ step: error -p
 e -------------^--- Inserted ';'
 -- case
 step: error -p u.p -n -S errs
-fixed: output 'Error 0, (non specific error) [unknown], text = "e -------------^--- Inserted '"'"';'"'"'"\n' 'Error 0, (true error) [pi], text = "u.p 3 pascal errortype e %%%\n -------|--- Inserted '"'"';'"'"'"\n'
-fixed: output '\n\t1 non specific errors follow:\n[unknown] e -------------^--- Inserted '"'"';'"'"'\n' '1 files contain errors: "u.p" (1)\n\nFile "u.p" has 1 total error messages.\n\t1 of these errors can be inserted into the file.\n[pi] u.p 3 pascal errortype e %%%\n -------|--- Inserted '"'"';'"'"'\n'
 
 == numbers
 # src erroradd: the second word is no number; a line above the end of the file, line 0
@@ -440,7 +438,7 @@ y
 n
 -- case
 machine: use tty
-step: cp /bin/echo /bin/vi
+host: mkdir -p $Z8K_OVERLAY/bin; cp $CORPUS_OBJECTS/ns/eco $Z8K_OVERLAY/bin/vi
 step: error -v errs
 stdin: k
 step: error -q -v errs

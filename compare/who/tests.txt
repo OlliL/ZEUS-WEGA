@@ -19,7 +19,6 @@ step: who -g
 -- case
 machine: user 0 999
 step: who -g
-fixed: output 'exit=-11\n' 'exit=0\ngroup: \n'
 
 == illegal
 -- case

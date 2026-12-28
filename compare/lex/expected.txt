@@ -1,0 +1,4212 @@
+== bad-syntax
+step 0 lex: exit=1
+ -- stderr
+ syntax error
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+file 644 t.in as given
+== c-option
+step 0 lex: exit=0
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("word\n");
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+\ 23 lines more, as the 1 above over and over
+ 0,0,	0,0,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	1,3,	
+\ 5 lines more, as the 1 above over and over
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+1,	0,		0,	
+ yycrank+0,	yysvec+1,	0,	
+ yycrank+0,	yysvec+1,	yyvstop+1,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+123;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+\ 10 lines more, as the 1 above over and over
+ 01  ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== definitions
+step 0 lex: exit=0
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ int count;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ { count++; printf("id %s\n", yytext); }
+ break;
+ case 2:
+ printf("real\n");
+ break;
+ case 3:
+ { while (input() != '*') ; }
+ break;
+ case 4:
+ printf("directive\n");
+ break;
+ case 5:
+ ;
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ main() { yylex(); printf("%d\n", count); }
+ int yyvstop[] ={
+ 0,
+ 
+ -5,
+ 0,
+ 
+ 1,
+ 0,
+ 
+ -4,
+ 0,
+ 
+ 5,
+ 0,
+ 
+ 3,
+ 0,
+ 
+ 2,
+ 0,
+ 
+ 4,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,3,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+\ 4 lines more, as the 1 above over and over
+ 1,0,	0,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,4,	1,5,	3,3,	3,8,	
+ 4,9,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,6,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 5,10,	3,3,	5,5,	5,5,	
+ 5,5,	5,5,	5,5,	5,5,	
+ 5,5,	5,5,	5,5,	5,5,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 0,0,	1,0,	10,10,	10,10,	
+ 10,10,	10,10,	10,10,	10,10,	
+ 10,10,	10,10,	10,10,	10,10,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,0,	2,0,	2,0,	2,0,	
+ 2,0,	2,0,	2,0,	2,0,	
+ 2,0,	0,0,	2,0,	2,0,	
+ 2,0,	2,0,	2,0,	2,0,	
+\ 4 lines more, as the 1 above over and over
+ 0,0,	2,0,	2,0,	2,7,	
+ 2,0,	2,0,	2,0,	2,0,	
+ 2,0,	2,0,	2,0,	2,0,	
+ 2,0,	2,0,	2,0,	2,4,	
+ 6,6,	6,6,	6,6,	6,6,	
+ 6,6,	6,6,	6,6,	6,6,	
+ 6,6,	6,6,	2,0,	2,0,	
+ 2,0,	2,0,	2,0,	2,0,	
+ 2,0,	6,6,	6,6,	6,6,	
+ 6,6,	6,6,	6,6,	6,6,	
+\ 4 lines more, as the 1 above over and over
+ 6,6,	6,6,	6,6,	2,0,	
+ 2,0,	2,0,	2,0,	6,6,	
+ 2,0,	6,6,	6,6,	6,6,	
+ 6,6,	6,6,	6,6,	6,6,	
+\ 4 lines more, as the 1 above over and over
+ 6,6,	6,6,	6,6,	2,0,	
+ 2,0,	2,0,	2,0,	2,0,	
+ 7,7,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 7,7,	7,11,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+\ 7 lines more, as the 1 above over and over
+ 0,0,	0,0,	0,0,	7,7,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 7,7,	0,0,	0,0,	0,0,	
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+-1,	0,		0,	
+ yycrank+-128,	yysvec+1,	0,	
+ yycrank+41,	0,		yyvstop+1,
+ yycrank+10,	0,		0,	
+ yycrank+26,	0,		0,	
+ yycrank+128,	0,		yyvstop+3,
+ yycrank+-255,	0,		yyvstop+5,
+ yycrank+0,	0,		yyvstop+7,
+ yycrank+0,	0,		yyvstop+9,
+ yycrank+50,	0,		yyvstop+11,
+ yycrank+0,	0,		yyvstop+13,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+320;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,011 ,012 ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 011 ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ '0' ,'0' ,'0' ,'0' ,'0' ,'0' ,'0' ,'0' ,
+ '0' ,'0' ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,
+ 'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,
+ 'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,
+ 'A' ,'A' ,'A' ,01  ,01  ,01  ,01  ,'A' ,
+ 01  ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,
+ 'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,
+ 'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,
+ 'A' ,'A' ,'A' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,1,1,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== empty
+step 0 lex: exit=-11
+file 644 t.in as given
+== missing-section
+step 0 lex: exit=-11
+file 644 t.in as given
+== no-file
+step 0 lex: exit=1
+ 0: (Error) Can't read input file nonexistent.l
+== nopack
+step 0 lex: exit=0
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("word %s\n", yytext);
+ break;
+ case 2:
+ printf("number\n");
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 2,
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+\ 11 lines more, as the 1 above over and over
+ 0,0,	1,3,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	2,3,	
+ 2,3,	2,3,	2,3,	2,3,	
+ 2,3,	2,3,	2,3,	2,3,	
+ 2,3,	3,3,	3,3,	3,3,	
+ 3,3,	3,3,	3,3,	3,3,	
+ 3,3,	3,3,	3,3,	0,0,	
+ 0,0,	0,0,	1,4,	1,4,	
+ 1,4,	1,4,	1,4,	1,4,	
+\ 5 lines more, as the 1 above over and over
+ 2,4,	2,4,	2,4,	2,4,	
+\ 5 lines more, as the 1 above over and over
+ 2,4,	2,4,	4,4,	4,4,	
+ 4,4,	4,4,	4,4,	4,4,	
+\ 5 lines more, as the 1 above over and over
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+1,	0,		0,	
+ yycrank+27,	0,		0,	
+ yycrank+37,	0,		yyvstop+1,
+ yycrank+53,	0,		yyvstop+3,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+175;
+ struct yysvf *yybgin = yysvec+1;
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== nopack-verbose
+step 0 lex: exit=0
+ 9/1000 nodes(%e), 18/2500 positions(%p), 4/500 (%n), 108 transitions
+ , 4/1000 packed char classes(%k), 175/3000 output slots(%o)
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("word %s\n", yytext);
+ break;
+ case 2:
+ printf("number\n");
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 2,
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+\ 11 lines more, as the 1 above over and over
+ 0,0,	1,3,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	2,3,	
+ 2,3,	2,3,	2,3,	2,3,	
+ 2,3,	2,3,	2,3,	2,3,	
+ 2,3,	3,3,	3,3,	3,3,	
+ 3,3,	3,3,	3,3,	3,3,	
+ 3,3,	3,3,	3,3,	0,0,	
+ 0,0,	0,0,	1,4,	1,4,	
+ 1,4,	1,4,	1,4,	1,4,	
+\ 5 lines more, as the 1 above over and over
+ 2,4,	2,4,	2,4,	2,4,	
+\ 5 lines more, as the 1 above over and over
+ 2,4,	2,4,	4,4,	4,4,	
+ 4,4,	4,4,	4,4,	4,4,	
+\ 5 lines more, as the 1 above over and over
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+1,	0,		0,	
+ yycrank+27,	0,		0,	
+ yycrank+37,	0,		yyvstop+1,
+ yycrank+53,	0,		yyvstop+3,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+175;
+ struct yysvf *yybgin = yysvec+1;
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== nostat
+step 0 lex: exit=0
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("word\n");
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+\ 23 lines more, as the 1 above over and over
+ 0,0,	0,0,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	1,3,	
+\ 5 lines more, as the 1 above over and over
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+1,	0,		0,	
+ yycrank+0,	yysvec+1,	0,	
+ yycrank+0,	yysvec+1,	yyvstop+1,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+123;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+\ 10 lines more, as the 1 above over and over
+ 01  ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== ratfor
+step 0 lex: exit=1
+ (Error) Action does not terminate
+file 644 lex.yy.r
+ #
+ integer function yylex(dummy)
+ define YYLMAX 200
+ define ECHO call yyecho(yytext,yyleng)
+ define REJECT nstr = yyrjct(yytext,yyleng);goto 30998
+ integer nstr,yylook,yywrap
+ integer yyleng, yytext(YYLMAX)
+ common /yyxel/ yyleng, yytext
+ common /yyldat/ yyfnd, yymorf, yyprev, yybgin, yylsp, yylsta
+ integer yyfnd, yymorf, yyprev, yybgin, yylsp, yylsta(YYLMAX)
+ for(;;){
+ 	30999 nstr = yylook(dummy)
+ 	goto 30998
+ 	30000 k = yywrap(dummy)
+ 	if(k .ne. 0){
+ 	yylex=0; return; }
+ 		else goto 30998
+ define YYNEWLINE 10
+ 30001
+ call word
+file 644 t.in as given
+== ratfor-braces
+step 0 lex: exit=1
+ (Error) Lex driver missing, file /usr/lib/lex/nrform
+file 644 lex.yy.r
+ #
+ integer function yylex(dummy)
+ define YYLMAX 200
+ define ECHO call yyecho(yytext,yyleng)
+ define REJECT nstr = yyrjct(yytext,yyleng);goto 30998
+ integer nstr,yylook,yywrap
+ integer yyleng, yytext(YYLMAX)
+ common /yyxel/ yyleng, yytext
+ common /yyldat/ yyfnd, yymorf, yyprev, yybgin, yylsp, yylsta
+ integer yyfnd, yymorf, yyprev, yybgin, yylsp, yylsta(YYLMAX)
+ for(;;){
+ 	30999 nstr = yylook(dummy)
+ 	goto 30998
+ 	30000 k = yywrap(dummy)
+ 	if(k .ne. 0){
+ 	yylex=0; return; }
+ 		else goto 30998
+ define YYNEWLINE 10
+ 30001
+ { call word }
+ goto 30997
+ 30002
+ { n = n + 1 }
+ goto 30997
+ 
+ 30998 if(nstr .lt. 0 .or. nstr .gt. 3)goto 30999
+ nstr = nstr + 1
+ goto(
+ 30000,
+ 30001,
+ 30002,
+ 30999),nstr
+ 30997 continue
+ }
+ end
+ blockdata
+ common /Lvstop/ vstop
+ define Svstop 501
+ integer vstop(Svstop)
+ 
+ data vstop(1)/2/
+ data vstop (2)/0/
+ 
+ data vstop(3)/1/
+ data vstop (4)/0/
+ end
+ define YYTOPVAL 149
+ block data
+ common /Lverif/ verif
+ define Sverif 150
+ integer verif (Sverif)
+ data verif (1)/0/, verif (2)/0/, verif (3)/0/, verif (4)/0/, verif (5)/0/, verif (6)/0/, verif (7)/0/, verif (8)/0/
+ data verif (9)/0/, verif (10)/0/, verif (11)/0/, verif (12)/0/, verif (13)/0/, verif (14)/0/, verif (15)/0/, verif (16)/0/
+ data verif (17)/0/, verif (18)/0/, verif (19)/0/, verif (20)/0/, verif (21)/0/, verif (22)/0/, verif (23)/0/, verif (24)/0/
+ data verif (25)/0/, verif (26)/0/, verif (27)/0/, verif (28)/0/, verif (29)/0/, verif (30)/0/, verif (31)/0/, verif (32)/0/
+ data verif (33)/0/, verif (34)/0/, verif (35)/0/, verif (36)/0/, verif (37)/0/, verif (38)/0/, verif (39)/0/, verif (40)/0/
+ data verif (41)/0/, verif (42)/0/, verif (43)/0/, verif (44)/0/, verif (45)/0/, verif (46)/0/, verif (47)/0/, verif (48)/0/
+ data verif (49)/1/, verif (50)/1/, verif (51)/1/, verif (52)/1/, verif (53)/1/, verif (54)/1/, verif (55)/1/, verif (56)/1/
+ data verif (57)/1/, verif (58)/1/, verif (59)/3/, verif (60)/3/, verif (61)/3/, verif (62)/3/, verif (63)/3/, verif (64)/3/
+ data verif (65)/3/, verif (66)/3/, verif (67)/3/, verif (68)/3/, verif (69)/0/, verif (70)/0/, verif (71)/0/, verif (72)/0/
+ data verif (73)/0/, verif (74)/0/, verif (75)/0/, verif (76)/0/, verif (77)/0/, verif (78)/0/, verif (79)/0/, verif (80)/0/
+ data verif (81)/0/, verif (82)/0/, verif (83)/0/, verif (84)/0/, verif (85)/0/, verif (86)/0/, verif (87)/0/, verif (88)/0/
+ data verif (89)/0/, verif (90)/0/, verif (91)/0/, verif (92)/0/, verif (93)/0/, verif (94)/0/, verif (95)/0/, verif (96)/0/
+ data verif (97)/0/, verif (98)/1/, verif (99)/1/, verif (100)/1/, verif (101)/1/, verif (102)/1/, verif (103)/1/, verif (104)/1/
+ data verif (105)/1/, verif (106)/1/, verif (107)/1/, verif (108)/1/, verif (109)/1/, verif (110)/1/, verif (111)/1/, verif (112)/1/
+ data verif (113)/1/, verif (114)/1/, verif (115)/1/, verif (116)/1/, verif (117)/1/, verif (118)/1/, verif (119)/1/, verif (120)/1/
+ data verif (121)/1/, verif (122)/1/, verif (123)/1/, verif (124)/4/, verif (125)/4/, verif (126)/4/, verif (127)/4/, verif (128)/4/
+ data verif (129)/4/, verif (130)/4/, verif (131)/4/, verif (132)/4/, verif (133)/4/, verif (134)/4/, verif (135)/4/, verif (136)/4/
+ data verif (137)/4/, verif (138)/4/, verif (139)/4/, verif (140)/4/, verif (141)/4/, verif (142)/4/, verif (143)/4/, verif (144)/4/
+ data verif (145)/4/, verif (146)/4/, verif (147)/4/, verif (148)/4/, verif (149)/4/, verif (150)/0/
+ end
+ block data
+ common /Ladvan/ advan
+ define Sadvan 150
+ integer advan (Sadvan)
+ data advan (1)/0/, advan (2)/0/, advan (3)/0/, advan (4)/0/, advan (5)/0/, advan (6)/0/, advan (7)/0/, advan (8)/0/
+ data advan (9)/0/, advan (10)/0/, advan (11)/0/, advan (12)/0/, advan (13)/0/, advan (14)/0/, advan (15)/0/, advan (16)/0/
+ data advan (17)/0/, advan (18)/0/, advan (19)/0/, advan (20)/0/, advan (21)/0/, advan (22)/0/, advan (23)/0/, advan (24)/0/
+ data advan (25)/0/, advan (26)/0/, advan (27)/0/, advan (28)/0/, advan (29)/0/, advan (30)/0/, advan (31)/0/, advan (32)/0/
+ data advan (33)/0/, advan (34)/0/, advan (35)/0/, advan (36)/0/, advan (37)/0/, advan (38)/0/, advan (39)/0/, advan (40)/0/
+ data advan (41)/0/, advan (42)/0/, advan (43)/0/, advan (44)/0/, advan (45)/0/, advan (46)/0/, advan (47)/0/, advan (48)/0/
+ data advan (49)/3/, advan (50)/3/, advan (51)/3/, advan (52)/3/, advan (53)/3/, advan (54)/3/, advan (55)/3/, advan (56)/3/
+ data advan (57)/3/, advan (58)/3/, advan (59)/3/, advan (60)/3/, advan (61)/3/, advan (62)/3/, advan (63)/3/, advan (64)/3/
+ data advan (65)/3/, advan (66)/3/, advan (67)/3/, advan (68)/3/, advan (69)/0/, advan (70)/0/, advan (71)/0/, advan (72)/0/
+ data advan (73)/0/, advan (74)/0/, advan (75)/0/, advan (76)/0/, advan (77)/0/, advan (78)/0/, advan (79)/0/, advan (80)/0/
+ data advan (81)/0/, advan (82)/0/, advan (83)/0/, advan (84)/0/, advan (85)/0/, advan (86)/0/, advan (87)/0/, advan (88)/0/
+ data advan (89)/0/, advan (90)/0/, advan (91)/0/, advan (92)/0/, advan (93)/0/, advan (94)/0/, advan (95)/0/, advan (96)/0/
+ data advan (97)/0/, advan (98)/4/, advan (99)/4/, advan (100)/4/, advan (101)/4/, advan (102)/4/, advan (103)/4/, advan (104)/4/
+ data advan (105)/4/, advan (106)/4/, advan (107)/4/, advan (108)/4/, advan (109)/4/, advan (110)/4/, advan (111)/4/, advan (112)/4/
+ data advan (113)/4/, advan (114)/4/, advan (115)/4/, advan (116)/4/, advan (117)/4/, advan (118)/4/, advan (119)/4/, advan (120)/4/
+ data advan (121)/4/, advan (122)/4/, advan (123)/4/, advan (124)/4/, advan (125)/4/, advan (126)/4/, advan (127)/4/, advan (128)/4/
+ data advan (129)/4/, advan (130)/4/, advan (131)/4/, advan (132)/4/, advan (133)/4/, advan (134)/4/, advan (135)/4/, advan (136)/4/
+ data advan (137)/4/, advan (138)/4/, advan (139)/4/, advan (140)/4/, advan (141)/4/, advan (142)/4/, advan (143)/4/, advan (144)/4/
+ data advan (145)/4/, advan (146)/4/, advan (147)/4/, advan (148)/4/, advan (149)/4/, advan (150)/0/
+ end
+ block data
+ common /Lstoff/ stoff
+ define Sstoff 4
+ integer stoff (Sstoff)
+ data stoff (1)/1/, stoff (2)/0/, stoff (3)/11/, stoff (4)/27/
+ end
+ block data
+ common /Lsfall/ sfall
+ define Ssfall 4
+ integer sfall (Ssfall)
+ data sfall (1)/0/, sfall (2)/1/, sfall (3)/0/, sfall (4)/0/
+ end
+ block data
+ common /Lextra/ extra
+ define Sextra 4
+ integer extra (Sextra)
+ data extra (1)/0/, extra (2)/0/, extra (3)/0/
+ end
+ block data
+ common /Lmatch/ match
+ define Smatch 128
+ integer match (Smatch)
+ data match (1)/1/, match (2)/1/, match (3)/1/, match (4)/1/, match (5)/1/, match (6)/1/, match (7)/1/, match (8)/1/
+ data match (9)/1/, match (10)/1/, match (11)/1/, match (12)/1/, match (13)/1/, match (14)/1/, match (15)/1/, match (16)/1/
+ data match (17)/1/, match (18)/1/, match (19)/1/, match (20)/1/, match (21)/1/, match (22)/1/, match (23)/1/, match (24)/1/
+ data match (25)/1/, match (26)/1/, match (27)/1/, match (28)/1/, match (29)/1/, match (30)/1/, match (31)/1/, match (32)/1/
+ data match (33)/1/, match (34)/1/, match (35)/1/, match (36)/1/, match (37)/1/, match (38)/1/, match (39)/1/, match (40)/1/
+ data match (41)/1/, match (42)/1/, match (43)/1/, match (44)/1/, match (45)/1/, match (46)/1/, match (47)/1/, match (48)/48/
+ data match (49)/48/, match (50)/48/, match (51)/48/, match (52)/48/, match (53)/48/, match (54)/48/, match (55)/48/, match (56)/48/
+ data match (57)/48/, match (58)/1/, match (59)/1/, match (60)/1/, match (61)/1/, match (62)/1/, match (63)/1/, match (64)/1/
+ data match (65)/1/, match (66)/1/, match (67)/1/, match (68)/1/, match (69)/1/, match (70)/1/, match (71)/1/, match (72)/1/
+ data match (73)/1/, match (74)/1/, match (75)/1/, match (76)/1/, match (77)/1/, match (78)/1/, match (79)/1/, match (80)/1/
+ data match (81)/1/, match (82)/1/, match (83)/1/, match (84)/1/, match (85)/1/, match (86)/1/, match (87)/1/, match (88)/1/
+ data match (89)/1/, match (90)/1/, match (91)/1/, match (92)/1/, match (93)/1/, match (94)/1/, match (95)/1/, match (96)/1/
+ data match (97)/97/, match (98)/97/, match (99)/97/, match (100)/97/, match (101)/97/, match (102)/97/, match (103)/97/, match (104)/97/
+ data match (105)/97/, match (106)/97/, match (107)/97/, match (108)/97/, match (109)/97/, match (110)/97/, match (111)/97/, match (112)/97/
+ data match (113)/97/, match (114)/97/, match (115)/97/, match (116)/97/, match (117)/97/, match (118)/97/, match (119)/97/, match (120)/97/
+ data match (121)/97/, match (122)/97/, match (123)/1/, match (124)/1/, match (125)/1/, match (126)/1/, match (127)/1/
+ end
+ block data
+ common /Latable/ atable
+ define Satable 4
+ integer atable (Satable)
+ data atable (1)/-1/, atable (2)/-1/, atable (3)/1/, atable (4)/3/
+ end
+file 644 t.in as given
+== start-conditions
+step 0 lex: exit=0
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define COMMENT 2
+ # define STR 4
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ BEGIN COMMENT;
+ break;
+ case 2:
+ BEGIN 0;
+ break;
+ case 3:
+ ;
+ break;
+ case 4:
+ BEGIN STR;
+ break;
+ case 5:
+ BEGIN 0;
+ break;
+ case 6:
+ printf("%s", yytext);
+ break;
+ case 7:
+ printf("ab before cd\n");
+ break;
+ case 8:
+ printf("xs\n");
+ break;
+ case 9:
+ printf("abc\n");
+ break;
+ case 10:
+ printf("other\n");
+ break;
+ case 11:
+ printf("end\n");
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 6,
+\ 17 lines more, as the 3 above over and over
+ 10,
+ 0,
+ 
+ 4,
+ 10,
+ 0,
+ 
+ 10,
+ 0,
+ 
+ 9,
+ 0,
+ 
+ 3,
+ 10,
+ 0,
+ 
+ 3,
+ 0,
+ 
+ 3,
+ 4,
+ 10,
+ 0,
+ 
+ 3,
+\ 8 lines more, as the 4 above over and over
+\ 6 lines more, as the 3 above over and over
+ 9,
+ 0,
+ 
+ 3,
+ 0,
+ 
+ 6,
+ 10,
+ 0,
+ 
+ 6,
+ 0,
+ 
+ 4,
+ 5,
+ 10,
+ 0,
+ 
+ 6,
+\ 4 lines more, as the 4 above over and over
+\ 6 lines more, as the 3 above over and over
+ 9,
+ 0,
+ 
+ 6,
+ 0,
+ 
+ 1,
+ 0,
+ 
+ -7,
+ -11,
+ 0,
+ 
+ 9,
+ 0,
+ 
+ -11,
+ 0,
+ 
+ 8,
+ 0,
+ 
+ 2,
+ 0,
+ 
+ 1,
+ 6,
+ 0,
+ 
+ 6,
+ -7,
+ -11,
+ 0,
+ 
+ 6,
+ 9,
+ 0,
+ 
+ 6,
+ -11,
+ 0,
+ 
+ 6,
+ 8,
+ 0,
+ 
+ 11,
+ 0,
+ 
+ 9,
+ 0,
+ 
+ 8,
+ 0,
+ 
+ 6,
+ 11,
+ 0,
+ 
+ 6,
+ 9,
+ 0,
+ 
+ 6,
+ 8,
+ 0,
+ 
+ 7,
+ 0,
+ 
+ 8,
+ 0,
+ 
+ 6,
+ 7,
+ 0,
+ 
+ 6,
+ 8,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	1,7,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	1,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+\ 4 lines more, as the 1 above over and over
+ 0,0,	0,0,	0,0,	1,8,	
+ 2,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 1,9,	0,0,	0,0,	0,0,	
+ 34,42,	0,0,	0,0,	0,0,	
+ 0,0,	40,45,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	9,31,	24,0,	
+ 26,0,	0,0,	0,0,	0,0,	
+ 0,0,	2,9,	0,0,	0,0,	
+ 26,37,	32,42,	30,0,	17,36,	
+ 37,0,	40,0,	45,0,	50,0,	
+ 51,0,	41,0,	0,0,	0,0,	
+ 0,0,	47,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 27,0,	29,0,	1,10,	1,11,	
+ 1,12,	1,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,0,	1,0,	1,0,	1,0,	
+ 1,0,	1,13,	1,0,	1,0,	
+ 2,11,	2,12,	2,0,	2,0,	
+ 2,0,	2,0,	2,0,	2,0,	
+ 2,0,	2,0,	2,0,	2,0,	
+ 2,0,	2,0,	2,0,	2,0,	
+ 2,0,	2,0,	2,0,	2,0,	
+ 2,0,	2,0,	2,13,	2,0,	
+ 2,0,	3,14,	4,17,	10,32,	
+ 10,33,	11,11,	13,35,	4,18,	
+ 12,33,	12,34,	3,15,	20,11,	
+ 27,38,	27,39,	29,39,	29,40,	
+ 30,41,	32,11,	32,43,	28,0,	
+ 33,33,	35,44,	39,0,	41,47,	
+ 43,48,	44,49,	46,0,	47,51,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	3,16,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	3,17,	0,0,	
+ 0,0,	0,0,	0,0,	3,18,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	4,20,	4,21,	
+ 4,15,	4,15,	4,15,	4,15,	
+\ 4 lines more, as the 1 above over and over
+ 4,22,	4,15,	4,15,	28,28,	
+ 28,39,	0,0,	0,0,	39,39,	
+ 0,0,	0,0,	0,0,	46,39,	
+ 46,50,	0,0,	0,0,	0,0,	
+ 0,0,	3,19,	3,20,	3,21,	
+ 3,15,	3,15,	3,15,	3,15,	
+\ 4 lines more, as the 1 above over and over
+ 3,22,	3,15,	3,15,	5,23,	
+ 6,26,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 5,24,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+\ 4 lines more, as the 1 above over and over
+ 5,25,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	5,26,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	6,28,	
+ 6,29,	6,24,	6,24,	6,24,	
+ 6,24,	6,24,	6,24,	6,24,	
+ 6,24,	6,24,	6,24,	6,24,	
+ 6,24,	6,24,	6,24,	6,24,	
+ 6,24,	6,24,	6,24,	6,24,	
+ 6,24,	6,30,	6,24,	6,24,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	5,27,	
+ 5,28,	5,29,	5,24,	5,24,	
+ 5,24,	5,24,	5,24,	5,24,	
+ 5,24,	5,24,	5,24,	5,24,	
+ 5,24,	5,24,	5,24,	5,24,	
+ 5,24,	5,24,	5,24,	5,24,	
+ 5,24,	5,24,	5,30,	5,24,	
+ 5,24,	23,24,	38,24,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	23,24,	38,45,	
+ 0,0,	0,0,	0,0,	0,0,	
+\ 4 lines more, as the 1 above over and over
+ 0,0,	0,0,	23,0,	38,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+\ 14 lines more, as the 1 above over and over
+ 0,0,	23,24,	38,24,	38,28,	
+ 38,46,	0,0,	0,0,	0,0,	
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+-1,	0,		yyvstop+1,
+ yycrank+-26,	yysvec+1,	yyvstop+3,
+ yycrank+-148,	0,		yyvstop+5,
+ yycrank+-108,	yysvec+3,	yyvstop+7,
+ yycrank+-270,	0,		yyvstop+9,
+ yycrank+-225,	yysvec+5,	yyvstop+11,
+ yycrank+0,	0,		yyvstop+13,
+ yycrank+0,	0,		yyvstop+15,
+ yycrank+24,	0,		yyvstop+18,
+ yycrank+53,	0,		0,	
+ yycrank+55,	yysvec+10,	0,	
+ yycrank+57,	0,		yyvstop+20,
+ yycrank+34,	0,		0,	
+ yycrank+0,	0,		yyvstop+22,
+ yycrank+0,	0,		yyvstop+25,
+ yycrank+0,	0,		yyvstop+27,
+ yycrank+32,	0,		yyvstop+31,
+ yycrank+0,	yysvec+9,	yyvstop+34,
+ yycrank+0,	yysvec+10,	yyvstop+37,
+ yycrank+61,	yysvec+10,	yyvstop+39,
+ yycrank+0,	yysvec+12,	yyvstop+41,
+ yycrank+0,	yysvec+13,	yyvstop+44,
+ yycrank+-392,	0,		yyvstop+46,
+ yycrank+-33,	yysvec+23,	yyvstop+49,
+ yycrank+0,	0,		yyvstop+51,
+ yycrank+-34,	yysvec+23,	yyvstop+55,
+ yycrank+-62,	yysvec+23,	yyvstop+58,
+ yycrank+-133,	yysvec+23,	yyvstop+60,
+ yycrank+-63,	yysvec+23,	yyvstop+62,
+ yycrank+-44,	yysvec+23,	yyvstop+65,
+ yycrank+0,	0,		yyvstop+67,
+ yycrank+67,	0,		yyvstop+69,
+ yycrank+69,	0,		yyvstop+72,
+ yycrank+42,	0,		yyvstop+74,
+ yycrank+49,	0,		yyvstop+76,
+ yycrank+0,	0,		yyvstop+78,
+ yycrank+-46,	yysvec+23,	yyvstop+80,
+ yycrank+-393,	0,		yyvstop+83,
+ yycrank+-136,	yysvec+23,	yyvstop+87,
+ yycrank+-47,	yysvec+23,	yyvstop+90,
+ yycrank+-51,	yysvec+23,	yyvstop+93,
+ yycrank+0,	0,		yyvstop+96,
+ yycrank+72,	yysvec+12,	yyvstop+98,
+ yycrank+53,	0,		yyvstop+100,
+ yycrank+-48,	yysvec+23,	yyvstop+102,
+ yycrank+-140,	yysvec+23,	yyvstop+105,
+ yycrank+-55,	yysvec+23,	yyvstop+108,
+ yycrank+0,	0,		yyvstop+111,
+ yycrank+0,	0,		yyvstop+113,
+ yycrank+-49,	yysvec+23,	yyvstop+115,
+ yycrank+-50,	yysvec+23,	yyvstop+118,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+492;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,012 ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,'"' ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+\ 6 lines more, as the 1 above over and over
+ 01  ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,1,
+ 0,0,0,1,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== stdin
+step 0 lex: exit=0
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("w\n");
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+\ 23 lines more, as the 1 above over and over
+ 0,0,	0,0,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	1,3,	
+\ 5 lines more, as the 1 above over and over
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+1,	0,		0,	
+ yycrank+0,	yysvec+1,	0,	
+ yycrank+0,	yysvec+1,	yyvstop+1,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+123;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+\ 10 lines more, as the 1 above over and over
+ 01  ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== two-files
+step 0 lex: exit=1
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("one\n");
+ break;
+ case 2:
+ printf("three\n");
+ break;
+ -- stderr
+ 3: (Error) Cannot open file PATH=/bin:/usr/bin
+file 644 b.l as given
+file 644 c.l as given
+file 644 t.in as given
+== undefined-definition
+step 0 lex: exit=0
+ 2: (Warning) Definition NODEF not found
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ printf("x\n");
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+0,	0,		0,	
+ yycrank+0,	0,		0,	
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+0;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+\ 14 lines more, as the 1 above over and over
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== unknown-option
+step 0 lex: exit=0
+ 0: (Warning) Unknown option q
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ ;
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+\ 23 lines more, as the 1 above over and over
+ 0,0,	0,0,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	1,3,	
+\ 5 lines more, as the 1 above over and over
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+1,	0,		0,	
+ yycrank+0,	yysvec+1,	0,	
+ yycrank+0,	yysvec+1,	yyvstop+1,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+123;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+\ 10 lines more, as the 1 above over and over
+ 01  ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== verbose
+step 0 lex: exit=0
+ 11/1000 nodes(%e), 18/2500 positions(%p), 4/500 (%n), 156 transitions
+ , 6/1000 packed char classes(%k), 107/2000 packed transitions(%a), 175/3000 output slots(%o)
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("word\n");
+ break;
+ case 2:
+ printf("name\n");
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 2,
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+\ 15 lines more, as the 1 above over and over
+ 0,0,	0,0,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	1,3,	
+\ 5 lines more, as the 1 above over and over
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	1,4,	1,4,	
+ 1,4,	1,4,	1,4,	1,4,	
+\ 5 lines more, as the 1 above over and over
+ 3,3,	3,3,	3,3,	3,3,	
+\ 5 lines more, as the 1 above over and over
+ 3,3,	3,3,	4,4,	4,4,	
+ 4,4,	4,4,	4,4,	4,4,	
+\ 5 lines more, as the 1 above over and over
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+1,	0,		0,	
+ yycrank+0,	yysvec+1,	0,	
+ yycrank+27,	0,		yyvstop+1,
+ yycrank+53,	0,		yyvstop+3,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+175;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+\ 6 lines more, as the 1 above over and over
+ 01  ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,
+ 'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,
+ 'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,'A' ,
+ 'A' ,'A' ,'A' ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== verbose-t
+step 0 lex: exit=0
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("word\n");
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+\ 23 lines more, as the 1 above over and over
+ 0,0,	0,0,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	1,3,	
+\ 5 lines more, as the 1 above over and over
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+1,	0,		0,	
+ yycrank+0,	yysvec+1,	0,	
+ yycrank+0,	yysvec+1,	yyvstop+1,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+123;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+\ 10 lines more, as the 1 above over and over
+ 01  ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+ -- stderr
+ 4/1000 nodes(%e), 10/2500 positions(%p), 3/500 (%n), 78 transitions
+ , 2/1000 packed char classes(%k), 27/2000 packed transitions(%a), 123/3000 output slots(%o)
+file 644 t.in as given
+== words
+step 0 lex: exit=0
+file 644 lex.yy.c
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("word %s\n", yytext);
+ break;
+ case 2:
+ printf("number %s\n", yytext);
+ break;
+ case 3:
+ ;
+ break;
+ case 4:
+ ECHO;
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 3,
+ 0,
+ 
+ 4,
+ 0,
+ 
+ 2,
+ 3,
+ 0,
+ 
+ 1,
+ 3,
+ 0,
+ 
+ 2,
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	1,3,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	1,4,	
+ 0,0,	0,0,	0,0,	0,0,	
+\ 8 lines more, as the 1 above over and over
+ 0,0,	1,5,	5,7,	5,7,	
+ 5,7,	5,7,	5,7,	5,7,	
+ 5,7,	5,7,	5,7,	5,7,	
+ 0,0,	0,0,	0,0,	0,0,	
+\ 8 lines more, as the 1 above over and over
+ 0,0,	0,0,	1,6,	6,8,	
+ 6,8,	6,8,	6,8,	6,8,	
+\ 5 lines more, as the 1 above over and over
+ 6,8,	0,0,	0,0,	0,0,	
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+-1,	0,		0,	
+ yycrank+0,	yysvec+1,	0,	
+ yycrank+0,	0,		yyvstop+1,
+ yycrank+0,	0,		yyvstop+3,
+ yycrank+2,	0,		yyvstop+5,
+ yycrank+2,	0,		yyvstop+8,
+ yycrank+0,	yysvec+5,	yyvstop+11,
+ yycrank+0,	yysvec+6,	yyvstop+13,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+124;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,012 ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ '0' ,'0' ,'0' ,'0' ,'0' ,'0' ,'0' ,'0' ,
+ '0' ,'0' ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given
+== words-stdout
+step 0 lex: exit=0
+ # include "stdio.h"
+ # define U(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ # define BEGIN yybgin = yysvec + 1 +
+ # define INITIAL 0
+ # define YYLERR yysvec
+ # define YYSTATE (yyestate-yysvec-1)
+ # define YYOPTIM 1
+ # define YYLMAX 200
+ # define output(c) putc(c,yyout)
+ # define input() (((yytchar=yysptr>yysbuf?U(*--yysptr):getc(yyin))==10?(yylineno++,yytchar):yytchar)==EOF?0:yytchar)
+ # define unput(c) {yytchar= (c);if(yytchar=='\n')yylineno--;*yysptr++=yytchar;}
+ # define yymore() (yymorfg=1)
+ # define ECHO fprintf(yyout, "%s",yytext)
+ # define REJECT { nstr = yyreject(); goto yyfussy;}
+ int yyleng; extern char yytext[];
+ int yymorfg;
+ extern char *yysptr, yysbuf[];
+ int yytchar;
+ FILE *yyin ={stdin}, *yyout ={stdout};
+ extern int yylineno;
+ struct yysvf { 
+ 	struct yywork *yystoff;
+ 	struct yysvf *yyother;
+ 	int *yystops;};
+ struct yysvf *yyestate;
+ extern struct yysvf yysvec[], *yybgin;
+ # define YYNEWLINE 10
+ yylex(){
+ int nstr; extern int yyprevious;
+ while((nstr = yylook()) >= 0)
+ yyfussy: switch(nstr){
+ case 0:
+ if(yywrap()) return(0); break;
+ case 1:
+ printf("word %s\n", yytext);
+ break;
+ case 2:
+ printf("number %s\n", yytext);
+ break;
+ case -1:
+ break;
+ default:
+ fprintf(yyout,"bad switch yylook %d",nstr);
+ } return(0); }
+ /* end of yylex */
+ int yyvstop[] ={
+ 0,
+ 
+ 2,
+ 0,
+ 
+ 1,
+ 0,
+ 0};
+ # define YYTYPE char
+ struct yywork { YYTYPE verify, advance; } yycrank[] ={
+ 0,0,	0,0,	0,0,	0,0,	
+\ 11 lines more, as the 1 above over and over
+ 0,0,	1,3,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	1,3,	
+ 1,3,	1,3,	1,3,	3,3,	
+ 3,3,	3,3,	3,3,	3,3,	
+ 3,3,	3,3,	3,3,	3,3,	
+ 3,3,	0,0,	0,0,	0,0,	
+ 0,0,	0,0,	0,0,	0,0,	
+\ 5 lines more, as the 1 above over and over
+ 0,0,	0,0,	1,4,	1,4,	
+ 1,4,	1,4,	1,4,	1,4,	
+\ 5 lines more, as the 1 above over and over
+ 4,4,	4,4,	4,4,	4,4,	
+\ 5 lines more, as the 1 above over and over
+ 4,4,	4,4,	0,0,	0,0,	
+ 0,0};
+ struct yysvf yysvec[] ={
+ 0,	0,	0,
+ yycrank+1,	0,		0,	
+ yycrank+0,	yysvec+1,	0,	
+ yycrank+11,	0,		yyvstop+1,
+ yycrank+27,	0,		yyvstop+3,
+ 0,	0,	0};
+ struct yywork *yytop = yycrank+149;
+ struct yysvf *yybgin = yysvec+1;
+ char yymatch[] ={
+ 00  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+\ 4 lines more, as the 1 above over and over
+ '0' ,'0' ,'0' ,'0' ,'0' ,'0' ,'0' ,'0' ,
+ '0' ,'0' ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,01  ,01  ,01  ,01  ,01  ,01  ,01  ,
+ 01  ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,'a' ,
+ 'a' ,'a' ,'a' ,01  ,01  ,01  ,01  ,01  ,
+ 0};
+ char yyextra[] ={
+ 0,0,0,0,0,0,0,0,
+ 0};
+ /* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
+ int yylineno =1;
+ # define YYU(x) x
+ # define NLSTATE yyprevious=YYNEWLINE
+ char yytext[YYLMAX];
+ struct yysvf *yylstate [YYLMAX], **yylsp, **yyolsp;
+ char yysbuf[YYLMAX];
+ char *yysptr = yysbuf;
+ int *yyfnd;
+ extern struct yysvf *yyestate;
+ int yyprevious = YYNEWLINE;
+ yylook(){
+ 	register struct yysvf *yystate, **lsp;
+ 	register struct yywork *yyt;
+ 	struct yysvf *yyz;
+ 	int yych, yyfirst;
+ 	struct yywork *yyr;
+ # ifdef LEXDEBUG
+ 	int debug;
+ # endif
+ 	char *yylastch;
+ 	/* start off machines */
+ # ifdef LEXDEBUG
+ 	debug = 0;
+ # endif
+ 	yyfirst=1;
+ 	if (!yymorfg)
+ 		yylastch = yytext;
+ 	else {
+ 		yymorfg=0;
+ 		yylastch = yytext+yyleng;
+ 		}
+ 	for(;;){
+ 		lsp = yylstate;
+ 		yyestate = yystate = yybgin;
+ 		if (yyprevious==YYNEWLINE) yystate++;
+ 		for (;;){
+ # ifdef LEXDEBUG
+ 			if(debug)fprintf(yyout,"state %d\n",yystate-yysvec-1);
+ # endif
+ 			yyt = yystate->yystoff;
+ 			if(yyt == yycrank && !yyfirst){		/* may not be any transitions */
+ 				yyz = yystate->yyother;
+ 				if(yyz == 0)break;
+ 				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			*yylastch++ = yych = input();
+ 			yyfirst=0;
+ 		tryagain:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"char ");
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			yyr = yyt;
+ 			if ( (int)yyt > (int)yycrank){
+ 				yyt = yyr + yych;
+ 				if (yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ # ifdef YYOPTIM
+ 			else if((int)yyt < (int)yycrank) {		/* r < yycrank */
+ 				yyt = yyr = yycrank+(yycrank-yyt);
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"compressed state\n");
+ # endif
+ 				yyt = yyt + yych;
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transitions */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				yyt = yyr + YYU(yymatch[yych]);
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"try fall back character ");
+ 					allprint(YYU(yymatch[yych]));
+ 					putchar('\n');
+ 					}
+ # endif
+ 				if(yyt <= yytop && yyt->verify+yysvec == yystate){
+ 					if(yyt->advance+yysvec == YYLERR)	/* error transition */
+ 						{unput(*--yylastch);break;}
+ 					*lsp++ = yystate = yyt->advance+yysvec;
+ 					goto contin;
+ 					}
+ 				}
+ 			if ((yystate = yystate->yyother) && (yyt= yystate->yystoff) != yycrank){
+ # ifdef LEXDEBUG
+ 				if(debug)fprintf(yyout,"fall back to state %d\n",yystate-yysvec-1);
+ # endif
+ 				goto tryagain;
+ 				}
+ # endif
+ 			else
+ 				{unput(*--yylastch);break;}
+ 		contin:
+ # ifdef LEXDEBUG
+ 			if(debug){
+ 				fprintf(yyout,"state %d char ",yystate-yysvec-1);
+ 				allprint(yych);
+ 				putchar('\n');
+ 				}
+ # endif
+ 			;
+ 			}
+ # ifdef LEXDEBUG
+ 		if(debug){
+ 			fprintf(yyout,"stopped at %d with ",*(lsp-1)-yysvec-1);
+ 			allprint(yych);
+ 			putchar('\n');
+ 			}
+ # endif
+ 		while (lsp-- > yylstate){
+ 			*yylastch-- = 0;
+ 			if (*lsp != 0 && (yyfnd= (*lsp)->yystops) && *yyfnd > 0){
+ 				yyolsp = lsp;
+ 				if(yyextra[*yyfnd]){		/* must backup */
+ 					while(yyback((*lsp)->yystops,-*yyfnd) != 1 && lsp > yylstate){
+ 						lsp--;
+ 						unput(*yylastch--);
+ 						}
+ 					}
+ 				yyprevious = YYU(*yylastch);
+ 				yylsp = lsp;
+ 				yyleng = yylastch-yytext+1;
+ 				yytext[yyleng] = 0;
+ # ifdef LEXDEBUG
+ 				if(debug){
+ 					fprintf(yyout,"\nmatch ");
+ 					sprint(yytext);
+ 					fprintf(yyout," action %d\n",*yyfnd);
+ 					}
+ # endif
+ 				return(*yyfnd++);
+ 				}
+ 			unput(*yylastch);
+ 			}
+ 		if (yytext[0] == 0  /* && feof(yyin) */)
+ 			{
+ 			yysptr=yysbuf;
+ 			return(0);
+ 			}
+ 		yyprevious = yytext[0] = input();
+ 		if (yyprevious>0)
+ 			output(yyprevious);
+ 		yylastch=yytext;
+ # ifdef LEXDEBUG
+ 		if(debug)putchar('\n');
+ # endif
+ 		}
+ 	}
+ yyback(p, m)
+ 	int *p;
+ {
+ if (p==0) return(0);
+ while (*p)
+ 	{
+ 	if (*p++ == m)
+ 		return(1);
+ 	}
+ return(0);
+ }
+ 	/* the following are only used in the lex library */
+ yyinput(){
+ 	return(input());
+ 	}
+ yyoutput(c)
+   int c; {
+ 	output(c);
+ 	}
+ yyunput(c)
+    int c; {
+ 	unput(c);
+ 	}
+file 644 t.in as given

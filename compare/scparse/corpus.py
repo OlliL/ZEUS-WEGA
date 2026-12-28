@@ -1,23 +1,43 @@
-"""Corpus of scparse (host/recon/corpusrun.py): the cases of cparse (compare/cparse/corpus.py) with the segmented pass."""
-import importlib.util
+"""Corpus of scparse (host/recon/corpusrun.py): the checked in inputs of compare/compiler (passes.py)."""
 import os
+import struct
+import sys
 
-_s = importlib.util.spec_from_file_location('cparse_corpus', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cparse', 'corpus.py'))
-_c = importlib.util.module_from_spec(_s)
-_s.loader.exec_module(_c)
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
+sys.path.insert(0, os.path.join(HERE, '..', 'compiler'))
+import passes  # noqa: E402
 
 NAME = 'scparse'
 ORIG = 'lib/scparse'
 PROG = 'scparse'
-CANDIDATES = {'wega': 'src/common/cmd/cc/cparse/build/seg/scparse', 'host': 'host/cc/cparse/scparse'}
+CANDIDATES = {'host': 'host/cc/cparse/scparse'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-ROOT_FILES = _c.ROOT_FILES
-PREP_FILES = _c.PREP_FILES
-normalize = _c.normalize
-host_fixed = _c.host_fixed
-SHIPPED_FIXED = _c.SHIPPED_FIXED
+TIMEOUT = 120
+UNDEF_TAG = (10, 12, 15)	# STNAME, UNAME, ENAME (cc/mip/manifest)
+
+
+def normalize(what, data):
+    """the .S file without the register byte (+5) of the symbols that are no register variable and no field: cparse sets
+    it only for these, else the byte is what the heap held before (issue #180); it differs in a
+    build with another data layout; and without the tag number (+18) of a structure, union or enumeration that is never
+    defined (size 0): the original leaves it undefined (issue #154)"""
+    if isinstance(data, str) or not what.endswith('.S'):
+        return data
+    d = bytearray(data)
+    pos = 4
+    while pos + 14 <= len(d):
+        ns, na = struct.unpack('>II', bytes(d[pos + 2:pos + 10]))
+        nn, nm = struct.unpack('>HH', bytes(d[pos + 10:pos + 14]))
+        for k in range(pos + 14, pos + 14 + ns, 22):
+            if k + 5 < len(d) and d[k + 4] != 4 and d[k + 4] < 0x40:
+                d[k + 5] = 0
+            if k + 22 <= len(d) and d[k + 4] in UNDEF_TAG and not any(d[k + 12:k + 16]):
+                d[k + 18:k + 20] = b'\0\0'
+        pos += 14 + ns + na + nn + nm
+    return bytes(d)
 
 
 def generate(g):
-    yield from _c.generate(g, PROG)
+    yield from passes.generate(g, PROG)

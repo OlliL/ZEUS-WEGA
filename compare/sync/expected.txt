@@ -1,0 +1,10 @@
+== arguments
+step 0 sync: exit=0
+== plain
+step 0 sync: exit=0
+file 644 f as given
+== stdin
+step 0 sync: exit=0
+file 644 i as given
+== user
+step 0 sync: exit=0

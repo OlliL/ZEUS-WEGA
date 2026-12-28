@@ -1,0 +1,41 @@
+== fmt-all (wega)
+step 0 date: exit=0
+ 03 10 89 03/10/89 09 57 01 09:57:01 069 5 Fri Mar 09:57:01 AM 
+  	 %
+== fmt-all (zeus)
+step 0 date: exit=0
+ 03 10 89 03/10/89 06 57 01 06:57:01 069 5 Fri Mar 06:57:01 AM 
+  	 %
+== fmt-bad
+step 0 date: exit=2
+ date: bad format character - q
+== fmt-text
+step 0 date: exit=0
+ today is Fri
+== plain (wega)
+step 0 date: exit=0
+ Fri Mar 10 09:57:01 EST 1989
+== plain (zeus)
+step 0 date: exit=0
+ Fri Mar 10 06:57:01 PST 1989
+== set
+step 0 date: exit=2
+ date: no permission
+== set-bad
+step 0 date: exit=2
+ date: bad conversion
+== set-p
+step 0 date: exit=2
+ date: bad conversion
+== set-short
+step 0 date: exit=2
+ date: bad conversion
+== u
+step 0 date: exit=0
+ Fri Mar 10 14:57:01 GMT 1989
+== u-format
+step 0 date: exit=2
+ date: bad conversion
+== usage
+step 0 date: exit=2
+ Usage: date [-u] [mmddhhmm[yy]] [+format]

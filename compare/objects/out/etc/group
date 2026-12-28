@@ -1,0 +1,4 @@
+other::1:root,daemon
+bin::3:bin,adm
+users::10:anna,bert
+test::11:

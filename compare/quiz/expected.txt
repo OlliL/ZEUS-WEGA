@@ -1,0 +1,101 @@
+== back (zeus)
+step 0 quiz: exit=0
+ 1885-1889
+ What?
+ Grover Cleveland (1st term)
+ 1857-1861
+ What?
+ 
+ Rights 0, wrongs 2, extra guesses 1, score 0%
+file 644 t.in as given
+== noindex (zeus)
+step 0 quiz: exit=0
+ No info
+file 644 t.in as given
+== nosubject (zeus)
+step 0 quiz: exit=0
+ I don't know about that
+file 644 t.in as given
+== own (zeus)
+step 0 quiz: exit=0
+ two
+ What?
+ What?
+ Right!
+ three
+ trois
+ four
+ What?
+ 
+ Rights 0, wrongs 3, extra guesses 2, score 0%
+file 644 myidx as given
+file 644 t.in as given
+file 644 words as given
+== pres (zeus)
+step 0 quiz: exit=0
+ Grover Cleveland (1st term)
+ What?
+ 1885-1889
+ James Buchanan
+ What?
+ 
+ Rights 0, wrongs 2, extra guesses 1, score 0%
+file 644 t.in as given
+== subjects (zeus)
+step 0 quiz: exit=0
+ Subjects:
+ 
+ - state capital abbreviation flower
+ - American capital
+ - European capital
+ - African capital
+ - president term successor
+ - sovereign century successor
+ - easy-sequence next name
+ - hard-sequence next name
+ - positive negative
+ - Shakespeare-lines next work character
+ - victim killer
+ - individuals collective
+ - star trek
+ - baby adult
+ - poem-line next poem author
+ - Middle-Earth capital
+ - inca successor
+ - clear morse
+ - male female
+ - greek english
+ - english german
+ - latin english
+ - locomotive name
+ - section ucc
+ - year next
+ - symbol number weight element
+ - province capital
+ - Asian capital
+ - arithmetic answer
+ - area-code state-region city
+ - function ed-command
+ - rockgroup singer
+ 
+ For example,
+     quiz state capital
+ asks you a state and you answer the capital
+     quiz capital state
+ works the other way around
+ 
+ Type empty line to get correct answer.
+file 644 t.in as given
+== tutorial (zeus)
+step 0 quiz: exit=0
+ Botswana
+ What?
+ Gaberones
+ Central African Republic
+ What?
+ Bangui
+ Gabon
+ What?
+ 
+ Rights 0, wrongs 3, extra guesses 2, score 0%
+file 644 t.in as given

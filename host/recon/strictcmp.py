@@ -96,7 +96,7 @@ def main():
             x['type'] = 34
             x['value'] &= 0xFFFF
     oc = bytes(o.image)[:o.segs[0]['code']]
-    g = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    g = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     gc = bytes(g.image)[:g.segs[0]['code']]
     text = sorted(set(s['value'] for s in o.symbols if s['type'] in TEXT_TYPES and s['value'] < len(oc)))
     ours_fn = set(s['value'] for s in o.symbols if s['type'] == 34)

@@ -2,7 +2,7 @@
 # src/common/cmd/pack.c (port rules: ../HANDOFF_wega_disasm.md).
 #
 #   make                 build ./pack
-#   test                 ../tools/corpus.sh --host pack   (the corpus of ../../compare/pack, no make target)
+#   test                 ../tools/corpus.sh pack   (the corpus of ../../compare/pack, no make target)
 
 HOSTCC = cc
 CFLAGS = -O2 -Wall -Wextra -fsigned-char

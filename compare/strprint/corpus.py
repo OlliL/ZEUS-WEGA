@@ -1,4 +1,4 @@
-"""Corpus of strprint (host/recon/corpusrun.py): the original script /usr/bin/strprint against src/common/cmd/strprint.sh, at its place in the tree
+"""Corpus of strprint (host/recon/corpusrun.py): /usr/bin/strprint (src/common/cmd/strprint.sh), at its place in the tree
 (INSTALLED), on the cases of compare/strprint/tests.txt. strprint prints the problem files *.prob* (a csh script: the names are those of the working directory, the files are looked for in /usr/lib/problems, put through pr into one file and given to lpr). lpr is a script in the layer that prints the file; the clock is fixed (pr heads with the time of the file)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'strprint'
 ORIG = 'usr/bin/strprint'
 PROG = 'strprint'
-CANDIDATES = {'wega': 'src/common/cmd/strprint.sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

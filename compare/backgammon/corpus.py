@@ -1,4 +1,4 @@
-"""Corpus of the backgammon of ZEUS 3.21 (host/recon/corpusrun.py): the original /usr/games/backgammon against the shipped build of src/common/cmd/games, on the
+"""Corpus of the backgammon of ZEUS 3.21 (host/recon/corpusrun.py): /usr/games/backgammon (src/common/cmd/games), on the
 cases of compare/backgammon/tests.txt (host/recon/casefile.py). The clock of the emulated machine stands (machine: time), so the dice are the same in
 both runs."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'backgammon'
 ORIG = 'usr/games/backgammon'
 PROG = 'backgammon'
-CANDIDATES = {'wega': 'src/common/cmd/games/backgammon'}
 SYSTEMS = ('zeus',)	# WEGA 3.1 has no games, it gets these
 VERSION = '3.21'
 TIMEOUT = 60

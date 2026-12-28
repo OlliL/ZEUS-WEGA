@@ -1,0 +1,289 @@
+== diff
+host 0: exit=0
+step 1 upkeep: exit=0
+host 2: exit=0
+step 3 upkeep: exit=0
+ Files not listed:
+    new
+ 
+ 
+ Files not present:
+    b
+ 
+ 
+ Files that have been changed:
+    a: mode has changed
+    	mode is: 0600, should be: 0644
+d 755 d
+d 755 d/s
+file 644 d/.contents
+ 000000  01a4 0000 0000 2e63 6f6e 7465 6e74 7300  .......contents.
+ 000010  0000 0000 0000 01a4 0000 0000 6100 0000  ............a...
+ 000020  0000 0000 0000 0000 0000 0000 01ed 0000  ................
+ 000030  0000 6200 0000 0000 0000 0000 0000 0000  ..b.............
+ 000040  0000 01ed 0000 0000 7300 0000 0000 0000  ........s.......
+ 000050  0000 0000 0000 0000                      ........
+file 600 d/a empty
+file 644 d/new empty
+== fast
+host 0: exit=0
+step 1 upkeep: exit=0
+host 2: exit=0
+step 3 upkeep: exit=0
+ new:	should not be in directory
+ new:	[removed]
+ 
+ a:	mode is: 0600,  should be: 0644
+ a:	[updated]
+ 
+ x:	should not be in directory
+ x:	[removed]
+ 
+ b:	[not in directory]
+host 4: exit=0
+ -rw-r--r-- a
+ drwxr-xr-x s
+d 755 d
+d 755 d/s
+file 644 d/.contents
+ 000000  01a4 0000 0000 2e63 6f6e 7465 6e74 7300  .......contents.
+ 000010  0000 0000 0000 01a4 0000 0000 6100 0000  ............a...
+ 000020  0000 0000 0000 0000 0000 0000 01ed 0000  ................
+ 000030  0000 6200 0000 0000 0000 0000 0000 0000  ..b.............
+ 000040  0000 01ed 0000 0000 7300 0000 0000 0000  ........s.......
+ 000050  0000 0000 0000 0000                      ........
+file 644 d/a empty
+== init-list
+host 0: exit=0
+step 1 upkeep: exit=0
+step 2 upkeep: exit=0
+ 
+ name .contents
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name a
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name b
+ 	mode:  755	uid:   0	gid:   0
+ 
+ name s
+ 	mode:  755	uid:   0	gid:   0
+d 755 d
+d 755 d/s
+file 644 d/.contents
+ 000000  01a4 0000 0000 2e63 6f6e 7465 6e74 7300  .......contents.
+ 000010  0000 0000 0000 01a4 0000 0000 6100 0000  ............a...
+ 000020  0000 0000 0000 0000 0000 0000 01ed 0000  ................
+ 000030  0000 6200 0000 0000 0000 0000 0000 0000  ..b.............
+ 000040  0000 01ed 0000 0000 7300 0000 0000 0000  ........s.......
+ 000050  0000 0000 0000 0000                      ........
+file 644 d/a empty
+file 755 d/b empty
+== initialize-new
+host 0: exit=0
+step 1 upkeep: exit=0
+host 2: exit=0
+~\x01\xa4\x00\x00\x00\x00a\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x80\x00\x00\x00\x00.contents\x00\x00\x00
+d 755 d
+file 600 d/.contents
+ 000000  01a4 0000 0000 6100 0000 0000 0000 0000  ......a.........
+ 000010  0000 0000 0000 0180 0000 0000 2e63 6f6e  .............con
+ 000020  7465 6e74 7300 0000 0000 0000            tents.......
+file 644 d/a empty
+== modify-change
+host 0: exit=0
+step 1 upkeep: exit=0
+step 2 upkeep: exit=0
+ 
+ enter file name:  add, change, delete or correct ?  name a
+ Directory:	mode:  644	uid:   0	gid:   0
+ .contents:	mode:  644	uid:   0	gid:   0
+ enter field(mode, uid, gid or done):  enter mode:  177777: illegal mode
+ name a
+ Directory:	mode:  644	uid:   0	gid:   0
+ .contents:	mode:  644	uid:   0	gid:   0
+ enter field(mode, uid, gid or done):  enter mode:  name a
+ Directory:	mode:  600	uid:   0	gid:   0
+ .contents:	mode:  600	uid:   0	gid:   0
+ enter field(mode, uid, gid or done):  huh ? what's that again ?
+ name a
+ Directory:	mode:  600	uid:   0	gid:   0
+ .contents:	mode:  600	uid:   0	gid:   0
+ enter field(mode, uid, gid or done):  
+ enter file name:  Exit
+step 3 upkeep: exit=0
+ 
+ name in
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name .contents
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name a
+ 	mode:  600	uid:   0	gid:   0
+host 4: exit=0
+ -rw-------
+file 644 .contents
+ 000000  01a4 0000 0000 696e 0000 0000 0000 0000  ......in........
+ 000010  0000 0000 0000 01a4 0000 0000 2e63 6f6e  .............con
+ 000020  7465 6e74 7300 0000 0000 0000 0180 0000  tents...........
+ 000030  0000 6100 0000 0000 0000 0000 0000 0000  ..a.............
+ 000040  0000                                     ..
+file 600 a empty
+file 644 in as given
+== modify-correct
+host 0: exit=0
+step 1 upkeep: exit=0
+host 2: exit=0
+step 3 upkeep: exit=0
+ 
+ enter file name:  add, change, delete or correct ?  name a
+ Directory:	mode:  600	uid:   0	gid:   0
+ .contents:	mode:  644	uid:   0	gid:   0
+ make correction (yes or no) ?  name a
+ Directory:	mode:  644	uid:   0	gid:   0
+ .contents:	mode:  644	uid:   0	gid:   0
+ 
+ enter file name:  add, change, delete or correct ?  b: same in both .contents and directory
+ 
+ enter file name:  Exit
+host 4: exit=0
+ -rw-r--r--
+file 644 .contents
+ 000000  01a4 0000 0000 696e 0000 0000 0000 0000  ......in........
+ 000010  0000 0000 0000 01a4 0000 0000 2e63 6f6e  .............con
+ 000020  7465 6e74 7300 0000 0000 0000 01a4 0000  tents...........
+ 000030  0000 6100 0000 0000 0000 0000 0000 0000  ..a.............
+ 000040  0000 01a4 0000 0000 6200 0000 0000 0000  ........b.......
+ 000050  0000 0000 0000 0000                      ........
+file 644 a empty
+file 644 b empty
+file 644 in as given
+== modify-delete-add
+host 0: exit=0
+step 1 upkeep: exit=0
+host 2: exit=0
+step 3 upkeep: exit=0
+ 
+ enter file name:  add, change, delete or correct ?  Please enter the first two characters 
+ add, change, delete or correct ?  
+ enter file name:  add, change, delete or correct ?  new ADDED
+ 
+ enter file name:  add, change, delete or correct ?  b already exist in .contents file
+ 
+ enter file name:  Exit
+ a DELETED
+ 
+step 4 upkeep: exit=0
+ 
+ name in
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name .contents
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name b
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name new
+ 	mode:  644	uid:   0	gid:   0
+file 644 .contents
+ 000000  01a4 0000 0000 696e 0000 0000 0000 0000  ......in........
+ 000010  0000 0000 0000 01a4 0000 0000 2e63 6f6e  .............con
+ 000020  7465 6e74 7300 0000 0000 0000 01a4 0000  tents...........
+ 000030  0000 6200 0000 0000 0000 0000 0000 0000  ..b.............
+ 000040  0000 01a4 0000 0000 6e65 7700 0000 0000  ........new.....
+ 000050  0000 0000 0000 0000                      ........
+file 644 b empty
+file 644 in as given
+file 644 new empty
+== modify-relative
+host 0: exit=0
+step 1 upkeep: exit=0
+step 2 upkeep: exit=1
+ -- stderr
+ d/.contents: does not exist
+d 755 d
+file 644 d/.contents
+ 000000  01a4 0000 0000 2e63 6f6e 7465 6e74 7300  .......contents.
+ 000010  0000 0000 0000 01a4 0000 0000 6100 0000  ............a...
+ 000020  0000 0000 0000 0000 0000 0000            ............
+file 644 d/a empty
+== modify-unknown
+host 0: exit=0
+step 1 upkeep: exit=0
+step 2 upkeep: exit=0
+ 
+ enter file name:  add, change, delete or correct ?  zz must be in directory before added to .contents file
+ 
+ enter file name:  add, change, delete or correct ?  zz does not exist in the .contents file
+ 
+ enter file name:  add, change, delete or correct ?  zz ? there is no such file in the .contents file! $*+:@#)&
+ 
+ enter file name:  add, change, delete or correct ?  zz ? but its not in the .contents file !!!
+ 
+ enter file name:  Exit
+file 644 .contents
+ 000000  01a4 0000 0000 696e 0000 0000 0000 0000  ......in........
+ 000010  0000 0000 0000 01a4 0000 0000 2e63 6f6e  .............con
+ 000020  7465 6e74 7300 0000 0000 0000 01a4 0000  tents...........
+ 000030  0000 6100 0000 0000 0000 0000 0000 0000  ..a.............
+ 000040  0000                                     ..
+file 644 a empty
+file 644 in as given
+== no-contents
+host 0: exit=0
+step 1 upkeep: exit=1
+ -- stderr
+ d/.contents: does not exist
+d 755 d
+== no-dir
+step 0 upkeep: exit=1
+ -- stderr
+ nodir: does not exist
+== not-dir
+host 0: exit=0
+step 1 upkeep: exit=1
+ -- stderr
+ f: is not a directory
+file 644 f empty
+== slow
+host 0: exit=0
+step 1 upkeep: exit=0
+host 2: exit=0
+step 3 upkeep: exit=0
+ new1:	should not be in directory
+ Update directory (yes or no) ?  new1:	[not updated]
+ 
+ new2:	should not be in directory
+ Update directory (yes or no) ?  What ? Try again
+ Update directory (yes or no) ?  new2:	[removed]
+ 
+d 755 d
+file 644 in as given
+file 644 d/.contents
+ 000000  01a4 0000 0000 2e63 6f6e 7465 6e74 7300  .......contents.
+ 000010  0000 0000 0000                           ......
+file 644 d/new1 empty
+== two-dirs
+host 0: exit=0
+step 1 upkeep: exit=1
+ -- stderr
+ Only one directory can be specified
+d 755 a
+d 755 b
+== unknown-flag
+step 0 upkeep: exit=1
+ -- stderr
+ Unknown flag '-x'
+== usage
+step 0 upkeep: exit=1
+ 
+ usage: upkeep [-flags] [directory]
+ flags:	i = initialize .contents file
+ 	m = modify .contents file
+ 	d = list difference between .contents file and directory
+ 	f = fast (non interactive) directory update
+ 	s = slow (interactive) directory update
+ 	l = list .contents file

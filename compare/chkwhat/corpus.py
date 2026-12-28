@@ -1,4 +1,4 @@
-"""Corpus of chkwhat (host/recon/corpusrun.py): the original /bin/chkwhat against the build. The cases are the blocks of
+"""Corpus of chkwhat (host/recon/corpusrun.py): /bin/chkwhat. The cases are the blocks of
 compare/chkwhat/tests.txt (host/recon/casefile.py: the format; the default file is a, the default step chkwhat a): the man
 page (one file, several, -w) and what the source has besides (the ends of a string, the messages and the exit status,
 the pattern that is not tested again). Every case has an expectation on the original, written from the man page or the
@@ -15,7 +15,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'chkwhat'
 ORIG = 'bin/chkwhat'
 PROG = 'chkwhat'
-CANDIDATES = {'wega': 'src/common/cmd/zsc/chkwhat'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')

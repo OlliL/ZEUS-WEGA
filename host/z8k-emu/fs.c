@@ -6,6 +6,9 @@ static const char *dotdot(const char *g, char *buf, size_t n);
 static void wh_name(const char *lp, char *out, size_t n);
 static const char *hostpath_rel(const char *g, char *buf, size_t n);
 static const char *hostpath1(const char *g, char *buf, size_t n);
+#ifdef TXTBSY
+static const char *hostpath0(const char *g, char *buf, size_t n);
+#endif
 static unsigned ino16(ino_t ino);
 
 const char *root = "";
@@ -384,6 +387,15 @@ static const char *updir(const char *g, char *out, size_t n)
 
 const char *hostpath(const char *g, char *buf, size_t n)	/* the root of the process (chroot), then the mapping */
 {
+#ifdef TXTBSY
+	char cut[1100];
+	g = txt_name(g, cut, sizeof cut);
+	if (g == cut) { const char *h = hostpath0(g, buf, n); if (h == cut) { snprintf(buf, n, "%s", cut); h = buf; } return h; }
+	return hostpath0(g, buf, n);
+}
+static const char *hostpath0(const char *g, char *buf, size_t n)
+{
+#endif
 	char out[2300], up[1100];
 	int host;
 	const char *r = kc_path(g, out, sizeof out, &host), *u;
@@ -590,6 +602,23 @@ static int devfs_entries(DIR *dp, DevfsEnt **out)
 	return n;
 }
 
+/* The order of the entries of a directory: that of readdir depends on the file system of the host (ext4, tmpfs, APFS), so one of its own, by a hash of
+   the name: the same on every host, and not the alphabet: a program that has to sort (ls) is seen when it does not. */
+static unsigned namehash(const uint8_t *s)
+{
+	unsigned h = 2166136261u;
+	int i;
+	for (i = 0; i < 14 && s[i]; i++) h = (h ^ s[i]) * 16777619u;
+	return h ^ h >> 15;
+}
+
+static int entcmp(const void *a, const void *b)
+{
+	const uint8_t *x = (const uint8_t *)a + 2, *y = (const uint8_t *)b + 2;
+	unsigned hx = namehash(x), hy = namehash(y);
+	return hx != hy ? hx < hy ? -1 : 1 : memcmp(x, y, 14);
+}
+
 /* the entries of the directory path (fd: open on it) as WEGA has them in the file; NULL: no directory */
 static Dir *dirscan(int fd, const char *path)
 {
@@ -703,6 +732,8 @@ static Dir *dirscan(int fd, const char *path)
 			}
 		}
 	}
+	if (ndv < 0 && d->len > 48)	/* behind . and .. */
+		qsort(d->buf + 32, (d->len - 32) / 16, 16, entcmp);
 	return d;
 }
 

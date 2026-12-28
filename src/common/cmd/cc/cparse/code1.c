@@ -1,7 +1,7 @@
 # include "mfile1"
 # include <signal.h>
 
-static char sccsid[] = "@(#)code1.c\t1.2  8/28/84 - Zilog Inc";
+static char sccsid[] = "@(#)code1.c\t1.3  11/28/84 - Zilog Inc";
 
 int lflag = 0;	/* -l: write .line directives into the .D file */
 int pflag = 0;	/* -p: profiling, a counter word for each function */
@@ -276,6 +276,7 @@ bsscode( p ) struct symtab *p; { /* an external without a value: its place in th
 	sectadd( ADATA, size + al );
 	defnam( p );
 	fprintf( dfile, "\t.=.+%ld\n", size );
+	if( al ) fprintf( dfile, "    .even\n" );
 	fprintf( dfile, "\t.data\n" );
 	lineid();
 	}

@@ -1,0 +1,126 @@
+== arg-too-long
+step 0 xargs: exit=1
+ -- stderr
+ xargs: a single arg was greater than the max arglist size
+  <frame>
+file 644 t.in as given
+== bad-l
+step 0 xargs: exit=1
+ -- stderr
+ xargs: #lines must be positive int:  <frame>
+file 644 t.in as given
+== bad-n
+step 0 xargs: exit=1
+ -- stderr
+ xargs: #args must be positive int:  <frame>
+file 644 t.in as given
+== bad-s
+step 0 xargs: exit=1
+ -- stderr
+ xargs: 0 < max-cmd-line-size <= 470:  <frame>
+step 1 xargs: exit=1
+ -- stderr
+ xargs: 0 < max-cmd-line-size <= 470:  <frame>
+file 644 t.in as given
+== command
+step 0 xargs: exit=0
+ X a b c
+file 644 t.in as given
+== echo-default
+step 0 xargs: exit=0
+ a b c d e
+file 644 t.in as given
+== empty-input
+step 0 xargs: exit=0
+ X
+file 644 t.in as given
+== eof-string
+step 0 xargs: exit=0
+ a b
+step 1 xargs: exit=0
+ a
+step 2 xargs: exit=0
+ a b _ c
+file 644 t.in as given
+== exit-status
+step 0 xargs: exit=1
+ -- stderr
+ xargs: false <frame>
+step 1 xargs: exit=1
+ -- stderr
+ xargs: nocmd <frame>
+step 2 xargs: exit=0
+file 644 t.in as given
+== insert
+step 0 xargs: exit=0
+ [one] one
+ [two] two
+step 1 xargs: exit=0
+ [one]
+ [two]
+file 644 t.in as given
+== l-lines
+step 0 xargs: exit=0
+ a b
+ c
+ d e f
+ g
+step 1 xargs: exit=0
+ a b c
+ d e f g
+file 644 t.in as given
+== n-args
+step 0 xargs: exit=0
+ 1 2 3
+ 4 5 6
+ 7
+step 1 xargs: exit=0
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+file 644 t.in as given
+== no-arguments
+step 0 xargs: exit=0
+ a
+file 644 t.in as given
+== no-tty
+step 0 xargs: exit=1
+ -- stderr
+ xargs: can't read from tty for -p
+  <frame>
+file 644 t.in as given
+== quotes
+step 0 xargs: exit=0
+ a b
+ c d
+ e f
+file 644 t.in as given
+== size
+step 0 xargs: exit=0
+ aaaa bbbb cccc
+ dddd eeee ffff
+step 1 xargs: exit=1
+ -- stderr
+ xargs: arg list too long
+  <frame>
+file 644 t.in as given
+== too-many-inserts
+step 0 xargs: exit=1
+ -- stderr
+ xargs: too many args with  <frame>
+file 644 t.in as given
+== trace
+step 0 xargs: exit=0
+ a b
+ -- stderr
+ echo a b 
+file 644 t.in as given
+== unknown-option
+step 0 xargs: exit=1
+ -- stderr
+ xargs: unknown option:  <frame>
+file 644 t.in as given

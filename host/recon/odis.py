@@ -12,7 +12,7 @@ import z8k  # noqa: E402
 
 
 def main():
-    a = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    a = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     prog = bytes(a.image[0:a.segs[0]['code']])
     cs = getattr(CFG, 'CODESEGS', None)
     if cs:    # several code segments (gopt): addresses SEG:OFFSET, the decoder gets the segment number

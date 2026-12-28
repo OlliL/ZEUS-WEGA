@@ -1,0 +1,6 @@
+$CODE
+  nop
+t MODULE
+GLOBAL
+  wv WORD
+END t

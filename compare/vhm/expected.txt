@@ -1,0 +1,2781 @@
+== again (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									4\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									1\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: ----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ q
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  jazz\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									y\x0d						   \x0d 
+~		   ____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+~		    Word: ----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ q
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  lend\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									c\x0d						   \x0d 						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									5\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									2\x0d						   
+~			\x0d						   
+~\x0d		   ____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+~		    Word: -----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ q
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d		\\____
+ 
+ 
+ 					s: 
+~							s: x\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ q x
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  kapok\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you 
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									n\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== all (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) n\x0d						   
+~	) \x0d						   
+ 
+ 
+~ Word: --------\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: e\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ e
+~\x0d		 _____\x0d
+~		/     \\\x0d
+~		|     |\x0d
+~	       (|     |)\x0d
+~		|     |\x0d
+ 		\_____/
+ 
+ 					s: 
+~							s: a\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	   a---a-a
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: r\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	      r	-a
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: i\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ e i
+~\x0d		  ~\x0d
+ 		| O
+ 
+ 
+ 
+ 
+ 					s: 
+~							s: o\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	     o	-a
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: t\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	t
+~\x0d		    ~\x0d
+~		| O O\x0d
+ 		|  U
+ 
+ 
+ 
+ 					s: 
+~							s: n\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	    n	-a
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: s\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	t s
+~\x0d		  ---
+ 
+ 
+ 					s: 
+~							s: l\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	t s l
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	     \\/|   o   |\\/\x0d
+~	       |   o   |\x0d
+ 	       |_______|
+ 				   
+~							s: u\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	t s l u
+~\x0d	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+ 	  /||< |_______| >||\
+ 				   
+~							s: d\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		d
+~\x0d	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+ 	       |__| |__|
+ 				   
+~							s: p\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	  p	-a
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: m\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 		ma
+~\x0d
+ 
+\ 13 lines more, as the 1 above over and over
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O\x0d
+~	       (|  U  |)\x0d
+~		| \\_/ |\x0d
+~		\\_____/\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+ 
+~			    Congratulations, you win!\x0d
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									h\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== capital (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									4\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									2\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: ----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: X\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d		\\____
+ 
+ 
+ 					s: 
+~							s: abcq\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x q
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  joss\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									Z\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== digits (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									0x\x0d						   
+~			\x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									4\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									1\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: ----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ q
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  mete\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									x\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== empty (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+ 						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+ 						   
+~			\x0d						   
+ 
+ 
+~ Word: --------\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: x\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x
+~\x0d		 _____\x0d
+~		/     \\\x0d
+~		|     |\x0d
+~	       (|     |)\x0d
+~		|     |\x0d
+ 		\_____/
+ 
+ 					s: 
+~							s: z\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x z
+~\x0d		  ~\x0d
+ 		| O
+ 
+ 
+ 
+ 
+ 					s: 
+~							s: j\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j
+~\x0d		    ~\x0d
+~		| O O\x0d
+ 		|  U
+ 
+ 
+ 
+ 					s: 
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j q
+~\x0d		  ---
+ 
+ 
+ 					s: 
+~							s: k\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j q k
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	     \\/|   o   |\\/\x0d
+~	       |   o   |\x0d
+ 	       |_______|
+ 				   
+~							s: v\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j q k v
+~\x0d	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+ 	  /||< |_______| >||\
+ 				   
+~							s: w\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		w
+~\x0d	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+ 	       |__| |__|
+ 				   
+~							s: b\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		w b
+~\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  isocline\x0d
+ 
+~						    Sorry, you lose!\x0d								os
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									f\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== erase (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									4\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									2\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: ----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+ 
+~						s: a\x0d							s: 
+ 
+~							s: x\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d		\\____
+ 
+ 
+ 					s: 
+ 
+ 							s:
+  
+~							s: z\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x z
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  mire\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									q\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== five (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									4\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									2\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: ----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+ 
+ 						s: aaaaxz
+~\x0d							s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d		\\____
+ 
+ 
+ 					s: 
+ 						   
+ 	s: 
+ 
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x q
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  kava\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									j\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== help (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									y\x0d						   
+ 			
+~\x0d						    The object of the game is\x0d
+~						    to guess the mystery word\x0d
+~						    before the figure on the\x0d
+~						    gallows gets hung.	Each\x0d
+~						    turn you will guess a\x0d
+~						    letter, if it is in the\x0d
+~						    word all instances of it\x0d
+~						    will be filled in. If not,\x0d
+~						    another piece of the\x0d
+~						    figure will be drawn.  If\x0d
+~						    the figure gets completely\x0d
+~						    drawn before you guess the\x0d
+~						    word, you lose. Otherwise,\x0d
+~						    you win.  Wrong guesses\x0d
+~						    will be shown at the bot-\x0d
+~						    tom of this window and\x0d
+~						    correct ones will be in\x0d
+~						    the word.  Hit a carriage\x0d
+~						    return when you are ready\x0d
+~						    to continue. \x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) n\x0d						   
+~	) \x0d						   
+ 
+ 
+~ Word: --------\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: x\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x
+~\x0d		 _____\x0d
+~		/     \\\x0d
+~		|     |\x0d
+~	       (|     |)\x0d
+~		|     |\x0d
+ 		\_____/
+ 
+ 					s: 
+~							s: z\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x z
+~\x0d		  ~\x0d
+ 		| O
+ 
+ 
+ 
+ 
+ 					s: 
+~							s: j\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j
+~\x0d		    ~\x0d
+~		| O O\x0d
+ 		|  U
+ 
+ 
+ 
+ 					s: 
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j q
+~\x0d		  ---
+ 
+ 
+ 					s: 
+~							s: k\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	     k	--
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: v\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j q v
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	     \\/|   o   |\\/\x0d
+~	       |   o   |\x0d
+ 	       |_______|
+ 				   
+~							s: w\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j q v w
+~\x0d	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+ 	  /||< |_______| >||\
+ 				   
+~							s: b\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		b
+~\x0d	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+ 	       |__| |__|
+ 				   
+~							s: f\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		b f
+~\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  parkland\x0d
+ 
+~						    Sorry, you lose!\x0d								os
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									g\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== interrupt (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									y\x0d						   
+ 			
+~\x0d						    The object of the game is\x0d
+~						    to guess the mystery word\x0d
+~						    before the figure on the\x0d
+~						    gallows gets hung.	Each\x0d
+~						    turn you will guess a\x0d
+~						    letter, if it is in the\x0d
+~						    word all instances of it\x0d
+~						    will be filled in. If not,\x0d
+~						    another piece of the\x0d
+~						    figure will be drawn.  If\x0d
+~						    the figure gets completely\x0d
+~						    drawn before you guess the\x0d
+~						    word, you lose. Otherwise,\x0d
+~						    you win.  Wrong guesses\x0d
+~						    will be shown at the bot-\x0d
+~						    tom of this window and\x0d
+~						    correct ones will be in\x0d
+~						    the word.  Hit a carriage\x0d
+~						    return when you are ready\x0d
+~						    to continue. \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+== long (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									15\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									11\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: ---------------\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: e\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	   e		-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: a\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ a
+~\x0d		 _____\x0d
+~		/     \\\x0d
+~		|     |\x0d
+~	       (|     |)\x0d
+~		|     |\x0d
+ 		\_____/
+ 
+ 					s: 
+~							s: r\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	     r		-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: i\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 		   i	-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: o\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	      o----io-o	-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: t\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ a t
+~\x0d		  ~\x0d
+ 		| O
+ 
+ 
+ 
+ 
+ 					s: 
+~							s: n\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	  n		-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: s\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 		  s	-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: l\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 		     l	-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: u\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	    u		-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: d\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	d
+~\x0d		    ~\x0d
+ 		| O O
+ 
+ 
+ 
+ 
+ 					s: 
+~							s: p\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	       p	-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: m\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	d m
+~\x0d		   U
+ 
+ 
+ 
+ 					s: 
+~							s: h\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 		h	-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: g\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 		       g-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: b\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	d m b
+~\x0d		  ---
+ 
+ 
+ 					s: 
+~							s: f\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	d m b f
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	     \\/|   o   |\\/\x0d
+~	       |   o   |\x0d
+ 	       |_______|
+ 				   
+~							s: w\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		w
+~\x0d	    /\x0d
+~	   /_/\x0d
+ 	  /||<
+ 						   
+~							s: k\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		w k
+~\x0d			  \\\x0d
+~			 \\_\\\x0d
+ 			 >||\
+ 				   
+~							s: v\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		w k v
+~\x0d	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+ 	       |__| |__|
+ 				   
+~							s: x\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		w k v x
+~\x0d
+~	    |\\@\x0d
+ 	    |_____|
+ 					   
+~							s: z\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 			z
+~\x0d
+~			@/|\x0d
+ 		__| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~					 ysiology\x0d
+ 
+ 						    Sorry, you lose!	 
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									j\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== lose (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) n\x0d						   
+~	) \x0d						   
+ 
+ 
+~ Word: --------\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: x\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x
+~\x0d		 _____\x0d
+~		/     \\\x0d
+~		|     |\x0d
+~	       (|     |)\x0d
+~		|     |\x0d
+ 		\_____/
+ 
+ 					s: 
+~							s: z\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x z
+~\x0d		  ~\x0d
+ 		| O
+ 
+ 
+ 
+ 
+ 					s: 
+~							s: j\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j
+~\x0d		    ~\x0d
+~		| O O\x0d
+ 		|  U
+ 
+ 
+ 
+ 					s: 
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j q
+~\x0d		  ---
+ 
+ 
+ 					s: 
+~							s: k\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j q k
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	     \\/|   o   |\\/\x0d
+~	       |   o   |\x0d
+ 	       |_______|
+ 				   
+~							s: v\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	j q k v
+~\x0d	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+ 	  /||< |_______| >||\
+ 				   
+~							s: w\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		w
+~\x0d	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+ 	       |__| |__|
+ 				   
+~							s: b\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		w b
+~\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  mastodon\x0d
+ 
+~						    Sorry, you lose!\x0d								os
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									f\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== nl (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+~		    Instructions? (y/n) 									N\x0d
+ 						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+~						    (y/n) 							) y\x0d
+ 						   
+~	  \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+~									4\x0d
+ 						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+~									1\x0d
+ 						   
+~			\x0d						   
+ 
+ 
+~ Word: ----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:							s: x\x0d
+ 						   
+ 	   
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  molt\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+~									z\x0d
+~						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== nodict (zeus)
+step 0 vhm: exit=0
+ 
+ 
+~  Error in initialization, game terminated.\x0d
+ 
+\ 21 lines more, as the 1 above over and over
+== noterm (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									4\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									1\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: ----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: x\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  more\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									z\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== size (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									2\x0d						   
+~			\x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									16\x0d						   
+~			\x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									0\x0d						   
+~			\x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									5\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									0\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									12\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									1\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: -----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ q
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  melon\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you 
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									x\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== used (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									4\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									2\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: ----\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: x\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O |\x0d
+~	       (|  U  |)\x0d
+~		| --- |\x0d
+~		\\_____/\x0d		\\____
+ 
+ 
+ 					s: 
+~							s: x\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ You already guessed that!
+~\x0d							alr
+~							s: 1\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ Dumb guess, try again.
+~\x0d							 gu
+~							s: X\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ You already guessed that!
+~\x0d							alr
+~							s: .\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ Dumb guess, try again.
+~\x0d							 gu
+~							s: q\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ x q
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|
+~\x0d		  x x\x0d
+ 		|  u
+~u\x0d
+ 
+~		  | |\x0d
+~		  | |\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+~				  mien\x0d
+ 
+~						    Sorry, you lose!\x0d							y, you
+~\x0d
+ 
+ 
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									z\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== win (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									3\x0d						   
+~			\x0d						   
+ 
+~ How many wrong guesses\x0d
+ 						    do you want? (1-11) 
+ 
+~									11\x0d						   
+~			\x0d						   
+ 
+ 
+~ Word: ---\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+~						    Guess:\x0d
+ 
+\ 5 lines more, as the 1 above over and over
+ 						    Wrongs: 
+~\x0d							gs:
+~							s: e\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	   e-
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: a\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ a
+~\x0d		 _____\x0d
+~		/     \\\x0d
+~		|     |\x0d
+~	       (|     |)\x0d
+~		|     |\x0d
+ 		\_____/
+ 
+ 					s: 
+~							s: r\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ a r
+~\x0d		  ~\x0d
+ 		| O
+ 
+ 
+ 
+ 
+ 					s: 
+~							s: i\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	i
+~\x0d		    ~\x0d
+ 		| O O
+ 
+ 
+ 
+ 
+ 					s: 
+~							s: o\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	i o
+~\x0d		   U
+ 
+ 
+ 
+ 					s: 
+~							s: t\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	i o t
+~\x0d		  ---
+ 
+ 
+ 					s: 
+~							s: n\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	    n
+~\x0d
+ 
+\ 4 lines more, as the 1 above over and over
+ 							s: 
+~							s: s\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 	i o t s
+~\x0d	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	     \\/|   o   |\\/\x0d
+~	       |   o   |\x0d
+ 	       |_______|
+ 				   
+~							s: l\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		l
+~\x0d	    /\x0d
+~	   /_/\x0d
+ 	  /||<
+ 						   
+~							s: u\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		l u
+~\x0d			  \\\x0d
+~			 \\_\\\x0d
+ 			 >||\
+ 				   
+~							s: d\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		l u d
+~\x0d	       |   _   |\x0d
+~	       |  / \\  |\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+ 	       |__| |__|
+ 				   
+~							s: p\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+\ 6 lines more, as the 1 above over and over
+ 		l u d p
+~\x0d
+~	    |\\@\x0d
+ 	    |_____|
+ 					   
+~							s: m\x0d						   
+ 	s: 
+~\x0d
+ 
+ 						    
+ 
+ 	  men
+~\x0d
+ 
+\ 13 lines more, as the 1 above over and over
+~			@/|\x0d
+ 		__| |_____|
+~\x0d		 _____\x0d
+~		/ ~ ~ \\\x0d
+~		| O O\x0d
+~	       (|  U  |)\x0d
+~		| \\_/ |\x0d
+~		\\_____/\x0d
+~	      ----\\_/----\x0d
+~	     /	   o	 \\\x0d
+~	    /\\/|   o   |\\/\\\x0d
+~	   /_/ |   o   | \\_\\\x0d
+~	  /||< |_______| >||\\\x0d
+~		   _\x0d
+~		  / \\\x0d
+~	       |  | |  |\x0d
+~	       |  | |  |\x0d
+~	    |\\@|__| |__|@/|\x0d
+ 	    |_____| |_____|  
+ 
+~			    Congratulations, you win!\x0d
+ 
+~						    Play again? (y/c/n)\x0d
+ 
+~						    y: means yes, same\x0d
+~						       parameters\x0d
+~						    c: means yes, change\x0d
+~						       parameters first\x0d
+ 						    n: means no		
+ 
+~									h\x0d						   \x0d
+ 
+\ 21 lines more, as the 1 above over and over
+file 644 in as given

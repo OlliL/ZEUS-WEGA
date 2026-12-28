@@ -22,7 +22,7 @@ def cond(i):
 
 
 def main():
-    s = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    s = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     ins = {}
     for sg, (off, n) in CFG.CODESEGS.items():
         b = z8k.Buf(bytes(s.image[off:off + n]), 0)

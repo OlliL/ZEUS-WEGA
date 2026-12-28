@@ -21,7 +21,5 @@ main()
 		buf[i] = 0;
 		printf("%s\n", buf);
 	}
-#ifdef SHIPPED
 	exit(0);	/* the original ends with what printf leaves */
-#endif
 }

@@ -1,7 +1,7 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand: an open difference, an odd source form, a guessed name, dead code). The names of the functions are guesses from PCC and the strings unless the note says more. Which switch a function needs: old/OLDCC_SWITCHES_<VERSION>.md.",
  "compiler": "ccvz",
- "binary": "/lib/codgen (ZEUS 3.21)",
+ "binary": "/lib/codgen (ZEUS 3.21 UPDATE)",
  "comparison": "fnc.py (host/recon/fnc.py) masked per function; cmp of the build (checkall)",
  "measured_at": "increment 210, 2026-12-22: cmp equal with ZEUS_ROOT/lib/codgen",
  "functions": {
@@ -80,7 +80,7 @@
   "cbranch": {
    "file": "reader3.c",
    "status": "exact",
-   "note": "",
+   "note": "ZEUS 3.21 UPDATE: an unsigned value >= 0 or < 0 evaluates its left side (3.21 dropped it, calls included); a constant without a name but with a label (rval < 0: a string) is true (issue #555).",
    "symptoms": [],
    "orig": "0x1314",
    "size_orig": 776
@@ -684,7 +684,7 @@
   "rbusy": {
    "file": "allo3.c",
    "status": "exact",
-   "note": "reg a register parameter; l set in both arms of an if (not ?:)",
+   "note": "reg a register parameter; l set in both arms of an if (not ?:) ZEUS 3.21 UPDATE: the count stands in the first loop, the second case jumps into it (found:).",
    "symptoms": [
     "S-REG-VARS"
    ],
@@ -1662,7 +1662,7 @@
    "orig": "0x943a",
    "size_orig": 42,
    "status": "exact",
-   "note": "",
+   "note": "ZEUS 3.21 UPDATE: the long registers are forgotten one by one; in 3.21 the loop had an empty body and only the last call was made (with i = 8).",
    "symptoms": []
   },
   "rnnulll": {

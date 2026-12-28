@@ -1,4 +1,4 @@
-char sys1wstr[] = "@[$]sys1.c		Rev : 4.12	06/14/84 20:34:41";
+char sys1wstr[] = "@[$]sys1.c		Rev : 4.14	03/19/85 16:49:15";
 
 #include <sys/param.h>
 #include <sys/signal.h>
@@ -18,6 +18,7 @@ char sys1wstr[] = "@[$]sys1.c		Rev : 4.12	06/14/84 20:34:41";
 #include <sys/tty.h>
 #include <sys/acct.h>
 #include <sys/sched.h>
+#include <sys/text.h>
 extern struct rq run_q[];
 
 extern Nproc, Maxmem, Maxuprc;
@@ -303,6 +304,7 @@ register unsigned nargc;
 				goto out;
 		}
 		scn = -1;
+		u.u_stakseg = stackno;
 		for (i=0; i < (nseg+1)/2; i++){
 			for(j = 0;; j++){
 				if ( j <= 1){
@@ -379,7 +381,6 @@ register unsigned nargc;
 			goto out;
 		}
 		ussize = lbtoc((long)nargc) + SSIZE;
-		u.u_stakseg = stackno;
 		if (sestabur(ussize, stackno, 0, 0)) {
 			u.u_error = ENOEXEC;
 			goto out;
@@ -405,7 +406,7 @@ register unsigned nargc;
 		while (--i >= USIZE)
 			clearseg(u.u_procp->p_addr + i);
 		xalloc(ip, code_size, &segmts[0]);
-		if (code_size == 0){
+		if (code_size == 0 || u.u_procp->p_textp->x_count > 1){
 			invsdrs();
 			segureg();
 		}

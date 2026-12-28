@@ -8,7 +8,7 @@
 # those of the Z8000.
 #
 #   make                 build ./lint1
-#   test                 ../tools/corpus.sh --host lint1
+#   test                 ../tools/corpus.sh lint1
 
 HOSTCC = cc
 # the skeleton sets its stack pointers to &yys[-1] (the first push increments them): no bounds check of the sanitizers
@@ -57,7 +57,7 @@ lint.o: lint.c $(H)
 	$(HOSTCC) $(CFLAGS) $(DEFS) -c lint.c
 
 test: lint1
-	sh ../tools/corpus.sh --host lint1
+	sh ../tools/corpus.sh lint1
 
 clean:
 	rm -f lint1 $(OBJS) cgram.c y.tab.c

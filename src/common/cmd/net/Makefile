@@ -15,8 +15,6 @@ SRCTOP = ../../..
 # from the directory of a program
 INC = -DZ8000 -DINET $(VDEF) -I../../../head/bsd -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head
 LIBD = ../../lib/libnet
-# the preprocessor with more room; the library makes it
-NETCPP = $(LIBD)/netcpp
 
 MAN1 = telnet ftp netstat
 MANM = arp ftpd ifconfig inetd ping route slattach telnetd
@@ -25,18 +23,15 @@ MANSED = -e '/^\.TH/s/ *"[^"]*"$$/ UCB/' -e 's/^\\fB\([a-z]*\)\\fP \\-/\1 \\-/'
 MAN5 = hosts networks protocols services
 
 SHELL = /bin/sh
-RUN = wrun
-# the compilers of 3.21
-CC = ccvz
-SCC = sccvz
+# RUN (of the environment): what runs a program of the system on a host; empty on the system itself
+CC = cc
+SCC = scc
 YACC = yacc
 STRIP = strip
 PREFIX = /
-CFLAGS = -O $(SHIP)
-SHIP =
-LIB = $(LIBD)/build/$(BUILDDIR)nonseg/libnet.a
-SLIB = $(LIBD)/build/$(BUILDDIR)seg/slibnet.a
-BUILDDIR =
+CFLAGS = -O
+LIB = $(LIBD)/build/nonseg/libnet.a
+SLIB = $(LIBD)/build/seg/slibnet.a
 
 FTPO = ftp/cmds.o ftp/cmdtab.o ftp/ftp.o ftp/glob.o ftp/main.o ftp/ruserpass.o ftp/domacro.o
 FTPDO = ftpd/ftpd.o ftpd/ftpcmd.o ftpd/glob.o ftpd/logwtmp.o ftpd/popen.o ftpd/vers.o
@@ -47,18 +42,15 @@ SEG = $(NETSO) arp/arp.o ifconfig/ifconfig.o route/route.o slattach/slattach.o
 PROGS = telnet/telnet ftp/ftp netstat/netstat ping/ping ifconfig/ifconfig route/route slattach/slattach arp/arp inetd/inetd \
 	telnetd/telnetd ftpd/ftpd
 
-# one after the other, whatever -j says: the library makes the headers and netcpp
+# one after the other, whatever -j says: the library makes the headers
 all:
-	$(MAKE) $(NETCPP) $(LIB) $(SLIB)
+	$(MAKE) $(LIB) $(SLIB)
 	$(MAKE) $(MAKEARGS) progs
 
 progs: $(PROGS)
 
-$(NETCPP):
-	cd $(LIBD) ; $(MAKE) netcpp VARIANT=$(VARIANT) CC=$(CC)
-
 $(LIB) $(SLIB):
-	cd $(LIBD) ; $(MAKE) $(MAKEARGS) VARIANT=$(VARIANT) CC=$(CC) SCC=$(SCC) BUILDDIR=$(BUILDDIR) SHIP=$(SHIP)
+	cd $(LIBD) ; $(MAKE) $(MAKEARGS) VARIANT=$(VARIANT) CC=$(CC) SCC=$(SCC)
 
 telnet/telnet: telnet/telnet.o $(LIB)
 	$(CC) -i -o $@ telnet/telnet.o $(LIB)
@@ -123,10 +115,10 @@ ifconfig/ifconfig.o: ifconfig/ifconfig.c
 route/route.o: route/route.c
 slattach/slattach.o: slattach/slattach.c
 
-$(NONSEG): $(NETCPP)
+$(NONSEG):
 	sh ncc.sh "$(CC) $(CFLAGS)" `dirname $@`/`basename $@ .o` "$(INC)" "$(RUN)"
 
-$(SEG): $(NETCPP)
+$(SEG):
 	sh ncc.sh "$(SCC) $(CFLAGS)" `dirname $@`/`basename $@ .o` "-DSEG $(INC)" "$(RUN)"
 
 install: all

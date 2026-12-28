@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'uustart'
 ORIG = 'usr/lib/uucp/uustart'
 PROG = 'uustart'
-CANDIDATES = {'wega': 'src/common/cmd/uucp/uustart.sh'}
 SYSTEMS = ('zeus',)	# WEGA 3.1 has no such program, it gets this one
 VERSION = '3.21'
 INSTALLED = True

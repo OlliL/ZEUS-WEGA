@@ -1,0 +1,42 @@
+== all-users
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+host 5: exit=0
+step 6 /usr/bin/calendar: exit=0
+ MAIL TO u1
+ Jan 5 dentist
+ MAIL TO u2
+ Jan 6 report due
+--- the tree (layer) ---
+file 755 /bin/mail
+ #!/bin/sh
+ echo "MAIL TO $*"
+ cat
+file 644 /etc/passwd
+ u1::100:10:one:/h/u1:/bin/sh
+ u2::101:10:two:/h/u2:/bin/sh
+ u3::102:10:three:/h/u3:/bin/sh
+file 644 /h/u1/calendar
+ Jan 5 dentist
+ Jan 20 holiday
+file 644 /h/u2/calendar
+ Jan 6 report due
+== no-file
+host 0: exit=0
+step 1 /usr/bin/calendar: exit=0
+ -- stderr
+ egrep: can't open calendar
+== nothing-today
+host 0: exit=0
+step 1 /usr/bin/calendar: exit=0
+file 644 calendar as given
+== today
+host 0: exit=0
+step 1 /usr/bin/calendar: exit=0
+ Jan 5 meeting today
+ 1/5 same day
+ Jan 6 tomorrow
+file 644 calendar as given

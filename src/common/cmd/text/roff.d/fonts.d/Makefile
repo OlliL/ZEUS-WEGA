@@ -7,7 +7,7 @@
 #   make install PREFIX=dir    install below dir/usr/lib/font (mode 644)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../../..
@@ -16,8 +16,8 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvw
-LD = ldvw
+CC = cc
+LD = ld
 PREFIX = /
 FONTS = ftB ftBC ftC ftCE ftCI ftCK ftCS ftCW ftG ftGI ftGM ftGR ftI ftL ftLI ftPA ftPB ftPI ftR ftS ftSB ftSI ftSM ftUD ftXM
 

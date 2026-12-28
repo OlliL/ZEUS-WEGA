@@ -1,0 +1,56 @@
+== cannot-create
+step 0 uniq: exit=1
+ -- stderr
+ cannot create nodir/out
+file 644 t.in as given
+== cannot-open
+step 0 uniq: exit=1
+ -- stderr
+ cannot open nosuch
+== count
+step 0 uniq: exit=0
+    2 a
+    1 b
+file 644 t.in as given
+== empty
+step 0 uniq: exit=0
+file 644 t.in as given
+== fields-and-chars
+step 0 uniq: exit=0
+ 1 xa
+file 644 t.in as given
+== output-file
+step 0 uniq: exit=0
+step 1 cat: exit=0
+ a
+file 644 out
+ a
+file 644 t.in as given
+== plain
+step 0 uniq: exit=0
+ a
+ b
+ a
+file 644 t.in as given
+== repeated-only
+step 0 uniq: exit=0
+ a
+file 644 t.in as given
+== skip-chars
+step 0 uniq: exit=0
+ xa
+ zb
+file 644 t.in as given
+== skip-fields
+step 0 uniq: exit=0
+ 1 a
+ 3 b
+file 644 t.in as given
+== stdin
+step 0 uniq: exit=0
+ a
+file 644 t.in as given
+== unique-only
+step 0 uniq: exit=0
+ b
+file 644 t.in as given

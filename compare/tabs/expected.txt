@@ -1,0 +1,220 @@
+== arbitrary
+step 0 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1         \x1b1          \x1b1          \x1b1\x0d
+\ no newline
+step 1 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1         \x1b1          \x1b1          \x1b1\x0d
+\ no newline
+step 2 tabs: exit=0
+~\x0d\x1b2\x0d    \x1b1\x0d
+\ no newline
+step 3 tabs: exit=0
+~\x0d\x1b2\x0d  \x1b1   \x1b1   \x1b1   \x1b1   \x1b1   \x1b1   \x1b1\x0d
+\ no newline
+== arbitrary-40
+step 0 tabs: exit=0
+~\x0d\x1b2\x0d\{\x1b1  *39}\x1b1\x0d
+\ no newline
+== default
+step 0 tabs: exit=0
+~\x0d\x1b2\x0d\{        \x1b1*16}\x0d
+\ no newline
+== empty-file
+host 0: exit=0
+step 1 tabs: exit=0
+~\x0d\x1b2\x0d\{        \x1b1*16}\x0d
+\ no newline
+file 644 e empty
+== file
+step 0 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1     \x1b1    \x1b1    \x1b1                                   \x1b1\x0d
+\ no newline
+step 1 tabs: exit=0
+~\x0d\x1b2\x0d    \x1b1     \x1b1     \x1b1\x0d
+\ no newline
+step 2 tabs: exit=0
+~\x0d\x1b2\x0d\{        \x1b1*16}\x0d
+\ no newline
+file 644 f1 as given
+file 644 f2 as given
+file 644 f3 as given
+== file-forms
+step 0 tabs: exit=0
+~\x0d\x1b2\x0d\{    \x1b1*32}\x0d
+\ no newline
+step 1 tabs: exit=0
+~\x0d\x1b2\x0d\{        \x1b1*16}\x0d
+\ no newline
+step 2 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1      \x1b1    \x1b1    \x1b1    \x1b1    \x1b1\x0d
+\ no newline
+step 3 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1        \x1b1        \x1b1\x0d
+\ no newline
+step 4 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1         \x1b1      \x1b1                        \x1b1                                \x1b1\x0d
+\ no newline
+file 644 f1 as given
+file 644 f2 as given
+file 644 f3 as given
+file 644 f4 as given
+file 644 f5 as given
+== last-flag-wins
+step 0 tabs: exit=0
+~\x0d\x1b3\x0d        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1\x0d
+\ no newline
+step 1 tabs: exit=0
+~\x0d\x1b2\x0d\x1b	\x05\x1b9\{        \x1b1*16}\x0d
+\ no newline
+== many-repetitive
+step 0 tabs: exit=0
+~\x0d\x1b2\x0d\{  \x1b1*40}\x0d
+\ no newline
+step 1 tabs: exit=0
+~\x0d\x1b3\x0d\{  \x1b1*39}\x0d
+\ no newline
+step 2 tabs: exit=0
+~\x0d\x1b2\x0d\{  \x1b1*40}\x0d
+\ no newline
+step 3 tabs: exit=0
+~\x0d\x1b2\x0d\{   \x1b1*40}\x0d
+\ no newline
+== margin
+step 0 tabs: exit=0
+~\x0d\x1b	\x0d\x1bT
+ 
+~\x1b0\{        \x1b1*16}\x0d
+\ no newline
+step 1 tabs: exit=0
+~\x0d\x1b	\x0d\x1bT\x01\x08\x00\x1b0\{        \x1b1*16}\x0d
+\ no newline
+step 2 tabs: exit=0
+~\x0d\x1b	\x0d\x1bT\x05\x05\x1b0\{        \x1b1*19}\x0d
+\ no newline
+step 3 tabs: exit=0
+~\x0d\x1b2\x0d           \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1\x0d
+\ no newline
+step 4 tabs: exit=0
+~\x0d\x1b2\x0d\x1b	\x03 \x1b9\{        \x1b1*16}\x0d
+\ no newline
+step 5 tabs: exit=0
+~\x0d\x1b2\x0d\x1b	\x08\x1b9\{        \x1b1*16}\x0d
+\ no newline
+step 6 tabs: exit=0
+~\x1bx\x0d    \x1bl\x0d
+\ no newline
+step 7 tabs: exit=0
+~\x0d\x1b2\x1bN  \x1bF\{        \x1b1*16}\x0d
+\ no newline
+step 8 tabs: exit=0
+~\x0d\x1b3\x0d        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1\x0d
+\ no newline
+step 9 tabs: exit=0
+~\x0d\x1b2\x0d\{        \x1b1*16}\x0d
+\ no newline
+== msg-cannot-open
+step 0 tabs: exit=1
+ -- stderr
+ can't open
+== msg-file-indirection
+step 0 tabs: exit=1
+ -- stderr
+ file indirection
+file 644 f1 as given
+== msg-illegal-increment
+step 0 tabs: exit=1
+ -- stderr
+ illegal increment
+step 1 tabs: exit=1
+ -- stderr
+ illegal increment
+== msg-illegal-tabs
+step 0 tabs: exit=1
+ -- stderr
+ illegal tabs
+step 1 tabs: exit=1
+ -- stderr
+ illegal tabs
+== msg-unknown-code
+step 0 tabs: exit=1
+ -- stderr
+ unknown tab code
+== other-args
+step 0 tabs: exit=0
+~\x0d\x1b2\x0d\{    \x1b1*32}\x0d
+\ no newline
+step 1 tabs: exit=1
+ -- stderr
+ unknown tab code
+== preset-codes
+step 0 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1         \x1b1      \x1b1                    \x1b1                                    \x1b1\x0d
+\ no newline
+step 1 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1         \x1b1      \x1b1                        \x1b1                                \x1b1\x0d
+\ no newline
+step 2 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1       \x1b1    \x1b1    \x1b1    \x1b1                                   \x1b1\x0d
+\ no newline
+step 3 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1     \x1b1    \x1b1    \x1b1                                   \x1b1\x0d
+\ no newline
+step 4 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1     \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1     \x1b1\x0d
+\ no newline
+step 5 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1      \x1b1    \x1b1    \x1b1    \x1b1    \x1b1\x0d
+\ no newline
+step 6 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1\x0d
+\ no newline
+step 7 tabs: exit=0
+~\x0d\x1b2\x0d\x1b1         \x1b1                                             \x1b1\x0d
+\ no newline
+== repetitive
+step 0 tabs: exit=0
+~\x0d\x1b2\x0d\{    \x1b1*32}\x0d
+\ no newline
+step 1 tabs: exit=0
+~\x0d\x1b2\x0d\{\x1b1*40}\x0d
+\ no newline
+step 2 tabs: exit=0
+~\x0d\x1b2\x0d\{ \x1b1*40}\x0d
+\ no newline
+step 3 tabs: exit=0
+~\x0d\x1b2\x0d                    \x1b1                    \x1b1                    \x1b1                    \x1b1                    \x1b1                    \x1b1\x0d
+\ no newline
+== term-env
+step 0 tabs: exit=0
+~\x0d\x1b3\x0d    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1    \x1b1\x0d
+\ no newline
+== terminal-types
+step 0 tabs: exit=0
+~\x0d\x1b3\x0d        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1\x0d
+\ no newline
+step 1 tabs: exit=0
+~\x0d\x1b3\x0d        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1\x0d
+\ no newline
+step 2 tabs: exit=0
+~\x0d\x0d\{	\x1b2*20}\x0d        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1\x0d
+\ no newline
+step 3 tabs: exit=0
+~\x0d\x0d\{	\x1b2*20}\x0d\{        \x1b1*16}\x0d
+\ no newline
+step 4 tabs: exit=0
+~\x0d\x1b	\x0d\{        \x1b1*19}\x0d
+\ no newline
+step 5 tabs: exit=0
+~\x0d\x1bR\x0d\x00\x00\x00\x00        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1\x0d
+step 6 tabs: exit=0
+~\x0d\{        \x1b1*16}\x0d
+\ no newline
+step 7 tabs: exit=0
+~\x0d\x1b2\x0d\{        \x1b1*19}\x0d
+\ no newline
+step 8 tabs: exit=0
+~\x0d\x1b2\x0d\{        \x1b1*16}\x0d
+\ no newline
+step 9 tabs: exit=0
+~\x0d\x1b2\x0d        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1        \x1b1\x0d
+\ no newline

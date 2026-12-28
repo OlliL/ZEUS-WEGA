@@ -1,0 +1,202 @@
+== none
+host 0: exit=0
+step 1 /usr/lib/ex2.13recover: exit=0
+ -- stderr
+ No files saved.
+== saved (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ "f" File not found
+ File preserved.
+step 2 sh: exit=0
+       1
+step 3 /usr/lib/ex2.13recover: exit=0
+ -- stderr
+ On Thu Jan  5 at 05:40 saved 3 lines of file "f"
+step 4 /usr/lib/ex2.13recover: exit=0
+ line one
+ line two
+ line three
+ -- stderr
+  [Dated: Thu Jan  5 05:40:00, newest of 2 saved]
+\ no newline
+step 5 /usr/lib/ex2.13recover: exit=1
+ -- stderr
+  File not found
+step 6 /usr/lib/ex2.13recover: exit=1
+ -- stderr
+  File not found
+file 644 cmds as given
+file 644 cmds2 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "f"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r f".
+ This works for "edit" and "vi" also.
+ 
+== saved (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ "f" File not found
+ File preserved.
+step 2 sh: exit=0
+       1
+step 3 /usr/lib/ex2.13recover: exit=0
+ -- stderr
+ On Thu Jan  5 at 02:40 saved 3 lines of file "f"
+step 4 /usr/lib/ex2.13recover: exit=0
+ line one
+ line two
+ line three
+ -- stderr
+  [Dated: Thu Jan  5 02:40:00, newest of 2 saved]
+\ no newline
+step 5 /usr/lib/ex2.13recover: exit=1
+ -- stderr
+  File not found
+step 6 /usr/lib/ex2.13recover: exit=1
+ -- stderr
+  File not found
+file 644 cmds as given
+file 644 cmds2 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "f"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r f".
+ This works for "edit" and "vi" also.
+ 
+== usage
+step 0 /usr/lib/ex2.13recover: exit=1
+ -- stderr
+  Wrong number of arguments to exrecover
+step 1 /usr/lib/ex2.13recover: exit=1
+ -- stderr
+  Wrong number of arguments to exrecover
+== versions (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ "f" File not found
+ File preserved.
+step 2 sh: exit=0
+ "g" File not found
+ File preserved.
+step 3 sh: exit=0
+ "f" File not found
+ File preserved.
+step 4 /usr/lib/ex2.13recover: exit=0
+ -- stderr
+ On Thu Jan  5 at 05:40 saved 2 lines of file "f"
+ On Thu Jan  5 at 05:40 saved 1 lines of file "f"
+ On Thu Jan  5 at 05:40 saved 1 lines of file "g"
+step 5 /usr/lib/ex2.13recover: exit=0
+ first version
+ -- stderr
+  [Dated: Thu Jan  5 05:40:00, newest of 4 saved]
+\ no newline
+step 6 sh: exit=0
+step 7 /usr/lib/ex2.13recover: exit=0
+ of another file
+ -- stderr
+  [Dated: Thu Jan  5 05:40:00]
+\ no newline
+step 8 /usr/lib/ex2.13recover: exit=0
+ second version
+ with two lines
+ -- stderr
+  [Dated: Thu Jan  5 05:40:00]
+\ no newline
+file 644 cmds as given
+file 644 cmds2 as given
+file 644 cmds3 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "f"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r f".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "g"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r g".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 05:40:00 1989
+ A copy of an editor buffer of your file "f"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r f".
+ This works for "edit" and "vi" also.
+ 
+== versions (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ "f" File not found
+ File preserved.
+step 2 sh: exit=0
+ "g" File not found
+ File preserved.
+step 3 sh: exit=0
+ "f" File not found
+ File preserved.
+step 4 /usr/lib/ex2.13recover: exit=0
+ -- stderr
+ On Thu Jan  5 at 02:40 saved 2 lines of file "f"
+ On Thu Jan  5 at 02:40 saved 1 lines of file "f"
+ On Thu Jan  5 at 02:40 saved 1 lines of file "g"
+step 5 /usr/lib/ex2.13recover: exit=0
+ first version
+ -- stderr
+  [Dated: Thu Jan  5 02:40:00, newest of 4 saved]
+\ no newline
+step 6 sh: exit=0
+step 7 /usr/lib/ex2.13recover: exit=0
+ of another file
+ -- stderr
+  [Dated: Thu Jan  5 02:40:00]
+\ no newline
+step 8 /usr/lib/ex2.13recover: exit=0
+ second version
+ with two lines
+ -- stderr
+  [Dated: Thu Jan  5 02:40:00]
+\ no newline
+file 644 cmds as given
+file 644 cmds2 as given
+file 644 cmds3 as given
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 664 /usr/spool/mail/hans
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "f"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r f".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "g"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r g".
+ This works for "edit" and "vi" also.
+ 
+ From root Thu Jan  5 02:40:00 1989
+ A copy of an editor buffer of your file "f"
+ was saved when your phone was hung up.
+ This buffer can be retrieved using the "recover" command of the editor.
+ An easy way to do this is to give the command "ex -r f".
+ This works for "edit" and "vi" also.
+ 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """mkzeusdisk.py: a hard disk with ZEUS 3.21 as a raw image, made from the installation tape on the host (increment 270).
 
-  mkzeusdisk.py TAPE.tap DISK.img [--time SECONDS] [--package NAME ...] [--src]
+  mkzeusdisk.py TAPE.tap DISK.img [--time SECONDS] [--package NAME ...] [--src] [--plz DIR]
 
 The disk is the SMD disk of 128 MB of the model 31 Plus (1024 cylinders, 8 heads, 32 sectors). What the programs do that install
 ZEUS there (host/mame/zeus_install.py runs them in MAME), in their order:
@@ -11,8 +11,10 @@ ZEUS there (host/mame/zeus_install.py runs them in MAME), in their order:
   makenewfs  the devices of other disks out of /dev, the links usr, swap, root, tmp, z; the labels; /tmp and /z with lost+found;
              its own mode 000
 --package: a package of the tape (/etc/package: acct, gopt, learn ...), its tar file unpacked over the disk.
---src: the sources on /z: src and old of the repository as mkdisk.py --zgit puts them on the disk of WEGA, without src/wega but for
-  its head, which old/ and lint read (the files git knows, with their changes; root, 755 and 644), for the native build: make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install in /z/src.
+--src: the sources on /z: src of the repository as mkdisk.py --zgit puts them on the disk of WEGA, without src/wega but for
+  its head, which lint reads (the files git knows, with their changes; root, 755 and 644), for the native build: make VARIANT=zeus VDEF=-DZEUS PREFIX=/z/install all install in /z/src.
+--plz: plz, plzsys and plzcg of DIR into /usr/bin (0751, owner 3, group 0 as on WEGA): ZEUS 3.21 has libp.a and the passes plzcg2, plzcg3 but not these
+  three, and libp and plzcg are written in PLZ/SYS: the native build cannot do without them (owner 2026-12-27). plzcg must be the one of the ZEUS build, as its passes.
 --time: the time of what is made here (default: the date of the last dump), so that two runs give the same image."""
 import argparse
 import io
@@ -150,9 +152,9 @@ def package(fs, root, data):
 
 
 def sources(fs, t):
-    """src and old into /z"""
+    """src into /z"""
     made = {''}
-    for p, (ex, data) in sorted(mkzfs.build_only(mkzfs.sources(True)).items()):
+    for p, (ex, data) in sorted(mkzfs.sources(True).items()):
         if p.startswith('src/wega/') and not p.startswith('src/wega/head/'):
             continue
         parts = p.split('/')
@@ -177,6 +179,7 @@ def main():
     ap.add_argument('--time', type=int)
     ap.add_argument('--package', action='append', default=[], choices=PACKAGES)
     ap.add_argument('--src', action='store_true')
+    ap.add_argument('--plz')
     a = ap.parse_args()
     tape = [b''.join(r) for r in Z.tap_read(a.tape)]
     t = a.time or Z.dump_read(tape[8])[0]['date']
@@ -201,10 +204,16 @@ def main():
             elif name != 'usr':
                 fs.lost_found(t)
             if name == 'z' and a.src:
-                sources(fs, t)
+                # a day before: the first boot offers the date of the super block, in the time zone some hours before t, and make
+                # takes what it builds then for older than the sources (measured by the owner's build, 2026-12-27)
+                sources(fs, t - 86400)
             if name in ('root', 'usr'):
                 for x in a.package:
                     package(fs, '/usr' if name == 'usr' else '/', tape[9 + PACKAGES.index(x)])
+            if name == 'usr' and a.plz:
+                for x in ('plz', 'plzcg', 'plzsys'):
+                    with open(os.path.join(a.plz, x), 'rb') as f:
+                        fs.make('/bin/' + x, W.IFREG | 0o751, 3, 0, t, f.read())
             fs.finish('root' if name == 'root' else '/' + name, size, t)
             if name == 'usr':
                 fs.put(0, block0())

@@ -1,4 +1,4 @@
-"""Corpus of fse (host/recon/corpusrun.py): the original /bin/fse against the shipped build (src/wega/cmd/fse: fsen and the
+"""Corpus of fse (host/recon/corpusrun.py): /bin/fse (src/wega/cmd/fse: fsen and the
 parameter block of fsepar), on the cases of compare/fse/tests.txt (host/recon/casefile.py): the public interface of the
 man page (the options, the commands of the text and the dump mode, the backup, .fse, the metakeys, errmsg of -e) and what
 the source has besides (-a, J in the question, the end of the input as F10, the keys of the P8000). fse is a full screen
@@ -19,7 +19,6 @@ import casefile  # noqa: E402
 NAME = 'fse'
 ORIG = 'bin/fse'
 PROG = 'fse'
-CANDIDATES = {'wega': 'src/wega/cmd/fse/fse'}
 SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 

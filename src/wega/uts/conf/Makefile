@@ -11,7 +11,7 @@
 #   make clean                 remove the objects and the results
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -57,7 +57,7 @@ BOOTLIB: $(BL_OBJ)
 
 # the kernel of the start disk (increment 180): the line of make.wega, as sysgen links it (../dev/LIB2 and the event.o of conf,
 # where wega has the LIB2W and event.o of dev/wega); its ver.c checked out at 27.06.1989 14:38:13 (CHKOUT_TIME: the clock of
-# chkout under the emulator, host/tools/wbin.sh; WEGA itself takes its own clock)
+# chkout of the build, host/release/hbin.sh; WEGA itself takes its own clock)
 START_OBJ = wpar.o event.o mch.o u.o start/ver.o fpe.o conf.o $(LIB1) ../dev/LIB2
 
 start/wega: $(START_OBJ)

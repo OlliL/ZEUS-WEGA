@@ -5,10 +5,8 @@
 **/__pycache__
 **/*.o
 **/a.out
-/.corpus/
 /.matrix/
 .DS_Store
-/compare/*/.lock
 /src/common/cmd/cc/cparse/cgram1.c
 /src/wega/uts/conf/BOOTLIB
 /src/wega/uts/conf/boot
@@ -25,17 +23,21 @@
 __pycache__/
 /build
 vdef
+
+# the test files of the corpora, made once (compare/objects/make.sh)
+!/compare/objects/out/**
+/compare/compiler/build/
+/compare/compiler/tools/.*.pickle
+/.corpus/
+/compare/*/fnc.last
 # the network (increment 400)
 /src/zeus/uts/inet/zeus.net
-/src/zeus/uts/inet/netcpp
 /src/zeus/uts/inet/LIB1
 /src/zeus/uts/inet/LIB2
 /src/wega/uts/inet/wega.net
-/src/wega/uts/inet/netcpp
 /src/wega/uts/inet/LIB1
 /src/wega/uts/inet/LIB2
 /src/common/lib/libnet/build/
-/src/common/lib/libnet/netcpp
 /src/common/head/bsd/net/
 /src/common/head/bsd/netinet/
 /src/common/head/bsd/sys/socket.h

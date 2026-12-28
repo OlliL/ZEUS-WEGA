@@ -78,7 +78,7 @@ host: ls $Z8K_OVERLAY/usr/spool/at
 x
 -- case
 step: at 2300 job
-host: ls -l $Z8K_OVERLAY/usr/spool/at | cut -c1-10
+host: ls -l $Z8K_OVERLAY/usr/spool/at | grep -v "^total" | cut -c1-10
 
 == arg-count
 # src: no time

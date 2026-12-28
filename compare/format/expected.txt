@@ -1,0 +1,127 @@
+== default (wega)
+host 0: exit=0
+step 1 format: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+host 2: exit=0
+ 737280
+  e5 e5 e5 e5
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y as given
+== drive0 (wega)
+host 0: exit=0
+step 1 format: exit=0
+~Format /dev/rfd0, ready ? \x07
+\ no newline
+host 2: exit=0
+ 737280
+ 1
+file 644 d0
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 d1
+ y
+\ no newline
+file 644 y as given
+== formats (wega)
+host 0: exit=0
+step 1 format: exit=0
+~Format /dev/rfd048ds16, ready ? \x07
+\ no newline
+host 2: exit=0
+ 327680
+step 3 format: exit=0
+~Format /dev/rfd048ss16, ready ? \x07
+\ no newline
+host 4: exit=0
+ 163840
+step 5 format: exit=0
+~Format /dev/rfd048ds5, ready ? \x07
+\ no newline
+host 6: exit=0
+ 409600
+step 7 format: exit=0
+~Format /dev/rfd096ds5, ready ? \x07
+\ no newline
+host 8: exit=0
+ 819200
+step 9 format: exit=0
+~Format /dev/rfd048ds9, ready ? \x07
+\ no newline
+host 10: exit=0
+ 368640
+step 11 format: exit=0
+~Format /dev/rfd048ss9, ready ? \x07
+\ no newline
+host 12: exit=0
+ 184320
+step 13 format: exit=0
+~Format /dev/rfd096ss9, ready ? \x07
+\ no newline
+host 14: exit=0
+ 368640
+file 644 d0
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 059ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y as given
+== no (wega)
+host 0: exit=0
+step 1 format: exit=1
+ Format /dev/rfd1, ready ? 
+\ no newline
+host 2: exit=0
+ 10
+file 644 d1
+ xxxxxxxxxx
+\ no newline
+file 644 n as given
+== no-console (wega)
+step 0 format: exit=1
+ -- stderr
+ format: unable to work with floppy
+== nonexistent (wega)
+step 0 format: exit=1
+ -- stderr
+ format: unable to open /dev/rfd9
+== not-a-floppy (wega)
+step 0 format: exit=1
+ -- stderr
+ format: /dev/null is not a floppy device
+step 1 format: exit=1
+ -- stderr
+ format: /etc/passwd is not a floppy device
+== not-ready (wega)
+step 0 format: exit=2
+ Format /dev/rfd1, ready ? -- stderr
+~format: \x07ERROR c2 - drive not ready
+file 644 y as given
+== protected (wega)
+host 0: exit=0
+step 1 format: exit=2
+ Format /dev/rfd1, ready ? -- stderr
+~format: \x07ERROR c3 - disk is write protected
+file 644 d1
+ xxxxxxxxxx
+\ no newline
+file 644 y as given
+== udos-format (wega)
+host 0: exit=0
+step 1 format: exit=0
+~Format /dev/rfd196ds16, ready ? \x07
+\ no newline
+host 2: exit=0
+ 655360
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 09fff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y as given
+== usage (wega)
+step 0 format: exit=1
+ -- stderr
+ Usage: format [/dev/rfd...]

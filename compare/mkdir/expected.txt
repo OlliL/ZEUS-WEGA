@@ -1,0 +1,74 @@
+== absolute-tmp
+step 0 /bin/mkdir: exit=0
+== arg-count
+step 0 /bin/mkdir: exit=2
+ -- stderr
+ mkdir: arg count
+== deep-path
+host 0: exit=0
+step 1 /bin/mkdir: exit=0
+d 755 p
+d 755 p/q
+d 755 p/q/r
+d 755 p/q/r/s
+== exists
+host 0: exit=0
+step 1 /bin/mkdir: exit=2
+ -- stderr
+ mkdir: cannot make directory d
+d 755 d
+== exists-file
+host 0: exit=0
+step 1 /bin/mkdir: exit=2
+ -- stderr
+ mkdir: cannot make directory f
+file 644 f empty
+== long-name
+step 0 /bin/mkdir: exit=0
+d 755 abcdefghijklmn
+== no-parent
+step 0 /bin/mkdir: exit=2
+ -- stderr
+ mkdir: cannot access nop/.
+== one
+step 0 /bin/mkdir: exit=0
+d 755 d
+== path
+host 0: exit=0
+step 1 /bin/mkdir: exit=0
+d 755 p
+d 755 p/q
+== root
+step 0 /bin/mkdir: exit=0
+d 755 d
+== several
+step 0 /bin/mkdir: exit=0
+d 755 a
+d 755 b
+d 755 c
+== slash-only
+step 0 /bin/mkdir: exit=2
+ -- stderr
+ mkdir: cannot make directory /
+== some-bad
+host 0: exit=0
+step 1 /bin/mkdir: exit=2
+ -- stderr
+ mkdir: cannot make directory x
+d 755 a
+d 755 b
+d 755 x
+== trailing-slash
+step 0 /bin/mkdir: exit=2
+ -- stderr
+ mkdir: cannot access d/.
+== user
+step 0 /bin/mkdir: exit=0
+d 755 d
+== user-no-write
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/mkdir: exit=2
+ -- stderr
+ mkdir: cannot access ro/.
+d 555 ro

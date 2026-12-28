@@ -1,0 +1,50 @@
+== arg-count
+step 0 mknod: exit=2
+ -- stderr
+ mknod: arg count
+ usage: mknod name b/c major minor
+  or    mknod name p
+== bad-decimal
+step 0 mknod: exit=2
+ -- stderr
+ usage: mknod name b/c major minor
+  or    mknod name p
+== bad-octal
+step 0 mknod: exit=2
+ -- stderr
+ usage: mknod name b/c major minor
+  or    mknod name p
+== bad-type
+step 0 mknod: exit=2
+ -- stderr
+ usage: mknod name b/c major minor
+  or    mknod name p
+== block-octal
+step 0 mknod: exit=0
+file 644 b1
+ #z8k-emu special file b 008 015
+== char
+step 0 mknod: exit=0
+file 644 c1
+ #z8k-emu special file c 006 002
+== exists
+host 0: exit=0
+step 1 mknod: exit=0
+ -- stderr
+ mknod: File exists
+file 644 c1 empty
+== fifo
+step 0 mknod: exit=0
+p 644 f
+== fifo-exists
+host 0: exit=0
+step 1 mknod: exit=2
+file 644 f empty
+== not-root
+step 0 mknod: exit=2
+ -- stderr
+ mknod: must be super-user or in system group
+== system-group
+step 0 mknod: exit=0
+file 644 c1
+ #z8k-emu special file c 006 002

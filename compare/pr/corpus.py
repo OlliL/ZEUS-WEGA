@@ -1,4 +1,4 @@
-"""Corpus of pr (host/recon/corpusrun.py): the original /bin/pr against the shipped build, on the cases of
+"""Corpus of pr (host/recon/corpusrun.py): /bin/pr, on the cases of
 compare/pr/tests.txt (host/recon/casefile.py): the man page (pr.1) and every message, option and path of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'pr'
 ORIG = 'bin/pr'
 PROG = 'pr'
-CANDIDATES = {'wega': 'src/common/cmd/pr'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

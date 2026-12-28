@@ -22,10 +22,8 @@ main()
 	while(1) {
 		for(cp = inbuf;;cp++) {
 			if (read(0,cp,1) != 1) {
-#ifdef SHIPPED
 				if (setcount > NMOUNT)	/* the original writes the bss behind the table for the lines beyond NMOUNT */
 					setcount = NMOUNT;
-#endif
 				write(rec,&mtab, sizeof mtab[0] * setcount);
 				exit(0);
 			}

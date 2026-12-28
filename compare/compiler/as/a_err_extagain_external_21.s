@@ -1,0 +1,23 @@
+t MODULE
+CONSTANT
+  K := 7
+TYPE
+  REC RECORD [a b BYTE w WORD]
+EXTERNAL
+  ext WORD
+GLOBAL
+  wv WORD
+  arr ARRAY [4 WORD]
+  arr2 ARRAY [2 3 BYTE]
+  rec REC
+EXTERNAL
+  e00 e01 e02 e03 e04 e05 e06 e07 e08 e09 e10 e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 WORD
+EXTERNAL
+  e00 e01 e02 e03 e04 e05 e06 e07 e08 e09 e10 e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 WORD
+GLOBAL
+tproc PROCEDURE
+ENTRY
+  nop
+  ret
+END tproc
+END t

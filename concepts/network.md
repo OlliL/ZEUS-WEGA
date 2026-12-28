@@ -901,7 +901,7 @@ Each table names what was decided, why, and what was rejected. "Owner" means tha
 | D32 | **Manual pages stay packed** on the disk (owner) | Saves about 900 blocks of `/usr` on ZEUS | To leave them out |
 | D33 | The super-user may log in **by telnet, not by ftp** (owner) | The administrator must be able to work from outside; files can be fetched by a normal user, and BSD keeps the super-user out of ftp too | Both, or neither |
 | D34 | **No terminals on an ICP card** in a kernel with the network, for now (owner) | The source of their driver is missing | To make them work with it: only a dummy of the driver is there |
-| D35 | Compiler and `cpp` stay as they are for now; the network has **local help** (owner; 9.2) | They are being worked on for 3.3 at the same time | To change them on this branch |
+| D35 | Compiler and `cpp` stay as they are for now; the network had **local help** (owner) until the merge with 3.3 (9.2) | They are being worked on for 3.3 at the same time | To change them on this branch |
 | D36 | The assembler of the network is **PLZ/ASM**, translated by `as` (owner) | Reads better: names, procedures, `if` and `do`, `$IF` for the two systems | The syntax of `cas`, as the older files of ZEUS |
 
 ## 8 Performance
@@ -1014,12 +1014,8 @@ In a flood of small packets the input queue is full before `netproc` gets the CP
 - **sysgen** links the modules on the machine itself: the settings of the administrator are compiled, the rest is ready. Its line for the linker says which part goes into which segment.
 - **The options of the linker** (`-Mt` for code, `-Md` for data, `-Mb` for variables) take file names, and these must stand there in the order of the alphabet; otherwise `sld` mixes them up (issue #94). That is why the three modules are called `netinet`, `netmbuf`, `netsock`.
 
-**Local help,** until the tools are improved after 3.3 (D35):
-
-| Help | Why |
-|---|---|
-| `netcpp`: our `cpp`, built with a larger memory for names (`SBSIZE` 28000, not 16000) | The headers of BSD do not fit into the normal one |
-| The `scc` of ZEUS 3.21 for the network and two files of the kernel | The other compilers of the tree have too small a symbol table |
+**The compiler** is the one of the system, for the network as for everything else. Until the merge with 3.3 (2026-12-28) the network had local help (D35): a preprocessor of its own with more room for names, as the headers of BSD did not fit into the normal one,
+and for each part the compiler whose tables were large enough. The `cpp`, `cc` and `scc` of 3.3 have the room.
 
 ### 9.3 How near it is to BSD, and how a patch comes in
 
@@ -1082,7 +1078,6 @@ What has run, 2026-12-26:
 | 3 | The programs have no corpus yet, so no check runs by itself after a change | Work on the tests |
 | 4 | `adb` on a kernel with the network (issue #758) | A later step of 4.0 |
 | 5 | The scripts that make a release do not make 4.0 yet | 3.21 and 3.3, which still change them |
-| 6 | The local help of 9.2 goes | The better compiler after 3.3 |
-| 7 | The ideas of 8.3 | The values of 1 |
-| 8 | The driver of the Ethernet card, and with it the first real use of ARP | The card, or one in MAME |
-| 9 | Later, if wanted: sockets of the UNIX domain, a name server, terminals on an ICP card | A decision |
+| 6 | The ideas of 8.3 | The values of 1 |
+| 7 | The driver of the Ethernet card, and with it the first real use of ARP | The card, or one in MAME |
+| 8 | Later, if wanted: sockets of the UNIX domain, a name server, terminals on an ICP card | A decision |

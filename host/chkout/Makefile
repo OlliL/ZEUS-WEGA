@@ -3,7 +3,7 @@
 # -DCHKOUT; wtime.c the clock (CHKOUT_TIME, else the host's) and the ctime of the libc of WEGA (System III: TZ, else EST).
 #
 #   make                 build ./chkout
-#   test                 ../tools/corpus.sh --host chkout
+#   test                 ../tools/corpus.sh chkout
 
 HOSTCC = cc
 CFLAGS = -O2 -Wall -Wextra -std=gnu99 -fsigned-char
@@ -14,7 +14,7 @@ chkout: chkout.c common.c wtime.c chkout.h proto.h
 	$(HOSTCC) $(CFLAGS) -DCHKOUT -o $@ chkout.c common.c wtime.c
 
 test: chkout
-	sh ../tools/corpus.sh --host chkout
+	sh ../tools/corpus.sh chkout
 
 clean:
 	rm -f chkout

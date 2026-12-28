@@ -1,7 +1,7 @@
 # include	"../hdr/defines.h"
 # include	"../hdr/had.h"
 
-static char sccsid[] = "@[$]delta.c	2.3  01/26/83 17:02:34 - Zilog Inc";
+static char sccsid[] = "@[$]delta.c	2.3  05/19/84 14:45:27 - Zilog Inc";
 USXALLOC();
 
 char	Diffpgm[]   =   "/usr/bin/bdiff";
@@ -369,16 +369,11 @@ int orig_nlines;
 	putline(pkt,str);
 	if (nulldel)			/* insert 'null' deltas */
 		while (--ser_inc) {
-#ifdef SHIPPED	/* the sprintf of the shipped libc returns a count, not str */
+			/* sprintf returns a count, not str */
 			sprintf(str,"%c%c %s/%s/%05u\n",
 				CTLCHAR, STATS,
 				"00000", "00000", orig_nlines);
 			putline(pkt,str);
-#else
-			putline(pkt,sprintf(str,"%c%c %s/%s/%05u\n",
-				CTLCHAR, STATS,
-				"00000", "00000", orig_nlines));
-#endif
 			dt.d_sid.s_rel -= 1;
 			dt.d_serial -= 1;
 			if (ser_inc != 1)
@@ -554,7 +549,7 @@ register int *plinenum;
 		case 'd':
 			num_lines = highline - lowline + 1;
 			*type = DEL;
-			skiplines(line,num_lines);
+			skipline(line,num_lines);
 			break;
 
 		case 'a':
@@ -569,7 +564,7 @@ register int *plinenum;
 			linerange(p,&lowline,&highline);
 			chg_num = highline - lowline + 1;
 			*type = DEL;
-			skiplines(line,num_lines);
+			skipline(line,num_lines);
 			break;
 		}
 	}
@@ -650,7 +645,7 @@ register int *low, *high;
 }
 
 
-skiplines(lp,num)
+skipline(lp,num)
 register char *lp;
 register int num;
 {

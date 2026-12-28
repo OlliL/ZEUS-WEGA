@@ -32,15 +32,32 @@ Floppies of WEGA 3.21 (facts: Known):
 Release:
 
 7. [x] The changelog checked against all commits, its head moved on (ISS-9). Done 2026-12-26, up to `570168b9e`.
-8. [x] The full run (CHECK-4), repeated after a repair until it is green (owner 2026-12-26). Green 2026-12-26 on `570168b9e`.
-9. [x] The images of the release from that commit: `make release`; both systems boot in MAME. Done 2026-12-26: 18 ZIPs from `570168b9e`. All four disks booted in MAME as built from `f49d20bcc`; since then only the version texts of the kernel of WEGA changed, those disks the owner boots.
+8. [x] The full run (CHECK-4), repeated after a repair until it is green (owner 2026-12-26). Green 2026-12-26 on `570168b9e`, again 2026-12-27 on `08b2f4354`.
+9. [x] The images of the release from that commit: `make release`; both systems boot in MAME. Done 2026-12-26: 18 ZIPs from `570168b9e`, again 2026-12-27 from `08b2f4354` (not booted in MAME). All four disks booted in MAME as built from `f49d20bcc`; since then only the version texts of the kernel of WEGA changed, those disks the owner boots.
 
 Acceptance, by the owner alone, before the merge (each takes more than 12 hours, also with `-nothrottle`; Claude never starts them, owner 2026-12-26); from a copy of the disk, MAME writes into it. Before `make`, in the csh (the old compilers are called by name,
-their passes they find themselves): `set path=(. /bin /usr/bin /etc /z/oldroot/bin)` and `setenv PATH ":/bin:/usr/bin:/etc:/z/oldroot/bin"`:
+their passes they find themselves): `set path=(/bin /usr/bin /etc /z/oldroot/bin)` and `setenv PATH "/bin:/usr/bin:/etc:/z/oldroot/bin"` (without the directory itself: in `old/sld` a `make` that goes on after a stop links `sld` anew, would start `./sld` and stop with "sld is write protected"; owner's build 2026-12-27):
 
-10. [ ] The native build of WEGA in MAME, from disk 2 of the release, in `/z/src`: `make OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
-11. [ ] The native build of ZEUS in MAME, from the disk `zeus-3.21-src`, in `/z/src`: `make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
-12. [ ] Their install trees out of the images, against `expected-wega321.csv` and `expected-zeus321.csv`. A fault found here: repaired, then 8 and 9 again.
+10. [ ] The native build of WEGA in MAME, from disk 2 of the release, in `/z/src`: `make -e SHELL=/bin/sh OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
+11. [ ] The native build of ZEUS in MAME, from the disk `zeus-3.21-src`, in `/z/src`: `make -e SHELL=/bin/sh VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
+    Found 2026-12-27 by the owner in step 10: `make` stopped in `src/common/lib/libc` (`cmp -s vdef.n vdef || mv ...`, no `vdef` yet: make runs `sh -ce`, whose `-e` ends also at the left side of `||`; GNU make has no `-e`).
+    Repaired in the Makefile (`set +e`), by hand on the disks being built, the build went on. After it both systems built on the host with `make .SHELLFLAGS=-ec` (no other command fails inside a line), install trees as before.
+    To find such faults without MAME: `make -C host nativebuild SYS=wega|zeus NAME=n` (2026-12-27, owner; CHECK-11, `host/tools/nativebuild.sh`), the same build under the emulator. The first full runs of both systems are through (step 11).
+    Found by it 2026-12-27, before the disks came there: both systems, `old/lib/oldlibPW/build` and `src/common/cmd/text/roff.d/nobj`, `tobj` must exist before `make` ("Directory build/: Cannot open"), now in git with `.keep`;
+    ZEUS, `libp.a` needs plz, plzsys and plzcg ("Cannot load plz"), now in `/usr/bin` of the disk with the sources (270). A disk made before needs both by hand.
+    ZEUS, `make -e`: the native make hands the macros of its command line down only with `-e` (GNU make always does); without it VARIANT and VDEF are lost below and the build stops in `learn` ("Directory ../../../wega/cmd/learn/").
+    Both systems, names over 14 characters: the kernel cuts them without an error, so `crt0-backgammon.s` and `.o` were one file on the disk (also learntee, learncount, learnfetch, icpcntrl of ZEUS); now short names in
+    `mkcrt0.sh`, and `z8k-emu-native` cuts names as the kernel does.
+    WEGA, found in MAME 2026-12-27: 131 Makefiles had no `SHELL = /bin/sh`; make took csh from the environment, `test -d build || mkdir build` ran mkdir because build was there. The runs below had SHELL=/bin/sh and could not
+    see it; `nativebuild.sh` has csh in the environment now.
+    WEGA, `src/wega/cmd/learn`, `make install`: `chmod 644 /z/install/z/learn/editor/*`: "arg list too long" (the kernel takes 5120 bytes, owner, in MAME 2026-12-27). The disk was older than
+    `fc98d5a20`, which had taken the glob out; the emulator did not know the limit, it does now (`sout.c`, `tests/ncargs.c`): `make install` of both systems goes through with it, no fault.
+    ZEUS, in MAME: the clock of the first boot was 5 hours before the time of the sources, make built things again and again; `date 0601120089` before make, the next images have the sources a day earlier (`mkzeusdisk.py`).
+    With csh in the environment (`24c37e8dc`), 2026-12-27: both systems through from nothing and once more, no fault.
+    Still to do before 13: the release anew (its disks are of `08b2f4354`, without the SHELL lines and the time above): 8 and 9 again.
+    Both systems under the emulator 2026-12-27, from nothing, names cut to 14 characters: `make all install` through and once more, no fault (WEGA 1810 of 1817, ZEUS 1844 of 1847 files as in the lists; the rest is what a
+    native build cannot have alike, `host/release/nativecmp.py`: dates, the saved memory of adventure). About 31 min each. The disks of `make release` before `64f6bb108` do not have the corrections.
+12. [ ] Their install trees out of the images, against `expected-wega321.csv` and `expected-zeus321.csv` (`host/release/nativecmp.py`). A fault found here: repaired, then 8 and 9 again.
 
 The end:
 

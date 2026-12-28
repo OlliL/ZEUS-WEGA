@@ -1,14 +1,14 @@
 # libdm: /usr/lib/libdm.a (03/29/83) and /usr/lib/slibdm.a (01/23/83) of ZEUS 3.21, nonsegmented and segmented: the library of the
 # programs on a development module (dm(3)), whose files are on the S8000 (SYS, load(1)). New with ZEUS 3.21; no source known: written
-# from the binary (doprnt.c from ../../cmd/csh/printf.c). By v1 (ccv1, sccv1). The assembler members of slibdm.a are other
-# sources (sstartup, sexit, segio, io, decimal). Headers: arhdr.s, sarhdr.s, mkar.sh.
+# from the binary (doprnt.c from ../../cmd/csh/printf.c). The assembler members of slibdm.a are other
+# sources (sstartup, sexit, segio, io, decimal).
 #
 #   make        libdm.a slibdm.a
 #   make install PREFIX=dir   dir/usr/lib/libdm.a, dir/usr/lib/slibdm.a
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -17,17 +17,13 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1
-SCC = sccv1
+CC = cc
+SCC = scc
 AS = as
-CAS = casvw
 PREFIX = /
 SEGDEF =
-CFLAGS = -O $(SEGDEF) $(SHIP)
-# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
-BUILDDIR =
-SHIP =
-MKAR = sh ../../mkar.sh
+CFLAGS = -O $(SEGDEF)
+AR = ar
 OBJS = abs.o close.o getc.o getchar.o goodmagic.o lseek.o opencreat.o printf.o atoi.o cnvt.o length.o putc.o \
 	putchar.o read.o startup.o swab.o swap.o symscan.o readsym.o write.o defs.o drivers.o proto.o exit.o \
 	tabs.o chario.o
@@ -38,33 +34,33 @@ SOBJS = abs.o close.o getc.o getchar.o goodmagic.o lseek.o opencreat.o printf.o 
 all: build/nonseg/libdm.a build/seg/slibdm.a
 
 build/nonseg/libdm.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libdm.a
+	test -d build/nonseg || mkdir build/nonseg ; cd build/nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libdm.a
 
 build/seg/slibdm.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) SEGDEF=-DSEG -f ../../Makefile slibdm.a
+	test -d build/seg || mkdir build/seg ; cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) SEGDEF=-DSEG -f ../../Makefile slibdm.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
-	cp build/$(BUILDDIR)nonseg/libdm.a $(PREFIX)/usr/lib/libdm.a
-	cp build/$(BUILDDIR)seg/slibdm.a $(PREFIX)/usr/lib/slibdm.a
+	cp build/nonseg/libdm.a $(PREFIX)/usr/lib/libdm.a
+	cp build/seg/slibdm.a $(PREFIX)/usr/lib/slibdm.a
 
 clean:
-	cd build/nonseg ; rm -f libdm.a  arhdr.o $(OBJS) Library.SC
-	cd build/seg    ; rm -f slibdm.a arhdr.o $(SOBJS) Library.SC
+	cd build/nonseg ; rm -f libdm.a  $(OBJS) Library.SC
+	cd build/seg    ; rm -f slibdm.a $(SOBJS) Library.SC
 
 ##################
 # bin targets
 ##################
 
-libdm.a: $(OBJS) ../../arhdr.s ../../mkar.sh ../../Library_n.SC
+libdm.a: $(OBJS) ../../Library_n.SC
 	cp ../../Library_n.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr.s
-	$(MKAR) libdm.a arhdr.o $(OBJS) Library.SC
+	rm -f libdm.a
+	$(AR) r libdm.a $(OBJS) Library.SC
 
-slibdm.a: $(SOBJS) ../../sarhdr.s ../../mkar.sh ../../Library_s.SC
+slibdm.a: $(SOBJS) ../../Library_s.SC
 	cp ../../Library_s.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../sarhdr.s
-	$(MKAR) slibdm.a arhdr.o $(SOBJS) Library.SC
+	rm -f slibdm.a
+	$(AR) r slibdm.a $(SOBJS) Library.SC
 
 ###################
 # obj targets

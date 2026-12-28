@@ -201,7 +201,11 @@ in_control(so, cmd, data, ifp)
 	register struct ifnet *ifp;
 {
 	register struct ifreq *ifr = (struct ifreq *)data;
+#ifdef Z8000	/* issue #760: a structure through a register pointer */
+	struct in_ifaddr *ia = 0;
+#else
 	register struct in_ifaddr *ia = 0;
+#endif
 	struct ifaddr *ifa;
 	struct mbuf *m;
 	int error;

@@ -168,7 +168,6 @@ GLOBAL
         EXIT
       FI
     OD
-#ifdef SHIPPED
     ! a name declared before in this LOCAL block (its copy, kind %6A %6C %70 %72): warning %63 and a fresh symbol,
       as for a name defined before; the original links the copy to itself in lastlocal, localdelete never ends !
     IF localdecl <> 0 THEN
@@ -179,7 +178,6 @@ GLOBAL
         RETURN
       FI
     FI
-#endif
     f := flagsof(n)
     IF f <> 0 THEN
       IF m = 8 ANDIF f AND 8 = 0 THEN

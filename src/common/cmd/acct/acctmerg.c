@@ -207,8 +207,7 @@ prtacct(tp)
 register struct tacct *tp;
 {
 
-#ifdef SHIPPED
-	/* the printf of the shipped cc and libc prints a sixth and seventh double wrong: two calls */
+	/* printf prints a sixth and seventh double wrong: two calls */
 	printf(verbose ? "%u\t%.9s\t%e %e %e %e " : "%u\t%.9s\t%.0f\t%.0f\t%.0f\t%.0f\t",
 		tp->ta_uid,
 		tp->ta_name,
@@ -230,17 +229,4 @@ register struct tacct *tp;
 			tp->ta_sc,
 			tp->ta_dc,
 			tp->ta_fee);
-#else
-	printf(verbose ? fmtv : fmt,
-		tp->ta_uid,
-		tp->ta_name,
-		tp->ta_cpu[0], tp->ta_cpu[1],
-		tp->ta_kcore[0], tp->ta_kcore[1],
-		tp->ta_con[0], tp->ta_con[1],
-		tp->ta_du,
-		tp->ta_pc,
-		tp->ta_sc,
-		tp->ta_dc,
-		tp->ta_fee);
-#endif
 }

@@ -1,0 +1,770 @@
+== bad-line
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=255
+ -- stderr
+ remote: error in parsing database.
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A
+== bad-speed
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+ remote: invalid baud rate
+~\x0d
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ not seen: \n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 1234
+== connect
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~\x0d
+~WEGA login: \x0d
+~hello\x0d
+ $ 
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ guest\rlogout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== empty-database
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=255
+ -- stderr
+ remote: no remote line
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines empty
+== empty-database-system
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=255
+ -- stderr
+ remote: no remote line to system WEGA_A
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines empty
+== end-kill
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ gKlogout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== end-quit
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+~a\x01b\x01\x1bxc\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ gQ
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== getfile
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~$ getfile text; echo d\\one\x0d
+ id=100
+~\x0d
+~\x0dtext
+~\x0d.
+~\x0d\x0d
+~getfile: 1 successful transfers  0 unsuccessful transfers\x0d
+~done\x0d
+ $ 
+\ no newline
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ system: exit 1
+file 644 text as given
+d 755 two/root
+file 644 two/text as text given
+d 755 two/root/tmp
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== hang-up
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== interrupted
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=-2
+~readyremote: interrupted\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0dnew
+~\x0d.
+~\x0d\x0d
+ over
+\ no newline
+file 644 new
+ one
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\006\006\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-big
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0dnew
+~\x0d..........
+~\x0d\x0d
+ over
+\ no newline
+file 644 new
+~\{a*64}\{b*64}\{c*64}\{d*64}\{e*64}\{f*64}\{g*64}\{h*64}\{i*64}\{j*64}
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\006\006\006\006\006\006\006\006\006\006\006\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-full
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0dnew
+~\x0d........disk write error
+~\x0d
+~\x0d\x0d
+ over
+\ no newline
+file 644 new empty
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\006\006\006\006\006\006\006\006\006\030\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-illegal
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0dnew
+~\x0d
+~\x0dillegal first character in block transfer sequence
+~\x0d
+~\x0d\x0d
+ over
+\ no newline
+file 644 new empty
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\006\030\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-name
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0da message
+~\x0dillegal first character of file name sequence
+~\x0d
+~\x0dfile name too long
+~\x0dchecksum error ... retry
+~\x0d
+~\x0dnew
+~\x0d.
+~\x0d\x0d
+ over
+\ no newline
+file 755 new
+ one
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\030\030\025\006\006\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-name-cancel
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d\x0d
+ over
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-no-file
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0ddir ... unable to open file on local system
+~\x0d
+~\x0d\x0d
+ over
+\ no newline
+d 755 dir
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\030\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-noise
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0dnew
+~\x0dnot yetchecksum error ... retry
+~\x0d.
+~\x0d\x0d
+ over
+\ no newline
+file 644 new
+ one
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\006\025\025\006\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-query-no
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0dreplace new (y/n)?n
+~\x0d\x0d
+ over
+\ no newline
+file 644 new as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\030logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-query-yes
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0dreplace new (y/n)?y
+~\x0d
+~\x0dnew
+~\x0d.
+~\x0d\x0d
+ over
+\ no newline
+file 644 new
+ one
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\006\006\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== load-timeout
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0dnew
+~\x0d.
+~\x0d\x0d
+ over
+\ no newline
+file 644 new
+ one
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\006\025\025\025\006\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== locked
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~remote: hans at tty5 is using the remote line to WEGA_A\x0d
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LCK..tty2
+ hans
+ tty5
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== no-database
+host 0: exit=0
+step 1 rm: exit=0
+step 2 remote: exit=255
+ -- stderr
+ remote: cannot access remote database
+--- the tree (layer) ---
+w /usr/spool/uucp/remotelines
+== no-device
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=255
+~remote: unable to open device for system WEGA_A device /dev/ttyxx\x0d
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/ttyxx 9600
+== no-speed
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+ over
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ glogout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2
+== no-system
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=255
+ -- stderr
+ remote: no remote line to system ZEUS
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== putfile
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~$ putfile text; echo d\\one\x0d
+ id=100
+~\x0d
+~\x0dtext
+~\x0d.
+~\x0d\x0d
+~putfile: 1 successful transfers  0 unsuccessful transfers\x0d
+~done\x0d
+ $ 
+\ no newline
+d 755 two
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ system: exit 1
+file 644 text
+~A file of the other system.\x0dIt has two lines.\x0d
+\ no newline
+d 755 two/root
+file 644 two/text as given
+d 755 two/root/tmp
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== send
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0df
+~\x0dchecksum error ... retry
+~\x0d.
+~\x0d\x06\x0d
+ over
+\ no newline
+file 644 f as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\006\002\000\010one\n
+ two\n
+ \003\010\002\000\010one\n
+ two\n
+ \003\010\004\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== send-abort-all
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0df
+~\x0d.
+~\x0df ... transfer aborted
+~\x0d
+~\x0d\x0d
+ over
+\ no newline
+host 3: exit=0
+file 644 f as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== send-abort-this
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0df
+~\x0d.
+~\x0df ... transfer aborted
+~\x0d
+~\x0d\x0d
+ over
+\ no newline
+host 3: exit=0
+file 644 f as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== send-cancel
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0df
+~\x0d
+~\x0df ... transfer aborted
+~\x0d
+~\x0did=100
+~\x0d
+~\x0df
+~\x0dillegal acknowledge character received
+~\x0d
+~\x0d\x0d
+ over
+\ no newline
+file 644 f as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\006\002\000\010one\n
+ two\n
+ \003\010\030\006\006\006\006\002\000\010one\n
+ two\n
+ \003\010\030\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== send-empty
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0de on local system has length of zero
+ id=100
+~\x0d
+~\x0de on local system has length of zero
+ unexpected character received from remote system
+~\x0d
+ over
+\ no newline
+file 644 e empty
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\030\006\006\006\030\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== send-exec
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0df
+~\x0d.
+~\x0d\x06\x0d
+ over
+\ no newline
+file 755 f as given
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\020\002\000\010one\n
+ two\n
+ \003\010\004\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== send-name-cancel
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d\x0d
+ over
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== send-none
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+ id=100
+~\x0d
+~\x0dnone
+ 
+ unable to open file on local system
+~\x0did=100
+~\x0d
+~\x0dnone
+ 
+ unable to open file on local system
+~\x0dunexpected character received from remote system
+~\x0d\x0d
+ over
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ g\006\006\030\006\006\006\030\006logout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== signal
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=-2
+host 3: exit=0
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+== speed-1200
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+ over
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ glogout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/ttyxx 9600
+ ZEUS	/dev/tty2	1200
+== speed-19200
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+ over
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ glogout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/ttyxx 9600
+ ZEUS	/dev/tty2	19200
+== speed-2400
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+ over
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ glogout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/ttyxx 9600
+ ZEUS	/dev/tty2	2400
+== speed-300
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+ over
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ glogout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/ttyxx 9600
+ ZEUS	/dev/tty2	300
+== speed-4800
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+ over
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ glogout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/ttyxx 9600
+ ZEUS	/dev/tty2	4800
+== timed-out
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=-2
+~remote line to WEGA_A timed out\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600

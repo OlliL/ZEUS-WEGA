@@ -154,7 +154,7 @@ extern char *tmperr;
 char *malloc(), *calloc(), *strcpy(), *strcat();
 long ftell();
 # define HASHSZ 64	/* WEGA: the hash chains of the symbol table */
-# define NTABSZ 6500	/* WEGA: the name table */
+# define NTABSZ 20000	/* WEGA: the name table */
 extern FILE *outfile;	/* WEGA: the .I file (for codgen) */
 extern FILE *dfile;	/* WEGA: the .D file (data and strings) */
 extern FILE *sfile;	/* WEGA: the .S file (symbols for the debugger) */
@@ -287,7 +287,7 @@ char *exname(), *exdcon();
 
 # define BCSZ 150 /* size of the table to save break and continue labels */
 # define SYMTSZ 500 /* WEGA: only the limit of chkstr */
-# define DIMTABSZ 950 /* size of the dimension/size table (WEGA: the bss of /lib/cparse) */
+# define DIMTABSZ 5000 /* size of the dimension/size table (WEGA: the bss of /lib/cparse) */
 # define PARAMSZ 175 /* size of the parameter stack */
 # define SWITSZ 300 /* size of switch table (WEGA: the bss of /lib/cparse) */
 
@@ -327,9 +327,8 @@ struct shdr { int h_magic; long h_syms; long h_names; int h_tags; int h_refs; };
 struct ref { long r_id; char r_flag; };
 
 /* the globals in the order of their places in the bss of /lib/cparse: every module includes this list, the first
- * one linked (cgram1) gives the commons their order. No historical layout gives it (cparse is not of the PLZ order,
- * old/OLDCC.md D17; with the definitions in their modules as PCC has them 34 of 73 in order; measured 2026-11-29,
- * increment 166); bssgap1, bssgap2 hold the places of globals of the original that are not known */
+ * one linked (cgram1) gives the commons their order. No historical layout gives it (with the definitions in their modules
+ * as PCC has them 34 of 73 in order; measured 2026-11-29, increment 166); bssgap1, bssgap2 hold the places of globals of the original that are not known */
 YYSTYPE yylval;
 YYSTYPE yyval;
 int curdim;
@@ -350,7 +349,7 @@ int retstat;
 int instruct;
 int stwart;
 OFFSZ strucoff;
-char ntab[6500];
+char ntab[NTABSZ];
 int bssgap1;
 int regvar;
 int lregvar;

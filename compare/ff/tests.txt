@@ -84,12 +84,14 @@ step: ff -z /dev/rz
 -- case
 host: python3 $WEGA_HOST/../compare/ff/bigfs.py z.img 8100 3000
 step: ff /dev/rz
+host: rm -f z.img
 
 == limit
 # src (super, exceed): the list of the directory blocks holds 10 % of the blocks of the file system; more is an error
 -- case
 host: python3 $WEGA_HOST/../compare/ff/bigfs.py z.img 1000 20
 step: ff /dev/rz
+host: rm -f z.img
 
 == large-size
 # src (format): the size is printed as an int; the name of a file is the format of a printf

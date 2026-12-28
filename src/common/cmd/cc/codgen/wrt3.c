@@ -6,7 +6,7 @@
 extern int mcountlab;
 extern int structlab;
 extern long structsz;
-static char sccsid[] = "@(#)wrt3.c\t1.2  8/28/84 - Zilog Inc";
+static char sccsid[] = "@(#)wrt3.c\t1.3  11/28/84 - Zilog Inc";
 
 
 /* the header of the assembler text */

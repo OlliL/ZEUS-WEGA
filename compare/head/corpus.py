@@ -1,4 +1,4 @@
-"""Corpus of head (host/recon/corpusrun.py): the original /usr/bin/head against the build (src/common/cmd/head.c: 3BSD head.c with the WEGA sccsid, ccvm), on the cases of
+"""Corpus of head (host/recon/corpusrun.py): /usr/bin/head (src/common/cmd/head.c: 3BSD head.c with the WEGA sccsid, ccvm), on the cases of
 compare/head/tests.txt (host/recon/casefile.py): the man page (head.1) and the paths of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'head'
 ORIG = 'usr/bin/head'
 PROG = 'head'
-CANDIDATES = {'wega': 'src/common/cmd/head'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

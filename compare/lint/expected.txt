@@ -1,0 +1,102 @@
+== clean
+host 0: exit=0
+step 1 /usr/bin/lint: exit=0
+file 644 b.c as given
+== define
+host 0: exit=0
+step 1 /usr/bin/lint: exit=0
+file 644 c.c as given
+== library-lc
+host 0: exit=0
+step 1 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ function argument ( number ) used inconsistently
+     uname( arg 1 )   	llib-lc(172) :: u.c(3)
+ function returns value which is always ignored
+     uname	
+file 644 u.c as given
+== library-port
+host 0: exit=0
+step 1 /usr/bin/lint: exit=0
+file 644 u.c as given
+== missing-file
+host 0: exit=0
+step 1 /usr/bin/lint: exit=0
+ 0: No source file nofile.c
+== no-library
+host 0: exit=0
+step 1 /usr/bin/lint: exit=0
+ 
+ a.c
+ ==============
+ (5)  warning: unused unused in function f
+ warning: argument unused in function:
+     (4)  b in f
+ 
+ 
+ ==============
+ name defined but never used
+     fgets   	a.c?(51)
+     freopen   	a.c?(48)
+     fopen   	a.c?(46)
+     ftell   	a.c?(50)
+     popen   	a.c?(49)
+     fdopen   	a.c?(47)
+     gets   	a.c?(52)
+ name declared but never used or defined
+     _iob   	a.c?(16)
+ function returns value which is sometimes ignored
+     f	
+file 644 a.c as given
+== portable
+host 0: exit=0
+step 1 /usr/bin/lint: exit=0
+ 
+ a.c
+ ==============
+ (5)  warning: unused unused in function f
+ warning: argument unused in function:
+     (4)  b in f
+ 
+ 
+ ==============
+ name defined but never used
+     ftell   	a.c?(50)
+     popen   	a.c?(49)
+     gets   	a.c?(52)
+ function returns value which is always ignored
+     printf	
+ function returns value which is sometimes ignored
+     f	
+file 644 a.c as given
+== two-files
+host 0: exit=0
+step 1 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ function called with variable number of arguments
+     g   	p.c(3) :: q.c(3)
+ function returns value which is always ignored
+     g	
+file 644 p.c as given
+file 644 q.c as given
+== warnings
+host 0: exit=0
+step 1 /usr/bin/lint: exit=0
+ 
+ a.c
+ ==============
+ (5)  warning: unused unused in function f
+ warning: argument unused in function:
+     (4)  b in f
+ 
+ 
+ ==============
+ function returns value which is always ignored
+     printf	
+ function returns value which is sometimes ignored
+     f	
+file 644 a.c as given

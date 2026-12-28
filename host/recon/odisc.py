@@ -39,7 +39,7 @@ def main():
     sg, lo = FN[k0]['orig'].split(':')
     sg, lo = int(sg), int(lo, 16)
     hi = int(FN[k1]['orig'].split(':')[1], 16) + FN[k1]['size_orig']
-    s = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    s = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     img = bytes(s.image)
     off, n = CFG.CODESEGS[sg]
     data = img[sum(x[1] for x in CFG.CODESEGS.values()):]

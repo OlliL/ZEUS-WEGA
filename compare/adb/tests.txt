@@ -1,17 +1,14 @@
 # The cases of the corpus of adb (compare/adb/corpus.py); the format: host/recon/casefile.py. The commands are the
-# standard input (stdin: t.in); the files examined are programs of the WEGA tree with their symbols: /bin/bd
-# (nonsegmented, E707), /bin/bcmp (nonsegmented, separate I and D, E711), /bin/fc (segmented, E607); ZEUS has none of them, so the
-# three of WEGA 3.1 are put into the layer on both systems (corpus.py).
+# standard input (stdin: t.in); the files examined are checked in programs with their symbols: calc (nonsegmented, E707), calci (nonsegmented,
+# separate I and D, E711), scalc (segmented, E607), and small ones to run (fac, sig, tab).
 # Where an expectation comes from: src = src/common/cmd/adb (the file and function named).
 
 == disasm
 # opset.c printins through disasm(3) of libu8000; sym.c psymoff: the symbol and offset in front, ?i and a count
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? _main:		sub	sp,#%019e\n? _main:		sub	sp,#%019e\n		ldl	@sp,rr6\n		cp	r7,#%0001\n		jr	nz/ne,_main+%42\n		ld	%0004(sp),#%185a\n		clr	%0006(sp)\n? _main+%10:	%185a\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? _main:		sub	sp,#%019e\n? _main:		sub	sp,#%019e\n		ldl	@sp,rr6\n		cp	r7,#%0001\n		jr	nz/ne,_main+%42\n		ld	%0004(sp),#%185a\n		clr	%0006(sp)\n? _main+%10:	%185a\n? '
 -- t.in
 main?i
 main,6?i
@@ -19,12 +16,10 @@ main+%10?i
 
 == formats
 # format.c exform: the formats x X o O d D u U b c C s S a p n " ^ + - t r and a count in front of a format
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? _main:		%030f\n? _main:		%030f  %019e  %1df6  %0b07\n? _main:		%030f019e\n? _main:		001417\n? _main:		000303600636\n? _main:		   783\n? _main:		   51315102\n? _main:		0783\n? _main:		51315102\n? _main:		%0003\n? _main:		\n? _main:		@c\n? _main:		_main:\n? _main:		_sprintf+%81\n? _main:		%030f  %019e  text\n		%1df6  %0b07\n? _main:		%030f  %9e1d  %1df6  %1df6\n? _main:		  %030f	 %019e	%1df6  %0b07\n? _main:			  %030f	 %019e	%1df6  %0b07\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? _main:		%030f\n? _main:		%030f  %019e  %1df6  %0b07\n? _main:		%030f019e\n? _main:		001417\n? _main:		000303600636\n? _main:		   783\n? _main:		   51315102\n? _main:		0783\n? _main:		51315102\n? _main:		%0003\n? _main:		\n? _main:		@c\n? _main:		_main:\n? _main:		_sprintf+%81\n? _main:		%030f  %019e  text\n		%1df6  %0b07\n? _main:		%030f  %9e1d  %1df6  %1df6\n? _main:		  %030f	 %019e	%1df6  %0b07\n? _main:			  %030f	 %019e	%1df6  %0b07\n? '
 -- t.in
 main?x
 main?4x
@@ -47,27 +42,22 @@ main?10r4x
 
 == strings
 # format.c exform s and S: the bytes up to a zero, S with @ escapes (printesc)
+-- calci < ns/calci
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bcmp -
+step: adb calci -
 stdin: t.in
-expect: exit 1
-expect-wega: output is 'ADB: P8000 1.6\n? symbol not found\n? symbol not found\n? symbol not found\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? symbol not found\n? symbol not found\n? symbol not found\n? '
 -- t.in
-_sccsid/s
-_sccsid/S
-_sccsid/8c
+*_names/s
+*_names/S
+*_names/8c
 
 == expr
 # expr.c expr, term, item: the operators + - * % & | #, unary - ~ * @, numbers decimal, octal (0), hex (% and 0x),
 # characters 'xy', . " + ^
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? 		    15\n? 		    -5\n? 		    42\n? 		    14\n? 		%00f0\n? 		%00ff\n? 		    16\n? 		    -5\n? 		%ffff\n? 		000017\n? 		    31\n? 		    31\n? 		%6162\n? 		%00006364\n? 		%0000002a\n? 		%0000002c\n? 		%0000002c\n? 		%0000002c\n? 		%0000002c\n? 		%0000002c\n? 		    14\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? 		    15\n? 		    -5\n? 		    42\n? 		    14\n? 		%00f0\n? 		%00ff\n? 		    16\n? 		    -5\n? 		%ffff\n? 		000017\n? 		    31\n? 		    31\n? 		%6162\n? 		%00006364\n? 		%0000002a\n? 		%0000002c\n? 		%0000002c\n? 		%0000002c\n? 		%0000002c\n? 		%0000002c\n? 		    14\n? '
 -- t.in
 10+5=d
 10-15=d
@@ -93,12 +83,10 @@ main+2=X
 
 == variables
 # command.c the > command, expr.c varchk and item: the variables 0..9 a..z, 0..2 and e as addresses; print.c $v
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? ? 		   123\n? ? 		%0000002a\n? variables\n  address\n0 = %2a\n  other\nd = %1dc\nm = %e707\nt = %1770\nx = %7b\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? ? 		   123\n? ? 		%0000002a\n? variables\n  address\n0 = %2a\n  other\nd = %1dc\nm = %e707\nt = %1770\nx = %7b\n? '
 -- t.in
 123>x
 <x=d
@@ -108,37 +96,30 @@ $v
 
 == maps
 # print.c printmap ($m); setup.c setsym: the maps of a nonsegmented file
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? ? map	    `/bin/bd'"'"'\n	      b1 = %0	       e1 = %194c	f1 = %28\n	      b2 = %0	       e2 = %194c	f2 = %28\n/ map	    `/bin/bd'"'"'\n	      b1 = %0	       e1 = %194c	f1 = %28\n	      b2 = %0	       e2 = %0		f2 = %0\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? ? map	    `/bin/bd'"'"'\n	      b1 = %0	       e1 = %194c	f1 = %28\n	      b2 = %0	       e2 = %194c	f2 = %28\n/ map	    `/bin/bd'"'"'\n	      b1 = %0	       e1 = %194c	f1 = %28\n	      b2 = %0	       e2 = %0		f2 = %0\n? '
 -- t.in
 $m
 
 == maps-id
 # setup.c setsym: separate I and D (E711)
+-- calci < ns/calci
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bcmp -
+step: adb calci -
 stdin: t.in
-expect: exit 1
-expect-wega: output is 'ADB: P8000 1.6\n? ? map	    `/bin/bcmp'"'"'\n	      b1 = %0	       e1 = %1900	f1 = %28\n	      b2 = %0	       e2 = %1f6	f2 = %1928\n/ map	    `/bin/bcmp'"'"'\n	      b1 = %0	       e1 = %1f6	f1 = %1928\n	      b2 = %0	       e2 = %0		f2 = %0\n? _main:		sub	sp,#%0012\n		ldm	%000a(sp),r11,#4\n? symbol not found\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? ? map	    `/bin/bcmp'"'"'\n	      b1 = %0	       e1 = %1900	f1 = %28\n	      b2 = %0	       e2 = %1f6	f2 = %1928\n/ map	    `/bin/bcmp'"'"'\n	      b1 = %0	       e1 = %1f6	f1 = %1928\n	      b2 = %0	       e2 = %0		f2 = %0\n? _main:		sub	sp,#%0012\n		ldm	%000a(sp),r11,#4\n? symbol not found\n? '
 -- t.in
 $m
 main?2i
-_sccsid/x
+_ops/x
 
 == segmented
 # setup.c setsym and chgtmap: a segmented file, the segment of the map, <<seg>>offset addresses; access.c chkmap
+-- scalc < seg/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/fc -
+step: adb scalc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? ? map	    `/bin/fc'"'"'\nsegment	= <<%0>>\n	      b1 = %0	       e1 = %726	f1 = %28\n	      b2 = %0	       e2 = %726	f2 = %28\n/ map	    `/bin/fc'"'"'\nsegment	= <<%0>>\n	      b1 = %0	       e1 = %726	f1 = %28\n	      b2 = %0	       e2 = %0		f2 = %0\n? _main:		dec	sp,#12\n		ldm	|<<%7f>>%0000|(sp),r4,#4\n		ldl	rr2,rr4\n? 		%000003ee\n? start:		dec	sp,#4\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? ? map	    `/bin/fc'"'"'\nsegment	= <<%0>>\n	      b1 = %0	       e1 = %726	f1 = %28\n	      b2 = %0	       e2 = %726	f2 = %28\n/ map	    `/bin/fc'"'"'\nsegment	= <<%0>>\n	      b1 = %0	       e1 = %726	f1 = %28\n	      b2 = %0	       e2 = %0		f2 = %0\n? _main:		dec	sp,#12\n		ldm	|<<%7f>>%0000|(sp),r4,#4\n		ldl	rr2,rr4\n? 		%000003ee\n? start:		dec	sp,#4\n? '
 -- t.in
 $m
 main?3i
@@ -147,24 +128,19 @@ main=X
 
 == externals
 # print.c printtrace e: the external data and bss symbols with their values
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect: exit 1
-expect-wega: output is 'ADB: P8000 1.6\n? _environ:   %0000\ndata address not found\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? _environ:   %0000\ndata address not found\n? '
 -- t.in
 $e
 
 == settings
 # print.c printtrace: $s (maxoff), $w (maxpos), $x and $d (the base of input), $b (no breakpoints), $? without a process
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? ? %002e:		ldl	@sp,rr6\n? ? ? _main:		%030f\n		%019e\n		%1df6\n		%0b07\n? ? ? 		    16\n? ? 		    10\n? breakpoints\ncount	bkpt		command\n? no process\nr0	%0000		r1	%0000		r2	%0000\nr3	%0000		r4	%0000		r5	%0000\nr6	%0000		r7	%0000		r8	%0000\nr9	%0000		r10	%0000		r11	%0000\nr12	%0000		r13	%0000		r14	%0000\nsp	%0000		fcw	%0000		pc	%0000\nstart:		ld	r7,@sp\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? ? %002e:		ldl	@sp,rr6\n? ? ? _main:		%030f\n		%019e\n		%1df6\n		%0b07\n? ? ? 		    16\n? ? 		    10\n? breakpoints\ncount	bkpt		command\n? no process\nr0	%0000		r1	%0000		r2	%0000\nr3	%0000		r4	%0000		r5	%0000\nr6	%0000		r7	%0000		r8	%0000\nr9	%0000		r10	%0000		r11	%0000\nr12	%0000		r13	%0000		r14	%0000\nsp	%0000		fcw	%0000		pc	%0000\nstart:		ld	r7,@sp\n? '
 -- t.in
 0$s
 main+4?i
@@ -182,12 +158,10 @@ $?
 == errors
 # message.c and the places that raise them: bad command, bad modifier, symbol not found and the truncation of a long name
 # (expr.c item), address expected, unexpected ), syntax error, no process (:c, $r), not in write mode (access.c)
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? _main:\nbad modifier\n? symbol not found\n? '"'"'nosuchlongname'"'"': symbol not found.  Truncated,	searching....\nsymbol not found\n? _main:		%030f\nnot in write mode\n? syntax error\n? no process\n? 		    42\n? 		    42\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? _main:\nbad modifier\n? symbol not found\n? '"'"'nosuchlongname'"'"': symbol not found.  Truncated,	searching....\nsymbol not found\n? _main:		%030f\nnot in write mode\n? syntax error\n? no process\n? 		    42\n? 		    42\n? '
 -- t.in
 main?y
 nosuch=X
@@ -200,24 +174,20 @@ main?w 0
 
 == shell
 # format.c unox: ! runs the rest of the line in /bin/sh -c
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? hello from sh\n!\n? 		     1\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? hello from sh\n!\n? 		     1\n? '
 -- t.in
 !echo hello from sh
 1=d
 
 == readfile
 # print.c printtrace < and >: read commands from a file, write the output into a file
+-- calc < ns/calc
 -- case
-host: mkdir -p $Z8K_OVERLAY/bin; mv bd bcmp fc $Z8K_OVERLAY/bin
-step: adb /bin/bd -
+step: adb calc -
 stdin: t.in
-expect-wega: output is 'ADB: P8000 1.6\n? ? 		     2\n? 		     3\n? ? ? 		     1\n? '
-expect-zeus: output is 'ADB: S8000 1.6\n? ? 		     2\n? 		     3\n? ? ? 		     1\n? '
 -- t.in
 $<cmds
 $>out
@@ -322,27 +292,19 @@ _Nproc/d
 
 == run
 # src runpcs: :r with an argument, the output of the program, its end
--- prog.c
-int tab[3] = { 1, 2, 3 };
-fac(n) { if (n < 2) return 1; return n * fac(n - 1); }
-main(argc, argv) char **argv; { int i; for (i = 0; i < 3; i++) printf("%d %s\n", fac(tab[i]), argc > 1 ? argv[1] : "-"); exit(5); }
 -- t.in
 :r abc
 $q
+-- prog < ns/fac
 -- case
 machine: pids
 machine: time 600000000
-step: cc -o prog prog.c
 step: adb prog
 stdin: t.in
 expect: output contains 'process	terminated'
 
 == breakpoints
 # man: _fac:b, :r, $r, $c, $b, :c, :s, a register and a word changed, :d, $q with a running process
--- prog.c
-int tab[3] = { 1, 2, 3 };
-fac(n) { if (n < 2) return 1; return n * fac(n - 1); }
-main(argc, argv) char **argv; { int i; for (i = 0; i < 3; i++) printf("%d %s\n", fac(tab[i]), argc > 1 ? argv[1] : "-"); exit(5); }
 -- t.in
 _fac:b
 $b
@@ -363,10 +325,10 @@ _fac:d
 :c
 :r
 $q
+-- prog < ns/fac
 -- case
 machine: pids
 machine: time 600000000
-step: cc -o prog prog.c
 step: adb prog
 stdin: t.in
 expect: output contains 'breakpoint'
@@ -374,10 +336,6 @@ expect: output contains '_main()'
 
 == breakpoints-segmented
 # the same on a segmented program (sptrace)
--- prog.c
-int tab[3] = { 1, 2, 3 };
-fac(n) { if (n < 2) return 1; return n * fac(n - 1); }
-main(argc, argv) char **argv; { int i; for (i = 0; i < 3; i++) printf("%d %s\n", fac(tab[i]), argc > 1 ? argv[1] : "-"); exit(5); }
 -- t.in
 _fac:b
 :r
@@ -391,10 +349,10 @@ $r
 _fac:d
 :c
 $q
+-- prog < seg/fac
 -- case
 machine: pids
 machine: time 600000000
-step: scc -o prog prog.c
 step: adb prog
 stdin: t.in
 expect: output contains 'breakpoint'
@@ -402,10 +360,6 @@ expect: output contains '_main()'
 
 == breakpoint-count
 # man: a breakpoint with a count and commands; :k ends the process
--- prog.c
-int tab[3] = { 1, 2, 3 };
-fac(n) { if (n < 2) return 1; return n * fac(n - 1); }
-main(argc, argv) char **argv; { int i; for (i = 0; i < 3; i++) printf("%d %s\n", fac(tab[i]), argc > 1 ? argv[1] : "-"); exit(5); }
 -- t.in
 _fac,3:b _tab/d
 $b
@@ -414,29 +368,25 @@ $b
 :k
 :c
 $q
+-- prog < ns/fac
 -- case
 machine: pids
 machine: time 600000000
-step: cc -o prog prog.c
 step: adb prog
 stdin: t.in
 
 == signals
 # src bpwait: a signal stops the program: its name; :c with it, :c 0 without
--- prog.c
-p(s) char *s; { write(1, s, strlen(s)); }
-catch(s) { p("caught\n"); }
-main() { signal(16, catch); kill(getpid(), 16); p("one\n"); kill(getpid(), 17); p("two\n"); kill(getpid(), 15); p("not reached\n"); }
 -- t.in
 :r
 :c
 :c 0
 :c
 $q
+-- prog < ns/sig
 -- case
 machine: pids
 machine: time 600000000
-step: cc -o prog prog.c
 step: adb prog
 stdin: t.in
 expect: output contains 'user signal 1'
@@ -459,12 +409,6 @@ stdin: t.in
 
 == x-expr
 # every format, operator, variable and modifier on a program of its own
--- prog.c
-int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
-long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
-leaf() { zero[2]++; }
-mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
-main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
 -- t.in
 $e
 lo/D
@@ -586,12 +530,11 @@ $c
 $C
 $b
 $?
+-- prog < ns/tab
 -- case
 # the format F converted the first word as a float before it took the second (WEGA 3.1); the source is the one of ZEUS 3.21
-fixed-wega: output '1.937500000000000000e0' '1.500000000000000000e0'
 machine: pids
 machine: time 600000000
-step: cc -o prog prog.c
 step: adb prog
 stdin: t.in
 step: adb prog -
@@ -601,12 +544,6 @@ stdin: t.in
 
 == x-expr-seg
 # every format, operator, variable and modifier on a program of its own
--- prog.c
-int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
-long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
-leaf() { zero[2]++; }
-mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
-main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
 -- t.in
 $e
 lo/D
@@ -728,12 +665,11 @@ $c
 $C
 $b
 $?
+-- prog < seg/tab
 -- case
 # the format F converted the first word as a float before it took the second (WEGA 3.1); the source is the one of ZEUS 3.21
-fixed-wega: output '1.937500000000000000e0' '1.500000000000000000e0'
 machine: pids
 machine: time 600000000
-step: scc -o prog prog.c
 step: adb prog
 stdin: t.in
 step: adb prog -
@@ -743,12 +679,6 @@ stdin: t.in
 
 == x-run
 # a process: stack traces with arguments, registers, memory and breakpoints changed
--- prog.c
-int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
-long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
-leaf() { zero[2]++; }
-mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
-main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
 -- t.in
 leaf:b
 sum:b $c
@@ -787,21 +717,15 @@ $b
 *tab/x
 tab/*x
 $q
+-- prog < ns/tab
 -- case
 machine: pids
 machine: time 600000000
-step: cc -o prog prog.c
 step: adb prog
 stdin: t.in
 
 == x-run-seg
 # a process: stack traces with arguments, registers, memory and breakpoints changed
--- prog.c
-int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
-long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
-leaf() { zero[2]++; }
-mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
-main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
 -- t.in
 leaf:b
 sum:b $c
@@ -840,21 +764,15 @@ $b
 *tab/x
 tab/*x
 $q
+-- prog < seg/tab
 -- case
 machine: pids
 machine: time 600000000
-step: scc -o prog prog.c
 step: adb prog
 stdin: t.in
 
 == x-many
 # too many breakpoints, long commands, redirections
--- prog.c
-int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
-long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
-leaf() { zero[2]++; }
-mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
-main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
 -- in
 tab/d
 $<in2
@@ -897,22 +815,16 @@ $<yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 !
 !exit 3
 $q
+-- prog < ns/tab
 -- case
 machine: pids
 machine: time 600000000
-step: cc -o prog prog.c
 step: adb prog
 stdin: t.in
 host: cat out
 
 == x-write
 # -w: the file is changed
--- prog.c
-int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
-long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
-leaf() { zero[2]++; }
-mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
-main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
 -- t.in
 main?w 8d07 8d07
 main?2x
@@ -925,10 +837,10 @@ main?X
 70000/x
 1?x
 1?w 5
+-- prog < ns/tab
 -- case
 machine: pids
 machine: time 600000000
-step: cc -o prog prog.c
 step: adb -w prog
 stdin: t.in
 step: adb -w new
@@ -938,28 +850,6 @@ stdin: t.in
 
 == x-core
 # setcor, chgdmap: a core file (made by a program: z8k-emu writes none), nonsegmented and segmented
--- prog.c
-int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
-long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
-leaf() { zero[2]++; }
-mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
-main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
--- core.in
-\043include <sys/param.h>
-\043include <sys/dir.h>
-\043include <sys/s.out.h>
-\043include <sys/mmu.h>
-\043include <sys/user.h>
-char b[ctob(USIZE)]; char d[256];
-main(argc, argv) char **argv; { struct user *u; int f, i, t, n, magic; unsigned *r;
-	u = (struct user *)b; f = creat(argv[1], 0644); t = atoi(argv[2]); n = atoi(argv[3]);
-	sscanf(argv[4], "%x", &magic);
-	u->u_tsize = t; u->u_dsize = n; u->u_ssize = 2; u->u_exdata.s_exc.s_magic = magic;
-	u->u_state = (int *)0x3e00f700L; r = (unsigned *)&b[0x100];
-	for (i = 0; i < 20; i++) r[i] = i * 0x101; r[18] = 0; r[19] = 0x20; r[15] = 0xff00;
-	write(f, b, sizeof b);
-	for (i = 0; i < 256; i++) d[i] = i;
-	for (i = 0; i < t + n + 2; i++) write(f, d, 256); exit(0); }
 -- t.in
 $m
 $r
@@ -975,14 +865,14 @@ str/s
 <b=x
 <s=x
 :c
+-- mkcore.c < adb/mkcore.c
+-- prog < ns/tab
+-- progi < ns/tabi
+-- progs < seg/tab
 -- case
 machine: pids
 machine: time 600000000
-host: sed 's/^.043/\x23/' core.in > mkcore.c
-step: cc -o mkcore mkcore.c
-step: cc -o prog prog.c
-step: cc -i -o progi prog.c
-step: scc -o progs prog.c
+step: scc -o mkcore mkcore.c
 step: sh -c "./mkcore core 0 8 e707"
 step: adb prog core
 stdin: t.in
@@ -992,6 +882,7 @@ stdin: t.in
 step: sh -c "./mkcore cores 4 4 e607"
 step: adb progs cores
 stdin: t.in
+host: rm -f mkcore
 step: adb progs core
 stdin: t.in
 host: head -c 600 core > cut
@@ -1000,12 +891,6 @@ stdin: t.in
 
 == x-data-segments
 # <<seg>>address, the segments of a program (chgdmap)
--- prog.c
-int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
-long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
-leaf() { zero[2]++; }
-mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
-main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
 -- t.in
 <<0>>0/x
 <<1>>0/x
@@ -1020,34 +905,28 @@ $m
 _sum?i
 tab/d
 $v
+-- prog < seg/tabi
+-- prog2 < seg/tab
 -- case
 machine: pids
 machine: time 600000000
-step: scc -i -o prog prog.c
 step: adb prog
 stdin: t.in
-step: scc -o prog prog.c
-step: adb prog
+step: adb prog2
 stdin: t.in
 
 == x-files
 # files that are no programs, stripped ones, objects
--- prog.c
-int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
-long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
-leaf() { zero[2]++; }
-mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
-main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
 -- t.in
 0?x
 main?x
 $m
 0?i
+-- prog.o < ns/tab.o
+-- prog < ns/tab
 -- case
 machine: pids
 machine: time 600000000
-step: cc -c prog.c
-step: cc -o prog prog.c
 step: cp prog str
 step: /usr/bin/strip str
 host: head -c 30 prog > cut; head -c 2000 prog > cut2; : > empty
@@ -1065,3 +944,20 @@ step: adb t.in
 stdin: t.in
 step: adb - -
 stdin: t.in
+
+== instructions
+# opset.c, disasm(3): every instruction of the Z8000 at least once (compare/objects: insn_ns.s)
+-- insns.o < ns/insns.o
+-- case
+step: adb insns.o -
+stdin: t.in
+-- t.in
+0,1010?i
+
+== instructions-segmented
+-- insns.o < seg/insns.o
+-- case
+step: adb insns.o -
+stdin: t.in
+-- t.in
+0,1010?i

@@ -1,4 +1,4 @@
-"""Corpus of basename (host/recon/corpusrun.py): the original script /usr/bin/basename against src/common/cmd/basename.sh, at its place in the tree
+"""Corpus of basename (host/recon/corpusrun.py): /usr/bin/basename (src/common/cmd/basename.sh), at its place in the tree
 (INSTALLED), on the cases of compare/basename/tests.txt. basename prints the last component of a path name (expr)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'basename'
 ORIG = 'usr/bin/basename'
 PROG = 'basename'
-CANDIDATES = {'wega': 'src/common/cmd/basename.sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

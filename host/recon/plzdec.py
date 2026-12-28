@@ -388,7 +388,7 @@ class Prog:
         self.semprop()
 
     def parts(self, f):
-        a = SOut(open(os.path.join(paths.WEGA_ROOT, f), 'rb').read())
+        a = SOut(open(os.path.join(paths.ORIG_ROOT, f), 'rb').read())
         c = a.segs[0]['code']
         return bytes(a.image[:c]), bytes(a.image[c:])
 

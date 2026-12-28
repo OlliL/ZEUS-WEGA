@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 290). Planned 2026-12-26 (owner).
+everything of it done 2026-12-27 but the tag and the merge into `master` (the owner). Planned 2026-12-26 (owner).
 
 ## Goal
 
@@ -25,17 +25,19 @@ a) The update tape; b) the full release with the update in it: the installation 
 
 ## Steps
 
-1. [ ] The update tape: the tar with modes, owners, dates and the rest of the buffer at its end, `INSTALL`; `cmp`.
-2. [ ] Its installation on ZEUS 3.21 in MAME.
-3. [ ] The full installation tape and the hard disks with the update; the expected lists of both systems.
-4. [ ] `make release` for all; the boots in MAME.
-5. [ ] The full run, the head of the changelog, the tag.
+1. [x] The update tape: `host/tapes/mkupdate.py`, byte-identical with the original.
+2. [x] Its installation on ZEUS 3.21 in MAME.
+3. [x] The full installation tape and the hard disks with the update; the expected lists of both systems.
+4. [x] `make release` for all; the boots in MAME.
+5. [x] The full run, the head of the changelog. The tag and the merge: the owner.
 
 ## Decisions
 
 - 2026-12-26 (owner): the full release carries a new kernel, generated with `sys1.o` and `md.o` of the update. It is the one meant difference to "3.21 with the update installed", where the kernel is the old one until a sysgen: the list of
   files left out of the comparison holds the kernel and nothing else.
-- Open: the dates and labels of the full tape; the version the release names itself; how the branch gets into `master`.
+- 2026-12-27 (owner): the release still names itself 3.21. The full tape is the file `zeus-3.21-update-install.tap`, not to be taken for the original; the labels of its dumps are the old ones, their dates
+  are moved by whole days behind the last file of the update; the kernel has the date of `md.o`. Modes, owners and dates of the files are those of the update tape; `/usr/lib/me` is 755, root.
+- 2026-12-27 (owner): the branch goes into `master` when the owner has built everything natively on ZEUS and WEGA; then the tag.
 
 ## Not part of it
 
@@ -44,3 +46,13 @@ a) The update tape; b) the full release with the update in it: the installation 
 ## Log
 
 - 2026-12-26: planned (280 divided, owner).
+- 2026-12-27: the update tape byte-identical. `host/mame/zeus_update.py`: installed on 3.21 in MAME, 1220 files compared with `ZEUS_ROOT`, 0 errors. tar of 3.21 does not restore the owners: the files belong to root then.
+- 2026-12-27: the installation tape with the update (`mktape.py --update`); `expected-zeus321.csv` comes from it, held against `ZEUS_ROOT`. `make release`: 19 ZIPs; WEGA 1817 and ZEUS 1861 files as expected.
+- 2026-12-27: MAME: both disks of WEGA boot (11 of 11 commands), the installation from the 14 floppies (1431 entries) and of the packages (533 entries) as expected; disk 2 of ZEUS boots with the new kernel.
+- 2026-12-27: `MAME_ZEUS` prints some decimal numbers wrong (tar of ZEUS: `cas, 75724 bytes` for 91724, `delta` 38868 for 39028, `popt` 10366 for 26366; 16000 or 160 too few). The files are right, and the same tar under z8k-emu
+  prints the right numbers: a fault of the CPU of that MAME is guessed, not looked for.
+- 2026-12-27: MAME: the installation from the new tape is complete, its disk like that of `mkzeusdisk.py` but for the package plzasm (and what the system writes); disk 1 boots too. `zeus_install.py` waits longer for
+  the lost+found of makenewfs: on a busy host 300 seconds were too short, with the original tape as well.
+- 2026-12-27: the full run (CHECK-4, NAME=update): 1859 identical, 0 open, 0 failed; both shipped trees complete; all corpora green but five results in four programs, each cleared and repeated alone, green (no second full run after them):
+  cchain, scchain: `t6.c`, on which the compiler of the update never ends (#761), left out as in cparse; vls: `h` with the new libscreen in the shipped build (#767, `#ifdef SHIPPED` in vls.c and vnews.c, the normal build
+  stays byte-identical); makewhatis: a result in the copied store `.corpus` held the paths of the other checkout. Before it two runs stopped early: `make shipped` of sccs had been broken since 288 (DEP_V27).

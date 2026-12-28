@@ -1,0 +1,160 @@
+== backslash
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== bad-option
+step 0 tr: exit=1
+ -- stderr
+ usage: tr [ -cds ] [ string1 [ string2 ] ]
+file 644 t.in as given
+== bad-string
+step 0 tr: exit=0
+ -- stderr
+ Bad string
+file 644 t.in as given
+== cds
+step 0 tr: exit=255
+ aaz
+\ no newline
+file 644 t.in as given
+== complement-delete
+step 0 tr: exit=255
+ aaz
+\ no newline
+file 644 t.in as given
+== complement-map
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyz
+~X\x7f\xffend
+file 644 t.in as given
+== copy
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== d-no-arg
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== dash-only
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== delete
+step 0 tr: exit=255
+ He Wrd 123
+ the quick brwn fx  jumps
+ 	aabbccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== empty-args
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== high-bytes
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyz
+~x\x7f\xffend
+file 644 t.in as given
+== lower-upper
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	AAbbccdd   xyZ
+~\x01\x7f\xffend
+file 644 t.in as given
+== octal
+step 0 tr: exit=255
+ Hello-World-123
+ the-quick-brown-fox--jumps
+ _aabbccdd---xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== options-combined
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	bccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== range-rev
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyx
+~\x01\x7f\xffend
+file 644 t.in as given
+== repeat
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	XXbbccdd   xyX
+~\x01\x7f\xffend
+file 644 t.in as given
+== repeat-n
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	XXbbccdd   xyX
+~\x01\x7f\xffend
+file 644 t.in as given
+== repeat-octal
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	XXbbccdd   xyX
+~\x01\x7f\xffend
+file 644 t.in as given
+== s-only-string1
+step 0 tr: exit=255
+ Helo World 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== short-string2
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	xxbbccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== squeeze
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox jumps
+ 	aabbccdd xyz
+~\x01\x7f\xffend
+file 644 t.in as given
+== squeeze-map
+step 0 tr: exit=255
+ Hello World 123
+ the quick brown fox  jumps
+ 	Abbccdd   xyZ
+~\x01\x7f\xffend
+file 644 t.in as given
+== upper-lower
+step 0 tr: exit=255
+ hello world 123
+ the quick brown fox  jumps
+ 	aabbccdd   xyz
+~\x01\x7f\xffend
+file 644 t.in as given

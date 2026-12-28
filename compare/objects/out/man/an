@@ -1,0 +1,94 @@
+.\" an: small macros for a manual page, for the test cases of nroff and troff
+.nr LM 5n
+.nr PD 1v
+.de TH
+.ds ]T \\$1(\\$2)
+.ds ]D \\$3
+.wh 0 }H
+.wh -1i }F
+.ie n .ll 65n
+.el .ll 6.5i
+.in \\n(LMu
+.ad b
+..
+.de }H
+'sp .3i
+.tl '\\*(]T'Test Manual'\\*(]T'
+'sp .3i
+.ns
+..
+.de }F
+'sp .3i
+.tl '\\*(]D''%'
+'bp
+..
+.de SH
+.}X
+.sp \\n(PDu
+.ne 4
+.ti 0
+.ft B
+\\$1 \\$2 \\$3 \\$4
+.br
+.ft R
+.ns
+..
+.de }X
+.br
+.ft R
+.in \\n(LMu
+.fi
+..
+.de PP
+.}X
+.sp \\n(PDu
+.ne 2
+..
+.de TP
+.br
+.sp \\n(PDu
+.in \\n(LMu+8n
+.ti -8n
+.it 1 }T
+..
+.de }T
+.br
+..
+.de IP
+.br
+.sp \\n(PDu
+.in \\n(LMu+8n
+.ti -8n
+.ta 8n
+\\$1\t\c
+..
+.de RS
+.nr LM +5n
+.in \\n(LMu
+..
+.de RE
+.nr LM -5n
+.in \\n(LMu
+..
+.de B
+.ie \\n(.$ \fB\\$1 \\$2 \\$3 \\$4\fR
+.el \{.ft B
+.it 1 }R\}
+..
+.de I
+.ie \\n(.$ \fI\\$1 \\$2 \\$3 \\$4\fR
+.el \{.ft I
+.it 1 }R\}
+..
+.de }R
+.ft R
+..
+.de BR
+\fB\\$1\fR\\$2\fB\\$3\fR\\$4
+..
+.de BI
+\fB\\$1\fI\\$2\fB\\$3\fI\\$4\fR
+..
+.de SM
+\s-2\\$1\s0
+..

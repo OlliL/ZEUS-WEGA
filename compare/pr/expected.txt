@@ -1,0 +1,473 @@
+== backspace
+step 0 pr: exit=0
+ ab\bc\rd
+file 644 t.in as given
+== badopt
+step 0 pr: exit=1
+ -- stderr
+ pr: bad option
+file 644 t.in as given
+== columns2a
+step 0 pr: exit=0
+ line1                   line2                   line3
+ line4                   line5                   line6
+ line7
+file 644 t.in as given
+== columns3
+step 0 pr: exit=0
+ line1                   line4                   line6
+ line2                   line5                   line7
+ line3
+file 644 t.in as given
+== double
+step 0 pr: exit=0
+ line1
+ 
+ line2
+ 
+ line3
+ 
+ line4
+ 
+ line5
+ 
+file 644 t.in as given
+== empty
+step 0 pr: exit=1
+ -- stderr
+ pr: t.in -- empty file
+file 644 t.in as given
+== example1
+step 0 pr: exit=0
+ line1                   line4                   line7
+ 
+ line2                   line5                   line8
+ 
+ line3                   line6                   line9
+ 
+file 644 t.in as given
+== example2
+step 0 pr: exit=0
+ a\tb\tc
+file 644 t.in as given
+== expand
+step 0 pr: exit=0
+ a\tb\tc
+file 644 t.in as given
+== expandk
+step 0 pr: exit=0
+ xa b  c
+file 644 t.in as given
+== formfeed
+step 0 pr: exit=0
+ line1
+ line2
+ line3
+file 644 t.in as given
+== head (wega)
+host 0: exit=0
+step 1 pr: exit=0
+ 
+ 
+ Jan  1 21:04 2020  HEAD Page 1
+ 
+ 
+ x
+ 
+\ 59 lines more, as the 1 above over and over
+file 644 t.in as given
+== head (zeus)
+host 0: exit=0
+step 1 pr: exit=0
+ 
+ 
+ Jan  1 18:04 2020  HEAD Page 1
+ 
+ 
+ x
+ 
+\ 59 lines more, as the 1 above over and over
+file 644 t.in as given
+== headnoarg
+step 0 pr: exit=1
+ -- stderr
+ pr:  -- empty file
+file 644 t.in as given
+== ignored
+step 0 pr: exit=0
+     1	line1
+     2	line2
+     3	line3
+     4	line4
+     5	line5
+file 644 t.in as given
+== insert
+step 0 pr: exit=0
+ a	b	   c
+file 644 t.in as given
+== insertc
+step 0 pr: exit=0
+ axxbxx   c
+file 644 t.in as given
+== length
+step 0 pr: exit=0
+ line1
+ line2
+ line3
+ line4
+ line5
+ line6
+ line7
+ line8
+ line9
+ line10
+ line11
+ line12
+file 644 t.in as given
+== lengthsmall
+step 0 pr: exit=0
+ line1
+ line2
+ line3
+ line4
+ line5
+ line6
+ line7
+ line8
+file 644 t.in as given
+== longlines
+step 0 pr: exit=0
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+file 644 t.in as given
+== merge
+step 0 pr: exit=0
+ a1                                  b1
+ a2                                  b2
+ a3
+file 644 f2 as given
+file 644 t.in as given
+== mergeempty
+step 0 pr: exit=0
+ a1
+file 644 f2 as given
+file 644 t.in as given
+== mergemissing
+step 0 pr: exit=1
+ -- stderr
+ pr: can't open nofile
+file 644 t.in as given
+== noargs (wega)
+step 0 pr: exit=0
+ 
+ 
+ Nov  6 15:53 1983   Page 1
+ 
+ 
+ line1
+ line2
+ line3
+ line4
+ line5
+ 
+\ 55 lines more, as the 1 above over and over
+file 644 t.in as given
+== noargs (zeus)
+step 0 pr: exit=0
+ 
+ 
+ Nov  6 12:53 1983   Page 1
+ 
+ 
+ line1
+ line2
+ line3
+ line4
+ line5
+ 
+\ 55 lines more, as the 1 above over and over
+file 644 t.in as given
+== noopen
+step 0 pr: exit=1
+ -- stderr
+ pr: can't open nofile
+== nopages (wega)
+host 0: exit=0
+step 1 pr: exit=0
+ 
+ 
+ Jan  1 21:04 2020  H Page 1
+ 
+ 
+ line1
+ line2
+ line3
+ line4
+ line5
+ 
+\ 55 lines more, as the 1 above over and over
+file 644 t.in as given
+== nopages (zeus)
+host 0: exit=0
+step 1 pr: exit=0
+ 
+ 
+ Jan  1 18:04 2020  H Page 1
+ 
+ 
+ line1
+ line2
+ line3
+ line4
+ line5
+ 
+\ 55 lines more, as the 1 above over and over
+file 644 t.in as given
+== noreport
+step 0 pr: exit=1
+ x
+ -- stderr
+ pr: can't open nofile
+file 644 t.in as given
+== number
+step 0 pr: exit=0
+     1	line1
+     2	line2
+     3	line3
+     4	line4
+     5	line5
+file 644 t.in as given
+== numbercols
+step 0 pr: exit=0
+     1	line1                          line4
+     2	line2                          line5
+     3	line3                          line6
+file 644 t.in as given
+== numberk
+step 0 pr: exit=0
+   1:line1
+   2:line2
+   3:line3
+   4:line4
+   5:line5
+file 644 t.in as given
+== offset
+step 0 pr: exit=0
+      line1
+      line2
+      line3
+      line4
+      line5
+file 644 t.in as given
+== pause
+step 0 pr: exit=0
+ line1
+ line2
+ line3
+ line4
+ line5
+file 644 t.in as given
+== plain
+step 0 pr: exit=0
+ line1
+ line2
+ line3
+ line4
+ line5
+file 644 t.in as given
+== report
+step 0 pr: exit=1
+file 644 t.in as given
+== sep
+step 0 pr: exit=0
+ line1:line4
+ line2:line5
+ line3:line6
+file 644 t.in as given
+== septab
+step 0 pr: exit=0
+ line1	line4
+ line2	line5
+ line3	line6
+file 644 t.in as given
+== several
+step 0 pr: exit=0
+ a
+ a
+file 644 t.in as given
+== startpage
+step 0 pr: exit=0
+ line21
+ line22
+ line23
+ line24
+ line25
+ line26
+ line27
+ line28
+ line29
+ line30
+ line31
+ line32
+ line33
+ line34
+ line35
+ line36
+ line37
+ line38
+ line39
+ line40
+ line41
+ line42
+ line43
+ line44
+ line45
+ line46
+ line47
+ line48
+ line49
+ line50
+ line51
+ line52
+ line53
+ line54
+ line55
+ line56
+ line57
+ line58
+ line59
+ line60
+ line61
+ line62
+ line63
+ line64
+ line65
+ line66
+ line67
+ line68
+ line69
+ line70
+ line71
+ line72
+ line73
+ line74
+ line75
+ line76
+ line77
+ line78
+ line79
+ line80
+ line81
+ line82
+ line83
+ line84
+ line85
+ line86
+ line87
+ line88
+ line89
+ line90
+ line91
+ line92
+ line93
+ line94
+ line95
+ line96
+ line97
+ line98
+ line99
+ line100
+ line101
+ line102
+ line103
+ line104
+ line105
+ line106
+ line107
+ line108
+ line109
+ line110
+ line111
+ line112
+ line113
+ line114
+ line115
+ line116
+ line117
+ line118
+ line119
+ line120
+ line121
+ line122
+ line123
+ line124
+ line125
+ line126
+ line127
+ line128
+ line129
+ line130
+file 644 t.in as given
+== startpage0
+step 0 pr: exit=0
+ line1
+ line2
+ line3
+ line4
+ line5
+file 644 t.in as given
+== stdin
+step 0 pr: exit=0
+ line1
+ line2
+ line3
+ line4
+ line5
+file 644 t.in as given
+== stdin-header (wega)
+step 0 pr: exit=0
+ 
+ 
+ Nov  6 15:53 1983   Page 1
+ 
+ 
+ a
+ b
+ 
+\ 7 lines more, as the 1 above over and over
+file 644 t.in as given
+== stdin-header (zeus)
+step 0 pr: exit=0
+ 
+ 
+ Nov  6 12:53 1983   Page 1
+ 
+ 
+ a
+ b
+ 
+\ 7 lines more, as the 1 above over and over
+file 644 t.in as given
+== stdindash
+step 0 pr: exit=0
+ line1
+ line2
+ line3
+ line4
+ line5
+file 644 t.in as given
+== truncate
+step 0 pr: exit=0
+ abcdefghijklmnopqrstuvwxyzabcdefghi abcdefghijklmnopqrstuvwxyzabcdefghi
+ abcdefghijklmnopqrstuvwxyzabcdefghi abcdefghijklmnopqrstuvwxyzabcdefghi
+file 644 t.in as given
+== width
+step 0 pr: exit=0
+ abcdefghi abcdefghi
+ abcdefghi abcdefghi
+ abcdefghi abcdefghi
+file 644 t.in as given
+== widthsmall
+step 0 pr: exit=1
+ -- stderr
+ pr: width too small
+file 644 t.in as given

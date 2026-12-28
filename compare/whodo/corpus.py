@@ -1,4 +1,4 @@
-"""Corpus of whodo (host/recon/corpusrun.py): the original sh script /bin/whodo against src/common/cmd/whodo.sh, at its place in the tree
+"""Corpus of whodo (host/recon/corpusrun.py): /bin/whodo (src/common/cmd/whodo.sh), at its place in the tree
 (INSTALLED), on the cases of compare/whodo/tests.txt. whodo puts the output of who (utmp, made by host/tools/mkutmp.py in the layer) and
 of the original /bin/ps -a together. ps reads the process table of the case (machine: proc lines, host/tools/mkmachine.py: the memory of the machine,
 read through /dev/kmem and /dev/mem). The console is the terminal of the user me."""
@@ -13,7 +13,6 @@ NAME = 'whodo'
 VERSION = '3.21'
 ORIG = 'bin/whodo'
 PROG = 'whodo'
-CANDIDATES = {'wega': 'src/common/cmd/whodo.sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 INSTALLED = True
 ENV = {'TZ': 'EST5EDT'}	# the times of the cases

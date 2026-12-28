@@ -60,5 +60,6 @@ net2,z/net/netmbuf.o,z/net/netmbuf.o
 net2,z/net/netsock.o,z/net/netsock.o
 net2,z/net/u.o,z/net/u.o
 net2,usr/include/bsd,usr/include/bsd
+net2,usr/include/sys/neterr.h,usr/include/sys/neterr.h
 net2,usr/lib/libnet.a,usr/lib/libnet.a
 net2,usr/lib/slibnet.a,usr/lib/slibnet.a

@@ -5,7 +5,7 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects
 #
-# sccvl as ../sys; here evi is called, not in line.
+# Here evi is called, not in line.
 
 VARIANT = zeus
 SRCTOP = ../../..
@@ -13,7 +13,7 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 
 SHELL = /bin/sh
 
-SCCVL = sccvl
+SCC = scc
 CFLAGS = -O
 PREFIX = /
 IDIR = $(PREFIX)/usr/sys/icp/zpd
@@ -25,7 +25,7 @@ OBJ = icp.o icp.d.o acu.d.o apt.d.o bs3.d.o bsc.d.o ilp.d.o itty.d.o oly.d.o sna
 all: $(OBJ)
 
 .c.o:
-	$(SCCVL) $(CFLAGS) -c $(INC) $<
+	$(SCC) $(CFLAGS) -c $(INC) $<
 
 install: all
 	sh ../../../mkdirs.sh $(IDIR)

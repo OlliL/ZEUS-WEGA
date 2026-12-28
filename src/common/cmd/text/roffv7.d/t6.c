@@ -1,6 +1,9 @@
 static char sccsid[] = "@[$]t6.c\t1.1  09/09/83 13:29:38 - Zilog Inc";
 #include "tdef.h"
+/* issue #761: cparse hangs at the union v of s.out.h beside the struct v of v.h */
+#define v	s_v
 #include <s.out.h>
+#undef v
 extern
 #include "d.h"
 extern

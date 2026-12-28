@@ -45,6 +45,7 @@ class Install(zeus_boot.Zeus):
         self.step('Single-User Mode', 'chmod 700 /etc/makenewfs; /etc/makenewfs')
         for text, answer in (('<cr>):', '11/20/84'), ('HH:MM):', '12:00'), ('MD disk drives', 'n'), ('ZD disk drives', 'n'), ('want to proceed', 'y'),
                              ('made non-executable', 'sync; sleep 5; sync; sleep 5; echo ALL-DONE')):
+            self.quiet = 1500 if text == 'made non-executable' else 300	# lost+found: 5 minutes of the machine without a line, on a busy host more
             self.step(text, answer)
         self.expect('\nALL-DONE\n')
 

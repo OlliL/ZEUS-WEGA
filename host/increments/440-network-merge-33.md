@@ -2,7 +2,7 @@
 
 ## Status
 
-open, the next one on `zeus40`; begins when 302 (`old/` deleted) is done on `zeus33` and the owner says so, ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
+active since 2026-12-28 on `zeus40`; the first merge of `zeus33` is made, the next one comes after 306; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
 
 ## Goal
 
@@ -11,7 +11,7 @@ open, the next one on `zeus40`; begins when 302 (`old/` deleted) is done on `zeu
 ## Done when
 
 - `zeus33` with the finished 3.3 (350) is merged into `zeus40`; the full run is green.
-- The local help is gone: `netcpp`, the `sed` for `mch.s`.
+- The local help is gone: `netcpp` (done 2026-12-28), the `sed` for `mch.s`; the two places of issue #760 under `#ifdef Z8000` (`in.c`, `tcp_subr.c`), when codgen is mended (310).
 - The names of 2.11BSD stand in the sources again (the list under Known), except where our kernel has another function of that name.
 - `make release` makes tape, disks and floppies of 4.0 with their expected lists and checksums.
 - The issues with the label `version:4.0` are closed (`gh issue list --label version:4.0`).
@@ -29,13 +29,12 @@ open, the next one on `zeus40`; begins when 302 (`old/` deleted) is done on `zeu
   `head/bsd/netnames.h`, `inetd.c` (`chargen_dg` ...), `telnetd.c` (`getterminaltype`, `terminalname`), `uts/net/tty_pty.c` (`PK_DATA` ... for `TIOCPKT_DATA` ...).
   `tcp_kdle`, `tcp_kntv` (`tcp_timer.h`): look whether they are ours or of 2.11BSD.
 - Measured 2026-12-27 with the original binaries: `cc` and `scc` of 3.21 and of its update keep `gethostbyname` and `gethostbyaddr` apart, in the object, in the link and as locals.
-  What still holds the kernel back is `sld -Ns` (names of 8 characters) and the old compilers (`sccvl`, `sccvk`) of its edge; these go with 3.3 (300: `old/` is deleted).
-- The Makefiles of the network name old compilers (`ccvz`, `sccvz` in `lib/libnet` and `cmd/net`, `sccvl`, `sccvk` in `uts/net` and `uts/inet`): they take `cc` and `scc` when `old/` goes.
+  What still holds the kernel back is `sld -Ns` (names of 8 characters) and the old compilers of its edge; these are gone since the merge of 302.
 
 ## Steps
 
 1. [ ] The merges of `zeus33`, each with a `checkall.sh -b` (`NAME=z40`):
-   - [ ] after 302 (its checkall green), before the fixes of 310: the large one. The Makefiles of the network take `cc` and `scc`. A fault of `cc`, `scc`, `ld` or `sld` that shows is reported at once, so that 3.3 can still mend it.
+   - [x] 2026-12-28: after 302 (its checkall green), before the fixes of 310: the large one. The Makefiles of the network take `cc` and `scc`. A fault of `cc`, `scc`, `ld` or `sld` that shows is reported at once, so that 3.3 can still mend it.
    - [ ] after 306
    - [ ] in 310, after the libraries and the kernel
    - [ ] in 310, after the tool chain
@@ -61,3 +60,9 @@ New functions of the network.
 ## Log
 
 - 2026-12-28: a merge of `zeus33` (`99343be5c`, 302 just begun) tried without touching the tree: 14 conflicts, all in Makefiles, scripts, lists and documents, none in a C source.
+- 2026-12-28: the first merge (`zeus33` at `ae8f04ec2`: 302 done). The network is built by `cc` and `scc` of the system; `netcpp` is gone, as the `cpp` of the update has room for 32000 bytes (`SBSIZE`; the network needed 28000). `scc` stops at two files of the network
+  with issue #760 (`in_control()`, `tcp_respond()`: a structure assigned through a register pointer): the pointers are no register variables there now, as `zeus33` does it in `tty.c`. The lists `expected-*321.csv` hold the files of 4.0 (WEGA 109, ZEUS 114 more;
+  the lists of 3.3 lose nothing), `mkexpected.py` knows the package net; `images-zeus321.sha256` is still that of 3.3 (step 4). The package net takes 660 blocks of /usr (590): its pages are not packed before 308.
+  `usr/lib/net` is gone (empty, from the first draft). The time `ps` shows for itself is now rounded to 0:01 in its corpus, not 0:00: it also looks for `_netoff`, which a kernel without the network does not have (a guess, not measured: so it reads the whole symbol table).
+  308 (packed manual pages) is done here already (`man`, `getNAME`, `whereis`, `packman.sh`, `new.install`, commit `6fa937510`): `zeus33` can take it from here, else the two will conflict.
+  Checked: `checkall.sh -b`, `compare/uts/netstack` on both systems, the corpora man, getNAME, whereis, su, ps, pstat, login, killall, crash. Not yet: a boot in MAME, the native build.

@@ -1,0 +1,276 @@
+== dash
+host 0: exit=0
+host 1: exit=0
+step 2 write: exit=0
+ -- stderr
+ - is logged in more than once
+ writing to tty2.
+host 3: exit=0
+ Message from me console...
+ ^G^G^Ghi
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07hi
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 626f 6200 0000 0000  tty2....bob.....
+ 000010  23c3 4600 636f 6e73 6f6c 6500 6d65 0000  #.F.console.me..
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== eight-chars
+host 0: exit=0
+step 1 write: exit=0
+host 2: exit=0
+ t2=0 t3=37
+file 644 hi as given
+file 644 t2 empty
+file 644 t3
+ Message from me console...
+~\x07\x07\x07hi
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 6162 6364  #.F.tty2....abcd
+ 000020  6566 6768 23c3 4600 7474 7933 0000 0000  efgh#.F.tty3....
+ 000030  6162 6364 6566 6778 23c3 4600            abcdefgx#.F.
+== interrupt
+host 0: exit=0
+step 1 write: exit=0
+host 2: exit=0
+ Message from me console...
+ ^G^G^GEOF
+file 644 t2
+ Message from me console...
+~\x07\x07\x07EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== long-name
+host 0: exit=0
+step 1 write: exit=0
+host 2: exit=0
+ 37
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07hi
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6262  #.F.tty2....bobb
+ 000020  7962 6f62 23c3 4600                      ybob#.F.
+== message
+host 0: exit=0
+step 1 write: exit=0
+host 2: exit=0
+ Message from me console...
+ ^G^G^Ghello there
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07hello there
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== name-unknown
+host 0: exit=0
+step 1 write: exit=0
+host 2: exit=0
+ Message from ??? console...
+ ^G^G^Ghi
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from ??? console...
+~\x07\x07\x07hi
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 626f 6200 0000 0000  tty2....bob.....
+ 000010  23c3 4600                                #.F.
+== no-permission
+host 0: exit=0
+step 1 write: exit=2
+ -- stderr
+ write: permission denied.
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== no-such-tty
+host 0: exit=0
+step 1 write: exit=2
+ -- stderr
+ write: "/dev/nosuch" -- no such tty.
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== no-terminal
+host 0: exit=0
+step 1 write: exit=0
+host 2: exit=0
+ Message from ??? tty???...
+ ^G^G^Ghi
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from ??? tty???...
+~\x07\x07\x07hi
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 626f 6200 0000 0000  tty2....bob.....
+ 000010  23c3 4600                                #.F.
+== no-utmp
+host 0: exit=0
+step 1 write: exit=2
+ -- stderr
+ write: cannot open /etc/utmp
+ bob is not logged in.
+--- the tree (layer) ---
+w /etc/utmp
+== no-utmp-tty
+host 0: exit=0
+host 1: exit=0
+step 2 write: exit=2
+ -- stderr
+ write: cannot open /etc/utmp
+ bob is not logged in.
+file 644 t2 empty
+--- the tree (layer) ---
+w /etc/utmp
+== not-logged-in
+host 0: exit=0
+step 1 write: exit=2
+ -- stderr
+ alice is not logged in.
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== other-tty
+host 0: exit=0
+step 1 write: exit=2
+ -- stderr
+ write: permission denied.
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== padded-name
+host 0: exit=0
+step 1 write: exit=0
+host 2: exit=0
+ Message from me console...
+ ^G^G^Ghi
+ EOF
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07hi
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 626f 6220 2020 2020  tty2....bob     
+ 000010  23c3 4600 636f 6e73 6f6c 6500 6d65 2020  #.F.console.me  
+ 000020  2020 2020 23c3 4600                          #.F.
+== shell
+host 0: exit=0
+step 1 write: exit=0
+ from the shell
+ !
+file 644 in as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== shell-not-first
+host 0: exit=0
+step 1 write: exit=0
+host 2: exit=0
+ Message from me console...
+ ^G^G^Gbefore
+ !echo from the shell
+ EOF
+file 644 in as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07before
+ !echo from the shell
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== timeout
+host 0: exit=0
+step 1 write: exit=2
+ -- stderr
+ write: timeout opening their tty.
+p 644 t2
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== twice
+host 0: exit=0
+step 1 write: exit=0
+ -- stderr
+ bob is logged in more than once
+ writing to tty2.
+host 2: exit=0
+ t2=37 t3=0
+file 644 hi as given
+file 644 t2
+ Message from me console...
+~\x07\x07\x07hi
+ EOF
+file 644 t3 empty
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600 7474 7933 0000 0000  ....#.F.tty3....
+ 000030  626f 6200 0000 0000 23c3 4600            bob.....#.F.
+== twice-named
+host 0: exit=0
+step 1 write: exit=0
+host 2: exit=0
+ t2=0 t3=37
+file 644 hi as given
+file 644 t2 empty
+file 644 t3
+ Message from me console...
+~\x07\x07\x07hi
+ EOF
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600 7474 7933 0000 0000  ....#.F.tty3....
+ 000030  626f 6200 0000 0000 23c3 4600            bob.....#.F.
+== usage
+step 0 write: exit=2
+ -- stderr
+ usage: write user [ttyname]

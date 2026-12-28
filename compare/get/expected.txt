@@ -1,0 +1,3347 @@
+== broken
+host 0: exit=0
+step 1 sh: exit=0
+ == s.a
+ Clock may be set wrong! (co11)
+ ERROR [s.a]: format error at line 23 (co4)
+ == s.b
+ Clock may be set wrong! (co11)
+ ERROR [s.b]: format error at line 15 (co4)
+ == s.c
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.c]: format error at line 44 (co4)
+ one
+ == s.d
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.d]: premature eof (co5)
+ one
+ TWO
+ five
+ d 2.2 line
+ six
+ == s.e
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.e]: corrupted file (co6)
+ one
+ TWo
+ five
+ e 2.2 line
+ six
+ == s.f
+ ERROR [s.f]: format error at line 1 (co4)
+ == s.g
+ ERROR [s.g]: premature eof (co5)
+ == s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: premature eof (co5)
+ == s.i
+ Clock may be set wrong! (co11)
+ ERROR [s.i]: premature eof (co5)
+ == s.j
+ Clock may be set wrong! (co11)
+ ERROR [s.j]: format error at line 15 (co4)
+ == s.k
+ Clock may be set wrong! (co11)
+ ERROR [s.k]: format error at line 12 (co4)
+ == s.l
+ Clock may be set wrong! (co11)
+ ERROR [s.l]: format error at line 35 (co4)
+ == s.n
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.n]: format error at line 49 (co4)
+ one
+ TWO
+ == s.o
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.o]: format error at line 49 (co4)
+ one
+ TWO
+ == s.p
+ Clock may be set wrong! (co11)
+ ERROR [s.p]: format error at line 11 (co4)
+ == s.q
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ q 2.2 line
+ six
+ 5 lines
+ == s.r
+ ERROR [s.r]: format error at line 3 (co4)
+ == s.s
+ Clock may be set wrong! (co11)
+ ERROR [s.s]: format error at line 11 (co4)
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.d as given
+file 644 s.e as given
+file 644 s.f as given
+file 644 s.g as given
+file 644 s.h as given
+file 644 s.i as given
+file 644 s.j as given
+file 644 s.k as given
+file 644 s.l as given
+file 644 s.m as given
+file 644 s.n as given
+file 644 s.o as given
+file 644 s.p as given
+file 644 s.q as given
+file 644 s.r as given
+file 644 s.s as given
+== clock
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -p s.h
+ ERROR [s.h]: clock set wrong!!! (co10)
+ = 1
+ $ /usr/bin/get -e s.h
+ ERROR [s.h]: clock set wrong!!! (co10)
+ = 1
+file 644 s as given
+file 644 s.h as given
+== cutoff
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -p -s -c83 s.h
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ = 0
+ $ /usr/bin/get -p -s -c8302 s.h
+ one
+ TWO
+ h 1.2 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -c830201 s.h
+ one
+ TWO
+ h 1.2 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -c83020101 s.h
+ one
+ TWO
+ h 1.2 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -c8302010102 s.h
+ one
+ TWO
+ h 1.2 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -c830201010203 s.h
+ one
+ TWO
+ h 1.2 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -c83/02/01 s.h
+ one
+ TWO
+ h 1.2 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -c82 s.h
+ = 0
+ $ /usr/bin/get -p -s -c69 s.h
+ ERROR: bad date/time (cm5)
+ = 1
+ $ /usr/bin/get -p -s -c8313 s.h
+ ERROR: bad date/time (cm5)
+ = 1
+ $ /usr/bin/get -p -s -c830230 s.h
+ ERROR: bad date/time (cm5)
+ = 1
+ $ /usr/bin/get -p -s -c83020125 s.h
+ ERROR: bad date/time (cm5)
+ = 1
+ $ /usr/bin/get -p -s -c8302010160 s.h
+ ERROR: bad date/time (cm5)
+ = 1
+ $ /usr/bin/get -p -s -c830201010160 s.h
+ ERROR: bad date/time (cm5)
+ = 1
+ $ /usr/bin/get -p -s -c8 s.h
+ ERROR: bad date/time (cm5)
+ = 1
+ $ /usr/bin/get -p -s -c s.h
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ = 0
+ $ /usr/bin/get -p -s -c84 -i1.1.1.1 s.h
+ one
+ branch line
+ TWO
+ five
+ h 2.2 line
+ six
+ = 0
+ $ /usr/bin/get -l -p -c8303 s.h
+ Clock may be set wrong! (co11)
+ 1.2
+ one
+ TWO
+ h 1.2 line
+ last
+ 4 lines
+ = 0
+ $ cat l.h
+ **C 2.2	83/06/07 08:09:10 wega
+ 	mr6
+ 	sixth
+ 	second line
+ 
+ **C 2.1	83/05/06 10:11:12 joe
+ 	mr5
+ 	mr5b
+ 	fifth
+ 
+ 
+ **  1.1.1.1	83/03/01 12:00:00 joe
+ 	comment
+ 
+     1.2	83/02/01 01:02:03 wega
+ 	mr2
+ 	comment
+ 
+     1.1	83/01/01 00:00:00 wega
+ 	date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+file 644 s as given
+file 644 s.h as given
+== e-and-m (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=1
+ -- stderr
+ ERROR: e not allowed with m (ge3)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== e-and-m (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=1
+ -- stderr
+ ERROR: e not allowed with m (ge3)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== e-and-n (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=1
+ -- stderr
+ ERROR: e not allowed with n (ge23)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== e-and-n (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=1
+ -- stderr
+ ERROR: e not allowed with n (ge23)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== edit (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+host 7: exit=0
+ 1.2 1.3 wega 89/01/05 05:40:00
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== edit (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+host 7: exit=0
+ 1.2 1.3 zeus 89/01/05 02:40:00
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== edit-flags (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -e -g -r1 s.f
+ Clock may be set wrong! (co11)
+ ERROR [s.f]: release 1 < 2 (floor) (co15)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r2 s.f
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r4 s.f
+ Clock may be set wrong! (co11)
+ ERROR [s.f]: release 4 > 3 (ceiling) (co16)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r1 s.l
+ Clock may be set wrong! (co11)
+ ERROR [s.l]: release `1' locked against editing (co23)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r2 s.l
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r3 s.l
+ Clock may be set wrong! (co11)
+ ERROR [s.l]: release `3' locked against editing (co23)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g s.a
+ Clock may be set wrong! (co11)
+ ERROR [s.a]: SCCS file locked against editing (co23)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g s.u
+ Clock may be set wrong! (co11)
+ ERROR [s.u]: not authorized to make deltas (co14)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g s.g
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g s.o
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `1.1 1.2 joe 83/01/01 00:00:00' (ge18)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g s.j
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `1.1 1.2 joe 83/01/01 00:00:00' (ge18)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g s.b
+ Clock may be set wrong! (co11)
+ ERROR [s.b]: bad p-file format (co17)
+ 2.2
+ = 1
+ $ cat p.o p.j p.b
+ 1.1 1.2 joe 83/01/01 00:00:00
+ 2.2 2.3 wega 89/01/05 05:40:00
+ 1.1 1.2 joe 83/01/01 00:00:00
+ 2.2 2.3 wega 89/01/05 05:40:00
+ 1.1 1.2 averyverylongname 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/get s.i
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.i]: no id keywords (cm6)
+ 1 lines
+ = 1
+ $ /usr/bin/get -k s.i
+ Clock may be set wrong! (co11)
+ 2.2
+ 1 lines
+ = 0
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.f as given
+file 644 s.g as given
+file 644 s.i as given
+file 644 s.j as given
+file 644 s.l as given
+file 644 s.o as given
+file 644 s.u as given
+== edit-flags (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -e -g -r1 s.f
+ Clock may be set wrong! (co11)
+ ERROR [s.f]: release 1 < 2 (floor) (co15)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r2 s.f
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r4 s.f
+ Clock may be set wrong! (co11)
+ ERROR [s.f]: release 4 > 3 (ceiling) (co16)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r1 s.l
+ Clock may be set wrong! (co11)
+ ERROR [s.l]: release `1' locked against editing (co23)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r2 s.l
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r3 s.l
+ Clock may be set wrong! (co11)
+ ERROR [s.l]: release `3' locked against editing (co23)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g s.a
+ Clock may be set wrong! (co11)
+ ERROR [s.a]: SCCS file locked against editing (co23)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g s.u
+ Clock may be set wrong! (co11)
+ ERROR [s.u]: not authorized to make deltas (co14)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g s.g
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g s.o
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `1.1 1.2 joe 83/01/01 00:00:00' (ge18)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g s.j
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `1.1 1.2 joe 83/01/01 00:00:00' (ge18)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g s.b
+ Clock may be set wrong! (co11)
+ ERROR [s.b]: bad p-file format (co17)
+ 2.2
+ = 1
+ $ cat p.o p.j p.b
+ 1.1 1.2 joe 83/01/01 00:00:00
+ 2.2 2.3 zeus 89/01/05 02:40:00
+ 1.1 1.2 joe 83/01/01 00:00:00
+ 2.2 2.3 zeus 89/01/05 02:40:00
+ 1.1 1.2 averyverylongname 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/get s.i
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.i]: no id keywords (cm6)
+ 1 lines
+ = 1
+ $ /usr/bin/get -k s.i
+ Clock may be set wrong! (co11)
+ 2.2
+ 1 lines
+ = 0
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.f as given
+file 644 s.g as given
+file 644 s.i as given
+file 644 s.j as given
+file 644 s.l as given
+file 644 s.o as given
+file 644 s.u as given
+== edit-sids (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -e -g  s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r1.1 s.h
+ Clock may be set wrong! (co11)
+ 1.1
+ new delta 1.1.2.1
+ = 0
+ $ /usr/bin/get -e -g -r1.2 -b s.h
+ Clock may be set wrong! (co11)
+ 1.2
+ new delta 1.2.1.1
+ = 0
+ $ /usr/bin/get -e -g -r2.2 -b s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge17)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r3 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge17)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r1 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge17)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r1.1.1 s.h
+ Clock may be set wrong! (co11)
+ 1.1.1.1
+ new delta 1.1.1.2
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1.1 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.1.1.1 -b s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.1 -t s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -c8301 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge17)
+ 1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.2 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge17)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r1.1 -i1.2 -x1.1.1.1 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge17)
+ Included:
+ 1.2
+ Excluded:
+ 1.1.1.1
+ 1.1
+ = 1
+ $ /usr/bin/get -e -g  s.f
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r1.1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ 1.1
+ new delta 1.1.2.1
+ = 0
+ $ /usr/bin/get -e -g -r1.2 -b s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ 1.2
+ new delta 1.2.1.1
+ = 0
+ $ /usr/bin/get -e -g -r2.2 -b s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ 2.2
+ new delta 2.2.1.1
+ = 0
+ $ /usr/bin/get -e -g -r3 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ 2.2
+ new delta 3.1
+ = 0
+ $ /usr/bin/get -e -g -r1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 wega 89/01/05 05:40:00' (ge18)
+ 1.2
+ new delta 1.2.2.1
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 wega 89/01/05 05:40:00' (ge18)
+ 1.1.1.1
+ new delta 1.1.1.2
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1.1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00' (ge18)
+ 1.1.1.1
+ new delta 1.1.3.1
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1.1 -b s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 wega 89/01/05 05:40:00' (ge18)
+ 1.1.1.1
+ new delta 1.1.4.1
+ = 0
+ $ /usr/bin/get -e -g -r1.1 -t s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.4.1 wega 89/01/05 05:40:00' (ge18)
+ 1.1.1.1
+ new delta 1.1.5.1
+ = 0
+ $ /usr/bin/get -e -g -c8301 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.4.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.5.1 wega 89/01/05 05:40:00' (ge18)
+ 1.1
+ new delta 1.1.6.1
+ = 0
+ $ /usr/bin/get -e -g -r1.2 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.4.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.5.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.6.1 wega 89/01/05 05:40:00' (ge18)
+ 1.2
+ new delta 1.2.3.1
+ = 0
+ $ /usr/bin/get -e -g -r1.1 -i1.2 -x1.1.1.1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.4.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.5.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.6.1 wega 89/01/05 05:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.3.1 wega 89/01/05 05:40:00' (ge18)
+ Included:
+ 1.2
+ Excluded:
+ 1.1.1.1
+ 1.1
+ new delta 1.1.7.1
+ = 0
+ $ /usr/bin/get -e -g  s.n
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r1.1 s.n
+ Clock may be set wrong! (co11)
+ 1.1
+ new delta 1.1.2.1
+ = 0
+ $ /usr/bin/get -e -g -r1.2 -b s.n
+ Clock may be set wrong! (co11)
+ 1.2
+ new delta 1.2.1.1
+ = 0
+ $ /usr/bin/get -e -g -r2.2 -b s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge17)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r3 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `2.2 2.3 wega 89/01/05 05:40:00' (ge17)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r1 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge17)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r1.1.1 s.n
+ Clock may be set wrong! (co11)
+ 1.1.1.1
+ new delta 1.1.1.2
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1.1 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.1.1.1 -b s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.1 -t s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -c8301 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge17)
+ 1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.2 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.2 1.2.1.1 wega 89/01/05 05:40:00' (ge17)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r1.1 -i1.2 -x1.1.1.1 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1 1.1.2.1 wega 89/01/05 05:40:00' (ge17)
+ Included:
+ 1.2
+ Excluded:
+ 1.1.1.1
+ 1.1
+ = 1
+ $ cat p.h p.f p.n
+ 2.2 2.3 wega 89/01/05 05:40:00
+ 1.1 1.1.2.1 wega 89/01/05 05:40:00
+ 1.2 1.2.1.1 wega 89/01/05 05:40:00
+ 1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00
+ 2.2 2.3 wega 89/01/05 05:40:00
+ 1.1 1.1.2.1 wega 89/01/05 05:40:00
+ 1.2 1.2.1.1 wega 89/01/05 05:40:00
+ 2.2 2.2.1.1 wega 89/01/05 05:40:00
+ 2.2 3.1 wega 89/01/05 05:40:00
+ 1.2 1.2.2.1 wega 89/01/05 05:40:00
+ 1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00
+ 1.1.1.1 1.1.3.1 wega 89/01/05 05:40:00
+ 1.1.1.1 1.1.4.1 wega 89/01/05 05:40:00
+ 1.1.1.1 1.1.5.1 wega 89/01/05 05:40:00
+ 1.1 1.1.6.1 wega 89/01/05 05:40:00
+ 1.2 1.2.3.1 wega 89/01/05 05:40:00
+ 1.1 1.1.7.1 wega 89/01/05 05:40:00 -i1.2 -x1.1.1.1
+ 2.2 2.3 wega 89/01/05 05:40:00
+ 1.1 1.1.2.1 wega 89/01/05 05:40:00
+ 1.2 1.2.1.1 wega 89/01/05 05:40:00
+ 1.1.1.1 1.1.1.2 wega 89/01/05 05:40:00
+ = 0
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+file 644 s.n as given
+== edit-sids (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -e -g  s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r1.1 s.h
+ Clock may be set wrong! (co11)
+ 1.1
+ new delta 1.1.2.1
+ = 0
+ $ /usr/bin/get -e -g -r1.2 -b s.h
+ Clock may be set wrong! (co11)
+ 1.2
+ new delta 1.2.1.1
+ = 0
+ $ /usr/bin/get -e -g -r2.2 -b s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge17)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r3 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge17)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r1 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge17)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r1.1.1 s.h
+ Clock may be set wrong! (co11)
+ 1.1.1.1
+ new delta 1.1.1.2
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1.1 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.1.1.1 -b s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.1 -t s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -c8301 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge17)
+ 1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.2 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge17)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r1.1 -i1.2 -x1.1.1.1 s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge17)
+ Included:
+ 1.2
+ Excluded:
+ 1.1.1.1
+ 1.1
+ = 1
+ $ /usr/bin/get -e -g  s.f
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r1.1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ 1.1
+ new delta 1.1.2.1
+ = 0
+ $ /usr/bin/get -e -g -r1.2 -b s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ 1.2
+ new delta 1.2.1.1
+ = 0
+ $ /usr/bin/get -e -g -r2.2 -b s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ 2.2
+ new delta 2.2.1.1
+ = 0
+ $ /usr/bin/get -e -g -r3 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ 2.2
+ new delta 3.1
+ = 0
+ $ /usr/bin/get -e -g -r1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 zeus 89/01/05 02:40:00' (ge18)
+ 1.2
+ new delta 1.2.2.1
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 zeus 89/01/05 02:40:00' (ge18)
+ 1.1.1.1
+ new delta 1.1.1.2
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1.1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00' (ge18)
+ 1.1.1.1
+ new delta 1.1.3.1
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1.1 -b s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 zeus 89/01/05 02:40:00' (ge18)
+ 1.1.1.1
+ new delta 1.1.4.1
+ = 0
+ $ /usr/bin/get -e -g -r1.1 -t s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.4.1 zeus 89/01/05 02:40:00' (ge18)
+ 1.1.1.1
+ new delta 1.1.5.1
+ = 0
+ $ /usr/bin/get -e -g -c8301 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.4.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.5.1 zeus 89/01/05 02:40:00' (ge18)
+ 1.1
+ new delta 1.1.6.1
+ = 0
+ $ /usr/bin/get -e -g -r1.2 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.4.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.5.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.6.1 zeus 89/01/05 02:40:00' (ge18)
+ 1.2
+ new delta 1.2.3.1
+ = 0
+ $ /usr/bin/get -e -g -r1.1 -i1.2 -x1.1.1.1 s.f
+ Clock may be set wrong! (co11)
+ WARNING: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 2.2.1.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `2.2 3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.2.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.3.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.4.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1.1.1 1.1.5.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.1 1.1.6.1 zeus 89/01/05 02:40:00' (ge18)
+ WARNING: being edited: `1.2 1.2.3.1 zeus 89/01/05 02:40:00' (ge18)
+ Included:
+ 1.2
+ Excluded:
+ 1.1.1.1
+ 1.1
+ new delta 1.1.7.1
+ = 0
+ $ /usr/bin/get -e -g  s.n
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ = 0
+ $ /usr/bin/get -e -g -r1.1 s.n
+ Clock may be set wrong! (co11)
+ 1.1
+ new delta 1.1.2.1
+ = 0
+ $ /usr/bin/get -e -g -r1.2 -b s.n
+ Clock may be set wrong! (co11)
+ 1.2
+ new delta 1.2.1.1
+ = 0
+ $ /usr/bin/get -e -g -r2.2 -b s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge17)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r3 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `2.2 2.3 zeus 89/01/05 02:40:00' (ge17)
+ 2.2
+ = 1
+ $ /usr/bin/get -e -g -r1 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge17)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r1.1.1 s.n
+ Clock may be set wrong! (co11)
+ 1.1.1.1
+ new delta 1.1.1.2
+ = 0
+ $ /usr/bin/get -e -g -r1.1.1.1 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.1.1.1 -b s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.1 -t s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge17)
+ 1.1.1.1
+ = 1
+ $ /usr/bin/get -e -g -c8301 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge17)
+ 1.1
+ = 1
+ $ /usr/bin/get -e -g -r1.2 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.2 1.2.1.1 zeus 89/01/05 02:40:00' (ge17)
+ 1.2
+ = 1
+ $ /usr/bin/get -e -g -r1.1 -i1.2 -x1.1.1.1 s.n
+ Clock may be set wrong! (co11)
+ ERROR [s.n]: being edited: `1.1 1.1.2.1 zeus 89/01/05 02:40:00' (ge17)
+ Included:
+ 1.2
+ Excluded:
+ 1.1.1.1
+ 1.1
+ = 1
+ $ cat p.h p.f p.n
+ 2.2 2.3 zeus 89/01/05 02:40:00
+ 1.1 1.1.2.1 zeus 89/01/05 02:40:00
+ 1.2 1.2.1.1 zeus 89/01/05 02:40:00
+ 1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00
+ 2.2 2.3 zeus 89/01/05 02:40:00
+ 1.1 1.1.2.1 zeus 89/01/05 02:40:00
+ 1.2 1.2.1.1 zeus 89/01/05 02:40:00
+ 2.2 2.2.1.1 zeus 89/01/05 02:40:00
+ 2.2 3.1 zeus 89/01/05 02:40:00
+ 1.2 1.2.2.1 zeus 89/01/05 02:40:00
+ 1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00
+ 1.1.1.1 1.1.3.1 zeus 89/01/05 02:40:00
+ 1.1.1.1 1.1.4.1 zeus 89/01/05 02:40:00
+ 1.1.1.1 1.1.5.1 zeus 89/01/05 02:40:00
+ 1.1 1.1.6.1 zeus 89/01/05 02:40:00
+ 1.2 1.2.3.1 zeus 89/01/05 02:40:00
+ 1.1 1.1.7.1 zeus 89/01/05 02:40:00 -i1.2 -x1.1.1.1
+ 2.2 2.3 zeus 89/01/05 02:40:00
+ 1.1 1.1.2.1 zeus 89/01/05 02:40:00
+ 1.2 1.2.1.1 zeus 89/01/05 02:40:00
+ 1.1.1.1 1.1.1.2 zeus 89/01/05 02:40:00
+ = 0
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+file 644 s.n as given
+== edited (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/get: exit=1
+ -- stderr
+ ERROR [s.a]: writable `a' exists (ge4)
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== edited (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 3 lines
+step 7 /usr/bin/get: exit=1
+ -- stderr
+ ERROR [s.a]: writable `a' exists (ge4)
+file 644 a
+ one
+ TWO
+ three
+file 644 p.a
+ 1.2 1.3 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== errors
+host 0: exit=0
+step 1 sh: exit=0
+step 2 /usr/bin/get: exit=1
+ -- stderr
+ ERROR: User ID not in password file (cm9)
+step 3 /usr/bin/get: exit=0
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ -- stderr
+ Clock may be set wrong! (co11)
+ 2.2
+ 5 lines
+file 644 s as given
+file 644 s.h as given
+file 644 z.h
+ 100
+== full
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ No id keywords (cm7)
+ 80 lines
+ = 0
+ $ /usr/bin/get -e s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ 80 lines
+ = 0
+file 644 h
+ a line of this file that is written
+\ 27 lines more, as the 1 above over and over
+ a line of this f
+\ no newline
+file 644 p.h empty
+file 644 s as given
+file 644 s.h as given
+file 444 z.h empty
+== g-and-l (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+host 7: exit=0
+     1.2	89/01/05 05:40:00 wega
+ 	second
+ 
+     1.1	89/01/05 05:40:00 wega
+ 	date and time created 89/01/05 05:40:00 by wega
+ 
+file 444 l.a
+     1.2	89/01/05 05:40:00 wega
+ 	second
+ 
+     1.1	89/01/05 05:40:00 wega
+ 	date and time created 89/01/05 05:40:00 by wega
+ 
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== g-and-l (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+host 7: exit=0
+     1.2	89/01/05 02:40:00 zeus
+ 	second
+ 
+     1.1	89/01/05 02:40:00 zeus
+ 	date and time created 89/01/05 02:40:00 by zeus
+ 
+file 444 l.a
+     1.2	89/01/05 02:40:00 zeus
+ 	second
+ 
+     1.1	89/01/05 02:40:00 zeus
+ 	date and time created 89/01/05 02:40:00 by zeus
+ 
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== get (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ 3 lines
+ -- stderr
+ No id keywords (cm7)
+host 7: exit=0
+ one
+ TWO
+ three
+file 444 a
+ one
+ TWO
+ three
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== get (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ 3 lines
+ -- stderr
+ No id keywords (cm7)
+host 7: exit=0
+ one
+ TWO
+ three
+file 444 a
+ one
+ TWO
+ three
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== keywords (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/admin: exit=0
+host 3: exit=0
+step 4 /usr/bin/get: exit=0
+ a 1.1 @(#)a	1.1 @(#)
+ -- stderr
+ 1.1
+ 1 lines
+file 444 s.a
+~\x01h08171
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ %M% %I% %W% %Z%
+~\x01E 1
+== keywords (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/admin: exit=0
+host 3: exit=0
+step 4 /usr/bin/get: exit=0
+ a 1.1 @(#)a	1.1 @(#)
+ -- stderr
+ 1.1
+ 1 lines
+file 444 s.a
+~\x01h08235
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ %M% %I% %W% %Z%
+~\x01E 1
+== keywords-all (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -p s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.h]: curdir failed (ge20)
+ h||2|2|0|0|89/01/05|1/5/89|05:40:00|83/06/07|6/7/83|08:09:10|@(#)||@(#)h	2.2|2.2
+ = 1
+ $ /usr/bin/get -p -r1.1.1.1 s.h
+ Clock may be set wrong! (co11)
+ 1.1.1.1
+ ERROR [s.h]: curdir failed (ge20)
+ h||1|1|1|1|89/01/05|1/5/89|05:40:00|83/03/01|3/1/83|12:00:00|@(#)||@(#)h	1.1.1.1|1.1.1.1
+ = 1
+ $ /usr/bin/get -p s.f
+ Clock may be set wrong! (co11)
+ 2.1
+ modul|sect|typ|@(#)modul	2.1|@(#)typ modul 2.1@(#)
+ 1 lines
+ = 0
+ $ /usr/bin/get -p d/s.k
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [d/s.k]: curdir failed (ge20)
+ = 1
+d 755 d
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+file 644 d/s.k as given
+== keywords-all (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -p s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.h]: curdir failed (ge20)
+ h||2|2|0|0|89/01/05|1/5/89|02:40:00|83/06/07|6/7/83|08:09:10|@(#)||@(#)h	2.2|2.2
+ = 1
+ $ /usr/bin/get -p -r1.1.1.1 s.h
+ Clock may be set wrong! (co11)
+ 1.1.1.1
+ ERROR [s.h]: curdir failed (ge20)
+ h||1|1|1|1|89/01/05|1/5/89|02:40:00|83/03/01|3/1/83|12:00:00|@(#)||@(#)h	1.1.1.1|1.1.1.1
+ = 1
+ $ /usr/bin/get -p s.f
+ Clock may be set wrong! (co11)
+ 2.1
+ modul|sect|typ|@(#)modul	2.1|@(#)typ modul 2.1@(#)
+ 1 lines
+ = 0
+ $ /usr/bin/get -p d/s.k
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [d/s.k]: curdir failed (ge20)
+ = 1
+d 755 d
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+file 644 d/s.k as given
+== l-file
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -p -lp -i1.1.1.1 -x2.1 s.h
+ Clock may be set wrong! (co11)
+ Included:
+ 1.1.1.1
+ Excluded:
+ 2.1
+ 2.2
+     2.2	83/06/07 08:09:10 wega
+ 	mr6
+ 	sixth
+ 	second line
+ 
+ **X 2.1	83/05/06 10:11:12 joe
+ 	mr5
+ 	mr5b
+ 	fifth
+ 
+ 
+   I 1.1.1.1	83/03/01 12:00:00 joe
+ 	comment
+ 
+     1.2	83/02/01 01:02:03 wega
+ 	mr2
+ 	comment
+ 
+     1.1	83/01/01 00:00:00 wega
+ 	date and time created 83/01/01 00:00:00 by wega
+ 
+ one
+ branch line
+ TWO
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+ $ /usr/bin/get -p -lp -r2.1 s.h
+ Clock may be set wrong! (co11)
+ 2.1
+ **  2.2	83/06/07 08:09:10 wega
+ 	mr6
+ 	sixth
+ 	second line
+ 
+     2.1	83/05/06 10:11:12 joe
+ 	mr5
+ 	mr5b
+ 	fifth
+ 
+ 
+   I 1.1.1.1	83/03/01 12:00:00 joe
+ 	comment
+ 
+     1.2	83/02/01 01:02:03 wega
+ 	mr2
+ 	comment
+ 
+     1.1	83/01/01 00:00:00 wega
+ 	date and time created 83/01/01 00:00:00 by wega
+ 
+ one
+ branch line
+ TWO
+ five
+ h 2.1 line
+ last
+ 6 lines
+ = 0
+ $ /usr/bin/get -p -lp -g s.h
+ Clock may be set wrong! (co11)
+ 2.2
+     2.2	83/06/07 08:09:10 wega
+ 	mr6
+ 	sixth
+ 	second line
+ 
+     2.1	83/05/06 10:11:12 joe
+ 	mr5
+ 	mr5b
+ 	fifth
+ 
+ 
+ **X 1.1.1.1	83/03/01 12:00:00 joe
+ 	comment
+ 
+     1.2	83/02/01 01:02:03 wega
+ 	mr2
+ 	comment
+ 
+     1.1	83/01/01 00:00:00 wega
+ 	date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+ $ /usr/bin/get -p -lp -c830401 s.h
+ Clock may be set wrong! (co11)
+ 1.2
+ **C 2.2	83/06/07 08:09:10 wega
+ 	mr6
+ 	sixth
+ 	second line
+ 
+ **C 2.1	83/05/06 10:11:12 joe
+ 	mr5
+ 	mr5b
+ 	fifth
+ 
+ 
+ **  1.1.1.1	83/03/01 12:00:00 joe
+ 	comment
+ 
+     1.2	83/02/01 01:02:03 wega
+ 	mr2
+ 	comment
+ 
+     1.1	83/01/01 00:00:00 wega
+ 	date and time created 83/01/01 00:00:00 by wega
+ 
+ one
+ TWO
+ h 1.2 line
+ last
+ 4 lines
+ = 0
+ $ /usr/bin/get -l -i1.1.1.1 -x1.2 s.h
+ Clock may be set wrong! (co11)
+ Included:
+ 1.1.1.1
+ Excluded:
+ 1.2
+ 2.2
+ Inex conflict begins at line 4 (co25)
+ Inex conflict ends at line 5 (co26)
+ 6 lines
+ = 0
+ $ cat l.h h
+     2.2	83/06/07 08:09:10 wega
+ 	mr6
+ 	sixth
+ 	second line
+ 
+     2.1	83/05/06 10:11:12 joe
+ 	mr5
+ 	mr5b
+ 	fifth
+ 
+ 
+   I 1.1.1.1	83/03/01 12:00:00 joe
+ 	comment
+ 
+ * X 1.2	83/02/01 01:02:03 wega
+ 	mr2
+ 	comment
+ 
+     1.1	83/01/01 00:00:00 wega
+ 	date and time created 83/01/01 00:00:00 by wega
+ 
+ one
+ branch line
+ two
+ five
+ h 2.2 line
+ six
+ = 0
+file 444 h
+ one
+ branch line
+ two
+ five
+ h 2.2 line
+ six
+file 444 l.h
+     2.2	83/06/07 08:09:10 wega
+ 	mr6
+ 	sixth
+ 	second line
+ 
+     2.1	83/05/06 10:11:12 joe
+ 	mr5
+ 	mr5b
+ 	fifth
+ 
+ 
+   I 1.1.1.1	83/03/01 12:00:00 joe
+ 	comment
+ 
+ * X 1.2	83/02/01 01:02:03 wega
+ 	mr2
+ 	comment
+ 
+     1.1	83/01/01 00:00:00 wega
+ 	date and time created 83/01/01 00:00:00 by wega
+ 
+file 644 s as given
+file 644 s.h as given
+== lines (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ 3 lines
+ -- stderr
+ No id keywords (cm7)
+host 7: exit=0
+     1.2	89/01/05 05:40:00 wega
+ 	second
+ 
+     1.1	89/01/05 05:40:00 wega
+ 	date and time created 89/01/05 05:40:00 by wega
+ 
+file 444 a
+ one
+ TWO
+ three
+file 444 l.a
+     1.2	89/01/05 05:40:00 wega
+ 	second
+ 
+     1.1	89/01/05 05:40:00 wega
+ 	date and time created 89/01/05 05:40:00 by wega
+ 
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== lines (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ 1.2
+ 3 lines
+ -- stderr
+ No id keywords (cm7)
+host 7: exit=0
+     1.2	89/01/05 02:40:00 zeus
+ 	second
+ 
+     1.1	89/01/05 02:40:00 zeus
+ 	date and time created 89/01/05 02:40:00 by zeus
+ 
+file 444 a
+ one
+ TWO
+ three
+file 444 l.a
+     1.2	89/01/05 02:40:00 zeus
+ 	second
+ 
+     1.1	89/01/05 02:40:00 zeus
+ 	date and time created 89/01/05 02:40:00 by zeus
+ 
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== lists
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -p -i1.1.1.1 -r1.2 s.h
+ Clock may be set wrong! (co11)
+ Included:
+ 1.1.1.1
+ 1.2
+ one
+ branch line
+ TWO
+ h 1.2 line
+ last
+ 5 lines
+ = 0
+ $ /usr/bin/get -p -x1.2 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 1.2
+ 2.2
+ Inex conflict begins at line 3 (co25)
+ Inex conflict ends at line 4 (co26)
+ one
+ two
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+ $ /usr/bin/get -p -x1.2 -r2.1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 1.2
+ 2.1
+ Inex conflict begins at line 4 (co25)
+ Inex conflict ends at line 5 (co26)
+ one
+ branch line
+ two
+ five
+ h 2.1 line
+ last
+ 6 lines
+ = 0
+ $ /usr/bin/get -p -x1.1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 1.1
+ 2.2
+ Inex conflict begins at line 1 (co25)
+ TWO
+ five
+ six
+ 3 lines
+ No id keywords (cm7)
+ = 0
+ $ /usr/bin/get -p -i1.1-1.2 -r1.1.1.1 s.h
+ Clock may be set wrong! (co11)
+ Included:
+ 1.1
+ 1.2
+ 1.1.1.1
+ one
+ branch line
+ TWO
+ h 1.1.1.1 line
+ last
+ 5 lines
+ = 0
+ $ /usr/bin/get -p -x1.1.1.1-1.1.1.3 -r1.1.1.1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 1.1.1.1
+ 1.1.1.1
+ one
+ two
+ h 1.1.1.1 line
+ last
+ 4 lines
+ = 0
+ $ /usr/bin/get -p -x1.1.1 -r2.1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 2.1
+ one
+ branch line
+ TWO
+ five
+ h 2.1 line
+ last
+ 6 lines
+ = 0
+ $ /usr/bin/get -p -x1-2 -r1.1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 2.1
+ 2.2
+ 1.1
+ one
+ two
+ h 1.1 line
+ last
+ 4 lines
+ = 0
+ $ /usr/bin/get -p -x1.1-2.2 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 1.1
+ 1.2
+ 2.1
+ 2.2
+ 2.2
+ 0 lines
+ No id keywords (cm7)
+ = 0
+ $ /usr/bin/get -p -x2.2-1.1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ ERROR [s.h]: bad range (co12)
+ = 1
+ $ /usr/bin/get -p -x1.1.1.1-1.2 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ ERROR [s.h]: bad range (co12)
+ = 1
+ $ /usr/bin/get -p -i1.2 -r2.1 s.h
+ Clock may be set wrong! (co11)
+ Included:
+ 1.2
+ 2.1
+ one
+ branch line
+ TWO
+ five
+ h 2.1 line
+ last
+ 6 lines
+ = 0
+ $ /usr/bin/get -p -x1.2,1.1.1.1 -r2.1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 1.2
+ 1.1.1.1
+ 2.1
+ Inex conflict begins at line 3 (co25)
+ Inex conflict ends at line 4 (co26)
+ one
+ two
+ five
+ h 2.1 line
+ last
+ 5 lines
+ = 0
+ $ /usr/bin/get -p -i1.2,1.2 -r1.1 s.h
+ Clock may be set wrong! (co11)
+ Included:
+ 1.2
+ 1.2
+ ERROR [s.h]: 1.2 already included (ge9)
+ = 1
+ $ /usr/bin/get -p -x1.2,1.2 -r2.1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 1.2
+ 1.2
+ ERROR [s.h]: 1.2 already excluded (ge10)
+ = 1
+ $ /usr/bin/get -p -iq s.h
+ Clock may be set wrong! (co11)
+ Included:
+ ERROR [s.h]: delta list syntax (co13)
+ = 1
+ $ /usr/bin/get -p -x1..1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ ERROR [s.h]: delta list syntax (co13)
+ = 1
+ $ /usr/bin/get -p -i1.2. s.h
+ Clock may be set wrong! (co11)
+ Included:
+ 1.2
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+ $ /usr/bin/get -p -i0.1 s.h
+ Clock may be set wrong! (co11)
+ Included:
+ ERROR [s.h]: delta list syntax (co13)
+ = 1
+ $ /usr/bin/get -p -i s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+ $ /usr/bin/get -p -x s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+ $ /usr/bin/get -p -i9.9 s.h
+ Clock may be set wrong! (co11)
+ Included:
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+ $ /usr/bin/get -p -x1.2-9.9 -r2.1 s.h
+ Clock may be set wrong! (co11)
+ Excluded:
+ 1.2
+ 2.1
+ 2.2
+ 2.1
+ one
+ two
+ h 2.1 line
+ last
+ 4 lines
+ = 0
+file 644 s as given
+file 644 s.h as given
+== module (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ a	1.1	one
+ a	1.2	TWO
+ a	1.2	three
+ -- stderr
+ 1.2
+ 3 lines
+ No id keywords (cm7)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== module (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ a	1.1	one
+ a	1.2	TWO
+ a	1.2	three
+ -- stderr
+ 1.2
+ 3 lines
+ No id keywords (cm7)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== no-file
+host 0: exit=0
+step 1 /usr/bin/get: exit=1
+ -- stderr
+ ERROR: missing file arg (cm3)
+file 644 a as given
+== no-keywords (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/admin: exit=0
+host 3: exit=0
+step 4 /usr/bin/get: exit=0
+ %M% %I%
+ -- stderr
+ 1.1
+ 1 lines
+file 444 s.a
+~\x01h07782
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ %M% %I%
+~\x01E 1
+== no-keywords (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/admin: exit=0
+host 3: exit=0
+step 4 /usr/bin/get: exit=0
+ %M% %I%
+ -- stderr
+ 1.1
+ 1 lines
+file 444 s.a
+~\x01h07846
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ %M% %I%
+~\x01E 1
+== nonexistent (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=1
+ -- stderr
+ ERROR [s.a]: nonexistent sid (ge5)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== nonexistent (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=1
+ -- stderr
+ ERROR [s.a]: nonexistent sid (ge5)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== options
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -z s.h
+ ERROR: unknown key letter (cm1)
+ = 1
+ $ /usr/bin/get -p1 s.h
+ ERROR: value after p arg (cm8)
+ = 1
+ $ /usr/bin/get -e1 s.h
+ ERROR: value after e arg (cm8)
+ = 1
+ $ /usr/bin/get -p -p s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/get -m -p s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ 1.1	one
+ 1.2	TWO
+ 2.1	five
+ 1.1	h 2.2 line
+ 2.2	six
+ 5 lines
+ = 0
+ $ /usr/bin/get -n -p s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ h	one
+ h	TWO
+ h	five
+ h	h 2.2 line
+ h	six
+ 5 lines
+ = 0
+ $ /usr/bin/get -m -n -s -p s.h
+ h	1.1	one
+ h	1.2	TWO
+ h	2.1	five
+ h	1.1	h 2.2 line
+ h	2.2	six
+ = 0
+ $ /usr/bin/get -e -m s.h
+ ERROR: e not allowed with m (ge3)
+ = 1
+ $ /usr/bin/get -p s.h d
+ 
+ s.h:
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ 
+ d/s.g:
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ g 2.2 line
+ six
+ 5 lines
+ 
+ d/s.h:
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+ $ /usr/bin/get -p nofile s.h
+ ERROR [nofile]: not an SCCS file (co1)
+ 
+ s.h:
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 1
+ $ echo s.h | /usr/bin/get -p -
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ = 0
+ -- stderr
+ 
+ s.h:
+ Clock may be set wrong! (co11)
+ 2.2
+ 5 lines
+d 755 d
+file 644 s as given
+file 644 s.h as given
+file 644 d/s.g as given
+file 644 d/s.h as given
+== path (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+host 2: exit=0
+step 3 /usr/bin/get: exit=1
+ -- stderr
+ 1.1
+ ERROR [s.a]: curdir failed (ge20)
+step 4 sh: exit=0
+ /tmp/s.zz s.zz
+ /tmp/zzd/s.b s.b
+ /tmp/s.zz tmp/s.zz
+ -- stderr
+ 1.1
+ 1 lines
+\ 4 lines more, as the 2 above over and over
+file 444 s.a
+~\x01h07782
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ %P% %F%
+~\x01E 1
+== path (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+host 2: exit=0
+step 3 /usr/bin/get: exit=1
+ -- stderr
+ 1.1
+ ERROR [s.a]: curdir failed (ge20)
+step 4 sh: exit=0
+ /tmp/s.zz s.zz
+ /tmp/zzd/s.b s.b
+ /tmp/s.zz tmp/s.zz
+ -- stderr
+ 1.1
+ 1 lines
+\ 4 lines more, as the 2 above over and over
+file 444 s.a
+~\x01h07846
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ %P% %F%
+~\x01E 1
+== print (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ one
+ TWO
+ three
+ -- stderr
+ 1.2
+ 3 lines
+ No id keywords (cm7)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== print (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ one
+ TWO
+ three
+ -- stderr
+ 1.2
+ 3 lines
+ No id keywords (cm7)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== read-only
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+ $ /usr/bin/get s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.h]: directory `.' unwritable (ut2)
+ = 1
+ $ /usr/bin/get -l s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ ERROR [s.h]: directory `.' unwritable (ut2)
+ = 1
+ $ /usr/bin/get -e s.h
+ ERROR [s.h]: cannot create lock file (cm4)
+ = 1
+the case directory has the mode 555
+host 3: exit=0
+file 644 s as given
+file 644 s.h as given
+== rsid (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ one
+ two
+ -- stderr
+ 1.1
+ 2 lines
+ No id keywords (cm7)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== rsid (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ one
+ two
+ -- stderr
+ 1.1
+ 2 lines
+ No id keywords (cm7)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== sids
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -p -s -r1 s.h
+ one
+ TWO
+ h 1.2 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -r2 s.h
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ = 0
+ $ /usr/bin/get -p -s -r3 s.h
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ = 0
+ $ /usr/bin/get -p -s -r1.1 s.h
+ one
+ two
+ h 1.1 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -r1.1.1 s.h
+ one
+ branch line
+ two
+ h 1.1.1.1 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -r1.1.1.1 s.h
+ one
+ branch line
+ two
+ h 1.1.1.1 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -r1.1.2 s.h
+ ERROR [s.h]: nonexistent sid (ge5)
+ = 1
+ $ /usr/bin/get -p -s -r1.1 -t s.h
+ one
+ branch line
+ two
+ h 1.1.1.1 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -r1 -t s.h
+ one
+ branch line
+ two
+ h 1.1.1.1 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -t s.h
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ = 0
+ $ /usr/bin/get -p -s -r1.3 s.h
+ ERROR [s.h]: nonexistent sid (ge5)
+ = 1
+ $ /usr/bin/get -p -s -r s.h
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ = 0
+ $ /usr/bin/get -p -s -a3 s.h
+ one
+ branch line
+ two
+ h 1.1.1.1 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -a3 -r1 s.h
+ one
+ branch line
+ two
+ h 1.1.1.1 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -a3 -r2 s.h
+ one
+ branch line
+ two
+ h 1.1.1.1 line
+ last
+ = 0
+ $ /usr/bin/get -p -s -a4 s.h
+ ERROR [s.h]: format error at line 36 (co4)
+ = 1
+ $ /usr/bin/get -p -s -a7 s.h
+ ERROR [s.h]: serial number too large (ge19)
+ = 1
+ $ /usr/bin/get -p -s -a s.h
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ = 0
+ $ /usr/bin/get -p -s -r0.1 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/get -p -s -r1.0.1 s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/get -p -s -rx s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/get -p -s -r10000 s.h
+ ERROR: r out of range (ge22)
+ = 1
+ $ /usr/bin/get -p s.f
+ Clock may be set wrong! (co11)
+ 2.1
+ one
+ branch line
+ TWO
+ five
+ modul 2.1 line
+ last
+ 6 lines
+ = 0
+ $ /usr/bin/get -p -r2 s.f
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ modul 2.2 line
+ six
+ 5 lines
+ = 0
+file 644 s as given
+file 644 s.f as given
+file 644 s.h as given
+== silent (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ one
+ TWO
+ three
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== silent (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/get: exit=0
+ one
+ TWO
+ three
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== writable (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+host 6: exit=0
+step 7 /usr/bin/get: exit=1
+ -- stderr
+ ERROR [s.a]: writable `a' exists (ge4)
+file 644 a empty
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== writable (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+host 6: exit=0
+step 7 /usr/bin/get: exit=1
+ -- stderr
+ ERROR [s.a]: writable `a' exists (ge4)
+file 644 a empty
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1

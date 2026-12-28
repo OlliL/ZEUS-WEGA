@@ -1,0 +1,94 @@
+== interrupt
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/halt: exit=0
+ HALT PROCEDURE STARTED AT Thu Jan  5 05:40:00 EST 1989
+ Current logged in users:
+ me       console Jan  5 05:40
+ bob      tty2    Jan  5 05:40
+ -- stderr
+ cannot open /dev/console
+host 3: exit=0
+ saved
+ motd utmp 
+\ no newline
+file 644 t2
+~\x07\x07\x07Broadcast Message ...
+ 
+ 	System is coming down.  Thirty seconds to forced log-off.
+--- the tree (layer) ---
+file 664 /etc/motd
+ saved
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== no-saved-motd
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/halt: exit=0
+ HALT PROCEDURE STARTED AT Thu Jan  5 05:40:00 EST 1989
+ Current logged in users:
+ me       console Jan  5 05:40
+ bob      tty2    Jan  5 05:40
+ HALT PROCEDURE COMPLETED AT 
+ Thu Jan  5 05:40:00 EST 1989
+ Now terminating all processes
+ -- stderr
+ cannot open /dev/console
+host 3: exit=0
+ motd-same
+file 644 motd.before as /etc/motd
+file 644 t2
+~\x07\x07\x07Broadcast Message ...
+ 
+ 	System is coming down.  Thirty seconds to forced log-off.
+--- the tree (layer) ---
+file 664 /etc/motd as /etc/motd
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== run
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/halt: exit=0
+ HALT PROCEDURE STARTED AT Thu Jan  5 05:40:00 EST 1989
+ Current logged in users:
+ me       console Jan  5 05:40
+ bob      tty2    Jan  5 05:40
+ HALT PROCEDURE COMPLETED AT 
+ Thu Jan  5 05:40:00 EST 1989
+ Now terminating all processes
+ -- stderr
+ cannot open /dev/console
+host 3: exit=0
+ ^G^G^GBroadcast Message ...
+ 
+ 	System is coming down.  Thirty seconds to forced log-off.
+ saved
+ motd utmp 
+\ no newline
+file 644 t2
+~\x07\x07\x07Broadcast Message ...
+ 
+ 	System is coming down.  Thirty seconds to forced log-off.
+--- the tree (layer) ---
+file 664 /etc/motd
+ saved
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== user
+host 0: exit=0
+step 1 /etc/halt: exit=1
+ -- stderr
+ /etc/halt: /etc/halt: cannot execute
+file 644 t2 empty
+--- the tree (layer) ---
+file 664 /etc/motd as /etc/motd
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.

@@ -13,6 +13,11 @@ WEGA_SRC = main.c sys.c sout.c fs.c mount.c sig.c proc.c dev.c devsw.c drv_md.c 
 z8k-emu: z8k.c epu.c fpe_gen.c $(WEGA_SRC) z8k.h z8k_int.h wega.h host.h dev.h
 	$(CC) $(CFLAGS) -o $@ z8k.c epu.c $(WEGA_SRC)
 
+# the emulator of host/tools/nativebuild.sh: writing a program that runs is an error (txtbsy.c); not in z8k-emu, whose bytes are in the
+# keys of the corpora
+z8k-emu-native: z8k-emu txtbsy.c
+	$(CC) $(CFLAGS) -DTXTBSY -o $@ z8k.c epu.c $(WEGA_SRC) txtbsy.c
+
 # devtab_gen.c is checked in (the /dev of the machine); regenerate after changing devtab.wega
 devtab:
 	{ echo '/* generated from devtab.wega by make devtab: the /dev of WEGA 3.1 (dev.c) */'; \
@@ -25,6 +30,6 @@ fpe:
 	python3 fpe2c.py ../../src/wega/uts/conf/fpe.s > fpe_gen.c
 
 clean:
-	rm -f z8k-emu *.o
+	rm -f z8k-emu z8k-emu-native *.o
 
 .PHONY: all clean fpe devtab

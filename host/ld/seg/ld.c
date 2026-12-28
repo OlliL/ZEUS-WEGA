@@ -580,7 +580,7 @@ void load1arg(char *p)
 		while (ranlib_scan())
 			;
 		*libp = -1;
-		if (libp == (int32_t *)&liblist[2044])
+		if (libp == (int32_t *)&liblist[4092])
 			error(2, "internal error: liblist overrun");
 		libp++;
 		break;
@@ -602,7 +602,7 @@ int16_t load_header(int32_t p)
 	dseek(&text, p, 0x1c);
 	if (text.size <= 0) {
 		*libp = -1;
-		if (libp == (int32_t *)&liblist[2044])
+		if (libp == (int32_t *)&liblist[4092])
 			error(2, "internal error: liblist overrun");
 		libp++;
 		return 0;
@@ -616,7 +616,7 @@ int16_t load_header(int32_t p)
 	if (magic == 0xe707 || magic == 0xe711 || magic == 0xe607 || magic == 0xe611) {
 		if (load1(1, p + 13)) {
 			*libp = p;
-			if (libp == (int32_t *)&liblist[2044])
+			if (libp == (int32_t *)&liblist[4092])
 				error(2, "internal error: liblist overrun");
 			libp++;
 		}
@@ -1039,7 +1039,7 @@ whole:
 		lp = libp;
 		goto test1;
 body1:
-		if (lp == (int32_t *)&liblist[2044])
+		if (lp == (int32_t *)&liblist[4092])
 			goto end1;
 		dseek(&text, *lp, 26);
 		mget(raw, 26);
@@ -1050,7 +1050,7 @@ test1:
 		if (*lp != -1)
 			goto body1;
 end1:
-		if (lp == (int32_t *)&liblist[2044])
+		if (lp == (int32_t *)&liblist[4092])
 			error(2, "internal error: liblist overrun");
 		lp++;
 		libp = lp;

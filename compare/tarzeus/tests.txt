@@ -227,6 +227,8 @@ expect: output contains 'e/g'
 # man: a full path name is kept in the archive (only listed here: x would write into the tree)
 -- case
 machine: user 0 0
+host: mkdir -p $Z8K_OVERLAY/etc && cp $CORPUS_OBJECTS/etc/group $Z8K_OVERLAY/etc/group
+host: touch -d '1988-03-04 05:06:07 UTC' $Z8K_OVERLAY/etc/group
 step: tar cf a.tar /etc/group
 step: tar tf a.tar
 expect: output is '/etc/group\n'

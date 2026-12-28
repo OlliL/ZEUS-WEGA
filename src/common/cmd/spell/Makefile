@@ -1,7 +1,7 @@
 # spell: the spelling checker of System III (usr/src/cmd/spell), so far the data of /usr/dict: the hash tables of the word lists, made as
 # System III's spell.mk makes them: spellin makes hlist from list, hlista from hlist and american + local, hlistb from hlist and
 # british + local, hstop from stop (spellin is a program of the WEGA system that make runs itself: RUN is "wrun" under the emulator, empty
-# on WEGA; the spellin built below, byte-identical with /usr/bin/spellin). The word lists are those of System III, changed until the tables of the WEGA root come out (the tables are bit sets, the
+# on WEGA; the spellin built below). The word lists are those of System III, changed until the tables of the WEGA root come out (the tables are bit sets, the
 # model of the hash found the words in them):
 #   list      System III's without "network", with Zilog and motwork: the /usr/dict/words of ZEUS
 #   local     the 16 words of System III's local that the tables have
@@ -11,13 +11,12 @@
 # WEGA has German words in /usr/dict/words and in hlista: words.wega, and local.wega (17 words more of System III's local, and network);
 # a file NAME.VARIANT is only of that system, without words.VARIANT /usr/dict/words is the list. spellhist is copied.
 #
-# spellprog: /usr/lib/spell (spell.c 1.1 07/23/82) from V7's spell.c (unix-history-archive V7/usr/src/cmd/spell), ccv0 with the old cas order (-:a-H),
-# libc-v1.a (07/82), the old crt0.
+# spellprog: /usr/lib/spell (spell.c 1.1 07/23/82) from V7's spell.c (unix-history-archive V7/usr/src/cmd/spell) (07/82).
 #
 #   make install PREFIX=dir    install below dir/usr/dict and dir/usr/lib/spell
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -28,56 +27,40 @@ CPPFLAGS = $(INC)
 VDEF = -DWEGA
 SHELL = /bin/sh
 
-CC = ccvw
-CCV0 = ccv0
-CAS = casvw
-LD = ldvw
+CC = cc
+LD = ld
 STRIP = strip
-CFLAGS = -O -I../../../../old/head/oldv7
-# the symbols in the order of the PLZ assembler (the old cas -H, old/OLDCC.md D17); make shipped: empty
-PLZ = -:a-H
-LIBC = ../../../../old/lib/libc-v1.a
-CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
-CRT0MODE =
-# make shipped: SPLIT=-i (separate I and D): the larger shipped libc leaves too little stack under the hash table
-# (bss) of 52 KB, printf of -x ran into it (Memory fault)
-SPLIT =
+CFLAGS = -O
+LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
+# SPLIT=-i (separate I and D): the libc of the system would leave too little stack under the hash table
+# (bss) of 52 KB, printf of -x would run into it (Memory fault)
+SPLIT = -i
 PREFIX = /
 
 all: hlista hlistb hstop spellprog spellin spellout
 
-spellprog: crt0.o spell.o $(LIBC)
-	$(LD) $(SPLIT) -e start -o $@ crt0.o spell.o $(LIBC)
+spellprog: spell.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ $(CRT0) spell.o $(LIBC)
 
 spell.o: spell.c spell.h
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) spell.c
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh spell > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+	$(CC) $(CFLAGS) -c $(INC) spell.c
 
 # spellin, spellout: /usr/bin/spellin, /usr/bin/spellout (07/82): System III's sources without the version strings
-# notusedVER, notusedVRS (not in the originals) and with the WEGA sccsid, ccv0, libc-v1.a, the old crt0 of each
-spellin: crt0-spellin.o spellin.o $(LIBC)
-	$(LD) $(SPLIT) -e start -o $@ crt0-spellin.o spellin.o $(LIBC)
+# notusedVER, notusedVRS (not in the originals) and with the WEGA sccsid
+spellin: spellin.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ $(CRT0) spellin.o $(LIBC)
 spellin.o: spellin.c spell.h
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) spellin.c
-spellout: crt0-spout.o spellout.o $(LIBC)
-	$(LD) $(SPLIT) -e start -o $@ crt0-spout.o spellout.o $(LIBC)
+	$(CC) $(CFLAGS) -c $(INC) spellin.c
+spellout: spellout.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ $(CRT0) spellout.o $(LIBC)
 spellout.o: spellout.c spell.h
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) spellout.c
-crt0-spellin.s crt0-spout.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
-crt0-spellin.o crt0-spout.o: crt0-spellin.s crt0-spout.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+	$(CC) $(CFLAGS) -c $(INC) spellout.c
 
 hlist: spellin list
 	$(RUN) ./spellin < list > hlist
 hlista: hlist american local vdef
-	cat american local `ls *.$(VARIANT) 2>/dev/null` | $(RUN) ./spellin hlist > hlista
+	if [ $(VARIANT) = wega ]; then f="local.wega words.wega" ; else f= ; fi ; cat american local $$f | $(RUN) ./spellin hlist > hlista
 hlistb: hlist british local
 	cat british local | $(RUN) ./spellin hlist > hlistb
 hstop: spellin stop
@@ -93,11 +76,11 @@ install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	for f in spellin spellout ; do cp $$f $(PREFIX)/usr/bin/$$f ; $(STRIP) $(PREFIX)/usr/bin/$$f ; chmod 751 $(PREFIX)/usr/bin/$$f ; done
 
-# make shipped: LIBC=/lib/libc.a, the library of the guest
+# the library of the system
 /lib/libc.a:
 
 clean:
-	rm -f spellin spellout spellin.o spellout.o crt0-spellin.s crt0-spellin.o crt0-spout.s crt0-spout.o hlist hlista hlistb hstop spellprog spell.o crt0.s crt0.o
+	rm -f spellin spellout spellin.o spellout.o hlist hlista hlistb hstop spellprog spell.o
 
 .PHONY: all install clean
 

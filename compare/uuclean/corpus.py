@@ -1,4 +1,4 @@
-"""Corpus of uuclean (host/recon/corpusrun.py): the original /usr/lib/uucp/uuclean of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+"""Corpus of uuclean (host/recon/corpusrun.py): /usr/lib/uucp/uuclean (src/common/cmd/uucp: the sources of
 System III with the changes of ZEUS, the shipped cc), on the cases of compare/uuclean/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'uuclean'
 ORIG = 'usr/lib/uucp/uuclean'
 PROG = 'uuclean'
-CANDIDATES = {'wega': 'src/common/cmd/uucp/uuclean'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 ROOT_WRITES = ['usr/spool/mail/']	# -m

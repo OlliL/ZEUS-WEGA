@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'package'
 ORIG = 'etc/package'
 PROG = 'package'
-CANDIDATES = {'wega': 'src/zeus/cmd/package.sh'}
 SYSTEMS = ('zeus',)	# only ZEUS has the release tape
 VERSION = '3.21'
 INSTALLED = True

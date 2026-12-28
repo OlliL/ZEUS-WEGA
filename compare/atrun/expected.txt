@@ -1,0 +1,74 @@
+== bad-mode (wega)
+host 0: exit=0
+step 1 /usr/lib/atrun: exit=0
+ -- stderr
+ atrun: Cannot execute at file, bad magic number.
+--- the tree (layer) ---
+file 644 /usr/spool/at/lasttimedone
+ 0540
+== bad-mode (zeus)
+host 0: exit=0
+step 1 /usr/lib/atrun: exit=0
+ -- stderr
+ atrun: Cannot execute at file, bad magic number.
+--- the tree (layer) ---
+file 644 /usr/spool/at/lasttimedone
+ 0240
+== due-sh (wega)
+host 0: exit=0
+step 1 /usr/lib/atrun: exit=0
+--- the tree (layer) ---
+file 644 /usr/spool/at/lasttimedone
+ 0540
+== due-sh (zeus)
+host 0: exit=0
+step 1 /usr/lib/atrun: exit=0
+--- the tree (layer) ---
+file 644 /usr/spool/at/lasttimedone
+ 0240
+== empty (wega)
+step 0 /usr/lib/atrun: exit=0
+--- the tree (layer) ---
+file 644 /usr/spool/at/lasttimedone
+ 0540
+== empty (zeus)
+step 0 /usr/lib/atrun: exit=0
+--- the tree (layer) ---
+file 644 /usr/spool/at/lasttimedone
+ 0240
+== future (wega)
+host 0: exit=0
+step 1 /usr/lib/atrun: exit=0
+--- the tree (layer) ---
+file 440 /usr/spool/at/99.365.2359.99
+ echo hi
+file 644 /usr/spool/at/lasttimedone
+ 0540
+== future (zeus)
+host 0: exit=0
+step 1 /usr/lib/atrun: exit=0
+--- the tree (layer) ---
+file 440 /usr/spool/at/99.365.2359.99
+ echo hi
+file 644 /usr/spool/at/lasttimedone
+ 0240
+== other-names (wega)
+host 0: exit=0
+step 1 /usr/lib/atrun: exit=0
+--- the tree (layer) ---
+file 644 /usr/spool/at/80.abc
+ x
+\ no newline
+file 644 /usr/spool/at/junk as /usr/spool/at/80.abc
+file 644 /usr/spool/at/lasttimedone
+ 0540
+== other-names (zeus)
+host 0: exit=0
+step 1 /usr/lib/atrun: exit=0
+--- the tree (layer) ---
+file 644 /usr/spool/at/80.abc
+ x
+\ no newline
+file 644 /usr/spool/at/junk as /usr/spool/at/80.abc
+file 644 /usr/spool/at/lasttimedone
+ 0240

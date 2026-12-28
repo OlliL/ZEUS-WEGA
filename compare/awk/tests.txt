@@ -108,7 +108,6 @@ step: awk -f nofile t.in
 x
 -- case
 step: awk
-fixed: output ' record number 3.496018e-310\n' ''
 
 == x-re
 # b.c, lex: regular expressions, classes, escapes, operators
@@ -315,7 +314,6 @@ step: awk -f p10 t.in
 step: awk -f p11 t.in
 step: awk -f p12 t.in
 step: awk -f p13 t.in
-fixed: output 'step 8 awk: exit=0\nalpha 3 4.5 x\nbeta -7 0 y\ngamma 12 1e3 z\n\ndelta 0 abc alpha\na.b+c (x) [y] $5\n' 'step 8 awk: exit=2\n-- stderr\nawk: regular expression too long\n\n'
 
 == x-arith
 # arith, incrdecr, assign, uminus, relop, boolop of every kind of value

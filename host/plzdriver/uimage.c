@@ -674,11 +674,7 @@ void setsects(void)
 		sects[bsssec] = &bsect;
 	if (segflag) {
 		stkmod = nsyms;
-#ifdef SHIPPED
 		putsym(7, "_stkseg", (char)'`', 0L, (char)0);
-#else
-		putsym(7, "_stkseg", (char)'`', 0, 0);
-#endif
 	}
 }
 

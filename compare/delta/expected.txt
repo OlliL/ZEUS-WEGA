@@ -1,0 +1,3678 @@
+== broken (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ == s.a
+ ERROR [s.a]: format error at line 21 (co4)
+ == s.b
+ ERROR [s.b]: format error at line 15 (co4)
+ == s.c
+ ERROR [s.c]: format error at line 44 (co4)
+ == s.d
+ ERROR [s.d]: premature eof (co5)
+ == s.e
+ ERROR [s.e]: corrupted file (co6)
+ == s.f
+ ERROR [s.f]: format error at line 1 (co4)
+ == s.g
+ ERROR [s.g]: premature eof (co5)
+ == s.h
+ ERROR [s.h]: premature eof (co5)
+ == s.i
+ ERROR [s.i]: premature eof (co5)
+ == s.j
+ ERROR [s.j]: format error at line 15 (co4)
+ == s.k
+ ERROR [s.k]: format error at line 11 (co4)
+ == s.l
+ ERROR [s.l]: format error at line 35 (co4)
+ == s.n
+ ERROR [s.n]: format error at line 49 (co4)
+ == s.o
+ ERROR [s.o]: format error at line 49 (co4)
+ == s.p
+ ERROR [s.p]: format error at line 11 (co4)
+ == s.q
+ No id keywords (cm7)
+ 2.3
+ 4 inserted
+ 3 deleted
+ 1 unchanged
+ == s.r
+ ERROR [s.r]: format error at line 3 (co4)
+ == s.s
+ ERROR [s.s]: format error at line 10 (co4)
+ -- stderr
+ s: one: not found
+ s: TWO: not found
+ s: five: not found
+ s: h: not found
+ s: six: not found
+file 644 a as given
+file 644 b as given
+file 644 c as given
+file 644 d as given
+file 644 e as given
+file 644 f as given
+file 644 g as given
+file 644 h as given
+file 644 i as given
+file 644 j as given
+file 644 k as given
+file 644 l as given
+file 644 m as given
+file 644 n as given
+file 644 o as given
+file 644 p as given
+file 644 p.a as given
+file 644 p.b as given
+file 644 p.c as given
+file 644 p.d as given
+file 644 p.e as given
+file 644 p.f as given
+file 644 p.g as given
+file 644 p.h as given
+file 644 p.i as given
+file 644 p.j as given
+file 644 p.k as given
+file 644 p.l as given
+file 644 p.m as given
+file 644 p.n as given
+file 644 p.o as given
+file 644 p.p as given
+file 644 p.r as given
+file 644 p.s as given
+file 644 r as given
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.d as given
+file 644 s.e as given
+file 644 s.f as given
+file 644 s.g as given
+file 644 s.h as given
+file 644 s.i as given
+file 644 s.j as given
+file 644 s.k as given
+file 644 s.l as given
+file 644 s.m as given
+file 644 s.n as given
+file 644 s.o as given
+file 644 s.p as given
+file 644 s.q
+~\x01h42539
+~\x01s 00004/00003/00001
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01w
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 7
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 7
+~\x01I 7
+ TWO
+ five
+ h 2.2 line
+ six
+~\x01E 7
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.r as given
+file 644 s.s as given
+== broken (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ == s.a
+ ERROR [s.a]: login name or SID specified not in p-file (de2)
+ == s.b
+ ERROR [s.b]: login name or SID specified not in p-file (de2)
+ == s.c
+ ERROR [s.c]: login name or SID specified not in p-file (de2)
+ == s.d
+ ERROR [s.d]: login name or SID specified not in p-file (de2)
+ == s.e
+ ERROR [s.e]: login name or SID specified not in p-file (de2)
+ == s.f
+ ERROR [s.f]: format error at line 1 (co4)
+ == s.g
+ ERROR [s.g]: premature eof (co5)
+ == s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ == s.i
+ ERROR [s.i]: login name or SID specified not in p-file (de2)
+ == s.j
+ ERROR [s.j]: login name or SID specified not in p-file (de2)
+ == s.k
+ ERROR [s.k]: login name or SID specified not in p-file (de2)
+ == s.l
+ ERROR [s.l]: login name or SID specified not in p-file (de2)
+ == s.n
+ ERROR [s.n]: login name or SID specified not in p-file (de2)
+ == s.o
+ ERROR [s.o]: login name or SID specified not in p-file (de2)
+ == s.p
+ ERROR [s.p]: login name or SID specified not in p-file (de2)
+ == s.q
+ ERROR [s.q]: login name or SID specified not in p-file (de2)
+ == s.r
+ ERROR [s.r]: login name or SID specified not in p-file (de2)
+ == s.s
+ ERROR [s.s]: login name or SID specified not in p-file (de2)
+ -- stderr
+ s: one: not found
+ s: TWO: not found
+ s: five: not found
+ s: h: not found
+ s: six: not found
+file 644 a as given
+file 644 b as given
+file 644 c as given
+file 644 d as given
+file 644 e as given
+file 644 f as given
+file 644 g as given
+file 644 h as given
+file 644 i as given
+file 644 j as given
+file 644 k as given
+file 644 l as given
+file 644 m as given
+file 644 n as given
+file 644 o as given
+file 644 p as given
+file 644 p.a as given
+file 644 p.b as given
+file 644 p.c as given
+file 644 p.d as given
+file 644 p.e as given
+file 644 p.f as given
+file 644 p.g as given
+file 644 p.h as given
+file 644 p.i as given
+file 644 p.j as given
+file 644 p.k as given
+file 644 p.l as given
+file 644 p.m as given
+file 644 p.n as given
+file 644 p.o as given
+file 644 p.p as given
+file 644 p.q as given
+file 644 p.r as given
+file 644 p.s as given
+file 644 q as given
+file 644 r as given
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.d as given
+file 644 s.e as given
+file 644 s.f as given
+file 644 s.g as given
+file 644 s.h as given
+file 644 s.i as given
+file 644 s.j as given
+file 644 s.k as given
+file 644 s.l as given
+file 644 s.m as given
+file 644 s.n as given
+file 644 s.o as given
+file 644 s.p as given
+file 644 s.q as given
+file 644 s.r as given
+file 644 s.s as given
+== delta (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== delta (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== diffs (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2c2
+ < two
+ ---
+ > three
+ 1 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 444 s.a
+~\x01h12554
+~\x01s 00001/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c p
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ three
+~\x01E 2
+~\x01E 1
+== diffs (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2c2
+ < two
+ ---
+ > three
+ 1 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 444 s.a
+~\x01h12650
+~\x01s 00001/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c p
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ three
+~\x01E 2
+~\x01E 1
+== flags (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.a s.b s.c s.e s.u
+ ERROR [s.a]: release 2 < 3 (floor) (co15)
+ ERROR [s.b]: release 2 > 1 (ceiling) (co16)
+ ERROR [s.c]: release `2' locked against editing (co23)
+ ERROR [s.e]: release `2' locked against editing (co23)
+ ERROR [s.u]: not authorized to make deltas (co14)
+ = 1
+file 644 a as given
+file 644 b as given
+file 644 c as given
+file 644 e as given
+file 644 p.a as given
+file 644 p.b as given
+file 644 p.c as given
+file 644 p.e as given
+file 644 p.u as given
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.e as given
+file 644 s.u as given
+file 644 u as given
+== flags (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.a s.b s.c s.e s.u
+ ERROR [s.a]: login name or SID specified not in p-file (de2)
+ ERROR [s.b]: login name or SID specified not in p-file (de2)
+ ERROR [s.c]: login name or SID specified not in p-file (de2)
+ ERROR [s.e]: login name or SID specified not in p-file (de2)
+ ERROR [s.u]: login name or SID specified not in p-file (de2)
+ = 1
+file 644 a as given
+file 644 b as given
+file 644 c as given
+file 644 e as given
+file 644 p.a as given
+file 644 p.b as given
+file 644 p.c as given
+file 644 p.e as given
+file 644 p.u as given
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.e as given
+file 644 s.u as given
+file 644 u as given
+== full (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ d_file: No space left on device
+\ 65 lines more, as the 1 above over and over
+ No id keywords (cm7)
+ 2.3
+ 1 inserted
+ 14 deleted
+ 66 unchanged
+ = 0
+ s
+ s.h
+file 644 s as given
+file 644 s.h
+~\x01h33332
+~\x01s 00001/00014/00066
+  this file that is written
+ a line of this file that is written
+\ 10 lines more, as the 1 above over and over
+~\x01E 1
+== full (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ h
+ p.h
+ s
+ s.h
+file 644 h as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+== keep (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 1 inserted
+ 2 deleted
+ 0 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 644 a
+ x
+file 444 s.a
+~\x01h12146
+~\x01s 00001/00002/00000
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c x
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01D 2
+ one
+ two
+~\x01E 2
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+== keep (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 1 inserted
+ 2 deleted
+ 0 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 644 a
+ x
+file 444 s.a
+~\x01h12242
+~\x01s 00001/00002/00000
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c x
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01D 2
+ one
+ two
+~\x01E 2
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+== lists (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -e -i1.1.1.1 -r1.2 s.a
+ Clock may be set wrong! (co11)
+ Included:
+ 1.1.1.1
+ 1.2
+ new delta 1.2.1.1
+ 5 lines
+ = 0
+ $ cat p.a
+ 1.2 1.2.1.1 wega 89/01/05 05:40:00 -i1.1.1.1
+ = 0
+ $ /usr/bin/delta -yx s.a
+ ERROR [s.a]: delta list syntax (co13)
+ = 1
+ $ sed 6q s.a
+~\x01h36820
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+ = 0
+ $ /usr/bin/get -e -x2.1 s.b
+ Clock may be set wrong! (co11)
+ Excluded:
+ 2.1
+ 2.2
+ new delta 2.3
+ 4 lines
+ = 0
+ $ cat p.b
+ 2.2 2.3 wega 89/01/05 05:40:00 -x2.1
+ = 0
+ $ /usr/bin/delta -yx s.b
+ ERROR [s.b]: delta list syntax (co13)
+ = 1
+ $ sed 6q s.b
+~\x01h36820
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+ = 0
+ $ /usr/bin/get -e -i1.1.1.1 -x1.2 s.c
+ Clock may be set wrong! (co11)
+ Included:
+ 1.1.1.1
+ Excluded:
+ 1.2
+ 2.2
+ new delta 2.3
+ Inex conflict begins at line 4 (co25)
+ Inex conflict ends at line 5 (co26)
+ 6 lines
+ = 0
+ $ cat p.c
+ 2.2 2.3 wega 89/01/05 05:40:00 -i1.1.1.1 -x1.2
+ = 0
+ $ /usr/bin/delta -yx s.c
+ ERROR [s.c]: delta list syntax (co13)
+ = 1
+ $ sed 6q s.c
+~\x01h36820
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+ = 0
+ $ /usr/bin/get -e s.d
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ 5 lines
+ = 0
+ $ /usr/bin/delta -g1.1.1.1 -yx s.d
+ 2.3
+ 0 inserted
+ 0 deleted
+ 5 unchanged
+ = 0
+ $ sed 6q s.d
+~\x01h40182
+~\x01s 00000/00000/00005
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01g
+~\x01c x
+~\x01e
+ = 0
+file 644 a
+ one
+ branch line
+ TWO
+ %M% %I% line
+ last
+file 644 b
+ one
+ TWO
+ %M% %I% line
+ six
+file 644 c
+ one
+ branch line
+ two
+ five
+ %M% %I% line
+ six
+file 644 p.a
+ 1.2 1.2.1.1 wega 89/01/05 05:40:00 -i1.1.1.1
+file 644 p.b
+ 2.2 2.3 wega 89/01/05 05:40:00 -x2.1
+file 644 p.c
+ 2.2 2.3 wega 89/01/05 05:40:00 -i1.1.1.1 -x1.2
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.d
+~\x01h40182
+~\x01s 00000/00000/00005
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01g
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== lists (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/get -e -i1.1.1.1 -r1.2 s.a
+ Clock may be set wrong! (co11)
+ Included:
+ 1.1.1.1
+ 1.2
+ new delta 1.2.1.1
+ 5 lines
+ = 0
+ $ cat p.a
+ 1.2 1.2.1.1 zeus 89/01/05 02:40:00 -i1.1.1.1
+ = 0
+ $ /usr/bin/delta -yx s.a
+ ERROR [s.a]: delta list syntax (co13)
+ = 1
+ $ sed 6q s.a
+~\x01h36820
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+ = 0
+ $ /usr/bin/get -e -x2.1 s.b
+ Clock may be set wrong! (co11)
+ Excluded:
+ 2.1
+ 2.2
+ new delta 2.3
+ 4 lines
+ = 0
+ $ cat p.b
+ 2.2 2.3 zeus 89/01/05 02:40:00 -x2.1
+ = 0
+ $ /usr/bin/delta -yx s.b
+ ERROR [s.b]: delta list syntax (co13)
+ = 1
+ $ sed 6q s.b
+~\x01h36820
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+ = 0
+ $ /usr/bin/get -e -i1.1.1.1 -x1.2 s.c
+ Clock may be set wrong! (co11)
+ Included:
+ 1.1.1.1
+ Excluded:
+ 1.2
+ 2.2
+ new delta 2.3
+ Inex conflict begins at line 4 (co25)
+ Inex conflict ends at line 5 (co26)
+ 6 lines
+ = 0
+ $ cat p.c
+ 2.2 2.3 zeus 89/01/05 02:40:00 -i1.1.1.1 -x1.2
+ = 0
+ $ /usr/bin/delta -yx s.c
+ ERROR [s.c]: delta list syntax (co13)
+ = 1
+ $ sed 6q s.c
+~\x01h36820
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+ = 0
+ $ /usr/bin/get -e s.d
+ Clock may be set wrong! (co11)
+ 2.2
+ new delta 2.3
+ 5 lines
+ = 0
+ $ /usr/bin/delta -g1.1.1.1 -yx s.d
+ 2.3
+ 0 inserted
+ 0 deleted
+ 5 unchanged
+ = 0
+ $ sed 6q s.d
+~\x01h40214
+~\x01s 00000/00000/00005
+~\x01d D 2.3 89/01/05 02:40:00 zeus 7 6
+~\x01g
+~\x01c x
+~\x01e
+ = 0
+file 644 a
+ one
+ branch line
+ TWO
+ %M% %I% line
+ last
+file 644 b
+ one
+ TWO
+ %M% %I% line
+ six
+file 644 c
+ one
+ branch line
+ two
+ five
+ %M% %I% line
+ six
+file 644 p.a
+ 1.2 1.2.1.1 zeus 89/01/05 02:40:00 -i1.1.1.1
+file 644 p.b
+ 2.2 2.3 zeus 89/01/05 02:40:00 -x2.1
+file 644 p.c
+ 2.2 2.3 zeus 89/01/05 02:40:00 -i1.1.1.1 -x1.2
+file 644 s as given
+file 644 s.a as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.d
+~\x01h40214
+~\x01s 00000/00000/00005
+~\x01d D 2.3 89/01/05 02:40:00 zeus 7 6
+~\x01g
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== lock
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: cannot create lock file (cm4)
+ = 1
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: cannot create lock file (cm4)
+ = 1
+file 644 h as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+== locked-after (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 1 lines
+host 4: exit=0
+step 5 /usr/bin/admin: exit=0
+step 6 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: release `1' locked against editing (co23)
+step 7 /usr/bin/admin: exit=0
+step 8 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: SCCS file locked against editing (co23)
+step 9 /usr/bin/admin: exit=0
+step 10 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: release 1 < 2 (floor) (co15)
+step 11 /usr/bin/admin: exit=0
+step 12 /usr/bin/get: exit=1
+ -- stderr
+ 1.1
+ ERROR [s.a]: being edited: `1.1 1.2 wega 89/01/05 05:40:00' (ge17)
+file 644 a
+ one
+ x
+file 644 p.a
+ 1.1 1.2 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h07774
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01E 1
+== locked-after (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 1 lines
+host 4: exit=0
+step 5 /usr/bin/admin: exit=0
+step 6 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: release `1' locked against editing (co23)
+step 7 /usr/bin/admin: exit=0
+step 8 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: SCCS file locked against editing (co23)
+step 9 /usr/bin/admin: exit=0
+step 10 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: release 1 < 2 (floor) (co15)
+step 11 /usr/bin/admin: exit=0
+step 12 /usr/bin/get: exit=1
+ -- stderr
+ 1.1
+ ERROR [s.a]: being edited: `1.1 1.2 zeus 89/01/05 02:40:00' (ge17)
+file 644 a
+ one
+ x
+file 644 p.a
+ 1.1 1.2 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h07838
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01E 1
+== mrs (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta s.h < i
+ No id keywords (cm7)
+ 2.3
+ 4 inserted
+ 3 deleted
+ 1 unchanged
+ = 0
+ $ sed 13q s.h
+~\x01h45730
+~\x01s 00004/00003/00001
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01m m1
+~\x01m m2
+~\x01m m3
+~\x01c a comment
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+ = 0
+ $ /usr/bin/delta "-mx y" -yc s.o
+ No id keywords (cm7)
+ 2.3
+ (o) (typ) (x) (y)
+ 4 inserted
+ 3 deleted
+ 1 unchanged
+ = 0
+ $ /usr/bin/delta -mx -yc s.n
+ No id keywords (cm7)
+ 2.3
+ ERROR [s.n]: invalid MRs (de9)
+ = 1
+ $ /usr/bin/delta s.m < /dev/null
+ No id keywords (cm7)
+ 2.3
+ 4 inserted
+ 3 deleted
+ 1 unchanged
+ = 0
+ $ /usr/bin/delta - < l
+ ERROR: standard input specified w/o -y and/or -m keyletter (de16)
+ = 1
+ $ /usr/bin/delta -yx -mm - < l
+ ERROR [s.m]: `m' nonexistent (ut4)
+ = 1
+ $ /usr/bin/delta -m -yc s.n
+ No id keywords (cm7)
+ 2.3
+ ERROR [s.n]: invalid MRs (de9)
+ = 1
+file 644 i as given
+file 644 j as given
+file 644 l as given
+file 644 n as given
+file 755 no as given
+file 755 ok as given
+file 644 p.n as given
+file 644 s as given
+file 644 s.h
+~\x01h45730
+~\x01s 00004/00003/00001
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01m m1
+~\x01m m2
+~\x01m m3
+~\x01c a comment
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f v
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 7
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 7
+~\x01I 7
+ TWO
+ five
+ h 2.2 line
+ six
+~\x01E 7
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.m
+~\x01h42831
+~\x01s 00004/00003/00001
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01m 
+~\x01c 
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f v
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 7
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 7
+~\x01I 7
+ TWO
+ five
+ h 2.2 line
+ six
+~\x01E 7
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.n as given
+file 644 s.o
+~\x01h44215
+~\x01s 00004/00003/00001
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01m x
+~\x01m y
+~\x01c c
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f v ok
+~\x01f t typ
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 7
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 7
+~\x01I 7
+ TWO
+ five
+ h 2.2 line
+ six
+~\x01E 7
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== mrs (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta s.h < i
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ sed 13q s.h
+~\x01h37083
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+ = 0
+ $ /usr/bin/delta "-mx y" -yc s.o
+ ERROR [s.o]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -mx -yc s.n
+ ERROR [s.n]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta s.m < /dev/null
+ ERROR [s.m]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta - < l
+ ERROR: standard input specified w/o -y and/or -m keyletter (de16)
+ = 1
+ $ /usr/bin/delta -yx -mm - < l
+ ERROR [s.m]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -m -yc s.n
+ ERROR [s.n]: login name or SID specified not in p-file (de2)
+ = 1
+file 644 h as given
+file 644 i as given
+file 644 j as given
+file 644 l as given
+file 644 m as given
+file 644 n as given
+file 755 no as given
+file 644 o as given
+file 755 ok as given
+file 644 p.h as given
+file 644 p.m as given
+file 644 p.n as given
+file 644 p.o as given
+file 644 s as given
+file 644 s.h as given
+file 644 s.m as given
+file 644 s.n as given
+file 644 s.o as given
+== mrs-not-allowed (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 /usr/bin/delta: exit=1
+ 1.2
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: MRs not allowed (de8)
+file 644 a as given
+file 644 p.a
+ 1.1 1.2 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== mrs-not-allowed (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 /usr/bin/delta: exit=1
+ 1.2
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: MRs not allowed (de8)
+file 644 a as given
+file 644 p.a
+ 1.1 1.2 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== no-bdiff (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ No id keywords (cm7)
+ 2.3
+ ERROR [s.h]: cannot execute '/usr/bin/bdiff' (de12)
+ = 1
+ $ /usr/bin/delta -yx s.h
+ No id keywords (cm7)
+ 2.3
+ usage: cmp [-l] [-s] file1 file2
+ '/usr/bin/bdiff' failed, re-trying, segmentation = 3000 (de13)
+ usage: cmp [-l] [-s] file1 file2
+ '/usr/bin/bdiff' failed, re-trying, segmentation = 2500 (de13)
+ usage: cmp [-l] [-s] file1 file2
+ '/usr/bin/bdiff' failed, re-trying, segmentation = 2000 (de13)
+ usage: cmp [-l] [-s] file1 file2
+ '/usr/bin/bdiff' failed, re-trying, segmentation = 1500 (de13)
+ usage: cmp [-l] [-s] file1 file2
+ '/usr/bin/bdiff' failed, re-trying, segmentation = 1000 (de13)
+ usage: cmp [-l] [-s] file1 file2
+ '/usr/bin/bdiff' failed, re-trying, segmentation = 500 (de13)
+ usage: cmp [-l] [-s] file1 file2
+ ERROR [s.h]: diff failed (de4)
+ = 1
+ h
+ p.h
+ s
+ s.h
+file 644 h as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+--- the tree (layer) ---
+w /usr/bin/bdiff
+file 751 /usr/bin/bdiff as /bin/cmp
+file 751 /usr/bin/xbdiff as /usr/bin/bdiff
+== no-bdiff (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ h
+ p.h
+ s
+ s.h
+file 644 h as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+--- the tree (layer) ---
+w /usr/bin/bdiff
+file 751 /usr/bin/bdiff as /bin/cmp
+file 751 /usr/bin/xbdiff as /usr/bin/bdiff
+== no-change (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 /usr/bin/delta: exit=0
+ 1.2
+ 0 inserted
+ 0 deleted
+ 2 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 444 s.a
+~\x01h11676
+~\x01s 00000/00000/00002
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c none
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== no-change (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 /usr/bin/delta: exit=0
+ 1.2
+ 0 inserted
+ 0 deleted
+ 2 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 444 s.a
+~\x01h11772
+~\x01s 00000/00000/00002
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c none
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== no-file
+host 0: exit=0
+step 1 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR: missing file arg (cm3)
+file 644 a as given
+== no-process (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 1 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=1
+ 1.2
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: cannot fork, try again (de11)
+file 644 a
+ one
+ x
+file 644 p.a
+ 1.1 1.2 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h07774
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01E 1
+== no-process (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 1 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=1
+ 1.2
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: cannot fork, try again (de11)
+file 644 a
+ one
+ x
+file 644 p.a
+ 1.1 1.2 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h07838
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01E 1
+== not-edited (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: `a' nonexistent (ut4)
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== not-edited (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: `a' nonexistent (ut4)
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== options (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx -n1 s.h
+ ERROR: value after n arg (cm7)
+ = 1
+ $ /usr/bin/delta -yx -n -n s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/delta -yx -rx s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/delta -yx -m1 s.h
+ ERROR [s.h]: `h' nonexistent (ut4)
+ = 1
+ $ /usr/bin/delta -yx -z
+ ERROR: unknown key letter (cm1)
+ = 1
+ $ /usr/bin/delta -yx nofile
+ ERROR [nofile]: not an SCCS file (co1)
+ = 1
+ $ /usr/bin/delta -yx s.i
+ ERROR [s.i]: no id keywords (cm6)
+ = 1
+ $ /usr/bin/delta -yx d
+ ERROR [d/s.a]: `a' nonexistent (ut4)
+ ERROR [d/s.b]: `b' nonexistent (ut4)
+ = 1
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: `h' nonexistent (ut4)
+ = 1
+d 755 d
+file 644 i as given
+file 644 p.i as given
+file 644 s as given
+file 644 s.h as given
+file 644 s.i as given
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/p.a as given
+file 644 d/p.b as given
+file 644 d/s.a as given
+file 644 d/s.b as given
+== options (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx -n1 s.h
+ ERROR: value after n arg (cm7)
+ = 1
+ $ /usr/bin/delta -yx -n -n s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/delta -yx -rx s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/delta -yx -m1 s.h
+ ERROR [s.h]: `h' nonexistent (ut4)
+ = 1
+ $ /usr/bin/delta -yx -z
+ ERROR: unknown key letter (cm1)
+ = 1
+ $ /usr/bin/delta -yx nofile
+ ERROR [nofile]: not an SCCS file (co1)
+ = 1
+ $ /usr/bin/delta -yx s.i
+ ERROR [s.i]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx d
+ ERROR [d/s.a]: `a' nonexistent (ut4)
+ ERROR [d/s.b]: `b' nonexistent (ut4)
+ = 1
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: `h' nonexistent (ut4)
+ = 1
+d 755 d
+file 644 i as given
+file 644 p.i as given
+file 644 s as given
+file 644 s.h as given
+file 644 s.i as given
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/p.a as given
+file 644 d/p.b as given
+file 644 d/s.a as given
+file 644 d/s.b as given
+== pfiles (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: missing -r argument (de1)
+ = 1
+ $ /usr/bin/delta -yx -r s.h
+ ERROR [s.h]: missing -r argument (de1)
+ = 1
+ $ /usr/bin/delta -yx -r2.2 s.h
+ ERROR [s.h]: ambiguous `r' keyletter value (de15)
+ = 1
+ $ /usr/bin/delta -yx -r1.1 s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx -r5.1 s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx -r2.3 s.h
+ No id keywords (cm7)
+ 2.3
+ 4 inserted
+ 3 deleted
+ 1 unchanged
+ = 0
+ $ /usr/bin/delta -yx s.b
+ ERROR [s.b]: invalid sid in p-file (de3)
+ = 1
+ $ /usr/bin/delta -yx s.c
+ ERROR [s.c]: invalid sid in p-file (de3)
+ = 1
+ $ /usr/bin/delta -yx s.d
+ ERROR [s.d]: bad p-file format (co17)
+ = 1
+ $ cat p.h
+ 1.2 2.2 wega 83/01/01 00:00:00
+ 1.1 1.1.2.1 joe 83/01/01 00:00:00
+ = 0
+file 644 b as given
+file 644 c as given
+file 644 d as given
+file 644 p.b as given
+file 644 p.c as given
+file 644 p.d as given
+file 644 p.h
+ 1.2 2.2 wega 83/01/01 00:00:00
+ 1.1 1.1.2.1 joe 83/01/01 00:00:00
+file 644 s as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.d as given
+file 644 s.h
+~\x01h42536
+~\x01s 00004/00003/00001
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 7
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 7
+~\x01I 7
+ TWO
+ five
+ h 2.2 line
+ six
+~\x01E 7
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== pfiles (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx -r s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx -r2.2 s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx -r1.1 s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx -r5.1 s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx -r2.3 s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx s.b
+ ERROR [s.b]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx s.c
+ ERROR [s.c]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx s.d
+ ERROR [s.d]: bad p-file format (co17)
+ = 1
+ $ cat p.h
+ 2.2 2.3 wega 83/01/01 00:00:00
+ 1.2 2.2 wega 83/01/01 00:00:00
+ 1.1 1.1.2.1 joe 83/01/01 00:00:00
+ = 0
+file 644 b as given
+file 644 c as given
+file 644 d as given
+file 644 h as given
+file 644 p.b as given
+file 644 p.c as given
+file 644 p.d as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.b as given
+file 644 s.c as given
+file 644 s.d as given
+file 644 s.h as given
+== ranges (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /bin/sh: exit=0
+step 4 /usr/bin/get: exit=0
+ 2.2
+ new delta 2.3
+ 7 lines
+host 5: exit=0
+step 6 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: bad range (co12)
+step 7 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: bad range (co12)
+step 8 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: bad range (co12)
+step 9 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: delta list syntax (co13)
+step 10 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: delta list syntax (co13)
+step 11 /usr/bin/delta: exit=0
+ 2.3
+ 1 inserted
+ 0 deleted
+ 7 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 12 /usr/bin/get: exit=0
+ Included:
+ 1.2.1.1
+ 1.2.1.2
+ Excluded:
+ 1.3
+ 2.3
+ new delta 2.4
+ Inex conflict begins at line 6 (co25)
+ 9 lines
+host 13: exit=0
+step 14 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: delta list syntax (co13)
+step 15 /bin/cat: exit=0
+~\x01h42469
+~\x01s 00001/00000/00007
+~\x01d D 2.3 89/01/05 05:40:00 wega 9 6
+~\x01g
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.2.1.2 89/01/05 05:40:00 wega 8 7
+~\x01c d 8
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2.1.1 89/01/05 05:40:00 wega 7 2
+~\x01c d 7
+~\x01e
+~\x01s 00001/00000/00006
+~\x01d D 2.2 89/01/05 05:40:00 wega 6 5
+~\x01c d 6
+~\x01e
+~\x01s 00001/00000/00005
+~\x01d D 2.1 89/01/05 05:40:00 wega 5 4
+~\x01c d 5
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.4 89/01/05 05:40:00 wega 4 3
+~\x01c d 4
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.3 89/01/05 05:40:00 wega 3 2
+~\x01c d 3
+~\x01e
+~\x01s 00001/00000/00002
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c d 2
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01I 2
+ zeile 2
+~\x01I 7
+ zeile 7
+~\x01I 8
+ zeile 8
+~\x01E 8
+~\x01E 7
+~\x01I 3
+ zeile 3
+~\x01I 4
+ zeile 4
+~\x01I 5
+ zeile 5
+~\x01I 6
+ zeile 6
+~\x01I 9
+ neu
+~\x01E 9
+~\x01E 6
+~\x01E 5
+~\x01E 4
+~\x01E 3
+~\x01E 2
+~\x01E 1
+file 644 a
+ one
+ two
+ zeile 2
+ zeile 7
+ zeile 8
+ zeile 4
+ zeile 5
+ zeile 6
+ neu
+ neuer
+file 644 mk as given
+file 644 p.a
+ 2.3 2.4 wega 89/01/05 05:40:00 -i1.2.1.1-1.2.1.2 -x1.3
+file 444 s.a
+~\x01h42469
+~\x01s 00001/00000/00007
+~\x01d D 2.3 89/01/05 05:40:00 wega 9 6
+~\x01g
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.2.1.2 89/01/05 05:40:00 wega 8 7
+~\x01c d 8
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2.1.1 89/01/05 05:40:00 wega 7 2
+~\x01c d 7
+~\x01e
+~\x01s 00001/00000/00006
+~\x01d D 2.2 89/01/05 05:40:00 wega 6 5
+~\x01c d 6
+~\x01e
+~\x01s 00001/00000/00005
+~\x01d D 2.1 89/01/05 05:40:00 wega 5 4
+~\x01c d 5
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.4 89/01/05 05:40:00 wega 4 3
+~\x01c d 4
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.3 89/01/05 05:40:00 wega 3 2
+~\x01c d 3
+~\x01e
+~\x01s 00001/00000/00002
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c d 2
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01I 2
+ zeile 2
+~\x01I 7
+ zeile 7
+~\x01I 8
+ zeile 8
+~\x01E 8
+~\x01E 7
+~\x01I 3
+ zeile 3
+~\x01I 4
+ zeile 4
+~\x01I 5
+ zeile 5
+~\x01I 6
+ zeile 6
+~\x01I 9
+ neu
+~\x01E 9
+~\x01E 6
+~\x01E 5
+~\x01E 4
+~\x01E 3
+~\x01E 2
+~\x01E 1
+file 644 v as given
+== ranges (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /bin/sh: exit=0
+step 4 /usr/bin/get: exit=0
+ 2.2
+ new delta 2.3
+ 7 lines
+host 5: exit=0
+step 6 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: bad range (co12)
+step 7 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: bad range (co12)
+step 8 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: bad range (co12)
+step 9 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: delta list syntax (co13)
+step 10 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: delta list syntax (co13)
+step 11 /usr/bin/delta: exit=0
+ 2.3
+ 1 inserted
+ 0 deleted
+ 7 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 12 /usr/bin/get: exit=0
+ Included:
+ 1.2.1.1
+ 1.2.1.2
+ Excluded:
+ 1.3
+ 2.3
+ new delta 2.4
+ Inex conflict begins at line 6 (co25)
+ 9 lines
+host 13: exit=0
+step 14 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: delta list syntax (co13)
+step 15 /bin/cat: exit=0
+~\x01h42789
+~\x01s 00001/00000/00007
+~\x01d D 2.3 89/01/05 02:40:00 zeus 9 6
+~\x01g
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.2.1.2 89/01/05 02:40:00 zeus 8 7
+~\x01c d 8
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2.1.1 89/01/05 02:40:00 zeus 7 2
+~\x01c d 7
+~\x01e
+~\x01s 00001/00000/00006
+~\x01d D 2.2 89/01/05 02:40:00 zeus 6 5
+~\x01c d 6
+~\x01e
+~\x01s 00001/00000/00005
+~\x01d D 2.1 89/01/05 02:40:00 zeus 5 4
+~\x01c d 5
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.4 89/01/05 02:40:00 zeus 4 3
+~\x01c d 4
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.3 89/01/05 02:40:00 zeus 3 2
+~\x01c d 3
+~\x01e
+~\x01s 00001/00000/00002
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c d 2
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01I 2
+ zeile 2
+~\x01I 7
+ zeile 7
+~\x01I 8
+ zeile 8
+~\x01E 8
+~\x01E 7
+~\x01I 3
+ zeile 3
+~\x01I 4
+ zeile 4
+~\x01I 5
+ zeile 5
+~\x01I 6
+ zeile 6
+~\x01I 9
+ neu
+~\x01E 9
+~\x01E 6
+~\x01E 5
+~\x01E 4
+~\x01E 3
+~\x01E 2
+~\x01E 1
+file 644 a
+ one
+ two
+ zeile 2
+ zeile 7
+ zeile 8
+ zeile 4
+ zeile 5
+ zeile 6
+ neu
+ neuer
+file 644 mk as given
+file 644 p.a
+ 2.3 2.4 zeus 89/01/05 02:40:00 -i1.2.1.1-1.2.1.2 -x1.3
+file 444 s.a
+~\x01h42789
+~\x01s 00001/00000/00007
+~\x01d D 2.3 89/01/05 02:40:00 zeus 9 6
+~\x01g
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.2.1.2 89/01/05 02:40:00 zeus 8 7
+~\x01c d 8
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2.1.1 89/01/05 02:40:00 zeus 7 2
+~\x01c d 7
+~\x01e
+~\x01s 00001/00000/00006
+~\x01d D 2.2 89/01/05 02:40:00 zeus 6 5
+~\x01c d 6
+~\x01e
+~\x01s 00001/00000/00005
+~\x01d D 2.1 89/01/05 02:40:00 zeus 5 4
+~\x01c d 5
+~\x01e
+~\x01s 00001/00000/00004
+~\x01d D 1.4 89/01/05 02:40:00 zeus 4 3
+~\x01c d 4
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.3 89/01/05 02:40:00 zeus 3 2
+~\x01c d 3
+~\x01e
+~\x01s 00001/00000/00002
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c d 2
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01I 2
+ zeile 2
+~\x01I 7
+ zeile 7
+~\x01I 8
+ zeile 8
+~\x01E 8
+~\x01E 7
+~\x01I 3
+ zeile 3
+~\x01I 4
+ zeile 4
+~\x01I 5
+ zeile 5
+~\x01I 6
+ zeile 6
+~\x01I 9
+ neu
+~\x01E 9
+~\x01E 6
+~\x01E 5
+~\x01E 4
+~\x01E 3
+~\x01E 2
+~\x01E 1
+file 644 v as given
+== release-null (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ No id keywords (cm7)
+ 6.1
+ 4 inserted
+ 3 deleted
+ 1 unchanged
+ = 0
+~$ sed "/^\x01d D 2.2/q" s.h
+~\x01h55555
+~\x01s 00004/00003/00001
+~\x01d D 6.1 89/01/05 05:40:00 wega 10 9
+~\x01c x
+~\x01e
+~\x01s 00000/00000/00004
+~\x01d D 5.1 89/01/05 05:40:00 wega 9 8
+~\x01c AUTO NULL DELTA
+~\x01e
+~\x01s 00000/00000/00004
+~\x01d D 4.1 89/01/05 05:40:00 wega 8 7
+~\x01c AUTO NULL DELTA
+~\x01e
+~\x01s 00000/00000/00004
+~\x01d D 3.1 89/01/05 05:40:00 wega 7 6
+~\x01c AUTO NULL DELTA
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+ = 0
+ $ cat p.h
+ 1.1 1.1.2.1 joe 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/prs -e -d":I: :C:" s.h
+ 6.1 x
+ 
+ 5.1 AUTO NULL DELTA
+ 
+ 4.1 AUTO NULL DELTA
+ 
+ 3.1 AUTO NULL DELTA
+ 
+ 2.2 sixth
+ second line
+ 
+ 2.1 fifth
+ 
+ 1.1.1.1 comment
+ 
+ 1.2 comment
+ 
+ 1.1 date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+file 644 p.h
+ 1.1 1.1.2.1 joe 83/01/01 00:00:00
+file 644 s as given
+file 644 s.h
+~\x01h55555
+~\x01s 00004/00003/00001
+~\x01d D 6.1 89/01/05 05:40:00 wega 10 9
+~\x01c x
+~\x01e
+~\x01s 00000/00000/00004
+~\x01d D 5.1 89/01/05 05:40:00 wega 9 8
+~\x01c AUTO NULL DELTA
+~\x01e
+~\x01s 00000/00000/00004
+~\x01d D 4.1 89/01/05 05:40:00 wega 8 7
+~\x01c AUTO NULL DELTA
+~\x01e
+~\x01s 00000/00000/00004
+~\x01d D 3.1 89/01/05 05:40:00 wega 7 6
+~\x01c AUTO NULL DELTA
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f n
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 10
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 10
+~\x01I 10
+ TWO
+ five
+ h 2.2 line
+ six
+~\x01E 10
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== release-null (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+~$ sed "/^\x01d D 2.2/q" s.h
+~\x01h37075
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+ = 0
+ $ cat p.h
+ 2.2 6.1 wega 83/01/01 00:00:00
+ 1.1 1.1.2.1 joe 83/01/01 00:00:00
+ = 0
+ $ /usr/bin/prs -e -d":I: :C:" s.h
+ 2.2 sixth
+ second line
+ 
+ 2.1 fifth
+ 
+ 1.1.1.1 comment
+ 
+ 1.2 comment
+ 
+ 1.1 date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+file 644 h as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+== release-null-one (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ No id keywords (cm7)
+ 4.1
+ 4 inserted
+ 3 deleted
+ 1 unchanged
+ = 0
+ $ /usr/bin/delta -yx s.g
+ No id keywords (cm7)
+ 2.2.1.1
+ 4 inserted
+ 3 deleted
+ 1 unchanged
+ = 0
+ $ /usr/bin/prs -e -d":I: :C:" s.h s.g
+ 4.1 x
+ 
+ 3.1 AUTO NULL DELTA
+ 
+ 2.2 sixth
+ second line
+ 
+ 2.1 fifth
+ 
+ 1.1.1.1 comment
+ 
+ 1.2 comment
+ 
+ 1.1 date and time created 83/01/01 00:00:00 by wega
+ 
+ 2.2.1.1 x
+ 
+ 2.2 sixth
+ second line
+ 
+ 2.1 fifth
+ 
+ 1.1.1.1 comment
+ 
+ 1.2 comment
+ 
+ 1.1 date and time created 83/01/01 00:00:00 by wega
+ 
+ = 0
+file 644 s as given
+file 644 s.g
+~\x01h42980
+~\x01s 00004/00003/00001
+~\x01d D 2.2.1.1 89/01/05 05:40:00 wega 7 6
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f n
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 7
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 7
+~\x01I 7
+ TWO
+ five
+ h 2.2 line
+ six
+~\x01E 7
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.h
+~\x01h46977
+~\x01s 00004/00003/00001
+~\x01d D 4.1 89/01/05 05:40:00 wega 8 7
+~\x01c x
+~\x01e
+~\x01s 00000/00000/00004
+~\x01d D 3.1 89/01/05 05:40:00 wega 7 6
+~\x01c AUTO NULL DELTA
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f n
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 8
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 8
+~\x01I 8
+ TWO
+ five
+ h 2.2 line
+ six
+~\x01E 8
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== release-null-one (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -yx s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/delta -yx s.g
+ ERROR [s.g]: login name or SID specified not in p-file (de2)
+ = 1
+ $ /usr/bin/prs -e -d":I: :C:" s.h s.g
+ 2.2 sixth
+ second line
+ 
+ 2.1 fifth
+ 
+ 1.1.1.1 comment
+ 
+ 1.2 comment
+ 
+ 1.1 date and time created 83/01/01 00:00:00 by wega
+ 
+\ 11 lines more, as the 11 above over and over
+ = 0
+file 644 g as given
+file 644 h as given
+file 644 p.g as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.g as given
+file 644 s.h as given
+== responses
+host 0: exit=0
+step 1 sh: exit=0
+ ERROR [s.h]: line too long (co18)
+ ERROR [s.h]: response too long (co19)
+ $ echo "x\c" | /usr/bin/delta s.h
+ = 1
+ -- stderr
+ ERROR [s.h]: line too long (co18)
+file 644 h as given
+file 644 i as given
+file 644 j as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+== silent (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+file 444 s.a
+~\x01h12146
+~\x01s 00001/00002/00000
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c x
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01D 2
+ one
+ two
+~\x01E 2
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+== silent (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+file 444 s.a
+~\x01h12242
+~\x01s 00001/00002/00000
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c x
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01D 2
+ one
+ two
+~\x01E 2
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+== soh (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=1
+ 1.2
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: leading SOH char in line 1 of file `a' not allowed (de14)
+file 644 a
+ 000000  0178 0a                                  .x.
+file 644 p.a
+ 1.1 1.2 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== soh (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=1
+ 1.2
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: leading SOH char in line 1 of file `a' not allowed (de14)
+file 644 a
+ 000000  0178 0a                                  .x.
+file 644 p.a
+ 1.1 1.2 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== terminal (wega)
+host 0: exit=0
+step 1 /usr/bin/delta: exit=0
+~MRs? mr1\x0d
+~comments? the comment\x0d
+~No id keywords (cm7)\x0d
+~2.3\x0d
+~4 inserted\x0d
+~3 deleted\x0d
+~1 unchanged\x0d
+step 2 /usr/bin/prs: exit=0
+~2.3 mr1\x0d
+~ the comment\x0d
+~\x0d
+file 644 i as given
+file 644 s as given
+file 644 s.h
+~\x01h44211
+~\x01s 00004/00003/00001
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01m mr1
+~\x01c the comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f v
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 7
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 7
+~\x01I 7
+ TWO
+ five
+ h 2.2 line
+ six
+~\x01E 7
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== terminal (zeus)
+host 0: exit=0
+step 1 /usr/bin/delta: exit=1
+~MRs? mr1\x0d
+~comments? the comment\x0d
+~ERROR [s.h]: login name or SID specified not in p-file (de2)\x0d
+step 2 /usr/bin/prs: exit=0
+~2.2 mr6\x0d
+~ sixth\x0d
+~second line\x0d
+~\x0d
+file 644 h as given
+file 644 i as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+== tree (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -p -n -yx -g1.2 s.h
+ ERROR [s.h]: delta list syntax (co13)
+ = 1
+ $ cat s.h
+~\x01h36820
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ = 0
+ $ /usr/bin/get -p s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+ $ /usr/bin/get -e s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: writable `h' exists (ge4)
+ = 1
+ $ /usr/bin/delta -yy s.h
+ ERROR [s.h]: delta list syntax (co13)
+ = 1
+file 644 h as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+== tree (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/delta -p -n -yx -g1.2 s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+ $ cat s.h
+~\x01h36820
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+ = 0
+ $ /usr/bin/get -p s.h
+ Clock may be set wrong! (co11)
+ 2.2
+ one
+ TWO
+ five
+ h 2.2 line
+ six
+ 5 lines
+ = 0
+ $ /usr/bin/get -e s.h
+ Clock may be set wrong! (co11)
+ ERROR [s.h]: writable `h' exists (ge4)
+ = 1
+ $ /usr/bin/delta -yy s.h
+ ERROR [s.h]: login name or SID specified not in p-file (de2)
+ = 1
+file 644 h as given
+file 644 p.h as given
+file 644 s as given
+file 644 s.h as given
+== unknown
+host 0: exit=0
+step 1 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR: unknown key letter (cm1)
+file 644 a as given
+== users (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 1 lines
+host 4: exit=0
+step 5 /usr/bin/admin: exit=0
+step 6 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: not authorized to make deltas (co14)
+step 7 /usr/bin/admin: exit=0
+step 8 /usr/bin/delta: exit=0
+ 1.2
+ 1 inserted
+ 0 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 444 s.a
+~\x01h11846
+~\x01s 00001/00000/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ 0
+ bin
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+== users (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 1 lines
+host 4: exit=0
+step 5 /usr/bin/admin: exit=0
+step 6 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: not authorized to make deltas (co14)
+step 7 /usr/bin/admin: exit=0
+step 8 /usr/bin/delta: exit=0
+ 1.2
+ 1 inserted
+ 0 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+file 444 s.a
+~\x01h11942
+~\x01s 00001/00000/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ 0
+ bin
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+== validate (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 3: exit=0
+step 4 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 1 lines
+host 5: exit=0
+step 6 /usr/bin/delta: exit=1
+ 1.2
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: invalid MRs (de9)
+step 7 /usr/bin/delta: exit=0
+ 1.2
+ 1 inserted
+ 0 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 8 /usr/bin/admin: exit=0
+step 9 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 2 lines
+step 10 /usr/bin/delta: exit=0
+ 1.3
+ 0 inserted
+ 0 deleted
+ 2 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 11 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: `a' nonexistent (ut4)
+step 12 /usr/bin/admin: exit=0
+step 13 /usr/bin/get: exit=0
+ 1.3
+ new delta 1.4
+ 2 lines
+step 14 /usr/bin/delta: exit=1
+ 1.4
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: invalid MRs (de9)
+step 15 /bin/cat: exit=0
+~\x01h17118
+~\x01s 00000/00000/00002
+~\x01d D 1.3 89/01/05 05:40:00 wega 3 2
+~\x01m 
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01m 12
+~\x01m 13
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01m 1
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f t typ
+~\x01f v ./fehlt
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+file 644 a
+ one
+ x
+file 644 aufruf
+ a 1
+ a 99
+ a 12 13
+ a typ
+file 644 p.a
+ 1.3 1.4 wega 89/01/05 05:40:00
+file 755 pruef as given
+file 444 s.a
+~\x01h17118
+~\x01s 00000/00000/00002
+~\x01d D 1.3 89/01/05 05:40:00 wega 3 2
+~\x01m 
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01m 12
+~\x01m 13
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01m 1
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f t typ
+~\x01f v ./fehlt
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+== validate (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 3: exit=0
+step 4 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 1 lines
+host 5: exit=0
+step 6 /usr/bin/delta: exit=1
+ 1.2
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: invalid MRs (de9)
+step 7 /usr/bin/delta: exit=0
+ 1.2
+ 1 inserted
+ 0 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 8 /usr/bin/admin: exit=0
+step 9 /usr/bin/get: exit=0
+ 1.2
+ new delta 1.3
+ 2 lines
+step 10 /usr/bin/delta: exit=0
+ 1.3
+ 0 inserted
+ 0 deleted
+ 2 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 11 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: `a' nonexistent (ut4)
+step 12 /usr/bin/admin: exit=0
+step 13 /usr/bin/get: exit=0
+ 1.3
+ new delta 1.4
+ 2 lines
+step 14 /usr/bin/delta: exit=1
+ 1.4
+ -- stderr
+ No id keywords (cm7)
+ ERROR [s.a]: invalid MRs (de9)
+step 15 /bin/cat: exit=0
+~\x01h17246
+~\x01s 00000/00000/00002
+~\x01d D 1.3 89/01/05 02:40:00 zeus 3 2
+~\x01m 
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01m 12
+~\x01m 13
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01m 1
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01f t typ
+~\x01f v ./fehlt
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+file 644 a
+ one
+ x
+file 644 aufruf
+ a 1
+ a 99
+ a 12 13
+ a typ
+file 644 p.a
+ 1.3 1.4 zeus 89/01/05 02:40:00
+file 755 pruef as given
+file 444 s.a
+~\x01h17246
+~\x01s 00000/00000/00002
+~\x01d D 1.3 89/01/05 02:40:00 zeus 3 2
+~\x01m 
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01m 12
+~\x01m 13
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01m 1
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01f t typ
+~\x01f v ./fehlt
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01I 2
+ x
+~\x01E 2
+~\x01E 1
+== wrong-r (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: login name or SID specified not in p-file (de2)
+file 644 a as given
+file 644 p.a
+ 1.1 1.2 wega 89/01/05 05:40:00
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== wrong-r (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 /usr/bin/delta: exit=1
+ -- stderr
+ ERROR [s.a]: login name or SID specified not in p-file (de2)
+file 644 a as given
+file 644 p.a
+ 1.1 1.2 zeus 89/01/05 02:40:00
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1

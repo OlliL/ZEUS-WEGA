@@ -1,0 +1,1389 @@
+== comments-none (wega)
+step 0 chkin: exit=0
+step 1 cat: exit=0
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ a0
+ x
+ .
+ &D
+file 444 a as given
+file 644 a+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ a0
+ x
+ .
+ &D
+== comments-none (zeus)
+step 0 chkin: exit=0
+step 1 cat: exit=0
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ a0
+ x
+ .
+ &D
+file 444 a as given
+file 644 a+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ a0
+ x
+ .
+ &D
+== comments-terminal (wega)
+step 0 chkin: exit=0
+~COMMENTS:\x0d
+~> line one\x0d
+~> bad \x1b here\x0d
+~ invalid character - enter comment again\x0d
+~> with \x07 bell\x0d
+~invalid character - enter comment again\x0d
+~> line  two\x0d
+~> END\x0d
+step 1 cat: exit=0
+~&R\x0d
+~&H wega at Fri Mar 10 09:57:01 1989\x0d
+~&C line one\x0d
+~&C line two\x0d
+~a0\x0d
+~x\x0d
+~.\x0d
+~&D\x0d
+~&R\x0d
+~&H wega at Fri Mar 10 09:57:01 1989\x0d
+~&C line one\x0d
+~&C line two\x0d
+~a0\x0d
+~y\x0d
+~.\x0d
+~&D\x0d
+file 444 a as given
+file 644 a+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C line one
+ &C line	two
+ a0
+ x
+ .
+ &D
+file 444 b as given
+file 644 b+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C line one
+ &C line	two
+ a0
+ y
+ .
+ &D
+file 644 k as given
+== comments-terminal (zeus)
+step 0 chkin: exit=0
+~COMMENTS:\x0d
+~> line one\x0d
+~> bad \x1b here\x0d
+~ invalid character - enter comment again\x0d
+~> with \x07 bell\x0d
+~invalid character - enter comment again\x0d
+~> line  two\x0d
+~> END\x0d
+step 1 cat: exit=0
+~&R\x0d
+~&H zeus at Fri Mar 10 06:57:01 1989\x0d
+~&C line one\x0d
+~&C line two\x0d
+~a0\x0d
+~x\x0d
+~.\x0d
+~&D\x0d
+~&R\x0d
+~&H zeus at Fri Mar 10 06:57:01 1989\x0d
+~&C line one\x0d
+~&C line two\x0d
+~a0\x0d
+~y\x0d
+~.\x0d
+~&D\x0d
+file 444 a as given
+file 644 a+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C line one
+ &C line	two
+ a0
+ x
+ .
+ &D
+file 444 b as given
+file 644 b+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C line one
+ &C line	two
+ a0
+ y
+ .
+ &D
+file 644 k as given
+== corrupt (wega)
+step 0 chkin: exit=1
+ -- stderr
+ chkin: a+: corrupt chkfile
+step 1 chkin: exit=1
+ -- stderr
+ chkin: corrupt chkfile q2
+step 2 chkin: exit=0
+step 3 cat: exit=0
+ &R
+ &H x
+ &X
+ a0
+ one
+ .
+ &D
+ &H y
+ c1 1
+ zwei
+ .
+ &D
+ &H z
+ &D
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C x
+ c1
+ x
+ .
+ &D
+ x
+file 644 a as given
+file 644 a+ as given
+file 644 a- as given
+file 644 a100 as a+ given
+file 644 b as given
+file 644 b+ as given
+file 644 b- as given
+file 644 b100 as b+ given
+file 644 c as given
+file 644 c+ as given
+file 644 c- as given
+file 444 d as given
+file 644 d+
+ &R
+ &H x
+ &X
+ a0
+ one
+ .
+ &D
+ &H y
+ c1 1
+ zwei
+ .
+ &D
+ &H z
+ &D
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C x
+ c1
+ x
+ .
+ &D
+== corrupt (zeus)
+step 0 chkin: exit=1
+ -- stderr
+ chkin: a+: corrupt chkfile
+step 1 chkin: exit=1
+ -- stderr
+ chkin: corrupt chkfile q2
+step 2 chkin: exit=0
+step 3 cat: exit=0
+ &R
+ &H x
+ &X
+ a0
+ one
+ .
+ &D
+ &H y
+ c1 1
+ zwei
+ .
+ &D
+ &H z
+ &D
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C x
+ c1
+ x
+ .
+ &D
+ x
+file 644 a as given
+file 644 a+ as given
+file 644 a- as given
+file 644 a100 as a+ given
+file 644 b as given
+file 644 b+ as given
+file 644 b- as given
+file 644 b100 as b+ given
+file 644 c as given
+file 644 c+ as given
+file 644 c- as given
+file 444 d as given
+file 644 d+
+ &R
+ &H x
+ &X
+ a0
+ one
+ .
+ &D
+ &H y
+ c1 1
+ zwei
+ .
+ &D
+ &H z
+ &D
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C x
+ c1
+ x
+ .
+ &D
+== full
+host 0: exit=0
+step 1 chkin: exit=1
+ -- stderr
+ chkin: big: disk I/O error
+host 2: exit=0
+ -- stderr
+ ls: cannot access 'big+': No such file or directory
+file 644 a as given
+== interrupt
+step 0 chkin: exit=0
+~COMMENTS:\x0d
+ > 
+\ no newline
+host 1: exit=0
+ a
+file 644 a as given
+== long-line (wega)
+host 0: exit=0
+step 1 chkin: exit=0
+host 2: exit=0
+ 2979908189 2282 a+
+file 444 a
+~\{a*510}
+~\{b*511}
+~\{c*1200}
+file 644 a+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C x
+ a0
+~\{a*510}
+~\{b*511}
+~\x02
+~\{c*511}
+~\x02\{c*511}
+~\x02cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ .
+ &D
+== long-line (zeus)
+host 0: exit=0
+step 1 chkin: exit=0
+host 2: exit=0
+ 1843002643 2282 a+
+file 444 a
+~\{a*510}
+~\{b*511}
+~\{c*1200}
+file 644 a+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C x
+ a0
+~\{a*510}
+~\{b*511}
+~\x02
+~\{c*511}
+~\x02\{c*511}
+~\x02cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ .
+ &D
+== man-b-release (wega)
+step 0 chkin: exit=0
+file 444 a as given
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ a0
+ x
+ .
+ &D
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C rel
+ c1
+ y
+ .
+ &D
+== man-b-release (zeus)
+step 0 chkin: exit=0
+file 444 a as given
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ a0
+ x
+ .
+ &D
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C rel
+ c1
+ y
+ .
+ &D
+== man-d-dir (wega)
+host 0: exit=0
+step 1 chkin: exit=0
+d 755 d
+file 644 a as given
+file 644 a+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C note
+ a0
+ one
+ .
+ &D
+== man-d-dir (zeus)
+host 0: exit=0
+step 1 chkin: exit=0
+d 755 d
+file 644 a as given
+file 644 a+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C note
+ a0
+ one
+ .
+ &D
+== man-new-chkfile (wega)
+step 0 chkin: exit=0
+file 444 a as given
+file 644 a+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C note
+ a0
+ one
+ two
+ .
+ &D
+== man-new-chkfile (zeus)
+step 0 chkin: exit=0
+file 444 a as given
+file 644 a+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C note
+ a0
+ one
+ two
+ .
+ &D
+== man-new-version (wega)
+step 0 chkin: exit=0
+file 444 a as given
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C second
+ c2
+ TWO
+ .
+ &D
+== man-new-version (zeus)
+step 0 chkin: exit=0
+file 444 a as given
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ a0
+ one
+ two
+ three
+ .
+ &D
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C second
+ c2
+ TWO
+ .
+ &D
+== man-new-version-keyword (wega)
+step 0 chkin: exit=0
+file 444 a
+ v 1.2
+ x
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ a0
+ v $R$
+ .
+ &D
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C second
+ a1
+ x
+ .
+ &D
+== man-new-version-keyword (zeus)
+step 0 chkin: exit=0
+file 444 a
+ v 1.2
+ x
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ a0
+ v $R$
+ .
+ &D
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C second
+ a1
+ x
+ .
+ &D
+== man-no-lock-file
+step 0 chkin: exit=1
+ -- stderr
+ chkin: no lock file for a
+file 644 a as given
+file 644 a+ as given
+== man-r-removes (wega)
+step 0 chkin: exit=0
+file 644 a+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C note
+ a0
+ x
+ .
+ &D
+== man-r-removes (zeus)
+step 0 chkin: exit=0
+file 644 a+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C note
+ a0
+ x
+ .
+ &D
+== man-read-only-replaces (wega)
+step 0 chkin: exit=0
+file 444 a
+ version 1.1 of a
+file 644 a+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C note
+ a0
+ version $R$ of $M$
+ .
+ &D
+== man-read-only-replaces (zeus)
+step 0 chkin: exit=0
+file 444 a
+ version 1.1 of a
+file 644 a+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C note
+ a0
+ version $R$ of $M$
+ .
+ &D
+== names (wega)
+host 0: exit=0
+step 1 chkin: exit=0
+ -- stderr
+ chkin: b+ is not a plain file
+step 2 chkin: exit=0
+ -- stderr
+ chkin: e- is not a plain file
+step 3 chkin: exit=0
+ -- stderr
+ chkin: f is not a plain file
+step 4 chkin: exit=0
+step 5 chkin: exit=0
+step 6 chkin: exit=0
+step 7 chkin: exit=0
+ -- stderr
+ chkin: cannot access file a
+step 8 cat: exit=0
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C x
+ a0
+ g
+ .
+ &D
+d 755 b+
+d 755 d
+d 755 e-
+d 755 f
+file 444 a as d/a given
+file 644 a+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C x
+ a0
+ x
+ .
+ &D
+file 644 b as given
+file 644 e as given
+file 444 g as given
+file 644 g+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C x
+ a0
+ g
+ .
+ &D
+file 444 d/a as given
+file 644 d/a+ as a+
+== names (zeus)
+host 0: exit=0
+step 1 chkin: exit=0
+ -- stderr
+ chkin: b+ is not a plain file
+step 2 chkin: exit=0
+ -- stderr
+ chkin: e- is not a plain file
+step 3 chkin: exit=0
+ -- stderr
+ chkin: f is not a plain file
+step 4 chkin: exit=0
+step 5 chkin: exit=0
+step 6 chkin: exit=0
+step 7 chkin: exit=0
+ -- stderr
+ chkin: cannot access file a
+step 8 cat: exit=0
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C x
+ a0
+ g
+ .
+ &D
+d 755 b+
+d 755 d
+d 755 e-
+d 755 f
+file 444 a as d/a given
+file 644 a+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C x
+ a0
+ x
+ .
+ &D
+file 644 b as given
+file 644 e as given
+file 444 g as given
+file 644 g+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C x
+ a0
+ g
+ .
+ &D
+file 444 d/a as given
+file 644 d/a+ as a+
+== no-diff (wega)
+step 0 rm: exit=0
+step 1 chkin: exit=0
+ -- stderr
+ sh: /bin/diff: not found
+step 2 cat: exit=0
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C x
+ &D
+file 444 a as given
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C x
+ &D
+--- the tree (layer) ---
+w /bin/diff
+== no-diff (zeus)
+step 0 rm: exit=0
+step 1 chkin: exit=0
+ -- stderr
+ sh: /bin/diff: not found
+step 2 cat: exit=0
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C x
+ &D
+file 444 a as given
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C x
+ &D
+--- the tree (layer) ---
+w /bin/diff
+== no-remove (wega)
+host 0: exit=0
+step 1 chkin: exit=0
+ -- stderr
+ chkin: cannot remove d/a
+step 2 chkin: exit=1
+ -- stderr
+ chkin: no lock file for d/a
+host 3: exit=0
+ a
+ a+
+ d
+d 755 d
+file 644 a as given
+file 644 a+
+ &R
+ &H games at Fri Mar 10 09:57:01 1989
+ &C x
+ a0
+ x
+ .
+ &D
+file 644 d/a as given
+== no-remove (zeus)
+host 0: exit=0
+step 1 chkin: exit=0
+ -- stderr
+ chkin: cannot remove d/a
+step 2 chkin: exit=1
+ -- stderr
+ chkin: no lock file for d/a
+host 3: exit=0
+ a
+ a+
+ d
+d 755 d
+file 644 a as given
+file 644 a+
+ &R
+ &H games at Fri Mar 10 06:57:01 1989
+ &C x
+ a0
+ x
+ .
+ &D
+file 644 d/a as given
+== no-temp
+step 0 chkin: exit=1
+ -- stderr
+ chkin: cannot open /tmp/chkin000100
+file 644 a as given
+file 644 a+ as given
+file 644 a- as given
+== options (wega)
+step 0 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 1 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 2 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 3 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 4 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 5 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 6 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 7 chkin: exit=1
+ -- stderr
+ chkin: 0.1: bad version
+step 8 chkin: exit=1
+ -- stderr
+ chkin: 2.2: bad version
+step 9 chkin: exit=1
+ -- stderr
+ chkin: 2.0: bad version
+step 10 chkin: exit=1
+ -- stderr
+ chkin: cannot access file nofile
+ chkin: cannot truncate nodir/a+
+step 11 chkin: exit=1
+ -- stderr
+ chkin: averylongname12+: filename too long
+file 644 a as given
+file 644 a100
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ a0
+ x
+ .
+ &D
+== options (zeus)
+step 0 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 1 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 2 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 3 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 4 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 5 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 6 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+step 7 chkin: exit=1
+ -- stderr
+ chkin: 0.1: bad version
+step 8 chkin: exit=1
+ -- stderr
+ chkin: 2.2: bad version
+step 9 chkin: exit=1
+ -- stderr
+ chkin: 2.0: bad version
+step 10 chkin: exit=1
+ -- stderr
+ chkin: cannot access file nofile
+ chkin: cannot truncate nodir/a+
+step 11 chkin: exit=1
+ -- stderr
+ chkin: averylongname12+: filename too long
+file 644 a as given
+file 644 a100
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ a0
+ x
+ .
+ &D
+== read-only (wega)
+host 0: exit=0
+step 1 chkin: exit=1
+ -- stderr
+ chkin: cannot write to a+
+step 2 chkin: exit=1
+ -- stderr
+ chkin: unable to open b
+step 3 chkin: exit=2
+ -- stderr
+ chkin: cannot open e
+ chkin: unable to open e
+step 4 chkin: exit=0
+ -- stderr
+ chkin: cannot access file d/c
+host 5: exit=0
+ a
+ a+
+ a-
+ b
+ d
+ e
+ e+
+d 755 d
+file 644 a as given
+file 444 a+ as given
+file 644 a- as given
+file 644 b as given
+file 644 e as given
+file 644 e+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &H games at Fri Mar 10 09:57:01 1989
+ &C x
+file 644 d/c as given
+== read-only (zeus)
+host 0: exit=0
+step 1 chkin: exit=1
+ -- stderr
+ chkin: cannot write to a+
+step 2 chkin: exit=1
+ -- stderr
+ chkin: unable to open b
+step 3 chkin: exit=2
+ -- stderr
+ chkin: cannot open e
+ chkin: unable to open e
+step 4 chkin: exit=0
+ -- stderr
+ chkin: cannot access file d/c
+host 5: exit=0
+ a
+ a+
+ a-
+ b
+ d
+ e
+ e+
+d 755 d
+file 644 a as given
+file 444 a+ as given
+file 644 a- as given
+file 644 b as given
+file 644 e as given
+file 644 e+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &H games at Fri Mar 10 06:57:01 1989
+ &C x
+file 644 d/c as given
+== read-only-here (wega)
+host 0: exit=0
+step 1 chkin: exit=1
+ -- stderr
+ chkin: cannot open a100
+the case directory has the mode 555
+step 2 chkin: exit=0
+host 3: exit=0
+step 4 chkin: exit=0
+file 644 a+
+ &R
+ &H games at Fri Mar 10 09:57:01 1989
+ &C x
+ a0
+ x
+ .
+ &D
+file 444 b as given
+file 644 b+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &H games at Fri Mar 10 09:57:01 1989
+ &C x
+ c1 4
+ x
+ .
+ &D
+== read-only-here (zeus)
+host 0: exit=0
+step 1 chkin: exit=1
+ -- stderr
+ chkin: cannot open a100
+the case directory has the mode 555
+step 2 chkin: exit=0
+host 3: exit=0
+step 4 chkin: exit=0
+file 644 a+
+ &R
+ &H games at Fri Mar 10 06:57:01 1989
+ &C x
+ a0
+ x
+ .
+ &D
+file 444 b as given
+file 644 b+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &H games at Fri Mar 10 06:57:01 1989
+ &C x
+ c1 4
+ x
+ .
+ &D
+== src-bad-version
+step 0 chkin: exit=1
+ -- stderr
+ chkin: 2.2: bad version
+file 644 a as given
+== src-cannot-access
+step 0 chkin: exit=0
+ -- stderr
+ chkin: cannot access file b
+file 644 a as given
+== src-escape-lines (wega)
+step 0 chkin: exit=0
+file 644 a+
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C note
+ a0
+ &&x
+ &.
+ z
+ .
+ &D
+== src-escape-lines (zeus)
+step 0 chkin: exit=0
+file 644 a+
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C note
+ a0
+ &&x
+ &.
+ z
+ .
+ &D
+== src-usage
+step 0 chkin: exit=1
+ -- stderr
+ Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+file 644 a as given
+== version-later (wega)
+step 0 chkin: exit=0
+step 1 cat: exit=0
+ ONE
+ three
+ half
+ .x
+ &y
+ last 5.1
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &R
+ &R
+ &R
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C third
+ c1
+ ONE
+ .
+ c3 4
+ half
+ &.x
+ &&y
+ last $R$
+ .
+ &D
+file 444 a
+ ONE
+ three
+ half
+ .x
+ &y
+ last 5.1
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &R
+ &R
+ &R
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C third
+ c1
+ ONE
+ .
+ c3 4
+ half
+ &.x
+ &&y
+ last $R$
+ .
+ &D
+== version-later (zeus)
+step 0 chkin: exit=0
+step 1 cat: exit=0
+ ONE
+ three
+ half
+ .x
+ &y
+ last 5.1
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &R
+ &R
+ &R
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C third
+ c1
+ ONE
+ .
+ c3 4
+ half
+ &.x
+ &&y
+ last $R$
+ .
+ &D
+file 444 a
+ ONE
+ three
+ half
+ .x
+ &y
+ last 5.1
+file 644 a+
+ &R
+ &H hugo at Tue Jan 12 11:23:45 1988
+ &C first
+ a0
+ one
+ two
+ three
+ four
+ .
+ &D
+ &H hugo at Wed Jan 13 11:23:45 1988
+ &C second
+ d2
+ a3
+ three and a half
+ &.
+ .
+ c1
+ ONE
+ .
+ &D
+ &R
+ &R
+ &R
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C third
+ c1
+ ONE
+ .
+ c3 4
+ half
+ &.x
+ &&y
+ last $R$
+ .
+ &D
+== version-new (wega)
+step 0 chkin: exit=0
+step 1 cat: exit=0
+ 3.1 a 03/10/89 09:57:01 @[$] @[$]a	3.1 $X$ $ $$ a$
+ $ none
+ plain
+ .dot
+ &and
+ &R
+ &R
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C note
+ a0
+ $R$ $M$ $D$ $Z$ $W$ $X$ $ $$ a$
+ $ none
+ plain
+ &.dot
+ &&and
+ .
+ &D
+file 444 a
+ 3.1 a 03/10/89 09:57:01 @[$] @[$]a	3.1 $X$ $ $$ a$
+ $ none
+ plain
+ .dot
+ &and
+file 644 a+
+ &R
+ &R
+ &R
+ &H wega at Fri Mar 10 09:57:01 1989
+ &C note
+ a0
+ $R$ $M$ $D$ $Z$ $W$ $X$ $ $$ a$
+ $ none
+ plain
+ &.dot
+ &&and
+ .
+ &D
+== version-new (zeus)
+step 0 chkin: exit=0
+step 1 cat: exit=0
+ 3.1 a 03/10/89 06:57:01 @[$] @[$]a	3.1 $X$ $ $$ a$
+ $ none
+ plain
+ .dot
+ &and
+ &R
+ &R
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C note
+ a0
+ $R$ $M$ $D$ $Z$ $W$ $X$ $ $$ a$
+ $ none
+ plain
+ &.dot
+ &&and
+ .
+ &D
+file 444 a
+ 3.1 a 03/10/89 06:57:01 @[$] @[$]a	3.1 $X$ $ $$ a$
+ $ none
+ plain
+ .dot
+ &and
+file 644 a+
+ &R
+ &R
+ &R
+ &H zeus at Fri Mar 10 06:57:01 1989
+ &C note
+ a0
+ $R$ $M$ $D$ $Z$ $W$ $X$ $ $$ a$
+ $ none
+ plain
+ &.dot
+ &&and
+ .
+ &D

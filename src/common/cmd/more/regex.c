@@ -84,13 +84,9 @@ static char sccsid[] = "@[$]regex.c	1.1  05/28/84 10:28:48 - Zilog Inc";
 #define	ESIZE	512
 #define	NBRA	9
 
-#ifdef SHIPPED
-/* the shipped cc takes the addresses of two arrays for equal and braelist[i] - braslist[i] for 0; not when one is not the start of its array */
+/* cc takes the addresses of two arrays for equal and braelist[i] - braslist[i] for 0; not when one is not the start of its array */
 static	char	expbuf[ESIZE], *bras0[NBRA+1], *braelist[NBRA];
 #define	braslist	(&bras0[1])
-#else
-static	char	expbuf[ESIZE], *braslist[NBRA], *braelist[NBRA];
-#endif
 static	char	circf;
 
 /*

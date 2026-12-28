@@ -1,0 +1,291 @@
+m0 MODULE
+CONSTANT
+  K0 := 0
+  K1 := 5
+  K2 := (300 + 9) * 2
+TYPE
+  R RECORD [fSHORT_INTEGER SHORT_INTEGER fINTEGER INTEGER fBYTE BYTE fLONG LONG fLONG_INTEGER LONG_INTEGER fWORD WORD nx ^R vBYTE ARRAY [6 BYTE] vWORD ARRAY [4 WORD] vLONG ARRAY [4 LONG] vSHORT_INTEGER ARRAY [6 SHORT_INTEGER] vINTEGER ARRAY [6 INTEGER] vLONG_INTEGER ARRAY [5 LONG_INTEGER]]
+  PR ^R
+  TBYTE ^BYTE
+  ABYTE ARRAY [5 BYTE]
+  TWORD ^WORD
+  AWORD ARRAY [8 WORD]
+  TLONG ^LONG
+  ALONG ARRAY [8 LONG]
+  TSHORT_INTEGER ^SHORT_INTEGER
+  ASHORT_INTEGER ARRAY [8 SHORT_INTEGER]
+  TINTEGER ^INTEGER
+  AINTEGER ARRAY [5 INTEGER]
+  TLONG_INTEGER ^LONG_INTEGER
+  ALONG_INTEGER ARRAY [5 LONG_INTEGER]
+GLOBAL
+  bBYTE BYTE
+  gw10 WORD
+  gw11 WORD
+  bWORD WORD
+  gl20 LONG
+  bLONG LONG
+  gs30 SHORT_INTEGER
+  gs31 SHORT_INTEGER
+  bSHORT_INTEGER SHORT_INTEGER
+  gi40 INTEGER
+  bINTEGER INTEGER
+  bLONG_INTEGER LONG_INTEGER
+INTERNAL
+  ib00 BYTE
+  ib01 BYTE
+  aWORD AWORD
+  gWORD ARRAY [4 5 WORD]
+  pWORD TWORD
+  paWORD ^AWORD
+  pfWORD TWORD
+  ii41 INTEGER
+  aINTEGER AINTEGER
+  gINTEGER ARRAY [4 5 INTEGER]
+  pINTEGER TINTEGER
+  paINTEGER ^AINTEGER
+  pfINTEGER TINTEGER
+  il50 LONG_INTEGER
+  il52 LONG_INTEGER
+  r R
+  ar ARRAY [4 R]
+  pr PR
+  k WORD
+EXTERNAL
+  aBYTE ABYTE
+  gBYTE ARRAY [4 5 BYTE]
+  pBYTE TBYTE
+  paBYTE ^ABYTE
+  pfBYTE TBYTE
+  aLONG ALONG
+  gLONG ARRAY [4 5 LONG]
+  pLONG TLONG
+  paLONG ^ALONG
+  pfLONG TLONG
+  es32 SHORT_INTEGER
+  aSHORT_INTEGER ASHORT_INTEGER
+  gSHORT_INTEGER ARRAY [4 5 SHORT_INTEGER]
+  pSHORT_INTEGER TSHORT_INTEGER
+  paSHORT_INTEGER ^ASHORT_INTEGER
+  pfSHORT_INTEGER TSHORT_INTEGER
+  ei42 INTEGER
+  el51 LONG_INTEGER
+  aLONG_INTEGER ALONG_INTEGER
+  gLONG_INTEGER ARRAY [4 5 LONG_INTEGER]
+  pLONG_INTEGER TLONG_INTEGER
+  paLONG_INTEGER ^ALONG_INTEGER
+  pfLONG_INTEGER TLONG_INTEGER
+  xr R
+  xs PROCEDURE (WORD LONG)
+  fr PROCEDURE (R) RETURNS (R)
+  ptrs PROCEDURE (PR TBYTE TBYTE)
+  many PROCEDURE (BYTE WORD LONG INTEGER LONG WORD BYTE R)
+  two PROCEDURE (WORD BYTE) RETURNS (WORD LONG)
+  sub PROCEDURE
+  xfBYTE PROCEDURE (BYTE) RETURNS (BYTE)
+  xfWORD PROCEDURE (WORD) RETURNS (WORD)
+  xfLONG PROCEDURE (LONG) RETURNS (LONG)
+  xfSHORT_INTEGER PROCEDURE (SHORT_INTEGER) RETURNS (SHORT_INTEGER)
+  xfINTEGER PROCEDURE (INTEGER) RETURNS (INTEGER)
+  xfLONG_INTEGER PROCEDURE (LONG_INTEGER) RETURNS (LONG_INTEGER)
+INTERNAL
+  i0 ARRAY [* BYTE] := 'ab%R%41c' 'x%Q'
+  i1 ^SHORT_INTEGER := INC #aSHORT_INTEGER[1]
+  i2 ARRAY [4 RECORD [x BYTE]] := [[1] ...]
+  fnBYTE PROCEDURE (x BYTE) RETURNS (y BYTE)
+    ENTRY
+      y := x + 1
+  END fnBYTE
+  fnWORD PROCEDURE (x WORD) RETURNS (y WORD)
+    ENTRY
+      y := x + 1
+  END fnWORD
+  fnLONG PROCEDURE (x LONG) RETURNS (y LONG)
+    ENTRY
+      y := x + 1
+  END fnLONG
+  fnSHORT_INTEGER PROCEDURE (x SHORT_INTEGER) RETURNS (y SHORT_INTEGER)
+    ENTRY
+      y := x + 1
+  END fnSHORT_INTEGER
+  fnINTEGER PROCEDURE (x INTEGER) RETURNS (y INTEGER)
+    ENTRY
+      y := x + 1
+  END fnINTEGER
+  fnLONG_INTEGER PROCEDURE (x LONG_INTEGER) RETURNS (y LONG_INTEGER)
+    ENTRY
+      y := x + 1
+  END fnLONG_INTEGER
+GLOBAL
+  main0 PROCEDURE (qINTEGER INTEGER qLONG LONG qSHORT_INTEGER SHORT_INTEGER)
+    LOCAL
+      lSHORT_INTEGER zSHORT_INTEGER SHORT_INTEGER
+      lBYTE zBYTE BYTE
+      lWORD zWORD WORD
+      lLONG_INTEGER zLONG_INTEGER LONG_INTEGER
+      lr R
+    ENTRY
+    IF il52 AND (LONG_INTEGER (ii41 - qINTEGER)) > + (+ (LONG_INTEGER zSHORT_INTEGER)) THEN
+      IF il50
+        CASE 90 THEN
+        CASE 96 THEN
+        IF (WORD 3) * (xfWORD(+ lr.fWORD)) < + ((gWORD[gINTEGER[ib00 lBYTE] gi40]) * (zWORD - pr^.vWORD[1])) THEN
+          ii41 := (- ((fnINTEGER(aINTEGER[ii41])))) XOR (((gi40 / r.vINTEGER[0]) / (INTEGER aBYTE[gi40])))
+          bBYTE := lr.fBYTE
+        ELSE
+          lr.fBYTE := BYTE ((-1) AND (- (fnWORD(aWORD[3]))))
+        FI
+        CASE 102 104 106 THEN
+        CASE 108 110 112 THEN
+        L1: DO
+          bWORD := + K2
+          IF zWORD <> r.vWORD[3] THEN EXIT FI
+        OD
+        CASE 114 THEN
+        L2 DO
+          el51 := LONG_INTEGER ((SIZEOF WORD) XOR 5)
+          gw10 := WORD gw10
+          pINTEGER := INC pINTEGER
+          IF aLONG_INTEGER[ib01] - ((pr^.vLONG_INTEGER[gw11] OR lLONG_INTEGER) XOR (fnLONG_INTEGER(il50))) = xfLONG_INTEGER(pr^.nx^.fLONG_INTEGER) ORIF + (fnINTEGER(pr^.nx^.fINTEGER * aINTEGER[1])) = qINTEGER THEN EXIT FI
+        OD
+        CASE 120 THEN
+        CASE 126 0 2 THEN
+        qLONG := qLONG / K2
+      FI
+    FI
+    L3: DO
+      L4: DO
+        IF 127
+          CASE 40 THEN
+        FI
+        IF (gw10 = xfWORD(256)) ORIF r.vSHORT_INTEGER[pr^.fINTEGER] <> lSHORT_INTEGER THEN EXIT FI
+      OD
+      L5: DO
+        IF K1
+          CASE 0 2 THEN
+          aLONG_INTEGER[BYTE (- aSHORT_INTEGER[ar[1].fINTEGER])] := 255
+          CASE 6 THEN
+          aWORD[- ii41] := WORD pBYTE
+          CASE 12 THEN
+          zWORD := WORD #aLONG[1]
+          ELSE
+          bINTEGER := 17
+        FI
+        IF (((gl20 XOR qLONG) MOD aLONG[ib01]) = 300) THEN EXIT FI
+      OD
+      IF il50
+        CASE 0 1 THEN
+        IF lWORD
+          CASE 1 THEN
+          lBYTE -= aBYTE[1]
+          CASE 4 THEN
+          CASE 7 THEN
+          EXIT
+          CASE 10 THEN
+          gl20 := LONG (INTEGER (lr.vINTEGER[gINTEGER[gw11 K1]]))
+          CASE 13 14 15 THEN
+          CASE 16 THEN
+          CASE 19 THEN
+          CASE 22 THEN
+          lr.fLONG := fnLONG((((qLONG))) AND 5)
+        FI
+        ELSE
+        IF pINTEGER >= NIL THEN
+          EXIT
+        ELSE
+          pr := INC pr
+          pINTEGER := pfINTEGER
+        FI
+      FI
+      IF (xfLONG_INTEGER(il50)) - ((LONG_INTEGER gw11)) <> 5 THEN EXIT FI
+    OD
+    qINTEGER := gi40 OR (INTEGER gi40)
+    IF 5
+      CASE 90 THEN
+      CASE 1 THEN
+      CASE 40 53 THEN
+      qLONG := fnLONG(gl20 * (- (LONG r.vINTEGER[r.fINTEGER])))
+      CASE 79 THEN
+      paWORD^[8] r.vLONG[K1] := two((fnWORD(NOT ar[1].fWORD)) MOD gw11 (BYTE (ABS zLONG_INTEGER)) - aBYTE[1])
+      CASE 118 THEN
+      CASE 29 42 55 THEN
+      CASE 68 81 94 THEN
+      CASE 107 THEN
+      L6 DO
+        L7 DO
+          pINTEGER := #r.fINTEGER
+          gw10 := WORD #aLONG[1]
+          IF zLONG_INTEGER * el51 = LONG_INTEGER (SIZEOF WORD) THEN EXIT FI
+        OD
+        IF %80 <= il52 THEN
+          gLONG[ib01 XOR ib01 (gWORD[qINTEGER 3]) AND gw10] := (aLONG[BYTE pr^.vWORD[lBYTE]]) MOD (LONG (+ (xfLONG_INTEGER(el51))))
+          gWORD[WORD lSHORT_INTEGER fnBYTE(zBYTE)] += 10
+        ELSE
+          r.vLONG[BYTE pr^.vSHORT_INTEGER[K1]] += (ABS (- (pr^.fLONG * qLONG))) MOD ((gl20 / (LONG lr.vWORD[3])) / 3)
+        FI
+        IF K1 <> NOT gw10 THEN EXIT FI
+      OD
+    FI
+  END main0
+GLOBAL
+  main1 PROCEDURE RETURNS (res BYTE)
+    LOCAL
+      lINTEGER zINTEGER INTEGER
+      lr R
+      big ARRAY [300 BYTE]
+    ENTRY
+    ib01 := NOT res
+    pWORD := #lr.vWORD[2]
+    IF SIZEOF WORD = - gl20 THEN
+      IF LONG (- (SHORT_INTEGER (INTEGER lINTEGER)))
+        CASE 0 THEN
+        CASE 6 8 THEN
+        CASE 12 THEN
+        CASE 18 THEN
+        CASE 24 THEN
+        lr.fSHORT_INTEGER -= gs30
+        CASE 30 32 34 THEN
+        ELSE
+        L8 DO
+          paWORD^[K1] := WORD pBYTE
+          IF (gl20) <= LONG ((gl20 * pr^.fLONG) - (gl20 / gl20)) THEN EXIT FI
+        OD
+      FI
+    FI
+    IF NOT gs31 > (K1 * (gs30 OR gs30)) AND (+ (fnSHORT_INTEGER(es32))) ANDIF (+ (pWORD^ + gw10)) MOD (fnWORD(xfWORD(gw11))) = 255 THEN
+      IF pINTEGER = NIL THEN
+        IF WORD 255
+          CASE 90 THEN
+          xs(0, (((gLONG[0 3]) XOR gl20) XOR (pr^.fLONG AND gl20)) MOD (LONG gi40))
+          CASE 93 THEN
+          bSHORT_INTEGER := (xfSHORT_INTEGER(es32))
+          ELSE
+          IF (NOT (BYTE es32)) OR (((gBYTE[gw11 r.vINTEGER[gw11]]) XOR ib00)) <= pr^.nx^.fBYTE AND (BYTE (+ ii41)) THEN
+          ELSE
+            il50 += il50
+            IF pLONG = #aLONG[0] THEN
+            ELSE
+            FI
+          FI
+        FI
+        L9 DO
+          gl20 := %FFFF
+          IF r = r THEN EXIT FI
+        OD
+      ELSE
+        xs(gw11, ((2 + 3)))
+      FI
+      IF (- ar[1].fSHORT_INTEGER) AND (xfSHORT_INTEGER(gs31))
+        CASE 90 THEN
+        CASE 93 94 95 THEN
+        CASE 96 97 98 THEN
+        CASE 99 THEN
+        CASE 102 THEN
+        CASE 105 106 107 THEN
+        ELSE
+        lr.vSHORT_INTEGER[+ gw11] -= ((+ aSHORT_INTEGER[ii41])) OR (2 * (((r.vSHORT_INTEGER[gBYTE[aBYTE[res] K1]]) XOR gs30) * ((es32))))
+      FI
+    FI
+    bINTEGER := INTEGER res
+  END main1
+END m0

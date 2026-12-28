@@ -39,10 +39,9 @@ char **argv;
 		printf("usage: %s [hhmm]\n",argv[0]);
 		exit(1);
 	}
-#ifdef SHIPPED		/* nobody logged in: getlogin gives 0, the original copies what lies at the address 0 (issue #636) */
+	/* nobody logged in: getlogin gives 0, the original copies what lies at the address 0 (issue #636) */
 	if (getlogin())
-#endif
-	strcpy(origlogin,getlogin());
+		strcpy(origlogin,getlogin());
 
 	tod = atoi(buff);
 	hours = tod / 100;
@@ -152,10 +151,9 @@ delay(secs) int secs; {
 		}
 		if (n > 0)
 			sleep(n);
-#ifdef SHIPPED		/* issue #636 */
+		/* issue #636 */
 		if (getlogin() == 0)
 			exit(0);
-#endif
 		strcpy(thislogin,getlogin());
 		if (strcmp(origlogin, thislogin))
 			exit(0);

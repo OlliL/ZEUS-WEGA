@@ -46,29 +46,18 @@ Not a tool of the chain but the oracle: `host/z8k-emu` (runs the original binari
 ## Check of a program: one mechanism, the corpus
 
 Decided (owner, 2026-11-08): every program is checked by its corpus, not by an own `check.sh`, and there is no `check`
-target in a Makefile. Design and decisions (owner 2026-11-15): `host/increments/110-corpus-architecture.md`; the runner and the
-case format: the head comment of `host/recon/corpusrun.py`.
+target in a Makefile. Design and decisions (owner 2026-11-15): `host/increments/110-corpus-architecture.md`; the case format: the head comment of `host/recon/corpusrun.py`;
+the recorded results: that of `host/recon/corpusref.py`.
 
-- `compare/NAME/` holds what belongs to a program besides its source: `corpus.py` (the corpus), `cases/CASE/{case,in/}`
-  (hand-written cases), `progcfg.py` (the settings of the reconstruction tools only), `findings.json`, `FINDINGS.md`
-  (generated), `SYSIII.md`, test data.
-- Candidates (owner, a ground rule): the original of `wega31_root` against the program of the shipped build (`make shipped`:
-  cc/scc and /lib/libc.a, /lib/slibc.a; `wega`); a host build (`host`) only for the compiler chain. `CANDIDATES` in
-  `corpus.py`; `CORPUS_BIN_WEGA`, `CORPUS_BIN_HOST` name another file.
-- Call: `host/tools/corpus.sh [--wega | --host] [PROG ...]` (without PROG: `compare/CORPORA`); checkall runs every corpus.
-- A case is data: steps (`step:`, a WEGA program under the emulator; `host:` a line of the host shell), `stdin:`, `env:`,
-  `variant:`, `expect:` (checked on the original), `fixed:` (a quirk of the original that the sources fix under -DSHIPPED: the
-  candidates are compared with the original's result as the fixed program gives it; `fixed()` of corpus.py for every case;
-  the issues labelled `fixed-in-shipped`). Compared: per step stdout, stderr and exit status, then the whole directory
-  (type, mode, size, checksum, link count). Derived cases come from `generate()` of `corpus.py` (e.g. every C source of the
-  tree, prepared by the original earlier passes); the prepared inputs and the results live in the store `.corpus` (not
-  in git) by keys of their contents; the original runs twice before a result is kept; the files of the WEGA tree a run reads
-  through the emulator are measured (`Z8K_ROOTLOG`) and checked on every use. `CORPUS_NOCACHE=1` (`make checkall-nocache`)
-  ignores the store.
-- Chain (owner, 2026-11-08): `compare/cchain` and `compare/scchain` run the whole driver, `cc -c` / `cc -c -O` on every C
-  source of src/common/cmd and src/common/lib and a two-step and a stripped link of six small programs (`compare/cchain/link`): the original
-  driver with the original passes against the host driver with the host passes (next to it; `host_setup` of the corpus links
-  the candidate to `host/cc/cc`, `HOST_ENV` sets `WEGA_ROOT` to the tree).
+- `compare/NAME/` holds what belongs to a program besides its source: `corpus.py` (the corpus), `cases/CASE/{case,in/}` or `tests.txt` (the cases), `expected.txt` (the recorded results, increment 301),
+  `progcfg.py` (the settings of the reconstruction tools only), `findings.json`, `FINDINGS.md` (generated), `SYSIII.md`. Test objects of several corpora: `compare/objects`; the inputs of the
+  compiler passes: `compare/compiler`.
+- The native program in the root of its system (made by `make install`) against the recorded results; a host program (`CANDIDATES` in `corpus.py`: only the compiler chain) against the native one.
+- Call: `host/tools/corpus.sh [PROG ...]` (without PROG: `compare/CORPORA`); checkall-full runs every corpus. No original and no source of the tree is read.
+- A case is data: steps (`step:`, a program under the emulator; `host:` a line of the host shell), `stdin:`, `env:`, `variant:`, `expect:`. Compared: per step stdout, stderr and exit status, then the whole
+  directory (type, mode, contents, link count). `compare/README.md`.
+- Chain (owner, 2026-11-08): `compare/cchain` and `compare/scchain` run the whole driver on small programs, compile and link: the native driver with the native passes against the host driver with
+  the host passes (next to it; `host_setup` of the corpus links them).
 - Converting a `check.sh` or `check.py`: the new cases must find everything the old script finds (prove it with deliberately
   broken builds). Done for ar, ranlib, strip, size, cc, scc, cas, casold, ld, sld, gld; `host/libc` and `host/oldcc` are
   removed.

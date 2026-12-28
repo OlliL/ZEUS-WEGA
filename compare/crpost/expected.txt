@@ -1,0 +1,69 @@
+== bad-option
+step 0 crpost: exit=undefined
+ -d: 0 < d < 10
+file 644 f as given
+== default
+step 0 crpost: exit=undefined
+ 
+ alpha	file.c	main	10 line one
+ 			12 line two
+ 		sub	20 line three
+ 
+ beta	other.c	main	5 line four
+ 
+file 644 f as given
+== ignore
+step 0 crpost: exit=undefined
+ 
+ alpha	file.c	10 a
+ 		12 b
+ 
+ beta	file.c	1 c
+ 
+file 644 f as given
+== nofile
+step 0 crpost: exit=undefined
+ read error
+ 
+== short-line
+step 0 crpost: exit=undefined
+ 
+ a	x
+ 	y	1 z
+ 
+ b
+ 
+file 644 f as given
+== two-fields
+step 0 crpost: exit=undefined
+ 
+ alpha	file.c	10 a
+ 		12 b
+ 	g.c	3 c
+ 
+ beta	g.c	4 d
+ 
+file 644 f as given
+== two-files
+step 0 crpost: exit=undefined
+ 
+ a	x	1 one
+ 
+ a	x	2 two
+ 
+ b	y	3 three
+ 
+file 644 f as given
+file 644 g as given
+== upper-E
+step 0 crpost: exit=undefined
+ 
+ alpha		file.c	10 a
+ 		file.c	12 b
+ 
+ beta		g.c	3 c
+ 
+file 644 f as given
+== usage
+step 0 crpost: exit=undefined
+ Usage: crpost [-d] file1 file2 ...

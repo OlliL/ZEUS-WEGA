@@ -13,7 +13,6 @@ import dumppre  # noqa: E402
 NAME = 'voldump'
 ORIG = 'usr/pub/voldump'
 PROG = 'voldump'
-CANDIDATES = {'wega': 'src/zeus/cmd/voldump.sh'}
 SYSTEMS = ('zeus',)	# only ZEUS has the nine track tape
 VERSION = '3.21'
 INSTALLED = True

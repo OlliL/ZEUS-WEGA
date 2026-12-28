@@ -18,13 +18,14 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | exit |  | struct rq *rqp: unused |
 | fppeint |  | issue #710 |
 | getchar |  | issue #712; int x1: not used: only the frame shows it |
+| getxfile |  | update: u_stakseg set before the segments, the MMU loaded also when the text is already in memory (x_count > 1) |
 | icp_isdead |  | issue #716 |
 | icpcmd |  | issue #717 |
 | icpopen |  | register int x1: not used |
 | lp_sgtty |  | int		dev: not used by this proc; int		flag: not used by this proc |
-| mdint |  | int x1, x2, x3, x4: not used |
-| mdstart |  | int x1: not used |
-| mdstrategy |  | issue #714: b_flags != B_ERROR stands where \|= is meant |
+| mdint |  | int x1, x2, x3, x4: not used; the counts go down before the test for an unexpected interrupt (issue #766) |
+| mdstart |  | int x1: not used; the drives are gone through by number, not by mdunit[] (issue #766) |
+| mdstrategy |  | 3.21 without the update: b_flags != B_ERROR stood where \|= is meant (issue #714) |
 | mtclose |  | register x: not used |
 | physxfer |  | int x1: not used: only the frame shows it |
 | proc_disp |  | issue #711 |

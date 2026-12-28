@@ -1,0 +1,1145 @@
+== big
+host 0: exit=0
+step 1 sh: exit=0
+       1      1    1025
+ 3
+       1      1    2049
+       1    400    3892
+     400    400    1492
+ 400
+ done
+host 2: exit=0
+file 644 t.in as given
+== cflag
+step 0 sh: exit=2
+ x y ok
+== control
+step 0 sh: exit=0
+ i=1
+ i=3
+ n=1
+ n=2
+ n=0
+ abc a
+ x12 digit
+ zz other
+file 644 t.in as given
+== echo
+step 0 sh: exit=0
+ hello world
+ a  b c  d
+file 644 t.in as given
+== exit
+step 0 sh: exit=3
+ 255
+ 7
+file 644 t.in as given
+== for-arguments
+step 0 sh: exit=0
+ one
+ two words
+ three
+ one 2
+ onex
+ two words 2
+ two wordsx
+ three 2
+ threex
+ x y
+ yab
+ -- stderr
+ 0m0s 0m0s
+step 1 sh: exit=0
+ 
+ 
+ -- stderr
+ 0m0s 0m0s
+file 644 t.in as given
+== full
+step 0 sh: exit=1
+ -- stderr
+ t.in: /tmp/sh1000: cannot create
+step 1 sh: exit=0
+ behind
+ -- stderr
+ t2: y: cannot create
+file 644 t.in as given
+file 644 t2 as given
+== heredoc
+step 0 sh: exit=0
+ v is val
+ v is $v
+file 644 t.in as given
+== interrupt
+step 0 sh: exit=3
+ waits
+ trapped
+ -- stderr
+ 
+step 1 sh: exit=3
+ waits
+ -- stderr
+ 
+step 2 sh: exit=0
+ waits
+ not
+ -- stderr
+ t2: 24209 Quit
+file 644 t as given
+file 644 t2 as given
+== jobs
+step 0 sh: exit=0
+ 137
+ 143
+ 141
+ 3
+ 138
+ 137
+ 3
+ 0
+ 4
+ fifteen
+ after
+ alive
+ bg
+ a
+ 7
+ and
+ or
+ group
+ two
+ sub
+ /
+ 0
+ bye
+ -- stderr
+ t.in: 24051 Killed
+ t.in: 24367 Terminated
+ 
+ t.in: 25317 Bus error
+ t.in: 25633 Killed
+ 0: echo bye
+ 15: echo fifteen
+file 644 t.in as given
+== login
+host 0: exit=0
+step 1 sh: exit=0
+ system
+ profile -sh
+ last
+ in
+ -- stderr
+ -sh: nosuchcmd: not found
+ + /bin/echo last 
+ + /bin/echo in 
+ + exit 
+host 2: exit=0
+file 644 .profile as given
+file 644 k as given
+--- the tree (layer) ---
+file 644 /etc/profile as L/etc/profile given
+== notfound
+step 0 sh: exit=0
+ after
+ -- stderr
+ t.in: nosuchcmd: not found
+file 644 t.in as given
+== option-bad
+step 0 sh: exit=1
+ -- stderr
+ -z: bad option(s)
+file 644 k as given
+file 644 t as given
+== option-c
+step 0 sh: exit=1
+ -- stderr
+ -c: bad option(s)
+file 644 k as given
+file 644 t as given
+== option-cargs
+step 0 sh: exit=0
+ n a
+file 644 k as given
+file 644 t as given
+== option-dash
+step 0 sh: exit=0
+ t t a
+ 
+ x=1
+file 644 k as given
+file 644 t as given
+== option-dashes
+step 0 sh: exit=0
+ t t a
+ 
+ x=1
+file 644 k as given
+file 644 t as given
+== option-e
+step 0 sh: exit=255
+ t t e
+file 644 k as given
+file 644 t as given
+== option-i
+step 0 sh: exit=0
+ one is
+ two
+ -- stderr
+ $ $ $ 
+\ no newline
+file 644 k as given
+file 644 t as given
+== option-k
+step 0 sh: exit=0
+ t t k
+ 
+ 
+file 644 k as given
+file 644 t as given
+== option-n
+step 0 sh: exit=0
+file 644 k as given
+file 644 t as given
+== option-nofile
+step 0 sh: exit=1
+ -- stderr
+ nosuch: nosuch: cannot open
+file 644 k as given
+file 644 t as given
+== option-none
+step 0 sh: exit=0
+ one s
+ two
+file 644 k as given
+file 644 t as given
+== option-plus
+step 0 sh: exit=0
+ t t
+ 
+ x=1
+file 644 k as given
+file 644 t as given
+== option-s
+step 0 sh: exit=0
+ one a b s
+ two
+file 644 k as given
+file 644 t as given
+== option-t
+step 0 sh: exit=0
+ one ts
+file 644 k as given
+file 644 t as given
+== option-u
+step 0 sh: exit=1
+ -- stderr
+ t: *: parameter not set
+file 644 k as given
+file 644 t as given
+== option-v
+step 0 sh: exit=0
+ t t a b v
+ 
+ x=1
+ -- stderr
+ echo t $0 $* $-
+ false
+ echo $nosuch
+ echo x=1
+file 644 k as given
+file 644 t as given
+== option-x
+step 0 sh: exit=0
+ t t xv
+ 
+ x=1
+ -- stderr
+ echo t $0 $* $-
+ + echo t t xv 
+ false
+ + false 
+ echo $nosuch
+ + echo 
+ echo x=1
+ + echo x=1 
+file 644 k as given
+file 644 t as given
+== parameters
+step 0 sh: exit=0
+ 3 one three
+ 2 two three
+ 2 b c
+ <a>
+ <b c>
+file 644 t.in as given
+== readonly
+step 0 sh: exit=1
+ -- stderr
+ t.in: a: is read only
+file 644 t.in as given
+== redirect
+step 0 sh: exit=0
+ a
+ b
+ cat: cannot open nofile
+ status 2
+file 644 f
+ a
+ b
+file 644 t.in as given
+== redirections
+host 0: exit=0
+step 1 sh: exit=0
+ a
+ b
+ c
+ out
+ err
+ three
+ a
+ b
+ b  c \
+ $x `x`
+ A
+ cat <<-A
+ 	tab
+ 	A
+ cat < nosuch
+ echo behind
+ > f6
+ echo x > d
+ echo y > ro
+ cat f1 - < f2
+ echo x >&9
+ echo z <&7
+ cat <<A | (read x; echo $x; cat)
+ l1
+ l2
+ A
+ while read x; do echo $x; done <<A
+ $x
+ A
+ echo end
+d 755 d
+file 644 f1
+ a
+ b
+file 644 f2
+ c
+file 644 f3 empty
+file 644 f4
+ out
+ err
+file 644 f5
+ three
+file 444 ro as given
+file 644 t.in as given
+file 644 d/x as given
+== restricted
+step 0 sh: exit=1
+ -- stderr
+ t: cd: restricted
+step 1 sh: exit=1
+ -- stderr
+ t2: PATH: restricted
+step 2 sh: exit=1
+ -- stderr
+ t3: /bin/echo: restricted
+step 3 sh: exit=1
+ -- stderr
+ t4: y: restricted
+step 4 sh: exit=1
+ -- stderr
+ t5: echo: restricted
+step 5 sh: exit=1
+ -- stderr
+ t6: newgrp: restricted
+step 6 sh: exit=1
+ ok
+ -- stderr
+ t7: /dev/null: restricted
+step 7 sh: exit=1
+ -- stderr
+ t: cd: restricted
+step 8 /bin/rsh: exit=1
+ -- stderr
+ t: cd: restricted
+file 644 t as given
+file 644 t2 as given
+file 644 t3 as given
+file 644 t4 as given
+file 644 t5 as given
+file 644 t6 as given
+file 644 t7 as given
+== script-args
+host 0: exit=0
+step 1 sh: exit=0
+ ./a 2 y ex
+ ./b 2 y ex
+ after 0
+file 755 a
+ echo $0 $# $2 $V $W
+file 755 b
+ #!sh
+ echo $0 $# $2 $V $W
+file 755 c empty
+file 644 t.in as given
+== script-binary
+host 0: exit=0
+step 1 sh: exit=0
+ two
+ after 0
+ -- stderr
+ t.in: ./a: invalid shell script
+file 755 a
+ echo one
+~# \xc4
+file 755 b
+ echo two
+~#00000000000000000000000000000000000000000000000000000000000000000000000000000000\xc4
+file 644 t.in as given
+== script-path
+host 0: exit=0
+step 1 sh: exit=0
+ path
+ after
+file 755 p
+ #!/bin/sh
+ echo path
+file 644 t.in as given
+== script-type
+host 0: exit=0
+step 1 sh: exit=0
+ plain
+ sh2
+ csh2
+ csh3
+file 755 a
+ echo plain
+file 755 b
+ #!sh
+ echo sh2
+file 755 c
+ #!csh
+ set x = csh2
+ echo $x
+file 755 d
+ #
+ set x = csh3
+ echo $x
+file 644 t.in as given
+== script-unknown
+host 0: exit=0
+step 1 sh: exit=0
+ after
+ -- stderr
+ t.in: ./e: not found
+file 755 e
+ #!ksh
+ echo x
+file 644 t.in as given
+== set-e
+step 0 sh: exit=255
+ before
+file 644 t.in as given
+== subst
+step 0 sh: exit=0
+ hi there
+ hi
+ there
+ $x $x $x
+file 644 t.in as given
+== syntax
+step 0 sh: exit=2
+ -- stderr
+ t.in: syntax error at line 2: `then' unexpected
+file 644 t.in as given
+== syntax-amp
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 1: `&' unexpected
+file 644 t as given
+== syntax-bquote
+step 0 sh: exit=0
+ 
+ -- stderr
+ t: a: not found
+file 644 t as given
+== syntax-brace
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 2: `end of file' unexpected
+file 644 t as given
+== syntax-case
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 3: `end of file' unexpected
+file 644 t as given
+== syntax-done
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 2: `done' unexpected
+file 644 t as given
+== syntax-exitbad
+step 0 sh: exit=1
+ -- stderr
+ t: x: bad number
+file 644 t as given
+== syntax-for
+step 0 sh: exit=1
+ -- stderr
+ t: 1x: is not an identifier
+file 644 t as given
+== syntax-here
+step 0 sh: exit=0
+ a
+file 644 t as given
+== syntax-if
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 3: `end of file' unexpected
+file 644 t as given
+== syntax-paren
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 2: `end of file' unexpected
+file 644 t as given
+== syntax-pipe
+step 0 sh: exit=0
+file 644 t as given
+== syntax-quote
+step 0 sh: exit=0
+ a
+ 
+file 644 t as given
+== syntax-redir
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 2: `newline or ;' unexpected
+file 644 t as given
+== syntax-semi
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 1: `;;' unexpected
+file 644 t as given
+== syntax-subst
+step 0 sh: exit=1
+ -- stderr
+ t: bad substitution
+file 644 t as given
+== syntax-while
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 3: `done' unexpected
+file 644 t as given
+== syntax-word
+step 0 sh: exit=2
+ -- stderr
+ t: syntax error at line 3: `echo' unexpected
+file 644 t as given
+== terminal (wega)
+step 0 sh: exit=1
+~# echo a\x0d
+~a\x0d
+~# for i in a b\x0d
+~> do echo $i\x0d
+~> done\x0d
+~a\x0d
+~b\x0d
+~# cat <<X\x0d
+~> here $i\x0d
+~> X\x0d
+~here b\x0d
+~# nosuch\x0d
+~nosuch: not found\x0d
+~# ./nosuch\x0d
+~./nosuch: not found\x0d
+~# cd nosuch\x0d
+~nosuch: bad directory\x0d
+~# cd a b\x0d
+~cd: argument count\x0d
+~# if\x0d
+~> fi\x0d
+~syntax error: `fi' unexpected\x0d
+~# )\x0d
+~syntax error: `)' unexpected\x0d
+~# echo 'a\x0d
+~> b'\x0d
+~a\x0d
+~b\x0d
+~# echo "c\x0d
+~> d"\x0d
+~c\x0d
+~d\x0d
+~# PS1='<> ' PS2='-> '\x0d
+~<> echo \\\x0d
+~-> on\x0d
+~on\x0d
+~<> MAIL=box\x0d
+~<> echo mail > box\x0d
+~you have mail\x0d
+~<> echo 1\x0d
+~1\x0d
+~<> sleep 2\x0d
+~<> echo more >> box\x0d
+~you have mail\x0d
+~<> echo 2\x0d
+~2\x0d
+~<> MAIL=nobox\x0d
+~<> echo 3\x0d
+~3\x0d
+~<> sleep 1 &\x0d
+~26424\x0d
+~<> wait\x0d
+~<> wait 99\x0d
+~<> set -x\x0d
+~<> echo x $i\x0d
+~+ echo x b \x0d
+~x b\x0d
+~<> set +x\x0d
+~+ set +x \x0d
+~<> set -\x0d
+~<> read a b\x0d
+~one two three\x0d
+~<> echo "$a|$b"\x0d
+~one|two three\x0d
+~<> read 1x\x0d
+~1x: is not an identifier\x0d
+~<> readonly r\x0d
+~<> r=1\x0d
+~r: is read only\x0d
+~<> echo ${nosuch?}\x0d
+~nosuch: parameter null or not set\x0d
+~<> echo ${nosuch?with a text}\x0d
+~bad substitution\x0d
+~<> echo ${nosuch\x0d
+~bad substitution\x0d
+~<> echo `nosuch`\x0d
+~nosuch: not found\x0d
+~\x0d
+~<> trap 'echo int' 2\x0d
+~<> trap\x0d
+~2: echo int\x0d
+~<> kill -2 $$\x0d
+~int\x0d
+~<> trap 2\x0d
+~<> trap '' 2\x0d
+~<> kill -2 $$\x0d
+~<> trap x 99\x0d
+~99: bad trap\x0d
+~<> trap x 11\x0d
+~bad trap: cannot trap 11\x0d
+~<> shift 5\x0d
+~cannot shift\x0d
+~<> shift\x0d
+~cannot shift\x0d
+~<> export\x0d
+~readonly r\x0d
+~<> readonly\x0d
+~readonly r\x0d
+~<> set\x0d
+~HOME=.\x0d
+~IFS=    \x0d
+~\x0d
+~MAIL=nobox\x0d
+~PATH=/bin:/usr/bin\x0d
+~PS1=<> \x0d
+~PS2=-> \x0d
+~TZ=EST5EDT\x0d
+~a=one\x0d
+~b=two three\x0d
+~i=b\x0d
+~<> eval echo e\x0d
+~e\x0d
+~<> eval 'echo $a; nosuch'\x0d
+~one\x0d
+~nosuch: not found\x0d
+~<> . nofile\x0d
+~nofile: not found\x0d
+~<> . ./s\x0d
+~from s\x0d
+~<> exec nosuch\x0d
+~nosuch: not found\x0d
+file 644 box
+ mail
+ more
+file 644 k as given
+file 644 s as given
+== terminal (zeus)
+step 0 sh: exit=1
+~# echo a\x0d
+~a\x0d
+~# for i in a b\x0d
+~> do echo $i\x0d
+~> done\x0d
+~a\x0d
+~b\x0d
+~# cat <<X\x0d
+~> here $i\x0d
+~> X\x0d
+~here b\x0d
+~# nosuch\x0d
+~nosuch: not found\x0d
+~# ./nosuch\x0d
+~./nosuch: not found\x0d
+~# cd nosuch\x0d
+~nosuch: bad directory\x0d
+~# cd a b\x0d
+~cd: argument count\x0d
+~# if\x0d
+~> fi\x0d
+~syntax error: `fi' unexpected\x0d
+~# )\x0d
+~syntax error: `)' unexpected\x0d
+~# echo 'a\x0d
+~> b'\x0d
+~a\x0d
+~b\x0d
+~# echo "c\x0d
+~> d"\x0d
+~c\x0d
+~d\x0d
+~# PS1='<> ' PS2='-> '\x0d
+~<> echo \\\x0d
+~-> on\x0d
+~on\x0d
+~<> MAIL=box\x0d
+~<> echo mail > box\x0d
+~you have mail\x0d
+~<> echo 1\x0d
+~1\x0d
+~<> sleep 2\x0d
+~<> echo more >> box\x0d
+~you have mail\x0d
+~<> echo 2\x0d
+~2\x0d
+~<> MAIL=nobox\x0d
+~<> echo 3\x0d
+~3\x0d
+~<> sleep 1 &\x0d
+~26424\x0d
+~<> wait\x0d
+~<> wait 99\x0d
+~<> set -x\x0d
+~<> echo x $i\x0d
+~+ echo x b \x0d
+~x b\x0d
+~<> set +x\x0d
+~+ set +x \x0d
+~<> set -\x0d
+~<> read a b\x0d
+~one two three\x0d
+~<> echo "$a|$b"\x0d
+~one|two three\x0d
+~<> read 1x\x0d
+~1x: is not an identifier\x0d
+~<> readonly r\x0d
+~<> r=1\x0d
+~r: is read only\x0d
+~<> echo ${nosuch?}\x0d
+~nosuch: parameter null or not set\x0d
+~<> echo ${nosuch?with a text}\x0d
+~bad substitution\x0d
+~<> echo ${nosuch\x0d
+~bad substitution\x0d
+~<> echo `nosuch`\x0d
+~nosuch: not found\x0d
+~\x0d
+~<> trap 'echo int' 2\x0d
+~<> trap\x0d
+~2: echo int\x0d
+~<> kill -2 $$\x0d
+~int\x0d
+~<> trap 2\x0d
+~<> trap '' 2\x0d
+~<> kill -2 $$\x0d
+~<> trap x 99\x0d
+~99: bad trap\x0d
+~<> trap x 11\x0d
+~bad trap: cannot trap 11\x0d
+~<> shift 5\x0d
+~cannot shift\x0d
+~<> shift\x0d
+~cannot shift\x0d
+~<> export\x0d
+~readonly r\x0d
+~<> readonly\x0d
+~readonly r\x0d
+~<> set\x0d
+~HOME=.\x0d
+~IFS=    \x0d
+~\x0d
+~MAIL=nobox\x0d
+~PATH=/bin:/usr/bin\x0d
+~PS1=<> \x0d
+~PS2=-> \x0d
+~TZ=PST8PDT\x0d
+~a=one\x0d
+~b=two three\x0d
+~i=b\x0d
+~<> eval echo e\x0d
+~e\x0d
+~<> eval 'echo $a; nosuch'\x0d
+~one\x0d
+~nosuch: not found\x0d
+~<> . nofile\x0d
+~nofile: not found\x0d
+~<> . ./s\x0d
+~from s\x0d
+~<> exec nosuch\x0d
+~nosuch: not found\x0d
+file 644 box
+ mail
+ more
+file 644 k as given
+file 644 s as given
+== test
+step 0 sh: exit=1
+ file
+ dir
+ and
+ empty
+ or
+ -- stderr
+ t.in: test: argument expected
+file 644 t.in as given
+== test-all
+host 0: exit=0
+step 1 sh: exit=1
+ -r f: 0
+ [ -r f ]: 0
+ -w ro: 1
+ [ -w ro ]: 1
+ -x f: 1
+ [ -x f ]: 1
+ -x x: 0
+ [ -x x ]: 0
+ -d d: 0
+ [ -d d ]: 0
+ -d f: 1
+ [ -d f ]: 1
+ -c /dev/null: 0
+ [ -c /dev/null ]: 0
+ -b /dev/md0: 0
+ [ -b /dev/md0 ]: 0
+ -f f: 0
+ [ -f f ]: 0
+ -f d: 1
+ [ -f d ]: 1
+ -u u: 0
+ [ -u u ]: 0
+ -g g: 0
+ [ -g g ]: 0
+ -k k: 0
+ [ -k k ]: 0
+ -u f: 1
+ [ -u f ]: 1
+ -s f: 0
+ [ -s f ]: 0
+ -s e: 1
+ [ -s e ]: 1
+ -s nosuch: 1
+ [ -s nosuch ]: 1
+ -t: 1
+ [ -t ]: 1
+ -t 1: 1
+ [ -t 1 ]: 1
+ -t 0: 1
+ [ -t 0 ]: 1
+ -z a: 1
+ [ -z a ]: 1
+ a = a: 0
+ [ a = a ]: 0
+ a = b: 1
+ [ a = b ]: 1
+ a != b: 0
+ [ a != b ]: 0
+ 1 -eq 1: 0
+ [ 1 -eq 1 ]: 0
+ 1 -ne 1: 1
+ [ 1 -ne 1 ]: 1
+ 1 -gt 2: 1
+ [ 1 -gt 2 ]: 1
+ 1 -lt 2: 0
+ [ 1 -lt 2 ]: 0
+ 1 -ge 1: 0
+ [ 1 -ge 1 ]: 0
+ 2 -le 1: 1
+ [ 2 -le 1 ]: 1
+ 70000 -gt 5: 0
+ [ 70000 -gt 5 ]: 0
+ -5 -lt 3: 0
+ [ -5 -lt 3 ]: 0
+ a -eq 0: 0
+ [ a -eq 0 ]: 0
+ ! a: 1
+ [ ! a ]: 1
+ ! -f nosuch: 0
+ [ ! -f nosuch ]: 0
+ ( a = b ): 1
+ [ ( a = b ) ]: 1
+ a -a b: 0
+ [ a -a b ]: 0
+ a -o b: 0
+ [ a -o b ]: 0
+ -f f -a -d d: 0
+ [ -f f -a -d d ]: 0
+ -f f -a ( 1 -eq 2 -o 1 -eq 1 ): 0
+ [ -f f -a ( 1 -eq 2 -o 1 -eq 1 ) ]: 0
+ -t 1 -a a: 1
+ [ -t 1 -a a ]: 1
+ -t 1 -o a: 0
+ [ -t 1 -o a ]: 0
+ -r = -r: 0
+ [ -r = -r ]: 0
+ -- stderr
+ t.in: test: argument expected
+step 2 sh: exit=1
+ -- stderr
+ sh: test: argument expected
+step 3 sh: exit=1
+ -- stderr
+ sh: test: argument expected
+step 4 sh: exit=1
+ -- stderr
+ sh: test: unknown operator b
+step 5 sh: exit=1
+ -- stderr
+ sh: test: unknown operator -xx
+step 6 sh: exit=2
+ -- stderr
+ sh: syntax error at line 1: `(' unexpected
+step 7 sh: exit=2
+ -- stderr
+ sh: syntax error at line 1: `(' unexpected
+step 8 sh: exit=1
+ -- stderr
+ sh: test: argument expected
+step 9 sh: exit=1
+ -- stderr
+ sh: test: argument expected
+step 10 sh: exit=1
+ -- stderr
+ sh: test: argument expected
+step 11 sh: exit=1
+ -- stderr
+ sh: test: syntax error
+step 12 sh: exit=1
+ -- stderr
+ sh: test: ] missing
+d 755 d
+file 644 e as given
+file 644 f as given
+file 2755 g as f given
+file 1644 k as f given
+file 444 ro as given
+file 644 t.in as given
+file 4755 u as f given
+file 755 x as given
+== trace
+step 0 sh: exit=0
+ 1
+ -- stderr
+ a=1
+ + echo 1 
+file 644 t.in as given
+== trap
+step 0 sh: exit=0
+ body
+ bye
+ -- stderr
+ 0: echo bye
+file 644 t.in as given
+== umask
+step 0 sh: exit=0
+ -- stderr
+ 0027
+file 644 t.in as given
+== unset
+step 0 sh: exit=1
+ 26
+ []
+ -- stderr
+ t.in: nonesuch: not in environment
+file 644 t.in as given
+== unset-HOME
+step 0 sh: exit=1
+ -- stderr
+ t.in: HOME: Node may not be removed
+file 644 t.in as given
+== unset-IFS
+step 0 sh: exit=1
+ -- stderr
+ t.in: IFS: Node may not be removed
+file 644 t.in as given
+== unset-PATH
+step 0 sh: exit=1
+ -- stderr
+ t.in: PATH: Node may not be removed
+file 644 t.in as given
+== unset-PS1
+step 0 sh: exit=1
+ -- stderr
+ t.in: PS1: Node may not be removed
+file 644 t.in as given
+== unset-nosuch
+step 0 sh: exit=1
+ -- stderr
+ t.in: nosuch: not in environment
+file 644 t.in as given
+== unset-root
+step 0 sh: exit=1
+ -- stderr
+ t.in: PATH: Node may not be removed
+file 644 t.in as given
+== unset-root-2 (wega)
+step 0 sh: exit=1
+ -- stderr
+ HOME=/
+ IFS= 	
+ 
+ PATH=/bin:/usr/bin
+ TZ=EST5EDT
+ b=b
+ c=c
+ f=f
+ g=g
+ h=h
+ j=j
+ m=m
+ n=n
+ p=p
+ q=q
+ s=s
+ t=t
+ v=v
+ x=x
+ HOME=/
+ IFS= 	
+ 
+ PATH=/bin:/usr/bin
+ TZ=EST5EDT
+ b=b
+ c=c
+ f=f
+ g=g
+ h=h
+ j=j
+\ 21 lines more, as the 18 above over and over
+ t=t
+ v=v
+ x=x
+ HOME=/
+ IFS= 	
+ 
+ PATH=/bin:/usr/bin
+ TZ=EST5EDT
+ b=b
+ c=c
+\ 19 lines more, as the 16 above over and over
+ p=p
+ q=q
+ t=t
+ v=v
+ x=x
+ HOME=/
+ IFS= 	
+ 
+ PATH=/bin:/usr/bin
+ TZ=EST5EDT
+ b=b
+ c=c
+ g=g
+\ 18 lines more, as the 14 above over and over
+\ 13 lines more, as the 13 above over and over
+ t.in: : not in environment
+file 644 t.in as given
+== unset-root-2 (zeus)
+step 0 sh: exit=1
+ -- stderr
+ HOME=/
+ IFS= 	
+ 
+ PATH=/bin:/usr/bin
+ TZ=PST8PDT
+ b=b
+ c=c
+ f=f
+ g=g
+ h=h
+ j=j
+ m=m
+ n=n
+ p=p
+ q=q
+ s=s
+ t=t
+ v=v
+ x=x
+ HOME=/
+ IFS= 	
+ 
+ PATH=/bin:/usr/bin
+ TZ=PST8PDT
+ b=b
+ c=c
+ f=f
+ g=g
+ h=h
+ j=j
+\ 21 lines more, as the 18 above over and over
+ t=t
+ v=v
+ x=x
+ HOME=/
+ IFS= 	
+ 
+ PATH=/bin:/usr/bin
+ TZ=PST8PDT
+ b=b
+ c=c
+\ 19 lines more, as the 16 above over and over
+ p=p
+ q=q
+ t=t
+ v=v
+ x=x
+ HOME=/
+ IFS= 	
+ 
+ PATH=/bin:/usr/bin
+ TZ=PST8PDT
+ b=b
+ c=c
+ g=g
+\ 18 lines more, as the 14 above over and over
+\ 13 lines more, as the 13 above over and over
+ t.in: : not in environment
+file 644 t.in as given
+== variables
+step 0 sh: exit=1
+ 1 two words 1x def set new new
+ -- stderr
+ t.in: e: missing
+file 644 t.in as given
+== variables-odd
+step 0 sh: exit=1
+ 1
+ 3
+ 1
+ unset
+ x=1 y
+ d e e f . e
+ -- stderr
+ export a
+ readonly b
+ export a
+ readonly b
+ t.in: illegal io
+d 755 d
+file 644 b as given
+file 644 c as given
+file 644 e as given
+file 644 p as given
+file 644 t.in as given
+file 644 d/x as given

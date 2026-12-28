@@ -18,11 +18,7 @@ static char sccsid[] = "@[$]dcheck.c\t1.1  07/23/82 20:07:23 - Zilog Inc";
 struct	filsys	sblock;
 struct	dinode	itab[INOPB*NI];
 daddr_t	iaddr[NADDR];
-#ifdef SHIPPED
 ino_t	ilist[NB+1];	/* -i with NB numbers ends the list behind the array (issue #549) */
-#else
-ino_t	ilist[NB];
-#endif
 
 int	fi;
 ino_t	ino;

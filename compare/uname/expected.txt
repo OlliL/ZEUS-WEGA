@@ -1,0 +1,35 @@
+== a
+step 0 uname: exit=10
+ P8000 WEGA 3.2  3.1 4/5
+== arg
+step 0 uname: exit=10
+ P8000
+== bad
+step 0 uname: exit=2
+ -- stderr
+ uname: illegal option -- x
+ usage: uname [-snrv]
+== default
+step 0 uname: exit=10
+ P8000
+== n
+step 0 uname: exit=10
+ WEGA
+== nr
+step 0 uname: exit=10
+ WEGA 3.2
+== r
+step 0 uname: exit=10
+ 3.2
+== rv-twice
+step 0 uname: exit=10
+ 3.2  3.1 4/5
+== s
+step 0 uname: exit=10
+ P8000
+== sv
+step 0 uname: exit=10
+ P8000  3.1 4/5
+== v
+step 0 uname: exit=10
+  3.1 4/5

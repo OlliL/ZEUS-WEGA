@@ -16,7 +16,7 @@ two
 -- case
 host: cp f g $Z8K_OVERLAY/usr/work
 step: sh -c 'cd /usr/work; uuto f g other!hans'
-step: sh -c 'cd /usr/spool/uucp; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+step: sh -c 'cd /usr/spool/uucp; for i in [A-KM-Z]*; do echo "== $i"; cat $i; done 2>&1; echo "== LOG"; sort LOG*; rm -f LOG*'
 
 == options
 # src uuto: -p copies the files to the spool, -m mail to the sender
@@ -25,7 +25,7 @@ one
 -- case
 host: cp f $Z8K_OVERLAY/usr/work
 step: sh -c 'cd /usr/work; uuto -p f other!hans; uuto -m f other!hans'
-step: sh -c 'cd /usr/spool/uucp; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+step: sh -c 'cd /usr/spool/uucp; for i in [A-KM-Z]*; do echo "== $i"; cat $i; done 2>&1; echo "== LOG"; sort LOG*; rm -f LOG*'
 
 == directory
 # src uuto: a directory: uuto for its files, its name in the path
@@ -38,7 +38,7 @@ three
 -- case
 host: cp -r d $Z8K_OVERLAY/usr/work
 step: sh -c 'cd /usr/work; uuto d other!hans'
-step: sh -c 'cd /usr/spool/uucp; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+step: sh -c 'cd /usr/spool/uucp; for i in [A-KM-Z]*; do echo "== $i"; cat $i; done 2>&1; echo "== LOG"; sort LOG*; rm -f LOG*'
 
 == not-found
 # src uuto: a file that is not there

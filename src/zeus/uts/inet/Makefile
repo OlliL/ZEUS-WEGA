@@ -14,8 +14,7 @@ INC = -DINET $(HEAD)
 
 SHELL = /bin/sh
 
-SCCVL = sccvl
-SCCVK = sccvk
+SCC = scc
 CAS = cas
 AR = ar
 SLD = sld
@@ -52,19 +51,19 @@ LIB2: $(DEV)
 	$(AR) rc LIB2 $(DEV)
 
 tty.o:
-	sh $(NET)/kcc.sh $(SCCVK) $(DEVD)/tty.c "$(CFLAGS) $(INC)" $(DEVD)/inline.sed
+	sh $(NET)/kcc.sh $(SCC) $(DEVD)/tty.c "$(CFLAGS) $(INC)" $(DEVD)/inline.sed
 
 clist.o:
 	$(CAS) -u -o clist.o $(DEVD)/clist.s
 
 bio.o sio.o cio.o mem.o sys.o tt0.o partab.o udev1.o udev2.o udev3.o udev4.o udev5.o udev6.o ctdump.o:
-	sh $(NET)/kcc.sh $(SCCVL) $(DEVD)/`basename $@ .o`.c "$(CFLAGS) $(INC)" $(DEVD)/inline.sed
+	sh $(NET)/kcc.sh $(SCC) $(DEVD)/`basename $@ .o`.c "$(CFLAGS) $(INC)" $(DEVD)/inline.sed
 
 conf1.o:
-	sh $(NET)/kcc.sh $(SCCVL) $(CONFD)/`basename $@ .o`.c "$(CFLAGS) $(INC)"
+	sh $(NET)/kcc.sh $(SCC) $(CONFD)/`basename $@ .o`.c "$(CFLAGS) $(INC)"
 
 z.o:
-	sh $(NET)/kcc.sh $(SCCVL) $(CONFD)/z.c "$(INC)"
+	sh $(NET)/kcc.sh $(SCC) $(CONFD)/z.c "$(INC)"
 
 # the user structure has 14 clicks and begins at F200 (sys/param.h: USIZE, UBASE)
 mch.o:

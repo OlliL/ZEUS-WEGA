@@ -12,18 +12,21 @@ expect: output is 'hello world\nlonger one\n'
 
 == object
 # man: of an object file only the data
+-- words < ns/words
 -- case
-step: strings /usr/bin/whoami
+step: strings words
 
 == object-all
 # man: - : the whole file
+-- words < ns/words
 -- case
-step: strings - /usr/bin/whoami
+step: strings - words
 
 == offset
 # man: -o: the offset in front of each string
+-- words < ns/words
 -- case
-step: strings -o /usr/bin/whoami
+step: strings -o words
 
 == length
 # man: -N: the minimal length
@@ -42,8 +45,9 @@ expect: output is 'abcdefghijkl\n'
 
 == separate
 # src: a file with separate I&D (E711): the data of segment 0 (the code), not segment 1 (`? 0 : 0`)
+-- wordsi < ns/wordsi
 -- case
-step: strings /usr/bin/neqn
+step: strings wordsi
 
 == newline
 # src: a newline ends a string and is not printed; a form feed is no dirt

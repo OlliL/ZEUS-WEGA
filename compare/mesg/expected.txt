@@ -1,0 +1,48 @@
+== n-then-y (wega)
+step 0 mesg: exit=1
+step 1 mesg: exit=1
+ is n
+step 2 ls: exit=0
+ crw------- 2 wega     system    8,  1 Dec 31  1969 /dev/console
+step 3 mesg: exit=0
+step 4 mesg: exit=0
+ is y
+== n-then-y (zeus)
+step 0 mesg: exit=1
+step 1 mesg: exit=1
+ is n
+step 2 ls: exit=0
+ crw------- 2 zeus     system    8,  1 Dec 31  1969 /dev/console
+step 3 mesg: exit=0
+step 4 mesg: exit=0
+ is y
+== no-terminal
+step 0 mesg: exit=2
+ -- stderr
+ mesg: cannot stat
+file 644 t.in as given
+== old-form
+step 0 mesg: exit=1
+step 1 mesg: exit=1
+ is n
+step 2 mesg: exit=0
+step 3 mesg: exit=0
+ is y
+== state (wega)
+step 0 mesg: exit=0
+ is y
+step 1 ls: exit=0
+ crw--w--w- 2 wega     system    8,  1 Dec 31  1969 /dev/console
+== state (zeus)
+step 0 mesg: exit=0
+ is y
+step 1 ls: exit=0
+ crw--w--w- 2 zeus     system    8,  1 Dec 31  1969 /dev/console
+== usage
+step 0 mesg: exit=2
+ -- stderr
+ mesg: illegal option -- x
+ mesg: usage: mesg [-y] [-n]
+step 1 mesg: exit=2
+ -- stderr
+ mesg: usage: mesg [-y] [-n]

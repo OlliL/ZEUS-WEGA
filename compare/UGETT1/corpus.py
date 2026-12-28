@@ -1,4 +1,4 @@
-"""Corpus of UGETT1 (host/recon/corpusrun.py): the original script /etc/UGETT1 against src/wega/cmd/UGETT1.sh, at its place in the tree
+"""Corpus of UGETT1 (host/recon/corpusrun.py): /etc/UGETT1 (src/wega/cmd/UGETT1.sh), at its place in the tree
 (INSTALLED), on the cases of compare/UGETT1/tests.txt. The script runs the original /etc/GETTY on a line and then empties the
 file /usr/spool/uucp/GET.LINE of the spool directory, which is a directory of the layer."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'UGETT1'
 ORIG = 'etc/UGETT1'
 PROG = 'UGETT1'
-CANDIDATES = {'wega': 'src/wega/cmd/UGETT1.sh'}
 SYSTEMS = ('wega',)	# ZEUS does not have it
 INSTALLED = True
 TIMEOUT = 60

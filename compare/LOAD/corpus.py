@@ -1,4 +1,4 @@
-"""Corpus of LOAD (host/recon/corpusrun.py): the original /usr/bin/LOAD against the build (src/common/cmd/comm.d), on the cases of
+"""Corpus of LOAD (host/recon/corpusrun.py): /usr/bin/LOAD (src/common/cmd/comm.d), on the cases of
 compare/LOAD/tests.txt (host/recon/casefile.py): the man page (load.1) and COMM of the Dienstprogramme A and every message of the source (written from the binary)."""
 import os
 import sys
@@ -10,10 +10,8 @@ import casefile  # noqa: E402
 NAME = 'LOAD'
 ORIG = 'usr/bin/LOAD'
 PROG = 'LOAD'
-CANDIDATES = {'wega': 'src/common/cmd/comm.d/LOAD'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-INPUT_FILES = ['bin/sync', 'bin/fsc', 'usr/bin/awk']	# what the cases work on: the original's on both sides
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/LOAD: the candidate lies there in the layer
 

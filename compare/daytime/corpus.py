@@ -1,4 +1,4 @@
-"""Corpus of daytime (host/recon/corpusrun.py): the original /usr/bin/daytime against the build (src/common/cmd/daytime.c: 2BSD daytime.c with the WEGA sccsid and twelve quadrants, ccv0, oldv7, libc-v1), on the cases of
+"""Corpus of daytime (host/recon/corpusrun.py): /usr/bin/daytime (src/common/cmd/daytime.c: 2BSD daytime.c with the WEGA sccsid and twelve quadrants, ccv0, oldv7, libc-v1), on the cases of
 compare/daytime/tests.txt (host/recon/casefile.py): the man page (daytime.1) and the paths of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'daytime'
 ORIG = 'usr/bin/daytime'
 PROG = 'daytime'
-CANDIDATES = {'wega': 'src/common/cmd/daytime'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

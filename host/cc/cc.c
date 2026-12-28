@@ -1,5 +1,5 @@
 /*
- * cc, scc - the C compiler drivers (Zilog's driver.c 1.4)
+ * cc, scc - the C compiler drivers (Zilog's driver.c 1.5)
  *
  * Reconstructed from /bin/cc of ZEUS 3.21, byte-identical; /bin/scc is the same file. Called by a name that ends in scc,
  * or with -Z, it runs the segmented passes (seg(): scparse, scodgen, spopt, sld, slibc.a, scrt0.o, ...).
@@ -20,7 +20,7 @@
  * The passes are those of host/ next to the driver (cpp/cpp, cparse/cparse, ..., ../cas/cas, ../ld/ld; found from the
  * executable, symbolic links resolved); the files of the WEGA system (crt0, libc, the floating point files) are taken below
  * $WEGA_ROOT (the file tree the build makes; not set: as on WEGA). -T replaces a pass; a pass may be a command
- * with arguments (an emulator and the original program). The OLD_* switches of the old compilers are not part of it.
+ * with arguments (an emulator and the original program).
  */
 #include <stdio.h>
 #include <ctype.h>

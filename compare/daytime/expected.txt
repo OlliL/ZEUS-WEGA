@@ -1,0 +1,57 @@
+== clock (wega)
+step 0 daytime: exit=0
+ 20 'til six
+== clock (zeus)
+step 0 daytime: exit=0
+ 20 'til three
+== five-after
+step 0 daytime: exit=0
+ Five after four
+== five-til
+step 0 daytime: exit=0
+ 5 'til seven
+== half-past
+step 0 daytime: exit=0
+ Half past nine
+== hour-over
+step 0 daytime: exit=0
+ Midnight
+== late
+step 0 daytime: exit=0
+ Midnight
+== midnight
+step 0 daytime: exit=0
+ Midnight
+== noon
+step 0 daytime: exit=0
+ Noon
+== oclock
+step 0 daytime: exit=0
+ Three o' clock
+== one-argument (wega)
+step 0 daytime: exit=0
+ 20 'til six
+== one-argument (zeus)
+step 0 daytime: exit=0
+ 20 'til three
+== quarter-past
+step 0 daytime: exit=0
+ Quarter past nine
+== quarter-til
+step 0 daytime: exit=0
+ Quarter 'til seven
+== round-up
+step 0 daytime: exit=0
+ Four o' clock
+== ten-after
+step 0 daytime: exit=0
+ Ten after three
+== til
+step 0 daytime: exit=0
+ 25 'til four
+== to-midnight
+step 0 daytime: exit=0
+ 10 'til midnight
+== twenty-after
+step 0 daytime: exit=0
+ 20 after nine

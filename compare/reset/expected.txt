@@ -1,0 +1,42 @@
+== args-ignored
+step 0 /bin/stty: exit=0
+step 1 reset: exit=0
+step 2 /bin/stty: exit=0
+ 521:1805:cfd:7b:7f:1c:8:18:4:0:0:0
+== control-chars
+step 0 /bin/stty: exit=0
+step 1 reset: exit=0
+step 2 /bin/stty: exit=0
+ speed 9600 baud; line = 0; intr = DEL; quit = ^|; erase = ^h; kill = ^x; eof = ^d; eol = ^`
+ -parenb -parodd cs8 cstopb hupcl cread clocal 
+ ignbrk -brkint -ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo echoe echok echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel tab3 
+== from-raw
+step 0 /bin/stty: exit=0
+step 1 /bin/stty: exit=0
+ 0:0:bd:30:7f:1c:23:40:1:0:0:0
+step 2 reset: exit=0
+step 3 /bin/stty: exit=0
+ 521:1805:cfd:7b:7f:1c:8:18:4:0:0:0
+== from-start
+step 0 /bin/stty: exit=0
+ 526:5:bd:3b:7f:1c:23:40:4:0:0:0
+step 1 reset: exit=0
+step 2 /bin/stty: exit=0
+ 521:1805:cfd:7b:7f:1c:8:18:4:0:0:0
+step 3 /bin/stty: exit=0
+ speed 9600 baud; line = 0; intr = DEL; quit = ^|; erase = ^h; kill = ^x; eof = ^d; eol = ^`
+ -parenb -parodd cs8 cstopb hupcl cread clocal 
+ ignbrk -brkint -ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo echoe echok echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel tab3 
+== no-tty
+step 0 reset: exit=255
+== speed-kept
+step 0 /bin/stty: exit=0
+step 1 reset: exit=0
+step 2 /bin/stty: exit=0
+ 521:1805:cf7:7b:7f:1c:8:18:4:0:0:0

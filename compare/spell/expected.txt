@@ -1,0 +1,196 @@
+== all-and-extra (wega)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ colour
+ spellng
+ teh
+ tset
+file 644 hist
+ colour
+ spellng
+ teh
+ tset
+ wega     tty??   Jan  5 05:40
+file 644 t.txt as given
+== all-and-extra (zeus)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ colour
+ spellng
+ teh
+ tset
+file 644 hist
+ colour
+ spellng
+ teh
+ tset
+ zeus     tty??   Jan  5 02:40
+file 644 t.txt as given
+== all-right (wega)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+file 644 hist
+ wega     tty??   Jan  5 05:40
+file 644 ok.txt as given
+== all-right (zeus)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+file 644 hist
+ zeus     tty??   Jan  5 02:40
+file 644 ok.txt as given
+== british (wega)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ Color
+ spellng
+ teh
+ tset
+file 644 hist
+ Color
+ spellng
+ teh
+ tset
+ wega     tty??   Jan  5 05:40
+file 644 t.txt as given
+== british (zeus)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ Color
+ spellng
+ teh
+ tset
+file 644 hist
+ Color
+ spellng
+ teh
+ tset
+ zeus     tty??   Jan  5 02:40
+file 644 t.txt as given
+== history (wega)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ colour
+ spellng
+ teh
+ tset
+host 2: exit=0
+ 1
+file 644 hist
+ colour
+ spellng
+ teh
+ tset
+ wega     tty??   Jan  5 05:40
+file 644 t.txt as given
+== history (zeus)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ colour
+ spellng
+ teh
+ tset
+host 2: exit=0
+ 1
+file 644 hist
+ colour
+ spellng
+ teh
+ tset
+ zeus     tty??   Jan  5 02:40
+file 644 t.txt as given
+== misspelled (wega)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ colour
+ spellng
+ teh
+ tset
+file 644 hist
+ colour
+ spellng
+ teh
+ tset
+ wega     tty??   Jan  5 05:40
+file 644 t.txt as given
+== misspelled (zeus)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ colour
+ spellng
+ teh
+ tset
+file 644 hist
+ colour
+ spellng
+ teh
+ tset
+ zeus     tty??   Jan  5 02:40
+file 644 t.txt as given
+== standard-input (wega)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ inputt
+file 644 hist
+ inputt
+ wega     tty??   Jan  5 05:40
+file 644 in as given
+== standard-input (zeus)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ inputt
+file 644 hist
+ inputt
+ zeus     tty??   Jan  5 02:40
+file 644 in as given
+== two-files (wega)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ firstt
+ secondd
+file 644 a.txt as given
+file 644 b.txt as given
+file 644 hist
+ firstt
+ secondd
+ wega     tty??   Jan  5 05:40
+== two-files (zeus)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ firstt
+ secondd
+file 644 a.txt as given
+file 644 b.txt as given
+file 644 hist
+ firstt
+ secondd
+ zeus     tty??   Jan  5 02:40
+== verbose (wega)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ colour
+ spellng
+ teh
+ tset
+ +er	checker
+file 644 hist
+ colour
+ spellng
+ teh
+ tset
+ wega     tty??   Jan  5 05:40
+file 644 t.txt as given
+== verbose (zeus)
+host 0: exit=0
+step 1 /usr/bin/spell: exit=0
+ colour
+ spellng
+ teh
+ tset
+ +er	checker
+file 644 hist
+ colour
+ spellng
+ teh
+ tset
+ zeus     tty??   Jan  5 02:40
+file 644 t.txt as given

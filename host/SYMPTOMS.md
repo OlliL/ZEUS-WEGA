@@ -5,21 +5,20 @@ source forms that fixed it, in the order to try. Search it first, before a trace
 (the `Keywords:` line of each entry has the words of the diff and their synonyms) or
 `python3 host/tools/symptoms.py find WORD ...` (also the notes of every `compare/*/findings.json`).
 
-What is not here: the mechanism of a switch of the old compilers (`OLDCC.md`, section 3), facts of the tools and of the
-system (`KNOWLEDGE.md`), the history of the attempts (`OLDCC_LOG.md`), the state of a function (`compare/NAME/findings.json`).
-The order of the remedies (`HOWTO_reconstruct.md`, "Evidence rules"): source forms first, then an existing switch, a new
-switch last.
+What is not here: facts of the tools and of the system (`KNOWLEDGE.md`), the state of a function (`compare/NAME/findings.json`).
+
+The entries were written while the programs of WEGA 3.1 and ZEUS 3.21 were rebuilt byte for byte, with the compilers of their time. Those compilers
+are gone since increment 302. A new program is built by the compiler of this tree (`HOWTO_reconstruct.md`, chapters 3 and 5): the remedies in the
+source hold as before; where an entry names a compiler or library version (v0, ccv1, vw, libc-v6), a switch (`OLD_...`, D1 to D75), `libc.py`, `datemap.py` or
+`OLDCC.md`, it says that the difference is the compiler's or the library's: leave it. What they were: `git show 99343be5c:old/OLDCC.md` (`old/OLDCC_LOG.md`, `host/recon/libc.py`).
 
 Upkeep: every difference that is solved adds to the entry of its symptom (a remedy, a limit, a keyword) or opens a new
 entry; its findings.json note names the entry: `"symptoms": ["S-..."]`. The line `Examples:` is generated
 (`python3 host/tools/symptoms.py write`: every function whose note names the entry), do not edit it by hand.
 `symptoms.py check` reports a note that names an unknown entry and an entry without an example. The first names of the
 notes (2026-11-29) were set by patterns over the note texts: a note under a wrong entry is corrected when it is met.
-The source forms found in `OLDCC_LOG.md` and `KNOWLEDGE.md` up to 2026-11-29 are taken into the entries (named by
-program and function).
 
-When no entry fits, in this order: the compiler or the stdio.h of the wrong time (S-COMP-VERSION: the neighbour version
-before anything else); wrong types, parameter order and declaration order, which most register differences are (S-REG-ARGS,
+When no entry fits, in this order: another compiler (S-COMP-VERSION: the same kind of difference in many functions); wrong types, parameter order and declaration order, which most register differences are (S-REG-ARGS,
 S-REG-VARS, S-REG-SCRATCH); the statement forms (S-EXPR-ORDER, S-IF-LAYOUT, S-SWITCH); the frame (S-FRAME-SIZE,
 S-FRAME-ORDER); plain forms first, odd forms last (S-ODD-FORM).
 
@@ -34,7 +33,7 @@ Keywords: compiler, version, ccv0, ccv0z, ccv1, ld r7,r7, move to itself, wrong 
   packed strings, tight frame, loose frame, every function, all functions, D1, D12
 Seen: differences in nearly every function of a program, of the same kinds (frame size, return temporary, string order).
 Cause: the compiler or the stdio.h of another time (`OLDCC.md`, section 2, "Dating"; `OLDCC_DATES.md`).
-Remedy:
+Remedy: none with the compiler of this tree; the kinds are noted once per program, not per function. When the compilers of the time were there:
   1. The version whose time the date of the program lies in (`OLDCC_DATES.md`), then its neighbours; measure all of them.
   2. The stdio.h of the time (`old/head/oldv7`: `char *_ptr`, the V7 getc/putc).
   3. A program of the shipped compiler with an old libc: the libc first (S-LIB-MEMBER).
@@ -58,8 +57,8 @@ Keywords: switch, OLD_, no source form, compiler rule, codgen, cparse, popt, scp
 Seen: the source forms are exhausted (written down in findings.json), the same kind of difference in several functions.
 Cause: a rule of the old compiler: see the switches of the version in `OLDCC_SWITCHES_<VERSION>.md` and their mechanism in
   `OLDCC.md`, section 3.
-Remedy: collect the kind in `compare/NAME/SWITCH_CANDIDATES.md` (`HOWTO_reconstruct.md`, Phase B), a trace of the pass
-  (`KDBG` printf in a copy), an existing switch extended, a new switch last; `oldcc.sh matrix VERSION` and checkall after.
+Remedy: note the kind in findings.json and leave it. A trace of the pass (`KDBG` printf in a copy) often shows a source form after all
+  (a variable used for two purposes, a statement order).
 Examples (55, generated): acctwtmp fseek, cas genwop, cas genbop, chkout wfprintf, chkout readchk, chkout getat, chkout
   setnames, code main, csh Dword, date main, dd match, eqn setsize, ex getone, ex setty, ex gTTY, ex dosub, gopt
   asgfold, gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt domspace, gopt initopts, gopt islive,
@@ -73,7 +72,7 @@ Keywords: Symbol table out of space, Symbol redefined, empty label, /*~~:*/, _::
   same symbol, register jam, Compiler error, split the file, Not enough core, malloc
 Seen: the build stops ("Symbol table out of space", "Symbol redefined", "register jam", "Compiler error"), or the `.s`
   has an empty label (`/*~~:*/`, `_::`), or two names act as one.
-Cause: the limits of the old compilers (`KNOWLEDGE.md`, "sld: limits of the old compiler for the work file"): only 8
+Cause: the limits of the old compilers (`KNOWLEDGE.md`): only 8
   characters of an identifier count (an external name is `_` + 7), the symbol table of scc holds about 560 global names,
   and near that limit a function loses its name (which one is chaotic).
 Remedy:
@@ -196,7 +195,7 @@ Examples (150, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (libr
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
   chain, q = last = x, framemap, case block, behind the autos, struct in place of array, argument registers in the frame
 Seen: the same frame size, the locals permuted; a mapping that mirrors when two declarations are swapped.
-Cause: the frame layout (`KNOWLEDGE.md`, "codgen fidelity": arguments area, saved register parameters, locals in declaration
+Cause: the frame layout (`KNOWLEDGE.md`, "How to read the code of the compiler": arguments area, saved register parameters, locals in declaration
   order, locals of inner blocks, temporaries, saved registers).
 Remedy:
   1. The declaration order (x declared in front of c ...); `host/recon/framemap.py` gives new -> orig per function.
@@ -1007,9 +1006,9 @@ Examples (23, generated): adb printtrace, atrun main, chkin header, clist main, 
 Keywords: libc, library, member, libc-vN, oldlibc, libc.py, walk, place, printf, doprnt, _doprnt, link order, gap,
   common pulls member, crt0, call target, C name, fegcvt, archive order, entry in the middle, s_codesz, EPU encoding, 41B0, 41B4, 8221, 8241, no __callex, 1981, 1982, games, member sizes, not stripped, symbol table, nm, cc.PID, csystem, entry of a member
 Seen: the own code exact, the library part not; a member missing or one too many.
-Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `old/lib/oldlibc`); ld takes a member for an undefined name,
+Cause: the libc of the time; ld takes a member for an undefined name,
   not for a common (`KNOWLEDGE.md`, ld).
-Remedy: `host/recon/libc.py walk`, `host/recon/libc.py place PROG`; the printf/_doprnt of the program's own time (ls, csh,
+Remedy: none in the source: the program is linked with the libc of this tree, the end of its own code (`OWN_LIM`) is what counts; the printf/_doprnt of the program's own time (ls, csh,
   adb have their own).
   Also: A call target differs: the C name of the callee (`fegcvt` against `_fegcvt`, adb doprnt).
   Also: The member sizes of the library fill the address gaps of the original exactly (`compare/sld/libc_names.txt`);

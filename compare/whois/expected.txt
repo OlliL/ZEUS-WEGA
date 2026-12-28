@@ -1,0 +1,576 @@
+== actual
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+step 2 whois: exit=0
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+step 3 whois: exit=0
+ -- stderr
+ Nobody: No such user
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+ anna:Anna Berg:731:4711:staff:
+== blank-line
+host 0: exit=0
+step 1 whois: exit=255
+ -- stderr
+ blank line encountered - not allowed
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::
+ 
+ hugo:Hugo Emmelmann:730::staff:
+== bracket
+host 0: exit=0
+step 1 whois: exit=0
+ Missing ]Missing ]
+\ no newline
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+== continued
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+ 
+ Login name          anna
+     Actual user     Anna
+     Office phone    1
+     Home phone      
+     Group           
+     Misc            
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::
+ hugo:Hugo \
+ Emmelmann:730::staff:   
+ anna:Anna:1:::
+== flags
+step 0 whois: exit=255
+ -- stderr
+ Usage: whois -a name
+step 1 whois: exit=255
+ -- stderr
+ Usage: whois -a name
+step 2 whois: exit=255
+ -- stderr
+ Usage: whois -m
+step 3 whois: exit=255
+ -- stderr
+ -x: unknown flag
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+== local
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          zora
+     Actual user     Zora Z
+     Office phone    1
+     Home phone      
+     Group           
+     Misc            
+step 2 whois: exit=0
+ -- stderr
+ wega: No such user
+--- the tree (layer) ---
+file 644 /etc/local
+ whoisfile /etc/w2/base
+ lock /etc/w2/lck
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/w2/base
+ zora:Zora Z:1:::
+== login
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+step 2 whois: exit=0
+ 
+ Login name          anna
+     Actual user     Anna Berg
+     Office phone    731
+     Home phone      4711
+     Group           staff
+     Misc            night shift
+ -- stderr
+ wega: No such user
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+ anna:Anna Berg:731:4711:staff:night shift
+== modify (wega)
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          wega
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           
+     Misc            
+ 
+ OK? (y or n) Field? 
+ Office phone        
+ Login name          wega
+     Actual user     Super User
+     Office phone    1234
+     Home phone      
+     Group           
+     Misc            
+ 
+ OK? (y or n) 
+\ no newline
+host 2: exit=1
+ zeus:Super User:100:::
+ wega:Super User:1234:::
+ hugo:Hugo Emmelmann:730::staff:
+ zeus:Super User:100:::
+ wega:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+ 0
+file 644 in as given
+--- the tree (layer) ---
+w /etc/whois
+file 644 /etc/owhois
+ zeus:Super User:100:::
+ wega:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::
+ wega:Super User:1234:::
+ hugo:Hugo Emmelmann:730::staff:
+== modify (zeus)
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          zeus
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           
+     Misc            
+ 
+ OK? (y or n) Field? 
+ Office phone        
+ Login name          zeus
+     Actual user     Super User
+     Office phone    1234
+     Home phone      
+     Group           
+     Misc            
+ 
+ OK? (y or n) 
+\ no newline
+host 2: exit=1
+ zeus:Super User:1234:::
+ wega:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+ zeus:Super User:100:::
+ wega:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+ 0
+file 644 in as given
+--- the tree (layer) ---
+file 644 /etc/owhois
+ zeus:Super User:100:::
+ wega:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:1234:::
+ wega:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+== modify-fields (wega)
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          wega
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           adm
+     Misc            old
+ 
+ OK? (y or n) Huh??
+ 
+ Login name          wega
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           adm
+     Misc            old
+ 
+ OK? (y or n) Field? Field? x: not a valid field
+ Field? 
+ Misc                
+ Login name          wega
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           adm
+     Misc            at  home
+ 
+ OK? (y or n) Field? 
+ Group               
+ Login name          wega
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           
+     Misc            at  home
+ 
+ OK? (y or n) -- stderr
+ You cannot modify the login name field
+host 2: exit=0
+ zeus:Super User:100::adm:old
+ wega:Super User:100:::at  home
+file 644 in as given
+--- the tree (layer) ---
+w /etc/whois
+file 644 /etc/owhois
+ zeus:Super User:100::adm:old
+ wega:Super User:100::adm:old
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100::adm:old
+ wega:Super User:100:::at  home
+== modify-fields (zeus)
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          zeus
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           adm
+     Misc            old
+ 
+ OK? (y or n) Huh??
+ 
+ Login name          zeus
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           adm
+     Misc            old
+ 
+ OK? (y or n) Field? Field? x: not a valid field
+ Field? 
+ Misc                
+ Login name          zeus
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           adm
+     Misc            at  home
+ 
+ OK? (y or n) Field? 
+ Group               
+ Login name          zeus
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           
+     Misc            at  home
+ 
+ OK? (y or n) -- stderr
+ You cannot modify the login name field
+host 2: exit=0
+ zeus:Super User:100:::at  home
+ wega:Super User:100::adm:old
+file 644 in as given
+--- the tree (layer) ---
+file 644 /etc/owhois
+ zeus:Super User:100::adm:old
+ wega:Super User:100::adm:old
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::at  home
+ wega:Super User:100::adm:old
+== modify-new (wega)
+host 0: exit=0
+step 1 whois: exit=0
+ You don't exist in the whois database
+ Would you like to be added (yes or no)? 
+ Login name          wega
+     Actual user     
+     Office phone    
+     Home phone      
+     Group           
+     Misc            
+ 
+ OK? (y or n) Field? 
+ Actual user         
+ Login name          wega
+     Actual user     The Admin
+     Office phone    
+     Home phone      
+     Group           
+     Misc            
+ 
+ OK? (y or n) 
+\ no newline
+host 2: exit=0
+ hugo:Hugo Emmelmann:730::staff:
+ wega:The Admin::::
+file 644 in as given
+--- the tree (layer) ---
+w /etc/whois
+file 644 /etc/owhois
+ hugo:Hugo Emmelmann:730::staff:
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ hugo:Hugo Emmelmann:730::staff:
+ wega:The Admin::::
+== modify-new (zeus)
+host 0: exit=0
+step 1 whois: exit=0
+ You don't exist in the whois database
+ Would you like to be added (yes or no)? 
+ Login name          zeus
+     Actual user     
+     Office phone    
+     Home phone      
+     Group           
+     Misc            
+ 
+ OK? (y or n) Field? 
+ Actual user         
+ Login name          zeus
+     Actual user     The Admin
+     Office phone    
+     Home phone      
+     Group           
+     Misc            
+ 
+ OK? (y or n) 
+\ no newline
+host 2: exit=0
+ hugo:Hugo Emmelmann:730::staff:
+ zeus:The Admin::::
+file 644 in as given
+--- the tree (layer) ---
+file 644 /etc/owhois
+ hugo:Hugo Emmelmann:730::staff:
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ hugo:Hugo Emmelmann:730::staff:
+ zeus:The Admin::::
+== modify-no
+host 0: exit=0
+step 1 whois: exit=255
+ You don't exist in the whois database
+ Would you like to be added (yes or no)? -- stderr
+ No action taken
+host 2: exit=0
+ hugo:Hugo Emmelmann:730::staff:
+ 1
+file 644 in as given
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ hugo:Hugo Emmelmann:730::staff:
+file 644 /etc/whois.copy as /etc/whois
+== no-base (wega)
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          wega
+     Actual user     
+     Office phone    
+     Home phone      
+     Group           
+     Misc            
+step 2 whois: exit=0
+ -- stderr
+ wega: No such user
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+== no-base (zeus)
+host 0: exit=0
+step 1 whois: exit=255
+ -- stderr
+ Cannot open the database file
+ 
+step 2 whois: exit=255
+ -- stderr
+ Cannot open the database file
+ 
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+== patterns
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+ 
+ Login name          hans
+     Actual user     Hans Kunz
+     Office phone    
+     Home phone      
+     Group           
+     Misc            
+step 2 whois: exit=0
+ 
+ Login name          anna
+     Actual user     Anna Berg
+     Office phone    731
+     Home phone      4711
+     Group           staff
+     Misc            
+step 3 whois: exit=0
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+ 
+ Login name          anna
+     Actual user     Anna Berg
+     Office phone    731
+     Home phone      4711
+     Group           staff
+     Misc            
+ 
+ Login name          hans
+     Actual user     Hans Kunz
+     Office phone    
+     Home phone      
+     Group           
+     Misc            
+step 4 whois: exit=0
+step 5 whois: exit=0
+ 
+ Login name          zeus
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           
+     Misc            
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+ 
+ Login name          anna
+     Actual user     Anna Berg
+     Office phone    731
+     Home phone      4711
+     Group           staff
+     Misc            
+ 
+ Login name          hans
+     Actual user     Hans Kunz
+     Office phone    
+     Home phone      
+     Group           
+     Misc            
+step 6 whois: exit=0
+ 
+ Login name          zeus
+     Actual user     Super User
+     Office phone    100
+     Home phone      
+     Group           
+     Misc            
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+ anna:Anna Berg:731:4711:staff:
+ hans:Hans Kunz::::
+== unknown
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+ -- stderr
+ nobody: No such user
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+== upper
+host 0: exit=0
+step 1 whois: exit=0
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+step 2 whois: exit=0
+ 
+ Login name          hugo
+     Actual user     Hugo Emmelmann
+     Office phone    730
+     Home phone      
+     Group           staff
+     Misc            
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois
+ zeus:Super User:100:::
+ hugo:Hugo Emmelmann:730::staff:
+== usage
+host 0: exit=0
+step 1 whois: exit=255
+ -- stderr
+ Usage: whois [ [ -m ] [ -a name ] name ]
+ flags: -m	modify your record
+         a	key on actual name rather than login name
+--- the tree (layer) ---
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois empty

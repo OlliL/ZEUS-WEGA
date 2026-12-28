@@ -8,7 +8,7 @@
 #   make clean                 remove the objects, libb.a and the programs
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -79,21 +79,21 @@ sa.install: sa.install.o libb.a
 
 ft41.o: sa.format.c
 	cp sa.format.c ft41.c
-	$(CC) $(SHIP) -c -o ft41.o $(INC) ft41.c
+	$(CC) -c -o ft41.o $(INC) ft41.c
 
 sa.format: ft41.o wdc.o libb.a
 	$(LD) -o $@ ft41.o wdc.o libb.a
 
 vf41.o: sa.verify.c
 	cp sa.verify.c vf41.c
-	$(CC) $(SHIP) -c -o vf41.o $(INC) vf41.c
+	$(CC) -c -o vf41.o $(INC) vf41.c
 
 sa.verify: vf41.o wdc.o libb.a
 	$(LD) -o $@ vf41.o wdc.o libb.a
 
 sd41.o: sa.shipdisk.c
 	cp sa.shipdisk.c sd41.c
-	$(CC) $(SHIP) -c -o sd41.o $(INC) sd41.c
+	$(CC) -c -o sd41.o $(INC) sd41.c
 
 sa.shipdisk: sd41.o wdc.o libb.a
 	$(LD) -o $@ sd41.o wdc.o libb.a

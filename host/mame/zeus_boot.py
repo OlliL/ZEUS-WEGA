@@ -144,12 +144,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('-d', dest='disk', default=DISK)
     ap.add_argument('-w', dest='work')
-    ap.add_argument('-q', dest='quiet', type=int, default=QUIET, help='a command may be silent for so many seconds')
+    ap.add_argument('-q', dest='quiet', type=int, default=QUIET, help='a command (and, when it is more than the default, a step of the boot) may be silent for so many seconds')
     ap.add_argument('commands', nargs='*')
     a = ap.parse_args()
     work = os.path.abspath(a.work or tempfile.mkdtemp(prefix='zeus_boot.', dir=paths.WORK))
     signal.signal(signal.SIGTERM, lambda *x: sys.exit('zeus_boot: stopped'))	# close() then ends MAME too
     z = Zeus(work, a.disk)
+    z.quiet = max(QUIET, a.quiet)	# fsck of an empty file system is silent for long when the host is busy
     try:
         z.boot()
         print('zeus_boot: booted, logged in (%s)' % work, flush=True)

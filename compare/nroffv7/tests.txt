@@ -355,6 +355,7 @@ test \- a manual page
 .SH DESCRIPTION
 A short text for the macros of the manual.
 -- case
+host: mkdir -p $Z8K_OVERLAY/usr/lib/tmac && cp $CORPUS_OBJECTS/man/an $Z8K_OVERLAY/usr/lib/tmac/tmac.an
 step: nroffv7 -man t.in
 
 == page-list-long
@@ -2191,6 +2192,7 @@ step: nroffv7 -m t.in
 stdin: t.in
 step: nroffv7 -mxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx t.in
 stdin: t.in
+host: mkdir -p $Z8K_OVERLAY/usr/lib/tmac && cp $CORPUS_OBJECTS/man/an $Z8K_OVERLAY/usr/lib/tmac/tmac.an
 step: nroffv7 -man t.in
 stdin: t.in
 step: nroffv7 -c t.in

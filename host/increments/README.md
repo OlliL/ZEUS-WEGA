@@ -62,14 +62,22 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 272 | [ZEUS 3.21: the sources of what the tape still takes from the original](272-zeus-tape-sources.md) | done |
 | 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open, active; steps 1 to 9 done |
 | 280 | [ZEUS 3.21 UPDATE: the frame, and the plan of its increments](280-zeus-update.md) | done (branch `zeus321update`) |
-| 282 | [The tool chain of ZEUS 3.21 as an old version (vx)](282-zeus321-toolchain-old.md) | active (branch `zeus321update`) |
-| 284 | [ZEUS 3.21 UPDATE: the libraries](284-update-libraries.md) | open (after 282) |
-| 286 | [ZEUS 3.21 UPDATE: the compiler, cas and sld](286-update-compiler.md) | open (after 284) |
-| 288 | [ZEUS 3.21 UPDATE: SCCS, the backends, -me](288-update-programs.md) | open (after 286) |
-| 290 | [ZEUS 3.21 UPDATE: the kernel](290-update-kernel.md) | open (after 288) |
-| 292 | [ZEUS 3.21 UPDATE: the tapes, the full release, the tag](292-update-release.md) | open (after 290) |
-| 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | open (after 292) |
-| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 300) |
+| 282 | [The tool chain of ZEUS 3.21 as an old version (vx)](282-zeus321-toolchain-old.md) | done (branch `zeus321update`) |
+| 284 | [ZEUS 3.21 UPDATE: the libraries](284-update-libraries.md) | done (branch `zeus321update`) |
+| 286 | [ZEUS 3.21 UPDATE: the compiler, cas and sld](286-update-compiler.md) | done (branch `zeus321update`) |
+| 288 | [ZEUS 3.21 UPDATE: SCCS, the backends, -me](288-update-programs.md) | done (branch `zeus321update`) |
+| 290 | [ZEUS 3.21 UPDATE: the kernel](290-update-kernel.md) | done (branch `zeus321update`) |
+| 292 | [ZEUS 3.21 UPDATE: the tapes, the full release, the tag](292-update-release.md) | active (branch `zeus321update`) |
+| 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers](300-shipped-toolchain.md) | done 2026-12-28 (branch `zeus33`) |
+| 301 | [ZEUS/WEGA 3.3: the expectations of the corpora in git](301-corpus-references.md) | done 2026-12-28 |
+| 302 | [ZEUS/WEGA 3.3: `old/` is deleted](302-delete-old.md) | done 2026-12-28 |
+| 304 | [ZEUS/WEGA 3.3: tests for what no corpus reaches](304-library-tests.md) | open (next) |
+| 306 | [ZEUS/WEGA 3.3: the sources written plainly again](306-plain-sources.md) | open |
+| 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | open |
+| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 308) |
+| 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | open (after 310) |
+| 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 315) |
+| 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | open (the last one) |
 | 400 | [ZEUS/WEGA 4.0: the network of 2.11BSD](400-network.md) | done 2026-12-26 (branch `zeus40`: the concept, and the network itself; it has run in MAME) |
 | 410 | [ZEUS/WEGA 4.0: the network measured and tried hard in MAME](410-network-measure.md) | done 2026-12-26 (branch `zeus40`) |
 | 420 | [ZEUS/WEGA 4.0: corpora of the network programs](420-network-corpora.md) | open (after 440) |
