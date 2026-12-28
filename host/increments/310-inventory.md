@@ -108,7 +108,7 @@ The issues of github.com/OlliL/ZEUS-WEGA open on 2026-12-28 (667), sorted from t
 - **wrong result**: m4 #391
 - **message, exit status, tidiness**: other #638 #639 #764; whois #435
 
-## Stays as it is (proposed to the owner, not closed yet)
+## Stays as it is (proposed; label `needs-decision`, decided in step 7)
 
 Nothing to mend, a note about the originals: #55 (an old sentence of the manual of cas), #72, #90, #104, #115, #128, #130, #132, #138, #142, #143, #157, #159, #180, #183, #199, #202, #339, #344, #346, #352 (the limit of gopt), #196 (the two bytes of u.o).
 

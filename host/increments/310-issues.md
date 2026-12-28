@@ -2,7 +2,7 @@
 
 ## Status
 
-in work since 2026-12-28: step 1.
+in work since 2026-12-28: step 2a.
 
 ## Goal
 
@@ -16,7 +16,7 @@ As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed f
 
 Order of the owner (2026-12-28): the compiler first, because a fix there can change every program; behind each of the steps 2 to 6 the full run (CHECK-4), then a pause: `zeus40` merges.
 
-1. [ ] The issues sorted (742 open on 2026-12-28; 75 closed that 300 to 308 have mended or that spoke of files that are gone; 667 open): `310-inventory.md`, by step and weight. Left: the word of the owner on its last chapter, "Stays as it is".
+1. [x] The issues sorted (742 open on 2026-12-28; 75 closed that 300 to 308 have mended or that spoke of files that are gone; 667 open): `310-inventory.md`, by step and weight. Its last chapter, "Stays as it is", waits for step 7.
    Dead code goes out of the source when its program is worked on in its step.
 2. [ ] The compiler and the tools.
    - 2a. What makes code: cparse, codgen, gopt, popt, cas, ld, sld; issue #760 is the first. Then `nativebuild` of both systems (the new compiler compiles itself).
@@ -25,6 +25,8 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
 4. [ ] The kernel; at its end the boot of both systems in MAME (CHECK-13), from disks without a parent image (292, Log).
 5. [ ] The commands that can lose data: tar, dump, restor, cpio, volcopy, doscopy, ...
 6. [ ] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
+7. [ ] The issues with the label `needs-decision` (32 on 2026-12-28: proposed to stay as they are) gone through with the owner one by one: closed as they are, or mended in a step 8 behind it. What turns up in the steps before and is the
+   owner's to decide gets the label too.
 
 For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-11), the changelog.
 
@@ -39,3 +41,4 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
 - 2026-12-27 (owner): the corpora are gone over once more behind the fixes, in an increment of its own (315).
 - 2026-12-28 (owner): the order of the steps, the runs and pauses between them; the sorting begun.
 - 2026-12-28: the sorting done from the text of the issues; those that blame an old compiler or library were measured with the systems of today: #74, #668 and #706 still show, #150, #187, #351, #756 and others are gone (of #362, xargs, only the wrong test of the status; the rest of it stays open).
+- 2026-12-28 (owner): "stays as it is" is talked through only behind step 6, issue by issue (step 7); until then the label `needs-decision`.
