@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28 on `zeus40`; two merges of `zeus33` are made (302; 304, 308 and 306 without its step 1), the next one comes in 310; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
+active since 2026-12-28 on `zeus40`; two merges of `zeus33` are made (302; 304, 308 and 306 without its step 1), the next one comes when 306 is finished; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
 
 ## Goal
 
@@ -35,7 +35,8 @@ active since 2026-12-28 on `zeus40`; two merges of `zeus33` are made (302; 304, 
 
 1. [ ] The merges of `zeus33`, each with a `checkall.sh -b` (`NAME=z40`):
    - [x] 2026-12-28: after 302 (its checkall green), before the fixes of 310: the large one. The Makefiles of the network take `cc` and `scc`. A fault of `cc`, `scc`, `ld` or `sld` that shows is reported at once, so that 3.3 can still mend it.
-   - [x] (2026-12-28) after 304, 308 and 306 without its step 1 (`0d3fdb624`); that step, the odd forms, comes with the next merge
+   - [x] (2026-12-28) after 304, 308 and 306 without its step 1 (`0d3fdb624`); that step, the odd forms, comes with a merge of its own
+   - [ ] when 306 is finished (its step 1; owner 2026-12-28)
    - [ ] in 310, after the libraries and the kernel
    - [ ] in 310, after the tool chain
    - [ ] in 310, after the commands
