@@ -80,7 +80,8 @@ getexpr(const struct reader *rd)
 	case 45:
 		return (opcom(getexpr(rd)));
 	}
-	return (errnode());
+	error(2, "Unexpected tag in an expression\n");
+	return (mknode1(3, 0));
 }
 
 /* an expression from the intermediate file */
@@ -127,7 +128,7 @@ getop(int n)
 		break;
 	default:
 		error(2, "Unexpected tag in intermediate file\n");
-		np = errnode();			/* the original leaves the old operand */
+		np = mknode1(3, 0);
 		break;
 	}
 	ops[n] = np;
@@ -157,5 +158,5 @@ sgetnode(void)
 		return (sgetexpr());
 	}
 	error(2, "Unexpected tag in symbol file\n");
-	return (errnode());
+	return (mknode1(3, 0));
 }

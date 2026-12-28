@@ -129,36 +129,35 @@ int flag;
 }
 
 /* a word operand */
-genwop(np, flag)
+genwop(np)
 NODE *np;
-int flag;
 {
 	register long v;
 	register long r;
 	register int idx;
 	unsigned char tag;
 
+	v = r = 0;
 	tag = np->n_type;
 	switch (tag) {
 	case 2:
 	case 3:
 	case 0x13:
 		v = np->n_u.l;
-		r = 0;
 		break;
 	case 7:
 	case 8:
 		idx = np->n_u.pw.w;
 		r = symreloc(idx);
 		v = symval(idx);
-		if (segmode != 0 && flag != 0)
-			v |= 0x80000000L;
+		if (segmode == 0)	/* without its section */
+			v &= 0xFFFFL;
 		break;
 	case 0x18:
 	case 0x19:
 		v = exprval(np);
-		if (segmode != 0 && flag != 0)
-			v |= 0x80000000L;
+		if (segmode == 0)
+			v &= 0xFFFFL;
 		r = exprreloc(np);
 		break;
 	default:
@@ -177,7 +176,7 @@ NODE *np;
 	if (segmode != 0)
 		genlop(np, 1);
 	else
-		genwop(np, 1);
+		genwop(np);
 	addrflag = 0;
 }
 
@@ -187,10 +186,9 @@ NODE *np;
 int flag;
 {
 	register long v;
-	register long r;
-	register int idx;
 	unsigned char tag;
 
+	v = 0;
 	tag = np->n_type;
 	switch (tag) {
 	case 1:
@@ -198,14 +196,7 @@ int flag;
 	case 0x13:
 		v = np->n_u.l;
 		break;
-	case 7:
-	case 9:
-		idx = np->n_u.pw.w;
-		v = symval(idx);
-		r = symreloc(idx);
-		if ((int)r != 0)
-			error(2, "Bad relocation bits\n");
-	default:
+	default:			/* a name that is a constant is one of these by now */
 		error(2, "Must be number or relative address\n");
 	}
 	rangechk(v, 0xFFFFFF00L);

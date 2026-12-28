@@ -1,10 +1,10 @@
 /*
  * scanner - the lexical analyser
  *
- * yylex() collects the text of a token in tokbuf (at most 0x80 characters; what
+ * yylex() collects the text of a token in tokbuf (at most TOKMAX characters; what
  * does not fit is counted in toolong) and returns the token number; the value
  * is left in yylval. Characters that were read too far are given back with
- * ungetc. The characters are unsigned: 0xFF is the end of the file.
+ * ungetc. The end of the file ends the last line too.
  */
 #include <ctype.h>
 #include "cas.h"
@@ -55,17 +55,25 @@ static const struct optab {
 	{ "", 0 }
 };
 
-char tokbuf[0x100];
-int toklen;				/* length of the text of the last string token */
+char tokbuf[TOKMAX + 1];
+int toklen;				/* length of the text of the last string token, with its delimiters */
+
+static int lasttok;			/* the token before */
 
 static void ungetch(int c);
 
+/* the character classes: a character of 8 bits (or EOF) is in none of them */
+#define LETTER(c)	(isascii(c) && isalpha(c))
+#define ALNUM(c)	(isascii(c) && isalnum(c))
+#define DIGIT(c)	(isascii(c) && isdigit(c))
+#define XDIGIT(c)	(isascii(c) && isxdigit(c))
+
 /* put c into the token buffer */
-#define ADD(c)	if (cnt > 0x80) toolong++; else { *bp++ = c; cnt++; }
+#define ADD(c)	{ if (cnt >= TOKMAX) toolong++; else { *bp++ = c; cnt++; } }
 /* close the token text */
-#define TERM()	if (cnt > 0x80) toolong++; else { *bp = '\0'; bp++; cnt++; }
+#define TERM()	*bp = '\0'
 /* give the last character back and drop it from the text */
-#define UNGET()	{ ungetch(c); bp--; *bp = '\0'; cnt--; c = bp[-1]; }
+#define UNGET()	{ ungetch(c); if (toolong) toolong--; else { bp--; cnt--; } *bp = '\0'; c = bp[-1] & 0xFF; }
 
 int
 yylex(void)
@@ -75,7 +83,7 @@ yylex(void)
 	struct pst *sym;
 	struct sym *p, *q;
 	const struct optab *tp;
-	unsigned char c, c1, c2;
+	int c, c1, c2;
 
 again:
 	toolong = 0;
@@ -94,7 +102,7 @@ again:
 			for (;;) {
 				do {
 					c1 = getch();
-					if (c1 == 0xFF)
+					if (c1 == EOF)
 						error(4, "End of file encountered within comment\n");
 					if (c1 == '\n' || c1 == '\r')
 						curline++;
@@ -108,19 +116,18 @@ again:
 		case '/':
 			do
 				c = getch();
-			while (c != '\n' && c != '\r' && !(c == 0xFF && feof(stdin)));
-			ADD(c);
+			while (c != '\n' && c != '\r' && c != EOF);
 			break;
 		default:
 			UNGET();
 		}
 	}
-	if (isalpha(c) || c == '?' || c == '_') {
+	if (LETTER(c) || c == '?' || c == '_') {
 		/* a name: a mnemonic, a register, or a user symbol */
 		do {
 			c = getch();
 			ADD(c);
-		} while (isalnum(c) || c == '_' || c == '?');
+		} while (ALNUM(c) || c == '_' || c == '?');
 		UNGET();
 		TERM();
 		sym = pstlook(tokbuf);
@@ -158,12 +165,12 @@ again:
 		/* a local name */
 		c = getch();
 		ADD(c);
-		if (!(isalpha(c) || c == '?' || c == '_'))
+		if (!(LETTER(c) || c == '?' || c == '_'))
 			goto done;
 		do {
 			c = getch();
 			ADD(c);
-		} while (isalnum(c) || c == '_' || c == '?');
+		} while (ALNUM(c) || c == '_' || c == '?');
 		UNGET();
 		TERM();
 		idx = stlook(tokbuf, 6);
@@ -183,16 +190,16 @@ again:
 		/* the location counter, a number .5 or a directive */
 		c = getch();
 		ADD(c);
-		if (isdigit(c)) {
+		if (DIGIT(c)) {
 			UNGET();
 			tok = 3;
 			goto fraction;
 		}
-		if (isalpha(c) || c == '?' || c == '_') {
+		if (LETTER(c) || c == '?' || c == '_') {
 			do {
 				c = getch();
 				ADD(c);
-			} while (isalnum(c) || c == '_' || c == '?');
+			} while (ALNUM(c) || c == '_' || c == '?');
 			UNGET();
 			TERM();
 			sym = pstlook(tokbuf);
@@ -209,11 +216,11 @@ again:
 		/* a hexadecimal number %1F or a number of base 2 or 8: %(2)101, %(8)17 */
 		c = getch();
 		ADD(c);
-		if (isxdigit(c)) {
+		if (XDIGIT(c)) {
 			do {
 				c = getch();
 				ADD(c);
-			} while (isxdigit(c));
+			} while (XDIGIT(c));
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[1], 16);
@@ -257,11 +264,11 @@ again:
 			goto done;
 		}
 	}
-	if (isdigit(c)) {
+	if (DIGIT(c)) {
 		do {
 			c = getch();
 			ADD(c);
-		} while (isdigit(c));
+		} while (DIGIT(c));
 		if (c != '.' && c != 'e' && c != 'E') {
 			UNGET();
 			TERM();
@@ -275,7 +282,7 @@ again:
 			do {
 				c = getch();
 				ADD(c);
-			} while (isdigit(c));
+			} while (DIGIT(c));
 			UNGET();
 			TERM();
 		}
@@ -287,14 +294,14 @@ again:
 			c = getch();
 			ADD(c);
 		}
-		if (!isdigit(c)) {
+		if (!DIGIT(c)) {
 			tok = 0x23;
 			goto done;
 		}
 		do {
 			c = getch();
 			ADD(c);
-		} while (isdigit(c));
+		} while (DIGIT(c));
 		UNGET();
 		TERM();
 		goto done;
@@ -303,8 +310,8 @@ again:
 		tok = 0x1e;
 		goto done;
 	}
-	if (c == 0xFF) {
-		tok = -1;
+	if (c == EOF) {			/* a last line without its newline ends here */
+		tok = lasttok == 0x1e || lasttok == -1 ? -1 : 0x1e;
 		goto done;
 	}
 	if (c == '"' || c == '\'') {
@@ -313,9 +320,13 @@ again:
 		do {
 			c = getch();
 			ADD(c);
-		} while (c != c1 && !(c == 0xFF && feof(stdin)));
+			if (c == EOF)
+				error(4, "End of file encountered within string\n");
+			if (c == '\n')
+				curline++;
+		} while (c != c1);
 		TERM();
-		toklen = cnt - 1;
+		toklen = cnt;
 		yylval.p = tokbuf;
 		tok = 0x59;
 		goto done;
@@ -349,18 +360,22 @@ again:
 done:
 	if (tok == 0x23) {
 		error(2, "Invalid token\n");
-		do
+		while (c != ' ' && c != '\t' && c != ';' && c != '\n' && c != '\r' && c != EOF)
 			c = getch();
-		while (c != ' ' && c != '\t' && c != ';' && !(c == 0xFF && feof(stdin)));
-		ADD(c);
-		UNGET();
+		ungetch(c);
+		lasttok = tok;
 		return (tok);
 	}
 	if (tok == 0x24) {
 		error(2, "Unknown keyword\n");
+		lasttok = tok;
 		return (tok);
 	}
-	(void)toolong;
+	if (toolong)
+		error(2, "Token too long\n");
+	else if ((tok == 0x57 || tok == 0x58) && cnt > NAMEMAX)
+		error(2, "Name too long\n");
+	lasttok = tok;
 	return (tok);
 }
 
@@ -370,8 +385,8 @@ getch(void)
 {
 	int c;
 
-	c = (unsigned char)getc(stdin);
-	if (echoflag)
+	c = getc(stdin);
+	if (echoflag && c != EOF)
 		printf("%c", c);
 	return (c);
 }
@@ -380,7 +395,7 @@ getch(void)
 static void
 ungetch(int c)
 {
-	if (ungetc((unsigned char)c, stdin) == EOF) {
+	if (c != EOF && ungetc(c, stdin) == EOF) {
 		perror("scanner");
 		done(-1);
 	}

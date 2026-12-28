@@ -14,6 +14,7 @@
  */
 #include "cas.h"
 
+int inpass2;				/* set by pass2: all symbols have their values */
 int shortop;				/* a short address was seen in pass 2 (read and cleared in assemble.c) */
 
 /* the type of an expression */
@@ -42,7 +43,7 @@ exprtype(NODE *np)
 	}
 }
 
-/* the value of a simple expression as an int: a name, or a name plus a constant */
+/* the value of a simple expression as an int: a name, or a name plus or minus a constant */
 int
 evalint(NODE *np)
 {
@@ -50,7 +51,9 @@ evalint(NODE *np)
 	case 7:
 		return ((int16_t)symval(np->n_w));
 	case 0x19:
-		return ((int16_t)(symval(np->n_a->n_w) + np->n_b->n_val));
+		if (np->n_c2 == 0x1B)
+			return ((int16_t)((uint32_t)symval(np->n_a->n_w) - (uint32_t)np->n_b->n_val));
+		return ((int16_t)((uint32_t)symval(np->n_a->n_w) + (uint32_t)np->n_b->n_val));
 	default:
 		error(2, "Must be simple expression\n");
 		return (0);
@@ -401,6 +404,19 @@ relval(NODE *np)
 	return (v);
 }
 
+/* are there jpr or callr between the symbols of l and r whose length pass 1 does not know yet? */
+static int
+undecided(NODE *l, NODE *r)
+{
+	struct sym *ls, *rs;
+
+	if (inpass2)
+		return (0);
+	ls = stabp(l->n_type == 7 ? l->n_w : l->n_a->n_w);
+	rs = stabp(r->n_type == 7 ? r->n_w : r->n_a->n_w);
+	return (ls->s_0 != rs->s_0);
+}
+
 /* subtraction */
 NODE *
 opsub(NODE *l, NODE *r)
@@ -445,6 +461,8 @@ opsub(NODE *l, NODE *r)
 		return (l);
 	}
 	if (rt == 7 || lt == 7)
+		return (mknode25(0, 0x1B, l, r));
+	if (rt == 1 && lt == 1 && undecided(l, r))	/* a jpr between them may become longer: pass 2 knows */
 		return (mknode25(0, 0x1B, l, r));
 	if (rt == 1 && lt == 1) {
 		rv = relval(r);

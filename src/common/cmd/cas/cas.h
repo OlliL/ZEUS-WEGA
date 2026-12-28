@@ -8,11 +8,6 @@
 /* expression and statement nodes, allocated by nodes.c (16 bytes) */
 typedef struct node NODE;
 
-/* the walker of the parser over a list of nodes: in /bin/cas the pointer has an unused word in front of it */
-struct lwalk {
-	int w_0;
-	NODE *w_p;
-};
 struct node {
 	unsigned char n_type;		/* 0: node type */
 	char	n_pad;			/* 1 */
@@ -31,7 +26,9 @@ struct node {
 };
 
 #include "stdio.h"
-#define NNODES	100			/* size of the node pool */
+#define NNODES	600			/* size of the node pool: more than a string of TOKMAX characters needs */
+#define TOKMAX	512			/* the longest token */
+#define NAMEMAX	126			/* the longest name (nlwrite: the first byte of a long one holds its length) */
 
 extern NODE	nodes[NNODES];
 extern unsigned	nalloc;			/* nodes handed out */
@@ -63,6 +60,7 @@ extern int shortaddr;			/* a short segmented address was seen */
 
 /* the value of the last token is yylval (YYSTYPE, the %union of parser.y: y.tab.h) */
 extern char tokbuf[];			/* the text of the last token */
+extern int toklen;			/* its length, for a string */
 
 struct pst {				/* 12 bytes */
 	int	p_tok;			/* token to return; 62 .. 65: instructions with a trailer record */
@@ -102,7 +100,6 @@ extern int evalint();			/* its value as an int */
 extern long exprval(), exprreloc();	/* its value and relocation (pass 2) */
 extern unsigned char igetb(), sgetb();		/* ifile.c */
 extern long igetl(), sgetl();
-extern struct irow *igetaddr();
 extern int igetw(), sgetw();
 extern NODE *igetexpr(), *sgetexpr(), *sgetnode();	/* getops.c */
 extern int subsw;			/* the subsection was changed (p2loop.c, gen.c) */
@@ -130,6 +127,7 @@ extern int isdef();			/* is the symbol defined */
 extern int curline;			/* ifile.c */
 extern long lctab[][3];			/* location counter of every section and subsection (locntr.c) */
 extern int cursec, cursub;		/* the current section and subsection (locntr.c) */
+#define AREA	((cursec << 8) | cursub)	/* both, as s_0 of an entry of the itable has them */
 struct lcaux {				/* a pair per location counter (jpr.c, optim.c) */
 	int	la_0;
 	int	la_1;

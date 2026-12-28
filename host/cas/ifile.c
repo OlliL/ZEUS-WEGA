@@ -36,6 +36,22 @@ iputl(int32_t l)
 	iputw((int)l);
 }
 
+/* the end of pass 1: what did not fit in the file system is an error, not the end of the file */
+void
+iputend(void)
+{
+	iputb(0xF0);
+	sputb(0xF0);
+	if (fflush(ifile) == EOF || ferror(ifile)) {
+		perror(ifname);
+		done(-1);
+	}
+	if (fflush(sfile) == EOF || ferror(sfile)) {
+		perror(sfname);
+		done(-1);
+	}
+}
+
 void
 sputb(int c)
 {

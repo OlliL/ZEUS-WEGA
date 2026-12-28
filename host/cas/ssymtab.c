@@ -220,8 +220,10 @@ blkclose(void)
 	int h;
 	unsigned i, n, a, b;
 
-	if (blklevel == 0)
+	if (blklevel == 1) {		/* the level of the file itself */
+		error(2, "No block to close\n");
 		return;
+	}
 	blklevel--;
 	if (blkstack[blklevel] != 0) {
 		n = blkstack[blklevel];

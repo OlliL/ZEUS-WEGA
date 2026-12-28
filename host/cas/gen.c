@@ -121,7 +121,7 @@ genlop(NODE *np, int flag)
 
 /* a word operand */
 void
-genwop(NODE *np, int flag)
+genwop(NODE *np)
 {
 	int32_t v, r;
 	int idx;
@@ -132,21 +132,20 @@ genwop(NODE *np, int flag)
 	case 3:
 	case 0x13:
 		v = np->n_val;
-		r = 0;
 		break;
 	case 7:
 	case 8:
 		idx = np->n_w;
 		r = symreloc(idx);
 		v = symval(idx);
-		if (segmode != 0 && flag != 0)
-			v |= 0x8000;
+		if (segmode == 0)	/* without its section */
+			v &= 0xFFFF;
 		break;
 	case 0x18:
 	case 0x19:
 		v = exprval(np);
-		if (segmode != 0 && flag != 0)
-			v |= 0x8000;
+		if (segmode == 0)	/* without its section */
+			v &= 0xFFFF;
 		r = exprreloc(np);
 		break;
 	default:
@@ -165,7 +164,7 @@ genaddr(NODE *np)
 	if (segmode != 0)
 		genlop(np, 1);
 	else
-		genwop(np, 1);
+		genwop(np);
 	addrflag = 0;
 }
 
@@ -173,8 +172,7 @@ genaddr(NODE *np)
 void
 genbop(NODE *np, int flag)
 {
-	int32_t v, r;
-	int idx;
+	int32_t v;
 
 	v = 0;
 	switch (np->n_type) {
@@ -183,15 +181,7 @@ genbop(NODE *np, int flag)
 	case 0x13:
 		v = np->n_val;
 		break;
-	case 7:
-	case 9:
-		idx = np->n_w;
-		v = symval(idx);
-		r = symreloc(idx);
-		if ((int16_t)r != 0)
-			error(2, "Bad relocation bits\n");
-		/* fall through: a name is not accepted here (as in the original) */
-	default:
+	default:			/* a name that is a constant is one of these by now */
 		error(2, "Must be number or relative address\n");
 	}
 	rangechk(v, 0xFFFFFF00);

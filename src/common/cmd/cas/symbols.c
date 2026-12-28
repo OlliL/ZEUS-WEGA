@@ -22,10 +22,16 @@ NODE *val;
 	struct sym *ip;
 	int redef;
 
+	if (np->n_type != 7) {		/* no name: a syntax error, reported already */
+		nfreed = nalloc;
+		return (0);
+	}
 	redef = 0;
 	sp = stabp(np->n_u.pw.w);
-	if (sp == 0)
+	if (sp == 0) {
 		error(2, "Unknown symbol\n");
+		return (0);
+	}
 	if (sp->s_type != 0 && (sp->s_7 & 6) != 0) {
 		if (np->n_u.cc.c1 == 0) {
 			nfreed += 2;
@@ -80,12 +86,10 @@ NODE *val;
 			nfreed += 2;
 		}
 		sp->s_0 = q->s_0;
-		ip->s_2 = (long)evalint(val);
-		ip->s_0 = (cursec << 8) | cursub;
+		ip->s_2 = (long)(unsigned)evalint(val);
+		ip->s_0 = itabp(q->s_8)->s_0;
 		break;
 	case 0:
-		error(2, "Invalid assignment\n");
-		break;
 	case 4:
 	case 5:
 	case 6:
@@ -173,7 +177,6 @@ int idx;
 	case 2:
 	case 4:
 	case 6:
-		v != 0;
 		if ((sp->s_7 & 1) != 0) {
 			ip = itabp(sp->s_8);
 			switch (ip->s_0 & 0xFF) {
@@ -215,11 +218,11 @@ NODE *list;
 	if (exprtype(size) != 3)
 		error(2, "Invalid constant\n");
 	p = list;
-	q = p;
-	while (q != 0) {
+	while (p != 0) {
 		q = p->n_next;
-		defsym(p, size);
-		p = q;
+		defsym(p, size);	/* counts p and size */
+		if ((p = q) != 0)
+			nfreed--;
 	}
 }
 
@@ -235,6 +238,9 @@ deflabels()
 	plist = 0;
 }
 
+/* the text of a .stab string (without the delimiters) and a zero byte */
+#define STABSTR(s, ch)	{ while (*s && *s != ch) sputb(*s++); sputb(0); }
+
 /* .stabn */
 putstabn(a, b, c, s)
 NODE *a;
@@ -247,9 +253,7 @@ char *s;
 
 	sputb(0x2a);
 	ch = *s++;
-	for (; *s != ch; s++)
-		sputb(*s);
-	sputb(0);
+	STABSTR(s, ch);
 	sputnode(a);
 	sputnode(b);
 	np = mknode1(3, (long)(unsigned)cursec);
@@ -269,9 +273,7 @@ char *s;
 
 	sputb(0x2a);
 	ch = *s++;
-	for (; *s != ch; s++)
-		sputb(*s);
-	sputb(0);
+	STABSTR(s, ch);
 	sputnode(a);
 	sputnode(b);
 	sputnode(d);
@@ -289,9 +291,7 @@ char *s;
 
 	sputb(0x2b);
 	ch = *s++;
-	for (; *s != ch; s++)
-		sputb(*s);
-	sputb(0);
+	STABSTR(s, ch);
 	sputnode(a);
 	np = mknode1(3, (long)(unsigned)cursec);
 	sputnode(np);

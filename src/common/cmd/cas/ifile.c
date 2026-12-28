@@ -40,6 +40,21 @@ unsigned long l;
 	iputw((int)l);
 }
 
+/* the end of pass 1: what did not fit in the file system is an error, not the end of the file */
+iputend()
+{
+	iputb(0xF0);
+	sputb(0xF0);
+	if (fflush(ifile) == EOF || ferror(ifile)) {
+		perror(ifname);
+		done(-1);
+	}
+	if (fflush(sfile) == EOF || ferror(sfile)) {
+		perror(sfname);
+		done(-1);
+	}
+}
+
 sputb(c)
 char c;
 {
@@ -123,18 +138,6 @@ igetl()
 	l = (long)(unsigned)igetw() << 16;
 	l += (unsigned)igetw();
 	return(l);
-}
-
-/* the address of an instruction row: a long or a word, by the size of a pointer */
-struct irow *
-igetaddr()
-{
-	switch (sizeof(struct irow *)) {
-	case 2:
-		return((struct irow *)igetw());
-	case 4:
-		return((struct irow *)igetl());
-	}
 }
 
 /* write a node: the operator nodes get their type first */

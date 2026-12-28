@@ -4,34 +4,26 @@
  * Called at the end of the first pass for every section and subsection (main). The entries
  * of the undecided jpr (struct jent, chained by j_10, the newest first, jn of them) are
  * resolved by iteration: jtab[i].jr_0 is the distance of entry i (0: surely short, 0x1004:
- * long), jtab[i].jr_2 the list of the entries whose distance changes when entry i becomes
- * long. An entry that becomes long grows by 2 bytes (4 with segments); the rest of
- * the entries are made long until nothing changes. Then jadj[i] is the growth of all
- * entries up to i, which moves the symbols (jsymadj) and the location counter.
+ * long). An entry that becomes long grows by 2 bytes (4 with segments), which changes the
+ * distances of the entries that jump over it (jgrow); the entries are made long until
+ * nothing changes. Then jadj[i] is the growth of all entries up to i, which moves the
+ * symbols (jsymadj) and the location counter.
  */
 #include "cas.h"
 
-struct jrec {				/* a distance or an entry of a list */
-	int16_t	jr_0;
-	struct jrec *jr_2;
-};
-
-#define JCHUNK	512
-
-struct jchunk {				/* room for list entries */
-	struct jchunk *next;
-	struct jrec rec[JCHUNK];
+struct jrec {				/* an entry */
+	int16_t	jr_0;			/* its distance */
+	uint16_t jr_1;			/* the place of its symbol */
+	int	jr_2;			/* the jump goes forward (1), back (-1), or its length is known (0) */
 };
 
 static struct jent *jlist;		/* the newest entry */
 static unsigned jn;			/* number of entries */
 static int16_t *jadj;
 static struct jrec *jtab;		/* jn records */
-static struct jchunk *jchunks;
-static unsigned jused;			/* list entries in use */
+static int jarea;			/* the section and subsection */
 
 static void jinit(void);
-static void jdeps(void);
 static int jdist(struct jent *ip, int i);
 static void jiter(void);
 static void jsum(void);
@@ -46,22 +38,18 @@ jnext(struct jent *p)
 void
 optim(int sub, int sec)
 {
-	struct jchunk *c;
-
 	jn = (uint16_t)lcaux[sec][sub].la_0;
 	jlist = (struct jent *)itabp(lcaux[sec][sub].la_1);
 	if (jn == 0)
 		return;
 	jtab = calloc(jn, sizeof *jtab);
 	jadj = calloc(jn, sizeof *jadj);
-	jchunks = 0;
-	jused = 0;
 	if (jtab == 0 || jadj == 0) {
 		perror("jump optimization");
 		done(-1);
 	}
+	jarea = (sec << 8) | sub;
 	jinit();
-	jdeps();
 	jiter();
 	jsum();
 	jsymadj(sub, sec);
@@ -70,10 +58,6 @@ optim(int sub, int sec)
 	lctab[sec][sub] += (uint16_t)jadj[jn - 1];
 	free(jtab);
 	free(jadj);
-	while ((c = jchunks) != 0) {
-		jchunks = c->next;
-		free(c);
-	}
 }
 
 /* the first distances */
@@ -82,81 +66,45 @@ jinit(void)
 {
 	unsigned i;
 	struct jent *p;
-
-	p = jlist;
-	for (i = 0; p != 0; i++) {
-		jtab[i].jr_0 = jdist(p, i);
-		p = jnext(p);
-	}
-}
-
-/* room for a list entry */
-static struct jrec *
-newrec(void)
-{
-	struct jchunk *c;
-
-	if (jused % JCHUNK == 0) {
-		c = calloc(1, sizeof *c);
-		if (c == 0) {
-			perror("jump optimization");
-			done(-1);
-		}
-		c->next = jchunks;
-		jchunks = c;
-	}
-	return (&jchunks->rec[jused++ % JCHUNK]);
-}
-
-/* for every entry the list of the entries in between, whose growth changes its distance */
-static void
-jdeps(void)
-{
-	unsigned i, j;
-	int32_t v, loc;
-	struct jent *p, *q;
 	struct jrec *r;
 
 	p = jlist;
-	i = 0;
-	while (p != 0) {
-		if (p->j_12 == 0 && jtab[i].jr_0 != 0) {
-			v = symval(p->j_4);
-			loc = (uint16_t)p->j_2;
-			if (v < loc) {
-				q = jnext(p);
-				j = i + 1;
-				while (q != 0 && (uint32_t)v <= (uint16_t)q->j_2) {
-					r = newrec();
-					r->jr_0 = i;
-					r->jr_2 = jtab[j].jr_2;
-					jtab[j].jr_2 = r;
-					q = jnext(q);
-					j++;
-				}
-			} else {
-				q = jlist;
-				j = 0;
-				while (q != p) {
-					if ((uint32_t)v >= (uint16_t)q->j_2) {
-						r = newrec();
-						r->jr_0 = i;
-						r->jr_2 = jtab[j].jr_2;
-						jtab[j].jr_2 = r;
-					}
-					q = jnext(q);
-					j++;
-				}
-			}
+	for (i = 0; p != 0; i++) {
+		r = &jtab[i];
+		r->jr_0 = jdist(p, i);
+		r->jr_2 = 0;
+		if (p->j_12 == 0 && r->jr_0 != 0) {
+			r->jr_1 = symval(p->j_4);
+			r->jr_2 = r->jr_1 < (uint16_t)p->j_2 ? -1 : 1;
 		}
 		p = jnext(p);
-		i++;
+	}
+}
+
+/* entry n, at loc, became long: the jumps over it get longer, those of older entries forward and of newer ones back */
+static void
+jgrow(unsigned n, uint16_t loc)
+{
+	struct jrec *r;
+	unsigned i;
+	int len;
+
+	len = segmode ? 4 : 2;
+	r = jtab;
+	for (i = 0; i < jn; i++, r++) {
+		if (r->jr_2 < 0) {
+			if (i < n && r->jr_1 <= loc)
+				r->jr_0 -= len;
+		} else if (r->jr_2 > 0) {
+			if (i > n && r->jr_1 > loc)
+				r->jr_0 += len;
+		}
 	}
 }
 
 /*
  * The distance of entry ip (the i-th of the chain) to its symbol, and with all the entries
- * between made long. 0x1004 and j_12 = 1: surely long (no symbol or too far); 0: short
+ * between made long. 0x1004 and j_12 = 1: surely long (no symbol of this subsection, or too far); 0: short
  * in both cases; otherwise the distance now.
  */
 static int
@@ -168,7 +116,7 @@ jdist(struct jent *ip, int i)
 	struct sym *sp;
 
 	sp = symof(ip->j_4);
-	if (sp->s_type != 1 || (sp->s_7 & 6) == 0) {
+	if (sp->s_type != 1 || (sp->s_7 & 6) == 0 || (uint16_t)itabp(sp->s_8)->s_0 != jarea) {
 		ip->j_12 = 1;
 		return (0x1004);
 	}
@@ -208,13 +156,21 @@ jdist(struct jent *ip, int i)
 	return (d1);
 }
 
+/* is the distance d too far for a jr (or calr)? */
+static int
+toofar(int d, int tok)
+{
+	if (tok == 0x51)
+		return (d > 256 || d < -254);
+	return (d > 4098 || d < -4092);
+}
+
 /* make the entries long that are out of range, and change the distances that depend on them */
 static void
 jiter(void)
 {
 	unsigned i;
-	int changed, pass, hi, lo;
-	struct jrec *r;
+	int changed, pass;
 	struct jent *q;
 
 	pass = 0;
@@ -222,31 +178,10 @@ jiter(void)
 		changed = 0;
 		q = jlist;
 		for (i = 0; i < jn; i++) {
-			if (q->j_12 == 0 || pass == 0) {
-				if (q->j_13 == 0x51) {
-					hi = 0x100;
-					lo = -254;
-				} else {
-					hi = 0x1002;
-					lo = -4092;
-				}
-				if (lo > jtab[i].jr_0 || hi < jtab[i].jr_0) {
-					changed = 1;
-					for (r = jtab[i].jr_2; r != 0; r = r->jr_2) {
-						if (jtab[r->jr_0].jr_0 < 0) {
-							if (segmode)
-								jtab[r->jr_0].jr_0 -= 4;
-							else
-								jtab[r->jr_0].jr_0 -= 2;
-						} else {
-							if (segmode)
-								jtab[r->jr_0].jr_0 += 4;
-							else
-								jtab[r->jr_0].jr_0 += 2;
-						}
-					}
-					q->j_12 = 1;
-				}
+			if ((q->j_12 == 0 || pass == 0) && toofar(jtab[i].jr_0, q->j_13)) {
+				changed = 1;
+				q->j_12 = 1;
+				jgrow(i, q->j_2);
 			}
 			q = jnext(q);
 		}
