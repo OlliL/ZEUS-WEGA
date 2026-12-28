@@ -1,0 +1,2 @@
+# the inputs and recorded results of the corpora byte by byte, whatever core.autocrlf says
+/compare/** -text
