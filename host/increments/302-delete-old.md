@@ -2,7 +2,7 @@
 
 ## Status
 
-open; after 301.
+active since 2026-12-28.
 
 ## Goal
 

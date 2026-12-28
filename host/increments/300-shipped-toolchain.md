@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-27 on the branch `zeus33`, before 275, 280 and 292 are closed (owner); they go on in their own checkouts. Planned 2026-12-25 (owner). 301 follows (the rest was put into increments of its own on 2026-12-28: 302, 304, 306, 308). The rules: HOWTO_reconstruct.md, chapter 13.
+done 2026-12-28; begun 2026-12-27 on the branch `zeus33`, before 275, 280 and 292 are closed (owner); they go on in their own checkouts. Planned 2026-12-25 (owner). 301 follows (the rest was put into increments of its own on 2026-12-28: 302, 304, 306, 308). The rules: HOWTO_reconstruct.md, chapter 13.
 
 ## Background (owner 2026-12-25)
 
@@ -37,7 +37,7 @@ The change to the shipped tools:
    - 3f. [x] `#ifdef SHIPPED` resolved (done 2026-12-27); host against native directly in the compiler corpora (done in 301, on `compare/compiler`). Test programs for the libraries and a corpus for taper: 304.
 4. [x] (2026-12-27, as chapter 13; into the other chapters: 302) HOWTO_reconstruct.md for 3.3: GEN-1, GEN-3, SRC-5, SRC-7 to SRC-9, SRC-12, SRC-13, CHECK-1, CHECK-2 speak of byte identity and of the old compilers.
 
-5. [ ] The full checkall in the new form, green on both systems (started 2026-12-28).
+5. [x] (2026-12-28) The full checkall in the new form, green on both systems (301, Log).
 
 ## Decisions
 

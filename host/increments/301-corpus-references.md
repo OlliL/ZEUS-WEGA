@@ -2,7 +2,7 @@
 
 ## Status
 
-active; the steps 1 to 6 are done. Until 2026-12-28 its number was 305 (so in the commits up to then). 302 follows.
+done 2026-12-28. Until 2026-12-28 its number was 305 (so in the commits up to then). 302 follows.
 
 ## Goal
 
@@ -43,7 +43,7 @@ expectation where everybody can see it (V33-7).
 5. [x] The recording, from the state of 300, step 3e, that passed against the originals: 382 corpora. The inputs: `compare/objects`, `compare/compiler`.
 6. [x] The originals out of `paths.sh`, checkall and the documents (2026-12-28): `WEGA_ROOT` and `ZEUS_ROOT` are the systems built here; `versions.py` and `VERSIONS.md` are gone. What still compares with an original (`host/recon`,
    coverage.py, zeuspkg.py, wegaroot.sh, `mkexpected.py write`) goes or changes in 302 and needs it named until then.
-7. [ ] A full checkall in the new form, green on both systems, where the directories of the originals are empty.
+7. [x] (2026-12-28) A full checkall in the new form, green on both systems, where the directories of the originals are empty.
 
 ## Decisions
 
@@ -121,3 +121,5 @@ expectation where everybody can see it (V33-7).
   file system of the host, recorded in /dev/shm (tmpfs), run in /tmp (ext4). z8k-emu now has an order of its own (by a hash of the name, not the alphabet: a program that has to sort is seen when it does not).
   The results that changed were recorded on both file systems, byte for byte the same, and compared with the old ones: only the order, and what follows from it (which file the next answer of `rm -i` meets).
   The total line of the host's `ls -l` (at, upkeep, uusend) and one empty line behind the interrupt key (learn) went for the same reason: they are the host's.
+- 2026-12-28, the full checkall of `47bb8fa47` (released by the owner), the directories of the originals empty for it: both systems built (1817 and 1859 files, no name missing, none too many), the 53 tests of z8k-emu and all
+  382 corpora as recorded, ALL OK. Neither the build nor a test reads an original.
