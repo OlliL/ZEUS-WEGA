@@ -267,7 +267,7 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 ## 11 Commits (GIT)
 
 - **GIT-1** Commits are allowed, pushes are not.
-- **GIT-2** Work only on the branch `zeus321`; increment 280 (ZEUS 3.21 UPDATE) on `zeus321update`, which takes the corrections of `zeus321` by merge (owner 2026-12-26); ZEUS 4.0 (3.3 plus the network of 2.11BSD) on `zeus40` in a worktree of its own, which takes `zeus321update` by merge, and `zeus321` only through it (owner 2026-12-27), not the other way before 3.3 is out. `wega31` and `master` are not changed; the one exception: the squashed merge of `zeus321` into `master` for the release (owner 2026-12-26; 275). **[could]**
+- **GIT-2** Work only on the branch `zeus321`; increment 280 (ZEUS 3.21 UPDATE) on `zeus321update`, which takes the corrections of `zeus321` by merge (owner 2026-12-26); ZEUS 4.0 (3.3 plus the network of 2.11BSD) on `zeus40` in a worktree of its own, which takes `zeus33` by merge from the end of 302 on, and `zeus321` and `zeus321update` only through it (owner 2026-12-28), not the other way before 3.3 is out. `wega31` and `master` are not changed; the one exception: the squashed merge of `zeus321` into `master` for the release (owner 2026-12-26; 275). **[could]**
 - **GIT-3** One commit per change (a module step, a program, a switch), after its own proof: `cmp` and, for a program, its corpus alone (CHECK-2, CHECK-3). A switch: after the steps of chapter 6.
 - **GIT-4** What is built does not go into git (REC step 4).
 

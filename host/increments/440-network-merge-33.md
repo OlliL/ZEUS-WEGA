@@ -2,7 +2,7 @@
 
 ## Status
 
-open, the next one on `zeus40`; waits for 3.3 (300 and 310 on `zeus321`). 420, 430 and the real card of 450 come after it (owner 2026-12-27).
+open, the next one on `zeus40`; begins when 302 (`old/` deleted) is done on `zeus33` and the owner says so, ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
 
 ## Goal
 
@@ -10,7 +10,7 @@ open, the next one on `zeus40`; waits for 3.3 (300 and 310 on `zeus321`). 420, 4
 
 ## Done when
 
-- `zeus321` with 3.3 is merged into `zeus40`; the full run is green.
+- `zeus33` with the finished 3.3 (350) is merged into `zeus40`; the full run is green.
 - The local help is gone: `netcpp`, the `sed` for `mch.s`.
 - The names of 2.11BSD stand in the sources again (the list under Known), except where our kernel has another function of that name.
 - `make release` makes tape, disks and floppies of 4.0 with their expected lists and checksums.
@@ -34,8 +34,14 @@ open, the next one on `zeus40`; waits for 3.3 (300 and 310 on `zeus321`). 420, 4
 
 ## Steps
 
-1. [ ] The merge.
-2. [ ] The compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
+1. [ ] The merges of `zeus33`, each with a `checkall.sh -b` (`NAME=z40`):
+   - [ ] after 302 (its checkall green), before the fixes of 310: the large one. The Makefiles of the network take `cc` and `scc`. A fault of `cc`, `scc`, `ld` or `sld` that shows is reported at once, so that 3.3 can still mend it.
+   - [ ] after 306
+   - [ ] in 310, after the libraries and the kernel
+   - [ ] in 310, after the tool chain
+   - [ ] in 310, after the commands
+   - [ ] after 350: the last one; then steps 3 to 5
+2. [ ] After the first merge: the compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
 3. [ ] Issue #758.
 4. [ ] The release scripts; the disks md and zd.
 5. [ ] A `checkall` with a name of its own, then the full run.
@@ -46,9 +52,12 @@ open, the next one on `zeus40`; waits for 3.3 (300 and 310 on `zeus321`). 420, 4
 - 2026-12-27 (owner): the names shortened for the network are taken back, when the compiler of the update is there; not now.
 - 2026-12-27 (owner): after 3.3 everything is built with the shipped compiler, linker and libc only. A fault of `ld` or `sld` that shows then is mended there, not gone around in the network.
 - 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
+- 2026-12-28 (owner): the parent of `zeus40` becomes `zeus33`, with the first merge after 302: not before, as 302 changes the same Makefiles and scripts; not only after 3.3, as 306 and 310 change many sources and a fault of the tools found by the network can still be mended in 3.3. `zeus33` holds all of `zeus321update`, which is merged directly no more.
 
 ## Not part of it
 
 New functions of the network.
 
 ## Log
+
+- 2026-12-28: a merge of `zeus33` (`99343be5c`, 302 just begun) tried without touching the tree: 14 conflicts, all in Makefiles, scripts, lists and documents, none in a C source.
