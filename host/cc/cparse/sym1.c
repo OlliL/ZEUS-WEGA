@@ -10,7 +10,7 @@ extern int regvar, lregvar, fregvar;
 
 	/* the .S file (WEGA): a header, the symbols (22 bytes each), the names, the member lists, the references */
 extern int symcount;
-extern int regflag;
+extern int regflag, noregs;
 
 int hash(char *s)
 { /* the hash chain of the name s */
@@ -422,7 +422,7 @@ int fixclass(int class, TWORD type)
 
 	case REGISTER:
 		if( blevel == 0 ) uerror( "illegal register declaration" );
-		else if( regfree( type ) && cisreg( type ) ) return( class );
+		else if( !noregs && regfree( type ) && cisreg( type ) ) return( class );
 		if( blevel == 1 ) return( PARAM );
 		else return( AUTO );
 

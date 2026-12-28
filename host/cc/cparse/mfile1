@@ -375,7 +375,7 @@ void *zalloc(size_t modelsize, size_t hostsize, int kind);
 void zfree(void *p);
 /* the sizes in the original, a segmented program (cparse and scparse of ZEUS 3.21) */
 # define Z_SYMTAB 26
-# define Z_FCON 14
+# define Z_FCON 18
 
 /* the original has these functions twice (comm1.c) */
 # define uerror2 uerror

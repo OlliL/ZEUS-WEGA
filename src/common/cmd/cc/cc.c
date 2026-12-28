@@ -589,7 +589,9 @@ char	*f;
 	if (Pflag)
 		goto ok;
 	dbg("CPARSE.");
-	sprintf(cmd, "%s %s %s -E %s <%s", cparse, cparsebuf, cparseflags, cutsuf(t_I), t_p);
+	/* -R: gopt -3 and -5 give out the registers themselves */
+	sprintf(cmd, "%s %s %s%s -E %s <%s", cparse, cparsebuf, cparseflags,
+	    optlev == '3' || optlev == '5' ? " -R" : "", cutsuf(t_I), t_p);
 	switch (x = callsys(cmd)) {
 	case 0:
 		if ((x = gopass()) != 0)

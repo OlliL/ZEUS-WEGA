@@ -17,7 +17,7 @@ FILE *dfile;	/* the .D file */
 char ifname[50], dfname[50], sfname[50];	/* the names of the output files */
 char *ipath, *dpath, *spath;
 char ibuf[BUFSIZ], dbuf[BUFSIZ], sbuf[BUFSIZ];
-extern int crslab, curloc, ftnno, retlab, regflag;
+extern int crslab, curloc, ftnno, retlab, regflag, noregs;
 extern struct symtab *curftn;
 
 char *flerr = "can't access flow file\n";
@@ -49,6 +49,10 @@ main( argc, argv ) char *argv[]; {
 
 		case 'O':
 			++regflag;
+			break;
+
+		case 'R':	/* register is no more than auto: gopt gives out the registers */
+			++noregs;
 			break;
 
 		case 'F':
@@ -115,11 +119,13 @@ struct fcon {	/* a floating constant of the .D file, with its label */
 	struct fcon *fnext;
 	double fval;
 	int flab;
+	long fpos;	/* the place of its value in the .D file */
 	};
 static struct fcon *fhash[61];	/* the hash chains */
 static struct fcon *fcp;	/* the newest entry */
 int fccnt = 0;	/* entries made (50 of them in each malloc) */
 int fcfail = 0;	/* malloc failed */
+long fltpos;	/* the place of the constant fltlab() found */
 
 fltlab( d ) double d; { /* the label of the floating constant d; crslab if it is new */
 	register struct fcon *p;
@@ -127,7 +133,10 @@ fltlab( d ) double d; { /* the label of the floating constant d; crslab if it is
 
 	h = fhashv( &d, 61 );
 	for( p = fhash[h]; p; p = p->fnext ){
-		if( d == p->fval ) return( p->flab );
+		if( d == p->fval ){
+			fltpos = p->fpos;
+			return( p->flab );
+			}
 		}
 	if( fcfail ) fcp = 0;
 	else if( fccnt++ % 50 ) ++fcp;
@@ -145,6 +154,10 @@ fltlab( d ) double d; { /* the label of the floating constant d; crslab if it is
 		fhash[h] = fcp;
 		}
 	return( crslab );
+	}
+
+fltset( pos ) long pos; { /* the new constant stands at pos */
+	if( fcp ) fcp->fpos = pos;
 	}
 
 fhashv( p, n ) double *p; register n; { /* hash of the double at p */

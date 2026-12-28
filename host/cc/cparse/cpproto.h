@@ -2,6 +2,8 @@ int main(int argc, char *argv[]);
 void openfiles(int argc, char *argv[]);
 void fnfile(char *s);
 int fltlab(double d);
+void fltset(long pos);
+extern long fltpos;
 int fhashv(char *p, int n);
 void newsect(int sec);
 int sectfull(int sec, long n);

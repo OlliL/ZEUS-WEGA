@@ -307,11 +307,27 @@ conval( p, o, q ) register NODE *p, *q; {
 
 	val = q->tn.lval;
 	u = ISUNSIGNED(p->in.type) || ISUNSIGNED(q->in.type);
-	if( u && (o==LE||o==LT||o==GE||o==GT)) o += (UGE-GE);
-
 	if( !nncon(p) && !nncon(q) ) return(0);
 	if( !nncon(q) && o!=PLUS ) return(0);
 	if( !nncon(p) && o!=PLUS && o!=MINUS ) return(0);
+
+	/* two numbers: what both become (an int that is too big keeps its value, as the long it may be assigned to) */
+	if( nncon(p) && nncon(q) && !ISPTR(p->in.type) && !ISPTR(q->in.type) ){
+		if( p->in.type != q->in.type && o != LS && o != RS ){
+			if( p->in.type == ULONG || q->in.type == ULONG ) p->in.type = ULONG;
+			else if( p->in.type == LONG || q->in.type == LONG ) p->in.type = LONG;
+			else p->in.type = u ? UNSIGNED : INT;
+# ifndef PASS3
+			p->fn.csiz = p->in.type;	/* sizeof looks here */
+# endif
+			}
+		if( p->in.type == UNSIGNED ){
+			if( p->tn.lval < 0 ) p->tn.lval &= 0xffffL;
+			if( val < 0 ) val &= 0xffffL;
+			}
+		}
+	u = p->in.type == ULONG;
+	if( (u || p->in.type == UNSIGNED || ISPTR(p->in.type) || ISPTR(q->in.type)) && (o==LE||o==LT||o==GE||o==GT)) o += (UGE-GE);
 
 	switch( o ){
 
@@ -330,11 +346,13 @@ conval( p, o, q ) register NODE *p, *q; {
 #endif
 			{
 			p->tn.lval += val;
-			if( nncon(p) ){
+			if( nncon(p) && (ISPTR(q->in.type) || !nncon(q)) ){	/* a number + an address */
 				p->in.type = q->in.type;
 # ifdef PASS3
 				p->in.sname = q->in.sname ? q->in.sname : p->in.sname;
 # else
+				p->fn.cdim = q->fn.cdim;
+				p->fn.csiz = q->fn.csiz;
 				p->sn.rsym = q->sn.rsym;
 # endif
 				}
@@ -342,22 +360,24 @@ conval( p, o, q ) register NODE *p, *q; {
 		break;
 	case MINUS:
 #ifdef SEG
-		if( ISPTR(p->in.type) ) p->tn.lval = (p->tn.lval - val) & 0xffL;
+		if( ISPTR(p->in.type) ) p->tn.lval = (CONSZ)(((unsigned long)p->tn.lval - (unsigned long)val) & 0xffffL) | (ISPTR(q->in.type) ? 0L : p->tn.lval & 0x7f000000L);
 		else
 #endif
-		p->tn.lval -= val;
-		if( p->in.type == UNSIGNED ) p->tn.lval &= 0xffffL;	/* ZEUS 3.21 */
+		p->tn.lval = (CONSZ)((unsigned long)p->tn.lval - (unsigned long)val);
 		break;
 	case MUL:
 		p->tn.lval *= val;
 		break;
 	case DIV:
 		if( val == 0 ) uerror( "division by 0" );
+		else if( u ) p->tn.lval = (CONSZ)((unsigned long)p->tn.lval / (unsigned long)val);
+		else if( val == -1 ) p->tn.lval = (CONSZ)(0 - (unsigned long)p->tn.lval);
 		else p->tn.lval /= val;
 		break;
 	case MOD:
 		if( val == 0 ) uerror( "division by 0" );
-		else p->tn.lval %= val;
+		else if( u ) p->tn.lval = (CONSZ)((unsigned long)p->tn.lval % (unsigned long)val);
+		else p->tn.lval = val == -1 ? 0 : p->tn.lval % val;
 		break;
 	case AND:
 		p->tn.lval &= val;
@@ -374,7 +394,8 @@ conval( p, o, q ) register NODE *p, *q; {
 		break;
 	case RS:
 		i = val;
-		p->tn.lval >>= i;
+		if( u ) p->tn.lval = (CONSZ)((unsigned long)p->tn.lval >> i);
+		else p->tn.lval >>= i;
 		break;
 
 	case UNARY MINUS:
@@ -385,40 +406,47 @@ conval( p, o, q ) register NODE *p, *q; {
 		break;
 	case NOT:
 		p->tn.lval = !p->tn.lval;
-		break;
-	case LT:
-		p->tn.lval = p->tn.lval < val;
-		break;
-	case LE:
-		p->tn.lval = p->tn.lval <= val;
-		break;
-	case GT:
-		p->tn.lval = p->tn.lval > val;
-		break;
-	case GE:
-		p->tn.lval = p->tn.lval >= val;
-		break;
-	case ULT:
-		p->tn.lval = (p->tn.lval-val)<0;
-		break;
-	case ULE:
-		p->tn.lval = (p->tn.lval-val)<=0;
-		break;
-	case UGE:
-		p->tn.lval = (p->tn.lval-val)>=0;
-		break;
-	case UGT:
-		p->tn.lval = (p->tn.lval-val)>0;
-		break;
+		goto rel;
 	case EQ:
 		p->tn.lval = p->tn.lval == val;
-		break;
+		goto rel;
 	case NE:
 		p->tn.lval = p->tn.lval != val;
+		goto rel;
+	case LT:
+		p->tn.lval = p->tn.lval < val;
+		goto rel;
+	case LE:
+		p->tn.lval = p->tn.lval <= val;
+		goto rel;
+	case GT:
+		p->tn.lval = p->tn.lval > val;
+		goto rel;
+	case GE:
+		p->tn.lval = p->tn.lval >= val;
+		goto rel;
+	case ULT:
+		p->tn.lval = (unsigned long)p->tn.lval < (unsigned long)val;
+		goto rel;
+	case ULE:
+		p->tn.lval = (unsigned long)p->tn.lval <= (unsigned long)val;
+		goto rel;
+	case UGT:
+		p->tn.lval = (unsigned long)p->tn.lval > (unsigned long)val;
+		goto rel;
+	case UGE:
+		p->tn.lval = (unsigned long)p->tn.lval >= (unsigned long)val;
+		goto rel;
+	rel:
+		p->in.type = INT;	/* also of two longs */
+# ifndef PASS3
+		p->fn.csiz = INT;
+# endif
 		break;
 	default:
 		return(0);
 		}
+	if( p->in.type == UNSIGNED && p->tn.lval < 0 ) p->tn.lval &= 0xffffL;
 	return(1);
 	}
 

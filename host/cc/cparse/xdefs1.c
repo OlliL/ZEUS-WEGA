@@ -7,6 +7,7 @@ static char sccsid[] __attribute__((unused)) = "@(#)xdefs1.c\t1.2  8/28/84 - Zil
 
 int	ncharsig = 125;	/* significant characters of a name (-L: 8) */
 int	regflag = 0;	/* -O: register variables also for ... (see oalloc) */
+int	noregs = 0;	/* -R: no register variables (gopt -3, -5) */
 int	Fflag = 0;	/* -F: write the names of the source and of each function into a file */
 int	reached = 1;	/* true if statement can be reached... */
 char	ftitle[100] = "";   	/* title of the file */

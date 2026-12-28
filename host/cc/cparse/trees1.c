@@ -1195,8 +1195,11 @@ int opact(NODE *p)
 
 	case ASG MUL:
 	case ASG DIV:
-	case ASG MOD:
 		if( mt12 & MDBI ) return( LVAL+OTHER );
+		break;
+
+	case ASG MOD:
+		if( mt12 & MINT ) return( LVAL+OTHER );
 		break;
 
 	case ASG AND:
@@ -1296,14 +1299,14 @@ void prtdcon(NODE *p)
 	int l;
 
 	if( p->in.op == FCON ){ /* a new constant goes to the .D file, an old one is found by its label */
-		pos = 0;
-		if( (lab = fltlab( p->fpn.dval )) == crslab ){
+		if( (lab = fltlab( p->fpn.dval )) != crslab ) pos = fltpos;
+		else {
 			defalign( ALDOUBLE );
 			if( sectfull( DATA, size = SZDOUBLE/SZCHAR ) ) newsect( DATA );
 			sectadd( DATA, size );
 			l = lab = getlab();
 			fprintf( dfile, "L%d: \n", l );
-			pos = ftell( dfile );
+			fltset( pos = ftell( dfile ) );
 			fincode( p->fpn.dval, SZDOUBLE );
 			}
 		p->tn.lval = pos;
