@@ -3,6 +3,8 @@
  */
 #include "mfile3"
 
+#define SCONV	110
+
 extern void allocinit();
 extern NODE *argprep();
 extern int callflag;
@@ -623,6 +625,25 @@ prcook(cookie)
 
 
 
+/* x = (x *= y) of an x that is no long: the product is long, its low word is stored */
+void
+lowword(p)
+	register NODE *p;
+{
+	register NODE *q, *r;
+
+	r = p->in.right;
+	if (r->in.op != ASG MUL || (r->in.type != LONG && r->in.type != ULONG) || szty(p->in.left->in.type) == 2)
+		return;
+	q = talloc();
+	ncopy(q, r);
+	q->in.op = SCONV;
+	q->in.left = r;
+	q->in.type = p->in.left->in.type;
+	p->in.right = q;
+	p->in.type = q->in.type;
+}
+
 /* generate code for p; cook says in which form the result is wanted */
 void
 order(p, cook)
@@ -744,6 +765,13 @@ again:
 			goto again;
 		}
 	case UNARY MINUS:
+		if (o == SCONV && p1->in.op == REG && p1->in.type != FLOAT && szty(p->in.type) == szty(p1->in.type) &&
+		    tbytes(p->in.type) == tbytes(p1->in.type)) {	/* nothing to convert, no template */
+			p1->in.type = p->in.type;
+			ncopy(p, p1);
+			p1->in.op = FREE;
+			goto cleanup;
+		}
 		if (p1->in.type == FLOAT || p1->in.type == DOUBLE) {
 			order(p1, INTBREG);
 			goto again;
@@ -815,6 +843,7 @@ again:
 		p->in.op = ASSIGN;
 		reclaim(p->in.right, RNULL, 0);
 		p->in.right = p2;
+		lowword(p);
 		p = canon(p);
 		rallo(p, p->in.rall);
 		if (p->in.type == DOUBLE || p->in.type == FLOAT)

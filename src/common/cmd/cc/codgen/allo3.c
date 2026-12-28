@@ -19,14 +19,13 @@ rbusy(reg, type, sym, lv)
 	long lv;
 {
 	register int cls = rclass(type, reg);
-	register struct rs *n, *prev;
+	register struct rs *n;
 	int l;
 
 	if (cls == RCVWORD || cls == RCVPAIR || cls == RCVFLOAT)
 		return;
 	for (n = rsuse; n; n = n->next)
 		if (n->cls == cls && n->reg == reg) {
-		found:
 			n->busy++;
 			return;
 		}
@@ -35,14 +34,12 @@ rbusy(reg, type, sym, lv)
 			l = reg - 1;
 		else
 			l = reg;
-		for (prev = n = rsuse; n; prev = n, n = n->next)
+		for (n = rsuse; n; n = n->next)
 			if (n->cls == RCPAIR && n->reg == l) {
 				rsreturn(RCPAIR, l);
 				if (getreg(RCWORD, reg, RJAM, 0) != reg)
 					cerror("rbusy: register %d not free", reg);
-				/* the original counts the node in front of the one it found */
-				n = prev;
-				goto found;
+				return;		/* getreg() counted it */
 			}
 	}
 	cerror("rbusy: register to be made busy not found on rslist");
@@ -494,7 +491,9 @@ found:
 			p->in.type = UNSIGNED;		/* sic: also after the LONG case (the original jumps to this store) */
 			if (p->in.rall & MUSTDO)
 				want = p->in.rall & ~MUSTDO;
-		} else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
+		} else if (remin6)
+			remin6 = 0;	/* zzzcode() moved the remainder: rr4 holds another value */
+		else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
 			if (p->in.type == LONG || p->in.type == ULONG) {
 				rfree(p->tn.rval, p->in.type);
 				if (getreg(RCPAIR, R4, RJAM, 0) != R4)
@@ -514,8 +513,19 @@ found:
 		if (want == p->tn.rval)
 			goto done;
 		rfree(p->tn.rval, p->in.type);
-		if (getreg(rclass(p->in.type, want), want, RJAM, p->in.sname) != want)
-			cerror("reclaim dest reg not free");
+		o = getreg(rclass(p->in.type, want), want, RJAM, p->in.sname);
+		if (o != want) {
+			/* rr0 is as good as rr2 for a long factor or divisor */
+			if (want != R2 || (p->in.type != LONG && p->in.type != ULONG))
+				cerror("reclaim dest reg not free");
+			if (o != R0) {
+				if (o != -1)
+					rfree(o, p->in.type);
+				if (getreg(RCPAIR, R0, RJAM, p->in.sname) != R0)
+					cerror("reclaim dest reg not free");
+			}
+			want = R0;
+		}
 		rmove(want, p->tn.rval, p->in.type);
 		p->tn.rval = want;
 		break;
@@ -526,4 +536,20 @@ done:
 	tmpcleanup();
 	rfreeall(0);
 	return;
+}
+
+/* is the register reg with a value of the type used by more than n operands (tcopy() counts too); then no operand may change it */
+int
+regshared(reg, type, n)
+	int reg;
+	int type;
+	int n;
+{
+	register struct rs *r;
+	register int cls = rclass(type, reg);
+
+	for (r = rsuse; r; r = r->next)
+		if (r->cls == cls && r->reg == reg)
+			return r->busy > n;
+	return 0;
 }

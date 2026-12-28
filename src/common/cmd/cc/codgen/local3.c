@@ -658,6 +658,11 @@ zzzcode(p, c)
 		return;
 	case '0':
 		/* give the registers back that were moved around a call (nxwork 33 and 34) */
+		if ((p->in.op == MOD || p->in.op == ASG MOD) && nsave && p->in.left->tn.rval != R4) {
+			/* the value goes back into rr4: the remainder takes the place of the quotient */
+			printf("\n\tldl\trr6,rr4");
+			remin6 = 1;
+		}
 		while (nsave) {
 			int m, k;
 
@@ -816,9 +821,11 @@ zzzcode(p, c)
 		rg = getlr(p, '1');
 		rn = rg->tn.rval;
 		name = rnames[rn];
-		k2 = szty(rg->in.type) == 2 ? LONG : INT;
-		cls = rclass(rg->in.type, -1);
+		cls = n2 == 4 ? RCPAIR : rclass(rg->in.type, -1);	/* as allocreg() */
+		k2 = cls == RCPAIR ? LONG : INT;
 		rp2 = rfind(rn, cls);
+		if (!rp2)
+			cerror("zzzcode : can't find %d on rslist\n", rn);
 		rp2->busy = 1;
 		if (n2 <= 4) {
 			tmp = 0;
@@ -867,7 +874,8 @@ zzzcode(p, c)
 				if (!ISPTR(u->in.type))
 					u->in.type = INCREF(u->in.type);
 			}
-			if (!tshape(u, STAREG)) {
+			/* tmp, the copy of u, counts as a use of its register */
+			if (u->in.op != REG || !istreg(u->tn.rval) || regshared(u->tn.rval, u->in.type, tmp ? 2 : 1)) {
 				if (!tmp)
 					tmp = tcopy(u);
 				order(u, STAREG);

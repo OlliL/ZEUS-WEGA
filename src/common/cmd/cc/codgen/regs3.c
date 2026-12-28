@@ -82,6 +82,7 @@ static void rnnullall();
 static void rnnulll();
 static void rnnullw();
 static void rnnull();
+static void rnnullt();
 
 /* the table of the temporaries: tmptab[], an entry with a negative key ends the used part */
 void
@@ -393,6 +394,8 @@ rnnullp(p)
 {
 	register struct rs *n;
 
+	if (p->in.op != REG)	/* the rval of a name is no register, that of an OREG is its base */
+		return;
 	n = rfind(p->tn.rval, rclass(p->in.type, p->tn.rval));
 	if (n) {
 		n->sym = 0;
@@ -532,10 +535,10 @@ nxwork(p, nx)
 		rnnulll(getlr(p, '2')->tn.rval);
 		break;
 	case 24:
-		rnnullw(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'L'), 4);
 		break;
 	case 25:
-		rnnulll(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'L'), 5);
 		break;
 	case 26:
 		rnnullp(getlr(p, 'L'));
@@ -548,12 +551,12 @@ nxwork(p, nx)
 		rnnullp(getlr(p, 'R'));
 		break;
 	case 29:
-		rnnullw(getlr(p, 'R')->tn.rval);
-		rnnullw(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'R'), 4);
+		rnnullt(getlr(p, 'L'), 4);
 		break;
 	case 30:
 		rnnullw(getlr(p, '1')->tn.rval);
-		rnnullw(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'L'), 4);
 		break;
 	case 31:
 		rnnullp(getlr(p, '1'));
@@ -606,13 +609,13 @@ symreg(s, off)
 	for (n = rsuse; n; n = n->next) {
 		if (s == f1 || s == f2) {
 			if (n->off == off) {
-				n->busy = 1;
+				n->busy++;
 				return n->reg;
 			}
 		} else if (s == n->sym) {
 			if (s == 0)
 				;
-			n->busy = 1;
+			n->busy++;
 			return n->reg;
 		}
 	}
@@ -767,7 +770,7 @@ rcmd(a, b, type)
 		regvar[i].rreg = r = a + 19;
 		regvar[i].rtype = type;
 		saved = regvar[i].rcls;
-		regvar[i].rcls = s->sclass;
+		regvar[i].rcls = s ? s->sclass : 0;
 		if (b > 0)
 			s->sbyte5 = r;
 		if (r - 1 < maxreg)
@@ -779,7 +782,7 @@ rcmd(a, b, type)
 		regvar[a].rreg = r = a + 7;
 		regvar[a].rtype = type;
 		saved = regvar[a].rcls;
-		regvar[a].rcls = s->sclass;
+		regvar[a].rcls = s ? s->sclass : 0;
 		if (b > 0)
 			s->sbyte5 = r;
 		if (r - 1 < minreg)
@@ -833,6 +836,7 @@ scmd(n)
 #endif
 	switch (t) {
 	case LONG:
+	case ULONG:
 		printf("\tldl\t");
 		memname(s, off);
 		printf(",rr%d\n", reg);
@@ -888,6 +892,7 @@ tcmd(n)
 #endif
 	switch (t) {
 	case LONG:
+	case ULONG:
 		printf("\tldl\t");
 		printf("rr%d,", reg);
 		memname(s, off);
@@ -945,3 +950,12 @@ findtemp(tag)
 	return -1;
 }
 
+/* the same for the operand p, when it is a register */
+static void
+rnnullt(p, type)
+	register NODE *p;
+	int type;
+{
+	if (p->in.op == REG)
+		rnnull(p->tn.rval, type);
+}

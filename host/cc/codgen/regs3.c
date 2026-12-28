@@ -89,6 +89,7 @@ static void rnnullall();
 static void rnnulll(int r);
 static void rnnullw(int r);
 static void rnnull(int reg, int type);
+static void rnnullt(NODE *p, int type);
 
 /* the table of the temporaries: tmptab[], an entry with a negative key ends the used part */
 void
@@ -391,6 +392,8 @@ rnnullp(NODE *p)
 {
 	register struct rs *n;
 
+	if (p->in.op != REG)	/* the rval of a name is no register, that of an OREG is its base */
+		return;
 	n = rfind(p->tn.rval, rclass(p->in.type, p->tn.rval));
 	if (n) {
 		n->sym = 0;
@@ -525,10 +528,10 @@ nxwork(NODE *p, int nx)
 		rnnulll(getlr(p, '2')->tn.rval);
 		break;
 	case 24:
-		rnnullw(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'L'), 4);
 		break;
 	case 25:
-		rnnulll(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'L'), 5);
 		break;
 	case 26:
 		rnnullp(getlr(p, 'L'));
@@ -541,12 +544,12 @@ nxwork(NODE *p, int nx)
 		rnnullp(getlr(p, 'R'));
 		break;
 	case 29:
-		rnnullw(getlr(p, 'R')->tn.rval);
-		rnnullw(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'R'), 4);
+		rnnullt(getlr(p, 'L'), 4);
 		break;
 	case 30:
 		rnnullw(getlr(p, '1')->tn.rval);
-		rnnullw(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'L'), 4);
 		break;
 	case 31:
 		rnnullp(getlr(p, '1'));
@@ -604,7 +607,7 @@ symreg(struct sym *s, long off)
 		if (s == 0) {
 		}
 	found:
-		n->busy = 1;
+		n->busy++;
 		return n->reg;
 	chk:
 		if (s == n->sym)
@@ -820,6 +823,7 @@ scmd(int n)
 #endif
 	switch (t) {
 	case LONG:
+	case ULONG:
 		printf("\tldl\t");
 		memname(s, off);
 		printf(",rr%d\n", reg);
@@ -874,6 +878,7 @@ tcmd(int n)
 #endif
 	switch (t) {
 	case LONG:
+	case ULONG:
 		printf("\tldl\t");
 		printf("rr%d,", reg);
 		memname(s, off);
@@ -926,4 +931,12 @@ findtemp(int tag)
 		if (regvar[i].rtag == tag)
 			return i;
 	return -1;
+}
+
+/* the same for the operand p, when it is a register */
+static void
+rnnullt(NODE *p, int type)
+{
+	if (p->in.op == REG)
+		rnnull(p->tn.rval, type);
 }

@@ -75,6 +75,7 @@ int jlab;
 int cbflag;
 int upperlval;	/* print the high word of a long constant */
 int nsave;	/* registers saved by the cases 33 and 34 */
+int remin6;	/* the remainder of a long division stands in rr6 */
 int saveorig[2];	/* the register that was saved */
 int savereg[2];	/* where it went */
 int savecls[2];	/* its class */

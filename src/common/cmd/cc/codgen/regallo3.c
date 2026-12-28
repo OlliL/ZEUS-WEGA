@@ -449,6 +449,10 @@ getreg(cls, reg, flag, sym)
 				n->busy++;
 				return n->reg;
 			}
+			if (n->busy <= 0 && cls != n->cls) {	/* a word where a pair is wanted, or the reverse */
+				rsreturn(n->cls, n->reg);
+				break;
+			}
 			if (n->busy <= 0) {
 				n->flags &= ~RSCONST;
 				n->sym = sym;

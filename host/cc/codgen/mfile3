@@ -304,6 +304,7 @@ extern NODE node[];
 extern int nosuffix;
 extern int nparmtab;
 extern int nsave;
+extern int remin6;
 extern long parmax;
 extern struct parment parmtab[];
 extern long paroff;
