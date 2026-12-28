@@ -1343,9 +1343,3 @@ argprep(p, cookie)
 	}
 	return p;
 }
-
-
-
-/* ---- v0 and v0p (OLD_D3K, OLD_D3J): the parameters known in their registers at labels and behind jumps ---- */
-
-/* ---- v0p (OLD_D12K): the double constants at their statements (from rdr.2.5; rddata is d12kdata there) ---- */

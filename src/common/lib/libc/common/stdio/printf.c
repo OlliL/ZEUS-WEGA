@@ -1,4 +1,4 @@
-/* printf.c of ZEUS 3.21 (increment 210; WEGA 3.1's in old/lib/libc): without _pfile and the unused long of sprintf */
+/* printf.c of ZEUS 3.21 (increment 210): without _pfile and the unused long of sprintf */
 #ifndef SEG
 /* @[$] printf.c	2.4  09/12/83 11:14:45 - 87wega3.2 */
 #else

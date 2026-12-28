@@ -17,9 +17,9 @@ or work only on the originals.
 
 ## Steps
 
-1. [ ] Who still uses `old/` (nobody any more): Makefiles, `host/tools` (oldroot.sh, wbin.sh, checkall.sh), `host/recon` (oldcc.sh, matrix, libc.py).
+1. [x] (2026-12-28) Who still uses `old/` (nobody any more): Makefiles, `host/tools` (oldroot.sh, wbin.sh, checkall.sh), `host/recon` (oldcc.sh, matrix, libc.py).
    The matrix does not see `old/cc` and `old/cas` (not installed): a switch with 0 there (ccv0p, sccvc) may still be needed by them (`old/OLDCC_LOG.md`, 2026-12-23).
-2. [ ] The deletion: `old/`, the tools that serve only it, `make oldroot`, the targets of checkall.
+2. [x] (2026-12-28) The deletion: `old/`, the tools that serve only it, `make oldroot`, the targets of checkall.
 3. [ ] The documents: `old/OLDCC.md` and its log go with it (they stay in the history, the branch `zeus321`); chapter 6 of HOWTO_reconstruct.md, `CLAUDE.md`, `host/KNOWLEDGE.md`.
 4. [ ] Chapter 13 of HOWTO_reconstruct.md goes into the other chapters; it stands alone to keep the merges from `zeus321update` free of conflicts, so ask the owner first whether more of them come.
 5. [ ] `host/release`: release.sh, zeus-images.sh, nativebuild.sh, the disk with the sources run in the new form; `expected-*321.csv` (sizes, checksums) and `images-zeus321.sha256` written anew.
@@ -32,3 +32,6 @@ or work only on the originals.
 - 2026-12-28 (owner): no MAME here, it costs too much time: the boot is tested in 310, the native build in MAME only at the very end, in 350.
 
 ## Log
+- 2026-12-28: `old/` (827 files) and 136 files that served only it or the originals are deleted: the recon tools but the corpora, `basecmp.py`, `baserec.py`, `basetry.py`, `oddscan.py`, `findings.py`; coverage.py, zeuspkg.py, zeusupdate.py,
+  wegaroot.sh, wbin.sh and others of `host/tools`; COVERAGE*.md, LIBC_MEMBERS*.md, ZEUSPKG.md, OPEN_ZEUS. The last commit that has them: `99343be5c`. The OLD_* of the passes were gone since 300, only comments and one dead condition of the host
+  copy were left. Proof: `checkall -b`, all 1817 and 1859 installed files byte for byte those of the full run before; the corpora getopt, flow, ld, sld, cas, cchain, scchain as recorded.

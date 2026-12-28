@@ -211,8 +211,8 @@ extern char ascii[];		/* the ascii table (names of the symbols) */
 #define RKVAR	8	/* the register holds the symbol a getreg asked for */
 /* struct rs: flags */
 #define RSCONST	0x8000	/* the register holds a constant (fpsym1, off = the value; 'C' of expand); nothing tests it; rsprint prints bit 15 */
-#define RSD3H	0x2000	/* OLD_D3H: given out inside a condition */
-#define RSASG	0x0400	/* OLD_D2FA: named by the assignment of a computed value */
+#define RSD3H	0x2000	/* given out inside a condition */
+#define RSASG	0x0400	/* named by the assignment of a computed value */
 /* struct tmpent: inreg (bit 15 of the word +4) */
 /* getreg: flag */
 #define RJAM	0x1000	/* if no register is free, take one from the used list (regjam) */
@@ -378,7 +378,7 @@ extern char funcname[];
 
 #ifndef TABLE3		/* table3.c does without them: with -DSEG the cparse of ccvz has no memory left */
 /*
- * The globals in the order of their places in the bss of codgen of ZEUS 3.21 (host/recon/dataname.py): every module
+ * The globals in the order of their places in the bss of codgen of ZEUS 3.21: every module
  * includes this list, the first one linked (reader3) gives the commons their order (as mfile1 of cparse, z2.h of popt).
  */
 NODE node[TREESZ];

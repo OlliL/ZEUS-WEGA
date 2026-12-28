@@ -8,19 +8,12 @@ set -e
 [ $# -eq 2 ] || { echo "usage: $0 DIR EMU" >&2; exit 2; }
 H=`cd "\`dirname "$0"\`/.." && pwd`
 mkdir -p "$1"
-# put FILE NAME: a link, or with WBIN_LOG set a script that writes each call to that log (host/tools/wlog.py), as a tool of the build
 put() {
-	if [ -z "$WBIN_LOG" ]; then
-		ln -sf $1 "$2"
-	else
-		rm -f "$2"
-		printf '#!/bin/sh\nexec ${WBIN_LOG:+python3 %s/tools/wlog.py %s 1} %s "$@"\n' $H `basename $2` $1 > "$2"
-		chmod +x "$2"
-	fi
+	ln -sf $1 "$2"
 }
 # ar: a member gets a fixed date, owner and mode (AR_TIME of host/ar; else LIB1, LIB2, BOOTLIB, libc.a, slibc.a of WEGA differ from build to build)
 [ -x $H/ar/ar ] || { echo "hbin.sh: $H/ar/ar is missing (make -C host all)" >&2; exit 1; }
-printf '#!/bin/sh\nAR_TIME=${AR_TIME:-${SOURCE_DATE_EPOCH:-600000000}}; export AR_TIME\nexec ${WBIN_LOG:+python3 %s/tools/wlog.py ar 1} %s "$@"\n' $H $H/ar/ar > "$1/ar"
+printf '#!/bin/sh\nAR_TIME=${AR_TIME:-${SOURCE_DATE_EPOCH:-600000000}}; export AR_TIME\nexec %s "$@"\n' $H/ar/ar > "$1/ar"
 chmod +x "$1/ar"
 for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas binutils/ranlib binutils/strip binutils/size yacc/yacc lex/lex; do
 	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }

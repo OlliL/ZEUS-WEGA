@@ -123,7 +123,7 @@ finish() {
 		tail -1 $T/tmpclash.txt
 	fi
 	rm -f $LOCK
-	# a run that passed leaves nothing behind (not with -b: coverage.py reads its install tree; not with CHECK_KEEP=1);
+	# a run that passed leaves nothing behind (not with -b: corpus.sh uses its roots; not with CHECK_KEEP=1);
 	# a run that failed keeps CHECK_TMP for the logs
 	if [ $FAIL = 0 ] && [ $BUILDONLY = 0 ] && [ -z "$CHECK_KEEP" ]; then
 		if [ -n "$SCRATCH" ]; then

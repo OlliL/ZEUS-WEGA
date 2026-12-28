@@ -1,6 +1,6 @@
 ! pst.s: /bin/as data 0x0404..0x1b14 (PLZ/ASM, data only): the head of the symbol table and its permanent
-  names (441 records: 7 bytes of attributes, the length, the name, a pad byte to an even address; host/recon/asorder.py),
-  then free room. Written by host/recon/plzdata.py -s. !
+  names (441 records: 7 bytes of attributes, the length, the name, a pad byte to an even address),
+  then free room. !
 
 pst MODULE
 

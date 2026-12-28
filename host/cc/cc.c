@@ -20,7 +20,7 @@
  * The passes are those of host/ next to the driver (cpp/cpp, cparse/cparse, ..., ../cas/cas, ../ld/ld; found from the
  * executable, symbolic links resolved); the files of the WEGA system (crt0, libc, the floating point files) are taken below
  * $WEGA_ROOT (the file tree the build makes; not set: as on WEGA). -T replaces a pass; a pass may be a command
- * with arguments (an emulator and the original program). The OLD_* switches of the old compilers are not part of it.
+ * with arguments (an emulator and the original program).
  */
 #include <stdio.h>
 #include <ctype.h>

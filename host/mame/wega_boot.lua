@@ -1,7 +1,7 @@
 -- wega_boot.lua: boot WEGA from the hard disk of the P8000 in MAME to multi-user and log in (increment 180; the native build).
 --
 --   mame p8000_16 -window -nothrottle -hard DISK.chd -autoboot_script host/mame/wega_boot.lua
---   WEGA_CMD='cd /z/src ; make OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log' mame ...   also type this command
+--   WEGA_CMD='cd /z/src ; make PREFIX=/z/install all install >& /z/make.log' mame ...   also type this command
 --
 -- The console is the terminal of the P8000 (slot rs232, adm31, the default): the script types through the natural keyboard
 -- of MAME (the terminal turns the characters into its key codes) and reads the screen from the refresh memory of the

@@ -1,5 +1,5 @@
 ! @[$] sprofil.s	1.1  08/17/83 15:23:42 - 87wega3.2 !
-! ZEUS 3.21 (increment 210): r7 in place of r8 and r9; WEGA 3.1's in old/lib/libc !
+! ZEUS 3.21 (increment 210): r7 in place of r8 and r9 !
 
 sprofil module
 

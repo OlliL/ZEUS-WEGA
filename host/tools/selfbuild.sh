@@ -21,7 +21,7 @@ usage() { sed -n 2,17p "$0" >&2; exit 2; }
 what=$1
 B=`mkdir -p "$2" && cd "$2" && pwd -P` || exit 1
 # nothing of the originals: whoever calls may have them in the environment
-unset WEGA ZEUS_ROOT ZEUS321_ROOT OLDROOT Z8K_OVERLAY
+unset WEGA ZEUS_ROOT Z8K_OVERLAY
 
 if [ $what = tools ]; then
 	T=`cd "$3" && pwd -P` || exit 1

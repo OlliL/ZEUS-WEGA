@@ -135,8 +135,6 @@ optim(p) register NODE *p; {
 		minus1:
 			if( LO(p) == MINUS ) goto minus2;
 			}
-		/* (OLD_D65: the old codgens, an exception in mip: host/increments/155) x-x stays, also of two constants: the
-		   frame offsets of OFFSET(s, member) are subtracted at run time (lp, dqueuer) */
 		if( treeeq( p->in.left, p->in.right ) && p->in.type != FLOAT && p->in.type != DOUBLE ){
 			tfree( p->in.left );
 			tfree( p->in.right );
@@ -167,7 +165,6 @@ optim(p) register NODE *p; {
 		if( nncon(p->in.left) && ( !ISPTR(p->in.left->in.type) || LO(p) != ICON ) ||
 				( LCON(p) && !RCON(p) && !( RO(p) == REG && p->in.right->tn.rval == 15 ) &&
 				!ISPTR(p->in.type) ) ) SWAP( p->in.left, p->in.right );
-		/* (OLD_D23: codgen v0p, an exception in mip: host/increments/155) */
 		if( (o == MINUS || o == PLUS) && nncon(p->in.right) && RV(p) == 0 ) goto zapright;
 		/* make ops tower to the left, not the right */
 		if( RO(p) == o && !ISPTR(p->in.type) && !ISPTR(p->in.right->in.left->in.type) ){

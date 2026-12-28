@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mklayout.py check|write ROOT ...: the layouts of the kernel's structures (increment 162 step 5; 301: without old/), measured with the system built:
+"""mklayout.py check|write ROOT ...: the layouts of the kernel's structures (increment 162 step 5), measured with the system built:
 the members of each structure of STRUCTS are read from its header below ROOT/usr/include/sys, a program that prints the offset and the size of
 every member is compiled with ROOT/bin/scc and run under z8k-emu. The kernel and the programs that read its memory (ps, pstat, adb ...) are
 compiled with these headers; the memory of the machine (mkmachine.py) and the user block of ptrace (z8k-emu trace.c) must have the same layout.
