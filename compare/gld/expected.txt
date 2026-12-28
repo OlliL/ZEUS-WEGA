@@ -1850,12 +1850,160 @@ file 644 sub/b.o as given
 file 644 sub/big1.o as given
 == f007 (wega)
 host 0: exit=0
-step 1 gld: exit=4
- gld:-lib: cannot open
+step 1 gld: exit=0
 host 2: exit=0
 d 755 sub
 file 644 a.c as given
 file 644 a.o as given
+file 755 a.out
+ 000000  e611 0000 0800 0000 0100 0030 025a 0000  ...........0.Z..
+ 000010  0000 0021 0000 0000 0000 0000 0600 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0200  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0100 0004 0000 0000 21e7 94e4 a951 a171  ........!....Q.q
+ 000050  a910 b319 0002 9442 8113 5d02 c000 003a  .......B..]....:
+ 000060  5f00 8000 002c a127 93e7 5f00 8000 00fe  _....,.'.._.....
+ 000070  97e0 7f01 030f 0014 5cf9 0403 7f06 6106  ........\.....a.
+ 000080  a000 003c 6f06 c000 0026 a172 5f00 8000  ...<o....&.r_...
+ 000090  008e 6f02 c000 0042 bd21 6ff2 7f00 bd22  ..o....B.!o...."
+ 0000a0  6ff2 7f02 bd23 6ff2 7f04 1406 2000 0012  o....#o..... ...
+ 0000b0  6105 a000 0002 1402 2000 0004 5f00 8000  a....... ..._...
+ 0000c0  0106 5402 a000 000a 5df2 7f10 bd71 1f20  ..T.....]....q. 
+ 0000d0  010f 0014 9e08 abf3 6ff7 7f00 6e0f c000  ........o...n...
+ 0000e0  0011 a173 b12a 5d02 c000 005c a176 5f00  ...s.*]....\.v_.
+ 0000f0  8000 00f0 61f3 7f00 4103 a000 0022 8123  ....a...A....".#
+ 000100  a132 a9f3 9e08 abf1 6102 a000 003c 4102  .2......a....<A.
+ 000110  c000 003e a9f1 9e08 abf1 5402 c000 0064  ...>......T....d
+ 000120  4103 a000 003a a132 a9f1 9e08 abf1 6102  A....:.2......a.
+ 000130  a000 003c a9f1 9e08 abf3 6ff7 7f00 a970  ...<......o....p
+ 000140  a172 a9f3 9e08 5f00 8000 04f8 9e08 030f  .r...._.........
+ 000150  0024 6ffd ff00 0022 5cf9 0205 7f00 6ff5  .$o...."\.....o.
+ 000160  7f0c 1400 7f00 000c 81f1 a911 9406 2f64  ............../d
+ 000170  1406 7f00 000c 81f7 a973 2f63 1406 7f00  .........s/c....
+ 000180  000c 81f7 a975 2f62 bdd0 a1d2 81d2 1404  .....u/b........
+ 000190  7f00 0028 81f5 7143 0200 a1d2 a923 8122  ...(..qC.....#."
+ 0001a0  1404 7f00 000c 81f5 8125 2f43 a9d0 0b0d  .........%/C....
+ 0001b0  0006 e1eb 1404 7f00 000c 81f5 54f6 7f08  ............T...
+ 0001c0  1402 2000 007a 5f00 8000 02b8 6102 a000  .. ..z_.....a...
+ 0001d0  007e 0702 0001 61fd ff00 0022 010f 0024  .~....a...."...$
+ 0001e0  9e08 030f 0030 6ffd ff00 002e 5cf9 0205  .....0o.....\...
+ 0001f0  7f00 bdd0 61f3 7f06 b12a 54f6 7f08 9244  ....a....*T....D
+ 000200  9a24 605c a000 003e 1402 7f00 000c 81f3  .$`\...>........
+ 000210  81d3 2e2c a9d0 61f3 7f06 b12a 54f6 7f08  ...,..a....*T...
+ 000220  9244 9a24 5df6 7f08 9c68 e60e e8e3 abd0  .D.$]....h......
+ 000230  1402 7f00 000c 81f3 702f 0d00 b170 54f4  ........p/...pT.
+ 000240  7f00 5f00 8000 0454 0b0d 0000 eaf0 61fd  .._....T......a.
+ 000250  ff00 002e 010f 0030 9e08 abf9 6ffd ff00  .......0....o...
+ 000260  0008 5402 c000 0034 5404 c000 0030 8353  ..T....4T....0.S
+ 000270  b339 ffff a13d 0b03 0004 e906 a132 0702  .9...=.......2..
+ 000280  0001 8d24 e601 a9d0 a1d2 a920 0b02 0004  ...$....... ....
+ 000290  e90e a1d2 a920 8122 5404 c000 0030 7143  ..... ."T....0qC
+ 0002a0  0200 a137 b16a b36d 0010 a1d2 e811 0b0d  ...7.j.m........
+ 0002b0  0004 e901 bdd4 a1d2 81d2 5404 c000 0030  ..........T....0
+ 0002c0  7143 0200 a137 b16a b36d 0010 a1d2 a920  qC...7.j.m..... 
+ 0002d0  8122 9440 8121 9402 2120 bd20 8526 8507  .".@.!..! . .&..
+ 0002e0  5df6 7f00 a1d2 81d2 8125 a953 5d04 c000  ]........%.S]...
+ 0002f0  0034 54f2 7f00 61fd ff00 0008 a9f9 9e08  .4T...a.........
+ 000300  030f 001e 5cf9 0a03 ff00 0016 5cf9 0203  ....\.......\...
+ 000310  7f00 946c 5d04 c000 0034 5d04 c000 0030  ...l]....4]....0
+ 000320  5e08 8000 0434 a1b7 54f4 7f00 5f00 8000  ^....4..T..._...
+ 000330  0454 5e08 8000 0434 0b0b 0025 eef4 4df8  .T^....4...%..M.
+ 000340  7f0c bda0 e80f 0cc1 3939 ea0f 61f3 7f0c  ........99..a...
+ 000350  1902 000a 20ca b120 8123 0303 0030 6ff3  .... .. .#...0o.
+ 000360  7f0c a9d0 0cc1 3030 e9ee 0cc1 6c6c ee02  ......00....ll..
+ 000370  a9a0 a9d0 20cb b130 a13b a132 a9d0 1404  .... ..0.;.2....
+ 000380  2000 0050 2106 0007 bb44 0626 eecc b361   ..P!....D.&...a
+ 000390  0002 8d62 5464 a000 0076 1e48 8da4 e604  ...bTd...v.H....
+ 0003a0  d0a4 5df2 7f0e e815 0b0b 0064 ee07 5402  ..]........d..T.
+ 0003b0  c000 0034 2124 a147 b16a e806 5402 c000  ...4!$.G.j..T...
+ 0003c0  0034 2124 bd60 a147 5df6 7f0e 6901 c000  .4!$.`.G]...i...
+ 0003d0  0036 0b0b 0064 ee12 54f2 7f0e 1002 0000  .6...d..T.......
+ 0003e0  0000 e90c 2107 002d 54f4 7f00 5f00 8000  ....!..-T..._...
+ 0003f0  0454 9222 52f2 7f0e 5df2 7f0e 0b0b 0078  .T."R...]......x
+ 000400  ee03 2105 0010 e806 0b0b 006f ee02 bd58  ..!........o...X
+ 000410  e801 bd5a 54f6 7f0e 54f2 7f00 d11e e82e  ...ZT...T.......
+ 000420  5402 c000 0034 6901 c000 0036 2127 5e08  T....4i....6!'^.
+ 000430  8000 02e0 d0ee 5df2 7f12 9426 5f00 8000  ......]....&_...
+ 000440  0526 a12b e808 2107 0020 54f4 7f00 5f00  .&.+..!.. T..._.
+ 000450  8000 0454 a9b0 4bfb 7f0c e1f5 e80b 54f4  ...T..K.......T.
+ 000460  7f12 69f0 7f14 204f b170 54f4 7f00 5f00  ..i... O.pT..._.
+ 000470  8000 0454 54f2 7f12 0c24 eef1 94c2 a9d0  ...TT....$......
+ 000480  202c b140 a14b 8d44 5e0e 8000 02f0 5cf1   ,.@.K.D^.....\.
+ 000490  0a03 ff00 0016 010f 001e 9e08 abfd 5cf9  ..............\.
+ 0004a0  0c01 ff00 000a 6ff7 7f06 944c 31c6 0002  ......o....L1...
+ 0004b0  9442 a939 8163 2e2f 94c2 a931 2920 6900  .B.9.c./...1) i.
+ 0004c0  c000 0068 31c6 0002 0b06 0040 e607 0b07  ...h1......@....
+ 0004d0  000a ee07 31c6 0004 a761 e603 94c6 dff7  ....1....a......
+ 0004e0  e802 61f2 7f06 5cf1 0c01 ff00 000a a9fd  ..a...\.........
+ 0004f0  9e08 abfb 5cf9 0b02 ff00 0006 946c 31c2  ....\........l1.
+ 000500  0002 a12b 9462 a931 0d28 6900 c000 0038  ...+.b.1.(i....8
+ 000510  8db4 e60f 94c4 a959 21c7 a1b3 5f00 8000  .......Y!..._...
+ 000520  054a 8b2b e606 94c2 a933 2520 2102 ffff  .J.+.....3% !...
+ 000530  e801 8322 5cf1 0b02 ff00 0006 a9fb 9e08  ..."\...........
+ 000540  abf3 5cf9 0c01 ff00 0000 140c 2000 007a  ..\......... ..z
+ 000550  e804 94c6 d032 010d 004a 100c 2000 010e  .....2...J.. ...
+ 000560  e7f8 5cf1 0c01 ff00 0000 a9f3 9e08 abfb  ..\.............
+ 000570  6ffb ff00 0006 9464 bdb0 e801 a9b0 9442  o......d.......B
+ 000580  a950 0c24 eefb a1b2 61fb ff00 0006 a9fb  .P.$....a.......
+ 000590  9e08 a170 a141 a152 7f04 a142 9e0f 5e08  ...p.A.R...B..^.
+ 0005a0  8000 055c 6f02 a000 010e 6f05 a000 0110  ...\o.....o.....
+ 0005b0  1402 ffff ffff 9e08 0000 0000 0000 0000  ................
+ 0005c0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000640  0000 0000 0000 0000 0000 0005 6865 6c6c  ............hell
+ 000650  6f00 0000 008e 4000 003e 2564 2025 7320  o.....@..>%d %s 
+ 000660  2578 2025 7820 2578 0a00 0007 3ff8 0000  %x %x %x....?...
+ 000670  0000 0000 2000 0034 2000 0037 6162 0063  .... ..4 ..7ab.c
+ 000680  6400 0003 0009 3031 3233 3435 3637 3839  d.....0123456789
+ 000690  6162 6364 6566 0000 0000 0063 0064 006f  abcdef.....c.d.o
+ 0006a0  0073 0075 0078 0000 0446 0000 03d8 0000  .s.u.x...F......
+ 0006b0  0354 0000 0354 0000 03ec 0000 0354 0000  .T...T.......T..
+ 0006c0  0354 0001 0000 0000 0000 0000 0000 0000  .T..............
+ 0006d0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000700  0000 0000 0000 0000 0000 0000 0002 0000  ................
+ 000710  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000720  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000840  0000 0000 0000 0000 0000 00fe 2200 5f5f  ............".__
+ 000850  6361 6c6c 6578 0000 0000 6200 7374 6172  callex....b.star
+ 000860  7400 0000 4000 003a 2400 5f65 6e76 6972  t...@..:$._envir
+ 000870  6f6e 0000 002c 2200 5f6d 6169 6e00 0000  on...,"._main...
+ 000880  4000 003e 2400 5f67 636f 6d31 0000 4000  @..>$._gcom1..@.
+ 000890  0040 2400 5f67 636f 6d32 0000 2000 0002  .@$._gcom2.. ...
+ 0008a0  2300 5f67 696e 6974 0000 2000 0004 2300  #._ginit.. ...#.
+ 0008b0  5f67 7374 7200 0000 2000 000a 2300 5f66  _gstr... ...#._f
+ 0008c0  7000 0000 0000 0000 008e 2200 5f62 3100  p........."._b1.
+ 0008d0  0000 0000 2000 000e 2300 5f70 7472 0000  .... ...#._ptr..
+ 0008e0  0000 7f00 0000 2100 5f73 746b 7365 6700  ......!._stkseg.
+ 0008f0  2000 003c 2300 5f62 6300 0000 0000 0000   ..<#._bc.......
+ 000900  0106 2200 5f70 7269 6e74 6600 4000 0054  .."._printf.@..T
+ 000910  2400 5f6c 636f 6d00 0000 2000 0022 2300  $._lcom... .."#.
+ 000920  5f62 6461 7400 0000 0000 00f0 2200 5f75  _bdat......."._u
+ 000930  6e64 6566 5f66 2000 0024 2300 5f64 6400  ndef_f ..$#._dd.
+ 000940  0000 0000 2000 002c 2300 5f6e 616d 6573  .... ..,#._names
+ 000950  0000 0000 00be 2200 5f63 3100 0000 0000  ......"._c1.....
+ 000960  2000 003a 2300 aa5f 615f 7665 7279 5f6c   ..:#.._a_very_l
+ 000970  6f6e 675f 7379 6d62 6f6c 5f6e 616d 655f  ong_symbol_name_
+ 000980  6865 7265 5f66 6f72 5f74 6573 7469 6e67  here_for_testing
+ 000990  0000 0000 0000 0000 4000 0064 2400 b05f  ........@..d$.._
+ 0009a0  616e 6f74 6865 725f 6578 7472 656d 656c  another_extremel
+ 0009b0  795f 6c6f 6e67 5f67 6c6f 6261 6c5f 6e61  y_long_global_na
+ 0009c0  6d65 5f74 7765 6e74 795f 6e69 6e65 0000  me_twenty_nine..
+ 0009d0  0000 00d0 2200 5f63 3200 0000 0000 0000  ...."._c2.......
+ 0009e0  00e4 2200 5f64 3100 0000 0000 0000 04f8  .."._d1.........
+ 0009f0  2200 8a5f 5f63 6c65 616e 7570 0000 0000  "..__cleanup....
+ 000a00  0000 0000 0000 0000 2000 007a 2300 5f74  ........ ..z#._t
+ 000a10  696f 6200 0000 0000 02b8 2200 5f5f 646f  iob.......".__do
+ 000a20  7072 6e74 0000 0454 2200 5f5f 666c 7362  prnt...T".__flsb
+ 000a30  7566 0000 0526 2200 5f73 7472 6c65 6e00  uf...&"._strlen.
+ 000a40  4000 0068 2400 5f5f 7463 6f75 6e74 0000  @..h$.__tcount..
+ 000a50  04aa 2200 5f66 666c 7573 6800 0000 054a  .."._fflush....J
+ 000a60  6200 5f77 7269 7465 0000 4000 006a 2400  b._write..@..j$.
+ 000a70  5f5f 736f 6275 6600 0000 055c 6200 6365  __sobuf....\b.ce
+ 000a80  7272 6f72 0000 2000 0110 6300 5f64 6576  rror.. ...c._dev
+ 000a90  6572 7200 2000 010e 6300 5f65 7272 6e6f  err. ...c._errno
+ 000aa0  0000                                     ..
 file 644 a2.c as given
 file 644 a2.o as given
 file 644 abs1.o as given
@@ -8946,6 +9094,451 @@ file 644 w2.o as given
 file 644 w2.s as given
 file 644 sub/b.o as given
 file 644 sub/big1.o as given
+== l000 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+host 2: exit=0
+file 755 a.out
+ 000000  e611 0000 0100 0000 0000 0030 002a 0000  ...........0.*..
+ 000010  0000 0021 0000 0000 0000 0000 0100 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0000  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0000 0004 0000 0000 8d07 dff1 3102 001c  ............1...
+ 000050  6102 0024 9e08 0000 0000 0000 0000 0000  a..$............
+ 000060  0000 0000 0000 0000 0000 9e08 8d07 d014  ................
+ 000070  9e08 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000140  0000 0000 0000 0000 0000 0000 2200 5f72  ............"._r
+ 000150  3100 0000 0000 0000 0022 2200 5f72 3200  1........""._r2.
+ 000160  0000 0000 0000 0024 2200 5f72 3300 0000  .......$"._r3...
+ 000170  0000                                     ..
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l001 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+host 2: exit=0
+file 755 a.out
+ 000000  e611 0000 0100 0000 0000 0030 002a 0000  ...........0.*..
+ 000010  0000 0021 0000 0000 0000 0000 0100 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0000  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0000 0004 0000 0000 0000 0000 0000 0000  ................
+ 000050  0000 0000 0000 0000 0000 0000 9e08 8d07  ................
+ 000060  dfff 9e08 8d07 d006 3102 fff2 6102 0016  ........1...a...
+ 000070  9e08 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000140  0000 0000 0000 0000 0000 0014 2200 5f72  ............"._r
+ 000150  3200 0000 0000 0000 0016 2200 5f72 3300  2........."._r3.
+ 000160  0000 0000 0000 001c 2200 5f72 3100 0000  ........"._r1...
+ 000170  0000                                     ..
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l002 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=4
+ gld:r1.o: relativ adress(12) to large
+host 2: exit=0
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l003 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=4
+ gld:r1.o: external relativ adress(12) to another segment
+host 2: exit=0
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l004 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+host 2: exit=0
+file 755 a.out
+ 000000  e611 0000 0200 0000 0000 0030 002a 0000  ...........0.*..
+ 000010  0000 0021 0000 0000 0000 0000 0100 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0100  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0000 0004 0000 0000 6101 000a 6101 200e  ........a...a. .
+ 000050  9e08 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000060  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000140  0000 0000 0000 0000 0001 0002 0000 0000  ................
+ 000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000240  0000 0000 0000 0000 0000 0000 2200 5f73  ............"._s
+ 000250  6900 0000 0000 0000 000a 2200 5f73 3200  i........."._s2.
+ 000260  0000 0000 2000 000e 2300 5f73 6400 0000  .... ...#._sd...
+ 000270  0000                                     ..
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l005 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+    _si: gld:si.o:  - warning: multiply defined
+    _s2: gld:si.o:  - warning: multiply defined
+    _sd: gld:si.o:  - warning: multiply defined
+host 2: exit=0
+file 755 a.out
+ 000000  e611 0000 0200 0000 0000 0030 002a 0000  ...........0.*..
+ 000010  0000 0021 0000 0000 0000 0000 0100 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0100  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0000 0004 0000 0000 6101 000a 6101 200e  ........a...a. .
+ 000050  9e08 9e08 6101 0016 6101 2012 9e08 9e08  ....a...a. .....
+ 000060  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000140  0000 0000 0000 0000 0001 0002 0001 0002  ................
+ 000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000240  0000 0000 0000 0000 0000 0000 2200 5f73  ............"._s
+ 000250  6900 0000 0000 0000 000a 2200 5f73 3200  i........."._s2.
+ 000260  0000 0000 2000 000e 2300 5f73 6400 0000  .... ...#._sd...
+ 000270  0000                                     ..
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l006 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=4
+ gld:si.o: short segmented offset too large
+host 2: exit=0
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l007 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=4
+ gld:ri.o: relative address of another section
+host 2: exit=0
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l008 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+host 2: exit=0
+file 755 a.out
+ 000000  e611 0000 0100 0000 0000 0030 0062 0000  ...........0.b..
+ 000010  0000 0021 0000 0000 0000 0000 0100 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0000  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0000 0004 0000 0000 5f00 8000 0014 5f00  ........_....._.
+ 000050  8000 0016 5f00 8000 0018 9e08 9e08 9e08  ...._...........
+ 000060  9e08 0000 0000 0000 0000 0000 0000 0000  ................
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000140  0000 0000 0000 0000 0000 0000 2200 5f6d  ............"._m
+ 000150  6169 6e00 0000 0000 0014 2200 9d5f 615f  ain.......".._a_
+ 000160  6675 6e63 7469 6f6e 5f77 6974 685f 615f  function_with_a_
+ 000170  6c6f 6e67 5f6e 616d 6500 0000 0000 0000  long_name.......
+ 000180  0000 0016 2200 965f 6e61 6d65 5f6f 665f  ....".._name_of_
+ 000190  3231 5f63 6861 7261 6374 6572 0000 0018  21_character....
+ 0001a0  2200 5f61 6674 6572 0000                 "._after..
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l009 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=4
+ Undefined:
+ _a_function_with_a_long_name
+ _name_of_21_character
+ _after
+ gld:
+host 2: exit=0
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l010 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=4
+ gld:nothing to load
+host 2: exit=0
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l011 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+host 2: exit=0
+file 755 a.out
+ 000000  e611 0000 0100 0000 0000 0030 0062 0000  ...........0.b..
+ 000010  0000 0021 0000 0000 0000 0000 0100 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0000  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0000 0004 0000 0000 5f00 8000 0014 5f00  ........_....._.
+ 000050  8000 0016 5f00 8000 0018 9e08 9e08 9e08  ...._...........
+ 000060  9e08 0000 0000 0000 0000 0000 0000 0000  ................
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000140  0000 0000 0000 0000 0000 0000 2200 5f6d  ............"._m
+ 000150  6169 6e00 0000 0000 0014 2200 9d5f 615f  ain.......".._a_
+ 000160  6675 6e63 7469 6f6e 5f77 6974 685f 615f  function_with_a_
+ 000170  6c6f 6e67 5f6e 616d 6500 0000 0000 0000  long_name.......
+ 000180  0000 0016 2200 965f 6e61 6d65 5f6f 665f  ....".._name_of_
+ 000190  3231 5f63 6861 7261 6374 6572 0000 0018  21_character....
+ 0001a0  2200 5f61 6674 6572 0000                 "._after..
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l012 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+host 2: exit=0
+file 755 a.out
+ 000000  e611 0000 c400 0000 0000 0030 000e 0000  ...........0....
+ 000010  0000 0021 0000 0000 0000 0000 c400 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0000  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0000 0004 0000 0000 0000 0000 0000 0000  ................
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 00c390  0000 0000 0000 0000 5f00 8000 0000 9e08  ........_.......
+ 00c3a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 00c440  0000 0000 0000 0000 0000 0000 2200 5f62  ............"._b
+ 00c450  6967 0000 0000                           ig....
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l013 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+host 2: exit=0
+file 755 a.out
+ 000000  e611 0001 8800 0000 0000 0040 000e 0000  ...........@....
+ 000010  0000 0021 0000 0000 0000 0000 c400 0000  ...!............
+ 000020  0000 0001 0000 0000 0100 0000 c400 0000  ................
+ 000030  0000 0001 0000 0000 2000 0000 0000 0000  ........ .......
+ 000040  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000050  0000 0004 0000 0000 0000 0000 0000 0000  ................
+ 000060  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 00c3a0  0000 0000 0000 0000 5f00 8000 0000 9e08  ........_.......
+ 00c3b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0187a0  0000 0000 0000 0000 5f00 8100 0000 9e08  ........_.......
+ 0187b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 018850  0000 0000 0000 0000 0000 0000 2200 5f62  ............"._b
+ 018860  6967 0000 0000                           ig....
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l014 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+host 2: exit=0
+file 755 a.out
+ 000000  e611 0000 0100 0000 0000 0030 0062 0000  ...........0.b..
+ 000010  0000 0021 0000 0000 0000 0000 0100 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0000  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0000 0004 0000 0000 5f00 8000 0014 5f00  ........_....._.
+ 000050  8000 0016 5f00 8000 0018 9e08 9e08 9e08  ...._...........
+ 000060  9e08 0000 0000 0000 0000 0000 0000 0000  ................
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000140  0000 0000 0000 0000 0000 0000 2200 5f6d  ............"._m
+ 000150  6169 6e00 0000 0000 0014 2200 9d5f 615f  ain.......".._a_
+ 000160  6675 6e63 7469 6f6e 5f77 6974 685f 615f  function_with_a_
+ 000170  6c6f 6e67 5f6e 616d 6500 0000 0000 0000  long_name.......
+ 000180  0000 0016 2200 965f 6e61 6d65 5f6f 665f  ....".._name_of_
+ 000190  3231 5f63 6861 7261 6374 6572 0000 0018  21_character....
+ 0001a0  2200 5f61 6674 6572 0000                 "._after..
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+== l015 (wega)
+host 0: exit=0
+ -- stderr
+ chmod: cannot access 'ro': No such file or directory
+step 1 gld: exit=0
+host 2: exit=0
+file 644 big.o as given
+file 644 far.o as given
+file 644 l1.o as given
+file 644 l2.o as given
+file 644 liblong.a as given
+file 644 m.o as given
+file 644 r1.o as given
+file 644 r2.o as given
+file 644 rd.o as given
+file 644 ri.o as given
+file 644 si.o as given
+file 755 t
+ 000000  e611 0000 0100 0000 0000 0030 0062 0000  ...........0.b..
+ 000010  0000 0021 0000 0000 0000 0000 0100 0000  ...!............
+ 000020  0000 0001 0000 0000 2000 0000 0000 0000  ........ .......
+ 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
+ 000040  0000 0004 0000 0000 5f00 8000 0014 5f00  ........_....._.
+ 000050  8000 0016 5f00 8000 0018 9e08 9e08 9e08  ...._...........
+ 000060  9e08 0000 0000 0000 0000 0000 0000 0000  ................
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000140  0000 0000 0000 0000 0000 0000 2200 5f6d  ............"._m
+ 000150  6169 6e00 0000 0000 0014 2200 9d5f 615f  ain.......".._a_
+ 000160  6675 6e63 7469 6f6e 5f77 6974 685f 615f  function_with_a_
+ 000170  6c6f 6e67 5f6e 616d 6500 0000 0000 0000  long_name.......
+ 000180  0000 0016 2200 965f 6e61 6d65 5f6f 665f  ....".._name_of_
+ 000190  3231 5f63 6861 7261 6374 6572 0000 0018  21_character....
+ 0001a0  2200 5f61 6674 6572 0000                 "._after..
 == o000 (wega)
 host 0: exit=0
 step 1 gld: exit=0
@@ -15172,7 +15765,6 @@ file 644 sub/big1.o as given
 host 0: exit=0
 step 1 gld: exit=4
  Undefined:
- r_p
  _xc
  _xb
  _xd
@@ -15796,7 +16388,6 @@ file 644 sub/big1.o as given
 host 0: exit=0
 step 1 gld: exit=4
  Undefined:
- 
  _undef_f
  gld:
 host 2: exit=0
@@ -16306,7 +16897,6 @@ file 644 sub/big1.o as given
 host 0: exit=0
 step 1 gld: exit=4
  Undefined:
- 
  _bc
  _xc
  _xb
@@ -17866,11 +18456,13 @@ step 1 gld: exit=4
  gld:libgq.a: - warning  symbol (_dd) redefined
  gld:libgq.a: - warning  symbol (_names) redefined
  gld:libgq.a: - warning  symbol (_c1) redefined
+ gld:libgq.a: - warning  symbol (_a_very_long_symbol_name_here_for_testing) redefined
  gld:libgq.a: - warning  symbol (_c2) redefined
-\ 4 lines more, as the 4 above over and over
+\ 5 lines more, as the 5 above over and over
  gld:libs1.a: - warning  symbol (_dd) redefined
  gld:libs1.a: - warning  symbol (_names) redefined
  gld:libs1.a: - warning  symbol (_c1) redefined
+ gld:libs1.a: - warning  symbol (_a_very_long_symbol_name_here_for_testing) redefined
  gld:libs1.a: - warning  symbol (_c2) redefined
  gld:libgp.a: - warning  symbol (_dd) redefined in archive
  gld:libgp.a: - warning  symbol (_names) redefined in archive
@@ -18662,9 +19254,7 @@ file 644 sub/big1.o as given
 == r089 (wega)
 host 0: exit=0
 step 1 gld: exit=4
- Undefined:
- 
- gld:
+ gld:nothing to load
 host 2: exit=0
 d 755 sub
 file 644 a.c as given
@@ -19438,9 +20028,10 @@ step 1 gld: exit=4
  gld:libgq.a: - warning  symbol (_dd) redefined
  gld:libgq.a: - warning  symbol (_names) redefined
  gld:libgq.a: - warning  symbol (_c1) redefined
+ gld:libgq.a: - warning  symbol (_a_very_long_symbol_name_here_for_testing) redefined
  gld:libgq.a: - warning  symbol (_c2) redefined
  gld:libgq.a: - warning  symbol (_undef_f) redefined
-\ 5 lines more, as the 5 above over and over
+\ 6 lines more, as the 6 above over and over
  Undefined:
  _b1
  _printf
@@ -20852,7 +21443,8 @@ file 644 sub/b.o as given
 file 644 sub/big1.o as given
 == u0 (wega)
 host 0: exit=0
-step 1 gld: exit=0
+step 1 gld: exit=4
+ gld:nothing to load
 host 2: exit=0
 d 755 sub
 file 644 a.c as given
@@ -20959,12 +21551,6 @@ file 644 sh1.o as given
 file 644 sh1.s as given
 file 644 sh2.o as given
 file 644 sh2.s as given
-file 755 t
- 000000  e611 0000 0009 0000 00fc 0030 0000 0000  ...........0....
- 000010  0000 0021 0000 0000 7f00 0000 2100 6200  ...!........!.b.
- 000020  8000 76f4 7f06 1442 7f00 0000 2100 6200  ..v....B....!.b.
- *
- 000040  8000 76f4 7f06 1442                      ..v....B
 file 644 u.c as given
 file 644 u.o as given
 file 644 v1.o as given
@@ -21096,22 +21682,13 @@ file 644 sub/b.o as given
 file 644 sub/big1.o as given
 == u2 (wega)
 host 0: exit=0
-step 1 gld: exit=0
+step 1 gld: exit=4
  *** pass1 ***
- *** pass2 ***
- tsize = 0
- dsize = 9
- bsize = fc
+ gld:nothing to load
 host 2: exit=0
 d 755 sub
 file 644 a.c as given
 file 644 a.o as given
-file 755 a.out
- 000000  e611 0000 0009 0000 00fc 0030 0000 0000  ...........0....
- 000010  0000 0021 0000 0000 7f00 0000 2100 6200  ...!........!.b.
- 000020  8000 76f4 7f06 1442 7f00 0000 2100 6200  ..v....B....!.b.
- *
- 000040  8000 76f4 7f06 1442                      ..v....B
 file 644 a2.c as given
 file 644 a2.o as given
 file 644 abs1.o as given
@@ -21226,17 +21803,12 @@ file 644 sub/b.o as given
 file 644 sub/big1.o as given
 == u3 (wega)
 host 0: exit=0
-step 1 gld: exit=0
+step 1 gld: exit=4
+ gld:cutlib.a(h2.o): premature EOF
 host 2: exit=0
 d 755 sub
 file 644 a.c as given
 file 644 a.o as given
-file 755 a.out
- 000000  e611 0000 0000 0000 0000 0030 0000 0000  ...........0....
- 000010  0000 0021 0000 0000 0000 0000 0000 0000  ...!............
- 000020  0000 0001 0000 0000 2000 0000 0000 0000  ........ .......
- 000030  0000 0002 0000 0000 4000 0000 0000 0000  ........@.......
- 000040  0000 0004 0000 0000                      ........
 file 644 a2.c as given
 file 644 a2.o as given
 file 644 abs1.o as given
@@ -21352,11 +21924,7 @@ file 644 sub/big1.o as given
 == u4 (wega)
 host 0: exit=0
 step 1 gld: exit=4
- Undefined:
- _hd
- _h3
- _h2
- gld:
+ gld:cutlib.a(h2.o): premature EOF
 host 2: exit=0
 d 755 sub
 file 644 a.c as given

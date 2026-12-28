@@ -17,14 +17,14 @@ NAME = 'gld'
 ORIG = 'bin/gld'
 PROG = 'gld'
 CANDIDATES = {'host': 'host/ld/gld'}
-HOST_KNOWN = {x: 'issue #114' for x in ('r062', 'r067', 'r071', 'r089')}
 SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
-NATIVE_NA = ['u*']	# fixtures.py OWNUNDEF
+NATIVE_NA = ['u5']	# a directory as an object: what read gives is the machine's
 
 LIBS = {'lib/scrt0.o': 'seg/crt0.o', 'lib/slibc.a': 'seg/slibc.a', 'lib/slibm.a': 'trees/binutils/a/slibm.a'}	# the libraries and the start-up file of the case, not those of the system
 PRE, POST = 'host: chmod 444 ro; mv lib $Z8K_OVERLAY/lib\n', 'host: rm -r $Z8K_OVERLAY/lib\n'
 PREP = casefile.Tree('trees/gld', LIBS)
+PREPREL = casefile.Tree('trees/gldrel', LIBS)
 
 
 def generate(g):
@@ -37,3 +37,5 @@ def generate(g):
                      sources=[])
     for i, l in list(enumerate(fx.OWN)) + [('u%d' % i, l) for i, l in enumerate(fx.OWNUNDEF)]:
         yield g.case(None, PREP, PRE + 'step: gld %s\n' % l + POST, name='o%03d' % i if isinstance(i, int) else i, sources=[])
+    for i, (l, want) in enumerate(fx.REL):
+        yield g.case(None, PREPREL, PRE + 'step: gld %s\n%s\n' % (l, want) + POST, name='l%03d' % i, sources=[])

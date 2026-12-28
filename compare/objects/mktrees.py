@@ -59,7 +59,8 @@ def main(root, out):
         assert os.path.realpath(corpusc.root()) == os.path.realpath(r), corpusc.root()
         fx = load(os.path.join(HERE, 'ldtrees.py'))
         fx.ROOT, fx.EMU = r, corpusc.emu()
-        for n, l in (('ld', ['setup']), ('sld', ['setup_seg']), ('gld', ['setup_seg', 'setup_gld', 'setup_own'])):
+        for n, l in (('ld', ['setup']), ('sld', ['setup_seg']), ('gld', ['setup_seg', 'setup_gld', 'setup_own']),
+                     ('gldrel', ['setup_rel'])):
             fx.W = d = os.path.join(w, n)
             os.makedirs(d)
             for f in l:

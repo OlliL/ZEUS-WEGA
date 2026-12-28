@@ -414,8 +414,7 @@ The source of the WEGA developers was `ld.c` of 4.3BSD (1986; 171, 2026-12-16), 
 
 `gld.c` writes the same files and messages as `/bin/gld` (`make -C host/ld check`). `gld` is a loader of its own, not the `sld` with another
 mapping: no `-i -r -R -z -M n -d`, no relocation output, no stack segment entry; fixed mapping text segments 0-31, data 32-63, bss and
-commons 64-95. Options (the letters of one argument are scanned one by one): `-L` (a directory attached: `-Ldir`; the rest of the argument
-is not looked at), `-M` (prints the file names and, with a tab, the loaded members), `-e sym`, `-l x`, `-o file`, `-s`, `-t`, `-w`; `-X -i -x
+commons 64-95. Options (the letters of one argument are scanned one by one): `-L` (a directory attached: `-Ldir`), `-M` (prints the file names and, with a tab, the loaded members), `-e sym`, `-l x`, `-o file`, `-s`, `-t`, `-w`; `-X -i -x
 -z` are accepted and ignored. All messages go to the standard output. Facts:
 
 - **Messages.** `error(level, text)`: "gld:" in front of the first message only (until an error or warning has set the status), then the
@@ -438,18 +437,16 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   name, an existing executable file keeps its mode).
 - **Symbols.** The first definition wins; a common is replaced by a definition of another type (a definition of type text is ignored
   when the common has a non-zero size). Archive: with a table of contents (`__.SYMDEF`) the entries are scanned repeatedly while symbols
-  were added; the name is the C string at `e+4` of the 12 byte entry (so long names never match); an entry whose symbol is defined by a
+  were added (long names go on in the entries behind, as `ranlib` writes them); an entry whose symbol is defined by a
   plain object gives "- warning  symbol (x) redefined" (not with `-w`). Without a table every member is tried once in order; a member
   is loaded when it defines a symbol that is undefined or a common. A table older than the archive: "warning: table of contents is out
   of date" and the members are tried as without a table (the table itself skipped). The member `Library.SC` is skipped. Pass 2 warns
   "   name: gld:file:  - warning: multiply defined" (`-w` silences) when a definition differs from the first one.
-- **Relocation.** Same word format as `ld`/`sld` (kind 0 offset, 1 segment, 2 short, 3 12 bit relative, 4 16 bit relative). Kind 3 and 4
-  against an external symbol print "extern 12bit rel. adr. name" (16bit: "extern 16bit rel. adr. name") on every use, fail with "external
-  relativ adress(12|16) to another segment" and (12 bit) "relativ adress(12) to large". Kinds 2-4 of an internal reference only print
-  "aufgeloeste short seg adress", "aufgeloeste 12bit rel. adress", "aufgeloeste 16bit rel.adress" and change nothing.
-- **Not reproduced.** The original writes undefined data when no object was loaded at all (the table of segments is allocated with the
-  first object: `gld libq.a` alone gives a header with segment number 127 and sizes of unrelated memory); the host stops with an error.
-  The original hangs (or runs very long) when a single section comes near 64K (`gld` with one 60000 byte text); not investigated.
+- **Relocation.** Same word format as `ld`/`sld` (kind 0 offset, 1 segment, 2 short, 3 12 bit relative, 4 16 bit relative). Kind 3 (CALR: half
+  the way back) and 4 against an external symbol fail with "external relativ adress(12|16) to another segment" and (12 bit) "relativ adress(12) to large";
+  a short address over 255: "short segmented offset too large"; a relative address of another section of the module: an error. `cas` writes no kind 3 and 4.
+- **Limits.** A section has at most 0xFFFE bytes ("section too large"); no object at all: "nothing to load". What the program of WEGA 3.1 did wrong here
+  (issues #12, #110 to #114) is gone since 3.3.
 
 ## The compiler, cas and sld of the update of ZEUS 3.21 (increment 286)
 

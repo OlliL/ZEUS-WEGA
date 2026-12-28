@@ -26,6 +26,7 @@
 
 #define ARMAG	0xFF65
 #define SEGFULL	0xFFFE			/* a segment is left when the next section would reach this */
+#define FULL(cur, n)	((cur) != 0 && (uint32_t)(cur) + (n) >= SEGFULL)
 
 static unsigned be16(const unsigned char *p) { return p[0] << 8 | p[1]; }
 static uint32_t be32(const unsigned char *p) { return (uint32_t)p[0] << 24 | p[1] << 16 | p[2] << 8 | p[3]; }
@@ -38,12 +39,17 @@ static int status;			/* 0, or 2 after a warning */
 static const char *curfile;		/* the file that is being read */
 static char curmember[15];		/* the archive member that is being read */
 static int outcreated;
+static const char *outname;
+static int outgiven;
 
 static void
 cleanup_exit(int code)
 {
 	fflush(stdout);
-	unlink("l.out");
+	if (!outgiven)
+		unlink("l.out");
+	else if (outcreated)
+		unlink(outname);
 	exit(code);
 }
 
@@ -91,8 +97,6 @@ xstrdup(const char *s)
 /* ---- options ------------------------------------------------------------ */
 
 static int fs, fw, ft, fM;
-static const char *outname;
-static int outgiven;
 static const char *libdirs[40];
 static int nlibdirs;
 
@@ -105,7 +109,6 @@ struct gsym {
 };
 static struct gsym *gs;
 static int ngs, maxgs;
-static int lastsym;			/* index+1 of the last entered symbol; stale after a rollback to nothing */
 #define NHASH	4093
 static int hashtab[NHASH];		/* index+1, chained by gnext */
 static int *gnext;
@@ -148,29 +151,18 @@ gnew(const char *name, int type, uint32_t val)
 	gs[ngs].type = type;
 	gnext[ngs] = hashtab[h];
 	hashtab[h] = ++ngs;
-	lastsym = ngs;
 	return ngs - 1;
 }
 
-/*
- * Undo the entries added after the one that was last when the member was tried. That one is found by
- * its address: after an earlier rollback to an empty table it is stale, and the rollback then stops at
- * whatever entry has its place now, or fails when there is none.
- */
+/* undo the entries added since the member was tried */
 static void
 gtruncate(int saved)
 {
-	int n = saved;
-
-	if (saved > ngs)
-		error(1, "symfree botch");
-	while (ngs > n) {
+	while (ngs > saved) {
 		hashtab[hashname(gs[ngs - 1].name)] = gnext[ngs - 1];
 		free(gs[ngs - 1].name);
 		ngs--;
 	}
-	if (saved)
-		lastsym = saved;
 }
 
 /* ---- objects ------------------------------------------------------------ */
@@ -241,8 +233,10 @@ place(struct obj *o, int commit)
 		struct rec *r = &o->rec[j];
 
 		memset(r, 0, sizeof *r);
+		if (o->code[j] > SEGFULL || o->data[j] > SEGFULL || o->bss[j] > SEGFULL)
+			error(1, "section too large");
 		if (o->code[j]) {
-			if ((uint32_t)lt + o->code[j] >= SEGFULL) {
+			if (FULL(lt, o->code[j])) {
 				lt = 0;
 				ltn++;
 			}
@@ -252,7 +246,7 @@ place(struct obj *o, int commit)
 			lt += o->code[j];
 		}
 		if (o->data[j]) {
-			if ((uint32_t)ld + o->data[j] >= SEGFULL) {
+			if (FULL(ld, o->data[j])) {
 				ld = 0;
 				ldn++;
 			}
@@ -262,7 +256,7 @@ place(struct obj *o, int commit)
 			ld += o->data[j];
 		}
 		if (o->bss[j]) {
-			if ((uint32_t)lb + o->bss[j] >= SEGFULL) {
+			if (FULL(lb, o->bss[j])) {
 				lb = 0;
 				lbn++;
 			}
@@ -278,7 +272,7 @@ place(struct obj *o, int commit)
 		unsigned c;
 
 		if ((c = o->code[j]) != 0) {
-			if ((uint32_t)tsize[tn] + c >= SEGFULL) {
+			if (FULL(tsize[tn], c)) {
 				unsigned v = round_up(tsize[tn], 0x100);
 
 				if (v > SEGFULL)
@@ -292,7 +286,7 @@ place(struct obj *o, int commit)
 			ttot += c;
 		}
 		if ((c = o->data[j]) != 0) {
-			if ((uint32_t)dsize[dn] + c >= SEGFULL) {
+			if (FULL(dsize[dn], c)) {
 				unsigned v = round_up(dsize[dn], 0x100);
 
 				if (v > SEGFULL)
@@ -306,7 +300,7 @@ place(struct obj *o, int commit)
 			dtot += c;
 		}
 		if ((c = o->bss[j]) != 0) {
-			if ((uint32_t)bsize[bn] + c >= SEGFULL) {
+			if (FULL(bsize[bn], c)) {
 				unsigned v = round_up(bsize[bn], 0x100);
 
 				if (v > SEGFULL)
@@ -429,7 +423,7 @@ load1(const unsigned char *data, size_t len, int member, const char *file, const
 	struct obj *o = xmalloc(sizeof *o);
 	unsigned magic, segt, syms, i, pos;
 	const unsigned char *st;
-	int count = 0, saved = lastsym, k;
+	int count = 0, saved = ngs, k;
 
 	memset(o, 0, sizeof *o);
 	if (len < 24)
@@ -623,15 +617,32 @@ loadarchive(const char *path, const unsigned char *ar, size_t len)
 		memcpy(names, tab, m.size);
 		names[m.size] = 0;
 		do {
+			uint32_t done = 0xffffffff;	/* the member taken last */
+
 			before = ngs;
 			for (i = 0; i < n; i++) {
 				const unsigned char *e = (const unsigned char *)names + 12 * i;
 				int g;
 				uint32_t o;
-				unsigned j;
+				char nm[128];
 
-				g = glookup((const char *)e + 4);
-				if (g < 0)
+				o = be32(e);
+				if (e[4] & 0x80) {	/* goes on in the entries behind it; the length counts itself */
+					unsigned len = e[4] & 0x7F, left = 12 * (n - i) - 4;
+
+					if (len > left)
+						len = left;
+					if (len > 0)
+						len--;
+					memcpy(nm, e + 5, len);
+					nm[len] = 0;
+					while (i + 1 < n && (const unsigned char *)names + 12 * (i + 1) < e + 5 + len)
+						i++;
+				} else {
+					memcpy(nm, e + 4, 8);
+					nm[8] = 0;
+				}
+				if (o == done || (g = glookup(nm)) < 0)
 					continue;
 				if ((gs[g].type & 0x3F) != N_EXT) {
 					if (!(gs[g].type & 0x80) && !fw) {
@@ -642,11 +653,7 @@ loadarchive(const char *path, const unsigned char *ar, size_t len)
 					}
 					continue;
 				}
-				o = be32(e);
-				loadmember(path, ar, len, o);
-				for (j = i + 1; j < n && be32((const unsigned char *)names + 12 * j) == o; j++)
-					;
-				i = j - 1;
+				loadmember(path, ar, len, done = o);
 			}
 		} while ((unsigned)ngs != before);
 		free(names);
@@ -748,24 +755,24 @@ relsec(struct obj *o, const unsigned char *src, const unsigned char *rel, unsign
 				res = (cur & 0x8000) | ((v >> 16) & 0x7F00);
 				break;
 			case 2:
-				res = (cur & 0xFF) + (v & 0xFF) + ((v >> 16) & 0x7F00);
+				res = (cur & 0xFF) + (v & 0xFFFF);
+				if (res > 0xFF)
+					error(1, "short segmented offset too large");
+				res += (v >> 16) & 0x7F00;
 				break;
 			case 3:
-				printf("extern 12bit rel. adr. %s\n", gs[g].name);
+				/* CALR: half the way back */
 				if ((int)((v >> 24) & 0x7F) != seg)
 					error(1, "external relativ adress(12) to another segment");
-				d = (int16_t)(v & 0xFFFF) - (int)pc;
-				d = (int16_t)d;
-				if (d >= 0x800 || d <= -0x800)
+				d = (int)pc - (int)(v & 0xFFFF);
+				if (d & 1 || d < -4096 || d > 4094)
 					error(1, "relativ adress(12) to large");
-				res = cur + (d & 0xFFF);
+				res = (cur & 0xF000) | ((cur + d / 2) & 0xFFF);
 				break;
 			case 4:
-				printf("extern 16bit rel. adr. %s\n", gs[g].name);
 				if ((int)((v >> 24) & 0x7F) != seg)
 					error(1, "external relativ adress(16) to another segment");
-				d = (int16_t)(v & 0xFFFF) - (int)pc;
-				res = cur + d;
+				res = cur + (v & 0xFFFF) - pc;
 				break;
 			}
 		} else {
@@ -787,15 +794,16 @@ relsec(struct obj *o, const unsigned char *src, const unsigned char *rel, unsign
 				res = (cur & 0x8000) + (unsigned)((int)(signed char)sg << 8);
 				break;
 			}
-			case 2:
-				printf("aufgeloeste short seg adress\n");
-				/* FALLTHROUGH */
-			case 3:
-				printf("aufgeloeste 12bit rel. adress\n");
-				/* FALLTHROUGH */
-			case 4:
-				printf("aufgeloeste 16bit rel.adress\n");
+			case 2: {
+				int32_t v = (int32_t)(cur & 0xFF) + (area == 2 ? rc->tadj : area == 4 ? rc->dadj : rc->badj);
+
+				if (v & ~0xFF)
+					error(1, "short segmented offset too large");
+				res = v + ((area == 2 ? rc->tseg : area == 4 ? rc->dseg : rc->bseg) << 8);
 				break;
+			}
+			default:
+				error(1, "relative address of another section");
 			}
 		}
 		put16(dst + 2 * w, res & 0xFFFF);
@@ -889,6 +897,8 @@ realmain(int argc, char **argv)
 	uint32_t entry = 0;
 	mode_t mode;
 
+	if (argc == 1)
+		return 4;
 	for (i = 1; i < argc; i++)		/* the -L directories come first */
 		if (argv[i][0] == '-' && argv[i][1] == 'L') {
 			if (argv[i][2] == 0)
@@ -976,6 +986,8 @@ realmain(int argc, char **argv)
 nextarg:	;
 	}
 	curfile = NULL;
+	if (nunits == 0)
+		error(1, "nothing to load");
 
 	/* between the passes */
 	stkg = glookup("_stkseg");
@@ -1015,12 +1027,18 @@ nextarg:	;
 		unsigned v;
 
 		v = round_up(tsize[tn], 0x100);
+		if (v > SEGFULL)
+			v = SEGFULL;
 		ttot += v - tsize[tn];
 		tsize[tn] = v;
 		v = round_up(dsize[dn], 0x100);
+		if (v > SEGFULL)
+			v = SEGFULL;
 		dtot += v - dsize[dn];
 		dsize[dn] = v;
 		v = round_up(bsize[bn], 0x100);
+		if (v > SEGFULL)
+			v = SEGFULL;
 		btot += v - bsize[bn];
 		bsize[bn] = v;
 	}
@@ -1039,12 +1057,6 @@ nextarg:	;
 	}
 	if (k)
 		error(1, "");
-
-	if (nunits == 0 && ngs == 0) {
-		fflush(stdout);
-		fprintf(stderr, "gld: no object loaded (the original writes undefined data)\n");
-		return 4;
-	}
 
 	/* pass 2 */
 	if (ft)
@@ -1094,9 +1106,11 @@ nextarg:	;
 			continue;
 		}
 		for (k = 1; a[k]; k++) {
+			if (a[k] == 'L')
+				break;
 			if (a[k] == 'e' || a[k] == 'o') {
 				i++;
-			} else if (a[k] == 'l') {		/* any 'l' in an argument starts a library */
+			} else if (a[k] == 'l') {
 				char *copy = xstrdup(a + k - 1);
 
 				copy[0] = '-';
