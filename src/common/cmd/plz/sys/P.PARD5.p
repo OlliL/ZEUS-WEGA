@@ -180,13 +180,15 @@ INTERNAL
   ! The first element of a structure (base %10: of the list of variables). !
   firstelem PROCEDURE (base BYTE, t POBJ) RETURNS (size WORD, elem POBJ, field POBJ)
   ENTRY
+    field := NIL
     IF base = %10 THEN
       size := WORD idcount * t^.val
       elem := t
     ELSE
       size := t^.val
       field := t^.link
-      elem := field^.typ
+      elem := NIL
+      IF field <> NIL THEN elem := field^.typ FI
     FI
   END firstelem
 
@@ -227,6 +229,9 @@ GLOBAL
     elem POBJ
     field POBJ
   ENTRY
+    p := NIL
+    wide := 0
+    left := 0
     trace(%66)
     bad := 0
     IF itok <> %0B THEN
@@ -265,6 +270,7 @@ GLOBAL
         FI
         p, wide, op, left := markinit
         bad := inittype(elem)
+        IF size = %FFFF ANDIF codeptr = p THEN rdtok FI  ! what is no value: ARRAY [* ...] has no other end !
         pos, elem, field := nextelem(base, pos, elem, field, t)
       OD
       IF itok <> %0C THEN
@@ -341,6 +347,7 @@ GLOBAL
   ! From the list of tokens: a byte, !
   rdbyte PROCEDURE RETURNS (b BYTE)
   ENTRY
+    b := 0
     IF codeptr <= #codeend THEN
       b := codeptr^
       codeptr := INC codeptr

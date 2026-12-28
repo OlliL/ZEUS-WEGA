@@ -52,8 +52,9 @@ EXTERNAL
   setext PROCEDURE (PB PB)
   options PROCEDURE
   files ARRAY [11 PB]
+  toolong BYTE
   codesize WORD
-  namebuf ARRAY [80 BYTE]
+  namebuf ARRAY [768 BYTE]
   adrsize BYTE
   optlist BYTE
   opttree BYTE
@@ -89,6 +90,7 @@ GLOBAL
     optdebug := 0
     cmdptr := line
     nameptr := #namebuf[0]
+    IF toolong = 1 THEN fatal(4) FI
     skipblanks
     options
     IF files[4] = NIL THEN fatal(1) FI

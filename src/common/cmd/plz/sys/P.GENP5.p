@@ -208,7 +208,7 @@ INTERNAL
     ghost := 0
     back := 0
     DO
-      IF q <> codeptr THEN
+      IF q < codeptr THEN
         op := q^
         IF op
         CASE %37 %3C %4A THEN
@@ -270,13 +270,14 @@ GLOBAL
     ghost BYTE
   ENTRY
     empty3
+    IF nerrors <> 0 ANDIF tracing = 0 THEN RETURN FI  ! nothing is written (put), and the code may be wrong !
     IF tracing = 1 THEN putchr(lumsg, %0D) FI
     p := #codebuf[1]
     n := subptr(codeptr, #codebuf[1])
     DO
       q, n, ghost := coderun(p)
       IF n > 0 THEN putcode(p, n) FI
-      IF q = codeptr THEN EXIT FI
+      IF q >= codeptr THEN EXIT FI  ! >: behind an error !
       IF ghost = 1 THEN q := putghost(q) FI
       p := q
     OD

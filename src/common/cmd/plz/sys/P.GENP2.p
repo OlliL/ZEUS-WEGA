@@ -118,11 +118,9 @@ GLOBAL
     op BYTE
   ENTRY
     adr := rand1
-    IF size = 4 THEN
-      k := 2
-    ELSE
-      k := size - 1
-    FI
+    k := 0  ! also a size that is none: behind an error !
+    IF size = 4 THEN k := 2 FI
+    IF size = 2 THEN k := 1 FI
     IF opc1
     CASE QLDAWE THEN
       backup
@@ -189,11 +187,9 @@ GLOBAL
     op BYTE
   ENTRY
     adr := rand1
-    IF size = 4 THEN
-      k := 2
-    ELSE
-      k := size - 1
-    FI
+    k := 0  ! also a size that is none: behind an error !
+    IF size = 4 THEN k := 2 FI
+    IF size = 2 THEN k := 1 FI
     IF opc1
     CASE QLDAWE THEN
       backup
@@ -270,6 +266,8 @@ GLOBAL
   ! Whether the last code is the value of a structure, and its place. !
   isstruct PROCEDURE RETURNS (r BYTE, start PB, stop PB)
   ENTRY
+    start := NIL
+    stop := NIL
     IF opc1 = QLDMM THEN
       r := 1
       start := ptr1
@@ -307,6 +305,7 @@ GLOBAL
     k BYTE
     wide BYTE
   ENTRY
+    wide := 0
     trace(%E6)
     empty3
     r := t
@@ -321,10 +320,12 @@ GLOBAL
         errorp(151)
       ELSE
         t := t^.link
-        IF op = KINC THEN
-          addoffset(t^.val)
-        ELSE
-          addoffset(-t^.val)
+        IF t <> NIL THEN  ! NIL: a wrong type, reported !
+          IF op = KINC THEN
+            addoffset(t^.val)
+          ELSE
+            addoffset(-t^.val)
+          FI
         FI
       FI
     ELSE
@@ -343,22 +344,24 @@ GLOBAL
           FI
           putconst(0, n, tword)
         ELSE
-          IF op
-          CASE KABS THEN
-            wide := 9
-          CASE KNOT THEN
-            wide := %0B
-          CASE MINUS THEN
-            wide := %0A
+          IF op <> PLUS THEN  ! + needs no code !
+            IF op
+            CASE KABS THEN
+              wide := 9
+            CASE KNOT THEN
+              wide := %0B
+            CASE MINUS THEN
+              wide := %0A
+            FI
+            IF b
+            CASE BLONG BLINT BCONST THEN
+              k := %16
+            ELSE
+              k := 0
+            FI
+            store_ext(%3B, wide + k, wide, 0)
+            IF b = BCONST ANDIF k <> 0 THEN addlong(ptr1) FI
           FI
-          IF b
-          CASE BLONG BLINT BCONST THEN
-            k := %16
-          ELSE
-            k := 0
-          FI
-          store_ext(%3B, wide + k, wide, 0)
-          IF b = BCONST ANDIF k <> 0 THEN addlong(ptr1) FI
         FI
       ELSE
         errorp(151)
@@ -374,6 +377,10 @@ GLOBAL
     wide BYTE
     uns BYTE
   ENTRY
+    r := NIL
+    k := 0
+    wide := 0
+    uns := 0
     trace(%E5)
     empty3
     IF compatible(t1, t2) = 0 THEN
@@ -489,6 +496,10 @@ INTERNAL
   ! A word from the stack at the end of codebuf. !
   casepop PROCEDURE RETURNS (r WORD)
   ENTRY
+    IF casestk >= #codebuf[%03E6] THEN  ! empty: behind an error !
+      r := 0
+      RETURN
+    FI
     casestk := INC INC casestk
     r := getw(casestk)
   END casepop
@@ -503,6 +514,7 @@ GLOBAL
     IF casestk <= codeptr THEN
       errorp(232)
       codeptr := #codebuf[1]
+      casestk := INC INC casestk
     FI
   END casepush
 

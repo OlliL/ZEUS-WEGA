@@ -84,7 +84,8 @@ INTERNAL
     p PB
     q PB
   ENTRY
-    n := WORD id^
+    n := 0
+    IF id <> NIL THEN n := WORD id^ FI
     IF n = 0 THEN
       h := 0
     ELSE
@@ -97,10 +98,20 @@ INTERNAL
 
   ! The object of a name in hashtab, or NIL and the free place h. !
   hashfind PROCEDURE (id PB) RETURNS (o POBJ, h WORD)
+  LOCAL
+    n WORD
   ENTRY
+    n := 0
     nhash += 1
     h := hash(id)
     DO
+      IF n = %0400 THEN  ! full !
+        errorp(228)
+        endline
+        endline
+        giveup
+      FI
+      n += 1
       IF hashtab[h] = %FFFF THEN
         o := NIL
         EXIT
@@ -148,6 +159,7 @@ GLOBAL
       ELSE
         nsyms += 1
         hashtab[h] := subptr(PB o, PB objfirst)
+        IF nsyms >= %0400 THEN error(228) FI
         IF nsyms >= %0400 THEN error(228) FI
       FI
     FI

@@ -55,6 +55,7 @@ EXTERNAL
   prev_jp BYTE
   warned BYTE
   pjqp PW
+  nochain WORD
   machine BYTE
   debug BYTE
   tracing BYTE
@@ -251,7 +252,7 @@ GLOBAL
     opc1 := %4A
     prev_jp := 0
     warned := 1
-    pjqp := NIL
+    pjqp := #nochain
     uflpos := 0
     stmt0 := %FFFF
     stmt1 := %FFFF
@@ -332,6 +333,7 @@ GLOBAL
   LOCAL
     len WORD
   ENTRY
+    len := 0
     IF prev_jp <> 1 THEN
       IF kind
       CASE %0B THEN

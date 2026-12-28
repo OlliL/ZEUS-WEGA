@@ -28,6 +28,7 @@ INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.OBJTAB.p%T1.1 11/05/81 10:38:46 - Zilog, Inc.%00'
 
 GLOBAL
+  badobj OBJ  ! all 0: what stands for a wrong expression that has been reported, and for a condition !
   strlow PB  ! the last name, the names grow down !
   tbyte POBJ
   tshort POBJ
@@ -69,7 +70,7 @@ GLOBAL
   ENTRY
     trace(2)
     empty3
-    IF t = NIL ORIF t = POBJ 1 THEN
+    IF t = NIL ORIF t = #badobj THEN
       b := NOBASE
     ELSE
       DO

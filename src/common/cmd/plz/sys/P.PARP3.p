@@ -1,5 +1,5 @@
 ! P.PARP3.p: /usr/bin/plzsys 0xb434..0xb848 (PLZ/SYS), its data 0x856a..0x85b8: one statement; expressions: sum, term,
-  conditions. An expression returns its type (POBJ 1: a condition) and chains of jumps: jtrue, jfalse, last the jump
+  conditions. An expression returns its type (#badobj: a condition) and chains of jumps: jtrue, jfalse, last the jump
   of the last relation !
 
 parp3 MODULE
@@ -23,6 +23,7 @@ TYPE
   OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
+  badobj OBJ
   newstmt PROCEDURE (WORD)
   binary PROCEDURE (BYTE POBJ POBJ POBJ) RETURNS (POBJ)
   joinchain PROCEDURE (WORD WORD) RETURNS (WORD)
@@ -182,7 +183,7 @@ INTERNAL
     empty3
     jfalse := 0
     t, jtrue, j, last := relation(want)
-    IF t = POBJ 1 THEN
+    IF t = #badobj THEN
       DO
         jfalse := joinchain(jfalse, j)
         IF tok <> KANDIF THEN EXIT FI
@@ -190,7 +191,7 @@ INTERNAL
         next
         setlabel(jtrue)
         t, jtrue, j, last := relation(want)
-        IF t <> POBJ 1 THEN errorp(111) FI
+        IF t <> #badobj THEN errorp(111) FI
       OD
       negjump(last)
     FI
@@ -207,7 +208,7 @@ GLOBAL
     empty3
     jtrue := 0
     t, j, jfalse, last := andcond(want)
-    IF t = POBJ 1 THEN
+    IF t = #badobj THEN
       DO
         jtrue := joinchain(jtrue, j)
         IF tok <> KORIF THEN EXIT FI
@@ -215,7 +216,7 @@ GLOBAL
         next
         setlabel(jfalse)
         t, j, jfalse, last := andcond(want)
-        IF t <> POBJ 1 THEN errorp(111) FI
+        IF t <> #badobj THEN errorp(111) FI
       OD
       negjump(last)
     FI

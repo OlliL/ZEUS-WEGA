@@ -182,6 +182,7 @@ INTERNAL
     o POBJ
     n WORD
   ENTRY
+    last := NIL
     trace(%37)
     empty3
     o := takeid

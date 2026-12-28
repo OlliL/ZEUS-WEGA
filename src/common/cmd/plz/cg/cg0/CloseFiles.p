@@ -20,11 +20,11 @@ INTERNAL
   errfile ARRAY [* BYTE] := '(ErrorMessageFile) '
 
 GLOBAL
-  ! the file names by the logical unit (ends with a blank or 0; pass 1: element 10 of 9, KNOWLEDGE.md) !
-  files ARRAY [9 PB] := [NIL NIL NIL NIL NIL NIL NIL #errfile[0] NIL]
+  ! the file names by the logical unit (ends with a blank or 0) !
+  files ARRAY [11 PB] := [NIL NIL NIL NIL NIL NIL NIL #errfile[0] NIL NIL NIL]
   datasize WORD  ! the sizes of the data and of the code from their RSECT records !
   codesize WORD
-  namebuf ARRAY [80 BYTE]  ! the file names made by openall !
+  namebuf ARRAY [768 BYTE]  ! the file names made by openall !
 
 GLOBAL
 

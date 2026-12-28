@@ -47,6 +47,7 @@ TYPE
   OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
+  badobj OBJ
   load PROCEDURE (BYTE)
   loadstruct PROCEDURE (WORD)
   isstruct PROCEDURE RETURNS (BYTE PB PB)
@@ -154,7 +155,7 @@ GLOBAL
               FI
             ELSE
               ti, w, w, w := expr(tword)
-              IF ti = NIL ORIF ti = POBJ 1 THEN
+              IF ti = NIL ORIF ti = #badobj THEN
                 error(114)
                 IF tok <> RBRACK THEN next FI
               ELSE
@@ -172,7 +173,7 @@ GLOBAL
             FI
             dimen := dimen^.link
             IF dimen = NIL THEN EXIT FI
-            n := n / dimen^.val
+            IF dimen^.val <> 0 THEN n := n / dimen^.val FI  ! 0: a wrong bound, reported !
           OD
           IF tok <> RBRACK THEN
             error(42)
@@ -236,6 +237,7 @@ INTERNAL
     w WORD
     b BYTE
   ENTRY
+    t := #badobj
     trace(%51)
     empty3
     next
@@ -253,7 +255,7 @@ INTERNAL
     ELSE
       errorp(100)
     FI
-    IF basetype(t) = BPTR ANDIF t^.link^.kind <> OTYPE THEN errorp(100) FI
+    IF basetype(t) = BPTR ANDIF (t^.link = NIL ORIF t^.link^.kind <> OTYPE) THEN errorp(100) FI
   END variable
 
 GLOBAL
@@ -425,7 +427,7 @@ GLOBAL
     trace(%53)
     empty3
     t, jtrue, jfalse, last := expr(want)
-    IF t <> NIL ANDIF t <> POBJ 1 THEN
+    IF t <> NIL ANDIF t <> #badobj THEN
       op := relop
       IF op <> NONE THEN
         IF machine = U8000S ANDIF basetype(t) = BPTR THEN segcmp FI
@@ -465,7 +467,7 @@ GLOBAL
           last := reljump(op, signed, size)
         FI
         fixlongs(t)
-        t := POBJ 1
+        t := #badobj
       FI
     FI
   END relation

@@ -125,17 +125,6 @@ INTERNAL
     OD
   END puttn
 
-  ! Not used (and n += 1 where n -= 1 is meant). !
-  gettn PROCEDURE (p PB, n WORD)
-  ENTRY
-    DO
-      IF n = 0 THEN EXIT FI
-      p^ := gettb
-      n += 1
-      p := INC p
-    OD
-  END gettn
-
 GLOBAL
 
   ! A byte of the object file. !

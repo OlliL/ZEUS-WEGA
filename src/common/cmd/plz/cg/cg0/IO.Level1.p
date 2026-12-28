@@ -21,10 +21,10 @@ EXTERNAL
   OPEN PROCEDURE (BYTE PB BYTE) RETURNS (BYTE)
   SEEK PROCEDURE (BYTE WORD WORD BYTE) RETURNS (BYTE)
   CLOSE PROCEDURE (BYTE) RETURNS (BYTE)
-  TRUNC PROCEDURE (BYTE) RETURNS (BYTE)
   BGETSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
   BPUTSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
-  files ARRAY [9 PB]
+  files ARRAY [11 PB]
+  LuTable ARRAY [16 WORD]
   closing BYTE
 
 INTERNAL
@@ -132,10 +132,14 @@ GLOBAL
     IF iorc <> RCOK THEN ioerr(lu, iorc) FI
   END seek
 
+  ! The file, when it is open, is made empty. !
   truncate PROCEDURE (lu BYTE)
   ENTRY
-    iorc := TRUNC(lu)
-    IF iorc <> RCOK THEN ioerr(lu, iorc) FI
+    IF LuTable[lu] <> %FFFF ANDIF files[lu] <> NIL THEN
+      iorc := CLOSE(lu)
+      iorc := OPEN(lu, files[lu], 1)
+      IF iorc <> RCOK THEN ioerr(lu, iorc) FI
+    FI
   END truncate
 
   getblock PROCEDURE (lu BYTE, p PB, n WORD) RETURNS (count WORD)
