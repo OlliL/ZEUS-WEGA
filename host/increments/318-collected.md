@@ -18,6 +18,8 @@ The faults found in 310 that are too large to be mended on the way are taken up 
    25, `-O5` 1 and 1. The system is not built with these levels. Found so far: `propagate()` (reg2.c) leaves out the load of a register at the head of a loop. A pass over the edges between the blocks (load and save where the
    way in does not bring the variable) mends that cause; it is a comment of the issue, not in the tree: with it 4 to 9 of the 40 programs stop with "cannot recreate tree". `-O4` has causes of its own (loops).
    The generator is `compare/ccrun/mkrandom.py`. `NOLEVEL` in `compare/ccrun/corpus.py` names what is left out until then.
+2. [ ] **codgen: an expression with two indexed operands and a long value runs out of registers** (issue #812), without `-O` and with `-O1`: "register jam" or "reclaim dest reg not free". Two of the 271 inputs of `compare/compiler` still show it (r_17.c line 169 with cc;
+   z4_80.c line 33). The compiler stops with the line, no wrong code; splitting the expression helps.
 
 ## Log
 
