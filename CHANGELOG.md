@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `dae6e3f36`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `0983c8412`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -102,6 +102,7 @@ Against the 3.21 update.
 - **nm**: files with the other byte order are read ([#226]); `-s` gives the right sizes for separate I&D programs, the last symbol, members of an archive and with `-r` ([#228]); `-l` shows the line table of each member of an archive;
   a symbol of an unknown type is marked `?` ([#227]). Many long names give a message instead of a crash.
 - **nroffv7**, **troffv7**: words are hyphenated by the right table ([#441]).
+- (WEGA only) **plz**: takes up to 99 options, libraries and files of a kind; before, more than nine options wrote over other data. An error of `as` or `uimage` ends the run before the link. `-E` keeps the `#` lines, `-P` leaves them out. Messages about files that cannot be removed are printed ([#456]).
 - **prs**, **admin**, **rmchg**, **get**, **delta**: with `-` an empty line in the list of the files no longer ends it ([#621]).
 - **setmnt**: more lines than the table holds no longer write rubbish into /etc/mnttab ([#551]).
 - **sh**: a script without `#!` started by its name runs whatever the size of the environment; before, the shell could run the entries of the directory as commands instead ([#567]).
@@ -118,6 +119,7 @@ Against the 3.21 update.
   as it is, and the exit status is that of the worst file.
 - **su**: `su -` without TERM in the environment leaves TERM empty ([#546]).
 - (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682]).
+- **uimage**: an address behind repeated longs is relocated at its place ([#830]). A linkage section in a segmented module is addressed rightly ([#568]). The symbol `_stkseg` holds no leftover byte, a long module name is printed without garbage, and messages end with one empty line less ([#455]); "no input file specified" names the program ([#388]). Nothing changes in use: [#576].
 - **upkeep**: `-m` with `correct` no longer damages entries or sets the mode of the directory to 0 when the program is compiled anew on the system ([#541]).
 - **val**: no longer writes to the address 0 ([#451]).
 - **vls**, **vnews**: `h` moves as before with the libscreen of the update too, whose `getkey` gives it back as itself ([#767]).
@@ -784,6 +786,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#353]: https://github.com/OlliL/ZEUS-WEGA/issues/353
 [#355]: https://github.com/OlliL/ZEUS-WEGA/issues/355
 [#383]: https://github.com/OlliL/ZEUS-WEGA/issues/383
+[#388]: https://github.com/OlliL/ZEUS-WEGA/issues/388
 [#390]: https://github.com/OlliL/ZEUS-WEGA/issues/390
 [#398]: https://github.com/OlliL/ZEUS-WEGA/issues/398
 [#403]: https://github.com/OlliL/ZEUS-WEGA/issues/403
@@ -794,6 +797,8 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#446]: https://github.com/OlliL/ZEUS-WEGA/issues/446
 [#449]: https://github.com/OlliL/ZEUS-WEGA/issues/449
 [#451]: https://github.com/OlliL/ZEUS-WEGA/issues/451
+[#455]: https://github.com/OlliL/ZEUS-WEGA/issues/455
+[#456]: https://github.com/OlliL/ZEUS-WEGA/issues/456
 [#459]: https://github.com/OlliL/ZEUS-WEGA/issues/459
 [#496]: https://github.com/OlliL/ZEUS-WEGA/issues/496
 [#497]: https://github.com/OlliL/ZEUS-WEGA/issues/497
@@ -855,10 +860,12 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#564]: https://github.com/OlliL/ZEUS-WEGA/issues/564
 [#565]: https://github.com/OlliL/ZEUS-WEGA/issues/565
 [#567]: https://github.com/OlliL/ZEUS-WEGA/issues/567
+[#568]: https://github.com/OlliL/ZEUS-WEGA/issues/568
 [#569]: https://github.com/OlliL/ZEUS-WEGA/issues/569
 [#570]: https://github.com/OlliL/ZEUS-WEGA/issues/570
 [#572]: https://github.com/OlliL/ZEUS-WEGA/issues/572
 [#573]: https://github.com/OlliL/ZEUS-WEGA/issues/573
+[#576]: https://github.com/OlliL/ZEUS-WEGA/issues/576
 [#577]: https://github.com/OlliL/ZEUS-WEGA/issues/577
 [#578]: https://github.com/OlliL/ZEUS-WEGA/issues/578
 [#579]: https://github.com/OlliL/ZEUS-WEGA/issues/579
@@ -967,3 +974,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#827]: https://github.com/OlliL/ZEUS-WEGA/issues/827
 [#828]: https://github.com/OlliL/ZEUS-WEGA/issues/828
 [#829]: https://github.com/OlliL/ZEUS-WEGA/issues/829
+[#830]: https://github.com/OlliL/ZEUS-WEGA/issues/830
