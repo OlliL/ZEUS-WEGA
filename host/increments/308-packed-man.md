@@ -2,7 +2,7 @@
 
 ## Status
 
-open; after 306.
+done 2026-12-28 but for the time of the first call, to be measured in MAME (310 or 350; no MAME was to be started then).
 
 ## Goal
 
@@ -15,7 +15,7 @@ The manual pages stay packed on the disk, `man` unpacks them itself.
 
 ## Steps
 
-1. [ ] The manual pages stay packed on the disk (owner 2026-12-25): `new.install` unpacks them no more, `man` unpacks a page itself before it formats it (`.z`, as `pcat` does). It saves about 1060 blocks in /usr
+1. [x] (2026-12-28, not yet the time in MAME) The manual pages stay packed on the disk (owner 2026-12-25): `new.install` unpacks them no more, `man` unpacks a page itself before it formats it (`.z`, as `pcat` does). It saves about 1060 blocks in /usr
    (measured with 3.21; the partitions stay as they are). Measure how much longer the first call of a page takes (short, middle, long page; on the P8000 in MAME, not only in the emulator); later calls take the formatted page in
    `/tmp/man`. See who else reads `/usr/man`: makewhatis, whereis, the script `text`. ZEUS delivers its pages unpacked: the same `man` must read both.
 
@@ -36,3 +36,4 @@ The manual pages stay packed on the disk, `man` unpacks them itself.
   Corpora: the new cases packed (man, getNAME, whereis) and packed-beside-plain (man) recorded, all others as before. newinstall recorded anew: no unpacking, and the script now runs to its end (csh stopped at the first `unpack` without a match, so umfs
   and the last message were never tested).
   The lists and the checksum of the tape are written anew: WEGA 9 files, ZEUS 8 (whereis, man, getNAME, man.1, new.install of WEGA, the four sources of `/usr/src` of 306).
+- 2026-12-28: the full run (`checkall-full`, NAME=33) ALL OK; `make release`: the install trees, the tape and the disks as in the lists, 18 ZIPs.
