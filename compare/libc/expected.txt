@@ -638,6 +638,7 @@ step 1 sh: exit=0
  sprintf %e <1.23e+04|0.000000e+00|5e-07|-1.5E+100>
  sprintf %g <11.3906|33.3333|0.0001|1e-05|123457>
  sprintf %.3g <0|100|1.5e+06|0.667|1E-10>
+ sprintf %lz <old textlz|5>
  gcvt <-1234.57>
  buffer of a closed stream 0
  written behind it <scratch>
@@ -712,6 +713,7 @@ step 1 sh: exit=0
  sprintf %e <1.23e+04|0.000000e+00|5e-07|-1.5E+100>
  sprintf %g <11.3906|33.3333|0.0001|1e-05|123457>
  sprintf %.3g <0|100|1.5e+06|0.667|1E-10>
+ sprintf %lz <old textlz|5>
  gcvt <-1234.57>
  buffer of a closed stream 0
  written behind it <scratch>

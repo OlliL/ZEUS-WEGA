@@ -21,7 +21,7 @@
   "delch.o": {
    "file": "delch.c",
    "status": "exact",
-   "note": "temp2 first, temp1 = temp2 - 1; == for = at _lastch (issue #601)."
+   "note": "temp2 first, temp1 = temp2 - 1; at _lastch = (System III: ==, issue #601)."
   },
   "deleteln.o": {
    "file": "deleteln.c",
@@ -71,7 +71,7 @@
   "mvscanw.o": {
    "file": "mvscanw.c",
    "status": "exact",
-   "note": "Unchanged: calls _sscanw, which does not exist (issue #603)."
+   "note": "Calls _sscans of scanw.c: System III calls _sscanw, which does not exist (issue #603)."
   },
   "mvwin.o": {
    "file": "mvwin.c",
@@ -106,7 +106,7 @@
   "scanw.o": {
    "file": "scanw.c",
    "status": "exact",
-   "note": "Unchanged: &args of a register argument (issue #602)."
+   "note": "The arguments in registers and on the stack are handed on as by scanf (issue #602)."
   },
   "getstr.o": {
    "file": "getstr.c",
@@ -187,7 +187,7 @@
   "wdelch": {
    "file": "delch.c",
    "status": "exact",
-   "note": "temp2 first, temp1 = temp2 - 1; == for = at _lastch (issue #601).",
+   "note": "temp2 first, temp1 = temp2 - 1; at _lastch = (System III: ==, issue #601).",
    "symptoms": [
     "S-QUIRK"
    ]

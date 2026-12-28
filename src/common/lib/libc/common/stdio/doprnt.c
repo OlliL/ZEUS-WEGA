@@ -213,7 +213,7 @@ FILE *file;
 #endif
 		case 'l':
 			if (fmtlen == 0)
-				goto fin;
+				continue;
 			fmtlen--;
 			if ((c = *fmt++) == 'o') {
 #ifndef SEG
@@ -252,7 +252,7 @@ FILE *file;
 				putc('l', file);
 				putc(c, file);
 				count += 2;
-				goto fin;
+				continue;
 #else
 				goto lng;
 #endif
@@ -261,7 +261,7 @@ FILE *file;
 			putc('l', file);
 			putc(c, file);
 			count += 2;
-			goto fin;
+			continue;
 #endif
 		lng:
 			if (nreg < 5)

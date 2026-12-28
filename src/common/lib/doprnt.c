@@ -203,7 +203,7 @@ FILE *file;
 			goto conv_int;
 		case 'l':
 			if (fmtlen == 0)
-				goto fin;
+				continue;
 			fmtlen--;
 			if ((c = *fmt++) == 'o')
 				base = 8;
@@ -220,7 +220,7 @@ FILE *file;
 				putc('l', file);
 				putc(c, file);
 				count += 2;
-				goto fin;
+				continue;
 			}
 			if (nreg < 5)
 				_align(&nreg, &ap, stkap);
