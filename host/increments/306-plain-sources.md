@@ -2,7 +2,7 @@
 
 ## Status
 
-steps 1 to 5 done 2026-12-28; the full run (released by the owner 2026-12-28) is to come.
+done 2026-12-28.
 
 ## Goal
 
@@ -54,3 +54,6 @@ What was written only for an old compiler or for the byte identity is written pl
   - Four fillers were none, the corpora and the host copies showed it: `more[]` of ranlib and `rest[]` of `symscan` (libc) take the rest of a long name that readsym() writes behind its argument; in ld the unused variables behind `libpath`,
     `sym16` and `areas` caught accesses over the end: the three tables have their real size now. New: issue #784.
   - Settled by this in the source, to be closed with the others in 310: issues #2 (clist), #101 (sld), #124 (codgen, `offstar`), #105 (ld).
+- 2026-12-28: `checkall-full` (NAME=33, `586fcd6f8`): build, install and all corpora as recorded but 12 cases of six corpora, each looked at and recorded again: codgen, scodgen, popt, spopt (issue #503: the compiler prints what lies behind a
+  table, and that has moved), sysgen (the code of the changed driver siok of WEGA is in the kernel it shows), xq (a fault of the case: its text had no end mark and showed what the stack held; the case has one now). The six corpora then as recorded.
+  The lists of the release and the checksum of the tape of ZEUS written anew from this build.

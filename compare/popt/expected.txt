@@ -12941,12 +12941,12 @@ file 644 01.p.s
  	fldil	f0,rr4
  	fadd	f3,f0
  	jpr	feq,L43
- 	cpb	,#0
+~	cpb	\x01,#0
  	ldk	r3,#0
  	tcc	ne,r3
  	ld	42(fp),r3
- 	decb	,#1
- 	test	42(fp)
+~	decb	\x01,#1
+ 	test	r3
  	jpr	eq,L25006
  	cp	~L1+96(fp),#0
  	fldd	f3,L47
@@ -12972,7 +12972,7 @@ file 644 01.p.s
  L48:
  	lda	r2,~L1+96(fp)
  	ld	52(fp),r2
- 	incb	,#1
+~	incb	\x01,#1
  	ld	r3,~L1+104(fp)
  	sra	r3,#7
  	and	r3,#511
@@ -12982,7 +12982,7 @@ file 644 01.p.s
  	ld	r3,_gi
  	add	r3,#255
  	ldk	r4,#0
- 	ldb	rl4,
+~	ldb	rl4,\x01
  	or	r4,r3
  	ld	r3,52(fp)
  	or	r4,@r3
@@ -17360,8 +17360,8 @@ file 644 03.p.s
  	test	6(fp)
  	jpr	ne,L31
  L39:
- 	ldb	18(fp), deal with %s
- 	incb	deal with %s,#1
+ 	ldb	18(fp),th %s
+ 	incb	th %s,#1
  	ld	r2,~L1+10(fp)
  	or	r2,~L1+10(fp)
  	ldk	r3,#0

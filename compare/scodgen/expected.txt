@@ -121215,7 +121215,7 @@ step 11 scodgen: exit=3
  	tcc	gt,r3
  /* 034 */
  /* 107 */
-~	addb	J\xdaJ\xdaJ\xdaJ\xdaJ\xdaJ\xdaJ\xdaJ\xda@(#)order3.c	1.2  8/28/84 - Zilog Inc,rl3
+~	addb	J\xdaJ\xdaJ\xdaJ\xda@(#)order3.c	1.2  8/28/84 - Zilog Inc,rl3
  L43:
  /* 056a*/
  	cp	_stkseg+~L1+-1275(fp),#0
@@ -122891,7 +122891,7 @@ step 15 scodgen: exit=3
  	tcc	gt,r7
  /* 034 */
  /* 107 */
-~	addb	J\xdaJ\xdaJ\xdaJ\xdaJ\xdaJ\xdaJ\xdaJ\xda@(#)order3.c	1.2  8/28/84 - Zilog Inc,rl7
+~	addb	J\xdaJ\xdaJ\xdaJ\xda@(#)order3.c	1.2  8/28/84 - Zilog Inc,rl7
  L43:
  /* 056a*/
  	cp	_stkseg+~L1+-1275(fp),#0
@@ -148853,7 +148853,7 @@ step 11 scodgen: exit=0
  	com	r0
  	jpr	eq,L56
  /* 105 */
-~	incb	d\xbcd\xc4d\x84d\x84d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,#1
+~	incb	d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,#1
  L56:
  /* rvrestore */
  	ldl	rr12,_p34
@@ -148970,9 +148970,11 @@ step 11 scodgen: exit=0
  	tcc	eq,r4
  /* 034 */
  /* 088 */
- 	xorb	rl4,rewrite
+~	xorb	rl4,'\x19L%d:
+ 
  /* 006b*/
- 	ldb	rewrite,rl4
+~	ldb	'\x19L%d:
+ ,rl4
  /* 052 */
  	ldl	rr2,#3
  	jpr	L55
@@ -149340,7 +149342,7 @@ step 15 scodgen: exit=0
  	com	r0
  	jpr	eq,L56
  /* 105 */
-~	incb	d\xbcd\xc4d\x84d\x84d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,#1
+~	incb	d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,#1
  L56:
  /* rvrestore */
  	ldl	rr12,_p34
@@ -149457,9 +149459,11 @@ step 15 scodgen: exit=0
  	tcc	eq,r4
  /* 034 */
  /* 088 */
- 	xorb	rl4,rewrite
+~	xorb	rl4,'\x19L%d:
+ 
  /* 006b*/
- 	ldb	rewrite,rl4
+~	ldb	'\x19L%d:
+ ,rl4
  /* 052 */
  	ldl	rr2,#3
  	jpr	L55
@@ -235337,7 +235341,7 @@ step 11 scodgen: exit=3
  L54:
  /* 034 */
  /* 007 */
-~	ldb	d\xbcd\xc4d\x84d\x84d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,_stkseg+~L1+47(fp)
+~	ldb	d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,_stkseg+~L1+47(fp)
  /* 056a*/
  	cp	_stkseg+~L1+46(fp),#0
  	jpr	eq,L54
@@ -282120,9 +282124,9 @@ step 11 scodgen: exit=3
  	ld	r12,_u1
  /* 092 */
  	ldk	r3,#0
-~	ldb	rl3,d\xbcd\xc4d\x84d\x84d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew
+~	ldb	rl3,d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew
  	mult	rr2,|_stkseg+2|(fp)
-~	ldb	d\xbcd\xc4d\x84d\x84d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,rl3
+~	ldb	d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,rl3
  /* 054a*/
  	ld	r2,|_stkseg+~L1+92|(fp)
  /* 019 */
@@ -282257,9 +282261,9 @@ step 15 scodgen: exit=3
  	ld	r12,_u1
  /* 092 */
  	ldk	r3,#0
-~	ldb	rl3,d\xbcd\xc4d\x84d\x84d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew
+~	ldb	rl3,d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew
  	mult	rr2,|_stkseg+2|(fp)
-~	ldb	d\xbcd\xc4d\x84d\x84d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,rl3
+~	ldb	d\xccd\xccd\xa4d\x9cd\x94d\xacbad setrew,rl3
  /* 054a*/
  	ld	r2,|_stkseg+~L1+92|(fp)
  /* 019 */
