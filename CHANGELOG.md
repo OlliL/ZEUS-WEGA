@@ -1,5 +1,7 @@
 # Changelog
 
+**3.3 is in work: this changelog was written and checked up to commit `7f6588d42`** (branch `zeus33`, 2026-12-28).
+
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
 - New Features: what a user can do now. Changed Behaviour: what works differently. Fixed Bugs: what went wrong in the release before.
@@ -21,11 +23,13 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
+- **acctmerg**: the report prints all seven amounts right, also when the program is compiled anew on the system ([#539]).
 - **as**: errors in a source no longer end in a loop or a crash: a name declared twice in one LOCAL block ([#522]), a string with a wrong escape at the end of its line ([#537]), a character with the eighth bit ([#535]), `$SECTION` with
   a number ([#529]), IF, DO or CASE nested deeply ([#524]). A line that is too long for one instruction gets its error 236 ([#536]).
 - **as**: constant expressions: the division by numbers of 2^31 and more ([#459]), shifts by 0 and by more than 31 ([#526]). `IF` with a register and no CASE jumps to its end ([#525]). SIZEOF of a label and an unknown field of a record give
   0 with their error ([#533], [#534]). Short segmented addresses of words ([#531]) and records of more than 256 bytes ([#528]) are written right.
 - **as**: the message about a missing or damaged overlay names the right file ([#523]), a read error of the source has its code ([#530]), an option or a file name of more than 68 characters is cut in its message ([#527]).
+- **as**: a listing with more than 9999 statements no longer writes outside the field of the number ([#532]).
 - **awk**: a regular expression of 256 characters and more gives "regular expression too long" ([#591]); the usage message has no senseless record number any more ([#440]).
 - **bc**: a file that cannot be opened ends the program ([#552]).
 - **cas**: a big source with several sections no longer crashes it ([#54]).
@@ -33,20 +37,33 @@ Against the 3.21 update.
 - **cc**, **scc**: `t[i][(j = k)]`, an assignment inside the second index of an array, takes the right element ([#150]). The difference of an unsigned and an int constant is unsigned ([#187]); with `-O1` and more the constant 0x80000000L is no longer 0 ([#351]).
 - **cc**, **scc**: a structure can be assigned from a register pointer everywhere, as in `t[n] = *p`: no "rbusy: register to be made busy not found on rslist" any more ([#760]). `m = *m.p`, a structure assigned through its
   own member, copies to the right place ([#785]).
+- **cc**, **scc** with `-O1` and more: the result no longer depends on values the optimizer had never set ([#341], [#558], [#559]).
 - **chkin**, **chkout**, **who -g**: a user or a group that is not in /etc/passwd or /etc/group no longer crashes them ([#510], [#547], [#548]).
+- **codgen**, **gopt**, **ld**, **sld**: unused code and variables are gone, codgen has the `errno` of its own library; nothing changes in use ([#101], [#105], [#117], [#123], [#124], [#179], [#345]).
+- **dc**: one number more than the stack holds no longer overwrites other data.
 - **dcheck**: `-i` with ten numbers reports every inode once ([#549]).
+- **delta**: null deltas (flag `n`, releases left out) no longer damage the s-file when the program is compiled anew on the system ([#538]).
 - **error**: the marks `e ---^---` and `E - ...` of the Pascal compiler are recognized ([#383]).
+- **error**: an empty line in the input no longer makes it read outside its data; compiled anew on the system it crashed there ([#592]).
+- **ex**, **vi**: the interrupt key in command mode is never taken for the start of a count ([#633]).
 - **find**: no "cannot read NAME" at the end of every directory ([#322]).
 - **fsdb**: the assignment of a byte (`1025B=65`) writes its value, a byte that is read shows it ([#610]).
+- (ZEUS only) **get**, **delta**, **prs**: without TZ they no longer reckon with summer time when the kernel is set to have none ([#763]).
+- **leave**: ends when nobody is logged in on the terminal, instead of possibly going on for ever ([#636]).
 - **lint**: `char s[] = "abc"` gives no message ([#497]).
 - **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756]).
+- **mm**: with the terminals 300, 300s and 450 the output comes; the filter `greek` it needs is there ([#335]).
 - **mount**: without an argument the exit status is 0 ([#545]).
 - **nroffv7**, **troffv7**: words are hyphenated by the right table ([#441]).
 - **prs**, **admin**, **rmchg**, **get**, **delta**: with `-` an empty line in the list of the files no longer ends it ([#621]).
 - **setmnt**: more lines than the table holds no longer write rubbish into /etc/mnttab ([#551]).
+- **sh**: a script without `#!` started by its name runs whatever the size of the environment; before, the shell could run the entries of the directory as commands instead ([#567]).
+- **spell**: more room for its stack, so that `-x` no longer runs into the word table ([#542]).
 - **su**: `su -` without TERM in the environment leaves TERM empty ([#546]).
 - (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682]).
+- **upkeep**: `-m` with `correct` no longer damages entries or sets the mode of the directory to 0 when the program is compiled anew on the system ([#541]).
 - **val**: no longer writes to the address 0 ([#451]).
+- **vls**, **vnews**: `h` moves as before with the libscreen of the update too, whose `getkey` gives it back as itself ([#767]).
 - **wtmpfix**: its messages show the right place in the file ([#540]).
 - **wump**: no longer writes behind the table of the rooms ([#684]).
 - **yacc**: negative numbers in the tables of y.tab.c have their sign in front of the digits ([#609]).
@@ -54,10 +71,15 @@ Against the 3.21 update.
 
 #### common/lib
 
+##### Changed Behaviour
+
+- (ZEUS only) `/lib/malloc.o` is no longer installed: `malloc` comes from `/lib/slibc.a`. Leave the file out of the command line of your own links.
+
 ##### Fixed Bugs
 
 - **libc**: `printf` prints the sign of a negative number only where one is printed; before, a `-` could appear in front of `%s` or `%c` ([#543]).
 - **libc**: `malloc` keeps off memory another part of the program has taken with `sbrk` ([#561]).
+- **libc**: `libc.a` is an ordinary archive of `ar`, also in its fill byte ([#171]).
 
 ### zeus: src/zeus, the sources only ZEUS has
 
@@ -66,6 +88,7 @@ Against the 3.21 update.
 ##### Fixed Bugs
 
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550]).
+- **frec**: without `-f` it no longer depends on leftovers of the memory.
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553]).
 
 #### zeus/man
@@ -74,19 +97,31 @@ Against the 3.21 update.
 
 - The manual pages are packed on the installation tape (`ls.1.z`) and stay so on the disk, which leaves about 880 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source.
 
+#### zeus/uts
+
+##### Changed Behaviour
+
+- **kernel**: `/usr/sys/sys/sys1.o` is no longer installed: it is in the library `LIB1` of the same directory.
+
 ### wega: src/wega, the sources only WEGA has
 
 #### wega/cmd
 
 ##### Changed Behaviour
 
-- **new.install**: the manual pages stay packed on the disk, which leaves about 1000 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source.
+- **new.install**: the manual pages stay packed on the disk, which leaves about 1000 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source. Nothing is unpacked into the mounted `/usr` any more ([#328]).
 
 ##### Fixed Bugs
 
 - **dosdir**: the first letter of the first entry is right in every listing ([#544]).
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550]).
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553]).
+
+#### wega/uts
+
+##### Fixed Bugs
+
+- **kernel**: `wpar.o` belongs to the `wpar.c` and the kernel beside it ([#195]).
 
 ## 3.21 update
 
@@ -535,13 +570,21 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#64]: https://github.com/OlliL/ZEUS-WEGA/issues/64
 [#65]: https://github.com/OlliL/ZEUS-WEGA/issues/65
 [#78]: https://github.com/OlliL/ZEUS-WEGA/issues/78
+[#101]: https://github.com/OlliL/ZEUS-WEGA/issues/101
+[#105]: https://github.com/OlliL/ZEUS-WEGA/issues/105
+[#117]: https://github.com/OlliL/ZEUS-WEGA/issues/117
+[#123]: https://github.com/OlliL/ZEUS-WEGA/issues/123
+[#124]: https://github.com/OlliL/ZEUS-WEGA/issues/124
 [#150]: https://github.com/OlliL/ZEUS-WEGA/issues/150
 [#153]: https://github.com/OlliL/ZEUS-WEGA/issues/153
 [#154]: https://github.com/OlliL/ZEUS-WEGA/issues/154
+[#171]: https://github.com/OlliL/ZEUS-WEGA/issues/171
 [#178]: https://github.com/OlliL/ZEUS-WEGA/issues/178
+[#179]: https://github.com/OlliL/ZEUS-WEGA/issues/179
 [#187]: https://github.com/OlliL/ZEUS-WEGA/issues/187
 [#189]: https://github.com/OlliL/ZEUS-WEGA/issues/189
 [#190]: https://github.com/OlliL/ZEUS-WEGA/issues/190
+[#195]: https://github.com/OlliL/ZEUS-WEGA/issues/195
 [#203]: https://github.com/OlliL/ZEUS-WEGA/issues/203
 [#223]: https://github.com/OlliL/ZEUS-WEGA/issues/223
 [#244]: https://github.com/OlliL/ZEUS-WEGA/issues/244
@@ -551,6 +594,10 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#322]: https://github.com/OlliL/ZEUS-WEGA/issues/322
 [#324]: https://github.com/OlliL/ZEUS-WEGA/issues/324
 [#326]: https://github.com/OlliL/ZEUS-WEGA/issues/326
+[#328]: https://github.com/OlliL/ZEUS-WEGA/issues/328
+[#335]: https://github.com/OlliL/ZEUS-WEGA/issues/335
+[#341]: https://github.com/OlliL/ZEUS-WEGA/issues/341
+[#345]: https://github.com/OlliL/ZEUS-WEGA/issues/345
 [#351]: https://github.com/OlliL/ZEUS-WEGA/issues/351
 [#353]: https://github.com/OlliL/ZEUS-WEGA/issues/353
 [#355]: https://github.com/OlliL/ZEUS-WEGA/issues/355
@@ -578,12 +625,17 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#529]: https://github.com/OlliL/ZEUS-WEGA/issues/529
 [#530]: https://github.com/OlliL/ZEUS-WEGA/issues/530
 [#531]: https://github.com/OlliL/ZEUS-WEGA/issues/531
+[#532]: https://github.com/OlliL/ZEUS-WEGA/issues/532
 [#533]: https://github.com/OlliL/ZEUS-WEGA/issues/533
 [#534]: https://github.com/OlliL/ZEUS-WEGA/issues/534
 [#535]: https://github.com/OlliL/ZEUS-WEGA/issues/535
 [#536]: https://github.com/OlliL/ZEUS-WEGA/issues/536
 [#537]: https://github.com/OlliL/ZEUS-WEGA/issues/537
+[#538]: https://github.com/OlliL/ZEUS-WEGA/issues/538
+[#539]: https://github.com/OlliL/ZEUS-WEGA/issues/539
 [#540]: https://github.com/OlliL/ZEUS-WEGA/issues/540
+[#541]: https://github.com/OlliL/ZEUS-WEGA/issues/541
+[#542]: https://github.com/OlliL/ZEUS-WEGA/issues/542
 [#543]: https://github.com/OlliL/ZEUS-WEGA/issues/543
 [#544]: https://github.com/OlliL/ZEUS-WEGA/issues/544
 [#545]: https://github.com/OlliL/ZEUS-WEGA/issues/545
@@ -597,14 +649,18 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#553]: https://github.com/OlliL/ZEUS-WEGA/issues/553
 [#554]: https://github.com/OlliL/ZEUS-WEGA/issues/554
 [#555]: https://github.com/OlliL/ZEUS-WEGA/issues/555
+[#558]: https://github.com/OlliL/ZEUS-WEGA/issues/558
+[#559]: https://github.com/OlliL/ZEUS-WEGA/issues/559
 [#560]: https://github.com/OlliL/ZEUS-WEGA/issues/560
 [#561]: https://github.com/OlliL/ZEUS-WEGA/issues/561
 [#562]: https://github.com/OlliL/ZEUS-WEGA/issues/562
 [#563]: https://github.com/OlliL/ZEUS-WEGA/issues/563
 [#564]: https://github.com/OlliL/ZEUS-WEGA/issues/564
 [#565]: https://github.com/OlliL/ZEUS-WEGA/issues/565
+[#567]: https://github.com/OlliL/ZEUS-WEGA/issues/567
 [#586]: https://github.com/OlliL/ZEUS-WEGA/issues/586
 [#591]: https://github.com/OlliL/ZEUS-WEGA/issues/591
+[#592]: https://github.com/OlliL/ZEUS-WEGA/issues/592
 [#596]: https://github.com/OlliL/ZEUS-WEGA/issues/596
 [#601]: https://github.com/OlliL/ZEUS-WEGA/issues/601
 [#602]: https://github.com/OlliL/ZEUS-WEGA/issues/602
@@ -616,6 +672,8 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#621]: https://github.com/OlliL/ZEUS-WEGA/issues/621
 [#627]: https://github.com/OlliL/ZEUS-WEGA/issues/627
 [#632]: https://github.com/OlliL/ZEUS-WEGA/issues/632
+[#633]: https://github.com/OlliL/ZEUS-WEGA/issues/633
+[#636]: https://github.com/OlliL/ZEUS-WEGA/issues/636
 [#640]: https://github.com/OlliL/ZEUS-WEGA/issues/640
 [#678]: https://github.com/OlliL/ZEUS-WEGA/issues/678
 [#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
@@ -640,5 +698,6 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#763]: https://github.com/OlliL/ZEUS-WEGA/issues/763
 [#764]: https://github.com/OlliL/ZEUS-WEGA/issues/764
 [#766]: https://github.com/OlliL/ZEUS-WEGA/issues/766
+[#767]: https://github.com/OlliL/ZEUS-WEGA/issues/767
 [#785]: https://github.com/OlliL/ZEUS-WEGA/issues/785
 [#815]: https://github.com/OlliL/ZEUS-WEGA/issues/815
