@@ -52,5 +52,6 @@ A fixed row of tests, run in MAME on the kernel and the programs of a build (inc
 
 - **MAME counts repeated block instructions too high** (0.289): every byte of `inirb` with 21 clocks instead of 10, of `ldir` with 11 instead of 9. So `_mdin` and `_mdout`, the transfer from and to the WDC, take twice their real share.
   It does not add the clocks of segmented addresses either. For the comparison of two runs that does not matter.
+  The block instructions are put right in the MAME of the owner (branch `p8k-clean`, `PULL_REQUEST_z8000_cycles.md`), not built yet on 2026-12-29. With the new MAME all times change: `results/` is then to be recorded again, before it is compared with.
 - **The disk** of MAME answers at once: no heads, no turning. It is like the WDC emulator, not like the old WDC. What saves accesses to the disk brings more on the real machine than here; the figures of the kernel show it.
 - /dev/rrd0 is not in the table: its first opening tests all of the RAM, 38 of the 44 seconds.

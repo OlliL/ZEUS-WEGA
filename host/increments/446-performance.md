@@ -101,3 +101,4 @@ Not planned: blocks of 1 KB (another format of the disks, `fsck`, `dump`, boot).
 
 - 2026-12-29: talked over with the owner; the measurements above are the owner's.
 - 2026-12-29: `host/perf` made and tried on both systems, two full runs each.
+- 2026-12-29: the clocks of the repeating block instructions put right in the MAME of the owner (branch `p8k-clean`), with the draft of a pull request. Next, when no MAME of the owner runs: build it, boot WEGA and ZEUS, repeat the calibration, record `host/perf/results` again, put the measured values into the draft.
