@@ -108,6 +108,9 @@ What counts for each issue is not only what a user notices: also odd forms in th
 | #344 | 2026-12-29 | step 8: the text of the debug print becomes `// quads after aliasm`; host copy; changelog, `version:3.3`. New issue #865 for 318, before #818: bare operator numbers and address arithmetic in `gopt` |
 | #346 | 2026-12-29 | step 8: `x7142`, `xa0dc` and the old comment of `gdata.h` go, one case for the options -1 to -5 in `init2.c`; new issue #866, in step 8 too: a file that cannot be opened ends `gopt` with a message, not a memory fault, with a case; host copies; changelog, `version:3.3` |
 | #352 | 2026-12-29 | the 64 KB of a table stay, closed; step 8: a sentence in both pages cc(1): a very large function is compiled without optimization, with a message. New issue #867 for 318: `tabavail`, the limit of 1000 temporaries |
+| #481 | 2026-12-29 | reopened after a second look at the 19 issues closed before the owner named speed, memory and source form as measures (the other 18 stay closed): step 8: the plot code of `prof` goes, `-v` and the numbers are passed over in silence |
+| #869 | 2026-12-29 | new, step 8: `newgrp` starts `/bin/csh` for an empty shell field, as `login` does; passwd(5) of both systems put right |
+| #870 | 2026-12-29 | new, step 8: `sccsdiff` removes its temporary file before each file, ends with 1 when a version is missing |
 
 - 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
   an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
