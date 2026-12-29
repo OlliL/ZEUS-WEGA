@@ -113,3 +113,13 @@ The specified release (or possibly all releases) for the
 SCCS file have been locked using the _l flag of admin.  Do a
 'prs -d:LK: s.filename' to see a list of locked releases
 (_a means "all").
+-25
+"begins"
+An include/exclude conflict exists beginning here.  The
+SID's in the include/exclude list change conflicting lines.
+The lines involved may not be correct.
+-26
+"ends"
+An include/exclude conflict ends here.  The SID's in the 
+include/exclude list change conflicting lines.  The lines
+preceding this message may be incorrect.

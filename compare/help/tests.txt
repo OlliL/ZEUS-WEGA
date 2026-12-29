@@ -37,3 +37,10 @@ expect: output contains '(he2)'
 -- case
 step: /usr/bin/help ge4 ut4
 expect: output contains 'ge4'
+
+== conflict
+# the codes of "Inex conflict begins", "ends" of get, delta and prs (rdmod.c; issue #764)
+-- case
+step: /usr/bin/help co25 co26
+expect: output contains 'conflict exists beginning here'
+expect: output contains 'conflict ends here'
