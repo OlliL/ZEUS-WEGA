@@ -1050,7 +1050,7 @@ file 644 g
 file 644 h as f given
 file 644 t.in as given
 == yed
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000  \0 003   2   4  \n   ?  \n   t   h   a   t       c   o   m   m
  0000020   a   n   d       c   o   n   f   u   s   e   s       y   e   d
  0000040  \n   ?  \n   t   h   a   t       c   o   m   m   a   n   d    

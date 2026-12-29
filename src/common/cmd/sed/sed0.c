@@ -49,8 +49,10 @@ char    *argv[];
 			continue;
 
 		case 'f':
-			if(eargc-- <= 0)	exit(2);
-
+			if(--eargc <= 0) {
+				fprintf(stderr, "sed: -f: no file\n");
+				exit(2);
+			}
 			if((fin = fopen(*++eargv, "r")) == NULL) {
 				fprintf(stderr, "Cannot open pattern-file: %s\n", *eargv);
 				exit(2);
@@ -431,6 +433,10 @@ jtcommon:
 					exit(2);
 				}
 				if(p == rep->r1.re1) {
+					if(op == 0) {
+						fprintf(stderr, "First RE may not be null\n");
+						exit(2);
+					}
 					rep->r1.re1 = op;
 				} else {
 					op = rep->r1.re1;
@@ -589,8 +595,10 @@ char    *lbuf;
 	if(eflag) {
 		if(eflag > 0) {
 			eflag = -1;
-			if(eargc-- <= 0)
+			if(--eargc <= 0) {
+				fprintf(stderr, "sed: no script\n");
 				exit(2);
+			}
 			q = *++eargv;
 			while(*++p = *q++) {
 				if(*p == '\\') {
@@ -613,7 +621,7 @@ char    *lbuf;
 
 		while(*++p = *q++) {
 			if(*p == '\\') {
-				if((*++p = *q++) == '0') {
+				if((*++p = *q++) == '\0') {
 					saveq = 0;
 					return(-1);
 				} else
@@ -765,7 +773,7 @@ char    *expbuf;
 	for(tsp = cp; *tsp != sseof; tsp++) {
 		if(*tsp == '\\')
 			tsp++;
-		if(*tsp == '\n')
+		if(*tsp == '\n' || *tsp == '\0')
 			return(badp);
 	}
 	tsp++;
