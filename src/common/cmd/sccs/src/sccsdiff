@@ -54,6 +54,7 @@ done
 
 for i in $files
 do
+	rm -f /tmp/getc$$
 	if get -s -p -k -r$sid1 $i > /tmp/geta$$
 	then
 		if get -s -p -k -r$sid2 $i > /tmp/getb$$

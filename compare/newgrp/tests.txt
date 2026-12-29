@@ -296,3 +296,21 @@ stdin: t.in
 host: rm sh
 expect: output contains 'No shell!'
 expect: output contains 'uid=54(slash)'
+
+== shell-empty
+# issue #869: an empty shell field: /bin/csh, as login does (passwd(5))
+-- t.in
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:
+-- L/etc/group
+system::0:
+users::7:
+-- case
+machine: use user
+machine: user 50 7
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp
+stdin: t.in
+expect: output contains 'uid=50(hans)'

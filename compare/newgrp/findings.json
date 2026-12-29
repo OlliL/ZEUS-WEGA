@@ -59,7 +59,7 @@
      "reason": "not in the base"
     }
    ],
-   "note": "static char name[14] without a value: the bss of ccvz; WEGA 3.1 had it with = \"\" in the data.",
+   "note": "static char name[14] without a value: the bss of ccvz; WEGA 3.1 had it with = \"\" in the data. Ours (issue #869): /bin/csh for an empty shell field.",
    "symptoms": [
     "S-DATA-BSS"
    ]

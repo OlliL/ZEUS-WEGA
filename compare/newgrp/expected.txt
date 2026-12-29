@@ -100,6 +100,16 @@ file 644 t.in as given
 --- the tree (layer) ---
 file 644 /etc/group as L/etc/group given
 file 644 /etc/passwd as L/etc/passwd given
+== shell-empty
+host 0: exit=0
+step 1 newgrp: exit=10
+~% id\x0d
+~uid=50(hans) gid=7(users)\x0d
+~% logout\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/group as L/etc/group given
+file 644 /etc/passwd as L/etc/passwd given
 == shell-without-slash
 host 0: exit=0
 step 1 newgrp: exit=1
