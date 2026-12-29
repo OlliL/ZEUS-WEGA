@@ -93,7 +93,7 @@ char **argv;
 			if(strncmp(buf,CD,3) == 0)
 				getdelim(buf);
 
-			comflag= (strcmp(left,right) == 0) ? 1 : 0;
+			comflag= left != 0 && right != 0 && strcmp(left,right) == 0;
 
 			for(cp=buf; *cp != '\0'; cp++){
 				lmatch = 0;
