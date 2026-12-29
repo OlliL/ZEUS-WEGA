@@ -1,7 +1,7 @@
 # ZEUS-WEGA
 
 The sources of WEGA and ZEUS, release 3.3 (in work), together with a cross tool chain that builds both systems on Linux and macOS.
-They were rebuilt so that they gave the shipped systems again byte for byte: WEGA 3.1 (tag `v3.1-wega`) and ZEUS 3.21 (branch `zeus321`).
+They were rebuilt so that they gave the shipped systems again byte for byte: WEGA 3.1 (tag `v3.1-wega`) and ZEUS 3.21 (tag `v3.21`).
 Since 3.3 the systems are built by their own compiler, libraries and headers, and tested by the corpora (`compare/`).
 
 ## What WEGA and ZEUS are
@@ -75,16 +75,19 @@ Each host tool is checked against the native program by its corpus (`host/tools/
     make -C host checkall-full NAME=x WHY=REASON  # the same, then all corpora on that build
     host/tools/corpus.sh [-s zeus|wega] NAME      # the corpus of one program
 
-## Building under WEGA
+## Building under WEGA and ZEUS
 
 The Makefiles of `src/` are written for the make of WEGA too (no `?=`, `cd dir ; $(MAKE)`, no line of more than
 511 characters). Disk 2 of the release holds `src` on `/z`; booted in MAME (`host/mame/wega_boot.lua` logs in and
 types a command):
 
-    set path=(. /bin /usr/bin /etc)
-    setenv PATH ":/bin:/usr/bin:/etc"
+    set path=(/bin /usr/bin /etc)
+    setenv PATH "/bin:/usr/bin:/etc"
     cd /z/src
     make PREFIX=/z/install all install
+
+On ZEUS (disk 2 of ZEUS) `make -e SHELL=/bin/sh VARIANT=zeus VDEF=-DZEUS PREFIX=/z/install all install`; set the clock first (`date 0601120089`), it must be
+later than the sources.
 
 This takes about 12 hours in MAME without throttle. The installed tree can be read from the disk image with
 `host/tools/wegafs.py extract` and compared with the same list as on the host.

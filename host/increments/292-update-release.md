@@ -2,7 +2,7 @@
 
 ## Status
 
-everything of it done 2026-12-27 but the tag and the merge into `master` (the owner). Planned 2026-12-26 (owner).
+everything of it done 2026-12-29 but the merge into `master` and the tag (the owner). Planned 2026-12-26 (owner).
 
 ## Goal
 
@@ -31,7 +31,7 @@ a) The update tape; b) the full release with the update in it: the installation 
 4. [x] `make release` for all; the boots in MAME.
 5. [x] The full run, the head of the changelog. The tag and the merge: the owner.
 6. [x] The native build of WEGA in MAME (the owner), 2026-12-28: `/z/install` of the disk compared with `nativecmp.py`: 1817 of 1817 files, no fault.
-7. [ ] The native build of ZEUS in MAME (the owner), compared in the same way.
+7. [x] The native build of ZEUS in MAME (the owner), 2026-12-29: compared in the same way, 1861 files, no fault.
 
 ## Decisions
 
@@ -64,3 +64,16 @@ a) The update tape; b) the full release with the update in it: the installation 
 - 2026-12-28 (owner): `CHANGELOG.md` has a section of its own for the update, "3.21 update", against 3.21; the section "3.21" is that of `zeus321` again. Checked in detail (ISS-9) up to `2c9760d17`. Measured for it with the
   original tools of 3.21 and of the update under the emulator: the new `malloc.o` repairs a memory fault (the non-segmented malloc still has it: issue #815), `sld` a segment of exactly 64 KiB of commons, `-me` was incomplete on
   ZEUS 3.21. The numbers `co25` and `co26` come from `get` only (`p_ixuser` is set nowhere else).
+- 2026-12-29: the native build of ZEUS in MAME done (owner), on the disk without a parent. `nativecmp.py zeus`: 1859 of 1861 files as expected, the other two differ as they must (the saved memory of adventure, the date in `cmp.n.d.m`);
+  the file system of `/z` is consistent (blocks, free list, link counts). Open: the corpora with the changed emulator (their store is cold), the merge into `master`, the tag.
+- 2026-12-29: 3.21 is released (tag `v3.21`, owner); `zeus321` merged up to `47b0f3c34`, the tree of the tag. The section "3.21 update" has its date. ISS-9 up to this merge: since `2c9760d17` only documents and corpora
+  (dqueuer, nq, xq) changed, nothing to add.
+- 2026-12-29 (owner): the ZIPs of the update have names of their own, not those of the release 3.21: `wega321-update-*`, `zeus321-update-*`; the update tape of Zilog alone is `zeus321-upgrade-tape.zip`. The README names the update.
+- 2026-12-29: `checkall.sh -b` with a build log: 1859 identical, 0 open, 0 failed; WEGA 1817 files. The tables of END-2 renewed from it (partial in `COVERAGE_ZEUS.md`: only the two new kernels). `coverage.py` finds the headers and manual pages
+  only one system has by their place: their install loops go through `ls` since the globs are gone, and `buildcmds.py` cannot follow that.
+- 2026-12-29: the full run (CHECK-4) on `9ba3929c8`: the build green, 15 corpora of WEGA red, all for one cause outside of the tree: the files of `tmp/zeus321update_root` had the mode u+rwx (a clean-up command on 2026-12-27), and checkall
+  gives its run trees the modes of that root. The root made anew with `zeusupdate.py` (the contents were the same), the 15 corpora green on it; the full run is repeated.
+- 2026-12-29: the second full run, on `a2205e90e`: all green but getfile of WEGA: `ls -l` showed the times the host gave the files, equal only when the original and the candidate run in the same minute. The lines `host: touch` of the
+  branch `zeus33` taken over; green alone, also with an empty store. The full run once more.
+- 2026-12-29: the full run (CHECK-4) on `97a822030` green: 1859 identical, 0 open, 0 failed, all corpora. `make release` from the same commit: 19 ZIPs, WEGA 1817 and ZEUS 1861 files as expected, both tapes with their checksums, the update tape
+  `cmp` with the original. Not booted in MAME again. The texts for the release and the merge: `build/out/release-3.21-update.md`, `commit-3.21-update.txt` (not in git). Left to the owner: the merge into `master`, the tag, the push.
