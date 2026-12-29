@@ -80,8 +80,7 @@ step 1 sh: exit=0
 == invalid (zeus)
 step 0 /etc/mkmt: exit=1
  mt4: invalid argument
- -- stderr
- No args on labels.
+ usage: mkmt [mt0 mt1 . . .]
 == none (zeus)
 step 0 /etc/mkmt: exit=0
 == not-root (zeus)

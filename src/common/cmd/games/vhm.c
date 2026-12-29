@@ -171,7 +171,7 @@ more()
 	col = strlen(moretext[0]) + 1;
 	wmove(win2, 6, col);
 	wrefresh(win2);
-	col = strlen(moretext) + 2;
+	col = strlen(moretext[0]) + 2;
 	n = getreply(win2, 1, col);
 	switch (ans[0]) {
 	case 'c':
@@ -228,7 +228,7 @@ play()
 	}
 }
 
-/* a word of the wanted length, without capitals, from a place by chance on */
+/* a word of the wanted length, of small letters only, from a place by chance on */
 newword()
 {
 	register int r;
@@ -236,8 +236,8 @@ newword()
 	register unsigned i, ok;
 	char c;
 
-	ok = 1;
 	do {
+		ok = 1;
 		r = rand();
 		pos = r % len;
 		pos += start;
@@ -255,10 +255,12 @@ newword()
 				ok = 0;
 			} else
 				do {
-					mystery[i] = c;
-					i++;
+					if (!islower(c))	/* a's, A&M: ' cannot be guessed */
+						i = WORDLEN;
+					if (i < WORDLEN)
+						mystery[i++] = c;
 					c = rdchar();
-				} while (c != '\n');
+				} while (c != '\n' && c != EOF);
 		}
 	} while (ok != 1);
 }
@@ -429,6 +431,32 @@ telword()
 }
 
 /* an answer at y, x of the window w; its length */
+/* the next character of the terminal; the game ends with the input */
+readch(w)
+WINDOW *w;
+{
+	register int c;
+
+	if ((c = wgetch(w)) == EOF)
+		quit();
+	return(c);
+}
+
+/* the number in the answer of n characters, 0 when it is none */
+number(n)
+register unsigned n;
+{
+	register unsigned i;
+	register int num;
+
+	for (i = 0, num = 0; i < n; i++) {
+		if (!isdigit(ans[i]))
+			return(0);
+		num = num * 10 + (ans[i] - '0');
+	}
+	return(num);
+}
+
 getreply(w, y, x)
 WINDOW *w;
 int y, x;
@@ -438,7 +466,7 @@ int y, x;
 	wmove(w, y, x);
 	wrefresh(w);
 	i = 0;
-	ans[i] = wgetch(w);
+	ans[i] = readch(w);
 	while (ans[i] != '\n' && ans[i] != '\r' && i < 5) {
 		if (ans[i] == '\b') {
 			if (i)
@@ -450,7 +478,7 @@ int y, x;
 			wrefresh(w);
 		} else
 			i++;
-		ans[i] = wgetch(w);
+		ans[i] = readch(w);
 	}
 	wrefresh(w);
 	wmove(w, y, x);

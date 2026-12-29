@@ -97,6 +97,7 @@ foreach f ($argv)
 
 	default : 
 		echo $f\: invalid argument
-		usage: mkmt [mt0 mt1 . . .]
+		echo "usage: mkmt [mt0 mt1 . . .]"
+		exit 1
 	endsw
 end

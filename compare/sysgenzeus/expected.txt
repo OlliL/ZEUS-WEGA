@@ -232,6 +232,15 @@ file 755 size as given
 file 755 sld as given
 file 644 ver.o empty
 file 644 z.o empty
+== input-ends (zeus)
+step 0 sysgen: exit=255
+ Do you wish to change any system constants? (y or n): 
+ Do you want to support MD type drives on your system? (y or n): 
+ Do you want to support ZD type drives on your system? (y or n): 
+ sysgen: end of the input
+step 1 ls: exit=0
+ a
+file 644 a as given
 == make-fails (zeus)
 host 0: exit=0
 step 1 sysgen: exit=255
@@ -343,6 +352,9 @@ file 755 size as given
 file 755 sld as given
 file 644 ver.o empty
 file 644 z.o empty
+== name-too-long (zeus)
+step 0 sysgen: exit=255
+ sysgen: a2345678901234567890123456789012345678901234567890123456789012345678901234567890: name too long
 == no-answer (zeus)
 host 0: exit=0
 host 1: exit=0
@@ -356,6 +368,8 @@ step 2 sysgen: exit=0
  Do you have a nine track mag tape drive ? (y or n): 
  Do you have any line printers ? (y or n): please answer: (y or n)
  
+ Do you have any line printers ? (y or n): please answer: (y or n)
+ 
  Do you have any line printers ? (y or n): 
  Do you have any cartridge tape drives ? (y or n): please answer: (y or n)
  
@@ -364,10 +378,10 @@ step 2 sysgen: exit=0
  
  Do you have any ICP 8/02 Intelligent Serial Processors? (y or n): 
  Do you wish to add any of your own device drivers? (y or n): making zeus
- sld -Ns -o zeus -e start -X -i -Ms62 event.nicp.o conf1.o conf2.nicp.o z.o mch.o ver.o ../fpe/fpe.o ../dev/mt.o ../dev/lpr.d.o ../dev/ct.d.o  ../icp/zpd/icp.d.o ../icp/zpd/ittysld -Ns -o zeus -e start -X -i -Ms62 event.nicp.o conf1.o conf2.nicp.o z.o mch.o ver.o ../fpe/fpe.o ../dev/mt.o ../dev/lpr.d.o ../dev/ct.d.o ../icp/zpd/icp.d.o ../icp/zpd/itty/itty.d.o ../icp/zpd/ilp/ilp.d.o ../icp/zpd/x25/x25.d.o ../icp/zpd/bsc/bsc.d.o ../icp/zpd/sna/sna.d.o ../icp/zpd/oly/oly.d.o ../icp/zpd/acu/acu.d.o ../icp/zpd/apt/apt.d.o ../icp/zpd/bs3/bs3.d.o ../dev/md.o ../dev/zd.d.o ../dev/smd.d.o ../sys/LIB1 ../dev/LIB2
+ sld -Ns -o zeus -e start -X -i -Ms62 event.nicp.o conf1.o conf2.nicp.o z.o mch.o ver.o ../fpe/fpe.o ../dev/mtsld -Ns -o zeus -e start -X -i -Ms62 event.nicp.o conf1.o conf2.nicp.o z.o mch.o ver.o ../fpe/fpe.o ../dev/mt.o ../dev/lpr.d.o ../dev/ct.d.o ../icp/zpd/icp.d.o ../icp/zpd/itty/itty.d.o ../icp/zpd/ilp/ilp.d.o ../icp/zpd/x25/x25.d.o ../icp/zpd/bsc/bsc.d.o ../icp/zpd/sna/sna.d.o ../icp/zpd/oly/oly.d.o ../icp/zpd/acu/acu.d.o ../icp/zpd/apt/apt.d.o ../icp/zpd/bs3/bs3.d.o ../dev/md.o ../dev/zd.d.o ../dev/smd.d.o ../sys/LIB1 ../dev/LIB2
  chmod 755 zeus
  size zeus
- /itty.d.o ../icp/zpd/ilp/ilp.d.o ../icp/zpd/x25/x25.d.o ../icp/zpd/bsc/bsc.d.o ../icp/zpd/sna/sna.d.o ../icp/zpd/oly/oly.d.o ../icp/zpd/acu/acu.d.o ../icp/zpd/apt/apt.d.o ../icp/zpd/bs3/bs3.d.o ../dev/md.o ../dev/zd.d.o ../dev/smd.d.o  ../sys/LIB1 ../dev/LIB2 
+ .o ../dev/lpr.d.o ../dev/ct.d.o  ../icp/zpd/icp.d.o ../icp/zpd/itty/itty.d.o ../icp/zpd/ilp/ilp.d.o ../icp/zpd/x25/x25.d.o ../icp/zpd/bsc/bsc.d.o ../icp/zpd/sna/sna.d.o ../icp/zpd/oly/oly.d.o ../icp/zpd/acu/acu.d.o ../icp/zpd/apt/apt.d.o ../icp/zpd/bs3/bs3.d.o ../dev/md.o ../dev/zd.d.o ../dev/smd.d.o  ../sys/LIB1 ../dev/LIB2 
  
  new kernel: zeus
  size of zeus: 

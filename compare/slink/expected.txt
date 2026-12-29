@@ -1,6 +1,6 @@
 == address (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
 step 2 /bin/size: exit=0
  304 + 0 + 0 = 304 = 0x130
 step 3 /bin/nm: exit=0
@@ -159,7 +159,7 @@ file 644 strlen.o
 == big-bss (zeus)
 step 0 /bin/ar: exit=0
 step 1 /bin/cc: exit=0
-step 2 slink: exit=2
+step 2 slink: exit=0
 step 3 /bin/size: exit=0
  16 + 0 + 3002 = 3018 = 0xbca
 step 4 /bin/nm: exit=0
@@ -228,7 +228,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == big-gap (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
 step 2 /bin/size: exit=0
  4684 + 0 + 0 = 4684 = 0x124c
 step 3 /bin/nm: exit=0
@@ -289,7 +289,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == data (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
 step 2 /bin/size: exit=0
  410 + 0 + 0 = 410 = 0x19a
 step 3 /bin/nm: exit=0
@@ -361,7 +361,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == decimal (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
 step 2 /bin/size: exit=0
  280 + 0 + 0 = 280 = 0x118
 step 3 /bin/nm: exit=0
@@ -420,9 +420,75 @@ file 644 strlen.o
  000040  0000 0000 0000 0000 0000 0000 0000 0000  ................
  000050  0000 0000 0000 0000 0000 0000 2200 5f73  ............"._s
  000060  7472 6c65 6e00                           trlen.
+== ld-fails (zeus)
+step 0 /bin/ar: exit=0
+step 1 /bin/cc: exit=0
+ -- stderr
+ l.c:
+ m.c:
+step 2 slink: exit=1
+ -- stderr
+ _twice	 ld: /tmp/sla00100: - Multiply defined
+file 644 abs.o
+ 000000  e711 0000 0018 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 0018 0000  ................
+ 000020  0000 0001 0000 0000 abf3 2ff7 0b07 0000  ........../.....
+ 000030  e903 8d72 a172 e802 61f2 0000 a9f3 9e08  ...r.r..a.......
+ 000040  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000050  0000 0000 0000 0000 0000 0000 2200 5f61  ............"._a
+ 000060  6273 0000 0000                           bs....
+file 644 ctype_.o
+ 000000  e711 0000 0082 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 0000 0082  ................
+ 000020  0000 0002 0000 0000 0000 0000 0000 0000  ................
+ 000030  0000 0808 0808 0800 0000 0000 0000 0000  ................
+ 000040  0000 0000 0000 0000 0008 1010 1010 1010  ................
+ 000050  1010 1010 1010 1010 1004 0404 0404 0404  ................
+ 000060  0404 0410 1010 1010 1010 0101 0101 0101  ................
+ 000070  0101 0101 0101 0101 0101 0101 0101 0101  ................
+ 000080  0101 0101 1010 1010 1010 0202 0202 0202  ................
+ 000090  0202 0202 0202 0202 0202 0202 0202 0202  ................
+ 0000a0  0202 0202 1010 1010 0000 0000 0000 0000  ................
+ 0000b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  2300 5f5f 6374 7970 655f                 #.__ctype_
+file 644 l.c as given
+file 644 l.o
+ 000000  e711 0000 000e 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 000e 0000  ................
+ 000020  0000 0001 0000 0000 e804 bd21 e800 a9f1  ...........!....
+ 000030  9e08 abf1 e8fa 0000 0000 0000 0000 0000  ................
+ 000040  0000 0000 0000 0000 2200 5f74 7769 6365  ........"._twice
+ 000050  0000                                     ..
+file 644 libc.a as given
+file 644 m.c as given
+file 644 m.o
+ 000000  e711 0000 000e 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 000e 0000  ................
+ 000020  0000 0001 0000 0000 e804 bd22 e800 a9f1  ..........."....
+ 000030  9e08 abf1 e8fa 0000 0000 0000 0000 0000  ................
+ 000040  0000 0000 0000 0000 2200 5f74 7769 6365  ........"._twice
+ 000050  0000                                     ..
+file 644 strcpy.o
+ 000000  e711 0000 0022 0000 0000 0010 000e 0000  ....."..........
+ 000010  0000 0000 0000 0000 0000 0000 0022 0000  ............."..
+ 000020  0000 0001 0000 0000 abf9 6ff7 0002 a161  ..........o....a
+ 000030  a175 a112 a910 a153 a950 202c 2e3c 8cc4  .u.....S.P ,.<..
+ 000040  eef8 61f2 0002 a9f9 9e08 0000 0000 0000  ..a.............
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000070  2200 5f73 7472 6370 7900                 "._strcpy.
+file 644 strlen.o
+ 000000  e711 0000 0018 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 0018 0000  ................
+ 000020  0000 0001 0000 0000 abf7 a171 bd30 e801  ...........q.0..
+ 000030  a930 a112 a910 0c24 eefb a132 a9f7 9e08  .0.....$...2....
+ 000040  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000050  0000 0000 0000 0000 0000 0000 2200 5f73  ............"._s
+ 000060  7472 6c65 6e00                           trlen.
 == ld-options (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
 step 2 /bin/size: exit=0
  24 + 0 + 0 = 24 = 0x18
 file 644 abs.o
@@ -474,7 +540,17 @@ file 644 strlen.o
 == long-name (zeus)
 step 0 /bin/ar: exit=0
 step 1 /bin/cc: exit=0
-step 2 slink: exit=-11
+step 2 slink: exit=0
+step 3 /bin/nm: exit=0
+     0000 T _ein_langer_name
+     0000 f sl000100
+file 755 a.out
+ 000000  e707 0000 000e 0000 0000 0010 002a 0000  .............*..
+ 000010  0000 0001 0000 0000 0000 0000 000e 0000  ................
+ 000020  0000 0007 0000 0000 e804 bd21 e800 a9f1  ...........!....
+ 000030  9e08 abf1 e8fa 0000 0000 1f00 736c 3030  ............sl00
+ 000040  3031 3030 0000 0000 2200 915f 6569 6e5f  0100....".._ein_
+ 000050  6c61 6e67 6572 5f6e 616d 6500 0000 0000  langer_name.....
 file 644 abs.o
  000000  e711 0000 0018 0000 0000 0010 000e 0000  ................
  000010  0000 0000 0000 0000 0000 0000 0018 0000  ................
@@ -528,7 +604,7 @@ file 644 strlen.o
 step 0 /bin/ar: exit=0
 step 1 /bin/cc: exit=0
 step 2 /bin/cc: exit=0
-step 3 slink: exit=2
+step 3 slink: exit=0
 step 4 /bin/size: exit=0
  660 + 0 + 2 = 662 = 0x296
 step 5 /bin/nm: exit=0
@@ -541,7 +617,7 @@ step 5 /bin/nm: exit=0
      003a T _p
      0294 B _b
 host 6: exit=0
-step 7 slink: exit=2
+step 7 slink: exit=0
 step 8 /bin/size: exit=0
  660 + 0 + 2 = 662 = 0x296
 step 9 /bin/nm: exit=0
@@ -747,7 +823,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == more-options (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
  ld -e _abs -s -w -x -o a.out /tmp/sl000100 /tmp/sla00100 /tmp/slb00100 /tmp/slc00100 /tmp/sld00100 
  Temp files, '/tmp/sl......', were not removed.
 step 2 slink: exit=2
@@ -863,7 +939,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == octal (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
 step 2 /bin/size: exit=0
  280 + 0 + 0 = 280 = 0x118
 step 3 /bin/nm: exit=0
@@ -970,7 +1046,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == one (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
 step 2 /bin/size: exit=0
  24 + 0 + 0 = 24 = 0x18
 step 3 /bin/nm: exit=0
@@ -1026,7 +1102,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == preserve (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
  Temp files, '/tmp/sl......', were not removed.
 file 755 a.out
  000000  e707 0000 0118 0000 0000 0010 002a 0000  .............*..
@@ -1317,7 +1393,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == two (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
 step 2 /bin/size: exit=0
  570 + 0 + 0 = 570 = 0x23a
 step 3 /bin/nm: exit=0
@@ -1440,7 +1516,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == verbose (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
  ld /tmp/sl000100 /tmp/sla00100 
 file 755 a.out
  000000  e707 0000 0118 0000 0000 0010 002a 0000  .............*..
@@ -1497,10 +1573,10 @@ file 644 strlen.o
 == z8 (zeus)
 step 0 /bin/ar: exit=0
 host 1: exit=0
-step 2 slink: exit=2
+step 2 slink: exit=0
  ld -i -o z8.out /tmp/sl000100 /tmp/sla00100 /tmp/slb00100 
  Temp files, '/tmp/sl......', were not removed.
-step 3 slink: exit=2
+step 3 slink: exit=0
  ld -o z8.out /tmp/slc00100 /tmp/sld00100 /tmp/sle00100 
 file 644 abs.o
  000000  e507 0000 0018 0000 0000 0010 000e 0000  ................
@@ -1605,7 +1681,7 @@ file 644 strlen.o
  000060  7472 6c65 6e00                           trlen.
 == zero (zeus)
 step 0 /bin/ar: exit=0
-step 1 slink: exit=2
+step 1 slink: exit=0
 step 2 /bin/size: exit=0
  24 + 0 + 0 = 24 = 0x18
 step 3 /bin/nm: exit=0

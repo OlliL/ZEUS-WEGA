@@ -31,7 +31,7 @@ step: isrio
 expect: output contains n
 
 == timeout
-# src: no answer in 3 seconds: n (the manual says y, issue #700)
+# src: no answer in 3 seconds: n (issue #700)
 -- case
 step: sh -c '/bin/sleep 5 | /usr/bin/isrio'
 expect: output contains n

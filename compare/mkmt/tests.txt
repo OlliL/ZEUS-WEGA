@@ -14,10 +14,12 @@ step: /etc/mkmt mt1
 step: /etc/mkmt mt1
 
 == invalid
-# src: another word: "invalid argument"; then the line "usage: mkmt [mt0 mt1 . . .]" is run as a command: "usage:: Command not found"
+# src: another word: "invalid argument" and the usage, exit status 1 (issue #694)
 -- case
 step: /etc/mkmt mt4
+expect: exit 1
 expect: output contains 'mt4: invalid argument'
+expect: output contains 'usage: mkmt [mt0 mt1 . . .]'
 
 == none
 -- case
