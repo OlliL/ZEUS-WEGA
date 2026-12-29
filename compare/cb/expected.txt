@@ -1,21 +1,21 @@
 == backslash
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  f(){
  	a("\"");
  }
 file 644 t.in as given
 == cannot-open
-step 0 cb: exit=undefined
+step 0 cb: exit=2
  -- stderr
  cb: cannot open nosuch
 == comment
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  /* a { comment ; */
  f(){
  }
 file 644 t.in as given
 == else-if
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  f(){
  	if(a)b();
  	else if(c)d();
@@ -23,28 +23,28 @@ step 0 cb: exit=undefined
  }
 file 644 t.in as given
 == empty
-step 0 cb: exit=undefined
+step 0 cb: exit=0
 file 644 t.in as given
 == file-argument
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  main() { 
  	return(0); 
  }
 file 644 t.in as given
 == for-semicolons
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  f(){
  	for(i=0;i<n;i++)a();
  }
 file 644 t.in as given
 == man-example
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  main() { 
  	printf("Guten Tag\n"); 
  }
 file 644 t.in as given
 == nested-blocks
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  f(){
  	if(a){
  		b();
@@ -55,32 +55,32 @@ step 0 cb: exit=undefined
  }
 file 644 t.in as given
 == preprocessor
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  #define X 1
  f(){
  	x=X;
  }
 file 644 t.in as given
 == question-colon
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  f(){
  	x=a?b:c;
  }
 file 644 t.in as given
 == strings-chars
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  f(){
  	a("{;}");
  	b(';');
  }
 file 644 t.in as given
 == struct-init
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  int a[] = {
  	1,2,3};
 file 644 t.in as given
 == switch-case
-step 0 cb: exit=undefined
+step 0 cb: exit=0
  f(){
  	switch(x){
  	case 1:

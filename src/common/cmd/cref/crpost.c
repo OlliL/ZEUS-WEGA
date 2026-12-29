@@ -22,7 +22,7 @@ main(argc, argv)
 
 	if(argc < 2) {
 		printf("Usage: crpost [-d] file1 file2 ...\n");
-		exit();
+		exit(1);
 	}
 
 	if(argv[1][0] == '-') {
@@ -34,7 +34,7 @@ main(argc, argv)
 		fct = argv[1][1] - '0';
 		if((fct < 1) || (fct > 9)) {
 			printf("-d: 0 < d < 10\n");
-			exit();
+			exit(1);
 		}
 		if(argv[1][2] == 'x') {
 			ig = fct-1;
@@ -58,7 +58,7 @@ on:
 printf("\n");
 	flsh(1);
 
-	exit();
+	exit(0);
 }
 
 int	lno =	1;

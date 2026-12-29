@@ -42,6 +42,7 @@ main()
 	if (write(fd, "}\n", 2) != 2)
 		badw();
 	close(fd);
+	exit(0);
 }
 
 badw()

@@ -1,6 +1,6 @@
 == mount (wega)
 host 0: exit=0
-step 1 /etc/mfs: exit=undefined
+step 1 /etc/mfs: exit=0
  mounting:
  WARNING!! - mounting: <> as </z>
  WARNING!! - mounting: <> as </tmp>
@@ -514,7 +514,7 @@ file 644 /etc/mnttab
  000220  0000 0000 0000 0000 0000 0000 23c3 4600  ............#.F.
 == mount (zeus)
 host 0: exit=0
-step 1 /etc/mfs: exit=undefined
+step 1 /etc/mfs: exit=0
  mounting:
  WARNING!! - mounting: <> as </z>
  WARNING!! - mounting: <> as </tmp>
@@ -1002,7 +1002,7 @@ file 644 /etc/mnttab
  0000d0  4600                                     F.
 == mount-twice (wega)
 host 0: exit=0
-step 1 /etc/mfs: exit=undefined
+step 1 /etc/mfs: exit=0
  mounting:
  WARNING!! - mounting: <> as </z>
  WARNING!! - mounting: <> as </tmp>
@@ -1015,7 +1015,7 @@ step 1 /etc/mfs: exit=undefined
  /z on /dev/z read/write on Thu Jan  5 05:40:00 1989
  /tmp on /dev/tmp read/write on Thu Jan  5 05:40:00 1989
  /usr on /dev/usr read/write on Thu Jan  5 05:40:00 1989
-step 2 /etc/mfs: exit=undefined
+step 2 /etc/mfs: exit=0
  mounting:
  WARNING!! - mounting: <> as </z>
  WARNING!! - mounting: <> as </tmp>
@@ -1522,7 +1522,7 @@ file 644 /etc/mnttab
  000220  0000 0000 0000 0000 0000 0000 23c3 4600  ............#.F.
 == mount-twice (zeus)
 host 0: exit=0
-step 1 /etc/mfs: exit=undefined
+step 1 /etc/mfs: exit=0
  mounting:
  WARNING!! - mounting: <> as </z>
  WARNING!! - mounting: <> as </tmp>
@@ -1530,7 +1530,7 @@ step 1 /etc/mfs: exit=undefined
  /z on /dev/z read/write on Thu Jan  5 02:40:00 1989
  /tmp on /dev/tmp read/write on Thu Jan  5 02:40:00 1989
  /usr on /dev/usr read/write on Thu Jan  5 02:40:00 1989
-step 2 /etc/mfs: exit=undefined
+step 2 /etc/mfs: exit=0
  mounting:
  WARNING!! - mounting: <> as </z>
  WARNING!! - mounting: <> as </tmp>
@@ -2011,7 +2011,7 @@ file 644 /etc/mnttab
  0000d0  4600                                     F.
 == umount (wega)
 host 0: exit=0
-step 1 /etc/mfs: exit=undefined
+step 1 /etc/mfs: exit=0
  mounting:
  WARNING!! - mounting: <> as </z>
  WARNING!! - mounting: <> as </tmp>
@@ -2527,7 +2527,7 @@ file 644 /etc/mnttab
  000220  0000 0000 0000 0000 0000 0000 23c3 4600  ............#.F.
 == umount (zeus)
 host 0: exit=0
-step 1 /etc/mfs: exit=undefined
+step 1 /etc/mfs: exit=0
  mounting:
  WARNING!! - mounting: <> as </z>
  WARNING!! - mounting: <> as </tmp>

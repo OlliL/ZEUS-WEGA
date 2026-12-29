@@ -1,7 +1,6 @@
 """Corpus of crpost (host/recon/corpusrun.py): /usr/lib/cref/crpost (src/common/cmd/cref/crpost.c:
 System III's), on the cases of compare/crpost/tests.txt (host/recon/casefile.py): the sorted output of cref
-(fields split by tabs) printed with repeated leading fields left out; to stdout. main ends with exit() without an argument:
-the exit status is not compared."""
+(fields split by tabs) printed with repeated leading fields left out; to stdout."""
 import os
 import sys
 
@@ -14,7 +13,6 @@ ORIG = 'usr/lib/cref/crpost'
 PROG = 'crpost'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

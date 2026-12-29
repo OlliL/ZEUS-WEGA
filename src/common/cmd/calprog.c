@@ -50,4 +50,5 @@ main()
 		t += DAY;
 		tprint(t);
 	}
+	exit(0);
 }

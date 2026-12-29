@@ -5,7 +5,7 @@ step 0 bc: exit=0
  5
 file 644 t.in as given
 == man-c
-step 0 bc: exit=1
+step 0 bc: exit=0
   2 3+sa
  laps.
  q
@@ -142,7 +142,7 @@ step 0 bc: exit=0
  30
 file 644 t.in as given
 == src-d-option
-step 0 bc: exit=1
+step 0 bc: exit=0
   1ps.
  q
 \ no newline

@@ -10,7 +10,6 @@ A corpus is compare/NAME/corpus.py:
   ALIASES             {word: path}: further names of the program (cp, ln for mv)
   TIMEOUT             seconds per step, default 600
   ENV, HOST_ENV       the environment of every step; of the host program (or a function of its root)
-  RC_UNDEFINED        True, or the names of cases or programs: the exit status is not recorded (main ends without exit)
   ROOT_COPY           files of the root a case may change: each case gets a copy in its layer, e.g. etc/mnttab
   ROOT_WRITES         paths of the root (a directory with a trailing /) the program may write without a copy: every other write into it that the case did not
                       put into the layer itself and that is a change at the end fails the case (z8k-emu Z8K_WRITELOG)
@@ -1071,30 +1070,6 @@ def origmode(cfg):
     return os.stat(os.path.join(ROOT, cfg.ORIG)).st_mode & 0o7777 | 0o400
 
 
-_NORC = set()
-
-
-def rc_undefined(cfg, cname, argv):
-    """the exit status of a step says nothing: RC_UNDEFINED of the corpus (True, or the names of cases or programs), or the program of the step
-    is one whose own corpus has it (od in a case of xstr), with sh -c the last command of the line"""
-    u = getattr(cfg, 'RC_UNDEFINED', False)
-    if u is True or u and cname in u:
-        return True
-    with _LOCK:
-        if not _NORC:
-            _NORC.add('')
-            for d in os.listdir(os.path.join(REPO, 'compare')):
-                p = os.path.join(REPO, 'compare', d, 'corpus.py')
-                if os.path.exists(p) and re.search(r'^RC_UNDEFINED = True', open(p, encoding='utf-8').read(), re.M):
-                    _NORC.add(d)
-    prog = argv[0]
-    if u and os.path.basename(prog) in u:
-        return True
-    if os.path.basename(prog) == 'sh' and argv[1:2] == ['-c'] and len(argv) > 2:
-        prog = (re.split(r'[|;&\n]', argv[2].strip())[-1].split() or [''])[0]
-    return os.path.basename(prog) in _NORC
-
-
 def run_case(cfg, indir, case, variant, side, binary, rd):
     """run_once; once more when a step ended by its time limit although its processes slept without having computed (a start lost under
     load, increment 255), unless the case expects that end. The log says so; the second result counts, whatever it is"""
@@ -1289,10 +1264,7 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
             text = norm('output', text)
         bad, wpos = undeclared_writes(cfg, aliases, rd + '.writelog', wpos, pre)
         undecl |= bad
-        if rc >= 0 and rc_undefined(cfg, os.path.basename(rd).rsplit('.', 1)[0], argv):	# main ends without exit: its status is a register left over
-            res['steps'].append('step %d %s: exit=undefined\n%s' % (i, argv[0], text))
-        else:
-            res['steps'].append('step %d %s: exit=%d\n%s' % (i, argv[0], rc, text))
+        res['steps'].append('step %d %s: exit=%d\n%s' % (i, argv[0], rc, text))
         own_mode(rd, mode, res)
     left = wait_run(md)
     MACHINES.discard(md)

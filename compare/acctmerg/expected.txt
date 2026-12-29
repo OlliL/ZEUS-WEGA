@@ -1,24 +1,24 @@
 == ascii
-step 0 acctmerg: exit=undefined
+step 0 acctmerg: exit=0
  0	root	2	3	4	5	6	7	8	2	3	4	5
  100	oliver	1	1	1	1	1	1	1	1	1	1	1
  200	adm	2	2	2	2	2	2	2	2	2	2	2
 file 644 a as given
 file 644 b as given
 == binout
-step 0 acctmerg: exit=undefined
+step 0 acctmerg: exit=0
 ~\x00\x00root\x00\x00\x00\x00?\x80\x00\x00@\x00\x00\x00@@\x00\x00@\x80\x00\x00@\xa0\x00\x00@\xc0\x00\x00@\xe0\x00\x00\x00\x00\x00\x01\x00\x02\x00\x03\x00\x04
 \ no newline
 file 644 a as given
 == noopen
-step 0 acctmerg: exit=undefined
+step 0 acctmerg: exit=1
  -- stderr
  acctmerg: can't open nosuch
 == ptu
-step 0 acctmerg: exit=undefined
+step 0 acctmerg: exit=0
  0	TOTAL	1	2	3	4	5	6	7	8	9	10	11
 file 644 a as given
 == verbose
-step 0 acctmerg: exit=undefined
+step 0 acctmerg: exit=0
  5	bin	1.000000e+00 2.000000e+00 3.000000e+00 4.000000e+00 5.000000e+00 6.000000e+00 7.000000e+00 8 9	10	11
 file 644 a as given

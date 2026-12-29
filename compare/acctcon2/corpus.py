@@ -13,7 +13,6 @@ ORIG = 'usr/lib/acct/acctcon2'
 PROG = 'acctcon2'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

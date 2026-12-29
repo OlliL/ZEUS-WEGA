@@ -271,6 +271,7 @@ cont:
 			if(c != ',')lchar = c;
 		}
 	}
+	exit(0);
 }
 ptabs(){
 	int i;

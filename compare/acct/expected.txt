@@ -658,7 +658,7 @@ step 5 /bin/echo: exit=0
 step 6 /bin/ls: exit=0
  /
 step 7 /usr/lib/acct/chargefee: exit=0
-step 8 sh: exit=undefined
+step 8 sh: exit=0
 step 9 runacct: exit=0
  
 \ 4 lines more, as the 1 above over and over
@@ -1029,7 +1029,7 @@ step 5 /bin/echo: exit=0
 step 6 /bin/ls: exit=0
  /
 step 7 /usr/lib/acct/chargefee: exit=0
-step 8 sh: exit=undefined
+step 8 sh: exit=0
 step 9 runacct: exit=0
  
 \ 4 lines more, as the 1 above over and over
@@ -2073,7 +2073,7 @@ host 0: exit=0
 host 1: exit=0
 host 2: exit=0
 host 3: exit=0
-step 4 sh: exit=undefined
+step 4 sh: exit=0
 step 5 /usr/lib/acct/lastlogin: exit=0
 host 6: exit=0
  00-00-00  adm
@@ -2120,7 +2120,7 @@ host 0: exit=0
 host 1: exit=0
 host 2: exit=0
 host 3: exit=0
-step 4 sh: exit=undefined
+step 4 sh: exit=0
 step 5 /usr/lib/acct/lastlogin: exit=0
 host 6: exit=0
  00-00-00  adm
@@ -2306,7 +2306,7 @@ file 664 /usr/spool/mail/adm
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 sh: exit=undefined
+step 3 sh: exit=0
  
 host 4: exit=0
 step 5 /usr/lib/acct/monacct: exit=0
@@ -2425,7 +2425,7 @@ file 644 /usr/lib/acct/holidays
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 sh: exit=undefined
+step 3 sh: exit=0
  
 host 4: exit=0
 step 5 /usr/lib/acct/monacct: exit=0
@@ -2679,7 +2679,7 @@ file 644 /usr/lib/acct/holidays
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 sh: exit=undefined
+step 3 sh: exit=0
 step 4 /usr/lib/acct/prtacct: exit=0
  
  
@@ -2719,7 +2719,7 @@ file 644 /usr/lib/acct/holidays
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 sh: exit=undefined
+step 3 sh: exit=0
 step 4 /usr/lib/acct/prtacct: exit=0
  
  

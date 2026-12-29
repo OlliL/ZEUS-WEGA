@@ -42,6 +42,7 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
+- **acctcms**, **acctcon2**, **acctdisk**, **acctmerg**, **acctprc1**, **acctprc2**, **acctwtmp**, **bc**, **cb**, **checkcw**, **csplit**, **error**, **getfile**, **putfile**, **local**, **id**, **ls**, **prom**, **ptx**, **script**, **spellout**, **uustat**, **uusub**, **uux**, **vtzset**, **whereis**, **who**: the exit status is 0 when nothing went wrong; before, it was by chance (`getfile` 50, `uusub` 255), with `ptx` always 1 ([#874](https://github.com/OlliL/ZEUS-WEGA/issues/874)).
 - **acctcom**: a pattern with `( )$n` prints nothing of its own and finds what it should ([#405](https://github.com/OlliL/ZEUS-WEGA/issues/405)).
 - **acctmerg**: `-v` prints the number of processes and the last four columns right ([#44](https://github.com/OlliL/ZEUS-WEGA/issues/44)).
 - **acctmerg**: the report prints all seven amounts right, also when the program is compiled anew on the system ([#539](https://github.com/OlliL/ZEUS-WEGA/issues/539)).
@@ -417,6 +418,7 @@ Against the 3.21 update.
 - **frec**: a file with holes comes back in its right length ([#663](https://github.com/OlliL/ZEUS-WEGA/issues/663)), a device file with its device number ([#664](https://github.com/OlliL/ZEUS-WEGA/issues/664)). A directory whose name begins with a dot is made ([#665](https://github.com/OlliL/ZEUS-WEGA/issues/665)), and a file that is there already is replaced as a whole ([#666](https://github.com/OlliL/ZEUS-WEGA/issues/666)). From a copy on several tapes, and from a file system of more than 32767 blocks, the right blocks are taken ([#851](https://github.com/OlliL/ZEUS-WEGA/issues/851)). The numbers in the messages are right ([#667](https://github.com/OlliL/ZEUS-WEGA/issues/667)).
 - **frec**: without `-f` it no longer depends on leftovers of the memory.
 - **icpcntrl**, **icpload**: a number above 2 is refused, `01` is the ICP 1. `icpload` finds a protocol that crosses a segment or lies over the tables of the system ([#719](https://github.com/OlliL/ZEUS-WEGA/issues/719)).
+- **icpcntrl**, **icpload**, **mktape**, **sysgen**: the exit status is 0 when nothing went wrong; before, it was by chance ([#874](https://github.com/OlliL/ZEUS-WEGA/issues/874)).
 - **learn**: the lessons that need `getline.o`, `getnum.o` ([#681](https://github.com/OlliL/ZEUS-WEGA/issues/681)) or `lcount` ([#692](https://github.com/OlliL/ZEUS-WEGA/issues/692)) can be solved.
 - **mkmt**: a wrong argument gives the usage and exit status 1 ([#694](https://github.com/OlliL/ZEUS-WEGA/issues/694)).
 - **reserv**, **taper**: `-f` no longer ends all processes when nobody has reserved the drive before ([#696](https://github.com/OlliL/ZEUS-WEGA/issues/696)).

@@ -27,16 +27,16 @@ main(argc,argv)	char	**argv;
 
 	if(argc != 3) {
 		printf("Usage: mtab input output\n");
-		exit();
+		exit(1);
 	}
 
 	if((fo = creat(argv[2],0644)) < 0) {
 		printf("Output file.\n");
-		exit();
+		exit(1);
 	}
 	if((fin = fopen(argv[1],"r")) == NULL ){
 		printf("Input file.\n");
-		exit();
+		exit(1);
 	}
 
 
@@ -105,7 +105,7 @@ main(argc,argv)	char	**argv;
 		}
 	break;
 	}
-	if(c == '\0')	exit();
+	if(c == '\0')	exit(0);
 
 	i = -1;
 	while(++i < NUMS) {
@@ -175,14 +175,14 @@ main(argc,argv)	char	**argv;
 	i = -1;
 	while(++i < NUMS)
 		write(fo,tab[i].cl,256);
-
+	exit(0);
 }
 
 error(a)
 {
 
 	printf("Error %d\n",a);
-	exit();
+	exit(1);
 
 }
 

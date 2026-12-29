@@ -195,6 +195,7 @@ main(argc, argv)
 			fprintf(stdout, "Can't find any editors.\n");
 		}
 	}
+	exit(0);
 }
 
 try(name, argc, argv)

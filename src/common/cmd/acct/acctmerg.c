@@ -93,6 +93,7 @@ char **argv;
 		sumcurr(tp);			/* sum all entries for that uid, */
 	if (totalonly)				/* and write the 'summed' record */
 		output(&tt);
+	exit(0);
 }
 
 /*

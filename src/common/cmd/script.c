@@ -240,7 +240,7 @@ dooutput() {
 		check(write(fd,ctime(&tvec),25));
 	}
 	close(fd);
-	exit();
+	exit(0);
 }
 
 doshell() {

@@ -106,6 +106,7 @@ usage:
 		disks();
 	}
 	configure();
+	exit(0);
 }
 
 /* the next line of the input */
