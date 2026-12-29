@@ -89,6 +89,7 @@ Step 7 (owner; "step 8" = to be mended there):
 | #224, #243, #272, #310, #312, #320, #334, #361, #399, #481, #491, #566 | 2026-12-29 | group B: stay, closed; the reason of each in its issue |
 | #72 | 2026-12-29 | stays: a note on how `popt` works, no fault; closed |
 | #90 | 2026-12-29 | stays: `sld -M` goes by the name of a file without its directory; closed |
+| #104 | 2026-12-29 | stays: `cc`, `cas` and `as` fill the data up to an even size, `ld` never gets an odd one from them; closed |
 
 - 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
   an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
