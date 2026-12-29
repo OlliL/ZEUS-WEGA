@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `23c8a61de`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `2545d9fed`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -299,6 +299,7 @@ Against the 3.21 update.
 - **doscat**: a disk without a file name (`doscat /dev/fd0:`) gives a message; before, the raw disk was written to the terminal ([#256](https://github.com/OlliL/ZEUS-WEGA/issues/256)). A directory gives a message and status 2 ([#844](https://github.com/OlliL/ZEUS-WEGA/issues/844)).
 - **doscat**, **dosdir**, **dosls**, **dosmkdir**, **dosrmdir**, **doscp**: with a WEGA name (one without a colon) they end with the exit status of the `cat`, `ls`, `mkdir`, `rmdir` or `cp` that does the work; before always 0 ([#256](https://github.com/OlliL/ZEUS-WEGA/issues/256)).
 - **dosformat**: an option that does not fit the device, or that is not exactly `-48ds9`, `-96ds9` or `-96ds15`, is refused; before, the option was ignored for a device and the disk written in another format ([#260](https://github.com/OlliL/ZEUS-WEGA/issues/260)).
+- **format**, **verify**, **copydisk**: version 1.6 instead of 1.5. After you have answered the question, DEL, a hangup or `kill` no longer stops them in the middle of a disk.
 - **new.install**: the manual pages stay packed on the disk, which leaves about 1000 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source. Nothing is unpacked into the mounted `/usr` any more ([#328](https://github.com/OlliL/ZEUS-WEGA/issues/328)).
 - **pburn**: version 2.6 instead of 2.1. It checks the CRC after programming. With `-w` the offset of the EPROM chooses the bytes: an even one `even_prom`, an odd one `odd_prom`; `-l` is the length of both together.
 - **restor**: `x` writes a file under its name and with its mode, its directories are made, as the manual says; before, the number of the i-node was meant to be the name ([#855](https://github.com/OlliL/ZEUS-WEGA/issues/855)).
