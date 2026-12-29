@@ -26,6 +26,31 @@ search(addr, m1, m2)
 }
 
 
+/* the name of a symbol without the _ in front */
+char	*
+symname(sp)
+	register  struct  s_nlist  *sp;
+{
+	static	char	name[130];
+	register  char  *cp;
+	register  int  n;
+
+	if(sp->sn_name[0] & ~0177) {
+		n = sp->sn_name[0] & 0177;
+		strncpy(name, &sp->sn_name[1], 7);
+		if(n > 7)
+			strncpy(&name[7], (char *)(sp + 1), n - 7);
+	} else {
+		n = 8;
+		strncpy(name, sp->sn_name, 8);
+	}
+	name[n] = '\0';
+	cp = name;
+	if(*cp == '_')
+		cp++;
+	return(cp);
+}
+
 struct	s_nlist	*
 symsrch(s)
 	register  char  *s;
@@ -97,9 +122,6 @@ prnm(s)
 	}
 	printf("%s\n", cp);
 }
-
-/* the addresses before the lines of long values run too slowly (issue #671) */
-#define	LSTEP	sizeof (int)
 
 prod(addr, units, style, phys)
 	long	addr;
@@ -204,7 +226,7 @@ prod(addr, units, style, phys)
 			if(i % 4 == 0) {
 				if(i != 0)
 					putc('\n', stdout);
-				printf("%7.7lx:", addr + i * LSTEP);
+				printf("%7.7lx:", addr + i * sizeof (long));
 			}
 			if(read(fd, &lword, sizeof (long)) != sizeof (long)) {
 				printf("  read error");

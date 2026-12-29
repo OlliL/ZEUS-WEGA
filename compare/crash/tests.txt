@@ -28,12 +28,12 @@ p 7
 q
 
 == proc-behind
-# src (prproc): the table has 6 slots, slot 6 is shown (issue #670)
+# src (prproc): the table has 6 slots, slot 6 is out of range (issue #670)
 proc 6
 q
 
 == inode-behind
-# src (prinode): the table has 6 slots, slot 6 is shown (issue #670)
+# src (prinode): the table has 6 slots, slot 6 is out of range (issue #670)
 inode 6
 q
 
@@ -50,7 +50,7 @@ k 9
 q
 
 == file
-# man: file; the flag of FNDELAY is shown as pipe (issue #673)
+# man: file; src: the flag FNDELAY is shown as ndelay (issue #673)
 file
 f 1 3
 f 4
@@ -132,7 +132,7 @@ ll 0 1 2
 q
 
 == callout
-# src (prcallout): a function whose name has no _ in front loses its first letter (issue #673)
+# src (prcallout): a function whose name has no _ in front has its whole name (issue #673)
 callout
 q
 
@@ -144,9 +144,17 @@ ds 02001010 02001000 02000000
 q
 
 == names-tail
-# src (search): the end of a long name is taken for a symbol (issue #669)
+# src (search): the end of a long name is no symbol (issue #669)
 ts 7f000000
 nm ffer _long_name_buffer
+q
+
+== bad-address
+# src (main): ts, ds and pd need an address (issue #677)
+ts xyz
+ds xyz
+pd xyz
+ts 01000400
 q
 
 == od
