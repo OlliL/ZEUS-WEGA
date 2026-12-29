@@ -94,9 +94,12 @@ def owner(r):
 class Update:
     """update/update.csv laid over the tables of the tape"""
 
-    def __init__(self):
+    def __init__(self, tree):
         with open(os.path.join(HERE, 'update', 'update.csv'), newline='') as f:
             rows = [r for r in csv.DictReader(f) if r['path']]
+        for r in rows:			# a new manual page, packed in the tree
+            if '/man/' in r['path'] and not os.path.exists(os.path.join(tree, r['path'])) and os.path.exists(os.path.join(tree, r['path'] + '.z')):
+                r['path'] += '.z'
         path = {r['name']: r['path'] for r in rows}
         self.link = {r['path']: path[r['link']] for r in rows if r['link']}	# scc: its i-node goes, the name is a link of cc
         self.files = {r['path']: (int(r['mode'], 8), int(r['uid']), int(r['gid']), int(r['mtime'])) for r in rows}
@@ -104,6 +107,7 @@ class Update:
         self.new = {}			# file system: {path: i-node} of what 3.21 does not have
         self.gone = {}			# file system: i-nodes that are free now
         self.found, self.inos = set(), {}
+        self.unlinked = []		# (file system, i-node) of a file that has lost a name
         # what INSTALL changed by "ar r": only the date, that of the new member (sys1.o, malloc.o; they are not on the tape); the kernel of the sysgen after it
         self.date = {'usr/sys/sys/LIB1': 483643564, 'lib/slibc.a': 468718218, 'zeus': self.last}
         # the dumps: moved by whole days, the first is made after the last file
@@ -157,7 +161,15 @@ class Update:
         """the new names of a directory, the name that is a link; True when it has a new directory in it"""
         sub = 0
         for p, ino in self.new[fs].items():
-            if os.path.dirname(p) == path and (ino, os.path.basename(p)) not in names:
+            b = os.path.basename(p)
+            old = [i for i, n in names if n == b and i != ino]
+            if os.path.dirname(p) == path and old:	# a name that was a link has a file of its own
+                for o in range(0, len(cur), 16):
+                    if cur[o + 2:o + 16].rstrip(b'\0') == b.encode():
+                        struct.pack_into('>H', cur, o, ino)
+                names[:] = [(ino if n == b else i, n) for i, n in names]
+                self.unlinked.append((fs, old[0]))
+            elif os.path.dirname(p) == path and (ino, b) not in names:
                 cur += struct.pack('>H14s', ino, os.path.basename(p).encode())
                 names.append((ino, os.path.basename(p)))
                 sub += any(os.path.dirname(q) == p for q in self.new[fs])
@@ -172,6 +184,8 @@ class Update:
 
 
 PACKAGE = {'usr/bin/delta', 'usr/bin/get', 'usr/bin/prs', 'usr/bin/val'}	# in the package sccs, not in the dumps
+NEWPACK = {'usr/lib/learn/lcount': ('learn', 'usr/lib/learn/tee')}	# new in a package since 3.3: the package, the file it stands behind
+PACKAGE |= set(NEWPACK)
 
 
 def dump(files, t, known, upd=None):
@@ -207,6 +221,9 @@ def dump(files, t, known, upd=None):
                     dirs[i] = bytearray(struct.pack('>H14sH14s', i, b'.', upd.inos[fs][os.path.dirname(p)], b'..'))
                     entries[p] = []
                 r['nlink'] = int(r['nlink']) + upd.directory(fs, p, dirs[i], entries.setdefault(p, []), upd.inos[fs])
+        for r in rows:
+            if (fs, int(r['ino'])) in upd.unlinked and int(r['mode'], 8) & Z.IFMT == Z.IFREG:
+                r['nlink'] = int(r['nlink']) - 1
         date += upd.shift
         ddate += upd.shift if ddate else 0
     packed = {int(r['ino']): os.path.basename(r['path']) for r in files.changed(rows)}
@@ -257,6 +274,12 @@ def tar(files, t, upd=None):
     a, rows = Z.Tar(), table(t['name'])
     if upd:
         upd.change(rows)
+        for p, (package, behind) in NEWPACK.items():
+            if package == t['name'] and p in upd.files:
+                mode, uid, gid, mtime = upd.files[p]
+                k = next(i for i, r in enumerate(rows) if r['path'] == behind)
+                rows.insert(k + 1, dict(path=p, mode='%o' % (0o100000 | mode if int(rows[k]['mode'], 8) & Z.IFMT else mode), uid=uid, gid=gid, mtime=mtime, link='', slack='', source=''))
+                upd.found.add(p)
     list(files.changed(rows))
     for r in rows:
         d, name = os.path.split(r['path'])
@@ -299,7 +322,7 @@ def main():
     ap.add_argument('--changed', action='store_true', help='take files of another size and packed manual pages as the tree has them (3.3)')
     a = ap.parse_args()
     files, out, known = Files(a.tree, a.built, a.changed), [], {'root': {}, 'usr': {}}
-    upd = Update() if a.update else None
+    upd = Update(a.tree) if a.update else None
     for t in table('tape'):
         kind, name, rec = t['kind'], t['name'], int(t['record'])
         if kind == 'dump':

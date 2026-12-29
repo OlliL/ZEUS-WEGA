@@ -14,7 +14,7 @@
 | File | Purpose |
 |---|---|
 | `mktape.py` | Makes the tape. |
-| `update/update.csv` | What the update of ZEUS 3.21 brought, for `--update`: its files with mode, owner, date and the place in the tree. |
+| `update/update.csv` | What the update of ZEUS 3.21 brought and what is new in 3.3 (names `3.3/...`), for `--update`: its files with mode, owner, date and the place in the tree. |
 | `zeustape.py` | The formats: SIMH `.tap`, the output of `dump` and of `tar`, with what they leave of their buffers in the unused parts. |
 | `install/tape.csv` | The 18 files of the tape in their order, the size of their records, the dates and labels of the dumps. |
 | `install/NAME.csv` | A dump: a line per inode (mode, owner, times, block addresses, path). A package: a line per member of the tar file. |
