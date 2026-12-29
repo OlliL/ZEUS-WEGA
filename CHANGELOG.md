@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `8be94fd4a`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `288f8e677`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -168,6 +168,9 @@ Against the 3.21 update.
 - **head**: a line of any length counts as one line, and `-` without a number is refused ([#411](https://github.com/OlliL/ZEUS-WEGA/issues/411)).
 - **hyphen**: a file that cannot be opened is reported, and the next ones are read ([#369](https://github.com/OlliL/ZEUS-WEGA/issues/369)).
 - **icheck**: FIFOs are counted, shown as `p=` behind the other kinds ([#288](https://github.com/OlliL/ZEUS-WEGA/issues/288)). Triple indirect blocks count in the sum of the used blocks, `-b` may be the last argument, and an unknown option is no longer opened as a file system ([#858](https://github.com/OlliL/ZEUS-WEGA/issues/858)).
+- **init**: `init N` changes the state at once, also while the shell runs that init starts when there are no processes ([#488](https://github.com/OlliL/ZEUS-WEGA/issues/488)). From state 1 to 2 init no longer sends signals to itself ([#489](https://github.com/OlliL/ZEUS-WEGA/issues/489)).
+- **kdb**: `on` and `off` are compared in full ([#287](https://github.com/OlliL/ZEUS-WEGA/issues/287)).
+- **killall**: it ends with a message when it cannot read the process table ([#647](https://github.com/OlliL/ZEUS-WEGA/issues/647)).
 - **labelit**: works also when it is started without a standard input ([#278](https://github.com/OlliL/ZEUS-WEGA/issues/278)).
 - **last**: names behind `-f file` are looked for ([#634](https://github.com/OlliL/ZEUS-WEGA/issues/634)).
 - **ld**: a program whose text, data or bss is larger than 64 KB is an error, before a wrong file was written ([#109](https://github.com/OlliL/ZEUS-WEGA/issues/109)); the exit status is the one of the worst message ([#80](https://github.com/OlliL/ZEUS-WEGA/issues/80)); a last block of one byte is copied ([#108](https://github.com/OlliL/ZEUS-WEGA/issues/108)). The option `-v`, which was in no manual page
@@ -231,6 +234,8 @@ Against the 3.21 update.
 - **prom**: ends at the end of its input, and says when the device cannot be opened ([#701](https://github.com/OlliL/ZEUS-WEGA/issues/701)). A function that was never called is gone ([#751](https://github.com/OlliL/ZEUS-WEGA/issues/751)).
 - **prs**: `:GB:` finds `get` by the search path ([#619](https://github.com/OlliL/ZEUS-WEGA/issues/619)). A damaged s-file gives a message, not a crash ([#448](https://github.com/OlliL/ZEUS-WEGA/issues/448), [#449](https://github.com/OlliL/ZEUS-WEGA/issues/449)).
 - **prs**, **admin**, **rmchg**, **get**, **delta**: with `-` an empty line in the list of the files no longer ends it ([#621](https://github.com/OlliL/ZEUS-WEGA/issues/621)).
+- **ps**: `-k` finds the limits of a segment as the hardware does ([#8](https://github.com/OlliL/ZEUS-WEGA/issues/8)). `-s` and `-c` are refused instead of ignored, and a damaged dump does no harm ([#7](https://github.com/OlliL/ZEUS-WEGA/issues/7)).
+- **pstat**: the addresses of `-p` and the user block of a dump (`-u`) are right, and the usage names all options ([#15](https://github.com/OlliL/ZEUS-WEGA/issues/15)).
 - **putfile**: the message of a transfer that was given up is printed in full ([#357](https://github.com/OlliL/ZEUS-WEGA/issues/357)).
 - **quot**: its messages have its own name ([#416](https://github.com/OlliL/ZEUS-WEGA/issues/416)). With several file systems the names of all users are shown ([#857](https://github.com/OlliL/ZEUS-WEGA/issues/857)).
 - **remote**: when the line of a system is in use, the next line of that system in `remotelines` is taken ([#401](https://github.com/OlliL/ZEUS-WEGA/issues/401)). The answer `n` to "replace?" lets the other system go on ([#402](https://github.com/OlliL/ZEUS-WEGA/issues/402)). A request to stop is no longer lost or taken for a fault of the line ([#401](https://github.com/OlliL/ZEUS-WEGA/issues/401)).
