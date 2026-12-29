@@ -37,6 +37,10 @@ step 4 awk: exit=2
  awk: can't open nofile
 file 644 nl as given
 file 644 t.in as given
+== f-alone
+step 0 awk: exit=2
+ -- stderr
+ awk: no file name behind -f
 == fields
 step 0 awk: exit=0
  1 3 alpha
@@ -57,6 +61,12 @@ step 3 awk: exit=0
 step 4 awk: exit=0
  3
 file 644 t.in as given
+== fields-below-0
+step 0 awk: exit=2
+ -- stderr
+ awk: trying to access field -1
+  record number 1
+file 644 in as given
 == files
 step 0 awk: exit=0
  t.in x
@@ -66,6 +76,34 @@ step 1 awk: exit=2
  awk: can't open nofile
 step 2 awk: exit=0
 file 644 t.in as given
+== getline
+step 0 awk: exit=2
+ -- stderr
+ awk: illegal statement
+  record number 1
+file 644 in as given
+== long-pieces
+host 0: exit=0
+step 1 awk: exit=0
+ 150 123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890
+ 2 160 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+step 2 awk: exit=2
+ -- stderr
+ awk: string xxxxxxxxxxxxxxxxxxxx ... too long to print
+step 3 awk: exit=2
+ -- stderr
+ awk: record `yyyyyyyyyyyyyyyyyyyy...' too long
+step 4 awk: exit=2
+ -- stderr
+ awk: built giant record `yyyyyyyyyyyyyyyyyyyy...'
+  record number 1
+file 644 l1
+~\{y*3000}
+file 644 l2
+~\{y*400}
+file 644 p0 as given
+file 644 p1 as given
+file 644 p2 as given
 == pattern
 step 0 awk: exit=0
  banana 10
@@ -86,6 +124,21 @@ step 6 awk: exit=0
  apple 3
  banana 10
 file 644 t.in as given
+== printf-long
+step 0 awk: exit=0
+ 4097
+step 1 awk: exit=2
+ -- stderr
+ awk: not enough arguments in printf(%d %d
+ )
+step 2 awk: exit=0
+ 100%d 50%s
+ aB
+file 644 out
+ 10%
+file 644 p0 as given
+file 644 p1 as given
+file 644 p2 as given
 == strings
 step 0 awk: exit=0
  ell 7 11
@@ -1158,14 +1211,14 @@ step 2 awk: exit=2
  awk: illegal reference to array a
   record number 1
 step 3 awk: exit=0
-~alpha|     alpha|alpha     |al|\x00c|0|3|3|3|3|3|3|3.000000e+00|4.50|4.5|%
-~beta|      beta|beta      |be|\x00c|0|-7|-7|-7|fff9|177771|-7|-7.000000e+00|0.00|0|%
-~gamma|     gamma|gamma     |ga|\x00c|0|12|12|12|c|14|12|1.200000e+01|1000.00|1000|%
-~|          |          ||\x00c|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
-~delta|     delta|delta     |de|\x00c|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
-~a.b+c|     a.b+c|a.b+c     |a.|\x00c|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
+ alpha|     alpha|alpha     |al|a|3|3|3|3|3|3|3|4.500000e+00|4.50|4.5|%
+ beta|      beta|beta      |be|b|-7|-7|-7|-7|fff9|177771|-7|0.000000e+00|0.00|0|%
+ gamma|     gamma|gamma     |ga|g|12|12|12|12|c|14|12|1.000000e+03|1000.00|1000|%
+ |          |          |||0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
+ delta|     delta|delta     |de|d|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
+ a.b+c|     a.b+c|a.b+c     |a.|a|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
 step 4 awk: exit=0
-~100000 303240 186a0 hhd \x00c
+~100000 303240 186a0 %hd \x05
 \ 5 lines more, as the 1 above over and over
 step 5 awk: exit=0
  a b
@@ -1181,7 +1234,7 @@ step 7 awk: exit=2
  )
 step 8 awk: exit=0
 step 9 awk: exit=0
- zz
+ %z
 step 10 awk: exit=0
  alpha-3 7
  beta--7 7
