@@ -94,3 +94,21 @@ expect: output is 'mm: no input file\n'
 -- case
 step: /usr/bin/mm
 expect: exit 1
+
+== year-2026
+# the date of the macro packages (issue #683)
+-- t.mm
+\*(DT.
+-- t.ms
+\*(DY.
+-- t.me
+\*(td.
+-- t.v
+\*()Y.
+-- case
+machine: time 1798329600
+step: /usr/bin/nroff -mm t.mm
+step: /usr/bin/nroff -cm t.mm
+step: /usr/bin/nroff -ms t.ms
+step: /usr/bin/nroff -me t.me
+expect: output contains '26, 2026'
