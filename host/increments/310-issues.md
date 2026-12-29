@@ -2,7 +2,7 @@
 
 ## Status
 
-in work since 2026-12-28: steps 1 to 8 mended, every issue closed or placed (2026-12-29). Left: the word of the owner whether the full run of 2026-12-29 is enough (Log).
+done 2026-12-29: the full run green on 812e2cce3; every issue still open has `version:4.0`, stands in 318 or 350, or stays by the word of the owner.
 
 ## Goal
 
@@ -35,7 +35,7 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
    - [x] 6g games, learn
    - [x] 6h the rest; the full checkall that was released: 9 corpora red, each by a change that was meant (od, regexp.h, getNAME), recorded again and green on that build (2026-12-29)
 7. [x] The 42 issues with the label `needs-decision` gone through with the owner one by one ("Step 7" below): closed as they are, or mended in step 8.
-8. [ ] What step 7 decides to mend; then `checkall -b` (it also covers 6d1dfd139, the last change of the kernel, which is behind the full run) and the corpora concerned; a full run only when the owner releases it (CHECK-4, CHECK-14).
+8. [x] What step 7 decides to mend; then `checkall -b` (it also covers 6d1dfd139, the last change of the kernel, which is behind the full run) and the corpora concerned; a full run only when the owner releases it (CHECK-4, CHECK-14).
 
 For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-11), the changelog.
 
@@ -155,3 +155,4 @@ What counts for each issue is not only what a user notices: also odd forms in th
 - 2026-12-29: the full run (CHECK-4) on 179151795: all corpora but two. `make`: x-commands, the status of `nosuch | cat`, meant (#768), recorded again. `ccrun`: `loop` with `-O3`: gopt read the vector f18 of a new loop header through the null pointer (#872);
   it had stayed hidden while the code of gopt ran over into a segment 0, and the change of #866 made it fit. Mended (1809f4a58), the corpus of gopt runs without `machine: segment0`; 2220 runs of the native pass on 346 files, `-1` to `-5`: as the host copy, no fault.
   Then the merge of `zeus321update`; dqueuer, nq, xq recorded again (their new lines count as steps). gopt, ccrun, make, dqueuer, nq, xq green alone. `checkall -b` on 7cb73cebc: against the install trees of the full run only `/lib/gopt` differs, in both systems.
+- 2026-12-29: the full run once more (CHECK-4, owner), on 812e2cce3: ALL OK, all corpora as recorded, the installed files as in the lists. 310 is done.
