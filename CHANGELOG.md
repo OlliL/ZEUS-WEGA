@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `7aea79cd8`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `7af9e7f54`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -114,6 +114,8 @@ Against the 3.21 update.
 - **expand**: a list of tab stops that does not ascend is refused ([#453](https://github.com/OlliL/ZEUS-WEGA/issues/453)).
 - **expr**: numbers may have a minus sign (`expr -1 + 2`), and large numbers compare rightly ([#374](https://github.com/OlliL/ZEUS-WEGA/issues/374)). A division by zero gives a message, and a `\(` without its `\)` is an error ([#375](https://github.com/OlliL/ZEUS-WEGA/issues/375)).
 - **ff**: works for file systems with more than 8000 files ([#654](https://github.com/OlliL/ZEUS-WEGA/issues/654)). Sizes above 32767, names with a `%` and the numbers of `-d` and of the messages are printed right ([#655](https://github.com/OlliL/ZEUS-WEGA/issues/655), [#656](https://github.com/OlliL/ZEUS-WEGA/issues/656)). With `-l`, the options `-s` and `-u` show the size and the owner of the file for its further names too ([#657](https://github.com/OlliL/ZEUS-WEGA/issues/657)). Without a file system it prints its usage.
+- **file**: English text is called so ([#229](https://github.com/OlliL/ZEUS-WEGA/issues/229)). The search for the end of a PLZ comment is written plainly; nothing changes in use ([#230](https://github.com/OlliL/ZEUS-WEGA/issues/230)).
+- **find**: the exit status is 1 when a path cannot be looked at ([#271](https://github.com/OlliL/ZEUS-WEGA/issues/271)). `-ncpio` writes archives that `cpio -c` can read ([#381](https://github.com/OlliL/ZEUS-WEGA/issues/381)), and names that are too long are refused before they do harm ([#382](https://github.com/OlliL/ZEUS-WEGA/issues/382)). A directory is read to its end without a message; nothing changes in use ([#329](https://github.com/OlliL/ZEUS-WEGA/issues/329)).
 - **find**: no "cannot read NAME" at the end of every directory ([#322](https://github.com/OlliL/ZEUS-WEGA/issues/322)).
 - **fsck**: "Size check" shows the right numbers ([#487](https://github.com/OlliL/ZEUS-WEGA/issues/487)). `-f` ends in order when its file in `/tmp` cannot be made ([#511](https://github.com/OlliL/ZEUS-WEGA/issues/511)).
 - **fsck**: a variable that was set and never read is gone. Nothing changes in use ([#286](https://github.com/OlliL/ZEUS-WEGA/issues/286)).
@@ -122,6 +124,7 @@ Against the 3.21 update.
 - (ZEUS only) **get**, **delta**, **prs**: without TZ they no longer reckon with summer time when the kernel is set to have none ([#763](https://github.com/OlliL/ZEUS-WEGA/issues/763)).
 - **getopt**: arguments of any length are taken ([#363](https://github.com/OlliL/ZEUS-WEGA/issues/363)).
 - **gets**: at the end of the input the default is printed for certain ([#614](https://github.com/OlliL/ZEUS-WEGA/issues/614)).
+- **getty**: a new `/usr/adm/wtmp` gets the mode 644 ([#281](https://github.com/OlliL/ZEUS-WEGA/issues/281)), and the wait for a key is set in the right place on both systems ([#615](https://github.com/OlliL/ZEUS-WEGA/issues/615)).
 - **gopt**: its debug output prints what it says, and missing arguments and values never set are gone; nothing changes in use ([#342](https://github.com/OlliL/ZEUS-WEGA/issues/342), [#343](https://github.com/OlliL/ZEUS-WEGA/issues/343), [#347](https://github.com/OlliL/ZEUS-WEGA/issues/347), [#348](https://github.com/OlliL/ZEUS-WEGA/issues/348), [#349](https://github.com/OlliL/ZEUS-WEGA/issues/349), [#350](https://github.com/OlliL/ZEUS-WEGA/issues/350)).
 - **gpasswd**: exit status 0 after a successful change ([#358](https://github.com/OlliL/ZEUS-WEGA/issues/358)).
 - **gpasswd**, **passwd**: when the new file cannot be written in full, the old one stays ([#483](https://github.com/OlliL/ZEUS-WEGA/issues/483)).
@@ -140,7 +143,9 @@ Against the 3.21 update.
 - **lint**: `char s[] = "abc"` gives no message ([#497](https://github.com/OlliL/ZEUS-WEGA/issues/497)).
 - **lint**: an initializer behind a syntax error gives its own message and the check goes on ([#573](https://github.com/OlliL/ZEUS-WEGA/issues/573)). A union handed to a function that expects another one is reported ([#745](https://github.com/OlliL/ZEUS-WEGA/issues/745)).
 - **lint**: a BCD constant of 100 characters (an error here) no longer writes behind its buffer ([#572](https://github.com/OlliL/ZEUS-WEGA/issues/572)).
+- **login**: the message of the day is shown for certain unless it was refused ([#6](https://github.com/OlliL/ZEUS-WEGA/issues/6)).
 - **look**: with a file of your own, upper and lower case count as `-f` says ([#413](https://github.com/OlliL/ZEUS-WEGA/issues/413)).
+- **ls**: the usage goes to the standard error, and `ls -l` no longer opens a file it does not read ([#5](https://github.com/OlliL/ZEUS-WEGA/issues/5)).
 - **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756](https://github.com/OlliL/ZEUS-WEGA/issues/756)).
 - **mkdir**: `mkdir dir/` works ([#270](https://github.com/OlliL/ZEUS-WEGA/issues/270)).
 - **mkfs**: ends with a message when the prototype file ends too early or has a name that is too long; it ran on for ever ([#282](https://github.com/OlliL/ZEUS-WEGA/issues/282)).
@@ -192,6 +197,7 @@ Against the 3.21 update.
 - **split**: `-` reads the standard input, and of several numbers the last one counts ([#368](https://github.com/OlliL/ZEUS-WEGA/issues/368)).
 - **strip**: takes any number of files, before it was at most 16 ([#70](https://github.com/OlliL/ZEUS-WEGA/issues/70)); without an option it never takes the header off ([#73](https://github.com/OlliL/ZEUS-WEGA/issues/73)). 8 bit objects are stripped as a.out(5) describes it: the pad bytes go, the code stays ([#390](https://github.com/OlliL/ZEUS-WEGA/issues/390)). A damaged file is left
   as it is, and the exit status is that of the worst file.
+- **su**: `su -` works for users with a long shell name, home directory or `TERM` ([#613](https://github.com/OlliL/ZEUS-WEGA/issues/613)).
 - **su**: `su -` without TERM in the environment leaves TERM empty ([#546](https://github.com/OlliL/ZEUS-WEGA/issues/546)).
 - **sum**: `sum -r` on the standard input no longer prints `(null)`, and `sum` without arguments no longer relies on chance ([#215](https://github.com/OlliL/ZEUS-WEGA/issues/215), [#214](https://github.com/OlliL/ZEUS-WEGA/issues/214)).
 - **timex**: `disk0 I/O` to `disk3 I/O` show the commands given to each disk; before, they were always 0. New lines show the blocks transferred (`disk0 blocks`) and the share of the time the disk was at work (`disk0 busy`), raw devices and swapping included ([#393](https://github.com/OlliL/ZEUS-WEGA/issues/393)).
