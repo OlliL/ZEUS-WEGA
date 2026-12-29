@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `839fd4740`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `458acd8fb`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -444,7 +444,10 @@ Against the 3.21 update.
 - **dump**: a write error ends the dump with a message; before, it went on to DONE. When nobody can answer the question for the next disk, dump ends and does not write over the first disk ([#854](https://github.com/OlliL/ZEUS-WEGA/issues/854)). The entry in `/etc/ddate` is replaced, that of another file system is not lost, and the status after a good dump is 0 ([#275](https://github.com/OlliL/ZEUS-WEGA/issues/275)).
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
 - **dumpdir**: reads an archive in a file too ([#855](https://github.com/OlliL/ZEUS-WEGA/issues/855)). A medium with nothing on it is no dump-archiv, and no temporary file stays behind ([#276](https://github.com/OlliL/ZEUS-WEGA/issues/276)).
+- **fc**, **fsc**: `fc` names itself in its usage. When the compiler or `fse` cannot be started, that is said ([#16](https://github.com/OlliL/ZEUS-WEGA/issues/16)).
 - **format**, **verify**, **copydisk**: a directory is refused as what it is, no device ([#246](https://github.com/OlliL/ZEUS-WEGA/issues/246)).
+- **fse**: `.fse` and the parameter block hold no rubbish behind the names ([#263](https://github.com/OlliL/ZEUS-WEGA/issues/263), [#264](https://github.com/OlliL/ZEUS-WEGA/issues/264)). `-M` without enough memory is noticed ([#863](https://github.com/OlliL/ZEUS-WEGA/issues/863)).
+- **fse**: a small letter takes back the option its capital letter has set ([#267](https://github.com/OlliL/ZEUS-WEGA/issues/267)). It ends when the input ends at a question ([#265](https://github.com/OlliL/ZEUS-WEGA/issues/265)). Without `TERM` it gives its message ([#266](https://github.com/OlliL/ZEUS-WEGA/issues/266)).
 - **getud**: a block that came with a fault is asked for again, up to three times ([#235](https://github.com/OlliL/ZEUS-WEGA/issues/235)). It no longer waits for ever when the file cannot be made ([#234](https://github.com/OlliL/ZEUS-WEGA/issues/234)).
 - **gld**: a directory behind `-L` may hold the letters `e`, `l` and `o`; before, `-L/usr/lib` failed ([#110](https://github.com/OlliL/ZEUS-WEGA/issues/110)). Functions with names of more than 8 characters are found in a library with a table of contents ([#111](https://github.com/OlliL/ZEUS-WEGA/issues/111)). A library may stand in front of the first object ([#112](https://github.com/OlliL/ZEUS-WEGA/issues/112)). Relative and short addresses to other modules and sections are resolved, without lines for debugging on the terminal ([#113](https://github.com/OlliL/ZEUS-WEGA/issues/113)). A section may have up to 65534 bytes; from 32 KB on `gld` could hang. With no object it says "nothing to load" ([#114](https://github.com/OlliL/ZEUS-WEGA/issues/114)). The size of a library member is rounded rightly ([#12](https://github.com/OlliL/ZEUS-WEGA/issues/12)). A run that fails leaves no half-written file of `-o`.
 - **pburn**: DEL while the card works waits for the end of the request ([#245](https://github.com/OlliL/ZEUS-WEGA/issues/245)). A byte you type in is read into a variable of the right size ([#238](https://github.com/OlliL/ZEUS-WEGA/issues/238)).
