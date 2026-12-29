@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `28e3fef3b`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `af3d0f86a`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -104,6 +104,7 @@ Against the 3.21 update.
   instead of damaging other data ([#515](https://github.com/OlliL/ZEUS-WEGA/issues/515)).
 - **csh**: a script with `#!/path` no longer changes the shell of later scripts ([#9](https://github.com/OlliL/ZEUS-WEGA/issues/9)). An `unsetenv` before the first `setenv` no longer spoils the limit of the environment ([#623](https://github.com/OlliL/ZEUS-WEGA/issues/623)).
 - **csplit**: `-` as the file reads the standard input ([#389](https://github.com/OlliL/ZEUS-WEGA/issues/389)). An expression with a `\(` but no `\)` is refused ([#376](https://github.com/OlliL/ZEUS-WEGA/issues/376)).
+- **ct**: `/usr/adm/ctlog` has the time of the zone of the system ([#620](https://github.com/OlliL/ZEUS-WEGA/issues/620)) and no rubbish behind the speed ([#400](https://github.com/OlliL/ZEUS-WEGA/issues/400)).
 - **cut**: a last line without a newline is no longer dropped, and a field too long gives a message ([#359](https://github.com/OlliL/ZEUS-WEGA/issues/359)).
 - **cw**: a file that ends inside a request no longer makes it crash ([#509](https://github.com/OlliL/ZEUS-WEGA/issues/509)). Branches that could never be taken are gone; nothing changes in use ([#480](https://github.com/OlliL/ZEUS-WEGA/issues/480)).
 - **date**: the years 2000 to 2037 can be set (`00` to `37`), and `%y` and `%D` show them right ([#841](https://github.com/OlliL/ZEUS-WEGA/issues/841)). `date -u` takes a format or a time ([#354](https://github.com/OlliL/ZEUS-WEGA/issues/354)).
@@ -236,7 +237,15 @@ Against the 3.21 update.
 - **troffv7**: a font mounted by `.fp` has its right widths ([#438](https://github.com/OlliL/ZEUS-WEGA/issues/438)).
 - **uimage**: an address behind repeated longs is relocated at its place ([#830](https://github.com/OlliL/ZEUS-WEGA/issues/830)). A linkage section in a segmented module is addressed rightly ([#568](https://github.com/OlliL/ZEUS-WEGA/issues/568)). The symbol `_stkseg` holds no leftover byte, a long module name is printed without garbage, and messages end with one empty line less ([#455](https://github.com/OlliL/ZEUS-WEGA/issues/455)); "no input file specified" names the program ([#388](https://github.com/OlliL/ZEUS-WEGA/issues/388)). Nothing changes in use: [#576](https://github.com/OlliL/ZEUS-WEGA/issues/576).
 - **upkeep**: `-m` with `correct` no longer damages entries or sets the mode of the directory to 0 when the program is compiled anew on the system ([#541](https://github.com/OlliL/ZEUS-WEGA/issues/541)).
+- **uucico**: files after the first one received are no longer slowed down by waits of 10 or 20 seconds ([#747](https://github.com/OlliL/ZEUS-WEGA/issues/747)). `-x` names the device that cannot be opened ([#630](https://github.com/OlliL/ZEUS-WEGA/issues/630)).
 - **uuclean**: `-n` with a large number no longer deletes everything, and `-d` takes a directory below the current one ([#31](https://github.com/OlliL/ZEUS-WEGA/issues/31)). `-m` tells the right user, and all ten `-p` count ([#377](https://github.com/OlliL/ZEUS-WEGA/issues/377)).
+- **uucp**: the log and `uustat` name the right system when files of several systems are asked for ([#42](https://github.com/OlliL/ZEUS-WEGA/issues/42)).
+- **uucp**, **uux**, **uuxqt**, **uucico**, **uustat**, **uusub**: they no longer write into foreign memory when `TZ` is not set ([#625](https://github.com/OlliL/ZEUS-WEGA/issues/625)).
+- **uupick**: `p` prints a file, and the names in a directory ([#722](https://github.com/OlliL/ZEUS-WEGA/issues/722)).
+- **uustat**: `-c` removes all old entries, wherever they stand, and prints nothing ([#629](https://github.com/OlliL/ZEUS-WEGA/issues/629)). Job numbers and names of full length are handled right ([#628](https://github.com/OlliL/ZEUS-WEGA/issues/628)).
+- **uuto**: without a file or a user it prints its usage, and the exit status is 2 ([#631](https://github.com/OlliL/ZEUS-WEGA/issues/631)).
+- **uux**: nothing of a request that failed stays in the spool directory ([#41](https://github.com/OlliL/ZEUS-WEGA/issues/41)).
+- **uuxqt**: another system can no longer run commands that are not in `L-cmds` by hiding them behind backquotes or `^`, nor redirect output ([#626](https://github.com/OlliL/ZEUS-WEGA/issues/626)). An empty request no longer runs the command of the one before ([#40](https://github.com/OlliL/ZEUS-WEGA/issues/40)). The output of a command may go to `~/name` on another system ([#627](https://github.com/OlliL/ZEUS-WEGA/issues/627)).
 - **val**: no longer writes to the address 0 ([#451](https://github.com/OlliL/ZEUS-WEGA/issues/451)).
 - **vls**, **vnews**: `h` moves as before with the libscreen of the update too, whose `getkey` gives it back as itself ([#767](https://github.com/OlliL/ZEUS-WEGA/issues/767)).
 - **wc**: a file that cannot be opened gives the exit status 1, and an unknown option prints the usage ([#366](https://github.com/OlliL/ZEUS-WEGA/issues/366)).
@@ -404,6 +413,9 @@ Against the 3.21 update.
 - **restor**: `x` finds the files; before, every name was "not on the archiv" ([#337](https://github.com/OlliL/ZEUS-WEGA/issues/337)). An archive in a file can be read, and the numbers of free blocks and i-nodes are right after `r` ([#855](https://github.com/OlliL/ZEUS-WEGA/issues/855)). `r` no longer leaves bytes of its memory in the super block ([#336](https://github.com/OlliL/ZEUS-WEGA/issues/336)).
 - **tar**: a directory that is not there is reported; before, a file of the same name in the working directory was archived in its place ([#846](https://github.com/OlliL/ZEUS-WEGA/issues/846)). As a user who is not root, `x` puts the files into the directories it makes, also when they belong to somebody else in the archive ([#847](https://github.com/OlliL/ZEUS-WEGA/issues/847)), and sets their time ([#242](https://github.com/OlliL/ZEUS-WEGA/issues/242)). SIGTERM leaves a complete archive, as an interrupt does ([#241](https://github.com/OlliL/ZEUS-WEGA/issues/241)). A long name of the working directory does no harm ([#233](https://github.com/OlliL/ZEUS-WEGA/issues/233)). An archive that was cut off is reported, before tar never ended; a full medium is noticed at the last block too ([#849](https://github.com/OlliL/ZEUS-WEGA/issues/849)).
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
+- **uuclear**: it removes the old files; that they stayed was only seen in a test ([#311](https://github.com/OlliL/ZEUS-WEGA/issues/311)).
+- **uusend**: `~user/file` works ([#378](https://github.com/OlliL/ZEUS-WEGA/issues/378)).
+- **uusetty**: a speed of more than one digit no longer spoils `/etc/inittab` ([#490](https://github.com/OlliL/ZEUS-WEGA/issues/490)), and the terminal gets its mode ([#39](https://github.com/OlliL/ZEUS-WEGA/issues/39)).
 - **verify**: for a device that is no floppy it prints its message; it ended with a memory fault ([#239](https://github.com/OlliL/ZEUS-WEGA/issues/239)).
 
 #### wega/uts
