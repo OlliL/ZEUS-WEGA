@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `1a616ef88`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `411bdd25a`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -42,6 +42,7 @@ Against the 3.21 update.
 - **adb**: `$e` lists every external name once; before it ended early or never with more than 100 names ([#520](https://github.com/OlliL/ZEUS-WEGA/issues/520)). It shows `?` for a name without a value, and works for segmented programs. A name of more than 127 characters no longer hangs it ([#11](https://github.com/OlliL/ZEUS-WEGA/issues/11)). The frame size is right behind a long jump ([#1](https://github.com/OlliL/ZEUS-WEGA/issues/1)).
 - **adduser**: it ends when the input ends before all is asked, and removes the home directory it has made ([#327](https://github.com/OlliL/ZEUS-WEGA/issues/327)).
 - **admin**: `-a` with several names and several files no longer writes over other data, and `-a` together with `-n` no longer crashes ([#622](https://github.com/OlliL/ZEUS-WEGA/issues/622), [#640](https://github.com/OlliL/ZEUS-WEGA/issues/640)).
+- **arithmetic**, **backgammon**, **wump**: they end when their input ends ([#685](https://github.com/OlliL/ZEUS-WEGA/issues/685), [#686](https://github.com/OlliL/ZEUS-WEGA/issues/686), [#688](https://github.com/OlliL/ZEUS-WEGA/issues/688)). `arithmetic` prints its score also when no second has passed ([#748](https://github.com/OlliL/ZEUS-WEGA/issues/748)).
 - **as**: errors in a source no longer end in a loop or a crash: a name declared twice in one LOCAL block ([#522](https://github.com/OlliL/ZEUS-WEGA/issues/522)), a string with a wrong escape at the end of its line ([#537](https://github.com/OlliL/ZEUS-WEGA/issues/537)), a character with the eighth bit ([#535](https://github.com/OlliL/ZEUS-WEGA/issues/535)), `$SECTION` with
   a number ([#529](https://github.com/OlliL/ZEUS-WEGA/issues/529)), IF, DO or CASE nested deeply ([#524](https://github.com/OlliL/ZEUS-WEGA/issues/524)). A line that is too long for one instruction gets its error 236 ([#536](https://github.com/OlliL/ZEUS-WEGA/issues/536)).
 - **as**: constant expressions: the division by numbers of 2^31 and more ([#459](https://github.com/OlliL/ZEUS-WEGA/issues/459)), shifts by 0 and by more than 31 ([#526](https://github.com/OlliL/ZEUS-WEGA/issues/526)). `IF` with a register and no CASE jumps to its end ([#525](https://github.com/OlliL/ZEUS-WEGA/issues/525)). SIZEOF of a label and an unknown field of a record give
@@ -52,6 +53,7 @@ Against the 3.21 update.
 - **atrun**: it closes the file of each job. Nothing changes in use ([#38](https://github.com/OlliL/ZEUS-WEGA/issues/38)).
 - **awk**: `printf` makes texts of any length, takes `%c` and `%u`, and prints a `%` inside a string as it is. A field below 0, `-f` without a name and a variable alone as a statement give clear messages ([#517](https://github.com/OlliL/ZEUS-WEGA/issues/517)). `substr` and `split` take pieces of any length; a line, a record or a `$0` that is too long is refused before it does harm ([#860](https://github.com/OlliL/ZEUS-WEGA/issues/860)).
 - **awk**: a regular expression of 256 characters and more gives "regular expression too long" ([#591](https://github.com/OlliL/ZEUS-WEGA/issues/591)); the usage message has no senseless record number any more ([#440](https://github.com/OlliL/ZEUS-WEGA/issues/440)).
+- **backgammon**: the dice differ from game to game ([#687](https://github.com/OlliL/ZEUS-WEGA/issues/687)). A long line does no harm ([#688](https://github.com/OlliL/ZEUS-WEGA/issues/688)).
 - **backgammon**: the exit status behind a game is 0 ([#833](https://github.com/OlliL/ZEUS-WEGA/issues/833)).
 - **banner**: a character with the eighth bit set leaves a gap ([#367](https://github.com/OlliL/ZEUS-WEGA/issues/367)).
 - **basename**: the suffix is taken as it is written, a dot no longer stands for any character. `basename /` gives `/` ([#330](https://github.com/OlliL/ZEUS-WEGA/issues/330)).
@@ -168,6 +170,7 @@ Against the 3.21 update.
 - **gpasswd**, **passwd**: when the new file cannot be written in full, the old one stays ([#483](https://github.com/OlliL/ZEUS-WEGA/issues/483)).
 - **grep**, **sed**, **ed**, **nl**: an expression with a `\(` but no `\)` is refused everywhere; before, it matched nothing ([#376](https://github.com/OlliL/ZEUS-WEGA/issues/376)).
 - **grpck**: a group without members is no longer an error; it ends with status 1 when it has found one ([#454](https://github.com/OlliL/ZEUS-WEGA/issues/454)).
+- **hangman**: the start of the random numbers is the time alone; nothing changes in use ([#689](https://github.com/OlliL/ZEUS-WEGA/issues/689)).
 - **head**: a line of any length counts as one line, and `-` without a number is refused ([#411](https://github.com/OlliL/ZEUS-WEGA/issues/411)).
 - **hyphen**: a file that cannot be opened is reported, and the next ones are read ([#369](https://github.com/OlliL/ZEUS-WEGA/issues/369)).
 - **icheck**: FIFOs are counted, shown as `p=` behind the other kinds ([#288](https://github.com/OlliL/ZEUS-WEGA/issues/288)). Triple indirect blocks count in the sum of the used blocks, `-b` may be the last argument, and an unknown option is no longer opened as a file system ([#858](https://github.com/OlliL/ZEUS-WEGA/issues/858)).
@@ -240,6 +243,7 @@ Against the 3.21 update.
 - **ps**: `-k` finds the limits of a segment as the hardware does ([#8](https://github.com/OlliL/ZEUS-WEGA/issues/8)). `-s` and `-c` are refused instead of ignored, and a damaged dump does no harm ([#7](https://github.com/OlliL/ZEUS-WEGA/issues/7)).
 - **pstat**: the addresses of `-p` and the user block of a dump (`-u`) are right, and the usage names all options ([#15](https://github.com/OlliL/ZEUS-WEGA/issues/15)).
 - **putfile**: the message of a transfer that was given up is printed in full ([#357](https://github.com/OlliL/ZEUS-WEGA/issues/357)).
+- **quiz**: the last line of a file may be without a newline ([#690](https://github.com/OlliL/ZEUS-WEGA/issues/690)).
 - **quot**: its messages have its own name ([#416](https://github.com/OlliL/ZEUS-WEGA/issues/416)). With several file systems the names of all users are shown ([#857](https://github.com/OlliL/ZEUS-WEGA/issues/857)).
 - **remote**: when the line of a system is in use, the next line of that system in `remotelines` is taken ([#401](https://github.com/OlliL/ZEUS-WEGA/issues/401)). The answer `n` to "replace?" lets the other system go on ([#402](https://github.com/OlliL/ZEUS-WEGA/issues/402)). A request to stop is no longer lost or taken for a fault of the line ([#401](https://github.com/OlliL/ZEUS-WEGA/issues/401)).
 - **reset**, **uname**, **sleep**, **users**, **what**: the exit status is no longer by chance; **reset** says when it is not used at a terminal ([#371](https://github.com/OlliL/ZEUS-WEGA/issues/371), [#273](https://github.com/OlliL/ZEUS-WEGA/issues/273), [#406](https://github.com/OlliL/ZEUS-WEGA/issues/406), [#445](https://github.com/OlliL/ZEUS-WEGA/issues/445)).
@@ -386,6 +390,7 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
+- **adventure**: every user can go on with a suspended game. It ends when its input ends, and `hours` says that the cave is always open, as it is ([#704](https://github.com/OlliL/ZEUS-WEGA/issues/704)).
 - **crash**: a last line without a newline ([#675](https://github.com/OlliL/ZEUS-WEGA/issues/675)) and a word in place of an address ([#677](https://github.com/OlliL/ZEUS-WEGA/issues/677)) do no harm. `file` shows `ndelay` for that flag ([#673](https://github.com/OlliL/ZEUS-WEGA/issues/673)). The limits of a segment are those of the hardware ([#674](https://github.com/OlliL/ZEUS-WEGA/issues/674)).
 - **crash**: long names are shown whole, and their ends are no longer taken for symbols ([#669](https://github.com/OlliL/ZEUS-WEGA/issues/669), [#673](https://github.com/OlliL/ZEUS-WEGA/issues/673)). Slots behind the end of a table are out of range ([#670](https://github.com/OlliL/ZEUS-WEGA/issues/670)). `od` and `pd` show the right addresses before long values ([#671](https://github.com/OlliL/ZEUS-WEGA/issues/671)). A name list with relocation is read ([#672](https://github.com/OlliL/ZEUS-WEGA/issues/672)).
 - **crash**: `buf` no longer shows "write" for buffers marked "delwri" ([#676](https://github.com/OlliL/ZEUS-WEGA/issues/676)).
