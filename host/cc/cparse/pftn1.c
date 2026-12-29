@@ -214,8 +214,7 @@ void defid(NODE *q, int class)
 	/* WEGA: members and structure names have their own name space */
 
 	if( ( (class==MOU || class==MOS || class&FIELD) && (scl==MOU || scl==MOS || scl&FIELD) ) ||
-			( (class==MOU || class==MOS || class&FIELD) && (scl==UNAME || scl==STNAME) ) ||
-			( (class==UNAME || class==STNAME) && (scl==MOU || scl==MOS || class&FIELD) ) ){/* make a new entry */
+			( (class==MOU || class==MOS || class&FIELD) && (scl==UNAME || scl==STNAME) ) ){/* make a new entry */
 		struct symtab ** memp;
 		p->sflags |= SMEMB;
 		/* determine if name has occurred in this structure/union */
@@ -223,7 +222,7 @@ void defid(NODE *q, int class)
 			/* while */ *memp && (*memp)->sclass != STNAME
 				&& (*memp)->sclass != UNAME;
 			/* iterate */ --memp){
-			if( (*memp)->sflags & SMEMB && !strcmp( &ntab[p->sname], &ntab[(*memp)->sname] ) ){
+			if( !strcmp( &ntab[p->sname], &ntab[(*memp)->sname] ) ){
 				uerror2( "redeclaration1 of: %s", &ntab[p->sname] );
 				break;
 				}

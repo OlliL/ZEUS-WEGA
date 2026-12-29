@@ -346,7 +346,7 @@ NODE *buildtree(int o, NODE *l, NODE *r)
 				for( j = dimtab[l->fn.csiz+1]; (k = (struct symtab *) dimtab[j]); ++j ){
 					cp1 = &ntab[k->sname];
 					cp2 = &ntab[i->sname];
-					if( (k->sflags&SMEMB) && !strcmp( cp2, cp1 ) ){
+					if( !strcmp( cp2, cp1 ) ){
 						i = k;
 						r->sn.rsym = (intptr_t) i;
 						r->in.type = k->stype;

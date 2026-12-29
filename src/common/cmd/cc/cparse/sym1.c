@@ -499,7 +499,7 @@ lookup( name, s, mk, cls ) char *name; {
 		if( cls == 2 && (q->sclass == STNAME || q->sclass == UNAME || q->sclass == ENAME) ) continue;	/* a member */
 		if( (q->sflags & (SMOS|SHIDDEN)) != s ) continue;
 		if( strcmp( t, u ) ) continue;
-		if( mk && blevel && !q->slevel && q->sclass != PARAM ) refid( q );
+		if( (mk || cls == 2) && blevel && !q->slevel && q->sclass != PARAM ) refid( q );
 		return( q );
 		}
 	if( !mk ) return( 0 );
