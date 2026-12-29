@@ -183,7 +183,7 @@ step 0 /usr/bin/mm: exit=0
 ~\x1b4\x1b\x1f\x0d
 \ no newline
 file 644 t.mm as given
-== year-2026 (wega)
+== year-2026
 step 0 /usr/bin/nroff: exit=0
  
  
@@ -227,54 +227,8 @@ step 3 /usr/bin/nroff: exit=0
  
  
  
-file 644 t.me as given
-file 644 t.mm as given
-file 644 t.ms as given
-file 644 t.v as given
-== year-2026 (zeus)
-step 0 /usr/bin/nroff: exit=0
- 
- 
- 
-                                   - 1 -
- 
- 
- 
-        December 26, 2026.
- 
-\ 57 lines more, as the 1 above over and over
-step 1 /usr/bin/nroff: exit=0
- 
- 
- 
-                                   - 1 -
- 
- 
- 
-        December 26, 19126.
- 
-\ 57 lines more, as the 1 above over and over
-step 2 /usr/bin/nroff: exit=0
- 
-\ 5 lines more, as the 1 above over and over
- December 26, 2026.
- 
-\ 55 lines more, as the 1 above over and over
-                      December 26, 2026
- 
- 
-step 3 /usr/bin/nroff: exit=0
- 
-\ 6 lines more, as the 1 above over and over
- December 26, 2026.
- 
-\ 50 lines more, as the 1 above over and over
-~\x1b9
- 
-~\x1b9
- 
- 
- 
+step 4 sh: exit=1
+ 0
 file 644 t.me as given
 file 644 t.mm as given
 file 644 t.ms as given
