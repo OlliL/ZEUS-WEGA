@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `c1db56d23`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `7747a02a1`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -181,6 +181,10 @@ Against the 3.21 update.
 - **nl**: a pattern with `$` at its end finds the end of the line ([#479](https://github.com/OlliL/ZEUS-WEGA/issues/479)).
 - **nm**: files with the other byte order are read ([#226](https://github.com/OlliL/ZEUS-WEGA/issues/226)); `-s` gives the right sizes for separate I&D programs, the last symbol, members of an archive and with `-r` ([#228](https://github.com/OlliL/ZEUS-WEGA/issues/228)); `-l` shows the line table of each member of an archive;
   a symbol of an unknown type is marked `?` ([#227](https://github.com/OlliL/ZEUS-WEGA/issues/227)). Many long names give a message instead of a crash.
+- **nroff**: the programs that make its tables for the build no longer read or write beside their buffers; nothing changes in use ([#574](https://github.com/OlliL/ZEUS-WEGA/issues/574), [#575](https://github.com/OlliL/ZEUS-WEGA/issues/575)).
+- **nroff**, **troff**: `.nx` without a name goes on with the next file of the command line ([#678](https://github.com/OlliL/ZEUS-WEGA/issues/678)). `.so` may be nested five deep, and long file names overwrite nothing ([#679](https://github.com/OlliL/ZEUS-WEGA/issues/679)).
+- **nroff**, **troff**, **nroffv7**, **troffv7**: strings or macros that call each other without end stop with "Core limit reached", and no rubbish is printed any more ([#500](https://github.com/OlliL/ZEUS-WEGA/issues/500)). `.pi` with a program that cannot be run gives a message, and the text goes to the standard output ([#521](https://github.com/OlliL/ZEUS-WEGA/issues/521)).
+- **nroffv7**, **troffv7**: an early end no longer takes all permissions from the current directory ([#437](https://github.com/OlliL/ZEUS-WEGA/issues/437)). `.pm` ends also when there are macros ([#752](https://github.com/OlliL/ZEUS-WEGA/issues/752)).
 - **nroffv7**, **troffv7**: words are hyphenated by the right table ([#441](https://github.com/OlliL/ZEUS-WEGA/issues/441)).
 - **objsu**: when a file cannot be written back, its new contents stay in `/tmp` and are named. The exit status tells of an error in any of the files, and long names no longer overwrite the program ([#421](https://github.com/OlliL/ZEUS-WEGA/issues/421)).
 - **passwd**: the password file is closed properly. Nothing changes in use ([#356](https://github.com/OlliL/ZEUS-WEGA/issues/356)). A user on the first terminal line is found ([#482](https://github.com/OlliL/ZEUS-WEGA/issues/482)).
@@ -228,6 +232,7 @@ Against the 3.21 update.
 - **tabs**: it no longer relies on chance when `TERM` is not set ([#370](https://github.com/OlliL/ZEUS-WEGA/issues/370)).
 - **timex**: `disk0 I/O` to `disk3 I/O` show the commands given to each disk; before, they were always 0. New lines show the blocks transferred (`disk0 blocks`) and the share of the time the disk was at work (`disk0 busy`), raw devices and swapping included ([#393](https://github.com/OlliL/ZEUS-WEGA/issues/393)).
 - (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682](https://github.com/OlliL/ZEUS-WEGA/issues/682)).
+- **troffv7**: a font mounted by `.fp` has its right widths ([#438](https://github.com/OlliL/ZEUS-WEGA/issues/438)).
 - **uimage**: an address behind repeated longs is relocated at its place ([#830](https://github.com/OlliL/ZEUS-WEGA/issues/830)). A linkage section in a segmented module is addressed rightly ([#568](https://github.com/OlliL/ZEUS-WEGA/issues/568)). The symbol `_stkseg` holds no leftover byte, a long module name is printed without garbage, and messages end with one empty line less ([#455](https://github.com/OlliL/ZEUS-WEGA/issues/455)); "no input file specified" names the program ([#388](https://github.com/OlliL/ZEUS-WEGA/issues/388)). Nothing changes in use: [#576](https://github.com/OlliL/ZEUS-WEGA/issues/576).
 - **upkeep**: `-m` with `correct` no longer damages entries or sets the mode of the directory to 0 when the program is compiled anew on the system ([#541](https://github.com/OlliL/ZEUS-WEGA/issues/541)).
 - **uuclean**: `-n` with a large number no longer deletes everything, and `-d` takes a directory below the current one ([#31](https://github.com/OlliL/ZEUS-WEGA/issues/31)). `-m` tells the right user, and all ten `-p` count ([#377](https://github.com/OlliL/ZEUS-WEGA/issues/377)).
