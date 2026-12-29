@@ -23,7 +23,17 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 - Measured in MAME (concept 8.4): what is left of the CPU at 9600 and 19200 baud, receiving and sending.
 - A value from the real P8000 to compare with: K5JB (TCP/IP as a program, not in the kernel) of the owner over SLIP sent the kernel `wega`, 98723 bytes, by ftp in 185 s: 534 bytes a second (2008-04-30, www.pofo.de/blog, "K5JB"; the source: repository P8000, `WEGA/contrib/K5JB`).
   The line was `tty4`, most likely with 9600 baud: so say `config/startup.net` and `config/slip.sh` (committed 2009-02-14). That is 56 % of the 960 characters a second, 61 % of what SLIP with 512 bytes in a packet can carry (about 880).
-  The line was not full, so K5JB was the limit, not the baud rate; the reason was not looked for. Our network brings about 800 bytes a second there in MAME (SLIP, ZEUS; concept 8.4).
+  The line was not full, so K5JB was the limit, not the baud rate; the reason was not looked for.
+- The same in MAME (2026-12-29, at the speed of the real machine): K5JB compiled with our `scc`, on WEGA with the kernel of 4.0 (22177905a), against our SLIP; `tty4`, 9600 baud, ftp to Linux, one run each, all files equal.
+
+  | | K5JB, 2008, real P8000 | K5JB, MAME | Our SLIP, MAME |
+  |---|---|---|---|
+  | The P8000 sends 98723 bytes | 185 s, 534 bytes/s | 154 s, 640 bytes/s | 134 s, 737 bytes/s |
+  | The P8000 receives 30000 bytes | | 62 s, 485 bytes/s | 38 s, 794 bytes/s |
+  | CPU idle while sending (`timex sleep 15`) | | 40 % | 44 % |
+  | `ping`, 84 bytes, there and back | | 223 ms | 200 to 220 ms |
+
+  K5JB had 512 bytes in a packet, ours 256 (mtu 296): the most the line can carry is about 880 and 825 bytes a second. The CPU figure is that of `timex`, not that of the counting program of the concept, 8.4.
 
 ## Steps
 
