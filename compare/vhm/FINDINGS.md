@@ -13,10 +13,10 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | The program has no known source: all names of functions and variables are guesses. The names of the globals are chosen so that the order of the PLZ assembler (the hash of the name) gives the order of the bss. 4 bytes of the bss nothing uses: unused of vhm.init.c. |
-| more | 0x01a2 | Bug of the original: strlen(moretext), the array, not moretext[0] (issue #703). |
-| getreply | 0x0786 | Bug of the original: EOF is not looked at, the game runs for ever at the end of its input (issue #703). |
+| more | 0x01a2 | Bug of the original: strlen(moretext), the array, not moretext[0] (issue #703). Mended in 3.3. |
+| getreply | 0x0786 | Bug of the original: EOF is not looked at, the game runs for ever at the end of its input (issue #703). Mended in 3.3. |
 | init | 0x0aa8 | register long t for the time: any form that hands the long over at once keeps a local more. |
-| getparams | 0x0d34 | Bug of the original: the characters of the answer are not tested for digits (issue #703). |
+| getparams | 0x0d34 | Bug of the original: the characters of the answer are not tested for digits (issue #703). Mended in 3.3. |
 
 ## Not reached by the corpus
 

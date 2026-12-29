@@ -35,9 +35,6 @@
  "src/common/cmd/acct/fwtmp.c": {
   "base": "sys3 usr/src/cmd/acct/fwtmp.c"
  },
- "src/common/cmd/acct/lib/cat.c": {
-  "base": null
- },
  "src/common/cmd/acct/lib/copyn.c": {
   "base": "sys3 usr/src/cmd/acct/lib/copyn.c"
  },
@@ -58,16 +55,6 @@
  },
  "src/common/cmd/acct/lib/pnpsplit2.c": {
   "base": "sys3 usr/src/cmd/acct/lib/pnpsplit.c"
- },
- "src/common/cmd/acct/lib/regcmp.c": {
-  "base": "sys3 usr/src/cmd/acct/lib/regcmp.c"
- },
- "src/common/cmd/acct/lib/regex.c": {
-  "base": "sys3 usr/src/cmd/acct/lib/regex.c",
-  "none": [
-   "regex",
-   "_zregex"
-  ]
  },
  "src/common/cmd/acct/lib/substr.c": {
   "base": "sys3 usr/src/cmd/acct/lib/substr.c"

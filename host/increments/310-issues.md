@@ -31,6 +31,9 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
    - [x] checkall -b, then the one full run (CHECK-4), 2026-12-29: all corpora but find and mm, whose recorded results were wrong; both green on the same build after that
 6. [ ] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
    - [x] first #393 (owner 2026-12-29): the kernel counts the transfers of each disk (`hpstat`), on both systems, and `timex` prints them; what is wanted and its proof in MAME: the comment in the issue
+   - [x] 6a, 6b, 6c, 6d, 6e, 6f (2026-12-29): the packages of the inventory, committed one by one; what waits has the label `needs-decision`
+   - [ ] 6g games, learn
+   - [ ] 6h the rest, then the full checkall that is released
 7. [ ] The issues with the label `needs-decision` (32 on 2026-12-28: proposed to stay as they are) gone through with the owner one by one: closed as they are, or mended in a step 8 behind it. What turns up in the steps before and is the
    owner's to decide gets the label too.
 

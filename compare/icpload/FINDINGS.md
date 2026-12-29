@@ -12,13 +12,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | two unused locals and two unused register variables (the frame and the saved registers of the original); issue #719: as main of icpcntrl |
-| getports | 0x021a | issue #719: returns a pointer into the buffer it has freed; without a colon strlen(0) |
+| main | 0x0042 | two unused locals and two unused register variables (the frame and the saved registers of the original); issue #719: as main of icpcntrl Mended in 3.3. |
+| getports | 0x021a | issue #719: returns a pointer into the buffer it has freed; without a colon strlen(0) Mended in 3.3. |
 | load | 0x0352 | the attribute 0x77 falls into 7 and 0x17 |
 | fatal | 0x096e | as in icpcntrl |
-| getslot | 0x09a6 | an unused local; issue #719: the test of the system data structures is never true (== binds stronger than &), nor the one of the segment boundary |
+| getslot | 0x09a6 | an unused local; issue #719: the test of the system data structures is never true (== binds stronger than &), nor the one of the segment boundary Mended in 3.3. |
 | status | 0x0ab4 | two unused locals; the second heading is printed with an argument it does not use |
-| configure | 0x0d60 | issue #719: the last message has two conversions and one argument |
+| configure | 0x0d60 | issue #719: the last message has two conversions and one argument Mended in 3.3. |
 
 ## Not reached by the corpus
 

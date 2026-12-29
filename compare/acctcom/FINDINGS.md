@@ -18,3 +18,52 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | __advance | 0x121e | WEGA's regex.c of 01/83: alp, aep not declared (int, as System III): lp = (char *)alp reloads from the home. |
 | __cclass | 0x15d6 | aset not declared (int, as System III): set = (char *)aset reloads it. |
 | __getrnge | 0x16e8 | A bug of the original compiler (v1l, a1.a), made by OLD_D76 (2026-12-09): `*i = (*k++&0377);` increments the frame home of k and `if (*k == -1)` takes k from r5, the old k (tests k[0], not k[1]). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/common/cmd/acct/acctcom.c` | `sys3 usr/src/cmd/acct/acctcom.c` |  |
+| `src/common/cmd/acct/lib/devtolin.c` | `sys3 usr/src/cmd/acct/lib/devtolin.c` |  |
+| `src/common/cmd/acct/lib/expand.c` | `sys3 usr/src/cmd/acct/lib/expand.c` |  |
+| `src/common/cmd/acct/lib/lintodev.c` | `sys3 usr/src/cmd/acct/lib/lintodev.c` |  |
+| `src/common/cmd/acct/lib/substr.c` | `sys3 usr/src/cmd/acct/lib/substr.c` |  |
+| `src/common/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
+| `src/common/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |
+| `src/common/cmd/acct/lib/uidtonam.c` | `sys3 usr/src/cmd/acct/lib/uidtonam.c` |  |
+| `src/common/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the function of the library is getgrnam |
+| regex | not in the base |
+| _zregex | not in the base |
+| __advance | ints in the nonsegmented build (SEG) |
+| regcmp | its own stack (REGS) |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2029 of 2141 instructions of the own code (95 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| advance | 350/369 |  |
+| aread | 33/38 |  |
+| cat | 28/43 |  |
+| catch2 | 0/2 |  |
+| devtolin | 54/56 |  |
+| doexit | 34/36 |  |
+| dofile | 124/133 |  |
+| expand | 21/22 |  |
+| isdevnull | 17/26 |  |
+| main | 229/237 |  |
+| regcmp | 358/379 |  |
+| rpush | 12/14 |  |
+| substr | 24/25 |  |
+| tmless | 13/21 |  |
+| xpop | 17/19 |  |
+| xpush | 19/25 |  |

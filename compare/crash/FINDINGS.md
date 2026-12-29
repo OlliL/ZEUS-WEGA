@@ -14,17 +14,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | prbufhdr | 0x0056 | `B_WRITE ? " write" : ""` stands before B_READ: B_WRITE is 0, popt makes `ldk r4,#0` of the and, and the jump takes the flags of the test before (issues #668, #676). |
 | prhbuf | 0x0b4e | Not in System III; the name is ours. |
-| prcallout | 0x0d7a | Both arms print &n_name[1] (issue #673). NCALL of sys/callo.h was 20 on 05/27/84: seen in the size of the unused common callout[]. |
+| prcallout | 0x0d7a | Both arms print &n_name[1] (issue #673). NCALL of sys/callo.h was 20 on 05/27/84: seen in the size of the unused common callout[]. Mended in 3.3. |
 | prinode | 0x115a | The third comparison of the mode is IFBLK again, not IFIFO. |
 | prlock | 0x161c | Not in System III; the name is ours. |
 | main | 0x174a | `if(sp)` stands inside the else (the jump behind "no match" goes to the last printf of the loop). The shell is csystem, not system. |
-| init | 0x24f0 | `!abuf.s_flag & SF_STRIP`: the ! binds first (issue #672). The names of the globals are ours, their order is that of the commons. |
+| init | 0x24f0 | `!abuf.s_flag & SF_STRIP`: the ! binds first (issue #672). The names of the globals are ours, their order is that of the commons. Mended in 3.3. |
 | rduarea | 0x2d7e | The name is ours. An unused int behind pbuf (frame). |
-| hextol | 0x2ed0 | Nothing calls it; sum is never set, the factor is squared (issue #677). The name is ours. |
-| search | 0x35c8 | The step over a long name rounds down (issue #669); it is an expression with ?: in the head of the loop. |
+| hextol | 0x2ed0 | Nothing calls it; sum is never set, the factor is squared (issue #677). The name is ours. Mended in 3.3. |
+| search | 0x35c8 | The step over a long name rounds down (issue #669); it is an expression with ?: in the head of the loop. Mended in 3.3. |
 | prod | 0x3848 | Six bytes of unused locals in front of word (cp and n are guesses). |
 | rdhdr | 0x54d6 | seek.c has no version string: the name of the file, of its functions and variables are ours. |
-| pseek | 0x567a | Returns a long, undeclared in the callers, which take an int (issue #674). |
+| pseek | 0x567a | Returns a long, undeclared in the callers, which take an int (issue #674). Mended in 3.3. |
 
 ## Differences from the base
 
