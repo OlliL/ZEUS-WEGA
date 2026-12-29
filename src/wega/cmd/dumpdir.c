@@ -69,11 +69,12 @@ char *argv[];
 	    dflag++;
 	    break;
 	case 'f':
+	    if (argc < 1) usage();
 	    readfrom = *argv++;
 	    argc--;
 	    break;
 	default:
-	    printf("bad key '%c%'\n", *cp);
+	    printf("bad key '%c'\n", *cp);
 	    usage(); } } }
 
 if (dflag) printf("dumpdir: Version 6.11.87\n");
@@ -101,13 +102,19 @@ if (dflag) printf("dumpdir: Version 6.11.87\n");
     printf("Dumped from: %s", ctime(&spcl.c_ddate));
     if (checkvol(&spcl, 1) == 0) {
 	printf("Tape is not volume 1 of the dump\n");
-	exit(1); }
+	quit(); }
     pass1();  /* This sets the various maps on the way by */
     freopen(dirfile, "r", df);
     strcpy(prebuf, "/");
     printem(prebuf, (ino_t) 2);
     unlink(dirfile);
     exit(0);
+}
+
+quit()
+{
+    unlink(dirfile);
+    exit(1);
 }
 
 usage()
@@ -151,6 +158,9 @@ pass1()
 	ip = &spcl.c_dinode;
 	i = ip->di_mode & IFMT;
 	if (i != IFDIR) goto finish;
+	if (ipos >= MAXINO) {
+	    printf("dumpdir: more than %d directories\n", MAXINO);
+	    quit(); }
 	inotab[ipos].t_ino = spcl.c_inumber;
 	inotab[ipos++].t_seekpt = seekpt;
 	getfile(spcl.c_inumber, putdir, null, spcl.c_dinode.di_size);
@@ -250,11 +260,14 @@ char *b;
 	for (i = 0; i < NTREC; i++)
 	    ((struct spcl *)&tbf[i*BSIZE])->c_magic = 0;
 	bct = 0;
-	if (BLOCKS && nblock < BLOCKS)
-	if ((i = read(fd, tbf, NTREC*BSIZE)) < 0) exit(1);
+	if (BLOCKS == 0 || nblock < BLOCKS)
+	if ((i = read(fd, tbf, NTREC*BSIZE)) < 0) {
+	    printf("dumpdir: read error on %s\n", readfrom);
+	    quit(); }
 if (dflag > 1 && BLOCKS) printf("Ich las Block %d bis %d\n",nblock*NTREC,(nblock+1)*NTREC-1);
 	nblock++;
-	if (i == 0 || (BLOCKS && nblock > BLOCKS)) {
+	/* a medium with nothing on it is no dump: the block has no magic number */
+	if ((i == 0 && nblock != 1) || (BLOCKS && nblock > BLOCKS)) {
 	    bct = NTREC+1;
 	    volno++;
     loop:
@@ -263,9 +276,13 @@ if (dflag > 1 && BLOCKS) printf("Ich las Block %d bis %d\n",nblock*NTREC,(nblock
 	    nblock = 0;
 	    if (BLOCKS) printf("insert disk %d : ",volno);
 	    else	printf("change archiv %d : ", volno);
-	    while (getchar() != '\n') ;
-	    if ((fd = open(readfrom, 0)) == -1) 
+	    while ((i = getchar()) != '\n')
+		if (i == EOF) {
+		    printf("\ndumpdir: no answer\n");
+		    quit(); }
+	    if ((fd = open(readfrom, 0)) == -1) {
 		printf("Cannot open archiv!\n");
+		goto loop; }
 	    if (readhdr(&tmpbuf) == 0) {
 		printf("Not a dump-archiv. Try again\n");
 		goto loop; }

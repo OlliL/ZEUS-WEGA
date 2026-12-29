@@ -92,17 +92,17 @@ bd: bd.o $(CRT0) $(LIBC)
 dump.o: dump.c
 	$(CC) $(CFLAGS) -c $(INC) dump.c
 dump: dump.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) dump.o $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) dump.o $(LIBC)
 
 dumpdir.o: dumpdir.c
 	$(CC) $(CFLAGS) -c $(INC) $@ dumpdir.c
 dumpdir: dumpdir.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) dumpdir.o $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) dumpdir.o $(LIBC)
 
 restor.o: restor.c
 	$(CC) $(CFLAGS) -c $(INC) $@ restor.c
 restor: restor.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) restor.o $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) restor.o $(LIBC)
 
 tar.o: tar.c
 	$(CC) $(CFLAGS) -c $(INC) $@ tar.c

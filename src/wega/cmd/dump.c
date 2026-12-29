@@ -105,7 +105,7 @@ char *argv[];
 		break;
 
 	default:
-		printf("bad key '%c%'\n", arg[-1]);
+		printf("bad key '%c'\n", arg[-1]);
 		usage();
 	}
 
@@ -164,6 +164,7 @@ if (dflag) printf("dump: Version 25.11.87\n");
 	printad();
 	if (spcl.c_volume > 1) printf("s");
 	printf("\n");
+	exit(0);
 }
 
 printad()
@@ -481,7 +482,9 @@ loop:
 		goto loop; }
 	trecno = 0;
 if (dflag == 2) printf("flusht: schreibe Block %D bis %D\n",asize/4,asize/4+7);
-	write(to, tblock[0], sizeof(tblock));
+	if (write(to, tblock[0], sizeof(tblock)) != sizeof(tblock)) {
+		printf("dump: write error on %s, dump aborted\n", archiv);
+		exit(1); }
 	asize += sizeof(tblock)/density;
 	asize += 7;
 	if(asize+sizeof(tblock)/density+7 > tsize) {
@@ -493,7 +496,9 @@ if (dflag == 2) printf("flusht: schreibe Block %D bis %D\n",asize/4,asize/4+7);
 		alarm(0);
 		if (BLOCKS) printf("insert disk %d: ",spcl.c_volume+1);
 		else printf("change archiv : ");
-		read(0, place, sizeof(place));
+		if (read(0, place, sizeof(place)) <= 0) {	/* nobody changes the disk */
+			printf("\ndump: input error, dump aborted\n");
+			exit(1); }
 		oarchiv(); }
 }
 
@@ -562,9 +567,8 @@ l2:
 	if(i != sizeof(idbuf)) {
 		close(df);
 		return; }
-	for(i=0;; i++) {
-		if(fname[i] != idbuf.id_name[i]) goto l2;
-		if(fname[i] == '\0') break; }
+	if(strncmp(fname, idbuf.id_name, sizeof(idbuf.id_name)-1) != 0)
+		goto l2;
 	if(idbuf.id_incno >= incno) goto l2;
 	if(idbuf.id_ddate <= spcl.c_ddate) goto l2;
 	spcl.c_ddate = idbuf.id_ddate;
@@ -596,18 +600,15 @@ l2:
 	i = read(df, (char *)&idbuf, sizeof(idbuf));
 	if(i != sizeof(idbuf)) goto l3;
 	n++;
-	for(i=0;; i++) {
-		if(fname[i] != idbuf.id_name[i]) goto l2;
-		if(fname[i] == '\0') break; }
+	if(strncmp(fname, idbuf.id_name, sizeof(idbuf.id_name)-1) != 0)
+		goto l2;
 	if(idbuf.id_incno != incno) goto l2;
+	n--;			/* this entry is replaced */
 l3:
 	lseek(df, (long)n*sizeof(idbuf), 0);
-	for(i=0; i<sizeof(idbuf); i++)	/* the original leaves what the stack or the record read last holds behind the name and in the pad byte */
+	for(i=0; i<sizeof(idbuf); i++)
 		((char *)&idbuf)[i] = 0;
-	for(i=0;; i++) {
-		idbuf.id_name[i] = fname[i];
-		if(fname[i] == '\0')
-			break; }
+	strncpy(idbuf.id_name, fname, sizeof(idbuf.id_name)-1);
 	idbuf.id_incno = incno;
 	idbuf.id_ddate = spcl.c_date;
 	write(df, (char *)&idbuf, sizeof(idbuf));
