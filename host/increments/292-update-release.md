@@ -73,3 +73,5 @@ a) The update tape; b) the full release with the update in it: the installation 
   only one system has by their place: their install loops go through `ls` since the globs are gone, and `buildcmds.py` cannot follow that.
 - 2026-12-29: the full run (CHECK-4) on `9ba3929c8`: the build green, 15 corpora of WEGA red, all for one cause outside of the tree: the files of `tmp/zeus321update_root` had the mode u+rwx (a clean-up command on 2026-12-27), and checkall
   gives its run trees the modes of that root. The root made anew with `zeusupdate.py` (the contents were the same), the 15 corpora green on it; the full run is repeated.
+- 2026-12-29: the second full run, on `a2205e90e`: all green but getfile of WEGA: `ls -l` showed the times the host gave the files, equal only when the original and the candidate run in the same minute. The lines `host: touch` of the
+  branch `zeus33` taken over; green alone, also with an empty store. The full run once more.
