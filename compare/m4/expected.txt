@@ -125,9 +125,11 @@ step 0 m4: exit=1
 file 644 t.in as given
 == shift
 step 0 m4: exit=0
- 
- -- stderr
- m4: shift not yet implemented
+ b
+ b,c,d
+ <> <>
+ 3
+ x
 file 644 t.in as given
 == sinclude
 step 0 m4: exit=0
