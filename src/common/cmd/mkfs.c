@@ -178,7 +178,7 @@ f3:
 	filsys.s_n = f_n;
 	printf("m/n = %d %d\n", f_m, f_n);
 	if(filsys.s_isize >= filsys.s_fsize) {
-		printf("%ld/%ld: bad ratio\n", filsys.s_fsize, filsys.s_isize-2);
+		printf("%ld/%ld: bad ratio\n", filsys.s_fsize, (long)filsys.s_isize-2);
 		exit(1);
 	}
 	filsys.s_tfree = 0;
@@ -364,20 +364,30 @@ loop:
 		goto loop;
 
 	case '\0':
+	case EOF:
 		printf("EOF\n");
 		exit(1);
 
 	case ':':
-		while(getch() != '\n');
+		while((c = getch()) != '\n')
+			if(c == '\0' || c == EOF) {
+				printf("EOF\n");
+				exit(1);
+			}
 		goto loop;
 
 	}
 	i = 0;
 
 	do {
+		if(i >= sizeof string - 1) {
+			string[i] = '\0';
+			printf("%s...: too long\n", string);
+			exit(1);
+		}
 		string[i++] = c;
 		c = getch();
-	} while(c!=' '&&c!='\t'&&c!='\n'&&c!='\0');
+	} while(c!=' '&&c!='\t'&&c!='\n'&&c!='\0'&&c!=EOF);
 	string[i] = '\0';
 }
 

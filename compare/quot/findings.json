@@ -157,7 +157,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "getnmount of df with close(kfd) in front of the return; tests mp, not the result of calloc (as df; kept)",
+   "note": "getnmount of df with close(kfd) in front of the return",
    "symptoms": [
     "S-QUIRK"
    ],

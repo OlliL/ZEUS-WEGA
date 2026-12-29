@@ -104,3 +104,22 @@ host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_isize=200
 step: ncheck z.img
 expect: output contains 'ncheck: read error'
+
+== i-last
+# src: -i as the last argument, no number behind it (issue #279): the default list, an empty one here
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/checklist
+step: ncheck -a -i
+expect: exit 0
+
+== special-two
+# man: -s for two file systems: each has files of its own
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W mkdir z.img /d 755 0 0 500000000; python3 $W put z.img /su f 4755 0 0 500000000; python3 $W put z.img /n f 644 0 0 500000000
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format y.img 100 500000000; python3 $W put y.img /p f 644 0 0 500000000; python3 $W put y.img /q f 644 0 0 500000000; python3 $W put y.img /r f 4755 0 0 500000000
+step: ncheck -s z.img y.img
+step: ncheck y.img
+expect: exit 0
+expect: output contains '/su'

@@ -16,7 +16,7 @@ static char sccsid[] = "@[$]icheck.c\t1.2  03/11/83 14:31:42 - Zilog Inc";
 struct	filsys	sblock;
 struct	dinode	itab[INOPB*NI];
 daddr_t	iaddr[NADDR];
-daddr_t	blist[NB];
+daddr_t	blist[NB+1];
 char	*bmap;
 
 int	sflg;
@@ -29,7 +29,7 @@ ino_t	nrfile;
 ino_t	ndfile;
 ino_t	nbfile;
 ino_t	ncfile;
-
+ino_t	npfile;
 daddr_t	ndirect;
 daddr_t	nindir;
 daddr_t	niindir;
@@ -71,7 +71,7 @@ char *argv[];
 			continue;
 
 		case 'b':
-			for(i=0; i<NB; i++) {
+			for(i=0; i<NB && argc>1; i++) {
 				n = atol(argv[1]);
 				if(n == 0)
 					break;
@@ -84,6 +84,8 @@ char *argv[];
 
 		default:
 			printf("Bad flag\n");
+			nerror |= 04;
+			continue;
 		}
 		check(*argv);
 	}
@@ -117,6 +119,7 @@ char *file;
 	nrfile = 0;
 	ndfile = 0;
 	ncfile = 0;
+	npfile = 0;
 	nbfile = 0;
 
 	ndirect = 0;
@@ -186,15 +189,18 @@ char *file;
 		free(bmap);
 #endif
 
-	i = nrfile + ndfile + ncfile + nbfile;
+	i = nrfile + ndfile + ncfile + nbfile + npfile;
 #ifndef STANDALONE
-	printf("files %6u (r=%u,d=%u,b=%u,c=%u)\n",
+	printf("files %6u (r=%u,d=%u,b=%u,c=%u",
 		i, nrfile, ndfile, nbfile, ncfile);
 #else
-	printf("files %u (r=%u,d=%u,b=%u,c=%u)\n",
+	printf("files %u (r=%u,d=%u,b=%u,c=%u",
 		i, nrfile, ndfile, nbfile, ncfile);
 #endif
-	n = ndirect + nindir + niindir + niindir;
+	if(npfile)
+		printf(",p=%u", npfile);
+	printf(")\n");
+	n = ndirect + nindir + niindir + niiindir;
 #ifdef STANDALONE
 	printf("used %ld (i=%ld,ii=%ld,iii=%ld,d=%ld)\n",
 		n, nindir, niindir, niiindir, ndirect);
@@ -242,7 +248,8 @@ register struct dinode *ip;
 		ndfile++; else
 	if(i == IFREG)
 		nrfile++; else
-	if(i != IFIFO) {
+	if(i == IFIFO)
+		npfile++; else {
 		printf("bad file mode I=%u\n", ino);
 		return;
 	}

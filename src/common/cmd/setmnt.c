@@ -5,47 +5,41 @@ static char sccsid[] = "@[$]setmnt.c\t2.3  05/29/84 15:22:04 - Zilog Inc";
 #include <sys/filsys.h>
 #include <mnttab.h>
 #define NMOUNT 64
+#define LINE	80	/* two names of NAMSIZ characters and what stands between */
 struct mnttab mtab[NMOUNT], *mp;
 main()
 {
 
-	int	rec, i, setcount;
-	char	*cp,*cpfsys,inbuf[25];
+	int	rec, i, n, setcount;
+	char	*cp, inbuf[LINE], c;
 	time_t	date;
 
 	setcount = 0;
 	if ((rec = creat("/etc/mnttab",0644)) < 0) {
-		fprintf(stderr, "/etc/mnttab: cannot create");
+		fprintf(stderr, "/etc/mnttab: cannot create\n");
 		exit(1);
 	}
 	time(&date);
-	while(1) {
-		for(cp = inbuf;;cp++) {
-			if (read(0,cp,1) != 1) {
-				if (setcount > NMOUNT)	/* the original writes the bss behind the table for the lines beyond NMOUNT */
-					setcount = NMOUNT;
-				write(rec,&mtab, sizeof mtab[0] * setcount);
-				exit(0);
-			}
-			if (*cp == '\n') {
-				*cp = '\0';
-				break;
-			}
-		}
-		setcount++;
+	for(;;) {
+		/* a line; what is too long of it is left out */
+		i = 0;
+		while((n = read(0,&c,1)) == 1 && c != '\n')
+			if(i < LINE-1)
+				inbuf[i++] = c;
+		inbuf[i] = '\0';
+		if(n != 1)	/* a line without its newline is none */
+			break;
 		for(cp = inbuf; *cp && *cp != ' '; cp++);
-		*cp++ = '\0';
-		for(mp = mtab; mp <&mtab[NMOUNT]; mp++)  {
-			if(mp->mt_dev[0] == 0) {
-				strncpy(mp->mt_dev, inbuf, sizeof mp->mt_dev);
-				strncpy(mp->mt_filsys, cp, sizeof mp->mt_filsys);
-				mp->mt_time = date;
-				mp->mt_ro_flg = 0;
-				for(i = 0; i < 25; i++) {
-					inbuf[i] = '\0';
-				}
-				break;
-			}
-		}
+		if(*cp)
+			*cp++ = '\0';
+		if(inbuf[0] == '\0' || setcount >= NMOUNT)
+			continue;
+		mp = &mtab[setcount++];
+		strncpy(mp->mt_dev, inbuf, sizeof mp->mt_dev);
+		strncpy(mp->mt_filsys, cp, sizeof mp->mt_filsys);
+		mp->mt_time = date;
+		mp->mt_ro_flg = 0;
 	}
+	write(rec,mtab, sizeof mtab[0] * setcount);
+	exit(0);
 }

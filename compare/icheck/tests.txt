@@ -28,7 +28,7 @@ expect: exit 4
 expect: output contains 'cannot open nosuch'
 
 == bad-flag
-# src: an unknown flag: "Bad flag", then the flag is taken as a name (cannot open -x, exit 4)
+# src: an unknown flag: "Bad flag", exit 4
 -- case
 step: icheck -x
 expect: exit 4
@@ -85,4 +85,21 @@ expect: exit 0
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.5=50 s_free.6=50
 step: icheck -d z.img
+expect: exit 0
+
+== fifo
+# src pass1: a FIFO (/f is made one) is counted (issue #288)
+-- f
+hi
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000; python3 $WEGA_HOST/tools/wegafs.py put z.img /g f 644 0 0 500000000; python3 $WEGA_HOST/tools/wegafs.py put z.img /f f 644 0 0 500000000
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 3 * 64); f.write(bytes([0x11, 0xa4])); f.seek(1024 + 3 * 64 + 8); f.write(bytes(43))"
+step: icheck z.img
+expect: exit 0
+expect: output contains ',p=1)'
+
+== b-last
+# src: -b as the last argument
+-- case
+step: icheck -b
 expect: exit 0

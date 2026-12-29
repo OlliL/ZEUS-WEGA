@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | The local n of the signal loop is unused (WEGA catches only SIGINT, and only when it is not ignored). |
-| check | 0x02a0 | Sets the global nblks (guessed name) to 0 beside filsize, never reads it. The free inode count check of the superblock is gone; the free block count check is an empty if body (the compare stays in the code). the two counts of the super block are checked (1.10 of ZEUS 3.21; issues #284, #285). |
+| check | 0x02a0 | The free inode count check of the superblock is gone; the free block count check is an empty if body (the compare stays in the code). the two counts of the super block are checked (1.10 of ZEUS 3.21; issues #284, #285). |
 | sizechk | 0x1e8c | WEGA dropped the block count (POSSIBLE FILE SIZE ERROR) and its locals; only DIRECTORY MISALIGNED is left. |
 
 ## Differences from the base

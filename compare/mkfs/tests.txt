@@ -243,3 +243,42 @@ $
 step: mkfs z.img p
 expect: exit 1
 expect: output contains 'ilist too small'
+
+== proto-ends
+# src (getstr): a prototype file that ends early, in a comment too (issue #282)
+-- p
+/dev/null
+300 64
+d--755 3 1
+f1 ---644 3
+-- q
+/dev/null
+: no end
+-- case
+host: printf ': a comment' >> q
+step: mkfs z.img p
+step: mkfs z.img q
+expect: exit 1
+expect: output contains 'EOF'
+
+== proto-long-name
+# src (getstr): a name of more than 49 characters
+-- p
+/dev/null
+300 64
+d--755 3 1
+a_name_of_more_than_forty_nine_characters_in_the_prototype_file ---644 3 1 /dev/null
+$
+-- case
+step: mkfs z.img p
+expect: exit 1
+expect: output contains 'too long'
+
+== counts
+# the counts of the free blocks and i-nodes are right for fsck
+-- case
+machine: device z image:z.img
+step: mkfs z.img 400
+expect: exit 0
+step: /etc/fsck -n /dev/z
+host: python3 $WEGA_HOST/tools/wegafs.py info z.img
