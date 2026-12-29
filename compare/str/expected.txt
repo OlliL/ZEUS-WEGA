@@ -13,7 +13,7 @@ file 666 /usr/lib/problems/seqno
 file 666 /usr/lib/problems/strfile empty
 == bang (wega)
 host 0: exit=0
-step 1 str: exit=14
+step 1 str: exit=0
  Would you like a copy of this trouble
  report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
  User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
@@ -59,7 +59,7 @@ file 666 /usr/lib/problems/strfile
  open::2:Titel !:1/5/89 540:prog:suggestion:no one:schedule review
 == bang (zeus)
 host 0: exit=0
-step 1 str: exit=14
+step 1 str: exit=0
  Would you like a copy of this trouble
  report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
  User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
@@ -119,7 +119,7 @@ file 666 /usr/lib/problems/seqno
 file 666 /usr/lib/problems/strfile empty
 == empty (wega)
 host 0: exit=0
-step 1 str: exit=14
+step 1 str: exit=0
  Would you like a copy of this trouble
  report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
  User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
@@ -164,7 +164,7 @@ file 666 /usr/lib/problems/strfile
  open::2:Absturz beim Start:1/5/89 540:cc:suggestion:no one:schedule review
 == empty (zeus)
 host 0: exit=0
-step 1 str: exit=14
+step 1 str: exit=0
  Would you like a copy of this trouble
  report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
  User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
@@ -207,9 +207,21 @@ file 666 /usr/lib/problems/seqno
  2     
 file 666 /usr/lib/problems/strfile
  open::2:Absturz beim Start:1/5/89 240:cc:suggestion:no one:schedule review
+== input-ends
+host 0: exit=0
+step 1 str: exit=1
+ Would you like a copy of this trouble
+ report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
+ User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) -- stderr
+ end of the input: no report
+file 644 in as given
+--- the tree (layer) ---
+file 666 /usr/lib/problems/seqno
+ 0001
+file 666 /usr/lib/problems/strfile empty
 == list (wega)
 host 0: exit=0
-step 1 str: exit=243
+step 1 str: exit=0
  Would you like a copy of this trouble
  report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
  User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
@@ -259,7 +271,7 @@ file 640 /usr/spool/queuer/logfile
  01/05/89 05:40 24051 060 nq: system configuration file status unknown (Fatal)
 == list (zeus)
 host 0: exit=0
-step 1 str: exit=243
+step 1 str: exit=0
  Would you like a copy of this trouble
  report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
  User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
@@ -363,7 +375,7 @@ file 666 /usr/lib/problems/seqno
 file 666 /usr/lib/problems/strfile empty
 == submit (wega)
 host 0: exit=0
-step 1 str: exit=14
+step 1 str: exit=0
  Would you like a copy of this trouble
  report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
  User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )
@@ -411,7 +423,7 @@ file 666 /usr/lib/problems/strfile
  open::2:Absturz beim Start:1/5/89 540:cc:major:no one:schedule review
 == submit (zeus)
 host 0: exit=0
-step 1 str: exit=14
+step 1 str: exit=0
  Would you like a copy of this trouble
  report sent to you via mail(1)? (y/anything) 		ZEUS Software Trouble Report.
  User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )

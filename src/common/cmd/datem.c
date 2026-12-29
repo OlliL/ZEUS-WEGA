@@ -24,7 +24,7 @@ timeout()
 
 main()
 {
-	int ok;
+	int ok, ends = 0;
 	char line[512];
 	long now;
 	struct tm *tm;
@@ -36,7 +36,7 @@ main()
 	ok = 0;
 	time(&now);
 	tm = localtime(&now);
-	sprintf(&dbuf[8], "%02d", tm->tm_year);
+	year = tm->tm_year;
 	sprintf(&dbuf[0], "%02d", tm->tm_mon + 1);
 	sprintf(&dbuf[2], "%02d", tm->tm_mday);
 	s = ctime(&now);
@@ -46,28 +46,40 @@ main()
 	while (!ok) {
 		printf("Enter Date (MM/DD/YY or <cr>): ");
 		if (gets(line) == NULL) {
+			if (++ends > 20) {	/* not a terminal, or it is gone */
+				printf("\nNo input\n");
+				exit(1);
+			}
 			clearerr(stdin);
 			continue;
 		}
-		alarm(0);
+		ends = 0;
 		if (line[0] == 0)
 			break;
+		alarm(120);
 		ok = date(line);
 	}
 	ok = 0;
 	while (!ok) {
 		printf("Enter Time (HH:MM): ");
 		if (gets(line) == NULL) {
+			if (++ends > 20) {	/* not a terminal, or it is gone */
+				printf("\nNo input\n");
+				exit(1);
+			}
 			clearerr(stdin);
 			continue;
 		}
+		ends = 0;
+		alarm(120);
 		if (line[0] == 0) {
 			printf("A time must be specified!  Try again\n\n");
 			continue;
 		}
 		ok = tim(line);
 	}
-	sprintf(&dbuf[8], "%2d", year);
+	alarm(0);
+	sprintf(&dbuf[8], "%02d", year);
 	execl("/bin/date", "/bin/date", dbuf, 0);
 	perror("date");
 	exit(0);

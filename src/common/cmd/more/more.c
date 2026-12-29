@@ -25,6 +25,7 @@ static char sccsid[] = "@[$]more.c	1.15 05/28/84 10:20:23 - Zilog Inc";
 #include <sys/dir.h>
 #include <sys/stat.h>
 #include <fcntl.h>
+#include <s.out.h>
 #include <local/uparm.h>
 
 /* Help file will eventually go in libpath(more.help) on all systems */
@@ -301,17 +302,17 @@ int *clearfirst;
 
     /* Try to see whether it is an ASCII file */
 
-    switch ((c | *f->_ptr << 8) & 0177777) {
-    case 0x505:
-    case 0x507:
-    case 0x511:
-    case 0x605:
-    case 0x607:
-    case 0x611:
-    case 0x705:
-    case 0x707:
-    case 0x711:
-    case 0177545:
+    switch ((c & 0377) << 8 | (*f->_ptr & 0377)) {
+    case X_MAGIC1:
+    case X_MAGIC3:
+    case X_MAGIC4:
+    case S_MAGIC1:
+    case S_MAGIC3:
+    case S_MAGIC4:
+    case N_MAGIC1:
+    case N_MAGIC3:
+    case N_MAGIC4:
+    case 0177545:	/* an archive */
 	printf("\n******** %s: Not a text file ********\n\n", fs);
 	fclose (f);
 	return (NULL);
@@ -653,9 +654,11 @@ int *length;
 		    promptlen = 0;
 		}
 		else {
-		    for (--p; column & 7 && p < &Line[LINSIZ - 1]; column++) {
+		    --p;
+		    do {
 			*p++ = ' ';
-		    }
+			column++;
+		    } while (column & 7 && p < &Line[LINSIZ - 1]);
 		    if (column >= promptlen) promptlen = 0;
 		}
 	    }
@@ -1106,7 +1109,7 @@ register int n;
 	line1 = Ftell (file);
 	rdline (file);
 	lncount++;
-	if ((rv = re_exec (Line)) == 1)
+	if ((rv = re_exec (Line)) == 1) {
 		if (--n == 0) {
 		    if (lncount > 3 || (lncount > 1 && no_intty))
 			pr ("\n...skipping\n");
@@ -1121,6 +1124,7 @@ register int n;
 		    }
 		    break;
 		}
+	}
 	else if (rv == -1)
 	    error ("Regular expression botch");
     }

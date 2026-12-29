@@ -24,25 +24,26 @@ char **argv;
 	if (argc < 2) {
 		printf("When do you have to leave? ");
 		fflush(stdout);
-		buff[read(0,buff,sizeof buff)] = 0;
+		if (read(0,buff,sizeof buff - 1) <= 0)
+			exit(0);
 	} else {
-		strcpy(buff,argv[1]);
+		strncpy(buff,argv[1],sizeof buff - 1);
 	}
 
 	if (buff[0] == '\n')
 		exit(0);
+	/* nobody logged in: getlogin gives 0, the original copies what lies at the address 0 (issue #636) */
+	if (getlogin())
+		strcpy(origlogin,getlogin());
+
 	if (buff[0] == '+') {
 		diff = atoi(buff+1);
 		doalarm(diff);
 	}
 	if (buff[0] < '0' || buff[0] > '9') {
-		printf("usage: %s [hhmm]\n",argv[0]);
+		printf("usage: %s [hhmm | +minutes]\n",argv[0]);
 		exit(1);
 	}
-	/* nobody logged in: getlogin gives 0, the original copies what lies at the address 0 (issue #636) */
-	if (getlogin())
-		strcpy(origlogin,getlogin());
-
 	tod = atoi(buff);
 	hours = tod / 100;
 	if (hours > 12)
@@ -52,7 +53,7 @@ char **argv;
 	minutes = tod % 100;
 
 	if (hours < 0 || hours > 12 || minutes < 0 || minutes > 59) {
-		printf("usage: %s [hhmm]\n",argv[0]);
+		printf("usage: %s [hhmm | +minutes]\n",argv[0]);
 		exit(1);
 	}
 
@@ -75,8 +76,8 @@ long nmins;
 {
 	char *msg1, *msg2, *msg3, *msg4;
 	register int i;
-	int slp1, slp2, slp3, slp4;
-	int seconds, gseconds;
+	long slp1, slp2, slp3, slp4;
+	long seconds, gseconds;
 	long daytime;
 
 	seconds = 60 * nmins;
@@ -127,7 +128,7 @@ long nmins;
 }
 
 bother(slp,msg)
-int slp;
+long slp;
 char *msg;
 {
 
@@ -140,7 +141,7 @@ char *msg;
  * delay is like sleep but does it in 100 sec pieces and
  * knows what zero means.
  */
-delay(secs) int secs; {
+delay(secs) long secs; {
 	int n;
 
 	while(secs>0) {

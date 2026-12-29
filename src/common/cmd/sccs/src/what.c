@@ -13,6 +13,7 @@ int argc;
 register char **argv;
 {
 	register int i;
+	int status = 0;
 	register FILE *iop;
 
 	if (argc < 2)
@@ -20,12 +21,13 @@ register char **argv;
 	else
 		for (i = 1; i < argc; i++) {
 			if ((iop = fopen(argv[i],"r")) == NULL)
-				fprintf(stderr,"can't open %s (26)\n",argv[i]);
+				fprintf(stderr,"can't open %s\n",argv[i]), status = 1;
 			else {
 				printf("%s:\n",argv[i]);
 				dowhat(iop);
 			}
 		}
+	exit(status);
 }
 
 

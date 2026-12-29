@@ -175,8 +175,8 @@ char *s;struct bann *bufp;
 	banset(blank,bufp);
 
 	while((c= *s++)!=0){
-	  if((s-p)>chpln)return(s-p);
-	  q=ctbl[c];
+	  if((s-p)>chpln)return;
+	  q=ctbl[c&0200?0:c];	/* no picture for a character with the eighth bit */
 	  banfil(q,r);
 	  r += pospch;
 	}

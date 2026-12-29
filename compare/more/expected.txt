@@ -7430,7 +7430,7 @@ host 0: exit=0
 step 1 more: exit=0
 ~line 1\x0d
 ~line 2\x0d
-~<S>--More--(1%)<s>\x0d<E>/\\(a\x0d\x0d<E><S>unmatched \\(<s>\x0d<E>/a\\)\x0d\x0d<E><S>unmatched \\)<s>\x0d<E>/[abc\x0d\x0d<E><S>missing ]<s>\x0d<E>/\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\x0d\x0d<E><S>too many \\(\\) pairs<s>\x0d<E>/\\1\x0d\x0d<E><S>Pattern not found<s>\x0d<E>/\\1*\x0d\x0d<E><S>Pattern not found<s>\x0d<E>/[ -~][ -~][ -~][ -~][ -~][ -~]\x0d\x0d<E><S>Regular expression too long<s>\x0d<E>/\\(a\\)\\2\x0d\x0d<E><S>Pattern not found<s>\x0d<E>/[^\x0d\x0d<E><S>missing ]<s>\x0d<E>/a\\(b\\)*\x0d\x0d<E><S>Pattern not found<s>\x0d<E>
+~<S>--More--(1%)<s>\x0d<E>/\\(a\x0d\x0d<E><S>unmatched \\(<s>\x0d<E>/a\\)\x0d\x0d<E><S>unmatched \\)<s>\x0d<E>/[abc\x0d\x0d<E><S>missing ]<s>\x0d<E>/\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\\(a\\)\x0d\x0d<E><S>too many \\(\\) pairs<s>\x0d<E>/\\1\x0d\x0d<E><S>Regular expression botch<s>\x0d<E>/\\1*\x0d\x0d<E><S>Regular expression botch<s>\x0d<E>/[ -~][ -~][ -~][ -~][ -~][ -~]\x0d\x0d<E><S>Regular expression too long<s>\x0d<E>/\\(a\\)\\2\x0d\x0d<E><S>Pattern not found<s>\x0d<E>/[^\x0d\x0d<E><S>missing ]<s>\x0d<E>/a\\(b\\)*\x0d\x0d<E><S>Pattern not found<s>\x0d<E>
 \ no newline
 file 644 a
  line 1
@@ -9404,7 +9404,7 @@ step 1 sh: exit=0
 ~one\x0d
 ~	tab\x0d
 ~<S>--More--(14%)<s>\x0da       b    \x0d
-~<S>--More--(20%)<s>\x0dc            \x0d
+~<S>--More--(20%)<s>\x0d                c\x0d
 ~<S>--More--(26%)<s>\x0dfive         \x0d
 ~<S>--More--(34%)<s>\x0dsix          \x0d
 ~<S>--More--(41%)<s>\x0d        x    \x0d

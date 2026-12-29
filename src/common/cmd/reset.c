@@ -10,8 +10,10 @@ main()
 {
 	struct termio buf;
 
-	ioctl(2, TCGETA, &buf);
-
+	if (ioctl(2, TCGETA, &buf) == -1) {
+		perror("reset");
+		exit(1);
+	}
 	buf.c_cc[VERASE] = CERASE;
 	buf.c_cc[VKILL] = CKILL;
 	buf.c_cc[VQUIT] = CQUIT;
@@ -25,4 +27,5 @@ main()
 	buf.c_lflag = ISIG | ICANON | ECHO | ECHOE | ECHOK | ECHONL;
 
 	ioctl(2, TCSETA, &buf);
+	exit(0);
 }

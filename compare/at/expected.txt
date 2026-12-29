@@ -132,13 +132,23 @@ file 440 /usr/spool/at/89.004.2300.00
  setenv HOME '/'
  setenv TZ 'PST8PDT'
  echo hello
-== illegal-day (wega)
+== illegal-day
+step 0 at: exit=1
+ -- stderr
+ at: illegal day
+step 1 at: exit=1
+ -- stderr
+ at: illegal day
+file 644 job as given
+== march-leap (wega)
 step 0 at: exit=0
-host 1: exit=0
- 89.039.1000.00
+step 1 at: exit=0
+host 2: exit=0
+ 88.059
+ 88.060
 file 644 job as given
 --- the tree (layer) ---
-file 440 /usr/spool/at/89.039.1000.00
+file 440 /usr/spool/at/88.059.1000.00
  cd CASEDIR
  PATH='/bin:/usr/bin'
  export PATH
@@ -147,13 +157,16 @@ file 440 /usr/spool/at/89.039.1000.00
  TZ='EST5EDT'
  export TZ
  x
-== illegal-day (zeus)
+file 440 /usr/spool/at/88.060.1000.00 as /usr/spool/at/88.059.1000.00
+== march-leap (zeus)
 step 0 at: exit=0
-host 1: exit=0
- 89.039.1000.00
+step 1 at: exit=0
+host 2: exit=0
+ 88.059
+ 88.060
 file 644 job as given
 --- the tree (layer) ---
-file 440 /usr/spool/at/89.039.1000.00
+file 440 /usr/spool/at/88.059.1000.00
  cd CASEDIR
  PATH='/bin:/usr/bin'
  export PATH
@@ -162,6 +175,7 @@ file 440 /usr/spool/at/89.039.1000.00
  TZ='PST8PDT'
  export TZ
  x
+file 440 /usr/spool/at/88.060.1000.00 as /usr/spool/at/88.059.1000.00
 == mode (wega)
 step 0 at: exit=0
 host 1: exit=0
@@ -226,6 +240,52 @@ file 440 /usr/spool/at/89.033.2300.00
 step 0 at: exit=1
  -- stderr
  at: cannot open input: nosuch
+== quote (wega)
+step 0 at: exit=0
+step 1 at: exit=0
+host 2: exit=0
+ Q='it'\''s!'
+ export Q
+ Q='it'\''s!'
+ export Q
+file 644 env.csh as given
+file 644 env.sh as given
+--- the tree (layer) ---
+file 440 /usr/spool/at/89.004.1000.00
+ cd CASEDIR
+ PATH='/bin:/usr/bin'
+ export PATH
+ HOME='/'
+ export HOME
+ TZ='EST5EDT'
+ export TZ
+ Q='it'\''s!'
+ export Q
+ echo hello
+file 440 /usr/spool/at/89.004.1000.53 as /usr/spool/at/89.004.1000.00
+== quote (zeus)
+step 0 at: exit=0
+step 1 at: exit=0
+host 2: exit=0
+ Q='it'\''s!'
+ export Q
+ Q='it'\''s!'
+ export Q
+file 644 env.csh as given
+file 644 env.sh as given
+--- the tree (layer) ---
+file 440 /usr/spool/at/89.004.1000.00
+ cd CASEDIR
+ PATH='/bin:/usr/bin'
+ export PATH
+ HOME='/'
+ export HOME
+ TZ='PST8PDT'
+ export TZ
+ Q='it'\''s!'
+ export Q
+ echo hello
+file 440 /usr/spool/at/89.004.1000.53 as /usr/spool/at/89.004.1000.00
 == sh-script (wega)
 step 0 at: exit=0
 host 1: exit=0

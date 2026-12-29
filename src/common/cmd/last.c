@@ -60,6 +60,10 @@ main(ac, av)
 			continue;
 		}
 		if (!strcmp(argv[i], "-f")) {
+			if (i + 1 >= argc) {
+				fprintf(stderr, "usage: last [-f file] [name ...] [tty ...]\n");
+				exit(1);
+			}
 			fflag++;
 			continue;
 		}
@@ -77,8 +81,14 @@ main(ac, av)
 			perror("/usr/adm/wtmp");
 			exit(1);
 		}
-	} else
-		argc -= 2;
+	} else {
+		for (i = k = 0; i < argc; i++)	/* the names, without -f file */
+			if (!strcmp(argv[i], "-f"))
+				i++;
+			else
+				argv[k++] = argv[i];
+		argc = k;
+	}
 	fstat(wtmp, &stb);
 	bl = (stb.st_size + sizeof (buf)-1) / sizeof (buf);
 	if (signal(SIGINT, SIG_IGN) != SIG_IGN) {
@@ -90,6 +100,7 @@ main(ac, av)
 		bp = &buf[read(wtmp, buf, sizeof (buf)) / sizeof(buf[0]) - 1];
 		for ( ; bp >= buf; bp--) {
 			print = want(bp);
+			otime = 0;
 			if (print) {
 				ct = ctime(&bp->ut_time);
 				printf("%-*.*s  %-*.*s  %10.10s %5.5s ",

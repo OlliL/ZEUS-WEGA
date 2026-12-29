@@ -93,3 +93,10 @@ expect: output contains 'nosuch'
 -- case
 step: strings a b
 expect: output is 'first file\nsecond file\n'
+
+== separate-data
+# man: of an object only the initialized data are searched: with separate I&D that of the segment 1 (issue #414)
+-- case
+host: python3 -c "import struct,sys; c=b'textstring' + bytes(6); d=b'datastring' + bytes(6); sys.stdout.buffer.write(struct.pack('>HLLHHLHHH', 0xe711, 32, 0, 32, 0, 0, 0, 0, 0) + struct.pack('>LHHHHL', 0, 16, 0, 0, 0, 0) + struct.pack('>LHHHHL', 0, 0, 16, 0, 0, 0) + c + d)" > p
+step: strings p
+expect: output is 'datastring\n'

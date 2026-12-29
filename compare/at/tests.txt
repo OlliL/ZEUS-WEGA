@@ -114,12 +114,15 @@ step: at 1000 ju 3 job
 expect: output contains 'at: ambiguous month'
 
 == illegal-day
-# src: day 40 of january is taken (no message: the test of the day does not fire here)
+# src: a day the month does not have
 -- job
 x
 -- case
 step: at 1000 jan 40 job
-host: ls $Z8K_OVERLAY/usr/spool/at
+expect: output contains 'illegal day'
+expect: exit 1
+step: at 1000 feb 29 job
+expect: exit 1
 
 == no-input
 # src: a file that cannot be opened
@@ -127,3 +130,29 @@ host: ls $Z8K_OVERLAY/usr/spool/at
 step: at 1000 nosuch
 expect: output contains 'at: cannot open input: nosuch'
 expect: exit 1
+
+== quote
+# src: a ' in a value of the environment is written so that the shell reads it back, a ! as well for csh
+-- env.sh
+echo hello
+-- env.csh
+# csh
+echo hello
+-- case
+env: Q=it's!
+step: at 1000 env.sh
+step: at 1000 env.csh
+host: grep -h "Q" $Z8K_OVERLAY/usr/spool/at/*
+expect: output contains "Q='it'\''s!'"
+
+== march-leap
+# src: 1988 is a leap year: march 1 is the day 60 (counted from 0), february 29 the day 59
+-- job
+x
+-- case
+machine: time 570000000
+step: at 1000 mar 1 job
+step: at 1000 feb 29 job
+host: ls $Z8K_OVERLAY/usr/spool/at | cut -c1-6
+expect: output contains '88.059'
+expect: output contains '88.060'

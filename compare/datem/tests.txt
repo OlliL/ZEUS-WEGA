@@ -36,7 +36,7 @@ expect: exit 0
 expect: output contains '0104090586'
 
 == time-only
-# man: an empty date keeps the date of the clock; src: the year is the global year, never set then: "%2d" of 0 gives " 0" (a quirk: /bin/date gets MMDD1030 0)
+# man: an empty date keeps the date of the clock, the year too (issue #289)
 -- in
 
 10:30
@@ -45,7 +45,7 @@ host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/b
 step: datem
 stdin: in
 expect: exit 0
-expect: output contains '1030 0'
+expect: output contains '103083'
 
 == bad-format
 # src: not three fields: "Invalid date, format is MM/DD/YY; Try again", asked again

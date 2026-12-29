@@ -51,4 +51,5 @@ int argc;
 		fputs(un->version,stdout);
 	}
 	putchar('\n');
+	exit(0);
 }

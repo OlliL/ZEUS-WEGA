@@ -1,21 +1,21 @@
 == cannot-open-1
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
  -- stderr
  sdiff: Cannot open: nosuch
 file 644 b.in as given
 == cannot-open-2
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
  -- stderr
  sdiff: Cannot open: nosuch
 file 644 t.in as given
 == changed
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a                                                                  a
  b                                                               |  c
 file 644 b.in as given
 file 644 t.in as given
 == commands
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
 ~1                               1\x0d
 ~left a                       |  right a\x0d
 ~%x\x0d
@@ -64,7 +64,7 @@ step 0 sdiff: exit=undefined
 ~9\x0d
 ~q\x0d
 ~7                               7\x0d
-step 1 cat: exit=undefined
+step 1 cat: exit=0
 ~1\x0d
 ~left a\x0d
 ~2\x0d
@@ -98,7 +98,7 @@ file 644 out
  7
 file 644 t.in as given
 == commands-signs
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
 ~2c2\x0d
 ~left a                                                          |  right a\x0d
 ~%e <\x0d
@@ -116,7 +116,7 @@ step 0 sdiff: exit=undefined
 ~w\x0d
 ~15\x0d
 ~q\x0d
-step 1 cat: exit=undefined
+step 1 cat: exit=0
 ~1\x0d
 ~left a\x0d
 ~2\x0d
@@ -136,114 +136,112 @@ file 644 out
  right c
 file 644 t.in as given
 == directory
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  one                                                                one
  three                                                           |  two
-step 1 sdiff: exit=undefined
+step 1 sdiff: exit=0
  one                                                                one
  two                                                             |  three
-step 2 sdiff: exit=undefined
+step 2 sdiff: exit=0
  one                                                                one
  two                                                             |  three
-step 3 sdiff: exit=undefined
+step 3 sdiff: exit=0
  one                                                                one
  three                                                              three
 d 755 d
 file 644 t.in as given
 file 644 d/t.in as given
 == errors
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
  -- stderr
  sdiff: Cannot open temp file /tmp/sdiffr00100
-step 1 sdiff: exit=undefined
+step 1 sdiff: exit=0
  b                                                               <  
 file 644 b.in as given
 file 644 t.in as given
 == errors-output
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
  -- stderr
  sdiff: Cannot open output nodir/out
-step 1 sh: exit=undefined
+step 1 sh: exit=0
  /tmp/sdiff* not found
 file 644 b.in as given
 file 644 t.in as given
 == errors-temp
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
  -- stderr
  sdiff: Cannot open temp /tmp/sdiffl00100
-step 1 sdiff: exit=undefined
+step 1 sdiff: exit=1
  -- stderr
  sdiff: Cannot open temp /tmp/sdiff00100
 file 644 b.in as given
 file 644 t.in as given
 == identical
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a                                                                  a
  b                                                                  b
 file 644 b.in as given
 file 644 t.in as given
 == illegal-argument
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
  -- stderr
  sdiff: Illegal argument: x
 file 644 b.in as given
 file 644 t.in as given
 == interrupt
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
 ~a                                                               |  b\x0d
  %
 \ no newline
-step 1 sh: exit=undefined
+step 1 sh: exit=0
 ~/tmp/sdiff* not found\x0d
 file 644 b.in as given
 file 644 out empty
 file 644 t.in as given
 == interrupt-signal
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
 ~a                                                               |  b\x0d
  %
 \ no newline
-step 1 sh: exit=undefined
+step 1 sh: exit=0
 ~/tmp/sdiff* not found\x0d
 file 644 b.in as given
 file 644 out empty
 file 644 t.in as given
 == left-only
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a                                                                  a
  b                                                               <  
  c                                                                  c
 file 644 b.in as given
 file 644 t.in as given
 == leftside
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a
  b                                                               |  c
 file 644 b.in as given
 file 644 t.in as given
 == long-lines
 host 0: exit=0
-step 1 sdiff: exit=undefined
+step 1 sdiff: exit=0
  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  |  b
- -- stderr
- cmd not found
 file 644 a
 ~\{x*197}1z1
 file 644 b
  b
 == output-left
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a                                                               |  b
  %
 \ no newline
-step 1 cat: exit=undefined
+step 1 cat: exit=0
  a
 file 644 b.in as given
 file 644 cmds as given
 file 644 out as t.in given
 file 644 t.in as given
 == output-quit
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a                                                               |  b
  %
 \ no newline
@@ -252,18 +250,18 @@ file 644 cmds as given
 file 644 out empty
 file 644 t.in as given
 == output-right
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a                                                               |  b
  %
 \ no newline
-step 1 cat: exit=undefined
+step 1 cat: exit=0
  b
 file 644 b.in as given
 file 644 cmds as given
 file 644 out as b.in given
 file 644 t.in as given
 == ranges
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  1                     1
  a                  |  A
  b                  <  
@@ -279,7 +277,7 @@ step 0 sdiff: exit=undefined
                     >  m
                     >  n
  5                     5
-step 1 sdiff: exit=undefined
+step 1 sdiff: exit=0
  2,4c2
  a                  |  A
  b                  <  
@@ -297,71 +295,71 @@ step 1 sdiff: exit=undefined
 file 644 b.in as given
 file 644 t.in as given
 == right-only
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a                                                                  a
                                                                  >  b
  c                                                                  c
 file 644 b.in as given
 file 644 t.in as given
 == silent
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  2c2
  b                                                               |  c
 file 644 b.in as given
 file 644 t.in as given
 == stdin
-step 0 sdiff: exit=undefined
- -- stderr
- sdiff: Illegal argument: 
-step 1 sdiff: exit=undefined
+step 0 sdiff: exit=0
+ one                                                                one
+ two                                                             |  three
+step 1 sdiff: exit=0
  one                                                                one
  three                                                           |  two
 file 644 b.in as given
 file 644 t.in as given
 == tabs
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a	b                                                       |  x	y
 file 644 b.in as given
 file 644 t.in as given
 == usage
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
  -- stderr
  Usage: sdiff [-l] [-s] [-o output] [-w #] file1 file2
 file 644 t.in as given
 == width
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  alpha              |  beta
 file 644 b.in as given
 file 644 t.in as given
 == widths
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=0
  a line that is lo  |  another li
  	tab	t  |  	tab	t
  same	with	t     same	w
                     >  last
-step 1 sdiff: exit=undefined
+step 1 sdiff: exit=0
  a line that is longer than the half of the output line                                             |  another line that is longer than the half of the output
  	tab	tab	tab	tab                                                                |  	tab	tab
  same	with	tabs	in	it	and more text                                                 same	with	tabs	in	it	and more text
 ~                                                                                                \x00  >  last
-step 2 sdiff: exit=undefined
+step 2 sdiff: exit=0
  1,2c1,2
  a line that   |  another li
  	tab   |  	tab
  3a4
                >  last
-step 3 sdiff: exit=undefined
+step 3 sdiff: exit=0
  a line that   |  another li
  	tab   |  	tab
  same	with
                >  last
-step 4 sdiff: exit=undefined
+step 4 sdiff: exit=1
  -- stderr
  Usage: sdiff [-l] [-s] [-o output] [-w #] file1 file2
 file 644 b.in as given
 file 644 t.in as given
 == wrong-width
-step 0 sdiff: exit=undefined
+step 0 sdiff: exit=1
  -- stderr
  sdiff: Wrong line length 3
 file 644 b.in as given

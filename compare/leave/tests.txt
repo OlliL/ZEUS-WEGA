@@ -10,7 +10,7 @@ step: leave -5
 step: leave 2500
 
 == empty
-# the question, answered by return
+# the end of the input: nothing to do
 -- i
 
 -- case
@@ -67,7 +67,7 @@ step: leave 600
 expect: output contains 'already passed'
 
 == plus
-# +N, minutes from now: the name of the user is not taken yet, the child ends without a call (issue #635)
+# +N, minutes from now; the child ends when the user is gone (issue #635)
 -- u
 console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000
 -- case
@@ -76,5 +76,6 @@ machine: pids
 machine: time 605545021
 machine: pace 60
 step: cp u /etc/utmp
-step: sh -c 'leave +1 ; sleep 150'
+step: sh -c 'leave +1 ; sleep 100 ; cp /dev/null /etc/utmp ; sleep 60'
+expect: output contains 'Time to leave!'
 expect: output contains 'Alarm set for'

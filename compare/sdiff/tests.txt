@@ -271,7 +271,7 @@ step: sh -c 'ls /tmp/sdiff*'
 expect: output contains '/tmp/sdiff* not found'
 
 == stdin
-# src filename: - is the standard input, but as the second file only: as the first one it is taken for an option without a letter
+# src filename: - is the standard input, as the first and as the second file (issue #380)
 one
 two
 -- b.in
@@ -317,7 +317,7 @@ step: sdiff -l -w30 t.in b.in
 step: sdiff -w
 
 == long-lines
-# src main: a line of diff above 200 characters: the rest is taken for a command
+# src main: a line of diff above 200 characters: its rest is no command (issue #380)
 -- case
 machine: use base
 host: (printf '%0197d' 0 | tr 0 x; echo 1z1) > a; echo b > b
