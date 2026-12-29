@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `6d374c25a`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `8e2ba54a0`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -383,6 +383,8 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
+- **crash**: a last line without a newline ([#675](https://github.com/OlliL/ZEUS-WEGA/issues/675)) and a word in place of an address ([#677](https://github.com/OlliL/ZEUS-WEGA/issues/677)) do no harm. `file` shows `ndelay` for that flag ([#673](https://github.com/OlliL/ZEUS-WEGA/issues/673)). The limits of a segment are those of the hardware ([#674](https://github.com/OlliL/ZEUS-WEGA/issues/674)).
+- **crash**: long names are shown whole, and their ends are no longer taken for symbols ([#669](https://github.com/OlliL/ZEUS-WEGA/issues/669), [#673](https://github.com/OlliL/ZEUS-WEGA/issues/673)). Slots behind the end of a table are out of range ([#670](https://github.com/OlliL/ZEUS-WEGA/issues/670)). `od` and `pd` show the right addresses before long values ([#671](https://github.com/OlliL/ZEUS-WEGA/issues/671)). A name list with relocation is read ([#672](https://github.com/OlliL/ZEUS-WEGA/issues/672)).
 - **crash**: `buf` no longer shows "write" for buffers marked "delwri" ([#676](https://github.com/OlliL/ZEUS-WEGA/issues/676)).
 - **dump**: the entry in `/etc/ddate` is replaced, the one of another file system behind it is no longer lost, which made the next incremental dump begin at a wrong date ([#852](https://github.com/OlliL/ZEUS-WEGA/issues/852)). The density given with `d` counts in the estimate ([#648](https://github.com/OlliL/ZEUS-WEGA/issues/648)); a blocking factor that is not 1 to 20 is refused ([#649](https://github.com/OlliL/ZEUS-WEGA/issues/649)). The name of another drive for the next tape may be longer than the first ([#650](https://github.com/OlliL/ZEUS-WEGA/issues/650)). A full file system is noticed when the dump goes into a file, and the estimate for a new file no longer speaks of tapes ([#852](https://github.com/OlliL/ZEUS-WEGA/issues/852)).
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
