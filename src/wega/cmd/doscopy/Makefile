@@ -1,7 +1,7 @@
-# 1.1 is the version on WEGA 3.1
+# 1.3 is the version built, with the corrections of ZEUS/WEGA 3.3; WEGA 3.1 had 1.1
 SHELL = /bin/sh
 
-DOSCOPY_VERSION = 1.1
+DOSCOPY_VERSION = 1.3
 PREFIX = /
 
 all:

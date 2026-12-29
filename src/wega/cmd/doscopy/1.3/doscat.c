@@ -47,14 +47,18 @@ register char **argv;
 	exit(1);
  }
  while (argc-- > 0) {
- 	if (dosplit(*++argv,upath,dpath) < 0) {
+ 	if ((res=dosplit(*++argv,upath,dpath)) < 0) {
 		status = 2;
 		continue;
 	}
+	if (res == 2) {
+		if ((res=dosrun("/bin/cat",*argv,(char *)0)) != 0)
+			status = res;
+		continue;
+	}
 	if (*dpath == '\0') {
-		strcpy(dpath, "/bin/cat ");
-		strcat(dpath, upath);
-		status = system(dpath);
+		fprintf(stderr,"%s: %s keine DCP-Datei\n",arg0,*argv);
+		status = 2;
 		continue;
 	}
 	if (dosdev(upath,0,&dos) < 0) {
@@ -70,6 +74,11 @@ register char **argv;
 	}
 	if (res < 0) {
 		fprintf(stderr,"%s: %s - Lesefehler\n",arg0,upath);
+		status = 2;
+		continue;
+	}
+	if (dstat.attr & SUBDIR) {
+		fprintf(stderr,"%s: %s ist ein Verzeichnis\n",arg0,dpath);
 		status = 2;
 		continue;
 	}

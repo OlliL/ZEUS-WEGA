@@ -31,6 +31,7 @@ struct dosdisc {
 	unsigned nclust;	/* Anzahl der Cluster */
 	int fatlen;		/* Anzahl Bit / FAT-Eintrag */
 	unsigned vol;		/* Anzahl Sektoren gesamt */
+	unsigned free;		/* kein freier Cluster unter dieser Nummer */
 };
 
 
@@ -52,7 +53,16 @@ struct dostat {
 	} time;
 	unsigned first;		/* Startcluster-Nummer */
 	long dim;		/* Dateigroesse */
+	long adr;		/* Adresse des Eintrages auf der Disk */
 }; 
+
+/* Stand beim Lesen eines Verzeichnisses (dirbeg, dirget) */
+struct dospos {
+	unsigned clust;		/* Cluster, 0: Stammverzeichnis */
+	unsigned left;		/* noch folgende Cluster, hoechstens */
+	int cnt;		/* restliche Eintraege im Cluster */
+	long adr;		/* Adresse des naechsten Eintrages */
+};
 
 #define _FILE 1102	/* Filetyp */
 #define _SDIR 1103	/* Subdirectory */
@@ -69,6 +79,8 @@ struct dostat {
 #define RO 01		/* nur Lesen */
 #define RW 02		/* Lesen und Schreiben */
 
-#define LMAX 50		/* Laenge Pfad-Name */
+#define LMAX 100	/* Laenge Pfad-Name */
 
 long	lseek();
+unsigned dosnxt(), fatget(), fatfree(), fatcnt();
+extern int faterr;	/* Lesefehler in der FAT */

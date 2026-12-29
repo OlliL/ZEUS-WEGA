@@ -29,7 +29,7 @@ PROGS = doscat dosrm doscp dosdir dosls dosmkdir dosrmdir dosformat
 
 OBJECTS = dosdev.o dosplit.o dosopn.o dosdel.o dosfat.o dosin.o dosout.o \
           doscat.o dosrm.o doscp.o dosdir.o dosls.o dosmkdir.o \
-          dosrmdir.o dosformat.o
+          dosrmdir.o dosformat.o dosent.o dosrun.o
 I = /usr/include
 
 all: $(PROGS)
@@ -39,31 +39,29 @@ all: $(PROGS)
 
 $(OBJECTS): dos.h
 
-doscat: doscat.o dosplit.o dosdev.o dosopn.o dosout.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) doscat.o dosplit.o dosdev.o dosopn.o dosout.o $(LIBC)
+doscat: doscat.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o dosout.o $(CRT0) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) doscat.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o dosout.o $(LIBC)
 
-dosrm: dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o $(LIBC)
+dosrm: dosrm.o dosplit.o dosdev.o dosfat.o dosopn.o dosdel.o $(CRT0) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) dosrm.o dosplit.o dosdev.o dosfat.o dosopn.o dosdel.o $(LIBC)
 
-doscp: doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosfat.o dosin.o dosout.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosfat.o dosin.o \
-	dosout.o $(LIBC)
+doscp: doscp.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o dosdel.o dosent.o dosin.o dosout.o $(CRT0) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) doscp.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o dosdel.o dosent.o dosin.o dosout.o $(LIBC)
 
-dosdir: dosdir.o dosplit.o dosdev.o dosopn.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) dosdir.o dosplit.o dosdev.o dosopn.o $(LIBC)
+dosdir: dosdir.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o $(CRT0) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) dosdir.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o $(LIBC)
 
-dosls: dosls.o dosplit.o dosdev.o dosopn.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) dosls.o dosplit.o dosdev.o dosopn.o $(LIBC)
+dosls: dosls.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o $(CRT0) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) dosls.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o $(LIBC)
 
-dosmkdir: dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o dosfat.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o \
-	dosfat.o $(LIBC)
+dosmkdir: dosmkdir.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o dosent.o $(CRT0) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) dosmkdir.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o dosent.o $(LIBC)
 
-dosrmdir: dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o $(LIBC)
+dosrmdir: dosrmdir.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o $(CRT0) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) dosrmdir.o dosplit.o dosrun.o dosdev.o dosfat.o dosopn.o $(LIBC)
 
-dosformat: dosformat.o dosplit.o $(CRT0) $(LIBC)
-	$(LD) -e start -o $@ $(CRT0) dosformat.o dosplit.o $(LIBC)
+dosformat: dosformat.o dosplit.o dosrun.o $(CRT0) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) dosformat.o dosplit.o dosrun.o $(LIBC)
 
 install: $(PROGS)
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin
@@ -71,23 +69,3 @@ install: $(PROGS)
 
 clean:
 	rm -f $(PROGS) $(OBJECTS)
-
-dosdev.o:  dosdev.c
-dosplit.o: dosplit.c $I/stdio.h $I/ctype.h
-dosopn.o:  dosopn.c
-dosdel.o:  dosdel.c
-dosfat.o:  dosfat.c
-dosin.o:   dosin.c $I/time.h $I/sys/types.h $I/sys/stat.h
-dosout.o:  dosout.c
-doscat.o:  doscat.c $I/stdio.h $I/sys/types.h $I/sys/stat.h
-dosrm.o:   dosrm.c $I/stdio.h $I/sys/types.h $I/sys/stat.h
-doscp.o:   doscp.c $I/stdio.h $I/ctype.h $I/sys/types.h $I/sys/stat.h
-dosdir.o:  dosdir.c $I/stdio.h $I/sys/types.h $I/sys/stat.h
-dosls.o:   dosls.c $I/stdio.h $I/sys/types.h $I/sys/stat.h
-dosmkdir.o: dosmkdir.c $I/time.h $I/stdio.h $I/sys/types.h $I/sys/stat.h
-dosrmdir.o: dosrmdir.c $I/stdio.h $I/sys/types.h $I/sys/stat.h
-dosformat.o: dosformat.c $I/stdio.h $I/sys/types.h $I/sys/stat.h $I/fcntl.h
-
-/lib/libc.a /lib/crt0.o /lib/slibc.a /lib/scrt0.o:
-
-.PHONY: all install clean

@@ -30,7 +30,7 @@ register char **argv;
  int conv = 1;			/* Newlinekonvertierung */
  int fd;			/* WEGA-Filedeskriptor */
  char upath[LMAX], dpath[LMAX];
- char *p, t[2*LMAX];
+ char *p, *q, t[2*LMAX];
  char *strrchr(), *strcat();
  struct dosdisc dos;
  struct dostat dstat;
@@ -74,8 +74,8 @@ register char **argv;
 			fprintf(stderr, "%s: %s - Lesefehler\n", arg0, upath);
 			exit(1);
 		}
-		if (dstat.mode == _SDIR)
-		dir++;
+		if (res > 0 && (dstat.attr & SUBDIR))
+			dir++;
 	}
  }
  else {	/* letztes Argument ist kein DCP-Pfad */
@@ -94,18 +94,10 @@ register char **argv;
 		usage();
  	argv++;
 	if (dtm) {
-	    if ((fd = creat(argl, 0664)) < 0) {
-		fprintf(stderr, "%s: %s nicht erstellbar\n", arg0, argl);
-		exit(1);
-	    }
 	    if ((res = dosplit(*argv, upath, dpath)) < 0)
 		exit(1);
 	    if (res == 2) {
-		strcpy(t, "/bin/cp ");
-		strcat(t, *argv);
-		strcat(t, " "),
-		strcat(t, argl);
-		exit(system(t));
+		exit(dosrun("/bin/cp", *argv, argl));
 	    }
 	    if (*dpath == '\0') {
 		fprintf(stderr, "%s: keine DCP-Datei\n", arg0);
@@ -122,6 +114,15 @@ register char **argv;
 	    }
 	    if (res < 0) {
 		fprintf(stderr, "%s: %s Lesefehler\n", arg0, upath);
+		exit(1);
+	    }
+	    if (dstat.attr & SUBDIR) {
+		fprintf(stderr, "%s: %s ist ein Verzeichnis\n", arg0, dpath);
+		exit(1);
+	    }
+	    /* erst jetzt: ohne Quelle bleibt eine vorhandene Datei, wie sie ist */
+	    if ((fd = creat(argl, 0664)) < 0) {
+		fprintf(stderr, "%s: %s nicht erstellbar\n", arg0, argl);
 		exit(1);
 	    }
 	    switch (dosout(&dstat, fd, &dos, conv)) {
@@ -152,6 +153,9 @@ register char **argv;
 	    case -4:
 		fprintf(stderr,"%s: Lesefehler in %s\n",arg0,*argv);
 		exit(1);
+	    case -5:
+		fprintf(stderr,"%s: kein Platz auf %s\n",arg0,upath);
+		exit(1);
 	    }
 	}
  }
@@ -159,16 +163,11 @@ register char **argv;
 	if (dtm) {
 	    while (--argc) {
 		argv++;
-		strcpy(t, argl);	/* Zielverzeichnis */
-		strcat(t, "/");
 		if ((res = dosplit(*argv, upath, dpath)) < 0)
 			exit(1);
 		if (res == 2) {
-			strcpy(t, "cp ");
-			strcat(t, *argv);
-			strcat(t, " "),
-			strcat(t, argl);
-			system(t);
+			if (dosrun("/bin/cp", *argv, argl) != 0)
+				status = 2;
 			continue;
 		}
 		if (*dpath == '\0') {
@@ -196,9 +195,18 @@ register char **argv;
 			p++;
 		else
 			p = dpath;
-		p = strcat(t, p);
-		while (*p != '\0')
-			*p++ = isupper(*p) ? tolower(*p) : *p;
+		if (dstat.attr & SUBDIR) {
+			fprintf(stderr, "%s: %s ist ein Verzeichnis\n", arg0, dpath);
+			status = 2;
+			continue;
+		}
+		if (strlen(argl) + strlen(p) + 2 > sizeof(t)) {
+			fprintf(stderr, "%s: %s: Pfadname zu lang\n", arg0, argl);
+			exit(1);
+		}
+		sprintf(t, "%s/", argl);	/* Zielverzeichnis */
+		for (q = &t[strlen(t)]; *q = isupper(*p) ? tolower(*p) : *p; q++)
+			p++;
 		if ((fd = creat(t, 0664)) < 0) {
 			fprintf(stderr, "%s: %s nicht erzeugbar\n", arg0, t);
 			status = 2;
@@ -220,18 +228,22 @@ register char **argv;
 	else { /* WEGA -> DCP */
 	    while (--argc) {
 		argv++;
-		strcpy(t, dpath);
-		if (*t != '\0')
-			strcat(t, "/");
 		if (strrchr(*argv, ':') != 0)
 			usage();
 		if ((p = strrchr(*argv, '/')) != 0)
 			p++;
 		else
 			p = *argv;
-		p = strcat(t, p);
-		while (*p != '\0')
-			*p++ = islower(*p) ? toupper(*p) : *p;
+		if (strlen(dpath) + strlen(p) + 2 > LMAX) {
+			fprintf(stderr, "%s: %s: Pfadname zu lang\n", arg0, *argv);
+			status = 2;
+			continue;
+		}
+		strcpy(t, dpath);
+		if (*t != '\0')
+			strcat(t, "/");
+		for (q = &t[strlen(t)]; *q = islower(*p) ? toupper(*p) : *p; q++)
+			p++;
 
 		switch (dosin(*argv, t, &dos, conv)) {
 		case 0:
@@ -252,6 +264,10 @@ register char **argv;
 		    break;
 		case -4:
 		    fprintf(stderr, "%s: Lesefehler in %s\n", arg0, *argv);
+		    status = 2;
+		    break;
+		case -5:
+		    fprintf(stderr, "%s: kein Platz auf %s fuer %s\n", arg0, upath, *argv);
 		    status = 2;
 		    break;
 		}

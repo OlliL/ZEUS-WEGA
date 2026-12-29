@@ -27,7 +27,7 @@ host: echo one > f1 && echo two > f2 && touch -d '1989-03-05 08:07:06 UTC' f1 f2
 step: /usr/bin/doscp f1 f2 /dev/rfd1:
 step: dosrm /dev/rfd1:f1
 step: /usr/bin/dosls /dev/rfd1:
-expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             5  3  5  3: 6 F2          \n'
+expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             5  3  5  3: 7 F2          \n'
 
 == chain
 # src: the clusters of a file of 3 clusters are all freed
@@ -165,13 +165,12 @@ expect: exit 2
 expect: output is '-- stderr\ndosrm: /dev/rfd1 kein DCP-Pfad\n'
 
 == first-cluster-zero
-# src (a quirk): a file without a cluster (size 0, first cluster 0, made by another system): fatdel writes FAT entry 0, the
-# first byte of the FAT (the media descriptor), as free: 0
+# a file without a cluster (size 0, first cluster 0, made by another system): the FAT stays as it is (issue #257)
 -- case
 host: : > a.dat; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 0:512 A.DAT=a.dat
 step: dosrm /dev/rfd1:a.dat
 host: echo fat0=$(python3 $WEGA_HOST/tools/dcpimg.py fatentry d1 0)
-expect: output contains 'fat0=0x0'
+expect: output contains 'fat0=0xff8'
 
 == drive-letter
 # man: a drive letter of /etc/default/dos (B: is drive 1)

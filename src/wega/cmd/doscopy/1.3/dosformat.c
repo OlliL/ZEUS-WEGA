@@ -53,7 +53,7 @@ char f48ss9[31] = {
 	9,0,				/* sectors per track */
 	1,0,				/* number of sides */
 	0,0,				/* special reserved sectors */
-	0xf0,				/* 1. byte fat */
+	0xfc				/* 1. byte fat */
 };
 char f48ds9[31] = {
 	0xeb, 0x34, 0x90,		/* JMP BOOT */
@@ -69,7 +69,7 @@ char f48ds9[31] = {
 	9,0,				/* sectors per track */
 	2,0,				/* number of sides */
 	0,0,				/* special reserved sectors */
-	0xf9				/* 1. byte fat */
+	0xfd				/* 1. byte fat */
 };
 char f96ds9[31] = {
 	0xeb, 0x34, 0x90,		/* JMP BOOT */
@@ -104,6 +104,15 @@ char f96ds15[31] = {
 	0xf9				/* 1. byte fat */
 };
 
+struct fdform {
+	char *f_name;
+	char *f_boot;
+} fdform[4] = {
+	"48ss9",	f48ss9,
+	"48ds9",	f48ds9,
+	"96ds9",	f96ds9,
+	"96ds15",	f96ds15
+};
 
 main(argc,argv)
 register char **argv;
@@ -111,8 +120,9 @@ register char **argv;
  register char *fdname;
  register char *fdtyp;
  int dev = 0;
+ register int i;
  struct stat mstat;
- char *pboot;
+ char *pboot, *pdev, *p, *strrchr();
 
  arg0 = argv[0];
  switch(argc) {
@@ -140,33 +150,38 @@ register char **argv;
 	exit(1);
 
  if (stat(upath, &mstat) == 0) {
-	if (mstat.st_mode & (S_IFBLK | S_IFCHR)) {
+	i = mstat.st_mode & S_IFMT;
+	if (i == S_IFBLK || i == S_IFCHR)
 		dev++;		/* echte Floppy */
-		fdtyp = upath;	/* Option ignorieren */
-	}
  }
- if (cmp(upath, "/dev/") && dev == 0)
+ if (strncmp(upath, "/dev/", 5) == 0 && dev == 0)
 	goto error;
- if (cmp(fdtyp, "48ss9") != 0 && dev)
-	pboot = f48ss9;
- else if (cmp(fdtyp, "48ds9") != 0)
-	pboot = f48ds9;
- else if (cmp(fdtyp, "96ds9") != 0)
-	pboot = f96ds9;
- else if (cmp(fdtyp, "96ds15") != 0)
-	pboot = f96ds15;
- else if (dev && cmp(fdtyp, "ss") == 0 && cmp(fdtyp, "ds") == 0) {
-	pboot = f96ds9;
+ pboot = 0;
+ for (i = 0; i < 4; i++)
+	if (strcmp(&fdtyp[1], fdform[i].f_name) == 0)
+		pboot = fdform[i].f_boot;
+ if (dev) {			/* der Name des Geraetes sagt das Format */
+	if ((p = strrchr(upath, '/')) == 0)
+		p = upath;
+	pdev = 0;
+	for (i = 0; i < 4; i++)
+		if (strlen(p) > 5 && strcmp(&p[strlen(p)-strlen(fdform[i].f_name)], fdform[i].f_name) == 0)
+			pdev = fdform[i].f_boot;
+	if (pdev == 0 && cmp(p, "ss") == 0 && cmp(p, "ds") == 0)
+		pdev = f96ds9;
+	if (argc == 3 && pboot != pdev)
+		pdev = 0;	/* die Option passt nicht zum Geraet */
+	pboot = pdev;
  }
- else {
+ else if (pboot == f48ss9)
+	pboot = 0;
+ if (pboot == 0) {
 	fprintf(stderr, "%s: falsches DCP-Format\n", arg0);
 	exit(1);
  }
 
  if (dev) {
-	strcpy(buf, "format ");		/* physisch Formatieren */
-	strcat(buf, upath);
-	if (system(buf))
+	if (dosrun("format", upath, (char *)0))	/* physisch Formatieren */
 		exit(1);
  }
 

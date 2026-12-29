@@ -25,83 +25,124 @@ register struct dosdisc *dp;
 register struct dostat *stp;
 {
  char s[LMAX],*p;
- long dadr;
- unsigned next,dosnxt();
- int res,dn;
+ unsigned char name[12];
+ unsigned dir = 0;		/* Cluster des Verzeichnisses, 0: Stamm */
+ int res = 1;
+ struct dospos pos;
  char *strchr();
 
- dn = dp->dirnum;
- dadr = dp->maindir;
- next = 0;
  strcpy(s,path);
  path = s;
- if (path[0] == '/')
+ stp->attr = SUBDIR;		/* fuer den leeren Pfad: Stammverzeichnis */
+ stp->mode = _SDIR;
+ stp->flag = RW;
+ stp->first = 0;
+ stp->adr = 0;
+ while (*path == '/')
 	path++;
- while (path != 0 && path[0] != '\0') {
+ while (*path != '\0') {
+	if (!(stp->attr & SUBDIR))
+		return(0);	/* eine Datei ist kein Verzeichnis */
+	dir = stp->first;
  	if ((p=strchr(path,'/')) != 0)
-		path[strlen(path)-strlen(p++)] = '\0';
-	while (-1) {
-		if ((res=dosrde(dp->fd,path,dn,dadr,stp)) < 0)
-			return(res);
-		if (res == 1) {
-			next = stp->first;
-			dadr = DOSADR(next,dp->clustsiz)+dp->data;
+		*p++ = '\0';
+	else
+		p = &path[strlen(path)];
+	while (*p == '/')
+		p++;
+	dosname(path,name);
+	dirbeg(dp,dir,&pos);
+	while ((res=dirget(dp,&pos,stp)) > 0)
+		if (!(stp->attr & VOLUME_LABEL) && strcmp(stp->name,name) == 0)
 			break;
-		}
-		dn = dp->clustsiz/32;
-		if ((next=dosnxt(dp->fd,next,dp->fat1,dp->fatlen))<1)
-			return(0);
-		dadr = DOSADR(next,dp->clustsiz)+dp->data;
-	}
+	if (res < 1)
+		return(res);
 	path = p;
  }
  return(1);
 }
 
-
-/* dosrde
- * Sucht einen Verzeichniseintrag und
- * belegt eine Struktur dostat mit Werten
+/* dosname
+ * Bildet aus dem Namen fn die 11 Zeichen eines
+ * Verzeichniseintrages.
  */
-dosrde(fd,fn,dnum,adr,stp)
-int fd;
-register char *fn;	/* Name des zu suchenden DCP-Files */
-int dnum;		/* max. moegliche Anzahl von Verzeichniseintraegn */
-register long adr;	/* Startadresse des Verzeichnisses */
+dosname(fn,name)
+register char *fn;
+register unsigned char *name;
+{
+ register int i;
+
+ for (i = 0; i < 11; i++)
+	name[i] = ' ';
+ name[11] = '\0';
+ if (strcmp(fn,".") == 0 || strcmp(fn,"..") == 0) {
+	while (*fn)
+		*name++ = *fn++;
+	return;
+ }
+ for (i = 0; *fn && *fn != '.'; fn++)
+	if (i < 8)
+		name[i++] = *fn;
+ if (*fn == '.')
+	for (i = 8, fn++; *fn && i < 11; )
+		name[i++] = *fn++;
+}
+
+/* dirbeg
+ * Beginnt das Lesen des Verzeichnisses mit dem
+ * Cluster first (0: Stammverzeichnis).
+ */
+dirbeg(dp,first,ps)
+register struct dosdisc *dp;
+unsigned first;
+register struct dospos *ps;
+{
+ if (first < 2 || first-2 >= dp->nclust) {
+	ps->clust = 0;
+	ps->cnt = dp->dirnum;
+	ps->adr = dp->maindir;
+ }
+ else {
+	ps->clust = first;
+	ps->cnt = dp->clustsiz/32;
+	ps->adr = DOSADR(first,dp->clustsiz)+dp->data;
+ }
+ ps->left = dp->nclust;
+}
+
+/* dirget
+ * Liest den naechsten Eintrag, auch ueber die Grenze eines
+ * Clusters. Liefert -1 bei Lesefehler und 0 am Ende:
+ * stp->adr ist dann die Adresse des ersten nie benutzten
+ * Eintrages oder 0, wenn das Verzeichnis voll ist.
+ */
+dirget(dp,ps,stp)
+register struct dosdisc *dp;
+register struct dospos *ps;
 register struct dostat *stp;
 {
+ register unsigned nxt;
  int res;
- char *strchr(),*ext, c='\0';
 
- lseek(fd,adr,0);
- ext = strchr(fn,'.');
- if (ext)
-	ext++;
- else
-	ext = &c;
-
- while ((res=getde(fd,stp)) > 0 ) {
-	if (dnum-- == 0)
+ stp->adr = 0;
+ if (ps->cnt == 0) {
+	if (ps->clust == 0 || ps->left-- == 0)
 		return(0);
-	if (ncmp(fn, stp->name, 8) && ncmp(ext, &stp->name[8], 3))
-		break;
+	if ((nxt=dosnxt(dp,ps->clust)) == 0)
+		return(faterr ? -1 : 0);
+	ps->clust = nxt;
+	ps->cnt = dp->clustsiz/32;
+	ps->adr = DOSADR(nxt,dp->clustsiz)+dp->data;
+ }
+ lseek(dp->fd,ps->adr,0);
+ res = getde(dp->fd,stp);
+ stp->adr = ps->adr;
+ if (res > 0) {
+	ps->adr += 32;
+	ps->cnt--;
  }
  return(res);
 }
-
-ncmp(a,b,n)
-register char *a,*b;
-register int n;
-{
- while (n--) {
-	if (*b == 0x20 && (*a == '\0' || *a == '.'))
-		break;
-	if (*a++ != *b++)
-		return(0);
- }
- return(1);
-}
-
 
 /* getde
  * liest einen 32-Byte Verzeichniseintrag und belegt
@@ -156,39 +197,4 @@ register struct dostat *stat_buf;
  stat_buf->time.min=(time&0x07ff)/32;
  stat_buf->time.sec=(time&0x001f)*2;
  return(1);
-}
-
-
-/* Bereitstellen der naechsten Clusternummer
- * liefert 0 bei Dateiende
- */
-unsigned dosnxt(fd,first,fat,fatlen)
-register int fd;
-register unsigned first;
-register unsigned long fat;
-register int fatlen;
-{
- register unsigned nxt;
- unsigned char b[2];
-
- if (fatlen == 12) {
-	lseek(fd,fat+(long)(1.5*first),0);
-	read(fd,b,2);
-
-	if (first % 2 == 0)
-		nxt = (b[1]&0x0f)*256 + b[0];
-	else
-		nxt = b[1]*16 + b[0]/16;
-
-	if (nxt >= 0x0ff8 && nxt <= 0x0fff)
-		nxt = 0;
- }
- else {
-	lseek(fd,fat+(long)(2*first),0);
-	read(fd,b,2);
-	nxt = b[1]*256+b[0];
-	if (nxt >= 0xfff8 && nxt <= 0xffff)
-		nxt = 0;
- }
- return(nxt);
 }

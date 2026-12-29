@@ -25,12 +25,10 @@ register char **argv;
 {
  register char *arg0 = argv[0];
  register int status = 0,res;
- int z=1,i,j;
  unsigned char upath[LMAX],dpath[LMAX];
  struct dosdisc dos;
  struct dostat dstat;
- long adr;
- unsigned dnum,dosnxt(),nxt;
+ struct dospos pos;
 
  argc--;
  if(argc == 0) {
@@ -43,9 +41,8 @@ register char **argv;
 		continue;
 	}
 	if (res == 2) {
-		strcpy(dpath, "/bin/ls -l ");
-		strcat(dpath, upath);
-		status = system(dpath);
+		if ((res=dosrun("/bin/ls","-l",*argv)) != 0)
+			status = res;
 		continue;
 	}
 	if (dosdev(upath,0,&dos) < 0) {
@@ -66,39 +63,24 @@ register char **argv;
 			status = 2;
 			continue;
 		}
-		if (dstat.mode == _FILE) {
+		if (!(dstat.attr & SUBDIR)) {
 			pls(&dstat);
 			continue;
 		}
-		if (dstat.mode == _SDIR) {
-		    printf("\n%s:/%s\n",upath,dpath);
-		    adr = DOSADR(dstat.first,dos.clustsiz)+dos.data;
-		    /* Bestimmen Anzahl von Verzeichniseintraegen */
-		    nxt = dstat.first;
-		    while ((nxt=dosnxt(dos.fd,nxt,dos.fat1,dos.fatlen)) > 0)
-			z++;
-		    dnum = dos.clustsiz/32;
-		}
+		printf("\n%s:/%s\n",upath,dpath);
+		dirbeg(&dos,dstat.first,&pos);
  	}
 	else { /* Ausgabe des Stammverzeichnisses */
 		printf("\n%s:/\n",upath);
-		adr = dos.maindir;
-		dnum = dos.dirnum;
+		dirbeg(&dos,0,&pos);
 	}
-	lseek(dos.fd,adr,0);
 	/* Ausgabe aller gueltigen Eintraege */
-	nxt = dstat.first;
-	for (i=0;i<z;i++) {
-		j = 1;
-		while(j++ <= dnum && (getde(dos.fd,&dstat)) > 0)
-			if (dstat.name[0] != 0xe5)
-				pls(&dstat);
-		if ((nxt=dosnxt(dos.fd,nxt,dos.fat1,dos.fatlen)) < 1)
-			break;
-		else { /* Naechsten Cluster bereitstellen */
-			adr = DOSADR(nxt,dos.clustsiz)+dos.data;
-			lseek(dos.fd,adr,0);
-		}
+	while ((res=dirget(&dos,&pos,&dstat)) > 0)
+		if (dstat.name[0] != 0xe5)
+			pls(&dstat);
+	if (res < 0) {
+		fprintf(stderr,"%s: %s - Lesefehler\n",arg0,upath);
+		status = 2;
 	}
  } /* while */
  exit(status);
@@ -107,7 +89,7 @@ register char **argv;
 pls(pstat)
 register struct dostat *pstat;
 {
- if (pstat->mode == _SDIR)
+ if (pstat->attr & SUBDIR)
 	printf("d");
  else
 	printf("-");
@@ -115,7 +97,7 @@ register struct dostat *pstat;
  	printf("r--r--r-");
  else
  	printf("rw-rw-rw");
- printf("- 1 dpath        ");
+ printf("- 1 dcp        ");
  printf("%6ld ",pstat->dim);
  printf("%2d %2d %2d:%2d ",pstat->date.month,pstat->date.day,pstat->time.hour,pstat->time.min);
  printf("%8.8s %3.3s\n",pstat->name, &pstat->name[8]);

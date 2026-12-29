@@ -29,25 +29,31 @@
 dosplit(path,upath,dpath)
 register char *path,*upath,*dpath;
 {
-	char *p,line[LMAX],lw,*strrchr(), *getenv();
+	char *p,*h,line[LMAX],lw,*strrchr(), *getenv();
 	FILE *fp;
 	int mlen, found=0;
 
-	strncpy(upath,path,LMAX);
-	upath[LMAX-1] = '\0';
-	*dpath = '\0';
+	*upath = *dpath = '\0';
+	if (strlen(path) >= LMAX) {
+		fprintf(stderr,"%s: Pfadname zu lang\n",path);
+		return(-1);
+	}
+	strcpy(upath,path);
 
-	strcpy(line, getenv("HOME"));
-	strcat(line, "/.dos");
-
-	if ((p=strrchr(path,':')) == '\0')
+	if ((p=strrchr(path,':')) == 0)
 		/* kein DCP-Pfad */
 		return(2); /* keine DCP-Datei angegeben */
 
 	if ((mlen = strlen(path) - strlen(p)) == 1) {
 		/* vor ':' ist Laufwerksbuchstabe angegeben */
 
-		if ((fp=fopen(line, "r")) == 0) {
+		fp = 0;
+		if ((h=getenv("HOME")) != 0 && strlen(h) < LMAX-5) {
+			strcpy(line,h);
+			strcat(line,"/.dos");
+			fp = fopen(line,"r");
+		}
+		if (fp == 0) {
 			if ((fp=fopen(STANDARD,"r")) == 0) {
 			    fprintf(stderr,"%s nicht eingerichtet\n",STANDARD);
 			    return(-1);
@@ -66,24 +72,21 @@ register char *path,*upath,*dpath;
 				break;
 			}
 		}
+		fclose(fp);
 		if (!found) {
 			fprintf(stderr,"Laufwerk %c: nicht definiert\n",lw);
 			return(-1);
 		}
 	}
 	else {
-		if (mlen >= LMAX)
-			upath[LMAX-1] = '\0';
-		else
-			upath[mlen] = '\0';
+		upath[mlen] = '\0';
 		++p;
 		if (*p == '/')
 			p++;
 	}
-	strncpy(dpath,p,LMAX);
-	dpath[LMAX-1] = '\n';
-	while (*dpath != '\0')
-		*dpath++ = islower(*dpath) ? toupper(*dpath) : *dpath;
+	do
+		*dpath++ = islower(*p) ? toupper(*p) : *p;
+	while (*p++ != '\0');
 	/* Der DCP-Pfad enthaelt mindestens das Stammverzeichnis */
 	return(1);
 }
