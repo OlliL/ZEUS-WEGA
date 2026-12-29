@@ -71,3 +71,5 @@ a) The update tape; b) the full release with the update in it: the installation 
 - 2026-12-29 (owner): the ZIPs of the update have names of their own, not those of the release 3.21: `wega321-update-*`, `zeus321-update-*`; the update tape of Zilog alone is `zeus321-upgrade-tape.zip`. The README names the update.
 - 2026-12-29: `checkall.sh -b` with a build log: 1859 identical, 0 open, 0 failed; WEGA 1817 files. The tables of END-2 renewed from it (partial in `COVERAGE_ZEUS.md`: only the two new kernels). `coverage.py` finds the headers and manual pages
   only one system has by their place: their install loops go through `ls` since the globs are gone, and `buildcmds.py` cannot follow that.
+- 2026-12-29: the full run (CHECK-4) on `9ba3929c8`: the build green, 15 corpora of WEGA red, all for one cause outside of the tree: the files of `tmp/zeus321update_root` had the mode u+rwx (a clean-up command on 2026-12-27), and checkall
+  gives its run trees the modes of that root. The root made anew with `zeusupdate.py` (the contents were the same), the 15 corpora green on it; the full run is repeated.
