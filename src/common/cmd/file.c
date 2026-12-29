@@ -80,6 +80,7 @@ char **argv;
 		if (ifile >= 0)
 			close(ifile);
 	}
+	exit(0);
 }
 
 type(file)
@@ -380,17 +381,14 @@ ccom(){
 	if(buf[i] == '\n')if(ccom() == 0)return(0);
 	return(1);
 }
-/* a PLZ comment: ! ... ! (sic: '!!' is a char constant that no char equals) */
+/* a PLZ comment: ! ... ! */
 plzcom(){
 	char cc;
 	while((cc = buf[i]) == ' ' || cc == '\t' || cc == '\n')if(i++ >= in)return(0);
 	if(buf[i] == '!'){
 		i++;
-		while(buf[i] != '!' && buf[i] != '!!'){
-			if(buf[i] == '!!')i += 2;
-			else i++;
-			if(i >= in)return(0);
-		}
+		while(buf[i] != '!')
+			if(++i >= in)return(0);
 		if(++i > in)return(0);
 	}
 	if(buf[i] == '\n')if(plzcom() == 0)return(0);
@@ -416,7 +414,7 @@ char *bp;
 		ct[j]=0;
 	for(j=0; j<n; j++)
 	{
-		if (bp[j]<NASC)
+		if ((bp[j]&0377)<NASC)
 			ct[bp[j]|040]++;
 		switch (bp[j])
 		{

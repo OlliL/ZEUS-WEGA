@@ -197,12 +197,10 @@ host: chmod 755 d
 d unreadable
 
 == usage
-# src main: an unknown option prints the usage line and exits 1; the libc fprintf calls the own _doprnt of ls with six
-# arguments, which takes four: the line goes through pputchar to the standard output, not to stderr (a quirk)
+# src main: an unknown option: the usage on the standard error, exit 1 (issue #5)
 -- case
 step: ls -z
--- expect
-usage: ls [-1ACDFRacdfgilmnqrstux] [files]
+expect: output is '-- stderr\nusage: ls [-1ACDFRacdfgilmnqrstux] [files]\n'
 
 # ---- special files (increment 162 step 2: the machine's /dev, special files in any directory) -----------------------
 

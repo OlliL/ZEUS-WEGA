@@ -15,7 +15,6 @@ PROG = 'file'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
-RC_UNDEFINED = True    # main ends without exit (without -f): the status is what r2 holds
 
 
 def generate(g):

@@ -429,7 +429,7 @@ e
 step: find d -frob
 
 == missing-path
-# src: a path that is not there
+# src: a path that is not there: the message, exit 1 (issue #271)
 -- d/a.c
 int a;
 -- d/b.h
@@ -441,6 +441,7 @@ e
 -- d/f.c
 -- case
 step: find nodir -print
+expect: exit 1
 
 == dot
 -- d/a.c
@@ -745,3 +746,13 @@ step: find d -print
 step: find l -name x -print
 expect: exit 2
 host: rm -rf l
+
+== ncpio-read
+# man: -ncpio writes the -c format: cpio -c reads the archive back (issue #381)
+-- d/a
+alpha
+-- case
+step: find d -name a -ncpio ar
+step: sh -c 'mkdir n; cd n; /usr/bin/cpio -icd < ../ar'
+host: cmp d/a n/d/a && echo same; rm -rf ar n
+expect: output contains 'same'

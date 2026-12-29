@@ -333,4 +333,5 @@ host 2: exit=0
 d 755 d
 == usage
 step 0 ls: exit=1
+ -- stderr
  usage: ls [-1ACDFRacdfgilmnqrstux] [files]

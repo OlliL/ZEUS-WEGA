@@ -255,11 +255,7 @@ char **argv;
 		tmode.c_cc[VQUIT] = CQUIT;
 		tmode.c_cc[VERASE] = CERASE;
 		tmode.c_cc[VKILL] = CKILL;
-#ifdef WEGA
-		tmode.c_cc[VMIN] = 1;	/* with 0 the kernel of WEGA returns at once and getty ends (issue #615) */
-#else
-		tmode.c_cc[6] = 1;	/* not VMIN (issue #615): the kernel of ZEUS waits for a key all the same */
-#endif
+		tmode.c_cc[VMIN] = 1;
 		tmode.c_cc[VTIME] = 0;
 		ioctl(0, TCSETAF, &tmode);
 		ttype = gettype(line);
@@ -445,7 +441,7 @@ rmut()
 	}
 
 	close(utf);
-	utf = open(WTMP, O_WRONLY|O_CREAT|O_APPEND);
+	utf = open(WTMP, O_WRONLY|O_CREAT|O_APPEND, 0644);
 	write(utf, &wtmp, sizeof(wtmp));
 	close(utf);
 }

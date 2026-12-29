@@ -11,6 +11,7 @@ static char sccsid[] = "@[$]find.c\t2.2  05/28/84 12:52:48 - Zilog Inc";
 
 int	Randlast;
 char	Pathname[PATHLEN];
+int	Status;		/* the exit status: 1, something could not be looked at */
 
 struct anode {
 	int (*F)();
@@ -96,6 +97,8 @@ usage:		pr("Usage: find path-list predicate-list\n");
 	}
 	for(Pi = 1; Pi < paths; ++Pi) {
 		sp = "\0";
+		if(strlen(Argv[Pi]) > PATHLEN-16)
+			pr("Pathname too long\n"), exit(2);
 		strcpy(Pathname, Argv[Pi]);
 		if(*Pathname != '/')
 			chdir(Home);
@@ -116,7 +119,7 @@ usage:		pr("Usage: find path-list predicate-list\n");
 		Statb.st_size = 0;
 		cpio();
 	}
-	exit(0);
+	exit(Status);
 }
 
 /* compile time functions:  priority is  exp()<e1()<e2()<e3()  */
@@ -475,7 +478,7 @@ cerror:
 bintochar(t)
 long t;
 {
-	sprintf(Chdr, "%.6ho%.6ho%.6ho%.6ho%.6ho%.6ho%.6ho%.6ho%.11lo%.6ho%.11lo%s",
+	sprintf(Chdr, "%.6o%.6o%.6o%.6o%.6o%.6o%.6o%.6o%.11lo%.6o%.11lo%s",
 		MAGIC,Statb.st_dev,Statb.st_ino,Statb.st_mode,Statb.st_uid,
 		Statb.st_gid,Statb.st_nlink,Statb.st_rdev & 00000177777,
 		Statb.st_mtime,(short)strlen(hdr.h_name)+1,t,hdr.h_name);
@@ -572,7 +575,7 @@ char *name, *fname;
 	char *endofname;
 
 	if(stat(fname, &Statb)<0) {
-		pr("find: bad status-- "), pr(name), pr("\n");
+		pr("find: bad status-- "), pr(name), pr("\n"), Status = 1;
 		return(0);
 	}
 	(*exlist->F)(exlist);
@@ -580,8 +583,8 @@ char *name, *fname;
 		return(1);
 
 	for(c1 = name; *c1; ++c1);
-	if((int)(c1-name) >= PATHLEN-sizeof dentry[0].d_name)
-		pr("Pathname too long"), exit(2);
+	if((int)(c1-name) > PATHLEN-16)		/* a /, a name and the end */
+		pr("Pathname too long\n"), exit(2);
 	if(*(c1-1) == '/')
 		--c1;
 	endofname = c1;
@@ -595,14 +598,14 @@ char *name, *fname;
 		dsize = 512<(dirsize-offset)? 512: (dirsize-offset);
 		if(!dir) {
 			if((dir=open(".", 0))<0) {
-				pr("find: cannot open "), pr(name), pr("\n");
+				pr("find: cannot open "), pr(name), pr("\n"), Status = 1;
 				rv = 0;
 				goto ret;
 			}
 			if(offset) lseek(dir, offset, 0);
 		}
 		if((i = read(dir, (char *)dentry, dsize)) <= 0) {
-			pr("find: cannot read "), pr(name), pr("\n");
+			pr("find: cannot read "), pr(name), pr("\n"), Status = 1;
 			rv = 0;
 			goto ret;
 		}
@@ -646,7 +649,7 @@ ret:
 		close(dir);
 	if(chdir("..") == -1) {
 		*endofname = '\0';
-		pr("find: bad directory "), pr(name), pr("\n");
+		pr("find: bad directory "), pr(name), pr("\n"), Status = 1;
 		rv = 1;
 	}
 	return(rv);

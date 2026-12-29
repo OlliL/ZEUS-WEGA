@@ -12,7 +12,7 @@
      "reason": "the name of the super user is wega"
     }
    ],
-   "note": "LOGNAME and SHELL in the environment of \"su -\", strrchr (su.c 2.2 of ZEUS 3.21; issue #613)."
+   "note": "LOGNAME and SHELL in the environment of \"su -\", strrchr (su.c 2.2 of ZEUS 3.21; issue #613). Mended in 3.3."
   },
   "log": {
    "file": "su.c",

@@ -28,7 +28,6 @@
 static char sccsid[] = "@[$]login.c\t2.4  11/13/84 13:22:37 - Zilog Inc";
 char	maildir[20] =	"/usr/spool/mail/";
 struct	passwd nouser = {"", "nope"};
-struct	termio ttyb;
 struct	utmp utmp;
 #define	NENV	5
 char	newenv[NENV][100] = {
@@ -67,7 +66,7 @@ main(argc, argv)
 char **argv;
 {
 	register char *namep;
-	int t, f, c, quiet;
+	int t, f, c, quiet = 0;
 	char *ttyn;
 	int nopassword;
 	struct	stat	sbuf;

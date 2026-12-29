@@ -14,8 +14,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | type | 0x0132 | System III type rewritten: s.out magic numbers (also byte swapped, Z8/Z80), preprocessor and csh tests, the PLZ part; no utime, fifo, cpio. The tables cpp, csh, z8, plzasm, seg, plzsys and z8name, z80name, nstrip: names guessed. the texts of ZEUS 3.21; ifile in front of buf. |
 | skipw | 0x080e | name guessed |
-| plzcom | 0x08f2 | name guessed; sic: compares the char buf[i] with the constant '!!' (0x2121), never equal |
-| english | 0x09e2 | sic: bp[j] < NASC is compiled by ccv0 as a byte compare with 0x80 (-128): nothing is counted, english() always returns 0, "English text" is never printed |
+| plzcom | 0x08f2 | name guessed; sic: compares the char buf[i] with the constant '!!' (0x2121), never equal Mended in 3.3. |
+| english | 0x09e2 | sic: bp[j] < NASC is compiled by ccv0 as a byte compare with 0x80 (-128): nothing is counted, english() always returns 0, "English text" is never printed Mended in 3.3 (issue #229). |
 | refill | 0x0b7a | name guessed |
 
 ## Differences from the base

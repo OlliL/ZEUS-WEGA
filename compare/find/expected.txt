@@ -13181,7 +13181,6 @@ step 1 find: exit=0
 step 2 find: exit=2
  -- stderr
  Pathname too long
-\ no newline
 host 3: exit=0
 d 755 d
 d 755 d/e0
@@ -13263,11 +13262,11 @@ file 644 d/sub/c.c as given
 file 644 d/sub/deep/e.txt as given
 == files
 host 0: exit=0
-step 1 find: exit=0
+step 1 find: exit=1
  d
  -- stderr
  find: bad status-- d/
-step 2 find: exit=0
+step 2 find: exit=1
  -- stderr
  find: bad status-- d/
 step 3 find: exit=1
@@ -13428,7 +13427,7 @@ file 644 d/.x as given
 file 644 d/a-c as given
 file 644 d/abc as given
 == missing-path
-step 0 find: exit=0
+step 0 find: exit=1
  -- stderr
  find: bad status-- nodir
 d 755 d
@@ -15010,6 +15009,16 @@ file 644 d/big
  line 1499
 file 644 d/empty empty
 file 644 d/e/b as given
+== ncpio-read
+step 0 find: exit=0
+step 1 sh: exit=2
+ -- stderr
+ Out of phase--get help
+host 2: exit=0
+ -- stderr
+ cmp: n/d/a: No such file or directory
+d 755 d
+file 644 d/a as given
 == nested-not
 step 0 find: exit=0
  d/b.h
