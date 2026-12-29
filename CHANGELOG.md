@@ -173,8 +173,8 @@ Against the 3.21 update.
 - **getopt**: arguments of any length are taken ([#363](https://github.com/OlliL/ZEUS-WEGA/issues/363)).
 - **gets**: at the end of the input the default is printed for certain ([#614](https://github.com/OlliL/ZEUS-WEGA/issues/614)).
 - **getty**: a new `/usr/adm/wtmp` gets the mode 644 ([#281](https://github.com/OlliL/ZEUS-WEGA/issues/281)), and the wait for a key is set in the right place on both systems ([#615](https://github.com/OlliL/ZEUS-WEGA/issues/615)).
-- **gopt**: a file that cannot be opened gives a message and not a memory fault ([#866](https://github.com/OlliL/ZEUS-WEGA/issues/866)).
 - **gopt**: its debug output prints what it says, and missing arguments and values never set are gone; nothing changes in use ([#342](https://github.com/OlliL/ZEUS-WEGA/issues/342), [#343](https://github.com/OlliL/ZEUS-WEGA/issues/343), [#347](https://github.com/OlliL/ZEUS-WEGA/issues/347), [#348](https://github.com/OlliL/ZEUS-WEGA/issues/348), [#349](https://github.com/OlliL/ZEUS-WEGA/issues/349), [#350](https://github.com/OlliL/ZEUS-WEGA/issues/350), [#344](https://github.com/OlliL/ZEUS-WEGA/issues/344), [#346](https://github.com/OlliL/ZEUS-WEGA/issues/346)).
+- **gopt**, **codgen**, **scodgen**: a file that cannot be opened gives a message with its name; before, `gopt` ended in a memory fault, and the message of `codgen` stood in the assembler output ([#866](https://github.com/OlliL/ZEUS-WEGA/issues/866), [#871](https://github.com/OlliL/ZEUS-WEGA/issues/871)).
 - **gpasswd**: exit status 0 after a successful change ([#358](https://github.com/OlliL/ZEUS-WEGA/issues/358)).
 - **gpasswd**, **passwd**: when the new file cannot be written in full, the old one stays ([#483](https://github.com/OlliL/ZEUS-WEGA/issues/483)).
 - **grep**, **sed**, **ed**, **nl**: an expression with a `\(` but no `\)` is refused everywhere; before, it matched nothing ([#376](https://github.com/OlliL/ZEUS-WEGA/issues/376)).

@@ -51,14 +51,29 @@ static void delstrip(NODE *p);
 static void delay2(NODE *p);
 static int delay1(NODE *p);
 
+/* the file base with the suffix; the pass cannot do without it */
+static FILE *openfile(char *base, char *suffix)
+{
+	char buf[1024];
+	FILE *f;
+
+	if (strlen(base) > sizeof buf - 3)
+		cerror("file name too long");
+	strcat(strcpy(buf, base), suffix);
+	f = fopen(buf, "r");
+	if (f == 0) {
+		fprintf(stderr, "codgen: cannot open %s\n", buf);
+		exit(1);
+	}
+	return f;
+}
+
 /* the p2init: the number of the first argument that is no option, or 0 */
 int
 p2init(int argc, char **argv)
 {
 	register int i;
 	register char *cp;
-	char buf[1024];
-	char *x;
 
 	for (i = 1; i < argc; i++) {
 		cp = argv[i];
@@ -82,25 +97,13 @@ p2init(int argc, char **argv)
 					break;
 				case 'E':
 					setbuf(stdin, ibuf);
-					if (strlen(argv[++i]) > sizeof buf - 3)
-						cerror("file name too long");
-					x = strcpy(buf, argv[i]);
-					x = strcat(x, ".S");
-					stfile = fopen(x, "r");
-					if (!stfile)
-						printf("// error in opening symbol table file %s\n", argv[i - 1]);
-					if (stfile) {	/* the original goes on with a null pointer */
-						setvbuf(stfile, sbuf, _IOFBF, BUFSIZ);
-						stg = rd32(stfile);
-						stpos = ftell(stfile);
-					}
-					x = strcpy(buf, argv[i]);
-					x = strcat(x, ".D");
-					dfile = fopen(x, "r");
-					if (!dfile)
-						printf("// error in opening data file %s\n", argv[i - 1]);
-					else
-						setvbuf(dfile, dbuf, _IOFBF, BUFSIZ);
+					i++;
+					stfile = openfile(argv[i], ".S");
+					setvbuf(stfile, sbuf, _IOFBF, BUFSIZ);
+					stg = rd32(stfile);
+					stpos = ftell(stfile);
+					dfile = openfile(argv[i], ".D");
+					setvbuf(dfile, dbuf, _IOFBF, BUFSIZ);
 					break;
 				case 'p':
 					pflag++;

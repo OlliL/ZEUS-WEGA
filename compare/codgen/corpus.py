@@ -18,3 +18,5 @@ TIMEOUT = 120
 
 def generate(g):
     yield from passes.generate(g, PROG, 'machine: segment0\nmachine: pids\n')
+    # issue #871: a file that cannot be opened: a message with its name, exit status 1
+    yield g.case(None, None, "machine: segment0\nhost: : > empty\nstep: codgen -E nix\nstdin: empty\nexpect: exit 1\nexpect: output contains 'codgen: cannot open nix.S'\n", name='no-file', sources=[])

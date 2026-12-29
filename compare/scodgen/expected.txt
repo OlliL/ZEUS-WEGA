@@ -124262,6 +124262,12 @@ step 15 scodgen: exit=0
 host 16: exit=0
 host 17: exit=0
 file 644 localstruct2.c as given
+== no-file
+host 0: exit=0
+step 1 scodgen: exit=1
+ -- stderr
+ codgen: cannot open nix.S
+file 644 empty empty
 == r_01_c
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0
