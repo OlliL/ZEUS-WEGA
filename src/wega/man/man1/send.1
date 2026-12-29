@@ -7,6 +7,9 @@ SEND \- Auslagern aus dem P8000-Emulator
 .SH SYNTAX
 .B SEND
 \fIfile start end [entry]\fR
+.sp
+.B U8SEND
+\fIfile start length [entry]\fR
 .SH BESCHREIBUNG
 .B SEND
 wird vom Monitor des P8000-Emulators gestartet
@@ -40,6 +43,11 @@ Die Datei ist vom Typ N_MAGIC1 (U8000 ausfuehrbar)
 und kann erneut ueber
 .BR LOAD (1)
 in den P8000-Emulator geladen werden.
+.PP
+.B U8SEND
+ist das gleiche Programm fuer einen Monitor, der statt der Endadresse
+die um 1 verminderte Laenge des Speicherbereichs uebergibt.
+Die erzeugte Datei ist vom Typ X_MAGIC1 (8 Bit).
 .SH SIEHE AUCH
 ld(1), LOAD(1), a.out(5).
 .br

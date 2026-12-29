@@ -53,6 +53,7 @@ LOAD.o: LOAD.c vdef
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/SEND ; cp SEND $(PREFIX)/usr/bin/SEND ; $(STRIP) $(PREFIX)/usr/bin/SEND ; chmod 751 $(PREFIX)/usr/bin/SEND
+	rm -f $(PREFIX)/usr/bin/U8SEND ; ln $(PREFIX)/usr/bin/SEND $(PREFIX)/usr/bin/U8SEND
 	rm -f $(PREFIX)/usr/bin/LOAD ; cp LOAD $(PREFIX)/usr/bin/LOAD ; $(STRIP) $(PREFIX)/usr/bin/LOAD ; chmod 751 $(PREFIX)/usr/bin/LOAD
 
 clean:
