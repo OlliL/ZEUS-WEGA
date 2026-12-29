@@ -73,7 +73,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 302 | [ZEUS/WEGA 3.3: `old/` is deleted](302-delete-old.md) | done 2026-12-28 |
 | 304 | [ZEUS/WEGA 3.3: tests for what no corpus reaches](304-library-tests.md) | done 2026-12-28 |
 | 306 | [ZEUS/WEGA 3.3: the sources written plainly again](306-plain-sources.md) | done 2026-12-28 |
-| 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | done 2026-12-28 (the time of the first `man` in MAME open) |
+| 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | done 2026-12-28 |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | done 2026-12-29 |
 | 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | open (after 310) |
 | 318 | [ZEUS/WEGA 3.3: what 310 put off](318-collected.md) | open (after 315) |
