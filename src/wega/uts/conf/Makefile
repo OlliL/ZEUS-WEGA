@@ -38,7 +38,7 @@ LIB1 = $(SYS)/LIB1
 BL_OBJ = bmch.o boot.o bsys.o bconf.o bmisc.o bmd.o bfd.o bud.o brm.o
 # the objects that go to usr/sys/conf and into the link of wega
 OBJ = bstart.o conf.o event.o fpe.o mch.o u.o wpar.o
-WEGA_OBJ = wpar.o ../dev/wega/event.o mch.o u.o ver.o fpe.o conf.o $(LIB1) ../dev/wega/LIB2W
+WEGA_OBJ = wpar.o event.o mch.o u.o ver.o fpe.o conf.o $(LIB1) ../dev/LIB2
 
 IFILES = BOOTLIB bstart.c bstart.o conf.o event.o fpe.o make.boot make.wega \
 	mch.o u.o ver.c+ wpar.c wpar.o
@@ -55,8 +55,7 @@ BOOTLIB: $(BL_OBJ)
 	rm -f BOOTLIB
 	$(AR) rc BOOTLIB $(BL_OBJ)
 
-# the kernel of the start disk (increment 180): the line of make.wega, as sysgen links it (../dev/LIB2 and the event.o of conf,
-# where wega has the LIB2W and event.o of dev/wega); its ver.c checked out at 27.06.1989 14:38:13 (CHKOUT_TIME: the clock of
+# the kernel of the start disk (increment 180): the same but its date, ver.c checked out at 27.06.1989 14:38:13 (CHKOUT_TIME: the clock of
 # chkout of the build, host/release/hbin.sh; WEGA itself takes its own clock)
 START_OBJ = wpar.o event.o mch.o u.o start/ver.o fpe.o conf.o $(LIB1) ../dev/LIB2
 
@@ -70,7 +69,7 @@ start/ver.o: ver.c+
 # the kernel of disk 2 of the release (increment 180): wega with another size of /z (md4), the rest as wega; wpar.c compiled
 # in disk2/c with a copy of the headers in disk2/h (../h/mdsize.h with Z2 for Z; ../h itself is installed as it is)
 Z2 = 200000
-DISK2_OBJ = disk2/c/wpar.o ../dev/wega/event.o mch.o u.o ver.o fpe.o conf.o $(LIB1) ../dev/wega/LIB2W
+DISK2_OBJ = disk2/c/wpar.o event.o mch.o u.o ver.o fpe.o conf.o $(LIB1) ../dev/LIB2
 
 disk2/wega: $(DISK2_OBJ)
 	$(SLD) -Ns -o disk2/wega -e start -X -i -Ms62 $(DISK2_OBJ)
@@ -91,12 +90,6 @@ floppies: start/wega
 # $(LIB1) and ../dev/LIB2 are made by "make" in uts
 $(LIB1):
 	cd $(SYS) ; $(MAKE) LIB1 VARIANT=wega VDEF=-DWEGA
-
-../dev/wega/LIB2W:
-	cd ../dev/wega ; $(MAKE) LIB2W
-
-../dev/wega/event.o:
-	cd ../dev/wega ; $(MAKE) event.o
 
 .c.o:
 	$(CC) $(CFLAGS) -c $(INC) $<

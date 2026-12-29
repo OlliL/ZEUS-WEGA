@@ -324,76 +324,19 @@ iinit ()
 
 binit ()
 {
-	register struct buf *bp;
-	register struct buf *dp;
 	register int i;
-	struct bdevsw *bdp;
+	register struct bdevsw *bdp;
 
 	bfreelist.av_back = &bfreelist;
 	bfreelist.av_forw = &bfreelist;
 	bfreelist.b_back  = &bfreelist;
 	bfreelist.b_forw  = &bfreelist;
 
-	for (i = 0; i < Nbuf1; ++i) {
-		bp = &buf1[i];
-		bp->b_dev = NODEV;
-		bp->b_un.b_addr = buffer1[i];
-		bp->b_paddr = physaddr(buffer1[i]);
-		bp->b_back = &bfreelist;
-		bp->b_forw = bfreelist.b_forw;
-		bfreelist.b_forw->b_back = bp;
-		bfreelist.b_forw = bp;
-		bp->b_flags = B_BUSY;
-		brelse (bp);
-	}
-	for (i = 0; i < Nbuf2; ++i) {
-		bp = &buf2[i];
-		bp->b_dev = NODEV;
-		bp->b_un.b_addr = buffer2[i];
-		bp->b_paddr = physaddr(buffer2[i]);
-		bp->b_back = &bfreelist;
-		bp->b_forw = bfreelist.b_forw;
-		bfreelist.b_forw->b_back = bp;
-		bfreelist.b_forw = bp;
-		bp->b_flags = B_BUSY;
-		brelse (bp);
-	}
-	for (i = 0; i < Nbuf3; ++i) {
-		bp = &buf3[i];
-		bp->b_dev = NODEV;
-		bp->b_un.b_addr = buffer3[i];
-		bp->b_paddr = physaddr(buffer3[i]);
-		bp->b_back = &bfreelist;
-		bp->b_forw = bfreelist.b_forw;
-		bfreelist.b_forw->b_back = bp;
-		bfreelist.b_forw = bp;
-		bp->b_flags = B_BUSY;
-		brelse (bp);
-	}
-	for (i = 0; i < Nbuf4; ++i) {
-		bp = &buf4[i];
-		bp->b_dev = NODEV;
-		bp->b_un.b_addr = buffer4[i];
-		bp->b_paddr = physaddr(buffer4[i]);
-		bp->b_back = &bfreelist;
-		bp->b_forw = bfreelist.b_forw;
-		bfreelist.b_forw->b_back = bp;
-		bfreelist.b_forw = bp;
-		bp->b_flags = B_BUSY;
-		brelse (bp);
-	}
-	for (i = 0; i < Nbuf5; ++i) {
-		bp = &buf5[i];
-		bp->b_dev = NODEV;
-		bp->b_un.b_addr = buffer5[i];
-		bp->b_paddr = physaddr(buffer5[i]);
-		bp->b_back = &bfreelist;
-		bp->b_forw = bfreelist.b_forw;
-		bfreelist.b_forw->b_back = bp;
-		bfreelist.b_forw = bp;
-		bp->b_flags = B_BUSY;
-		brelse (bp);
-	}
+	binit1 (buf1, buffer1, Nbuf1);
+	binit1 (buf2, buffer2, Nbuf2);
+	binit1 (buf3, buffer3, Nbuf3);
+	binit1 (buf4, buffer4, Nbuf4);
+	binit1 (buf5, buffer5, Nbuf5);
 
 	nblkdev = 0;
 
@@ -402,6 +345,29 @@ binit ()
 
 	for (i = 0; i < Nhbuf; ++i) 
 		hbuf[i].b_forw = hbuf[i].b_back = (struct buf *)&hbuf[i];
+}
+
+/* the buffers of one pool: a segment each */
+binit1(buf, buffer, nbuf)
+struct buf *buf;
+register char *buffer;
+register nbuf;
+{
+	register i;
+	register struct buf *bp;
+
+	for (i = 0; i < nbuf; ++i) {
+		bp = &buf[i];
+		bp->b_dev = NODEV;
+		bp->b_un.b_addr = &buffer[512*i];
+		bp->b_paddr = physaddr(bp->b_un.b_addr);
+		bp->b_back = &bfreelist;
+		bp->b_forw = bfreelist.b_forw;
+		bfreelist.b_forw->b_back = bp;
+		bfreelist.b_forw = bp;
+		bp->b_flags = B_BUSY;
+		brelse (bp);
+	}
 }
 
 /*---------------------------------------------------------------------------*/
@@ -460,8 +426,9 @@ schedinit ()
 fppinit ()
 {
 	long	syscon;
+	long	ffppsyscon();
 
-	syscon = ((long)ffppsyscon() & 0xffffe100L) | 0x80fcL;
+	syscon = (ffppsyscon() & 0xffffe100L) | 0x80fcL;
 	sfppsyscon (syscon);
 }
 #endif

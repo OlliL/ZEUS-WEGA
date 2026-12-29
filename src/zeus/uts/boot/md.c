@@ -75,6 +75,10 @@ register struct iob *io;
 	long pa, pp;
 	register tries, err, stat, cmd, ok, mask;
 
+	if (io->i_unit >= NMD) {
+		printf("md: no unit %d\n", io->i_unit);
+		return(-1);
+	}
 	if (first == 0) {
 		mask = 3 << io->i_unit * 2;
 		while (pack_buf.p_go & mask)
@@ -227,6 +231,7 @@ register struct iob *io;
 		}
 		first++;
 	}
+	return(0);
 }
 
 mdstrategy(io, func)
@@ -278,8 +283,7 @@ register struct iob *io;
 		} else {
 			printf("md: io error 0x%x\n", stat);
 			if (++retry >= 4) {
-				/* the error is missing among the arguments (issue #721) */
-				printf("md: fatal error 0x%x on unit %d\n", io->i_unit);
+				printf("md: fatal error 0x%x on unit %d\n", stat, io->i_unit);
 				return(-1);
 			}
 		}

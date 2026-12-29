@@ -79,7 +79,7 @@ unsigned	smdintv = 0xea;
 unsigned	nmtcntrlr = 2;
 unsigned	nmtu = 4;
 struct mt_info {
-	int	m_info[5];		/* the driver has 6: issue #718 */
+	int	m_info[6];		/* as the driver has it (mt.c) */
 } mt_info[NMTU][NCTL];
 struct buf	mt_sp_cmd[NMTU][NCTL];
 struct buf	rmtbuf2[NMTU][NCTL];

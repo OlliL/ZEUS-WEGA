@@ -82,7 +82,7 @@ main()
 		printf(": ");
 		nplus = 0;
 		if (manboot)
-			gets(line);
+			gets(line, NCHAR);
 		nospace(line);
 		name = fpp = line;
 		if (line[0] == 0) {
@@ -182,7 +182,7 @@ loadit()
 			sp->sg_atr & SG_DATA ? sp->sg_data : 0, sp->sg_atr & SG_BSS ? sp->sg_bss : 0);
 		sp++;
 	}
-	if (isseg)
+	if (isseg == 0)
 		entry.e_int[0] = hisseg << 8;
 }
 
@@ -269,8 +269,10 @@ register unsigned clk, size;
 			*p++ = getc(bootfd);
 		if (n < CLICK)
 			zero(&buffer[n], CLICK - n);
-		if ((long)((off >> 8) + clk) << 8 >= bsbase)
-			printf("\nNot enough memory to boot");
+		if ((long)((off >> 8) + clk) << 8 >= bsbase) {
+			printf("\nNot enough memory to boot\n");
+			exit(1);
+		}
 		scopy(srcseg, off, myseg, buffer, CLICK);
 		off += CLICK;
 	}

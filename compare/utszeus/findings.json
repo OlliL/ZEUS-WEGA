@@ -614,7 +614,7 @@
   "cioinit": {
    "file": "dev/cio.c",
    "status": "exact",
-   "note": "issue #713",
+   "note": "mended in 3.3, issue #713",
    "symptoms": []
   },
   "clkstop": {
@@ -916,7 +916,7 @@
   "mdstart": {
    "file": "dev/md.c",
    "status": "exact",
-   "note": "int x1: not used; the drives are gone through by number, not by mdunit[] (issue #766)",
+   "note": "int x1: not used; the drives are gone through by number, not by mdunit[] (mended in 3.3, issue #766)",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -924,7 +924,7 @@
   "mdint": {
    "file": "dev/md.c",
    "status": "exact",
-   "note": "int x1, x2, x3, x4: not used; the counts go down before the test for an unexpected interrupt (issue #766)",
+   "note": "int x1, x2, x3, x4: not used; the counts go down before the test for an unexpected interrupt (mended in 3.3, issue #766)",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -1180,13 +1180,13 @@
   "putchar": {
    "file": "dev/sio.c",
    "status": "exact",
-   "note": "issue #712",
+   "note": "mended in 3.3, issue #712",
    "symptoms": []
   },
   "getchar": {
    "file": "dev/sio.c",
    "status": "exact",
-   "note": "issue #712; int x1: not used: only the frame shows it",
+   "note": "mended in 3.3, issue #712; int x1: not used: only the frame shows it",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -2014,13 +2014,13 @@
   "icp_isdead": {
    "file": "icp/icp.c",
    "status": "exact",
-   "note": "issue #716",
+   "note": "mended in 3.3, issue #716",
    "symptoms": []
   },
   "icpcmd": {
    "file": "icp/icp.c",
    "status": "exact",
-   "note": "issue #717",
+   "note": "mended in 3.3, issue #717",
    "symptoms": []
   },
   "icpnq": {
@@ -2530,7 +2530,7 @@
   "backup": {
    "file": "sys/machdep.c",
    "status": "exact",
-   "note": "issue #709",
+   "note": "mended in 3.3, issue #709",
    "symptoms": []
   },
   "eccinit": {
@@ -2710,7 +2710,7 @@
   "proc_disp": {
    "file": "sys/prf.c",
    "status": "exact",
-   "note": "issue #711",
+   "note": "mended in 3.3, issue #711",
    "symptoms": []
   },
   "pr_seg": {
@@ -3406,7 +3406,7 @@
   "fppeint": {
    "file": "sys/trap.c",
    "status": "exact",
-   "note": "issue #710",
+   "note": "mended in 3.3, issue #710",
    "symptoms": []
   },
   "privins": {

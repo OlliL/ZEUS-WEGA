@@ -902,7 +902,8 @@ register c;
 		putchar(0x7f);
 		putchar(0x7f);
 	}
-	putchar(0);			/* no rvi(s): issue #712 */
+	putchar(0);
+	rvi(s);
 }
 
 getchar()

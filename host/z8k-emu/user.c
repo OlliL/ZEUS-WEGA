@@ -182,11 +182,13 @@ int um_call(Z8K *c, unsigned n)
 	case 24: return sc_ok2(c, um_ruid, um_euid);
 	case 47: return sc_ok2(c, um_rgid, um_egid);
 	case 23:	/* setuid */
-		i = a_int(&a);
+		i = a_int(&a) & 0xFFFF;
+		if (i >= 60000) return sc_err(c, EINVAL);	/* MAXUID */
 		if (um_ruid == i || um_euid == 0) { um_ruid = um_euid = i; return sc_ok(c, 0); }
 		return sc_err(c, EPERM);
 	case 46:	/* setgid */
-		i = a_int(&a);
+		i = a_int(&a) & 0xFFFF;
+		if (i >= 60000) return sc_err(c, EINVAL);
 		if (um_rgid == i || um_euid == 0) { um_rgid = um_egid = i; return sc_ok(c, 0); }
 		return sc_err(c, EPERM);
 	case 18:	/* stat: the owner of the model */

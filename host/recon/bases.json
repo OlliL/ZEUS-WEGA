@@ -3646,15 +3646,6 @@
  "src/wega/uts/dev/udev6.c": {
   "base": null
  },
- "src/wega/uts/dev/wega/cpu2.c": {
-  "base": null
- },
- "src/wega/uts/dev/wega/lp.c": {
-  "base": null
- },
- "src/wega/uts/dev/wega/siok.c": {
-  "base": null
- },
  "src/common/lib/libacu/getconfig.c": {
   "base": null
  },

@@ -14,7 +14,7 @@
 extern int errno;
 struct user us;
 #define OFF(m) ((int)((char *)&us.m - (char *)&us))
-#define MORE	(5 * (NOFILE - 20))	/* behind u_ofile, u_pofile */
+#define MORE	(5 * (NOFILE - 20) + 4)	/* behind u_ofile, u_pofile, and the 2 words more of u_arg (issue #753) */
 #define STATE	(362 + MORE)
 #define SEGM	(544 + MORE)
 #define FPST	(1246 + MORE)

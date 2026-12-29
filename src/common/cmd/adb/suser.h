@@ -45,7 +45,7 @@ struct	suser
 	unsigned int 	u_break;	/* user break value 		      */
 	long		u_ofile[NOFILE];/* pointers to file structs 	      */
 	char		u_pofile[NOFILE];/* flags of open files 	      */
-	int		u_arg[6];	/* arguments to current system call   */
+	int		u_arg[8];	/* arguments to current system call   */
 	int  		u_tsize;	/* size of text area 		      */
 	int  		u_dsize;	/* size of data area 		      */
 	int  		u_ssize;	/* size of stack area 		      */

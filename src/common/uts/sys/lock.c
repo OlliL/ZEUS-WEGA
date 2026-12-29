@@ -69,8 +69,8 @@ lkdata()
 			}
 			if (lockadd(prev, rflag, lb, ub) == 0) {
 				lp->ll_start = ub;
-				return;
 			}
+			return;
 		case 5:
 			if (rflag)
 				return;
@@ -80,15 +80,15 @@ lkdata()
 						lp->ll_start = ub;
 						return;
 					}
+					lp = prev->ll_link;	/* the new one again */
 					prev->ll_link = lp->ll_link;
-					lockfree(prev->ll_link);
-					return;
+					lockfree(lp);
 				}
 			} else {
 				if (lockadd(prev, 0, lp->ll_start, ub) == 0)
 					lp->ll_start = ub;
-				return;
 			}
+			return;
 		case 12:
 			if (rflag == 0) {
 				prev->ll_link = lp->ll_link;
@@ -97,16 +97,17 @@ lkdata()
 			}
 			if (lockadd(prev, rflag, lb, lp->ll_start) == 0) {
 				if (locklist[0].ll_link == NULL) {
+					lp = prev->ll_link;	/* the new one again */
 					prev->ll_link = lp->ll_link;
-					lockfree(prev->ll_link);
+					lockfree(lp);
 					u.u_error = EDEADLOCK;
 					return;
 				}
 				lb = lp->ll_end;
 				if (lb != ub)
 					break;
-				return;
 			}
+			return;
 		case 13:
 			if (rflag) {
 				lb = lp->ll_end;

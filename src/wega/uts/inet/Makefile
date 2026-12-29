@@ -1,6 +1,6 @@
 # wega/uts/inet: the kernel of WEGA with the network (increment 400): what sysgen links when the network is wanted (usr/sys/inet),
 # and wega.net. The common part: ../../../common/uts/net/Makefile, which also tells about the segments.
-# Like a kernel of sysgen (and the one of the start disk), it has the siok.c and event.s of dev and conf (changed for slfast.s), not those of dev/wega.
+# Like a kernel of sysgen (and the one of the start disk), it has the siok.c and event.s of dev and conf (changed for slfast.s).
 #
 #   make                       build the objects and wega.net
 #   make install PREFIX=dir    install below dir (default /)

@@ -453,17 +453,8 @@ register struct state *state;
 
 	if (SYSMODE(ps)) {
 		addr = (char *)((((long)pcseg<<16) + (long)pc) & 0x7f00ffff);
-#ifdef ZEUS
-		instr1 = (*addr << 8) | *addr;	/* twice the same byte: issue #709 */
-		addr++;
-		addr++;
-		instr2 = (*addr << 8) | *addr;
-		addr++;
-		addr++;
-#else
 		instr1 = *(unsigned *)addr;
 		instr2 = *(unsigned *)(addr+2);
-#endif
 	}
 	else {
 		a.left = pcseg;

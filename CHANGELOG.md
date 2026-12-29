@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `b68defed2`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `eee5c9aef`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -11,7 +11,7 @@ What has changed from one release to the next, nothing else. The entries stand b
 
 ## 4.0
 
-Against 3.3. In work: written and checked up to commit `ea6427e2f` (branch `zeus40`, 2026-12-28).
+Against 3.3. In work: written and checked up to commit `78010ee1b` (branch `zeus40`, 2026-12-29).
 
 The network is a package of its own: ZEUS has it on the tape (`/etc/package`, net), WEGA on the floppies net1 and net2. Without it nothing of the network is on the disk. Tried in MAME with ZEUS and WEGA over a serial line, not yet on a real machine.
 
@@ -260,6 +260,24 @@ Against the 3.21 update.
 - **libscreen**: `pagefor` shows every line at the change of a page ([#21](https://github.com/OlliL/ZEUS-WEGA/issues/21)); `help` puts the cursor back also when the screen could not be saved ([#23](https://github.com/OlliL/ZEUS-WEGA/issues/23)).
 - **libtermlib**: any number of `tgetent` calls with `tc=` in the entry ([#45](https://github.com/OlliL/ZEUS-WEGA/issues/45)); a `tc=` without a colon behind it no longer reads foreign memory ([#27](https://github.com/OlliL/ZEUS-WEGA/issues/27)); an entry that names itself ends with the message "Infinite tc= loop", not with a memory fault.
 
+#### common/uts
+
+##### Changed Behaviour
+
+- **kernel**: a user or group number of 60000 and more is refused by `setuid` and `setgid`; before, numbers from 32768 on were compared with their sign and let through ([#492](https://github.com/OlliL/ZEUS-WEGA/issues/492)).
+
+##### Fixed Bugs
+
+- **kernel**: the system calls behind `sread` and `swrite` no longer write two words behind the room for their arguments ([#753](https://github.com/OlliL/ZEUS-WEGA/issues/753)).
+- **kernel**: a product of two `double` numbers is rounded right also when only the last guard bits decide ([#56](https://github.com/OlliL/ZEUS-WEGA/issues/56)).
+- **kernel**: record locks (`lkdata`): when the table of locks is full, the call ends with its error and the locks stay as they were; before, locks of others could get lost or the table be damaged ([#194](https://github.com/OlliL/ZEUS-WEGA/issues/194)).
+- **kernel**: `mkseg` refuses the number of the stack segment and a segment more than the table holds; before, the stack could be given away ([#728](https://github.com/OlliL/ZEUS-WEGA/issues/728)).
+- **kernel**: a program can profile its segment 0, where `scc` puts the code ([#476](https://github.com/OlliL/ZEUS-WEGA/issues/476)).
+- **kernel**: `ulimit(3)` of a segmented program gives an address that can be used ([#637](https://github.com/OlliL/ZEUS-WEGA/issues/637)).
+- **kernel**: a trap of the floating point processor gives the signal that fits its cause; before, always SIGFPE ([#710](https://github.com/OlliL/ZEUS-WEGA/issues/710)). Its configuration is set right at the start ([#839](https://github.com/OlliL/ZEUS-WEGA/issues/839)). Only machines with this processor.
+- **kernel**: a panic shows segment 0 of the process too ([#741](https://github.com/OlliL/ZEUS-WEGA/issues/741)).
+- **kernel**: the start of the buffers is written once instead of five times. Nothing changes in use ([#733](https://github.com/OlliL/ZEUS-WEGA/issues/733)).
+
 ### zeus: src/zeus, the sources only ZEUS has
 
 #### zeus/cmd
@@ -277,11 +295,27 @@ Against the 3.21 update.
 
 - The manual pages are packed on the installation tape (`ls.1.z`) and stay so on the disk, which leaves about 880 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source.
 
+##### Fixed Bugs
+
+- **ulimit(2)**: the page says what the system does: the limit is 0 until it is set, and a write beyond it is not refused ([#637](https://github.com/OlliL/ZEUS-WEGA/issues/637)).
+
 #### zeus/uts
 
 ##### Changed Behaviour
 
 - **kernel**: `/usr/sys/sys/sys1.o` is no longer installed: it is in the library `LIB1` of the same directory.
+
+##### Fixed Bugs
+
+- **boot**: a file name that cannot be opened may be typed any number of times; a nonsegmented program starts at the right address; "Not enough memory to boot" stops the loading; a line that is too long is cut ([#721](https://github.com/OlliL/ZEUS-WEGA/issues/721)).
+- **boot**, disks `smd` and `md`, tape `mt`: a controller that does not answer gives a message instead of waiting for ever, an error is tried again with a restore of the drive, a unit above 3 is refused, the message of a fatal error shows the error ([#721](https://github.com/OlliL/ZEUS-WEGA/issues/721)).
+- **kernel**: a disk whose block 0 cannot be read no longer blocks the next open of a disk ([#734](https://github.com/OlliL/ZEUS-WEGA/issues/734)).
+- **kernel**: a system call interrupted by a segment trap is repeated by the right instruction ([#709](https://github.com/OlliL/ZEUS-WEGA/issues/709)).
+- **kernel**: a panic shows the terminals with a pending interrupt ([#711](https://github.com/OlliL/ZEUS-WEGA/issues/711)).
+- **kernel**, disk driver `md`: drives behind a gap in their numbers are served, an unexpected interrupt no longer disturbs the count of the running requests ([#766](https://github.com/OlliL/ZEUS-WEGA/issues/766)).
+- **kernel**, tape driver `mt`: the call that skips files gives the number of the blocks it went over, the flag of a write error is cleared ([#715](https://github.com/OlliL/ZEUS-WEGA/issues/715)). Its table has the right size ([#718](https://github.com/OlliL/ZEUS-WEGA/issues/718)).
+- **kernel**, ICP: a board that does not answer is reported with its number, and its users are told ([#716](https://github.com/OlliL/ZEUS-WEGA/issues/716)). A command for a port that does not exist leaves the interrupts on ([#717](https://github.com/OlliL/ZEUS-WEGA/issues/717)).
+- **kernel**: the console driver gives the interrupts back as they were ([#712](https://github.com/OlliL/ZEUS-WEGA/issues/712)); the reset of the CIO waits as long as intended ([#713](https://github.com/OlliL/ZEUS-WEGA/issues/713)).
 
 ### wega: src/wega, the sources only WEGA has
 
@@ -302,7 +336,9 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
+- **kernel**: the kernel installed has the same drivers as one made with `sysgen` ([#192](https://github.com/OlliL/ZEUS-WEGA/issues/192), [#193](https://github.com/OlliL/ZEUS-WEGA/issues/193)). `/dev/rlp` and `/dev/rlp2` are the raw printer that lp(4) describes ([#840](https://github.com/OlliL/ZEUS-WEGA/issues/840)).
 - **kernel**: `wpar.o` belongs to the `wpar.c` and the kernel beside it ([#195](https://github.com/OlliL/ZEUS-WEGA/issues/195)).
+- **kernel**, **sa.timer**: the clock module: a digit that cannot be read or a date that does not exist gives no wrong date any more, a clock that stands no longer stops the start, midnight between the date and the time is noticed ([#735](https://github.com/OlliL/ZEUS-WEGA/issues/735)).
 
 ## 3.21 update
 

@@ -23,20 +23,12 @@ step 0 login: exit=0
 file 644 t.in as given
 == big-id
 host 0: exit=0
-step 1 login: exit=10
+step 1 login: exit=2
 ~Password:\x0d
-~motd\x0d
-~$ id\x0d
-~uid=-536(hans) gid=7\x0d
- $ 
-\ no newline
-step 2 login: exit=10
+~Invalid ID\x0d
+step 2 login: exit=2
 ~Password:\x0d
-~motd\x0d
-~$ id\x0d
-~uid=51(fritz) gid=-536\x0d
- $ 
-\ no newline
+~Invalid ID\x0d
 file 644 t.in as given
 --- the tree (layer) ---
 file 644 /etc/motd as L/etc/motd given

@@ -118,11 +118,12 @@ register struct state *state;
 fppeint(state)
 register struct state *state;
 {
+	long ffppsyscon();
+
 	outb(0x2008, 0xaa);
 	if (fpp == 0)
 		panic("Floating point execption\n");
-	/* the mask is 0, so it is always SIGFPE: issue #710 */
-	switch ((int)(((long)ffppsyscon() & 0L) >> 16)) {
+	switch ((int)((ffppsyscon() & 0x30000000L) >> 16)) {
 	case 0x0000:
 		psignal (u.u_procp, SIGFPE);
 		break;

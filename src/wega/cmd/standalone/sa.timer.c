@@ -207,40 +207,49 @@ gettime()
 {
 	register long time;
 	register d1, d2, d3;
-	register i;
+	register i, n;
 
-	time = 0;
 	if (inb(0xfef1) != 0xbf)	/* Uhrmodul vorhanden ? */
-		return(time);
-	outvalue(0x02);			/* Umschalten auf Datum */
-	d1 = rdvalue(0xfef5);		/* Jahr */
-	d2 = rdvalue(0xfef9);		/* Tag */
-	d3 = rdvalue(0xfefd);		/* Monat */
-	outvalue(0x00);
-	if (d1 > 100 || d2 > 31 || d3 > 12)
-		return(time);
-	i = dmsize[d3-1];
-	if (d1%4 == 0 && d3 > 2) i++;
-	if (d1 < 70) d1 += 100;
-	if (d1 > 137) return(time);
-	time = (d1-69)/4;
-	time += 365*(d1-70)+i;
-	time += d2 - 1;
-
-	d1 = inb(0xfeff) & 0x28;	/* Umschalten auf Zeit */
-	if (d1 == 0x08 || d1 == 0x20) {
-		outvalue(0x02);
+		return(0L);
+	for (n = 0; n < 3; n++) {
+		outvalue(0x02);			/* Umschalten auf Datum */
+		d1 = rdvalue(0xfef5);		/* Jahr */
+		d2 = rdvalue(0xfef9);		/* Tag */
+		d3 = rdvalue(0xfefd);		/* Monat */
 		outvalue(0x00);
+		if (d1 < 0 || d2 < 1 || d2 > 31 || d3 < 1 || d3 > 12)
+			return(0L);
+		i = dmsize[d3-1];
+		if (d1%4 == 0 && d3 > 2) i++;
+		if (d1 < 70) d1 += 100;
+		if (d1 > 137) return(0L);
+		time = (d1-69)/4;
+		time += 365*(d1-70)+i;
+		time += d2 - 1;
+
+		d1 = inb(0xfeff) & 0x28;	/* Umschalten auf Zeit */
+		if (d1 == 0x08 || d1 == 0x20) {
+			outvalue(0x02);
+			outvalue(0x00);
+		}
+		for (i = 30000; (d1 = rdvalue(0xfef5)) == 59; i--)	/* Sekunden */
+			if (i == 0)
+				return(0L);		/* die Uhr steht */
+		i = d2;
+		d2 = rdvalue(0xfef9);		/* Minuten */
+		d3 = rdvalue(0xfefd);		/* Stunden */
+		if (d1 < 0 || d2 < 0 || d2 > 59 || d3 < 0 || d3 > 23)
+			return(0L);
+		time = 24*time + d3;
+		time = 60*time + d2;
+		time = 60*time + d1;
+
+		outvalue(0x02);			/* Mitternacht dazwischen: noch einmal */
+		d2 = rdvalue(0xfef9);
+		outvalue(0x00);
+		if (d2 == i)
+			break;
 	}
-	while ((d1 = rdvalue(0xfef5)) == 59)
-			;		/* Sekunden */
-	d2 = rdvalue(0xfef9);		/* Minuten */
-	d3 = rdvalue(0xfefd);		/* Stunden */
-	if (d1 > 59 || d2 > 59 || d3 > 23)
-		return(time);
-	time = 24*time + d3;
-	time = 60*time + d2;
-	time = 60*time + d1;
 	return(time);
 }
 
@@ -256,7 +265,13 @@ register t;
 rdvalue(addr)
 unsigned addr;
 {
-	return(invalue(addr,0) + invalue(addr+2,0)*10);
+	register d1, d2;
+
+	d1 = invalue(addr, 0);
+	d2 = invalue(addr+2, 0);
+	if (d1 < 0 || d2 < 0)		/* unlesbar */
+		return(-1);
+	return(d1 + d2*10);
 }
 
 invalue(addr, flag)

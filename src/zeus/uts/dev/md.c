@@ -327,7 +327,7 @@ register int unit;
 	if (mdtab.b_active)
 		return;
 	s = evi();
-	for (i = 0; i < nmd; i++, unit = unit + 1 < nmd ? unit + 1 : 0) {
+	for (i = 0; i < NMD; i++, unit = unit + 1 < NMD ? unit + 1 : 0) {
 		bp = mdq[unit].q_next;
 		if (bp != (struct buf *)&mdutab[unit]) {
 			mdq[unit].q_active = 1;
@@ -377,8 +377,6 @@ register struct state *sp;
 	int cmd;
 	unsigned unit;
 
-	md_flag--;
-	mdcount--;
 	last_int_serv = MDINT;
 	if (version >= 0x204)
 		out(MDIACK, 0);
@@ -388,7 +386,8 @@ register struct state *sp;
 		printf("md: unexpected intrpt 0x%x ignored\n", sp->s_eventid);
 		return;
 	}
-	if (mdcount == 0)
+	md_flag--;
+	if (--mdcount == 0)
 		mdtab.b_active = 0;
 	bp = qp->q_next;
 	if (newpkt == 0)

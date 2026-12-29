@@ -316,10 +316,10 @@ How deep it really goes was measured with a test kernel in MAME, under load: 8 l
 
 | | ZEUS | WEGA |
 |---|---|---|
-| Room for the stack behind `struct user` | 1878 bytes | 1878 bytes |
+| Room for the stack behind `struct user` | 1874 bytes | 1874 bytes |
 | Deepest use by a system call, with the interrupts that came just then | 1020 | 1034 |
 | Interrupts alone, over a program that only calculates | 326 | 376 |
-| Left, if both met at their deepest | 532 | 468 |
+| Left, if both met at their deepest | 528 | 464 |
 
 Without the 512 bytes more there would be nothing left in the worst case. So the size stays.
 

@@ -22,7 +22,7 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
    - 2a. [x] What makes code: cparse, codgen, gopt, popt, cas, ld, sld; issue #760 is the first. Then `nativebuild` of both systems (the new compiler compiles itself).
    - 2b. [x] The others: as, plz, nm, strip, yacc, lex, lint, ...
 3. [x] The libraries.
-4. [ ] The kernel (not #834, the names that agree in their first 8 characters: mended in ZEUS/WEGA 4.0, branch `zeus40`; owner 2026-12-28); at its end the boot of both systems in MAME (CHECK-13), from disks without a parent image (292, Log).
+4. [x] The kernel (not #834, the names that agree in their first 8 characters: mended in ZEUS/WEGA 4.0, branch `zeus40`; owner 2026-12-28); at its end the boot of both systems in MAME (CHECK-13), from disks without a parent image (292, Log).
 5. [ ] The commands that can lose data: tar, dump, restor, cpio, volcopy, doscopy, ...
 6. [ ] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
 7. [ ] The issues with the label `needs-decision` (32 on 2026-12-28: proposed to stay as they are) gone through with the owner one by one: closed as they are, or mended in a step 8 behind it. What turns up in the steps before and is the
@@ -53,3 +53,10 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
   Left for step 7: #22 (libscreen), #186 (cparse, the last bit of a constant), #457 (libp). checkall `-b` with ff91a2956 and 056fb0220: ALL OK; 6da48647a (printf, errno.h) came behind it.
 - 2026-12-28: the full run at the end of step 3 (f43b02400): three corpora with other results: prof and fc hold programs linked with the new libc (recorded again), wump had a chance exit status (#685, mended with 47d0b9632); both systems built again, only wump differs
   from the full run (CHECK-14).
+- 2026-12-29: step 4, the kernel: cae7a1fab to cedc2ba10 mend #56, #192, #193, #194, #476, #492, #709 to #713, #715 to #718, #721, #728, #733, #734, #735, #741, #753, #766 and two found on the way, #839 (`fppinit`) and #840 (`/dev/rlp`); #637 in part (the address of
+  ulimit(3); whether the limit is enforced is for step 7). #714 came with the update. A new corpus, `kern`, calls functions of LIB1 and LIB2 as built. checkall `-b` 33r ALL OK, the corpora concerned as recorded (adb, crash, kern, login, pstat, sysgen after it).
+  In MAME WEGA boots (11 of 11 commands) and ZEUS boots to the login; there `cc`, `scc`, floating point, `ulimit(3)` and `setuid(65000)` give what they should. **Not proven by a run**, only read in the source: #709, #710, #711, #712, #713, #715, #716, #717, #718, #741, #766, #839 and the paths of the errors in #721 (no corpus can call them, the boot does not show them).
+  Left: the issues are to be closed on GitHub with what really proves each; #247 and #248 (the source of the 8-bit software is in the repository P8000) for step 7; #637: no limit is enforced (owner 2026-12-29), the page of ZEUS says so now; the full run.
+- 2026-12-29: the 25 issues of the kernel closed, #714 too. The full run at the end of step 4 (60b0688fa): not green, two failures, none of the kernel. The emulator's tests trace and ublock had the old offsets of struct user (6ecb780ed; 4 of 4 hold). dqueuer, case
+  device-missing (WEGA): the second try did not come within the 60 s the case waits; as recorded 13 times out of 13 afterwards, also ten side by side. Its cause is not proven; a possible one is in the source: a signal between `if (again)` and `pause()` in the main loop of (#842)
+  dqueuer is lost. All other corpora as recorded; the programs are those of the build 33r, only the page ulimit(2) differs.
