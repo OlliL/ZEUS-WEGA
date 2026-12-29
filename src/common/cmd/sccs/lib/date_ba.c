@@ -1,5 +1,5 @@
 # include	"../hdr/defines.h"
-# define DO2(p,n,c)	*p++ = n/10 + '0'; *p++ = n%10 + '0'; *p++ = c;
+# define DO2(p,n,c)	*p++ = (n)/10 + '0'; *p++ = (n)%10 + '0'; *p++ = c;
 
 
 date_ba(bdt,adt)
@@ -11,7 +11,7 @@ char *adt;
 
 	lcltm = localtime(bdt);
 	p = adt;
-	DO2(p,lcltm->tm_year,'/');
+	DO2(p,lcltm->tm_year % 100,'/');
 	DO2(p,(lcltm->tm_mon + 1),'/');
 	DO2(p,lcltm->tm_mday,' ');
 	DO2(p,lcltm->tm_hour,':');

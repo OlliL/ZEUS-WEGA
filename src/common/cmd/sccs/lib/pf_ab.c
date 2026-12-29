@@ -40,7 +40,7 @@ int all;
 	if (!all || !*p)
 		return;
 	p += 2;
-	xp = alloc(size(p));
+	xp = alloc(size(p));	/* stays: the lists of pp point into it */
 	copy(p,xp);
 	p = xp;
 	if (*p == 'i') {
@@ -54,5 +54,4 @@ int all;
 	}
 	if (*p == 'x')
 		pp->pf_elist = ++p;
-	free(xp);
 }

@@ -506,24 +506,16 @@ file 644 u as given
 host 0: exit=0
 step 1 sh: exit=0
  $ /usr/bin/delta -yx s.h
- d_file: No space left on device
-\ 65 lines more, as the 1 above over and over
- No id keywords (cm7)
- 2.3
- 1 inserted
- 14 deleted
- 66 unchanged
- = 0
+ ERROR [s.h]: write error on the d-file
+ = 1
+ h
+ p.h
  s
  s.h
+file 644 h as given
+file 644 p.h as given
 file 644 s as given
-file 644 s.h
-~\x01h33332
-~\x01s 00001/00014/00066
-  this file that is written
- a line of this file that is written
-\ 10 lines more, as the 1 above over and over
-~\x01E 1
+file 644 s.h as given
 == full (zeus)
 host 0: exit=0
 step 1 sh: exit=0
@@ -639,15 +631,18 @@ step 1 sh: exit=0
  1.2 1.2.1.1 wega 89/01/05 05:40:00 -i1.1.1.1
  = 0
  $ /usr/bin/delta -yx s.a
- ERROR [s.a]: delta list syntax (co13)
- = 1
+ 1.2.1.1
+ 0 inserted
+ 0 deleted
+ 5 unchanged
+ = 0
  $ sed 6q s.a
-~\x01h36820
-~\x01s 00001/00000/00003
-~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
-~\x01x 3
-~\x01g 2
-~\x01m mr6
+~\x01h40451
+~\x01s 00000/00000/00005
+~\x01d D 1.2.1.1 89/01/05 05:40:00 wega 7 2
+~\x01i 3
+~\x01c x
+~\x01e
  = 0
  $ /usr/bin/get -e -x2.1 s.b
  Clock may be set wrong! (co11)
@@ -661,15 +656,18 @@ step 1 sh: exit=0
  2.2 2.3 wega 89/01/05 05:40:00 -x2.1
  = 0
  $ /usr/bin/delta -yx s.b
- ERROR [s.b]: delta list syntax (co13)
- = 1
+ 2.3
+ 0 inserted
+ 0 deleted
+ 4 unchanged
+ = 0
  $ sed 6q s.b
-~\x01h36820
-~\x01s 00001/00000/00003
-~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
-~\x01x 3
-~\x01g 2
-~\x01m mr6
+~\x01h40283
+~\x01s 00000/00000/00004
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01x 5
+~\x01c x
+~\x01e
  = 0
  $ /usr/bin/get -e -i1.1.1.1 -x1.2 s.c
  Clock may be set wrong! (co11)
@@ -687,15 +685,18 @@ step 1 sh: exit=0
  2.2 2.3 wega 89/01/05 05:40:00 -i1.1.1.1 -x1.2
  = 0
  $ /usr/bin/delta -yx s.c
- ERROR [s.c]: delta list syntax (co13)
- = 1
+ 2.3
+ 0 inserted
+ 0 deleted
+ 6 unchanged
+ = 0
  $ sed 6q s.c
-~\x01h36820
-~\x01s 00001/00000/00003
-~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
-~\x01x 3
-~\x01g 2
-~\x01m mr6
+~\x01h40481
+~\x01s 00000/00000/00006
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01i 3
+~\x01x 2
+~\x01c x
  = 0
  $ /usr/bin/get -e s.d
  Clock may be set wrong! (co11)
@@ -710,46 +711,218 @@ step 1 sh: exit=0
  5 unchanged
  = 0
  $ sed 6q s.d
-~\x01h40182
+~\x01h40265
 ~\x01s 00000/00000/00005
 ~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
-~\x01g
+~\x01g 3
 ~\x01c x
 ~\x01e
  = 0
-file 644 a
- one
- branch line
- TWO
- %M% %I% line
- last
-file 644 b
- one
- TWO
- %M% %I% line
- six
-file 644 c
- one
- branch line
- two
- five
- %M% %I% line
- six
-file 644 p.a
- 1.2 1.2.1.1 wega 89/01/05 05:40:00 -i1.1.1.1
-file 644 p.b
- 2.2 2.3 wega 89/01/05 05:40:00 -x2.1
-file 644 p.c
- 2.2 2.3 wega 89/01/05 05:40:00 -i1.1.1.1 -x1.2
 file 644 s as given
-file 644 s.a as given
-file 644 s.b as given
-file 644 s.c as given
+file 644 s.a
+~\x01h40451
+~\x01s 00000/00000/00005
+~\x01d D 1.2.1.1 89/01/05 05:40:00 wega 7 2
+~\x01i 3
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.b
+~\x01h40283
+~\x01s 00000/00000/00004
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01x 5
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.c
+~\x01h40481
+~\x01s 00000/00000/00006
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01i 3
+~\x01x 2
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
 file 644 s.d
-~\x01h40182
+~\x01h40265
 ~\x01s 00000/00000/00005
 ~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
-~\x01g
+~\x01g 3
 ~\x01c x
 ~\x01e
 ~\x01s 00001/00000/00003
@@ -826,15 +999,18 @@ step 1 sh: exit=0
  1.2 1.2.1.1 zeus 89/01/05 02:40:00 -i1.1.1.1
  = 0
  $ /usr/bin/delta -yx s.a
- ERROR [s.a]: delta list syntax (co13)
- = 1
+ 1.2.1.1
+ 0 inserted
+ 0 deleted
+ 5 unchanged
+ = 0
  $ sed 6q s.a
-~\x01h36820
-~\x01s 00001/00000/00003
-~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
-~\x01x 3
-~\x01g 2
-~\x01m mr6
+~\x01h40483
+~\x01s 00000/00000/00005
+~\x01d D 1.2.1.1 89/01/05 02:40:00 zeus 7 2
+~\x01i 3
+~\x01c x
+~\x01e
  = 0
  $ /usr/bin/get -e -x2.1 s.b
  Clock may be set wrong! (co11)
@@ -848,15 +1024,18 @@ step 1 sh: exit=0
  2.2 2.3 zeus 89/01/05 02:40:00 -x2.1
  = 0
  $ /usr/bin/delta -yx s.b
- ERROR [s.b]: delta list syntax (co13)
- = 1
+ 2.3
+ 0 inserted
+ 0 deleted
+ 4 unchanged
+ = 0
  $ sed 6q s.b
-~\x01h36820
-~\x01s 00001/00000/00003
-~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
-~\x01x 3
-~\x01g 2
-~\x01m mr6
+~\x01h40315
+~\x01s 00000/00000/00004
+~\x01d D 2.3 89/01/05 02:40:00 zeus 7 6
+~\x01x 5
+~\x01c x
+~\x01e
  = 0
  $ /usr/bin/get -e -i1.1.1.1 -x1.2 s.c
  Clock may be set wrong! (co11)
@@ -874,15 +1053,18 @@ step 1 sh: exit=0
  2.2 2.3 zeus 89/01/05 02:40:00 -i1.1.1.1 -x1.2
  = 0
  $ /usr/bin/delta -yx s.c
- ERROR [s.c]: delta list syntax (co13)
- = 1
+ 2.3
+ 0 inserted
+ 0 deleted
+ 6 unchanged
+ = 0
  $ sed 6q s.c
-~\x01h36820
-~\x01s 00001/00000/00003
-~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
-~\x01x 3
-~\x01g 2
-~\x01m mr6
+~\x01h40513
+~\x01s 00000/00000/00006
+~\x01d D 2.3 89/01/05 02:40:00 zeus 7 6
+~\x01i 3
+~\x01x 2
+~\x01c x
  = 0
  $ /usr/bin/get -e s.d
  Clock may be set wrong! (co11)
@@ -897,46 +1079,218 @@ step 1 sh: exit=0
  5 unchanged
  = 0
  $ sed 6q s.d
-~\x01h40214
+~\x01h40297
 ~\x01s 00000/00000/00005
 ~\x01d D 2.3 89/01/05 02:40:00 zeus 7 6
-~\x01g
+~\x01g 3
 ~\x01c x
 ~\x01e
  = 0
-file 644 a
- one
- branch line
- TWO
- %M% %I% line
- last
-file 644 b
- one
- TWO
- %M% %I% line
- six
-file 644 c
- one
- branch line
- two
- five
- %M% %I% line
- six
-file 644 p.a
- 1.2 1.2.1.1 zeus 89/01/05 02:40:00 -i1.1.1.1
-file 644 p.b
- 2.2 2.3 zeus 89/01/05 02:40:00 -x2.1
-file 644 p.c
- 2.2 2.3 zeus 89/01/05 02:40:00 -i1.1.1.1 -x1.2
 file 644 s as given
-file 644 s.a as given
-file 644 s.b as given
-file 644 s.c as given
+file 644 s.a
+~\x01h40483
+~\x01s 00000/00000/00005
+~\x01d D 1.2.1.1 89/01/05 02:40:00 zeus 7 2
+~\x01i 3
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.b
+~\x01h40315
+~\x01s 00000/00000/00004
+~\x01d D 2.3 89/01/05 02:40:00 zeus 7 6
+~\x01x 5
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.c
+~\x01h40513
+~\x01s 00000/00000/00006
+~\x01d D 2.3 89/01/05 02:40:00 zeus 7 6
+~\x01i 3
+~\x01x 2
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
 file 644 s.d
-~\x01h40214
+~\x01h40297
 ~\x01s 00000/00000/00005
 ~\x01d D 2.3 89/01/05 02:40:00 zeus 7 6
-~\x01g
+~\x01g 3
 ~\x01c x
 ~\x01e
 ~\x01s 00001/00000/00003
@@ -2071,11 +2425,21 @@ step 12 /usr/bin/get: exit=0
  Inex conflict begins at line 6 (co25)
  9 lines
 host 13: exit=0
-step 14 /usr/bin/delta: exit=1
+step 14 /usr/bin/delta: exit=0
+ 2.4
+ 3 inserted
+ 1 deleted
+ 7 unchanged
  -- stderr
- ERROR [s.a]: delta list syntax (co13)
+ No id keywords (cm7)
 step 15 /bin/cat: exit=0
-~\x01h42469
+~\x01h49100
+~\x01s 00003/00001/00007
+~\x01d D 2.4 89/01/05 05:40:00 wega 10 9
+~\x01i
+~\x01x
+~\x01c y
+~\x01e
 ~\x01s 00001/00000/00007
 ~\x01d D 2.3 89/01/05 05:40:00 wega 9 6
 ~\x01g
@@ -2129,7 +2493,13 @@ step 15 /bin/cat: exit=0
 ~\x01E 8
 ~\x01E 7
 ~\x01I 3
+~\x01D 10
  zeile 3
+~\x01E 10
+~\x01I 10
+ zeile 7
+ zeile 8
+~\x01E 10
 ~\x01I 4
  zeile 4
 ~\x01I 5
@@ -2138,6 +2508,9 @@ step 15 /bin/cat: exit=0
  zeile 6
 ~\x01I 9
  neu
+~\x01I 10
+ neuer
+~\x01E 10
 ~\x01E 9
 ~\x01E 6
 ~\x01E 5
@@ -2145,22 +2518,15 @@ step 15 /bin/cat: exit=0
 ~\x01E 3
 ~\x01E 2
 ~\x01E 1
-file 644 a
- one
- two
- zeile 2
- zeile 7
- zeile 8
- zeile 4
- zeile 5
- zeile 6
- neu
- neuer
 file 644 mk as given
-file 644 p.a
- 2.3 2.4 wega 89/01/05 05:40:00 -i1.2.1.1-1.2.1.2 -x1.3
 file 444 s.a
-~\x01h42469
+~\x01h49100
+~\x01s 00003/00001/00007
+~\x01d D 2.4 89/01/05 05:40:00 wega 10 9
+~\x01i
+~\x01x
+~\x01c y
+~\x01e
 ~\x01s 00001/00000/00007
 ~\x01d D 2.3 89/01/05 05:40:00 wega 9 6
 ~\x01g
@@ -2214,7 +2580,13 @@ file 444 s.a
 ~\x01E 8
 ~\x01E 7
 ~\x01I 3
+~\x01D 10
  zeile 3
+~\x01E 10
+~\x01I 10
+ zeile 7
+ zeile 8
+~\x01E 10
 ~\x01I 4
  zeile 4
 ~\x01I 5
@@ -2223,6 +2595,9 @@ file 444 s.a
  zeile 6
 ~\x01I 9
  neu
+~\x01I 10
+ neuer
+~\x01E 10
 ~\x01E 9
 ~\x01E 6
 ~\x01E 5
@@ -2276,11 +2651,21 @@ step 12 /usr/bin/get: exit=0
  Inex conflict begins at line 6 (co25)
  9 lines
 host 13: exit=0
-step 14 /usr/bin/delta: exit=1
+step 14 /usr/bin/delta: exit=0
+ 2.4
+ 3 inserted
+ 1 deleted
+ 7 unchanged
  -- stderr
- ERROR [s.a]: delta list syntax (co13)
+ No id keywords (cm7)
 step 15 /bin/cat: exit=0
-~\x01h42789
+~\x01h49452
+~\x01s 00003/00001/00007
+~\x01d D 2.4 89/01/05 02:40:00 zeus 10 9
+~\x01i
+~\x01x
+~\x01c y
+~\x01e
 ~\x01s 00001/00000/00007
 ~\x01d D 2.3 89/01/05 02:40:00 zeus 9 6
 ~\x01g
@@ -2334,7 +2719,13 @@ step 15 /bin/cat: exit=0
 ~\x01E 8
 ~\x01E 7
 ~\x01I 3
+~\x01D 10
  zeile 3
+~\x01E 10
+~\x01I 10
+ zeile 7
+ zeile 8
+~\x01E 10
 ~\x01I 4
  zeile 4
 ~\x01I 5
@@ -2343,6 +2734,9 @@ step 15 /bin/cat: exit=0
  zeile 6
 ~\x01I 9
  neu
+~\x01I 10
+ neuer
+~\x01E 10
 ~\x01E 9
 ~\x01E 6
 ~\x01E 5
@@ -2350,22 +2744,15 @@ step 15 /bin/cat: exit=0
 ~\x01E 3
 ~\x01E 2
 ~\x01E 1
-file 644 a
- one
- two
- zeile 2
- zeile 7
- zeile 8
- zeile 4
- zeile 5
- zeile 6
- neu
- neuer
 file 644 mk as given
-file 644 p.a
- 2.3 2.4 zeus 89/01/05 02:40:00 -i1.2.1.1-1.2.1.2 -x1.3
 file 444 s.a
-~\x01h42789
+~\x01h49452
+~\x01s 00003/00001/00007
+~\x01d D 2.4 89/01/05 02:40:00 zeus 10 9
+~\x01i
+~\x01x
+~\x01c y
+~\x01e
 ~\x01s 00001/00000/00007
 ~\x01d D 2.3 89/01/05 02:40:00 zeus 9 6
 ~\x01g
@@ -2419,7 +2806,13 @@ file 444 s.a
 ~\x01E 8
 ~\x01E 7
 ~\x01I 3
+~\x01D 10
  zeile 3
+~\x01E 10
+~\x01I 10
+ zeile 7
+ zeile 8
+~\x01E 10
 ~\x01I 4
  zeile 4
 ~\x01I 5
@@ -2428,6 +2821,9 @@ file 444 s.a
  zeile 6
 ~\x01I 9
  neu
+~\x01I 10
+ neuer
+~\x01E 10
 ~\x01E 9
 ~\x01E 6
 ~\x01E 5
@@ -3106,10 +3502,33 @@ file 644 s.h as given
 host 0: exit=0
 step 1 sh: exit=0
  $ /usr/bin/delta -p -n -yx -g1.2 s.h
- ERROR [s.h]: delta list syntax (co13)
- = 1
+ No id keywords (cm7)
+ 2.3
+ 0a1
+ > zero
+ 2,4c3,7
+ < two
+ < %M% %I% line
+ < last
+ ---
+ > here
+ > and here
+ > h 2.2 line
+ > six
+ > end
+ 6 inserted
+ 3 deleted
+ 1 unchanged
+ = 0
  $ cat s.h
-~\x01h36820
+~\x01h44519
+~\x01s 00006/00003/00001
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01i
+~\x01x
+~\x01g
+~\x01c x
+~\x01e
 ~\x01s 00001/00000/00003
 ~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
 ~\x01x 3
@@ -3147,12 +3566,16 @@ step 1 sh: exit=0
 ~\x01t
  about it
 ~\x01T
+~\x01I 7
+ zero
+~\x01E 7
 ~\x01I 1
  one
 ~\x01I 3
  branch line
 ~\x01E 3
 ~\x01D 2
+~\x01D 7
  two
 ~\x01E 2
 ~\x01I 2
@@ -3164,6 +3587,14 @@ step 1 sh: exit=0
  %M% %I% line
 ~\x01D 6
  last
+~\x01E 7
+~\x01I 7
+ here
+ and here
+ h 2.2 line
+ six
+ end
+~\x01E 7
 ~\x01E 6
 ~\x01I 6
  six
@@ -3171,26 +3602,106 @@ step 1 sh: exit=0
 ~\x01E 1
  = 0
  $ /usr/bin/get -p s.h
- Clock may be set wrong! (co11)
- 2.2
+ 2.3
+ zero
  one
- TWO
- five
+ here
+ and here
  h 2.2 line
  six
- 5 lines
+ end
+ six
+ 8 lines
+ No id keywords (cm7)
  = 0
  $ /usr/bin/get -e s.h
- Clock may be set wrong! (co11)
  ERROR [s.h]: writable `h' exists (ge4)
  = 1
  $ /usr/bin/delta -yy s.h
- ERROR [s.h]: delta list syntax (co13)
+ ERROR [s.h]: `p.h' nonexistent (ut4)
  = 1
 file 644 h as given
-file 644 p.h as given
 file 644 s as given
-file 644 s.h as given
+file 644 s.h
+~\x01h44519
+~\x01s 00006/00003/00001
+~\x01d D 2.3 89/01/05 05:40:00 wega 7 6
+~\x01i
+~\x01x
+~\x01g
+~\x01c x
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 7
+ zero
+~\x01E 7
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+~\x01D 7
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 7
+~\x01I 7
+ here
+ and here
+ h 2.2 line
+ six
+ end
+~\x01E 7
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
 == tree (zeus)
 host 0: exit=0
 step 1 sh: exit=0

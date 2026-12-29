@@ -491,7 +491,7 @@ struct	stats	*statp;
 				printf("%c",dtp->d_type);
 				break;
 			case 256*'y'+'D':	/* :Dy: Year delta created */
-				printf("%02d",Dtime->tm_year);
+				printf("%02d",Dtime->tm_year % 100);
 				break;
 			case 256*'m'+'D':	/* :Dm: Month delta created */
 				printf("%02d",(Dtime->tm_mon + 1));

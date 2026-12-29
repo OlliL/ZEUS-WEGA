@@ -9,7 +9,7 @@
 
 static	char shell[] =	"/bin/sh";
 static	char cshell[] =	"/bin/csh";
-char	*execat(), *getenv(),	*whichshell();
+char	*execat(), *getenv(),	*whichshell(), *strchr();
 extern	errno;
 
 execvp(name, argv)
@@ -26,7 +26,7 @@ char *name, **argv;
 
 	if ((pathstr = getenv("PATH")) == NULL)
 		pathstr = ":/bin:/usr/bin";
-	cp = index(name, '/')? "": pathstr;
+	cp = strchr(name, '/')? "": pathstr;	/* not index: libPW has another one */
 
 	do {
 		cp = execat(cp, name, fname);

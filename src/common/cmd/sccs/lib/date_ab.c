@@ -8,6 +8,8 @@
 	Units left off of the right are replaced by their
 	maximum possible values.
 
+	The years 70 to 99 are 1970 to 1999, 00 to 37 are 2000 to 2037.
+
 	The function corrects properly for leap year,
 	daylight savings time, offset from Greenwich time, etc.
 
@@ -28,8 +30,9 @@ long *bdt;
 	tzset();
 	Datep = adt;
 
-	if((y=g2()) == -2) y = 99;
-	if(y<70 || y>99) return(-1);
+	if((y=g2()) == -2) y = 37;	/* the last year of a long */
+	if(y<0 || (y>37 && y<70)) return(-1);
+	if(y<70) y += 100;
 
 	if((t=g2()) == -2) t = 12;
 	if(t<1 || t>12) return(-1);

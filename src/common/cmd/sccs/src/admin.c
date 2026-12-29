@@ -256,7 +256,7 @@ char *argv[];
 				testklt = 0;
 				if (!(*p))
 					fatal("bad a argument (ad8)");
-				if (asub > MAXNAMES)
+				if (asub >= MAXNAMES)
 					fatal("too many 'a' keyletters (ad9)");
 				/*
 				the same name only once
@@ -272,7 +272,7 @@ char *argv[];
 				testklt = 0;
 				if (!(*p))
 					fatal("bad e argument (ad10)");
-				if (esub > MAXNAMES)
+				if (esub >= MAXNAMES)
 					fatal("too many 'e' keyletters (ad11)");
 				enames[esub++] = p;
 				break;
@@ -548,25 +548,22 @@ char	*afile;
 		for (k = 0; k < asub; k++) {
 			sprintf(line,"%s\n",anames[k]);
 			putline(&gpkt,line);
-			/*
-			a name already in the list is erased there
-			*/
-			enames[esub++] = anames[k];
 		}
 
 	/*
 	Do not copy those user-names which are to be erased.
 	*/
-	if ((HADE && !HADN) || HADA)
+	if ((HADE || HADA) && !HADN)
 		while ((cp = getline(&gpkt)) &&
 				!(*cp++ == CTLCHAR && *cp == EUSERNAM)) {
-			for (k = 0; k < esub; k++) {
+			for (k = 0; k < esub + asub; k++) {	/* the names of -a too */
 				cp = gpkt.p_line;
 				while (*cp)	/* find and */
 					cp++;	/* zero newline */
 				*--cp = '\0';	/* character */
 
-				if (equal(enames[k],gpkt.p_line)) {
+				if (equal(k < esub ? enames[k] : anames[k-esub],
+					gpkt.p_line)) {
 					/*
 					Tell getline not to output
 					previously read line.

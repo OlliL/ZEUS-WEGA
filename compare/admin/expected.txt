@@ -1744,6 +1744,88 @@ step 2 /usr/bin/admin: exit=1
  ERROR: directory `d' specified as `i' keyletter value (ad29)
 d 755 d
 file 644 a as given
+== many-names (wega)
+host 0: exit=0
+step 1 admin: exit=0
+step 2 admin: exit=0
+step 3 admin: exit=0
+step 4 cat: exit=0
+~\x01h08759
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ joe
+ ann
+ bob
+ tom
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+\ 15 lines more, as the 15 above over and over
+file 644 a as given
+file 444 s.d
+~\x01h08759
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ joe
+ ann
+ bob
+ tom
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+file 444 s.e as s.d
+file 444 s.f as s.d
+== many-names (zeus)
+host 0: exit=0
+step 1 admin: exit=0
+step 2 admin: exit=0
+step 3 admin: exit=0
+step 4 cat: exit=0
+~\x01h08823
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ joe
+ ann
+ bob
+ tom
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+\ 15 lines more, as the 15 above over and over
+file 644 a as given
+file 444 s.d
+~\x01h08823
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ joe
+ ann
+ bob
+ tom
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+file 444 s.e as s.d
+file 444 s.f as s.d
 == new (wega)
 host 0: exit=0
 step 1 /usr/bin/admin: exit=0
@@ -1875,8 +1957,7 @@ step 1 sh: exit=0
  ERROR [s.9]: no id keywords (cm6)
  = 1
  $ /usr/bin/admin -ii -fi -auser -fl -fmm s.9
- SIGNAL: Segmentation violation (ut12)
- = 1
+ = 0
  $ /usr/bin/admin -ia s.10 s.11
  ERROR: more than one file (ad15)
  = 1
@@ -1981,6 +2062,22 @@ step 1 sh: exit=0
 ~\x01I 1
  text
 ~\x01E 1
+~\x01h09571
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ user
+~\x01U
+~\x01f i 
+~\x01f l a
+~\x01f m m
+~\x01t
+~\x01T
+~\x01I 1
+ %I% line
+~\x01E 1
  = 0
  -- stderr
  No id keywords (cm7)
@@ -2065,6 +2162,23 @@ file 444 s.7
 ~\x01I 1
  text
 ~\x01E 1
+file 444 s.9
+~\x01h09571
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ user
+~\x01U
+~\x01f i 
+~\x01f l a
+~\x01f m m
+~\x01t
+~\x01T
+~\x01I 1
+ %I% line
+~\x01E 1
 file 644 t as given
 file 644 d/q as given
 == new-options (zeus)
@@ -2118,8 +2232,7 @@ step 1 sh: exit=0
  ERROR [s.9]: no id keywords (cm6)
  = 1
  $ /usr/bin/admin -ii -fi -auser -fl -fmm s.9
- SIGNAL: Segmentation violation (ut12)
- = 1
+ = 0
  $ /usr/bin/admin -ia s.10 s.11
  ERROR: more than one file (ad15)
  = 1
@@ -2224,6 +2337,22 @@ step 1 sh: exit=0
 ~\x01I 1
  text
 ~\x01E 1
+~\x01h09635
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ user
+~\x01U
+~\x01f i 
+~\x01f l a
+~\x01f m m
+~\x01t
+~\x01T
+~\x01I 1
+ %I% line
+~\x01E 1
  = 0
  -- stderr
  No id keywords (cm7)
@@ -2307,6 +2436,23 @@ file 444 s.7
 ~\x01T
 ~\x01I 1
  text
+~\x01E 1
+file 444 s.9
+~\x01h09635
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ user
+~\x01U
+~\x01f i 
+~\x01f l a
+~\x01f m m
+~\x01t
+~\x01T
+~\x01I 1
+ %I% line
 ~\x01E 1
 file 644 t as given
 file 644 d/q as given
@@ -2798,4 +2944,116 @@ file 444 s.a
 ~\x01I 1
  one
  two
+~\x01E 1
+== year-2026 (wega)
+host 0: exit=0
+step 1 admin: exit=0
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 sh: exit=0
+ 1.2
+ 1 inserted
+ 0 deleted
+ 2 unchanged
+host 5: exit=0
+step 6 /usr/bin/get: exit=0
+ one
+ 26/12/26 12/26/26 26/12/26
+ two
+ -- stderr
+ 1.2
+ 3 lines
+step 7 /usr/bin/get: exit=0
+ one
+ 26/12/26 12/26/26 26/12/26
+ two
+ -- stderr
+ 1.2
+ 3 lines
+step 8 /usr/bin/get: exit=0
+ -- stderr
+ 1.2
+ 0 lines
+ No id keywords (cm7)
+step 9 /usr/bin/prs: exit=0
+ D 1.2 26/12/26 19:00:00 wega 2 1 26 26/12/26
+file 444 s.a
+~\x01h12188
+~\x01s 00001/00000/00002
+~\x01d D 1.2 26/12/26 19:00:00 wega 2 1
+~\x01c x
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 26/12/26 19:00:00 wega 1 0
+~\x01c date and time created 26/12/26 19:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ %E% %G% %D%
+~\x01I 2
+ two
+~\x01E 2
+~\x01E 1
+== year-2026 (zeus)
+host 0: exit=0
+step 1 admin: exit=0
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 sh: exit=0
+ 1.2
+ 1 inserted
+ 0 deleted
+ 2 unchanged
+host 5: exit=0
+step 6 /usr/bin/get: exit=0
+ one
+ 26/12/26 12/26/26 26/12/26
+ two
+ -- stderr
+ 1.2
+ 3 lines
+step 7 /usr/bin/get: exit=0
+ one
+ 26/12/26 12/26/26 26/12/26
+ two
+ -- stderr
+ 1.2
+ 3 lines
+step 8 /usr/bin/get: exit=0
+ -- stderr
+ 1.2
+ 0 lines
+ No id keywords (cm7)
+step 9 /usr/bin/prs: exit=0
+ D 1.2 26/12/26 16:00:00 zeus 2 1 26 26/12/26
+file 444 s.a
+~\x01h12284
+~\x01s 00001/00000/00002
+~\x01d D 1.2 26/12/26 16:00:00 zeus 2 1
+~\x01c x
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 26/12/26 16:00:00 zeus 1 0
+~\x01c date and time created 26/12/26 16:00:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ %E% %G% %D%
+~\x01I 2
+ two
+~\x01E 2
 ~\x01E 1
