@@ -56,7 +56,7 @@ findfiles(nerrors, errors, r_nfiles, r_files)
 	touchedfiles[0] = touchedfiles[1] = FALSE;
 	for (errorp = errors[errorindex], currentfilename = "\1", fileindex = 1;
 	     errorindex < nerrors; errorp = errors[++errorindex]){
-		if ( (errorp->error_e_class == C_NULLED) || (errorp->error_e_class == C_TRUE) ){
+		if (SORTABLE(errorp->error_e_class)){	/* as counted above */
 			if (strcmp(errorp->error_text[0],currentfilename) != 0){
 				currentfilename = errorp->error_text[0];
 				touchedfiles[fileindex] = FALSE;

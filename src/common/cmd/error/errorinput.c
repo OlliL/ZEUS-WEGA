@@ -214,6 +214,7 @@ Errorclass ccom()
 		clob_last(wordv[3], '\0');	/* drop : on line number */
 		wordv[2] = wordv[1];	/* overwrite "line" */
 		wordv++;		/*compensate*/
+		wordc--;
 		if (language == INAS){
 			if (strcmp(currentfilename, "???") != 0)
 				wordv[1] = currentfilename;
@@ -458,7 +459,7 @@ Errorclass catchall()
 	return(C_NONSPEC);
 } /* end of catch all*/
 /*
- *	WEGA: a line that starts with a quoted word loses the quotes
+ *	WEGA: a line that starts with a quoted word loses the quotes; not "x.c", line 3: which ccom takes
  */
 unquote(s)
 	char	*s;
@@ -469,6 +470,11 @@ unquote(s)
 	q = s;
 	if (*p == '"'){
 		p++;
+		while (*p && *p != '"')
+			p++;
+		if (*p == '\0' || p[1] == ',')
+			return;
+		p = s + 1;
 		while (*p != '"')
 			*q++ = *p++;
 		p++;

@@ -63,8 +63,7 @@ y.c:2: no such file
 step: error errs
 
 == pcc-quoted
-# src (WEGA): unquote takes the quotes off the first word, so the pcc form "x.c", line 3: is no longer found by ccom
-# (quirk): a non specific error
+# src: the pcc form "x.c", line 3: is found by ccom (issue #404)
 -- errs
 "x.c", line 3: warning: unused
 -- x.c
@@ -73,7 +72,7 @@ int b;
 int c;
 -- case
 step: error -n -s errs
-expect: output contains '1 Errors are not specific to any file.'
+expect: output contains 'x.c'
 
 == richie-quoted
 # src (WEGA): "x.c":3: is x.c:3: after unquote, a C error of richieccom
@@ -525,3 +524,13 @@ host: printf '\n   \n' > e2
 step: error -s errs
 step: error -s e2
 step: error -S -s e2
+
+== pascal-file-only
+# pi: an error of a file without a line, alone in its file (issue #384)
+-- errs
+Mon Jan  2 10:00:00 1989  x.p:
+w - No statements
+-- x.p
+program x;
+-- case
+step: error -p x.p -n -s errs

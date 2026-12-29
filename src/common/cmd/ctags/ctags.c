@@ -243,7 +243,6 @@ char	*name, *pat;
 	strcpy(fp, name);
 	np->file = curfile;
 	pp = np->pat = (char *) calloc(strlen(pat)+2,sizeof (char));
-	strcpy(pp, pat);
 	while (*pat)
 		*pp++ = *pat++;
 	*pp++ = '$';

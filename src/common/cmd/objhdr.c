@@ -41,9 +41,10 @@ char *argv[];
 	int nseg;
 
 	setup(argc, argv);
-	p = (char *)&hdr;
-	for (i = 0; i < sizeof hdr; i++)
-		*p++ = getc(fp);
+	if (fread(&hdr, sizeof hdr, 1, fp) != 1) {
+		fprintf(stderr, "File is not in a.out format\n");
+		exit(1);
+	}
 	if ((i = lookup(hdr.s_magic)) < 0) {
 		swab(&hdr, &hdr, sizeof hdr);
 		swapped++;
@@ -81,11 +82,15 @@ char *argv[];
 	printf("lines:\t%u\n", hdr.s_lines);
 	nseg = hdr.s_segt / sizeof(struct segt);
 	while (nseg--) {
+		if (fread(&seg, sizeof seg, 1, fp) != 1) {
+			fprintf(stderr, "%s: segment table is cut off\n", progname);
+			exit(1);
+		}
 		p = (char *)&seg;
 		i = sizeof seg;
 		x = 0;
 		while (i--)
-			x |= (*p++ = getc(fp));
+			x |= *p++;
 		if (x == 0)
 			continue;
 		if (swapped)
@@ -110,6 +115,7 @@ char *argv[];
 		printf("code:\t%04x\ndata:\t%04x\nbss:\t%04x\n", seg.sg_code, seg.sg_data, seg.sg_bss);
 	}
 	fclose(fp);
+	exit(0);
 }
 
 setup(argc, argv)
@@ -119,16 +125,16 @@ char *argv[];
 	progname = basename(argv[0]);
 	if (argc > 2) {
 		fprintf(stderr, usage, progname);
-		exit('a');
+		exit(1);
 	}
 	if (argc > 1) {
 		if ((fp = fopen(argv[1], "r")) == NULL) {
 			fprintf(stderr, "%s: input file not found: %s\n", progname, argv[1]);
-			exit('c');
+			exit(2);
 		}
 	} else if ((fp = fopen("a.out", "r")) == NULL) {
 		fprintf(stderr, usage, progname);
-		exit('a');
+		exit(1);
 	}
 }
 

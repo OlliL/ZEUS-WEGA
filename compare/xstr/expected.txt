@@ -8,7 +8,7 @@ step 1 cat: exit=0
  	puts((&xstr[14]));
  	puts((&xstr[0]));
  }
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000   h   e   l   l   o   ,       w   o   r   l   d  \n  \0   s   e
  0000020   c   o   n   d  \0  \0
  0000025
@@ -36,7 +36,7 @@ step 3 cat: exit=0
  char *c = (&xstr[6]);
  char *d = (&xstr[11]);
  char *e = (&xstr[0]);
-step 4 od: exit=undefined
+step 4 od: exit=0
  0000000   a   l   p   h   a  \0   b   e   t   a  \0   g   a   m   m   a
  0000020  \0  \0
  0000021
@@ -75,7 +75,7 @@ step 1 cat: exit=0
  int d = '\'';
  char *e = (&xstr[0]);
  /* * / ** "x" */ char *f = (&xstr[5]);
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000   r   e   a   l  \0   a   f   t   e   r  \0  \0
  0000013
 file 644 a.c as given
@@ -94,7 +94,7 @@ step 1 cat: exit=0
  char	xstr[];
  char *a = (&xstr[0]);
  char *b = (&xstr[1]);
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000  \0   x  \0  \0
  0000003
 file 644 a.c as given
@@ -110,7 +110,7 @@ step 1 cat: exit=0
  char	xstr[];
  char *a = (&xstr[0]);
  char *b = (&xstr[17])tinued(&xstr[21])char *c = (&xstr[24]);
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000   n  \n   t  \t   b  \b   r  \r   f  \f   q   "   s   \   '   A
  0000020  \0   c   o   n  \0   ;  \n  \0   \   q  \0  \0
  0000033
@@ -1751,7 +1751,7 @@ step 0 xstr: exit=0
 step 1 cat: exit=0
  char	xstr[];
  char *b = (&xstr[7]);
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000   f   r   o   m       a  \0   f   r   o   m       b  \0
  0000016
 file 644 a.c as given
@@ -1787,7 +1787,7 @@ step 1 xstr: exit=0
 step 2 cat: exit=0
  char	xstr[];
  f() { g((&xstr[0])); }
-step 3 od: exit=undefined
+step 3 od: exit=0
  0000000   f   r   o   m       s   t   d   i   n  \0  \0
  0000013
 file 644 in.c
@@ -1804,7 +1804,7 @@ step 2 cat: exit=0
  char	xstr[];
  char *c = (&xstr[14]);
  char *d = (&xstr[19]);
-step 3 od: exit=undefined
+step 3 od: exit=0
  0000000   l   o   n   g   e   r       s   t   r   i   n   g  \0   w   o
  0000020   r   d  \0   a       w   o   r   d  \0
  0000032
@@ -1818,21 +1818,16 @@ file 644 x.c
  char *c = (&xstr[14]);
  char *d = (&xstr[19]);
 == usage
-step 0 xstr: exit=0
+step 0 xstr: exit=1
  -- stderr
  usage: xstr [ -v ] [ -c ] [ - ] [ name ... ]
-step 1 cat: exit=0
- char	xstr[];
- char *a = (&xstr[0]);
-step 2 od: exit=undefined
- 0000000   a   f   t   e   r       u   s   a   g   e  \0
- 0000014
+step 1 cat: exit=2
+ -- stderr
+ cat: cannot open x.c
+step 2 od: exit=1
+ -- stderr
+ od: cannot open strings
 file 644 a.c as given
-file 644 strings
- 000000  6166 7465 7220 7573 6167 6500            after usage.
-file 644 x.c
- char	xstr[];
- char *a = (&xstr[0]);
 == v
 step 0 xstr: exit=0
  -- stderr

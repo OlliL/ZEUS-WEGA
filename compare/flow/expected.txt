@@ -1,8 +1,6 @@
 == all
 step 0 flow: exit=0
  flow: creating trace files
- flow: creating trace files
- flow: creating trace files
        processing trace files
        generating CALLS file
        generating CALLED file
@@ -83,7 +81,6 @@ step 0 flow: exit=1
 == calledby
 step 0 flow: exit=0
  flow: creating trace files
- flow: creating trace files
        processing trace files
        generating CALLED file
 file 644 a.c as given
@@ -107,7 +104,6 @@ file 644 flow.CALLEDBY
 == calls
 step 0 flow: exit=0
  flow: creating trace files
- flow: creating trace files
        processing trace files
        generating CALLS file
 file 644 a.c as given
@@ -129,7 +125,6 @@ file 644 flow.CALLS
  
 == combined
 step 0 flow: exit=0
- flow: creating trace files
  flow: creating trace files
        processing trace files
        generating CALLS file
@@ -169,7 +164,6 @@ file 644 flow.CALLS
  
 == include
 step 0 flow: exit=0
- flow: creating trace files
  flow: creating trace files
        processing trace files
        generating CALLS file
@@ -238,7 +232,6 @@ file 644 inc/a.h as given
 == include-behind
 step 0 flow: exit=0
  flow: creating trace files
- flow: creating trace files
        processing trace files
        generating CALLS file
 d 755 inc
@@ -261,18 +254,28 @@ file 644 flow.CALLS
  
 file 644 inc/a.h as given
 == include-joined
-step 0 flow: exit=1
+step 0 flow: exit=0
  flow: creating trace files
- -- stderr
- a.c: 0: unknown flag -cIinc
- a.c: 2: Can't find include file a.h
- flow: C preprocessing failure
+       processing trace files
+       generating CALLS file
 d 755 inc
 file 644 a.c as given
-file 644 a.i
+file 644 flow.CALLS
  
- main() { CALL; }
- sub() { }
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			   FUNCTION CALLS			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  function	|			 calls			      |
+~_\x08|\{\x08__*16}\x08|\{\x08__*53}\x08_|
+ |  main		|    sub	 |	  |	    |	     |	      |
+ |  sub		|    *nobody	 |	  |	    |	     |	      |
+~_\x08|\x08|________________\x08|_________________\x08|\x08|_________\x08|\x08|__________\x08|\x08|_________\x08|\x08|________|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
 file 644 inc/a.h as given
 == include-many
 step 0 flow: exit=1
@@ -299,7 +302,6 @@ step 0 flow: exit=1
  flow: Usage: flow [-cbrso ] [ output prefix ] files
 == notc
 step 0 flow: exit=0
- flow: creating trace files
  flow: creating trace files
        processing trace files
        generating CALLS file
@@ -368,7 +370,6 @@ file 644 x.txt as given
 == prefix
 step 0 flow: exit=0
  flow: creating trace files
- flow: creating trace files
        processing trace files
        generating CALLS file
 file 644 a.c as given
@@ -389,7 +390,6 @@ file 644 out.CALLS
  
 == prefixlong
 step 0 flow: exit=0
- flow: creating trace files
  flow: creating trace files
        processing trace files
        generating RESIDES file
@@ -420,8 +420,6 @@ file 644 langername.RESIDES
 \ 52 lines more, as the 1 above over and over
 == resides
 step 0 flow: exit=0
- flow: creating trace files
- flow: creating trace files
  flow: creating trace files
        processing trace files
        generating RESIDES file
@@ -456,7 +454,6 @@ file 644 flow.RESIDES
 \ 50 lines more, as the 1 above over and over
 == save
 step 0 flow: exit=0
- flow: creating trace files
  flow: creating trace files
        processing trace files
        generating CALLS file
@@ -542,7 +539,6 @@ file 644 flow.RESIDES
 == syntax
 step 0 flow: exit=1
  flow: creating trace files
- flow: creating trace files
  -- stderr
  a.c:0: syntax error
  a.c:0: warning: old-fashioned initialization
@@ -623,12 +619,26 @@ step 0 flow: exit=1
 == twoopts
 step 0 flow: exit=0
  flow: creating trace files
- flow: creating trace files
        processing trace files
        generating CALLS file
- -- stderr
- Warning: `-b' Not a C or trace file - file ignored
+       generating CALLED file
 file 644 a.c as given
+file 644 flow.CALLEDBY
+ 
+\ 5 lines more, as the 1 above over and over
+ ______________________________________________________________________
+ |			FUNCTION IS CALLED BY			      |
+~_\x08|\{\x08__*69}\x08_|
+ |  called    |			    is called by		      |
+~_\x08|\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08__\x08|\{\x08__*56}\x08_|
+ |  main	     |	 *nobody      |		 |	   |	     |	      |
+ |  r	     |	 main	      |		 |	   |	     |	      |
+~_\x08|\x08|_____________\x08|_________________\x08|\x08|___________\x08|\x08|__________\x08|\x08|__________\x08|\x08|________|\x08|
+ 
+\ 48 lines more, as the 1 above over and over
+ 			   January 5, 1989
+ 
+ 
 file 644 flow.CALLS
  
 \ 5 lines more, as the 1 above over and over
@@ -646,7 +656,6 @@ file 644 flow.CALLS
  
 == wrap
 step 0 flow: exit=0
- flow: creating trace files
  flow: creating trace files
        processing trace files
        generating CALLS file

@@ -34,8 +34,8 @@ step 0 error: exit=1
  Error 2, (non specific error) [unknown], text = ""x.c, line 1: no quote"
  Error 3, (non specific error) [unknown], text = ""x.c", lane 1: no line"
  Error 4, (non specific error) [unknown], text = ""x.c", line y: no number"
- Error 5, (true error) [cc], text = "x.c 1 syntax error (null)"
- Error 6, (true error) [cc], text = "x.c 3 warning: unused (null)"
+ Error 5, (true error) [cc], text = "x.c 1 syntax error"
+ Error 6, (true error) [cc], text = "x.c 3 warning: unused"
  5 Errors are not specific to any file.
  2 Errors are true errors, and can be inserted into the files.
  
@@ -51,17 +51,17 @@ step 0 error: exit=1
  	2 of these errors can be inserted into the file.
  You touched file(s): "x.c"
 step 1 cat: exit=0
- /*###1 [cc] syntax error (null)%%%*/
+ /*###1 [cc] syntax error%%%*/
  int a;
  int b;
- /*###3 [cc] warning: unused (null)%%%*/
+ /*###3 [cc] warning: unused%%%*/
  int c;
 file 644 errs as given
 file 644 x.c
- /*###1 [cc] syntax error (null)%%%*/
+ /*###1 [cc] syntax error%%%*/
  int a;
  int b;
- /*###3 [cc] warning: unused (null)%%%*/
+ /*###3 [cc] warning: unused%%%*/
  int c;
 == cpp
 step 0 error: exit=0
@@ -538,8 +538,8 @@ step 0 error: exit=0
  Error 0, (non specific error) [unknown], text = "two words"
  Error 1, (non specific error) [ld], text = "ld: _bar is undefined."
  Error 2, (non specific error) [ld], text = "ld: _foo is undefined."
- Error 3, (nulled error) [as], text = "a.c 3 an error of as (null)"
- Error 4, (true error) [cc], text = "a.c 2 after a file name (null)"
+ Error 3, (nulled error) [as], text = "a.c 3 an error of as"
+ Error 4, (true error) [cc], text = "a.c 2 after a file name"
  1 Errors are nulled because they refer to specific functions.
  3 Errors are not specific to any file.
  1 Errors are true errors, and can be inserted into the files.
@@ -553,8 +553,8 @@ step 0 error: exit=0
  File "a.c" has 2 total error messages.
  	1 of these errors can be inserted into the file.
  >>Uninserted error messages for file "a.c" follow.
- [as] a.c 3 an error of as (null)
- [cc] a.c 2 after a file name (null)
+ [as] a.c 3 an error of as
+ [cc] a.c 2 after a file name
  You didn't touch any files.
 file 644 a.c as given
 file 644 errs as given
@@ -600,10 +600,17 @@ step 0 error: exit=1
  [unknown] In package main:
  [unknown] e 4x - no number
  [unknown] not known at all
- 1 files contain errors: "t.p" (8)
+ 1 files contain errors: "t.p" (14)
  
- File "t.p" has 8 total error messages.
+ File "t.p" has 14 total error messages.
  	8 of these errors can be inserted into the file.
+ >>Uninserted error messages for file "t.p" follow.
+ [pi] t.p In program main: w - something in the header
+ [pi] t.p In program main: w - b improperly used on lines 4 5
+ [pi] t.p In procedure sub: w - something else
+ [pi] t.p In program main: w - b improperly used on line 4
+ [pi] t.p In program main: w - x undefined on line 5
+ [pi] t.p In program main: w - a undefined on lines 2 3
  You touched file(s): "t.p"
 step 1 cat: exit=0
  program main;
@@ -647,6 +654,22 @@ file 644 t.p
  5
  6
 file 644 u.p as given
+== pascal-file-only
+step 0 error: exit=0
+ 1 Errors are synchronization errors.
+ 1 Errors are specific to a given file, but not to a line.
+ 
+ 	1 synchronization errors follow:
+ [pi] Mon Jan 2 10:00:00 1989 x.p:
+ 1 files contain errors: "x.p" (1)
+ 
+ File "x.p" has 1 total error messages.
+ 	0 of these errors can be inserted into the file.
+ >>Uninserted error messages for file "x.p" follow.
+ [pi] x.p In program ??? w - No statements
+ You didn't touch any files.
+file 644 errs as given
+file 644 x.p as given
 == pascal-mark
 step 0 error: exit=0
  Error 0, (true error) [pi], text = "u.p 3 pascal errortype e %%%
@@ -663,10 +686,12 @@ step 0 error: exit=0
 file 644 errs as given
 == pcc-quoted
 step 0 error: exit=0
- 1 Errors are not specific to any file.
+ 1 Errors are true errors, and can be inserted into the files.
+ 1 files contain errors: "x.c" (1)
  
- 	1 non specific errors follow:
- [unknown] x.c, line 3: warning: unused
+ File "x.c" has 1 total error messages.
+ 	1 of these errors can be inserted into the file.
+ [cc] x.c 3 warning: unused
  You didn't touch any files.
 file 644 errs as given
 file 644 x.c as given

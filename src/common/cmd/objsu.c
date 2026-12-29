@@ -41,8 +41,14 @@ char *argv[];
 			signal(i, cleanup);
 	status = 0;
 	for (i = 1; i < argc; i++) {
+		fp = NULL;
+		array = 0;
 		if ((r = objsu(argv[i])) > status)
 			status = r;
+		if (fp != NULL)
+			fclose(fp);
+		if (array != 0)
+			free(array);
 		if (r > 1)
 			break;
 	}
@@ -128,7 +134,9 @@ char *name;
 				return(1);
 	}
 	off = hdr.s_segt + sizeof hdr + hdr.s_syms + (stripped ? 1 : 2) * hdr.s_imsize;
-	if (fclose(fp) == -1) {
+	r = fclose(fp);
+	fp = NULL;
+	if (r == EOF) {
 		printf("Error upon closing %s\n", name);
 		return(1);
 	}
@@ -153,12 +161,12 @@ char *name;
 			printf("Error upon closing %s\n", name);
 			r = lost(name);
 		}
+		fp = NULL;
 	}
 	signal(SIGHUP, hup);
 	signal(SIGINT, intr);
 	signal(SIGQUIT, quit);
 	signal(SIGTERM, term);
-	free(array);
 	return(r);
 }
 

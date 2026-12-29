@@ -95,3 +95,16 @@ step: sh -c 'cp tiny s; sprof s; echo " status $?"; rm -f t a.out; exit 0'
 -- calcs < seg/calcs
 -- case
 step: sh -c 'cp calcs s; sprof s; echo " status $?"; rm -f t a.out; exit 0'
+
+== tick-over-two
+# a tick over two functions is shared out between them, as in prof (issue #422)
+-- t.c
+f() { return 1; }
+g() { return 2; }
+h() { return 3; }
+main() { exit(f() + g() + h()); }
+-- mon.out
+\000\000\000\000\000\000\001\040\000\000\000\000\000\000\000\001\000\000\000\000\000\000\001\000\000\000\001\000\000\000\000\001
+-- case
+host: python3 -c "import struct; open('mon.out','wb').write(struct.pack('>LLLHH',0,256,0,0,1)+struct.pack('>LLLL',0,256,256,0)+bytes(144)+struct.pack('>H',60)*128)"
+step: sh -c '/bin/scc -O -o t t.c 2>/dev/null; sprof t; echo " status $?"; rm -f t a.out; exit 0'

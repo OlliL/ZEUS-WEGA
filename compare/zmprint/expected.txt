@@ -32,7 +32,7 @@ step 2 zmprint: exit=1
  zmprint: can't open ./fehlt.
 file 644 other as given
 == help
-step 0 zmprint: exit=1
+step 0 zmprint: exit=0
  .--------------------------------------------------------------------------------.
  |A                          B                          Day Mon dd.     (hh:mm)|
  |C                          D                            [.menu         ] Port: ??.|
@@ -134,7 +134,7 @@ step 0 zmprint: exit=1
 file 644 .menu as given
 file 644 .menu.hlp as given
 == help17
-step 0 zmprint: exit=1
+step 0 zmprint: exit=0
  .--------------------------------------------------------------------------------.
  |A                          B                          Day Mon dd.     (hh:mm)|
  |C                          D                            [.menu         ] Port: ??.|
@@ -197,7 +197,7 @@ step 0 zmprint: exit=1
  |                                                                                |
  |                                                                                |
  .--------------------------------------------------------------------------------.
-step 1 zmprint: exit=1
+step 1 zmprint: exit=0
  .--------------------------------------------------------------------------------.
  |A                          B                          Day Mon dd.     (hh:mm)|
  |C                          D                            [m2            ] Port: ??.|
@@ -242,7 +242,7 @@ file 644 .menu.hlp as given
 file 644 m2 as given
 file 644 m2.hlp as given
 == helpempty
-step 0 zmprint: exit=1
+step 0 zmprint: exit=0
  .--------------------------------------------------------------------------------.
  |A                          B                          Day Mon dd.     (hh:mm)|
  |C                          D                            [.menu         ] Port: ??.|
@@ -480,7 +480,7 @@ step 0 zmprint: exit=0
 \ 46 lines more, as the 1 above over and over
 file 644 .menu as given
 == workdir
-step 0 zmprint: exit=1
+step 0 zmprint: exit=0
  .--------------------------------------------------------------------------------.
  |A                          B                          Day Mon dd.     (hh:mm)|
  |C                          D                            [.menu         ] Port: ??.|

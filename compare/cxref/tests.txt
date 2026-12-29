@@ -81,3 +81,20 @@ expect: output contains 'a.c:'
 # src: a file that does not exist: grep says so
 -- case
 step: /usr/bin/cxref nofile.c
+
+== keyword-words
+# a function called line, a file called line.c, a parameter with a name of the old list (issue #333)
+-- line.c
+line(a, b)
+int a, b;
+{ return a + b; }
+two(line)
+int line;
+{ return line; }
+int typed(x)
+static char *none(x)
+-- case
+step: cxref line.c
+expect: output contains 'two(line)'
+step: cxref line.c line.c
+expect: output contains 'line(a, b)'
