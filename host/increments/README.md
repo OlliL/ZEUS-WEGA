@@ -74,7 +74,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 304 | [ZEUS/WEGA 3.3: tests for what no corpus reaches](304-library-tests.md) | done 2026-12-28 |
 | 306 | [ZEUS/WEGA 3.3: the sources written plainly again](306-plain-sources.md) | done 2026-12-28 |
 | 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | done 2026-12-28 (the time of the first `man` in MAME open) |
-| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | **active**: steps 1 to 7 done, now step 8 (what step 7 decided to mend) |
+| 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | **active**: steps 1 to 7 done, step 8 (what step 7 decided to mend) mended; left: a full run, when the owner releases it |
 | 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | open (after 310) |
 | 318 | [ZEUS/WEGA 3.3: what 310 put off](318-collected.md) | open (after 315) |
 | 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 318) |

@@ -2,7 +2,7 @@
 
 ## Status
 
-in work since 2026-12-28: steps 1 to 7 done (2026-12-29). Next: step 8, what the table in "Decisions" marks with "step 8".
+in work since 2026-12-28: steps 1 to 7 done; step 8 mended, `checkall -b` and the corpora of the changed programs green (2026-12-29). Left: the decision on #871 and on a full run.
 
 ## Goal
 
@@ -148,3 +148,5 @@ What counts for each issue is not only what a user notices: also odd forms in th
 - 2026-12-29: #393 once more (owner's comment: counting costs too much): `clokint` looks once whether a disk is at work, no loop (6d1dfd139). Measured with `host/perf` of `zeus40` in MAME: its share in the test cpu 3.3 -> 1.8 % on WEGA, 2.3 -> 1.4 % on ZEUS.
   The corpora that read the kernel are as recorded. Not run: the drivers md and zd of ZEUS.
 - 2026-12-29: step 7: the 42 issues gone through with the owner, one by one in the groups A and C; the decisions are in the table and in the issues. New: #865 and #867 (318), #866 (step 8).
+- 2026-12-29: step 8: everything the table marks with it is mended (commits ee0fb2044 to b440d3d9d), with cases for #434, #457, #768, #831, #866, #869, #870. The passes of the host before and after the change: 8970 runs on 345 files, all the same; the corpora of cparse, scparse, codgen, scodgen, gopt as recorded.
+  `checkall -b` green; the tape of ZEUS made and held against the tree. New: #871 (codgen, a missing symbol file), open. A change of `sh` reaches every script with a pipe: no corpus but those of sh, diffmk, sccsdiff and LOAD has run with it.
