@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `488bdd6f2`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `cb37d3d29`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -205,11 +205,16 @@ Against the 3.21 update.
 
 #### zeus/cmd
 
+##### Changed Behaviour
+
+- **tar**: ends with status 8 when a file could not be archived ([#645](https://github.com/OlliL/ZEUS-WEGA/issues/645)).
+
 ##### Fixed Bugs
 
 - **crash**: `buf` no longer shows "write" for buffers marked "delwri" ([#676](https://github.com/OlliL/ZEUS-WEGA/issues/676)).
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
 - **frec**: without `-f` it no longer depends on leftovers of the memory.
+- **tar**: `r` and `u` add to an archive in a file; before, the new files were lost ([#642](https://github.com/OlliL/ZEUS-WEGA/issues/642)). `x` with `q` stops only when every name was found, and reports the others ([#643](https://github.com/OlliL/ZEUS-WEGA/issues/643)). At the questions of `w` the end of the input counts as no, and a blank without a name is harmless ([#644](https://github.com/OlliL/ZEUS-WEGA/issues/644)). A long name of the working directory does no harm ([#233](https://github.com/OlliL/ZEUS-WEGA/issues/233)). SIGTERM leaves a complete archive ([#241](https://github.com/OlliL/ZEUS-WEGA/issues/241)). An archive that was cut off is reported, before tar never ended ([#849](https://github.com/OlliL/ZEUS-WEGA/issues/849)). Nothing changes in use: a write through an unset pointer is gone ([#646](https://github.com/OlliL/ZEUS-WEGA/issues/646)).
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
 
 #### zeus/man
@@ -250,6 +255,7 @@ Against the 3.21 update.
 - **doscat**, **dosdir**, **dosls**, **dosmkdir**, **dosrmdir**, **doscp**: with a WEGA name (one without a colon) they end with the exit status of the `cat`, `ls`, `mkdir`, `rmdir` or `cp` that does the work; before always 0 ([#256](https://github.com/OlliL/ZEUS-WEGA/issues/256)).
 - **dosformat**: an option that does not fit the device, or that is not exactly `-48ds9`, `-96ds9` or `-96ds15`, is refused; before, the option was ignored for a device and the disk written in another format ([#260](https://github.com/OlliL/ZEUS-WEGA/issues/260)).
 - **new.install**: the manual pages stay packed on the disk, which leaves about 1000 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source. Nothing is unpacked into the mounted `/usr` any more ([#328](https://github.com/OlliL/ZEUS-WEGA/issues/328)).
+- **tar**: ends with status 8 when a file could not be archived or extracted or a name is not in the archive, with 1 after a signal; before always 0 ([#848](https://github.com/OlliL/ZEUS-WEGA/issues/848)). "tar: blocksize = N" is no longer printed for an archive in a file ([#232](https://github.com/OlliL/ZEUS-WEGA/issues/232)).
 
 ##### Fixed Bugs
 
@@ -265,6 +271,7 @@ Against the 3.21 update.
 - **dosrmdir**: a directory in a large directory is really removed; before, a file on the disk was damaged instead ([#258](https://github.com/OlliL/ZEUS-WEGA/issues/258)). A large directory whose files are all removed counts as empty ([#259](https://github.com/OlliL/ZEUS-WEGA/issues/259)). `.` and `..` are refused ([#844](https://github.com/OlliL/ZEUS-WEGA/issues/844)).
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
 - **gld**: a directory behind `-L` may hold the letters `e`, `l` and `o`; before, `-L/usr/lib` failed ([#110](https://github.com/OlliL/ZEUS-WEGA/issues/110)). Functions with names of more than 8 characters are found in a library with a table of contents ([#111](https://github.com/OlliL/ZEUS-WEGA/issues/111)). A library may stand in front of the first object ([#112](https://github.com/OlliL/ZEUS-WEGA/issues/112)). Relative and short addresses to other modules and sections are resolved, without lines for debugging on the terminal ([#113](https://github.com/OlliL/ZEUS-WEGA/issues/113)). A section may have up to 65534 bytes; from 32 KB on `gld` could hang. With no object it says "nothing to load" ([#114](https://github.com/OlliL/ZEUS-WEGA/issues/114)). The size of a library member is rounded rightly ([#12](https://github.com/OlliL/ZEUS-WEGA/issues/12)). A run that fails leaves no half-written file of `-o`.
+- **tar**: a directory that is not there is reported; before, a file of the same name in the working directory was archived in its place ([#846](https://github.com/OlliL/ZEUS-WEGA/issues/846)). As a user who is not root, `x` puts the files into the directories it makes, also when they belong to somebody else in the archive ([#847](https://github.com/OlliL/ZEUS-WEGA/issues/847)), and sets their time ([#242](https://github.com/OlliL/ZEUS-WEGA/issues/242)). SIGTERM leaves a complete archive, as an interrupt does ([#241](https://github.com/OlliL/ZEUS-WEGA/issues/241)). A long name of the working directory does no harm ([#233](https://github.com/OlliL/ZEUS-WEGA/issues/233)). An archive that was cut off is reported, before tar never ended; a full medium is noticed at the last block too ([#849](https://github.com/OlliL/ZEUS-WEGA/issues/849)).
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
 
 #### wega/uts
