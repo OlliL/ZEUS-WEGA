@@ -1,5 +1,5 @@
 # The cases of the corpus of verify (compare/verify/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = /usr/man/man1/verify.1, src = src/wega/cmd/verify/1.5/verify.c, k = UDOS/WEGA/K.BLK.S (request V).
+# comes from: man = /usr/man/man1/verify.1, src = src/wega/cmd/verify/verify.c, k = UDOS/WEGA/K.BLK.S (request V).
 
 == machine base default
 # the machine of every case of this file

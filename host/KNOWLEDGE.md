@@ -14,7 +14,7 @@ The sections about the reconstruction and the old compilers (the layout of sld, 
   (`ar.c`, `tar.c`, ...); a command with several files or its own libc part
   has its own subdirectory with its own Makefile (`doscopy`, `standalone`,
   `BOOT0`, `cas`, `cc`, `size`, `strip`, `ranlib`). Where
-  several shipped versions of a command exist (`copydisk`, `format`, `verify` 1.5/1.6, `standalone/sa.diags` p8000/p8000c),
+  several versions of a command exist (only `standalone/sa.diags` p8000/p8000c),
   every version has its own subdirectory and the Makefile one level up builds
   the version shipped with WEGA 3.1. Start-up variants are in
   `old/lib/libc/nonseg/crt/`, libc.a and slibc.a in `src/common/lib/libc` (`src/common/lib/README.md`), the other libc versions (libc states inside
@@ -906,7 +906,7 @@ Sources: `UDOS/WEGA/koppeldoc` and `K.*.S` (beside `WEGA/`: the coupling softwar
   the error, then the two bytes of the CRC (the SDLC polynomial, start FFFFH: CRC-CCITT; `sdlc` of K.P8000.S checked on
   "123456789" = 29B1H). Board: `1` (the old card: types 0, 1, 7-9) or `2` (the new card: 1, 7-13, 15); the card tells
   itself by its PIO (FFH old, 00H new).
-- Requests F, V, C (format, verify, copydisk 1.5; `K.BLK.S` BLKFO), R, W (`K.BLK.S` RBLOCK/BLKRD, WBLOCK/BLKWT; the kernel's
+- Requests F, V, C (format, verify, copydisk; `K.BLK.S` BLKFO), R, W (`K.BLK.S` RBLOCK/BLKRD, WBLOCK/BLKWT; the kernel's
   floppy driver): F, V: the minor number of the device; C: the minors of source and destination. TYP takes the format
   from the upper 4 bits of the minor (the table of the monitor; types 8, 9, 10 by table 6 with another geometry, types
   above 10 as 6), the drive from the low bits. Track by track: F formats (side 0, and side 1 of a double sided format)
@@ -1713,11 +1713,8 @@ compared using `cmp` and are identical.
   `dumpdir`, `getud`, `putud`, `restor`, `sync`, `tar`. `size`, `strip`,
   `ranlib` and `cc` have their own subdirectory, because they are linked from
   their own libc part (`lib/oldlibc`); `cas` has several files.
-- For some commands several versions exist. For those, subdirectories were
-  created, one per version (even if it is a single C source). The `Makefile`
-  in the subdirectory builds the version shipped with WEGA 3.1; the others
-  are not built. This applies to
-  `copydisk`, `format` and `verify` (1.5; 1.6 alternative).
+- One version of each command stands in the tree; the only exception is `standalone/sa.diags` (below). `pburn` is 2.6,
+  `copydisk`, `format` and `verify` are 1.6 (WEGA 3.1: 2.1 and 1.5; in the history of git).
 - `BOOT0`, `doscopy`, `standalone` have their own template Makefiles and are
   built by `make` in `cmd/` (`SUBDIRS`; `doscopy` by a separate line before
   them); `cas` too (it needs `SCC`, `SLD` and `YACC`).

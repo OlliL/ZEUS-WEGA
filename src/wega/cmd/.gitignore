@@ -19,7 +19,7 @@
 /BOOT0/boot0.rm
 /BOOT0/boot0.ud
 /BOOT0/pb.image
-/copydisk/*/copydisk
+/copydisk/copydisk
 /doscopy/doscat
 /doscopy/doscp
 /doscopy/dosdir
@@ -28,7 +28,7 @@
 /doscopy/dosmkdir
 /doscopy/dosrm
 /doscopy/dosrmdir
-/format/*/format
+/format/format
 /fse/fse
 /fse/fsen
 /fse/fsepar
@@ -51,7 +51,7 @@
 /standalone/sa.verify
 /standalone/sd41.c
 /standalone/vf41.c
-/verify/*/verify
+/verify/verify
 /dfilter
 /uucp/uusend
 /uucp/uusetty
