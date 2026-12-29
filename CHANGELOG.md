@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `d2e4cbda0`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `dcaac6018`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -195,6 +195,7 @@ Against the 3.21 update.
 - **look**: with a file of your own, upper and lower case count as `-f` says ([#413](https://github.com/OlliL/ZEUS-WEGA/issues/413)).
 - **lp**, **lp_ban**, **lp_nf**, **text**, **text_nf**: a form feed counts as one page ([#34](https://github.com/OlliL/ZEUS-WEGA/issues/34)). The title page is right without `/etc/sitefile` ([#35](https://github.com/OlliL/ZEUS-WEGA/issues/35)), with a `%` in a name or title, and with a long `-t` or `-T` ([#36](https://github.com/OlliL/ZEUS-WEGA/issues/36), [#37](https://github.com/OlliL/ZEUS-WEGA/issues/37)).
 - **ls**: the usage goes to the standard error, and `ls -l` no longer opens a file it does not read ([#5](https://github.com/OlliL/ZEUS-WEGA/issues/5)).
+- **m4**: the built-in `shift` works: it returns all arguments but the first ([#391](https://github.com/OlliL/ZEUS-WEGA/issues/391)).
 - **mail**: a letter names the user who sent it also when `LOGNAME` is not set ([#484](https://github.com/OlliL/ZEUS-WEGA/issues/484)).
 - **make**: the exit status 255 of a command is reported as 255, not -1 ([#317](https://github.com/OlliL/ZEUS-WEGA/issues/317)). A last line without a newline counts ([#519](https://github.com/OlliL/ZEUS-WEGA/issues/519)). A line that is too long, also by its macros, is refused before it does harm ([#518](https://github.com/OlliL/ZEUS-WEGA/issues/518)). Makefiles with files in many directories no longer stop with "Cannot open" ([#319](https://github.com/OlliL/ZEUS-WEGA/issues/319)). A lack of memory for the environment gives a message ([#571](https://github.com/OlliL/ZEUS-WEGA/issues/571)).
 - **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756](https://github.com/OlliL/ZEUS-WEGA/issues/756)).
