@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `618374351`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `10864ba07`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -24,6 +24,7 @@ Against the 3.21 update.
 ##### Changed Behaviour
 
 - **csh**: `echo` puts a blank between all words, also behind one with an escape such as `\t`. `set path` no longer ends `PATH` with a colon, which had added the current directory ([#9](https://github.com/OlliL/ZEUS-WEGA/issues/9)).
+- **dc**: `x` leaves a number as it is, and `Z` of a string gives the number of its characters ([#210](https://github.com/OlliL/ZEUS-WEGA/issues/210)). An error at `s`, `S`, `:` or `;` no longer runs the name of the register as a command, and `Q` reports too few levels once ([#209](https://github.com/OlliL/ZEUS-WEGA/issues/209)).
 
 ##### Fixed Bugs
 
@@ -105,6 +106,7 @@ Against the 3.21 update.
 - **date**: the years 2000 to 2037 can be set (`00` to `37`), and `%y` and `%D` show them right ([#841](https://github.com/OlliL/ZEUS-WEGA/issues/841)). `date -u` takes a format or a time ([#354](https://github.com/OlliL/ZEUS-WEGA/issues/354)).
 - **datem**: an empty date keeps the year of the clock, and the end of the input no longer makes it ask for ever ([#289](https://github.com/OlliL/ZEUS-WEGA/issues/289)).
 - **daytime**: a negative time is refused ([#407](https://github.com/OlliL/ZEUS-WEGA/issues/407)).
+- **dc**: a number with two points no longer hangs; the second point begins the next number ([#205](https://github.com/OlliL/ZEUS-WEGA/issues/205)). `p` prints every string as a string ([#210](https://github.com/OlliL/ZEUS-WEGA/issues/210)). `0o` sets the output base 0, not 1 ([#211](https://github.com/OlliL/ZEUS-WEGA/issues/211)). Too many values, register entries or levels give a message and overwrite nothing ([#10](https://github.com/OlliL/ZEUS-WEGA/issues/10), [#206](https://github.com/OlliL/ZEUS-WEGA/issues/206), [#207](https://github.com/OlliL/ZEUS-WEGA/issues/207)). `Y` on an empty stack says so ([#213](https://github.com/OlliL/ZEUS-WEGA/issues/213)). Code that could never run is gone; nothing changes in use ([#212](https://github.com/OlliL/ZEUS-WEGA/issues/212)).
 - **dc**: one number more than the stack holds no longer overwrites other data.
 - **dcheck**: `-i` with ten numbers reports every inode once ([#549](https://github.com/OlliL/ZEUS-WEGA/issues/549)).
 - **delta**: the changes included or excluded with `get -i`, `get -x` and `delta -g` are recorded in the new delta; before, `delta` often stopped with "delta list syntax" or left the list empty ([#447](https://github.com/OlliL/ZEUS-WEGA/issues/447), [#450](https://github.com/OlliL/ZEUS-WEGA/issues/450), [#859](https://github.com/OlliL/ZEUS-WEGA/issues/859)). A full file system stops it before the s-file is changed ([#452](https://github.com/OlliL/ZEUS-WEGA/issues/452)).
