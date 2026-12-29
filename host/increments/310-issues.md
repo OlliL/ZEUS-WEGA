@@ -87,6 +87,7 @@ Step 7 (owner; "step 8" = to be mended there):
 | #460 | 2026-12-29 | the two points left stay (four digits of a statement number in the listing, %00FF for a true comparison); step 8: the line in `CHANGELOG.md` for what is mended already, it is missing; then closed with `version:3.3` |
 | #471 | 2026-12-29 | stays: the source leaves the record out on purpose with `-s`, `uimage` and `plzld` cope; closed |
 | #224, #243, #272, #310, #312, #320, #334, #361, #399, #481, #491, #566 | 2026-12-29 | group B: stay, closed; the reason of each in its issue |
+| #72 | 2026-12-29 | stays: a note on how `popt` works, no fault; closed |
 
 - 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
   an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
