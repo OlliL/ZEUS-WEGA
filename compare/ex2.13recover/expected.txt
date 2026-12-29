@@ -18,7 +18,7 @@ step 4 /usr/lib/ex2.13recover: exit=0
  line two
  line three
  -- stderr
-  [Dated: Thu Jan  5 05:40:00, newest of 2 saved]
+  [Dated: Thu Jan  5 05:40:00]
 \ no newline
 step 5 /usr/lib/ex2.13recover: exit=1
  -- stderr
@@ -31,7 +31,7 @@ file 644 cmds2 as given
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "f"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -53,7 +53,7 @@ step 4 /usr/lib/ex2.13recover: exit=0
  line two
  line three
  -- stderr
-  [Dated: Thu Jan  5 02:40:00, newest of 2 saved]
+  [Dated: Thu Jan  5 02:40:00]
 \ no newline
 step 5 /usr/lib/ex2.13recover: exit=1
  -- stderr
@@ -66,7 +66,7 @@ file 644 cmds2 as given
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "f"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -99,7 +99,7 @@ step 4 /usr/lib/ex2.13recover: exit=0
 step 5 /usr/lib/ex2.13recover: exit=0
  first version
  -- stderr
-  [Dated: Thu Jan  5 05:40:00, newest of 4 saved]
+  [Dated: Thu Jan  5 05:40:00, newest of 2 saved]
 \ no newline
 step 6 sh: exit=0
 step 7 /usr/lib/ex2.13recover: exit=0
@@ -119,21 +119,21 @@ file 644 cmds3 as given
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "f"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
  An easy way to do this is to give the command "ex -r f".
  This works for "edit" and "vi" also.
  
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "g"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
  An easy way to do this is to give the command "ex -r g".
  This works for "edit" and "vi" also.
  
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "f"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -159,7 +159,7 @@ step 4 /usr/lib/ex2.13recover: exit=0
 step 5 /usr/lib/ex2.13recover: exit=0
  first version
  -- stderr
-  [Dated: Thu Jan  5 02:40:00, newest of 4 saved]
+  [Dated: Thu Jan  5 02:40:00, newest of 2 saved]
 \ no newline
 step 6 sh: exit=0
 step 7 /usr/lib/ex2.13recover: exit=0
@@ -179,21 +179,21 @@ file 644 cmds3 as given
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "f"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
  An easy way to do this is to give the command "ex -r f".
  This works for "edit" and "vi" also.
  
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "g"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
  An easy way to do this is to give the command "ex -r g".
  This works for "edit" and "vi" also.
  
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "f"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
