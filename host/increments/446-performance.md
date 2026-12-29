@@ -70,7 +70,7 @@ Measured by the owner in WEGA on the real machine, `dd` with 4 KB; milliseconds 
 4. [ ] (2026-12-29: the row of tests for MAME is there, `host/perf/guest/run`; the part of the Ingres build is not) **A yardstick:** fixed tasks with `timex` (compile a program, start `ls` 100 times, copy a large file, `find` over /usr) and a part of the Ingres build of 10 to 20 minutes.
 5. [ ] **The measures,** one at a time, each measured before and after:
    - the expensive places of the read path that step 2 shows
-   - read several blocks ahead when a file is read in order
+   - read several blocks ahead when a file is read in order: only together with the order of the blocks on the disk (below)
    - more buffers (200, 300), with a look at swapping with several users on 1 MB
    - keep programs in memory (sticky bit: `sh`, `make`, the passes of `cc`); it takes the same memory as the buffers
    - `ls -l`: a name looked up once, not for every file (#868; owner 2026-12-29: with 4.0, not 3.3)
@@ -79,7 +79,7 @@ Measured by the owner in WEGA on the real machine, `dd` with 4 KB; milliseconds 
 6. [ ] **The compiler,** last: the code it makes at the hot places; 10 % better code is about 5 % of the Ingres build for the programs, and some for the kernel.
 7. [ ] The owner runs the yardstick on the real P8000, with the WDC emulator and, when possible, the original WDC. `CHANGELOG.md`.
 
-Not planned: blocks of 1 KB (another format of the disks, `fsck`, `dump`, boot). Low: the order of the blocks on the disk, it helps only with the original WDC.
+Not planned: blocks of 1 KB (another format of the disks, `fsck`, `dump`, boot).
 
 ## First results (2026-12-29, MAME with the right clocks, seconds; `host/perf/results`)
 
@@ -93,6 +93,26 @@ Not planned: blocks of 1 KB (another format of the disks, `fsck`, `dump`, boot).
 
 - The disk of MAME answers at once, so nothing is idle here; on the real machine the waiting for the disk comes on top.
 - `getblk` and `incore` (called by `breada` for every block) go through the chain of the same hash value, 17 chains for 100 buffers (`NHBUF`). With more buffers the chains get longer: `NHBUF` must grow with them.
+
+## The order of the blocks on the disk (2026-12-29, calculated, not measured)
+
+From the theory of operation of the WDC of the S8000 (github.com/OlliL/S8000, `CircuitDiagrams/S8000_WDC/THEORY_OF_OPERATION.md`) and the sources. It holds for that WDC; the SMD controller and the original WDC of the P8000 were not looked at.
+
+- A track has 24 sectors, a revolution takes 16.7 ms, a sector 0.67 ms. The WDC looks for the sector before the wanted one, so a command for the very next sector comes too late and waits nearly a revolution.
+- `mkfs` therefore puts the next block of a file 9 sectors further (`f_m` 9, `f_n` 72): about 6 ms for a block, at most some 80 KB/s.
+- So the blocks of a file do not lie side by side, and several of them cannot be read with one command. Reading ahead in one command needs the distance 1.
+
+| 8 blocks of a file, the disk alone | Time |
+|---|---|
+| now: distance 9, 8 commands | about 50 ms |
+| distance 1, one command | about 14 ms |
+
+- Both changes belong together: distance 1 with single commands costs nearly a revolution for each block, much slower than now.
+- Then the CPU is the limit, on ZEUS with about 4 ms a block (`read` of `host/perf`): at best files read in order 1.5 times as fast.
+- The buffers of the kernel do not lie side by side in memory, and a command of the WDC takes one address: one command for several blocks needs a piece of memory in one part, or a copy. The driver of WEGA (`md.c`) puts neighbouring blocks into one command already.
+- The P8000 with the WDC emulator: nothing turns, so the distance is of no use; it only keeps `md.c` from putting blocks together.
+- MAME hardly shows the gain, as its disk answers at once: count the commands and blocks (#393), and measure on the real machine.
+- A disk that exists keeps its order: only a new file system, or its free list made anew, gets the other one.
 
 ## Decisions
 
@@ -111,3 +131,4 @@ Not planned: blocks of 1 KB (another format of the disks, `fsck`, `dump`, boot).
   time on WEGA, `read`, `write`, `copy` 19 to 26 %, everything else on both systems up to 7 %.
 - 2026-12-29: `clokint` mended by 3.3 (#393), measured in the new MAME before and after: 3.2 % -> 1.7 % of the time of `cpu` on WEGA, 2.3 % -> 1.3 % on ZEUS; most tests take 1 to 2 % less, the counts of commands and blocks are the same in `raw`.
   `ls` is 1 % slower on both, by the program, not by the kernel: since step 6 of 310 it does not keep `/etc/passwd` open, and it opens it for every file (#868; to be mended, it shows in `namei`). `results/` recorded again with this kernel and these programs.
+- 2026-12-29: the order of the blocks is no longer "low": it is the condition for reading ahead (owner; the chapter above).
