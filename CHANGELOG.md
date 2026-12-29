@@ -387,6 +387,7 @@ Against the 3.21 update.
 - **kernel**: a product of two `double` numbers is rounded right also when only the last guard bits decide ([#56](https://github.com/OlliL/ZEUS-WEGA/issues/56)).
 - **kernel**: record locks (`lkdata`): when the table of locks is full, the call ends with its error and the locks stay as they were; before, locks of others could get lost or the table be damaged ([#194](https://github.com/OlliL/ZEUS-WEGA/issues/194)).
 - **kernel**: `mkseg` refuses the number of the stack segment and a segment more than the table holds; before, the stack could be given away ([#728](https://github.com/OlliL/ZEUS-WEGA/issues/728)).
+- **kernel**: a segmented program linked with `sld -Ms63` runs; before, it ended at its start with "Memory fault" ([#873](https://github.com/OlliL/ZEUS-WEGA/issues/873)). The stack can only be in segment 63 or, with `-z`, in 127: a program with it elsewhere does not run.
 - **kernel**: a program can profile its segment 0, where `scc` puts the code ([#476](https://github.com/OlliL/ZEUS-WEGA/issues/476)).
 - **kernel**: `ulimit(3)` of a segmented program gives an address that can be used ([#637](https://github.com/OlliL/ZEUS-WEGA/issues/637)).
 - **kernel**: a trap of the floating point processor gives the signal that fits its cause; before, always SIGFPE ([#710](https://github.com/OlliL/ZEUS-WEGA/issues/710)). Its configuration is set right at the start ([#839](https://github.com/OlliL/ZEUS-WEGA/issues/839)). Only machines with this processor.
