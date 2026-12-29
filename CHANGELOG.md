@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `36b88f10b`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `6d374c25a`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -145,6 +145,7 @@ Against the 3.21 update.
 - **error**: messages of the form `"x.c", line 3:` are found ([#404](https://github.com/OlliL/ZEUS-WEGA/issues/404)), without `(null)` behind them ([#861](https://github.com/OlliL/ZEUS-WEGA/issues/861)). Errors of a file that have no line are listed under their file ([#384](https://github.com/OlliL/ZEUS-WEGA/issues/384)).
 - **error**: the marks `e ---^---` and `E - ...` of the Pascal compiler are recognized ([#383](https://github.com/OlliL/ZEUS-WEGA/issues/383)).
 - **error**: an empty line in the input no longer makes it read outside its data; compiled anew on the system it crashed there ([#592](https://github.com/OlliL/ZEUS-WEGA/issues/592)).
+- **ex**, **vi**: the mail about a saved buffer without a name gives the right command, `ex -r LOST` ([#485](https://github.com/OlliL/ZEUS-WEGA/issues/485)). `ex -r` counts each saved buffer once ([#486](https://github.com/OlliL/ZEUS-WEGA/issues/486)).
 - **ex**, **vi**: the interrupt key in command mode is never taken for the start of a count ([#633](https://github.com/OlliL/ZEUS-WEGA/issues/633)).
 - **expand**: a list of tab stops that does not ascend is refused ([#453](https://github.com/OlliL/ZEUS-WEGA/issues/453)).
 - **expr**: numbers may have a minus sign (`expr -1 + 2`), and large numbers compare rightly ([#374](https://github.com/OlliL/ZEUS-WEGA/issues/374)). A division by zero gives a message, and a `\(` without its `\)` is an error ([#375](https://github.com/OlliL/ZEUS-WEGA/issues/375)).
