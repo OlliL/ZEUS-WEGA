@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `8e2ba54a0`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `1a616ef88`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -378,7 +378,10 @@ Against the 3.21 update.
 
 ##### Changed Behaviour
 
+- **isrio**: the exit status is 0 ([#700](https://github.com/OlliL/ZEUS-WEGA/issues/700)).
+- **reserv**, **taper**: `-f` ends with 1 when the drive is free already, as the manual says. A reservation that fails gives its exit status ([#697](https://github.com/OlliL/ZEUS-WEGA/issues/697)).
 - **restor**: ends with status 1 when a question gets no answer because the input is at its end; `r` then writes nothing ([#651](https://github.com/OlliL/ZEUS-WEGA/issues/651)).
+- **slink**: the exit status is that of `ld`, 0 when all went well ([#702](https://github.com/OlliL/ZEUS-WEGA/issues/702)).
 - **tar**: ends with status 8 when a file could not be archived ([#645](https://github.com/OlliL/ZEUS-WEGA/issues/645)).
 
 ##### Fixed Bugs
@@ -390,12 +393,18 @@ Against the 3.21 update.
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
 - **frec**: a file with holes comes back in its right length ([#663](https://github.com/OlliL/ZEUS-WEGA/issues/663)), a device file with its device number ([#664](https://github.com/OlliL/ZEUS-WEGA/issues/664)). A directory whose name begins with a dot is made ([#665](https://github.com/OlliL/ZEUS-WEGA/issues/665)), and a file that is there already is replaced as a whole ([#666](https://github.com/OlliL/ZEUS-WEGA/issues/666)). From a copy on several tapes, and from a file system of more than 32767 blocks, the right blocks are taken ([#851](https://github.com/OlliL/ZEUS-WEGA/issues/851)). The numbers in the messages are right ([#667](https://github.com/OlliL/ZEUS-WEGA/issues/667)).
 - **frec**: without `-f` it no longer depends on leftovers of the memory.
+- **icpcntrl**, **icpload**: a number above 2 is refused, `01` is the ICP 1. `icpload` finds a protocol that crosses a segment or lies over the tables of the system ([#719](https://github.com/OlliL/ZEUS-WEGA/issues/719)).
+- **mkmt**: a wrong argument gives the usage and exit status 1 ([#694](https://github.com/OlliL/ZEUS-WEGA/issues/694)).
+- **reserv**, **taper**: `-f` no longer ends all processes when nobody has reserved the drive before ([#696](https://github.com/OlliL/ZEUS-WEGA/issues/696)).
 - **restor**: a "y" alone, after an answer with a new name, no longer writes the next file over the one before. A file that ends with a hole gets its full length, and a full file system is noticed ([#853](https://github.com/OlliL/ZEUS-WEGA/issues/853)). The number of free blocks is right after `r` for files with holes too ([#653](https://github.com/OlliL/ZEUS-WEGA/issues/653)). The answers can come from a file ([#651](https://github.com/OlliL/ZEUS-WEGA/issues/651)), the name of another drive may be longer than the first ([#650](https://github.com/OlliL/ZEUS-WEGA/issues/650)), and `v` without `l` is reported for `t` and `r` too ([#652](https://github.com/OlliL/ZEUS-WEGA/issues/652)).
 - **samkfs**: the interleave is taken as it is typed: `16 9` was 16 and 96. An answer without a second number is asked for again ([#736](https://github.com/OlliL/ZEUS-WEGA/issues/736)).
 - **sarestor**: the name of a tape may be longer than 7 characters. A type of a disk that does not exist, or a unit or an offset that is no number, is asked for again; a read error at the beginning of the tape no longer upsets the reading of the rest ([#742](https://github.com/OlliL/ZEUS-WEGA/issues/742)).
 - **sawbz**: the questions for the unit and the minor device number work, and 16 virtual disks are taken ([#740](https://github.com/OlliL/ZEUS-WEGA/issues/740)).
+- **slink**: modules with names of more than 8 characters work ([#702](https://github.com/OlliL/ZEUS-WEGA/issues/702)).
+- **sysgen**: it ends when the input ends. An empty answer is asked again without losing the next line, names that are too long are refused, and `z.o` stays when it was there before ([#720](https://github.com/OlliL/ZEUS-WEGA/issues/720)).
 - **tar**: `r` and `u` add to an archive in a file; before, the new files were lost ([#642](https://github.com/OlliL/ZEUS-WEGA/issues/642)). `x` with `q` stops only when every name was found, and reports the others ([#643](https://github.com/OlliL/ZEUS-WEGA/issues/643)). At the questions of `w` the end of the input counts as no, and a blank without a name is harmless ([#644](https://github.com/OlliL/ZEUS-WEGA/issues/644)). A long name of the working directory does no harm ([#233](https://github.com/OlliL/ZEUS-WEGA/issues/233)). SIGTERM leaves a complete archive ([#241](https://github.com/OlliL/ZEUS-WEGA/issues/241)). An archive that was cut off is reported, before tar never ended ([#849](https://github.com/OlliL/ZEUS-WEGA/issues/849)). Nothing changes in use: a write through an unset pointer is gone ([#646](https://github.com/OlliL/ZEUS-WEGA/issues/646)).
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
+- **vhm**: it ends with its input, asks again when an answer is no number, and takes no words with `'` or `&` ([#703](https://github.com/OlliL/ZEUS-WEGA/issues/703)).
 - **volcopy**: a copy from disk to disk copies the file system; before, nothing was written and the status was 0 ([#658](https://github.com/OlliL/ZEUS-WEGA/issues/658)). A copy to a streaming tape holds the end of the file system too ([#659](https://github.com/OlliL/ZEUS-WEGA/issues/659)). `-reel` goes on at the right block ([#660](https://github.com/OlliL/ZEUS-WEGA/issues/660)). What cannot be read is zeros in the copy, not old data ([#661](https://github.com/OlliL/ZEUS-WEGA/issues/661)). A drive named at the change of the tape is kept for the next question ([#746](https://github.com/OlliL/ZEUS-WEGA/issues/746)). After a write error on the first tape a second try copies all again, and `frec` finds its files on every tape of a copy ([#850](https://github.com/OlliL/ZEUS-WEGA/issues/850)). The block number in a message is right ([#662](https://github.com/OlliL/ZEUS-WEGA/issues/662)).
 - **voldump**: ends with a status other than 0 after an error, and rewinds the tape then ([#695](https://github.com/OlliL/ZEUS-WEGA/issues/695)). An answer other than `y` is asked for again ([#726](https://github.com/OlliL/ZEUS-WEGA/issues/726)).
 - **wbz**: an answer that is too long is asked for again and no longer ends the program, and `wbz` ends at the end of its input. A number that is none is asked for again. The exit status is 0 when all went well ([#698](https://github.com/OlliL/ZEUS-WEGA/issues/698)).
@@ -408,6 +417,7 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
+- **isrio**(1): without an answer of the terminal it prints `n` ([#700](https://github.com/OlliL/ZEUS-WEGA/issues/700)).
 - **ulimit(2)**: the page says what the system does: the limit is 0 until it is set, and a write beyond it is not refused ([#637](https://github.com/OlliL/ZEUS-WEGA/issues/637)).
 
 #### zeus/uts
