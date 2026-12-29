@@ -191,7 +191,7 @@ def prepare_passes(src, work, seg='', level=0):
     if r.returncode != 0:
         return None
     if level:
-        r = run(['/lib/gopt'] + (['-Z'] if seg else []) + ['-%d' % level, '-E', 'x'], work, machine='segment0\n')	# as compare/gopt
+        r = run(['/lib/gopt'] + (['-Z'] if seg else []) + ['-%d' % level, '-E', 'x'], work, machine='')	# as compare/gopt
         if r.returncode != 0:
             return None
         with open(os.path.join(work, 'x.I'), 'wb') as f:

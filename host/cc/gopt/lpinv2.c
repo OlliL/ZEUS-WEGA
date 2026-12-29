@@ -1057,8 +1057,10 @@ found:
 	(nq)->rec = (struct hrec *)tabzalloc((int)sizeof(struct brec), 28, 2);
 	brecinit((nq)->rec);
 	(nq)->rec->f4 = (hq)->rec->f4;
-	if (flag == 1)
+	if (flag == 1) {	/* buildgraph() and canshare() read f18: no definition reaches the new block */
 		(nq)->rec->f0 = (hq)->rec->f4;
+		(nq)->rec->f18 = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
+	}
 	blks[blkno] = nq;
 	blkno++;
 	if (blkno > maxblk) {

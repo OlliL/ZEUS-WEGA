@@ -10,7 +10,7 @@ static int lblcnt = 15000;
 struct bl { struct bl *next; int blk; };	/* a list of blocks */
 struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int tail; int cnt; unsigned b15:1, b14:1, b13:1, b12:1, b11:1, b10:1; };
 struct aln { int x0; struct aln *next; struct aln *link; };
-struct hrec { unsigned *f0; unsigned *f4; unsigned *f8; int w12; };	/* the record of a block that the header quad points to at 6 (guessed) */
+struct hrec { unsigned *f0; unsigned *f4; unsigned *f8; int w12, callfnd; unsigned *f10, *f14, *f18; };	/* the record of a block that the header quad points to at 6 (guessed) */
 #define QHREC(q)	(*(struct hrec **)((char *)(q) + 6))
 
 struct dl { int x0; struct quad *q; long l6; long l10; struct qa e14; int x20; unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };	/* a node of the list of the definitions (28 bytes, guessed) */
@@ -1150,8 +1150,10 @@ found:
 	addedge(&hq->a.w4, blkno);
 	QHREC(nq) = (struct hrec *)taballoc(28, 2);
 	QHREC(nq)->f4 = QHREC(hq)->f4;
-	if (flag == 1)
+	if (flag == 1) {	/* buildgraph() and canshare() read f18: no definition reaches the new block */
 		QHREC(nq)->f0 = QHREC(hq)->f4;
+		QHREC(nq)->f18 = (unsigned *)taballoc(dfwords * 2, 3);
+	}
 	blks[blkno] = nq;
 	blkno++;
 	if (blkno > maxblk) {

@@ -4305,7 +4305,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #872): the block a loop gets while the registers are given out (flag 1) has an empty vector f18; the original left it 0, and buildgraph() and canshare() read it through the null pointer."
   },
   "inbl": {
    "orig": "5:4f22",

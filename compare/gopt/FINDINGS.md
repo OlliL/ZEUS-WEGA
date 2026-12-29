@@ -183,6 +183,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | liveonexit | 5:3248 | an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA); no local h |
 | chkbscindvar | 5:3e34 | Ours (issue #804): gc = gi + 1 is no step of gc: samevar(). |
 | updatelooplist | 5:460c | `for (y = x = p->bls; ..)` and `if (x == p->bls) {bls branch} else {y->next branch}`; the labels rl1, rl2 no goto names: p->bls and y are read again behind them |
+| addpreheader | 5:4790 | Ours (issue #872): the block a loop gets while the registers are given out (flag 1) has an empty vector f18; the original left it 0, and buildgraph() and canshare() read it through the null pointer. |
 | orderbl | 5:4f56 | (x = x->next) == 0 copies the pointer in rr0 (vc OLD_D2AV); i, t declared in front of x, y (frame order) |
 | lpow2 | 5:5534 | the left shift r << 1 goes through a register (ld r0,#1; sdal) |
 | ceval | 5:556a | (l = ispow2(x)) > 0 has no copy of the long (vc OLD_D2AV) |
