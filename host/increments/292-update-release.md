@@ -69,3 +69,5 @@ a) The update tape; b) the full release with the update in it: the installation 
 - 2026-12-29: 3.21 is released (tag `v3.21`, owner); `zeus321` merged up to `47b0f3c34`, the tree of the tag. The section "3.21 update" has its date. ISS-9 up to this merge: since `2c9760d17` only documents and corpora
   (dqueuer, nq, xq) changed, nothing to add.
 - 2026-12-29 (owner): the ZIPs of the update have names of their own, not those of the release 3.21: `wega321-update-*`, `zeus321-update-*`; the update tape of Zilog alone is `zeus321-upgrade-tape.zip`. The README names the update.
+- 2026-12-29: `checkall.sh -b` with a build log: 1859 identical, 0 open, 0 failed; WEGA 1817 files. The tables of END-2 renewed from it (partial in `COVERAGE_ZEUS.md`: only the two new kernels). `coverage.py` finds the headers and manual pages
+  only one system has by their place: their install loops go through `ls` since the globs are gone, and `buildcmds.py` cannot follow that.
