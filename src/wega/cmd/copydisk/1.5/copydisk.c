@@ -51,7 +51,8 @@ register char **argv;
 		fprintf(stderr,"%s: unable to open %s\n", progname, sfdname);
 		exit(1);
 	}
-	if ((stbuf.st_mode & (S_IFCHR | S_IFBLK)) == 0 || /* special file ? */
+	if (((stbuf.st_mode & S_IFMT) != S_IFCHR &&
+	    (stbuf.st_mode & S_IFMT) != S_IFBLK) || /* special file ? */
 	    (stbuf.st_rdev >> 8) != FLOPPY) {	/* floppy ? */
 		fprintf(stderr,"%s: %s is not a floppy device\n", progname, sfdname);
 		exit(1);
@@ -61,7 +62,8 @@ register char **argv;
 		fprintf(stderr,"%s: unable to open %s\n", progname, dfdname);
 		exit(1);
 	}
-	if ((stbuf.st_mode & (S_IFCHR | S_IFBLK)) == 0 || /* special file ? */
+	if (((stbuf.st_mode & S_IFMT) != S_IFCHR &&
+	    (stbuf.st_mode & S_IFMT) != S_IFBLK) || /* special file ? */
 	    (stbuf.st_rdev >> 8) != FLOPPY) {	/* floppy ? */
 		fprintf(stderr,"%s: %s is not a floppy device\n", progname, dfdname);
 		exit(1);

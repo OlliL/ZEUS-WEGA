@@ -48,6 +48,21 @@ file 644 d1
  x
 \ no newline
 file 644 y as given
+== directory (wega)
+host 0: exit=0
+step 1 copydisk: exit=1
+ -- stderr
+ copydisk: /etc is not a floppy device
+step 2 copydisk: exit=1
+ -- stderr
+ copydisk: /etc/passwd is not a floppy device
+step 3 copydisk: exit=1
+ -- stderr
+ copydisk: /dev/null is not a floppy device
+file 644 d1
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0b3ff0  0000 0000 0000 0000 0000 0000 0000 0000  ................
 == no (wega)
 host 0: exit=0
 step 1 copydisk: exit=1

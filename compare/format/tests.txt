@@ -155,3 +155,15 @@ step: format /dev/rfd0
 stdin: y
 host: wc -c < d0; wc -c < d1
 expect: output contains '737280'
+
+== directory
+# src: a directory, a file and another device are no floppy (issue #246)
+-- case
+machine: console
+machine: drive 1 d1
+host: python3 -c "open('d1','wb').write(bytes(737280))"
+step: format /etc
+step: format /etc/passwd
+step: format /dev/null
+expect: exit 1
+expect: output contains 'is not a floppy device'
