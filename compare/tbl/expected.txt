@@ -1018,6 +1018,308 @@ step 3 tbl: exit=1
  tbl quits
 file 644 t.in as given
 file 644 two.in as given
+== format-lines
+step 0 tbl: exit=0
+ .ds f. t
+ .TS
+ .if \n+(b.=1 .nr d. \n(.c-\n(c.-1
+ .de 35
+ .ps \n(.s
+ .vs \n(.vu
+ .in \n(.iu
+ .if \n(.u .fi
+ .if \n(.j .ad
+ .if \n(.j=0 .na
+ ..
+ .nf
+ .nr #~ 0
+ .if \n(.T .if n .nr #~ 0.6n
+ .ds #d .d
+ .if \(ts\n(.z\(ts\(ts .ds #d nl
+ .fc
+ .nr 33 \n(.s
+ .rm 46 47
+ .nr 34 \n(.lu
+ .eo
+ .am 47
+ .br
+ .di a+
+ .35
+ .ft \n(.f
+ .ll \n(34u*1u/3u
+ .if \n(.l<\n(47 .ll \n(47u
+ .in 0
+ text block
+ of lines
+ .br
+ .di
+ .nr a| \n(dn
+ .nr a- \n(dl
+ ..
+ .ec \
+ .eo
+ .am 47
+ .br
+ .di b+
+ .35
+ .ft \n(.f
+ .ll \n(34u*1u/3u
+ .if \n(.l<\n(47 .ll \n(47u
+ .in 0
+ .br
+ .di
+ .nr b| \n(dn
+ .nr b- \n(dl
+ ..
+ .ec \
+ .35
+ .nf
+ .ll \n(34u
+ .nr 46 0
+~.nr 38 \\w\x02a\x02
+ .if \n(46<\n(38 .nr 46 \n(38
+~.nr 38 \\w\x021.5\x02
+ .if \n(46<\n(38 .nr 46 \n(38
+~.nr 38 \\w\x02left\x02
+ .if \n(46<\n(38 .nr 46 \n(38
+~.nr 38 \\w\x02\\_\x02
+ .if \n(46<\n(38 .nr 46 \n(38
+ .46
+ .rm 46
+ .nr 47 0
+~.nr 38 \\w\x02bb\x02
+ .if \n(47<\n(38 .nr 47 \n(38
+~.nr 38 \\w\x0222\x02
+ .if \n(47<\n(38 .nr 47 \n(38
+~.nr 38 \\w\x02x\x02
+ .if \n(47<\n(38 .nr 47 \n(38
+~.nr 38 \\w\x02\\=\x02
+ .if \n(47<\n(38 .nr 47 \n(38
+~.nr 38 \\w\x02-\x02
+ .if \n(47<\n(38 .nr 47 \n(38
+ .47
+ .rm 47
+ .nr 38 \n(a-
+ .if \n(47<\n(38 .nr 47 \n(38
+ .nr 38 \n(b-
+ .if \n(47<\n(38 .nr 47 \n(38
+ .35
+ .nf
+ .ll \n(34u
+ .nr 38 1n
+ .nr 45 0
+ .nr 40 \n(45+((2*\n(38)/2)
+ .nr 46 +\n(40
+ .nr 41 \n(46+((6*\n(38)/2)
+ .nr 47 +\n(41
+ .nr TW \n(47
+ .nr TW +((2*\n(38)/2)
+ .if t .if (\n(TW+\n(.o)>7.65i .tm Table at line 17 file t is too wide - \n(TW units
+ .ne 14v+4p
+~.fc \x02 \x03
+ .nr #T 0-1
+ .nr #a 0-1
+ .nr #a 0-1
+ .eo
+ .de T#
+ .nr 35 1m
+ .ds #d .d
+ .if \(ts\n(.z\(ts\(ts .ds #d nl
+ .mk ##
+ .nr ## -1v
+ .ls 1
+ .if \n(#T>=0 .nr #a \n(#T
+ .if \n(T. .vs \n(.vu-\n(.sp
+ .if \n(T. \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .if \n(T. .vs
+ .if \n(#a>=0 .sp -1
+ .if \n(#a>=0 \h'|0'\s\n(33\h'-\n(#~u'\L'|\n(#au-\n(35u'\s0\v'\n(\*(#du-\n(#au+\n(35u'\h'|\n(TWu'
+ .if \n(#a>=0 .sp -1
+ .if \n(#a>=0 \h'(|\n(41u+|\n(46u)/2u'\s\n(33\h'-\n(#~u'\L'|\n(#au-\n(35u-1p'\s0\v'\n(\*(#du-\n(#au+\n(35u+1p'\h'|\n(TWu'
+ .if \n(#a>=0 .sp -1
+ .if \n(#a>=0 \h'|\n(TWu'\s\n(33\h'-\n(#~u'\L'|\n(#au-\n(35u-1p'\s0\v'\n(\*(#du-\n(#au+\n(35u+1p'
+ .ls
+ ..
+ .ec
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .mk #a
+ .ta 
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ .nr 35 \n(.vu
+ \&\h'|\n(40u'\h'|0'\s\n(33\l'(|\n(46u+|\n(41u)/2u\(ul'\s0\h'|\n(41u'\v'-1p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'2p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'-1p'
+ .vs \n(36u
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta \n(46u \n(47u 
+ .nr 35 1m
+ .nr 31 \n(.f
+~\\&\\h'|\\n(40u'\x02a\x03\x02\\h'|\\n(41u'\x02bb\x03\x02
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta 
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ .nr 35 \n(.vu
+ \&\h'|\n(40u'\h'|0'\s\n(33\l'(|\n(46u+|\n(41u)/2u\(ul'\s0\h'|\n(41u'\v'-1p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'2p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'-1p'
+ .vs \n(36u
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta \n(46u \n(47u 
+ .nr 35 1m
+ .nr 31 \n(.f
+~\\&\\h'|\\n(40u'\x021.5\x03\x02\\h'|\\n(41u'\x0222\x03\x02
+ .nr #^ \n(\*(#du
+ .nr #- \n(#^
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta 
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ .nr 35 \n(.vu
+ .nr 31 \n(.f
+ \&\h'|\n(40u'\h'|\n(40u'\s\n(33\l'|\n(46u'\s0\h'|\n(41u'\v'-1p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'2p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'-1p'
+ .vs \n(36u
+ .nr #^ \n(\*(#du
+ .nr #- \n(#^
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta \n(47u 
+ .nr 35 1m
+ .nr 31 \n(.f
+~\\&\\h'|\\n(40u'\\v'-.5m'\\h'|0'\\s\\n(33\\l'(|\\n(46u+|\\n(41u)/2u\\(ul'\\s0\\v'+.5m'\\h'|\\n(41u'\x02x\x03\x02
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta 
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ .nr 35 \n(.vu
+ \&\h'|\n(40u'\h'|0'\s\n(33\l'(|\n(46u+|\n(41u)/2u\(ul'\s0\h'|\n(41u'\v'-1p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'2p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'-1p'
+ .vs \n(36u
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \v'-1p'\h'|0'\s\n(33\l'|\n(TWu\(ul'\s0\v'2p'\h'|0'\s\n(33\l'|\n(TWu\(ul'\s0\v'-1p'
+ .vs \n(36u
+ .ne \n(a|u+\n(.Vu
+ .if (\n(a|+\n(#^-1v)>\n(#- .nr #- +(\n(a|+\n(#^-\n(#--1v)
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta \n(46u \n(47u 
+ .nr 35 1m
+ .nr 31 \n(.f
+~\\&\\h'|\\n(40u'\x02left\x03\x02\\h'|\\n(41u'\x02\x03\x02
+ .mk ##
+ .nr 31 \n(##
+ .sp |\n(##u-1v
+ .nr 37 \n(41u
+ .in +\n(37u
+ .a+
+ .in -\n(37u
+ .mk 32
+ .if \n(32>\n(31 .nr 31 \n(32
+ .sp |\n(31u
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta 
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ .nr 35 \n(.vu
+ \&\h'|\n(40u'\h'|0'\s\n(33\l'(|\n(46u+|\n(41u)/2u\(ul'\s0\h'|\n(41u'\v'-1p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'2p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'-1p'
+ .vs \n(36u
+ .ne \n(b|u+\n(.Vu
+ .if (\n(b|+\n(#^-1v)>\n(#- .nr #- +(\n(b|+\n(#^-\n(#--1v)
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta \n(46u \n(47u 
+ .nr 35 1m
+ .nr 31 \n(.f
+~\\&\\h'|\\n(40u'\x02\x03\x02\\h'|\\n(41u'\x02\x03\x02
+ .mk ##
+ .nr 31 \n(##
+ .sp |\n(##u-1v
+ .nr 37 \n(41u
+ .in +\n(37u
+ .b+
+ .in -\n(37u
+ .mk 32
+ .if \n(32>\n(31 .nr 31 \n(32
+ .sp |\n(31u
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta 
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ .nr 35 \n(.vu
+ \&\h'|\n(40u'\h'|0'\s\n(33\l'(|\n(46u+|\n(41u)/2u\(ul'\s0\h'|\n(41u'\v'-1p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'2p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'-1p'
+ .vs \n(36u
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta \n(46u \n(47u 
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ .nr 35 \n(.vu
+ .nr 31 \n(.f
+ \&\h'|\n(40u'\h'|\n(40u'\s\n(33\l'|\n(46u'\s0\h'|\n(41u'\v'-1p'\h'|\n(41u'\s\n(33\l'|\n(47u'\s0\v'2p'\h'|\n(41u'\s\n(33\l'|\n(47u'\s0\v'-1p'
+ .vs \n(36u
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta 
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ .nr 35 \n(.vu
+ \&\h'|\n(40u'\h'|0'\s\n(33\l'(|\n(46u+|\n(41u)/2u\(ul'\s0\h'|\n(41u'\v'-1p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'2p'\h'(|\n(41u+|\n(46u)/2u'\s\n(33\l'|\n(TWu\(ul'\s0\v'-1p'
+ .vs \n(36u
+ .nr 36 \n(.v
+ .vs \n(.vu-\n(.sp
+ \h'|0'\s\n(33\l'|\n(TWu\(ul'\s0
+ .vs \n(36u
+ .ta \n(46u \n(47u 
+ .nr 35 1m
+ .nr 31 \n(.f
+~\\&\\h'|\\n(40u'\\l'|\\n(46u\\&x'\\h'|\\n(41u'\x02-\x03\x02
+ .fc
+ .nr T. 1
+ .T# 1
+ .35
+ .nr #a 0
+ .rm a+
+ .rm b+
+ .TE
+ .if \n-(b.=0 .nr c. \n(.c-\n(d.-16
+ -- stderr
+ t: line 17: Data ignored on table line 5
+file 644 t as given
 == limits
 host 0: exit=0
 host 1: exit=0
