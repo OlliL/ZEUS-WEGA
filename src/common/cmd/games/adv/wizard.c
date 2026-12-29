@@ -70,7 +70,8 @@ char *cmdfile;
 	for (;;)
 	{       printf("What would you like to call the saved version?\n");
 		for (c=fname;; c++)
-			if ((*c=getchar())=='\n') break;
+			if ((*c=rdchar())=='\n') break;
+			else if (c==fname+sizeof fname-1) c--;
 		*c=0;
 		if (savegame(cmdfile,fname)>=0) break;
 		printf("I can't use that one.\n");

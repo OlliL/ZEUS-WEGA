@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0000 | arithmetic.c of V7. |
-| getline | 0x02d4 | No end at the end of the input: issue #686. |
+| getline | 0x02d4 | No end at the end of the input: issue #686. Mended in 3.3. |
 
 ## Not reached by the corpus
 

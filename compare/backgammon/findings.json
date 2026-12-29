@@ -17,7 +17,7 @@
    "size_orig": 72,
    "status": "exact",
    "kind": "proven",
-   "note": "No end at the end of the input: issue #688.",
+   "note": "No end at the end of the input: issue #688. Mended in 3.3.",
    "symptoms": []
   },
   "play": {
@@ -137,7 +137,7 @@
    "size_orig": 26,
    "status": "exact",
    "kind": "proven",
-   "note": "The seed comes from address 0 of the program: issue #687.",
+   "note": "The seed comes from address 0 of the program: issue #687. Mended in 3.3.",
    "symptoms": []
   },
   "rand": {

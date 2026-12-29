@@ -44,3 +44,25 @@ host: python3 -c "print(600 * chr(10))" >> t.in
 machine: time 500000444
 step: backgammon
 stdin: t.in
+
+== input-ends
+# src getstr: the game ends with its input (issue #688)
+-- t.in
+n
+i
+-- case
+machine: time 500000444
+step: backgammon
+stdin: t.in
+expect: exit 0
+
+== long-line
+# src getstr: a line is cut behind 99 characters
+-- t.in
+n
+-- case
+host: python3 -c "print('i' + 400 * 'x')" >> t.in
+machine: time 500000444
+step: backgammon
+stdin: t.in
+expect: exit 0

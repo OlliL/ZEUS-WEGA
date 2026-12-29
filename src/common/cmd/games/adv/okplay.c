@@ -3,7 +3,6 @@ main(argc, argv)
 int argc; char *argv[];
 {
 	argv[argc] = 0;
-	okplay();
 	if (argc == 1)
 		advmotd();
 #ifdef WEGA
@@ -12,50 +11,6 @@ int argc; char *argv[];
 	execv("/usr/games/lib/adventure", argv);
 #endif
 	write(2, "No adventure just now\n", 22);
-	exit(1);
-}
-
-okplay()
-{
-	int tvec[2];
-	register struct local {
-		int seconds,minutes,hours,daymo,month,year,daywk,dayyr,dst;
-	} *local;
-
-	return;
-	time(tvec);
-	local = localtime(tvec);
-	local->month++;
-	if (local->daywk == 6||local->daywk == 0)
-		return;
-	if (local->hours>=9&&local->hours<18)
-		if (!holiday(local->month, local->daymo))
-			notinprime();
-}
-
-holiday(mo,da)
-	int mo,da;
-{
-	int stbuf[30];
-	char *np, *op;
-
-#ifdef WEGA
-	np = "/z/games/holiday/XXXX";
-#else
-	np = "/usr/games/holiday/XXXX";
-#endif
-	for(op=np;*op;op++);
-	*--op=(da%10)|'0';
-	*--op=(da/10)|'0';
-	*--op=(mo%10)|'0';
-	*--op=(mo/10)|'0';
-	return(stat(np,stbuf) == 0);
-}
-char notinm[] = "No adventure in prime time (M-F 9am-5pm) except on holidays\n";
-
-notinprime()
-{
-	write(2, notinm, sizeof notinm);
 	exit(1);
 }
 

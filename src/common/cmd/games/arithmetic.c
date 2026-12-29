@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <signal.h>
 
 static char Sccsid[] = "@[$]arithmetic.c	1.1  08/05/81 10:56:07 - Zilog Inc";
@@ -124,19 +125,21 @@ getline(s)
 char *s;
 {
 	register char	*rs;
+	register int	c;
 
 	rs = s;
-
-	while((*rs = getchar()) == ' ');
-	while(*rs != '\n')
-		if(*rs == 0)
+	while((c = getchar()) == ' ');
+	for(;;) {
+		if(c == EOF || c == '\0')
 			exit(0);
-		else if(rs >= &s[99]) {
-			while((*rs = getchar()) != '\n')
-				if(*rs == '\0')	exit(0);
-		}
-		else
-			*++rs = getchar();
+		if(rs < &s[99] || c == '\n')
+			*rs = c;
+		if(c == '\n')
+			break;
+		if(rs < &s[99])
+			rs++;
+		c = getchar();
+	}
 	while(*--rs == ' ')
 		*rs = '\n';
 }

@@ -18,7 +18,7 @@ char *cmdfile,*outfile;
 {       register int i,fd;
 	char *c;
 	int fdaout;
-	int counter;
+	long counter;
 	char buff[512],pwbuf[120];
 	struct s_exec header;
 	struct segt seg;
@@ -58,18 +58,18 @@ char *cmdfile,*outfile;
 		printf("you are not here\n");
 		exit(3);
 	}
-	header.s_imsize=(seg.sg_code+seg.sg_data)&0177777L;
+	header.s_imsize=(long)(unsigned)seg.sg_code+(unsigned)seg.sg_data;
 	filesize=header.s_imsize+sizeof header+sizeof seg;
 	write(fd,&header,sizeof header);   /* make the new header          */
 	write(fd,&seg,sizeof seg);
-	counter=seg.sg_code;               /* size of text                 */
+	counter=(unsigned)seg.sg_code;               /* size of text                 */
 	while (counter>512)                /* copy 512-byte blocks         */
 	{       read(fdaout,buff,512);     /* as long as possible          */
 		write(fd,buff,512);
 		counter -= 512;
 	}
-	read(fdaout,buff,counter);         /* then pick up the rest        */
-	write(fd,buff,counter);
+	read(fdaout,buff,(int)counter);         /* then pick up the rest        */
+	write(fd,buff,(int)counter);
 	write(fd,c,seg.sg_data);           /* write all data in 1 glob     */
 	close(fd);
 }

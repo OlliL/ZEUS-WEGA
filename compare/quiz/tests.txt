@@ -67,3 +67,15 @@ stdin: t.in
 -- case
 step: quiz -i nofile a b
 stdin: t.in
+
+== no-newline
+# src readline: the last line of the file has no newline: the answer is taken and shown without a character behind it (issue #690)
+-- t.in
+two
+
+
+-- case
+host: printf 'words:eng:fre\n' > myidx; printf 'one:two' > words
+step: quiz -i myidx eng fre
+stdin: t.in
+expect: output contains 'Right!'
