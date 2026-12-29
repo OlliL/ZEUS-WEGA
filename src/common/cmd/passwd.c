@@ -180,7 +180,7 @@ tryagn:
 		goto bex;
 	}
 	if ((pf = fopen (passwd, "r")) == NULL) {
-		printf ("Unable to open password file\n");
+		fprintf (stderr, "Unable to open password file\n");
 		goto out;
 	}
 	if ((lkret = lkdata (fileno (pf), mode, &lk)) == -1) {
@@ -211,11 +211,14 @@ tryagn:
 				}
 			}
 		}
-		putpwent (pwd, tf);
+		if (putpwent (pwd, tf))
+			break;
 	}
 	endpwent ();
-	fclose (tf);
-
+	if (ferror (tf) | (fclose (tf) == EOF)) {	/* both, the stream is closed in any case */
+		fprintf (stderr, "Cannot write temporary file\nNo change made\n");
+		goto out;
+	}
 /*
  *	Rename temp file back to passwd file.
  */
@@ -256,8 +259,7 @@ tryagn:
 		fprintf (stderr, "Error when unlocking password file.\n");
 		goto bex;
 	}
-	close (pf);	/* sic: the FILE pointer */
-
+	fclose (pf);
 	exit (0);
 
 out:

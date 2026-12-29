@@ -56,7 +56,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "no source; written from the code after System III passwd.c. Three spare locals x, y, z: words of the frame of the original (the shipped cc, no compiler gives them, measured 2026-11-25); exit(1) also after a change (kept).",
+   "note": "no source; written from the code after System III passwd.c. Three spare locals x, y, z: words of the frame of the original (the shipped cc, no compiler gives them, measured 2026-11-25).",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-QUIRK"

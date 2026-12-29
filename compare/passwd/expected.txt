@@ -272,18 +272,21 @@ step 2 passwd: exit=1
 file 644 /etc/passwd as L/etc/passwd given
 == etc-full
 host 0: exit=0
-step 1 passwd: exit=0
+step 1 passwd: exit=1
 ~New password:\x0d
 ~Re-enter new password:\x0d
+~Cannot write temporary file\x0d
+~No change made\x0d
 step 2 cat: exit=0
+~root::0:0::/:/bin/sh\x0d
+~hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh\x0d
+~last::99:7:gcos field:/:/bin/sh\x0d
 step 3 ls: exit=0
+~/etc/opasswd not found\x0d
 ~/etc/ptmp not found\x0d
-~/etc/opasswd\x0d
 file 644 t.in as given
 --- the tree (layer) ---
-w /etc/passwd
-file 644 /etc/opasswd as L/etc/passwd given
-file 644 /etc/passwd empty
+file 644 /etc/passwd as L/etc/passwd given
 == etc-no-inode
 host 0: exit=0
 step 1 passwd: exit=1
