@@ -96,6 +96,7 @@ What counts for each issue is not only what a user notices: also odd forms in th
 | #128 | 2026-12-29 | step 8 (first closed, opened again): `structsz` of codgen becomes `unsigned` (it counts words), `%u`; host copy too |
 | #130 | 2026-12-29 | stays: the table `indope` has the form of System III; closed |
 | #132 | 2026-12-29 | step 8: `p->in.type += PTR;` in `codgen/tr3.c` (member) and `cparse/trees1.c`, `INT` for the 4 in `bcon`; host copies too; the compiler corpora must stay as recorded |
+| #142 | 2026-12-29 | step 8: `rweight` as `char [8]` (only r0 to r7 are looked up), the macros `D2PK`, `D2PN`, `D2LPN` nobody uses go, the comments at their place (`codgen/regallo3.c`); host copy, `KNOWLEDGE.md` |
 | #138 | 2026-12-29 | step 8: `reclaim` in `codgen/allo3.c`: `if` for the `switch` with one case, no `return;` at the end; host copy too; the fault itself was mended with #74 (eff76fede): see that the changelog names it |
 | #143 | 2026-12-29 | step 8, one commit with #138: `reclaim` without the copy of the operator to `want`, six places in the list of the results (five and the end); host copy too |
 
