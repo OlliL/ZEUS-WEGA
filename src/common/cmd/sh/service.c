@@ -142,6 +142,7 @@ execscr(p,t)
 {
 	INT		fd, n, argc, i;
 	CHAR		buf[80];
+	CHAR		path[80];
 	STRING		*ap;
 	INT		bad;
 	STRING		shell;
@@ -157,7 +158,7 @@ execscr(p,t)
 		THEN	failed(p,badscript);
 		FI
 	OD
-	IF buf[0]!='#'
+	IF n<=0 ORF buf[0]!='#'
 	THEN	return;
 	FI
 	IF buf[1]!='!'
@@ -165,11 +166,10 @@ execscr(p,t)
 	ELSE	SWITCH buf[2] IN
 
 		    case '/':
-			i=2;
-			REP	shell[i-2]=buf[i];
-				i++;
-			PER buf[i]!=NL DONE
-			shell[i-2]=0;
+			FOR i=2; i<n ANDF buf[i]!=NL; i++
+			DO	path[i-2]=buf[i] OD
+			path[i-2]=0;
+			shell=path;
 			break;
 
 		    case 's':

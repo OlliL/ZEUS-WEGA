@@ -23,7 +23,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | getword | 0x3ae2 | WEGA: ( and ) end a word and are skipped. |
 | echo | 0x3cda | WEGA: -n and the escapes \b \c \f \n \r \t \\ \0nnn (also behind ESC); an escape suppresses the blank after the word; flush at the end. The local x is never used (its frame word is in the original). |
 | setenv | 0x3ed0 | ZEUS 3.21: envsz (guessed name; defined at the top of the file, 2 at first) counts the environment as exec does; 4000 bytes at most, else an error; the two names declared in front of environ (a guess): the frames of dounsetenv and unsetenv. |
-| unsetenv | 0x3fa0 | 4.1BSD csh. ZEUS 3.21: takes the string off envsz. In front of the first setenv this spoils the count (issue #623). |
+| unsetenv | 0x3fa0 | 4.1BSD csh. ZEUS 3.21: takes the string off envsz. In front of the first setenv this spoils the count (issue #623). Mended in 3.3. |
 | glob | 0x408e | agargv[GAVSIZ] as in Berkeley's source (the binary of WEGA 3.1, ccv1, had a word more: +1). |
 | dobackp | 0x4b02 | apargv[GAVSIZ + 2] as in Berkeley's source (WEGA 3.1: +3, as glob). |
 | psecs | 0x74de | WEGA: " real-time," or "" behind the time (time -v); printf("") kept. |

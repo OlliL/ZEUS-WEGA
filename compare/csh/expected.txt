@@ -83,13 +83,13 @@ file 644 t.in
 step 0 csh: exit=0
  hello world
  no newline
- a	bc
+ a	b c
 ~oct\x081 z
  xafter
 file 644 t.in as given
 == echo-backslash
 step 0 csh: exit=0
- a\bc\qd
+ a\b c\qd
 file 644 t.in as given
 == ends
 step 0 csh: exit=1
@@ -1484,7 +1484,7 @@ step 0 csh: exit=0
  /bin /usr/bin
  .
  3
- :/bin:
+ :/bin
  7 three
  y 1
  0 xx
@@ -1640,7 +1640,7 @@ file 644 k as given
 file 644 s as given
 == path
 step 0 csh: exit=0
- :/bin:/usr/bin:
+ :/bin:/usr/bin
 file 644 t.in as given
 == redirect
 step 0 csh: exit=1
@@ -1652,6 +1652,16 @@ file 644 f
  a
  b
 file 644 t.in as given
+== script-shells
+host 0: exit=0
+step 1 csh: exit=0
+ one
+ /bin/csh
+ one
+ /bin/csh
+file 755 one as given
+file 644 t.in as given
+file 755 two as given
 == script-type
 host 0: exit=0
 step 1 csh: exit=0
@@ -1722,8 +1732,9 @@ step 0 csh: exit=1
  setenv: Failed.  Would exceed string limit.
 file 644 t.in as given
 == setenv-uncounted
-step 0 csh: exit=0
- reached
+step 0 csh: exit=1
+ -- stderr
+ setenv: Failed.  Would exceed string limit.
 file 644 t.in as given
 == skip-if
 step 0 csh: exit=0

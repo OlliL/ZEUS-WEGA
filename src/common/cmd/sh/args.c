@@ -34,10 +34,6 @@ INT	options(argc,argv)
 	REG STRING	flagc;
 	STRING		flagp;
 
-	IF **argp=='-'
-	THEN	loginsh = -1;
-	ELSE	loginsh = 0;
-	FI
 	IF argc>1 ANDF *argp[1]=='-'
 	THEN
 		IF argp[1][1] == '-'

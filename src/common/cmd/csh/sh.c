@@ -14,7 +14,6 @@ static char *sccsid[] = "@(#)sh.c	2.1";	/* SCCS id keyword */
 
 bool	intrflg = 0;
 bool	prompt = 1;
-int	nouse = 0;
 char	*pathlist[] =	{ SRCHPATH, 0 };
 extern char **environ;
 

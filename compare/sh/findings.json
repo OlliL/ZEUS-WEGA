@@ -532,12 +532,6 @@
    "orig": "0x2afc",
    "size_orig": 122
   },
-  "monitor": {
-   "status": "exact",
-   "file": "profile.c",
-   "orig": "0x2b76",
-   "size_orig": 252
-  },
   "initio": {
    "status": "exact",
    "file": "service.c",

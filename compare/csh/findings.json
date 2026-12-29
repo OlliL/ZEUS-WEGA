@@ -807,7 +807,7 @@
    "file": "sh.func.c",
    "orig": "0x3fa0",
    "size_orig": 106,
-   "note": "4.1BSD csh. ZEUS 3.21: takes the string off envsz. In front of the first setenv this spoils the count (issue #623).",
+   "note": "4.1BSD csh. ZEUS 3.21: takes the string off envsz. In front of the first setenv this spoils the count (issue #623). Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]

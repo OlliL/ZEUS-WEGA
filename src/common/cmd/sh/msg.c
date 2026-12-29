@@ -43,8 +43,6 @@ MSG	baddir		= "bad directory";
 MSG	badtrap		= "bad trap";
 MSG	wtfailed	= "is read only";
 MSG	notid		= "is not an identifier";
-MSG	notlogin	= "not a login shell";
-MSG	noproc		= "no more processes, waiting for current ones to complete";
 MSG	badscript	= "invalid shell script";
 
 /*	messages for 'builtin' functions	*/
