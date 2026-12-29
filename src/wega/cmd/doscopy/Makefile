@@ -70,3 +70,5 @@ install: $(PROGS)
 
 clean:
 	rm -f $(PROGS) $(OBJECTS)
+
+/lib/libc.a /lib/crt0.o:
