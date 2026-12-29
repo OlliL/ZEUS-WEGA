@@ -1,5 +1,5 @@
 """Corpus of dosdir (host/recon/corpusrun.py): /usr/bin/dosdir (doscopy version 1.3,
-src/wega/cmd/doscopy/1.3), on the cases of compare/dosdir/tests.txt (host/recon/casefile.py). Man page: /usr/man/man1/dos.1.
+src/wega/cmd/doscopy), on the cases of compare/dosdir/tests.txt (host/recon/casefile.py). Man page: /usr/man/man1/dos.1.
 The floppy of every case: host/recon/dospre.py; the files on it are put there by the original doscp, dosmkdir."""
 import os
 import sys

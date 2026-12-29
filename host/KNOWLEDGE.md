@@ -1728,8 +1728,7 @@ compared using `cmp` and are identical.
   hardware, not relevant here); its
   Makefile needs `ASFLAGS=-u` (the original `as` needs `-u` for external
   symbols like `_printf`).
-- `cmd/doscopy/mk` is a one-line helper (`make doscat ...`) that duplicates
-  the `all` target; not used.
+- `cmd/doscopy` is version 1.3 of the DOS commands (WEGA 3.1 had 1.1), without a directory of its own for the version since 3.3.
 - `lib/libc` has no Makefile of its own yet.
 - The make of WEGA natively (measured 2026-12-21, issue #571): the data space of 64 KB holds what it reads, every name and the
   entries of the directories it searches (src/common/cmd: 886 files after the build), and grows with every command; nothing is
