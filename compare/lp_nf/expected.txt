@@ -53,49 +53,27 @@ host 0: exit=0
 step 1 sh: exit=0
 ~\x0c
  
-\ 5 lines more, as the 1 above over and over
- Report Report Report Report Report Report Report Report 
- eport Report Report Report Report Report Report Report R
- port Report Report Report Report Report Report Report Re
- ort Report Report Report Report Report Report Report Rep
- rt Report Report Report Report Report Report Report Repo
- t Report Report Report Report Report Report Report Repor
-  Report Report Report Report Report Report Report Report
- Report Report Report Report Report Report Report Report 
- eport Report Report Report Report Report Report Report R
- port Report Report Report Report Report Report Report Re
- 
 \ 6 lines more, as the 1 above over and over
- OUTPUT FOR printer1
+                                                                                 
+                                              X                              X   
+                                              X                             XX   
+                           X                  X                              X   
+                                  X           X                              X   
+    XXXXX     X XXX       XX      XXXXX     XXXXXX     XXXX     X XXX        X   
+    X    X    XX   X       X      X    X      X       X    X    XX   X       X   
+    X    X    X            X      X    X      X       XXXXX     X            X   
+    X    X    X            X      X    X      X       X         X            X   
+    X    X    X            X      X    X      X       X    X    X            X   
+    XXXXX     X           XXX     X    X       XX      XXXX     X           XXX  
+    X                                                                            
+    X                                                                            
+    X                                                                            
+    X                                                                            
+                                                                                 
  
- 
- 
- **********************************************************
- *                                                        *
- * ***** wega PRINTER SPOOLER *****                       *
- *                                                        *
- *       FROM: joe                                        *
- *       TO:   printer1                                   *
- *       FILE: /tmp/report                                *
- *       TIME SPOOLED: Mon Jan  2 10:00:00 1989           *
- *       TIME PRINTED: Thu Jan  5 02:40:00 1989           *
- *                                                        *
- **********************************************************
- 
-\ 5 lines more, as the 1 above over and over
- Report Report Report Report Report Report Report Report 
- eport Report Report Report Report Report Report Report R
- port Report Report Report Report Report Report Report Re
- ort Report Report Report Report Report Report Report Rep
- rt Report Report Report Report Report Report Report Repo
- t Report Report Report Report Report Report Report Repor
-  Report Report Report Report Report Report Report Report
- Report Report Report Report Report Report Report Report 
- eport Report Report Report Report Report Report Report R
- port Report Report Report Report Report Report Report Re
- 
-\ 10 lines more, as the 1 above over and over
- hello	world	and	tabs
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 02:40:00 1989
+~\x0chello	world	and	tabs
 ~bold: a\x08a b\x08b
 ~under: _\x08x_\x08y
 ~ret\x0dover
@@ -147,25 +125,27 @@ host 0: exit=0
 step 1 sh: exit=0
 ~\x0c
  
-\ 22 lines more, as the 1 above over and over
- OUTPUT FOR operator
+\ 6 lines more, as the 1 above over and over
+                                                                                 
+                                                        X                        
+                                                        X                        
+                                                        X                        
+                                                        X                        
+     XXXX     XXXXX      XXXX     X XXX      XXXX     XXXXXX     XXXX     X XXX  
+    X    X    X    X    X    X    XX   X         X      X       X    X    XX   X 
+    X    X    X    X    XXXXX     X          XXXXX      X       X    X    X      
+    X    X    X    X    X         X         X    X      X       X    X    X      
+    X    X    X    X    X    X    X         X    X      X       X    X    X      
+     XXXX     XXXXX      XXXX     X          XXXXX       XX      XXXX     X      
+              X                                                                  
+              X                                                                  
+              X                                                                  
+              X                                                                  
+                                                                                 
  
- 
- 
- **********************************************************
- *                                                        *
- * ***** wega PRINTER SPOOLER *****                       *
- *                                                        *
- *       FROM: operator                                   *
- *       TO:   operator                                   *
- *       FILE:                                            *
- *       TIME SPOOLED: unknown                            *
- *       TIME PRINTED: Thu Jan  5 02:40:00 1989           *
- *                                                        *
- **********************************************************
- 
-\ 26 lines more, as the 1 above over and over
- hello	world	and	tabs
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 02:40:00 1989
+~\x0chello	world	and	tabs
 ~bold: a\x08a b\x08b
 ~under: _\x08x_\x08y
 ~ret\x0dover
@@ -256,36 +236,28 @@ host 0: exit=0
 step 1 sh: exit=0
 ~\x0c
  
-\ 5 lines more, as the 1 above over and over
- NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE 
- O FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE N
-  FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO
- FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO 
- ILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO F
- LE NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FI
- E NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FIL
-  NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE
- NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE 
- O FILE NO FILE NO FILE NO FILE NO FILE NO FILE NO FILE N
- 
 \ 6 lines more, as the 1 above over and over
- OUTPUT FOR joe
+                                               
+                                               
+                                               
+                       X                       
+                                               
+                      XX       XXXX      XXXX  
+                       X      X    X    X    X 
+                       X      X    X    XXXXX  
+                       X      X    X    X      
+                       X      X    X    X    X 
+                       X       XXXX      XXXX  
+                       X                       
+                       X                       
+                     X X                       
+                      X                        
+                                               
  
- 
- 
- **********************************************************
- *                                                        *
- * ***** wega PRINTER SPOOLER *****                       *
- *                                                        *
- *       FROM: joe                                        *
- *       TO:   joe                                        *
- *       FILE: gone (file not found)                      *
- *       TIME SPOOLED: unknown                            *
- *       TIME PRINTED: Thu Jan  5 02:40:00 1989           *
- *                                                        *
- **********************************************************
- 
-\ 26 lines more, as the 1 above over and over
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 02:40:00 1989
+~\x0c
+\ no newline
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
  000010  ffff ffff ffff ffff ffff ffff ffff       ..............
@@ -491,59 +463,29 @@ file 644 /etc/sitefile
 host 0: exit=0
 host 1: exit=0
 step 2 sh: exit=0
-~\x0cWEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE 
- EGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE W
- GA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WE
- A-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEG
- 
- 
- 
- Title Title Title Title Title Title Title Title Title 
- itle Title Title Title Title Title Title Title Title T
- tle Title Title Title Title Title Title Title Title Ti
- le Title Title Title Title Title Title Title Title Tit
- e Title Title Title Title Title Title Title Title Titl
-  Title Title Title Title Title Title Title Title Title
- Title Title Title Title Title Title Title Title Title 
- itle Title Title Title Title Title Title Title Title T
- tle Title Title Title Title Title Title Title Title Ti
- le Title Title Title Title Title Title Title Title Tit
+~\x0c
  
 \ 6 lines more, as the 1 above over and over
- OUTPUT FOR joe
+                                               
+                                               
+                                               
+                       X                       
+                                               
+                      XX       XXXX      XXXX  
+                       X      X    X    X    X 
+                       X      X    X    XXXXX  
+                       X      X    X    X      
+                       X      X    X    X    X 
+                       X       XXXX      XXXX  
+                       X                       
+                       X                       
+                     X X                       
+                      X                        
+                                               
  
- 
- 
- **********************************************************
- *                                                        *
- * ***** wega PRINTER SPOOLER *****                       *
- *                                                        *
- *       FROM: joe                                        *
- *       TO:   joe                                        *
- *       FILE:                                            *
- *       TIME SPOOLED: unknown                            *
- *       TIME PRINTED: Thu Jan  5 02:40:00 1989           *
- *                                                        *
- **********************************************************
- 
-\ 5 lines more, as the 1 above over and over
- Title Title Title Title Title Title Title Title Title 
- itle Title Title Title Title Title Title Title Title T
- tle Title Title Title Title Title Title Title Title Ti
- le Title Title Title Title Title Title Title Title Tit
- e Title Title Title Title Title Title Title Title Titl
-  Title Title Title Title Title Title Title Title Title
- Title Title Title Title Title Title Title Title Title 
- itle Title Title Title Title Title Title Title Title T
- tle Title Title Title Title Title Title Title Title Ti
- le Title Title Title Title Title Title Title Title Tit
- 
-\ 6 lines more, as the 1 above over and over
- WEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE 
- EGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE W
- GA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WE
- A-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEGA-SITE WEG
- hello	world	and	tabs
+\ 7 lines more, as the 1 above over and over
+                 Thu Jan  5 02:40:00 1989
+~\x0chello	world	and	tabs
 ~bold: a\x08a b\x08b
 ~under: _\x08x_\x08y
 ~ret\x0dover

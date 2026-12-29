@@ -2,12 +2,12 @@
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -19,13 +19,13 @@ step 8 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    wega     lpr            /usr/spo RUNNING             1  1 05:40 
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  -- stderr
  xq: request active: 1
-step 10 xq: exit=undefined
-step 11 xq: exit=undefined
-step 12 xq: exit=undefined
-step 13 xq: exit=undefined
+step 10 xq: exit=0
+step 11 xq: exit=0
+step 12 xq: exit=0
+step 13 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -34,10 +34,10 @@ step 13 xq: exit=undefined
  lpr             READY   NORMAL    
  lpr:1           READY                     
  
-step 14 /usr/bin/nq: exit=undefined
-step 15 xq: exit=undefined
-step 16 /bin/kill: exit=undefined
-step 17 xq: exit=undefined
+step 14 /usr/bin/nq: exit=0
+step 15 xq: exit=0
+step 16 /bin/kill: exit=0
+step 17 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -49,8 +49,8 @@ step 17 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    wega     lpr            /usr/spo RUNNING             1  1 05:40 
-step 18 xq: exit=undefined
-step 19 xq: exit=undefined
+step 18 xq: exit=0
+step 19 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -62,8 +62,8 @@ step 19 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    wega     lpr            /usr/spo READY               1  1 05:40 
-step 20 /etc/dqueuer: exit=undefined
-step 21 /bin/cat: exit=undefined
+step 20 /etc/dqueuer: exit=0
+step 21 /bin/cat: exit=0
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
  eins
  zwei
@@ -73,7 +73,7 @@ step 21 /bin/cat: exit=undefined
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
  drei
 \ 4 lines more, as the 3 above over and over
-step 22 /bin/cat: exit=undefined
+step 22 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
@@ -120,12 +120,12 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -137,13 +137,13 @@ step 8 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    zeus     lpr            /usr/spo RUNNING             1  1 02:40 
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  -- stderr
  xq: request active: 1
-step 10 xq: exit=undefined
-step 11 xq: exit=undefined
-step 12 xq: exit=undefined
-step 13 xq: exit=undefined
+step 10 xq: exit=0
+step 11 xq: exit=0
+step 12 xq: exit=0
+step 13 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -152,10 +152,10 @@ step 13 xq: exit=undefined
  lpr             READY   NORMAL    
  lpr:1           READY                     
  
-step 14 /usr/bin/nq: exit=undefined
-step 15 xq: exit=undefined
-step 16 /bin/kill: exit=undefined
-step 17 xq: exit=undefined
+step 14 /usr/bin/nq: exit=0
+step 15 xq: exit=0
+step 16 /bin/kill: exit=0
+step 17 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -167,8 +167,8 @@ step 17 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    zeus     lpr            /usr/spo RUNNING             1  1 02:40 
-step 18 xq: exit=undefined
-step 19 xq: exit=undefined
+step 18 xq: exit=0
+step 19 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -180,8 +180,8 @@ step 19 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    zeus     lpr            /usr/spo READY               1  1 02:40 
-step 20 /etc/dqueuer: exit=undefined
-step 21 /bin/cat: exit=undefined
+step 20 /etc/dqueuer: exit=0
+step 21 /bin/cat: exit=0
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
  eins
  zwei
@@ -191,7 +191,7 @@ step 21 /bin/cat: exit=undefined
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
  drei
 \ 4 lines more, as the 3 above over and over
-step 22 /bin/cat: exit=undefined
+step 22 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
@@ -238,12 +238,12 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -255,12 +255,12 @@ step 8 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    wega     lpr            /usr/spo RUNNING             1  1 05:40 
-step 9 /etc/dqueuer: exit=undefined
-step 10 /bin/cat: exit=undefined
+step 9 /etc/dqueuer: exit=0
+step 10 /bin/cat: exit=0
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
  eins
  zwei
-step 11 /bin/cat: exit=undefined
+step 11 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
@@ -302,12 +302,12 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -319,12 +319,12 @@ step 8 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    zeus     lpr            /usr/spo RUNNING             1  1 02:40 
-step 9 /etc/dqueuer: exit=undefined
-step 10 /bin/cat: exit=undefined
+step 9 /etc/dqueuer: exit=0
+step 10 /bin/cat: exit=0
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
  eins
  zwei
-step 11 /bin/cat: exit=undefined
+step 11 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
@@ -366,45 +366,45 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
+step 3 /etc/dqueuer: exit=0
 host 4: exit=0
 host 5: exit=0
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: system configuration file: bad format
 host 7: exit=0
 host 8: exit=0
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  -- stderr
  xq: system configuration file unavailable at this time
 host 10: exit=0
 host 11: exit=0
-step 12 xq: exit=undefined
+step 12 xq: exit=255
  -- stderr
  xq: system configuration file: bad format
 host 13: exit=0
 host 14: exit=0
-step 15 xq: exit=undefined
+step 15 xq: exit=255
  -- stderr
  xq: system configuration file: bad format
 host 16: exit=0
 host 17: exit=0
-step 18 xq: exit=undefined
+step 18 xq: exit=255
  -- stderr
  xq: system configuration file: bad format
 host 19: exit=0
 host 20: exit=0
-step 21 xq: exit=undefined
+step 21 xq: exit=255
  -- stderr
  xq: system configuration file, status files: bad format
 host 22: exit=0
 host 23: exit=0
-step 24 xq: exit=undefined
+step 24 xq: exit=255
  -- stderr
  xq: system configuration file, status files: bad format
 host 25: exit=0
 host 26: exit=0
-step 27 xq: exit=undefined
+step 27 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -415,7 +415,7 @@ step 27 xq: exit=undefined
  
 host 28: exit=0
 host 29: exit=0
-step 30 xq: exit=undefined
+step 30 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -425,9 +425,9 @@ step 30 xq: exit=undefined
  lpr:1           UNKNOWN                    
  
 host 31: exit=0
-step 32 /etc/dqueuer: exit=undefined
-step 33 /bin/cat: exit=undefined
-step 34 /bin/cat: exit=undefined
+step 32 /etc/dqueuer: exit=0
+step 33 /bin/cat: exit=0
+step 34 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 060 xq: system configuration file: bad format (Fatal)
@@ -474,45 +474,45 @@ file 644 /usr/spool/queuer/statusdir/lpr:1 as /usr/spool/queuer/de
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
+step 3 /etc/dqueuer: exit=0
 host 4: exit=0
 host 5: exit=0
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: system configuration file: bad format
 host 7: exit=0
 host 8: exit=0
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  -- stderr
  xq: system configuration file unavailable at this time
 host 10: exit=0
 host 11: exit=0
-step 12 xq: exit=undefined
+step 12 xq: exit=255
  -- stderr
  xq: system configuration file: bad format
 host 13: exit=0
 host 14: exit=0
-step 15 xq: exit=undefined
+step 15 xq: exit=255
  -- stderr
  xq: system configuration file: bad format
 host 16: exit=0
 host 17: exit=0
-step 18 xq: exit=undefined
+step 18 xq: exit=255
  -- stderr
  xq: system configuration file: bad format
 host 19: exit=0
 host 20: exit=0
-step 21 xq: exit=undefined
+step 21 xq: exit=255
  -- stderr
  xq: system configuration file, status files: bad format
 host 22: exit=0
 host 23: exit=0
-step 24 xq: exit=undefined
+step 24 xq: exit=255
  -- stderr
  xq: system configuration file, status files: bad format
 host 25: exit=0
 host 26: exit=0
-step 27 xq: exit=undefined
+step 27 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -523,7 +523,7 @@ step 27 xq: exit=undefined
  
 host 28: exit=0
 host 29: exit=0
-step 30 xq: exit=undefined
+step 30 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -533,9 +533,9 @@ step 30 xq: exit=undefined
  lpr:1           UNKNOWN                    
  
 host 31: exit=0
-step 32 /etc/dqueuer: exit=undefined
-step 33 /bin/cat: exit=undefined
-step 34 /bin/cat: exit=undefined
+step 32 /etc/dqueuer: exit=0
+step 33 /bin/cat: exit=0
+step 34 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 060 xq: system configuration file: bad format (Fatal)
@@ -582,9 +582,9 @@ file 644 /usr/spool/queuer/statusdir/lpr:1 as /usr/spool/queuer/de
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
+step 3 /etc/dqueuer: exit=0
 host 4: exit=0
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -596,7 +596,7 @@ step 5 xq: exit=undefined
  -- stderr
  xq: error while reading a request file
 host 6: exit=0
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -608,7 +608,7 @@ step 7 xq: exit=undefined
  -- stderr
  xq: error while reading a req file
 host 8: exit=0
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -620,7 +620,7 @@ step 9 xq: exit=undefined
  -- stderr
  xq: error while reading a request file
 host 10: exit=0
-step 11 xq: exit=undefined
+step 11 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -630,9 +630,9 @@ step 11 xq: exit=undefined
  lpr:1           DOWN                      
  
 host 12: exit=0
-step 13 /etc/dqueuer: exit=undefined
-step 14 /bin/cat: exit=undefined
-step 15 /bin/cat: exit=undefined
+step 13 /etc/dqueuer: exit=0
+step 14 /bin/cat: exit=0
+step 15 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 120 trouble reading first offset (Fatal)
@@ -668,9 +668,9 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
+step 3 /etc/dqueuer: exit=0
 host 4: exit=0
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -682,7 +682,7 @@ step 5 xq: exit=undefined
  -- stderr
  xq: error while reading a request file
 host 6: exit=0
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -694,7 +694,7 @@ step 7 xq: exit=undefined
  -- stderr
  xq: error while reading a req file
 host 8: exit=0
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -706,7 +706,7 @@ step 9 xq: exit=undefined
  -- stderr
  xq: error while reading a request file
 host 10: exit=0
-step 11 xq: exit=undefined
+step 11 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -716,9 +716,9 @@ step 11 xq: exit=undefined
  lpr:1           DOWN                      
  
 host 12: exit=0
-step 13 /etc/dqueuer: exit=undefined
-step 14 /bin/cat: exit=undefined
-step 15 /bin/cat: exit=undefined
+step 13 /etc/dqueuer: exit=0
+step 14 /bin/cat: exit=0
+step 15 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 120 trouble reading first offset (Fatal)
@@ -754,27 +754,24 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
+step 3 /etc/dqueuer: exit=0
 host 4: exit=0
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: request not found: 5
 host 6: exit=0
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: request not found: 5
-step 8 /bin/ls: exit=undefined
+step 8 /bin/ls: exit=0
  BRdir
-step 9 /etc/dqueuer: exit=undefined
-step 10 /bin/cat: exit=undefined
-step 11 /bin/cat: exit=undefined
+step 9 /etc/dqueuer: exit=0
+step 10 /bin/cat: exit=0
+step 11 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 058 error while reading req in reqfl (Warning)
  01/05/89 05:40 100 056 trying to open a req file (Warning)
- 01/05/89 05:40 100 057 trouble reading first off_t in a reqfl (Warning)
- 01/05/89 05:40 100 131 error linking out a bad file (Warning)
- 01/05/89 05:40 100 132 error unlinking a bad file (Warning)
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
  01/05/89 05:40 24051 027 dqueuer shutdown 
 --- the tree (layer) ---
@@ -790,9 +787,6 @@ file 640 /usr/spool/queuer/logfile
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 058 error while reading req in reqfl (Warning)
  01/05/89 05:40 100 056 trying to open a req file (Warning)
- 01/05/89 05:40 100 057 trouble reading first off_t in a reqfl (Warning)
- 01/05/89 05:40 100 131 error linking out a bad file (Warning)
- 01/05/89 05:40 100 132 error unlinking a bad file (Warning)
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
  01/05/89 05:40 24051 027 dqueuer shutdown 
 file 666 /usr/spool/queuer/out empty
@@ -807,27 +801,24 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
+step 3 /etc/dqueuer: exit=0
 host 4: exit=0
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: request not found: 5
 host 6: exit=0
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: request not found: 5
-step 8 /bin/ls: exit=undefined
+step 8 /bin/ls: exit=0
  BRdir
-step 9 /etc/dqueuer: exit=undefined
-step 10 /bin/cat: exit=undefined
-step 11 /bin/cat: exit=undefined
+step 9 /etc/dqueuer: exit=0
+step 10 /bin/cat: exit=0
+step 11 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 058 error while reading req in reqfl (Warning)
  01/05/89 02:40 100 056 trying to open a req file (Warning)
- 01/05/89 02:40 100 057 trouble reading first off_t in a reqfl (Warning)
- 01/05/89 02:40 100 131 error linking out a bad file (Warning)
- 01/05/89 02:40 100 132 error unlinking a bad file (Warning)
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
  01/05/89 02:40 24051 027 dqueuer shutdown 
 --- the tree (layer) ---
@@ -843,9 +834,6 @@ file 640 /usr/spool/queuer/logfile
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 058 error while reading req in reqfl (Warning)
  01/05/89 02:40 100 056 trying to open a req file (Warning)
- 01/05/89 02:40 100 057 trouble reading first off_t in a reqfl (Warning)
- 01/05/89 02:40 100 131 error linking out a bad file (Warning)
- 01/05/89 02:40 100 132 error unlinking a bad file (Warning)
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
  01/05/89 02:40 24051 027 dqueuer shutdown 
 file 666 /usr/spool/queuer/out empty
@@ -859,35 +847,35 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 == change-errors (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: unknown option: c
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: unknown option: cx
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: unknown option: cpp
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 8 xq: exit=undefined
+step 8 xq: exit=255
  -- stderr
- xq: device cannot  be specified
-step 9 xq: exit=undefined
+ xq: device cannot be specified
+step 9 xq: exit=255
  -- stderr
  xq: invalid queue name: none
-step 10 xq: exit=undefined
+step 10 xq: exit=255
  -- stderr
- unknown priority, known ones are: R, N, or D
-step 11 xq: exit=undefined
+ xq: value of option -cp missing
+step 11 xq: exit=255
  -- stderr
- unknown select option, known ones are: F or S
-step 12 xq: exit=undefined
+ xq: value of option -cs missing
+step 12 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -899,7 +887,7 @@ step 12 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 13 /etc/dqueuer: exit=undefined
+step 13 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -936,35 +924,35 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == change-errors (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: unknown option: c
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: unknown option: cx
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: unknown option: cpp
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 8 xq: exit=undefined
+step 8 xq: exit=255
  -- stderr
- xq: device cannot  be specified
-step 9 xq: exit=undefined
+ xq: device cannot be specified
+step 9 xq: exit=255
  -- stderr
  xq: invalid queue name: none
-step 10 xq: exit=undefined
+step 10 xq: exit=255
  -- stderr
- unknown priority, known ones are: R, N, or D
-step 11 xq: exit=undefined
+ xq: value of option -cp missing
+step 11 xq: exit=255
  -- stderr
- unknown select option, known ones are: F or S
-step 12 xq: exit=undefined
+ xq: value of option -cs missing
+step 12 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -976,7 +964,7 @@ step 12 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 13 /etc/dqueuer: exit=undefined
+step 13 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -1013,9 +1001,9 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == change-priority (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
-step 4 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=0
+step 4 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1027,8 +1015,8 @@ step 4 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 5 xq: exit=undefined
-step 6 xq: exit=undefined
+step 5 xq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1040,8 +1028,8 @@ step 6 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 7 xq: exit=undefined
-step 8 xq: exit=undefined
+step 7 xq: exit=0
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1053,9 +1041,9 @@ step 8 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 9 xq: exit=undefined
-step 10 xq: exit=undefined
-step 11 xq: exit=undefined
+step 9 xq: exit=0
+step 10 xq: exit=0
+step 11 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1067,10 +1055,10 @@ step 11 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 12 xq: exit=undefined
+step 12 xq: exit=255
  -- stderr
  unknown priority, known ones are: R, N, or D
-step 13 xq: exit=undefined
+step 13 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1082,7 +1070,7 @@ step 13 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 14 /etc/dqueuer: exit=undefined
+step 14 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -1120,9 +1108,9 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == change-priority (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
-step 4 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=0
+step 4 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1134,8 +1122,8 @@ step 4 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 5 xq: exit=undefined
-step 6 xq: exit=undefined
+step 5 xq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1147,8 +1135,8 @@ step 6 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 7 xq: exit=undefined
-step 8 xq: exit=undefined
+step 7 xq: exit=0
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1160,9 +1148,9 @@ step 8 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 9 xq: exit=undefined
-step 10 xq: exit=undefined
-step 11 xq: exit=undefined
+step 9 xq: exit=0
+step 10 xq: exit=0
+step 11 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1174,10 +1162,10 @@ step 11 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 12 xq: exit=undefined
+step 12 xq: exit=255
  -- stderr
  unknown priority, known ones are: R, N, or D
-step 13 xq: exit=undefined
+step 13 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1189,7 +1177,7 @@ step 13 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 14 /etc/dqueuer: exit=undefined
+step 14 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -1227,9 +1215,9 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == change-select (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
-step 4 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=0
+step 4 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1241,8 +1229,8 @@ step 4 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 5 xq: exit=undefined
-step 6 xq: exit=undefined
+step 5 xq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1254,12 +1242,12 @@ step 6 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 7 xq: exit=undefined
-step 8 xq: exit=undefined
-step 9 xq: exit=undefined
+step 7 xq: exit=0
+step 8 xq: exit=0
+step 9 xq: exit=255
  -- stderr
  unknown select option, known ones are: F or S
-step 10 xq: exit=undefined
+step 10 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1271,7 +1259,7 @@ step 10 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 11 /etc/dqueuer: exit=undefined
+step 11 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -1309,9 +1297,9 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == change-select (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
-step 4 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=0
+step 4 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1323,8 +1311,8 @@ step 4 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 5 xq: exit=undefined
-step 6 xq: exit=undefined
+step 5 xq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1336,12 +1324,12 @@ step 6 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 7 xq: exit=undefined
-step 8 xq: exit=undefined
-step 9 xq: exit=undefined
+step 7 xq: exit=0
+step 8 xq: exit=0
+step 9 xq: exit=255
  -- stderr
  unknown select option, known ones are: F or S
-step 10 xq: exit=undefined
+step 10 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1353,7 +1341,7 @@ step 10 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 11 /etc/dqueuer: exit=undefined
+step 11 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -1391,10 +1379,10 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == change-user (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 xq: exit=undefined
+step 2 xq: exit=255
  -- stderr
  xq: system configuration file status unknown
-step 3 xq: exit=undefined
+step 3 xq: exit=255
  -- stderr
  xq: system configuration file status unknown
 --- the tree (layer) ---
@@ -1418,10 +1406,10 @@ file 640 /usr/spool/queuer/logfile
 == change-user (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 xq: exit=undefined
+step 2 xq: exit=255
  -- stderr
  xq: system configuration file status unknown
-step 3 xq: exit=undefined
+step 3 xq: exit=255
  -- stderr
  xq: system configuration file status unknown
 --- the tree (layer) ---
@@ -1445,11 +1433,11 @@ file 640 /usr/spool/queuer/logfile
 == delete (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 /usr/bin/nq: exit=undefined
-step 4 /usr/bin/nq: exit=undefined
-step 5 /usr/bin/nq: exit=undefined
-step 6 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 /usr/bin/nq: exit=0
+step 4 /usr/bin/nq: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 3
  
@@ -1466,10 +1454,10 @@ step 6 xq: exit=undefined
  3    doc      lpr            f        READY               1  1 05:40 
  2    doc      lpr            f        READY               1  1 05:40 
  1    doc      lpr            f        READY               1  1 05:40 
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: request not found: 77
-step 8 xq: exit=undefined
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -1484,7 +1472,7 @@ step 8 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  2    doc      lpr            f        READY               1  1 05:40 
-step 9 /etc/dqueuer: exit=undefined
+step 9 /etc/dqueuer: exit=0
 file 644 f as given
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
@@ -1526,11 +1514,11 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == delete (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 /usr/bin/nq: exit=undefined
-step 4 /usr/bin/nq: exit=undefined
-step 5 /usr/bin/nq: exit=undefined
-step 6 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 /usr/bin/nq: exit=0
+step 4 /usr/bin/nq: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 3
  
@@ -1547,10 +1535,10 @@ step 6 xq: exit=undefined
  3    doc      lpr            f        READY               1  1 02:40 
  2    doc      lpr            f        READY               1  1 02:40 
  1    doc      lpr            f        READY               1  1 02:40 
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: request not found: 77
-step 8 xq: exit=undefined
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -1565,7 +1553,7 @@ step 8 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  2    doc      lpr            f        READY               1  1 02:40 
-step 9 /etc/dqueuer: exit=undefined
+step 9 /etc/dqueuer: exit=0
 file 644 f as given
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
@@ -1608,10 +1596,10 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 /usr/bin/nq: exit=undefined
-step 5 xq: exit=undefined
-step 6 xq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 /usr/bin/nq: exit=0
+step 5 xq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 3
  
@@ -1625,8 +1613,8 @@ step 6 xq: exit=undefined
  1    wega     lpr            /usr/spo READY               1  1 05:40 
  3    wega     lpr            /usr/spo READY               2  1 05:40 
  4    wega     lpr            /usr/spo READY               1  1 05:40 
-step 7 xq: exit=undefined
-step 8 xq: exit=undefined
+step 7 xq: exit=0
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -1639,8 +1627,8 @@ step 8 xq: exit=undefined
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  3    wega     lpr            /usr/spo READY               2  1 05:40 
  4    wega     lpr            /usr/spo READY               1  1 05:40 
-step 9 xq: exit=undefined
-step 10 xq: exit=undefined
+step 9 xq: exit=0
+step 10 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -1652,8 +1640,8 @@ step 10 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  3    wega     lpr            /usr/spo READY               2  1 05:40 
-step 11 xq: exit=undefined
-step 12 xq: exit=undefined
+step 11 xq: exit=0
+step 12 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1662,10 +1650,10 @@ step 12 xq: exit=undefined
  lpr             READY   NORMAL    
  lpr:1           DOWN                      
  
-step 13 /bin/ls: exit=undefined
-step 14 /etc/dqueuer: exit=undefined
-step 15 /bin/cat: exit=undefined
-step 16 /bin/cat: exit=undefined
+step 13 /bin/ls: exit=0
+step 14 /etc/dqueuer: exit=0
+step 15 /bin/cat: exit=0
+step 16 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
@@ -1695,10 +1683,10 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 /usr/bin/nq: exit=undefined
-step 5 xq: exit=undefined
-step 6 xq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 /usr/bin/nq: exit=0
+step 5 xq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 3
  
@@ -1712,8 +1700,8 @@ step 6 xq: exit=undefined
  1    zeus     lpr            /usr/spo READY               1  1 02:40 
  3    zeus     lpr            /usr/spo READY               2  1 02:40 
  4    zeus     lpr            /usr/spo READY               1  1 02:40 
-step 7 xq: exit=undefined
-step 8 xq: exit=undefined
+step 7 xq: exit=0
+step 8 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -1726,8 +1714,8 @@ step 8 xq: exit=undefined
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  3    zeus     lpr            /usr/spo READY               2  1 02:40 
  4    zeus     lpr            /usr/spo READY               1  1 02:40 
-step 9 xq: exit=undefined
-step 10 xq: exit=undefined
+step 9 xq: exit=0
+step 10 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -1739,8 +1727,8 @@ step 10 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  3    zeus     lpr            /usr/spo READY               2  1 02:40 
-step 11 xq: exit=undefined
-step 12 xq: exit=undefined
+step 11 xq: exit=0
+step 12 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -1749,10 +1737,10 @@ step 12 xq: exit=undefined
  lpr             READY   NORMAL    
  lpr:1           DOWN                      
  
-step 13 /bin/ls: exit=undefined
-step 14 /etc/dqueuer: exit=undefined
-step 15 /bin/cat: exit=undefined
-step 16 /bin/cat: exit=undefined
+step 13 /bin/ls: exit=0
+step 14 /etc/dqueuer: exit=0
+step 15 /bin/cat: exit=0
+step 16 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
@@ -1781,23 +1769,23 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 == dest (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: device not active
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: invalid queue name: nosuch
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: device 9 not on queue lpr
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: device 1:2 not on queue lpr
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: badly formed queue name: none given
-step 8 /etc/dqueuer: exit=undefined
+step 8 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -1834,23 +1822,23 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == dest (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: device not active
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: invalid queue name: nosuch
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: device 9 not on queue lpr
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: device 1:2 not on queue lpr
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: badly formed queue name: none given
-step 8 /etc/dqueuer: exit=undefined
+step 8 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -1887,20 +1875,20 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == device (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: device not active
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: only one -q que:dev option allowed
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: device must be explicitly specified
-step 7 /etc/dqueuer: exit=undefined
+step 7 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -1937,20 +1925,20 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == device (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: device not active
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: only one -q que:dev option allowed
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: device must be explicitly specified
-step 7 /etc/dqueuer: exit=undefined
+step 7 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -1988,14 +1976,14 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 /usr/bin/nq: exit=undefined
-step 9 /usr/bin/nq: exit=undefined
-step 10 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -2008,16 +1996,16 @@ step 10 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    wega     lpr:1          /usr/spo READY               1  1 05:40 
-step 11 /etc/dqueuer: exit=undefined
-step 12 /bin/cat: exit=undefined
-step 13 /bin/cat: exit=undefined
+step 11 /etc/dqueuer: exit=0
+step 12 /bin/cat: exit=0
+step 13 /bin/cat: exit=0
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-x][-b] uid 0 gid 0
  eins
  zwei
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-x][-b] uid 0 gid 0
  eins
  zwei
-step 14 /bin/cat: exit=undefined
+step 14 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
@@ -2065,14 +2053,14 @@ file 644 /usr/spool/queuer/statusdir/lpr:2
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 /usr/bin/nq: exit=undefined
-step 9 /usr/bin/nq: exit=undefined
-step 10 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -2085,16 +2073,16 @@ step 10 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    zeus     lpr:1          /usr/spo READY               1  1 02:40 
-step 11 /etc/dqueuer: exit=undefined
-step 12 /bin/cat: exit=undefined
-step 13 /bin/cat: exit=undefined
+step 11 /etc/dqueuer: exit=0
+step 12 /bin/cat: exit=0
+step 13 /bin/cat: exit=0
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-x][-b] uid 0 gid 0
  eins
  zwei
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-x][-b] uid 0 gid 0
  eins
  zwei
-step 14 /bin/cat: exit=undefined
+step 14 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
@@ -2142,12 +2130,12 @@ file 644 /usr/spool/queuer/statusdir/lpr:2
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 /bin/kill: exit=undefined
-step 5 /usr/bin/nq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 /bin/kill: exit=0
+step 5 /usr/bin/nq: exit=0
  -- stderr
  /usr/bin/nq: dqueuer not active - request accepted anyway
-step 6 xq: exit=undefined
+step 6 xq: exit=0
  
  Wega Printer Spooler: (INACTIVE) Number of entries: 1
  
@@ -2159,10 +2147,10 @@ step 6 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    wega     lpr            /usr/spo READY               1  1 05:40 
-step 7 xq: exit=undefined
-step 8 xq: exit=undefined
-step 9 /bin/cat: exit=undefined
-step 10 /bin/cat: exit=undefined
+step 7 xq: exit=0
+step 8 xq: exit=0
+step 9 /bin/cat: exit=0
+step 10 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
 --- the tree (layer) ---
@@ -2188,12 +2176,12 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 /bin/kill: exit=undefined
-step 5 /usr/bin/nq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 /bin/kill: exit=0
+step 5 /usr/bin/nq: exit=0
  -- stderr
  /usr/bin/nq: dqueuer not active - request accepted anyway
-step 6 xq: exit=undefined
+step 6 xq: exit=0
  
  Wega Printer Spooler: (INACTIVE) Number of entries: 1
  
@@ -2205,10 +2193,10 @@ step 6 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  1    zeus     lpr            /usr/spo READY               1  1 02:40 
-step 7 xq: exit=undefined
-step 8 xq: exit=undefined
-step 9 /bin/cat: exit=undefined
-step 10 /bin/cat: exit=undefined
+step 7 xq: exit=0
+step 8 xq: exit=0
+step 9 /bin/cat: exit=0
+step 10 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
 --- the tree (layer) ---
@@ -2233,10 +2221,10 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 == noconfig (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 xq: exit=undefined
+step 2 xq: exit=255
  -- stderr
  xq: system configuration file status unknown
-step 3 xq: exit=undefined
+step 3 xq: exit=255
  -- stderr
  xq: system configuration file status unknown
 --- the tree (layer) ---
@@ -2260,10 +2248,10 @@ file 640 /usr/spool/queuer/logfile
 == noconfig (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 xq: exit=undefined
+step 2 xq: exit=255
  -- stderr
  xq: system configuration file status unknown
-step 3 xq: exit=undefined
+step 3 xq: exit=255
  -- stderr
  xq: system configuration file status unknown
 --- the tree (layer) ---
@@ -2289,28 +2277,28 @@ host 0: exit=0
 host 1: exit=0
 host 2: exit=0
 host 3: exit=0
-step 4 /bin/cc: exit=undefined
-step 5 cp: exit=undefined
+step 4 /bin/cc: exit=0
+step 5 cp: exit=2
  -- stderr
  cp: cannot create /usr/lib/be: Permission denied
 host 6: exit=0
-step 7 /etc/dqueuer: exit=undefined
-step 8 /usr/bin/nq: exit=undefined
+step 7 /etc/dqueuer: exit=0
+step 8 /usr/bin/nq: exit=0
 host 9: exit=0
-step 10 xq: exit=undefined
+step 10 xq: exit=255
  -- stderr
  xq: not your request: 1
-step 11 /usr/bin/nq: exit=undefined
-step 12 xq: exit=undefined
+step 11 /usr/bin/nq: exit=0
+step 12 xq: exit=255
  -- stderr
  xq: device not active
 host 13: exit=0
-step 14 xq: exit=undefined
+step 14 xq: exit=255
  -- stderr
  xq: device not active
-step 15 xq: exit=undefined
+step 15 xq: exit=0
  
- Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
  Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
  
@@ -2322,18 +2310,19 @@ step 15 xq: exit=undefined
  
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    games    lpr            /usr/spo READY               1  1 05:40 
  1    games    down           /usr/spo READY               1  1 05:40 
-step 16 /etc/dqueuer: exit=undefined
-step 17 /bin/kill: exit=undefined
-step 18 /bin/cat: exit=undefined
-step 19 /bin/cat: exit=undefined
+step 16 /etc/dqueuer: exit=0
+step 17 /bin/kill: exit=0
+step 18 /bin/cat: exit=0
+step 19 /bin/cat: exit=2
  -- stderr
  cat: cannot open /usr/spool/queuer/logfile
 file 644 be.c as given
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
- head ab00 24051 2 1 18 0, 742 bytes
+ head ab00 24051 2 2 18 0, 742 bytes
  class 18 b'lpr' 380 104 b'/usr/spool/queuer/statusdir/lpr'
  device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -S']
  class 380 b'down' 0 466 b'/usr/spool/queuer/statusdir/down'
@@ -2343,6 +2332,7 @@ file 644 /usr/spool/queuer/config as L/usr/spool/queuer/config given
 file 640 /usr/spool/queuer/logfile
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 22166 012 cannot execute backend /usr/lib/be errno = 2 (Fatal)
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
  01/05/89 05:40 24051 027 dqueuer shutdown 
 file 666 /usr/spool/queuer/out empty
@@ -2353,6 +2343,7 @@ file 600 /usr/spool/queuer/requestdir/R000100
  000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
  0001d0  0000 0000 0000 0000 0000                 ..........
+file 600 /usr/spool/queuer/requestdir/Ra00100 as /usr/spool/queuer/requestdir/R000100
 file 644 /usr/spool/queuer/statusdir/down
  000000  0006 0001 0001                           ......
 file 644 /usr/spool/queuer/statusdir/down:1
@@ -2365,28 +2356,28 @@ host 0: exit=0
 host 1: exit=0
 host 2: exit=0
 host 3: exit=0
-step 4 /bin/cc: exit=undefined
-step 5 cp: exit=undefined
+step 4 /bin/cc: exit=0
+step 5 cp: exit=2
  -- stderr
  cp: cannot create /usr/lib/be: Permission denied
 host 6: exit=0
-step 7 /etc/dqueuer: exit=undefined
-step 8 /usr/bin/nq: exit=undefined
+step 7 /etc/dqueuer: exit=0
+step 8 /usr/bin/nq: exit=0
 host 9: exit=0
-step 10 xq: exit=undefined
+step 10 xq: exit=255
  -- stderr
  xq: not your request: 1
-step 11 /usr/bin/nq: exit=undefined
-step 12 xq: exit=undefined
+step 11 /usr/bin/nq: exit=0
+step 12 xq: exit=255
  -- stderr
  xq: device not active
 host 13: exit=0
-step 14 xq: exit=undefined
+step 14 xq: exit=255
  -- stderr
  xq: device not active
-step 15 xq: exit=undefined
+step 15 xq: exit=0
  
- Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
  Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
  
@@ -2398,18 +2389,19 @@ step 15 xq: exit=undefined
  
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    games    lpr            /usr/spo READY               1  1 02:40 
  1    games    down           /usr/spo READY               1  1 02:40 
-step 16 /etc/dqueuer: exit=undefined
-step 17 /bin/kill: exit=undefined
-step 18 /bin/cat: exit=undefined
-step 19 /bin/cat: exit=undefined
+step 16 /etc/dqueuer: exit=0
+step 17 /bin/kill: exit=0
+step 18 /bin/cat: exit=0
+step 19 /bin/cat: exit=2
  -- stderr
  cat: cannot open /usr/spool/queuer/logfile
 file 644 be.c as given
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
- head ab00 24051 2 1 18 0, 742 bytes
+ head ab00 24051 2 2 18 0, 742 bytes
  class 18 b'lpr' 380 104 b'/usr/spool/queuer/statusdir/lpr'
  device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -S']
  class 380 b'down' 0 466 b'/usr/spool/queuer/statusdir/down'
@@ -2419,6 +2411,7 @@ file 644 /usr/spool/queuer/config as L/usr/spool/queuer/config given
 file 640 /usr/spool/queuer/logfile
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 22166 012 cannot execute backend /usr/lib/be errno = 2 (Fatal)
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
  01/05/89 02:40 24051 027 dqueuer shutdown 
 file 666 /usr/spool/queuer/out empty
@@ -2429,6 +2422,7 @@ file 600 /usr/spool/queuer/requestdir/R000100
  000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
  0001d0  0000 0000 0000 0000 0000                 ..........
+file 600 /usr/spool/queuer/requestdir/Ra00100 as /usr/spool/queuer/requestdir/R000100
 file 644 /usr/spool/queuer/statusdir/down
  000000  0006 0001 0001                           ......
 file 644 /usr/spool/queuer/statusdir/down:1
@@ -2439,23 +2433,23 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 == options (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: '-' expected: x
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: unknown option: x
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: special forms not supported at this time
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: unknown option: qx
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 8 /etc/dqueuer: exit=undefined
+step 8 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -2492,23 +2486,23 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == options (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: '-' expected: x
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: unknown option: x
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: special forms not supported at this time
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: unknown option: qx
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 8 /etc/dqueuer: exit=undefined
+step 8 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -2546,61 +2540,61 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 xq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 xq: exit=255
  -- stderr
  xq: unknown option: bx
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: unknown option: ox
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: unknown option: rx
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: unknown option: Dx
-step 8 xq: exit=undefined
+step 8 xq: exit=255
  -- stderr
  xq: unknown option: Dqx
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  -- stderr
  xq: unknown option: Ux
-step 10 xq: exit=undefined
+step 10 xq: exit=255
  -- stderr
  xq: unknown option: Uqx
-step 11 xq: exit=undefined
+step 11 xq: exit=255
  -- stderr
  xq: unknown option: sx
-step 12 xq: exit=undefined
+step 12 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 13 xq: exit=undefined
+step 13 xq: exit=255
  -- stderr
  xq: only one -q que:dev option allowed
-step 14 xq: exit=undefined
+step 14 xq: exit=255
  -- stderr
  xq: invalid queue name: nosuch
-step 15 xq: exit=undefined
+step 15 xq: exit=255
  -- stderr
  xq: badly formed queue name: verylongname
-step 16 xq: exit=undefined
+step 16 xq: exit=255
  -- stderr
  xq: badly formed device name: lpr:verylongname
-step 17 xq: exit=undefined
-step 18 xq: exit=undefined
+step 17 xq: exit=0
+step 18 xq: exit=255
  -- stderr
  xq: device must be explicitly specified
-step 19 xq: exit=undefined
+step 19 xq: exit=0
 host 20: exit=0
-step 21 xq: exit=undefined
+step 21 xq: exit=255
  -- stderr
  xq: que:device status not found
-step 22 xq: exit=undefined
+step 22 xq: exit=255
  -- stderr
  xq: cannot determine status of queue
-step 23 /etc/dqueuer: exit=undefined
-step 24 /bin/cat: exit=undefined
-step 25 /bin/cat: exit=undefined
+step 23 /etc/dqueuer: exit=0
+step 24 /bin/cat: exit=0
+step 25 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
@@ -2632,61 +2626,61 @@ file 644 /usr/spool/queuer/statusdir/text:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 xq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 xq: exit=255
  -- stderr
  xq: unknown option: bx
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: unknown option: ox
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: unknown option: rx
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
  xq: unknown option: Dx
-step 8 xq: exit=undefined
+step 8 xq: exit=255
  -- stderr
  xq: unknown option: Dqx
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  -- stderr
  xq: unknown option: Ux
-step 10 xq: exit=undefined
+step 10 xq: exit=255
  -- stderr
  xq: unknown option: Uqx
-step 11 xq: exit=undefined
+step 11 xq: exit=255
  -- stderr
  xq: unknown option: sx
-step 12 xq: exit=undefined
+step 12 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 13 xq: exit=undefined
+step 13 xq: exit=255
  -- stderr
  xq: only one -q que:dev option allowed
-step 14 xq: exit=undefined
+step 14 xq: exit=255
  -- stderr
  xq: invalid queue name: nosuch
-step 15 xq: exit=undefined
+step 15 xq: exit=255
  -- stderr
  xq: badly formed queue name: verylongname
-step 16 xq: exit=undefined
+step 16 xq: exit=255
  -- stderr
  xq: badly formed device name: lpr:verylongname
-step 17 xq: exit=undefined
-step 18 xq: exit=undefined
+step 17 xq: exit=0
+step 18 xq: exit=255
  -- stderr
  xq: device must be explicitly specified
-step 19 xq: exit=undefined
+step 19 xq: exit=0
 host 20: exit=0
-step 21 xq: exit=undefined
+step 21 xq: exit=255
  -- stderr
  xq: que:device status not found
-step 22 xq: exit=undefined
+step 22 xq: exit=255
  -- stderr
  xq: cannot determine status of queue
-step 23 /etc/dqueuer: exit=undefined
-step 24 /bin/cat: exit=undefined
-step 25 /bin/cat: exit=undefined
+step 23 /etc/dqueuer: exit=0
+step 24 /bin/cat: exit=0
+step 25 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
@@ -2718,23 +2712,23 @@ file 644 /usr/spool/queuer/statusdir/text:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 /usr/bin/nq: exit=undefined
-step 9 /usr/bin/nq: exit=undefined
-step 10 /usr/bin/nq: exit=undefined
-step 11 /usr/bin/nq: exit=undefined
-step 12 /usr/bin/nq: exit=undefined
-step 13 /usr/bin/nq: exit=undefined
-step 14 /usr/bin/nq: exit=undefined
-step 15 /usr/bin/nq: exit=undefined
-step 16 /usr/bin/nq: exit=undefined
-step 17 /usr/bin/nq: exit=undefined
-step 18 /usr/bin/nq: exit=undefined
-step 19 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 /usr/bin/nq: exit=0
+step 11 /usr/bin/nq: exit=0
+step 12 /usr/bin/nq: exit=0
+step 13 /usr/bin/nq: exit=0
+step 14 /usr/bin/nq: exit=0
+step 15 /usr/bin/nq: exit=0
+step 16 /usr/bin/nq: exit=0
+step 17 /usr/bin/nq: exit=0
+step 18 /usr/bin/nq: exit=0
+step 19 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 12
  
@@ -2760,8 +2754,8 @@ step 19 xq: exit=undefined
  10   wega     fifo           /usr/spo READY               2  1 05:40 
  12   wega     fifo           /usr/spo READY               1  1 05:40 
  11   wega     fifo           /usr/spo READY               1  1 05:40 
-step 20 xq: exit=undefined
-step 21 xq: exit=undefined
+step 20 xq: exit=0
+step 21 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 7
  
@@ -2782,8 +2776,8 @@ step 21 xq: exit=undefined
  10   wega     fifo           /usr/spo READY               2  1 05:40 
  12   wega     fifo           /usr/spo READY               1  1 05:40 
  11   wega     fifo           /usr/spo READY               1  1 05:40 
-step 22 xq: exit=undefined
-step 23 xq: exit=undefined
+step 22 xq: exit=0
+step 23 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -2798,8 +2792,8 @@ step 23 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  6    wega     size           /usr/spo READY               1  1 05:40 
-step 24 /etc/dqueuer: exit=undefined
-step 25 /bin/cat: exit=undefined
+step 24 /etc/dqueuer: exit=0
+step 25 /bin/cat: exit=0
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
  eins
  zwei
@@ -2826,7 +2820,7 @@ step 25 /bin/cat: exit=undefined
 ~\{x*600}
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
  drei
-step 26 /bin/cat: exit=undefined
+step 26 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
@@ -2895,23 +2889,23 @@ file 644 /usr/spool/queuer/statusdir/size:1 as /usr/spool/queuer/statusdir/fifo:
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 /usr/bin/nq: exit=undefined
-step 9 /usr/bin/nq: exit=undefined
-step 10 /usr/bin/nq: exit=undefined
-step 11 /usr/bin/nq: exit=undefined
-step 12 /usr/bin/nq: exit=undefined
-step 13 /usr/bin/nq: exit=undefined
-step 14 /usr/bin/nq: exit=undefined
-step 15 /usr/bin/nq: exit=undefined
-step 16 /usr/bin/nq: exit=undefined
-step 17 /usr/bin/nq: exit=undefined
-step 18 /usr/bin/nq: exit=undefined
-step 19 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 /usr/bin/nq: exit=0
+step 11 /usr/bin/nq: exit=0
+step 12 /usr/bin/nq: exit=0
+step 13 /usr/bin/nq: exit=0
+step 14 /usr/bin/nq: exit=0
+step 15 /usr/bin/nq: exit=0
+step 16 /usr/bin/nq: exit=0
+step 17 /usr/bin/nq: exit=0
+step 18 /usr/bin/nq: exit=0
+step 19 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 12
  
@@ -2937,8 +2931,8 @@ step 19 xq: exit=undefined
  10   zeus     fifo           /usr/spo READY               2  1 02:40 
  12   zeus     fifo           /usr/spo READY               1  1 02:40 
  11   zeus     fifo           /usr/spo READY               1  1 02:40 
-step 20 xq: exit=undefined
-step 21 xq: exit=undefined
+step 20 xq: exit=0
+step 21 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 7
  
@@ -2959,8 +2953,8 @@ step 21 xq: exit=undefined
  10   zeus     fifo           /usr/spo READY               2  1 02:40 
  12   zeus     fifo           /usr/spo READY               1  1 02:40 
  11   zeus     fifo           /usr/spo READY               1  1 02:40 
-step 22 xq: exit=undefined
-step 23 xq: exit=undefined
+step 22 xq: exit=0
+step 23 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -2975,8 +2969,8 @@ step 23 xq: exit=undefined
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  6    zeus     size           /usr/spo READY               1  1 02:40 
-step 24 /etc/dqueuer: exit=undefined
-step 25 /bin/cat: exit=undefined
+step 24 /etc/dqueuer: exit=0
+step 25 /bin/cat: exit=0
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
  eins
  zwei
@@ -3003,7 +2997,7 @@ step 25 /bin/cat: exit=undefined
 ~\{x*600}
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
  drei
-step 26 /bin/cat: exit=undefined
+step 26 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
@@ -3071,17 +3065,17 @@ file 644 /usr/spool/queuer/statusdir/size:1 as /usr/spool/queuer/statusdir/fifo:
 == seqlist (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: error in sequence list: x
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: sequence list missing or invalid
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: unknown option: dx
-step 6 /etc/dqueuer: exit=undefined
+step 6 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -3118,17 +3112,17 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == seqlist (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: error in sequence list: x
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: sequence list missing or invalid
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: unknown option: dx
-step 6 /etc/dqueuer: exit=undefined
+step 6 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -3166,16 +3160,16 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 /usr/bin/nq: exit=undefined
-step 9 /usr/bin/nq: exit=undefined
-step 10 /usr/bin/nq: exit=undefined
-step 11 /usr/bin/nq: exit=undefined
-step 12 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 /usr/bin/nq: exit=0
+step 11 /usr/bin/nq: exit=0
+step 12 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3184,17 +3178,17 @@ step 12 xq: exit=undefined
  lpr             READY   NORMAL    
  lpr:1           READY                     
  
-step 13 /bin/ls: exit=undefined
-step 14 /bin/ls: exit=undefined
+step 13 /bin/ls: exit=0
+step 14 /bin/ls: exit=0
  total 0
-step 15 /bin/cat: exit=undefined
+step 15 /bin/cat: exit=0
  From wega Thu Jan  5 05:40:00 1989
  File printed: /usr/spool/queuer/in/f on device lpr:1 : Thu Jan  5 05:40:00 1989
  
  File was printed by: wega
  
-step 16 /etc/dqueuer: exit=undefined
-step 17 /bin/cat: exit=undefined
+step 16 /etc/dqueuer: exit=0
+step 17 /bin/cat: exit=0
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
  eins
  zwei
@@ -3208,7 +3202,7 @@ step 17 /bin/cat: exit=undefined
  drei
  [/usr/lib/be][-F][wega][-f][standard input][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
  von stdin
-step 18 /bin/cat: exit=undefined
+step 18 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
@@ -3261,16 +3255,16 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /bin/cc: exit=undefined
-step 4 cp: exit=undefined
+step 3 /bin/cc: exit=0
+step 4 cp: exit=0
 host 5: exit=0
-step 6 /etc/dqueuer: exit=undefined
-step 7 /usr/bin/nq: exit=undefined
-step 8 /usr/bin/nq: exit=undefined
-step 9 /usr/bin/nq: exit=undefined
-step 10 /usr/bin/nq: exit=undefined
-step 11 /usr/bin/nq: exit=undefined
-step 12 xq: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 /usr/bin/nq: exit=0
+step 11 /usr/bin/nq: exit=0
+step 12 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3279,17 +3273,17 @@ step 12 xq: exit=undefined
  lpr             READY   NORMAL    
  lpr:1           READY                     
  
-step 13 /bin/ls: exit=undefined
-step 14 /bin/ls: exit=undefined
+step 13 /bin/ls: exit=0
+step 14 /bin/ls: exit=0
  total 0
-step 15 /bin/cat: exit=undefined
+step 15 /bin/cat: exit=0
  From zeus Thu Jan  5 02:40:00 1989
  File printed: /usr/spool/queuer/in/f on device lpr:1 : Thu Jan  5 02:40:00 1989
  
  File was printed by: zeus
  
-step 16 /etc/dqueuer: exit=undefined
-step 17 /bin/cat: exit=undefined
+step 16 /etc/dqueuer: exit=0
+step 17 /bin/cat: exit=0
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
  eins
  zwei
@@ -3303,7 +3297,7 @@ step 17 /bin/cat: exit=undefined
  drei
  [/usr/lib/be][-F][zeus][-f][standard input][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
  von stdin
-step 18 /bin/cat: exit=undefined
+step 18 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
@@ -3356,11 +3350,11 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 /usr/bin/nq: exit=undefined
-step 5 /usr/bin/nq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 /usr/bin/nq: exit=0
+step 5 /usr/bin/nq: exit=0
 host 6: exit=0
-step 7 xq: exit=undefined
+step 7 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3374,7 +3368,7 @@ step 7 xq: exit=undefined
  2    wega     lpr                     READY               1  1 05:40 
  1    wega     lpr            /usr/spo READY               1  1 05:40 
 host 8: exit=0
-step 9 xq: exit=undefined
+step 9 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3388,7 +3382,7 @@ step 9 xq: exit=undefined
  2    wega     lpr                     READY               1  1 05:40 
  1    wega     lpr            /usr/spo READY               1  1 05:40 
 host 10: exit=0
-step 11 xq: exit=undefined
+step 11 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3402,7 +3396,7 @@ step 11 xq: exit=undefined
  2    wega     lpr                     READY               1  1 05:40 
  1    wega     lpr            /usr/spo READY               1  1 05:40 
 host 12: exit=0
-step 13 xq: exit=undefined
+step 13 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3415,9 +3409,9 @@ step 13 xq: exit=undefined
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  2    wega     lpr                     UNKNOWN             1  1 05:40 
  1    wega     lpr            /usr/spo HELD    form7       1  1 05:40 
-step 14 /etc/dqueuer: exit=undefined
-step 15 /bin/cat: exit=undefined
-step 16 /bin/cat: exit=undefined
+step 14 /etc/dqueuer: exit=0
+step 15 /bin/cat: exit=0
+step 16 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
@@ -3452,11 +3446,11 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 /usr/bin/nq: exit=undefined
-step 5 /usr/bin/nq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 /usr/bin/nq: exit=0
+step 5 /usr/bin/nq: exit=0
 host 6: exit=0
-step 7 xq: exit=undefined
+step 7 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3470,7 +3464,7 @@ step 7 xq: exit=undefined
  2    zeus     lpr                     READY               1  1 02:40 
  1    zeus     lpr            /usr/spo READY               1  1 02:40 
 host 8: exit=0
-step 9 xq: exit=undefined
+step 9 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3484,7 +3478,7 @@ step 9 xq: exit=undefined
  2    zeus     lpr                     READY               1  1 02:40 
  1    zeus     lpr            /usr/spo READY               1  1 02:40 
 host 10: exit=0
-step 11 xq: exit=undefined
+step 11 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3498,7 +3492,7 @@ step 11 xq: exit=undefined
  2    zeus     lpr                     READY               1  1 02:40 
  1    zeus     lpr            /usr/spo READY               1  1 02:40 
 host 12: exit=0
-step 13 xq: exit=undefined
+step 13 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3511,9 +3505,9 @@ step 13 xq: exit=undefined
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  2    zeus     lpr                     UNKNOWN             1  1 02:40 
  1    zeus     lpr            /usr/spo HELD    form7       1  1 02:40 
-step 14 /etc/dqueuer: exit=undefined
-step 15 /bin/cat: exit=undefined
-step 16 /bin/cat: exit=undefined
+step 14 /etc/dqueuer: exit=0
+step 15 /bin/cat: exit=0
+step 16 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
@@ -3547,8 +3541,8 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 == summary (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3560,9 +3554,9 @@ step 3 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 4 /usr/bin/nq: exit=undefined
-step 5 /usr/bin/nq: exit=undefined
-step 6 xq: exit=undefined
+step 4 /usr/bin/nq: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3578,7 +3572,7 @@ step 6 xq: exit=undefined
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  2    doc      text           f        READY               1  1 05:40 
  1    doc      lpr            f        READY               1  1 05:40 
-step 7 /etc/dqueuer: exit=undefined
+step 7 /etc/dqueuer: exit=0
 file 644 f as given
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
@@ -3621,8 +3615,8 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == summary (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3634,9 +3628,9 @@ step 3 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 4 /usr/bin/nq: exit=undefined
-step 5 /usr/bin/nq: exit=undefined
-step 6 xq: exit=undefined
+step 4 /usr/bin/nq: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 2
  
@@ -3652,7 +3646,7 @@ step 6 xq: exit=undefined
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  2    doc      text           f        READY               1  1 02:40 
  1    doc      lpr            f        READY               1  1 02:40 
-step 7 /etc/dqueuer: exit=undefined
+step 7 /etc/dqueuer: exit=0
 file 644 f as given
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
@@ -3695,9 +3689,9 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == super (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
-step 4 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=0
+step 4 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3709,9 +3703,9 @@ step 4 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 5 xq: exit=undefined
-step 6 xq: exit=undefined
-step 7 xq: exit=undefined
+step 5 xq: exit=0
+step 6 xq: exit=0
+step 7 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3723,8 +3717,8 @@ step 7 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 8 xq: exit=undefined
-step 9 xq: exit=undefined
+step 8 xq: exit=0
+step 9 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3736,22 +3730,22 @@ step 9 xq: exit=undefined
  text            READY   NORMAL    
  text:1          READY                     
  
-step 10 xq: exit=undefined
+step 10 xq: exit=255
  -- stderr
- xq: device cannot  be specified
-step 11 xq: exit=undefined
+ xq: device cannot be specified
+step 11 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 12 xq: exit=undefined
+step 12 xq: exit=255
  -- stderr
  xq: device not active
-step 13 xq: exit=undefined
+step 13 xq: exit=255
  -- stderr
  xq: device not active
-step 14 xq: exit=undefined
+step 14 xq: exit=255
  -- stderr
  xq: device not active
-step 15 /etc/dqueuer: exit=undefined
+step 15 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -3789,9 +3783,9 @@ file 644 /usr/spool/queuer/statusdir/text:1
 == super (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
-step 4 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=0
+step 4 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3803,9 +3797,9 @@ step 4 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 5 xq: exit=undefined
-step 6 xq: exit=undefined
-step 7 xq: exit=undefined
+step 5 xq: exit=0
+step 6 xq: exit=0
+step 7 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3817,8 +3811,8 @@ step 7 xq: exit=undefined
  text            READY   NORMAL    
  text:1          DOWN                      
  
-step 8 xq: exit=undefined
-step 9 xq: exit=undefined
+step 8 xq: exit=0
+step 9 xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 0
  
@@ -3830,22 +3824,22 @@ step 9 xq: exit=undefined
  text            READY   NORMAL    
  text:1          READY                     
  
-step 10 xq: exit=undefined
+step 10 xq: exit=255
  -- stderr
- xq: device cannot  be specified
-step 11 xq: exit=undefined
+ xq: device cannot be specified
+step 11 xq: exit=255
  -- stderr
  xq: -q que:dev option must be specified
-step 12 xq: exit=undefined
+step 12 xq: exit=255
  -- stderr
  xq: device not active
-step 13 xq: exit=undefined
+step 13 xq: exit=255
  -- stderr
  xq: device not active
-step 14 xq: exit=undefined
+step 14 xq: exit=255
  -- stderr
  xq: device not active
-step 15 /etc/dqueuer: exit=undefined
+step 15 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -3884,16 +3878,16 @@ file 644 /usr/spool/queuer/statusdir/text:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 xq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 xq: exit=255
  -- stderr
  xq: unknown user - uid = 77
-step 5 /usr/bin/nq: exit=undefined
+step 5 /usr/bin/nq: exit=255
  -- stderr
  /usr/bin/nq: unknown user - uid = 77
-step 6 /etc/dqueuer: exit=undefined
-step 7 /bin/cat: exit=undefined
-step 8 /bin/cat: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /bin/cat: exit=0
+step 8 /bin/cat: exit=2
  -- stderr
  cat: cannot open /usr/spool/queuer/logfile
 --- the tree (layer) ---
@@ -3921,16 +3915,16 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
-step 3 /etc/dqueuer: exit=undefined
-step 4 xq: exit=undefined
+step 3 /etc/dqueuer: exit=0
+step 4 xq: exit=255
  -- stderr
  xq: unknown user - uid = 77
-step 5 /usr/bin/nq: exit=undefined
+step 5 /usr/bin/nq: exit=255
  -- stderr
  /usr/bin/nq: unknown user - uid = 77
-step 6 /etc/dqueuer: exit=undefined
-step 7 /bin/cat: exit=undefined
-step 8 /bin/cat: exit=undefined
+step 6 /etc/dqueuer: exit=0
+step 7 /bin/cat: exit=0
+step 8 /bin/cat: exit=2
  -- stderr
  cat: cannot open /usr/spool/queuer/logfile
 --- the tree (layer) ---
@@ -3957,29 +3951,29 @@ file 644 /usr/spool/queuer/statusdir/lpr:1
 == user (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: unknown option: b
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: unknown option: r
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: unknown option: Dq
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: unknown option: Ud
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
- xq: unknow option: o
-step 8 xq: exit=undefined
+ xq: unknown option: o
+step 8 xq: exit=255
  -- stderr
  xq: unknown option: sk
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  -- stderr
  xq: unknown option: sd
-step 10 /etc/dqueuer: exit=undefined
+step 10 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig
@@ -4016,29 +4010,29 @@ file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
 == user (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/dqueuer: exit=undefined
-step 3 xq: exit=undefined
+step 2 /etc/dqueuer: exit=0
+step 3 xq: exit=255
  -- stderr
  xq: unknown option: b
-step 4 xq: exit=undefined
+step 4 xq: exit=255
  -- stderr
  xq: unknown option: r
-step 5 xq: exit=undefined
+step 5 xq: exit=255
  -- stderr
  xq: unknown option: Dq
-step 6 xq: exit=undefined
+step 6 xq: exit=255
  -- stderr
  xq: unknown option: Ud
-step 7 xq: exit=undefined
+step 7 xq: exit=255
  -- stderr
- xq: unknow option: o
-step 8 xq: exit=undefined
+ xq: unknown option: o
+step 8 xq: exit=255
  -- stderr
  xq: unknown option: sk
-step 9 xq: exit=undefined
+step 9 xq: exit=255
  -- stderr
  xq: unknown option: sd
-step 10 /etc/dqueuer: exit=undefined
+step 10 /etc/dqueuer: exit=0
 --- the tree (layer) ---
 file 4755 /etc/dqueuer as /etc/dqueuer
 file 600 /usr/spool/queuer/activeconfig

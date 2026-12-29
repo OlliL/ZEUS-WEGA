@@ -30,6 +30,7 @@ extern int errno;
 
 static char *prog;
 static int done;
+static int errs;		/* something was refused: the exit status */
 static int uid;
 static int gid;
 static int kflag;
@@ -122,19 +123,24 @@ char **argv;
 			for (sp = seqlist; sp; sp = sp->s_next) {
 				if ((rqp = findreq(sp->s_seq, &fd, &off, rname, rdir)) == NULL) {
 					fprintf(stderr, "%s: request not found: %d\n", prog, sp->s_seq);
+					errs++;
 					continue;
 				}
 				if (getlkpid(fd, off + OFF(r, rq_pid), off + OFF(r, rq_lock))) {
 					fprintf(stderr, "%s: request active: %d\n", prog, sp->s_seq);
+					errs++;
 					continue;
 				}
 				if (!su)
 					if (rqp->rq_x16 != uid) {
 						fprintf(stderr, "%s: not your request: %d\n", prog, sp->s_seq);
+						errs++;
 						continue;
 					}
-				if (delreq(fd, off, rqp->rq_next, rname, rdir))
+				if (delreq(fd, off, rqp->rq_next, rname, rdir)) {
 					fprintf(stderr, "%s: unable to delete request: %d\n", prog, sp->s_seq);
+					errs++;
+				}
 			}
 			break;
 
@@ -144,7 +150,7 @@ char **argv;
 			done = 1;
 			devstat();
 			if ((pid = getlkpid(dfd, (long)OFF(ds, Dpid.pide), (long)OFF(ds, Dpid.accesse))) == 0) {
-				fprintf(stderr, "%s: device not active\n", prog, errno);
+				fprintf(stderr, "%s: device not active\n", prog);
 				exit(-1);
 			}
 			getstat(dfd, &ds);
@@ -223,13 +229,14 @@ char **argv;
 			default:
 				fprintf(stderr, "unknown priority, known ones are: R, N, or D\n");
 				bad = 1;
+				errs++;
 				break;
 			}
 			if (!bad) {
 				lseek(dfd, (long)OFF(cs, cs_prio), 0);
 				write(dfd, (char *)&cs.cs_prio, 2);
+				sigq = 1;
 			}
-			sigq = 1;
 			break;
 
 		case 8:
@@ -251,13 +258,14 @@ char **argv;
 			default:
 				fprintf(stderr, "unknown select option, known ones are: F or S\n");
 				bad = 1;
+				errs++;
 				break;
 			}
 			if (!bad) {
 				lseek(dfd, (long)OFF(cs, cs_select), 0);
 				write(dfd, (char *)&cs.cs_select, 2);
+				sigq = 1;
 			}
-			sigq = 1;
 			break;
 
 		default:
@@ -270,6 +278,7 @@ char **argv;
 	}
 	if (!done)
 		summary(1, prog);
+	exit(errs ? -1 : 0);
 }
 
 /*
@@ -358,6 +367,10 @@ struct acfhdr *hp;
 				exit(-1);
 				break;
 			}
+			if (*argcp <= 1) {
+				fprintf(stderr, "%s: value of option %s missing\n", prog, cp - 1);
+				exit(-1);
+			}
 			optc = **av++;
 			--*argcp;
 			break;
@@ -404,7 +417,7 @@ struct acfhdr *hp;
 			if (uid == 0 || gid == 0)
 				su = 1;
 			else {
-				fprintf(stderr, "%s: unknow option: %s\n", prog, cp);
+				fprintf(stderr, "%s: unknown option: %s\n", prog, cp);
 				exit(-1);
 			}
 			ret = 0;
@@ -574,7 +587,7 @@ qstat()
 		exit(-1);
 	}
 	if (qdlist->q_dev[0]) {
-		fprintf(stderr, "%s: device cannot  be specified\n", prog);
+		fprintf(stderr, "%s: device cannot be specified\n", prog);
 		exit(-1);
 	}
 	if (opendest(qdlist->q_que, "")) {

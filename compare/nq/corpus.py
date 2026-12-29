@@ -19,7 +19,6 @@ PROG = 'nq'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
-RC_UNDEFINED = True	# main ends without return or exit: the exit status is what r2 holds (KNOWLEDGE.md)
 ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'bin/pwd', 'tmp/']
 # The printers: /dev/lp and /dev/tty6 are there (what is printed goes to /dev/null), but the configuration has both devices down, so that
 # the requests stay in their queues; a case that prints takes a device up (xq -Ud) or brings its own configuration.

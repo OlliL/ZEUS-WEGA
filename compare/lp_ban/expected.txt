@@ -77,7 +77,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == banner (zeus)
 host 0: exit=0
@@ -144,7 +144,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == banner-from (wega)
 host 0: exit=0
@@ -193,7 +193,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == banner-from (zeus)
 host 0: exit=0
@@ -242,7 +242,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == copies
 host 0: exit=0
@@ -258,7 +258,7 @@ step 1 sh: exit=0
 \ 13 lines more, as the 7 above over and over
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0008 ffff 005f       ............._
+ 000010  ffff ffff ffff ffff 0005 ffff 005f       ............._
 file 644 t.in as given
 == copy
 host 0: exit=0
@@ -272,7 +272,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == empty
 host 0: exit=0
@@ -288,6 +288,230 @@ file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
  000010  ffff ffff ffff ffff ffff ffff ffff       ..............
 file 644 t.in as given
+== no-sitefile (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+~\x0c
+ 
+\ 7 lines more, as the 1 above over and over
+                                                   
+                                                   
+                                                   
+       X                          XX    X          
+                                  XX   X           
+      XX       XXXX      XXXX         X      XXXXX 
+       X      X    X    X    X       X      X      
+       X      X    X    XXXXX        X       XXXX  
+       X      X    X    X           X            X 
+       X      X    X    X    X     X   XX   X    X 
+       X       XXXX      XXXX     X    XX    XXXX  
+       X                                           
+       X                                           
+     X X                                           
+      X                                            
+                                                   
+ 
+ 
+ 
+ ************************************************************************************************************************
+ *                                                                                                                      *
+ * ***** wega PRINTER SPOOLER *****                                                                                     *
+ *                                                                                                                      *
+ *       FROM: joe%s                                                                                                    *
+ *       TO:   joe%s                                                                                                    *
+ *       FILE: 50%d                                                                                                     *
+ *       TIME SPOOLED: unknown                                                                                          *
+ *       TIME PRINTED: Thu Jan  5 05:40:00 1989                                                                         *
+ *                                                                                                                      *
+ ************************************************************************************************************************
+ 
+\ 4 lines more, as the 1 above over and over
+                                                                       
+       X        XX        XX                                           
+      XX       X  X      X  X                                          
+       X      X    X    X    X    XX    X             XX    X          
+       X      X    X    X    X    XX   X              XX   X           
+       X      X    X    X    X        X      XXXXX        X      XXXXX 
+       X      X    X    X    X       X      X            X      X      
+       X      X    X    X    X       X       XXXX        X       XXXX  
+       X      X    X    X    X      X            X      X            X 
+       X       X  X      X  X      X   XX   X    X     X   XX   X    X 
+      XXX       XX        XX      X    XX    XXXX     X    XX    XXXX  
+                                                                       
+\ 4 lines more, as the 1 above over and over
+ 
+\ 5 lines more, as the 1 above over and over
+ hello
+step 3 sh: exit=0
+~\x0c
+ 
+\ 7 lines more, as the 1 above over and over
+                                               
+                                               
+                                               
+                       X                       
+                                               
+                      XX       XXXX      XXXX  
+                       X      X    X    X    X 
+                       X      X    X    XXXXX  
+                       X      X    X    X      
+                       X      X    X    X    X 
+                       X       XXXX      XXXX  
+                       X                       
+                       X                       
+                     X X                       
+                      X                        
+                                               
+ 
+ 
+ 
+ ************************************************************************************************************************
+ *                                                                                                                      *
+ * ***** wega PRINTER SPOOLER *****                                                                                     *
+ *                                                                                                                      *
+ *       FROM: joe                                                                                                      *
+ *       TO:   joe                                                                                                      *
+ *       FILE: /usr/hans/a/long/name/of/ (file not found)                                                               *
+ *       TIME SPOOLED: unknown                                                                                          *
+ *       TIME PRINTED: Thu Jan  5 05:40:00 1989                                                                         *
+ *                                                                                                                      *
+ ************************************************************************************************************************
+ 
+\ 4 lines more, as the 1 above over and over
+                                                                       
+    X     X    XXXXX              XXXXXXX     XXX     X         XXXXXX 
+    XX    X   X     X             X            X      X         X      
+    X X   X   X     X             X            X      X         X      
+    X  X  X   X     X             X            X      X         X      
+    X   X X   X     X             XXXXX        X      X         XXXX   
+    X    XX   X     X             X            X      X         X      
+    X     X   X     X             X            X      X         X      
+    X     X   X     X             X            X      X         X      
+    X     X   X     X             X            X      X         X      
+    X     X    XXXXX              X           XXX     XXXXXXX   XXXXXXX
+                                                                       
+\ 4 lines more, as the 1 above over and over
+ 
+\ 5 lines more, as the 1 above over and over
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0000 ffff ffff       ..............
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/sitefile
+== no-sitefile (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+~\x0c
+ 
+\ 7 lines more, as the 1 above over and over
+                                                   
+                                                   
+                                                   
+       X                          XX    X          
+                                  XX   X           
+      XX       XXXX      XXXX         X      XXXXX 
+       X      X    X    X    X       X      X      
+       X      X    X    XXXXX        X       XXXX  
+       X      X    X    X           X            X 
+       X      X    X    X    X     X   XX   X    X 
+       X       XXXX      XXXX     X    XX    XXXX  
+       X                                           
+       X                                           
+     X X                                           
+      X                                            
+                                                   
+ 
+ 
+ 
+ ************************************************************************************************************************
+ *                                                                                                                      *
+ * ***** wega PRINTER SPOOLER *****                                                                                     *
+ *                                                                                                                      *
+ *       FROM: joe%s                                                                                                    *
+ *       TO:   joe%s                                                                                                    *
+ *       FILE: 50%d                                                                                                     *
+ *       TIME SPOOLED: unknown                                                                                          *
+ *       TIME PRINTED: Thu Jan  5 02:40:00 1989                                                                         *
+ *                                                                                                                      *
+ ************************************************************************************************************************
+ 
+\ 4 lines more, as the 1 above over and over
+                                                                       
+       X        XX        XX                                           
+      XX       X  X      X  X                                          
+       X      X    X    X    X    XX    X             XX    X          
+       X      X    X    X    X    XX   X              XX   X           
+       X      X    X    X    X        X      XXXXX        X      XXXXX 
+       X      X    X    X    X       X      X            X      X      
+       X      X    X    X    X       X       XXXX        X       XXXX  
+       X      X    X    X    X      X            X      X            X 
+       X       X  X      X  X      X   XX   X    X     X   XX   X    X 
+      XXX       XX        XX      X    XX    XXXX     X    XX    XXXX  
+                                                                       
+\ 4 lines more, as the 1 above over and over
+ 
+\ 5 lines more, as the 1 above over and over
+ hello
+step 3 sh: exit=0
+~\x0c
+ 
+\ 7 lines more, as the 1 above over and over
+                                               
+                                               
+                                               
+                       X                       
+                                               
+                      XX       XXXX      XXXX  
+                       X      X    X    X    X 
+                       X      X    X    XXXXX  
+                       X      X    X    X      
+                       X      X    X    X    X 
+                       X       XXXX      XXXX  
+                       X                       
+                       X                       
+                     X X                       
+                      X                        
+                                               
+ 
+ 
+ 
+ ************************************************************************************************************************
+ *                                                                                                                      *
+ * ***** wega PRINTER SPOOLER *****                                                                                     *
+ *                                                                                                                      *
+ *       FROM: joe                                                                                                      *
+ *       TO:   joe                                                                                                      *
+ *       FILE: /usr/hans/a/long/name/of/ (file not found)                                                               *
+ *       TIME SPOOLED: unknown                                                                                          *
+ *       TIME PRINTED: Thu Jan  5 02:40:00 1989                                                                         *
+ *                                                                                                                      *
+ ************************************************************************************************************************
+ 
+\ 4 lines more, as the 1 above over and over
+                                                                       
+    X     X    XXXXX              XXXXXXX     XXX     X         XXXXXX 
+    XX    X   X     X             X            X      X         X      
+    X X   X   X     X             X            X      X         X      
+    X  X  X   X     X             X            X      X         X      
+    X   X X   X     X             XXXXX        X      X         XXXX   
+    X    XX   X     X             X            X      X         X      
+    X     X   X     X             X            X      X         X      
+    X     X   X     X             X            X      X         X      
+    X     X   X     X             X            X      X         X      
+    X     X    XXXXX              X           XXX     XXXXXXX   XXXXXXX
+                                                                       
+\ 4 lines more, as the 1 above over and over
+ 
+\ 5 lines more, as the 1 above over and over
+file 644 st
+ 000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
+ 000010  ffff ffff ffff ffff 0000 ffff ffff       ..............
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/sitefile
 == nofile (wega)
 host 0: exit=0
 step 1 sh: exit=0
@@ -629,7 +853,7 @@ step 2 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 --- the tree (layer) ---
 file 644 /etc/sitefile
@@ -704,7 +928,7 @@ step 2 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 --- the tree (layer) ---
 file 644 /etc/sitefile

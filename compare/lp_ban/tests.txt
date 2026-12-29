@@ -283,3 +283,17 @@ step: sh -c "/usr/lib/lp_ban 3<t.in 2>>st"
 -- case
 host: python3 -c "open('st','wb').write(bytes([255])*30)"
 step: sh -c "/usr/lib/lp_ban 3<t.in 2>>st"
+
+== no-sitefile
+# without /etc/sitefile the lines of the site are empty (issue #35); a % in the title, the names is a %; a long name of a file that is not found
+-- t.in
+hello
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.sitefile
+step: sh -c "/usr/lib/lp_ban -b -F joe%s -f 50%d -t 100%s%s 3<t.in 2>>st"
+expect: exit 0
+expect: output contains 'joe%s'
+step: sh -c "/usr/lib/lp_ban -b -B -F joe -f /usr/hans/a/long/name/of/a/file 3<t.in 2>>st"
+expect: exit 0
+expect: output contains '(file not found)'
