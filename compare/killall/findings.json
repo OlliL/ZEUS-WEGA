@@ -10,7 +10,7 @@
    "size_orig": 668,
    "status": "exact",
    "kind": "proven",
-   "note": "The two sleep(1) around the read and the size kept in a variable are of Zilog; nl_value of _Nproc is not checked (issue #647).",
+   "note": "The two sleep(1) around the read and the size kept in a variable are of Zilog; nl_value of _Nproc is not checked (issue #647). Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]
