@@ -3,6 +3,9 @@
 The sources of WEGA 3.21 and ZEUS 3.21, together with a cross tool chain that builds both on Linux and macOS. ZEUS 3.21 comes out
 byte for byte as Zilog shipped it; WEGA 3.21 is built from the same sources (WEGA 3.1, byte for byte as shipped: the tag `v3.1-wega`).
 
+This state has the update in it that Zilog delivered for ZEUS 3.21 on a tape of its own ("3.21 update" in `CHANGELOG.md`), WEGA too; the systems
+still call themselves 3.21. ZEUS 3.21 without the update: the tag `v3.21`.
+
 ## What WEGA and ZEUS are
 
 - **ZEUS** is Zilog's UNIX for its Z8000 computers (System 8000, S8000). 

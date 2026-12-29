@@ -68,3 +68,4 @@ a) The update tape; b) the full release with the update in it: the installation 
   the file system of `/z` is consistent (blocks, free list, link counts). Open: the corpora with the changed emulator (their store is cold), the merge into `master`, the tag.
 - 2026-12-29: 3.21 is released (tag `v3.21`, owner); `zeus321` merged up to `47b0f3c34`, the tree of the tag. The section "3.21 update" has its date. ISS-9 up to this merge: since `2c9760d17` only documents and corpora
   (dqueuer, nq, xq) changed, nothing to add.
+- 2026-12-29 (owner): the ZIPs of the update have names of their own, not those of the release 3.21: `wega321-update-*`, `zeus321-update-*`; the update tape of Zilog alone is `zeus321-upgrade-tape.zip`. The README names the update.
