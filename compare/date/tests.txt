@@ -48,3 +48,16 @@ step: date 01
 == set-p
 -- case
 step: date 01011200p
+
+== set-2026
+# src gtime: 00 to 37 are 2000 to 2037, 38 to 69 nothing (issue #841)
+-- case
+machine: user 0 0
+step: date -u 1229101526
+step: date -u '+%y %D'
+step: date -u 0119031437
+step: date -u 0101000038
+step: date -u 0101000069
+expect: output contains 'Dec 29 10:15'
+expect: output contains '26 12/29/26'
+expect: output contains 'bad conversion'

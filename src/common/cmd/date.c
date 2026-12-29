@@ -11,7 +11,7 @@ static char sccsid[] = "@[$]date.c\t2.3  05/29/84 14:18:58 - Zilog Inc";
 
 #define	MONTH	itoa(tim->tm_mon+1,cp,2)
 #define	DAY	itoa(tim->tm_mday,cp,2)
-#define	YEAR	itoa(tim->tm_year,cp,2)
+#define	YEAR	itoa(tim->tm_year%100,cp,2)
 #define	HOUR	itoa(tim->tm_hour,cp,2)
 #define	MINUTE	itoa(tim->tm_min,cp,2)
 #define	SECOND	itoa(tim->tm_sec,cp,2)
@@ -66,6 +66,7 @@ int	**argv;
 	if(argc > 1 && *(char *)argv[1] == '-') {
 		if(((char *)argv[1])[1] == 'u') {
 			argc--;
+			argv += 2;
 			uflag++;
 		} else {
 			printf("Usage: date [-u] [mmddhhmm[yy]] [+format]\n");
@@ -244,7 +245,10 @@ gtime()
 	if (y<0) {
 		time(&nt);
 		y = localtime(&nt)->tm_year;
-	}
+	} else if (y<=37)		/* 2000 to 2037, the last year of a long */
+		y += 100;
+	else if (y<70)
+		return(1);
 	if (*cbp == 'p')
 		h += 12;
 	if (h<0 || h>23)

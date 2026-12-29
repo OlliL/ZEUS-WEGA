@@ -12,6 +12,7 @@ NAME = 'date'
 ORIG = 'bin/date'
 PROG = 'date'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+ROOT_WRITES = ['usr/adm/wtmp']	# date with a time enters it there
 VERSION = '3.21'
 TIMEOUT = 60
 
