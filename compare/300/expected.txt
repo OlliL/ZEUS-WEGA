@@ -1,10 +1,10 @@
 == empty (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000 007  \0
  0000001
 file 644 t.in as given
 == greek (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000 006  \b   c           (  \b 006         006   B  \b  \b  \n  \n
  0000020   |         013 013 006         006   o 013 013   <  \n  \n 006
  0000040         006  \b  \b   /  \n  \n  \n   -                   - 013
@@ -39,7 +39,7 @@ step 0 sh: exit=undefined
  0000760 006   B  \b  \b  \n  \n   |         013 013 006     006   o 013
  0001000 013   <  \n  \n 006       x  \r  \n 007
  0001012
-step 1 sh: exit=undefined
+step 1 sh: exit=0
  0000000 006  \b   c           (  \b 006         006   B  \b  \b  \n  \n
  0000020   |         013 013 006         006   o 013 013   <  \n  \n 006
  0000040         006  \b  \b   /  \n  \n  \n   -                   - 013
@@ -77,7 +77,7 @@ step 1 sh: exit=undefined
  0001026
 file 644 t.in as given
 == motion (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000   x 006 013 013 013 013 006   u   p 006  \n  \n  \n  \n 006   d
  0000020   o   w   n  \r  \n   o   n   e  \r  \n   t   w   o 013  \0  \0
  0000040  \0  \0  \0 013  \0  \0  \0  \0  \0 013 013 013  \n  \n  \n   b
@@ -85,7 +85,7 @@ step 0 sh: exit=undefined
  0000100  \0 013 013 013  \n  \n  \n  \r  \n 013  \0  \0  \0  \0  \0 013
  0000120 013 013  \n  \n  \n  \r  \n   l   a   s   t  \r  \n 007
  0000136
-step 1 sh: exit=undefined
+step 1 sh: exit=0
  0000000   x 006 013 013 013 013 013 006   u   p 006  \n  \n  \n  \n  \n
  0000020 006   d   o   w   n  \r  \n 006  \n  \n 006   o   n   e  \r  \n
  0000040 006  \n  \n 006   t   w   o 013 013 006 013 013 013 013 006 013
@@ -97,7 +97,7 @@ step 1 sh: exit=undefined
  0000166
 file 644 t.in as given
 == plain (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000   o   n   e       l   i   n   e       o   f       t   e   x   t
  0000020  \r  \n  \n   t   w   o  \t   t   a   b   s  \t   h   e   r   e
  0000040  \0  \t   a  \t   b  \t   c  \0  \t   d  \t   e  \t   f  \0  \t
@@ -112,7 +112,7 @@ step 0 sh: exit=undefined
  0000260   1   2   3   4   5   6   7   8   9  \r  \n  \n  \n  \n  \0  \0
  0000300  \0  \0  \0  \0  \0   t   h   e       e   n   d  \r  \n 007  \0
  0000317
-step 1 sh: exit=undefined
+step 1 sh: exit=0
  0000000   o   n   e       l   i   n   e       o   f       t   e   x   t
  0000020  \r  \n  \n 006  \n  \n  \n  \n 006   t   w   o  \t   t   a   b
  0000040   s  \t   h   e   r   e  \0  \t   a  \t   b  \t   c  \0  \t   d
@@ -129,7 +129,7 @@ step 1 sh: exit=undefined
  0000320  \0  \0  \0  \0   t   h   e       e   n   d  \r  \n 006  \n  \n
  0000340 006 007
  0000342
-step 2 sh: exit=undefined
+step 2 sh: exit=0
  0000000   o   n  \0   e       l   i  \0   n   e       o   f       t   e
  0000020  \0   x   t  \r  \n  \n  \0   t   w  \0   o  \0  \t   t   a  \0
  0000040   b   s  \0  \t   h   e  \0   r   e  \0  \t   a  \0  \t   b  \0
@@ -147,7 +147,7 @@ step 2 sh: exit=undefined
  0000340  \0   5   6   7  \0   8   9  \r  \n  \n  \n  \n  \0  \0  \0  \0
  0000360  \0  \0  \0   t   h  \0   e       e   n  \0   d  \r  \n  \0 007
  0000400
-step 3 sh: exit=undefined
+step 3 sh: exit=0
  0000000  \0  \0   o  \0  \0   n  \0  \0   e      \0  \0   l  \0  \0   i
  0000020  \0  \0   n  \0  \0   e      \0  \0   o  \0  \0   f      \0  \0
  0000040   t  \0  \0   e  \0  \0   x  \0  \0   t  \r  \n  \n  \0  \0  \0
@@ -181,7 +181,7 @@ step 3 sh: exit=undefined
  0000740   h  \0  \0   e      \0  \0   e  \0  \0   n  \0  \0   d  \r  \n
  0000760  \0 007
  0000762
-step 4 sh: exit=undefined
+step 4 sh: exit=0
  0000000   o   n   e       l   i   n   e       o   f       t   e   x   t
  0000020  \r  \n  \n   t   w   o  \0  \0  \t   t   a   b   s  \0  \0  \t
  0000040   h   e   r   e  \0  \0  \t   a  \0  \0  \t   b  \0  \0  \t   c
@@ -200,7 +200,7 @@ step 4 sh: exit=undefined
  0000345
 file 644 t.in as given
 == plot-bell (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000   t   e   x   t 006   p   l   o   t  \n   i   n 006   t   e   x
  0000020   t 006   a 007   b  \r  \n   c 006  \n 007  \0
  0000033

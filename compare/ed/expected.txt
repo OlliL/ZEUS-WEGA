@@ -403,7 +403,8 @@ step 0 sh: exit=2
  '[ ]' imbalance
  ?
  '[ ]' imbalance
- ab
+ ?
+ '\( \)' imbalance
  ?
  Too many `\(' s
  ?
