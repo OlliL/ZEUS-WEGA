@@ -13,9 +13,8 @@
 # synthetic modules). Data in segment 7, bss in segment 8, as in the original (E611, flag 0x20: stack segment 127, entry 04000000).
 # Not decided until the link is complete: where the limit between the groups lies (T5FIRST), where the libc members go (the original has
 # fseek, ftell, fread, getw at the end of segment 4, printf and the rest in segment 5), the libc revision (LIBC).
-# Stack segment: the original has no -z flag (relflg 0x01), no table entry for the stack and _stkseg = 63. sld gives
-# _stkseg = maxseg without a table entry only with at most one -M option (stksegn -3 in middle() of src/cmd/sld/ldm.c); -Ms63 gives 63
-# with a table entry, -z 127 and the flag 0x21.
+# Stack segment: -z, segment 127 without a table entry, as cparse and cas. Not -Ms63: it makes a table entry of the stack, and the kernel (getxfile,
+# sys1.c) does not run a program that has one (issue #873; seen in MAME: Memory fault at the start; z8k-emu runs it).
 SHELL = /bin/sh
 
 # the make rules (.c.o) and $(CC): the cc of the system
@@ -33,7 +32,7 @@ CFLAGS = -O
 SCRT0 = /lib/scrt0.o
 AR = ar
 SLD = sld
-SLDFLAGS = -i -e start -Md7 -Mb8 -Ms63
+SLDFLAGS = -i -z -e start -Md7 -Mb8
 LIBC = /lib/slibc.a
 PREFIX = /
 STRIP = strip
