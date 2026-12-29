@@ -31,7 +31,7 @@ a) The update tape; b) the full release with the update in it: the installation 
 4. [x] `make release` for all; the boots in MAME.
 5. [x] The full run, the head of the changelog. The tag and the merge: the owner.
 6. [x] The native build of WEGA in MAME (the owner), 2026-12-28: `/z/install` of the disk compared with `nativecmp.py`: 1817 of 1817 files, no fault.
-7. [ ] The native build of ZEUS in MAME (the owner), compared in the same way.
+7. [x] The native build of ZEUS in MAME (the owner), 2026-12-29: compared in the same way, 1861 files, no fault.
 
 ## Decisions
 
@@ -64,3 +64,5 @@ a) The update tape; b) the full release with the update in it: the installation 
 - 2026-12-28 (owner): `CHANGELOG.md` has a section of its own for the update, "3.21 update", against 3.21; the section "3.21" is that of `zeus321` again. Checked in detail (ISS-9) up to `2c9760d17`. Measured for it with the
   original tools of 3.21 and of the update under the emulator: the new `malloc.o` repairs a memory fault (the non-segmented malloc still has it: issue #815), `sld` a segment of exactly 64 KiB of commons, `-me` was incomplete on
   ZEUS 3.21. The numbers `co25` and `co26` come from `get` only (`p_ixuser` is set nowhere else).
+- 2026-12-29: the native build of ZEUS in MAME done (owner), on the disk without a parent. `nativecmp.py zeus`: 1859 of 1861 files as expected, the other two differ as they must (the saved memory of adventure, the date in `cmp.n.d.m`);
+  the file system of `/z` is consistent (blocks, free list, link counts). Open: the corpora with the changed emulator (their store is cold), the merge into `master`, the tag.
