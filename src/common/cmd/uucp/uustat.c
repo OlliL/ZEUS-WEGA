@@ -77,26 +77,26 @@ int argc;
 			if (mflag || iflag || kflag || cflag) goto error;
 			jflag++;
 			strncpy(ja, optarg, 4);
-			ja[5] = '\0';
+			ja[4] = '\0';
 			break;
 		case 'm':
 			if (jflag || iflag || kflag || cflag) goto error;
 			mflag++;
 			strncpy(ma, optarg, NAME7);
-			ma[NAME7] = '\0';
+			ma[NAME7-1] = '\0';
 			break;
 		case 'k':
 			if (jflag || mflag || iflag || cflag) goto error;
 			kflag++;
 			strncpy(ka, optarg, 4);
-			ka[5] = '\0';
+			ka[4] = '\0';
 			break;
 		case 'u':
 			if (jflag || mflag || kflag || cflag) goto error;
 			iflag++;
 			uflag++;
 			strncpy(ua, optarg, NAME7);
-			ua[NAME7] = '\0';
+			ua[NAME7-1] = '\0';
 			break;
 		case 'o':
 			if (jflag || mflag || kflag || cflag) goto error;
@@ -115,7 +115,7 @@ int argc;
 			iflag++;
 			sflag++;
 			strncpy(sa, optarg, NAME7);
-			sa[NAME7] = '\0';
+			sa[NAME7-1] = '\0';
 			break;
 		case 'v':
 			vflag++;
@@ -143,12 +143,11 @@ int argc;
 		sprintf(s, "%s/%s.%.7d",Spool,"rstat",getpid());
 		DEBUG(5, "temp file: %s\n", s);
 		fq=us_open(s, "w+", "/usr/spool/uucp/dummy", 1, 1);
-		if (fp==NULL) return(FAIL);
+		if (fq==NULL) return(FAIL);
 		while (fgets(buf, BUFSIZ, fp) != NULL) {
 			sscanf(buf, "%*s%*s%*s%*ld%ld", &u.stime);
-			printf("%s\n", buf);
-			if (older(u.stime, ca))	break;
-			else fprintf(fq, "%s", buf);
+			if (!older(u.stime, ca))
+				fprintf(fq, "%s", buf);
 		}
 		fclose(fp);
 		fclose(fq);
@@ -196,7 +195,7 @@ int argc;
 		sprintf(s, "%s/%s.%.7d",Spool,"rstat",getpid());
 		DEBUG(5, "temp file: %s\n", s);
 		fq=us_open(s, "w+", "/usr/spool/uucp/dummy", 1, 1);
-		if (fp==NULL) return(FAIL);
+		if (fq==NULL) return(FAIL);
 		while (fgets(buf, BUFSIZ, fp) != NULL) {
 			sscanf(buf, "%4s%s", u.jobn, u.user);
 			if ((strncmp(u.jobn, ka, 4)==SAME) && ((strcmp(u.user,User)==SAME)
@@ -263,7 +262,7 @@ struct us_ssf *s;
 	struct tm *tp, *localtime();
 	char *getenv();
  
-	*getenv("TZ") = '\0';
+	KERNTZ;
 	tp = localtime(&s->sti);
 	printf("%.7s\t%02.2d/%02.2d-%02.2d:%02d\t%s\n",s->sysname,tp->tm_mon+1,
 		tp->tm_mday, tp->tm_hour, tp->tm_min, us_stext[s->sstat]);
@@ -277,7 +276,7 @@ struct us_rsf *u;
 	struct tm *tp, *localtime();
 	char *getenv();
  
-	*getenv("TZ") = '\0';
+	KERNTZ;
 	tp = localtime(&u->qtime);
 	printf("%.4s\t%.7s\t%.7s",u->jobn,u->user,u->rmt);
 	printf("\t%02.2d/%02.2d-%02.2d:%02d", tp->tm_mon+1, tp->tm_mday,

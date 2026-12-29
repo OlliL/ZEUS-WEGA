@@ -126,11 +126,12 @@ host 1: exit=0
 step 2 uusend: exit=0
  -- stderr
  No such user as ~nouser
-step 3 uusend: exit=4
+step 3 uusend: exit=0
  -- stderr
- No such user as ~nouser/x
+ No such user as ~nouser
 step 4 sh: exit=0
  t.in
+ x
 file 644 t.in as given
 --- the tree (layer) ---
 file 644 /etc/passwd
@@ -143,6 +144,7 @@ file 644 /etc/passwd
  doc::30:10::/usr/man:
  long name in the list::22:11:Another:/z/long:
 file 644 /usr/spool/uucppublic/t.in as t.in given
+file 644 /usr/spool/uucppublic/x as t.in given
 == nosource (wega)
 host 0: exit=0
 step 1 uusend: exit=2
@@ -169,7 +171,7 @@ step 3 uusend: exit=0
  nodir/y: No such file or directory
 step 4 uusend: exit=0
 step 5 uusend: exit=0
-step 6 sh: exit=undefined
+step 6 sh: exit=0
  total 2
  -rw-r--r-- 1 root     10            9
  -rw-r--r-- 1 root     10            9
@@ -286,10 +288,10 @@ step 2 uusend: exit=0
  No such user as ~local
 step 3 uusend: exit=0
  -- stderr
- No such user as ~local/x
-step 4 sh: exit=2
- -- stderr
- cat: cannot open /tmp/t.in
+ No such user as ~local
+step 4 uusend: exit=0
+step 5 cat: exit=0
+ the file
 file 644 t.in as given
 --- the tree (layer) ---
 file 644 /etc/passwd
@@ -301,7 +303,7 @@ file 644 /etc/passwd
  bert::21:10::/z/bert:/bin/csh
  doc::30:10::/usr/man:
  long name in the list::22:11:Another:/z/long:
-file 644 /usr/spool/uucppublic/other as t.in given
+file 644 /usr/man/x as t.in given
 file 644 /usr/spool/uucppublic/t.in as t.in given
 == uulib (wega)
 host 0: exit=0

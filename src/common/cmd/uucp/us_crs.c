@@ -30,7 +30,7 @@ char cfile[NAMESIZE];
 	/* manufacture a new entry */
 	name = cfile + strlen(cfile) - 4;	/* extract the last 4 digits */
 	strncpy(u.jobn, name, 4);
-	u.jobn[5] = '\0';
+	u.jobn[4] = '\0';
 	u.qtime = u.stime = time((long *) 0);	/* store current time */
 	fprintf(fq, "%4.4s\t%7.7s\t%7.7s\t", u.jobn, User, Rmtname);
 	fprintf(fq, "%09ld\t%09ld\t%7o\n", u.qtime,u.stime,USR_QUEUE);

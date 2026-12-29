@@ -128,8 +128,7 @@ expect: output contains '/usr/work/result hans - D.otherO'
 expect: output contains '/usr/spool/uucp/out hans - D.thirdO'
 
 == run-remote-tilde
-# the output of a command to another system in ~/: the name is checked as it is and refused (badfiles stays set for the X. files read after it).
-# other and third are not in L.sys: two uucico run at the end (of uux and of uuxqt), with a system to call one of them now and then found it LOCKED by the other
+# the output of a command to another system in ~/: the name goes to that system as it is, which expands and checks it (issue #627).
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
@@ -172,7 +171,7 @@ host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool
 step: /usr/lib/uucp/uuxqt
 step: sh -c 'cd /usr/spool/mail; for i in *; do echo "== $i"; cat $i; done; ls /usr/lib/uucp/.XQTDIR'
 step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
-expect: output contains 'hans XQT DENIED (echo hello)'
+expect: output contains 'hans XQT'
 
 == status
 # a command that fails: mail to the user here, rmail does not say it; the status is written behind the output
@@ -366,7 +365,7 @@ step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; d
 
 == needed
 # a needed file is missing: the command waits; a file here may be needed by its path; an empty X. file runs the command of the one before again
-# # (KNOWLEDGE.md)
+# (KNOWLEDGE.md)
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
@@ -655,8 +654,8 @@ step: sh -c 'cat /usr/work/out?'
 step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
 
 == operators
-# the commands behind ; | ^ & are looked up too, each; one in ` ` is not, unless it is the first word (& with true, which prints nothing:
-# the two run at the same time)
+# the commands behind ; | ^ & are looked up too, each; a word with a ` ` in it is refused, also as an argument (issue #626) (& with true, which prints
+# nothing: the two run at the same time)
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
@@ -706,6 +705,77 @@ C `echo echo` a
 U hans WEGA
 O /usr/work/out8 WEGA
 C (echo a)
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt -x4
+step: sh -c 'cat /usr/work/out?'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== hidden-commands
+# a ^ inside a word is a pipe for the shell, a > a redirection: refused, no command hides there (issue #626)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/lib/uucp/L-cmds
+echo
+cat
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans WEGA
+O /usr/work/out1 WEGA
+C echo a^date
+-- L/usr/spool/uucp/X.WEGAX0002
+U hans WEGA
+O /usr/work/out2 WEGA
+C echo a ^date
+-- L/usr/spool/uucp/X.WEGAX0003
+U hans WEGA
+C echo a > /usr/work/new
+-- L/usr/spool/uucp/X.WEGAX0004
+U hans WEGA
+O /usr/work/out4 WEGA
+C echo a ^ cat
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt -x4
+step: sh -c 'ls /usr/work; cat /usr/work/out?'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: missing usr/work/new
+
+== no-command
+# an X. file without a C line does nothing: not the command of the one before again (issue #40)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/lib/uucp/L-cmds
+echo
+cat
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans WEGA
+O /usr/work/out1 WEGA
+C echo first
+-- L/usr/spool/uucp/X.WEGAX0002
+U hans WEGA
+O /usr/work/out2 WEGA
 -- case
 machine: user 0 0
 machine: pids

@@ -27,7 +27,7 @@ char *s1, *s2;
 	if (errlog == NULL)
 		return;
 
-	*getenv("TZ") = '\0';
+	KERNTZ;
 	pid = getpid();
 	fprintf(errlog, "ASSERT ERROR (%.9s)  ", Progname);
 	fprintf(errlog, "pid: %d  ", pid);

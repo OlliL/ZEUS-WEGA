@@ -68,8 +68,8 @@ if test -d $pu -a -s $pu
 					break 2 ;;
 				 p)	# print the entry
 					if test -d $j
-					  then cat $j
-					  else find . -print
+					  then find $j -print
+					  else cat $j
 					fi ;;
 				 q)	# stop
 					break 3 ;;

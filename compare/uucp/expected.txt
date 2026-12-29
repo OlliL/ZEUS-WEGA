@@ -736,7 +736,7 @@ step 6 sh: exit=0
  R /usr/work/c /usr/work/ root -dc
  == LOGFILE
  root other (1/5-11:40-24051) QUE'D (C.othern0001)
- root third (1/5-11:40-24051) QUE'D (C.othern0002)
+ root other (1/5-11:40-24051) QUE'D (C.othern0002)
  root third (1/5-11:40-24051) QUE'D (C.thirdn0003)
  root other (1/5-11:40-24051) QUE'D (C.othern0004)
  root other (1/5-11:40-24051) QUE'D (C.othern0005)
@@ -750,7 +750,7 @@ file 644 /usr/lib/uucp/R_stat
  0005	   root	  other	600000000	600000000	   4000
  0004	   root	  other	600000000	600000000	   4000
  0003	   root	  third	600000000	600000000	   4000
- 0002	   root	  third	600000000	600000000	   4000
+ 0002	   root	  other	600000000	600000000	   4000
  0001	   root	  other	600000000	600000000	   4000
 file 666 /usr/lib/uucp/SEQF
  0006
@@ -773,7 +773,7 @@ file 644 /usr/spool/uucp/C.thirdn0003
  R /usr/work/c /usr/work/ root -dc
 file 666 /usr/spool/uucp/LOGFILE
  root other (1/5-11:40-24051) QUE'D (C.othern0001)
- root third (1/5-11:40-24051) QUE'D (C.othern0002)
+ root other (1/5-11:40-24051) QUE'D (C.othern0002)
  root third (1/5-11:40-24051) QUE'D (C.thirdn0003)
  root other (1/5-11:40-24051) QUE'D (C.othern0004)
  root other (1/5-11:40-24051) QUE'D (C.othern0005)
@@ -818,7 +818,7 @@ step 6 sh: exit=0
  R /usr/work/c /usr/work/ root -dc
  == LOGFILE
  root other (1/5-11:40-24051) QUE'D (C.othern0001)
- root third (1/5-11:40-24051) QUE'D (C.othern0002)
+ root other (1/5-11:40-24051) QUE'D (C.othern0002)
  root third (1/5-11:40-24051) QUE'D (C.thirdn0003)
  root other (1/5-11:40-24051) QUE'D (C.othern0004)
  root other (1/5-11:40-24051) QUE'D (C.othern0005)
@@ -832,7 +832,7 @@ file 644 /usr/lib/uucp/R_stat
  0005	   root	  other	600000000	600000000	   4000
  0004	   root	  other	600000000	600000000	   4000
  0003	   root	  third	600000000	600000000	   4000
- 0002	   root	  third	600000000	600000000	   4000
+ 0002	   root	  other	600000000	600000000	   4000
  0001	   root	  other	600000000	600000000	   4000
 file 666 /usr/lib/uucp/SEQF
  0006
@@ -855,7 +855,7 @@ file 644 /usr/spool/uucp/C.thirdn0003
  R /usr/work/c /usr/work/ root -dc
 file 666 /usr/spool/uucp/LOGFILE
  root other (1/5-11:40-24051) QUE'D (C.othern0001)
- root third (1/5-11:40-24051) QUE'D (C.othern0002)
+ root other (1/5-11:40-24051) QUE'D (C.othern0002)
  root third (1/5-11:40-24051) QUE'D (C.thirdn0003)
  root other (1/5-11:40-24051) QUE'D (C.othern0004)
  root other (1/5-11:40-24051) QUE'D (C.othern0005)

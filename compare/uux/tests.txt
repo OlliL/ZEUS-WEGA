@@ -223,7 +223,8 @@ expect: output contains 'unknown flag -z'
 expect: output contains 'exit code 0'
 
 == denied
-# USERFILE does not allow the file, /../ in a name, a file others may not read, one that is not there; the files made until then stay in the spool
+# USERFILE does not allow the file, /../ in a name, a file others may not read, one that is not there; nothing of the failed calls stays in the spool, not the copy of
+# the file in front either (issue #41)
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
@@ -251,6 +252,7 @@ step: sh -c 'cd /usr/work; uux -r other!cat !/usr/work/../../etc/passwd'
 step: sh -c 'cd /usr/work; uux -r other!cat !f'
 step: sh -c 'cd /usr/work; uux -r other!cat !none'
 step: sh -c 'cd /usr/work; uux -r other!cat !f !none'
+step: sh -c 'cd /usr/work; uux -r other!cat !g !none'
 step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
 expect: output contains 'permission denied /etc/passwd'
 expect: output contains "can't copy /usr/work/none"

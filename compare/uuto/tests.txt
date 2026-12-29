@@ -49,10 +49,12 @@ step: uuto f nosuch other!hans
 expect: output contains 'nosuch: file/directory not found'
 
 == no-file
-# src uuto: only the receiver: ends without a word (issue #631: test error = 1)
+# src uuto: only the receiver: the usage, exit status 2 (issue #631)
 -- case
 step: uuto other!hans
 step: uuto unknown!hans
+expect: exit 2
+expect: output contains 'Usage'
 
 == here
 # man: a user of this system: the file goes to the public directory at once; uupick finds it
@@ -117,7 +119,7 @@ step: sh -c 'cd /usr/work; uupick'
 stdin: ans
 
 == pick-print
-# src uupick: p prints the entry (issue #722: a file the list of names, a directory its bytes)
+# src uupick: p prints the entry (issue #722): a file its bytes, a directory the names in it
 -- P/sys1/a
 content of a
 -- P/sys1/dir/x

@@ -140,8 +140,10 @@ fflush(dout);
 				fprintf(stderr, "Illegal ~user\n");
 				exit(3);
 			}
-			for (sl = destname; *sl != '\0'; sl++)
-				;	/* boy, is this a hack! */
+			if (sl == NULL)
+				sl = destname + strlen(destname);
+			else
+				*sl++ = '\0';
 			user = getpwnam(destname+1);
 			if (user == NULL) {
 				fprintf(stderr, "No such user as %s\n",

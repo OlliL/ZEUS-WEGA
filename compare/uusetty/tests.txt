@@ -49,7 +49,7 @@ step: ls -l /dev/tty5
 host: ls $Z8K_OVERLAY/etc; sed "s/^/kill /" $Z8K_KILLLOG 2>/dev/null
 
 == give
-# src: with a speed: the entry gets "c:/etc/UGETTY tty5 4", init 2; chmod goes to the text, not to the device
+# src: with a speed: the entry gets "c:/etc/UGETTY tty5 4", init 2; the terminal gets the mode 622 (issue #39)
 -- case
 machine: user 0 0
 machine: pids
@@ -63,7 +63,7 @@ step: ls -l /dev/tty5
 host: ls $Z8K_OVERLAY/etc; sed "s/^/kill /" $Z8K_KILLLOG 2>/dev/null
 
 == give-long
-# src: the line is cut to 26 characters: a speed of more than one digit loses its end and the newline, the next entry is on the same line
+# src: a speed of more than one digit is written in full, the next entry keeps its line (issue #490)
 -- case
 machine: user 0 0
 machine: pids

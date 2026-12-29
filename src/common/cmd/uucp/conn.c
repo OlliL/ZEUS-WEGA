@@ -365,14 +365,14 @@ char *flds[];
 	alarm(10);
 	if (setret(Sjbuf)) {
 		delock(dev.D_line);
-		DEBUG(1, "time out-can't open device %s", "dcname");
+		DEBUG(1, "time out-can't open device %s", dcname);
 		return(FAIL);
 	}
 	dcr = open(dcname, 2); /* read/write */
 	alarm(0);
 	if (dcr < 0) {
 		delock(dev.D_line);
-		DEBUG(1, "can't open device %s", "dcname");
+		DEBUG(1, "can't open device %s", dcname);
 		return(FAIL);
 	}
 	fflush(stdout);
@@ -737,7 +737,7 @@ char *s;
 		Retrytime  = rtime * 60;
 	}
 
-	*getenv("TZ") = '\0';
+	KERNTZ;
 	time(&clock);
 	tp = localtime(&clock);
 	while (isalpha(*s)) {

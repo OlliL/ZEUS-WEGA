@@ -80,6 +80,8 @@ char *argv[];
 
 		/*  initialize to default  */
 		strcpy(user, User);
+		cmd[0] = '\0';
+		badfiles = 0;
 		strcpy(fin, "/dev/null");
 		strcpy(fout, "/dev/null");
 		sprintf(sysout, "%.7s", Myname);
@@ -99,8 +101,10 @@ char *argv[];
 			case X_STDOUT:
 				sscanf(&buf[1], "%s%s", fout, sysout);
 				sysout[7] = '\0';
-				if (fout[0] != '~' || prefix(sysout, Myname))
-					expfile(fout);
+				/* the other system expands and checks ~ itself */
+				if (fout[0] == '~' && !prefix(sysout, Myname))
+					break;
+				expfile(fout);
 				if (chkpth("", "", fout)) {
 					DEBUG(4, "BAD FILE %s\n", fout);
 					badfiles = 1;
@@ -138,10 +142,9 @@ char *argv[];
 		argnok = 0;
 		narg = 0;
 		while ((ptr = getprm(ptr, prm)) != NULL) {
-			if (narg++ == 0)
-				if ((argnok = argok(xcmd, prm)) != 0)
-					/*  command not valid  */
-					break;
+			if ((argnok = argok(xcmd, prm, narg++ == 0)) != 0)
+				/*  command not valid  */
+				break;
 
 			if (prm[0] == ';' || prm[0] == '^'
 			  || prm[0] == '`' || prm[0] == '&'
@@ -372,46 +375,61 @@ char *xfile;
 
 
 /***
- *	argok(xc, cmd)		check for valid command/argumanet
+ *	argok(xc, cmd, first)	check for valid command/argument
  *			*NOTE - side effect is to set xc to the
  *				command to be executed.
  *	char *xc, *cmd;
+ *	int first;		the word is a command, not an argument
  *
  *	return 0 - ok | 1 nok
  */
 
-argok(xc, cmd)
+argok(xc, cmd, first)
 char *xc, *cmd;
+int first;
 {
 	FILE *fp;
 	char buf[128];
+	char *strpbrk();
+	int subst;
 
 	DEBUG(4, "argok - cmd (%s)\n", cmd);
-	xc[0] = '\0';
+	/* what the shell would take for another command or a redirection inside of a word */
+	subst = strpbrk(cmd, "`<>") != NULL || (cmd[1] != '\0' && strpbrk(cmd, "^") != NULL);
+	if (!first && !subst)
+		return(0);
+	if (first)
+		xc[0] = '\0';
 	if ((fp = fopen(CMDFILE, "r")) == NULL) {
 		DEBUG(4, "Cannot open %s\n", CMDFILE);
 		return(1);
 	}
 	if (fscanf(fp, "%s", buf) != 1) {
 		DEBUG(4, "Cannot read %s \n", CMDFILE);
+		fclose(fp);
 		return(1);
 	}
 	if (strcmp("Any", buf) == SAME) {
-		strcpy(xc, cmd);
+		fclose(fp);
+		if (first)
+			strcpy(xc, cmd);
 		return(0);
 	}
 	/* don't allow sh command strings `....` */
-	if (strspn(cmd, "`") != 0) {
+	if (subst) {
+		fclose(fp);
 		DEBUG(4, "%s: Permission Denied (cmd subst)\n", cmd);
 		return(1);
 	}
 	do {
 		DEBUG(4, " cptr = %s\n", buf);
 		if (strcmp(cmd, buf) == SAME) {
+			fclose(fp);
 			strcpy(xc, cmd);
 			return(0);
 		}
 	} while (fscanf(fp, "%s", buf) != EOF);
+	fclose(fp);
 	DEBUG(4, "%s: Permission Denied (no match)\n", cmd);
 	return(1);
 }
