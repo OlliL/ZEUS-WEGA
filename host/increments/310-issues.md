@@ -30,6 +30,7 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
    - [x] SCCS, passwd and the rest; with #765 also the year 2000: #841, #683; with it `pburn` 2.6 instead of 2.1 (owner 2026-12-29)
    - [ ] checkall -b, then the one full run (CHECK-4)
 6. [ ] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
+   - [ ] first #393 (owner 2026-12-29): the kernel counts the transfers of each disk (`hpstat`), on both systems, and `timex` prints them; what is wanted and its proof in MAME: the comment in the issue
 7. [ ] The issues with the label `needs-decision` (32 on 2026-12-28: proposed to stay as they are) gone through with the owner one by one: closed as they are, or mended in a step 8 behind it. What turns up in the steps before and is the
    owner's to decide gets the label too.
 

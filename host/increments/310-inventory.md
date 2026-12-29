@@ -94,7 +94,7 @@ The issues of github.com/OlliL/ZEUS-WEGA open on 2026-12-28 (667), sorted from t
 
 - **data lost or damaged**: monacct #723
 - **crash, endless loop, foreign memory**: adduser #327; crash #669 #670 #675 #677; ex2.13preserve #485; killall #647; mkmt #694; ps #7; reserv #696; slink #702; upkeep #291 #294; vhm #703
-- **wrong result**: acctcom #405; acctdusg #693; acctmerg #44; icpload #719; init #488 #489; ps #8; pstat #15; reserv #697; timex #393; upkeep #292 #297; verify #239
+- **wrong result**: acctcom #405; acctdusg #693; acctmerg #44; icpload #719; init #488 #489; ps #8; pstat #15; reserv #697; timex #393 (first of step 6); upkeep #292 #297; verify #239
 - **message, exit status, tidiness**: crash #671 #672 #673 #674 #676; down #309; ex2.13recover #486; isrio #700; kdb #287; rmuser #325; shut #290; sysgen #720; upkeep #293 #295 #296; wtmpfix #33
 
 ## 6g games, learn
