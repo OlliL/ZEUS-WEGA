@@ -14,17 +14,17 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 
 | Directory | files | exact | partial | source | sys3 | todo |
 |---|---|---|---|---|---|---|
-| [root](#root) | 8 | 7 | 0 | 0 | 0 | 1 |
+| [root](#root) | 8 | 5 | 2 | 0 | 0 | 1 |
 | [bin](#bin) | 103 | 102 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 78 | 77 | 0 | 0 | 0 | 1 |
-| [lib](#lib) | 31 | 30 | 0 | 0 | 0 | 1 |
+| [lib](#lib) | 32 | 31 | 0 | 0 | 0 | 1 |
 | [usr/bin](#usr-bin) | 145 | 144 | 0 | 0 | 0 | 1 |
-| [usr/lib](#usr-lib) | 758 | 733 | 0 | 2 | 0 | 23 |
-| [usr/sys](#usr-sys) | 59 | 42 | 0 | 0 | 0 | 17 |
+| [usr/lib](#usr-lib) | 770 | 745 | 0 | 2 | 0 | 23 |
+| [usr/sys](#usr-sys) | 60 | 43 | 0 | 0 | 0 | 17 |
 | [usr/other](#usr-other) | 90 | 72 | 0 | 0 | 0 | 18 |
 | [usr/include](#usr-include) | 96 | 92 | 0 | 0 | 0 | 4 |
 | [usr/man](#usr-man) | 557 | 548 | 0 | 0 | 0 | 9 |
-| **all** | 1925 | 1847 | 0 | 2 | 0 | 76 |
+| **all** | 1939 | 1859 | 2 | 2 | 0 | 76 |
 
 <a id="root"></a>
 ## root
@@ -37,8 +37,8 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `.logout` | data | `src/common/etc/empty` | exact | - | - |
 | `.profile` | data | `src/common/etc/empty` | exact | - | - |
 | `fpp.u.code` | data | `src/zeus/uts/boot` | exact | - | - |
-| `zeus` | binary E611 | `src/zeus/uts` | exact | cas, sccvl, as | LIB1, LIB2 |
-| `zeus2_3.21` | binary E611 | `src/zeus/uts` | exact | cas, sccvl, as | LIB1, LIB2 |
+| `zeus` | binary E611 | `src/zeus/uts` | partial | casvx, sccvl, as | LIB1, LIB2 |
+| `zeus2_3.21` | binary E611 | `src/zeus/uts` | partial | casvx, sccvl, as | LIB1, LIB2 |
 
 <a id="bin"></a>
 ## bin
@@ -51,7 +51,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/ar` | binary E707 | `src/common/cmd/ar.c` | exact | ccvm | libc.a |
 | `bin/as` | binary E711 | `src/common/cmd/plz/asm` | exact | as, ccv0z, plz | libc-v20.a |
 | `bin/bc` | binary E707 | `src/common/cmd/bc` | exact | ccv0 | libc-v1.a |
-| `bin/cas` | binary E611 | `src/common/cmd/cas` | exact | sccvz | slibc-v15.a |
+| `bin/cas` | binary E611 | `src/common/cmd/cas` | exact | sccvz | slibc.a |
 | `bin/cat` | binary E707 | `src/common/cmd/cat.c` | exact | ccv0p | libc-v11.a |
 | `bin/cc` | binary E707 | `src/common/cmd/cc` | exact | ccvw | libc-v15.a |
 | `bin/chgrp` | binary E707 | `src/common/cmd/chgrp.c` | exact | ccv1 | libc-v6.a |
@@ -82,7 +82,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/find` | binary E707 | `src/common/cmd/find.c` | exact | ccvm | libc.a |
 | `bin/getfile` | binary E707 | `src/common/cmd/remote` | exact | ccvm | libc.a |
 | `bin/gets` | binary E707 | `src/common/cmd/gets.c` | exact | ccvm | libc.a |
-| `bin/gpasswd` | binary E707 | `src/common/cmd/gpasswd.c` | exact | ccvm | libc.a |
+| `bin/gpasswd` | binary E707 | `src/common/cmd/gpasswd.c` | exact | ccvm | libc-v26.a |
 | `bin/grep` | binary E707 | `src/common/cmd/grep.c` | exact | ccvm | libc-v21.a |
 | `bin/hd` | binary E707 | `src/common/cmd/od.c` | exact | ccv1l | libc-v3.a |
 | `bin/kill` | binary E707 | `src/common/cmd/kill.c` | exact | ccv0 | libc-v1.a |
@@ -90,25 +90,25 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/ld` | binary E711 | `src/common/cmd/ld` | exact | ccvm | libc.a |
 | `bin/ln` | binary E707 | `src/common/cmd/mv.c` | exact | ccv1 | libc-v6.a |
 | `bin/local` | binary E707 | `src/common/cmd/remote` | exact | ccvm | libc.a |
-| `bin/login` | binary E707 | `src/common/cmd/login.c` | exact | ccvz | libtermlib.a, libc.a |
+| `bin/login` | binary E707 | `src/common/cmd/login.c` | exact | ccvz | libtermlib.a, libc-v26.a |
 | `bin/ls` | binary E707 | `src/common/cmd/ls.c` | exact | ccv1 | libc-v6.a |
 | `bin/mail` | binary E707 | `src/common/cmd/mail.c` | exact | ccvm | libc.a |
 | `bin/make` | binary E711 | `src/common/cmd/make` | exact | ccvm | libc-v21.a |
 | `bin/mkdir` | binary E707 | `src/common/cmd/mkdir.c` | exact | ccv0 | libc-v1.a |
 | `bin/more` | binary E707 | `src/common/cmd/more` | exact | ccvm, ccv1m | libtermlib.a, libc.a |
 | `bin/mv` | binary E707 | `src/common/cmd/mv.c` | exact | ccv1 | libc-v6.a |
-| `bin/newgrp` | binary E707 | `src/common/cmd/newgrp.c` | exact | ccvz | libc.a |
+| `bin/newgrp` | binary E707 | `src/common/cmd/newgrp.c` | exact | ccvz | libc-v26.a |
 | `bin/nice` | binary E707 | `src/common/cmd/nice.c` | exact | ccv1 | libc-v4.a |
 | `bin/nl` | binary E707 | `src/common/cmd/nl.c` | exact | ccvm | libc-v21.a |
 | `bin/nm` | binary E707 | `src/common/cmd/nm.c` | exact | ccvm | libc-v21.a |
 | `bin/nohup` | binary E707 | `src/common/cmd/nohup.c` | exact | ccv0 | libc-v1.a |
 | `bin/od` | binary E707 | `src/common/cmd/od.c` | exact | ccv1l | libc-v3.a |
 | `bin/page` | binary E707 | `src/common/cmd/more` | exact | ccvm, ccv1m | libtermlib.a, libc.a |
-| `bin/passwd` | binary E707 | `src/common/cmd/passwd.c` | exact | ccvm | libc.a |
+| `bin/passwd` | binary E707 | `src/common/cmd/passwd.c` | exact | ccvm | libc-v26.a |
 | `bin/pr` | binary E707 | `src/common/cmd/pr.c` | exact | ccvm | libc-v21.a |
 | `bin/printenv` | binary E707 | `src/common/cmd/printenv.c` | exact | ccv0 | libc-v1.a |
-| `bin/ps` | binary E607 | `src/common/cmd/ps` | exact | sccvw, sccvk | slibc.a |
-| `bin/pstat` | binary E607 | `src/common/cmd/pstat` | exact | sccvw, sccvk | slibc.a |
+| `bin/ps` | binary E607 | `src/common/cmd/ps` | exact | sccvw, sccvk | slibc-v16.a |
+| `bin/pstat` | binary E607 | `src/common/cmd/pstat` | exact | sccvw, sccvk | slibc-v16.a |
 | `bin/putfile` | binary E707 | `src/common/cmd/remote` | exact | ccvm | libc.a |
 | `bin/pwd` | binary E707 | `src/common/cmd/pwd.c` | exact | ccv0 | libc-v1.a |
 | `bin/regcmp` | binary E707 | `src/common/cmd/regcmp.c` | exact | ccv1 | libPW-v1.a, libc-v4.a |
@@ -120,11 +120,11 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/scc` | binary E707 | `src/common/cmd/cc` | exact | ccvw | libc-v15.a |
 | `bin/sh` | binary E711 | `src/common/cmd/sh` | exact | ccvm | libc.a |
 | `bin/size` | binary E707 | `src/common/cmd/size.c` | exact | ccv1l | libc-v3.a |
-| `bin/sld` | binary E611 | `src/common/cmd/sld` | exact | sccvw | slibc.a |
+| `bin/sld` | binary E611 | `src/common/cmd/sld` | exact | sccvz | slibc.a |
 | `bin/sleep` | binary E707 | `src/common/cmd/sleep.c` | exact | ccv0 | libc-v1.a |
 | `bin/sort` | binary E707 | `src/common/cmd/sort.c` | exact | ccv1 | libc-v6.a |
 | `bin/stty` | binary E707 | `src/common/cmd/stty.c` | exact | ccvm | libc.a |
-| `bin/su` | binary E707 | `src/common/cmd/su.c` | exact | ccvz | libc.a |
+| `bin/su` | binary E707 | `src/common/cmd/su.c` | exact | ccvz | libc-v26.a |
 | `bin/sum` | binary E707 | `src/common/cmd/sum.c` | exact | ccv0 | libc-v1.a |
 | `bin/sync` | binary E707 | `src/common/cmd/sync.c` | exact | ccv0 | libc-v1.a |
 | `bin/tail` | binary E707 | `src/common/cmd/tail.c` | exact | ccv0 | libc-v1.a |
@@ -163,7 +163,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/chog` | binary E707 | `src/common/cmd` | exact | ccv1 | libc-v6.a |
 | `etc/chroot` | binary E707 | `src/common/cmd/chroot.c` | exact | ccv1 | libc-v4.a |
 | `etc/clri` | binary E707 | `src/common/cmd/clri.c` | exact | ccv0 | libc-v1.a |
-| `etc/crash` | binary E607 | `src/zeus/cmd/crash` | exact | sccvw | slibc.a |
+| `etc/crash` | binary E607 | `src/zeus/cmd/crash` | exact | sccvw | slibc-v16.a |
 | `etc/cron` | binary E707 | `src/common/cmd/cron.c` | exact | ccv0 | libc-v1.a |
 | `etc/cshprofile` | text | `src/common/etc/cshprofile` | exact | - | - |
 | `etc/datem` | binary E707 | `src/common/cmd/datem.c` | exact | ccvm | libc.a |
@@ -174,7 +174,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/dqueuer` | binary E711 | `src/common/cmd/queuer` | exact | ccvq | libc.a |
 | `etc/dump` | binary E711 | `src/zeus/cmd/dump.c` | exact | ccvz | libc.a |
 | `etc/dumpdir` | text | `src/zeus/cmd/dumpdir.sh` | exact | - | - |
-| `etc/ff` | binary E611 | `src/common/cmd/ff.c` | exact | sccvl | slibc.a |
+| `etc/ff` | binary E611 | `src/common/cmd/ff.c` | exact | sccvl | slibc-v16.a |
 | `etc/frec` | binary E711 | `src/zeus/cmd/frec.c` | exact | ccvm | libc.a |
 | `etc/fsck` | binary E707 | `src/common/cmd/fsck.c` | exact | ccvz | libc.a |
 | `etc/fsdb` | binary E707 | `src/common/cmd/fsdb.c` | exact | ccvm | libc-v8.a |
@@ -188,10 +188,10 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/inittab` | text | `src/common/etc/inittab` | exact | - | - |
 | `etc/install` | text | `src/common/cmd/install.sh` | exact | - | - |
 | `etc/kdb` | binary E707 | `src/common/cmd/kdb.c` | exact | ccvm | libc-v8.a |
-| `etc/killall` | binary E607 | `src/common/cmd/killall.c` | exact | sccvw | slibc.a |
+| `etc/killall` | binary E607 | `src/common/cmd/killall.c` | exact | sccvw | slibc-v16.a |
 | `etc/labelit` | binary E707 | `src/common/cmd/labelit.c` | exact | ccvm | libc.a |
 | `etc/link` | binary E707 | `src/common/cmd/link.c` | exact | ccv0 | libc-v1.a |
-| `etc/login` | binary E707 | `src/common/cmd/login.c` | exact | ccvz | libtermlib.a, libc.a |
+| `etc/login` | binary E707 | `src/common/cmd/login.c` | exact | ccvz | libtermlib.a, libc-v26.a |
 | `etc/makenewfs` | text | `src/zeus/cmd/makenewfs.sh` | exact | - | - |
 | `etc/makewhatis` | text | `src/common/cmd/makewhatis.sh` | exact | - | - |
 | `etc/man.dbmgr` | text | `src/common/cmd/man.dbmgr.sh` | exact | - | - |
@@ -229,7 +229,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/update` | binary E707 | `src/common/cmd/update.c` | exact | ccv1 | libc-v9.a |
 | `etc/upkeep` | binary E707 | `src/common/cmd/upkeep.c` | exact | ccv0p | libc-v7.a |
 | `etc/utmp` | data | `src/common/etc/empty` | exact | - | - |
-| `etc/volcopy` | binary E611 | `src/zeus/cmd/volcopy.c` | exact | sccvz, casvw | slibc.a |
+| `etc/volcopy` | binary E611 | `src/zeus/cmd/volcopy.c` | exact | sccvz, casvw | slibc-v16.a |
 | `etc/wall` | binary E707 | `src/common/cmd/wall.c` | exact | ccv0 | libc-v1.a |
 | `etc/wbz` | binary E707 | `src/zeus/cmd/wbz.c` | exact | ccvq | libc.a |
 
@@ -246,21 +246,22 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `lib/clist` | binary E707 | `src/common/cmd/clist.c` | exact | ccv0p | libc-v2.a |
 | `lib/cnvt.o` | binary E711 | `src/common/lib` | exact | ccvz | n/a (object) |
 | `lib/codgen` | binary E711 | `src/common/cmd/cc/codgen` | exact | ccvz | libc-v15.a |
-| `lib/cparse` | binary E611 | `src/common/cmd/cc/cparse` | exact | sccvz | slibc-v15.a |
-| `lib/cpp` | binary E707 | `src/common/cmd/cc/cpp` | exact | ccvz | libc-v15.a |
+| `lib/cparse` | binary E611 | `src/common/cmd/cc/cparse` | exact | scc | slibc.a |
+| `lib/cpp` | binary E711 | `src/common/cmd/cc/cpp` | exact | ccvz | libc-v15.a |
 | `lib/crt0.o` | binary E711 | `src/common/lib/libc/nonseg/csu` | exact | as | n/a (object) |
 | `lib/doprnt.o` | binary E711 | `src/common/lib` | exact | ccvz | n/a (object) |
 | `lib/ex2.13strings` | text | `src/common/cmd/ex` | exact | - | - |
 | `lib/gopt` | binary E611 | `src/common/cmd/cc/gopt` | exact | sccvc | slibc-v12.a |
-| `lib/libc.a` | archive | `src/common/lib/libc` | exact | ccvl, ccvw, casvw, as, ccvz | n/a (archive) |
+| `lib/libc.a` | archive | `src/common/lib/libc` | exact | ccvl, ccvw, casvw, as | n/a (archive) |
 | `lib/libl.a` | archive | `src/common/lib/libl` | exact | ccv1 | n/a (archive) |
 | `lib/libm.a` | archive | `src/common/lib/libm` | exact | ccv1, as | n/a (archive) |
 | `lib/liby.a` | archive | `src/common/lib/liby` | exact | ccv1 | n/a (archive) |
+| `lib/malloc.o` | binary E607 | `src/common/lib/libc` | exact | sccvz | n/a (object) |
 | `lib/mcrt0.o` | binary E711 | `src/common/lib` | exact | as | n/a (object) |
 | `lib/popt` | binary E711 | `src/common/cmd/cc/popt` | exact | ccvz | libc-v15.a |
 | `lib/scnvt.o` | binary E607 | `src/common/lib` | exact | sccvz | n/a (object) |
 | `lib/scodgen` | binary E711 | `src/common/cmd/cc/codgen` | exact | ccvz | libc-v15.a |
-| `lib/scparse` | binary E611 | `src/common/cmd/cc/cparse` | exact | sccvz | slibc-v15.a |
+| `lib/scparse` | binary E611 | `src/common/cmd/cc/cparse` | exact | scc | slibc.a |
 | `lib/scrt0.o` | binary E607 | `src/common/lib/libc/seg/csu` | exact | as | n/a (object) |
 | `lib/sdoprnt.o` | binary E607 | `src/common/lib` | exact | sccvz | n/a (object) |
 | `lib/slibc.a` | archive | `src/common/lib/libc` | exact | sccvl, casvw, as, sccvz, sccvw | n/a (archive) |
@@ -311,7 +312,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/cw` | binary E707 | `src/common/cmd/cw.c` | exact | ccvw | libc-v12.a |
 | `usr/bin/cxref` | text | `src/common/cmd/cxref.sh` | exact | - | - |
 | `usr/bin/daytime` | binary E707 | `src/common/cmd/daytime.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/delta` | binary E707 | `src/common/cmd/sccs` | exact | ccv1 | comobj-v1.a, libPW-v1.a, libc-v4.a |
+| `usr/bin/delta` | binary E707 | `src/common/cmd/sccs` | exact | ccvw | comobj.a, libPW-v3.a, libc-v27.a |
 | `usr/bin/deroff` | binary E707 | `src/common/cmd/deroff.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/diff3` | text | `src/common/cmd/diff3.sh` | exact | - | - |
 | `usr/bin/diffmk` | text | `src/common/cmd/diffmk.sh` | exact | - | - |
@@ -324,7 +325,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/false` | text | `src/common/cmd/false.sh` | exact | - | - |
 | `usr/bin/fgrep` | binary E707 | `src/common/cmd/fgrep.c` | exact | ccvm | libc-v21.a |
 | `usr/bin/flow` | binary E707 | `src/common/cmd/flow.c` | exact | ccvm | libc.a |
-| `usr/bin/get` | binary E707 | `src/common/cmd/sccs` | exact | ccvm | comobj.a, libPW.a, libc.a |
+| `usr/bin/get` | binary E707 | `src/common/cmd/sccs` | exact | ccvw | comobj.a, libPW-v3.a, libc-v27.a |
 | `usr/bin/getNAME` | binary E707 | `src/common/cmd/getNAME.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/getopt` | binary E707 | `src/common/cmd/getopt.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/greek` | text | `src/common/cmd/text/shells.d` | exact | - | - |
@@ -365,7 +366,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/pcat` | binary E707 | `src/common/cmd/pcat.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/prof` | binary E707 | `src/common/cmd/prof.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/prom` | binary E707 | `src/common/cmd/prom.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/prs` | binary E707 | `src/common/cmd/sccs` | exact | ccvm | comobj.a, libPW.a, libc-v22.a |
+| `usr/bin/prs` | binary E707 | `src/common/cmd/sccs` | exact | ccvw | comobj.a, libPW-v3.a, libc-v27.a |
 | `usr/bin/ptx` | binary E707 | `src/common/cmd/ptx.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/pwck` | binary E707 | `src/common/cmd/pwck.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/quot` | binary E707 | `src/common/cmd/quot.c` | exact | ccvm | libc-v21.a |
@@ -404,7 +405,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/units` | binary E707 | `src/common/cmd/units` | exact | ccv1l | libc-v3.a |
 | `usr/bin/unpack` | binary E707 | `src/common/cmd/unpack.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/users` | binary E707 | `src/common/cmd/users.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/val` | binary E707 | `src/common/cmd/sccs` | exact | ccvm | comobj.a, libPW.a, libc.a |
+| `usr/bin/val` | binary E707 | `src/common/cmd/sccs` | exact | ccvw | comobj.a, libPW-v3.a, libc-v27.a |
 | `usr/bin/vls` | binary E707 | `src/common/cmd/screen` | exact | ccv0 | libscreen-v1.a, libcurses-v1.a, libtermlib-v1.a, libc-v1.a |
 | `usr/bin/vnews` | binary E707 | `src/common/cmd/screen` | exact | ccv0 | libscreen-v1.a, libcurses-v1.a, libtermlib-v1.a, libc-v1.a |
 | `usr/bin/vtzset` | binary E707 | `src/common/cmd/vtzset.c` | exact | ccv0 | libc-v1.a |
@@ -1072,7 +1073,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/libdm.a` | archive | `src/common/lib/libdm` | exact | ccv1, as | n/a (archive) |
 | `usr/lib/libmp.a` | archive | `src/common/lib/libmp` | exact | ccv1 | n/a (archive) |
 | `usr/lib/libp.a` | archive | `src/common/lib/libp` | exact | plz, as | n/a (archive) |
-| `usr/lib/libscreen.a` | archive | `src/common/lib/libscreen` | exact | ccv1 | n/a (archive) |
+| `usr/lib/libscreen.a` | archive | `src/common/lib/libscreen` | exact | ccvw | n/a (archive) |
 | `usr/lib/libtermlib.a` | archive | `src/common/lib/libtermlib` | exact | ccv1 | n/a (archive) |
 | `usr/lib/libz8000.a` | archive | `src/common/lib/libz8000` | exact | ccvw | n/a (archive) |
 | `usr/lib/lint1` | binary E711 | `src/common/cmd/lint` | exact | ccv1p | libc-v9.a |
@@ -1084,7 +1085,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/llib-port.ln` | data | `src/common/cmd/lint` | exact | - | - |
 | `usr/lib/lp` | binary E711 | `src/common/cmd/backend` | exact | ccvz | libc.a |
 | `usr/lib/lp_ban` | binary E711 | `src/common/cmd/backend` | exact | ccvz | libc.a |
-| `usr/lib/lp_nf` | binary E711 | `src/common/cmd/backend` | exact | ccvz | libc.a |
+| `usr/lib/lp_nf` | binary E711 | `src/common/cmd/backend` | exact | ccvw, ccvz | libc.a |
 | `usr/lib/macros/.contents` | data | - | todo | - | - |
 | `usr/lib/macros/cmp.n.d.m` | data | `src/common/cmd/text/roff.d` | exact | - | - |
 | `usr/lib/macros/cmp.n.t.m` | data | `src/common/cmd/text/roff.d` | exact | - | - |
@@ -1097,7 +1098,19 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/macros/ucmp.n.m` | text | `src/common/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/macros/ucmp.t.m` | text | `src/common/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/macros/vmca` | text | `src/common/cmd/text/macros.d` | exact | - | - |
-| `usr/lib/makekey` | binary E707 | `src/common/cmd/makekey.c` | exact | ccvm | libc.a |
+| `usr/lib/makekey` | binary E707 | `src/common/cmd/makekey.c` | exact | ccvm | libc-v26.a |
+| `usr/lib/me/acm.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/chars.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/deltext.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/eqn.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/float.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/footnote.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/index.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/local.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/null.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/sh.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/tbl.me` | text | `src/common/cmd/me` | exact | - | - |
+| `usr/lib/me/thesis.me` | text | `src/common/cmd/me` | exact | - | - |
 | `usr/lib/more.help` | text | `src/common/cmd/more` | exact | - | - |
 | `usr/lib/news/.contents` | data | - | todo | - | - |
 | `usr/lib/news/news` | text | `src/common/cmd/news` | exact | - | - |
@@ -1120,7 +1133,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/slibcurses.a` | archive | `src/common/lib/libcurses` | exact | sccvl, sccvz | n/a (archive) |
 | `usr/lib/slibdm.a` | archive | `src/common/lib/libdm` | exact | sccv1, as | n/a (archive) |
 | `usr/lib/slibmp.a` | archive | `src/common/lib/libmp` | exact | sccv1 | n/a (archive) |
-| `usr/lib/slibscreen.a` | archive | `src/common/lib/libscreen` | exact | sccv1 | n/a (archive) |
+| `usr/lib/slibscreen.a` | archive | `src/common/lib/libscreen` | exact | sccvw | n/a (archive) |
 | `usr/lib/slibtermlib.a` | archive | `src/common/lib/libtermlib` | exact | sccv1 | n/a (archive) |
 | `usr/lib/slibz8000.a` | archive | `src/common/lib/libz8000` | exact | sccvw | n/a (archive) |
 | `usr/lib/spell` | binary E707 | `src/common/cmd/spell` | exact | ccv0 | libc-v1.a |
@@ -1151,7 +1164,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/term/tablp` | data | `src/common/cmd/text/roff.d/terms.d` | exact | - | - |
 | `usr/lib/term/tabtn300` | data | `src/common/cmd/text/roff.d/terms.d` | exact | - | - |
 | `usr/lib/text` | binary E711 | `src/common/cmd/text` | exact | ccvz | libc.a |
-| `usr/lib/text_nf` | binary E711 | `src/common/cmd/backend` | exact | ccvz | libc.a |
+| `usr/lib/text_nf` | binary E711 | `src/common/cmd/backend` | exact | ccvw | libc.a |
 | `usr/lib/tmac/.contents` | data | - | todo | - | - |
 | `usr/lib/tmac/tmac.an` | text | `src/common/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/tmac/tmac.e` | text | `src/common/cmd/text/macros.d` | exact | - | - |
@@ -1195,13 +1208,13 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/sys/conf/conf1.o` | binary E607 | `src/zeus/uts/conf` | exact | sccvl | n/a (object) |
 | `usr/sys/conf/conf2.icp.o` | binary E607 | `src/zeus/uts/conf` | exact | sccvl | n/a (object) |
 | `usr/sys/conf/conf2.nicp.o` | binary E607 | `src/zeus/uts/conf` | exact | sccvl | n/a (object) |
-| `usr/sys/conf/event.icp.o` | binary E607 | `src/zeus/uts/conf` | exact | cas | n/a (object) |
-| `usr/sys/conf/event.nicp.o` | binary E607 | `src/zeus/uts/conf` | exact | cas | n/a (object) |
-| `usr/sys/conf/mch.o` | binary E607 | `src/zeus/uts/conf` | exact | cas | n/a (object) |
+| `usr/sys/conf/event.icp.o` | binary E607 | `src/zeus/uts/conf` | exact | casvx | n/a (object) |
+| `usr/sys/conf/event.nicp.o` | binary E607 | `src/zeus/uts/conf` | exact | casvx | n/a (object) |
+| `usr/sys/conf/mch.o` | binary E607 | `src/zeus/uts/conf` | exact | casvx | n/a (object) |
 | `usr/sys/conf/ver.c+` | text | `src/zeus/uts/conf/ver.c+` | exact | - | - |
 | `usr/sys/conf/z.c` | text | `src/zeus/uts/conf/z.c` | exact | - | - |
 | `usr/sys/dev/.contents` | data | - | todo | - | - |
-| `usr/sys/dev/LIB2` | archive | `src/zeus/uts/dev` | exact | sccvl, sccvk, cas | n/a (archive) |
+| `usr/sys/dev/LIB2` | archive | `src/zeus/uts/dev` | exact | sccvl, sccvk, casvx | n/a (archive) |
 | `usr/sys/dev/ct.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/ct.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/lpr.c` | text | `src/zeus/uts/dev/lpr.c` | exact | - | - |
@@ -1249,6 +1262,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/sys/icp/zpd/x25/x25.d.o` | binary E607 | `src/zeus/uts/icp` | exact | sccvl | n/a (object) |
 | `usr/sys/sys/.contents` | data | - | todo | - | - |
 | `usr/sys/sys/LIB1` | archive | `src/common/uts/sys` | exact | sccvl | n/a (archive) |
+| `usr/sys/sys/sys1.o` | binary E607 | `src/common/uts/sys` | exact | sccvl | n/a (object) |
 
 <a id="usr-other"></a>
 ## usr/other
@@ -1261,7 +1275,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/acu/acutype` | text | `src/common/lib/libacu` | exact | - | - |
 | `usr/adm/.contents` | data | - | todo | - | - |
 | `usr/adm/wtmp` | data | `src/common/etc/empty` | exact | - | - |
-| `usr/boot` | binary E707 | `src/zeus/uts/boot` | exact | cas, ccvq | none |
+| `usr/boot` | binary E707 | `src/zeus/uts/boot` | exact | casvx, ccvq | none |
 | `usr/dict/.contents` | data | - | todo | - | - |
 | `usr/dict/hlista` | data | `src/common/cmd/spell` | exact | - | - |
 | `usr/dict/hlistb` | data | `src/common/cmd/spell` | exact | - | - |
@@ -1343,7 +1357,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/src/putfile.c` | text | `src/common/cmd/remote` | exact | - | - |
 | `usr/src/remote.c` | text | `src/common/cmd/remote` | exact | - | - |
 | `usr/stand/.contents` | data | - | todo | - | - |
-| `usr/stand/boot` | binary E707 | `src/zeus/uts/boot` | exact | cas, ccvq | none |
+| `usr/stand/boot` | binary E707 | `src/zeus/uts/boot` | exact | casvx, ccvq | none |
 | `usr/tmp/.contents` | data | - | todo | - | - |
 
 <a id="usr-include"></a>
@@ -1455,558 +1469,558 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 |---|---|---|
 | `usr/man/.contents` | - | todo |
 | `usr/man/man1/.contents` | - | todo |
-| `usr/man/man1/INTRO.1` | `src/wega/man/man1/INTRO.1` | exact |
-| `usr/man/man1/adb.1` | `src/wega/man/man1/adb.1` | exact |
-| `usr/man/man1/admin.1` | `src/wega/man/man1/admin.1` | exact |
-| `usr/man/man1/alias.1C` | `src/wega/man/man1/alias.1C` | exact |
-| `usr/man/man1/apropos.1` | `src/wega/man/man1/apropos.1` | exact |
-| `usr/man/man1/ar.1` | `src/wega/man/man1/ar.1` | exact |
-| `usr/man/man1/as.1` | `src/wega/man/man1/as.1` | exact |
-| `usr/man/man1/at.1` | `src/wega/man/man1/at.1` | exact |
-| `usr/man/man1/awk.1` | `src/wega/man/man1/awk.1` | exact |
-| `usr/man/man1/banner.1` | `src/wega/man/man1/banner.1` | exact |
-| `usr/man/man1/basename.1` | `src/wega/man/man1/basename.1` | exact |
-| `usr/man/man1/bc.1` | `src/wega/man/man1/bc.1` | exact |
-| `usr/man/man1/bcheck.1` | `src/wega/man/man1/bcheck.1` | exact |
-| `usr/man/man1/bdiff.1` | `src/wega/man/man1/bdiff.1` | exact |
-| `usr/man/man1/break.1C` | `src/wega/man/man1/break.1C` | exact |
-| `usr/man/man1/breaksw.1C` | `src/wega/man/man1/breaksw.1C` | exact |
-| `usr/man/man1/cal.1` | `src/wega/man/man1/cal.1` | exact |
-| `usr/man/man1/calendar.1` | `src/wega/man/man1/calendar.1` | exact |
-| `usr/man/man1/cas.1` | `src/wega/man/man1/cas.1` | exact |
-| `usr/man/man1/cat.1` | `src/wega/man/man1/cat.1` | exact |
-| `usr/man/man1/cb.1` | `src/wega/man/man1/cb.1` | exact |
-| `usr/man/man1/cc.1` | `src/wega/man/man1/cc.1` | exact |
-| `usr/man/man1/cd.1C` | `src/wega/man/man1/cd.1C` | exact |
-| `usr/man/man1/cdc.1` | `src/wega/man/man1/cdc.1` | exact |
-| `usr/man/man1/checkcw.1` | `src/wega/man/man1/checkcw.1` | exact |
-| `usr/man/man1/chgrp.1` | `src/wega/man/man1/chgrp.1` | exact |
-| `usr/man/man1/chkdiff.1` | `src/wega/man/man1/chkdiff.1` | exact |
-| `usr/man/man1/chkin.1` | `src/wega/man/man1/chkin.1` | exact |
-| `usr/man/man1/chkout.1` | `src/wega/man/man1/chkout.1` | exact |
-| `usr/man/man1/chkwhat.1` | `src/wega/man/man1/chkwhat.1` | exact |
-| `usr/man/man1/chmod.1` | `src/wega/man/man1/chmod.1` | exact |
-| `usr/man/man1/chown.1` | `src/wega/man/man1/chown.1` | exact |
-| `usr/man/man1/clear.1` | `src/wega/man/man1/clear.1` | exact |
-| `usr/man/man1/cmp.1` | `src/wega/man/man1/cmp.1` | exact |
-| `usr/man/man1/code.1` | `src/wega/man/man1/code.1` | exact |
-| `usr/man/man1/col.1` | `src/wega/man/man1/col.1` | exact |
-| `usr/man/man1/comb.1` | `src/wega/man/man1/comb.1` | exact |
-| `usr/man/man1/comm.1` | `src/wega/man/man1/comm.1` | exact |
-| `usr/man/man1/continue.1C` | `src/wega/man/man1/continue.1C` | exact |
-| `usr/man/man1/cp.1` | `src/wega/man/man1/cp.1` | exact |
-| `usr/man/man1/cpio.1` | `src/wega/man/man1/cpio.1` | exact |
-| `usr/man/man1/cref.1` | `src/wega/man/man1/cref.1` | exact |
-| `usr/man/man1/csh.1` | `src/wega/man/man1/csh.1` | exact |
-| `usr/man/man1/csplit.1` | `src/wega/man/man1/csplit.1` | exact |
-| `usr/man/man1/ct.1` | `src/wega/man/man1/ct.1` | exact |
-| `usr/man/man1/ctags.1` | `src/wega/man/man1/ctags.1` | exact |
-| `usr/man/man1/cu.1` | `src/wega/man/man1/cu.1` | exact |
-| `usr/man/man1/cut.1` | `src/wega/man/man1/cut.1` | exact |
-| `usr/man/man1/cw.1` | `src/wega/man/man1/cw.1` | exact |
-| `usr/man/man1/cxref.1` | `src/wega/man/man1/cxref.1` | exact |
-| `usr/man/man1/date.1` | `src/wega/man/man1/date.1` | exact |
-| `usr/man/man1/daytime.1` | `src/wega/man/man1/daytime.1` | exact |
-| `usr/man/man1/dc.1` | `src/wega/man/man1/dc.1` | exact |
-| `usr/man/man1/dd.1` | `src/wega/man/man1/dd.1` | exact |
-| `usr/man/man1/delta.1` | `src/wega/man/man1/delta.1` | exact |
-| `usr/man/man1/deroff.1` | `src/wega/man/man1/deroff.1` | exact |
-| `usr/man/man1/diff.1` | `src/wega/man/man1/diff.1` | exact |
-| `usr/man/man1/diff3.1` | `src/wega/man/man1/diff3.1` | exact |
-| `usr/man/man1/diffmk.1` | `src/wega/man/man1/diffmk.1` | exact |
-| `usr/man/man1/dircmp.1` | `src/wega/man/man1/dircmp.1` | exact |
-| `usr/man/man1/dog.1` | `src/wega/man/man1/dog.1` | exact |
-| `usr/man/man1/du.1` | `src/wega/man/man1/du.1` | exact |
-| `usr/man/man1/echo.1` | `src/wega/man/man1/echo.1` | exact |
-| `usr/man/man1/echo.1C` | `src/wega/man/man1/echo.1C` | exact |
-| `usr/man/man1/echo2.1` | `src/wega/man/man1/echo2.1` | exact |
-| `usr/man/man1/ed.1` | `src/wega/man/man1/ed.1` | exact |
-| `usr/man/man1/edit.1` | `src/wega/man/man1/edit.1` | exact |
-| `usr/man/man1/env.1` | `src/wega/man/man1/env.1` | exact |
-| `usr/man/man1/eqn.1` | `src/wega/man/man1/eqn.1` | exact |
-| `usr/man/man1/error.1` | `src/wega/man/man1/error.1` | exact |
-| `usr/man/man1/ex.1` | `src/wega/man/man1/ex.1` | exact |
-| `usr/man/man1/exit.1C` | `src/wega/man/man1/exit.1C` | exact |
-| `usr/man/man1/expand.1` | `src/wega/man/man1/expand.1` | exact |
-| `usr/man/man1/expr.1` | `src/wega/man/man1/expr.1` | exact |
-| `usr/man/man1/file.1` | `src/wega/man/man1/file.1` | exact |
-| `usr/man/man1/find.1` | `src/wega/man/man1/find.1` | exact |
-| `usr/man/man1/flow.1` | `src/wega/man/man1/flow.1` | exact |
-| `usr/man/man1/foreach.1C` | `src/wega/man/man1/foreach.1C` | exact |
-| `usr/man/man1/get.1` | `src/wega/man/man1/get.1` | exact |
+| `usr/man/man1/INTRO.1` | `src/zeus/man/man1/INTRO.1` | exact |
+| `usr/man/man1/adb.1` | `src/zeus/man/man1/adb.1` | exact |
+| `usr/man/man1/admin.1` | `src/zeus/man/man1/admin.1` | exact |
+| `usr/man/man1/alias.1C` | `src/zeus/man/man1/alias.1C` | exact |
+| `usr/man/man1/apropos.1` | `src/zeus/man/man1/apropos.1` | exact |
+| `usr/man/man1/ar.1` | `src/zeus/man/man1/ar.1` | exact |
+| `usr/man/man1/as.1` | `src/zeus/man/man1/as.1` | exact |
+| `usr/man/man1/at.1` | `src/zeus/man/man1/at.1` | exact |
+| `usr/man/man1/awk.1` | `src/zeus/man/man1/awk.1` | exact |
+| `usr/man/man1/banner.1` | `src/zeus/man/man1/banner.1` | exact |
+| `usr/man/man1/basename.1` | `src/zeus/man/man1/basename.1` | exact |
+| `usr/man/man1/bc.1` | `src/zeus/man/man1/bc.1` | exact |
+| `usr/man/man1/bcheck.1` | `src/zeus/man/man1/bcheck.1` | exact |
+| `usr/man/man1/bdiff.1` | `src/zeus/man/man1/bdiff.1` | exact |
+| `usr/man/man1/break.1C` | `src/zeus/man/man1/break.1C` | exact |
+| `usr/man/man1/breaksw.1C` | `src/zeus/man/man1/breaksw.1C` | exact |
+| `usr/man/man1/cal.1` | `src/zeus/man/man1/cal.1` | exact |
+| `usr/man/man1/calendar.1` | `src/zeus/man/man1/calendar.1` | exact |
+| `usr/man/man1/cas.1` | `src/zeus/man/man1/cas.1` | exact |
+| `usr/man/man1/cat.1` | `src/zeus/man/man1/cat.1` | exact |
+| `usr/man/man1/cb.1` | `src/zeus/man/man1/cb.1` | exact |
+| `usr/man/man1/cc.1` | `src/zeus/man/man1/cc.1` | exact |
+| `usr/man/man1/cd.1C` | `src/zeus/man/man1/cd.1C` | exact |
+| `usr/man/man1/cdc.1` | `src/zeus/man/man1/cdc.1` | exact |
+| `usr/man/man1/checkcw.1` | `src/zeus/man/man1/checkcw.1` | exact |
+| `usr/man/man1/chgrp.1` | `src/zeus/man/man1/chgrp.1` | exact |
+| `usr/man/man1/chkdiff.1` | `src/zeus/man/man1/chkdiff.1` | exact |
+| `usr/man/man1/chkin.1` | `src/zeus/man/man1/chkin.1` | exact |
+| `usr/man/man1/chkout.1` | `src/zeus/man/man1/chkout.1` | exact |
+| `usr/man/man1/chkwhat.1` | `src/zeus/man/man1/chkwhat.1` | exact |
+| `usr/man/man1/chmod.1` | `src/zeus/man/man1/chmod.1` | exact |
+| `usr/man/man1/chown.1` | `src/zeus/man/man1/chown.1` | exact |
+| `usr/man/man1/clear.1` | `src/zeus/man/man1/clear.1` | exact |
+| `usr/man/man1/cmp.1` | `src/zeus/man/man1/cmp.1` | exact |
+| `usr/man/man1/code.1` | `src/zeus/man/man1/code.1` | exact |
+| `usr/man/man1/col.1` | `src/zeus/man/man1/col.1` | exact |
+| `usr/man/man1/comb.1` | `src/zeus/man/man1/comb.1` | exact |
+| `usr/man/man1/comm.1` | `src/zeus/man/man1/comm.1` | exact |
+| `usr/man/man1/continue.1C` | `src/zeus/man/man1/continue.1C` | exact |
+| `usr/man/man1/cp.1` | `src/zeus/man/man1/cp.1` | exact |
+| `usr/man/man1/cpio.1` | `src/zeus/man/man1/cpio.1` | exact |
+| `usr/man/man1/cref.1` | `src/zeus/man/man1/cref.1` | exact |
+| `usr/man/man1/csh.1` | `src/zeus/man/man1/csh.1` | exact |
+| `usr/man/man1/csplit.1` | `src/zeus/man/man1/csplit.1` | exact |
+| `usr/man/man1/ct.1` | `src/zeus/man/man1/ct.1` | exact |
+| `usr/man/man1/ctags.1` | `src/zeus/man/man1/ctags.1` | exact |
+| `usr/man/man1/cu.1` | `src/zeus/man/man1/cu.1` | exact |
+| `usr/man/man1/cut.1` | `src/zeus/man/man1/cut.1` | exact |
+| `usr/man/man1/cw.1` | `src/zeus/man/man1/cw.1` | exact |
+| `usr/man/man1/cxref.1` | `src/zeus/man/man1/cxref.1` | exact |
+| `usr/man/man1/date.1` | `src/zeus/man/man1/date.1` | exact |
+| `usr/man/man1/daytime.1` | `src/zeus/man/man1/daytime.1` | exact |
+| `usr/man/man1/dc.1` | `src/zeus/man/man1/dc.1` | exact |
+| `usr/man/man1/dd.1` | `src/zeus/man/man1/dd.1` | exact |
+| `usr/man/man1/delta.1` | `src/zeus/man/man1/delta.1` | exact |
+| `usr/man/man1/deroff.1` | `src/zeus/man/man1/deroff.1` | exact |
+| `usr/man/man1/diff.1` | `src/zeus/man/man1/diff.1` | exact |
+| `usr/man/man1/diff3.1` | `src/zeus/man/man1/diff3.1` | exact |
+| `usr/man/man1/diffmk.1` | `src/zeus/man/man1/diffmk.1` | exact |
+| `usr/man/man1/dircmp.1` | `src/zeus/man/man1/dircmp.1` | exact |
+| `usr/man/man1/dog.1` | `src/zeus/man/man1/dog.1` | exact |
+| `usr/man/man1/du.1` | `src/zeus/man/man1/du.1` | exact |
+| `usr/man/man1/echo.1` | `src/zeus/man/man1/echo.1` | exact |
+| `usr/man/man1/echo.1C` | `src/zeus/man/man1/echo.1C` | exact |
+| `usr/man/man1/echo2.1` | `src/zeus/man/man1/echo2.1` | exact |
+| `usr/man/man1/ed.1` | `src/zeus/man/man1/ed.1` | exact |
+| `usr/man/man1/edit.1` | `src/zeus/man/man1/edit.1` | exact |
+| `usr/man/man1/env.1` | `src/zeus/man/man1/env.1` | exact |
+| `usr/man/man1/eqn.1` | `src/zeus/man/man1/eqn.1` | exact |
+| `usr/man/man1/error.1` | `src/zeus/man/man1/error.1` | exact |
+| `usr/man/man1/ex.1` | `src/zeus/man/man1/ex.1` | exact |
+| `usr/man/man1/exit.1C` | `src/zeus/man/man1/exit.1C` | exact |
+| `usr/man/man1/expand.1` | `src/zeus/man/man1/expand.1` | exact |
+| `usr/man/man1/expr.1` | `src/zeus/man/man1/expr.1` | exact |
+| `usr/man/man1/file.1` | `src/zeus/man/man1/file.1` | exact |
+| `usr/man/man1/find.1` | `src/zeus/man/man1/find.1` | exact |
+| `usr/man/man1/flow.1` | `src/zeus/man/man1/flow.1` | exact |
+| `usr/man/man1/foreach.1C` | `src/zeus/man/man1/foreach.1C` | exact |
+| `usr/man/man1/get.1` | `src/zeus/man/man1/get.1` | exact |
 | `usr/man/man1/getNAME.1` | `src/zeus/man/man1/getNAME.1` | exact |
-| `usr/man/man1/getfile.1` | `src/wega/man/man1/getfile.1` | exact |
-| `usr/man/man1/getopt.1` | `src/wega/man/man1/getopt.1` | exact |
+| `usr/man/man1/getfile.1` | `src/zeus/man/man1/getfile.1` | exact |
+| `usr/man/man1/getopt.1` | `src/zeus/man/man1/getopt.1` | exact |
 | `usr/man/man1/gets.1` | `src/zeus/man/man1/gets.1` | exact |
-| `usr/man/man1/glob.1C` | `src/wega/man/man1/glob.1C` | exact |
-| `usr/man/man1/gpasswd.1` | `src/wega/man/man1/gpasswd.1` | exact |
-| `usr/man/man1/greek.1` | `src/wega/man/man1/greek.1` | exact |
-| `usr/man/man1/grep.1` | `src/wega/man/man1/grep.1` | exact |
-| `usr/man/man1/head.1` | `src/wega/man/man1/head.1` | exact |
-| `usr/man/man1/help.1` | `src/wega/man/man1/help.1` | exact |
-| `usr/man/man1/history.1C` | `src/wega/man/man1/history.1C` | exact |
-| `usr/man/man1/hyphen.1` | `src/wega/man/man1/hyphen.1` | exact |
-| `usr/man/man1/id.1` | `src/wega/man/man1/id.1` | exact |
-| `usr/man/man1/if.1C` | `src/wega/man/man1/if.1C` | exact |
-| `usr/man/man1/isrio.1` | `src/wega/man/man1/isrio.1` | exact |
-| `usr/man/man1/join.1` | `src/wega/man/man1/join.1` | exact |
-| `usr/man/man1/kill.1` | `src/wega/man/man1/kill.1` | exact |
-| `usr/man/man1/last.1` | `src/wega/man/man1/last.1` | exact |
-| `usr/man/man1/ld.1` | `src/wega/man/man1/ld.1` | exact |
-| `usr/man/man1/learn.1` | `src/wega/man/man1/learn.1` | exact |
-| `usr/man/man1/leave.1` | `src/wega/man/man1/leave.1` | exact |
-| `usr/man/man1/lex.1` | `src/wega/man/man1/lex.1` | exact |
-| `usr/man/man1/line.1` | `src/wega/man/man1/line.1` | exact |
-| `usr/man/man1/lint.1` | `src/wega/man/man1/lint.1` | exact |
-| `usr/man/man1/ln.1` | `src/wega/man/man1/ln.1` | exact |
-| `usr/man/man1/load.1` | `src/wega/man/man1/load.1` | exact |
-| `usr/man/man1/local.1` | `src/wega/man/man1/local.1` | exact |
-| `usr/man/man1/login.1` | `src/wega/man/man1/login.1` | exact |
-| `usr/man/man1/logname.1` | `src/wega/man/man1/logname.1` | exact |
-| `usr/man/man1/logout.1C` | `src/wega/man/man1/logout.1C` | exact |
-| `usr/man/man1/look.1` | `src/wega/man/man1/look.1` | exact |
-| `usr/man/man1/lorder.1` | `src/wega/man/man1/lorder.1` | exact |
-| `usr/man/man1/lpr.1` | `src/wega/man/man1/lpr.1` | exact |
-| `usr/man/man1/ls.1` | `src/wega/man/man1/ls.1` | exact |
-| `usr/man/man1/m4.1` | `src/wega/man/man1/m4.1` | exact |
-| `usr/man/man1/mail.1` | `src/wega/man/man1/mail.1` | exact |
-| `usr/man/man1/make.1` | `src/wega/man/man1/make.1` | exact |
-| `usr/man/man1/man.1` | `src/wega/man/man1/man.1` | exact |
-| `usr/man/man1/mesg.1` | `src/wega/man/man1/mesg.1` | exact |
-| `usr/man/man1/mkdir.1` | `src/wega/man/man1/mkdir.1` | exact |
-| `usr/man/man1/mkmenu.1` | `src/wega/man/man1/mkmenu.1` | exact |
-| `usr/man/man1/mknod.1` | `src/wega/man/man1/mknod.1` | exact |
-| `usr/man/man1/mkstr.1` | `src/wega/man/man1/mkstr.1` | exact |
-| `usr/man/man1/mm.1` | `src/wega/man/man1/mm.1` | exact |
-| `usr/man/man1/mmchek.1` | `src/wega/man/man1/mmchek.1` | exact |
-| `usr/man/man1/mmt.1` | `src/wega/man/man1/mmt.1` | exact |
-| `usr/man/man1/more.1` | `src/wega/man/man1/more.1` | exact |
-| `usr/man/man1/mv.1` | `src/wega/man/man1/mv.1` | exact |
-| `usr/man/man1/mvt.1` | `src/wega/man/man1/mvt.1` | exact |
-| `usr/man/man1/newgrp.1` | `src/wega/man/man1/newgrp.1` | exact |
-| `usr/man/man1/news.1` | `src/wega/man/man1/news.1` | exact |
-| `usr/man/man1/nice.1` | `src/wega/man/man1/nice.1` | exact |
-| `usr/man/man1/nice.1C` | `src/wega/man/man1/nice.1C` | exact |
-| `usr/man/man1/nl.1` | `src/wega/man/man1/nl.1` | exact |
-| `usr/man/man1/nm.1` | `src/wega/man/man1/nm.1` | exact |
-| `usr/man/man1/nohup.1C` | `src/wega/man/man1/nohup.1C` | exact |
-| `usr/man/man1/nq.1` | `src/wega/man/man1/nq.1` | exact |
-| `usr/man/man1/nroff.1` | `src/wega/man/man1/nroff.1` | exact |
-| `usr/man/man1/objdu.1` | `src/wega/man/man1/objdu.1` | exact |
-| `usr/man/man1/objhdr.1` | `src/wega/man/man1/objhdr.1` | exact |
-| `usr/man/man1/objsu.1` | `src/wega/man/man1/objsu.1` | exact |
-| `usr/man/man1/od.1` | `src/wega/man/man1/od.1` | exact |
-| `usr/man/man1/onintr.1C` | `src/wega/man/man1/onintr.1C` | exact |
-| `usr/man/man1/pack.1` | `src/wega/man/man1/pack.1` | exact |
-| `usr/man/man1/passwd.1` | `src/wega/man/man1/passwd.1` | exact |
-| `usr/man/man1/paste.1` | `src/wega/man/man1/paste.1` | exact |
-| `usr/man/man1/pr.1` | `src/wega/man/man1/pr.1` | exact |
-| `usr/man/man1/printenv.1` | `src/wega/man/man1/printenv.1` | exact |
-| `usr/man/man1/prof.1` | `src/wega/man/man1/prof.1` | exact |
-| `usr/man/man1/prom.1` | `src/wega/man/man1/prom.1` | exact |
-| `usr/man/man1/prs.1` | `src/wega/man/man1/prs.1` | exact |
-| `usr/man/man1/ps.1` | `src/wega/man/man1/ps.1` | exact |
-| `usr/man/man1/ptx.1` | `src/wega/man/man1/ptx.1` | exact |
-| `usr/man/man1/putfile.1` | `src/wega/man/man1/putfile.1` | exact |
-| `usr/man/man1/pwck.1` | `src/wega/man/man1/pwck.1` | exact |
-| `usr/man/man1/pwd.1` | `src/wega/man/man1/pwd.1` | exact |
-| `usr/man/man1/ranlib.1` | `src/wega/man/man1/ranlib.1` | exact |
-| `usr/man/man1/regcmp.1` | `src/wega/man/man1/regcmp.1` | exact |
-| `usr/man/man1/rehash.1C` | `src/wega/man/man1/rehash.1C` | exact |
-| `usr/man/man1/remote.1` | `src/wega/man/man1/remote.1` | exact |
-| `usr/man/man1/repeat.1C` | `src/wega/man/man1/repeat.1C` | exact |
+| `usr/man/man1/glob.1C` | `src/zeus/man/man1/glob.1C` | exact |
+| `usr/man/man1/gpasswd.1` | `src/zeus/man/man1/gpasswd.1` | exact |
+| `usr/man/man1/greek.1` | `src/zeus/man/man1/greek.1` | exact |
+| `usr/man/man1/grep.1` | `src/zeus/man/man1/grep.1` | exact |
+| `usr/man/man1/head.1` | `src/zeus/man/man1/head.1` | exact |
+| `usr/man/man1/help.1` | `src/zeus/man/man1/help.1` | exact |
+| `usr/man/man1/history.1C` | `src/zeus/man/man1/history.1C` | exact |
+| `usr/man/man1/hyphen.1` | `src/zeus/man/man1/hyphen.1` | exact |
+| `usr/man/man1/id.1` | `src/zeus/man/man1/id.1` | exact |
+| `usr/man/man1/if.1C` | `src/zeus/man/man1/if.1C` | exact |
+| `usr/man/man1/isrio.1` | `src/zeus/man/man1/isrio.1` | exact |
+| `usr/man/man1/join.1` | `src/zeus/man/man1/join.1` | exact |
+| `usr/man/man1/kill.1` | `src/zeus/man/man1/kill.1` | exact |
+| `usr/man/man1/last.1` | `src/zeus/man/man1/last.1` | exact |
+| `usr/man/man1/ld.1` | `src/zeus/man/man1/ld.1` | exact |
+| `usr/man/man1/learn.1` | `src/zeus/man/man1/learn.1` | exact |
+| `usr/man/man1/leave.1` | `src/zeus/man/man1/leave.1` | exact |
+| `usr/man/man1/lex.1` | `src/zeus/man/man1/lex.1` | exact |
+| `usr/man/man1/line.1` | `src/zeus/man/man1/line.1` | exact |
+| `usr/man/man1/lint.1` | `src/zeus/man/man1/lint.1` | exact |
+| `usr/man/man1/ln.1` | `src/zeus/man/man1/ln.1` | exact |
+| `usr/man/man1/load.1` | `src/zeus/man/man1/load.1` | exact |
+| `usr/man/man1/local.1` | `src/zeus/man/man1/local.1` | exact |
+| `usr/man/man1/login.1` | `src/zeus/man/man1/login.1` | exact |
+| `usr/man/man1/logname.1` | `src/zeus/man/man1/logname.1` | exact |
+| `usr/man/man1/logout.1C` | `src/zeus/man/man1/logout.1C` | exact |
+| `usr/man/man1/look.1` | `src/zeus/man/man1/look.1` | exact |
+| `usr/man/man1/lorder.1` | `src/zeus/man/man1/lorder.1` | exact |
+| `usr/man/man1/lpr.1` | `src/zeus/man/man1/lpr.1` | exact |
+| `usr/man/man1/ls.1` | `src/zeus/man/man1/ls.1` | exact |
+| `usr/man/man1/m4.1` | `src/zeus/man/man1/m4.1` | exact |
+| `usr/man/man1/mail.1` | `src/zeus/man/man1/mail.1` | exact |
+| `usr/man/man1/make.1` | `src/zeus/man/man1/make.1` | exact |
+| `usr/man/man1/man.1` | `src/zeus/man/man1/man.1` | exact |
+| `usr/man/man1/mesg.1` | `src/zeus/man/man1/mesg.1` | exact |
+| `usr/man/man1/mkdir.1` | `src/zeus/man/man1/mkdir.1` | exact |
+| `usr/man/man1/mkmenu.1` | `src/zeus/man/man1/mkmenu.1` | exact |
+| `usr/man/man1/mknod.1` | `src/zeus/man/man1/mknod.1` | exact |
+| `usr/man/man1/mkstr.1` | `src/zeus/man/man1/mkstr.1` | exact |
+| `usr/man/man1/mm.1` | `src/zeus/man/man1/mm.1` | exact |
+| `usr/man/man1/mmchek.1` | `src/zeus/man/man1/mmchek.1` | exact |
+| `usr/man/man1/mmt.1` | `src/zeus/man/man1/mmt.1` | exact |
+| `usr/man/man1/more.1` | `src/zeus/man/man1/more.1` | exact |
+| `usr/man/man1/mv.1` | `src/zeus/man/man1/mv.1` | exact |
+| `usr/man/man1/mvt.1` | `src/zeus/man/man1/mvt.1` | exact |
+| `usr/man/man1/newgrp.1` | `src/zeus/man/man1/newgrp.1` | exact |
+| `usr/man/man1/news.1` | `src/zeus/man/man1/news.1` | exact |
+| `usr/man/man1/nice.1` | `src/zeus/man/man1/nice.1` | exact |
+| `usr/man/man1/nice.1C` | `src/zeus/man/man1/nice.1C` | exact |
+| `usr/man/man1/nl.1` | `src/zeus/man/man1/nl.1` | exact |
+| `usr/man/man1/nm.1` | `src/zeus/man/man1/nm.1` | exact |
+| `usr/man/man1/nohup.1C` | `src/zeus/man/man1/nohup.1C` | exact |
+| `usr/man/man1/nq.1` | `src/zeus/man/man1/nq.1` | exact |
+| `usr/man/man1/nroff.1` | `src/zeus/man/man1/nroff.1` | exact |
+| `usr/man/man1/objdu.1` | `src/zeus/man/man1/objdu.1` | exact |
+| `usr/man/man1/objhdr.1` | `src/zeus/man/man1/objhdr.1` | exact |
+| `usr/man/man1/objsu.1` | `src/zeus/man/man1/objsu.1` | exact |
+| `usr/man/man1/od.1` | `src/zeus/man/man1/od.1` | exact |
+| `usr/man/man1/onintr.1C` | `src/zeus/man/man1/onintr.1C` | exact |
+| `usr/man/man1/pack.1` | `src/zeus/man/man1/pack.1` | exact |
+| `usr/man/man1/passwd.1` | `src/zeus/man/man1/passwd.1` | exact |
+| `usr/man/man1/paste.1` | `src/zeus/man/man1/paste.1` | exact |
+| `usr/man/man1/pr.1` | `src/zeus/man/man1/pr.1` | exact |
+| `usr/man/man1/printenv.1` | `src/zeus/man/man1/printenv.1` | exact |
+| `usr/man/man1/prof.1` | `src/zeus/man/man1/prof.1` | exact |
+| `usr/man/man1/prom.1` | `src/zeus/man/man1/prom.1` | exact |
+| `usr/man/man1/prs.1` | `src/zeus/man/man1/prs.1` | exact |
+| `usr/man/man1/ps.1` | `src/zeus/man/man1/ps.1` | exact |
+| `usr/man/man1/ptx.1` | `src/zeus/man/man1/ptx.1` | exact |
+| `usr/man/man1/putfile.1` | `src/zeus/man/man1/putfile.1` | exact |
+| `usr/man/man1/pwck.1` | `src/zeus/man/man1/pwck.1` | exact |
+| `usr/man/man1/pwd.1` | `src/zeus/man/man1/pwd.1` | exact |
+| `usr/man/man1/ranlib.1` | `src/zeus/man/man1/ranlib.1` | exact |
+| `usr/man/man1/regcmp.1` | `src/zeus/man/man1/regcmp.1` | exact |
+| `usr/man/man1/rehash.1C` | `src/zeus/man/man1/rehash.1C` | exact |
+| `usr/man/man1/remote.1` | `src/zeus/man/man1/remote.1` | exact |
+| `usr/man/man1/repeat.1C` | `src/zeus/man/man1/repeat.1C` | exact |
 | `usr/man/man1/reserv.1` | `src/zeus/man/man1/reserv.1` | exact |
-| `usr/man/man1/reset.1` | `src/wega/man/man1/reset.1` | exact |
-| `usr/man/man1/rm.1` | `src/wega/man/man1/rm.1` | exact |
-| `usr/man/man1/rmdel.1` | `src/wega/man/man1/rmdel.1` | exact |
-| `usr/man/man1/rsh.1` | `src/wega/man/man1/rsh.1` | exact |
-| `usr/man/man1/sact.1` | `src/wega/man/man1/sact.1` | exact |
-| `usr/man/man1/scc.1` | `src/wega/man/man1/scc.1` | exact |
-| `usr/man/man1/sccsdiff.1` | `src/wega/man/man1/sccsdiff.1` | exact |
-| `usr/man/man1/script.1` | `src/wega/man/man1/script.1` | exact |
-| `usr/man/man1/sdiff.1` | `src/wega/man/man1/sdiff.1` | exact |
-| `usr/man/man1/sed.1` | `src/wega/man/man1/sed.1` | exact |
-| `usr/man/man1/send.1` | `src/wega/man/man1/send.1` | exact |
-| `usr/man/man1/set.1C` | `src/wega/man/man1/set.1C` | exact |
-| `usr/man/man1/setenv.1C` | `src/wega/man/man1/setenv.1C` | exact |
-| `usr/man/man1/sh.1` | `src/wega/man/man1/sh.1` | exact |
-| `usr/man/man1/size.1` | `src/wega/man/man1/size.1` | exact |
-| `usr/man/man1/sld.1` | `src/wega/man/man1/sld.1` | exact |
-| `usr/man/man1/sleep.1` | `src/wega/man/man1/sleep.1` | exact |
-| `usr/man/man1/slink.1` | `src/wega/man/man1/slink.1` | exact |
-| `usr/man/man1/sort.1` | `src/wega/man/man1/sort.1` | exact |
-| `usr/man/man1/source.1C` | `src/wega/man/man1/source.1C` | exact |
-| `usr/man/man1/spell.1` | `src/wega/man/man1/spell.1` | exact |
-| `usr/man/man1/split.1` | `src/wega/man/man1/split.1` | exact |
-| `usr/man/man1/sprof.1` | `src/wega/man/man1/sprof.1` | exact |
-| `usr/man/man1/strings.1` | `src/wega/man/man1/strings.1` | exact |
-| `usr/man/man1/strip.1` | `src/wega/man/man1/strip.1` | exact |
-| `usr/man/man1/stty.1` | `src/wega/man/man1/stty.1` | exact |
-| `usr/man/man1/su.1` | `src/wega/man/man1/su.1` | exact |
-| `usr/man/man1/sum.1` | `src/wega/man/man1/sum.1` | exact |
-| `usr/man/man1/switch.1C` | `src/wega/man/man1/switch.1C` | exact |
-| `usr/man/man1/tabs.1` | `src/wega/man/man1/tabs.1` | exact |
-| `usr/man/man1/tail.1` | `src/wega/man/man1/tail.1` | exact |
-| `usr/man/man1/talk.1` | `src/wega/man/man1/talk.1` | exact |
-| `usr/man/man1/tar.1` | `src/wega/man/man1/tar.1` | exact |
-| `usr/man/man1/tbl.1` | `src/wega/man/man1/tbl.1` | exact |
-| `usr/man/man1/tee.1` | `src/wega/man/man1/tee.1` | exact |
-| `usr/man/man1/test.1` | `src/wega/man/man1/test.1` | exact |
-| `usr/man/man1/time.1` | `src/wega/man/man1/time.1` | exact |
-| `usr/man/man1/time.1C` | `src/wega/man/man1/time.1C` | exact |
-| `usr/man/man1/timex.1` | `src/wega/man/man1/timex.1` | exact |
-| `usr/man/man1/touch.1` | `src/wega/man/man1/touch.1` | exact |
-| `usr/man/man1/tr.1` | `src/wega/man/man1/tr.1` | exact |
-| `usr/man/man1/troff.1` | `src/wega/man/man1/troff.1` | exact |
-| `usr/man/man1/true.1` | `src/wega/man/man1/true.1` | exact |
-| `usr/man/man1/tsort.1` | `src/wega/man/man1/tsort.1` | exact |
-| `usr/man/man1/tty.1` | `src/wega/man/man1/tty.1` | exact |
-| `usr/man/man1/umask.1C` | `src/wega/man/man1/umask.1C` | exact |
-| `usr/man/man1/uname.1` | `src/wega/man/man1/uname.1` | exact |
-| `usr/man/man1/unget.1` | `src/wega/man/man1/unget.1` | exact |
-| `usr/man/man1/uniq.1` | `src/wega/man/man1/uniq.1` | exact |
-| `usr/man/man1/units.1` | `src/wega/man/man1/units.1` | exact |
-| `usr/man/man1/unsetenv.1C` | `src/wega/man/man1/unsetenv.1C` | exact |
-| `usr/man/man1/users.1` | `src/wega/man/man1/users.1` | exact |
-| `usr/man/man1/uucp.1` | `src/wega/man/man1/uucp.1` | exact |
-| `usr/man/man1/uulog.1` | `src/wega/man/man1/uulog.1` | exact |
-| `usr/man/man1/uuname.1` | `src/wega/man/man1/uuname.1` | exact |
-| `usr/man/man1/uupick.1` | `src/wega/man/man1/uupick.1` | exact |
-| `usr/man/man1/uustat.1` | `src/wega/man/man1/uustat.1` | exact |
-| `usr/man/man1/uuto.1` | `src/wega/man/man1/uuto.1` | exact |
-| `usr/man/man1/uux.1` | `src/wega/man/man1/uux.1` | exact |
-| `usr/man/man1/val.1` | `src/wega/man/man1/val.1` | exact |
-| `usr/man/man1/vi.1` | `src/wega/man/man1/vi.1` | exact |
-| `usr/man/man1/vls.1` | `src/wega/man/man1/vls.1` | exact |
-| `usr/man/man1/vnews.1` | `src/wega/man/man1/vnews.1` | exact |
-| `usr/man/man1/vtzset.1` | `src/wega/man/man1/vtzset.1` | exact |
-| `usr/man/man1/wait.1C` | `src/wega/man/man1/wait.1C` | exact |
-| `usr/man/man1/wc.1` | `src/wega/man/man1/wc.1` | exact |
-| `usr/man/man1/what.1` | `src/wega/man/man1/what.1` | exact |
-| `usr/man/man1/whatis.1` | `src/wega/man/man1/whatis.1` | exact |
-| `usr/man/man1/whereis.1` | `src/wega/man/man1/whereis.1` | exact |
-| `usr/man/man1/which.1` | `src/wega/man/man1/which.1` | exact |
-| `usr/man/man1/while.1C` | `src/wega/man/man1/while.1C` | exact |
-| `usr/man/man1/who.1` | `src/wega/man/man1/who.1` | exact |
-| `usr/man/man1/whoami.1` | `src/wega/man/man1/whoami.1` | exact |
-| `usr/man/man1/whodo.1` | `src/wega/man/man1/whodo.1` | exact |
-| `usr/man/man1/whois.1` | `src/wega/man/man1/whois.1` | exact |
-| `usr/man/man1/write.1` | `src/wega/man/man1/write.1` | exact |
-| `usr/man/man1/xargs.1` | `src/wega/man/man1/xargs.1` | exact |
-| `usr/man/man1/xq.1` | `src/wega/man/man1/xq.1` | exact |
-| `usr/man/man1/xstr.1` | `src/wega/man/man1/xstr.1` | exact |
-| `usr/man/man1/yacc.1` | `src/wega/man/man1/yacc.1` | exact |
-| `usr/man/man1/zmenu.1` | `src/wega/man/man1/zmenu.1` | exact |
-| `usr/man/man1/zmprint.1` | `src/wega/man/man1/zmprint.1` | exact |
-| `usr/man/man1/~300.1` | `src/wega/man/man1/~300.1` | exact |
-| `usr/man/man1/~450.1` | `src/wega/man/man1/~450.1` | exact |
+| `usr/man/man1/reset.1` | `src/zeus/man/man1/reset.1` | exact |
+| `usr/man/man1/rm.1` | `src/zeus/man/man1/rm.1` | exact |
+| `usr/man/man1/rmdel.1` | `src/zeus/man/man1/rmdel.1` | exact |
+| `usr/man/man1/rsh.1` | `src/zeus/man/man1/rsh.1` | exact |
+| `usr/man/man1/sact.1` | `src/zeus/man/man1/sact.1` | exact |
+| `usr/man/man1/scc.1` | `src/zeus/man/man1/scc.1` | exact |
+| `usr/man/man1/sccsdiff.1` | `src/zeus/man/man1/sccsdiff.1` | exact |
+| `usr/man/man1/script.1` | `src/zeus/man/man1/script.1` | exact |
+| `usr/man/man1/sdiff.1` | `src/zeus/man/man1/sdiff.1` | exact |
+| `usr/man/man1/sed.1` | `src/zeus/man/man1/sed.1` | exact |
+| `usr/man/man1/send.1` | `src/zeus/man/man1/send.1` | exact |
+| `usr/man/man1/set.1C` | `src/zeus/man/man1/set.1C` | exact |
+| `usr/man/man1/setenv.1C` | `src/zeus/man/man1/setenv.1C` | exact |
+| `usr/man/man1/sh.1` | `src/zeus/man/man1/sh.1` | exact |
+| `usr/man/man1/size.1` | `src/zeus/man/man1/size.1` | exact |
+| `usr/man/man1/sld.1` | `src/zeus/man/man1/sld.1` | exact |
+| `usr/man/man1/sleep.1` | `src/zeus/man/man1/sleep.1` | exact |
+| `usr/man/man1/slink.1` | `src/zeus/man/man1/slink.1` | exact |
+| `usr/man/man1/sort.1` | `src/zeus/man/man1/sort.1` | exact |
+| `usr/man/man1/source.1C` | `src/zeus/man/man1/source.1C` | exact |
+| `usr/man/man1/spell.1` | `src/zeus/man/man1/spell.1` | exact |
+| `usr/man/man1/split.1` | `src/zeus/man/man1/split.1` | exact |
+| `usr/man/man1/sprof.1` | `src/zeus/man/man1/sprof.1` | exact |
+| `usr/man/man1/strings.1` | `src/zeus/man/man1/strings.1` | exact |
+| `usr/man/man1/strip.1` | `src/zeus/man/man1/strip.1` | exact |
+| `usr/man/man1/stty.1` | `src/zeus/man/man1/stty.1` | exact |
+| `usr/man/man1/su.1` | `src/zeus/man/man1/su.1` | exact |
+| `usr/man/man1/sum.1` | `src/zeus/man/man1/sum.1` | exact |
+| `usr/man/man1/switch.1C` | `src/zeus/man/man1/switch.1C` | exact |
+| `usr/man/man1/tabs.1` | `src/zeus/man/man1/tabs.1` | exact |
+| `usr/man/man1/tail.1` | `src/zeus/man/man1/tail.1` | exact |
+| `usr/man/man1/talk.1` | `src/zeus/man/man1/talk.1` | exact |
+| `usr/man/man1/tar.1` | `src/zeus/man/man1/tar.1` | exact |
+| `usr/man/man1/tbl.1` | `src/zeus/man/man1/tbl.1` | exact |
+| `usr/man/man1/tee.1` | `src/zeus/man/man1/tee.1` | exact |
+| `usr/man/man1/test.1` | `src/zeus/man/man1/test.1` | exact |
+| `usr/man/man1/time.1` | `src/zeus/man/man1/time.1` | exact |
+| `usr/man/man1/time.1C` | `src/zeus/man/man1/time.1C` | exact |
+| `usr/man/man1/timex.1` | `src/zeus/man/man1/timex.1` | exact |
+| `usr/man/man1/touch.1` | `src/zeus/man/man1/touch.1` | exact |
+| `usr/man/man1/tr.1` | `src/zeus/man/man1/tr.1` | exact |
+| `usr/man/man1/troff.1` | `src/zeus/man/man1/troff.1` | exact |
+| `usr/man/man1/true.1` | `src/zeus/man/man1/true.1` | exact |
+| `usr/man/man1/tsort.1` | `src/zeus/man/man1/tsort.1` | exact |
+| `usr/man/man1/tty.1` | `src/zeus/man/man1/tty.1` | exact |
+| `usr/man/man1/umask.1C` | `src/zeus/man/man1/umask.1C` | exact |
+| `usr/man/man1/uname.1` | `src/zeus/man/man1/uname.1` | exact |
+| `usr/man/man1/unget.1` | `src/zeus/man/man1/unget.1` | exact |
+| `usr/man/man1/uniq.1` | `src/zeus/man/man1/uniq.1` | exact |
+| `usr/man/man1/units.1` | `src/zeus/man/man1/units.1` | exact |
+| `usr/man/man1/unsetenv.1C` | `src/zeus/man/man1/unsetenv.1C` | exact |
+| `usr/man/man1/users.1` | `src/zeus/man/man1/users.1` | exact |
+| `usr/man/man1/uucp.1` | `src/zeus/man/man1/uucp.1` | exact |
+| `usr/man/man1/uulog.1` | `src/zeus/man/man1/uulog.1` | exact |
+| `usr/man/man1/uuname.1` | `src/zeus/man/man1/uuname.1` | exact |
+| `usr/man/man1/uupick.1` | `src/zeus/man/man1/uupick.1` | exact |
+| `usr/man/man1/uustat.1` | `src/zeus/man/man1/uustat.1` | exact |
+| `usr/man/man1/uuto.1` | `src/zeus/man/man1/uuto.1` | exact |
+| `usr/man/man1/uux.1` | `src/zeus/man/man1/uux.1` | exact |
+| `usr/man/man1/val.1` | `src/zeus/man/man1/val.1` | exact |
+| `usr/man/man1/vi.1` | `src/zeus/man/man1/vi.1` | exact |
+| `usr/man/man1/vls.1` | `src/zeus/man/man1/vls.1` | exact |
+| `usr/man/man1/vnews.1` | `src/zeus/man/man1/vnews.1` | exact |
+| `usr/man/man1/vtzset.1` | `src/zeus/man/man1/vtzset.1` | exact |
+| `usr/man/man1/wait.1C` | `src/zeus/man/man1/wait.1C` | exact |
+| `usr/man/man1/wc.1` | `src/zeus/man/man1/wc.1` | exact |
+| `usr/man/man1/what.1` | `src/zeus/man/man1/what.1` | exact |
+| `usr/man/man1/whatis.1` | `src/zeus/man/man1/whatis.1` | exact |
+| `usr/man/man1/whereis.1` | `src/zeus/man/man1/whereis.1` | exact |
+| `usr/man/man1/which.1` | `src/zeus/man/man1/which.1` | exact |
+| `usr/man/man1/while.1C` | `src/zeus/man/man1/while.1C` | exact |
+| `usr/man/man1/who.1` | `src/zeus/man/man1/who.1` | exact |
+| `usr/man/man1/whoami.1` | `src/zeus/man/man1/whoami.1` | exact |
+| `usr/man/man1/whodo.1` | `src/zeus/man/man1/whodo.1` | exact |
+| `usr/man/man1/whois.1` | `src/zeus/man/man1/whois.1` | exact |
+| `usr/man/man1/write.1` | `src/zeus/man/man1/write.1` | exact |
+| `usr/man/man1/xargs.1` | `src/zeus/man/man1/xargs.1` | exact |
+| `usr/man/man1/xq.1` | `src/zeus/man/man1/xq.1` | exact |
+| `usr/man/man1/xstr.1` | `src/zeus/man/man1/xstr.1` | exact |
+| `usr/man/man1/yacc.1` | `src/zeus/man/man1/yacc.1` | exact |
+| `usr/man/man1/zmenu.1` | `src/zeus/man/man1/zmenu.1` | exact |
+| `usr/man/man1/zmprint.1` | `src/zeus/man/man1/zmprint.1` | exact |
+| `usr/man/man1/~300.1` | `src/zeus/man/man1/~300.1` | exact |
+| `usr/man/man1/~450.1` | `src/zeus/man/man1/~450.1` | exact |
 | `usr/man/man2/.contents` | - | todo |
-| `usr/man/man2/INTRO.2` | `src/wega/man/man2/INTRO.2` | exact |
-| `usr/man/man2/access.2` | `src/wega/man/man2/access.2` | exact |
-| `usr/man/man2/acct.2` | `src/wega/man/man2/acct.2` | exact |
-| `usr/man/man2/alarm.2` | `src/wega/man/man2/alarm.2` | exact |
-| `usr/man/man2/brk.2` | `src/wega/man/man2/brk.2` | exact |
-| `usr/man/man2/chdir.2` | `src/wega/man/man2/chdir.2` | exact |
-| `usr/man/man2/chmod.2` | `src/wega/man/man2/chmod.2` | exact |
-| `usr/man/man2/chown.2` | `src/wega/man/man2/chown.2` | exact |
-| `usr/man/man2/chroot.2` | `src/wega/man/man2/chroot.2` | exact |
-| `usr/man/man2/close.2` | `src/wega/man/man2/close.2` | exact |
-| `usr/man/man2/creat.2` | `src/wega/man/man2/creat.2` | exact |
-| `usr/man/man2/dup.2` | `src/wega/man/man2/dup.2` | exact |
-| `usr/man/man2/exec.2` | `src/wega/man/man2/exec.2` | exact |
-| `usr/man/man2/exit.2` | `src/wega/man/man2/exit.2` | exact |
-| `usr/man/man2/fcntl.2` | `src/wega/man/man2/fcntl.2` | exact |
-| `usr/man/man2/fork.2` | `src/wega/man/man2/fork.2` | exact |
-| `usr/man/man2/getpid.2` | `src/wega/man/man2/getpid.2` | exact |
-| `usr/man/man2/getuid.2` | `src/wega/man/man2/getuid.2` | exact |
-| `usr/man/man2/ioctl.2` | `src/wega/man/man2/ioctl.2` | exact |
-| `usr/man/man2/kill.2` | `src/wega/man/man2/kill.2` | exact |
-| `usr/man/man2/link.2` | `src/wega/man/man2/link.2` | exact |
-| `usr/man/man2/lkdata.2` | `src/wega/man/man2/lkdata.2` | exact |
-| `usr/man/man2/lock.2` | `src/wega/man/man2/lock.2` | exact |
-| `usr/man/man2/lseek.2` | `src/wega/man/man2/lseek.2` | exact |
-| `usr/man/man2/mdmctl.2` | `src/wega/man/man2/mdmctl.2` | exact |
-| `usr/man/man2/mknod.2` | `src/wega/man/man2/mknod.2` | exact |
-| `usr/man/man2/mkseg.2` | `src/wega/man/man2/mkseg.2` | exact |
-| `usr/man/man2/mount.2` | `src/wega/man/man2/mount.2` | exact |
-| `usr/man/man2/nice.2` | `src/wega/man/man2/nice.2` | exact |
-| `usr/man/man2/open.2` | `src/wega/man/man2/open.2` | exact |
-| `usr/man/man2/pause.2` | `src/wega/man/man2/pause.2` | exact |
-| `usr/man/man2/pipe.2` | `src/wega/man/man2/pipe.2` | exact |
-| `usr/man/man2/profil.2` | `src/wega/man/man2/profil.2` | exact |
-| `usr/man/man2/ptrace.2` | `src/wega/man/man2/ptrace.2` | exact |
-| `usr/man/man2/read.2` | `src/wega/man/man2/read.2` | exact |
-| `usr/man/man2/setpgrp.2` | `src/wega/man/man2/setpgrp.2` | exact |
-| `usr/man/man2/setuid.2` | `src/wega/man/man2/setuid.2` | exact |
-| `usr/man/man2/sgbrk.2` | `src/wega/man/man2/sgbrk.2` | exact |
-| `usr/man/man2/sgstat.2` | `src/wega/man/man2/sgstat.2` | exact |
-| `usr/man/man2/signal.2` | `src/wega/man/man2/signal.2` | exact |
-| `usr/man/man2/stat.2` | `src/wega/man/man2/stat.2` | exact |
-| `usr/man/man2/stime.2` | `src/wega/man/man2/stime.2` | exact |
-| `usr/man/man2/sync.2` | `src/wega/man/man2/sync.2` | exact |
-| `usr/man/man2/time.2` | `src/wega/man/man2/time.2` | exact |
-| `usr/man/man2/times.2` | `src/wega/man/man2/times.2` | exact |
-| `usr/man/man2/ulimit.2` | `src/wega/man/man2/ulimit.2` | exact |
-| `usr/man/man2/umask.2` | `src/wega/man/man2/umask.2` | exact |
-| `usr/man/man2/umount.2` | `src/wega/man/man2/umount.2` | exact |
-| `usr/man/man2/uname.2` | `src/wega/man/man2/uname.2` | exact |
-| `usr/man/man2/unlink.2` | `src/wega/man/man2/unlink.2` | exact |
-| `usr/man/man2/ustat.2` | `src/wega/man/man2/ustat.2` | exact |
-| `usr/man/man2/utime.2` | `src/wega/man/man2/utime.2` | exact |
-| `usr/man/man2/wait.2` | `src/wega/man/man2/wait.2` | exact |
-| `usr/man/man2/write.2` | `src/wega/man/man2/write.2` | exact |
+| `usr/man/man2/INTRO.2` | `src/zeus/man/man2/INTRO.2` | exact |
+| `usr/man/man2/access.2` | `src/zeus/man/man2/access.2` | exact |
+| `usr/man/man2/acct.2` | `src/zeus/man/man2/acct.2` | exact |
+| `usr/man/man2/alarm.2` | `src/zeus/man/man2/alarm.2` | exact |
+| `usr/man/man2/brk.2` | `src/zeus/man/man2/brk.2` | exact |
+| `usr/man/man2/chdir.2` | `src/zeus/man/man2/chdir.2` | exact |
+| `usr/man/man2/chmod.2` | `src/zeus/man/man2/chmod.2` | exact |
+| `usr/man/man2/chown.2` | `src/zeus/man/man2/chown.2` | exact |
+| `usr/man/man2/chroot.2` | `src/zeus/man/man2/chroot.2` | exact |
+| `usr/man/man2/close.2` | `src/zeus/man/man2/close.2` | exact |
+| `usr/man/man2/creat.2` | `src/zeus/man/man2/creat.2` | exact |
+| `usr/man/man2/dup.2` | `src/zeus/man/man2/dup.2` | exact |
+| `usr/man/man2/exec.2` | `src/zeus/man/man2/exec.2` | exact |
+| `usr/man/man2/exit.2` | `src/zeus/man/man2/exit.2` | exact |
+| `usr/man/man2/fcntl.2` | `src/zeus/man/man2/fcntl.2` | exact |
+| `usr/man/man2/fork.2` | `src/zeus/man/man2/fork.2` | exact |
+| `usr/man/man2/getpid.2` | `src/zeus/man/man2/getpid.2` | exact |
+| `usr/man/man2/getuid.2` | `src/zeus/man/man2/getuid.2` | exact |
+| `usr/man/man2/ioctl.2` | `src/zeus/man/man2/ioctl.2` | exact |
+| `usr/man/man2/kill.2` | `src/zeus/man/man2/kill.2` | exact |
+| `usr/man/man2/link.2` | `src/zeus/man/man2/link.2` | exact |
+| `usr/man/man2/lkdata.2` | `src/zeus/man/man2/lkdata.2` | exact |
+| `usr/man/man2/lock.2` | `src/zeus/man/man2/lock.2` | exact |
+| `usr/man/man2/lseek.2` | `src/zeus/man/man2/lseek.2` | exact |
+| `usr/man/man2/mdmctl.2` | `src/zeus/man/man2/mdmctl.2` | exact |
+| `usr/man/man2/mknod.2` | `src/zeus/man/man2/mknod.2` | exact |
+| `usr/man/man2/mkseg.2` | `src/zeus/man/man2/mkseg.2` | exact |
+| `usr/man/man2/mount.2` | `src/zeus/man/man2/mount.2` | exact |
+| `usr/man/man2/nice.2` | `src/zeus/man/man2/nice.2` | exact |
+| `usr/man/man2/open.2` | `src/zeus/man/man2/open.2` | exact |
+| `usr/man/man2/pause.2` | `src/zeus/man/man2/pause.2` | exact |
+| `usr/man/man2/pipe.2` | `src/zeus/man/man2/pipe.2` | exact |
+| `usr/man/man2/profil.2` | `src/zeus/man/man2/profil.2` | exact |
+| `usr/man/man2/ptrace.2` | `src/zeus/man/man2/ptrace.2` | exact |
+| `usr/man/man2/read.2` | `src/zeus/man/man2/read.2` | exact |
+| `usr/man/man2/setpgrp.2` | `src/zeus/man/man2/setpgrp.2` | exact |
+| `usr/man/man2/setuid.2` | `src/zeus/man/man2/setuid.2` | exact |
+| `usr/man/man2/sgbrk.2` | `src/zeus/man/man2/sgbrk.2` | exact |
+| `usr/man/man2/sgstat.2` | `src/zeus/man/man2/sgstat.2` | exact |
+| `usr/man/man2/signal.2` | `src/zeus/man/man2/signal.2` | exact |
+| `usr/man/man2/stat.2` | `src/zeus/man/man2/stat.2` | exact |
+| `usr/man/man2/stime.2` | `src/zeus/man/man2/stime.2` | exact |
+| `usr/man/man2/sync.2` | `src/zeus/man/man2/sync.2` | exact |
+| `usr/man/man2/time.2` | `src/zeus/man/man2/time.2` | exact |
+| `usr/man/man2/times.2` | `src/zeus/man/man2/times.2` | exact |
+| `usr/man/man2/ulimit.2` | `src/zeus/man/man2/ulimit.2` | exact |
+| `usr/man/man2/umask.2` | `src/zeus/man/man2/umask.2` | exact |
+| `usr/man/man2/umount.2` | `src/zeus/man/man2/umount.2` | exact |
+| `usr/man/man2/uname.2` | `src/zeus/man/man2/uname.2` | exact |
+| `usr/man/man2/unlink.2` | `src/zeus/man/man2/unlink.2` | exact |
+| `usr/man/man2/ustat.2` | `src/zeus/man/man2/ustat.2` | exact |
+| `usr/man/man2/utime.2` | `src/zeus/man/man2/utime.2` | exact |
+| `usr/man/man2/wait.2` | `src/zeus/man/man2/wait.2` | exact |
+| `usr/man/man2/write.2` | `src/zeus/man/man2/write.2` | exact |
 | `usr/man/man3/.contents` | - | todo |
-| `usr/man/man3/INTRO.3` | `src/wega/man/man3/INTRO.3` | exact |
-| `usr/man/man3/a64l.3` | `src/wega/man/man3/a64l.3` | exact |
-| `usr/man/man3/abort.3` | `src/wega/man/man3/abort.3` | exact |
-| `usr/man/man3/abs.3` | `src/wega/man/man3/abs.3` | exact |
-| `usr/man/man3/aculib.3` | `src/wega/man/man3/aculib.3` | exact |
-| `usr/man/man3/assert.3` | `src/wega/man/man3/assert.3` | exact |
-| `usr/man/man3/atof.3` | `src/wega/man/man3/atof.3` | exact |
-| `usr/man/man3/bsearch.3` | `src/wega/man/man3/bsearch.3` | exact |
-| `usr/man/man3/conv.3` | `src/wega/man/man3/conv.3` | exact |
-| `usr/man/man3/crypt.3` | `src/wega/man/man3/crypt.3` | exact |
-| `usr/man/man3/ctermid.3` | `src/wega/man/man3/ctermid.3` | exact |
-| `usr/man/man3/ctime.3` | `src/wega/man/man3/ctime.3` | exact |
-| `usr/man/man3/ctype.3` | `src/wega/man/man3/ctype.3` | exact |
-| `usr/man/man3/curses.3` | `src/wega/man/man3/curses.3` | exact |
-| `usr/man/man3/cuserid.3` | `src/wega/man/man3/cuserid.3` | exact |
-| `usr/man/man3/dial.3` | `src/wega/man/man3/dial.3` | exact |
-| `usr/man/man3/disasm.3` | `src/wega/man/man3/disasm.3` | exact |
-| `usr/man/man3/dm.3` | `src/wega/man/man3/dm.3` | exact |
-| `usr/man/man3/ecvt.3` | `src/wega/man/man3/ecvt.3` | exact |
-| `usr/man/man3/end.3` | `src/wega/man/man3/end.3` | exact |
-| `usr/man/man3/exp.3` | `src/wega/man/man3/exp.3` | exact |
-| `usr/man/man3/fclose.3` | `src/wega/man/man3/fclose.3` | exact |
-| `usr/man/man3/ferror.3` | `src/wega/man/man3/ferror.3` | exact |
-| `usr/man/man3/floor.3` | `src/wega/man/man3/floor.3` | exact |
-| `usr/man/man3/fopen.3` | `src/wega/man/man3/fopen.3` | exact |
-| `usr/man/man3/fread.3` | `src/wega/man/man3/fread.3` | exact |
-| `usr/man/man3/frexp.3` | `src/wega/man/man3/frexp.3` | exact |
-| `usr/man/man3/fseek.3` | `src/wega/man/man3/fseek.3` | exact |
-| `usr/man/man3/gamma.3` | `src/wega/man/man3/gamma.3` | exact |
-| `usr/man/man3/getc.3` | `src/wega/man/man3/getc.3` | exact |
-| `usr/man/man3/getenv.3` | `src/wega/man/man3/getenv.3` | exact |
-| `usr/man/man3/getgrent.3` | `src/wega/man/man3/getgrent.3` | exact |
-| `usr/man/man3/getlogin.3` | `src/wega/man/man3/getlogin.3` | exact |
-| `usr/man/man3/getopt.3` | `src/wega/man/man3/getopt.3` | exact |
-| `usr/man/man3/getpass.3` | `src/wega/man/man3/getpass.3` | exact |
-| `usr/man/man3/getpw.3` | `src/wega/man/man3/getpw.3` | exact |
-| `usr/man/man3/getpwent.3` | `src/wega/man/man3/getpwent.3` | exact |
-| `usr/man/man3/gets.3` | `src/wega/man/man3/gets.3` | exact |
-| `usr/man/man3/goodmagic.3` | `src/wega/man/man3/goodmagic.3` | exact |
-| `usr/man/man3/hypot.3` | `src/wega/man/man3/hypot.3` | exact |
-| `usr/man/man3/isaddindex.3` | `src/wega/man/man3/isaddindex.3` | exact |
-| `usr/man/man3/isaudit.3` | `src/wega/man/man3/isaudit.3` | exact |
-| `usr/man/man3/isbuild.3` | `src/wega/man/man3/isbuild.3` | exact |
-| `usr/man/man3/isclose.3` | `src/wega/man/man3/isclose.3` | exact |
-| `usr/man/man3/isdelete.3` | `src/wega/man/man3/isdelete.3` | exact |
-| `usr/man/man3/isdelindex.3` | `src/wega/man/man3/isdelindex.3` | exact |
-| `usr/man/man3/iserase.3` | `src/wega/man/man3/iserase.3` | exact |
-| `usr/man/man3/isindexinfo.3` | `src/wega/man/man3/isindexinfo.3` | exact |
-| `usr/man/man3/isld.3` | `src/wega/man/man3/isld.3` | exact |
-| `usr/man/man3/islock.3` | `src/wega/man/man3/islock.3` | exact |
-| `usr/man/man3/isopen.3` | `src/wega/man/man3/isopen.3` | exact |
-| `usr/man/man3/isread.3` | `src/wega/man/man3/isread.3` | exact |
-| `usr/man/man3/isrelease.3` | `src/wega/man/man3/isrelease.3` | exact |
-| `usr/man/man3/isrename.3` | `src/wega/man/man3/isrename.3` | exact |
-| `usr/man/man3/isrewrite.3` | `src/wega/man/man3/isrewrite.3` | exact |
-| `usr/man/man3/isst.3` | `src/wega/man/man3/isst.3` | exact |
-| `usr/man/man3/isstart.3` | `src/wega/man/man3/isstart.3` | exact |
-| `usr/man/man3/isuniqueid.3` | `src/wega/man/man3/isuniqueid.3` | exact |
-| `usr/man/man3/isunlock.3` | `src/wega/man/man3/isunlock.3` | exact |
-| `usr/man/man3/iswrite.3` | `src/wega/man/man3/iswrite.3` | exact |
-| `usr/man/man3/j0.3` | `src/wega/man/man3/j0.3` | exact |
-| `usr/man/man3/l3tol.3` | `src/wega/man/man3/l3tol.3` | exact |
-| `usr/man/man3/logname.3` | `src/wega/man/man3/logname.3` | exact |
-| `usr/man/man3/lsearch.3` | `src/wega/man/man3/lsearch.3` | exact |
-| `usr/man/man3/malloc.3` | `src/wega/man/man3/malloc.3` | exact |
-| `usr/man/man3/mktemp.3` | `src/wega/man/man3/mktemp.3` | exact |
-| `usr/man/man3/monitor.3` | `src/wega/man/man3/monitor.3` | exact |
-| `usr/man/man3/mp.3` | `src/wega/man/man3/mp.3` | exact |
-| `usr/man/man3/nlist.3` | `src/wega/man/man3/nlist.3` | exact |
-| `usr/man/man3/perror.3` | `src/wega/man/man3/perror.3` | exact |
-| `usr/man/man3/popen.3` | `src/wega/man/man3/popen.3` | exact |
-| `usr/man/man3/printf.3` | `src/wega/man/man3/printf.3` | exact |
-| `usr/man/man3/printf.x.3` | `src/wega/man/man3/printf.x.3` | exact |
-| `usr/man/man3/putc.3` | `src/wega/man/man3/putc.3` | exact |
-| `usr/man/man3/putpwent.3` | `src/wega/man/man3/putpwent.3` | exact |
-| `usr/man/man3/puts.3` | `src/wega/man/man3/puts.3` | exact |
-| `usr/man/man3/pwb.3` | `src/wega/man/man3/pwb.3` | exact |
-| `usr/man/man3/qsort.3` | `src/wega/man/man3/qsort.3` | exact |
-| `usr/man/man3/rand.3` | `src/wega/man/man3/rand.3` | exact |
-| `usr/man/man3/readsym.3` | `src/wega/man/man3/readsym.3` | exact |
-| `usr/man/man3/regex.3` | `src/wega/man/man3/regex.3` | exact |
-| `usr/man/man3/scanf.3` | `src/wega/man/man3/scanf.3` | exact |
-| `usr/man/man3/screen.3` | `src/wega/man/man3/screen.3` | exact |
-| `usr/man/man3/segmon.3` | `src/wega/man/man3/segmon.3` | exact |
-| `usr/man/man3/setbuf.3` | `src/wega/man/man3/setbuf.3` | exact |
-| `usr/man/man3/setret.3` | `src/wega/man/man3/setret.3` | exact |
-| `usr/man/man3/sin.3` | `src/wega/man/man3/sin.3` | exact |
-| `usr/man/man3/sinh.3` | `src/wega/man/man3/sinh.3` | exact |
-| `usr/man/man3/sleep.3` | `src/wega/man/man3/sleep.3` | exact |
-| `usr/man/man3/ssignal.3` | `src/wega/man/man3/ssignal.3` | exact |
-| `usr/man/man3/stdio.3` | `src/wega/man/man3/stdio.3` | exact |
-| `usr/man/man3/string.3` | `src/wega/man/man3/string.3` | exact |
-| `usr/man/man3/swab.3` | `src/wega/man/man3/swab.3` | exact |
-| `usr/man/man3/swap.3` | `src/wega/man/man3/swap.3` | exact |
-| `usr/man/man3/symscan.3` | `src/wega/man/man3/symscan.3` | exact |
-| `usr/man/man3/sys.3` | `src/wega/man/man3/sys.3` | exact |
-| `usr/man/man3/system.3` | `src/wega/man/man3/system.3` | exact |
-| `usr/man/man3/termlib.3` | `src/wega/man/man3/termlib.3` | exact |
-| `usr/man/man3/tmpfile.3` | `src/wega/man/man3/tmpfile.3` | exact |
-| `usr/man/man3/tmpnam.3` | `src/wega/man/man3/tmpnam.3` | exact |
-| `usr/man/man3/ttyname.3` | `src/wega/man/man3/ttyname.3` | exact |
-| `usr/man/man3/tzset.3` | `src/wega/man/man3/tzset.3` | exact |
-| `usr/man/man3/ungetc.3` | `src/wega/man/man3/ungetc.3` | exact |
+| `usr/man/man3/INTRO.3` | `src/zeus/man/man3/INTRO.3` | exact |
+| `usr/man/man3/a64l.3` | `src/zeus/man/man3/a64l.3` | exact |
+| `usr/man/man3/abort.3` | `src/zeus/man/man3/abort.3` | exact |
+| `usr/man/man3/abs.3` | `src/zeus/man/man3/abs.3` | exact |
+| `usr/man/man3/aculib.3` | `src/zeus/man/man3/aculib.3` | exact |
+| `usr/man/man3/assert.3` | `src/zeus/man/man3/assert.3` | exact |
+| `usr/man/man3/atof.3` | `src/zeus/man/man3/atof.3` | exact |
+| `usr/man/man3/bsearch.3` | `src/zeus/man/man3/bsearch.3` | exact |
+| `usr/man/man3/conv.3` | `src/zeus/man/man3/conv.3` | exact |
+| `usr/man/man3/crypt.3` | `src/zeus/man/man3/crypt.3` | exact |
+| `usr/man/man3/ctermid.3` | `src/zeus/man/man3/ctermid.3` | exact |
+| `usr/man/man3/ctime.3` | `src/zeus/man/man3/ctime.3` | exact |
+| `usr/man/man3/ctype.3` | `src/zeus/man/man3/ctype.3` | exact |
+| `usr/man/man3/curses.3` | `src/zeus/man/man3/curses.3` | exact |
+| `usr/man/man3/cuserid.3` | `src/zeus/man/man3/cuserid.3` | exact |
+| `usr/man/man3/dial.3` | `src/zeus/man/man3/dial.3` | exact |
+| `usr/man/man3/disasm.3` | `src/zeus/man/man3/disasm.3` | exact |
+| `usr/man/man3/dm.3` | `src/zeus/man/man3/dm.3` | exact |
+| `usr/man/man3/ecvt.3` | `src/zeus/man/man3/ecvt.3` | exact |
+| `usr/man/man3/end.3` | `src/zeus/man/man3/end.3` | exact |
+| `usr/man/man3/exp.3` | `src/zeus/man/man3/exp.3` | exact |
+| `usr/man/man3/fclose.3` | `src/zeus/man/man3/fclose.3` | exact |
+| `usr/man/man3/ferror.3` | `src/zeus/man/man3/ferror.3` | exact |
+| `usr/man/man3/floor.3` | `src/zeus/man/man3/floor.3` | exact |
+| `usr/man/man3/fopen.3` | `src/zeus/man/man3/fopen.3` | exact |
+| `usr/man/man3/fread.3` | `src/zeus/man/man3/fread.3` | exact |
+| `usr/man/man3/frexp.3` | `src/zeus/man/man3/frexp.3` | exact |
+| `usr/man/man3/fseek.3` | `src/zeus/man/man3/fseek.3` | exact |
+| `usr/man/man3/gamma.3` | `src/zeus/man/man3/gamma.3` | exact |
+| `usr/man/man3/getc.3` | `src/zeus/man/man3/getc.3` | exact |
+| `usr/man/man3/getenv.3` | `src/zeus/man/man3/getenv.3` | exact |
+| `usr/man/man3/getgrent.3` | `src/zeus/man/man3/getgrent.3` | exact |
+| `usr/man/man3/getlogin.3` | `src/zeus/man/man3/getlogin.3` | exact |
+| `usr/man/man3/getopt.3` | `src/zeus/man/man3/getopt.3` | exact |
+| `usr/man/man3/getpass.3` | `src/zeus/man/man3/getpass.3` | exact |
+| `usr/man/man3/getpw.3` | `src/zeus/man/man3/getpw.3` | exact |
+| `usr/man/man3/getpwent.3` | `src/zeus/man/man3/getpwent.3` | exact |
+| `usr/man/man3/gets.3` | `src/zeus/man/man3/gets.3` | exact |
+| `usr/man/man3/goodmagic.3` | `src/zeus/man/man3/goodmagic.3` | exact |
+| `usr/man/man3/hypot.3` | `src/zeus/man/man3/hypot.3` | exact |
+| `usr/man/man3/isaddindex.3` | `src/zeus/man/man3/isaddindex.3` | exact |
+| `usr/man/man3/isaudit.3` | `src/zeus/man/man3/isaudit.3` | exact |
+| `usr/man/man3/isbuild.3` | `src/zeus/man/man3/isbuild.3` | exact |
+| `usr/man/man3/isclose.3` | `src/zeus/man/man3/isclose.3` | exact |
+| `usr/man/man3/isdelete.3` | `src/zeus/man/man3/isdelete.3` | exact |
+| `usr/man/man3/isdelindex.3` | `src/zeus/man/man3/isdelindex.3` | exact |
+| `usr/man/man3/iserase.3` | `src/zeus/man/man3/iserase.3` | exact |
+| `usr/man/man3/isindexinfo.3` | `src/zeus/man/man3/isindexinfo.3` | exact |
+| `usr/man/man3/isld.3` | `src/zeus/man/man3/isld.3` | exact |
+| `usr/man/man3/islock.3` | `src/zeus/man/man3/islock.3` | exact |
+| `usr/man/man3/isopen.3` | `src/zeus/man/man3/isopen.3` | exact |
+| `usr/man/man3/isread.3` | `src/zeus/man/man3/isread.3` | exact |
+| `usr/man/man3/isrelease.3` | `src/zeus/man/man3/isrelease.3` | exact |
+| `usr/man/man3/isrename.3` | `src/zeus/man/man3/isrename.3` | exact |
+| `usr/man/man3/isrewrite.3` | `src/zeus/man/man3/isrewrite.3` | exact |
+| `usr/man/man3/isst.3` | `src/zeus/man/man3/isst.3` | exact |
+| `usr/man/man3/isstart.3` | `src/zeus/man/man3/isstart.3` | exact |
+| `usr/man/man3/isuniqueid.3` | `src/zeus/man/man3/isuniqueid.3` | exact |
+| `usr/man/man3/isunlock.3` | `src/zeus/man/man3/isunlock.3` | exact |
+| `usr/man/man3/iswrite.3` | `src/zeus/man/man3/iswrite.3` | exact |
+| `usr/man/man3/j0.3` | `src/zeus/man/man3/j0.3` | exact |
+| `usr/man/man3/l3tol.3` | `src/zeus/man/man3/l3tol.3` | exact |
+| `usr/man/man3/logname.3` | `src/zeus/man/man3/logname.3` | exact |
+| `usr/man/man3/lsearch.3` | `src/zeus/man/man3/lsearch.3` | exact |
+| `usr/man/man3/malloc.3` | `src/zeus/man/man3/malloc.3` | exact |
+| `usr/man/man3/mktemp.3` | `src/zeus/man/man3/mktemp.3` | exact |
+| `usr/man/man3/monitor.3` | `src/zeus/man/man3/monitor.3` | exact |
+| `usr/man/man3/mp.3` | `src/zeus/man/man3/mp.3` | exact |
+| `usr/man/man3/nlist.3` | `src/zeus/man/man3/nlist.3` | exact |
+| `usr/man/man3/perror.3` | `src/zeus/man/man3/perror.3` | exact |
+| `usr/man/man3/popen.3` | `src/zeus/man/man3/popen.3` | exact |
+| `usr/man/man3/printf.3` | `src/zeus/man/man3/printf.3` | exact |
+| `usr/man/man3/printf.x.3` | `src/zeus/man/man3/printf.x.3` | exact |
+| `usr/man/man3/putc.3` | `src/zeus/man/man3/putc.3` | exact |
+| `usr/man/man3/putpwent.3` | `src/zeus/man/man3/putpwent.3` | exact |
+| `usr/man/man3/puts.3` | `src/zeus/man/man3/puts.3` | exact |
+| `usr/man/man3/pwb.3` | `src/zeus/man/man3/pwb.3` | exact |
+| `usr/man/man3/qsort.3` | `src/zeus/man/man3/qsort.3` | exact |
+| `usr/man/man3/rand.3` | `src/zeus/man/man3/rand.3` | exact |
+| `usr/man/man3/readsym.3` | `src/zeus/man/man3/readsym.3` | exact |
+| `usr/man/man3/regex.3` | `src/zeus/man/man3/regex.3` | exact |
+| `usr/man/man3/scanf.3` | `src/zeus/man/man3/scanf.3` | exact |
+| `usr/man/man3/screen.3` | `src/zeus/man/man3/screen.3` | exact |
+| `usr/man/man3/segmon.3` | `src/zeus/man/man3/segmon.3` | exact |
+| `usr/man/man3/setbuf.3` | `src/zeus/man/man3/setbuf.3` | exact |
+| `usr/man/man3/setret.3` | `src/zeus/man/man3/setret.3` | exact |
+| `usr/man/man3/sin.3` | `src/zeus/man/man3/sin.3` | exact |
+| `usr/man/man3/sinh.3` | `src/zeus/man/man3/sinh.3` | exact |
+| `usr/man/man3/sleep.3` | `src/zeus/man/man3/sleep.3` | exact |
+| `usr/man/man3/ssignal.3` | `src/zeus/man/man3/ssignal.3` | exact |
+| `usr/man/man3/stdio.3` | `src/zeus/man/man3/stdio.3` | exact |
+| `usr/man/man3/string.3` | `src/zeus/man/man3/string.3` | exact |
+| `usr/man/man3/swab.3` | `src/zeus/man/man3/swab.3` | exact |
+| `usr/man/man3/swap.3` | `src/zeus/man/man3/swap.3` | exact |
+| `usr/man/man3/symscan.3` | `src/zeus/man/man3/symscan.3` | exact |
+| `usr/man/man3/sys.3` | `src/zeus/man/man3/sys.3` | exact |
+| `usr/man/man3/system.3` | `src/zeus/man/man3/system.3` | exact |
+| `usr/man/man3/termlib.3` | `src/zeus/man/man3/termlib.3` | exact |
+| `usr/man/man3/tmpfile.3` | `src/zeus/man/man3/tmpfile.3` | exact |
+| `usr/man/man3/tmpnam.3` | `src/zeus/man/man3/tmpnam.3` | exact |
+| `usr/man/man3/ttyname.3` | `src/zeus/man/man3/ttyname.3` | exact |
+| `usr/man/man3/tzset.3` | `src/zeus/man/man3/tzset.3` | exact |
+| `usr/man/man3/ungetc.3` | `src/zeus/man/man3/ungetc.3` | exact |
 | `usr/man/man4/.contents` | - | todo |
 | `usr/man/man4/ct.4` | `src/zeus/man/man4/ct.4` | exact |
-| `usr/man/man4/devnames.4` | `src/wega/man/man4/devnames.4` | exact |
+| `usr/man/man4/devnames.4` | `src/zeus/man/man4/devnames.4` | exact |
 | `usr/man/man4/icp.4` | `src/zeus/man/man4/icp.4` | exact |
-| `usr/man/man4/lp.4` | `src/wega/man/man4/lp.4` | exact |
-| `usr/man/man4/md.4` | `src/wega/man/man4/md.4` | exact |
-| `usr/man/man4/mem.4` | `src/wega/man/man4/mem.4` | exact |
+| `usr/man/man4/lp.4` | `src/zeus/man/man4/lp.4` | exact |
+| `usr/man/man4/md.4` | `src/zeus/man/man4/md.4` | exact |
+| `usr/man/man4/mem.4` | `src/zeus/man/man4/mem.4` | exact |
 | `usr/man/man4/mt.4` | `src/zeus/man/man4/mt.4` | exact |
-| `usr/man/man4/null.4` | `src/wega/man/man4/null.4` | exact |
+| `usr/man/man4/null.4` | `src/zeus/man/man4/null.4` | exact |
 | `usr/man/man4/smd.4` | `src/zeus/man/man4/smd.4` | exact |
-| `usr/man/man4/tty.4` | `src/wega/man/man4/tty.4` | exact |
+| `usr/man/man4/tty.4` | `src/zeus/man/man4/tty.4` | exact |
 | `usr/man/man4/zd.4` | `src/zeus/man/man4/zd.4` | exact |
 | `usr/man/man5/.contents` | - | todo |
-| `usr/man/man5/a.out.5` | `src/wega/man/man5/a.out.5` | exact |
-| `usr/man/man5/acct.5` | `src/wega/man/man5/acct.5` | exact |
-| `usr/man/man5/acucap.5` | `src/wega/man/man5/acucap.5` | exact |
-| `usr/man/man5/acutype.5` | `src/wega/man/man5/acutype.5` | exact |
-| `usr/man/man5/ar.5` | `src/wega/man/man5/ar.5` | exact |
-| `usr/man/man5/checklist.5` | `src/wega/man/man5/checklist.5` | exact |
-| `usr/man/man5/core.5` | `src/wega/man/man5/core.5` | exact |
-| `usr/man/man5/cpio.5` | `src/wega/man/man5/cpio.5` | exact |
-| `usr/man/man5/cshrc.5` | `src/wega/man/man5/cshrc.5` | exact |
-| `usr/man/man5/dir.5` | `src/wega/man/man5/dir.5` | exact |
-| `usr/man/man5/dotmenu.5` | `src/wega/man/man5/dotmenu.5` | exact |
-| `usr/man/man5/dump.5` | `src/wega/man/man5/dump.5` | exact |
-| `usr/man/man5/environ.5` | `src/wega/man/man5/environ.5` | exact |
-| `usr/man/man5/filsys.5` | `src/wega/man/man5/filsys.5` | exact |
-| `usr/man/man5/group.5` | `src/wega/man/man5/group.5` | exact |
-| `usr/man/man5/inittab.5` | `src/wega/man/man5/inittab.5` | exact |
-| `usr/man/man5/menupath.5` | `src/wega/man/man5/menupath.5` | exact |
-| `usr/man/man5/mnttab.5` | `src/wega/man/man5/mnttab.5` | exact |
-| `usr/man/man5/mon.out.5` | `src/wega/man/man5/mon.out.5` | exact |
-| `usr/man/man5/motd.5` | `src/wega/man/man5/motd.5` | exact |
-| `usr/man/man5/passwd.5` | `src/wega/man/man5/passwd.5` | exact |
-| `usr/man/man5/profile.5` | `src/wega/man/man5/profile.5` | exact |
-| `usr/man/man5/remotelines.5` | `src/wega/man/man5/remotelines.5` | exact |
-| `usr/man/man5/sccsfile.5` | `src/wega/man/man5/sccsfile.5` | exact |
-| `usr/man/man5/spool.5` | `src/wega/man/man5/spool.5` | exact |
-| `usr/man/man5/strfile.5` | `src/wega/man/man5/strfile.5` | exact |
-| `usr/man/man5/tar.5` | `src/wega/man/man5/tar.5` | exact |
-| `usr/man/man5/termcap.5` | `src/wega/man/man5/termcap.5` | exact |
-| `usr/man/man5/ttytype.5` | `src/wega/man/man5/ttytype.5` | exact |
-| `usr/man/man5/types.5` | `src/wega/man/man5/types.5` | exact |
-| `usr/man/man5/utmp.5` | `src/wega/man/man5/utmp.5` | exact |
-| `usr/man/man5/whois.5` | `src/wega/man/man5/whois.5` | exact |
-| `usr/man/man5/zsc.5` | `src/wega/man/man5/zsc.5` | exact |
+| `usr/man/man5/a.out.5` | `src/zeus/man/man5/a.out.5` | exact |
+| `usr/man/man5/acct.5` | `src/zeus/man/man5/acct.5` | exact |
+| `usr/man/man5/acucap.5` | `src/zeus/man/man5/acucap.5` | exact |
+| `usr/man/man5/acutype.5` | `src/zeus/man/man5/acutype.5` | exact |
+| `usr/man/man5/ar.5` | `src/zeus/man/man5/ar.5` | exact |
+| `usr/man/man5/checklist.5` | `src/zeus/man/man5/checklist.5` | exact |
+| `usr/man/man5/core.5` | `src/zeus/man/man5/core.5` | exact |
+| `usr/man/man5/cpio.5` | `src/zeus/man/man5/cpio.5` | exact |
+| `usr/man/man5/cshrc.5` | `src/zeus/man/man5/cshrc.5` | exact |
+| `usr/man/man5/dir.5` | `src/zeus/man/man5/dir.5` | exact |
+| `usr/man/man5/dotmenu.5` | `src/zeus/man/man5/dotmenu.5` | exact |
+| `usr/man/man5/dump.5` | `src/zeus/man/man5/dump.5` | exact |
+| `usr/man/man5/environ.5` | `src/zeus/man/man5/environ.5` | exact |
+| `usr/man/man5/filsys.5` | `src/zeus/man/man5/filsys.5` | exact |
+| `usr/man/man5/group.5` | `src/zeus/man/man5/group.5` | exact |
+| `usr/man/man5/inittab.5` | `src/zeus/man/man5/inittab.5` | exact |
+| `usr/man/man5/menupath.5` | `src/zeus/man/man5/menupath.5` | exact |
+| `usr/man/man5/mnttab.5` | `src/zeus/man/man5/mnttab.5` | exact |
+| `usr/man/man5/mon.out.5` | `src/zeus/man/man5/mon.out.5` | exact |
+| `usr/man/man5/motd.5` | `src/zeus/man/man5/motd.5` | exact |
+| `usr/man/man5/passwd.5` | `src/zeus/man/man5/passwd.5` | exact |
+| `usr/man/man5/profile.5` | `src/zeus/man/man5/profile.5` | exact |
+| `usr/man/man5/remotelines.5` | `src/zeus/man/man5/remotelines.5` | exact |
+| `usr/man/man5/sccsfile.5` | `src/zeus/man/man5/sccsfile.5` | exact |
+| `usr/man/man5/spool.5` | `src/zeus/man/man5/spool.5` | exact |
+| `usr/man/man5/strfile.5` | `src/zeus/man/man5/strfile.5` | exact |
+| `usr/man/man5/tar.5` | `src/zeus/man/man5/tar.5` | exact |
+| `usr/man/man5/termcap.5` | `src/zeus/man/man5/termcap.5` | exact |
+| `usr/man/man5/ttytype.5` | `src/zeus/man/man5/ttytype.5` | exact |
+| `usr/man/man5/types.5` | `src/zeus/man/man5/types.5` | exact |
+| `usr/man/man5/utmp.5` | `src/zeus/man/man5/utmp.5` | exact |
+| `usr/man/man5/whois.5` | `src/zeus/man/man5/whois.5` | exact |
+| `usr/man/man5/zsc.5` | `src/zeus/man/man5/zsc.5` | exact |
 | `usr/man/man6/.contents` | - | todo |
-| `usr/man/man6/adventure.6` | `src/wega/man/man6/adventure.6` | exact |
-| `usr/man/man6/arithmetic.6` | `src/wega/man/man6/arithmetic.6` | exact |
-| `usr/man/man6/backgammon.6` | `src/wega/man/man6/backgammon.6` | exact |
-| `usr/man/man6/craps.6` | `src/wega/man/man6/craps.6` | exact |
-| `usr/man/man6/fortune.6` | `src/wega/man/man6/fortune.6` | exact |
-| `usr/man/man6/hangman.6` | `src/wega/man/man6/hangman.6` | exact |
-| `usr/man/man6/quiz.6` | `src/wega/man/man6/quiz.6` | exact |
-| `usr/man/man6/wump.6` | `src/wega/man/man6/wump.6` | exact |
+| `usr/man/man6/adventure.6` | `src/zeus/man/man6/adventure.6` | exact |
+| `usr/man/man6/arithmetic.6` | `src/zeus/man/man6/arithmetic.6` | exact |
+| `usr/man/man6/backgammon.6` | `src/zeus/man/man6/backgammon.6` | exact |
+| `usr/man/man6/craps.6` | `src/zeus/man/man6/craps.6` | exact |
+| `usr/man/man6/fortune.6` | `src/zeus/man/man6/fortune.6` | exact |
+| `usr/man/man6/hangman.6` | `src/zeus/man/man6/hangman.6` | exact |
+| `usr/man/man6/quiz.6` | `src/zeus/man/man6/quiz.6` | exact |
+| `usr/man/man6/wump.6` | `src/zeus/man/man6/wump.6` | exact |
 | `usr/man/man7/.contents` | - | todo |
-| `usr/man/man7/ascii.7` | `src/wega/man/man7/ascii.7` | exact |
-| `usr/man/man7/dmalias.7` | `src/wega/man/man7/dmalias.7` | exact |
-| `usr/man/man7/environ.7` | `src/wega/man/man7/environ.7` | exact |
-| `usr/man/man7/fcntl.7` | `src/wega/man/man7/fcntl.7` | exact |
-| `usr/man/man7/greek.7` | `src/wega/man/man7/greek.7` | exact |
-| `usr/man/man7/hier.7` | `src/wega/man/man7/hier.7` | exact |
-| `usr/man/man7/man.7` | `src/wega/man/man7/man.7` | exact |
-| `usr/man/man7/me.7` | `src/wega/man/man7/me.7` | exact |
-| `usr/man/man7/mm.7` | `src/wega/man/man7/mm.7` | exact |
-| `usr/man/man7/ms.7` | `src/wega/man/man7/ms.7` | exact |
-| `usr/man/man7/mv.7` | `src/wega/man/man7/mv.7` | exact |
-| `usr/man/man7/regexp.7` | `src/wega/man/man7/regexp.7` | exact |
-| `usr/man/man7/stat.7` | `src/wega/man/man7/stat.7` | exact |
-| `usr/man/man7/term.7` | `src/wega/man/man7/term.7` | exact |
-| `usr/man/man7/termlist.7` | `src/wega/man/man7/termlist.7` | exact |
-| `usr/man/man7/types.7` | `src/wega/man/man7/types.7` | exact |
+| `usr/man/man7/ascii.7` | `src/zeus/man/man7/ascii.7` | exact |
+| `usr/man/man7/dmalias.7` | `src/zeus/man/man7/dmalias.7` | exact |
+| `usr/man/man7/environ.7` | `src/zeus/man/man7/environ.7` | exact |
+| `usr/man/man7/fcntl.7` | `src/zeus/man/man7/fcntl.7` | exact |
+| `usr/man/man7/greek.7` | `src/zeus/man/man7/greek.7` | exact |
+| `usr/man/man7/hier.7` | `src/zeus/man/man7/hier.7` | exact |
+| `usr/man/man7/man.7` | `src/zeus/man/man7/man.7` | exact |
+| `usr/man/man7/me.7` | `src/zeus/man/man7/me.7` | exact |
+| `usr/man/man7/mm.7` | `src/zeus/man/man7/mm.7` | exact |
+| `usr/man/man7/ms.7` | `src/zeus/man/man7/ms.7` | exact |
+| `usr/man/man7/mv.7` | `src/zeus/man/man7/mv.7` | exact |
+| `usr/man/man7/regexp.7` | `src/zeus/man/man7/regexp.7` | exact |
+| `usr/man/man7/stat.7` | `src/zeus/man/man7/stat.7` | exact |
+| `usr/man/man7/term.7` | `src/zeus/man/man7/term.7` | exact |
+| `usr/man/man7/termlist.7` | `src/zeus/man/man7/termlist.7` | exact |
+| `usr/man/man7/types.7` | `src/zeus/man/man7/types.7` | exact |
 | `usr/man/manM/.contents` | - | todo |
-| `usr/man/manM/acct.M` | `src/wega/man/manM/acct.M` | exact |
-| `usr/man/manM/acctcms.M` | `src/wega/man/manM/acctcms.M` | exact |
-| `usr/man/manM/acctcom.M` | `src/wega/man/manM/acctcom.M` | exact |
-| `usr/man/manM/acctcon.M` | `src/wega/man/manM/acctcon.M` | exact |
-| `usr/man/manM/acctmerg.M` | `src/wega/man/manM/acctmerg.M` | exact |
-| `usr/man/manM/acctprc.M` | `src/wega/man/manM/acctprc.M` | exact |
-| `usr/man/manM/acctsh.M` | `src/wega/man/manM/acctsh.M` | exact |
-| `usr/man/manM/adduser.M` | `src/wega/man/manM/adduser.M` | exact |
-| `usr/man/manM/backend.M` | `src/wega/man/manM/backend.M` | exact |
-| `usr/man/manM/boot.M` | `src/wega/man/manM/boot.M` | exact |
-| `usr/man/manM/chmog.M` | `src/wega/man/manM/chmog.M` | exact |
-| `usr/man/manM/chown.M` | `src/wega/man/manM/chown.M` | exact |
-| `usr/man/manM/chroot.M` | `src/wega/man/manM/chroot.M` | exact |
-| `usr/man/manM/clri.M` | `src/wega/man/manM/clri.M` | exact |
+| `usr/man/manM/acct.M` | `src/zeus/man/manM/acct.M` | exact |
+| `usr/man/manM/acctcms.M` | `src/zeus/man/manM/acctcms.M` | exact |
+| `usr/man/manM/acctcom.M` | `src/zeus/man/manM/acctcom.M` | exact |
+| `usr/man/manM/acctcon.M` | `src/zeus/man/manM/acctcon.M` | exact |
+| `usr/man/manM/acctmerg.M` | `src/zeus/man/manM/acctmerg.M` | exact |
+| `usr/man/manM/acctprc.M` | `src/zeus/man/manM/acctprc.M` | exact |
+| `usr/man/manM/acctsh.M` | `src/zeus/man/manM/acctsh.M` | exact |
+| `usr/man/manM/adduser.M` | `src/zeus/man/manM/adduser.M` | exact |
+| `usr/man/manM/backend.M` | `src/zeus/man/manM/backend.M` | exact |
+| `usr/man/manM/boot.M` | `src/zeus/man/manM/boot.M` | exact |
+| `usr/man/manM/chmog.M` | `src/zeus/man/manM/chmog.M` | exact |
+| `usr/man/manM/chown.M` | `src/zeus/man/manM/chown.M` | exact |
+| `usr/man/manM/chroot.M` | `src/zeus/man/manM/chroot.M` | exact |
+| `usr/man/manM/clri.M` | `src/zeus/man/manM/clri.M` | exact |
 | `usr/man/manM/crash.M` | `src/zeus/man/manM/crash.M` | exact |
-| `usr/man/manM/cron.M` | `src/wega/man/manM/cron.M` | exact |
-| `usr/man/manM/date.M` | `src/wega/man/manM/date.M` | exact |
-| `usr/man/manM/datem.M` | `src/wega/man/manM/datem.M` | exact |
-| `usr/man/manM/dcheck.M` | `src/wega/man/manM/dcheck.M` | exact |
-| `usr/man/manM/devnm.M` | `src/wega/man/manM/devnm.M` | exact |
-| `usr/man/manM/df.M` | `src/wega/man/manM/df.M` | exact |
-| `usr/man/manM/down.M` | `src/wega/man/manM/down.M` | exact |
-| `usr/man/manM/dqueuer.M` | `src/wega/man/manM/dqueuer.M` | exact |
-| `usr/man/manM/dump.M` | `src/wega/man/manM/dump.M` | exact |
-| `usr/man/manM/ff.M` | `src/wega/man/manM/ff.M` | exact |
+| `usr/man/manM/cron.M` | `src/zeus/man/manM/cron.M` | exact |
+| `usr/man/manM/date.M` | `src/zeus/man/manM/date.M` | exact |
+| `usr/man/manM/datem.M` | `src/zeus/man/manM/datem.M` | exact |
+| `usr/man/manM/dcheck.M` | `src/zeus/man/manM/dcheck.M` | exact |
+| `usr/man/manM/devnm.M` | `src/zeus/man/manM/devnm.M` | exact |
+| `usr/man/manM/df.M` | `src/zeus/man/manM/df.M` | exact |
+| `usr/man/manM/down.M` | `src/zeus/man/manM/down.M` | exact |
+| `usr/man/manM/dqueuer.M` | `src/zeus/man/manM/dqueuer.M` | exact |
+| `usr/man/manM/dump.M` | `src/zeus/man/manM/dump.M` | exact |
+| `usr/man/manM/ff.M` | `src/zeus/man/manM/ff.M` | exact |
 | `usr/man/manM/frec.M` | `src/zeus/man/manM/frec.M` | exact |
-| `usr/man/manM/fsck.M` | `src/wega/man/manM/fsck.M` | exact |
-| `usr/man/manM/fsdb.M` | `src/wega/man/manM/fsdb.M` | exact |
-| `usr/man/manM/fwtmp.M` | `src/wega/man/manM/fwtmp.M` | exact |
-| `usr/man/manM/getty.M` | `src/wega/man/manM/getty.M` | exact |
-| `usr/man/manM/halt.M` | `src/wega/man/manM/halt.M` | exact |
-| `usr/man/manM/icheck.M` | `src/wega/man/manM/icheck.M` | exact |
+| `usr/man/manM/fsck.M` | `src/zeus/man/manM/fsck.M` | exact |
+| `usr/man/manM/fsdb.M` | `src/zeus/man/manM/fsdb.M` | exact |
+| `usr/man/manM/fwtmp.M` | `src/zeus/man/manM/fwtmp.M` | exact |
+| `usr/man/manM/getty.M` | `src/zeus/man/manM/getty.M` | exact |
+| `usr/man/manM/halt.M` | `src/zeus/man/manM/halt.M` | exact |
+| `usr/man/manM/icheck.M` | `src/zeus/man/manM/icheck.M` | exact |
 | `usr/man/manM/icpcntrl.M` | `src/zeus/man/manM/icpcntrl.M` | exact |
 | `usr/man/manM/icpload.M` | `src/zeus/man/manM/icpload.M` | exact |
-| `usr/man/manM/init.M` | `src/wega/man/manM/init.M` | exact |
-| `usr/man/manM/install.M` | `src/wega/man/manM/install.M` | exact |
-| `usr/man/manM/kdb.M` | `src/wega/man/manM/kdb.M` | exact |
-| `usr/man/manM/killall.M` | `src/wega/man/manM/killall.M` | exact |
-| `usr/man/manM/labelit.M` | `src/wega/man/manM/labelit.M` | exact |
-| `usr/man/manM/link.M` | `src/wega/man/manM/link.M` | exact |
-| `usr/man/manM/lp.M` | `src/wega/man/manM/lp.M` | exact |
-| `usr/man/manM/makekey.M` | `src/wega/man/manM/makekey.M` | exact |
+| `usr/man/manM/init.M` | `src/zeus/man/manM/init.M` | exact |
+| `usr/man/manM/install.M` | `src/zeus/man/manM/install.M` | exact |
+| `usr/man/manM/kdb.M` | `src/zeus/man/manM/kdb.M` | exact |
+| `usr/man/manM/killall.M` | `src/zeus/man/manM/killall.M` | exact |
+| `usr/man/manM/labelit.M` | `src/zeus/man/manM/labelit.M` | exact |
+| `usr/man/manM/link.M` | `src/zeus/man/manM/link.M` | exact |
+| `usr/man/manM/lp.M` | `src/zeus/man/manM/lp.M` | exact |
+| `usr/man/manM/makekey.M` | `src/zeus/man/manM/makekey.M` | exact |
 | `usr/man/manM/makenewfs.M` | `src/zeus/man/manM/makenewfs.M` | exact |
-| `usr/man/manM/makewhatis.M` | `src/wega/man/manM/makewhatis.M` | exact |
-| `usr/man/manM/mfs.M` | `src/wega/man/manM/mfs.M` | exact |
-| `usr/man/manM/mkfs.M` | `src/wega/man/manM/mkfs.M` | exact |
+| `usr/man/manM/makewhatis.M` | `src/zeus/man/manM/makewhatis.M` | exact |
+| `usr/man/manM/mfs.M` | `src/zeus/man/manM/mfs.M` | exact |
+| `usr/man/manM/mkfs.M` | `src/zeus/man/manM/mkfs.M` | exact |
 | `usr/man/manM/mkmt.M` | `src/zeus/man/manM/mkmt.M` | exact |
-| `usr/man/manM/mknod.M` | `src/wega/man/manM/mknod.M` | exact |
+| `usr/man/manM/mknod.M` | `src/zeus/man/manM/mknod.M` | exact |
 | `usr/man/manM/mktape.M` | `src/zeus/man/manM/mktape.M` | exact |
 | `usr/man/manM/model.M` | `src/zeus/man/manM/model.M` | exact |
-| `usr/man/manM/mount.M` | `src/wega/man/manM/mount.M` | exact |
-| `usr/man/manM/mvdir.M` | `src/wega/man/manM/mvdir.M` | exact |
-| `usr/man/manM/ncheck.M` | `src/wega/man/manM/ncheck.M` | exact |
+| `usr/man/manM/mount.M` | `src/zeus/man/manM/mount.M` | exact |
+| `usr/man/manM/mvdir.M` | `src/zeus/man/manM/mvdir.M` | exact |
+| `usr/man/manM/ncheck.M` | `src/zeus/man/manM/ncheck.M` | exact |
 | `usr/man/manM/package.M` | `src/zeus/man/manM/package.M` | exact |
-| `usr/man/manM/pstat.M` | `src/wega/man/manM/pstat.M` | exact |
-| `usr/man/manM/quot.M` | `src/wega/man/manM/quot.M` | exact |
-| `usr/man/manM/rc.M` | `src/wega/man/manM/rc.M` | exact |
+| `usr/man/manM/pstat.M` | `src/zeus/man/manM/pstat.M` | exact |
+| `usr/man/manM/quot.M` | `src/zeus/man/manM/quot.M` | exact |
+| `usr/man/manM/rc.M` | `src/zeus/man/manM/rc.M` | exact |
 | `usr/man/manM/reservrc.M` | `src/zeus/man/manM/reservrc.M` | exact |
-| `usr/man/manM/restor.M` | `src/wega/man/manM/restor.M` | exact |
-| `usr/man/manM/rmuser.M` | `src/wega/man/manM/rmuser.M` | exact |
-| `usr/man/manM/runacct.M` | `src/wega/man/manM/runacct.M` | exact |
-| `usr/man/manM/setlp.M` | `src/wega/man/manM/setlp.M` | exact |
-| `usr/man/manM/setmnt.M` | `src/wega/man/manM/setmnt.M` | exact |
-| `usr/man/manM/shut.M` | `src/wega/man/manM/shut.M` | exact |
-| `usr/man/manM/str.M` | `src/wega/man/manM/str.M` | exact |
-| `usr/man/manM/strprint.M` | `src/wega/man/manM/strprint.M` | exact |
-| `usr/man/manM/sync.M` | `src/wega/man/manM/sync.M` | exact |
-| `usr/man/manM/sysgen.M` | `src/wega/man/manM/sysgen.M` | exact |
-| `usr/man/manM/text.M` | `src/wega/man/manM/text.M` | exact |
-| `usr/man/manM/ttyconfig.M` | `src/wega/man/manM/ttyconfig.M` | exact |
-| `usr/man/manM/update.M` | `src/wega/man/manM/update.M` | exact |
-| `usr/man/manM/upkeep.M` | `src/wega/man/manM/upkeep.M` | exact |
-| `usr/man/manM/uuclean.M` | `src/wega/man/manM/uuclean.M` | exact |
-| `usr/man/manM/uusub.M` | `src/wega/man/manM/uusub.M` | exact |
+| `usr/man/manM/restor.M` | `src/zeus/man/manM/restor.M` | exact |
+| `usr/man/manM/rmuser.M` | `src/zeus/man/manM/rmuser.M` | exact |
+| `usr/man/manM/runacct.M` | `src/zeus/man/manM/runacct.M` | exact |
+| `usr/man/manM/setlp.M` | `src/zeus/man/manM/setlp.M` | exact |
+| `usr/man/manM/setmnt.M` | `src/zeus/man/manM/setmnt.M` | exact |
+| `usr/man/manM/shut.M` | `src/zeus/man/manM/shut.M` | exact |
+| `usr/man/manM/str.M` | `src/zeus/man/manM/str.M` | exact |
+| `usr/man/manM/strprint.M` | `src/zeus/man/manM/strprint.M` | exact |
+| `usr/man/manM/sync.M` | `src/zeus/man/manM/sync.M` | exact |
+| `usr/man/manM/sysgen.M` | `src/zeus/man/manM/sysgen.M` | exact |
+| `usr/man/manM/text.M` | `src/zeus/man/manM/text.M` | exact |
+| `usr/man/manM/ttyconfig.M` | `src/zeus/man/manM/ttyconfig.M` | exact |
+| `usr/man/manM/update.M` | `src/zeus/man/manM/update.M` | exact |
+| `usr/man/manM/upkeep.M` | `src/zeus/man/manM/upkeep.M` | exact |
+| `usr/man/manM/uuclean.M` | `src/zeus/man/manM/uuclean.M` | exact |
+| `usr/man/manM/uusub.M` | `src/zeus/man/manM/uusub.M` | exact |
 | `usr/man/manM/volcopy.M` | `src/zeus/man/manM/volcopy.M` | exact |
-| `usr/man/manM/wall.M` | `src/wega/man/manM/wall.M` | exact |
+| `usr/man/manM/wall.M` | `src/zeus/man/manM/wall.M` | exact |
 | `usr/man/manM/wbz.M` | `src/zeus/man/manM/wbz.M` | exact |
-| `usr/man/manM/xq.M` | `src/wega/man/manM/xq.M` | exact |
+| `usr/man/manM/xq.M` | `src/zeus/man/manM/xq.M` | exact |

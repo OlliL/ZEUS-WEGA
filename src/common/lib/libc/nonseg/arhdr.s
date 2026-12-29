@@ -1,4 +1,4 @@
-// arhdr.s: the magic and the member headers of /lib/libc.a of ZEUS 3.21, in the order of the archive (ar(5): name 14, date 4, uid,
+// arhdr.s: the magic and the member headers of /lib/libc.a of ZEUS 3.21 with its update, in the order of the archive (ar(5): name 14, date 4, uid,
 // gid, mode 2, size 4 bytes; no member of odd size, so no padding byte). ar takes these fields from the file it is given, so make
 // cannot reach them; mkar.sh joins them with the members.
 	.psec
@@ -232,7 +232,7 @@ _arhdr::
 	.byte	%00,%1b,%15,%3e,%90,%03,%00,%81,%a4,%00,%00,%00,%72
 // crypt.o
 	.byte	%63,%72,%79,%70,%74,%2e,%6f,%00,%00,%00,%00,%00,%00
-	.byte	%00,%1b,%f6,%c2,%53,%00,%00,%81,%b6,%00,%00,%0e,%94
+	.byte	%00,%1b,%15,%3c,%1d,%03,%00,%81,%a4,%00,%00,%17,%e2
 // malloc.o
 	.byte	%6d,%61,%6c,%6c,%6f,%63,%2e,%6f,%00,%00,%00,%00,%00
 	.byte	%00,%1b,%15,%3e,%c5,%03,%00,%81,%a4,%00,%00,%07,%0c
@@ -547,4 +547,4 @@ _arhdr::
 	.byte	%00,%1b,%15,%1f,%62,%03,%00,%81,%a4,%00,%00,%00,%96
 // Library.SC
 	.byte	%4c,%69,%62,%72,%61,%72,%79,%2e,%53,%43,%00,%00,%00
-	.byte	%00,%1b,%f6,%c4,%19,%00,%00,%81,%b4,%00,%00,%25,%10
+	.byte	%00,%1b,%89,%36,%76,%00,%00,%81,%b4,%00,%00,%23,%ec

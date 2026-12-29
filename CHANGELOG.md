@@ -7,6 +7,88 @@ What has changed from one release to the next, nothing else. The entries stand b
   all known faults are in the [issues](https://github.com/OlliL/ZEUS-WEGA/issues).
 - "(ZEUS only)" or "(WEGA only)": concerns the build for this system.
 
+## 3.21 update (2026-12-29)
+
+The corrections Zilog delivered for ZEUS 3.21 on a tape of their own, and the same for WEGA. The entries say what is different from 3.21; everything not named here is as in 3.21. Whoever installs the tape on a running ZEUS 3.21
+must make a new kernel with `sysgen` afterwards, the tape brings only its parts.
+
+### common: src/common, the sources of both systems
+
+#### common/cmd
+
+##### New Features
+
+- **cparse**, **scparse**: 5000 entries for arrays and structures (3.21: 950) and three times the room for the names of a source file (20000 bytes), so that larger sources compile; "dimension table overflow" comes much later.
+- **cpp**: up to 3000 names can be defined (3.21: 1000), with 32000 bytes for their texts (3.21: 16000).
+- (ZEUS only) **nroff**, **troff** `-me`: the package is complete. In 3.21 its parts in `/usr/lib/me` were missing, so section headings, footnotes, tables, formulas and the index did not work.
+- **sld**: up to 1024 members can be taken from archives in one link (3.21: 512).
+
+##### Changed Behaviour
+
+- **get**: the warning "Inex conflict" names `co25` and `co26` (3.21: `co12` and `co13`, the help texts of other messages); `help` has no text for them yet ([#764]).
+
+##### Fixed Bugs
+
+- **cc**, **scc**: a static `int`, `long` or pointer behind a static `char` no longer overlaps the variable in front of it ([#755]).
+- **cc**, **scc**: a string constant used as a condition is true (`if (p && "abc")`; 3.21: false; [#555]).
+- **cc**, **scc**: `f() >= 0` and `f() < 0` with an unsigned `f` call the function (3.21: the call was left out).
+- **delta**: without TZ the date of a delta is in the time zone of the system (3.21: always EST, 5 hours west of Greenwich).
+- **sld**: variables without a value that fill a segment to its last byte (two arrays of 32768 bytes) are spread over two segments; in 3.21 the program ended with a memory fault.
+
+##### Known Limitations
+
+- **cc**, **scc**: `t[n] = *p` with structures stops the compiler with "rbusy: register to be made busy not found on rslist" when `p` is a register variable; in rare cases `*q = *p++` does so too ([#760]). Declare `p` without `register`.
+- **cc**, **scc**: the compiler never ends when a structure has a union or enum member with the name of a structure declared behind it (`struct a { union { int q; } v; }; struct v { ... } v;`), as `v` in `<s.out.h>` ([#761]).
+  Give one of them another name.
+- **delta**, **get**: when the names of the files come from the standard input (`-`), an empty line ends the list: the files behind it are left out without a message ([#621]).
+- (ZEUS only) **get**, **prs**: without TZ they reckon with summer time even when the kernel is set to have none ([#763]). Set TZ.
+- (ZEUS only) **lp_nf**: the title page has no large letters, the title stands in repeated lines, as with text_nf ([#762]).
+
+#### common/lib
+
+##### New Features
+
+- **libc** `setkey`, `encrypt`: `setkey` is back, and `encrypt` has a second argument again: 0 encrypts, any other value decrypts. A program written for the `encrypt` of 3.21, with one argument, must be changed.
+
+##### Changed Behaviour
+
+- **libscreen** `getkey`: the key `h` comes back as itself; cursor left is only the backspace key (3.21: `h` too). vls and vnews still move with `h`.
+
+##### Fixed Bugs
+
+- **libc** `malloc` (segmented): a block that just fills the memory fetched for it no longer damages the list of the blocks; in 3.21 the program could end with a memory fault at a later `malloc`. Non-segmented programs still have the fault ([#815]).
+
+#### common/uts
+
+##### Fixed Bugs
+
+- **kernel**: a segmented program with separate code and data (`sld -i`) can be started while it is already running: its data now goes into its own memory. In 3.21 the data of the second start was read while the memory management
+  still had the segments of the program that started it.
+
+### zeus: src/zeus, the sources only ZEUS has
+
+#### zeus/uts
+
+##### Changed Behaviour
+
+- **kernel**, disk driver `md`: the drives are served in turn, one transfer at a time.
+
+##### Fixed Bugs
+
+- **kernel**, disk driver `md`: reading or writing on a drive that does not exist gives an error; in 3.21 it was reported as done ([#714]).
+
+##### Known Limitations
+
+- **kernel**, disk driver `md`: when the numbers of the drives have a gap (0 and 2), or after the message "md: unexpected intrpt", a transfer can wait until the next one for the same drive comes ([#766]).
+
+### wega: src/wega, the sources only WEGA has
+
+#### wega/man
+
+##### Changed Behaviour
+
+- **crypt**(3): describes `setkey` and the second argument of `encrypt` again.
+
 ## 3.21 (2026-12-29)
 
 Programs and libraries not named here do what they did in WEGA 3.1. The version lines inside the programs (`what`) and the copyright are those of ZEUS now.
@@ -392,6 +474,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#449]: https://github.com/OlliL/ZEUS-WEGA/issues/449
 [#513]: https://github.com/OlliL/ZEUS-WEGA/issues/513
 [#554]: https://github.com/OlliL/ZEUS-WEGA/issues/554
+[#555]: https://github.com/OlliL/ZEUS-WEGA/issues/555
 [#560]: https://github.com/OlliL/ZEUS-WEGA/issues/560
 [#562]: https://github.com/OlliL/ZEUS-WEGA/issues/562
 [#563]: https://github.com/OlliL/ZEUS-WEGA/issues/563
@@ -410,6 +493,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#678]: https://github.com/OlliL/ZEUS-WEGA/issues/678
 [#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
 [#682]: https://github.com/OlliL/ZEUS-WEGA/issues/682
+[#714]: https://github.com/OlliL/ZEUS-WEGA/issues/714
 [#727]: https://github.com/OlliL/ZEUS-WEGA/issues/727
 [#729]: https://github.com/OlliL/ZEUS-WEGA/issues/729
 [#730]: https://github.com/OlliL/ZEUS-WEGA/issues/730
@@ -421,3 +505,10 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#754]: https://github.com/OlliL/ZEUS-WEGA/issues/754
 [#755]: https://github.com/OlliL/ZEUS-WEGA/issues/755
 [#757]: https://github.com/OlliL/ZEUS-WEGA/issues/757
+[#760]: https://github.com/OlliL/ZEUS-WEGA/issues/760
+[#761]: https://github.com/OlliL/ZEUS-WEGA/issues/761
+[#762]: https://github.com/OlliL/ZEUS-WEGA/issues/762
+[#763]: https://github.com/OlliL/ZEUS-WEGA/issues/763
+[#764]: https://github.com/OlliL/ZEUS-WEGA/issues/764
+[#766]: https://github.com/OlliL/ZEUS-WEGA/issues/766
+[#815]: https://github.com/OlliL/ZEUS-WEGA/issues/815

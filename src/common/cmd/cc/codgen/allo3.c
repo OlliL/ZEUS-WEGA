@@ -4,7 +4,7 @@
 #include "mfile3"
 
 extern void rwprint();
-static char sccsid[] = "@(#)allo3.c\t1.2  8/28/84 - Zilog Inc";
+static char sccsid[] = "@(#)allo3.c\t1.3  11/28/84 - Zilog Inc";
 
 
 static int d2qfree();
@@ -25,8 +25,11 @@ rbusy(reg, type, sym, lv)
 	if (cls == RCVWORD || cls == RCVPAIR || cls == RCVFLOAT)
 		return;
 	for (n = rsuse; n; n = n->next)
-		if (n->cls == cls && n->reg == reg)
-			goto found;
+		if (n->cls == cls && n->reg == reg) {
+		found:
+			n->busy++;
+			return;
+		}
 	if (cls == RCWORD) {
 		if (reg & 1)			/* the long register that holds the word register */
 			l = reg - 1;
@@ -43,8 +46,6 @@ rbusy(reg, type, sym, lv)
 			}
 	}
 	cerror("rbusy: register to be made busy not found on rslist");
-found:
-	n->busy++;
 }
 
 /* ---- temporaries ------------------------------------------------------------------------------------ */

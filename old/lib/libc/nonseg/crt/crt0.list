@@ -35,6 +35,7 @@ grep	......1981 87wega3.2.	3.2	11/18/83 00:05:06	bin/grep
 hd	......1981 87wega3.2.	3.1	01/14/83 00:05:14	bin/hd
 kill	......1981 87wega3.2.			bin/kill
 ld	......1981 87wega3.2.	3.2	07/26/83 00:05:04	bin/ld
+ldvx	COPR. 1981 ZILOG INC.	3.21	05/26/84 00:05:06	bin/ld
 ln	......1981 87wega3.2.	3.2	07/26/83 00:05:04	bin/ln
 login	......1981 87wega3.2.	3.2	07/26/83 00:05:04	bin/login
 ls	......1981 87wega3.2.	3.1	02/23/83 00:05:05	bin/ls
@@ -266,6 +267,7 @@ plzcg	-			usr/bin/plzcg	zilog
 as	-			bin/as	zilog
 # segmented start-up code (scrt0.s.in): name, pad, revision, stamp, path, template, segment of _environ
 sld	......1981 87wega3.2.	3.2	10/27/83 00:05:16	bin/sld	scrt0	2
+sldvx	COPR. 1981 ZILOG INC.	3.21	08/07/84 00:05:19	bin/sld	scrt0	2
 ps	......1981 87wega3.2.	3.2	11/18/83 00:05:15	bin/ps	scrt0	0
 pstat	......1981 87wega3.2.	3.2	11/18/83 00:05:15	bin/pstat	scrt0	0
 xstr	COPR. 1981 87wega3.2.	3.1	11/01/82 00:05:05	usr/bin/xstr	stamp1

@@ -1,7 +1,7 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand: an open difference, an odd form, a guessed name, dead code). Which switch a function needs: old/OLDCC_SWITCHES_<VERSION>.md.",
- "compiler": "sccvz",
- "binary": "/lib/cparse (ZEUS 3.21)",
+ "compiler": "scc of the system (the update; only sym1.o needs it, the others are the same by sccvz)",
+ "binary": "/lib/cparse (ZEUS 3.21 UPDATE)",
  "comparison": "cmp of the build (checkall); addresses and sizes from the symbols of the unstripped build",
  "measured_at": "increment 210, 2026-12-22: cmp equal with ZEUS_ROOT/lib/cparse",
  "functions": {
@@ -527,7 +527,7 @@
      "group": "G-FRAME-OTHER"
     }
    ],
-   "note": "Odd form: case QUEST: { int a1, a2, a3; ... }, the three words are not used; the names are guesses.",
+   "note": "Odd form: case QUEST: { int a1, a2, a3; ... }, the three words are not used; the names are guesses. ZEUS 3.21 UPDATE: l->fn.csiz+1 is computed and not used in front of the loop over the members (odd form).",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-ODD-FORM"
@@ -1090,7 +1090,7 @@
    "orig": "0x82f4",
    "size_orig": 324,
    "status": "exact",
-   "note": "The name is a guess (new in ZEUS 3.21: the static without a value goes to the .bss).",
+   "note": "The name is a guess (new in ZEUS 3.21: the static without a value goes to the .bss). ZEUS 3.21 UPDATE: a second .even behind the variable whose al is set, which brings the place in the .bss back to the count (issue #755).",
    "symptoms": []
   },
   "efcode": {
@@ -1954,7 +1954,8 @@
      "verdict": "wega",
      "reason": "not in the base"
     }
-   ]
+   ],
+   "note": "ZEUS 3.21 UPDATE: also the tags of unions and enumerations are put into the .S file (3.21: structures only)."
   },
   "clearst": {
    "file": "sym1.c",

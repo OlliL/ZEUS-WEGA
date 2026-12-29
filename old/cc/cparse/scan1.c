@@ -1,7 +1,11 @@
 # include "mfile1"
 
 # include <ctype.h>
+#ifdef OLD_VX
+static char sccsid[] = "@(#)scan1.c\t1.4  9/5/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]scan1.c\t2.4  10/06/83 13:10:32 Copr. 1981 87wega3.2.";
+#endif
 
 	/* temporarily */
 
@@ -116,8 +120,15 @@ struct lxdope {
 
 struct lxdope *lxcp[CSSZ+1];
 
+#ifdef OLD_VX
+extern char *rderr;
+
+static char strbuf[800];	/* the bytes of a string constant (savestr) */
+static int strsize;	/* the number of bytes in strbuf */
+#else
 char strbuf[512] = "";	/* the bytes of a string constant (savestr) */
 int strsize = 0;	/* the number of bytes in strbuf */
+#endif
 
 
 int lxmatch;  /* character to be matched in char or string constant */
@@ -223,12 +234,19 @@ lxinit(){
 	while( *cp ) lxcp[*cp++ + 1] = &lxdope[3];
 
 	}
+#ifdef OLD_VX
+char *rderr = "stdin read\n";
+#endif
 
 sfinit(){ /* the first word of the .S file (rewritten by mainp1) */
 	long zero;
 
 	zero = 0;
+#ifdef OLD_VX
+	if( fwrite( (char *)&zero, 4, 1, sfile ) != 1 ) cerror( tmperr );
+#else
 	if( fwrite( (char *)&zero, 4, 1, sfile ) != 1 ) syserr( spath );
+#endif
 	}
 
 dimtinit(){ /* dimension table initialization */
@@ -256,7 +274,11 @@ lxtitle(){
 
 	for(;;){  /* might be several such lines in a row */
 		if( (c=getchar()) != '#' ){
+#ifdef OLD_VX
+			if( c != EOF && ungetc(c,stdin) == EOF ) cerror( rderr );
+#else
 			if( c != EOF && ungetc(c,stdin) == EOF ) syserr( "stdin" );
+#endif
 			return;
 			}
 
@@ -265,7 +287,11 @@ lxtitle(){
 		for( c=getchar(); isdigit(c); c=getchar() ){
 			val = val*10+ c - '0';
 			}
+#ifdef OLD_VX
+		if( ungetc( c, stdin ) == EOF ) cerror( rderr );
+#else
 		if( ungetc( c, stdin ) == EOF ) syserr( "stdin" );
+#endif
 		lineno = val;
 		lxget( ' ', LEXWS );
 		if( (c=getchar()) != '\n' ){
@@ -286,11 +312,23 @@ lxmore( c, m )  register c, m; {
 			*++cp = c;
 			}
 		}
+#ifdef OLD_VX
+	if( ungetc(c,stdin) == EOF ) cerror( rderr );
+#else
 	if( ungetc(c,stdin) == EOF ) syserr( "stdin" );
+#endif
 	*(lxgcp = cp+1) = '\0';
 	}
 
 savestr( ct, lab ){ /* a string constant: read it and keep it with its label in the list strhead */
+#ifdef OLD_VX
+	int i;
+
+	lxstr( ct );
+	fprintf( strfile, "INIT\t%o\t-%d\n", CHAR, lab );
+	for( i=0; i<strsize; ++i ) fprintf( strfile, "CHAR\t%x\n", strbuf[i] );
+	fprintf( strfile, "NIL\n" );
+#else
 	char *cp;
 
 	if( !strhead ){
@@ -308,6 +346,7 @@ savestr( ct, lab ){ /* a string constant: read it and keep it with its label in 
 	if( (strcur->s_str = (char *) malloc( strcur->s_len )) == 0 ) syserr( "malloc" );
 	strsize = 0;
 	for( cp = strcur->s_str; strsize < strcur->s_len; ++strsize ) *cp++ = strbuf[strsize];
+#endif
 	}
 
 lxstr(ct){
@@ -446,16 +485,28 @@ lxcom(){
 	}
 
 yylex(){
+#ifdef OLD_VX
+	int ovf;	/* the constant has more than 16 bits */
+#endif
 	for(;;){
 
 		register lxchar;
 		register struct lxdope *p;
 		register struct symtab *sp;
 
+#ifdef OLD_VX
+		ovf = 0;
+		lxchar = getchar();
+		switch( (p=lxcp[lxchar+1])->lxact ){
+
+		onechar:
+			if( ungetc( lxchar ,stdin) == EOF ) cerror( rderr );
+#else
 		switch( lxchar=getchar(), (p=lxcp[lxchar+1])->lxact ){
 
 		onechar:
 			if( ungetc( lxchar ,stdin) == EOF ) syserr( "stdin" );
+#endif
 
 		case A_1C:
 			/* eat up a single character, and return an opcode */
@@ -472,14 +523,22 @@ yylex(){
 			lxget( lxchar, LEXLET|LEXDIG );
 			if( (lxchar=lxres()) > 0 ) return( lxchar ); /* reserved word */
 			if( lxchar== 0 ) continue;
+#ifdef OLD_VX
+			sp = lookup( yytext, (stwart&(INSTRUCT|INUNION|FUNNYNAME))?SMOS:0, 1, 0 );
+#else
 			sp = (struct symtab *) lookup( yytext, (stwart&(INSTRUCT|INUNION|FUNNYNAME))?SMOS:0, 1, 0 );
+#endif
 			if( sp->sclass == TYPEDEF && !stwart ){
 				stwart = instruct;
 				yylval.nodep = mkty( sp->stype, sp->dimoff, sp->sizoff );
 				return( TYPE );
 				}
 			stwart = (stwart&SEENAME) ? instruct : 0;
+#ifdef OLD_VX
+			yylval.yylong = (long) sp;
+#else
 			yylval.intval = (int) sp;
+#endif
 			return( NAME );
 
 		case A_DIG:
@@ -508,7 +567,11 @@ yylex(){
 			hexlong:
 				/* criterion for longness for hex and octal constants is that it
 				   fit within 0177777 */
+#ifdef OLD_VX
+				if( (lastcon & ~0177777L) || ovf ) yylval.intval = 1;
+#else
 				if( lastcon & ~0177777L ) yylval.intval = 1;
+#endif
 				else yylval.intval = 0;
 
 				goto islong;
@@ -544,6 +607,9 @@ yylex(){
 					for( cp = yytext+1; *cp; ++cp ){
 						lastcon <<= 3;
 						lastcon += *cp - '0';
+#ifdef OLD_VX
+						if( (lastcon & ~0177777L) && *cp ) ovf = 1;
+#endif
 						}
 					goto hexlong;
 					}

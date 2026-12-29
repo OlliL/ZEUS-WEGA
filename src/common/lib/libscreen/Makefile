@@ -1,7 +1,7 @@
 # libscreen: /usr/lib/libscreen.a and /usr/lib/slibscreen.a (the "screen-oriented" interface over curses of vls and vnews,
 # nonsegmented and segmented). No source is known (System III, BSD, the web, the local backups): io.c, mesg.c, mvcursor.c
-# and scrn.c are written from the original members. Both libraries are made from the same sources (Library.SC 01/30/83) by
-# v1 (ccv1, sccv1 from OLDROOT) with -O; io.c needs the V7 stdio.h (src/head/oldv7: getchar). compare/libscreen/SYSIII.md.
+# and scrn.c are written from the original members. Both libraries are made from the same sources (the update of ZEUS 3.21, Library.SC 01/22/85) by
+# ccvw, sccvw with -O and the stdio.h of ZEUS (getchar; ZH). compare/libscreen/SYSIII.md.
 # Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
 #   make        libscreen.a slibscreen.a
@@ -18,8 +18,8 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1
-SCC = sccv1
+CC = ccvw
+SCC = sccvw
 CAS = casvw
 PREFIX = /
 CFLAGS = -O $(OLDH) $(SHIP)
@@ -27,7 +27,7 @@ CFLAGS = -O $(OLDH) $(SHIP)
 BUILDDIR =
 SHIP =
 MKAR = sh ../../mkar.sh
-OLDH = -I../../../../../../old/head/oldv7
+OLDH = -I../../../../../zeus/head
 OBJS = io.o mesg.o mvcursor.o scrn.o
 
 all: build/nonseg/libscreen.a build/seg/slibscreen.a

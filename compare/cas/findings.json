@@ -1,7 +1,7 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), note (by hand: an odd source form, a guessed name, dead code), symptoms (entries of host/SYMPTOMS.md).",
- "compiler": "sccvz (the scc of ZEUS 3.21: scparse with OLD_D12B, scodgen with OLD_D6Z), -O except parser.y and assemble.c; old/lib/slibc-v15.a",
- "binary": "/bin/cas (ZEUS 3.21)",
+ "compiler": "sccvz (the scc of ZEUS 3.21: scparse with OLD_D12B, scodgen with OLD_D6Z), -O except parser.y and assemble.c; the slibc.a of the libc",
+ "binary": "/bin/cas (ZEUS 3.21 UPDATE)",
  "comparison": "the program is byte-identical, checked by host/tools/checkall.sh",
  "functions": {
   "iputb": {

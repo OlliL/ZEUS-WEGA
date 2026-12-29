@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/stable.c\t1.1 07/31/84 11:51:50 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]stable.c\t1.1 03/24/83 15:49:32 - 87wega3.2";
+#endif
 
 /*
  * stable - the symbol table of the assembler

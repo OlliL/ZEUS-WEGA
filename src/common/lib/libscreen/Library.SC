@@ -1,4 +1,4 @@
-@[$] io.c	1.1  01/30/83 14:10:35 - Zilog Inc */
-@[$] mesg.c	1.1  01/30/83 14:11:15 - Zilog Inc */
-@[$] mvcursor.c	1.1  01/30/83 14:11:48 - Zilog Inc */
-@[$] scrn.c	1.2  01/30/83 14:13:09 - Zilog Inc */
+@[$] io.c	1.2  01/22/85 12:36:54 - Zilog Inc */
+@[$] mesg.c	1.1  01/22/85 12:38:05 - Zilog Inc */
+@[$] mvcursor.c	1.1  01/22/85 12:38:30 - Zilog Inc */
+@[$] scrn.c	1.2  01/22/85 12:39:33 - Zilog Inc */

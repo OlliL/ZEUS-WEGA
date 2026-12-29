@@ -1,5 +1,5 @@
 {
- "binary": "/bin/cc (ZEUS 3.21, driver.c 1.4; /bin/scc is the same file)",
+ "binary": "/bin/cc (ZEUS 3.21 UPDATE, driver.c 1.5; /bin/scc is the same file)",
  "compiler": "ccvw (ccvz, ccvl, ccv1 differ), ldvw, libc-v15",
  "functions": {
   "start": {

@@ -7,14 +7,14 @@
 # are an older version of the package; 4.4BSD's differ); the lines in front of the marker are those that stay in the WEGA files, the BSD
 # copyright is behind the marker (and so not in the stripped file). strip.sh is the strip.sed of BSD without the rule that deletes lines with \n@ (the WEGA
 # files have them) and with a line that leaves lines of the form ". \" alone (a comment line of local.me stays in the WEGA file).
-# revisions is the file of the WEGA root (BSD copies it as it is; its text is another).
+# revisions is the file of the WEGA root (BSD copies it as it is; its text is another); only WEGA has it. The macros of the update of
+# ZEUS 3.21 are those of WEGA byte for byte.
 #
 #   make install PREFIX=dir    install below dir/usr/lib/me (mode 664)
 
 SHELL = /bin/sh
 
 PREFIX = /
-# only WEGA has these macros: ZEUS installs nothing
 VARIANT = wega
 SRCS = acm.me chars.me deltext.me eqn.me float.me footnote.me index.me local.me null.me sh.me tbl.me thesis.me
 
@@ -27,8 +27,8 @@ stripped: strip.sh $(SRCS)
 	touch stripped
 
 install: all
-	if [ $(VARIANT) = wega ]; then sh ../../../mkdirs.sh $(PREFIX)/usr/lib/me ; fi
-	if [ $(VARIANT) = wega ]; then for i in $(SRCS) ; do cp strip/$$i $(PREFIX)/usr/lib/me/$$i ; chmod 664 $(PREFIX)/usr/lib/me/$$i ; done ; fi
+	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/me
+	for i in $(SRCS) ; do cp strip/$$i $(PREFIX)/usr/lib/me/$$i ; chmod 664 $(PREFIX)/usr/lib/me/$$i ; done
 	if [ $(VARIANT) = wega ]; then cp revisions $(PREFIX)/usr/lib/me/revisions ; chmod 664 $(PREFIX)/usr/lib/me/revisions ; fi
 
 clean:

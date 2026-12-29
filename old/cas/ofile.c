@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/ofile.c\t1.6  07/31/84 11:49:56 Copr. 1981 Zilog Inc";
+#else
 static char sccsid[] = "@[$]/as/as/ofile.c\t1.2 05/27/83 15:49:59 - 87wega3.2";
+#endif
 
 /*
  * ofile - the object file
@@ -18,17 +22,28 @@ extern char *calloc();
 extern unsigned char sgetb();
 extern int sgetw();
 
+#ifdef OLD_VX
+struct seekent *seektab;
+struct s_exec hdr;
+struct segt *segtab;
+int imoff;				/* size of header and segment table: where the image starts */
+#else
 int imoff;				/* size of header and segment table: where the image starts */
 char stabname[128];
 struct s_exec hdr;
 struct seekent *seektab;
+#endif
 struct {
 	long	v;
 	char	t;
 	char	s;
 	char	name[136];
 } nl;
+#ifdef OLD_VX
+char stabname[128];
+#else
 struct segt *segtab;
+#endif
 
 /* the header and the segment table from the sizes of the sections */
 ohdrinit()
@@ -259,11 +274,18 @@ unsigned char tag;
 	char sect;
 
 	p = stabname;
+#ifdef OLD_VX
+	*p = sgetb();
+	while (*p != 0) {
+		p++;
+		*p = sgetb();
+#else
 	for (;;) {
 		*p = sgetb();
 		if (*p == 0)
 			break;
 		p++;
+#endif
 	}
 	switch (tag) {
 	case 0x2a:
@@ -328,6 +350,9 @@ char *name;
 	register int n;
 	register unsigned len;
 	register unsigned i;
+#ifdef OLD_VX
+	register int j;
+#endif
 
 	nl.v = v;
 	nl.t = t;
@@ -339,7 +364,13 @@ char *name;
 		n = 1;
 		strncpy(nl.name, name, len);
 	} else {
+#ifdef OLD_VX
+		n = 1;
+		for (j = len, j -= 7; j > 0; j -= 14, n++)
+			;
+#else
 		n = (len - 7) / 14 + 2;
+#endif
 		nl.name[0] = (len + 1) | 0x80;
 		strncpy(nl.name + 1, name, len);
 	}
@@ -391,7 +422,11 @@ symadjust()
 	int sect, area;
 
 	for (i = 2; i < stoff; ) {
+#ifdef OLD_VX
+		sp = (struct sym *)(stable + i);
+#else
 		sp = (struct sym *)TABADDR(0x87000030L, i);
+#endif
 		if (sp->s_type == 1 && (sp->s_7 & 1) == 1) {
 			ip = itabp(sp->s_8);
 			area = ip->s_0 & 0xFF;

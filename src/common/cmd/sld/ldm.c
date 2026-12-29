@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]ldm.c\t3.10  08/07/84 21:27:09 - Zilog Inc";
+static char sccsid[] = "@[$]ldm.c\t3.11  01/21/85 11:03:38 - Zilog Inc";
 int np2new = -1;
 
 /* scan_m_opt: scan a -M option (memory layout) and fill the segment lists (0x3c16..0x410c of /bin/sld) */
@@ -339,7 +339,7 @@ int middle()
 			if (t8 != 0) {
 				t8 = (t8 + 1) & 0xfffe;
 				t4 = comsize + t8;
-				if (t4 > 0x10000L || flg == 0) {
+				if (t4 > 0xfffeL || flg == 0) {
 					if (nblk >= maxblk)
 						error(2, "pass one segment table overflow -- Try -Ap option");
 					comsize = 0;

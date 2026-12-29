@@ -3,6 +3,17 @@
  */
 #include "mfile3"
 
+#ifdef OLD_VX
+static char sccsid[] = "@(#)lcl3.c\t1.2  8/28/84 - Zilog Inc";
+char *swtmperr = "switch tmp cannot be put on rslist";	/* ZEUS 3.21 (the name is a guess) */
+
+
+#define SCONV	110
+
+#ifdef SEG
+static void chk();
+#endif
+#else
 static char sccsid[] = "@[$]lcl3.c\t2.4  10/06/83 10:39:09 Copr. 1981 87wega3.2.";
 
 #ifdef OLD_D3P
@@ -12,6 +23,7 @@ static char sccsid[] = "@[$]lcl3.c\t2.4  10/06/83 10:39:09 Copr. 1981 87wega3.2.
 #define SCONV	110
 
 static void chk();
+#endif
 
 #ifdef OLD_D2WS
 extern int d2wsw;
@@ -22,18 +34,32 @@ void
 gswitch(p)
 	register NODE *p;
 {
+#ifndef OLD_VX
 	register NODE *x, *y;
+#endif
 	register long n;
 	register int dlab, tab;
+#ifdef OLD_VX
+	register NODE *r, *l;
+	int reg, a6, save, t2, tlab, rb, ra, t, cnt;	/* ra: used by the nonsegmented version only */
+#else
 	NODE *r, *l;
 	int reg, a6, save, t2, ac, tlab, rb, ra, t, cnt;
+#endif
 
 	l = p->in.left;
 	r = p->in.right;
 	n = r->in.right->tn.lval;
 	tab = r->in.right->tn.rval;
 	dlab = -r->in.left->tn.lval;
+#ifdef OLD_VX
+	if (l->in.op == REG)
+		reg = l->tn.rval;
+	else
+		reg = l->in.left->tn.rval;
+#else
 	reg = (l->in.op == REG ? l : l->in.left)->tn.rval;
+#endif
 	if (l->in.op != SEARCH) {
 		mapnm(l->in.left);
 		delay(l);
@@ -46,7 +72,12 @@ gswitch(p)
 			if ((save = getreg(RCWORD, reg, RJAM, 0)) == -1)
 				cerror("switch tmp cannot be put on rslist");
 #else
+#ifdef OLD_VX
+			if ((save = getreg(RCWORD, reg, RJAM, 0)) == -1)
+				cerror(swtmperr);
+#else
 			save = reg;
+#endif
 #endif
 			reg = getreg(RCWORD, -1, RJAM, 0);
 			rmove(reg, save, SHORT);
@@ -57,7 +88,9 @@ gswitch(p)
 			a6 = reg & ~1;		/* the old scc: the target into the pair of the value (rr0 is no base) */
 		else
 #endif
+#ifndef OLD_VX
 		{
+#endif
 		a6 = getreg(RCPAIR, -1, RJAM, 0);
 		if (reg == a6 || (reg ^ 1) == a6 || a6 == 0) {
 			save = a6;
@@ -69,13 +102,19 @@ gswitch(p)
 			}
 			rfree(save, LONG);
 		}
+#ifndef OLD_VX
 		}
+#endif
 		printf("\trl\t%s,#2\n", rnames[reg]);
 		printf("\tldl\tr%s,L%d(%s)\n", rnames[a6], tab, rnames[reg]);
 		printf("\tjp\t@r%s\n", rnames[a6]);
+#ifdef OLD_VX
+	} else if (l->in.op == SEARCH) {
+#else
 		return;
 	}
 	if (l->in.op == SEARCH) {
+#endif
 		cnt = (int)l->in.right->tn.lval;
 		tlab = l->in.right->tn.rval;
 		a6 = getreg(RCPAIR, -1, RJAM, 0);
@@ -142,11 +181,18 @@ void
 gswitch(p)
 	register NODE *p;
 {
+#ifndef OLD_VX
 	register NODE *x, *y;
+#endif
 	register long n;
 	register int dlab, tab;
+#ifdef OLD_VX
+	register NODE *r, *l;
+	int reg, save, t2, tlab, rb, ra, t, cnt;
+#else
 	NODE *r, *l;
 	int reg, a6, save, t2, ac, tlab, rb, ra, t, cnt;
+#endif
 #if defined(OLD_D2T) || defined(OLD_D67S)
 	struct rs *tn;
 #endif
@@ -159,7 +205,14 @@ gswitch(p)
 	n = r->in.right->tn.lval;
 	tab = r->in.right->tn.rval;
 	dlab = -r->in.left->tn.lval;
+#ifdef OLD_VX
+	if (l->in.op == REG)
+		reg = l->tn.rval;
+	else
+		reg = l->in.left->tn.rval;
+#else
 	reg = (l->in.op == REG ? l : l->in.left)->tn.rval;
+#endif
 	if (l->in.op != SEARCH) {
 		mapnm(l->in.left);
 		delay(l);
@@ -167,7 +220,12 @@ gswitch(p)
 		printf("\tcp\t%s,#%ld\n", rnames[reg], n);
 		printf("\tjpr\tugt,L%d\n", dlab);
 		if (reg == 0) {
+#ifdef OLD_VX
+			if ((save = getreg(RCWORD, reg, RJAM, 0)) == -1)
+				cerror(swtmperr);
+#else
 			save = reg;
+#endif
 			reg = getreg(RCWORD, -1, RJAM, 0);
 			rmove(reg, save, SHORT);
 			rfree(save, SHORT);
@@ -178,13 +236,22 @@ gswitch(p)
 #ifdef OLD_D2WS
 		d2wsw = 0;
 #endif
+#ifdef OLD_VX
+	} else if (l->in.op == SEARCH) {
+#else
 		return;
 	}
 	if (l->in.op == SEARCH) {
+#endif
 	cnt = (int)l->in.right->tn.lval;
 	tlab = l->in.right->tn.rval;
 	if (reg == 0) {
+#ifdef OLD_VX
+			if ((t = getreg(RCWORD, reg, RJAM, 0)) == -1)
+				cerror(swtmperr);
+#else
 		t = reg;
+#endif
 		reg = getreg(RCWORD, -1, RJAM, 0);
 		rmove(reg, t, SHORT);
 		rfree(t, SHORT);
@@ -209,6 +276,10 @@ gswitch(p)
 		}
 		rfree(t, SHORT);
 	}
+#ifdef OLD_VX
+		rb = getreg(RCWORD, -1, RJAM, 0);
+		if (reg == rb || rb == 0) {
+#else
 	rb = getreg(RCWORD, -1, RJAM, 0);
 #ifdef OLD_D6R
 #define D6RBAD(r)	(reg == (r) || (r) <= 1)	/* v0: the count of cpir in neither half of rr0 */
@@ -216,9 +287,14 @@ gswitch(p)
 #define D6RBAD(r)	(reg == (r) || (r) == 0)
 #endif
 	if (D6RBAD(rb)) {
+#endif
 		t = rb;
 		rb = getreg(RCWORD, -1, RJAM, 0);
+#ifdef OLD_VX
+			if (reg == rb || rb == 0) {
+#else
 		if (D6RBAD(rb)) {
+#endif
 			t2 = rb;
 			rb = getreg(RCWORD, -1, RJAM, 0);
 			rfree(t2, SHORT);
@@ -248,6 +324,25 @@ gswitch(p)
 }
 #endif
 
+#ifdef OLD_VX
+#ifdef SEG
+/* PLUS(frame register, offset): the offset goes first and takes the pointer type, the register becomes an int */
+static void
+chk(p)
+	register NODE *p;
+{
+	register NODE *r;
+
+	r = p->in.left;
+	p->in.right->in.type = r->in.type;
+	p->in.left = p->in.right;
+	if (r->in.op != REG)
+		cerror("badly formed offset");
+	p->in.right = r;
+	r->in.type = INT;
+}
+#endif
+#else
 #ifdef SEG
 /* PLUS(frame register, offset): the offset goes first and takes the pointer type, the register becomes an int */
 static void
@@ -272,20 +367,35 @@ chk()
 	register int spare;
 }
 #endif
+#endif
 
 /* the node p after the conversions: names to addresses of their class, conversions of constants */
 NODE *
 clocal(p)
+#ifdef OLD_VX
+	register NODE *p;
+{
+	register int pf, lf;
+#else
 	NODE *p;
 {
 	register int o, pf, lf;
+#endif
 	register struct sym *s;
 	register NODE *r, *l, *q;
 	int x;
 
 	l = p->in.left;
 	r = p->in.right;
+#ifdef OLD_VX
+	x = 0;
+	switch (p->in.op) {
+	case OREG:
+		x++;
+		goto aut;
+#else
 	switch (o = p->in.op) {
+#endif
 	case NAME:
 		s = p->in.sname;
 		switch (s->sclass) {
@@ -319,25 +429,52 @@ clocal(p)
 					else
 						q->in.right->in.sname = fpsym1;
 				}
+#ifdef OLD_VX
+#ifdef SEG
 				chk(q);
+#endif
+#else
+				chk(q);
+#endif
 			}
 			break;
 		case AUTO:
+#ifdef OLD_VX
+		aut:
+			/* ZEUS 3.21: an OREG goes the same way (x: it keeps its sname) */
 			r = makeblock(REG, 0, 0, PTR|STRTY);
+			if (p->in.op == OREG)
+				r->tn.lval = p->tn.lval;
+			else
+#else
+			r = makeblock(REG, 0, 0, PTR|STRTY);
+#endif
 			r->tn.lval = s->soffset / SZCHAR;
 			r->tn.rval = FP;
 			p = member(makeblock(STREF, r, p, 0));
 			q = p->in.left;
 			if (q->in.op == PLUS) {
+#ifdef OLD_VX
+				if (q->in.right->in.op == ICON && x == 0)
+					q->in.right->in.sname = fpsym1;
+#ifdef SEG
+				chk(q);
+#endif
+#else
 				if (q->in.right->in.op == ICON)
 					q->in.right->in.sname = fpsym1;
 				chk(q);
+#endif
 			}
 			break;
 		case STATIC:
 		case LABEL:
 			if ((SFISGLOBAL(s->sflags)) == 1)
+#ifdef OLD_VX
+				return (NIL);	/* ZEUS 3.21: a null pointer (WEGA: no value) */
+#else
 				return;
+#endif
 			p->tn.lval = 0;
 			p->tn.rval = -s->soffset;
 			break;

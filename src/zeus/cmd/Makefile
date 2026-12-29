@@ -20,7 +20,7 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 VDEF = -DZEUS
 # the libc of the system and the start-up files, seen from here
 LIBC_SYS = ../../common/lib/libc/build/nonseg/libc.a
-SLIBC_SYS = ../../common/lib/libc/build/seg/slibc.a
+SLIBC_SYS = ../../../old/lib/slibc-v16.a
 SCCVZ = sccvz
 AS = as
 CRT = ../../common/lib/libc/nonseg/crt
@@ -106,7 +106,7 @@ wbz.o: wbz.c
 wbz: crt0-wbz.o wbz.o $(LIBC_SYS)
 	$(LD) -e start -o $@ crt0-wbz.o wbz.o $(LIBC_SYS)
 
-# volcopy: volcopy.c 1.9 of 08/22/84, System V with the tapes of Zilog; sccvz, the segmented libc of the system, the start-up file from its
+# volcopy: volcopy.c 1.9 of 08/22/84, System V with the tapes of Zilog; sccvz, the segmented libc of ZEUS 3.21 (slibc-v16), the start-up file from its
 # PLZ source. Not stripped in ZEUS 3.21: the names of the objects stand in the symbols
 volcopy.o: volcopy.c
 	$(SCCVZ) $(CFLAGS) -c $(INC) volcopy.c

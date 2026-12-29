@@ -1,6 +1,8 @@
-# cparse, scparse: pass 1 of cc and scc (PCC front end) of ZEUS 3.21 (increment 210; WEGA 3.1's: tag v3.1-wega), reconstructed
+# cparse, scparse: pass 1 of cc and scc (PCC front end) of ZEUS 3.21 UPDATE (increments 210, 286; WEGA 3.1's: tag v3.1-wega), reconstructed
 # from /lib/cparse and /lib/scparse. scparse is the same source with -DSEG, the objects in seg. Byte-identical as installed
-# (stripped). Both are segmented programs (E611, separate I and D): built by sccvz, linked with slibc-v15 (doprnt without -O).
+# (stripped). Both are segmented programs (E611, separate I and D). Of the update (increment 286): built by the compiler of the system,
+# the scc of the update itself (sym1.o: only its scodgen gives copysym; the other modules are the same by sccvz), linked with the slibc.a of
+# the libc; the commons (large tables) stand in segment 2, where sld puts them without a -Mb.
 #
 #   make             build/nonseg/cparse, build/seg/scparse
 #   make install PREFIX=dir
@@ -17,14 +19,14 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
-SCC = sccvz
+SCC = scc
 SLD = sldvw
-SLDFLAGS = -X -i -e start -z -Mt0 -Md1 -Mb1
+SLDFLAGS = -X -i -e start -z -Mt0 -Md1
 YACC = yacc
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../../../../old/lib/slibc-v15.a
+LIBC = ../../../../../lib/libc/build/seg/slibc.a
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =

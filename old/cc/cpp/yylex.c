@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid_yy[] = "@(#)yylex.c\t1.2  8/27/84 - Zilog Inc";
+#else
 static char sccsid_yy[] = "@[$]yylex.c\t1.1  10/13/82 19:13:59 Copr.1981 87wega3.2.";
+#endif
 #define isid(a)  ((fastab+COFF)[a]&IB)
 #define IB 1
 /*	#if '\377' < 0		it would be nice if this worked properly!!!!! */
@@ -72,9 +76,15 @@ tobinary(st, b) char *st; {
 		case '5': case '6': case '7': case '8': case '9': 
 			t = c-'0'; break;
 		case 'a': case 'b': case 'c': case 'd': case 'e': case 'f': 
+#ifdef OLD_VX
+			t = c-'a'+10; if (b>10) break;
+		case 'A': case 'B': case 'C': case 'D': case 'E': case 'F': 
+			t = c - 'A'+10; if (b>10) break;
+#else
 			t = c-'a'; if (b>10) break;
 		case 'A': case 'B': case 'C': case 'D': case 'E': case 'F': 
 			t = c - 'A'; if (b>10) break;
+#endif
 		default:
 			t = -1;
 			if ( c=='l' || c=='L') if (*s=='\0') break;

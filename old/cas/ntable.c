@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/ntable.c\t1.1 07/31/84 11:49:52 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]ntable.c\t1.1 03/24/83 11:52:32 - 87wega3.2";
+#endif
 
 /*
  * ntable - the name table of the assembler

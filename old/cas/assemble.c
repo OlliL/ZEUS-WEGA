@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/assemble.c\t1.2  07/31/84 11:47:50 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]assemble.c\t1.1 03/16/83 19:16:17 - 87wega3.2";
+#endif
 
 /*
  * assemble - assemble an instruction in pass 2
@@ -405,10 +409,18 @@ unsigned char cls;
 		nfreed++;
 		switch (cls) {
 		case 9:
+#ifdef OLD_VX
+			ops[i] = mknode1(0x13, ((long)(unsigned)v - pc) / 2);
+#else
 			ops[i] = mknode1(0x13, ((long)(unsigned)v - pc) >> 1);
+#endif
 			break;
 		case 11:
+#ifdef OLD_VX
+			ops[i] = mknode1(0x13, (pc - (long)(unsigned)v) / 2);
+#else
 			ops[i] = mknode1(0x13, (pc - (long)(unsigned)v) >> 1);
+#endif
 			break;
 		case 10:
 			ops[i] = mknode1(0x13, (long)(unsigned)v - pc);

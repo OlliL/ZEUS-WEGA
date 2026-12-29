@@ -32,7 +32,6 @@ getkey()
 		return('\r');
 	switch (c) {
 	case '\b':
-	case 'h':
 		return(LEFT);
 	case '\n':
 	case 'j':

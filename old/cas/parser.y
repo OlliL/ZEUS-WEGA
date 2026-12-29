@@ -1,5 +1,9 @@
 %{
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/parser.y\t1.5  07/31/84 11:50:42 Copr. 1981 Zilog Inc.";
+#else /* OLD_VX */
 static char sccsid[] = "@[$]/as/as/parser.y\t1.2 05/27/83 15:52:35 - 87wega3.2";
+#endif /* OLD_VX */
 
 /*
  * parser - the syntax analyser of cas (yacc grammar)
@@ -18,11 +22,19 @@ unsigned fpmode = 0;		/* its rounding and infinity mode */
 int nround = 0;			/* the modes seen so far */
 int ninf = 0;
 int nameflag = 0;		/* a name was read: it is put to the symbol file */
+#ifdef OLD_VX
+static char errmsg[80];
+
+int symmode;			/* how a name is looked up: 6 local, 0 global (not used) */
+struct lwalk lwalk;		/* the first word is never used */
+#define listp	lwalk.w_p	/* walks over a list of nodes */
+#else /* OLD_VX */
 char errmsg[80] = {0};
 
 extern struct lwalk lwalk;	/* pst.c */
 #define listp	lwalk.w_p	/* walks over a list of nodes */
 extern int symmode;		/* how a name is looked up: 6 local, 0 global (pst.c) */
+#endif /* OLD_VX */
 
 extern NODE *mknode1(), *mknode2(), *mknode6(), *mknode7(), *mkstring();
 extern NODE *dotval(), *opshort(), *opseg(), *opoff(), *opadd(), *opsub();
@@ -39,6 +51,89 @@ extern int stenter();
 	NODE	*np;
 }
 
+#ifdef OLD_VX
+%token COMPL 1
+%token DOT 4
+%token PLUS 5
+%token MINUS 6
+%token DIV 10
+%token MUL 11
+%token SHL 12
+%token SHR 13
+%token AND 14
+%token OR 15
+%token XOR 16
+%token LSEG 17
+%token RSEG 18
+%token BAR 19
+%token COLON 20
+%token DCOLON 21
+%token HASH 22
+%token AT 23
+%token SSEG 24
+%token OSEG 25
+%token LBRACE 26
+%token RBRACE 27
+%token LPAR 28
+%token RPAR 29
+%token NL 30
+%token COMMA 31
+%token EQ 32
+%token GASSIGN 33
+%token LASSIGN 34
+%token <i> SYMBOL 37
+%token <pp> COMM 38
+%token <pp> EXTERN 39
+%token <pp> EVEN 40
+%token <pp> ODD 41
+%token <pp> BYTE 42
+%token <pp> WORD 43
+%token <pp> LONG 44
+%token <pp> BLKB 45
+%token <pp> BLKW 46
+%token <pp> BLKL 47
+%token <pp> STABL 48
+%token <pp> STABN 49
+%token <pp> STABP 50
+%token <pp> STABR 51
+%token <pp> REG 52
+%token <pp> REGPAIR 53
+%token <pp> BREG 54
+%token <pp> COND 55
+%token <pp> NVI 56
+%token <pp> OPCODE 57
+%token <pp> FLAGS 59
+%token <pp> CTLREG 60
+%token <pp> REGQUAD 61
+%token <pp> FPREG 62
+%token <pp> TOK62 63
+%token <pp> TOK63 64
+%token <pp> TOK64 65
+%token <pp> TOK65 66
+%token <pp> TOK66 67
+%token <pp> TOK67 68
+%token <pp> TOK68 69
+%token <pp> TOK69 70
+%token <pp> TOK70 71
+%token <pp> TOK71 72
+%token <pp> TOK72 73
+%token <pp> FPFLAG 74
+%token <pp> FPMODE 75
+%token <pp> CODE 76
+%token <pp> DATA 77
+%token <pp> BSS 78
+%token <pp> SEG 79
+%token <pp> NONSEG 80
+%token <pp> JPR 81
+%token <pp> CALLR 82
+%token <pp> PSEC 83
+%token <pp> ADDR 84
+%token <pp> LINE 85
+%token <l> NUMBER 86
+%token <p> NEWNAME 87
+%token <p> NEWLOCAL 88
+%token <p> STRING 89
+#else /* OLD_VX */
 %token DOT 3
 %token PLUS 4
 %token MINUS 5
@@ -119,6 +214,7 @@ extern int stenter();
 %token <p> NEWNAME 86
 %token <p> NEWLOCAL 87
 %token <p> STRING 88
+#endif /* OLD_VX */
 
 %type <np> label name belem blist welem wlist lelem llist symref operand operands immop addrop indop idxop baseop bidxop regop expr sexpr bexpr externs commnames fpflags fpspec fpmodes term primary unary
 %type <pp> adrdir
@@ -370,6 +466,10 @@ flag	: FPFLAG	;
 
 idxop	: sexpr LPAR REG RPAR
 		{
+#ifdef OLD_VX
+		if ($3->p_n == 0)
+			error(2, "Cannot use r0 as an index register\n");
+#endif /* OLD_VX */
 		$$ = mknode2(0x61, $1, mknode1(1, (long)$3->p_n));
 		}
 	| sexpr LPAR error
@@ -383,6 +483,10 @@ idxop	: sexpr LPAR REG RPAR
 
 baseop	: REG LPAR HASH sexpr RPAR
 		{
+#ifdef OLD_VX
+		if ($1->p_n == 0)
+			error(2, "Cannot use r0 as a base register\n");
+#endif /* OLD_VX */
 		$$ = mknode2(0x63, mknode1(1, (long)$1->p_n), $4);
 		}
 	| REG LPAR error
@@ -399,6 +503,10 @@ baseop	: REG LPAR HASH sexpr RPAR
 		}
 	| REGPAIR LPAR HASH sexpr RPAR
 		{
+#ifdef OLD_VX
+		if ($1->p_n == 0)
+			error(2, "Cannot use rr0 as a base register\n");
+#endif /* OLD_VX */
 		$$ = mknode2(0x63, mknode1(1, (long)$1->p_n), $4);
 		}
 	| REGPAIR LPAR error
@@ -416,6 +524,12 @@ baseop	: REG LPAR HASH sexpr RPAR
 
 bidxop	: REG LPAR REG RPAR
 		{
+#ifdef OLD_VX
+		if ($1->p_n == 0)
+			error(2, "Cannot use r0 as a base register\n");
+		if ($3->p_n == 0)
+			error(2, "Cannot use r0 as an index register\n");
+#endif /* OLD_VX */
 		$$ = mknode2(0x64, mknode1(1, (long)$1->p_n), mknode1(1, (long)$3->p_n));
 		}
 	| REG LPAR REG error
@@ -424,6 +538,12 @@ bidxop	: REG LPAR REG RPAR
 		}
 	| REGPAIR LPAR REG RPAR
 		{
+#ifdef OLD_VX
+		if ($1->p_n == 0)
+			error(2, "Cannot use rr0 as a base register\n");
+		if ($3->p_n == 0)
+			error(2, "Cannot use r0 as an index register\n");
+#endif /* OLD_VX */
 		$$ = mknode2(0x64, mknode1(1, (long)$1->p_n), mknode1(1, (long)$3->p_n));
 		}
 	| REGPAIR LPAR REG error
@@ -442,18 +562,28 @@ immop	: HASH sexpr
 
 addrop	: sexpr
 		{
+#ifdef OLD_VX
+		$$ = mknode2(0x57, $1, 0L);
+#else /* OLD_VX */
 		$$ = mknode2(0x56, $1, 0L);
+#endif /* OLD_VX */
 		}	;
 
 indop	: AT REG
 		{
 		if ($2->p_n == 0)
 			error(2, "Cannot perform an indirection on r0\n");
+#ifndef OLD_VX
 		else
+#endif /* OLD_VX */
 			$$ = mknode2(0x60, mknode1(1, (long)$2->p_n), 0L);
 		}
 	| AT REGPAIR
 		{
+#ifdef OLD_VX
+		if ($2->p_n == 0)
+			error(2, "Cannot perform an indirection on rr0\n");
+#endif /* OLD_VX */
 		$$ = mknode2(0x60, mknode1(1, (long)$2->p_n), 0L);
 		}
 	| AT error
@@ -1072,7 +1202,9 @@ sexpr	: BAR expr BAR
 	| SSEG expr
 		{
 		$$ = opseg($2);
+#ifndef OLD_VX
 		shortaddr++;
+#endif /* OLD_VX */
 		}
 	| SSEG error
 		{
@@ -1081,7 +1213,9 @@ sexpr	: BAR expr BAR
 	| OSEG expr
 		{
 		$$ = opoff($2);
+#ifndef OLD_VX
 		shortaddr++;
+#endif /* OLD_VX */
 		}
 	| OSEG error
 		{
@@ -1182,6 +1316,16 @@ unary	: MINUS primary
 	| PLUS error
 		{
 		yyerror("Expecting numeric expression after unary plus");
+#ifdef OLD_VX
+		}
+	| COMPL primary
+		{
+		$$ = opcom($2);
+		}
+	| COMPL error
+		{
+		yyerror("Expecting numeric expression after ^C operator");
+#endif /* OLD_VX */
 		}
 	| primary	;
 
@@ -1291,7 +1435,11 @@ char *s;
 /* skip the rest of the line */
 synrecover()
 {
+#ifdef OLD_VX
+	while (yychar != 30)
+#else /* OLD_VX */
 	while (yychar != 29)
+#endif /* OLD_VX */
 		yychar = yylex();
 	yyerrflag = 0;
 	nfreed = nalloc;

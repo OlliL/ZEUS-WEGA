@@ -77,5 +77,5 @@ term:
 	| number
 		={$$= $1;}
 %%
-static char Sccsid[] = "@(#)cpy.y\t1.2  8/27/84 - Zilog Inc";
+static char Sccsid[] = "@[$]cpy.y\t1.3  02/11/85 12:08:14 Copr. 1981 Zilog Inc.";
 # include "yylex.c"

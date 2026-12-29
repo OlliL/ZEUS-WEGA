@@ -328,6 +328,20 @@ it; gopt in stage2 (it needs sldo). `../src/common` and `lib/` call them as ccvw
 sccvw, casvw, ldvw, sldvw. Measured 2026-12-22: the ten parts, stripped, byte-identical with those of WEGA 3.1; cat, ls, sort,
 stty, sum built with ccvw and sccvw, stripped, the bytes of cc and scc (unstripped only the name of the temporary object differs).
 
+### vx: the compiler of ZEUS 3.21 without its update as an old version
+
+ZEUS 3.21 UPDATE brings another compiler, cas and sld (increment 280). `ccvx`, `sccvx` (`-DOLD_VX`, `build/nonsegvx`, `build/segvx`) run cpp,
+cparse, scparse, codgen, scodgen, popt, spopt, cas, ld, sld, libc.a and slibc.a (libc-v26.a, slibc-v16.a) of `/lib/vx`, gopt of `/lib/vw`
+(3.21 changes only its strings); as programs `casvx`, `ldvx`, `sldvx`. The driver has only the paths, not the new options of the 3.21 driver.
+Made by `make vx` in `old/`, after `make vw`: the passes by ccvz and sccvz with libc-v15 and slibc-v15, ld by ccvm, sld by sccvw with the libc of vx.
+
+- One switch, `OLD_VX`, holds all that 3.21 has other than vw, in the passes, `mip/`, cpp, cas, ld, sld and `lib/libc`; no D numbers and no
+  matrix: there is one version, its source is known exactly, and the proof is `cmp` (owner 2026-12-27). Without it every file is what it was.
+- yacc knows no `#ifdef`: the grammars (`cparse/cgram1.y`, `cas/parser.y`) go through `/lib/cpp -P` first, in every version, for `OLD_VX` alone:
+  each line of its blocks names it (`#else /* OLD_VX */`), all other `#` lines are hidden from this cpp. The tokens of cas are one higher in 3.21: `TK()` in `cas/pstdata.h`.
+- Measured 2026-12-27: the passes, cpp, cas, ld, sld (stripped), libc.a and slibc.a byte-identical with those of ZEUS 3.21; a test program compiled
+  by ccvx and sccvx gives the objects of its cc and scc.
+
 ### The old scc of cas
 
 cas was built by an older scc; its parser and `assemble` without `-O`, the other modules with `-O`. The working compiler

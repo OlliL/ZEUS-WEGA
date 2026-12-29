@@ -1,6 +1,10 @@
 # include "mfile1"
 
+#ifdef OLD_VX
+static char sccsid[] = "@(#)xdefs1.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]xdefs1.c\t2.3  08/24/83 15:25:15 Copr. 1981 87wega3.2.";
+#endif
 
 /*	communication between lexical routines	*/
 
@@ -10,8 +14,10 @@ int	Fflag = 0;	/* -F: write the names of the source and of each function into a 
 int	reached = 1;	/* true if statement can be reached... */
 char	ftitle[100] = "";   	/* title of the file */
 int	lineno = 0;		/* line number of the input file */
+#ifndef OLD_VX
 struct strlist *strhead = 0;	/* the collected string constants */
 struct strlist *strcur = 0;
+#endif
 int	symcount = 1;	/* the number of the next symbol of the .S file */
 int	ftnno = 0;  /* "current" function number */
 int	ntabindx = 0;	/* the next free byte for the names of locals in ntab */
@@ -42,7 +48,11 @@ int	curclass,	  /* current storage class */
 
 OFFSZ	dimtab[ DIMTABSZ ];
 
+#ifdef OLD_VX
+long	paramstk[ PARAMSZ ];  /* used in the definition of function parameters */
+#else
 int	paramstk[ PARAMSZ ];  /* used in the definition of function parameters */
+#endif
 int	paramno;	  /* the number of parameters */
 OFFSZ	autooff,	/* the next unused automatic offset */
 	strucoff;	/*  the next structure offset position */
@@ -92,9 +102,15 @@ ccnames[] = { /* names of storage classes */
 
 char * scnames( c ) register c; {
 	/* return the name for storage class c */
+#ifdef OLD_VX
+	static char buf[12];
+	if( c&FIELD ){
+		if( sprintf( buf, "FIELD[%d]", c&FLDSIZ ) < 0 ) cerror( "sprintf in scnames\n" );
+#else
 	static char buf[12] = "";
 	if( c&FIELD ){
 		if( sprintf( buf, "FIELD[%d]", c&FLDSIZ ) < 0 ) syserr( "sprintf in scnames" );
+#endif
 		return( buf );
 		}
 	return( ccnames[c] );

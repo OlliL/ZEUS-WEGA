@@ -33,7 +33,7 @@ SLDFLAGS = -i -e start -z -Mt4 -Md5 -Mb5
 CRT0MODE =
 # the scrt0.o of the libc; empty in make shipped, which does not build the libc in its place
 LIBCRT0 = ../../../lib/libc/build/seg/scrt0.o
-SLIBC = ../../../../../old/lib/slibc-v15.a
+SLIBC = ../../../lib/libc/build/seg/slibc.a
 PREFIX = /
 STRIP = strip
 ALL_OBJS = ifile.o instr.o scanner.o main.o nodes.o parser.o pst.o subr.o symbols.o ssymtab.o table1.o table2.o locntr.o expr.o p2loop.o ofile.o gen.o assemble.o getops.o error.o pstab.o jpr.o jpr2.o optim.o listing.o

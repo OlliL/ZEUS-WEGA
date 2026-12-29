@@ -40,7 +40,7 @@ extern void stoarg();
 extern void store();
 extern void tcheck();
 extern void tinit();
-static char sccsid[] = "@(#)reader3.c\t1.2  8/28/84 - Zilog Inc";
+static char sccsid[] = "@(#)reader3.c\t1.3  11/28/84 - Zilog Inc";
 int fflag = 0;			/* option -F: Fortran, functions with ENTRY points (ZEUS 3.21; the name is a guess) */
 char funcname[10] = { 0 };	/* the name of an ENTRY (command N), written by fbegin (the name is a guess) */
 char *ferrmsg = "intermediate file format error";	/* (the name is a guess) */
@@ -1071,8 +1071,13 @@ cbranch(p, true, false)
 			case FGT:
 				break;
 			case UGE:
+				/* always true; the left side is still evaluated */
+				codgen(tcopy(p->in.left), FOREFF);
 				cbgen(0, true, 'I');	/* unconditional branch */
+				goto uncond;
 			case ULT:
+				codgen(tcopy(p->in.left), FOREFF);
+				goto uncond;
 			default:
 				goto uncond;
 			}
@@ -1127,7 +1132,8 @@ cbranch(p, true, false)
 		return;
 	case ICON:
 	icon:
-		if (p->tn.lval || p->in.sname) {
+		/* a static has no name but the label -rval */
+		if (p->tn.lval || p->in.sname || p->tn.rval < 0 && p->in.op == ICON) {
 			/* addresses of C objects are never 0 */
 			if (true >= 0)
 				cbgen(0, true, 'I');

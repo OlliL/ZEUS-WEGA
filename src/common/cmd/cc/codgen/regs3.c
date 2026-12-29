@@ -423,8 +423,7 @@ rnnullall()
 	for (i = R0; i <= R7; i++)
 		rnnull(i, 4);
 	for (i = R0; i <= R6; i += 2)
-		;
-	rnnull(i, 5);
+		rnnull(i, 5);
 }
 
 static void

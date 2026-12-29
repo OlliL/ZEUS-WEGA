@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/error.c\t1.2  07/31/84 11:48:08 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]error.c\t1.1 03/16/83 19:18:10 - 87wega3.2";
+#endif
 
 /*
  * error - the messages of the assembler
@@ -12,10 +16,18 @@ static char sccsid[] = "@[$]error.c\t1.1 03/16/83 19:18:10 - 87wega3.2";
 int lasterr = 0;			/* the line of the last error */
 
 error(n, msg)
+#ifdef OLD_VX
+unsigned n;
+#else
 int n;
+#endif
 char *msg;
 {
+#ifdef OLD_VX
+	switch (n) {
+#else
 	switch ((unsigned)n) {
+#endif
 	case 1:
 		fprintf(stderr, "Warning: line %d: ", curline);
 		fprintf(stderr, msg);

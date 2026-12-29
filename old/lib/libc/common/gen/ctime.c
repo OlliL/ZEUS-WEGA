@@ -50,6 +50,10 @@
  */
 
 #include <time.h>
+#ifdef OLD_VX
+#include <sys/types.h>
+#include <sys/timeb.h>
+#endif
 
 char	cbuf[26];
 int	dmsize[12] =
@@ -68,11 +72,44 @@ int	dmsize[12] =
 	31
 };
 
+#ifdef OLD_VX
+long timezone;
+#else
 long timezone	= 5*60*60;
+#endif
 char *tzname[] =
 {
 	"EST",
 	"EDT",
+#ifdef OLD_VX
+};
+/* ZEUS 3.21 (increment 210): without TZ, tzset takes the zone and its names from ftime: tz[hours west of Greenwich] */
+char *tz[24][2] = {
+	"GMT", "",
+	"", "",
+	"", "",
+	"", "",
+	"AST", "ADT",
+	"EST", "EDT",
+	"CST", "CDT",
+	"MST", "MDT",
+	"PST", "PDT",
+	"YST", "YDT",
+	"AST", "ADT",
+	"BST", "BDT",
+	"", "",
+	"", "",
+	"", "",
+	"", "",
+	"", "",
+	"", "",
+	"", "",
+	"", "",
+	"", "",
+	"", "",
+	"", "",
+	"", "",
+#endif
 };
 int	daylight = 1;	/* Allow daylight conversion */
 /*
@@ -268,6 +305,9 @@ tzset()
 	register char *p, *q;
 	register int n;
 	int sign;
+#ifdef OLD_VX
+	struct timeb tb;
+#endif
 	char *getenv();
 
 	if((p = getenv ("TZ")) && *p) {
@@ -290,4 +330,17 @@ tzset()
 			while(--n);
 		}
 	}
+#ifdef OLD_VX
+	else {
+		ftime(&tb);
+		/* the original: the index is not bounded, a zone east of Greenwich reads in front of tz (issue #586); the
+		   product is an int, 10 hours and more overflow (issue #632) */
+		timezone = tb.timezone * 60;
+		tzname[0] = tz[tb.timezone / 60][0];
+		tzname[1] = tz[tb.timezone / 60][1];
+		daylight = tb.dstflag;
+	}
 }
+#else
+}
+#endif

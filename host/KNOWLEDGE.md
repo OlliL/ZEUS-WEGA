@@ -513,11 +513,30 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   (`old/lib/oldslibc`, `slibc-v9.a`; README.md there).
 - Sources of the cut use the names of `host/tools/link_libc_seg.py` (module starts by module name, others `f<addr>`).
 
+## SCCS and the backends of the update of ZEUS 3.21 (increment 288)
+
+- get, delta, prs, val (05/84): sources as in 3.21 but `rdmod.c` 5.5, linked anew by ccvw with a libc of before 05/23/84: `libc-v27.a` (`old/lib/oldlibc84`: `_NFILE` 20 in data and filbuf, the gets of
+  libc-v22, for ZEUS a `tzset` without `daylight = tb.dstflag`) and `libPW-v3.a` (`old/lib/oldlibPW`). admin, rmchg keep a comobj.a by ccvm (`comobjm.t`).
+- `text_nf` is `backend.c` 2.8, older than the 2.10 of lp, lp_ban, text, by ccvw (its uninitialised statics lie in the data); `lp_nf` is a copy of it on the tape (issue #762), WEGA has its own.
+- The 12 files of -me are those of WEGA.
+
+## The compiler, cas and sld of the update of ZEUS 3.21 (increment 286)
+
+- cc, scc: only the SCCS line (driver.c 1.5). cas: only the slibc.a of the update (malloc). popt, spopt, gopt: as in 3.21.
+- cpp (02/11/85): 3000 names (1000), 32000 bytes of text (16000); separate I and D, installed with its symbols.
+- cparse, scparse: dimtab 5000 (950), ntab 20000 (6500), the commons in segment 2; `.even` behind a static of odd size (issue #755); unions and enumerations in the `.S` file as structures.
+  Compiled with the scc of the update: `copysym` (sym1.c) has `*q = **pp` in front of a call, and the scodgen of the update (table entries 122 to 124, 0x20 for 0x12) takes other registers behind it.
+- codgen, scodgen: a string as condition is true (issue #555); an unsigned value `>= 0`, `< 0` is evaluated; all long registers are forgotten (rnnullall).
+- sld: 1024 entries in the list of the members loaded (512); a segment of commons ends at 0xFFFE (0x10000). Built by sccvz with the slibc.a of the update.
+- New fault (issue #760): `t[n] = *p` of a structure with a register pointer `p` ends codgen with "rbusy: register to be made busy not found"; `src/common/cmd/sld/ld.c` and `old/sld/ld.c` have the form.
+- New fault (issue #761): `refid` calls itself for ever for a union or enum member with the name of a later structure tag (in 3.21 only for a structure member); `text/roffv7.d/t6.c` is hit.
+- vx (`old/`) stays the compiler of 3.21 without the update, with the faults named here.
+
 ## cparse of 3.21: the alignment of the .bss (issue #755)
 
 `bsscode` of cparse and scparse 3.21 counts one byte too many for every static `char` without a value: the next `int`, `long` or pointer behind a `char` (or an odd array of it) can stand
-at an odd address and overlaps the variable in front of it. WEGA 3.1 and the older versions do not. The sources of this tree that the shipped build hits have a filler `align[2]` under
-SHIPPED (csh/sh.set.c, make/files.c, queuer/xq.c, libPW/username.c, libz8000/disasm.c); symptom: a value that changes although nobody sets it, `.even` missing in front of a word of `cc -S`.
+at an odd address and overlaps the variable in front of it. WEGA 3.1 and the older versions do not. The cparse of the update does not either (286), and the fillers of
+265 in five sources are gone with it; it is still in vx. Symptom: a value that changes although nobody sets it, `.even` missing in front of a word of `cc -S`.
 
 ## codgen / scodgen (`/lib/codgen`, `/lib/scodgen`): reconstruction status
 
@@ -1627,6 +1646,22 @@ with the tools of the system; the other old versions take the parts of the syste
 make lib of `src` runs: old `make libc` (libc-v21, oldlibc, oldslibc), old `make vw`, common/lib (casvw), old `make librest` (oldlibPW
 and oldscreen take of common/lib). Measured 2026-12-22: the ten parts and the two libraries byte-identical with WEGA 3.1; checkall
 ALL OK with src/common on vw.
+
+## The tool chain of ZEUS 3.21 as an old version (vx, increment 282)
+
+`old/OLDCC.md`, "vx". `make lib` of `src` runs old `make vx` behind `make vw`. What takes vx: `src/zeus/cmd/BOOT0`, `cmd/standalone`, `uts`, `uts/boot`,
+`uts/conf`, `uts/dev`, `uts/fpe` (casvx, ldvx, sldvx for the cas, ld, sld of the system), and the programs that link crypt.o, the only member of the libc the
+update changes: login, passwd, newgrp, gpasswd, makekey (`LIBC_VX`, libc-v26) and su (libc-v26 for ZEUS only: it uses localtime, and the tzset of ZEUS is
+not that of WEGA). All others link the libc of the system still, whose other members the update leaves as they are; so does libc-v22 (gets), which has
+the ctime of the system it is built for. The segmented programs of 3.21 (ps, pstat, sld, ff, killall, crash, volcopy) take slibc-v16 for its malloc (ps for ZEUS only: it calls ctime).
+
+## The libraries of the update of ZEUS 3.21 (increment 284)
+
+- `crypt.o` is that of WEGA 3.1 (setkey and encrypt(block, edflag) are back), built 05/84 as the rest of libc, by ccvl and sccvl.
+- `malloc.o` (segmented, 11/84): the malloc.c of 3.21 by sccvz (sccvx the same): allocp, alloct, grown with the value 0 (`.data`), the grown arena ends at `alloct + n`, not one
+  unit before it, calloc with `unsigned size`. INSTALL puts it into slibc.a and leaves it in `/lib/malloc.o` (ZEUS only here).
+- The slibc.a on the tape still has the malloc of 3.21: `make tape` in `src/common/lib/libc` makes it (`build/seg/slibc-tape.a`, byte-identical).
+- libscreen: only `io.c` changed (`h` in getkey), compiled anew: `compare/libscreen`.
 
 ## oldlibc: libc versions and assembler sources of objects made by the old cc
 

@@ -222,7 +222,7 @@ def version_of(b, j, p, depth=0):
     r = b.recs[j]
     if j in b.mods:
         return r['tool']
-    if depth > 6 or not (r['tool'] in ('cas', 'casvw', 'as', 'sh') or (ms.COMPILERS.match(r['tool']) and '-c' in r['args'])):
+    if depth > 6 or not (r['tool'] in ('cas', 'casvw', 'casvx', 'as', 'sh') or (ms.COMPILERS.match(r['tool']) and '-c' in r['args'])):
         return None
     for q, hi in r['in'].items():
         src = b.source(q, hi, j)

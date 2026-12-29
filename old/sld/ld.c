@@ -4,7 +4,11 @@
 
 #include "ld.h"
 
+#ifdef OLD_VX
+static char sccsid[] = "@[$]ld.c\t3.10  08/07/84 21:22:02 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]ld.c\t3.8  10/27/83 12:16:07 - 87wega3.2";
+#endif
 int stksegn = -1;
 int cmpmode = 0;
 int mlhead = 0;
@@ -545,7 +549,14 @@ char *p;
 		chk_ranlib(rltab, rlcnt);
 		while (ranlib_scan())
 			;
+#ifdef OLD_VX
+		*libp = -1;
+		if (libp == (long *)&liblist[2044])
+			error(2, "internal error: liblist overrun");
+		libp++;
+#else
 		*libp++ = -1;
+#endif
 		break;
 	case 3:
 		error(0, "out of date (warning)");
@@ -564,7 +575,14 @@ long p;
 
 	dseek(&text, p, 0x1c);
 	if (text.size <= 0) {
+#ifdef OLD_VX
+		*libp = -1;
+		if (libp == (long *)&liblist[2044])
+			error(2, "internal error: liblist overrun");
+		libp++;
+#else
 		*libp++ = -1;
+#endif
 		return 0;
 	}
 	mget(&archdr, 0x1a);
@@ -573,7 +591,14 @@ long p;
 		magic = swap(magic);
 	if (magic == 0xe707 || magic == 0xe711 || magic == 0xe607 || magic == 0xe611) {
 		if (load1(1, p + 13)) {
+#ifdef OLD_VX
+			*libp = p;
+			if (libp == (long *)&liblist[2044])
+				error(2, "internal error: liblist overrun");
+			libp++;
+#else
 			*libp++ = p;
+#endif
 		}
 	}
 	return 1;
@@ -634,9 +659,13 @@ long c;
 	int saved;
 	char type;
 	char d;
+#ifdef OLD_VX
+	struct symbol **p2;
+#else
 	long u1;
 	struct symbol **p2;
 	long u2;
+#endif
 
 	readhdr(c, 1);
 	cnt = 0;
@@ -714,9 +743,13 @@ int k;
 	register int i;
 	register int z;
 	register unsigned r8;
+#ifdef OLD_VX
+	struct areas *q;
+#else
 	int u0;
 	struct areas *q;
 	int u1;
+#endif
 	int a;
 	int b;
 	int c;
@@ -732,7 +765,11 @@ int k;
 	areas[1].tsize = a;
 	areas[2].tsize = b;
 	areas[3].tsize = c;
+#ifdef OLD_VX
+	for (i = 0; i <= 4; i++) {
+#else
 	for (i = 0; i < 4; i++) {
+#endif
 		areas[i].tend = 0;
 		areas[i].tstart = 0;
 	}
@@ -882,8 +919,10 @@ int setupout()
 {
 	register int n;
 	register struct p2seg *p;
+#ifndef OLD_VX
 	long u1;
 	int u2;
+#endif
 	char arr[8192];
 	char hdr[24];
 
@@ -982,7 +1021,9 @@ char *acp;
 {
 	register char *cp;
 	register long *lp;
+#ifndef OLD_VX
 	int spare[2];	/* unused: the frame of the original has 4 more bytes */
+#endif
 
 	cp = acp;
 	if (getfile(cp) == 0) {
@@ -998,11 +1039,19 @@ char *acp;
 	} else {
 		lp = libp;
 		while (*lp != -1) {
+#ifdef OLD_VX
+			if (lp == (long *)&liblist[2044])
+				break;
+#endif
 			dseek(&text, *lp, 26);
 			mget(&archdr, 26);
 			load2(*lp + 13, (char *)&archdr);
 			lp++;
 		}
+#ifdef OLD_VX
+		if (lp == (long *)&liblist[2044])
+			error(2, "internal error: liblist overrun");
+#endif
 		lp++;
 		libp = lp;
 	}
@@ -1020,7 +1069,9 @@ char *b;
 	int n;
 	char c;
 	char d;
+#ifndef OLD_VX
 	int spare[5];	/* unused: the frame of the original has 10 more bytes */
+#endif
 
 	readhdr(a, 2);
 	mkfsym(b);
@@ -1119,7 +1170,9 @@ struct buf *q;
 struct buf *r;
 {
 	struct symbol *save;
+#ifndef OLD_VX
 	int spare[3];	/* unused: the frame of the original has 6 more bytes */
+#endif
 	int flag;
 	register int w13;
 	register int w12;
@@ -1384,6 +1437,9 @@ int an;
 
 	aloc = a;
 	k = an >> 1;
+#ifdef OLD_VX
+	if (k > 0)
+#endif
 	do {
 		put_int_buf(*aloc++, buf);
 	} while (--k);
@@ -1577,7 +1633,9 @@ int a;
 	register int x;
 	register struct local *p;
 	register struct local *e;
+#ifndef OLD_VX
 	int spare[5];	/* unused: the frame of the original has 10 more bytes */
+#endif
 
 	e = end;
 	k = (a >> 4) & 0x0fff;
@@ -1599,7 +1657,9 @@ int b;
 	int magic;
 	struct objhdr tmp;
 	struct fseg rec[512];
+#ifndef OLD_VX
 	int spare[3];	/* unused: the frame of the original has 6 more bytes (rec is 8198 bytes?) */
+#endif
 	register struct fseg *p;
 	register int n;
 	register int w;
@@ -1753,7 +1813,9 @@ flush(p)
 register struct buf *p;
 {
 	register int n;
+#ifndef OLD_VX
 	int spare;
+#endif
 
 	n = (char *)p->xnext - (char *)p->iobuf;
 	if (n > 0) {
@@ -1771,7 +1833,9 @@ char *a;
 	register int k;
 	register int t;
 	register char *p;
+#ifndef OLD_VX
 	char spare[8];
+#endif
 
 	p = a;
 	k = 12;
@@ -1790,8 +1854,10 @@ struct symbol *a;
 {
 	register char *s;
 	char c;
+#ifndef OLD_VX
 	int n;
 	int m;
+#endif
 
 	if (wflag)
 		return;

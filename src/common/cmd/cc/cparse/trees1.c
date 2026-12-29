@@ -1,6 +1,6 @@
 # include "mfile1"
 
-static char sccsid[] = "@(#)trees1.c\t1.2  8/28/84 - Zilog Inc";
+static char sccsid[] = "@(#)trees1.c\t1.3  9/24/84 - Zilog Inc";
 
 /*	some special actions, used in finding the type of nodes */
 # define NCVT 01
@@ -344,6 +344,7 @@ buildtree( o, l, r ) register NODE *l, *r; {
 				int j;
 				struct symtab *k;
 
+				l->fn.csiz+1;	/* odd: computed and not used (update 1.3) */
 				for( j = dimtab[l->fn.csiz+1]; k = (struct symtab *) dimtab[j]; ++j ){
 					cp1 = &ntab[k->sname];
 					cp2 = &ntab[i->sname];

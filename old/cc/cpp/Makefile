@@ -70,6 +70,21 @@ vwinstall: cpp
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
 	cp cpp $(PREFIX)/lib/vw/cpp
 
+# vx: the cpp of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, built by ccvz with libc-v15 as there; dir/lib/vx, after make vw
+VXINC = -I../$(SRCTOP)/zeus/head -I../$(SRCTOP)/common/head
+buildvx/cpp: FORCE
+	cp cpp.c cpy.y yylex.c buildvx
+	cd buildvx ; $(YACC) cpy.y ; mv y.tab.c cpy.c
+	cd buildvx ; ccvz -O -DOLD_VX -c $(VXINC) cpp.c
+	cd buildvx ; ccvz -O -DOLD_VX -c $(VXINC) cpy.c
+	cd buildvx ; ldvw -e start ../../../lib/libc/build/nonseg/crt0.o cpp.o cpy.o ../../../lib/libc-v15.a -o cpp
+
+vxinstall: buildvx/cpp
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vx
+	cp buildvx/cpp $(PREFIX)/lib/vx/cpp
+
+FORCE:
+
 install: cpp
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib
 	cp cpp $(PREFIX)/lib/cpp
@@ -78,8 +93,9 @@ install: cpp
 clean:
 	rm -f crt0.s cpy.c cpp cpp.o cpy.o crt0.o
 	rm -rf build
+	for f in cpp.c cpy.y cpy.c yylex.c y.tab.c cpp.o cpy.o cpp ; do rm -f buildvx/$$f ; done
 
-.PHONY: all install clean
+.PHONY: all install vxinstall clean
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a /lib/slibc.a:

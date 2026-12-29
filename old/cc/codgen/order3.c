@@ -6,10 +6,16 @@
 extern int argfreg;
 extern struct arg argl[];
 extern int crslab;
+#ifndef OLD_VX
 extern void mkrall();
+#endif
 extern int nargs;
 extern int ordflag;
+#ifdef OLD_VX
+static char sccsid[] = "@(#)order3.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]order3.c\t2.4  08/24/83 13:27:43 Copr. 1981 87wega3.2.";
+#endif
 int fltused = 0;
 
 #define FREE_	100
@@ -46,7 +52,11 @@ static void argplace();
 
 /* an assignment under an indirection: nothing to store, the check only */
 int
+#ifdef OLD_VX
+stoasg( p ) register NODE *p; {
+#else
 stoasg( p, o ) register NODE *p; int o; {
+#endif
 	/* should the assignment op p be stored,
 	   given that it lies as the right operand of o
 	   (or the left, if o==UNARY MUL) */
@@ -90,7 +100,11 @@ mkadrs(p)
 
 /* 0x49c0: is the register (rval of a REG node) unusable as the base of an address: r0, or class 1 in the high byte */
 int
+#ifdef OLD_VX
+notoff( r ) register int r; {
+#else
 notoff( t, r, off, cp ) int t; register int r; long off; char *cp; {
+#endif
 	/* is it legal to make an OREG or NAME entry which has an
 	/* offset of off, (from a register of r), if the
 	/* resulting thing had type t; WEGA: not with r0 as the base */
@@ -102,8 +116,13 @@ void
 sucomp(p)
 	register NODE *p;
 {
+#ifdef OLD_VX
+	register int o, ty, sul, sur, nr, fl;
+	int fr, nf, t;
+#else
 	register int o, ty, sul, sur, nr;
 	int fl, fr, nf, t;
+#endif
 
 	o = p->in.op;
 	ty = optype(o);
@@ -206,6 +225,7 @@ sucomp(p)
 			p->in.fsu = max(nf + nf, max(max(fl, nf + fr), max(fr, nf + fl)));
 		}
 	}
+#ifndef OLD_VX
 }
 
 /* make sure the use of p gets done with register r: simulates offstar */
@@ -228,6 +248,7 @@ mkrall( p, r ) register NODE *p; register int r; {
 		p = p->in.left;
 		}
 	rallo( p, r );
+#endif
 	}
 
 /* register preferences for the subtrees */
@@ -388,8 +409,13 @@ orderadd(p)
 
 	n = 0;
 	if (p->in.op == PLUS || p->in.op == MINUS) {
+#ifdef OLD_VX
+		if (p->in.left->in.su >= fregs || p->in.left->in.fsu >= ffregs) {
+			if (p->in.right->in.su >= fregs || p->in.right->in.fsu >= ffregs) {
+#else
 		if (p->in.left->in.op == CALL || p->in.left->in.op == UNARY CALL) {
 			if (p->in.right->in.op == CALL || p->in.right->in.op == UNARY CALL) {
+#endif
 				order(p->in.right, INTEMP);
 				n++;
 				order(p->in.left, INAREG|INTAREG);
@@ -423,8 +449,13 @@ void
 offstar(p)
 	register NODE *p;
 {
+#ifdef OLD_VX
+	register int spare;
+	register NODE *l;
+#else
 	register NODE *l;
 	register int spare;
+#endif
 
 	if (p->in.op == UNARY MUL) {
 		l = p->in.left;
@@ -465,7 +496,9 @@ void
 offstar(p)
 	register NODE *p;
 {
+#ifndef OLD_VX
 	register NODE *l;		/* not used here: the declarations are those of the segmented version */
+#endif
 	register NODE *star;
 	register int save;
 
@@ -821,7 +854,11 @@ static NODE *
 argscan(p)
 	register NODE *p;
 {
+#ifdef OLD_VX
+	register NODE *rest;
+#else
 	register NODE *rest, *q;
+#endif
 
 	rest = p;
 	if (p->in.op == CM) {
@@ -869,20 +906,40 @@ argscan(p)
 def:
 	argstop = 1;
 	argreg = R1;
+#ifdef OLD_VX
+	goto retp;
+#endif
 retp:
 	return p;
+#ifdef OLD_VX
+stop:
+	argstop = 1;
+	goto retp;
+sw:
+	switch (argsize(p)) {
+	case 2:
+#else
 c2:
+#endif
 	if (--argreg & 1)
 		argreg--;
 	if (argreg < R2)
 		goto def;
+#ifdef OLD_VX
+	case 1:
+#else
 c1:
+#endif
 	argl[nargs].reg = argreg;
 	argl[nargs].node = p;
 	nargs++;
 	argl[nargs].node = 0;
 	argreg--;
 	goto ret;
+#ifdef OLD_VX
+	case 4:
+		if (argreg == R7) {
+#else
 stop:
 	argstop = 1;
 	goto retp;
@@ -891,21 +948,31 @@ sw:
 	case 4:
 		if (argreg != R7)
 			goto def;
+#endif
 		argl[nargs].reg = argreg - 3;
 		argl[nargs].node = p;
 		nargs++;
 		argl[nargs].node = 0;
 		argreg -= 4;
 		goto ret;
+#ifdef OLD_VX
+		}
+#else
 	case 1:
 		goto c1;
 	case 2:
 		goto c2;
 	default:
+#endif
 		argstop = 1;
 		argreg = R1;
 		goto retp;
 	}
+#ifdef OLD_VX
+	argstop = 1;
+	argreg = R1;
+	return p;
+#endif
 }
 
 /* the largest need first */
@@ -923,7 +990,12 @@ argsort()
 #endif
 	for (ai = argl; ai->node; ai++)
 		for (aj = ai + 1; aj->node; aj++)
+#ifdef OLD_VX
+			if (ARGSU(ai->node) < ARGSU(aj->node) ||
+			    ARGSU(ai->node) == ARGSU(aj->node) && ai->node->in.fsu < aj->node->in.fsu) {
+#else
 			if (ARGSU(ai->node) < ARGSU(aj->node)) {
+#endif
 				r = aj->reg;
 				n = aj->node;
 				aj->reg = ai->reg;
@@ -1117,7 +1189,11 @@ argplace()
 		}
 		nleft -= argsize(q);
 		regs = 3;
+#ifdef OLD_VX
+		cnt[argl[nargs].reg / 2]++;
+#else
 		++cnt[argl[nargs].reg / 2];
+#endif
 		for (i = 1; i < 4; i++)
 			if (cnt[i])
 				regs--;

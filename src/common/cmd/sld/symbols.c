@@ -4,10 +4,8 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]symbols.c\t3.5  08/07/84 21:31:39 - Zilog Inc";
-struct fsym fsym = {{0, 0, 0, 0, 0, 0, 0, 0}, 0, 0};
-int unused15d8 = 0;
-unsigned rlsize = 0;
+static char sccsid[] = "@[$]symbols.c\t3.5  08/30/84 09:18:13 - Zilog Inc";
+static struct fsym fsym;
 
 /* read_entry_hdr: read the header of an entry of the symbol table (0x6684..0x6800 of /bin/sld) */
 read_entry_hdr()
@@ -481,3 +479,6 @@ unsigned x;
 		return p2tab + x;
 	error(2, "Pass 2 segment table overflow");
 }
+
+int unused15d8 = 0;
+unsigned rlsize = 0;

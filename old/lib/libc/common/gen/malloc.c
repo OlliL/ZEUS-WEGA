@@ -18,10 +18,12 @@
  *	in units of BLOCK bytes (at most 32 blocks per call); when it cannot
  *	grow, a new segment is made.
  */
+#ifndef OLD_VX
 #ifndef SEG
 static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:32:30 - Zilog Inc";
 #else
 static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:36:52 - Zilog Inc";
+#endif
 #endif
 
 #ifndef SEG
@@ -113,6 +115,9 @@ register unsigned nbytes;
 		p = q;
 		q = clearbusy(p->ptr);
 	} while(p != allocp);
+#ifdef OLD_VX
+	temp = ((long)(nw - (alloct - last) + first)*WORD + BLOCK-1)/BLOCK;
+#else
 #if defined(SHIPPED) && !defined(SEG)
 	/* another user of the break (sbrk of libPW xalloc) left a gap behind alloct: the new memory is not
 	   added to the top block but noted as on the first growth (the gap stays a busy block) */
@@ -122,6 +127,7 @@ register unsigned nbytes;
 	}
 #endif
 	temp =((long)(nw - (alloct - last) + first)*WORD + BLOCK-1)/BLOCK;
+#endif
 	if(temp > maxblocks)
 		return(NULL);
 #ifndef SEG
@@ -260,7 +266,15 @@ unsigned nbytes;
 char *
 calloc(num, size)
 unsigned num;
+#ifdef OLD_VX
+#ifndef SEG
+unsigned size;
+#else
+int size;		/* ZEUS 3.21: unsigned in libc.a only */
+#endif
+#else
 int size;
+#endif
 {
 #ifndef SEG
 	register int *q;
@@ -270,7 +284,11 @@ int size;
 	register m;
 	register char *mp;
 #ifdef SEG
+#ifdef OLD_VX
+	long spare;		/* unused: the frame of the original is 4 bytes larger (cause not found; WEGA 3.1: 2, an int) */
+#else
 	int spare;		/* unused: the frame of the original is 2 bytes larger (cause not found) */
+#endif
 #endif
 	char *malloc();
 

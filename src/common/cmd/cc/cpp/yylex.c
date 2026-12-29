@@ -1,4 +1,4 @@
-static char sccsid_yy[] = "@(#)yylex.c\t1.2  8/27/84 - Zilog Inc";
+static char sccsid_yy[] = "@[$]yylex.c\t1.3  02/11/85 12:08:18 Copr. 1981 Zilog Inc.";
 #define isid(a)  ((fastab+COFF)[a]&IB)
 #define IB 1
 /*	#if '\377' < 0		it would be nice if this worked properly!!!!! */

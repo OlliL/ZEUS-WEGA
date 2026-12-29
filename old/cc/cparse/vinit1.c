@@ -1,6 +1,10 @@
 # include "mfile1"
 
+#ifdef OLD_VX
+static char sccsid[] = "@(#)vinit1.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]vinit1.c\t2.3  10/06/83 13:13:44 Copr. 1981 87wega3.2.";
+#endif
 
 extern int regflag;	/* the flag at 0x1aa0 (char and short register variables get a word on the stack; name is a guess) */
 OFFSZ upoff();
@@ -19,11 +23,13 @@ int ilocctr = 0;  /* location counter for current initialization */
 
 	/* the string literals that are kept until the end of the function (putstrs) */
 
+#ifndef OLD_VX
 resetmem( p ) char *p; { /* give the memory of getmem back (name is a guess) */
 	brk( p );
 	memcur = memtop = p;
 	--memtop;
 	}
+#endif
 
 beginit( curid ) struct symtab *curid; {
 	/* beginning of initilization; set location ctr and set type */
@@ -52,8 +58,14 @@ beginit( curid ) struct symtab *curid; {
 		ilocctr = ISARY(p->stype)?ADATA:DATA;
 		locctr( ilocctr );
 		defalign( talign( p->stype, p->sizoff ) );
+#ifdef OLD_VX
+		sz = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR;
+		if( sz > 0xfffe )
+			uerror2( "size of %s too large", &ntab[p->sname] );
+#else
 		if( (sz = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR) > 0xfffe )
 			uerror( "size of %s too large", &ntab[p->sname] );
+#endif
 		else if( sectfull( 1, sz ) ) newsect( 1 );
 		lineid();
 		defnam( p );
@@ -155,7 +167,11 @@ getstr(){ /* decide if the string is external or an initializer, and get the con
 		strflg = 0;
 		savestr( 0, l ); /* get the contents */
 #ifndef OLD_D12
+#ifdef OLD_VX
+		if( curloc == STRNG && iclass != STATIC ) putstrs();
+#else
 		if( curloc == STRNG && strhead && iclass != STATIC ) putstrs();
+#endif
 #endif
 		locctr( oloc );
 		p = buildtree( STRING, NIL, NIL );
@@ -170,9 +186,33 @@ putbyte( v ){ /* simulate byte v appearing in a list of integer values */
 	tfree( p );
 	gotscal();
 	}
+#ifdef OLD_VX
+static char wordbuf[10];	/* a word of the file of the strings */
+
+char *getword(){ /* the next word of the file of the strings (name is a guess) */
+	if( fscanf( strfile, "%s", wordbuf ) == EOF ) wordbuf[0] = 0;
+	getc( strfile );
+	return( wordbuf );
+	}
+#endif
 
 putstrs(){ /* the string literals of the function into the .D file (name is a guess) */
 	char *s;
+#ifdef OLD_VX
+	int n, i, c;
+	long end;
+	char *p;
+
+	end = ftell( strfile );
+	fseek( strfile, 0L, 0 );
+	while( ftell( strfile ) < end ){
+		if( strcmp( s = getword(), "INIT" ) ) cerror( "bad temporary string file format: need INIT" );
+		fscanf( strfile, "%*o %d", &n );
+		n = -n;
+		fprintf( dfile, "L%d:\n", n );
+		i = 0;
+		while( !strcmp( s = getword(), "CHAR" ) ){
+#else
 	int i;
 
 #ifdef OLD_D12
@@ -184,11 +224,24 @@ putstrs(){ /* the string literals of the function into the .D file (name is a gu
 		s = strcur->s_str;
 		i = 0;
 		do {
+#endif
 			if( i%8 == 0 ){
 				if( i ) fprintf( dfile, "\n" );
 				fprintf( dfile, "\t.byte\t" );
 				}
 			else fprintf( dfile, "," );
+#ifdef OLD_VX
+			fscanf( strfile, "%x", &c );
+			fprintf( dfile, "%%%x", c & 0377 );
+			++i;
+			}
+		if( strcmp( s, "NIL" ) ) cerror( "bad temporary string file format: need NIL" );
+		fprintf( dfile, "\n" );
+		}
+	fprintf( dfile, "    .even\n" );
+	if( ftell( strfile ) > end ) cerror( "error in temporary strings file: file too long" );
+	fseek( strfile, 0L, 0 );
+#else
 			fprintf( dfile, "%%%x", *s & 0377 );
 			++i;
 #ifdef OLD_D83
@@ -203,6 +256,7 @@ putstrs(){ /* the string literals of the function into the .D file (name is a gu
 	fprintf( dfile, "    .even\n" );
 	strcur = 0;
 	strhead = 0;
+#endif
 	}
 
 endinit(){
@@ -216,7 +270,11 @@ endinit(){
 	case EXTERN:
 	case REGISTER:
 #ifndef OLD_D12
+#ifdef OLD_VX
+		putstrs();
+#else
 		if( strhead ) putstrs();
+#endif
 #endif
 		return;
 		}
@@ -255,13 +313,22 @@ endinit(){
 	vfdalign( (OFFSZ)AL_INIT );
 	inoff = 0;
 	iclass = SNULL;
+#ifdef OLD_VX
+	sz = (tsize( t, d, s ) + 15) / 16 * 2;
+	if( sz > 0xfffe ) uerror( "size too large" );
+#else
 	if( (sz = (tsize( t, d, s ) + 15) / 16 * 2) > 0xfffe ) uerror( "size too large" );
+#endif
 #ifdef SEG
 	else if( sectfull( 1, sz ) ) uerror( "section overflow, first dim size = %d", (int)dimtab[d] );
 #endif
 	else sectadd( 1, sz );
 #ifndef OLD_D12
+#ifdef OLD_VX
+	putstrs();
+#else
 	if( strhead ) putstrs();
+#endif
 #endif
 
 	}
@@ -298,7 +365,11 @@ doinit( p ) register NODE *p; {
 	case REGISTER:
 		/* do the initialization and get out, without regard
 		    for filing out the variable with zeros, etc. */
+#ifdef OLD_VX
+		bccode( 1 );
+#else
 		bccode();
+#endif
 		idname = pstk->in_id;
 		p = buildtree( ASSIGN, buildtree( NAME, NIL, NIL ), p );
 		ecomp(p);

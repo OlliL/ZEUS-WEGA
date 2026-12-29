@@ -17,7 +17,7 @@ CPPFLAGS = $(INC)
 CC = ccvw
 SHELL = /bin/sh
 
-SCC = sccvw
+SCC = sccvz
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)

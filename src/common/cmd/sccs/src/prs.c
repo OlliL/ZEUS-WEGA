@@ -24,7 +24,7 @@
 # include <termio.h>
 # include "../hdr/had.h"
 
-static char sccsid[] = "@[$]prs.c	2.2  05/29/84 15:36:04 - Zilog Inc";
+static char sccsid[] = "@[$]prs.c	2.2  05/19/84 14:45:37 - Zilog Inc";
 
 USXALLOC();		/* use of xalloc instead of alloc */
 

@@ -1,4 +1,8 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/ifile.c\t1.3  07/31/84 11:48:48 Copr. 1981 Zilog Inc.";
+#else
 static char sccsid[] = "@[$]/as/as/ifile.c\t1.2 05/27/83 15:47:57 - 87wega3.2";
+#endif
 
 /*
  * ifile - the intermediate files
@@ -12,8 +16,13 @@ static char sccsid[] = "@[$]/as/as/ifile.c\t1.2 05/27/83 15:47:57 - 87wega3.2";
 
 int curline = 1;			/* line number of the statement */
 int lastline = 1;			/* line number of the last record */
+#ifdef OLD_VX
+FILE *ifile;
+FILE *sfile;
+#else
 FILE *sfile;
 FILE *ifile;
+#endif
 
 extern char *ifname, *sfname;
 
@@ -27,16 +36,28 @@ char c;
 }
 
 iputw(w)
+#ifdef OLD_VX
+unsigned w;
+{
+	iputb((unsigned char)(w >> 8));
+#else
 int w;
 {
 	iputb((unsigned char)((unsigned)w >> 8));
+#endif
 	iputb((unsigned char)w);
 }
 
 iputl(l)
+#ifdef OLD_VX
+unsigned long l;
+{
+	iputw((int)(l >> 16));
+#else
 long l;
 {
 	iputw((int)((unsigned long)l >> 16));
+#endif
 	iputw((int)l);
 }
 
@@ -50,16 +71,28 @@ char c;
 }
 
 sputw(w)
+#ifdef OLD_VX
+unsigned w;
+{
+	sputb((unsigned char)(w >> 8));
+#else
 int w;
 {
 	sputb((unsigned char)((unsigned)w >> 8));
+#endif
 	sputb((unsigned char)w);
 }
 
 sputl(l)
+#ifdef OLD_VX
+unsigned long l;
+{
+	sputw((int)(l >> 16));
+#else
 long l;
 {
 	sputw((int)((unsigned long)l >> 16));
+#endif
 	sputw((int)l);
 }
 
@@ -130,10 +163,16 @@ struct irow *
 igetaddr()
 {
 	switch (sizeof(struct irow *)) {
-	case 4:
-		return((struct irow *)igetl());
+#ifdef OLD_VX
 	case 2:
 		return((struct irow *)igetw());
+#endif
+	case 4:
+		return((struct irow *)igetl());
+#ifndef OLD_VX
+	case 2:
+		return((struct irow *)igetw());
+#endif
 	}
 }
 
@@ -268,10 +307,12 @@ iputloc()
 iputline()
 {
 	switch (curline - lastline) {
+#ifndef OLD_VX
 	default:
 		iputb(15);
 		iputw(curline);
 		break;
+#endif
 	case 1:
 		iputb(16);
 		break;
@@ -281,6 +322,12 @@ iputline()
 	case 3:
 		iputb(18);
 		break;
+#ifdef OLD_VX
+	default:
+		iputb(15);
+		iputw(curline);
+		break;
+#endif
 	}
 	lastline = curline;
 }

@@ -25,7 +25,7 @@ Marks: **[script]** a script enforces it; **[could]** a script could, none does 
 
 ## 1 General (GEN)
 
-- **GEN-1** The goal: `make install` of the ZEUS build gives the original of ZEUS 3.21 (`ZEUS_ROOT`); `cmp` is the only proof. Files not yet identical stand in
+- **GEN-1** The goal: `make install` of the ZEUS build gives the original of ZEUS 3.21, on `zeus321update` with its update installed (`ZEUS_ROOT`, made by `host/tools/zeusupdate.py`; 280); `cmp` is the only proof. Files not yet identical stand in
   `host/OPEN_ZEUS`; the plan: `host/increments/README.md`, the work list: `host/ZEUSPKG.md`.
 - **GEN-14** Of the media only the official ones are byte-identical with their original (ZEUS 3.21: the installation tape). A disk has no original: comparing disks is a means to find faults in our
   parts, never a goal or a condition of an increment (owner 2026-12-25).
@@ -76,7 +76,7 @@ Economy (what costs context is the output of the tools, not the thinking):
 
 **How it is built**
 
-- **SRC-9** `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1) or an older version of `old/`; with the compiler of the system where
+- **SRC-9** `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1) or an older version of `old/` (vx: the tool chain of ZEUS 3.21 without its update; 282); with the compiler of the system where
   the ZEUS binary was built by it (measured: `host/recon/datemap.py $ZEUS_ROOT`, the crt0 stamps, the libc of 09/83, D12, D1). `src/wega` always builds with the compiler of the system;
   `make shipped` takes the shipped tools of the system.
 - **SRC-15** WEGA 3.1 is dead (owner 2026-12-26): no build takes a tool, a library or a file of `tmp/wega31_root` or `tmp/zeus321_root`, they are only compared with. The system that builds is 3.21: the C99
@@ -251,7 +251,7 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 - **ISS-6** Its place: src/common, src/wega or src/zeus as its source ("(ZEUS only)", "(WEGA only)" in front for what an `#ifdef` makes); there cmd, lib, uts or etc; in the order of the alphabet. Issues as `#N`,
   then `host/tools/changelog_links.py`.
 - **ISS-7** Written for a user who does not know the source: what he can do now, what goes wrong no more, what does not work and what happens when he tries it. Under New Features only what is new, nothing "as before".
-- **ISS-8** The changelog holds changes against 3.1 only (owner 2026-12-25). Known Limitations: only what worked in 3.1 and fails in 3.21, measured on the build without -DSHIPPED. Not there: a fault 3.1 had too, a fault of a
+- **ISS-8** The changelog holds the changes of each release against the one before (owner 2026-12-25, 2026-12-28): section "3.21" against WEGA 3.1, section "3.21 update" against 3.21. For the section "3.21": Known Limitations are only what worked in 3.1 and fails in 3.21, measured on the build without -DSHIPPED. Not there: a fault 3.1 had too, a fault of a
   program 3.1 did not have, all of `src/zeus` (its tar, dump, restor, sysgen are new; those of WEGA are its own). Those are issues only.
 - **ISS-9** A check of `CHANGELOG.md` in detail goes over all since the last one: commits, installed files and modes, the marks of `differs.wega.json`, the issues. Its date and commit stand in the file of the increment that
   makes the release (3.21: 275), not in the changelog: a commit of the branch means nothing after the squashed merge (owner 2026-12-28).
@@ -274,7 +274,7 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 ## 11 Commits (GIT)
 
 - **GIT-1** Commits are allowed, pushes are not.
-- **GIT-2** Work only on the branch `zeus321`; `wega31` and `master` are not changed; the one exception: the squashed merge of `zeus321` into `master` for the release (owner 2026-12-26; 275). **[could]**
+- **GIT-2** Work only on the branch `zeus321`; increment 280 (ZEUS 3.21 UPDATE) on `zeus321update`, which takes the corrections of `zeus321` by merge (owner 2026-12-26). `wega31` and `master` are not changed; the one exception: the squashed merge of `zeus321` into `master` for the release (owner 2026-12-26; 275). **[could]**
 - **GIT-3** One commit per change (a module step, a program, a switch), after its own proof: `cmp` and, for a program, its corpus alone (CHECK-2, CHECK-3). A switch: after the steps of chapter 6.
 - **GIT-4** What is built does not go into git (REC step 4).
 
@@ -289,4 +289,4 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 - **END-2 A session.** The last `checkall.sh -b` runs as `CHECK_KEEP=1 oldcc.sh matrix log` and keeps its trees in `/tmp/wega_check.mx`: `INSTALL=/tmp/wega_check.mx/install python3 host/tools/coverage.py`, the same with
   `--zeus` and `install.zeus` (`host/COVERAGE.md`, `COVERAGE_ZEUS.md`), `host/recon/libc.py table` (`host/LIBC_MEMBERS.md`, `LIBC_MEMBERS_ZEUS.md`: one table per system), one commit; not after each program.
   The plan names what the next session finds.
-- **END-3 An increment.** The full run (CHECK-4) is green, "Done when" of its file holds, status and table of `increments/README.md` are updated. A program is at version 3.21 only then (`host/VERSIONS.md`).
+- **END-3 An increment.** The full run (CHECK-4; the increments of the update, 280 to 290: only `checkall.sh -b`, one full run at the very end, in 292; owner 2026-12-27) is green, "Done when" of its file holds, status and table of `increments/README.md` are updated. A program is at version 3.21 only then (`host/VERSIONS.md`).

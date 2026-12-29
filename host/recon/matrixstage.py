@@ -377,9 +377,9 @@ import paths  # noqa: E402
 # build that is measured (selfbuild.sh: hbin, boot beside oldroot; increment 265)
 
 
-VW = {'casvw', 'ldvw', 'sldvw'}	# the cas, ld, sld of WEGA 3.1 in OLDROOT (increment 205)
-LINKERS = {'ld', 'sld', 'gld', 'sldo', 'ldvw', 'sldvw'}
-LINKS = LINKERS | {'ar', 'strip', 'sh', 'cas', 'casvw', 'as'}
+VW = {'casvw', 'ldvw', 'sldvw', 'casvx', 'ldvx', 'sldvx'}	# the cas, ld, sld of WEGA 3.1 and of ZEUS 3.21 in OLDROOT (increments 205, 282)
+LINKERS = {'ld', 'sld', 'gld', 'sldo', 'ldvw', 'sldvw', 'ldvx', 'sldvx'}
+LINKS = LINKERS | {'ar', 'strip', 'sh', 'cas', 'casvw', 'casvx', 'as'}
 
 
 def tool_root(tool, oldroot):

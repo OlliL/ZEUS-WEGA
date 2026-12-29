@@ -5,7 +5,11 @@
 
 extern char _sobuf[];
 
+#ifdef OLD_VX
+static char sccsid[] = "@(#)z21.c\t1.2  8/27/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]z21.c\t1.4  12/21/82 17:58:05 Copr.1981 87wega3.2.";
+#endif
 
 struct optab *ophash[OPHS];
 
@@ -473,7 +477,11 @@ register struct node *n;
 #ifdef OLD_D13
 		printf("\t.addr\tL%d\n", n->labno);	/* old cas: bit 31 of the address */
 #else
+#ifdef OLD_VX
+		printf("\t.addr\tL%d\n", n->labno);
+#else
 		printf("\t.long\tL%d\n", n->labno);
+#endif
 #endif
 #else
 		printf("\t.word\tL%d\n", n->labno);
@@ -765,7 +773,11 @@ iterate()
 				nbrbr++;
 				p->labno = rp->labno;
 				decref(p->ref);
+#ifdef OLD_VX
+				rp->ref->refc++;
+#else
 				++rp->ref->refc;
+#endif
 				p->ref = rp->ref;
 				nchange++;
 			}

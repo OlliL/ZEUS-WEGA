@@ -4,7 +4,11 @@
 
 #include "ld.h"
 
+#ifdef OLD_VX
+static char sccsid[] = "@[$]swap.c\t2.1  08/07/84 21:31:12 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]swap.c\t2.1  10/27/83 12:25:00 - 87wega3.2";
+#endif
 
 /* swap_bytes: swap the bytes of a word in place (0x65c6..0x65ec of /bin/sld) */
 int swap_bytes(x)

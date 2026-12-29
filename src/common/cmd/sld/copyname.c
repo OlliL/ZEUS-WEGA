@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]copyname.c\t3.3  08/07/84 21:19:28 - Zilog Inc";
+static char sccsid[] = "@[$]copyname.c\t3.3  08/30/84 09:06:51 - Zilog Inc";
 
 /*
  * The global variables of sld (all uninitialized ones; the initialized ones are defined in the file that owns them).
@@ -99,7 +99,7 @@ int bseg;
 int maxseg;
 struct rlent *rltab;
 int rlcnt;
-char liblist[2048];
+char liblist[4096];
 struct areas areas[5];
 char secspec;
 char secflg[128][5];

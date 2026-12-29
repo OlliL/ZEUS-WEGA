@@ -98,7 +98,7 @@ lsearch.o: ../../common/gen/lsearch.c
 lseek.o: ../../$(V)/sys/lseek.s
 	$(AS) -o lseek.o ../../$(V)/sys/lseek.s
 malloc.o: ../../common/gen/malloc.c
-	$(CC) $(CFLAGS) -c $(INC) ../../common/gen/malloc.c
+	$(CCM) $(CFLAGS) -c $(INC) ../../common/gen/malloc.c
 mcount.o: ../../$(V)/crt/mcount.s
 	$(AS) -o mcount.o ../../$(V)/crt/mcount.s
 mdmctl.o: ../../$(V)/sys/mdmctl.s

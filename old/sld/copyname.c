@@ -4,7 +4,11 @@
 
 #include "ld.h"
 
+#ifdef OLD_VX
+static char sccsid[] = "@[$]copyname.c\t3.3  08/07/84 21:19:28 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]copyname.c\t3.1  10/27/83 12:14:19 - 87wega3.2";
+#endif
 
 /*
  * The global variables of sld (all uninitialized ones; the initialized ones are defined in the file that owns them).
@@ -99,7 +103,11 @@ int bseg;
 int maxseg;
 struct rlent *rltab;
 int rlcnt;
+#ifdef OLD_VX
+char liblist[2048];
+#else
 char liblist[1024];
+#endif
 struct areas areas[5];
 char secspec;
 char secflg[128][5];
@@ -132,8 +140,13 @@ char *dst;
 	d = dst;
 	if ((ch = *s) & 0x80) {
 		ch &= 0x7f;
+#ifdef OLD_VX
+		n = (ch - 9) / 14 + 1;
+		ch = n * 14 + 8;
+#else
 		n = (ch + 7) / 16;
 		ch = n * 16 + 8;
+#endif
 	} else if (cmpmode > 0)
 		ch = 14;
 	else
@@ -170,7 +183,11 @@ char *to;
 			*t++ = *q++;
 		cnt -= 8;
 		while (cnt > 0)
+#ifdef OLD_VX
+			cnt -= 14;
+#else
 			cnt -= 16;
+#endif
 		while (cnt-- != 0)
 			*t++ = 0;
 	}

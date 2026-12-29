@@ -17,7 +17,7 @@ SHELL = /bin/sh
 
 SCCVL = sccvl
 SCCVK = sccvk
-CAS = cas
+CAS = casvx
 CFLAGS = -O
 PREFIX = /
 IDIR = $(PREFIX)/usr/sys/dev

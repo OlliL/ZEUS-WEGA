@@ -2,7 +2,11 @@
  * rdr.2.5: the unit rdr 2.5 (its SCCS line below), shared in the original by codgen/scodgen (rdr3.c); 2.4 in gopt (rdr2.c).
  * Included by the wrapper rdr3.c as ../mip/rdr.2.5.
  */
+#ifdef OLD_VX
+static char rdrsccs[] = "@(#)rdr\t1.2  8/28/84 - Zilog Inc";
+#else
 static char rdrsccs[] = "@[$]rdr\t2.5  08/24/83 16:48:00 Copr. 1981 87wega3.2.";
+#endif
 
 static char *tbtype[] = {
 	"UNDEF", "FARG", "CHAR", "SHORT", "INT", "LONG", "FLOAT", "DOUBLE", "STRTY", "UNIONTY", "ENUMTY", "MOETY",
@@ -51,20 +55,30 @@ int
 rddata()
 {
 	long n;
+#ifdef OLD_VX
+	int got, chunk;
+#else
 	int got, chunk, ok;
+#endif
 	char buf[512];
 
 	n = rdin2(10, dfile);
 	if (getc(dfile) != '\n')
 		cerror("data file format error\n");
+#ifndef OLD_VX
 	if (n > 0)
 		ok = 1;
 	else
 		ok = 0;
+#endif
 	for (; n > 0; ) {
 		if (n > 0x200) {
 			chunk = 0x200;
+#ifdef OLD_VX
+			n -= 0x200;
+#else
 			n = n - 0x200;
+#endif
 		} else {
 			chunk = (int)n;
 			n = 0;
@@ -96,13 +110,23 @@ rdsym()
 	fread(&nnumbytes, 2, 1, stfile);
 	fread(&nmembytes, 2, 1, stfile);
 	nsyms = nsymbytes / SYMSZ;
+#ifdef OLD_VX
+	readsyms(nsyms, symtab + 3, 21, 0);
+	nsyms += 3;
+	if (nasciibytes + 21 + gasciibytes > MAXASCII)
+#else
 	readsyms(nsyms, symtab + 3, 21);
 	nsyms += 3;
 	if (nasciibytes + 21 > MAXASCII)
+#endif
 		cerror("local ascii table overflow\n");
 	readtab(ascii + 21, nasciibytes);
 	nnums = nnumbytes / 2;
+#ifdef OLD_VX
+	readnums(nnums, 0);
+#else
 	readnums(nnums);
+#endif
 	if (stflag) {
 		nmems = nmembytes / 6;
 		readmems(nmems);
@@ -113,17 +137,29 @@ rdsym()
 
 /* n symbols of SYMSZ bytes into tab; kind is added to the name offsets */
 void
+#ifdef OLD_VX
+readsyms(n, tab, kind, off)
+#else
 readsyms(n, tab, kind)
+#endif
 	int n;
 	struct sym *tab;
 	int kind;
+#ifdef OLD_VX
+	int off;
+#endif
 {
 	int k;
 	int t;
 	int x;
 	struct sym *q;
 
+#ifdef OLD_VX
+	if (n <= 0)
+		return;
+#else
 	if (n > 0) {
+#endif
 		getmem(n * SYMSZ);
 		if ((x = fread(tab, SYMSZ, n, stfile)) != n)
 			printf("readst: error in reading symbol table file stfile\n");
@@ -132,12 +168,18 @@ readsyms(n, tab, kind)
 			tagtab[nglob].sym = q;
 			nglob++;
 			q->nameoff += kind;
+#ifdef OLD_VX
+		if (q->sclass == STNAME || q->sclass == UNAME || q->sclass == ENAME)
+			q->sx12 += off;
+#endif
 			if (kind == 21)
 				q->sflags &= ~SFGLOBAL;
 			else {
 				q->sflags |= SFGLOBAL;
 				q->sx14 = 0;
+#ifndef OLD_VX
 			}
+#endif
 		}
 	}
 }
@@ -150,10 +192,22 @@ readtab(buf, n)
 {
 	int x, got;
 
+#ifdef OLD_VX
+	if (n <= 0)
+		return;
+#else
 	if (n > 0) {
+#endif
 		if ((got = fread(buf, 1, (int)n, stfile)) != n)
 			printf("readnt: error in reading ascii table from symbol file\n");
 	}
+#ifdef OLD_VX
+void
+readnums(n, off)
+	int n;
+	int off;
+{
+#else
 }
 
 /* the number table of a section, behind the numbers already there */
@@ -164,9 +218,16 @@ readnums(n)
 	int buf[500];
 	int k, base;
 	int *dst, *src;
+#endif
 
 	if (n <= 0)
 		return;
+#ifdef OLD_VX
+	if (n + gnumcount > 1000)
+		cerror(" member table overflow");
+	if (fread(&numtab[off], 2, n, stfile) != n)
+		printf("readmt: error in reading number table from file stfile\n");
+#else
 	if (n > 500)
 		cerror(" member table overflow");
 	if (!firstsect)
@@ -181,6 +242,7 @@ readnums(n)
 		*dst = *src;
 		dst[1] = -1;
 	}
+#endif
 }
 
 /* the member table of the global section: the symbols it points to are read in runs of consecutive ones */
@@ -209,7 +271,12 @@ readmems(n)
 		if (gasciibytes + nasciibytes + 21 > MAXASCII)
 			cerror("global ascii table overflow");
 		readtab(ascii + (MAXASCII - gasciibytes), gasciibytes);
+#ifdef OLD_VX
+		gnumcount = gnumbytes / 2;
+		readnums(gnumcount, 1000 - gnumcount);
+#else
 		readnums(gnumcount = gnumbytes / 2);
+#endif
 		firstsect = 0;
 	}
 	rem = n;
@@ -228,7 +295,11 @@ readmems(n)
 		}
 		dp = (struct sym *)((char *)symtab + dest * SYMSZ);
 		fseek(stfile, symbase + base, 0);
+#ifdef OLD_VX
+		readsyms(cnt, dp, (int)(MAXASCII - gasciibytes), 1000 - gnumcount);
+#else
 		readsyms(cnt, dp, MAXASCII - gasciibytes);
+#endif
 		dest += cnt;
 		rem -= cnt;
 	}
@@ -304,13 +375,20 @@ mapsym(p)
 {
 	register int i;
 
+#ifdef OLD_VX
+	if (p->tn.rval == 0)
+		return;
+#else
 	if (p->tn.rval) {
+#endif
 		i = tagfind(p->tn.rval);
 		if (i < 0)
 			cerror("mapn: tag %d not found", p->tn.rval);
 		p->in.sname = tagtab[i].sym;
 		p->tn.rval = 0;
+#ifndef OLD_VX
 	}
+#endif
 }
 
 /* a leaf of the tree from the file */
@@ -323,7 +401,11 @@ mapnm(p)
 	long ofs;
 
 	if (eflag > 1)
+#ifdef OLD_VX
+		printf("mapnm, p->in.op=%d, p->tn.rval=%d\n", p->in.op, p->tn.rval);
+#else
 		printf("mapnm, p->op=%d, p->rval=%d\n", p->in.op, p->tn.rval);
+#endif
 	if (p->in.op == NAME && p->tn.rval >= 0) {
 		mapsym(p);
 		if (p->in.sname->sclass == REGISTER) {
@@ -351,11 +433,19 @@ mapnm(p)
 			}
 		}
 		if (eflag > 1)
+#ifdef OLD_VX
+			printf("mapnm, p->in.sname = %d, p->global=%d\n", p->in.sname, SFISGLOBAL(p->in.sname->sflags));
+#else
 			printf("mapnm, p->sname = %d, p->global=%d\n", p->in.sname, SFISGLOBAL(p->in.sname->sflags));
+#endif
 		return;
 	}
 	if (p->in.op == ICON) {
+#ifdef OLD_VX
+		if (p->in.sname == fpsym1 || p->in.sname == fpsym2 || p->in.sname == symtab0)
+#else
 		if (p->in.sname == fpsym1 || p->in.sname == fpsym2)
+#endif
 			return;
 	} else if (p->in.op == TEMP) {
 		fixtemp(p);
@@ -390,7 +480,12 @@ mapnm(p)
 void
 mkhash()
 {
+#ifdef OLD_VX
+	symtab = (struct sym *)getmem(3 * SYMSZ);
+	symtab0 = symtab;
+#else
 	symtab0 = symtab = (struct sym *)getmem(3 * SYMSZ);
+#endif
 	fpsym1 = symtab + 1;
 	fpsym2 = symtab + 2;
 	symtab->nameoff = 0;
@@ -407,14 +502,18 @@ nlcheck()
 }
 
 /* a tree of the intermediate file */
+#ifndef OLD_VX
 int erflag = 0;
+#endif
 
 NODE *
 eread()
 {
 	register NODE *p;
 	register int op;
+#ifndef OLD_VX
 	register int spare1, spare2, spare3;	/* unused */
+#endif
 	char c;
 
 	for (; (c = getchar()) == '/'; ) {
@@ -428,8 +527,10 @@ eread()
 	p->in.rall = 0;
 	p->in.op = op;
 	op = optype(op);
+#ifndef OLD_VX
 	if (op == CBRANCH)
 		erflag = 1;
+#endif
 	if (op == LTYPE)
 		p->tn.lval = rdin(10);
 	if (op != BITYPE && p->in.op != FLD) {

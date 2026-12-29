@@ -4,7 +4,11 @@
 
 #include "ld.h"
 
+#ifdef OLD_VX
+static char sccsid[] = "@[$]ext.c\t3.3  08/07/84 21:21:34 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]ext.c\t3.3  10/27/83 12:15:38 - 87wega3.2";
+#endif
 int nblks = -1;
 struct p1seg **blktab = 0;
 int unused3be = 0;

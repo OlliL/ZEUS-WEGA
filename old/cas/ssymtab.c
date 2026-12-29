@@ -1,3 +1,18 @@
+#ifdef OLD_VX
+static char sccsid[] = "@[$]/as/as/ssymtab.c\t1.4  07/31/84 11:51:45 Copr. 1981 Zilog Inc.";
+
+/*
+ * ssymtab - the symbol tables of the user symbols
+ *
+ * They live in three segments that grow by ssgbrk: the symbol table (segment 7, the
+ * entries of struct sym, addressed by their offset), the information table (8, the
+ * values) and the name table (9).  The first 0x36 bytes of each segment are not
+ * used, and an index is the offset in the segment less 0x36, so that 0 means
+ * "no symbol".  hashtab holds the first symbol of the chain of each hash value, blkstack
+ * the list of the local symbols of each block level.
+ */
+#include "cas.h"
+#else
 static char sccsid[] = "@[$]ssymtab.c\t1.3 05/06/83 13:26:37 - 87wega3.2";
 
 /*
@@ -15,6 +30,7 @@ static char sccsid[] = "@[$]ssymtab.c\t1.3 05/06/83 13:26:37 - 87wega3.2";
 #define STAB	0x87000030L
 #define ITAB	0x88000030L
 #define NTAB	0x89000030L
+#endif
 
 int blklevel = 1;			/* nesting level of { } */
 unsigned stoff = 2;			/* used part of the segments, and their size */
@@ -24,8 +40,13 @@ unsigned itlim = 0x400;
 unsigned ntoff = 2;
 unsigned nmlim = 0x400;
 
+#ifdef OLD_VX
+unsigned hashtab[1000];
+unsigned blkstack[10];
+#else
 unsigned blkstack[10];
 unsigned hashtab[1000];
+#endif
 
 #ifdef OLD_CAS
 /*
@@ -164,7 +185,11 @@ int n;
 	char *base;
 
 	if (stoff + n > stlim) {
+#ifdef OLD_VX
+		base = stable;
+#else
 		base = (char *)STAB;
+#endif
 		seg = *(char *)&base & 0xF;
 		if (ssgbrk(seg, 0x400) == -1L) {
 			perror("symtab");
@@ -172,7 +197,11 @@ int n;
 		}
 		stlim += 0x400;
 	}
+#ifdef OLD_VX
+	p = (struct sym *)(stable + stoff);
+#else
 	p = (struct sym *)TABADDR(STAB, stoff);
+#endif
 	stoff += n;
 	return (p);
 }
@@ -187,7 +216,11 @@ int n;
 	char *base;
 
 	if (itoff + n > itlim) {
+#ifdef OLD_VX
+		base = itable;
+#else
 		base = (char *)ITAB;
+#endif
 		seg = *(char *)&base & 0xF;
 		if (ssgbrk(seg, 0x400) == -1L) {
 			perror("infotab");
@@ -195,7 +228,11 @@ int n;
 		}
 		itlim += 0x400;
 	}
+#ifdef OLD_VX
+	p = (struct sym *)(itable + itoff);
+#else
 	p = (struct sym *)TABADDR(ITAB, itoff);
+#endif
 	itoff += n;
 	return (p);
 }
@@ -210,7 +247,11 @@ char *s;
 	char *base;
 
 	if (strlen(s) + ntoff + 1 > nmlim) {
+#ifdef OLD_VX
+		base = ntable;
+#else
 		base = (char *)NTAB;
+#endif
 		seg = *(char *)&base & 0xF;
 		if (ssgbrk(seg, 0x400) == -1L) {
 			perror("namtab");
@@ -218,7 +259,11 @@ char *s;
 		}
 		nmlim += 0x400;
 	}
+#ifdef OLD_VX
+	p = (ntable + ntoff);
+#else
 	p = TABADDR(NTAB, ntoff);
+#endif
 	strcpy(p, s);
 	ntoff += strlen(s) + 1;
 	return (p);
@@ -230,7 +275,11 @@ stabp(idx)
 int idx;
 {
 	if (idx)
+#ifdef OLD_VX
+		return ((struct sym *)(stable + (unsigned)idx));
+#else
 		return ((struct sym *)(TABADDR(STAB, idx)));
+#endif
 	return (0);
 }
 
@@ -240,7 +289,11 @@ itabp(idx)
 int idx;
 {
 	if (idx)
+#ifdef OLD_VX
+		return ((struct sym *)(itable + (unsigned)idx));
+#else
 		return ((struct sym *)(TABADDR(ITAB, idx)));
+#endif
 	return (0);
 }
 
@@ -261,12 +314,17 @@ unsigned char mode;
 			p->s_type = 0;
 			p->s_7 = 0;
 			p->s_8 = 0;
+#ifdef OLD_VX
+			hashtab[h] = ((char *)p - stable);
+			goto ret;
+#else
 			hashtab[h] = ((char *)p - (char *)STAB);
 #ifdef OLD_CAS
 			if (hflag)
 				plzadd(hashtab[h], name);
 #endif
 			return (hashtab[h]);
+#endif
 		}
 	} else {
 		p = stalloc(10);
@@ -274,7 +332,11 @@ unsigned char mode;
 		p->s_type = 0;
 		p->s_7 = 0;
 		p->s_8 = 0;
+#ifdef OLD_VX
+		return (((char *)p - stable));
+#else
 		return (((char *)p - (char *)STAB));
+#endif
 	}
 	p2 = stalloc(16);
 	p2->s_2 = (long)namalloc(name);
@@ -286,11 +348,20 @@ unsigned char mode;
 	}
 	if ((mode & 6) == 6) {
 		p2->s_10 = blkstack[blklevel - 1];
+#ifdef OLD_VX
+		blkstack[blklevel - 1] = ((char *)p2 - stable);
+#else
 		blkstack[blklevel - 1] = ((char *)p2 - (char *)STAB);
+#endif
 		p2->s_7 = p2->s_7 | 6;
 		p2->s_12 = blklevel;
 	}
+#ifdef OLD_VX
+	hashtab[h] = ((char *)p2 - stable);
+ret:
+#else
 	hashtab[h] = ((char *)p2 - (char *)STAB);
+#endif
 #ifdef OLD_CAS
 	if (hflag)
 		plzadd(hashtab[h], name);
@@ -314,10 +385,18 @@ unsigned char kind;
 	case 1:
 	case 3:
 	case 4:
+#ifdef OLD_VX
+		sp->s_8 = (char *)italloc(6) - itable;
+#else
 		sp->s_8 = (char *)italloc(6) - (char *)ITAB;
+#endif
 		break;
 	case 2:
+#ifdef OLD_VX
+		sp->s_8 = (char *)italloc(12) - itable;
+#else
 		sp->s_8 = (char *)italloc(12) - (char *)ITAB;
+#endif
 		break;
 	}
 }
@@ -334,9 +413,13 @@ unsigned char mode;
 
 	h = hash(1000, name);
 	i = hashtab[h];
+#ifdef OLD_VX
+	for (p = stabp(i); p != 0; p = stabp(i)) {
+#else
 	for (;;) {
 		if ((p = stabp(i)) == 0)
 			return (0);
+#endif
 		if (strcmp(name, p->s_name) == 0)
 			return (i);
 		if ((p->s_7 & 8) == 8) {
@@ -345,6 +428,9 @@ unsigned char mode;
 		} else
 			i = 0;
 	}
+#ifdef OLD_VX
+	return (0);
+#endif
 }
 
 /* { */

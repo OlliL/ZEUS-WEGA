@@ -79,7 +79,8 @@ def sources(g):
     cases = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cparse', 'cases')
     fixed = sorted(glob.glob(os.path.join(cases, '*.c'))) + [os.path.join(cases, 'yacc', 'cpy.c')]
     # owner 2026-11-19: src/common/cmd/cc/gopt/alias2.c is left out (the original cparse and our build differ on it, the .S file)
-    srcs = [f for f in g.c_sources() if not f.replace(os.sep, '/').endswith('src/common/cmd/cc/gopt/alias2.c')]
+    # text/roffv7.d/t6.c: the cparse of the update never ends on it without -DSHIPPED (issue #761)
+    srcs = [f for f in g.c_sources() if not f.replace(os.sep, '/').endswith(('src/common/cmd/cc/gopt/alias2.c', 'src/common/cmd/text/roffv7.d/t6.c'))]
     return srcs + [os.path.normpath(f) for f in fixed]
 
 

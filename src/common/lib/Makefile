@@ -109,7 +109,7 @@ seg: FORCE
 # original fixed: libc doprnt), the headers of /usr/include (OLDH empty), archives by ar (shipar.sh, not mkar.sh: the
 # members change size), in build/shipped-* of each library; `make shipinstall PREFIX=dir` installs them as make install
 # does (checkall puts them over the guest's root for make shipped of ../cmd). The old libraries (oldlibc ...) are not made.
-SHIPVARS = CC=cc SCC=scc CCZN=cc SCCW=scc CCZCN=cc SCCZC=scc CAS=cas BUILDDIR=shipped- SHIP=-DSHIPPED MKAR="sh ../../../shipar.sh" MKARN="sh ../../../shipar.sh" MKARS="sh ../../../shipar.sh" OLDH=
+SHIPVARS = CC=cc SCC=scc CCZN=cc SCCW=scc CCZCN=cc SCCZC=scc SCCM=scc CAS=cas BUILDDIR=shipped- SHIP=-DSHIPPED MKAR="sh ../../../shipar.sh" MKARN="sh ../../../shipar.sh" MKARS="sh ../../../shipar.sh" OLDH=
 SHIPLIBS = libc libl liby libm libPW libmp libtermlib libcurses libscreen libcisam libacu libz8000 libdm libp
 
 shipped: FORCE

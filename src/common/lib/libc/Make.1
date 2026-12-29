@@ -72,7 +72,7 @@ cnvt.o: ../../common/gen/cnvt.c
 creat.o: ../../$(V)/sys/creat.s
 	$(AS) -o creat.o ../../$(V)/sys/creat.s
 crypt.o: ../../common/gen/crypt.c
-	$(CCZC) $(CFLAGS) -c $(INC) ../../common/gen/crypt.c
+	$(CC) $(CFLAGS) -c $(INC) ../../common/gen/crypt.c
 ctermid.o: ../../common/stdio/ctermid.c
 	$(CC) $(CFLAGS) -c $(INC) ../../common/stdio/ctermid.c
 dial.o: ../../common/gen/dial.c

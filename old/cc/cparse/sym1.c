@@ -1,6 +1,10 @@
 # include "mfile1"
 
+#ifdef OLD_VX
+static char sccsid[] = "@(#)sym1.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]sym1.c\t2.8  08/24/83 14:45:09 Copr. 1981 87wega3.2.";
+#endif
 
 extern int ddebug;
 extern FILE *sfile;	/* the .S file: the symbols for the debugger */
@@ -22,7 +26,11 @@ hash( s ) char *s; { /* the hash chain of the name s */
 	}
 
 OFFSZ
+#ifdef OLD_VX
+upoff( size, alignment, poff ) register alignment; register OFFSZ size; register OFFSZ *poff; {
+#else
 upoff( size, alignment, poff ) register OFFSZ size; register alignment; register OFFSZ *poff; {
+#endif
 	/* update the offset pointed to by poff; return the
 	/* offset of a value of size `size', alignment `alignment',
 	/* given that off is increasing */
@@ -46,12 +54,20 @@ oalloc( p, poff ) register struct symtab *p; register OFFSZ *poff; {
 	tsz = tsize( p->stype, p->dimoff, p->sizoff );
 	if( (p->sclass == PARAM || p->sclass == REGISTER) && p->sfldc == 2 &&
 			(p->stype==CHAR||p->stype==UCHAR||p->stype==SHORT||p->stype==USHORT) ){
+#ifdef OLD_VX
+		off = upoff( (long)SZINT, ALINT, &noff );
+#else
 		upoff( (long)SZINT, ALINT, &noff );
+#endif
 		off = noff - tsz;
 		}
 	else if( (p->sclass == AUTO || p->sclass == PARAM || (regflag && p->sclass == REGISTER)) &&
 			(p->stype==CHAR||p->stype==UCHAR||p->stype==SHORT||p->stype==USHORT) ){
+#ifdef OLD_VX
+		off = upoff( (long)SZINT, ALINT, &noff );
+#else
 		upoff( (long)SZINT, ALINT, &noff );
+#endif
 		off = noff - tsz;
 		}
 #ifdef OLD_D1
@@ -182,16 +198,31 @@ nidcl( p ) NODE *p; { /* handle unitialized declarations */
 	if( class==STATIC ) d12bss( STP(p->tn.rval) );
 	else
 #endif
+#ifdef OLD_VX
+	if( class==STATIC ) bsscode( STP(p->sn.rsym) );
+	if( class==EXTDEF ){
+		beginit( p->sn.rsym );
+#else
 	if( class==EXTDEF || class==STATIC ){
 		beginit( p->tn.rval );
+#endif
 		endinit();
 		}
 	if( commflag ){
+#ifdef OLD_VX
+		commdec( p->sn.rsym );
+#else
 		commdec( p->tn.rval );
+#endif
 		commflag = 0;
 		}
 	if( class == AUTO ){
+#ifdef OLD_VX
+		sz = tsize( STP(p->sn.rsym)->stype, STP(p->sn.rsym)->dimoff, STP(p->sn.rsym)->sizoff )/SZCHAR;
+		if( sz > 0xfffe )
+#else
 		if( (sz = tsize( STP(p->tn.rval)->stype, STP(p->tn.rval)->dimoff, STP(p->tn.rval)->sizoff )/SZCHAR) > 0xfffe )
+#endif
 			uerror( "size too large" );
 		}
 	}
@@ -347,7 +378,11 @@ tyreduce( p ) register NODE *p; {
 		dstash( off );
 		}
 
+#ifdef OLD_VX
+	p->sn.rsym = p->in.left->sn.rsym;
+#else
 	p->tn.rval = p->in.left->tn.rval;
+#endif
 	p->in.type = p->in.left->in.type;
 
 	}
@@ -515,11 +550,17 @@ lookup( name, s, mk, cls ) char *name; {
 	register char *t;
 	register char *u;
 	register struct symtab *q;
+#ifndef OLD_VX
 	register struct symtab *prev;
 	register struct symtab *next;
+#endif
 	int i;
 	int j;
 	int n;
+#ifdef OLD_VX
+	register struct symtab *prev;
+	register struct symtab *next;
+#endif
 
 	i = 0;
 	for( t = name; *t; ++t, ++i ) if( i >= ncharsig ) break;
@@ -529,7 +570,11 @@ lookup( name, s, mk, cls ) char *name; {
 	q = hashtab[i];
 	prev = 0;
 	for( ; q; prev = q, q = next ){
+#ifdef OLD_VX
+		next = (struct symtab *)((long)q->slink ^ (long)prev);
+#else
 		next = (struct symtab *)((int)q->slink ^ (int)prev);
+#endif
 		t = &ntab[q->sname];
 		u = name;
 		if( cls && q->sclass != STNAME && q->sclass != UNAME ) continue;
@@ -543,7 +588,11 @@ lookup( name, s, mk, cls ) char *name; {
 	if( (q = (struct symtab *) malloc( sizeof(struct symtab) )) == 0 )
 		cerror( "Symbol table out of space" );
 	q->slink = hashtab[i];
+#ifdef OLD_VX
+	if( hashtab[i] ) hashtab[i]->slink = (struct symtab *)((long)hashtab[i]->slink ^ (long)q);
+#else
 	if( hashtab[i] ) hashtab[i]->slink = (struct symtab *)((int)hashtab[i]->slink ^ (int)q);
+#endif
 	hashtab[i] = q;
 	q->sflags = s;
 	q->stype = UNDEF;
@@ -593,7 +642,11 @@ copysym( pp ) struct symtab **pp; { /* a copy of the entry *pp in a new entry, w
 	q->sflags = SMOS|040;
 	*pp = q;
 	q->slink = hashtab[h];
+#ifdef OLD_VX
+	hashtab[h]->slink = (struct symtab *)((long)hashtab[h]->slink ^ (long)q);
+#else
 	hashtab[h]->slink = (struct symtab *)((int)hashtab[h]->slink ^ (int)q);
+#endif
 	hashtab[h] = q;
 	q->symno = symcount++;
 	s = &ntab[q->sname];
@@ -629,7 +682,11 @@ hide( p ) register struct symtab *p; {
 	*q = *p;
 	i = hash( &ntab[p->sname] );
 	q->slink = hashtab[i];
+#ifdef OLD_VX
+	hashtab[i]->slink = (struct symtab *)((long)hashtab[i]->slink ^ (long)q);
+#else
 	hashtab[i]->slink = (struct symtab *)((int)hashtab[i]->slink ^ (int)q);
+#endif
 	hashtab[i] = q;
 	q->symno = symcount++;
 	q->sname = ntabindx;
@@ -650,10 +707,18 @@ unhide( p, prev ) register struct symtab *p, *prev; {
 	register s, j;
 
 	s = p->sflags & SMOS;
+#ifdef OLD_VX
+	q = (struct symtab *)((long)p->slink ^ (long)prev);
+#else
 	q = (struct symtab *)((int)p->slink ^ (int)prev);
+#endif
 	prev = p;
 	for( ; q; prev = q, q = next ){
+#ifdef OLD_VX
+		next = (struct symtab *)((long)q->slink ^ (long)prev);
+#else
 		next = (struct symtab *)((int)q->slink ^ (int)prev);
+#endif
 		if( (q->sflags&SMOS) == s && !strcmp( &ntab[p->sname], &ntab[q->sname] ) ){
 			q->sflags &= ~SHIDDEN;
 			return;
@@ -685,29 +750,51 @@ refid( p ) struct symtab *p; { /* note that the symbol p is used: it goes into t
 
 clearst( lev ){ /* clear entries of internal scope  from the symbol table */
 	register struct symtab *p, *prev, *next;
+#ifdef OLD_VX
+	int i;
+#else
 	register int temp;
 	int i;
 
 	temp = lineno;
+#endif
 	for( i=0; i<HASHSZ; ++i ){
 		for( p = hashtab[i], prev = 0; p; prev = p, p = next ){
+#ifdef OLD_VX
+			next = (struct symtab *)((long)p->slink ^ (long)prev);
+#else
 			next = (struct symtab *)((int)p->slink ^ (int)prev);
 			lineno = p->suse;
 			if( lineno < 0 ) lineno = - lineno;
+#endif
 			if( p->slevel>lev ){ /* must clobber */
 				if( p->stype == UNDEF || ( p->sclass == ULABEL && lev < 2 ) ){
+#ifdef OLD_VX
+					uerror2( "%s undefined", &ntab[p->sname] );
+#else
 					lineno = temp;
 					uerror( "%s undefined", &ntab[p->sname] );
+#endif
 					}
 				if( lev >= 0 || (p->sflags & SREF) ) putsym( p );
 				if( p->sflags & SHIDES ) unhide( p, prev );
 				if( next ){
+#ifdef OLD_VX
+					next->slink = (struct symtab *)((long)next->slink ^ (long)p);
+					next->slink = (struct symtab *)((long)next->slink ^ (long)prev);
+#else
 					next->slink = (struct symtab *)((int)next->slink ^ (int)p);
 					next->slink = (struct symtab *)((int)next->slink ^ (int)prev);
+#endif
 					}
 				if( prev ){
+#ifdef OLD_VX
+					prev->slink = (struct symtab *)((long)prev->slink ^ (long)p);
+					prev->slink = (struct symtab *)((long)prev->slink ^ (long)next);
+#else
 					prev->slink = (struct symtab *)((int)prev->slink ^ (int)p);
 					prev->slink = (struct symtab *)((int)prev->slink ^ (int)next);
+#endif
 					}
 				else hashtab[i] = next;
 				free( p );
@@ -715,7 +802,9 @@ clearst( lev ){ /* clear entries of internal scope  from the symbol table */
 				}
 			}
 		}
+#ifndef OLD_VX
 	lineno = temp;
+#endif
 	}
 
 sinit(){ /* the header of the .S file */
@@ -772,15 +861,28 @@ putsym( p ) register struct symtab *p; { /* a symbol into the .S file */
 	x.s_f2 = 0;
 	x.s_f3 = 0;
 	x.s_x = -1;
+#ifdef OLD_VX
+	if( ((x.s_type&BTMASK) == STRTY && x.s_class != STNAME) || ((x.s_type&BTMASK) == UNIONTY && x.s_class != UNAME) ||
+			((x.s_type&BTMASK) == ENUMTY && x.s_class != ENAME) ){
+#else
 	if( (x.s_type&BTMASK) == STRTY && x.s_class != STNAME ){
+#endif
 		if( (struct symtab *) dimtab[p->sizoff+3] ) x.s_tag = ((struct symtab *) dimtab[p->sizoff+3])->symno;
 		else x.s_tag = -1;
 		}
+#ifdef OLD_VX
+	else if( x.s_class == STNAME || x.s_class == UNAME || x.s_class == ENAME ){
+		if( (i = dimtab[p->sizoff+1]) >= 0 ){	/* else s_tag is left undefined */
+#else
 	else if( x.s_class == STNAME ){
 		i = dimtab[p->sizoff+1];
+#endif
 		x.s_tag = ntaglist;
 		while( dimtab[i] ) taglist[ntaglist++] = ((struct symtab *) dimtab[i++])->symno;
 		taglist[ntaglist++] = dimtab[i];
+#ifdef OLD_VX
+		}
+#endif
 		}
 	else x.s_tag = 0;
 	fwrite( &x, 22, 1, sfile );
@@ -793,7 +895,14 @@ putnames(){ /* the names into the .S file */
 
 	pos = ftell( sfile );
 	if( blevel < 0 ) for( i=ntab_globals; i<NTABSZ; ++i ) sputc( ntab[i], sfile );
+#ifdef OLD_VX
+	else {
+		for( i=0; i<ntabindx; ++i ) sputc( ntab[i], sfile );
+		ntabindx = 0;
+		}
+#else
 	else for( i=0; i<ntabindx; ++i ) sputc( ntab[i], sfile );
+#endif
 	end = ftell( sfile );
 	shdr.h_names = end - pos;
 	}

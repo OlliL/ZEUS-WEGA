@@ -4,15 +4,25 @@
 #include "mfile3"
 
 extern struct rs *newnode();
+#ifdef OLD_VX
+extern struct rs pool[];
+extern int rsdepth;
+#else
 extern void nullsyms();
 extern struct rs pool[];
 extern void rcount_reset();
 extern int rsdepth;
 extern void rsdump();
 extern struct rs *rsexcl;
+#endif
 extern int rsflag1;
 extern int rsflag2;
 extern void rsinsert();
+#ifdef OLD_VX
+extern struct rs *rspool;
+extern void rsrelease();
+static char sccsid[] = "@(#)regallo3.c\t1.2  8/28/84 - Zilog Inc";
+#else
 extern void rsmerge();
 extern struct rs *rspool;
 extern void rspush();
@@ -23,6 +33,7 @@ extern struct rssave rsstk[];
 extern int rstab1[];
 extern int rstab2[];
 static char sccsid[] = "@[$]regallo3.c\t2.5  08/24/83 13:36:00 Copr. 1981 87wega3.2.";
+#endif
 static char rcname[][8] = {
 	"TBYTE", "TWORD", "TLONG", "TFLOAT", "GBYTE", "GWORD", "GLONG", "GFLOAT", "RANY", "NULL"
 };
@@ -57,6 +68,7 @@ static char rcname[][8] = {
 #endif
 
 /* the other register of a pair */
+#ifndef OLD_VX
 int
 pairmate(r)
 	register int r;
@@ -67,6 +79,7 @@ pairmate(r)
 		r++;
 	return r;
 }
+#endif
 
 void
 rsinit()
@@ -100,7 +113,9 @@ rsbuild()
 {
 	register struct rs *n;
 	register struct rs *last;
+#ifndef OLD_VX
 	register struct rs *unused;	/* the original has a third register pointer here that nothing uses */
+#endif
 	register int r;
 
 	if (rsfree)
@@ -142,6 +157,7 @@ rsbuild()
 	}
 	last->next = 0;
 	rspool = n;
+#ifndef OLD_VX
 }
 
 /* debug: print a list of register nodes */
@@ -166,6 +182,7 @@ rsdump(l)
 			printf("\tDETMP");
 		putchar('\n');
 	}
+#endif
 }
 
 /*
@@ -288,11 +305,13 @@ rsinsert(n, mode)
 		b->next = n;
 		n->next = a;
 	}
+#ifndef OLD_VX
 }
 
 void
 rcount_reset()
 {
+#endif
 	/* the original has this empty function at 0x778e and nobody calls it; p2compile() clears nrecur */
 }
 
@@ -413,7 +432,11 @@ regjam(cls, reg, flag, sym)
 			goto fail;
 	}
 	if (cls == RCBYTE || cls == RCWORD || cls == RCVWORD) {
+#ifdef OLD_VX
+		register struct rs *w;
+#else
 		struct rs *w;
+#endif
 
 		for (prev = n = rsuse; n; prev = n, n = n->next) {
 			if (!(n->cls <= RCPAIR || (n->cls == RCVPAIR && cls == RCVWORD)) || n->busy > 0)
@@ -1041,6 +1064,7 @@ rsreturn(cls, reg)
 
 /* the registers in use no longer hold symbols */
 void
+#ifndef OLD_VX
 nullsyms(mode)
 	int mode;
 {
@@ -1069,6 +1093,7 @@ int d3k2ret;		/* that jump ends a return with a value (troff roman0) */
 #endif
 
 void
+#endif
 rsfreeall(flag)
 	int flag;
 {
@@ -1083,7 +1108,14 @@ rsfreeall(flag)
 				continue;
 			if (n->kind == RKTEMP)
 				continue;
+#ifdef OLD_VX
+		case 3:
+ret:
+			rsreturn(n->cls, n->reg);
+			break;
+#else
 			goto ret;
+#endif
 #ifdef OLD_D3K
 		case 4:			/* v0, at a label: as 1, but a parameter stays known in its register */
 			if (n->cls > RCFLOAT || n->kind == RKTEMP)
@@ -1103,11 +1135,16 @@ rsfreeall(flag)
 		case 2:
 			if (n->cls <= RCFLOAT)
 				continue;
+#ifdef OLD_VX
+			goto ret;
+#else
 		case 3:
 ret:
 			rsreturn(n->cls, n->reg);
+#endif
 		}
 	}
+#ifndef OLD_VX
 }
 
 /* save rsuse (with a mark) and start with an empty list; never called */
@@ -1243,6 +1280,7 @@ rsmatch()
 			if (rsstk[j].mark == rstab1[i - 1])
 				rsmerge(&rsstk[j].list);
 	return 1;
+#endif
 }
 
 /* give the nodes of a list back to the pool */
@@ -1262,6 +1300,7 @@ rsrelease(l)
 }
 
 /* give back the saved lists named in rstab2 (the loop runs only for a negative count: dead code); never called */
+#ifndef OLD_VX
 void
 rsrelall()
 {
@@ -1291,3 +1330,4 @@ rsrestart()
 		getreg(n->cls, n->reg, 0x2000, 0);	/* (any flag but RJAM: none from the used list) */
 	rsrelease(l);
 }
+#endif

@@ -1,5 +1,5 @@
 /*
- * cc, scc - the C compiler drivers (Zilog's driver.c 1.4)
+ * cc, scc - the C compiler drivers (Zilog's driver.c 1.5)
  *
  * Reconstructed from /bin/cc of ZEUS 3.21, byte-identical; /bin/scc is the same file. Called by a name that ends in scc,
  * or with -Z, it runs the segmented passes (seg(): scparse, scodgen, spopt, sld, slibc.a, scrt0.o, ...).

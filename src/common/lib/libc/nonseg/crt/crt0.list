@@ -154,7 +154,7 @@ cu	COPR. 1981 ZILOG INC.	3.21	06/08/84 00:05:06	usr/bin/cu
 cut	COPR. 1981 ZILOG INC.			usr/bin/cut
 cw	COPR. 1981 ZILOG INC.	3.2	09/13/83 00:05:15	usr/bin/cw
 daytime	COPR. 1981 ZILOG INC.			usr/bin/daytime
-delta	COPR. 1981 ZILOG INC.	3.1	01/26/83 00:05:05	usr/bin/delta
+delta	COPR. 1981 ZILOG INC.	3.21	05/24/84 00:05:05	usr/bin/delta	old
 deroff	COPR. 1981 ZILOG INC.			usr/bin/deroff
 eqn	COPR. 1981 ZILOG INC.			usr/bin/eqn
 error	COPR. 1981 ZILOG INC.	3.1	02/04/83 00:05:11	usr/bin/error
@@ -163,7 +163,7 @@ expr	COPR. 1981 ZILOG INC.	3.2	11/18/83 00:05:06	usr/bin/expr
 fgrep	COPR. 1981 ZILOG INC.	3.2	11/18/83 00:05:06	usr/bin/fgrep
 flow	COPR. 1981 ZILOG INC.	3.21	05/27/84 00:05:05	usr/bin/flow
 getNAME	COPR. 1981 ZILOG INC.	3.1	11/01/82 00:05:05	usr/bin/getNAME	stamp1
-get	COPR. 1981 ZILOG INC.	3.21	05/31/84 00:05:08	usr/bin/get
+get	COPR. 1981 ZILOG INC.	3.21	05/24/84 00:05:05	usr/bin/get	old
 getopt	COPR. 1981 ZILOG INC.			usr/bin/getopt
 grpck	COPR. 1981 ZILOG INC.			usr/bin/grpck
 gopt	-			lib/gopt	scrt0	8
@@ -198,7 +198,7 @@ pack	COPR. 1981 ZILOG INC.			usr/bin/pack
 paste	COPR. 1981 ZILOG INC.			usr/bin/paste
 pcat	COPR. 1981 ZILOG INC.			usr/bin/pcat
 prof	COPR. 1981 ZILOG INC.			usr/bin/prof
-prs	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/bin/prs
+prs	COPR. 1981 ZILOG INC.	3.21	05/24/84 00:05:05	usr/bin/prs	old
 ptx	COPR. 1981 ZILOG INC.			usr/bin/ptx
 pwck	COPR. 1981 ZILOG INC.			usr/bin/pwck
 quot	COPR. 1981 ZILOG INC.	3.2	11/18/83 00:05:06	usr/bin/quot
@@ -230,7 +230,7 @@ uniq	COPR. 1981 ZILOG INC.	3.2	11/18/83 00:05:06	usr/bin/uniq
 units	COPR. 1981 ZILOG INC.	3.1	01/14/83 00:05:14	usr/bin/units
 unpack	COPR. 1981 ZILOG INC.			usr/bin/unpack
 users	COPR. 1981 ZILOG INC.			usr/bin/users
-val	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/bin/val
+val	COPR. 1981 ZILOG INC.	3.21	05/24/84 00:05:05	usr/bin/val	old
 vls	COPR. 1981 ZILOG INC.			usr/bin/vls
 vnews	COPR. 1981 ZILOG INC.			usr/bin/vnews
 wc	COPR. 1981 ZILOG INC.			usr/bin/wc
@@ -250,11 +250,11 @@ lint1	COPR. 1981 ZILOG INC.	3.1	05/12/83 00:05:05	usr/lib/lint1
 lint2	COPR. 1981 ZILOG INC.	3.1	05/12/83 00:05:05	usr/lib/lint2
 lp	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/lp	old
 lp_ban	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/lp_ban	old
-lp_nf	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/lp_nf	old
+lp_nf	COPR. 1981 ZILOG INC.	3.21	07/23/84 00:05:06	usr/lib/lp_nf	old
 makekey	COPR. 1981 ZILOG INC.	3.21	11/19/84 00:05:07	usr/lib/makekey
 spell	COPR. 1981 ZILOG INC.			usr/lib/spell
 text	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/text	old
-text_nf	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/text_nf	old
+text_nf	COPR. 1981 ZILOG INC.	3.21	07/23/84 00:05:06	usr/lib/text_nf	old
 acctcms	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/lib/acct/acctcms
 acctcon1	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/lib/acct/acctcon1
 acctcon2	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/lib/acct/acctcon2
@@ -281,7 +281,7 @@ plzsys	-			usr/bin/plzsys	zilog
 plzcg	-			usr/bin/plzcg	zilog
 as	-			bin/as	zilog
 # segmented start-up code (scrt0.s.in): name, pad, revision, stamp, path, template, segment of _environ
-sld	COPR. 1981 ZILOG INC.	3.21	08/07/84 00:05:19	bin/sld	scrt0	2
+sld	COPR. 1981 ZILOG INC.	3.21	01/21/85 00:05:21	bin/sld	scrt0	2
 ps	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:19	bin/ps	scrt0	0
 pstat	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:19	bin/pstat	scrt0	0
 xstr	COPR. 1981 ZILOG INC.	3.1	11/01/82 00:05:05	usr/bin/xstr	stamp1

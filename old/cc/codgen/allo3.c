@@ -7,7 +7,11 @@
 extern int d3hdepth;
 #endif
 extern void rwprint();
+#ifdef OLD_VX
+static char sccsid[] = "@(#)allo3.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]allo3.c\t2.4  08/24/83 11:29:34 Copr. 1981 87wega3.2.";
+#endif
 
 
 static int d2qfree();
@@ -19,7 +23,11 @@ static int d2ofree();
 /* count the register of an operand as busy; sym and lval are only passed on */
 void
 rbusy(reg, type, sym, lv)
+#ifdef OLD_VX
+	register int reg;
+#else
 	int reg;
+#endif
 	int type;
 	struct sym *sym;
 	long lv;
@@ -34,7 +42,14 @@ rbusy(reg, type, sym, lv)
 		if (n->cls == cls && n->reg == reg)
 			goto found;
 	if (cls == RCWORD) {
+#ifdef OLD_VX
+		if (reg & 1)			/* the long register that holds the word register */
+			l = reg - 1;
+		else
+			l = reg;
+#else
 		l = reg & 1 ? reg - 1 : reg;		/* the long register that holds the word register */
+#endif
 		for (prev = n = rsuse; n; prev = n, n = n->next)
 			if (n->cls == RCPAIR && n->reg == l) {
 				rsreturn(RCPAIR, l);
@@ -71,7 +86,11 @@ freeparm(k)
 		maxoff = tmpoff;
 #endif
 	if (tmpoff > maxoff)
+#ifdef OLD_VX
+		cerror("paroff exceeds parmax, %ld, %ld", tmpoff / SZCHAR, maxoff / SZCHAR);
+#else
 		cerror("paroff exceeds parmax, %d, %ld", (int)tmpoff / SZCHAR, maxoff / SZCHAR);
+#endif
 	return t;
 }
 
@@ -86,14 +105,23 @@ static int d2xresc;	/* allo: the registers it takes are the result (RESC1) */
  */
 int
 allo(p, q)
+#ifdef OLD_VX
+	register NODE *p;
+	register struct optab *q;
+#else
 	NODE *p;
 	struct optab *q;
+#endif
 {
 	register int need, k, k0;
+#ifndef OLD_VX
 	register int spare;
+#endif
 	register int b;
 	register struct rs *s;
+#ifndef OLD_VX
 	int cls;
+#endif
 
 	need = q->needs;
 	b = need;
@@ -113,6 +141,9 @@ allo(p, q)
 	}
 	k0 = k;
 	while (b & NACOUNT) {				/* the registers stay busy only for the code of the entry */
+#ifdef OLD_VX
+		int cls;
+#endif
 		if (((b & NAMASK) && szty(p->in.type) == 2) || (p->in.op == STASG && p->stn.stsize == 4) ||
 		    (dope[p->in.op] & DIVFLG))
 			cls = RCPAIR;
@@ -134,6 +165,9 @@ allo(p, q)
 	}
 	k0 = k;
 	while (b & NBCOUNT) {
+#ifdef OLD_VX
+		int cls;
+#endif
 		cls = rclass(p->in.type, resc[k0].tn.rval);
 		b -= NBREG;
 		k0--;
@@ -190,8 +224,13 @@ freetemp(k)
 
 int
 rclass(type, reg)
+#ifdef OLD_VX
+	register int type;
+	register int reg;
+#else
 	int type;
 	int reg;
+#endif
 {
 	register int c;
 
@@ -337,7 +376,11 @@ d2pair(x, y, p, q)
 /* a register for the result of p; cookie says what the caller wants */
 int
 allocreg(p, cookie)
+#ifdef OLD_VX
+	register NODE *p;
+#else
 	NODE *p;
+#endif
 	int cookie;
 {
 	register int want, r, cls;
@@ -659,17 +702,27 @@ d2pw:
 /* a register that the operand of the result can reuse */
 int
 freereg(p, r, cookie)
+#ifdef OLD_VX
+	register NODE *p;
+#else
 	NODE *p;
+#endif
 	int r;
 	int cookie;
 {
+#ifdef OLD_VX
+	register int ty;
+#else
 	register NODE *q;
 	register int ty;
 	register NODE *spare;
+#endif
 	register int reg;
 	register struct sym *sym;
 	char side;
+#ifndef OLD_VX
 	int cls;
+#endif
 
 	if (cookie & NASL | NBSL)	/* sic: always true (precedence), see the quirks table */
 		side = 'L';
@@ -677,8 +730,10 @@ freereg(p, r, cookie)
 		side = 'R';
 	else
 		return -1;
+#ifndef OLD_VX
 	q = getlr(p, side);
 	spare = q->in.right;
+#endif
 	ty = p->in.type;
 	sym = p->in.sname;
 	if (r == -1) {
@@ -686,8 +741,12 @@ freereg(p, r, cookie)
 			for (reg = R0; reg <= R7; reg++)
 				if (usable(p, side, reg) > 0) {
 					rfree(reg, ty);
+#ifdef OLD_VX
+					return getreg(rclass(ty, reg), reg, RJAM, sym);
+#else
 					cls = rclass(ty, reg);
 					return getreg(cls, reg, RJAM, sym);
+#endif
 				}
 		} else if (cookie & NBSL | NBSR) {
 			for (reg = F0; ; reg++) {
@@ -695,8 +754,12 @@ freereg(p, r, cookie)
 					return -1;
 				if (usable(p, side, reg) > 0) {
 					rfree(reg, ty);
+#ifdef OLD_VX
+					return getreg(rclass(ty, reg), reg, RJAM, sym);
+#else
 					cls = rclass(ty, reg);
 					return getreg(cls, reg, RJAM, sym);
+#endif
 				}
 			}
 		}
@@ -705,8 +768,12 @@ freereg(p, r, cookie)
 	if (usable(p, side, r) <= 0)
 		return -1;
 	rfree(r, ty);
+#ifdef OLD_VX
+	return getreg(rclass(ty, r), r, RJAM, sym);
+#else
 	cls = rclass(ty, r);
 	return getreg(cls, r, RJAM, sym);
+#endif
 }
 
 /* ---- getting registers ------------------------------------------------------------------------------- */
@@ -773,7 +840,11 @@ rfree(reg, type)
 	register int reg;
 	register int type;
 {
+#ifdef OLD_VX
+	register struct rs *n;
+#else
 	register struct rs *n, *prev;
+#endif
 	register int cls = rclass(type, reg);
 
 #ifdef SEG
@@ -799,7 +870,11 @@ rfree(reg, type)
  */
 void
 rwprint(rw)
+#ifdef OLD_VX
+	register int rw;
+#else
 	int rw;
+#endif
 {
 	register int i, flag;
 	static char *rwnames[] = {
@@ -832,16 +907,27 @@ rwprint(rw)
 
 void
 reclaim(p, rw, cookie)
+#ifdef OLD_VX
+	register NODE *p;
+	register int rw;
+	register int cookie;
+#else
 	NODE *p;
 	int rw;
 	int cookie;
+#endif
 {
 	register int want;
 	register NODE *c;
 	register NODE **ap;
 	register int o;
+#ifdef OLD_VX
+	NODE *a[5];
+	register struct respref *r;	/* in the frame: no register is left */
+#else
 	register struct respref *r;
 	NODE *a[5];
+#endif
 
 	o = p->in.op;
 	if (rw == RNOP)
@@ -875,13 +961,20 @@ reclaim(p, rw, cookie)
 	if (ap == a)
 		cerror("illegal reclaim");
 	*ap = NIL;
+#ifdef OLD_VX
+	for (r = respref; r->cform; ++r)
+		if (cookie & r->cform)
+#else
 	for (r = respref; r->cform; ++r) {
 		if (!(cookie & r->cform))
 			continue;
+#endif
 		for (ap = a; (c = *ap) != NIL; ap++)
 			if (tshape(c, r->mform))
 				goto found;
+#ifndef OLD_VX
 	}
+#endif
 	cerror("cannot reclaim");
 found:
 	if (o == STARG)
@@ -898,6 +991,7 @@ found:
 	c->in.op = FREE;
 	switch (p->in.op) {
 	case REG:
+#ifndef OLD_VX
 		goto isreg;
 	case OREG:
 		break;
@@ -907,6 +1001,7 @@ done:
 	rfreeall(0);
 	return;
 isreg:
+#endif
 	if (!rtyflg) {
 		if (p->in.type == SHORT)
 			p->in.type = INT;
@@ -932,7 +1027,11 @@ isreg:
 	} else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
 		if (p->in.type == LONG || p->in.type == ULONG) {
 			rfree(p->tn.rval, p->in.type);
+#ifdef OLD_VX
+				if (getreg(RCPAIR, R4, RJAM, 0) != R4)
+#else
 			if (getreg(RCPAIR, R4, RJAM, p->in.sname) != R4)
+#endif
 				cerror("reclaim: cannot find register free");
 			p->tn.rval = R4;
 			if (!(p->in.rall & MUSTDO))
@@ -953,5 +1052,17 @@ isreg:
 		cerror("reclaim dest reg not free");
 	rmove(want, p->tn.rval, p->in.type);
 	p->tn.rval = want;
+#ifdef OLD_VX
+		break;
+	case OREG:
+		break;
+	}
+done:
+	tmpcleanup();
+	rfreeall(0);
+	return;
+}
+#else
 	goto done;
 }
+#endif

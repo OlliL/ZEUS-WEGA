@@ -52,8 +52,9 @@ nl: crt0-nl.o nl.o
 su.o: su.c vdef
 	$(CCVZ) $(CFLAGS) $(VDEF) -c $(INC) su.c
 
-su: crt0-su.o su.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-su.o su.o $(LIBC_SYS)
+# localtime: WEGA keeps the tzset of its own libc
+su: crt0-su.o su.o $(LIBC_SYS) $(LIBC_VX)
+	l=$(LIBC_SYS) ; if [ $(VARIANT) = zeus ] ; then l=$(LIBC_VX) ; fi ; $(LD) -e start -o $@ crt0-su.o su.o $$l
 
 mkdir.o: mkdir.c
 	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) mkdir.c
@@ -122,15 +123,15 @@ diff: crt0-diff.o diff.o
 newgrp.o: newgrp.c
 	$(CCVZ) $(CFLAGS) -c $(INC) newgrp.c
 
-newgrp: crt0-newgrp.o newgrp.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-newgrp.o newgrp.o $(LIBC_SYS)
+newgrp: crt0-newgrp.o newgrp.o $(LIBC_VX)
+	$(LD) -e start -o $@ crt0-newgrp.o newgrp.o $(LIBC_VX)
 
 # passwd: System III passwd.c with the lock of WEGA (lkdata/unlk of the passwd file), chmod 0644, a spare long in main (the frame); ccv1, libc-v4.a
 passwd.o: passwd.c
 	$(CCVM) $(CFLAGS) -c $(INC) passwd.c
 
-passwd: crt0-passwd.o passwd.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-passwd.o passwd.o $(LIBC_SYS)
+passwd: crt0-passwd.o passwd.o $(LIBC_VX)
+	$(LD) -e start -o $@ crt0-passwd.o passwd.o $(LIBC_VX)
 
 # mail: System III mail.c as WEGA changed it (/usr/spool/mail, setret, ~ in getarg, setuid in system, getuid for chown; an unused <sys/dir.h> for the frame words of OLD_D1S), ccvm, libc-v12.a; rmail is a link
 mail.o: mail.c
@@ -171,8 +172,8 @@ dog: crt0-dog.o dog.o $(LIBC_V6)
 gpasswd.o: gpasswd.c
 	$(CCVM) $(CFLAGS) -c $(INC) gpasswd.c
 
-gpasswd: crt0-gpasswd.o gpasswd.o $(LIBC_SYS)
-	$(LD) -e start -o $@ crt0-gpasswd.o gpasswd.o $(LIBC_SYS)
+gpasswd: crt0-gpasswd.o gpasswd.o $(LIBC_VX)
+	$(LD) -e start -o $@ crt0-gpasswd.o gpasswd.o $(LIBC_VX)
 
 egrep.o: egrep.c
 	$(CCVM) $(CFLAGS) -c $(INC) egrep.c

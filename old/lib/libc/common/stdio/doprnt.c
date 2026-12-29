@@ -6,8 +6,10 @@
 
 #include	<stdio.h>
 
+#ifndef OLD_VX
 #undef	putc
 #define	putc(x,p) (--(p)->_cnt>=0? (int)(*(char *)(p)->_ptr++=(x)): _flsbuf((x),p))
+#endif
 
 static	int fldone;
 static	char nullstr[] = "(null)";
@@ -45,7 +47,9 @@ int *stkap;
 	(*app)[1] = tmp;
 }
 
+#ifndef OLD_VX
 FILE	*_pfile;
+#endif
 
 _doprnt(fmt, argp, stkap, nreg, file)
 register unsigned char *fmt;
@@ -72,8 +76,19 @@ FILE *file;
 	int conv;
 
 	fpn = 0;
+#ifdef OLD_VX
+	base = 0;
+	val.l = 0;
+#endif
 	count = 0;
 	fpap = fbuf;
+#ifdef OLD_VX
+	ap = argp;
+	if (nreg == 5)
+		ap = stkap;
+	fmtlen = _length(fmt);
+	fldone = 0;
+#else
 #ifdef SEG
 	fldone = 0;
 #endif
@@ -82,6 +97,7 @@ FILE *file;
 #ifndef SEG
 	fldone = 0;
 #endif /* ! SEG */
+#endif
 	while (fmtlen--) {
 		if ((c = *fmt++) != '%') {
 			putc(c, file);
@@ -93,10 +109,12 @@ FILE *file;
 		fmtlen--;
 		c = *fmt++;
 		width = 0;
+#ifndef OLD_VX
 #ifdef SHIPPED
 		/* the sign at fin: below tests base and val, which only the number conversions set: without this a %s or %c
 		 * behind a stale -10 and a negative value prints a '-' and drops a character (issue #543) */
 		base = 0;
+#endif
 #endif
 		prec = -1;
 		fill = ' ';
@@ -201,6 +219,8 @@ FILE *file;
 			if (++nreg == 5)
 				ap = stkap;
 			goto conv_int;
+#ifdef OLD_VX
+#ifdef SEG
 		case 'O':
 			base = 8;
 			goto lng;
@@ -213,10 +233,75 @@ FILE *file;
 		case 'D':
 			base = -10;
 			goto lng;
+#endif
+#else
+		case 'O':
+			base = 8;
+			goto lng;
+		case 'X':
+			base = 16;
+			goto lng;
+		case 'U':
+			base = 10;
+			goto lng;
+		case 'D':
+			base = -10;
+			goto lng;
+#endif
 		case 'l':
 			if (fmtlen == 0)
 				goto fin;
 			fmtlen--;
+#ifdef OLD_VX
+			if ((c = *fmt++) == 'o') {
+#ifndef SEG
+		case 'O':
+#endif /* ! SEG */
+				base = 8;
+#ifndef SEG
+			} else if (c == 'x') {
+		case 'X':
+#else
+				goto lng;
+			}
+			if (c == 'x') {
+#endif
+				base = 16;
+#ifndef SEG
+			} else if (c == 'd') {
+		case 'D':
+#else
+				goto lng;
+			}
+			if (c == 'd') {
+#endif
+				base = -10;
+#ifndef SEG
+			} else if (c == 'u') {
+		case 'U':
+#else
+				goto lng;
+			}
+			if (c == 'u') {
+#endif
+				base = 10;
+#ifndef SEG
+			} else {
+				putc('l', file);
+				putc(c, file);
+				count += 2;
+				goto fin;
+#else
+				goto lng;
+#endif
+			}
+#ifdef SEG
+			putc('l', file);
+			putc(c, file);
+			count += 2;
+			goto fin;
+#endif
+#else
 			if ((c = *fmt++) == 'o')
 				base = 8;
 			else if (c == 'x')
@@ -231,6 +316,7 @@ FILE *file;
 				count += 2;
 				goto fin;
 			}
+#endif
 		lng:
 			if (nreg < 5)
 				_align(&nreg, &ap, stkap);
@@ -258,6 +344,14 @@ FILE *file;
 				p = buf + (n = 2);
 			} else
 				p = buf;
+#ifdef OLD_VX
+			str = buf;
+			if (base == -10 && val.l == 0x80000000) {
+				p = &buf[1];
+				len = (int) _cnvt(p, 10, val.l) + 1;
+				break;
+			}
+#else
 #ifdef SEG
 			if (base == -10 && val.l < 0) {
 				if (val.l == 0x80000000)
@@ -268,6 +362,7 @@ FILE *file;
 			}
 #endif
 			str = buf;
+#endif
 #ifndef SEG
 			len = (int) _cnvt(p, base, val.l) + n;
 #else
@@ -306,19 +401,31 @@ FILE *file;
 		case 'E': case 'G': case 'e': case 'f': case 'g':
 			if (!fldone++)
 				_stfl(fbuf);
+#ifdef OLD_VX
+			sap = 0;
+			if (fpn < 4 && nreg <= 5) {
+#else
 			if (fpn < 4) {
+#endif
 				sap = ap;
 				ap = (int *)fpap;
 				fpap += 8;
 				fpn++;
+#ifdef OLD_VX
+			} else if (fpn == 4 && nreg <= 5) {
+#else
 #ifndef SEG
 			} else if (fpn == 4) {
 #else
 			} else {
 #endif
 				sap = 0;
+#endif
 				ap = stkap;
 				nreg += 5;
+#ifdef OLD_VX
+				fpn++;
+#endif
 			}
 			str = _fegcvt(*(double *)ap, prec, buf, c);
 			if (sap)
@@ -417,6 +524,15 @@ FILE *file;
 				putc(fill, file);
 				count++;
 			}
+#ifdef OLD_VX
+		if (base == -10 && val.l < 0) {
+			val.l *= -1;
+			putc('-', file);
+			count++;
+			str++;
+			len--;
+		}
+#else
 #ifndef SEG
 		if (base == -10 && val.l < 0) {
 			base = 10;
@@ -427,6 +543,7 @@ FILE *file;
 			len--;
 		}
 #endif /* ! SEG */
+#endif
 		while (len--) {
 			putc((int)*str++, file);
 			count++;
@@ -437,10 +554,14 @@ FILE *file;
 				count++;
 			}
 	}
+#ifdef OLD_VX
+	if (ferror(file))
+#else
 #ifndef SEG
 	if (_pfile && ferror(_pfile))
 #else
 	if (_pfile != NULL && ferror(_pfile))
+#endif
 #endif
 		return(EOF);
 	return(count);

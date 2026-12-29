@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]printname.c\t2.2  08/07/84 21:30:52 - Zilog Inc";
+static char sccsid[] = "@[$]printname.c\t2.2  08/30/84 09:17:36 - Zilog Inc";
 int pnflag = 0;
 
 /* put_name: print a symbol name (0x6522..0x65c6 of /bin/sld) */

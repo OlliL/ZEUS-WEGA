@@ -182,6 +182,10 @@ def data_source(rel):
         for d in dirs if rel.startswith(pre) else ():
             if '/' in rel[len(pre):] and os.path.isfile(os.path.join(SRC, d + rel[len(pre):])):
                 return d + rel[len(pre):]
+    for pre, d in (('usr/include/', 'head/'), ('usr/man/', 'man/')):	# what only this system has: a loop over ls installs it
+        p = ('zeus/' if ZEUS else 'wega/') + d + rel[len(pre):]
+        if rel.startswith(pre) and os.path.isfile(os.path.join(SRC, p)):
+            return p
     return None
 
 

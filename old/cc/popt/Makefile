@@ -26,6 +26,7 @@ CRT0 = /lib/crt0.o
 NONSEG_OBJS = z20.o z21.o z22.o z23.o
 SEG_OBJS = $(NONSEG_OBJS)
 ALL_TARGETS = build/nonseg/popt build/seg/spopt
+VX_TARGETS = build/nonsegvx/popt build/segvx/spopt
 OLD_TARGETS = build/nonsegv0/popt build/nonsegv0p/popt build/nonsegv1/popt build/nonsegv1j/popt build/segv1/spopt build/segvk/spopt build/segvc/spopt build/nonsegvw/popt build/segvw/spopt
 
 all: $(ALL_TARGETS)
@@ -60,8 +61,15 @@ build/nonsegvw/popt: FORCE
 build/segvw/spopt: FORCE
 	cd build/segvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile spopt CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSPOPT"
 
+# vx: the popt and spopt of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, built by ccvz with libc-v15 as there; dir/lib/vx, after make vw
+VXFLAGS = LD=ldvw LIBC=../../../../lib/libc-v15.a INC='-I../../$(SRCTOP)/zeus/head -I../../$(SRCTOP)/common/head' CRT0=../../../../lib/libc/build/nonseg/crt0.o
+build/nonsegvx/popt: FORCE
+	cd build/nonsegvx ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile popt CC=ccvz CFLAGS="-O -DOLD_VX" $(VXFLAGS)
+build/segvx/spopt: FORCE
+	cd build/segvx ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile spopt CC=ccvz CFLAGS="-O -DSPOPT -DOLD_VX" $(VXFLAGS)
+
 clean:
-	for d in $(ALL_TARGETS) $(OLD_TARGETS) ; do\
+	for d in $(ALL_TARGETS) $(OLD_TARGETS) $(VX_TARGETS) ; do\
 		dir=`expr $$d : '\(.*\)/[^/]*'`;\
 		FILES="$$dir/popt $$dir/spopt";\
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
@@ -81,6 +89,11 @@ vwinstall: $(ALL_TARGETS)
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
 	cp build/nonseg/popt $(PREFIX)/lib/vw/popt
 	cp build/seg/spopt $(PREFIX)/lib/vw/spopt
+
+vxinstall: $(VX_TARGETS)
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vx
+	cp build/nonsegvx/popt $(PREFIX)/lib/vx/popt
+	cp build/segvx/spopt $(PREFIX)/lib/vx/spopt
 
 oldinstall: $(OLD_TARGETS)
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib/v1

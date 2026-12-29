@@ -5,8 +5,10 @@
  * The same sources, compiled with -DSPOPT, are spopt (scc -O): the segmented variant;
  * the places that differ are marked SPOPT.
  */
+#ifndef OLD_VX
 #define OLDCC_POPT
 #include "../oldcc.h"
+#endif
 #include "stdio.h"
 
 /* node types (the "op" byte of a node, also the low byte of an optab word) */
@@ -170,6 +172,20 @@ int isused();
  * first one linked gives the commons their order. popt is of Zilog (no historical source) and not of the PLZ order
  * (old/OLDCC.md D17): the list stays (increment 166).
  */
+#ifdef OLD_VX
+char flag136a;
+char debug;
+char *curlp;
+int heapcur;
+int heaplim;
+int heapbase;
+char conloc[64];
+char conval[64];
+char ccloc[64];
+char line[LSIZE];
+char regs[NREGS][32];
+int nchange;
+#else
 int nchange;
 int nrename;
 int npushpop;
@@ -200,12 +216,38 @@ int nlda;
 int redunm;
 int nclr;
 int nsob;
+#endif
 int iaftbr;
 int loopiv;
+#ifdef OLD_VX
+int nbrbr;
+int nshft;
+int nclr;
+int ncmot;
+int ncomj;
+int ndirect;
+int njp1;
+int nlda;
+int npushpop;
+int npushdirect;
+int nredunj;
+int nrevbr;
+int nrlab;
+int nrename;
+int nrtst;
+int nsaddr;
+int nskip;
+int nsob;
+int nxjump;
+int redunm;
+struct node first;
+struct optab *ophash[OPHS];
+#else
 int heapcur;
 int heaplim;
 char *curlp;
 int nrtst;
+#endif
 int keepcmt;
 char _sobuf[512];
 struct node *rmnode;

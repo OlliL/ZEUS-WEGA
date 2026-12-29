@@ -1,5 +1,9 @@
 /* the table of codgen (table3.c includes it): 150 entries, found at data offset 0x4232 */
+#ifdef OLD_VX
+static char tabsccs[] = "@(#)table3.n.c\t1.2  8/28/84 - Zilog Inc";
+#else
 static char tabsccs[] = "@[$]table3.nzcc.c\t2.4  10/06/83 10:59:54 Copr. 1981 87wega3.2.";
+#endif
 
 struct optab table[] = {
 	{ ASSIGN,	FOREFF|INAREG|INTAREG,		/* 0 */
@@ -338,7 +342,11 @@ struct optab table[] = {
 	{ OPLTYPE,	FOREFF|INAREG|INTAREG,		/* 65 */
 		SANY,	TFIT,
 		SBREG|STBREG,	TDOUBLE,
+#ifdef OLD_VX
+		0,	0x23,	RNULL,
+#else
 		0,	0x0,	RNULL,
+#endif
 		"/* 063 */\n\tfldd\tr4,AR\n" },
 	{ OPLTYPE,	INTEMP,		/* 66 */
 		SAREG|STAREG,	TFIT,
@@ -388,17 +396,29 @@ struct optab table[] = {
 	{ OPLTYPE,	FORARG,		/* 75 */
 		SANY,	TANY,
 		SNAME|SCON|SOREG,	TDOUBLE,
+#ifdef OLD_VX
+		NPTEMP,	0x23,	RNULL,
+#else
 		NPTEMP,	0x0,	RNULL,
+#endif
 		"/* 071 */\n\tldm\tr4,AR,#4\n\tldm\tA1,r4,#4\n" },
 	{ OPLTYPE,	INAREG|INTAREG,		/* 76 */
 		SANY,	TANY,
 		SNAME|SCON|SOREG,	TFLOAT,
+#ifdef OLD_VX
+		NBREG,	0x23,	RNULL,
+#else
 		NBREG,	0x0,	RNULL,
+#endif
 		"/* 072 */\n\tflds\tA1,AR\n\tfldd\tr4,A1\n" },
 	{ OPLTYPE,	INAREG|INTAREG,		/* 77 */
 		SANY,	TANY,
 		SNAME|SCON|SOREG,	TDOUBLE,
+#ifdef OLD_VX
+		0,	0x23,	RNULL,
+#else
 		0,	0x0,	RNULL,
+#endif
 		"/* 073 */\n\tldm\tr4,AR,#4\n" },
 	{ OPLTYPE,	INTAREG,		/* 78 */
 		SANY,	TANY,
@@ -637,22 +657,38 @@ struct optab table[] = {
 		"/* 117c*/\n\tldl\tVA1,ALX\n\tOI\tA1,Zr\n\tOI\tU1,UR\n\tldl\tVAL,A1\n\tcpl\tVA1,#0\n" },
 	{ UNARY CALL,	INTAREG,		/* 125 */
 		SAREG|SOREG,	TANY,
+#ifdef OLD_VX
+		SANY,	TCHAR|TINT|TLONG|TPOINT|TUCHAR|TUNSIGNED|TULONG,
+#else
 		SANY,	TCHAR|TINT|TLONG|TFLOAT|TPOINT|TUCHAR|TUNSIGNED|TULONG,
+#endif
 		NAREG|NASL,	0x20,	RESC1,
 		"/* 118 */\n\tcall\tCL\n" },
 	{ UNARY CALL,	INTAREG,		/* 126 */
 		SAREG|SOREG,	TANY,
+#ifdef OLD_VX
+		SANY,	TFLOAT|TDOUBLE,
+#else
 		SANY,	TDOUBLE,
+#endif
 		NBREG,	0x20,	RESC1,
 		"/* 119 */\n\tcall\tCL\n" },
 	{ UNARY CALL,	INTAREG,		/* 127 */
 		SNAME|SCON,	TANY,
+#ifdef OLD_VX
+		SANY,	TCHAR|TINT|TLONG|TPOINT|TUCHAR|TUNSIGNED|TULONG,
+#else
 		SANY,	TCHAR|TINT|TLONG|TFLOAT|TPOINT|TUCHAR|TUNSIGNED|TULONG,
+#endif
 		NAREG|NASL,	0x20,	RESC1,
 		"/* 120 */\n\tcallr\tCL\n" },
 	{ UNARY CALL,	INTAREG,		/* 128 */
 		SNAME|SCON,	TANY,
+#ifdef OLD_VX
+		SANY,	TFLOAT|TDOUBLE,
+#else
 		SANY,	TDOUBLE,
+#endif
 		NBREG,	0x20,	RESC1,
 		"/* 121 */\n\tcallr\tCL\n" },
 	{ STASG,	FOREFF,		/* 129 */
@@ -690,6 +726,18 @@ struct optab table[] = {
 		SANY,	TLONG|TULONG,
 		0,	0x0,	RNOP,
 		"/* 128 */\n\tZWCL\n" },
+#ifdef OLD_VX
+	{ IBRANCH,	FOREFF,		/* 136 */
+		SAREG,	TANY,
+		SANY,	TANY,
+		0,	0x18,	RNULL,
+		"/* 129 */\n\tjpr\t@AL\n" },
+	{ IBRANCH,	FOREFF,		/* 137 */
+		SOREG,	TANY,
+		SANY,	TANY,
+		0,	0x18,	RNULL,
+		"/* 130 */\n\tjp\tAL\n" },
+#endif
 	{ UNARY MUL,	FORREW,		/* 136 */
 		SANY,	TANY,
 		SANY,	TANY,

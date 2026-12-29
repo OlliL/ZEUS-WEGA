@@ -294,6 +294,7 @@ void bsscode(struct symtab *p)
 	sectadd( ADATA, size + al );
 	defnam( p );
 	fprintf( dfile, "\t.=.+%ld\n", size );
+	if( al ) fprintf( dfile, "    .even\n" );
 	fprintf( dfile, "\t.data\n" );
 	lineid();
 	}

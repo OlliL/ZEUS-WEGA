@@ -11,7 +11,10 @@
 #               compiler of lex).
 #   libPW-v2.a  the libPW of WEGA 3.1: get, what (../../../src/common/cmd/sccs), logname
 #
-#   make        ../libPW-v1.a ../libPW-v2.a
+#   libPW-v3.a  get, delta, prs, val of the update of ZEUS 3.21 (05/84; increment 288): the sources of src by ccvw, fdfopen with the stdio.h
+#               before 1.8 of 05/23/84 (_NFILE 20)
+#
+#   make        ../libPW-v1.a ../libPW-v2.a ../libPW-v3.a
 #   make clean
 SHELL = /bin/sh
 
@@ -24,6 +27,7 @@ CPPFLAGS = $(INC)
 
 CCV1 = ccv1
 CCV1L = ccv1l
+CC = ccvw
 AR = ar
 PW = build
 PWSRC = ../../../src/common/lib/libPW
@@ -45,7 +49,13 @@ LIBPWv2 = $(PW)/anystr.o $(PW)/bal.o $(PW)/curdir.o fdfopen/0_1.o $(PW)/giveup.o
 	$(PW)/verify.o $(PW)/any.o $(PW)/xcreat.o $(PW)/xlink.o $(PW)/xopen.o $(PW)/xpipe.o $(PW)/xunlink.o $(PW)/xwrite.o \
 	$(PW)/xmsg.o cat/0_1.o $(PW)/dname.o $(PW)/xalloc.o $(PW)/fatal.o $(PW)/clean.o $(PW)/userexit.o $(PW)/zero.o $(PW)/zeropad.o
 
-all: ../libPW-v1.a ../libPW-v2.a
+LIBPWv3 = $(PW)3/anystr.o $(PW)3/bal.o $(PW)3/curdir.o $(PW)3/fdfopen.o $(PW)3/giveup.o $(PW)3/imatch.o $(PW)3/index.o $(PW)3/lockit.o \
+	$(PW)3/logname.o $(PW)3/move.o $(PW)3/patoi.o $(PW)3/patol.o $(PW)3/regcmp.o $(PW)3/regex.o $(PW)3/rename.o $(PW)3/repeat.o $(PW)3/repl.o \
+	$(PW)3/satoi.o $(PW)3/setsig.o $(PW)3/sname.o $(PW)3/strend.o $(PW)3/substr.o $(PW)3/trnslat.o $(PW)3/userdir.o $(PW)3/username.o \
+	$(PW)3/verify.o $(PW)3/any.o $(PW)3/xcreat.o $(PW)3/xlink.o $(PW)3/xopen.o $(PW)3/xpipe.o $(PW)3/xunlink.o $(PW)3/xwrite.o \
+	$(PW)3/xmsg.o $(PW)3/cat.o $(PW)3/dname.o $(PW)3/xalloc.o $(PW)3/fatal.o $(PW)3/clean.o $(PW)3/userexit.o $(PW)3/zero.o $(PW)3/zeropad.o
+
+all: ../libPW-v1.a ../libPW-v2.a ../libPW-v3.a
 
 ../libPW-v1.a: build/xalloc.o xalloc/0_1.o regcmp/0_1.o fdfopen/0_1.o cat/0_1.o regex/0_1.o repl/0_1.o
 	sh mklib.sh $@ $(AR) $(LIBPWv1)
@@ -53,7 +63,14 @@ all: ../libPW-v1.a ../libPW-v2.a
 ../libPW-v2.a: build/xalloc.o fdfopen/0_1.o cat/0_1.o regex/0_1.o repl/0_1.o
 	sh mklib.sh $@ $(AR) $(LIBPWv2)
 
-# build stands in git (.keep): make of WEGA and ZEUS reads the directory of a target before its rule, "Directory build/: Cannot open" without it
+../libPW-v3.a: build3/xalloc.o
+	sh mklib.sh $@ $(AR) $(LIBPWv3)
+
+build3/xalloc.o: Makefile
+	for f in $(MODS) regex repl cat ; do (cd build3 ; cp ../$(PWSRC)/$$f.c . && $(CC) -O -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head $$f.c && rm -f $$f.c) || exit 1 ; done
+	cd build3 ; cp ../$(PWSRC)/fdfopen.c . && $(CC) -O -I../../../head/wega31 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head fdfopen.c && rm -f fdfopen.c
+
+# build and build3 stand in git (.keep): make of WEGA and ZEUS reads the directory of a target before its rule, "Directory build/: Cannot open" without it
 build/xalloc.o: Makefile
 	test -d build || mkdir build
 	for f in $(MODS) ; do (cd build ; cp ../$(PWSRC)/$$f.c . && $(CCV1) -O -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head $$f.c && rm -f $$f.c) || exit 1 ; done
@@ -78,7 +95,8 @@ fdfopen/0_1.o: ../../../src/common/lib/libPW/fdfopen.c
 	cd fdfopen ; cp ../../../../src/common/lib/libPW/fdfopen.c 0_1.c ; $(CCV1) -O -I../../../head/wega31 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_1.c ; rm -f 0_1.c
 
 clean:
-	rm -f ../libPW-v1.a ../libPW-v2.a xalloc/0_1.o regcmp/0_1.o fdfopen/0_1.o cat/0_1.o regex/0_1.o repl/0_1.o
+	rm -f ../libPW-v1.a ../libPW-v2.a ../libPW-v3.a xalloc/0_1.o regcmp/0_1.o fdfopen/0_1.o cat/0_1.o regex/0_1.o repl/0_1.o
 	for f in $(MODS) ; do rm -f build/$$f.o build/$$f.c ; done
+	for f in $(MODS) regex repl cat fdfopen ; do rm -f build3/$$f.o build3/$$f.c ; done
 
 .PHONY: all clean

@@ -5,7 +5,9 @@
 #endif
 
 #include <stdio.h>
+#ifndef OLD_VX
 extern FILE *_pfile;
+#endif
 int rc;
 
 #ifndef SEG
@@ -35,7 +37,9 @@ char *fmt;
 	regs.r2 = a3;
 	regs.r3 = a4;
 #endif
+#ifndef OLD_VX
 	_pfile = stdout;
+#endif
 #ifndef SEG
 	rc = _doprnt(fmt, regs, &args, 0, stdout);
 #else
@@ -72,7 +76,9 @@ char *fmt;
 	regs.r0 = a1;
 	regs.r1 = a2;
 #endif
+#ifndef OLD_VX
 	_pfile = iop;
+#endif
 #ifndef SEG
 	rc = _doprnt(fmt, regs, &args, 1, iop);
 #else
@@ -93,9 +99,16 @@ register char *fmt;
 char *fmt;
 #endif
 {
-	FILE _strbuf;
+#ifdef OLD_VX
 #ifndef SEG
 	register int x, n = 0;
+#endif /* ! SEG */
+#endif
+	FILE _strbuf;
+#ifndef SEG
+#ifndef OLD_VX
+	register int x, n = 0;
+#endif
 	int regs[5];
 #else
 	struct { int r0, r1; } regs;
@@ -114,7 +127,9 @@ char *fmt;
 	regs.r0 = a1;
 	regs.r1 = a2;
 #endif
+#ifndef OLD_VX
 	_pfile = &_strbuf;
+#endif
 #ifndef SEG
 	rc = _doprnt(fmt, regs, &args, 1, &_strbuf);
 #else

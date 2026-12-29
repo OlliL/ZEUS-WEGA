@@ -10,6 +10,8 @@
 # PROG may also be a directory with a corpus.py. Exit status 1 when a candidate differs.
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
+# the host: lines of some corpora (dqueuer, xq) read it: without it the store keeps wrong results of the original
+ZEUS_ROOT=`. $REPO/host/tools/paths.sh; echo $ZEUS_ROOT`; export ZEUS_ROOT
 C=
 case "$1" in
 --wega) C=wega; shift;;

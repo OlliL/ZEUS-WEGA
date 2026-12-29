@@ -69,14 +69,14 @@ plzdriver:
 release:
 	sh release/release.sh
 
-# the installation tape and the disk of ZEUS 3.21 (increment 270) from an install tree of the ZEUS build (install.zeus of checkall.sh -b):
+# the update tape, the installation tape with the update and the disks of ZEUS 3.21 (increments 270, 292) from an install tree of the ZEUS build (install.zeus of checkall.sh -b):
 # make -C host zeus-images TREE=/abs/install.zeus; build/out/zeus: .tap, .img (raw), .chd
 zeus-images:
 	sh release/zeus-images.sh "$(TREE)"
 
 # the installation of ZEUS from that tape in MAME (host/mame/README.md; MAME_ZEUS), and the disk of zeus-images checked and booted; the comparison of the
 # two disks is only a report (GEN-14)
-ZTAP = ../build/out/zeus/zeus-3.21-install.tap
+ZTAP = ../build/out/zeus/zeus-3.21-update-install.tap
 ZRAW = ../build/out/zeus/zeus-3.21.img
 ZCHD = ../build/out/zeus/zeus-3.21.chd
 zeus-images-test:
@@ -93,7 +93,7 @@ release-test:
 	python3 release/boottest.py ../build/wega/images/disk2/disk2.chd ../build/wega/boottest2
 	python3 release/installtest.py ../build/wega/images ../build/wega/installtest
 	python3 release/pkgtest.py ../build/wega/images ../build/wega/installtest/disk.chd ../build/wega/pkgtest
-	$(MAKE) zeus-images-test ZTAP=$(ZI)/zeus-tape/zeus-3.21-install.tap ZRAW=$(ZI)/zeus-disk1/zeus-3.21.raw ZCHD=$(ZI)/zeus-disk1/zeus-3.21.chd
+	$(MAKE) zeus-images-test ZTAP=$(ZI)/zeus-tape/zeus-3.21-update-install.tap ZRAW=$(ZI)/zeus-disk1/zeus-3.21.raw ZCHD=$(ZI)/zeus-disk1/zeus-3.21.chd
 	python3 mame/zeus_boot.py -d $(ZI)/zeus-disk2/zeus-3.21-src.chd -w ../build/zeus/boottest2 'uname -a' 'df' 'ls /z/src'
 
 # the native build of 3.21 under the emulator (increment 275): the make and sh of the install tree SYS=wega|zeus of the checkall NAME=n (it keeps

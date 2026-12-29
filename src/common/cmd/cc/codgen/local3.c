@@ -16,7 +16,7 @@ extern char *rhnames[];
 extern char *rlnames[];
 extern void tsuffix();
 extern int upperlval;
-static char sccsid[] = "@(#)local3.c\t1.2  8/28/84 - Zilog Inc";
+static char sccsid[] = "@(#)local3.c\t1.3  9/24/84 - Zilog Inc";
 char *rhnames[] = { "rh0", "rh1", "rh2", "rh3", "rh4", "rh5", "rh6", "rh7" };
 char *rlnames[] = { "rl0", "rl1", "rl2", "rl3", "rl4", "rl5", "rl6", "rl7" };
 int rstatus[] = {

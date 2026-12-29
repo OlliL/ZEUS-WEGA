@@ -1,4 +1,8 @@
+#ifdef NF
+static char sccsid[] = "@[$]backend.c\t2.8  07/23/84 14:11:14 - Zilog Inc";
+#else
 static char sccsid[] = "@[$]backend.c\t2.10  10/02/84 15:01:52 - Zilog Inc";
+#endif
 #include <stdio.h>
 #include <ctype.h>
 #include <spool.h>
@@ -197,6 +201,9 @@ bsopt()
 {
 	int cp, c;
 	struct Dstat dummy;
+#ifdef NF
+	int unused;	/* 2.8 has a word more in the frame; name and use guessed */
+#endif
 
 	if (first)
 		first = 0;
@@ -216,7 +223,6 @@ bsopt()
 #ifdef NF
 	while ((c = getc(in)) != EOF)
 		putc(c, out);
-}
 #else
 	while ((c = getc(in)) != EOF) {
 		chars++;
@@ -298,6 +304,7 @@ bsopt()
 	}
 	pr2();
 	pr1();
+#endif
 }
 
 pr1()
@@ -325,7 +332,6 @@ pr2()
 	}
 	size2 = 0;
 }
-#endif
 
 #ifdef TEXT
 banner()

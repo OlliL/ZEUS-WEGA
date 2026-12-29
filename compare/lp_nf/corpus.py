@@ -1,4 +1,4 @@
-"""Corpus of lp_nf (host/recon/corpusrun.py): the original /usr/lib/lp_nf against the build (src/common/cmd/backend: backend.c 2.10 10/02/84 of ZEUS 3.21: no filter (isascii, the control characters pass)),
+"""Corpus of lp_nf (host/recon/corpusrun.py): the original /usr/lib/lp_nf against the build (src/common/cmd/backend: backend.c 2.8 07/23/84 of the update of ZEUS 3.21: no filter (isascii, the control characters pass)),
 at its place in the tree (INSTALLED), on the cases of compare/lp_nf/tests.txt (host/recon/casefile.py). The clock is fixed (the
 title page prints the time)."""
 import os

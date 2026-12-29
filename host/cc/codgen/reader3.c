@@ -1047,8 +1047,13 @@ cbranch(NODE *p, int true, int false)
 			case FGT:
 				break;
 			case UGE:
+				/* always true; the left side is still evaluated */
+				codgen(tcopy(p->in.left), FOREFF);
 				cbgen(0, true, 'I');	/* unconditional branch */
+				goto uncond;
 			case ULT:
+				codgen(tcopy(p->in.left), FOREFF);
+				goto uncond;
 			default:
 				goto uncond;
 			}
@@ -1115,7 +1120,8 @@ cbranch(NODE *p, int true, int false)
 	/* fall through */
 	case ICON:
 		/* x = constant: the truth value is known */
-		if (p->tn.lval == 0 && p->in.sname == 0)
+		/* a static has no name but the label -rval */
+		if (p->tn.lval == 0 && p->in.sname == 0 && !(p->tn.rval < 0 && p->in.op == ICON))
 			goto isfalse;
 		/* addresses of C objects are never 0 */
 		if (true >= 0)

@@ -15,8 +15,8 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 SHELL = /bin/sh
 
 CC = ccvq
-CAS = cas
-LD = ld
+CAS = casvx
+LD = ldvx
 STRIP = strip
 CFLAGS = -O
 PREFIX = /

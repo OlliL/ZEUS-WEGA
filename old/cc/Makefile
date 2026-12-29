@@ -25,7 +25,7 @@ CRT0 = /lib/crt0.o
 NONSEG_OBJS = cc.o
 SEG_OBJS = cc.o
 ALL_TARGETS = build/nonseg/cc build/seg/scc
-OLD_TARGETS = build/nonsegv0/cc build/nonsegv0a/cc build/nonsegv0z/cc build/nonsegv0y/cc build/nonsegv0p/cc build/nonsegv1/cc build/nonsegv1p/cc build/nonsegv1m/cc build/nonsegv1l/cc build/nonsegv1j/cc build/nonsegv1c/cc build/segv1/scc build/segv1c/scc build/segvk/scc build/segvc/scc build/nonsegvl/cc build/segvl/scc build/nonsegvm/cc build/nonsegvz/cc build/segvz/scc build/nonsegvq/cc build/nonsegvw/cc build/segvw/scc
+OLD_TARGETS = build/nonsegv0/cc build/nonsegv0a/cc build/nonsegv0z/cc build/nonsegv0y/cc build/nonsegv0p/cc build/nonsegv1/cc build/nonsegv1p/cc build/nonsegv1m/cc build/nonsegv1l/cc build/nonsegv1j/cc build/nonsegv1c/cc build/segv1/scc build/segv1c/scc build/segvk/scc build/segvc/scc build/nonsegvl/cc build/segvl/scc build/nonsegvm/cc build/nonsegvz/cc build/segvz/scc build/nonsegvq/cc build/nonsegvw/cc build/segvw/scc build/nonsegvx/cc build/segvx/scc
 
 all: $(ALL_TARGETS)
 
@@ -84,6 +84,11 @@ build/nonsegvw/cc: FORCE
 	cd build/nonsegvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VW"
 build/segvw/scc: FORCE
 	cd build/segvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSCC -DOLD_VW"
+# vx: the compiler of ZEUS 3.21 without its update as an old version (increment 282): its passes, cpp, cas, ld, sld in lib/vx
+build/nonsegvx/cc: FORCE
+	cd build/nonsegvx ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VX"
+build/segvx/scc: FORCE
+	cd build/segvx ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSCC -DOLD_VX"
 build/segvk/scc: FORCE
 	cd build/segvk ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSCC -DOLD_VK"
 
@@ -119,6 +124,8 @@ oldinstall: $(OLD_TARGETS)
 	cp build/nonsegvq/cc $(PREFIX)/bin/ccvq
 	cp build/nonsegvw/cc $(PREFIX)/bin/ccvw
 	cp build/segvw/scc $(PREFIX)/bin/sccvw
+	cp build/nonsegvx/cc $(PREFIX)/bin/ccvx
+	cp build/segvx/scc $(PREFIX)/bin/sccvx
 
 ##################
 # bin targets

@@ -5,6 +5,7 @@
 #   make clean
 #   make oldcas	  old/cas: the cas of the old compilers v0, v0p and sccvc, -DOLD_CAS (the early jump optimization) and -DOLD_D13 (segmented code only)
 #   make oldinstall PREFIX=dir  dir/lib/old/cas, dir/lib/v0y/cas
+#   make vxinstall PREFIX=dir   dir/lib/vx/cas (ZEUS 3.21, -DOLD_VX)
 #
 # The modules are linked in the order of MODULES. As in /bin/cas, text goes to segment 4, data
 # and bss to segment 5 and the three tables of the symbol table (stable, itable, ntable) to
@@ -25,6 +26,7 @@ SCCFLAGS = -O -I../../head/oldv7
 # the flags of parser.c and assemble.c, compiled without -O (make shipped: -DSHIPPED)
 NOOPT = -I../../head/oldv7
 YACC = yacc
+GDEF =
 SLD = sld
 SLDFLAGS = -i -e start -z -Mt4 -Md5 -Mb5
 SCRT0 = /lib/scrt0.o
@@ -52,6 +54,14 @@ oldy/cas: FORCE
 oldvw/cas: FORCE
 	cd oldvw ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../head/oldv7" cas
 
+# vx: the cas of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, built by sccvz with slibc-v15 as there; dir/lib/vx, after make vw
+oldvx/cas: FORCE
+	cd oldvx ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=sccvz SLD=sldvw SCRT0=../../lib/libc/build/seg/scrt0.o SLIBC=../../lib/slibc-v15.a SCCFLAGS="-O -DOLD_VX" NOOPT= ASMDEFS=-DOLD_VX GDEF=-DOLD_VX INC='-I../$(SRCTOP)/zeus/head -I../$(SRCTOP)/common/head' cas
+
+vxinstall: oldvx/cas
+	sh ../../src/mkdirs.sh $(PREFIX)/lib/vx
+	cp oldvx/cas $(PREFIX)/lib/vx/cas
+
 install: build/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/bin
 	cp build/cas $(PREFIX)/bin/cas
@@ -73,8 +83,8 @@ oldinstall: old/cas oldy/cas oldvw/cas
 	cp oldvw/cas $(PREFIX)/bin/casvw
 
 clean:
-	for dir in build old oldy oldvw ; do\
-		FILES="$$dir/cas $$dir/parser.c $$dir/y.tab.c $$dir/y.tab.h";\
+	for dir in build old oldy oldvw oldvx ; do\
+		FILES="$$dir/cas $$dir/parser.c $$dir/y.tab.c $$dir/y.tab.h $$dir/gram.y";\
 		for f in $(ALL_OBJS) stable.o itable.o ntable.o; do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
 	done
@@ -95,8 +105,15 @@ pst.o: ../pstdata.h
 
 y.tab.h: parser.c
 
-parser.c: ../parser.y
-	$(YACC) -d ../parser.y
+# yacc knows no #ifdef: the grammar goes through cpp first, for OLD_VX alone (GDEF; the lines that name it); every other # line waits behind an @
+gram.y: ../parser.y
+	sed -e '/OLD_VX/!s/^#/@#/' ../parser.y > gram1.y
+	$(RUN) /lib/cpp -P $(GDEF) gram1.y gram2.y
+	sed -e 's/^@#/#/' gram2.y > gram.y
+	rm -f gram1.y gram2.y
+
+parser.c: gram.y
+	$(YACC) -d gram.y
 	mv y.tab.c parser.c
 
 scanner.o: y.tab.h
@@ -163,4 +180,4 @@ listing.o: ../listing.c
 
 FORCE:
 
-.PHONY: all oldcas install oldinstall clean
+.PHONY: all oldcas install oldinstall vxinstall clean

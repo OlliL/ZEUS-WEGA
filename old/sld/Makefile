@@ -16,7 +16,9 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-SCC = scc
+# not the scc of the system: that of ZEUS 3.21 UPDATE ends in ld.c with "rbusy: register to be made busy not found" (286);
+# sccvz gives the bytes the scc of 3.21 gave
+SCC = sccvz
 CRT = ../../old/lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -28,7 +30,11 @@ CFLAGS = -O
 PREFIX = /
 STRIP = strip
 
+# the name in crt0.list
+CRTNAME = sld
+
 COBJS = copyname.o dump.o ext.o ld.o ldm.o printname.o swap.o symbols.o
+SRCS = copyname.c dump.c ext.c ld.c ld.h ldm.c printname.c swap.c symbols.c
 LINKOBJS = scrt0.o $(COBJS)
 
 all: sld
@@ -57,6 +63,17 @@ ldmo.o: ldm.c ld.h
 vwinstall: sld
 	sh ../../src/mkdirs.sh $(PREFIX)/lib/vw
 	cp sld $(PREFIX)/lib/vw/sld
+
+# vx: the sld of ZEUS 3.21 without its update (increment 282): the switch OLD_VX, built by sccvw with slibc-v16 as there; dir/lib/vx, after make vw
+vx/sld: FORCE
+	cp $(SRCS) vx
+	cd vx ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) -f ../Makefile SCC=sccvw LDBIN=sldvw CAS=casvw LIBC=../../lib/slibc-v16.a CFLAGS="-O -DOLD_VX" CRT=../$(CRT) CRTNAME=sldvx INC='-I../$(SRCTOP)/zeus/head -I../$(SRCTOP)/common/head' sld
+
+vxinstall: vx/sld
+	sh ../../src/mkdirs.sh $(PREFIX)/lib/vx
+	cp vx/sld $(PREFIX)/lib/vx/sld
+
+FORCE:
 
 oldinstall: sldo
 	sh ../../src/mkdirs.sh $(PREFIX)/bin
@@ -87,13 +104,14 @@ symbols.o: symbols.c ld.h
 	$(SCC) $(CFLAGS) -c $(INC) symbols.c
 
 scrt0.s: $(CRT)/mkcrt0.sh $(CRT)/scrt0.s.in $(CRT)/crt0.list
-	sh $(CRT)/mkcrt0.sh sld > $@
+	sh $(CRT)/mkcrt0.sh $(CRTNAME) > $@
 
 scrt0.o: scrt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
 clean:
 	rm -f copyname.o dump.o ext.o ld.o ldm.o ldmo.o printname.o scrt0.o swap.o symbols.o scrt0.s sld sldo
+	for f in $(SRCS) $(LINKOBJS) scrt0.s sld ; do rm -f vx/$$f ; done
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a /lib/slibc.a:
