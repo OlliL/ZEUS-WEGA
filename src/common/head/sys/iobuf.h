@@ -52,6 +52,16 @@ struct iostat
 
 # define NHPSTAT	8		/* entries of hpstat 		      */
 
+/*
+ * The drives with a command at work: the driver of a drive sets and clears its
+ * byte, nobody else writes it. clokint looks at the longs: all 0 nearly always.
+ */
+union iobusy
+{
+	char		io_drive[NHPSTAT];
+	long		io_any[NHPSTAT/4];
+};
+
 # define tabinit(dv,stat)	{0,0,0,0,0,makedev(dv,0),0,0,0,0,0,stat,0,0}
 
 # define B_ONCE		01	/* flag for once only driver operations */

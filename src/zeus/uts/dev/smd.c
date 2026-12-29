@@ -50,7 +50,7 @@ static struct {
 
 static struct buf rsmdbuf = {0};
 extern struct iostat hpstat[];
-extern char hpbusy[];
+extern union iobusy hpbusy;
 static struct iobuf smdtab[NSMD] = {0};
 /* the table the controller reads: status and address of every packet */
 static struct {
@@ -252,6 +252,7 @@ smdstart(unit)
 register unit;
 {
 	register struct buf *bp;
+	register struct iostat *hp;
 
 	if ((bp = smdnext[unit]) == (struct buf *)&smdtab[unit])
 		return;
@@ -260,10 +261,11 @@ register unit;
 		return;
 	}
 	smdtab[unit].b_active = 1;
-	hpbusy[unit] = 1;
-	hpstat[unit].io_ops++;
+	hpbusy.io_drive[unit] = 1;
+	hp = &hpstat[unit];
+	hp->io_ops++;
 	if (smdtab[unit].b_errcnt == 0)		/* not for a repetition */
-		hpstat[unit].io_blks += (((long)bp->b_bcount & 0xffffL)+BSIZE-1)>>BSHIFT;
+		hp->io_blks += (((long)bp->b_bcount & 0xffffL)+BSIZE-1)>>BSHIFT;
 	pkt[unit].p_hd = ((int *)&bp->b_pblkno)[0];
 	pkt[unit].p_cy = ((int *)&bp->b_pblkno)[1];
 	pkt[unit].p_sc = bp->b_smdsec;
@@ -298,7 +300,7 @@ register struct state *sp;
 	}
 	if (smdtab[unit].b_active) {
 		smdtab[unit].b_active = 0;
-		hpbusy[unit] = 0;
+		hpbusy.io_drive[unit] = 0;
 	} else {
 		printf("smd: unexpected intrpt, unit %d - ignored\n", unit);
 		smdcount--;
