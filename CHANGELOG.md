@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `cb37d3d29`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `891a0a67a`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -89,6 +89,7 @@ Against the 3.21 update.
 - **fsdb**: the assignment of a byte (`1025B=65`) writes its value, a byte that is read shows it ([#610](https://github.com/OlliL/ZEUS-WEGA/issues/610)).
 - (ZEUS only) **get**, **delta**, **prs**: without TZ they no longer reckon with summer time when the kernel is set to have none ([#763](https://github.com/OlliL/ZEUS-WEGA/issues/763)).
 - **gopt**: its debug output prints what it says, and missing arguments and values never set are gone; nothing changes in use ([#342](https://github.com/OlliL/ZEUS-WEGA/issues/342), [#343](https://github.com/OlliL/ZEUS-WEGA/issues/343), [#347](https://github.com/OlliL/ZEUS-WEGA/issues/347), [#348](https://github.com/OlliL/ZEUS-WEGA/issues/348), [#349](https://github.com/OlliL/ZEUS-WEGA/issues/349), [#350](https://github.com/OlliL/ZEUS-WEGA/issues/350)).
+- **labelit**: works also when it is started without a standard input ([#278](https://github.com/OlliL/ZEUS-WEGA/issues/278)).
 - **ld**: a program whose text, data or bss is larger than 64 KB is an error, before a wrong file was written ([#109](https://github.com/OlliL/ZEUS-WEGA/issues/109)); the exit status is the one of the worst message ([#80](https://github.com/OlliL/ZEUS-WEGA/issues/80)); a last block of one byte is copied ([#108](https://github.com/OlliL/ZEUS-WEGA/issues/108)). The option `-v`, which was in no manual page
   and never worked, is gone ([#102](https://github.com/OlliL/ZEUS-WEGA/issues/102)). Nothing changes in use: [#79](https://github.com/OlliL/ZEUS-WEGA/issues/79), [#103](https://github.com/OlliL/ZEUS-WEGA/issues/103), [#106](https://github.com/OlliL/ZEUS-WEGA/issues/106), [#151](https://github.com/OlliL/ZEUS-WEGA/issues/151).
 - **ld**, **sld**: `-u` and `-e` find names of more than 8 characters ([#828](https://github.com/OlliL/ZEUS-WEGA/issues/828)). The file of `-o l.out` stays ([#829](https://github.com/OlliL/ZEUS-WEGA/issues/829)). A library name of ten and more characters behind `-l` no longer damages other data ([#784](https://github.com/OlliL/ZEUS-WEGA/issues/784)). A wrong number behind `-t` or `-b` is an
@@ -213,9 +214,11 @@ Against the 3.21 update.
 
 - **crash**: `buf` no longer shows "write" for buffers marked "delwri" ([#676](https://github.com/OlliL/ZEUS-WEGA/issues/676)).
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
+- **frec**: a file with holes comes back in its right length ([#663](https://github.com/OlliL/ZEUS-WEGA/issues/663)), a device file with its device number ([#664](https://github.com/OlliL/ZEUS-WEGA/issues/664)). A directory whose name begins with a dot is made ([#665](https://github.com/OlliL/ZEUS-WEGA/issues/665)), and a file that is there already is replaced as a whole ([#666](https://github.com/OlliL/ZEUS-WEGA/issues/666)). From a copy on several tapes, and from a file system of more than 32767 blocks, the right blocks are taken ([#851](https://github.com/OlliL/ZEUS-WEGA/issues/851)). The numbers in the messages are right ([#667](https://github.com/OlliL/ZEUS-WEGA/issues/667)).
 - **frec**: without `-f` it no longer depends on leftovers of the memory.
 - **tar**: `r` and `u` add to an archive in a file; before, the new files were lost ([#642](https://github.com/OlliL/ZEUS-WEGA/issues/642)). `x` with `q` stops only when every name was found, and reports the others ([#643](https://github.com/OlliL/ZEUS-WEGA/issues/643)). At the questions of `w` the end of the input counts as no, and a blank without a name is harmless ([#644](https://github.com/OlliL/ZEUS-WEGA/issues/644)). A long name of the working directory does no harm ([#233](https://github.com/OlliL/ZEUS-WEGA/issues/233)). SIGTERM leaves a complete archive ([#241](https://github.com/OlliL/ZEUS-WEGA/issues/241)). An archive that was cut off is reported, before tar never ended ([#849](https://github.com/OlliL/ZEUS-WEGA/issues/849)). Nothing changes in use: a write through an unset pointer is gone ([#646](https://github.com/OlliL/ZEUS-WEGA/issues/646)).
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
+- **volcopy**: a copy from disk to disk copies the file system; before, nothing was written and the status was 0 ([#658](https://github.com/OlliL/ZEUS-WEGA/issues/658)). A copy to a streaming tape holds the end of the file system too ([#659](https://github.com/OlliL/ZEUS-WEGA/issues/659)). `-reel` goes on at the right block ([#660](https://github.com/OlliL/ZEUS-WEGA/issues/660)). What cannot be read is zeros in the copy, not old data ([#661](https://github.com/OlliL/ZEUS-WEGA/issues/661)). A drive named at the change of the tape is kept for the next question ([#746](https://github.com/OlliL/ZEUS-WEGA/issues/746)). After a write error on the first tape a second try copies all again, and `frec` finds its files on every tape of a copy ([#850](https://github.com/OlliL/ZEUS-WEGA/issues/850)). The block number in a message is right ([#662](https://github.com/OlliL/ZEUS-WEGA/issues/662)).
 
 #### zeus/man
 
