@@ -73,6 +73,8 @@ None of these is closed or mended before the owner has said so (owner 2026-12-28
 
 Step 7 (owner; "step 8" = to be mended there):
 
+What counts for each issue is not only what a user notices: also odd forms in the source, dead code, speed and memory (owner 2026-12-29).
+
 | Issue | Date | Decision |
 |---|---|---|
 | #638 | 2026-12-29 | step 8: `tmac.org` is removed, from ZEUS and WEGA |
@@ -92,6 +94,7 @@ Step 7 (owner; "step 8" = to be mended there):
 | #104 | 2026-12-29 | stays: `cc`, `cas` and `as` fill the data up to an even size, `ld` never gets an odd one from them; closed |
 | #115 | 2026-12-29 | stays: the format of a segmented file, described in `host/KNOWLEDGE.md`; the fault was in our tools and is mended; closed |
 | #128 | 2026-12-29 | stays: `structsz` of codgen as a long costs about 6 bytes and changes no compiled program; closed |
+| #130 | 2026-12-29 | stays: the table `indope` has the form of System III; closed |
 
 - 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
   an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
