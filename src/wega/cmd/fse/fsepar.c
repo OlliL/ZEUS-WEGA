@@ -12,8 +12,7 @@
  *  - the directory /bin, read into buff: fse (inode 0x160) at byte 0x6a0 gives inode and inodepos;
  *    ps (0x7b) at 1040 and pstat (0x7c) at 1056 are what tgetstr does not overwrite behind its
  *    strings at buff+1024, and fseinst copies 9 bytes of each string
- *  - the environment (getenv below): TERM=P8 and the string after it, TZ=MEZ (fseinst copies 9 bytes
- *    from getenv("TERM") to par.TERM); the termcap entry P8 is that of /etc/termcap of WEGA 3.1 with
+ *  - the environment (getenv below): TERM=P8; the termcap entry P8 is that of /etc/termcap of WEGA 3.1 with
  *    ic=\EQ, which the shipped block holds (given as TERMCAP: tgetent takes the entry from there)
  *  - time(): mask= time % 250 + 2 = 0xd5, incr= (time % 1024) / 6 + 5 = 0xaa
  */
@@ -36,8 +35,8 @@
 #define MASK	0xd5
 #define INCR	0xaa
 
-/* the environment of the installation: TERM=P8 followed by TZ=MEZ */
-char envterm[]= "P8\0TZ=MEZ";
+/* the environment of the installation */
+char envterm[]= "P8";
 char envtermcap[]= "P8|P8000-A|P8000-Terminal kompatibel ADM31:\
 al=\\EE:am:bs:ce=\\ET:cm=\\E=%+ %+ :cl=50\\E*^^:co#80:dc=\\EW:dl=\\ER:\
 cd=\\EY:ho=^^:li#24:ma=^Z^L^K^P^L j^Jk^Pl :\
@@ -155,7 +154,7 @@ char *argv[];
   /*  Termcap verarbeiten */
   /************************/
 
-  memcpy(par.TERM,p=getenv("TERM"),9);
+  strncpy(par.TERM,p=getenv("TERM"),9);
   if (tgetent(buff,p) != 1)
   { writestr("error in termcap\n");
     exit(1);

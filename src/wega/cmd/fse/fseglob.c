@@ -23,22 +23,22 @@ char far *opt;
     { switch (c)  {
 
       case 'a': margin  ^= 66; break;
-      case 'm': longmem ^= 1;  break;
-      case 'y': yz      ^= 1;  break;
-      case 'r': restart ^= 1;  break;
-      case 'b': backup  ^= 1;  break;
-      case 'n': lfcr    ^= 1;  break;
-      case 'c': copyr   ^= 1;  break;
-      case 'e': errfile ^= 1;  break;
-      case 'k': metakey ^= 1;  break;
-      case 'M': longmem  = 2;  break;
-      case 'Y': yz       = 2;  break;
-      case 'R': restart  = 2;  break;
-      case 'B': backup   = 2;  break;
-      case 'N': lfcr     = 2;  break;
-      case 'C': copyr    = 2;  break;
-      case 'E': errfile  = 2;  break;
-      case 'K': metakey  = 2;  break;
+      case 'm': longmem = !longmem;  break;
+      case 'y': yz      = !yz;  break;
+      case 'r': restart = !restart;  break;
+      case 'b': backup  = !backup;  break;
+      case 'n': lfcr    = !lfcr;  break;
+      case 'c': copyr   = !copyr;  break;
+      case 'e': errfile = !errfile;  break;
+      case 'k': metakey = !metakey;  break;
+      case 'M': longmem  = TRUE;  break;
+      case 'Y': yz       = TRUE;  break;
+      case 'R': restart  = TRUE;  break;
+      case 'B': backup   = TRUE;  break;
+      case 'N': lfcr     = TRUE;  break;
+      case 'C': copyr    = TRUE;  break;
+      case 'E': errfile  = TRUE;  break;
+      case 'K': metakey  = TRUE;  break;
       default : if (c>='0' && c<='9') strtline= strtline*10 +(c-'0');
       }
     }
@@ -609,7 +609,7 @@ void delwind()
   if (metakey  ||  (*fcb2.fname==0  &&  restart))
   { i= creat(fsememory,0666);
     if (i>0)
-    { memcpy(kbd.fname, fcb.fname, sizeof (fcb.fname));
+    { strncpy(kbd.fname, fcb.fname, sizeof(kbd.fname));
       kbd.longmem= longmem;
       kbd.strtline= fcb.linecnt;
       j= (metakey)? sizeof(kbd) : sizeof(kbd)-sizeof(kbd.k);

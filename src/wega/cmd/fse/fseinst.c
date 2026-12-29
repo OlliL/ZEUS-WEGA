@@ -104,7 +104,7 @@ char *argv[];
   /*  Termcap verarbeiten */
   /************************/
 
-  memcpy(par.TERM,p=getenv("TERM"),9);
+  strncpy(par.TERM,p=getenv("TERM"),9);
   if (tgetent(buff,p) != 1)
   { writestr("error in termcap\n");
     exit(1);

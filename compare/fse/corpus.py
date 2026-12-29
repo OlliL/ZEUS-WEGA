@@ -5,10 +5,8 @@ the source has besides (-a, J in the question, the end of the input as F10, the 
 editor: every case runs with the minimal terminal of the emulator (machine: console, /dev/tty is it), TERM=P8 (the
 terminal of the parameter block; other ones through /etc/termcap), the keys typed by the operator. Each case has its own
 directory: .fse and errmsg (fse reads and writes them in its current directory) are files of the case.
-Not in the corpus: the end of the input at "Press <ET> to continue" and at "Save before quit ?" (fse waits there for
-ever: issue #265), fse without TERM (getenv gives 0: strcmp reads the data at address 0), ^UM to a directory without
-permission. normalize(): the bytes of .fse behind the NUL of the file name are set to 0 (left in the buffer, a time among
-them: issue #264)."""
+Not in the corpus: ^UM to a directory without
+permission."""
 import os
 import sys
 
@@ -21,20 +19,6 @@ ORIG = 'bin/fse'
 PROG = 'fse'
 SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
-
-
-FNAMELEN = 30	# src/wega/cmd/fse/fse.h: kbd.fname, the first field of .fse
-
-
-def normalize(what, data):
-    """.fse: delwind writes kbd.fname as memcpy of the whole fcb.fname, so what the buffer held behind the name comes along,
-    the mtime of a file among it (stat gives the host's time of the write: no machine: time fixes it). Those bytes are set to 0; the
-    name, strtline, longmem and the keys k stay compared."""
-    if os.path.basename(what) == '.fse' and isinstance(data, bytes):
-        n = data.find(b'\0', 0, FNAMELEN)
-        if n >= 0:
-            data = data[:n] + bytes(FNAMELEN - n) + data[FNAMELEN:]
-    return data
 
 
 def generate(g):
