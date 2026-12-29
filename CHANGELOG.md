@@ -7,7 +7,7 @@ What has changed from one release to the next, nothing else. The entries stand b
   all known faults are in the [issues](https://github.com/OlliL/ZEUS-WEGA/issues).
 - "(ZEUS only)" or "(WEGA only)": concerns the build for this system.
 
-## 3.21
+## 3.21 (2026-12-29)
 
 Programs and libraries not named here do what they did in WEGA 3.1. The version lines inside the programs (`what`) and the copyright are those of ZEUS now.
 
