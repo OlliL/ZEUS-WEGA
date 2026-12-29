@@ -73,7 +73,7 @@ Measured by the owner in WEGA on the real machine, `dd` with 4 KB; milliseconds 
    - read several blocks ahead when a file is read in order
    - more buffers (200, 300), with a look at swapping with several users on 1 MB
    - keep programs in memory (sticky bit: `sh`, `make`, the passes of `cc`); it takes the same memory as the buffers
-   - `ls -l`: a name looked up once, not for every file (#868)
+   - `ls -l`: a name looked up once, not for every file (#868; owner 2026-12-29: with 4.0, not 3.3)
    - `vfork` of BSD for `sh`, `csh`, `make`, `cc`
    - the waiting loops of `disk.s` when writing
 6. [ ] **The compiler,** last: the code it makes at the hot places; 10 % better code is about 5 % of the Ingres build for the programs, and some for the kernel.
