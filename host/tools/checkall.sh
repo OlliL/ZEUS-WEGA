@@ -82,9 +82,6 @@ snapshot() {
 			patch -p1 -s -d $T/snap --batch < "$PATCH" > $T/patch.log 2>&1 || return 1
 		fi
 	fi
-	# the list of the files of the snapshot: the corpora take their sources from it (host/recon/corpusc.py, tree_files), not
-	# from what the builds add (cpy.c of cpp.y, ...)
-	(cd $T/snap/WEGA && find src host compare -type f | sort) > $T/snap/WEGA/.files
 }
 
 # a copy of the snapshot in DIR/WEGA; the emulator is not rebuilt here
