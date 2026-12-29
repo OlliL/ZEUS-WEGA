@@ -2,7 +2,7 @@
 
 ## Status
 
-in work since 2026-12-28: step 2 done; pause for `zeus40`, then step 3.
+in work since 2026-12-28: steps 1 to 6 done (2026-12-29, 6d1dfd139). Next: step 7, the 42 issues with the label `needs-decision`, one by one with the owner; the table "Step 7" below is the agenda.
 
 ## Goal
 
@@ -34,10 +34,40 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
    - [x] 6a, 6b, 6c, 6d, 6e, 6f (2026-12-29): the packages of the inventory, committed one by one; what waits has the label `needs-decision`
    - [x] 6g games, learn
    - [x] 6h the rest; the full checkall that was released: 9 corpora red, each by a change that was meant (od, regexp.h, getNAME), recorded again and green on that build (2026-12-29)
-7. [ ] The issues with the label `needs-decision` (32 on 2026-12-28: proposed to stay as they are) gone through with the owner one by one: closed as they are, or mended in a step 8 behind it. What turns up in the steps before and is the
-   owner's to decide gets the label too.
+7. [ ] The 42 issues with the label `needs-decision` gone through with the owner one by one ("Step 7" below): closed as they are, or mended in step 8.
+8. [ ] What step 7 decides to mend; then `checkall -b` (it also covers 6d1dfd139, the last change of the kernel, which is behind the full run) and the corpora concerned; a full run only when the owner releases it (CHECK-4, CHECK-14).
 
 For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-11), the changelog.
+
+## Step 7: the agenda
+
+None of these is closed or mended before the owner has said so (owner 2026-12-28). What is proposed is only a proposal; the issue has the details. An issue closed as it is gets the reason as a comment, and no line in the changelog when nothing was changed.
+
+**A. To decide, nothing in the sources at hand settles it** (first)
+
+| Issue | The question | Proposed |
+|---|---|---|
+| #638 | `nroff -morg` reads `/usr/lib/macros/org`, which is in no source at hand; PWB/UNIX 1 has the older `orgcmacs` | take `orgcmacs` of PWB, or remove `tmac.org` |
+| #708 | `nroff -mz` reads `/usr/lib/mz`, whose files are in no source at hand | remove `tmac.z` |
+| #831 | `plz m.p` leaves `m.o` behind, the line meant to remove it never does | remove it, as `cc` does |
+| #768 | sh: which status has a pipeline? System III and Plexus do the same as we; the manual does not say | stay with System III |
+| #457 | libp of Zilog: TRUNC, DELETE and OPEN with mode 3 do nothing | open: leave them, or give them what their names promise |
+| #22 | libscreen: three empty functions; screen(3) says that they are not implemented | leave them |
+| #186 | cparse: the last bit of 4 of 3007 floating constants is not the nearest | leave it |
+| #208 | dc: a register from 0241 on is an array; bc needs that | leave it |
+| #434 | SEND: the protocol differs from the handbook COMM; without the monitor of the emulator nobody can say which is right | leave it |
+| #460 | as: a statement number has four digits in the listing, a true comparison is %00FF; the port in `host/PLZ`, a repository of its own, does the same | leave it |
+| #471 | `plzcg -s` leaves out the record of the section LOCAL_STACK; `uimage` and `plzld` cope | leave it |
+
+**B. Behaviour that is meant, or that of the source it comes from** (proposed: close as it is)
+
+#224, #243, #272, #310, #312, #320, #334, #361, #399, #481, #491, #566. A sentence on most of them: `310-inventory.md`, "Stays as it is"; on #312 and #566: the last comment of the issue.
+
+**C. Notes about the originals, nothing to mend** (proposed: close as they are, in one go)
+
+#72, #90, #104, #115, #128, #130, #132, #138, #142, #143, #157, #159, #180, #183, #196, #339, #344, #346, #352.
+
+**Not on the agenda, decided already:** #247, #248 (8-bit software, stay for now), #262, #268 (the copy protection of `fse`, stay), #812 and #818 (318), #585 (the release on a Mac), #758, #759, #834 (4.0).
 
 ## Decisions
 
@@ -72,3 +102,7 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
 - 2026-12-29: the 25 issues of the kernel closed, #714 too. The full run at the end of step 4 (60b0688fa): not green, two failures, none of the kernel. The emulator's tests trace and ublock had the old offsets of struct user (6ecb780ed; 4 of 4 hold). dqueuer, case
   device-missing (WEGA): the second try did not come within the 60 s the case waits; as recorded 13 times out of 13 afterwards, also ten side by side. Its cause is not proven; a possible one is in the source: a signal between `if (again)` and `pause()` in the main loop of (#842)
   dqueuer is lost. All other corpora as recorded; the programs are those of the build 33r, only the page ulimit(2) differs.
+- 2026-12-29: step 6: 6a to 6h. The full run at its end: the first start stopped before the corpora, because the files that are new (`hp`, `4014`, their pages, `lcount` of ZEUS) were in no list; they stand on the floppies, the tape and in the lists now, `dirname` is a file of its own there (824fcfd46).
+  The second: nine corpora red, all by changes that were meant (#392, #376, #408), recorded again (ae3d0f0f2) and green on the same build.
+- 2026-12-29: #393 once more (owner's comment: counting costs too much): `clokint` looks once whether a disk is at work, no loop (6d1dfd139). Measured with `host/perf` of `zeus40` in MAME: its share in the test cpu 3.3 -> 1.8 % on WEGA, 2.3 -> 1.4 % on ZEUS.
+  The corpora that read the kernel are as recorded. Not run: the drivers md and zd of ZEUS.
