@@ -526,15 +526,14 @@ register struct state *state;
 }
 
 /*---------------------------------------------------------------------------*/
+struct iostat hpstat[NHPSTAT];	/* what the disks have done (sys/iobuf.h)	*/
+union iobusy hpbusy;		/* the drives with a command at work		*/
+
+/*---------------------------------------------------------------------------*/
 /*
  *resctc
  * CTC der Step Funktion zuruecksetzen, reti
  */
-struct iostat hpstat[NHPSTAT];	/* what the disks have done (sys/iobuf.h)	*/
-char hpbusy[NHPSTAT];		/* the drive has a command at work: set and	*/
-				/* cleared by its driver			*/
-
-/*---------------------------------------------------------------------------*/
 resctc()
 {
 	if (hpcpu == 0)
@@ -585,16 +584,29 @@ register struct state *state;
 	reti1();
 	lifetime++;
 	lbolt++;
-	{
-		register struct iostat *hp;
-		register char *hb;
-
-		hp = hpstat;
-		for (hb = hpbusy; hb < &hpbusy[NHPSTAT]; hb++) {
-			if (*hb)
-				hp->io_ticks++;
-			hp++;
-		}
+	/*
+	 * a tick for each disk at work; nearly always there is none. No loop:
+	 * the addresses are fixed, and there is no register left (NHPSTAT is 8)
+	 */
+	if (hpbusy.io_any[0]) {
+		if (hpbusy.io_drive[0])
+			hpstat[0].io_ticks++;
+		if (hpbusy.io_drive[1])
+			hpstat[1].io_ticks++;
+		if (hpbusy.io_drive[2])
+			hpstat[2].io_ticks++;
+		if (hpbusy.io_drive[3])
+			hpstat[3].io_ticks++;
+	}
+	if (hpbusy.io_any[1]) {
+		if (hpbusy.io_drive[4])
+			hpstat[4].io_ticks++;
+		if (hpbusy.io_drive[5])
+			hpstat[5].io_ticks++;
+		if (hpbusy.io_drive[6])
+			hpstat[6].io_ticks++;
+		if (hpbusy.io_drive[7])
+			hpstat[7].io_ticks++;
 	}
 	if (inclock)
 		return;

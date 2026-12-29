@@ -51,7 +51,7 @@ extern struct vd_size md_sizes[];
 extern int last_int_serv;
 extern md_flag;
 extern struct iostat hpstat[];
-extern char hpbusy[];
+extern union iobusy hpbusy;
 struct iobuf mdtab;
 struct buf *mdnext = (struct buf *)&mdtab;
 struct buf rmdbuf;
@@ -135,7 +135,7 @@ mdstart()
 	/* one command, up to 8 blocks; its repetition moves no new ones */
 	hp = &hpstat[vp->vd_unit];
 	hp->io_ops++;
-	hpbusy[vp->vd_unit] = 1;
+	hpbusy.io_drive[vp->vd_unit] = 1;
 
 	md_flag++;
 	if (bp->b_flags & B_PHYS) {
@@ -145,7 +145,7 @@ mdstart()
 		n = min(bp->b_resid, MXSIZE);
 		mdcount = n;
 		if (mdtab.b_errcnt == 0)
-			hp->io_blks += (n + BSIZE-1) / BSIZE;
+			hp->io_blks += (n + BSIZE-1) >> BSHIFT;
 		mdcmd(rw, vp->vd_unit, vp->vd_blkoff+bp->b_blkno, n);
 		if (rw == 0)
 			mdout(((int)bp->b_paddr)&0x00ff, DISKSEG <<8, n);
@@ -183,7 +183,7 @@ register struct state *state;
 		return;
 	} 
 	bp = mdnext;
-	hpbusy[md_sizes[(unsigned char)bp->b_dev].vd_unit] = 0;
+	hpbusy.io_drive[md_sizes[(unsigned char)bp->b_dev].vd_unit] = 0;
 
 	if (n = mdint2()) { /* Fehler */
 		if (mdtab.b_errcnt == 0)

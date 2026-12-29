@@ -43,7 +43,7 @@ char mdwstr[] = "@[$]md.c		Rev : 4.15	07/24/85 14:39:18";
 static int newpkt = 1;		/* 0: firmware 1.xx, short packets */
 static int version = 0;
 extern struct iostat hpstat[];
-extern char hpbusy[];
+extern union iobusy hpbusy;
 static struct iobuf mdtab;
 static struct buf rmdbuf;
 static struct iobuf mdutab[NMD];
@@ -324,6 +324,7 @@ register int unit;
 	register int i;
 	register struct buf *bp;
 	register char *p;
+	register struct iostat *hp;
 	int s, rest;
 
 	if (mdtab.b_active)
@@ -334,10 +335,11 @@ register int unit;
 		if (bp != (struct buf *)&mdutab[unit]) {
 			mdq[unit].q_active = 1;
 			mdcount++;
-			hpbusy[unit] = 1;
-			hpstat[unit].io_ops++;
+			hpbusy.io_drive[unit] = 1;
+			hp = &hpstat[unit];
+			hp->io_ops++;
 			if (mderr[unit] == 0)	/* not for a repetition */
-				hpstat[unit].io_blks += (((long)bp->b_resid & 0xffffL)+BSIZE-1)>>BSHIFT;
+				hp->io_blks += (((long)bp->b_resid & 0xffffL)+BSIZE-1)>>BSHIFT;
 			if (newpkt == 0) {
 				p = (char *)&mdpkt.p.o[unit];
 				((struct opkt *)p)->p_blk = bp->b_pblkno;
@@ -392,7 +394,7 @@ register struct state *sp;
 		printf("md: unexpected intrpt 0x%x ignored\n", sp->s_eventid);
 		return;
 	}
-	hpbusy[unit] = 0;
+	hpbusy.io_drive[unit] = 0;
 	md_flag--;
 	if (--mdcount == 0)
 		mdtab.b_active = 0;
