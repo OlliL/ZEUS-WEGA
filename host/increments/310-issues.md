@@ -104,6 +104,7 @@ What counts for each issue is not only what a user notices: also odd forms in th
 | #180 | 2026-12-29 | mended with 93d620915; step 8: `sfld8`, `sfldb`, `sfldc` of `cparse` get names that say what they hold, `putsym` without the bare 22 and 499 and the double `s_tag`, `taglist` defined once; host copy; changelog, `version:3.3` |
 | #183 | 2026-12-29 | the code stays, only `+` and `[]` come there; step 8: a comment in `convert` that says why the operands may change places, with #132; closed |
 | #196 | 2026-12-29 | step 8: `u.s` for `cas`, `_u ::= <<62>>%F400;` as in the kernel of ZEUS, `mku.sh` and its paragraph in `uts/README.md` go, `u.o` stays a file of its own (sysgen); measured: code and data of the kernel the same, only the symbol table differs; changelog, `version:3.3` |
+| #339 | 2026-12-29 | mended with 923b8d19c; step 8: `mip/common`: the cases of `szty` that only give the 1 of its last line go, the comment of `tbytes` says that float and double are not for it; host copy; changelog, `version:3.3` |
 
 - 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
   an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
