@@ -134,19 +134,20 @@ host: cat $Z8K_OVERLAY/usr/adm/acct/sum/loginlog
 expect: output contains '89-01-05  root'
 
 == monacct
-# src monacct: tacct and cms of the period go to fiscal with its number, the daily files are removed; without a number the usage. The comment before the
-# mv of cms has no closing quote, so nothing behind it is done: no cms, no report fiscrpt (issue #723)
+# src monacct: tacct and cms of the period go to fiscal with its number, the daily files are removed, the report
+# fiscrpt is made (issue #723); without a number the usage
 -- t
 0	root	1	2	3	4	5	6	7	8	9	1	2
 2	bin	10	20	30	40	50	60	70	80	90	1	0
 -- case
 step: sh -c 'cd /usr/adm/acct/sum; /usr/lib/acct/acctmerg -i >tacct; cp tacct tacct0104; echo r >rprt0104; echo 89-01-05  root >loginlog; /usr/lib/acct/turnacct on; echo; /usr/lib/acct/turnacct off; /usr/lib/acct/acctcms /usr/adm/pacct >cms'
 stdin: t
+host: touch -d '1989-01-04 12:00 UTC' $Z8K_OVERLAY/usr/adm/acct/sum/loginlog
 step: /usr/lib/acct/monacct
 step: /usr/lib/acct/monacct 01
 host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
-host: test -f $Z8K_OVERLAY/usr/adm/acct/fiscal/fiscrpt01 || echo no report
-expect: output contains 'no report'
+host: cat $Z8K_OVERLAY/usr/adm/acct/fiscal/fiscrpt01
+expect: output contains 'TOTAL COMMAND SUMMARY FOR FISCAL 01'
 
 == dodisk
 # src dodisk: find / through acctdusg and acctdisk: the disk records of the users in nite/disktacct (what find says of the entries it cannot read, and

@@ -36,3 +36,31 @@ step: sh -c 'objsu nofile; echo " status $?"; exit 0'
 plain text, not an object file
 -- case
 step: sh -c 'objsu t.in; echo " status $?"; exit 0'
+
+== long-names
+# src: a name of the greatest length (127 with its own byte), read into a buffer of its own; before, every symbol was read to address 0 (issue #421)
+-- a.c
+int abcdefghijklmnopqrstuvwxyz1;
+abcdefghijklmnopqrstuvwxyz2() { return(abcdefghijklmnopqrstuvwxyz1); }
+shrt() { return(1); }
+-- case
+step: sh -c 'cc -c a.c; nm a.o; objsu a.o; echo " status $?"; nm a.o; exit 0'
+
+== status
+# src main: the exit status is the worst of all files, not the last one
+-- crt0.o < ns/crt0.o
+-- case
+step: sh -c 'cp crt0.o f.o; objsu nofile f.o; echo " status $?"; exit 0'
+expect: output contains 'status 1'
+
+== not-written
+# src: a file that cannot be written stays as it is
+-- crt0.o < ns/crt0.o
+-- case
+machine: user 10 1
+host: cp crt0.o f.o; chmod 444 f.o
+step: objsu f.o
+expect: exit 1
+host: cmp crt0.o f.o && echo same
+expect: output contains "Can't write on f.o"
+expect: output contains 'same'

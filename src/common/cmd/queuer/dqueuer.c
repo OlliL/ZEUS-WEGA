@@ -8,6 +8,7 @@ static char sccsid[] = "@[$]dqueuer.c\t2.6  05/26/84 16:03:17 - Zilog Inc";
 
 #include <stdio.h>
 #include <signal.h>
+#include <errno.h>
 #include <sys/types.h>
 #include <sys/dir.h>
 #include "queuer.h"
@@ -316,6 +317,12 @@ struct Dstat *ds;
 			strcpy(path, "/usr/spool/queuer/requestdir/");
 			strcat(path, de.d_name);
 			reqfd = open(path, 2);
+			if (reqfd == -1 && errno == ENOENT) {	/* printed in the meantime */
+				n = read(dirfd, &de, sizeof(de));
+				if (n != sizeof(de) && n != 0)
+					qlog(34, "error reading the request directory", 0);
+				continue;
+			}
 			if (reqfd == -1) {
 				movebad(de.d_name, "/usr/spool/queuer/requestdir/");
 				qlog(33, "error while trying to open a req file", 1);
