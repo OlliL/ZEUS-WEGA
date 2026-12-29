@@ -348,7 +348,7 @@
    "orig": "0x002a",
    "size_orig": 404,
    "status": "exact",
-   "note": "",
+   "note": "ZEUS 3.21: rr4 of a long remainder is taken without a symbol. Ours (issue #809): rr0 when rr2 is not free for a long factor or divisor; a remainder that zzzcode() moved to rr6 stays there.",
    "symptoms": []
   },
   "init": {

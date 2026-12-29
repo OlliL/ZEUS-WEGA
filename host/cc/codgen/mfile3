@@ -396,5 +396,5 @@ extern int rsflag2;
 extern int rsflag1;
 extern int mcountlab;
 extern int structlab;
-extern long structsz;
+extern unsigned structsz;
 extern struct tmpent tmptab[];

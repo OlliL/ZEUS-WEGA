@@ -52,7 +52,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | freereg | 0x6d40 | ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter |
 | rfree | 0x6f3a | no prev |
 | rwprint | 0x6f8e | rw a register parameter |
-| reclaim | 0x7014 | the body stands inside `case REG:` of the switch (its value stays busy in r2, `(p->in.rall & NOPREF) \| want` in r3) and the function ends with an explicit `return;` (popt moves the block of done: behind the dispatch only when it ends with a jump); ZEUS 3.21: rr4 of a long remainder is taken without a symbol; a[5] in front of r in the frame Ours (issue #809): rr0 when rr2 is not free for a long factor or divisor; a remainder that zzzcode() moved to rr6 stays there. |
+| reclaim | 0x7014 | ZEUS 3.21: rr4 of a long remainder is taken without a symbol. Ours (issue #809): rr0 when rr2 is not free for a long factor or divisor; a remainder that zzzcode() moved to rr6 stays there. |
 | regjam | 0x7724 | w a register variable |
 | getreg | 0x7a00 | Ours (issue #811): an idle node of another size is given back, not taken, for a register variable. |
 | rsfreeall | 0x7f12 | case 1 falls into the return (case 3), case 2 jumps to it from behind |

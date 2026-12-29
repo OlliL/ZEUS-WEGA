@@ -1152,10 +1152,10 @@ case 125:
 { yyval.nodep=0; } break;
 case 126:
 # line 655 "cgram1.y"
-{  yyval.nodep = argdebug( yypvt[-0].nodep ); } break;
+{  yyval.nodep = yypvt[-0].nodep; } break;
 case 127:
 # line 657 "cgram1.y"
-{  yyval.nodep = buildtree( yypvt[-1].intval, yypvt[-2].nodep, argdebug( yypvt[-0].nodep ) ); } break;
+{  yyval.nodep = buildtree( yypvt[-1].intval, yypvt[-2].nodep, yypvt[-0].nodep ); } break;
 case 128:
 # line 661 "cgram1.y"
 {

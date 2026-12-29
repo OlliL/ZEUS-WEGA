@@ -99,5 +99,5 @@ int rsflag2;	/* number of entries of rstab2 */
 int rsflag1;	/* only cleared (rsdepth, rsflag2 too): their functions are gone in ZEUS 3.21 */
 int mcountlab;
 int structlab;
-long structsz;
+unsigned structsz;
 struct tmpent tmptab[80];

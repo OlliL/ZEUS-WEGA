@@ -288,10 +288,6 @@ szty( t ) TWORD t; { /* the size of a scalar type in words */
 		return( SZLONG/SZINT );
 	case DOUBLE:
 		return( SZDOUBLE/SZINT );
-	case INT:
-	case ENUMTY:
-	case UNSIGNED:
-		return( 1 );
 	default:
 		if( ISPTR(t) ) return( SZPOINT/SZINT );
 		}
@@ -302,7 +298,7 @@ where(c){ /* print the location of an error */
 	fprintf( stderr, "%s:%d: ", ftitle, lineno );
 	}
 
-tbytes( t ) TWORD t; { /* the size of a scalar type in bytes, at most 4 */
+tbytes( t ) TWORD t; { /* the size of a scalar type in bytes; not for float and double, the callers sort them out */
 	switch( t ){
 	case LONG:
 	case ULONG:

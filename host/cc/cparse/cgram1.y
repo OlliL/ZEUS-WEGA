@@ -652,9 +652,9 @@ lcon_e:		   { $<intval>$=instruct; stwart=instruct=0; } e
 		;
 elist:		   e
 			%prec CM
-			{  $$ = argdebug( $1 ); }
+			{  $$ = $1; }
 		|  elist  CM  e
-			{  $$ = buildtree( $2, $1, argdebug( $3 ) ); }
+			{  $$ = buildtree( $2, $1, $3 ); }
 		;
 
 e:		   e RELOP e

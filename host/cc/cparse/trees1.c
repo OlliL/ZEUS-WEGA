@@ -684,7 +684,7 @@ NODE *stref(NODE *p)
 
 	p = clocal( makety( p, t, d, s ) );
 
-	if( !ISPTR(p->in.type) ) p->in.type = p->in.type + PTR;
+	if( !ISPTR(p->in.type) ) p->in.type += PTR;
 	if( !ISPTR(p->in.left->in.type) ){
 		ptr = 0;
 		p->in.left->in.type = DECREF( p->in.left->in.type );
@@ -787,7 +787,7 @@ NODE *convert(NODE *p, int f)
 		return( p );
 		}
 	r = optim( clocal( block( PMCONV, r, bpsize(q), INT, 0, INT ) ) );
-	p->in.left = q;	/* WEGA: for CVTL the operands change places */
+	p->in.left = q;	/* WEGA: the pointer always to the left: only + and [] come here, the order does not matter for them */
 	p->in.right = r;
 	return(p);
 

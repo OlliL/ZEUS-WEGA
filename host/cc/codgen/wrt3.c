@@ -5,7 +5,7 @@
 
 extern int mcountlab;
 extern int structlab;
-extern long structsz;
+extern unsigned structsz;
 static char sccsid[] __attribute__((unused)) = "@(#)wrt3.c\t1.2  8/28/84 - Zilog Inc";
 
 
@@ -170,12 +170,12 @@ structretcode(void)
 	if (structret) {
 #ifdef SEG
 		printf("\tldl\trr4,#L%d\n", structlab);
-		printf("\tld\tr1,#%ld\n", structsz);
+		printf("\tld\tr1,#%u\n", structsz);
 		printf("\tldir\t@rr4,@r%s,r1\n", rnames[callreg(0)]);
 		printf("\tldl\tr%s,#L%d\n", rnames[callreg(0)], structlab);
 #else
 		printf("\tld\tr4,#L%d\n", structlab);
-		printf("\tld\tr1,#%ld\n", structsz);
+		printf("\tld\tr1,#%u\n", structsz);
 		printf("\tldir\t@r4,@%s,r1\n", rnames[callreg(0)]);
 		printf("\tld\t%s,#L%d\n", rnames[callreg(0)], structlab);
 #endif

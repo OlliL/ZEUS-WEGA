@@ -382,7 +382,7 @@ reclaim(p, rw, cookie)
 	register NODE *c;
 	register NODE **ap;
 	register int o;
-	NODE *a[5];
+	NODE *a[6];	/* five results and the end */
 	register struct respref *r;	/* in the frame: no register is left */
 
 	o = p->in.op;
@@ -390,7 +390,6 @@ reclaim(p, rw, cookie)
 		goto done;
 	if (o == FREE && rw == RNULL)
 		goto done;
-	want = o;
 	walkf(p, recl2);
 	if (rw == RNULL || (cookie & FOREFF)) {
 		tfree(p);
@@ -399,7 +398,7 @@ reclaim(p, rw, cookie)
 	if ((cookie & FORCC) && (rw & RESCC)) {	/* the condition codes */
 		tfree(p);
 		p->in.op = CCODES;
-		p->tn.lval = want;
+		p->tn.lval = o;
 		p->tn.rval = 0;
 		goto done;
 	}
@@ -436,8 +435,7 @@ found:
 	if (c->in.op == OREG)
 		p->stn.stsize = c->stn.stsize;
 	c->in.op = FREE;
-	switch (p->in.op) {
-	case REG:
+	if (p->in.op == REG) {
 		if (!rtyflg) {
 			if (p->in.type == SHORT)
 				p->in.type = INT;
@@ -496,14 +494,10 @@ found:
 		}
 		rmove(want, p->tn.rval, p->in.type);
 		p->tn.rval = want;
-		break;
-	case OREG:
-		break;
 	}
 done:
 	tmpcleanup();
 	rfreeall(0);
-	return;
 }
 
 /* is the register reg with a value of the type used by more than n operands (tcopy() counts too); then no operand may change it */

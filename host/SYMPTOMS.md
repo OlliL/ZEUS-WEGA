@@ -170,26 +170,25 @@ Remedy:
      one table in place of ten arrays put three frames wrong, and a header more (text.h) hid it. So first the globals, then the headers.
      "Symbol table out of space" is the limit for the headers: when frames are measured with cparse alone, a run that stopped there looks like a
      hit; compare the number of functions.
-Examples (150, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (library), acctcon2 _inflt, acctwtmp fseek,
+Examples (148, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (library), acctcon2 _inflt, acctwtmp fseek,
   adb chkget, adb doprnt, adb printregs, adb endpcs, at filename, awk cgotofn, bcheck check, bootzeus getb0, bootzeus
   ttyinit, bootzeus mtcommand, bootzeus mdstrategy, cas opneg, cas opplus, cas asmrel, chkin keyword, chkout putline,
-  codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse
-  tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, crash rduarea, crash prod, csh process, csh echo,
-  csh setenv, csh glob, csh dobackp, date main, datem date, datem tim, df printit, dumpzeus flusht, expr advance, flow
-  mktrace, flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks,
-  gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence,
-  gopt indupdate, gpasswd catlist, gpasswd main, icpcntrl getports, icpload main, icpload status, ld next_entry, ld
-  index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu
-  agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd main, plz
-  suffix, popt findcopy, prs read_mod, ps access, rm interact, scparse defid, scparse argdebug, scparse buildtree,
-  scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed
-  execute, sed dosub, sh await, sh e3, sh exfile, shut broadcast, sld table16_entry, sld index16, sld slookup, sld
-  pslookup, spopt findcopy, spopt regof, str getseq, str listing, str append, str mailcopy, str matchsev, tarzeus main,
-  tarzeus putfile, time main, ttyconfig main, ttyconfig readdev, uimage putsym, utszeus physxfer, utszeus ctstart,
-  utszeus mdstart, utszeus mdint, utszeus mtclose, utszeus getchar, utszeus smdopen, utszeus smdstrategy, utszeus
-  smdstart, utszeus zdstart, utszeus icpopen, uucico pkopen, uucico onelock, uucp onelock, uulog onelock, uux onelock,
-  uuxqt onelock, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois
-  update
+  codgen allo, cparse defid, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse
+  tyreduce, cparse lookup, cpio gethdr, cpio missdir, crash rduarea, crash prod, csh process, csh echo, csh setenv, csh
+  glob, csh dobackp, date main, datem date, datem tim, df printit, dumpzeus flusht, expr advance, flow mktrace, flow
+  tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk,
+  gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate,
+  gpasswd catlist, gpasswd main, icpcntrl getports, icpload main, icpload status, ld next_entry, ld index16, ld
+  chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu agetstr,
+  libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd main, plz suffix, popt
+  findcopy, prs read_mod, ps access, rm interact, scparse defid, scparse buildtree, scparse tymatch, scparse efcode,
+  scparse clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3,
+  sh exfile, shut broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, str
+  getseq, str listing, str append, str mailcopy, str matchsev, tarzeus main, tarzeus putfile, time main, ttyconfig main,
+  ttyconfig readdev, uimage putsym, utszeus physxfer, utszeus ctstart, utszeus mdstart, utszeus mdint, utszeus mtclose,
+  utszeus getchar, utszeus smdopen, utszeus smdstrategy, utszeus smdstart, utszeus zdstart, utszeus icpopen, uucico
+  pkopen, uucico onelock, uucp onelock, uulog onelock, uux onelock, uuxqt onelock, whois newuser, whois init, whois
+  lower, whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -376,15 +375,14 @@ Remedy, in this order:
      the argument (`out(addr, min(...))`), its value goes to a temporary of the frame, not to a variable.
   18. sccvl, mdstart: a whole block one register pair higher: `if (x == y) continue;` in front of it was `if (x != y) { ... }` round it.
   19. Statements that index tables, or globals side by side: which objects share a symbol decides, S-REG-ARRAY.
-Examples (64, generated): acctdusg inblks, acctprc2 output, adb stfind, adb getreg, adb findsym, awk relop, awk assign,
+Examples (63, generated): acctdusg inblks, acctprc2 output, adb stfind, adb getreg, adb findsym, awk relop, awk assign,
   awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas genlop, cas genwop, cas genbop,
   chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code main, codgen mycanon, codgen szty,
   codgen tbytes, codgen reclaim, eqn funny, eqn shift2, gopt asgfold, gopt clrmat, gopt tmpsearch, gopt initallist, gopt
   addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt solvereach, gopt solvelive, gopt
   clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt mkconstopnd, gopt nodeno, gopt
   prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2 chkcompat, lp_nf setopt, m4 yyparse, paste main,
-  sld lay_out, text setopt, text_nf setopt, vls getwd, vls wsavescrn, vnews wsavescrn, yacc setup, yacc hideprod,
-  zmprint main
+  text setopt, text_nf setopt, vls getwd, vls wsavescrn, vnews wsavescrn, yacc setup, yacc hideprod, zmprint main
 
 ### S-REG-ARRAY  another scratch register, because neighbouring globals are one array
 Keywords: scratch register, r3 against r2, r3/r4 against r4/r6, neighbouring globals, consecutive addresses, array, struct, element,
@@ -799,13 +797,13 @@ Remedy:
      two programs); the table of a switch follows the switch in the data.
   9. A dead `cp r2,#1; jr END` in front of the exit comes from `switch (mode) { case 0: ...; break; case 1: break; }`
      in place of `if (mode == 0) {...}`: the case 1 jump is turned into a plain jump, the compare stays (dqueuer summary).
-Examples (56, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputline, cas putins, cas
+Examples (55, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputline, cas putins, cas
   putrow, cas yylex, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas p2tag, cas genlop, cas seekout, cas
   igetexpr, cas sgetnode, chkin apply, chkout apply, clist main, cparse opact, cparse argregs, csh Dword, csh search,
   dqueuer summary, gopt main, gopt operand, gopt map, gopt propnd, gopt writeil, gopt mktree, gopt mkleaf, gopt wrtree,
   gopt treeeq, gopt setposition, gopt almap, gopt initopts, gopt setsym, gopt bitpos, gopt vnumber, gopt chkfamindvar,
-  more xprintf, nm main, popt dest, ps main, scparse opact, scparse argregs, sld endload, sld ins_block, spopt dest,
-  spopt movedat, uusend main, uusend makedir, whois gmatch, zmprint main
+  more xprintf, nm main, popt dest, ps main, scparse opact, scparse argregs, sld endload, spopt dest, spopt movedat,
+  uusend main, uusend makedir, whois gmatch, zmprint main
 
 ### S-IF-LAYOUT  the arms of an if/else stand in another order
 Keywords: if, else, then part, else part, arm, block order, else if, chain, return, nested, condition, negated, D15,
@@ -830,9 +828,9 @@ Remedy:
      behind a `return;` there and is reached by goto from the loop; inside the loop popt cannot make this layout.
   8. `jp` to a common tail stands where a body should be, with other blocks moved in behind it (icpcmd of the ZEUS kernel): the source had the
      tail written out each time (`icpnq(...); rvi(s); return(2);` three times), popt joined them; a goto in the source does not give this.
-Examples (22, generated): adb stfind, adb runpcs, adb findsym, cas defsym, cas rangechk, chmog change, cparse newsect,
+Examples (21, generated): adb stfind, adb runpcs, adb findsym, cas defsym, cas rangechk, chmog change, cparse newsect,
   cparse nidcl, cparse putsym, dqueuer sched, gopt map, gopt aliasm, gopt prmat, gopt checkops, gopt initaffect, gopt
-  vnumber, gopt buildgraph, scparse newsect, scparse nidcl, scparse putsym, sh assign, sld ins_block
+  vnumber, gopt buildgraph, scparse newsect, scparse nidcl, scparse putsym, sh assign
 
 ### S-TAIL  a common tail is shared (or kept twice)
 Keywords: tail merging, common tail, shared tail, merged, copy, which copy stays, comjump, xjump, rmove, D11,
@@ -1054,14 +1052,14 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   stored by `ld 0(r15),r7`, not `ld @r15,r7`: the parameter is a structure of two characters (swap).
   `ldk r4,#0; jr eq` with no instruction that sets the flags between: `x & 0 ? a : b` (a flag that is defined as 0, B_WRITE); popt
   makes the ldk of `and r4,#0` and loses the flags (issue #668; crash prbufhdr, 2026-12-24).
-Examples (62, generated): LOAD cksum, SEND substr, SEND getn, bcheck chkdict, bcheck tstbit, cc main, cc compile, codgen
+Examples (60, generated): LOAD cksum, SEND substr, SEND getn, bcheck chkdict, bcheck tstbit, cc main, cc compile, codgen
   zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, crash init, dfilter main, eqn bshiftb, eqn
   shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt insrtlive, gopt setsym,
   gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld next_entry, ld index16, ld load2,
   libdm _intty, libdm read, libdm write, libdm swap, passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen
   argscan, scparse buildtree, scparse optim, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout,
-  sld ins_block, sld lay_out, standalone sarestor main, strings main, tarzeus dorep, uimage putsym, uimage readhdr,
-  uimage setsects, uimage process, upkeep readc, volcopy tapeck, whois setstr
+  standalone sarestor main, strings main, tarzeus dorep, uimage putsym, uimage readhdr, uimage setsects, uimage process,
+  upkeep readc, volcopy tapeck, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, memory fault, segmentation violation, null pointer, address 0, copyright, 21f7, unstable, now and then, kernel differs
@@ -1080,7 +1078,7 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (121, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (119, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, cparse putsym, cpio
   chartobin, crash prbufhdr, crash prcallout, crash prinode, crash hextol, crash search, crash pseek, csh texec, csh
   unsetenv, csplit compile, ctags pfnote, ctags yylex, cu main, datem main, datem date, daytime main, dumpzeus putitime,
@@ -1088,10 +1086,10 @@ Examples (121, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap
   english, frec main, frec datablk, frec saveblks, frec make, frec pave, gopt main, gopt pr, gopt prtbl, gopt delquad,
   gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout,
   kdb main, killall main, learn dounit, libcurses wdelch, libdm _intty, libdm symscan, look main, ls lsprintf, m4
-  doshift, more checkf, nm datasize, nroff nextfile, nroff casenx, nroff caseso, nroffv7 dilook, passwd main, plz main,
-  plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, restorzeus main,
-  restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen regargs, scparse putsym, script main, sh rplnode,
-  sh execscr, spopt dest, spopt movedat, strings main, talk main, tarzeus putfile, tarzeus doxtract, tarzeus backtape,
-  troff nextfile, troff casenx, troff caseso, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage
-  process, uimage args, volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois modify, whois
-  field, whois any, whois update, whois unlock, xq parseopt
+  doshift, more checkf, nroff nextfile, nroff casenx, nroff caseso, nroffv7 dilook, passwd main, plz main, plz doload,
+  plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, restorzeus main, restorzeus
+  checkw, restorzeus setfree, restorzeus indblks, scodgen regargs, scparse putsym, script main, sh rplnode, sh execscr,
+  spopt dest, spopt movedat, strings main, talk main, tarzeus putfile, tarzeus doxtract, tarzeus backtape, troff
+  nextfile, troff casenx, troff caseso, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process,
+  uimage args, volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois modify, whois field, whois
+  update, whois unlock, xq parseopt

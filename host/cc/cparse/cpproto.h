@@ -84,7 +84,6 @@ int talign(unsigned ty, int s);
 OFFSZ tsize(TWORD ty, int d, int s);
 void inforce(OFFSZ n);
 void vfdalign(OFFSZ n);
-NODE *argdebug(NODE *x);
 int mainp1(void);
 void lxstart(void);
 void lxclass(void);

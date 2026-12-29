@@ -247,7 +247,7 @@ void defid(NODE *q, int class)
 	p->stype = type;
 	p->sclass = class;
 	p->slevel = blevel;
-	p->sfld8 = ftnno+1;
+	p->sblkno = ftnno+1;
 	p->offset = NOOFFSET;
 	p->symno = symcount++;
 	if( class == STNAME || class == UNAME || class == ENAME ) {
@@ -332,7 +332,7 @@ void defid(NODE *q, int class)
 		break;
 	case REGISTER:
 		if( p->stype == DOUBLE || p->stype == FLOAT ){
-			p->sfldb = fregvar--;
+			p->sregno = fregvar--;
 			if( fminrvar > fregvar ) fminrvar = fregvar;
 			}
 		else setreg( p, p->stype );
@@ -415,7 +415,7 @@ void argalloc(NODE *a[], int n)
 	j = 0;
 	for( i=n-1; i>=0; --i ){
 		p = STP(a[i]->sn.rsym);
-		if( p->sfldc == 1 && p->stype != DOUBLE ){
+		if( p->sparpos == 1 && p->stype != DOUBLE ){
 			if( j ){
 				q = STP(a[j]->sn.rsym);
 				sz = (tsize( q->stype, q->dimoff, q->sizoff ) + 15) / 16;
@@ -428,7 +428,7 @@ void argalloc(NODE *a[], int n)
 		}
 	for( i=n-1; i>=0; --i ){
 		p = STP(a[i]->sn.rsym);
-		if( p->sfldc == 1 && p->stype == DOUBLE ){
+		if( p->sparpos == 1 && p->stype == DOUBLE ){
 			if( oalloc( p, &autooff ) ) cerror( "bad argument" );
 			}
 		}
@@ -474,7 +474,7 @@ void dclargs(void)
 			}
 		args[n++] = q;
 		q->tn.lval = getpreg( p, p->stype );
-		if( p->sfldc == 2 ){ /* on the stack: the offset */
+		if( p->sparpos == 2 ){ /* on the stack: the offset */
 			long o;
 			char c;
 			struct symtab *s;
@@ -519,7 +519,7 @@ void setreg(struct symtab *p, TWORD t)
 
 	default:
 		if( ISPTR(t) ) goto lng;
-		p->sfldb = regvar--;
+		p->sregno = regvar--;
 		if( minrvar > regvar ) minrvar = regvar;
 		if( regvar == lregvar ) lregvar -= 2;
 		else regvar = lregvar+1;
@@ -528,7 +528,7 @@ void setreg(struct symtab *p, TWORD t)
 	case LONG:
 	case ULONG:
 	lng:
-		p->sfldb = lregvar;
+		p->sregno = lregvar;
 		if( lregvar-1 < minrvar ) minrvar = lregvar-1;
 		if( lregvar+1 == regvar ) regvar -= 2;
 		lregvar -= 2;
@@ -537,7 +537,7 @@ void setreg(struct symtab *p, TWORD t)
 	switch( t ){
 
 	default:
-		p->sfldb = regvar--;
+		p->sregno = regvar--;
 		if( minrvar > regvar ) minrvar = regvar;
 		if( regvar == lregvar ) lregvar -= 2;
 		else regvar = lregvar+1;
@@ -545,7 +545,7 @@ void setreg(struct symtab *p, TWORD t)
 
 	case LONG:
 	case ULONG:
-		p->sfldb = lregvar;
+		p->sregno = lregvar;
 		if( lregvar-1 < minrvar ) minrvar = lregvar-1;
 		if( lregvar+1 == regvar ) regvar -= 2;
 		lregvar -= 2;
@@ -568,7 +568,7 @@ char getpreg(struct symtab *p, TWORD t)
 	int k;
 
 	if( !pregfull ){
-		p->sfldc = 1;
+		p->sparpos = 1;
 		switch( t ){
 
 		default:
@@ -607,7 +607,7 @@ char getpreg(struct symtab *p, TWORD t)
 			}
 		pregfull = 1;
 		}
-	p->sfldc = 2;
+	p->sparpos = 2;
 	return( 15 );
 	}
 
@@ -925,14 +925,5 @@ void vfdalign(OFFSZ n)
 	m = inoff;
 	if( n != 0 ) SETOFF( m, n );	/* a division by 0 of the Z8000: remainder 0 */
 	inforce( m );
-	}
-
-/* name and purpose assumed: every argument of a call passes through it (cgram1.y, elist) and it returns it
-   unchanged; the unused register variable and the 4 bytes of frame look like the rest of debug code that was
-   left out by the preprocessor in the shipped build */
-NODE *argdebug(NODE *x)
-{
-
-	return( x );
 	}
 
