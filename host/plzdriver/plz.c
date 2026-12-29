@@ -38,14 +38,13 @@ int	cpponly = 0;
 int	zflag = 0;
 int	tflag = 0;
 int	cflag = 0;
-int	unused6 = 0;
 char	*nilstr = "nil";
 char	*target = "u8000ns";
 int	np = 0;
 int	ns = 0;
 int	nz = 0;
 int	nt = 0;
-int	nobj = 0;
+int	nuser = 0;	/* object files of the command line */
 int	nfiles = 0;
 
 char	*cppargs[MAXARG];
@@ -212,8 +211,10 @@ int main(int argc, char **argv)
 				addarg(tfiles, argv[i]);
 				addobj(argv[i]);
 				break;
-			case 'a':
 			case 'o':
+				nuser++;
+				/* fall through */
+			case 'a':
 				addobj(argv[i]);
 				break;
 			case 'x':
@@ -452,9 +453,16 @@ void doload(void)
 	int n;
 	int err;
 	char ***v;
+	char *made;	/* the object of the only source file, as in cc: it goes after the link */
+	int upper;
 
-	if (zflag || tflag || cflag || cpponly || unused6)
+	if (zflag || tflag || cflag || cpponly)
 		return;
+	made = 0;
+	if (nfiles == 1 && nuser == 0)
+		for (n = 0; objs[n] != 0; n++)
+			if (suffix(objs[n], &upper) == 'o')
+				made = objs[n];
 	addobj("/usr/lib/libp.a");
 	addobj("/lib/libc.a");
 	if (vflag) {
@@ -472,8 +480,8 @@ void doload(void)
 	err = run(v);
 	if (err)
 		done(err);
-	if (nobj == 1)
-		rm(objs[0]);
+	if (made)
+		rm(made);
 }
 
 int cpp(char *in, char *out)
@@ -598,7 +606,6 @@ int addobj(char *name)
 			return(0);
 		}
 	addarg(objs, o);
-	nobj++;
 	return(1);
 }
 

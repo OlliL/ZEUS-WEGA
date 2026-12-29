@@ -42,3 +42,13 @@ file 755 file
 ~\{x*300}
 \ no newline
 file 644 iotest.p as given
+== units (wega)
+step 0 plz: exit=0
+step 1 sh: exit=0
+ good
+\ 6 lines more, as the 1 above over and over
+ nineteen
+host 2: exit=0
+file 755 file
+ nineteen
+file 644 u.p as given

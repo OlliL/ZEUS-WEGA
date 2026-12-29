@@ -278,3 +278,51 @@ m module
 -- case
 step: plz m.s
 expect: output contains 'plz abort'
+
+== object-removed
+# issue #831: the object of the only source file goes after the link, as in cc
+-- hello.p
+hello MODULE
+GLOBAL
+  main PROCEDURE (argc INTEGER, argv ^^BYTE) RETURNS (retcd INTEGER)
+  ENTRY
+    retcd := 3
+  END main
+END hello
+-- case
+step: plz hello.p -o h1
+expect: missing hello.o
+
+== object-kept
+# issue #831: an object file of the command line stays, beside a source file too
+-- hello.p
+hello MODULE
+GLOBAL
+  main PROCEDURE (argc INTEGER, argv ^^BYTE) RETURNS (retcd INTEGER)
+  ENTRY
+    retcd := 3
+  END main
+END hello
+-- case
+step: plz -c hello.p
+step: plz hello.o -o h2
+step: plz hello.p hello.o -o h3
+host: ls
+expect: output contains 'hello.o'
+
+== object-link-fails
+# issue #831: the object stays when the link fails
+-- m.p
+m MODULE
+EXTERNAL
+  nowhere PROCEDURE
+GLOBAL
+  main PROCEDURE
+  ENTRY
+    nowhere
+  END main
+END m
+-- case
+step: plz m.p -o m1
+host: ls
+expect: output contains 'm.o'

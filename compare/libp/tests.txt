@@ -138,3 +138,56 @@ step: sh -c './b; echo behind it'
 expect: output contains 'behind it'
 expect: output contains 'one'
 host: rm -f b b.o
+
+== units
+# issue #457: the units 16 to 19: not open before OPEN, and what is open there does not reach into other data
+-- u.p
+u MODULE
+CONSTANT
+  CR := %0D
+EXTERNAL
+  OPEN PROCEDURE (lu BYTE, name ^BYTE, mode BYTE) RETURNS (rc BYTE)
+  CLOSE PROCEDURE (lu BYTE) RETURNS (rc BYTE)
+  GETSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+  PUTSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+INTERNAL
+  name ARRAY [* BYTE] := 'file%0D'
+  text ARRAY [* BYTE] := 'nineteen%0D'
+  good ARRAY [* BYTE] := 'good%0D'
+  bad ARRAY [* BYTE] := 'bad%0D'
+  buf ARRAY [20 BYTE]
+  n WORD
+  rc BYTE
+  i BYTE
+
+  say PROCEDURE (ok BYTE)
+  LOCAL
+    k WORD
+    r BYTE
+  ENTRY
+    IF ok = 1 THEN k, r := PUTSEQ(1, #good[0], 5) ELSE k, r := PUTSEQ(1, #bad[0], 4) FI
+  END say
+
+GLOBAL
+  main PROCEDURE
+  ENTRY
+    i := 16
+    DO
+      IF i = 20 THEN EXIT FI
+      n, rc := GETSEQ(i, #buf[0], 1)
+      IF rc = %C6 THEN say(1) ELSE say(0) FI
+      i := i + 1
+    OD
+    rc := OPEN(19, #name[0], 1)
+    IF rc = %80 THEN say(1) ELSE say(0) FI
+    n, rc := PUTSEQ(19, #text[0], 9)
+    IF rc = %80 THEN say(1) ELSE say(0) FI
+    rc := CLOSE(19)
+    IF rc = %80 THEN say(1) ELSE say(0) FI
+  END main
+END u
+-- case
+step: plz u.p -o u
+step: sh -c './u < /dev/null; cat file'
+expect: output is 'good\ngood\ngood\ngood\ngood\ngood\ngood\nnineteen\n'
+host: rm -f u u.o
