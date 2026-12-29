@@ -191,6 +191,7 @@ char *zadr, *padrffff;
 int i;
 long madr;
 char bufadr[50];
+int wert;
 char zei, *bzadr;
 
 	errflag=false;
@@ -247,7 +248,7 @@ do
 					if (bufadr[i]>'F')
 						{if (bufadr[i]<'a'||bufadr[i]>'f') {errflag=true; break;}}}}
 				if (errflag==false&&qflag==false&&bufadr[i]=='\0')
-					{sscanf (bufadr,"%x",&zei); 
+					{sscanf (bufadr,"%x",&wert); zei=wert;
 					if (id=='m')	*zadr= zei;
 						else	{eprombuf[0]=zei;
 							writeprom (tpe1,begadre1,lange1,eprombuf,&epromffff);

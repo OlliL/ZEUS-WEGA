@@ -47,7 +47,7 @@ char *pbufepr, *padrffff;
 	
 		header (1,tpe,adr,size);
 		if (errflag==true) {res_del(); return;}
-		read (fd2,&zei,1);
+		rdud (fd2,&zei,1);
 		switch (zei)	{
 				case 1: error=12; printf("\n"); outerr(); close (fd2); res_del(); return;
 				case 2: error=13; printf("\n"); outerr(); close (fd2); res_del(); return;
@@ -79,9 +79,9 @@ r_devud ()
 	do
 		{
 		for (k=64;(lang>0) && (k>0);lang--,k--,pbufepr1++)
-					read (fd2,pbufepr1,1);
+					rdud (fd2,pbufepr1,1);
 		zei='q';
-		write (fd2, &zei, 1);
+		wrud (fd2, &zei, 1);
 		}while (lang>0);
 
 }
@@ -114,7 +114,7 @@ char *pbufepr, *padrffff;
 		w_devud ();
 			do
 			{
-			read (fd2,&zei,1);
+			rdud (fd2,&zei,1);
 			switch (zei)	{
 					case 1: error=12; printf("\n"); outerr(); close (fd2); res_del(); return;
 					case 2: error=13; printf("\n"); outerr(); close (fd2); res_del(); return;
@@ -123,20 +123,20 @@ char *pbufepr, *padrffff;
 						outwar();
 						vefy=1;
 						if (warning==true)	{zei1='n';
-									write (fd2,&zei1,1);
+									wrud (fd2,&zei1,1);
 									close (fd2);
 									res_del();
 									answer=' ';
 									warning=false;
 									return;}
 							else		{zei1='y';
-									write (fd2,&zei1,1);
+									wrud (fd2,&zei1,1);
 									break;}
 					}
 			}while (zei!=0);
 
 			if (kennS==1)	{	/* Standard Speed Program Mode */
-					read (fd2,&zei,1);
+					rdud (fd2,&zei,1);
 					switch (zei)	{
 							case 1: error=12; printf ("\n"); outerr(); close (fd2); res_del(); return;
 							case 2: error=13; printf ("\n"); outerr(); close (fd2); res_del(); return;
@@ -166,8 +166,8 @@ w_devud ()
 	do
 		{
 		for (k=64;(lang>0) && (k>0);lang--,k--,pbufepr2++)
-					write (fd2,pbufepr2,1);
-		read (fd2, &zei, 1);
+					wrud (fd2,pbufepr2,1);
+		rdud (fd2, &zei, 1);
 		}while (lang>0);
 }
 
@@ -182,7 +182,7 @@ long adrepr, lepr;
 	set_del();
 	header (3,tpe,adrepr,lepr);
 	if (errflag==true) {res_del(); return;}
-	read (fd2,&erase,1);
+	rdud (fd2,&erase,1);
 	switch (erase)	{
 			case 1: error=12; printf ("\n"); outerr(); close (fd2); res_del(); return;
 			case 2: error=13; printf ("\n"); outerr(); close (fd2); res_del(); return;
@@ -205,13 +205,13 @@ long adrepr, lepr;
 	set_del();
 	header (4,tpe,adrepr,lepr);
 	if (errflag==true) {res_del(); return;}
-	read (fd2,&erase,1);
+	rdud (fd2,&erase,1);
 	switch (erase)	{
 			case 1: error=12; printf ("\n"); outerr(); close (fd2); res_del(); return;
 			case 2: error=13; printf ("\n"); outerr(); close (fd2); res_del(); return;
 			}	
-	read (fd2,&d,1);
-	read (fd2,&e,1);
+	rdud (fd2,&d,1);
+	rdud (fd2,&e,1);
 	close (fd2);
 	res_del();
 }
@@ -228,39 +228,39 @@ long adre, lange;
 	fd2=open ("/dev/ud",2);
 	if (fd2==-1)	{error=11; printf("\n"); outerr(); return;}
 	zei='P';
-	write (fd2,&zei,1);			/* P - programmer */
+	wrud (fd2,&zei,1);			/* P - programmer */
 
-	write (fd2,&rw,1);			/* read or write */
+	wrud (fd2,&rw,1);			/* read or write */
 
 	zei=tpe & 0x00ff;
-	write (fd2,&zei,1);			/* typ prom */
+	wrud (fd2,&zei,1);			/* typ prom */
 
 	lang=adre;
 	adre=adre>>8;
 	adre=adre & 0x00ffL;
 	zei=adre;
-	write (fd2,&zei,1);			/* begadr prom high */
+	wrud (fd2,&zei,1);			/* begadr prom high */
 	lang=lang & 0x00ffL;
 	zei=lang;
-	write (fd2,&zei,1);			/*	       low */
+	wrud (fd2,&zei,1);			/*	       low */
 
 	lang=lange;
 	lange=lange>>8;
 	lange=lange & 0x00ffL;
 	zei=lange;
-	write (fd2,&zei,1);			/* laenge prom high */
+	wrud (fd2,&zei,1);			/* laenge prom high */
 	lang=lang & 0x00ffL;
 	zei=lang;
-	write (fd2,&zei,1);			/*	       low */
-	write (fd2,&Vpp,1);			/* programmierspannung Vpp*/
-	write (fd2,&kennS,1);			/* program mode*/
+	wrud (fd2,&zei,1);			/*	       low */
+	wrud (fd2,&Vpp,1);			/* programmierspannung Vpp*/
+	wrud (fd2,&kennS,1);			/* program mode*/
 
-	read (fd2, &zei, 1);			/* acknowledge */
+	rdud (fd2, &zei, 1);			/* acknowledge */
 
 }
 
 #include <signal.h>
-
+#include <errno.h>
 int del = 0;
 int del_pro();
 
@@ -306,4 +306,23 @@ del_pro()
 	printf ("%s",nit);
 }
 
+/* a request goes on behind the DEL that del_pro remembers */
+rdud (f, p, n)
+char *p;
+{
+	extern int errno;
+	int r;
 
+	while ((r=read (f,p,n)) == -1 && errno == EINTR);
+	return (r);
+}
+
+wrud (f, p, n)
+char *p;
+{
+	extern int errno;
+	int r;
+
+	while ((r=write (f,p,n)) == -1 && errno == EINTR);
+	return (r);
+}
