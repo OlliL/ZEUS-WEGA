@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `ae6b0fd46`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `8be94fd4a`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -272,6 +272,8 @@ Against the 3.21 update.
 - (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682](https://github.com/OlliL/ZEUS-WEGA/issues/682)).
 - **troffv7**: a font mounted by `.fp` has its right widths ([#438](https://github.com/OlliL/ZEUS-WEGA/issues/438)).
 - **uimage**: an address behind repeated longs is relocated at its place ([#830](https://github.com/OlliL/ZEUS-WEGA/issues/830)). A linkage section in a segmented module is addressed rightly ([#568](https://github.com/OlliL/ZEUS-WEGA/issues/568)). The symbol `_stkseg` holds no leftover byte, a long module name is printed without garbage, and messages end with one empty line less ([#455](https://github.com/OlliL/ZEUS-WEGA/issues/455)); "no input file specified" names the program ([#388](https://github.com/OlliL/ZEUS-WEGA/issues/388)). Nothing changes in use: [#576](https://github.com/OlliL/ZEUS-WEGA/issues/576).
+- **upkeep**: a `.contents` file that is too large is refused ([#293](https://github.com/OlliL/ZEUS-WEGA/issues/293)). The message of a failed `chown` names the file ([#295](https://github.com/OlliL/ZEUS-WEGA/issues/295)). The end of a line is found as it should be ([#296](https://github.com/OlliL/ZEUS-WEGA/issues/296)).
+- **upkeep**: several flags work together, in one argument or in several ([#291](https://github.com/OlliL/ZEUS-WEGA/issues/291)). `-l` lists all files in order ([#292](https://github.com/OlliL/ZEUS-WEGA/issues/292)). `-m` works with any directory ([#297](https://github.com/OlliL/ZEUS-WEGA/issues/297)). At the end of the input `-s` takes no for an answer ([#294](https://github.com/OlliL/ZEUS-WEGA/issues/294)).
 - **upkeep**: `-m` with `correct` no longer damages entries or sets the mode of the directory to 0 when the program is compiled anew on the system ([#541](https://github.com/OlliL/ZEUS-WEGA/issues/541)).
 - **uucico**: files after the first one received are no longer slowed down by waits of 10 or 20 seconds ([#747](https://github.com/OlliL/ZEUS-WEGA/issues/747)). `-x` names the device that cannot be opened ([#630](https://github.com/OlliL/ZEUS-WEGA/issues/630)).
 - **uuclean**: `-n` with a large number no longer deletes everything, and `-d` takes a directory below the current one ([#31](https://github.com/OlliL/ZEUS-WEGA/issues/31)). `-m` tells the right user, and all ten `-p` count ([#377](https://github.com/OlliL/ZEUS-WEGA/issues/377)).
