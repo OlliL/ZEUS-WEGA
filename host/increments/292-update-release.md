@@ -2,7 +2,7 @@
 
 ## Status
 
-everything of it done 2026-12-27 but the tag and the merge into `master` (the owner). Planned 2026-12-26 (owner).
+everything of it done 2026-12-29 but the merge into `master` and the tag (the owner). Planned 2026-12-26 (owner).
 
 ## Goal
 
@@ -75,3 +75,5 @@ a) The update tape; b) the full release with the update in it: the installation 
   gives its run trees the modes of that root. The root made anew with `zeusupdate.py` (the contents were the same), the 15 corpora green on it; the full run is repeated.
 - 2026-12-29: the second full run, on `a2205e90e`: all green but getfile of WEGA: `ls -l` showed the times the host gave the files, equal only when the original and the candidate run in the same minute. The lines `host: touch` of the
   branch `zeus33` taken over; green alone, also with an empty store. The full run once more.
+- 2026-12-29: the full run (CHECK-4) on `97a822030` green: 1859 identical, 0 open, 0 failed, all corpora. `make release` from the same commit: 19 ZIPs, WEGA 1817 and ZEUS 1861 files as expected, both tapes with their checksums, the update tape
+  `cmp` with the original. Not booted in MAME again. The texts for the release and the merge: `build/out/release-3.21-update.md`, `commit-3.21-update.txt` (not in git). Left to the owner: the merge into `master`, the tag, the push.
