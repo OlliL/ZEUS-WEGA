@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `7747a02a1`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `28e3fef3b`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -230,6 +230,7 @@ Against the 3.21 update.
 - **su**: `su -` without TERM in the environment leaves TERM empty ([#546](https://github.com/OlliL/ZEUS-WEGA/issues/546)).
 - **sum**: `sum -r` on the standard input no longer prints `(null)`, and `sum` without arguments no longer relies on chance ([#215](https://github.com/OlliL/ZEUS-WEGA/issues/215), [#214](https://github.com/OlliL/ZEUS-WEGA/issues/214)).
 - **tabs**: it no longer relies on chance when `TERM` is not set ([#370](https://github.com/OlliL/ZEUS-WEGA/issues/370)).
+- **tbl**: a table whose format has a line of rules only no longer reads foreign memory ([#512](https://github.com/OlliL/ZEUS-WEGA/issues/512)).
 - **timex**: `disk0 I/O` to `disk3 I/O` show the commands given to each disk; before, they were always 0. New lines show the blocks transferred (`disk0 blocks`) and the share of the time the disk was at work (`disk0 busy`), raw devices and swapping included ([#393](https://github.com/OlliL/ZEUS-WEGA/issues/393)).
 - (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682](https://github.com/OlliL/ZEUS-WEGA/issues/682)).
 - **troffv7**: a font mounted by `.fp` has its right widths ([#438](https://github.com/OlliL/ZEUS-WEGA/issues/438)).
