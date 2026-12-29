@@ -38,6 +38,9 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
 
 ## Decisions
 
+- 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
+  an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
+  `learn`: `lcount` is added, the modes are put right, the objects made anew by our compiler (#681, #691, #692).
 - 2026-12-28 (owner, for `zeus40`): issue #760 (`scc` stops at the assignment of a structure through a register pointer) is among the first to be fixed: `zeus40` then takes back its two ways around it in the network code (`in_control()`, `tcp_respond()`);
   so does `zeus33` with its own in `tty.c`.
 
