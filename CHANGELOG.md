@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `288f8e677`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `36b88f10b`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -36,6 +36,8 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
+- **acctcom**: a pattern with `( )$n` prints nothing of its own and finds what it should ([#405](https://github.com/OlliL/ZEUS-WEGA/issues/405)).
+- **acctmerg**: `-v` prints the number of processes and the last four columns right ([#44](https://github.com/OlliL/ZEUS-WEGA/issues/44)).
 - **acctmerg**: the report prints all seven amounts right, also when the program is compiled anew on the system ([#539](https://github.com/OlliL/ZEUS-WEGA/issues/539)).
 - **adb**: `$e` lists every external name once; before it ended early or never with more than 100 names ([#520](https://github.com/OlliL/ZEUS-WEGA/issues/520)). It shows `?` for a name without a value, and works for segmented programs. A name of more than 127 characters no longer hangs it ([#11](https://github.com/OlliL/ZEUS-WEGA/issues/11)). The frame size is right behind a long jump ([#1](https://github.com/OlliL/ZEUS-WEGA/issues/1)).
 - **adduser**: it ends when the input ends before all is asked, and removes the home directory it has made ([#327](https://github.com/OlliL/ZEUS-WEGA/issues/327)).
@@ -295,6 +297,7 @@ Against the 3.21 update.
 - **wc**: a file that cannot be opened gives the exit status 1, and an unknown option prints the usage ([#366](https://github.com/OlliL/ZEUS-WEGA/issues/366)).
 - **whoami**: a user id without a name is reported as that, not as a damaged password file ([#410](https://github.com/OlliL/ZEUS-WEGA/issues/410)).
 - **write**: a line that begins with `!` is a command also when the input is a file. A terminal on the command line helps without `/etc/utmp` ([#274](https://github.com/OlliL/ZEUS-WEGA/issues/274)).
+- **wtmpfix**: the offset in its messages is written by a function made for it; nothing changes in use ([#33](https://github.com/OlliL/ZEUS-WEGA/issues/33)).
 - **wtmpfix**: its messages show the right place in the file ([#540](https://github.com/OlliL/ZEUS-WEGA/issues/540)).
 - **wump**: no longer writes behind the table of the rooms ([#684](https://github.com/OlliL/ZEUS-WEGA/issues/684)); ends at the end of its input (^D) instead of running for ever, with exit status 0 ([#685](https://github.com/OlliL/ZEUS-WEGA/issues/685)).
 - **xargs**: it runs all commands, not only the first one ([#362](https://github.com/OlliL/ZEUS-WEGA/issues/362)).
