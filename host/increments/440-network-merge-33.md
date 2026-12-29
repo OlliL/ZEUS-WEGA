@@ -40,7 +40,7 @@ active since 2026-12-28 on `zeus40`; five merges of `zeus33` are made (302; 304,
    - [x] (2026-12-28) in 310, the first part of its step 2a: #760 and #785 (`9f7db804f`); the two ways around #760 in the network are gone
    - [x] (2026-12-28, `e80f127cc`) in 310, after its step 2 (compiler, `cas`, `ld`, `sld`, the other tools): the network is built by the mended compiler
    - [x] (2026-12-28, `c687a7bdf`) in 310, after its step 3 (libraries): `setpgrp` of `slibnet` is gone, that of `slibc` works (#475)
-   - [ ] in 310, after its step 4 (kernel): then both kernels with the network in MAME, one after the other
+   - [x] (2026-12-29, `48989da4e`) in 310, after its step 4 (kernel): `u_arg` has 8 words (#753); both kernels with the network ran in MAME, one after the other
    - [ ] in 310, after its step 5 (commands that can lose data)
    - [ ] in 310, after its step 6 (the other commands)
    - [ ] after 350: the last one; then steps 3 to 5
@@ -97,3 +97,5 @@ New functions of the network.
   `struct user` is 1710 bytes with the network (1504 without), 1874 are left for the stack: the table of `concepts/network.md` says so; the layout table and `ulayout.h` are those of 3.3, as measured. `dev/wega` was not used by the network.
   `checkall.sh -b` (z40): ALL OK, the lists written anew. Against the last build of `zeus33` (33) only the files differ that differed before the merge, all of the network, so its corpora hold here (CHECK-14); as recorded: `kern`, `adb`, `login`, `su`, `ps`, `pstat`, `killall`, `whodo`, `which`, `crash`, `kdb`, `sysgenzeus`, `package`, `mfs`, `timex`, `init`, `sysgen`.
   The test of the stack is ok on both systems. The kernels with the network are 470 (ZEUS) and 228 (WEGA) bytes smaller.
+- 2026-12-29: both kernels with the network of the seventh merge in MAME, one after the other (disk1 of 3.3 with `netdisk.py`; tty2, CSLIP, 9600 baud): multi-user, `ps`, `pstat`, `ifconfig`, `netstat`; `ping` to lo0 and in both directions without loss; telnet from Linux;
+  ftp from Linux and from the machine, put and get, the files equal. No bad checksum, no mbuf refused, no error on the line. Not tried: a kernel linked by sysgen on the machine, 19200 baud, the new boot of ZEUS (#721; the disk has the one of 3.21). The next merge is after step 5 of 310.
