@@ -290,8 +290,6 @@ step: troffv7 -t t.in nofile
 
 == options
 # src: n1.c main: -o list, +n, -n N, -s N, -r aN, -i, -m name
-# (no case for "Too many page numbers", a -o list of more than 20: it ends with the mode 0 for the current directory,
-# issue #438; host/increments/175-corpora-completeness.md)
 .pl 10
 page \n% reg \na
 .bp
@@ -378,7 +376,7 @@ step: troffv7 t.in
 expect: output contains 'Typesetter busy.'
 
 == device-cat-state
-# src -b: "Busy." or "Available.": not seen, the descriptor of the terminal is not set yet
+# src -b: "Busy." or "Available." on the diagnostic output (issue #875)
 -- cat
 -- case
 machine: user 0 0
@@ -2277,3 +2275,10 @@ text
 -- case
 step: troffv7 -a t
 expect: output contains 'text'
+
+== o-too-many
+# src: getpn of n1.c: a -o list of more than 20 numbers: the message on the diagnostic output (issue #875; #437: the current directory keeps its mode)
+text
+-- case
+step: troffv7 -o1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25 t.in
+expect: output contains 'Too many page numbers'
