@@ -58,7 +58,7 @@ step: vhm
 stdin: in
 
 == digits
-# src: a character that is no digit counts by its code
+# src number: an answer that is no number is asked again (issue #703)
 -- in
 n\015y\0150x\0154\0151\015q\015x\015z\015n\015n\015n\015
 -- case
@@ -154,3 +154,13 @@ expect: output contains 'to continue.'
 machine: time 600000016
 machine: fail vhm 5 2 2
 step: vhm
+
+== input-ends
+# src readch: the game ends with the input (issue #703), here in the question for the size of the word
+-- in
+n\015y\0150x\015
+-- case
+machine: time 600000006
+step: vhm
+stdin: in
+expect: exit 0

@@ -220,10 +220,14 @@ expect: output contains 'non-numeric argument'
 expect: exit 2
 
 == negative-operand
-# src: arith accepts no sign ("[0-9]*$"), so -1 + 2 is an error (V7)
+# a number may have a minus sign (issue #374)
 -- case
 step: expr -1 + 2
-expect: output contains 'non-numeric argument'
+step: expr 3 '>' -5
+step: expr 70000 '>' 1
+step: expr - + 1
+step: expr 1 / 0
+expect: output contains 'division by zero'
 expect: exit 2
 
 == rel-negative-right
@@ -309,3 +313,10 @@ step: expr abc : '*a'
 step: expr abc : 'a**'
 step: expr abc : '[a-'
 step: expr xyz : '\(x\)y\1'
+
+== open-group
+# src compile: a \\( without its \\) is an error (issue #375)
+-- case
+step: expr abc : 'a\(b'
+expect: output contains 'RE error'
+expect: exit 2

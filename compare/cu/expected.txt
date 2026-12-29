@@ -5,12 +5,12 @@ step 0 cu: exit=8
 == acu-of-list
 host 0: exit=0
 step 1 cu: exit=0
-~call find_dev(tty2, , 300)\x0d
+~call find_dev(tty3, , 300)\x0d
 ~L-devices: DIR tty2 0 9600\x0d
 ~\x0d
 ~L-devices: ACU tty2 tty3 300\x0d
 ~\x0d
-~call connect(/dev/tty2,/dev/tty2,12,300)\x0d\x0d
+~call connect(/dev/tty2,/dev/tty3,12,300)\x0d\x0d
 ~dialing 12\x0d\x0d
 ~dialing complete\x0d
 ~\x0ddevice status for fd=3\x0d
@@ -27,10 +27,13 @@ step 1 cu: exit=0
 ~call die(0)\x0d
  ()-0Laccddeeefiikkllllmnnoou
 file 644 acu as given
+file 644 acu.log
+ == call 1
+ 12\r
 file 644 peer as given
 file 644 peer.log
  == call 1
- 12\r\r\r\n
+ \r\r\n
  logout\r\r\n
 --- the tree (layer) ---
 file 644 /usr/lib/uucp/L-devices
@@ -44,7 +47,7 @@ step 0 cu: exit=1
 == bad-telno
 step 0 cu: exit=1
  -- stderr
- Only digits, '&', '', ' '(space) or '-'s in telno
+ Only digits, '&', '%', ' '(space) or '-'s in telno
  usage: cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e] telno | "dir"
 == debug (wega)
 step 0 cu: exit=6
@@ -130,10 +133,13 @@ step 1 cu: exit=0
 ~\x0d
 ~Disconnected\x0d
 file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711\r
 file 644 peer as given
 file 644 peer.log
  == call 1
- 4711\r\r\r\n
+ \r\r\n
  logout\r\r\n
 --- the tree (layer) ---
 file 644 /usr/lib/uucp/L-devices
@@ -144,13 +150,18 @@ step 1 cu: exit=1
 ~call find_dev(, , 300)\x0d
 ~L-devices: ACU tty2 tty3 300\x0d
 ~\x0d
-~call connect(/dev/tty2,/dev/tty2,1,300)\x0d\x0d
+~call connect(/dev/tty2,/dev/tty3,1,300)\x0d\x0d
+~dialing 1\x0d\x0d
+~dialing complete\x0d
 ~/dev/tty2: Interrupted system call\x0d
 ~connect ends with er=1, fd=3\x0d
 ~Connect failed: interrupt\x0d\x0d
 ~call die(1)\x0d\x0d
  ()-0Laccddeeefiikkllllmnnoou
 file 644 acu as given
+file 644 acu.log
+ == call 1
+ 1\r
 --- the tree (layer) ---
 file 644 /usr/lib/uucp/L-devices
  ACU tty2 tty3 300
@@ -163,6 +174,9 @@ step 1 cu: exit=0
 ~\x0d
 ~Disconnected\x0d
 file 644 acu as given
+file 644 acu.log
+ == call 1
+ not seen: \r
 file 644 peer as given
 file 644 peer.log
  == call 1
@@ -171,6 +185,22 @@ file 644 peer.log
 --- the tree (layer) ---
 file 644 /usr/lib/uucp/L-devices
  ACU tty2 tty3 300
+== dial-on-line
+host 0: exit=0
+step 1 cu: exit=0
+~Connected\x0d
+~\x0d
+~login: ~.\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ 4711\r\r\r\n
+ logout\r\r\n
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty2 300
 == dir-line
 step 0 cu: exit=6
  -- stderr
@@ -243,6 +273,19 @@ file 644 /usr/lib/uucp/L-devices
 step 0 cu: exit=8
  -- stderr
 ~No line known at 300 baud\x0d
+== input-ends
+host 0: exit=0
+step 1 cu: exit=0
+ -- stderr
+~Connected\x0d
+~\x0d
+~Disconnected\x0d
+file 644 peer as given
+file 644 peer.log
+ == call 1
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
 == line-and-acu
 step 0 cu: exit=8
  -- stderr
@@ -295,6 +338,9 @@ host 0: exit=0
 step 1 cu: exit=3
 ~Connect failed: no answer\x0d\x0d
 file 644 acu as given
+file 644 acu.log
+ == call 1
+ not seen: \r
 file 644 peer as given
 file 644 peer.log
  == call 1
@@ -558,18 +604,12 @@ step 1 cu: exit=0
 ~Can't divert no/dir\x0d
 ~shown\x0d
 ~~>\x0d
- Can't divert ~>
- 
- n
- 
-~ir\x0d
 ~~>\x0d
-~1 lines/2 characters\x0d
 ~\x0d
 ~bye ~.\x0d
 ~\x0d
 ~Disconnected\x0d
-file 644 ew
+file 644 new
  x
 file 644 peer as given
 file 644 peer.log

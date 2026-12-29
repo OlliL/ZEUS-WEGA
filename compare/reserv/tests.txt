@@ -210,3 +210,10 @@ step: reserv -q
 # src: the usage names taper or reserv
 -- case
 step: sh -c 'taper -y; echo status $?'
+
+== free-free
+# man: -f of a drive nobody has reserved: exit status 1; src: no process is killed (issues #696, #697)
+-- case
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
+step: reserv -f
+expect: exit 1

@@ -1,10 +1,10 @@
 == empty (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000 033   4
  0000002
 file 644 t.in as given
 == fast (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  4
  0000000 003   o   n   e  \r  \n 033   4
  0000010
@@ -12,7 +12,7 @@ file 644 out
  000000  036f 6e65 0d0a 1b34                      .one...4
 file 644 t.in as given
 == greek (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000 033   3  \b   c           (  \b 033   4         033   3   B  \b
  0000020  \b  \n  \n   |         033  \n 033  \n 033   4         033   3
  0000040   o 033  \n 033  \n   <  \n  \n 033   4         033   3  \b  \b
@@ -58,7 +58,7 @@ step 0 sh: exit=undefined
  0001222
 file 644 t.in as given
 == motion (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000   x 033   D 033   D 033   U   u   p 033   U   d   o   w   n  \r
  0000020  \n   o   n   e  \r  \n   t   w   o 033  \n  \0  \0  \0  \0  \0
  0000040 033  \n  \0  \0  \0  \0  \0 033  \n 033  \n 033  \n  \n  \n  \n
@@ -69,7 +69,7 @@ step 0 sh: exit=undefined
  0000150
 file 644 t.in as given
 == plain (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000   o   n   e       l   i   n   e       o   f       t   e   x   t
  0000020  \r  \n  \n   t   w   o  \t   t   a   b   s  \t   h   e   r   e
  0000040  \t   a  \t   b  \t   c  \t   d  \t   e  \t   f  \t   g  \t   h
@@ -84,7 +84,7 @@ step 0 sh: exit=undefined
  0000260   5   6   7   8   9  \r  \n  \n  \n  \n   t   h   e       e   n
  0000300   d  \r  \n 033   4  \0
  0000305
-step 1 sh: exit=undefined
+step 1 sh: exit=0
  0000000   o   n   e       l   i   n   e       o   f       t   e   x   t
  0000020  \r  \n  \n   t   w   o  \t   t   a   b   s  \t   h   e   r   e
  0000040  \t   a  \t   b  \t   c  \t   d  \t   e  \t   f  \t   g  \t   h

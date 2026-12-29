@@ -94,8 +94,12 @@ file 644 f1 as given
 file 644 f2 as given
 == minus-first
 step 0 diffh: exit=1
- -- stderr
- diffh: must have 2 file arguments
+ 2,$c2,$
+ < b
+ ---
+ > c
+file 644 f1 as given
+file 644 f2 as given
 == minus-minus
 step 0 diffh: exit=1
  -- stderr

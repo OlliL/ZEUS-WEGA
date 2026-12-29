@@ -1,3 +1,27 @@
+== long-names
+step 0 sh: exit=0
+     0002 C _abcdefghijklmnopqrstuvwxyz1
+     0000 T _abcdefghijklmnopqrstuvwxyz2
+     0010 T _shrt
+  status 0
+     0002 C abcdefghijklmnopqrstuvwxyz1
+     0000 T abcdefghijklmnopqrstuvwxyz2
+     0010 T shrt
+file 644 a.c as given
+file 644 a.o
+ 000000  e711 0000 001e 0000 0000 0010 0062 0000  .............b..
+ 000010  0000 0000 0000 0000 0000 0000 001e 0000  ................
+ 000020  0000 0001 0000 0000 e805 6102 0000 e800  ..........a.....
+ 000030  a9f1 9e08 abf1 e8f9 e804 bd21 e800 a9f1  ...........!....
+ 000040  9e08 abf1 e8fa 0000 0000 0008 0000 0000  ................
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000060  0000 0000 0000 0002 2000 9c61 6263 6465  ........ ..abcde
+ 000070  6667 6869 6a6b 6c6d 6e6f 7071 7273 7475  fghijklmnopqrstu
+ 000080  7677 7879 7a31 0000 0000 0000 0000 0000  vwxyz1..........
+ 000090  0000 2200 9c61 6263 6465 6667 6869 6a6b  .."..abcdefghijk
+ 0000a0  6c6d 6e6f 7071 7273 7475 7677 7879 7a32  lmnopqrstuvwxyz2
+ 0000b0  0000 0000 0000 0000 0000 0010 2200 7368  ............".sh
+ 0000c0  7274 0000 0000                           rt....
 == members
 step 0 sh: exit=0
   status 0
@@ -222,6 +246,14 @@ step 0 sh: exit=0
  t.in not in correct a.out format
   status 1
 file 644 t.in as given
+== not-written
+host 0: exit=0
+step 1 objsu: exit=1
+ Can't write on f.o
+host 2: exit=0
+ same
+file 644 crt0.o as given
+file 444 f.o as crt0.o given
 == object
 step 0 sh: exit=0
   status 0
@@ -231,6 +263,25 @@ step 0 sh: exit=0
      0000 s mcrt0_d
      0000 s mcrt0_p
      0000 T start
+file 644 crt0.o as given
+file 644 f.o
+ 000000  e711 0000 0024 0000 0000 0010 0054 0000  .....$.......T..
+ 000010  0000 0000 0000 0000 0000 0000 0022 0002  ............."..
+ 000020  0000 0007 0000 0000 21f7 76f6 0002 a175  ........!.v....u
+ 000030  a950 8155 8165 6f05 0000 5f00 0000 a127  .P.U.eo..._....'
+ 000040  93f7 5f00 0000 97f0 7f01 0000 0000 0000  .._.............
+ 000050  0000 0000 0000 0000 0000 0000 0048 0000  .............H..
+ 000060  0058 0000 0000 0000 0028 0000 0000 0000  .X.......(......
+ 000070  0000 0000 1e00 6d63 7274 305f 7000 0000  ......mcrt0_p...
+ 000080  0000 1e00 6d63 7274 305f 6400 0000 0000  ....mcrt0_d.....
+ 000090  2000 5f63 616c 6c65 7800 0000 0000 2200   ._callex.....".
+ 0000a0  7374 6172 7400 0000 0000 0002 2000 656e  start....... .en
+ 0000b0  7669 726f 6e00 0000 0000 2000 6d61 696e  viron..... .main
+ 0000c0  0000 0000                                ....
+== status
+step 0 sh: exit=0
+ Can't open nofile
+  status 1
 file 644 crt0.o as given
 file 644 f.o
  000000  e711 0000 0024 0000 0000 0010 0054 0000  .....$.......T..

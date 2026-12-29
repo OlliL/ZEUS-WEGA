@@ -103,7 +103,7 @@ expect: output contains 'bob logged more than once'
 -- case
 step: talk
 expect: exit 1
-expect: output is 'Please wait .... usage: write user [ttyname]\n'
+expect: output is 'usage: talk user [ttyname]\n'
 
 == not-logged-in
 -- case
@@ -145,3 +145,18 @@ machine: console
 host: : > t3; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
 machine: device tty3 image:t3
 step: talk bob tty3
+
+== no-utmp-tty
+# src: a terminal on the command line helps without /etc/utmp too
+-- in
+hello
+-- case
+machine: console
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
+host: : > t2
+machine: device tty2 image:t2
+step: talk bob tty2
+stdin: in
+expect: exit 0
+host: cat -v t2
+expect: output contains 'hello'

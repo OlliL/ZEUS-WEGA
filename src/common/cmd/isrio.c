@@ -41,6 +41,7 @@ main()
 	}
 	tty.sg_flags = flags;
 	stty(0, &tty);
+	exit(0);
 }
 
 timeout()

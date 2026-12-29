@@ -785,7 +785,7 @@ step: xq
 step: /etc/dqueuer -k
 
 == change-errors
-# src: -c without p or s, with another letter, with letters behind, without -q, with a device, a queue that is not there, without a value
+# src: -c without p or s, with another letter, with letters behind, without -q, with a device, a queue that is not there, without a value (issue #624)
 -- case
 machine: user 5 0
 step: /etc/dqueuer

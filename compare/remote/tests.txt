@@ -940,3 +940,21 @@ host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
 step: remote
 signal: INT after 2
 host: rm -f $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2
+
+== second-device
+# remotelines(5): the first device of the system that is free is taken: tty2 has a lock file, tty3 of the next line is used (issue #401)
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \r\n$\s
+expect logout\n
+-- case
+machine: console tty
+machine: pids
+machine: line tty3 peer
+host: printf 'WEGA_A /dev/tty2 9600\nother /dev/tty4 9600\nWEGA_A /dev/tty3 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines; printf 'hans\ntty5\n' > $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2
+step: remote
+operator: at 'ready' type 'g'
+operator: at '$ ' type '\034'
+expect: output contains 'ready'

@@ -337,6 +337,12 @@ done3(x) int x;{
 	exit(error);
 }
 edone(x) int x;{
+	extern int inword;
+	if(inword){		/* the word at hand has no end yet */
+		*wordp = 0;
+		wordp = word;
+		inword = 0;
+	}
 	frame = stk;
 #ifndef INCORE
 	nxf = frame + 1;
@@ -367,7 +373,14 @@ casepi(){
 	register i;
 	int id[2];
 
-	if(toolate || skip() || !getname() || (pipe(id) == -1) ||
+	newf[0] = 0;
+	if(!toolate && !skip() && getname() && access(newf,1) == -1){
+		prstr("Cannot exec: ");
+		prstr(newf);
+		prstr("\n");
+		return;
+	}
+	if(toolate || !newf[0] || (pipe(id) == -1) ||
 	   ((i=fork()) == -1)){
 		prstr("Pipe not created.\n");
 		return;

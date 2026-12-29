@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main |  | LOGNAME and SHELL in the environment of "su -", strrchr (su.c 2.2 of ZEUS 3.21; issue #613). |
+| main |  | LOGNAME and SHELL in the environment of "su -", strrchr (su.c 2.2 of ZEUS 3.21; issue #613). Mended in 3.3. |
 
 ## Differences from the base
 

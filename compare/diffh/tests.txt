@@ -316,9 +316,18 @@ stdin: f1
 step: diffh -b - -
 
 == minus-first
-# src main: a first name - is taken for the flags: arg count
+# src dopen: - as the first file is the standard input (issue #30)
+-- f1
+a
+b
+-- f2
+a
+c
 -- case
 step: diffh - f2
+stdin: f1
+expect: output contains '> c'
+expect: exit 1
 
 == arg-count
 # src main: not two names

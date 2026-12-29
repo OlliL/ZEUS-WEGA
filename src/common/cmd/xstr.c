@@ -58,6 +58,7 @@ main(argc, argv)
 
 		default:
 			fprintf(stderr, "usage: xstr [ -v ] [ -c ] [ - ] [ name ... ]\n");
+			exit(1);
 		} while (*cp);
 	}
 	if (signal(SIGINT, SIG_IGN) == SIG_DFL)

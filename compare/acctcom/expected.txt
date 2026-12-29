@@ -594,8 +594,6 @@ file 644 p
 == pattern-debug (wega)
 host 0: exit=0
 step 1 acctcom: exit=0
- start for --p1 = cc
- val = 0
  cc         100      rmd0     19:00:00 19:00:10    10.00   12.00    0.07
 file 644 p
  000000  0000 0000 0000 0000 1873 9200 003c 001e  .........s...<..
@@ -607,8 +605,6 @@ file 644 p
 == pattern-debug (zeus)
 host 0: exit=0
 step 1 acctcom: exit=0
- start for --p1 = cc
- val = 0
  cc         100      ?        16:00:00 16:00:10    10.00   12.00    0.07
 file 644 p
  000000  0000 0000 0000 0000 1873 9200 003c 001e  .........s...<..
@@ -1554,8 +1550,6 @@ step 15 acctcom: exit=0
 step 16 acctcom: exit=0
  x1y22      wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
 step 17 acctcom: exit=0
- start for --p1 = abcabc
- val = 0
  abcabc     wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
 step 18 acctcom: exit=0
  abcabc     wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
@@ -1579,26 +1573,10 @@ step 19 acctcom: exit=0
 step 20 acctcom: exit=0
  abcabc     wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
 step 21 acctcom: exit=0
- start for --p1 = abcabc
- val = 1
  abcabc     wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
 step 22 acctcom: exit=0
- start for --p1 = abcabc
- val = 0
- start for --p1 = c
- val = 1
  abcabc     wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
- start for --p1 = 
- val = 0
- start for --p1 = 
- val = 0
- start for --p1 = accton
- val = 0
- start for --p1 = cton
- val = 1
  accton     wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
- start for --p1 = 
- val = 0
 step 23 acctcom: exit=0
  a.b        wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
 step 24 acctcom: exit=0
@@ -1744,16 +1722,7 @@ step 44 acctcom: exit=0
  b-c        wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
  con        wega     ?        19:00:00 19:00:10    10.00    1.50    0.11
 step 45 acctcom: exit=0
- start for --p1 = abcabc
- val = 0
- start for --p1 = bcabc
- val = 1
- start for --p1 = abcabc
- val = 2
  abcabc     wega     rmd0     19:00:00 19:00:10    10.00    1.50    0.11
- start for --p1 = 
- val = 0
-\ 6 lines more, as the 2 above over and over
 file 644 p
  000000  0000 0000 0000 0000 1873 9200 003c 001e  .........s...<..
  000010  0258 0028 0400 0008 6c73 0000 0000 0000  .X.(....ls......
@@ -1875,8 +1844,6 @@ step 15 acctcom: exit=0
 step 16 acctcom: exit=0
  x1y22      zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
 step 17 acctcom: exit=0
- start for --p1 = abcabc
- val = 0
  abcabc     zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
 step 18 acctcom: exit=0
  abcabc     zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
@@ -1900,26 +1867,10 @@ step 19 acctcom: exit=0
 step 20 acctcom: exit=0
  abcabc     zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
 step 21 acctcom: exit=0
- start for --p1 = abcabc
- val = 1
  abcabc     zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
 step 22 acctcom: exit=0
- start for --p1 = abcabc
- val = 0
- start for --p1 = c
- val = 1
  abcabc     zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
- start for --p1 = 
- val = 0
- start for --p1 = 
- val = 0
- start for --p1 = accton
- val = 0
- start for --p1 = cton
- val = 1
  accton     zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
- start for --p1 = 
- val = 0
 step 23 acctcom: exit=0
  a.b        zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
 step 24 acctcom: exit=0
@@ -2065,16 +2016,7 @@ step 44 acctcom: exit=0
  b-c        zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
  con        zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
 step 45 acctcom: exit=0
- start for --p1 = abcabc
- val = 0
- start for --p1 = bcabc
- val = 1
- start for --p1 = abcabc
- val = 2
  abcabc     zeus     ?        16:00:00 16:00:10    10.00    1.50    0.11
- start for --p1 = 
- val = 0
-\ 6 lines more, as the 2 above over and over
 file 644 p
  000000  0000 0000 0000 0000 1873 9200 003c 001e  .........s...<..
  000010  0258 0028 0400 0008 6c73 0000 0000 0000  .X.(....ls......
@@ -2171,9 +2113,6 @@ step 15 acctcom: exit=1
  -- stderr
  pattern syntax
 step 16 acctcom: exit=0
- start for --p1 = 
- val = 9
-\ 8 lines more, as the 2 above over and over
 step 17 acctcom: exit=0
 step 18 acctcom: exit=1
  -- stderr
@@ -2274,9 +2213,6 @@ step 15 acctcom: exit=1
  -- stderr
  pattern syntax
 step 16 acctcom: exit=0
- start for --p1 = 
- val = 9
-\ 8 lines more, as the 2 above over and over
 step 17 acctcom: exit=0
 step 18 acctcom: exit=1
  -- stderr

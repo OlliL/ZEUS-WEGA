@@ -1,6 +1,5 @@
-# acct/lib: a.a, the library of the accounting programs (System III acct/lib, its order of FILES) (05/84). cat.c, regex.c, regcmp.c,
-# substr.c are those of libPW (the Z8000 forms with _cat and _zregex; System III's acct/lib had copies of the older libPW), regex.c with two debug printf in
-# _zregex (measured in acctcom, the only accounting program that links them)
+# acct/lib: a.a, the library of the accounting programs (System III acct/lib, its order of FILES) (05/84). cat.c, regex.c and
+# regcmp.c are those of libPW, taken from there (acctcom needs them; System III's acct/lib had copies of an older libPW).
 SHELL = /bin/sh
 
 # the make rules (.c.o) and $(CC): the cc of the system
@@ -15,6 +14,8 @@ CPPFLAGS = $(INC)
 CC = cc
 AR = ar
 CFLAGS = -O
+# the sources of libPW
+PW = $(SRCTOP)/common/lib/libPW
 OBJS = pnpsplit.o copyn.o devtolin.o expand.o lintodev.o namtouid.o tmless.o tmsecs.o uidtonam.o substr.o cat.o regex.o regcmp.o
 
 all: a.a
@@ -52,14 +53,14 @@ uidtonam.o: uidtonam.c
 substr.o: substr.c
 	$(CC) $(CFLAGS) -I.. -c $(INC) substr.c
 
-cat.o: cat.c
-	$(CC) $(CFLAGS) -I.. -c $(INC) cat.c
+cat.o: $(PW)/cat.c
+	$(CC) $(CFLAGS) -c $(INC) $(PW)/cat.c
 
-regex.o: regex.c
-	$(CC) $(CFLAGS) -I.. -c $(INC) regex.c
+regex.o: $(PW)/regex.c
+	$(CC) $(CFLAGS) -c $(INC) $(PW)/regex.c
 
-regcmp.o: regcmp.c
-	$(CC) $(CFLAGS) -I.. -c $(INC) regcmp.c
+regcmp.o: $(PW)/regcmp.c
+	$(CC) $(CFLAGS) -c $(INC) $(PW)/regcmp.c
 
 clean:
 	rm -f a.a

@@ -4,6 +4,18 @@
 #include "hdr.h"
 
 
+rdchar()                                /* the game ends with the input */
+{       register int c;
+	while ((c=getchar())==EOF)
+	{       if (feof(stdin))
+		{       printf("\n");
+			exit(0);
+		}
+		clearerr(stdin);        /* the interrupt key            */
+	}
+	return(c);
+}
+
 getin(wrd1,wrd2)                        /* get command from user        */
 char **wrd1,**wrd2;                     /* no prompt, usually           */
 {       register char *s;
@@ -14,7 +26,7 @@ char **wrd1,**wrd2;                     /* no prompt, usually           */
 	*wrd2=wd2buf;
 	wd2buf[0]=0;                    /* in case it isn't set here    */
 	for (s=wd1buf, first=1, numch=0;;)
-	{       if ((*s=getchar())>='A' && *s <='Z') *s = *s - ('A' -'a');
+	{       if ((*s=rdchar())>='A' && *s <='Z') *s = *s - ('A' -'a');
 					/* convert to upper case        */
 		switch(*s)              /* start reading from user      */
 		{   case '\n':
@@ -51,7 +63,7 @@ confirm(mesg)                           /* confirm irreversible action  */
 char *mesg;
 {       register int result;
 	printf("%s",mesg);              /* tell him what he did         */
-	if (getchar()=='y')             /* was his first letter a 'y'?  */
+	if (rdchar()=='y')             /* was his first letter a 'y'?  */
 		result=1;
 	else    result=0;
 	FLUSHLINE;
@@ -64,7 +76,7 @@ int x,y,z;
 	register char ch;
 	for (;;)
 	{       rspeak(x);                     /* tell him what we want*/
-		if ((ch=getchar())=='y')
+		if ((ch=rdchar())=='y')
 			result=TRUE;
 		else if (ch=='n') result=FALSE;
 		FLUSHLINE;
@@ -82,7 +94,7 @@ int x,y,z;
 	register char ch;
 	for (;;)
 	{       mspeak(x);                     /* tell him what we want*/
-		if ((ch=getchar())=='y')
+		if ((ch=rdchar())=='y')
 			result=TRUE;
 		else if (ch=='n') result=FALSE;
 		FLUSHLINE;

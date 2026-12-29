@@ -20,7 +20,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "issue #719: the number 3 is accepted; only the first digit of the number names the device",
+   "note": "issue #719: the number 3 is accepted; only the first digit of the number names the device Mended in 3.3.",
    "symptoms": []
   },
   "doargs": {

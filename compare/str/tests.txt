@@ -198,3 +198,21 @@ Texts
 -- case
 step: str -l
 stdin: in
+
+== input-ends
+# src: the end of the input at the type of the problem ends the program (issue #427)
+-- in
+n
+Hans Muster
+Firma
+Strasse 1
+Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
+-- case
+step: str
+stdin: in
+expect: output contains 'end of the input'
+expect: exit 1

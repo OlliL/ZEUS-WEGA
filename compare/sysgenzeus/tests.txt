@@ -615,7 +615,7 @@ stdin: a
 step: ls
 
 == no-answer
-# src: an answer that is neither y nor n; behind an empty line the next line is eaten (issue #720)
+# src: an answer that is neither y nor n, and an empty line: the question comes again (issue #720)
 -- a
 n
 y
@@ -856,3 +856,20 @@ step: sysgen -n -d 21
 step: sysgen -n -f new.kernel -d 21
 step: ls
 expect: output contains 'sld -o new.kernel'
+
+== input-ends
+# src line: the input ends before all is asked: sysgen ends, nothing is made (issue #720)
+-- a
+n
+y
+-- case
+step: sysgen
+stdin: a
+step: ls
+expect: output contains 'sysgen: end of the input'
+
+== name-too-long
+# src main: a name of 80 letters and more is refused (issue #720)
+-- case
+step: sysgen -f a2345678901234567890123456789012345678901234567890123456789012345678901234567890 -d 11
+expect: output contains 'name too long'

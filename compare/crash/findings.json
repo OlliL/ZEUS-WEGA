@@ -58,7 +58,7 @@
    "size_orig": 334,
    "status": "exact",
    "kind": "proven",
-   "note": "Both arms print &n_name[1] (issue #673). NCALL of sys/callo.h was 20 on 05/27/84: seen in the size of the unused common callout[].",
+   "note": "Both arms print &n_name[1] (issue #673). NCALL of sys/callo.h was 20 on 05/27/84: seen in the size of the unused common callout[]. Mended in 3.3.",
    "symptoms": [
     "S-DATA-BSS",
     "S-QUIRK"
@@ -157,7 +157,7 @@
    "size_orig": 2190,
    "status": "exact",
    "kind": "proven",
-   "note": "`!abuf.s_flag & SF_STRIP`: the ! binds first (issue #672). The names of the globals are ours, their order is that of the commons.",
+   "note": "`!abuf.s_flag & SF_STRIP`: the ! binds first (issue #672). The names of the globals are ours, their order is that of the commons. Mended in 3.3.",
    "symptoms": [
     "S-ODD-FORM",
     "S-DATA-BSS"
@@ -180,7 +180,7 @@
    "size_orig": 286,
    "status": "exact",
    "kind": "proven",
-   "note": "Nothing calls it; sum is never set, the factor is squared (issue #677). The name is ours.",
+   "note": "Nothing calls it; sum is never set, the factor is squared (issue #677). The name is ours. Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -205,7 +205,7 @@
    "size_orig": 176,
    "status": "exact",
    "kind": "proven",
-   "note": "The step over a long name rounds down (issue #669); it is an expression with ?: in the head of the loop.",
+   "note": "The step over a long name rounds down (issue #669); it is an expression with ?: in the head of the loop. Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -320,7 +320,7 @@
    "size_orig": 36,
    "status": "exact",
    "kind": "proven",
-   "note": "Returns a long, undeclared in the callers, which take an int (issue #674).",
+   "note": "Returns a long, undeclared in the callers, which take an int (issue #674). Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]

@@ -1,10 +1,10 @@
 == cannot-open
-step 0 wc: exit=0
+step 0 wc: exit=1
        1      1       2 t.in
        1      1       2 total
  -- stderr
  wc: can't open nofile
-step 1 wc: exit=0
+step 1 wc: exit=1
  -- stderr
  wc: can't open nofile
 file 644 t.in as given
@@ -51,10 +51,11 @@ step 1 wc: exit=0
        1
 file 644 t.in as given
 == unknown-option
-step 0 wc: exit=0
-  t.in
+step 0 wc: exit=2
+ -- stderr
+ usage: wc [-lwc] [name ...]
 step 1 wc: exit=0
-  t.in
+       1 t.in
 file 644 t.in as given
 == words
 step 0 wc: exit=0

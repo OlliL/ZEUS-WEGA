@@ -29,11 +29,12 @@ ab\010c	d
 expect: output contains 'd'
 
 == not-ascending
-# src: 2BSD compares with tabstops[nstops], not the stop before: a list that does not ascend is taken
+# src: a list that does not ascend is refused (issue #453)
 a	b	c
 -- case
 step: expand -6,3 t.in
-expect: output contains 'a'
+expect: output contains 'Bad tab stop spec'
+expect: exit 1
 
 == bad-zero
 # src: a stop 0

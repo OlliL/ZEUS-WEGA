@@ -12,4 +12,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0056 | The two sleep(1) around the read and the size kept in a variable are of Zilog; nl_value of _Nproc is not checked (issue #647). |
+| main | 0x0056 | The two sleep(1) around the read and the size kept in a variable are of Zilog; nl_value of _Nproc is not checked (issue #647). Mended in 3.3. |

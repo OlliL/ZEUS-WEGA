@@ -183,7 +183,7 @@ char **argv;
               }
               if (acknak != ACK)	/* send local sys the abort message */
               {
-                printf ("%c%s ... transfer aborted\r\n%c", ESC, fname, ETX);
+                printf ("%c%s ... transfer aborted%c\r\n", ESC, fname, ETX);
                 break;			/* abort this file, go to next */
               }
             }

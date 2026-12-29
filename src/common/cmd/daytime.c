@@ -54,6 +54,10 @@ main(argc, argv)
 	if (argc >= 3) {
 		hour = atoi(argv[1]);
 		min = atoi(argv[2]);
+		if (hour < 0 || min < 0) {
+			printf("bad time\n");
+			exit(1);
+		}
 	}
 	q = (min+3) / 5;
 	if (q >= 12) {

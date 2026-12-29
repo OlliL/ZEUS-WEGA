@@ -105,8 +105,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									y\x0d						   \x0d 
+  
+~									 y\x0d						   
+~			 \x0d						   \x0d 
 ~		   ____________________\x0d
 ~		   |		      |\x0d
 ~				      |\x0d
@@ -178,8 +179,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									c\x0d						   \x0d 						   
+  
+~									 c\x0d						   
+~			 \x0d						   \x0d 						   
  
 ~ What size of word\x0d
  						    do you want? (3-15) 
@@ -274,8 +276,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									n\x0d						   \x0d
+  
+~									 n\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -510,8 +513,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									h\x0d						   \x0d
+  
+~									 h\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -633,8 +637,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									Z\x0d						   \x0d
+  
+~									 Z\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -751,8 +756,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									x\x0d						   \x0d
+  
+~									 x\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -947,8 +953,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									f\x0d						   \x0d
+  
+~									 f\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -1076,8 +1083,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									q\x0d						   \x0d
+  
+~									 q\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -1203,8 +1211,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									j\x0d						   \x0d
+  
+~									 j\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -1418,8 +1427,57 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
+  
+~									 g\x0d						   
+~			 \x0d
  
-~									g\x0d						   \x0d
+\ 21 lines more, as the 1 above over and over
+file 644 in as given
+== input-ends (zeus)
+step 0 vhm: exit=0
+ 
+~ ------------------------------------------------------------------------------\x0d
+ |						  |			       |
+~\x0d|						  |			       |
+\ 20 lines more, as the 1 above over and over
+~\x0d ------------------------------------------------------------------------------
+~\x0d		\x00%\x00____________________\x0d
+~		   |		      |\x0d
+~				      |\x0d
+\ 14 lines more, as the 1 above over and over
+~			       -------|\x0d
+~			       |      |\x0d
+ 		   --------------------
+ 		    Instructions? (y/n) 
+~									n\x0d						   
+~			\x0d						   
+ 
+~ Do you want to change the\x0d
+~						    parameters of the game?\x0d
+~						    Currently, they are:\x0d
+ 
+~						    Word Length:    8\x0d
+~						    Maximum Wrongs: 8\x0d
+ 
+ 						    (y/n) 
+~							) y\x0d						   
+~	) \x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+~									0x\x0d						   
+~			\x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+ 
+ 						   
+~			\x0d						   
+ 
+~ What size of word\x0d
+ 						    do you want? (3-15) 
+~\x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -1812,8 +1870,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									j\x0d						   \x0d
+  
+~									 j\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -1996,8 +2055,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									f\x0d						   \x0d
+  
+~									 f\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -2108,8 +2168,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
-~									z\x0d
-~						   \x0d
+~ 									 z\x0d
+ 						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -2227,8 +2288,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									z\x0d						   \x0d
+  
+~									 z\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -2369,8 +2431,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									x\x0d						   \x0d
+  
+~									 x\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -2522,8 +2585,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									z\x0d						   \x0d
+  
+~									 z\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given
@@ -2774,8 +2838,9 @@ step 0 vhm: exit=0
 ~						    c: means yes, change\x0d
 ~						       parameters first\x0d
  						    n: means no		
- 
-~									h\x0d						   \x0d
+  
+~									 h\x0d						   
+~			 \x0d
  
 \ 21 lines more, as the 1 above over and over
 file 644 in as given

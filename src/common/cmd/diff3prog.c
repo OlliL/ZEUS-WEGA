@@ -47,7 +47,7 @@ main(argc,argv)
 char **argv;
 {
 	register i,m,n;
-	if(*argv[1]=='-') {
+	if(argc>1 && *argv[1]=='-') {
 		switch(argv[1][1]) {
 		default:
 			eflag = 3;
@@ -69,10 +69,11 @@ char **argv;
 	n = readin(argv[2],d23);
 	for(i=0;i<=2;i++)
 		if((fp[i] = fopen(argv[i+3],"r")) == NULL) {
-			printf("diff3: can't open %s\n",argv[i+3]);
+			fprintf(stderr,"diff3: can't open %s\n",argv[i+3]);
 			exit(1);
 		}
 	merge(m,n);
+	exit(0);
 }
 
 /*pick up the line numbers of allcahnges from
@@ -91,11 +92,14 @@ struct diff *dd;
 	int a,b,c,d;
 	char kind;
 	char *p;
-	fp[0] = fopen(name,"r");
+	if((fp[0] = fopen(name,"r")) == NULL) {
+		fprintf(stderr,"diff3: can't open %s\n",name);
+		exit(1);
+	}
 	for(i=0;getchange(fp[0]);i++) {
-		if(i>=NC) {
+		if(i>=NC-1) {		/* one more is set below */
 			fprintf(stderr,"diff3: too many changes\n");
-			exit(0);
+			exit(1);
 		}
 		p = line;
 		a = b = number(&p);
@@ -120,8 +124,10 @@ struct diff *dd;
 		dd[i].new.from = c;
 		dd[i].new.to = d;
 	}
-	dd[i].old.from = dd[i-1].old.to;
-	dd[i].new.from = dd[i-1].new.to;
+	if(i>0) {
+		dd[i].old.from = dd[i-1].old.to;
+		dd[i].new.from = dd[i-1].new.to;
+	}
 	fclose(fp[0]);
 	return(i);
 }
@@ -365,7 +371,7 @@ struct range *r1, *r2;
 			nchar++;
 			if(c!=d) {
 				repos(nchar);
-				return;
+				return(0);
 			}
 		} while(c!= '\n');
 	}

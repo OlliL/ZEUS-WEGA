@@ -626,6 +626,7 @@ casepm(){
 	register char *p;
 	int xx, cnt, kk, tot;
 	filep j;
+	unsigned b;
 	char *kvt();
 	char pmline[10];
 
@@ -636,7 +637,7 @@ casepm(){
 		p = pmline;
 		j = (((filep)contab[i].x.mx)<<BLKBITS);
 		k = 1;
-		while((j = blist[blisti(j)]) != -1){k++; j <<= BLKBITS;}
+		while((b = blist[blisti(j)]) != (unsigned)-1){k++; j = (filep)b << BLKBITS;}
 		cnt++;
 		kk += k;
 		if(!tot){

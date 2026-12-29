@@ -90,6 +90,7 @@ main(argc, argv)
 char **argv;
 {
 	register i;
+	struct passwd *pwd;
 
 	umsave = umask(0);
 	setbuf(stdout, malloc(BUFSIZ));
@@ -101,7 +102,7 @@ char **argv;
 	if ((my_name == NULL) || (strlen(my_name) == 0))
 		my_name = getlogin();
 	if ((my_name == NULL) || (strlen(my_name) == 0))
-		my_name = getpwuid(geteuid())->pw_name;
+		my_name = (pwd = getpwuid(getuid())) != NULL ? pwd->pw_name : "???";
 	if(setret(sjbuf)) done();
 	for (i=2; i<18; i++)
 		setsig(i, delete);

@@ -106,7 +106,7 @@ char	**argv;
 	if (signal(SIGTERM,SIG_IGN)!=SIG_IGN)
 		signal(SIGTERM,onintr);
 	pgmname = argv[0];
-	while(--argc>1 && **++argv == '-'){
+	while(--argc>1 && **++argv == '-' && argv[0][1]){
 		switch(*++*argv){
 
 		case 'w':
@@ -184,6 +184,7 @@ char	**argv;
 
 	n = 0;
 	while(fgets(diffbuf,LMAX,diffdes) != NULL){
+		rest(diffbuf,diffdes,(FILE *)0);
 		change = ' ';
 		com = cmd(diffbuf);
 
@@ -257,7 +258,7 @@ char	**argv;
 			break;
 
 		default:
-			fprintf(stderr,"cmd not found%c\n",cmd);
+			fprintf(stderr,"cmd not found %c\n",com);
 			break;
 		}
 
@@ -303,6 +304,7 @@ put1()
 			else
 				putline(left,buf1,strlen(buf1));
 		}
+		rest(buf1,fdes1,!oflag? (FILE *)0: change == ' '? odes: left);
 		if(change != ' ')
 			putmid(1);
 		num1++;
@@ -342,12 +344,31 @@ put2()
 					putmid(1);
 				putline(stdout,buf2,nchars);
 			}
+		rest(buf2,fdes2,oflag && change != ' '? right: (FILE *)0);
 		num2++;
 		len1 = 0;
 		return(1);
 	} else {
 		len1 = 0;
 		return(0);
+	}
+}
+
+/* what a buffer had no room for of a line: to a file, or away */
+rest(buf,from,to)
+char *buf;
+FILE *from, *to;
+{
+	register int c;
+
+	while(*buf)
+		if(*buf++ == '\n')
+			return;
+	while((c = getc(from)) != EOF){
+		if(to)
+			putc(c,to);
+		if(c == '\n')
+			return;
 	}
 }
 
@@ -420,7 +441,7 @@ int startpos;
 	nchars = 0;
 	notspace = 0;
 	tlen = startpos;
-	for(cp=buffer; *cp != '\n'; cp++){
+	for(cp=buffer; *cp && *cp != '\n'; cp++){
 		if(*cp == '\t'){
 			slen = tlen;
 			tlen += 8 - (tlen%8);
@@ -492,7 +513,12 @@ cmdin()
 	notacc = 1;
 	while(notacc){
 		putc(PROMPT,stdout);
-		cp = fgets(inbuf,10,stdin);
+		if((cp = fgets(inbuf,10,stdin)) == NULL){	/* nobody answers */
+			putc('\n',stdout);
+			remove();
+			exit(1);
+		}
+		rest(inbuf,stdin,(FILE *)0);
 		switch(*cp){
 
 		case 's':

@@ -64,7 +64,7 @@ char	**Av;
 int	Ac;
 int	Argi;
 
-char Mstring[1][128];
+char *Mstring;
 char *malloc();
 extern int nbra;
 
@@ -89,7 +89,7 @@ yylex() {
 
 	p = Av[Argi++];
 
-	if(*p == '(' || *p == ')')
+	if((*p == '(' || *p == ')') && p[1] == '\0')
 		return (int)*p;
 	for(i = 0; *operators[i]; ++i)
 		if(EQL(operators[i], p))
@@ -99,12 +99,26 @@ yylex() {
 	return A_STRING;
 }
 
+/* an integer, with or without a minus sign */
+number(p) register char *p; {
+	if(*p == '-')
+		++p;
+	if(*p == '\0')
+		return 0;
+	while(*p >= '0' && *p <= '9')
+		++p;
+	return *p == '\0';
+}
+
 char *rel(op, r1, r2) register char *r1, *r2; {
 	register i;
+	long l1, l2;
 
-	if(ematch(r1, "-*[0-9]*$") && ematch(r2, "[0-9]*$"))
-		i = atol(r1) - atol(r2);
-	else
+	if(number(r1) && number(r2)) {
+		l1 = atol(r1);
+		l2 = atol(r2);
+		i = l1 < l2 ? -1 : l1 > l2;
+	} else
 		i = strcmp(r1, r2);
 	switch(op) {
 	case EQ: i = i==0; break;
@@ -121,11 +135,13 @@ char *arith(op, r1, r2) char *r1, *r2; {
 	long i1, i2;
 	register char *rv;
 
-	if(!(ematch(r1, "[0-9]*$") && ematch(r2, "[0-9]*$")))
+	if(!(number(r1) && number(r2)))
 		yyerror("non-numeric argument");
 	i1 = atol(r1);
 	i2 = atol(r2);
 
+	if((op == DIV || op == REM) && i2 == 0)
+		yyerror("division by zero");
 	switch(op) {
 	case ADD: i1 = i1 + i2; break;
 	case SUBT: i1 = i1 - i2; break;
@@ -173,11 +189,11 @@ register char *res;
 
 	si = atol(s);
 	wi = atol(w);
-	while(--si) if(*v) ++v;
+	while(--si > 0) if(*v) ++v;
 
 	res = v;
 
-	while(wi--) if(*v) ++v;
+	while(wi-- > 0) if(*v) ++v;
 
 	*v = '\0';
 	return res;
@@ -212,11 +228,7 @@ char *match(s, p)
 	register char *rv;
 
 	sprintf(rv = malloc(8), "%d", ematch(s, p));
-	if(nbra) {
-		rv = malloc(strlen(Mstring[0])+1);
-		strcpy(rv, Mstring[0]);
-	}
-	return rv;
+	return nbra ? Mstring : rv;
 }
 
 #define INIT	register char *sp = instring;
@@ -237,14 +249,17 @@ register char *p;
 	extern char *braslist[], *braelist[], *loc2;
 
 	compile(p, expbuf, &expbuf[512], 0);
+	Mstring = "";
 	if(nbra > 1)
 		yyerror("Too many '\\('s");
 	if(advance(s, expbuf)) {
 		if(nbra == 1) {
 			p = braslist[0];
 			num = braelist[0] - p;
-			strncpy(Mstring[0], p, num);
-			Mstring[0][num] = '\0';
+			if((Mstring = malloc(num + 1)) == 0)
+				yyerror("no space");
+			strncpy(Mstring, p, num);
+			Mstring[num] = '\0';
 		}
 		return(loc2-s);
 	}
@@ -328,6 +343,8 @@ char *instring, *endbuf;
 		if((c = GETC()) != '*' && ((c != '\\') || (PEEKC() != '{')))
 			lastep = ep;
 		if (c == eof) {
+			if(bracketp != bracket)
+				ERROR(42);
 			*ep++ = CEOF;
 			RETURN(ep);
 		}

@@ -4,7 +4,7 @@ mesg="Usage: $0 [-m -p] file ... remote!user"
 if test  $# -lt 1
 	then
 		echo $mesg
-		exit
+		exit 2
 fi
 trap "trap '' 0; exit" 0 1 2 13 15
 copy=""
@@ -15,7 +15,7 @@ do
 	 -m | -r* | -x*)	a="$a $1" ;;
 	 -p)	copy=1 ;;
 	 -d | -n*)	;;
-	 -*)	echo $mesg; exit;;
+	 -*)	echo $mesg; trap 0; exit 2;;
 	 *)	break ;;
 	esac
 	shift
@@ -53,8 +53,9 @@ then
 	uucp $a $f $remote!~/receive/$user/$mysys$UUP/
 	error=0
 fi
-if test error = 1
+if test $error = 1
 then 
 	echo $mesg
+	trap 0
 	exit 2
 fi

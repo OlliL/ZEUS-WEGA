@@ -1,7 +1,7 @@
 == interrupt
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/down: exit=0
+step 2 /etc/down: exit=1
  DOWN PROCEDURE
  
  AUTOMATIC SYSTEM SHUTDOWN PROGRAM
@@ -29,43 +29,19 @@ host 0: exit=0
 step 1 /etc/down: exit=1
  DOWN PROCEDURE
  
- AUTOMATIC SYSTEM SHUTDOWN PROGRAM
  -- stderr
  Default minimum down time is 5 minutes
  Cannot open console
+ cannot open /dev/console
+ cannot open /dev/console
 host 2: exit=0
- !/
-~\x07\x07\x07\x07*** THE SYSTEM IS GOING DOWN SOON ***
- motd motd.save utmp 
+               !##########/   !###!/   !###!/
+ motd utmp 
 \ no newline
-file 644 t2 empty
+file 644 t2
+~\x07\x07\x07\x07\x07SYSTEM GOING DOWN IN 5 MINUTES, PLEASE FINISH UP
 --- the tree (layer) ---
-file 664 /etc/motd
-~\x1b:\x1e   ___       ___       ___     ____________       ________         ________
-  /__ /!    /__ /!    /__ /!  /___________ /!    /_______ / \     /_______ / \
- !###! !   !###! !   !###! ! !############! !  /##########\ /!  /##########\ /!
- !###! !   !###! !   !###! ! !############!/  !############!/  !############! !
- !###! !   !###! !   !###! ! !###! !____      !###! !   _____  !###! !__!###! !
- !###! !   !###! !   !###! ! !###!/___ /!     !###! ! /____ /! !###!/___!###! !
- !###! !   !###! !   !###! ! !########! !     !###! !!#####! ! !############! !
- !###! !   !###! !   !###! ! !########!/      !###! !!#####! ! !############! !
- !###!/ \ _!###!/ \ _!###! ! !###! !________  !###! !__!###! ! !###! !  !###! !
- !####\ /_/#####\ /_/####!/  !###!/_______ /! !###!/___!###! ! !###! !  !###! !
-  \#####################/    !############! ! !############!/  !###! !  !###! !
-    \#######/ \#######/   ___!############!/ __\##########/    !###!/   !###!/
-                        /_______ / \       /______ /! 
-                       !#########\ /!     !#######! !
-                       !##########! !     !#######! !
-                             _!###! !         !###! !
-                           /__!###!/          !###! !
-                          !######/ \          !###! !
-                          !######\ /!         !###! !
-                         _____!###! !   ___   !###! !
-                       /______!###! ! /__ /!  !###! !
-                      !###########!/ !###! !  !###! !
-                      !##########/   !###!/   !###!/
-~\x07\x07\x07\x07*** THE SYSTEM IS GOING DOWN SOON ***
-file 664 /etc/motd.save as /etc/motd
+file 664 /etc/motd as /etc/motd
 file 644 /etc/utmp
  000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
  000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
@@ -75,29 +51,20 @@ host 0: exit=0
 step 1 /etc/down: exit=1
  DOWN PROCEDURE
  
- AUTOMATIC SYSTEM SHUTDOWN PROGRAM
  -- stderr
  Default minimum down time is 5 minutes
  Cannot open console
+ cannot open /dev/console
+ cannot open /dev/console
 host 2: exit=0
- )
+  information on any item type: news item(s)
  
-~\x07\x07\x07\x07*** THE SYSTEM IS GOING DOWN SOON ***
- motd motd.save utmp 
+ motd utmp 
 \ no newline
-file 644 t2 empty
+file 644 t2
+~\x07\x07\x07\x07\x07SYSTEM GOING DOWN IN 5 MINUTES, PLEASE FINISH UP
 --- the tree (layer) ---
-file 664 /etc/motd
- 
- The following are news items of current interest:
- 
- zeus	Information on your new Zeus operating system.
- news	Information on how to use this 'news' package.
- 
- For information on any item type: news item(s)
- 
-~\x07\x07\x07\x07*** THE SYSTEM IS GOING DOWN SOON ***
-file 664 /etc/motd.save as /etc/motd
+file 664 /etc/motd as /etc/motd
 file 644 /etc/utmp
  000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
  000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
@@ -105,7 +72,7 @@ file 644 /etc/utmp
 == old-saved (wega)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/down: exit=0
+step 2 /etc/down: exit=1
  DOWN PROCEDURE
  
  AUTOMATIC SYSTEM SHUTDOWN PROGRAM
@@ -128,7 +95,7 @@ file 644 /etc/utmp
 == old-saved (zeus)
 host 0: exit=0
 host 1: exit=0
-step 2 /etc/down: exit=0
+step 2 /etc/down: exit=1
  DOWN PROCEDURE
  
  AUTOMATIC SYSTEM SHUTDOWN PROGRAM
@@ -143,6 +110,27 @@ step 2 /etc/down: exit=0
 host 3: exit=1
  
  The following are n0
+--- the tree (layer) ---
+file 664 /etc/motd as /etc/motd
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7932 0000 0000 626f 6200  #.F.tty2....bob.
+ 000020  0000 0000 23c3 4600                      ....#.F.
+== shut-fails
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/down: exit=1
+ DOWN PROCEDURE
+ 
+ AUTOMATIC SYSTEM SHUTDOWN PROGRAM
+ -- stderr
+ Time between messages cannot be <= 0
+host 3: exit=0
+ motd-restored
+ motd utmp 
+\ no newline
+file 644 motd.before as /etc/motd
+file 644 t2 empty
 --- the tree (layer) ---
 file 664 /etc/motd as /etc/motd
 file 644 /etc/utmp

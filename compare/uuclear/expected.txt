@@ -48,18 +48,11 @@ host 0: exit=0
 host 1: exit=0
 step 2 /bin/uuclear: exit=0
 host 3: exit=0
- C.a D.a GETa LCK.a LOGFILE STa SYSLOG TM.1 X.a keep 
+ LOGFILE SYSLOG keep 
 \ no newline
 --- the tree (layer) ---
-file 644 /usr/spool/uucp/C.a empty
-file 644 /usr/spool/uucp/D.a empty
-file 644 /usr/spool/uucp/GETa empty
-file 644 /usr/spool/uucp/LCK.a empty
 file 644 /usr/spool/uucp/LOGFILE empty
-file 644 /usr/spool/uucp/STa empty
 file 644 /usr/spool/uucp/SYSLOG empty
-file 644 /usr/spool/uucp/TM.1 empty
-file 644 /usr/spool/uucp/X.a empty
 file 644 /usr/spool/uucp/keep empty
 == user (wega)
 host 0: exit=0

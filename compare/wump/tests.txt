@@ -118,3 +118,14 @@ machine: time 500000000
 step: wump
 stdin: t.in
 expect: exit 0
+
+== input-ends
+# src rline, rin: the game ends with its input (issue #685)
+-- t.in
+n
+m
+-- case
+machine: time 500000000
+step: wump
+stdin: t.in
+expect: exit 0

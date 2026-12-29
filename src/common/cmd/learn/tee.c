@@ -1,6 +1,7 @@
 main()
 {
-	int f, c;
+	int f;
+	char c;
 
 	f = creat(".ocopy", 0666);
 	while (read(0, &c, 1) == 1) {
@@ -9,14 +10,16 @@ main()
 	}
 	fl(f);
 	close(f);
+	exit(0);
 }
 
 static char ln[512];
 char *p = ln;
 put(c, f)
+char c;
 {
 	*p++ = c;
-	if (c == '\n') {
+	if (c == '\n' || p >= &ln[sizeof(ln)]) {
 		fl(f);
 		p=ln;
 	}

@@ -40,7 +40,7 @@ step 1 ex: exit=0
 ~:q!\x0d
 step 2 sh: exit=0
 ~== /usr/spool/mail/hans\x0d
-~From root Thu Jan  5 05:40:00 1989\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
 ~A copy of an editor buffer of your file "a"\x0d
 ~was saved when your phone was hung up.\x0d
 ~This buffer can be retrieved using the "recover" command of the editor.\x0d
@@ -71,7 +71,7 @@ file 644 k1 as given
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "a"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -91,7 +91,7 @@ step 1 ex: exit=0
 ~:q!\x0d
 step 2 sh: exit=0
 ~== /usr/spool/mail/hans\x0d
-~From root Thu Jan  5 02:40:00 1989\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
 ~A copy of an editor buffer of your file "a"\x0d
 ~was saved when your phone was hung up.\x0d
 ~This buffer can be retrieved using the "recover" command of the editor.\x0d
@@ -122,7 +122,7 @@ file 644 k1 as given
 --- the tree (layer) ---
 file 644 /etc/passwd as L/etc/passwd given
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "a"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -241,7 +241,7 @@ file 644 /usr/preserve/Exaaz00100 as L/usr/preserve/Exaaa00100 given
 file 644 /usr/preserve/Exaba00100 as L/usr/preserve/Exaaa00100 given
 file 600 /usr/preserve/Exabb00100 as buf
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "f"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -326,7 +326,7 @@ file 644 /usr/preserve/Exaaz00100 as L/usr/preserve/Exaaa00100 given
 file 644 /usr/preserve/Exaba00100 as L/usr/preserve/Exaaa00100 given
 file 600 /usr/preserve/Exabb00100 as buf
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "f"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -404,12 +404,12 @@ step 1 /usr/lib/ex2.13preserve: exit=0
 host 0: exit=0
 host 1: exit=0
 step 2 sh: exit=0
-step 3 sh: exit=undefined
+step 3 sh: exit=0
  total 2
  -rw------- 1 hans     system     
 step 4 sh: exit=0
  == /usr/spool/mail/hans
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "/usr/hans/file"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -440,7 +440,7 @@ file 644 buf
 file 644 /etc/passwd as L/etc/passwd given
 file 600 /usr/preserve/Exaaa24051 as buf
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of your file "/usr/hans/file"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -451,12 +451,12 @@ file 664 /usr/spool/mail/hans
 host 0: exit=0
 host 1: exit=0
 step 2 sh: exit=0
-step 3 sh: exit=undefined
+step 3 sh: exit=0
  total 2
  -rw------- 1 hans     system     
 step 4 sh: exit=0
  == /usr/spool/mail/hans
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "/usr/hans/file"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -487,7 +487,7 @@ file 644 buf
 file 644 /etc/passwd as L/etc/passwd given
 file 600 /usr/preserve/Exaaa24051 as buf
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of your file "/usr/hans/file"
  was saved when your phone was hung up.
  This buffer can be retrieved using the "recover" command of the editor.
@@ -510,11 +510,11 @@ host 1: exit=0
 step 2 sh: exit=0
 step 3 sh: exit=0
  == /usr/spool/mail/hans
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of yours was saved when your phone was hung up.
  No name was associated with this buffer so it has been named "LOST".
  This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
+ An easy way to do this is to give the command "ex -r LOST".
  This works for "edit" and "vi" also.
  
  
@@ -540,11 +540,11 @@ file 644 buf
 file 644 /etc/passwd as L/etc/passwd given
 file 600 /usr/preserve/Exaaa24051 as buf
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  A copy of an editor buffer of yours was saved when your phone was hung up.
  No name was associated with this buffer so it has been named "LOST".
  This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
+ An easy way to do this is to give the command "ex -r LOST".
  This works for "edit" and "vi" also.
  
 == stdin-no-name (zeus)
@@ -553,11 +553,11 @@ host 1: exit=0
 step 2 sh: exit=0
 step 3 sh: exit=0
  == /usr/spool/mail/hans
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of yours was saved when your phone was hung up.
  No name was associated with this buffer so it has been named "LOST".
  This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
+ An easy way to do this is to give the command "ex -r LOST".
  This works for "edit" and "vi" also.
  
  
@@ -583,11 +583,11 @@ file 644 buf
 file 644 /etc/passwd as L/etc/passwd given
 file 600 /usr/preserve/Exaaa24051 as buf
 file 664 /usr/spool/mail/hans
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  A copy of an editor buffer of yours was saved when your phone was hung up.
  No name was associated with this buffer so it has been named "LOST".
  This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
+ An easy way to do this is to give the command "ex -r LOST".
  This works for "edit" and "vi" also.
  
 == stdin-unknown-user
@@ -635,7 +635,7 @@ step 8 sh: exit=0
  A copy of an editor buffer of yours was saved when the system went down.
  No name was associated with this buffer so it has been named "LOST".
  This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
+ An easy way to do this is to give the command "ex -r LOST".
  This works for "edit" and "vi" also.
  
  == /usr/spool/mail/root
@@ -713,7 +713,7 @@ file 664 /usr/spool/mail/hans
  A copy of an editor buffer of yours was saved when the system went down.
  No name was associated with this buffer so it has been named "LOST".
  This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
+ An easy way to do this is to give the command "ex -r LOST".
  This works for "edit" and "vi" also.
  
 file 664 /usr/spool/mail/root
@@ -746,7 +746,7 @@ step 8 sh: exit=0
  A copy of an editor buffer of yours was saved when the system went down.
  No name was associated with this buffer so it has been named "LOST".
  This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
+ An easy way to do this is to give the command "ex -r LOST".
  This works for "edit" and "vi" also.
  
  == /usr/spool/mail/root
@@ -824,7 +824,7 @@ file 664 /usr/spool/mail/hans
  A copy of an editor buffer of yours was saved when the system went down.
  No name was associated with this buffer so it has been named "LOST".
  This buffer can be retrieved using the "recover" command of the editor.
- An easy way to do this is to give the command "ex -r ".
+ An easy way to do this is to give the command "ex -r LOST".
  This works for "edit" and "vi" also.
  
 file 664 /usr/spool/mail/root

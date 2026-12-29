@@ -23,7 +23,7 @@ file 644 a as given
 file 644 b as given
 file 644 c as given
 == missing-file
-step 0 /usr/bin/diff3: exit=0
+step 0 /usr/bin/diff3: exit=1
  -- stderr
  Usage: diff3 file1 file2 file3
 file 644 a as given
@@ -36,5 +36,5 @@ file 644 c as given
 == two-files
 step 0 /usr/bin/diff3: exit=1
  -- stderr
- /usr/bin/diff3: test: argument expected
+ Usage: diff3 file1 file2 file3
 file 644 a as given

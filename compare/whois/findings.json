@@ -86,7 +86,7 @@
    "callers": [
     "0x021c"
    ],
-   "note": "quirk: the message of an output error passes the FILE pointer for %s. Alarm(2) around every read and write, a function timeout (2.5 of ZEUS 3.21).",
+   "note": "quirk: the message of an output error passes the FILE pointer for %s. Alarm(2) around every read and write, a function timeout (2.5 of ZEUS 3.21). Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -100,7 +100,7 @@
    "callers": [
     "0x0b42"
    ],
-   "note": "the plain else chain (n == 1: quit; n != 0: Huh??; else the field loop) gives the layout of popt; quirks: \"%s: not a valid field\" and \"%s: ambiguous field name\" are printed without an argument (the %s prints what r6 holds; fixed under -DSHIPPED: the word typed, KNOWLEDGE.md); a caller without a passwd line only gets \"The password file says you don't exist\" (no newline) and goes on; at the end of the standard input the loop asks \"OK?\" for ever. ZEUS 3.21: the messages get the word typed (behind its cfree).",
+   "note": "the plain else chain (n == 1: quit; n != 0: Huh??; else the field loop) gives the layout of popt; quirks: \"%s: not a valid field\" and \"%s: ambiguous field name\" are printed without an argument (the %s prints what r6 holds; fixed under -DSHIPPED: the word typed, KNOWLEDGE.md); a caller without a passwd line only gets \"The password file says you don't exist\" (no newline) and goes on; at the end of the standard input the loop asks \"OK?\" for ever. ZEUS 3.21: the messages get the word typed (behind its cfree). Mended in 3.3.",
    "symptoms": [
     "S-POPT-MOVE",
     "S-QUIRK"
@@ -215,7 +215,7 @@
     "0x0a26",
     "0x0ff2"
    ],
-   "note": "quirk: a field number behind the last field reads past the end of the entry (while (*p++ != ':'))",
+   "note": "quirk: a field number behind the last field reads past the end of the entry (while (*p++ != ':')). Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -372,18 +372,6 @@
     "S-REG-RELOAD"
    ]
   },
-  "any": {
-   "file": "whois.c",
-   "orig": "0x0f8a",
-   "size_orig": 32,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": [],
-   "note": "dead: never called",
-   "symptoms": [
-    "S-QUIRK"
-   ]
-  },
   "prefix": {
    "file": "whois.c",
    "orig": "0x0faa",
@@ -407,7 +395,7 @@
    "callers": [
     "0x021c"
    ],
-   "note": "quirks: an empty data base gets the entry twice (once before the loop, once as not found); chown(file, 3) without the group (r5 holds it); its vm words need the eleven entries in front of find (see setstr)",
+   "note": "quirks: an empty data base gets the entry twice (once before the loop, once as not found); chown(file, 3) without the group (r5 holds it); its vm words need the eleven entries in front of find (see setstr). Mended in 3.3.",
    "symptoms": [
     "S-QUIRK",
     "S-FRAME-SIZE"

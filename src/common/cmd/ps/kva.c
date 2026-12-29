@@ -43,12 +43,12 @@ long addr;
 		return(-1L);
 	base = (long)sd[seg].sg_base << 8;
 	if (attr & DIRW_AT) {
-		lim = (256L - (sd[seg].sg_limit & 0xff)) << 8;
+		lim = (long)(sd[seg].sg_limit & 0xff) << 8;
 		if (off < lim)
 			return(-1L);
 	} else {
 		lim = ((long)(sd[seg].sg_limit & 0xff) + 1) << 8;
-		if (off > lim)
+		if (off >= lim)
 			return(-1L);
 	}
 	return(base + 1024 + off);
@@ -61,7 +61,7 @@ long addr;
 {
 	register long pa;
 
-	if (!mmuok && getmmu(fd) == -1)
+	if (!mmuok && getmmu(fd) == 0)
 		return(-1L);
 	if ((pa = kvtop(addr)) == -1)
 		return(pa);

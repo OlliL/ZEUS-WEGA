@@ -101,6 +101,7 @@ char **argv;
 	}
 	putn(addr, base, 7);
 	putchar('\n');
+	exit(0);
 }
 
 line(a, w, n)

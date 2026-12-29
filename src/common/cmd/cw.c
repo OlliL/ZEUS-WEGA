@@ -3,7 +3,8 @@ static char sccsid[] = "@[$]cw.c\t1.1  09/13/83 14:29:36 - Zilog Inc";
 #include <stdio.h>
 #include <ctype.h>
 #define EOL(c) (c == EOF || c == '\n')
-#define GETCHAR() (incp ? ((buf[bufp] != '\0') ? buf[bufp++] : EOF) : getchar())
+#define GETBUF() ((buf[bufp] != '\0') ? buf[bufp++] : EOF)
+#define GETCHAR() (incp ? GETBUF() : getchar())
 #define UNGETC(C, S) {if (incp) buf[--bufp] = C; else if (ungetc(C, S) == EOF) fprintf(stderr, "UNGETC ERROR");}
 #define BUFSIZE 100
 
@@ -259,7 +260,7 @@ conv()
 
 	nl = 1;
 
-	while ((c = GETCHAR()) != EOF)
+	while ((c = getchar()) != EOF)
 		switch (c)
 		{
 		case '.':
@@ -271,7 +272,7 @@ conv()
 
 			v = c;
 			t = tabs;
-			while ((c = GETCHAR()) == '\t' || c == ' ') {
+			while ((c = getchar()) == '\t' || c == ' ') {
 				*t++ = c;
 			}
 
@@ -294,12 +295,12 @@ conv()
 					}
 				} else {
 					printf("%c%s", v, tabs);
-					UNGETC(c, stdin);
+					ungetc(c, stdin);
 					v = '!';
 					break;
 				}
 			}
-			c1 = GETCHAR();
+			c1 = getchar();
 			if (c == 'C' && c1 == 'W') {	/* start constant-width */
 				convcw(c, c1, tabs);
 
@@ -412,7 +413,7 @@ char	*tabs;
 	printf("%s", buf);
 	incp = 1;
 	do {
-		while(isspace(c = GETCHAR()) && !EOL(c));
+		while(isspace(c = GETBUF()) && !EOL(c));
 		++counter;
 		if (counter&1) {
 			incw = 0;
@@ -425,7 +426,7 @@ char	*tabs;
 		}
 		while (!isspace(c) && c != EOF) {
 			if (c == '"') {
-				c = GETCHAR();
+				c = GETBUF();
 				top:
 				while (!EOL(c) && c != '"') {
 					if (c == esc) {
@@ -440,16 +441,16 @@ char	*tabs;
 					} else {
 						convc(c);
 					}
-					c = GETCHAR();
+					c = GETBUF();
 				}
 				if (c == '"') {
-					c = GETCHAR();
+					c = GETBUF();
 					if (c == '"') {
 						convc(c);
-						c = GETCHAR();
+						c = GETBUF();
 						goto top;
 					} else {
-						UNGETC(c, stdin);
+						buf[--bufp] = c;
 						break;
 					}
 				}
@@ -460,13 +461,13 @@ char	*tabs;
 					printf("%s", ldel);
 				else
 					convc(c);
-				c = GETCHAR();
+				c = GETBUF();
 				if (c == '"') {
 					convc(c);
-					c = GETCHAR();
+					c = GETBUF();
 					if (c == '"') {
 						convc(c);
-						c = GETCHAR();
+						c = GETBUF();
 					}
 				}
 			}
@@ -499,9 +500,9 @@ char	*tabs;
 				return(1);
 			}
 			printf("%c%s", v, tabs);
-			UNGETC(c1, stdin);
+			ungetc(c1, stdin);
 			ckdel(c);
-			while (c = GETCHAR(), !EOL(c)) {
+			while (c = getchar(), !EOL(c)) {
 				if (c == esc && indel)
 					convesc();
 				else
@@ -512,7 +513,7 @@ char	*tabs;
 				v = '!';
 				return(1);
 		} else {
-			UNGETC(c1, stdin);
+			ungetc(c1, stdin);
 /* defeat ligatures */	printf("\\&");
 			convc(v);
 			printf("%s", tabs);
@@ -522,23 +523,30 @@ char	*tabs;
 		}
 	} else {
 		printf("%c%s", v, tabs);
-		UNGETC(c1, stdin);
+		ungetc(c1, stdin);
 		ckdel(c);
 	}
-	while (c = GETCHAR(), !EOL(c)) {
+	while (c = getchar(), !EOL(c)) {
 		if (c == esc && indel)
 			convesc();
 		else
 			ckdel(c);
 	}
 	if (c == '\n')
-		UNGETC(c, stdin);
+		ungetc(c, stdin);
 	return(0);
 }
 				/* character conversion */
 convc(c)
 int	c;
 {
+	if (c == EOF)
+		return;
+	if (c > 127) {		/* no character of the tables */
+		putchar(c);
+		nl = 0;
+		return;
+	}
 	if (incw && !indel) {
 		if (!tflag && c == esc) {
 			printf("\\");
@@ -546,12 +554,10 @@ int	c;
 			printf("%s", table[c]);
 			if (c == 'f')
 				printf("\\&");		/* defeat ligatures */
-			if (v == '.' || v == '\'') {
-				if (!tflag) {
-					printf(".nr cW \\n(.f\n.ft P\n");
-					printf(".nr cE \\n(.f\n.ft %c\n", font);
-					v = '!';
-				}
+			if (!tflag && (v == '.' || v == '\'')) {
+				printf(".nr cW \\n(.f\n.ft P\n");
+				printf(".nr cE \\n(.f\n.ft %c\n", font);
+				v = '!';
 			}
 		}
 	} else

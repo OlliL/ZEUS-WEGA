@@ -37,7 +37,7 @@ retry:
 			wrong > 1 ? M_STILL : "");
 		fflush(stdout);
 		for(;;) {
-			gets(tbuff);
+			answer(tbuff);
 			if (tbuff[0] == 'y') {
 				printf(M_AGAIN);
 				fflush(stdout);

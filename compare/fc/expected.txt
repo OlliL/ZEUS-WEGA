@@ -883,6 +883,7 @@ step 0 rm: exit=0
 step 1 fc: exit=1
  start of compilation
  compilation ended with errors
+ can't run /bin/cc
 file 644 t.c as given
 --- the tree (layer) ---
 w /bin/cc
@@ -891,6 +892,7 @@ step 0 rm: exit=0
 step 1 fc: exit=1
 ~start of compilation\x0d
 ~compilation ended with errors\x0d
+~can't run /bin/fse\x0d
 ~fsc stopped\x0d
 file 644 t.c as given
 --- the tree (layer) ---
@@ -1340,4 +1342,4 @@ file 755 /bin/fse
  001a50  6e6f 0000                                no..
 == usage (wega)
 step 0 fc: exit=4
- usage:  fsc [options] filename
+ usage:  fc [options] filename

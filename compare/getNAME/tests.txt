@@ -150,3 +150,19 @@ Line 30 of the text of this page, long enough to be worth packing it.
 -- case
 step: /usr/bin/pack zz.1
 step: getNAME zz.1.z
+
+== no-name
+# src: a page whose first section is not NAME has no line (issue #408)
+-- n.1
+.TH N 1 WEGA
+.SH SYNOPSIS
+n [ file ]
+.SH NAME
+n \- too late
+-- q.1
+.TH Q 1 WEGA
+.SH "NAME"
+q \- in quotes
+-- case
+step: getNAME n.1 q.1
+expect: output contains 'in quotes'

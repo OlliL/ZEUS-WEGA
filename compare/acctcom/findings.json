@@ -255,7 +255,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop. ZEUS 3.21: two unused words (spare), as in libPW; an odd form: 0 to 96 entries in front, headers and the order of the declarations do not give them (2026-12-24).",
+   "note": "WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop. ZEUS 3.21: two unused words (spare), as in libPW; an odd form: 0 to 96 entries in front, headers and the order of the declarations do not give them (2026-12-24). Since 3.3 regex.c, regcmp.c and cat.c are those of libPW (issue #405).",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-QUIRK"

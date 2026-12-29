@@ -201,4 +201,5 @@ char *argv[];
 	}
 	printf("0\r");
 	chmod(argv[1], 0755);
+	exit(0);
 }

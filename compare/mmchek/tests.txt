@@ -171,13 +171,13 @@ x
 .AS
 
 == bs
-# src: .BS and the .BE rule (written as ^{C}.BE: one character more than .BE)
+# src: .BS and .BE
 -- t.in
 .BS
 .BS
 .BE
 ..BE
-'xBE
+'BE
 .BE
 .DS
 .BS
@@ -186,7 +186,7 @@ x
 .BS
 .FE
 .AS
-.xBE
+.BE
 .BS
 
 == eqn

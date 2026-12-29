@@ -14,7 +14,6 @@ PROG = 'users'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30
-RC_UNDEFINED = True   # main ends without exit (4BSD users.c): the status is a register left over
 
 
 def generate(g):

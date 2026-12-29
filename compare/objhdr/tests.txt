@@ -58,3 +58,15 @@ step: sh -c 'objhdr a b; echo " status $?"; exit 0'
 plain text, not an object file
 -- case
 step: sh -c 'objhdr t.in; echo " status $?"; exit 0'
+
+== short-header
+# a file shorter than a header is no a.out file, a cut segment table is said (issue #420)
+-- tiny < ns/tiny
+-- case
+host: head -c 10 tiny > a; head -c 30 tiny > b
+step: objhdr a
+expect: exit 1
+expect: output contains 'not in a.out format'
+step: objhdr b
+expect: exit 1
+expect: output contains 'cut off'

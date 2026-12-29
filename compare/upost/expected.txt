@@ -1,12 +1,13 @@
 == all-same
-step 0 upost: exit=undefined
+step 0 upost: exit=0
 file 644 f as given
 == bad-option
-step 0 upost: exit=undefined
- -d: 0 < d < 10
+step 0 upost: exit=1
+ a	1
+ upost: cannot open -0
 file 644 f as given
 == big
-step 0 upost: exit=undefined
+step 0 upost: exit=0
  a1	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
  a2	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
  a3	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -16,28 +17,30 @@ step 0 upost: exit=undefined
  a7	yyyy
 file 644 f as given
 == digit-option
-step 0 upost: exit=undefined
+step 0 upost: exit=1
  a	1
+ upost: cannot open -5
 file 644 f as given
 == no-tab
-step 0 upost: exit=undefined
+step 0 upost: exit=0
  a	1
+ lonely
 file 644 f as given
 == nofile
-step 0 upost: exit=undefined
- read error
+step 0 upost: exit=1
+ upost: cannot open nofile
 == two-files
-step 0 upost: exit=undefined
+step 0 upost: exit=0
  a	1
  b	2
  c	4
 file 644 f as given
 file 644 g as given
 == unique
-step 0 upost: exit=undefined
+step 0 upost: exit=0
  a	1 x
  c	4 w
 file 644 f as given
 == usage
-step 0 upost: exit=undefined
- Usage: cpost [-d] file1 file2 ...
+step 0 upost: exit=1
+ Usage: upost file1 file2 ...

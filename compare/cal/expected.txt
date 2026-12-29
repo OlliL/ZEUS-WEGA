@@ -1,20 +1,20 @@
 == bad-arguments
-step 0 cal: exit=undefined
+step 0 cal: exit=1
  Bad argument
-step 1 cal: exit=undefined
+step 1 cal: exit=1
  Bad argument
-step 2 cal: exit=undefined
+step 2 cal: exit=1
  Bad argument
-step 3 cal: exit=undefined
+step 3 cal: exit=1
  Bad argument
-step 4 cal: exit=undefined
+step 4 cal: exit=1
  Bad argument
-step 5 cal: exit=undefined
+step 5 cal: exit=1
  Bad argument
-step 6 cal: exit=undefined
+step 6 cal: exit=1
  Bad argument
 == changeover
-step 0 cal: exit=undefined
+step 0 cal: exit=0
     September 1752
   S  M Tu  W Th  F  S
         1  2 14 15 16
@@ -23,7 +23,7 @@ step 0 cal: exit=undefined
  
  
  
-step 1 cal: exit=undefined
+step 1 cal: exit=0
  
  
  
@@ -65,7 +65,7 @@ step 1 cal: exit=undefined
  
  
 == early
-step 0 cal: exit=undefined
+step 0 cal: exit=0
  
  
  
@@ -106,7 +106,7 @@ step 0 cal: exit=undefined
  
  
  
-step 1 cal: exit=undefined
+step 1 cal: exit=0
     January 1
   S  M Tu  W Th  F  S
                     1
@@ -115,7 +115,7 @@ step 1 cal: exit=undefined
  16 17 18 19 20 21 22
  23 24 25 26 27 28 29
  30 31
-step 2 cal: exit=undefined
+step 2 cal: exit=0
     December 9999
   S  M Tu  W Th  F  S
            1  2  3  4
@@ -125,7 +125,7 @@ step 2 cal: exit=undefined
  26 27 28 29 30 31
  
 == extra-args
-step 0 cal: exit=undefined
+step 0 cal: exit=0
     March 1983
   S  M Tu  W Th  F  S
         1  2  3  4  5
@@ -135,7 +135,7 @@ step 0 cal: exit=undefined
  27 28 29 30 31
  
 == leap
-step 0 cal: exit=undefined
+step 0 cal: exit=0
     February 1600
   S  M Tu  W Th  F  S
                  1  2
@@ -144,7 +144,7 @@ step 0 cal: exit=undefined
  17 18 19 20 21 22 23
  24 25 26 27 28 29
  
-step 1 cal: exit=undefined
+step 1 cal: exit=0
     February 1700
   S  M Tu  W Th  F  S
               1  2  3
@@ -153,7 +153,7 @@ step 1 cal: exit=undefined
  18 19 20 21 22 23 24
  25 26 27 28 29
  
-step 2 cal: exit=undefined
+step 2 cal: exit=0
     February 1800
   S  M Tu  W Th  F  S
                     1
@@ -162,7 +162,7 @@ step 2 cal: exit=undefined
  16 17 18 19 20 21 22
  23 24 25 26 27 28
  
-step 3 cal: exit=undefined
+step 3 cal: exit=0
     February 1984
   S  M Tu  W Th  F  S
            1  2  3  4
@@ -172,7 +172,7 @@ step 3 cal: exit=undefined
  26 27 28 29
  
 == month
-step 0 cal: exit=undefined
+step 0 cal: exit=0
     December 1983
   S  M Tu  W Th  F  S
               1  2  3
@@ -181,7 +181,7 @@ step 0 cal: exit=undefined
  18 19 20 21 22 23 24
  25 26 27 28 29 30 31
  
-step 1 cal: exit=undefined
+step 1 cal: exit=0
     January 2000
   S  M Tu  W Th  F  S
                     1
@@ -190,7 +190,7 @@ step 1 cal: exit=undefined
  16 17 18 19 20 21 22
  23 24 25 26 27 28 29
  30 31
-step 2 cal: exit=undefined
+step 2 cal: exit=0
     February 1900
   S  M Tu  W Th  F  S
               1  2  3
@@ -200,10 +200,10 @@ step 2 cal: exit=undefined
  25 26 27 28
  
 == usage
-step 0 cal: exit=undefined
+step 0 cal: exit=0
  usage: cal [month] year
 == year
-step 0 cal: exit=undefined
+step 0 cal: exit=0
  
  
  

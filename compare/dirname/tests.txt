@@ -20,19 +20,22 @@ step: /usr/bin/dirname /a/b/c/
 expect: output is '/a/b\n'
 
 == no-slash
-# src: no slash: expr does not match and prints an empty line, status 1
+# System III: no slash: the current directory
 -- case
 step: /usr/bin/dirname name
-expect: exit 1
+expect: exit 0
+expect: output is '.\n'
 
 == no-argument
+# System III: as with .
 -- case
 step: /usr/bin/dirname
-expect: exit 1
+expect: exit 0
+expect: output is '.\n'
 
 == root
-# src: the argument is cut to nothing and expr is called with an empty expression: syntax error, status 2
+# System III: a / alone
 -- case
 step: /usr/bin/dirname /
-expect: exit 2
-expect: output is '-- stderr\nsyntax error\n'
+expect: exit 0
+expect: output is '/\n'

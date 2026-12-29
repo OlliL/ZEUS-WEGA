@@ -20,7 +20,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "one text for the usage, reached by goto (the only copy of the string in the data); issue #720",
+   "note": "one text for the usage, reached by goto (the only copy of the string in the data); issue #720 Mended in 3.3.",
    "symptoms": []
   },
   "disks": {
@@ -30,7 +30,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "issue #720: endless at the end of the input",
+   "note": "issue #720: endless at the end of the input Mended in 3.3.",
    "symptoms": []
   },
   "configure": {
@@ -40,7 +40,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "case y falls into case n; strcat of an empty string at the end of the driver names; issue #720",
+   "note": "case y falls into case n; strcat of an empty string at the end of the driver names; issue #720 Mended in 3.3.",
    "symptoms": []
   },
   "build": {
@@ -50,7 +50,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "issue #720: 38 bytes for the commands; a changed sysparm.h removes z.o at the end",
+   "note": "issue #720: 38 bytes for the commands; a changed sysparm.h removes z.o at the end Mended in 3.3.",
    "symptoms": []
   },
   "protocol": {

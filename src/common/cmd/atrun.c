@@ -53,11 +53,12 @@ char **argv;
 			unlink(file);
 			continue;
 		}
-		fp = fopen(file, "r");
+		if ((fp = fopen(file, "r")) == NULL)
+			continue;
 		c = getc(fp);
 		cshflag = c == '#' ? 1 : 0;
 		ungetc(c, fp);
-		close(fp);
+		fclose(fp);
 		run(file);
 	}
 	fclose(dirf);

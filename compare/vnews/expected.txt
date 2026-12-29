@@ -165,32 +165,25 @@ step 0 vnews: exit=0
  
 \ 19 lines more, as the 1 above over and over
 file 644 in as given
-== hx (wega)
+== hx
+step 0 vnews: exit=1
+ -- stderr
+ Usage: vnews [-h]
+file 644 in as given
+== input-ends (wega)
+step 0 vnews: exit=0
+~\x1b*\x1e\{\x00\x00*25}Current news items:\x1e
+ 
+~news\x1b="6wega\x1b="L\x0d\x1b=7 
+\ no newline
+== input-ends (zeus)
 step 0 vnews: exit=0
  Current news items:
  
  
-~news                  wega                  \x0d
- 
-\ 20 lines more, as the 1 above over and over
- :
-~q\x0d
+~news		      zeus		    \x0d
  
 \ 19 lines more, as the 1 above over and over
-file 644 in as given
-== hx (zeus)
-step 0 vnews: exit=0
- Current news items:
- 
- 
-~news                  zeus                  \x0d
- 
-\ 20 lines more, as the 1 above over and over
- :
-~q\x0d
- 
-\ 19 lines more, as the 1 above over and over
-file 644 in as given
 == layout (wega)
 host 0: exit=0
 step 1 vnews: exit=0

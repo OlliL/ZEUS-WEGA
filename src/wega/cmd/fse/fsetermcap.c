@@ -9,9 +9,10 @@
 /*****************************************************/
 
 
-  if (strcmp(p=(byte *)getenv("TERM"),parm.TERM))
+  if ((p=(byte *)getenv("TERM")) == (byte *)0) p= (byte *)"";
+  if (strcmp(p,parm.TERM))
   { if (tgetent(fcb.membegin,p) != 1)
-    { write(1,termerr,sizeof(termerr));
+    { write(1,termerr,sizeof(termerr)-1);
       exit(1);
     }
     parm.gotowait= 0;
@@ -136,7 +137,7 @@
   if (parm._clrscr[0] ==0 ||
       parm._gotoXY[0] ==0 ||
       parm._clreol[0] ==0 )
-  { write(1,termerr,sizeof(termerr));
+  { write(1,termerr,sizeof(termerr)-1);
     exit(1);
   }
 

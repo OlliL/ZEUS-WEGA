@@ -17,6 +17,8 @@ static char sccsid[] = "@[$]upkeep.c\t1.6  11/22/83 09:38:12 - Zilog Inc";
 #define DELETE	0100000		/* marked by modify, delete */
 
 #define NADD	20
+#define LINE	512		/* the longest line of the input */
+#define CONTENTS	".contents"
 
 struct entry {
 	int	mode;
@@ -29,12 +31,13 @@ char *cmds[] = { "add", "change", "delete", "correct", 0 };
 char *fields[] = { "mode", "uid", "gid", "done", 0 };
 char *yesno[] = { "no", "yes", 0 };
 char *tmpname = "/tmp/upk.aXXXXX";
+char modname[30];		/* the new .contents of modify */
 
 struct {
 	FILE	*fp;
 	char	name[30];
 } tmp[3];
-char *cfile;
+char *cfile;			/* DIR/.contents, for the messages */
 struct entry *last;
 int flags;
 char *dir;
@@ -44,9 +47,9 @@ struct entry *start;
 struct direct dbuf;
 
 /*
- * The entries of .contents are malloc'ed with the room for NADD more, which modify adds, and readc keeps their end. The
- * original has them behind the break (sbrk), which malloc takes too: getline's calloc cleared entries (issue #541).
+ * The entries of .contents are malloc'ed with the room for NADD more, which modify adds, and readc keeps their end.
  */
+struct entry *table;		/* what readc got from malloc */
 struct entry *endc;
 char *malloc();
 struct entry *readc();
@@ -60,12 +63,14 @@ int argc;
 char **argv;
 {
 	register int i;
+	register char *p;
 	struct stat st;
 
 	progname = argv[0];
 	for (i = 1; i < argc; i++) {
 		if (argv[i][0] == '-') {
-			switch (argv[i][1]) {
+			p = &argv[i][1];
+			do switch (*p) {
 			case 'm':
 				flags |= MODIFY;
 				break;
@@ -86,7 +91,7 @@ char **argv;
 				break;
 			default:
 				fatal("Unknown flag '%s'", argv[i]);
-			}
+			} while (*++p);
 		} else if (dir == 0)
 			dir = argv[i];
 		else
@@ -100,80 +105,55 @@ char **argv;
 		fatal("%s: does not exist", dir);
 	if ((st.st_mode & S_IFDIR) != S_IFDIR)
 		fatal("%s: is not a directory", dir);
-	i = strlen(dir) + strlen(".contents") + 2;
+	i = strlen(dir) + strlen(CONTENTS) + 2;
 	if ((cfile = calloc(1, i)) == 0)
 		fatal("cannot allocate memory");
 	strcpy(cfile, dir);
 	strcat(cfile, "/");
-	strcat(cfile, ".contents");
+	strcat(cfile, CONTENTS);
 	signal(SIGHUP, onintr);
 	signal(SIGINT, onintr);
 	signal(SIGQUIT, onintr);
-	while (flags)
-		switch (flags) {
-		case MODIFY:
-			flags &= ~MODIFY;
-			modify(dir, cfile);
-			break;
-		case DIFF:
-			flags &= ~DIFF;
-			diff(dir, cfile);
-			break;
-		case FAST:
-			flags &= ~FAST;
-			update(dir, cfile, 0);
-			break;
-		case SLOW:
-			flags &= ~SLOW;
-			update(dir, cfile, 1);
-			break;
-		case LIST:
-			flags &= ~LIST;
-			list(cfile);
-			break;
-		case INIT:
-			flags &= ~INIT;
-			init(dir, cfile);
-			break;
-		}
-	unlink(tmp[0].name);
-	unlink(tmp[1].name);
-	unlink(tmp[2].name);
-	unlink(tmpname);
+	if (chdir(dir) == -1)
+		fatal("cannot make '%s' the current directory", dir);
+	if (flags & INIT)
+		init();
+	if (flags & MODIFY)
+		modify();
+	if (flags & DIFF)
+		diff();
+	if (flags & FAST)
+		update(0);
+	if (flags & SLOW)
+		update(1);
+	if (flags & LIST)
+		list();
 	exit(0);
 }
 
-list(file)
-char *file;
+list()
 {
-	register int fd;
 	register struct entry *ep;
-	int n;
 
-	ep = readc(file);
+	ep = readc(CONTENTS);
 	last = endc;
-	n = (last - ep) / sizeof(struct entry);
-	qsort(ep, n, sizeof(struct entry), cmp);
+	qsort(ep, last - ep, sizeof(struct entry), cmp);
 	for (; ep < last; ep++) {
 		printf("\nname %s\n", ep->name);
 		printf("\tmode: %4o\tuid: %3d\tgid: %3d\n", ep->mode, ep->uid, ep->gid);
 	}
-	close(fd);
 }
 
-init(dir, file)
-char *dir, *file;
+init()
 {
 	register int fd, cfd, i;
 	struct entry e;
 	struct stat st;
 
-	if ((fd = open(dir, 0)) == -1)
+	if ((fd = open(".", 0)) == -1)
 		fatal("cannot open specified directory");
-	if ((cfd = creat(file, 0600)) == -1)
+	if ((cfd = creat(CONTENTS, 0600)) == -1)
 		fatal("cannot create .contents file");
-	if (chdir(dir) == -1)
-		fatal("cannot make '%s' the current directory", dir);
 	while (read(fd, &dbuf, sizeof(dbuf)) == sizeof(dbuf)) {
 		if (dbuf.d_ino == 0)
 			continue;
@@ -196,43 +176,42 @@ char *dir, *file;
 	close(cfd);
 }
 
-modify(dir, file)
-char *dir, *file;
+modify()
 {
 	register int i;
 	char *ans;
 	char *name;
 	int tfd;
 
-	if (chdir(dir) == -1)
-		fatal("cannot make '%s' the current directory", dir);
-	start = readc(file);
+	start = readc(CONTENTS);
 	last = endc;
 	nadd = 0;
-	mktemp(tmpname);
-	if ((tfd = creat(tmpname, 0600)) == -1)
+	strcpy(modname, tmpname);
+	mktemp(modname);
+	if ((tfd = creat(modname, 0600)) == -1)
 		fatal("Ouch, tmp file for modify creat failure");
 	for (;;) {
 		if (feof(stdin)) {
 			printf("Exit\n");
-			finish(file, tfd);
+			finish(tfd);
+			return;
 		}
 		printf("\nenter file name:  ");
-		if (getline(&name, stdin) == 0)
+		if (getline(&name) == 0)
 			continue;
 		i = 0;
 		do {
 			if (feof(stdin)) {
 				printf("Exit\n");
-				finish(file, tfd);
+				finish(tfd);
+				return;
 			}
 			if (i < 0) {
 				cfree(ans);
 				printf("Please enter the first two characters \n");
 			}
 			printf("add, change, delete or correct ?  ");
-			if (getline(&ans, stdin) == 0)
-				;
+			getline(&ans);
 			i = lookup(ans, cmds);
 		} while (i < 0);
 		switch (i) {
@@ -306,20 +285,25 @@ char *file;
 	int n;
 
 	if (stat(file, &st) == -1)
-		fatal("%s: does not exist", file);
-	n = (int)st.st_size & 0377777L;
+		fatal("%s: does not exist", cfile);
+	if (st.st_size > 32767L - NADD * sizeof(struct entry))
+		fatal("%s: too large", cfile);
+	n = st.st_size;
+	if (table)
+		free(table);
 	if ((p = (struct entry *)malloc(n + NADD * sizeof(struct entry))) == 0)
 		fatal("cannot allocate memory");
 	if ((fd = open(file, 0)) == -1)
-		fatal("%s: cannot open", file);
+		fatal("%s: cannot open", cfile);
 	if (read(fd, p, n) != n)
-		fatal("%s: cannot read", file);
+		fatal("%s: cannot read", cfile);
+	close(fd);
+	table = p;
 	endc = p + n / sizeof(struct entry);
 	return (p);
 }
 
-diff(dir, file)
-char *dir, *file;
+diff()
 {
 	register struct entry *ep;
 	register int fd, n;
@@ -329,9 +313,8 @@ char *dir, *file;
 	int nlisted, nchanged, npresent;
 
 	nlisted = nchanged = npresent = 0;
-	fd = setup(dir, file);
-	if (chdir(dir) == -1)
-		fatal("cannot make '%s' the current directory", dir);
+	mktmps();
+	fd = setup();
 	while ((n = read(fd, &dbuf, sizeof(dbuf))) == sizeof(dbuf)) {
 		if (getname(name) == 0)
 			continue;
@@ -434,77 +417,34 @@ mktmps()
 	}
 }
 
-getline(pp, fp)
+/* a line of the input without the blanks around it, backslash and newline go on in the next line; its length */
+getline(pp)
 char **pp;
-FILE *fp;
-{
-	register int n;
-	char c, prev;
-	long pos;
-
-	do
-		c = getc(fp);
-	while (c == ' ' || c == '\t');
-	if (c == '\n' || feof(fp)) {
-		*pp = calloc(1, 1);
-		if (*pp == 0)
-			abort("getline: cannot allocate memory");
-		**pp = 0;
-		return (0);
-	}
-	prev = 0;
-	ungetc(c, fp);
-	pos = ftell(fp);
-	if (fp == stdin) {
-		*pp = calloc(1, 513);
-		if (*pp == 0)
-			abort("getline: cannot allocate memory");
-		return (do_input(*pp, 513, fp, prev));
-	}
-	n = 0;
-	for (;;) {
-		c = getc(fp);
-		if (prev == '\\' && c == '\n')
-			continue;
-		if (c == '\n' || feof(fp))
-			break;
-		prev = c;
-		n++;
-	}
-	if (fseek(fp, pos, 0) == -1)
-		abort("getline: cannot reposition input file");
-	*pp = calloc(1, n + 1);
-	if (*pp == 0)
-		abort("getline: cannot allocate memory");
-	return (do_input(*pp, n + 1, fp, 0));
-}
-
-do_input(buf, size, fp, prev)
-char *buf;
-int size;
-register FILE *fp;
-char prev;
 {
 	register char *p;
+	register int c;
 
-	p = buf;
-	for (;;) {
-		*p = getc(fp);
-		if (prev == '\\' && *p == '\n') {
-			p--;
-			continue;
-		}
-		if (*p == '\n' || feof(stdin))
-			break;
-		if (p >= buf + size)
-			abort("do_input: line too long");
-		prev = *p++;
-	}
+	if ((*pp = p = calloc(1, LINE + 1)) == 0)
+		fatal("getline: cannot allocate memory");
 	do
+		c = getchar();
+	while (c == ' ' || c == '\t');
+	while (c != EOF) {
+		if (c == '\n') {
+			if (p == *pp || p[-1] != '\\')
+				break;
+			p--;
+		} else {
+			if (p >= *pp + LINE)
+				fatal("getline: line too long");
+			*p++ = c;
+		}
+		c = getchar();
+	}
+	while (p > *pp && (p[-1] == ' ' || p[-1] == '\t'))
 		p--;
-	while (*p == ' ' || *p == '\t');
-	*++p = 0;
-	return (strlen(buf));
+	*p = 0;
+	return (p - *pp);
 }
 
 lookup(s, tab)
@@ -545,8 +485,7 @@ register int c;
 	return (c);
 }
 
-finish(file, tfd)
-char *file;
+finish(tfd)
 int tfd;
 {
 	register struct entry *ep;
@@ -573,16 +512,17 @@ int tfd;
 	}
 	if (close(tfd) == -1)
 		fatal("Ouch, close failed on modify temp file");
-	start = readc(tmpname);
+	start = readc(modname);
 	last = endc;
 	signal(SIGINT, SIG_IGN);
-	if ((nfd = creat(file, 0600)) == -1)
+	if ((nfd = creat(CONTENTS, 0600)) == -1)
 		fatal("Ouch, creat of updated .contents file failure");
 	if (write(nfd, start, (last - start) * sizeof(struct entry)) == -1)
 		fatal("Ouch, write failed while making updated version of .contents file");
-	if (unlink(tmpname) == -1)
-		fatal("%s: cannot unlink", tmpname);
-	exit(0);
+	close(nfd);
+	if (unlink(modname) == -1)
+		fatal("%s: cannot unlink", modname);
+	signal(SIGINT, onintr);
 }
 
 add(name)
@@ -645,26 +585,24 @@ char *name;
 	}
 	i = 0;
 	for (;;) {
-		if (feof(stdin)) {
-			cfree(ans);
+		if (feof(stdin))
 			return;
-		}
 		if (i < 0)
 			printf("huh ? what's that again ?\n");
 		pentry(ep, name);
 		printf("enter field(mode, uid, gid or done):  ");
-		if (getline(&ans, stdin) == 0)
-			;
+		getline(&ans);
 		if ((i = lookup(ans, fields)) < 0)
 			continue;
 		cfree(ans);
 		switch (i) {
 		case 0:
 			printf("enter mode:  ");
-			if (getline(&ans, stdin) == 0) {
+			if (getline(&ans) == 0) {
 				printf("Please re-enter\n");
 				break;
 			}
+			val = -1;
 			sscanf(ans, "%o", &val);
 			if (val < 0 || val > 07777) {
 				printf("%o: illegal mode\n", val);
@@ -678,7 +616,7 @@ char *name;
 			break;
 		case 1:
 			printf("enter uid:  ");
-			if (getline(&ans, stdin) == 0) {
+			if (getline(&ans) == 0) {
 				printf("Please re-enter\n");
 				break;
 			}
@@ -694,7 +632,7 @@ char *name;
 			break;
 		case 2:
 			printf("enter gid:  ");
-			if (getline(&ans, stdin) == 0) {
+			if (getline(&ans) == 0) {
 				printf("Please re-enter\n");
 				break;
 			}
@@ -703,7 +641,7 @@ char *name;
 				break;
 			}
 			if (chown(name, ep->uid, val) == -1) {
-				printf("%s: cannot chown\n");
+				printf("%s: cannot chown\n", name);
 				break;
 			}
 			ep->gid = val;
@@ -746,7 +684,6 @@ char *name;
 	do {
 		if (feof(stdin)) {
 			printf("no correction\n");
-			cfree(ans);
 			return;
 		}
 		if (i < 0) {
@@ -755,8 +692,7 @@ char *name;
 		}
 		pentry(ep, name);
 		printf("make correction (yes or no) ?  ");
-		if (getline(&ans, stdin) == 0)
-			;
+		getline(&ans);
 		i = lookup(ans, yesno);
 	} while (i < 0);
 	cfree(ans);
@@ -785,15 +721,14 @@ char *name;
 	printf(".contents:\tmode: %4o\tuid: %3d\tgid: %3d\n", ep->mode, ep->uid, ep->gid);
 }
 
-setup(dir, file)
-char *dir, *file;
+/* the entries of .contents, and the directory open for reading */
+setup()
 {
 	int fd;
 
-	mktmps();
-	start = readc(file);
+	start = readc(CONTENTS);
 	last = endc;
-	if ((fd = open(dir, 0)) == -1)
+	if ((fd = open(".", 0)) == -1)
 		fatal("cannot open specified directory");
 	return (fd);
 }
@@ -811,8 +746,7 @@ char *name;
 	return (1);
 }
 
-update(dir, file, inter)
-char *dir, *file;
+update(inter)
 int inter;
 {
 	register struct entry *ep;
@@ -822,9 +756,7 @@ int inter;
 	char name[15];
 	char cmd[80];
 
-	fd = setup(dir, file);
-	if (chdir(dir) == -1)
-		fatal("cannot make '%s' the current directory", dir);
+	fd = setup();
 	while ((n = read(fd, &dbuf, sizeof(dbuf))) == sizeof(dbuf)) {
 		if (getname(name) == 0)
 			continue;
@@ -904,10 +836,13 @@ ask()
 			printf("What ? Try again\n");
 		}
 		printf("Update directory (yes or no) ?  ");
-		if (getline(&ans, stdin) == 0) {
+		if (getline(&ans) == 0) {
 			printf("\n");
-			cfree(ans);
-			clearerr(stdin);
+			if (feof(stdin)) {		/* no more answers: no */
+				cfree(ans);
+				clearerr(stdin);
+				return (0);
+			}
 		}
 		i = lookup(ans, yesno);
 	} while (i < 0);
@@ -920,6 +855,6 @@ onintr()
 	unlink(tmp[0].name);
 	unlink(tmp[1].name);
 	unlink(tmp[2].name);
-	unlink(tmpname);
+	unlink(modname);
 	exit(1);
 }

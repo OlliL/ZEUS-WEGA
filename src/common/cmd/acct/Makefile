@@ -105,7 +105,7 @@ acctcom: acctcom.o $(ACCTLIB) $(LIBC)
 acctcom.o: acctcom.c acctdef.h
 	$(CC) $(CFLAGS) -c $(INC) acctcom.c
 
-$(ACCTLIB): lib/pnpsplit.c lib/copyn.c lib/devtolin.c lib/expand.c lib/lintodev.c lib/namtouid.c lib/tmless.c lib/tmsecs.c lib/uidtonam.c lib/substr.c lib/cat.c lib/regex.c lib/regcmp.c acctdef.h
+$(ACCTLIB): lib/pnpsplit.c lib/copyn.c lib/devtolin.c lib/expand.c lib/lintodev.c lib/namtouid.c lib/tmless.c lib/tmsecs.c lib/uidtonam.c lib/substr.c ../../lib/libPW/cat.c ../../lib/libPW/regex.c ../../lib/libPW/regcmp.c acctdef.h
 	cd lib ; $(MAKE) a.a CC='$(CC)'
 
 # the library of the system

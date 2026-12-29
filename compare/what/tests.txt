@@ -40,7 +40,7 @@ expect: output is '\tin\n'
 @(#)ok
 -- case
 step: what nosuch t.in
-expect: output is "t.in:\n\tok\n-- stderr\ncan't open nosuch (26)\n"
+expect: output is "t.in:\n\tok\n-- stderr\ncan't open nosuch\n"
 
 == none
 # man: no pattern: only the name

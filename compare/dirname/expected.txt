@@ -1,9 +1,9 @@
 == no-argument
-step 0 /usr/bin/dirname: exit=1
- 
+step 0 /usr/bin/dirname: exit=0
+ .
 == no-slash
-step 0 /usr/bin/dirname: exit=1
- 
+step 0 /usr/bin/dirname: exit=0
+ .
 == plain
 step 0 /usr/bin/dirname: exit=0
  /a/b
@@ -11,9 +11,8 @@ step 0 /usr/bin/dirname: exit=0
 step 0 /usr/bin/dirname: exit=0
  a/b
 == root
-step 0 /usr/bin/dirname: exit=2
- -- stderr
- syntax error
+step 0 /usr/bin/dirname: exit=0
+ /
 == trailing-slash
 step 0 /usr/bin/dirname: exit=0
  /a/b

@@ -1,11 +1,11 @@
 == bad-ignore
-step 0 cref: exit=undefined
+step 0 cref: exit=1
  Cannot open ignore/only file: nosuch
-step 1 cref: exit=undefined
+step 1 cref: exit=1
  Cannot open ignore/only file: nosuch
 file 644 a.c as given
 == ignore-only
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  
  f	_	f() { keep = drop; }
  
@@ -15,19 +15,19 @@ step 0 cref: exit=undefined
  keep	_	int keep;
  		f() { keep = drop; }
  
-step 1 cref: exit=undefined
+step 1 cref: exit=0
  
  keep	_	int keep;
  		f() { keep = drop; }
  
-step 2 cref: exit=undefined
+step 2 cref: exit=1
  Can't open -o
 file 644 a.c as given
 file 644 ig as given
 file 644 on as given
 == illegal-char
 host 0: exit=0
-step 1 cref: exit=undefined
+step 1 cref: exit=0
  
 ~a	_	int a;\x01
  
@@ -37,7 +37,7 @@ file 644 a.c
 ~int a;\x01
  int b;
 == l-n-s
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  
  f	   3	f()
  
@@ -45,7 +45,7 @@ step 0 cref: exit=undefined
  	   5	x = 1;
  	   6	return x;
  
-step 1 cref: exit=undefined
+step 1 cref: exit=0
  
  f	f	   3
  
@@ -53,7 +53,7 @@ step 1 cref: exit=undefined
  	f	   5
  		   6
  
-step 2 cref: exit=undefined
+step 2 cref: exit=0
  
  f	f	f()
  
@@ -61,7 +61,7 @@ step 2 cref: exit=undefined
  	f	x = 1;
  		return x;
  
-step 3 cref: exit=undefined
+step 3 cref: exit=0
  
  f	   3
  
@@ -72,12 +72,12 @@ step 3 cref: exit=undefined
 file 644 a.c as given
 == long-line
 host 0: exit=0
-step 1 cref: exit=undefined
+step 1 cref: exit=1
  Line too long: 1 	a.c	
 file 644 a.c
  int aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;
 == long-names
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  
  anotherl _	anotherlongfunction() { verylongname1 = verylongname2; }
  
@@ -88,10 +88,10 @@ step 0 cref: exit=undefined
  
 file 644 a.c as given
 == no-file
-step 0 cref: exit=undefined
+step 0 cref: exit=1
  Can't open nosuch.c
 == one-file
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  
  argc	main	main(argc, argv)
  		for (i = 0; i < argc; i++)
@@ -114,7 +114,7 @@ step 0 cref: exit=undefined
  
 file 644 a.c as given
 == orders
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  
  alpha	a.c	_	int alpha;
  			zeta() { alpha = beta(); }
@@ -129,7 +129,7 @@ step 0 cref: exit=undefined
  
  zeta	a.c	_	zeta() { alpha = beta(); }
  
-step 1 cref: exit=undefined
+step 1 cref: exit=0
  
  a.c	_	alpha	int alpha;
  			zeta() { alpha = beta(); }
@@ -142,7 +142,7 @@ step 1 cref: exit=undefined
  		beta	gamma() { return beta() + alpha; }
  		gamma	gamma() { return beta() + alpha; }
  
-step 2 cref: exit=undefined
+step 2 cref: exit=0
  
  _	alpha	a.c	int alpha;
  			zeta() { alpha = beta(); }
@@ -157,7 +157,7 @@ step 2 cref: exit=undefined
 file 644 a.c as given
 file 644 b.c as given
 == preprocessor
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  
  MAX	_	#define MAX 10
  		f() { return MAX + c; }
@@ -179,17 +179,17 @@ step 0 cref: exit=undefined
  
 file 644 a.c as given
 == removed-flags
-step 0 cref: exit=undefined
+step 0 cref: exit=1
  Unrecognized flag: a
-step 1 cref: exit=undefined
+step 1 cref: exit=1
  Unrecognized flag: c
-step 2 cref: exit=undefined
+step 2 cref: exit=1
  Unrecognized flag: e
-step 3 cref: exit=undefined
+step 3 cref: exit=1
  Unrecognized flag: q
 file 644 a.c as given
 == structs
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  
  again	f	again:	p->px = origin.py;
  		if (p->px) goto again;
@@ -213,7 +213,7 @@ step 0 cref: exit=undefined
  py	_	struct pt { int px, py; } origin;
  	f	again:	p->px = origin.py;
  
-step 1 cref: exit=undefined
+step 1 cref: exit=0
  
  f	f	f(p) struct pt *p;
  
@@ -232,8 +232,8 @@ step 1 cref: exit=undefined
  
 file 644 a.c as given
 == t
-step 0 cref: exit=undefined
-step 1 ls: exit=undefined
+step 0 cref: exit=0
+step 1 ls: exit=0
  a.c
  inter
 file 644 a.c as given
@@ -242,7 +242,7 @@ file 644 inter
  v	_	   2	f() { v = 1; }
  f	_	   2	f() { v = 1; }
 == two-files
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  
  f	a.c	_	f() { return shared + g(); }
  
@@ -257,15 +257,15 @@ step 0 cref: exit=undefined
 file 644 a.c as given
 file 644 b.c as given
 == u
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  f	_	   3	f() { twice = twice + 1; }
  once	_	   1	int once;
 file 644 a.c as given
 == usage
-step 0 cref: exit=undefined
- Usage: cref [-acilonstux123] file1 ...
+step 0 cref: exit=1
+ Usage: cref [-ilnostux123] file1 ...
 == x
-step 0 cref: exit=undefined
+step 0 cref: exit=0
  
  ext	_	int ext;
  		f() { int auto1; auto1 = ext + loc; return auto1; }

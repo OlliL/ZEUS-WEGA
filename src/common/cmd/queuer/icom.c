@@ -252,9 +252,6 @@ int sev;
 	case INFO:
 		strcat(buf, "\n");
 		break;
-	default:
-		strcat(buf, "(Unknown Error)\n");
-		break;
 	}
 	if (isatty(logfd)) {
 		if (write(logfd, buf, strlen(buf)) != strlen(buf))
@@ -269,14 +266,8 @@ int sev;
 			;
 		unlk(logfd, LKNOBLOCK | LKEXP, &lk);
 	}
-	switch (sev) {
-	case FATAL:
-	default:
+	if (sev == FATAL)
 		exit(-1);
-	case WARN:
-	case INFO:
-		break;
-	}
 }
 
 getstat(fd, ds)

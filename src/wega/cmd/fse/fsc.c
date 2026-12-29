@@ -38,13 +38,14 @@ int compute()
 #ifdef WEGA
     if (fork()==0)
     { execv("/bin/scc",args);
-      return 2;
+      { static char text[]= "can't run /bin/scc\n"; write(2,text,sizeof(text)-1); }
+      _exit(2);
     }
 #endif
 #ifdef VENIX
     if (fork()==0)
     { execv("/bin/cc",args);
-      return 2;
+      _exit(2);
     }
 #endif
     wait(&j);
@@ -55,7 +56,9 @@ int compute()
     write(i,"\000",1);
     writestr("compilation ended with errors\n");
     lseek(i, (long)0, 0);
-    ll= read(i, buff, sizeof(buff));
+    ll= read(i, buff, sizeof(buff)-1);
+    if (ll<0) ll= 0;
+    buff[ll]= 0;
     l= 0;
     fsefile[0]= 0;
     errfile= creat("errmsg",0666);
@@ -122,7 +125,8 @@ int compute()
     }
     if (fork()==0)
     { execl("/bin/fse","/bin/fse","-e",fsefile, (unsigned char *)0);
-      return 2;
+      writestr("can't run /bin/fse\n");
+      _exit(2);
     }
     wait(&j);
     if ((j/256)!=0)

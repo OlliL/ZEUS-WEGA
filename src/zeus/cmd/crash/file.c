@@ -29,5 +29,5 @@ prfile(c, all)
 		fbuf.f_flag & FWRITE ? " write" : "",
 		fbuf.f_flag & FAPPEND ? " append" : "",
 /* the flag of a pipe in System III (issue #673) */
-		fbuf.f_flag & FNDELAY ? " pipe" : "");
+		fbuf.f_flag & FNDELAY ? " ndelay" : "");
 }

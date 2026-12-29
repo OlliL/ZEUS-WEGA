@@ -81,8 +81,6 @@ char **argv;
 	unsigned tv, tv2;
 	struct seg *p;
 
-	lowpc = -1;
-	highpc = -1;
 	argv++;
 	namfil = "a.out";
 	while (argc>1) {
@@ -96,10 +94,6 @@ char **argv;
 		argc--;
 		argv++;
 	}
-	if (lowpc >= 100)
-		lowpc = 0;
-	if(highpc <= lowpc || highpc > 100)
-		highpc = 100;
 	if((nfile=fopen(namfil,"r"))==NULL) {
 		fprintf(stderr, "%s: not found\n", namfil);
 		done();
@@ -117,6 +111,8 @@ char **argv;
 	for (nname = 0; xbuf.s_syms > 0; xbuf.s_syms -= sizeof(struct s_nlist)) {
 		struct s_nlist nbuf;
 		fread((char *)&nbuf, sizeof(nbuf), 1, nfile);
+		if (nbuf.sn_name[0] & 0200)
+			xbuf.s_syms -= longname(&nbuf);
 		if (nbuf.sn_type!=N_CODE+N_SEG && nbuf.sn_type!=N_CODE+N_EXT+N_SEG)
 			continue;
 		if (aflg==0 && nbuf.sn_type!=N_CODE+N_EXT+N_SEG)
@@ -185,7 +181,6 @@ char **argv;
 					tv2 = p->shighpc;
 				overlap=(min(pch,tv2)-max(pcl,tv));
 				nl[j].time += overlap*ftime/scale;
-				break;
 			}
 		}
 	}
@@ -247,6 +242,24 @@ struct nl *p1, *p2;
 	if (d < 0.0)
 		return(-1);
 	return(0);
+}
+
+/* a name of more than 8 characters: its length is the first byte, the rest stands in the entries behind; the first 8
+   characters go into the entry; the size of what was read is returned */
+longname(p)
+register struct s_nlist *p;
+{
+	struct s_nlist more[9];
+	register int i, n;
+
+	n = ((p->sn_name[0] & 0177) + 5) / 14;
+	if (n < 1 || n > 9)
+		return(0);
+	for (i = 0; i < 7; i++)
+		p->sn_name[i] = p->sn_name[i+1];
+	fread((char *)more, sizeof(more[0]), n, nfile);
+	p->sn_name[7] = more[0].sn_name[0];
+	return(n * sizeof(more[0]));
 }
 
 done()

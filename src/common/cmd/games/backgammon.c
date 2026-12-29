@@ -29,7 +29,7 @@ struct {int pos[4],mov[4];} moves[MAXIMOVES] ;
 
 main()
 {
-	int t,k,n,go[5];
+	int t,k,n,go[6];
 	char s[100];
 	go[5]=NIL;
 	srand();
@@ -101,8 +101,15 @@ retry:
 getstr(s)
 char *s;
 {
-	while((*s=getchar())!='\n')s++;
-	*s=0;
+	register int c, n;
+
+	/* a line of up to 99 characters; the game ends with the input */
+	for(n=0;(c=getchar())!='\n';)
+		if(c==EOF)
+			exit(0);
+		else if(n<99)
+			s[n++]=c;
+	s[n]=0;
 }
 
 play(player,playee,pos)
@@ -569,20 +576,13 @@ char c1,c2;
 int rrno 0;
 
 srand(){
-	rrno = _look( 0x40000 );
-	_store( 0x40000, rrno+1 );
+	long time();
+
+	rrno = time((long *)0);
 	}
 
 rand(){
 	rrno =* 0106273;
 	rrno =+ 020202;
 	return( rrno & 077777 );
-	}
-
-_look(p) int *p; {
-	return( *p );
-	}
-
-_store( p, numb ) int *p; {
-	*p = numb;
 	}

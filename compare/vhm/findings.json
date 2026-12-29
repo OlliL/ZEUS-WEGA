@@ -49,7 +49,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "Bug of the original: strlen(moretext), the array, not moretext[0] (issue #703).",
+   "note": "Bug of the original: strlen(moretext), the array, not moretext[0] (issue #703). Mended in 3.3.",
    "symptoms": []
   },
   "play": {
@@ -226,7 +226,7 @@
     "0x0c44",
     "0x0d34"
    ],
-   "note": "Bug of the original: EOF is not looked at, the game runs for ever at the end of its input (issue #703).",
+   "note": "Bug of the original: EOF is not looked at, the game runs for ever at the end of its input (issue #703). Mended in 3.3.",
    "symptoms": []
   },
   "rdchar": {
@@ -362,7 +362,7 @@
    "callers": [
     "0x0c44"
    ],
-   "note": "Bug of the original: the characters of the answer are not tested for digits (issue #703).",
+   "note": "Bug of the original: the characters of the answer are not tested for digits (issue #703). Mended in 3.3.",
    "symptoms": []
   }
  },

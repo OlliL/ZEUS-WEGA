@@ -353,6 +353,7 @@ char *ename, *s1, *s2, *f1, *f2, *opts;
 
 FILE *Cfp = NULL;
 char Cfile[NAMESIZE];
+char Csys[8] = "";		/* the system of Cfile */
 
 /***
  *	gtcfile(sys)	- get a Cfile descriptor
@@ -364,21 +365,20 @@ FILE *
 gtcfile(sys)
 char *sys;
 {
-	static char presys[8] = "";
 	static int cmdcount = 0;
 
-	if (strcmp(presys, sys) != SAME  /* this is !SAME on first call */
+	if (strcmp(Csys, sys) != SAME  /* this is !SAME on first call */
 	  || ++cmdcount > MAXCOUNT) {
 
 		cmdcount = 1;
-		if (presys[0] != '\0') {
+		if (Csys[0] != '\0') {
 			clscfile();
 		}
 		gename(CMDPRE, sys, Grade, Cfile);
 		Cfp = fopen(Cfile, "w");
 		ASSERT(Cfp != NULL, "CAN'T OPEN", Cfile, 0);
 		chmod(Cfile, 0200);
-		strcpy(presys, sys);
+		strcpy(Csys, sys);
 	}
 	return(Cfp);
 }
@@ -391,12 +391,18 @@ char *sys;
 
 clscfile()
 {
+	char rmt[8];
+
 	if (Cfp == NULL)
 		return;
 	fclose(Cfp);
 	chmod(Cfile, ~WFMASK & 0777);
+	/* Rmtname may be the next system already */
+	sprintf(rmt, "%.7s", Rmtname);
+	strcpy(Rmtname, Csys);
 	logent(Cfile, "QUE'D");
 	US_CRS(Cfile);
+	strcpy(Rmtname, rmt);
 	Cfp = NULL;
 	return;
 }

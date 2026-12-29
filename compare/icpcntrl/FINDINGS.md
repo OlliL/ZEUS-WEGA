@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | issue #719: the number 3 is accepted; only the first digit of the number names the device |
+| main | 0x0042 | issue #719: the number 3 is accepted; only the first digit of the number names the device Mended in 3.3. |
 | getports | 0x0390 | the length is a nested call, no variable: the frame shows it (a local would add no word, the nested value takes one) |
 | fatal | 0x04bc | the parameters behind the format are passed on as five words |
 

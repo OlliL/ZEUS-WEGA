@@ -61,18 +61,26 @@ file 644 tags
  ifun4	a.f	?^      integer*4 function ifun4(x)$?
  rfun	a.f	?^      real*8   function rfun(x)$?
  sub1	a.f	?^      subroutine sub1(a, b)$?
-== fortran-odd
+== fortran-case
 step 0 ctags: exit=0
- 
- -- stderr
- Warning: string too long. truncated.
 host 1: exit=0
- late	a.f	?^      subroutinelate(x)$?
- longname	a.f	?^      subroutine longname(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$?
+ fmix	a.f	?^      Integer Function fmix(y)$?
+ last	a.f	?^      SUBROUTINE last$?
+ mixed	a.f	?^      Subroutine mixed(x)$?
 file 644 a.f as given
 file 644 tags
- late	a.f	?^      subroutinelate(x)$?
- longname	a.f	?^      subroutine longname(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$?
+ fmix	a.f	?^      Integer Function fmix(y)$?
+ last	a.f	?^      SUBROUTINE last$?
+ mixed	a.f	?^      Subroutine mixed(x)$?
+== fortran-odd
+step 0 ctags: exit=0
+host 1: exit=0
+ longname	a.f	?^      subroutine longname(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)$?
+ mixed	a.f	?^      Subroutine mixed$?
+file 644 a.f as given
+file 644 tags
+ longname	a.f	?^      subroutine longname(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)$?
+ mixed	a.f	?^      Subroutine mixed$?
 == ratfor
 step 0 ctags: exit=0
 host 1: exit=0

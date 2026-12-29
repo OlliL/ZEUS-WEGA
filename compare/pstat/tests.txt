@@ -41,7 +41,7 @@ machine: dump core
 machine: use none
 step: pstat
 expect: exit 1
-expect: output is 'usage: pstat -[a]p or pstat -[ixt] [corefl]\n'
+expect: output is 'usage: pstat -[a]p or pstat -[ixtf] or pstat -u addr [corefl]\n'
 
 == cantfind
 # src main: the core file cannot be opened: "Can't find", exit 1

@@ -3,7 +3,7 @@
 # lpr/lpd.c, chrtab.c that of V7addenda lpr with the SCCS line of ZEUS), chosen by -D; each one compiled from a copy NAME.c:
 #   lp       chrtab.c               text     -DTEXT
 #   lp_ban   -DBANNER, chrtab.c     text_nf  -DTEXT -DNF
-#   lp_nf    -DNF, chrtab.c; ZEUS: text_nf under this name, as the update ships it (issue #762)
+#   lp_nf    -DNF, chrtab.c (the update of ZEUS ships text_nf under this name: issue #762)
 # Split I/D. They are not stripped: ld -X, and the names of the objects are in the symbol
 # table (crt0.o, NAME.o, chrtab.o).
 #
@@ -39,8 +39,8 @@ lp: lp.o chrtab.o $(LIBC)
 lp_ban: lp_ban.o chrtab.o $(LIBC)
 	$(LD) -X -i -e start -o $@ $(CRT0) lp_ban.o chrtab.o $(LIBC)
 
-lp_nf: lp_nf.o chrtab.o text_nf $(LIBC)
-	if [ $(VARIANT) = zeus ]; then rm -f $@ ; cp text_nf $@; else $(LD) -X -i -e start -o $@ $(CRT0) lp_nf.o chrtab.o $(LIBC); fi
+lp_nf: lp_nf.o chrtab.o $(LIBC)
+	$(LD) -X -i -e start -o $@ $(CRT0) lp_nf.o chrtab.o $(LIBC)
 
 text: text.o $(LIBC)
 	$(LD) -X -i -e start -o $@ $(CRT0) text.o $(LIBC)

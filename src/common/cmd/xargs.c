@@ -57,7 +57,7 @@ psave = saveargv;
 
 				/* look for flag arguments */
 
-while  ( (*argv)[0] == '-'  ) {
+while  ( argc > 0 && (*argv)[0] == '-'  ) {
 	flagval = *argv+1;
 	switch ( *flagval++ ) {
 	case 'x': DASHX = LEGAL = TRUE;

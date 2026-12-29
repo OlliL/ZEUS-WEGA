@@ -42,8 +42,7 @@ host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su - adm -c 'echo $TERM'
 
 == root-dash-longshell
-# src: SHELL=... goes to a buffer of 20 bytes: a shell of 14 characters and more (/usr/lib/uucp/uucico) overruns it, over the
-# pointer to the PATH of a user (issue #613)
+# src: SHELL= with a long shell (/usr/lib/uucp/uucico) and the PATH of a user (issue #613)
 -- case
 machine: user 0 0
 machine: time 600000000

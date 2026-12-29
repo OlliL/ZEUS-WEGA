@@ -86,11 +86,9 @@ long	lseek();
 main(argc, argv)
 char **argv;
 {
-	int i;
-
 	myname = argv[0];
 	if (!(argc-1)) {
-		printf("usage: pstat -[a]p or pstat -[ixt] [corefl]\n");
+		printf("usage: pstat -[a]p or pstat -[ixtf] or pstat -u addr [corefl]\n");
 		exit(1);
 	}
 	while (--argc && **++argv == '-') {
@@ -156,24 +154,7 @@ char **argv;
 		dousr();
 	if (filf)
 		dofil();
-}
-
-long
-swapb(l)
-long l;
-{
-	union {
-		long	l;
-		char	c[4];
-	} u;
-	char c;
-
-	u.l = l;
-	c = u.c[0];
-	u.c[0] = u.c[1];
-	u.c[1] = c;
-	printf("-> %X <-", u.l);
-	return(u.l);
+	exit(0);
 }
 
 #ifdef NETKERN
@@ -229,7 +210,6 @@ doinode()
 		fprintf(stderr, "%s: calloc: no memory for inode table.\n", myname);
 		exit(1);
 	}
-	xinode = (struct inode *)calloc(ninode, sizeof(struct inode));
 	loc = setup[SINODE].nl_value;
 	SEEK(loc);
 	read(fc, (char *)xinode, ninode * sizeof(struct inode));
@@ -309,7 +289,7 @@ dotext()
 		putf(xp->x_flag&XLOCK, 'K');
 		putf(xp->x_flag&XWANT, 'w');
 		printf("%6u", xp->x_daddr);
-		printf("%8lx", xp->x_caddr);
+		printf("%8x", xp->x_caddr);
 		printf("%6d", xp->x_size);
 		printf("%8lx", xp->x_iptr);
 		printf("%5d", xp->x_count&0377);
@@ -346,11 +326,11 @@ doproc()
 	for (loc=setup[SPROC].nl_value,pp=xproc; pp<&xproc[nproc]; pp++,loc+=sizeof(xproc[0])+XPROC) {
 		if (pp->p_stat==0 && allflg==0)
 			continue;
-		printf("%8x", loc);
+		printf("%8lx", loc);
 		printf("%2d", (unsigned char)pp->p_stat);
 		printf("%3x", pp->p_flag);
 		printf("%4d", pp->p_pri);
-		printf("%3d", pp->p_sig);
+		printf("%3ld", pp->p_sig);
 		printf("%4d", pp->p_uid&0377);
 		printf("%4d", pp->p_time&0377);
 		printf("%4d", pp->p_cpu&0377);
@@ -374,15 +354,17 @@ dotty()
 	register int nsio;
 	register struct tty *tp;
 	register int i;
-	register char *mesg;
 	struct tty *xsio;
 	long loc;
 
 	if ((nsio = getnum(SNSIO)) == 0) {
-		fprintf("%s: cannot determine the number of sio ports.\n", myname);
+		fprintf(stderr, "%s: cannot determine the number of sio ports.\n", myname);
 		exit(1);
 	}
-	xsio = (struct tty *)calloc(nsio, sizeof(struct tty));
+	if ((xsio = (struct tty *)calloc(nsio, sizeof(struct tty))) == NULL) {
+		fprintf(stderr, "%s: calloc: no memory for tty table.\n", myname);
+		exit(1);
+	}
 	loc = setup[SSIO].nl_value;
 	SEEK(loc);
 	RDTAB(xsio, nsio, sizeof(struct tty), XTTY);
@@ -426,7 +408,6 @@ dousr()
 		kpseek(fc, addr);
 	else
 		lseek(fc, addr, 0);
-	lseek(fc, ubase<<8, 0);
 	read(fc, (char *)&xu, sizeof(xu));
 	up = &xu.rxu;
 	printf("rsav ");

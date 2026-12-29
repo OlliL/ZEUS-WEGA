@@ -8,13 +8,13 @@
 # man: -w prints the path of the entry (ZEUS 3.21: without the / behind /usr/man, issue #617)
 -- case
 step: man -w ls
-expect: output contains '/usr/manman1/ls.1'
+expect: output contains '/usr/man/man1/ls.1'
 
 == where-section
 # man: a section number in front of the name
 -- case
 step: man -w 2 read
-expect: output contains '/usr/manman2/read.2'
+expect: output contains '/usr/man/man2/read.2'
 
 == where-two
 # src: several names
@@ -26,7 +26,7 @@ expect: output contains 'cat.1'
 # src: the section M (sections 1, 6, M, 2, 3, 4, 5, 7 in this order without a section)
 -- case
 step: man -w M mount
-expect: output contains '/usr/manmanM/mount.M'
+expect: output contains '/usr/man/manM/mount.M'
 
 == where-search-order
 # src: without a section the first section of 16M23457 that has the entry
@@ -349,3 +349,21 @@ no packed file
 -- case
 host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
 step: man -w zz
+
+== options-eight
+# src: eight options for the formatter, -a to -g and -j, and the page; more are left out (issue #618)
+-- xx.1
+.TH XX 1
+.SH NAME
+xx \- eight
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/man/man1; cp xx.1 $Z8K_OVERLAY/usr/man/man1/xx.1
+step: man -habcdfghij xx
+step: man -h xx
+
+== name-too-long
+# src: a name no file can have is not found, and nothing is overwritten
+-- case
+step: man abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz
+expect: output contains "doesn't exist"
+expect: exit 1

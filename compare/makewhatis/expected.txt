@@ -18,7 +18,6 @@ file 664 /usr/lib/whatis
  dump (M)                - incremental file system dump
  hier (7)                - file system hierarchy
  ls (1)                  - list the contents of a directory
- nothing(1)              
  read (2)                - read from file
  star (1)                - another kind of dash
  true, false (1)         - provide truth values
@@ -28,7 +27,7 @@ host 0: exit=0
 host 1: exit=0
 step 2 /etc/makewhatis: exit=0
 host 3: exit=0
- 14
+ 13
 host 4: exit=0
 --- the tree (layer) ---
 file 664 /usr/lib/whatis
@@ -41,7 +40,6 @@ file 664 /usr/lib/whatis
  dump (5)                - incremental dump format
  dump (M)                - incremental file system dump
  ls (1)                  - list the contents of a directory
- nothing(1)              
  read (2)                - read from file
  star (1)                - another kind of dash
  true, false (1)         - provide truth values
@@ -52,7 +50,7 @@ host 1: exit=0
 step 2 /etc/makewhatis: exit=0
 host 3: exit=0
  0
- 15
+ 14
 host 4: exit=0
 --- the tree (layer) ---
 file 664 /usr/lib/whatis
@@ -66,7 +64,6 @@ file 664 /usr/lib/whatis
  dump (M)                - incremental file system dump
  hier (7)                - file system hierarchy
  ls (1)                  - list the contents of a directory
- nothing(1)              
  read (2)                - read from file
  star (1)                - another kind of dash
  true, false (1)         - provide truth values
@@ -76,7 +73,7 @@ host 0: exit=0
 step 1 /etc/makewhatis: exit=0
 host 2: exit=0
  1
- 7
+ 6
 host 3: exit=0
 --- the tree (layer) ---
 file 664 /usr/lib/whatis
@@ -91,7 +88,6 @@ file 664 /usr/lib/whatis
  dump (M)                - incremental file system dump
  hier (7)                - file system hierarchy
  ls (1)                  - list the contents of a directory
- nothing(1)              
  read (2)                - read from file
  star (1)                - another kind of dash
  true, false (1)         - provide truth values
@@ -116,7 +112,6 @@ file 664 /usr/lib/whatis
  dump (M)                - incremental file system dump
  hier (7)                - file system hierarchy
  ls (1)                  - list the contents of a directory
- nothing(1)              
  read (2)                - read from file
  star (1)                - another kind of dash
  true, false (1)         - provide truth values
@@ -138,7 +133,7 @@ host 2: exit=0
  dump (5)                - incremental dump format
  dump (M)                - incremental file system dump
  sorted
- 16
+ 15
  -rw-rw-r--
 host 3: exit=0
 --- the tree (layer) ---
@@ -154,7 +149,6 @@ file 664 /usr/lib/whatis
  dump (M)                - incremental file system dump
  hier (7)                - file system hierarchy
  ls (1)                  - list the contents of a directory
- nothing(1)              
  read (2)                - read from file
  star (1)                - another kind of dash
  true, false (1)         - provide truth values

@@ -10,7 +10,7 @@ CPPFLAGS = $(INC)
 
 include Make.vars
 
-PROGS = 300 300s 450 clear last leave SYS isrio prom slink vtzset
+PROGS = 300 300s 450 4014 hp clear last leave SYS isrio prom slink vtzset
 
 all: $(PROGS)
 
@@ -33,6 +33,19 @@ all: $(PROGS)
 
 450: 450.o $(LIBC)
 	$(LD) -e start -o $@ $(CRT0) 450.o $(LIBC)
+
+# 4014, hp: the filters of the Tektronix 4014 and of the terminals 2640 and 2621 of HP, System III; greek calls them (issue #639)
+4014.o: 4014.c
+	$(CC) $(CFLAGS) -c $(INC) 4014.c
+
+4014: 4014.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) 4014.o $(LIBC)
+
+hp.o: hp.c
+	$(CC) $(CFLAGS) -c $(INC) hp.c
+
+hp: hp.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) hp.o $(LIBC)
 
 # clear: Berkeley 4.1, as Plexus has it (cmd/plx/clear.c) (05/83). ZEUS has it with its symbols (-X), WEGA strips it (owner 2026-12-26)
 clear.o: clear.c
@@ -93,6 +106,8 @@ install: $(PROGS)
 	cp 300       $(PREFIX)/usr/bin/300   ; $(STRIP) $(PREFIX)/usr/bin/300   ; chmod 755 $(PREFIX)/usr/bin/300
 	cp 300s      $(PREFIX)/usr/bin/300s  ; $(STRIP) $(PREFIX)/usr/bin/300s  ; chmod 755 $(PREFIX)/usr/bin/300s
 	cp 450       $(PREFIX)/usr/bin/450   ; $(STRIP) $(PREFIX)/usr/bin/450   ; chmod 755 $(PREFIX)/usr/bin/450
+	cp 4014      $(PREFIX)/usr/bin/4014  ; $(STRIP) $(PREFIX)/usr/bin/4014  ; chmod 755 $(PREFIX)/usr/bin/4014
+	cp hp        $(PREFIX)/usr/bin/hp    ; $(STRIP) $(PREFIX)/usr/bin/hp    ; chmod 755 $(PREFIX)/usr/bin/hp
 	cp clear     $(PREFIX)/usr/bin/clear ; if [ $(VARIANT) = wega ]; then $(STRIP) $(PREFIX)/usr/bin/clear ; fi ; chmod 755 $(PREFIX)/usr/bin/clear
 	cp leave     $(PREFIX)/usr/bin/leave ; $(STRIP) $(PREFIX)/usr/bin/leave ; chmod 755 $(PREFIX)/usr/bin/leave
 	cp last      $(PREFIX)/bin/last      ; $(STRIP) $(PREFIX)/bin/last      ; chmod 755 $(PREFIX)/bin/last
@@ -105,7 +120,7 @@ install: $(PROGS)
 	cp which.csh $(PREFIX)/usr/bin/which ; chmod 755 $(PREFIX)/usr/bin/which
 
 clean:
-	rm -f $(PROGS) 300.o 300s.o 450.o clear.o last.o leave.o
+	rm -f $(PROGS) 300.o 300s.o 450.o 4014.o hp.o clear.o last.o leave.o
 	rm -f SYS.o isrio.o prom.o slink.o vtzset.o
 
 .PHONY: all install clean

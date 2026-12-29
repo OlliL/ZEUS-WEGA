@@ -203,6 +203,12 @@ struct request *rp;
 		sprintf(argv[i++], "%d", breq->rq_x14a);
 	}
 	argv[i++] = 0;
+	if (access(d->d_back, 1)) {
+		if (setstat(2, 6, 0, 0L))
+			qlog(18, "cant free a device on bad backend", 1);
+		sprintf(buf, "cannot execute backend %s errno = %d", d->d_back, errno);
+		qlog(12, buf, 0);
+	}
 	cpid = fork();
 	if (cpid == 0) {
 		close(5);
@@ -212,6 +218,9 @@ struct request *rp;
 		if (setuid(breq->rq_x16))
 			qlog(15, "unable to set user id", 1);
 		execv(d->d_back, argv);
+		signal(9, 0);
+		kill(getpid(), 9);	/* not printed: the request stays */
+		exit(-1);
 	}
 	if (cpid == -1)
 		qlog(679, "backend fork failed", 0);

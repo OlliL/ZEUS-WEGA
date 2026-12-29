@@ -5,8 +5,19 @@ step 0 /usr/bin/cxref: exit=0
 file 644 a.c as given
 == keyword-names
 step 0 /usr/bin/cxref: exit=0
+ line()                                          1:
  plain()                                         7:
 file 644 a.c as given
+== keyword-words
+step 0 cxref: exit=0
+ line(a, b)                                      1:
+ two(line)                                       4:
+step 1 cxref: exit=0
+ line(a, b)                                      line.c:1:
+ line(a, b)                                      line.c:1:
+ two(line)                                       line.c:4:
+ two(line)                                       line.c:4:
+file 644 line.c as given
 == no-file
 step 0 /usr/bin/cxref: exit=0
  No lines in the buffer

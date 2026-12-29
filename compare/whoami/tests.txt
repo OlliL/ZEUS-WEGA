@@ -26,7 +26,7 @@ expect: output is 'local\n'
 -- case
 machine: user 4711 10
 step: whoami
-expect: output is '/etc/passwd file is corrupt\n'
+expect: output is 'no name for the user id 4711 in /etc/passwd\n'
 expect: exit 1
 
 == arguments

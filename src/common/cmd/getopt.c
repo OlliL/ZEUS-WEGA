@@ -11,7 +11,9 @@ char **argv;
 	extern	char *optarg;
 	int	errflg = 0;
 	char	tmpstr[4];
-	char	outstr[256];
+	char	*outstr;
+	char	*malloc();
+	int	i, n;
 	char	*goarg;
 
 	if(argc < 2) {
@@ -23,6 +25,15 @@ char **argv;
 	argv[1] = argv[0];
 	argv++;
 	argc--;
+
+	n = 4;			/* "-- "; each letter can become "-x " */
+	for(i = 1; i < argc; i++)
+		n += 3 * strlen(argv[i]) + 2;
+	if((outstr = malloc(n)) == NULL) {
+		fputs("getopt: too many arguments\n", stderr);
+		exit(2);
+	}
+	outstr[0] = '\0';
 
 	while((c=getopt(argc, argv, goarg)) != EOF) {
 		if(c=='?') {

@@ -14,7 +14,6 @@ ORIG = 'usr/lib/cref/upost'
 PROG = 'upost'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

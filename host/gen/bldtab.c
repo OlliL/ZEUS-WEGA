@@ -201,7 +201,7 @@ void rdferr(void)
 	lline[elpos] = 0;
 	wwrite(lline);		/* output line */
 	for (i=0; i<lpos; i++)
-	    if (lline[i] == '\t') wwrite("\t");	/* host: the tab (the original writes the string at address 2, issue #574) */
+	    if (lline[i] == '\t') wwrite("\t");
 		else wwrite(" ");
 	wwrite("^ format error\n");
 	exit(1);
@@ -381,7 +381,7 @@ void wrnum(int n)
 	    i = -n;	}
 	  else i = n;
 	if (i / 10) wrnum(i / 10);
-	{	char d[2];	/* host: the digit alone (the original writes the bytes behind it, issue #574) */
+	{	char d[2];
 		d[0] = (i % 10) + '0';
 		d[1] = 0;
 		wwrite(d);	}

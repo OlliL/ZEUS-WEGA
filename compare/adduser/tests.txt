@@ -270,3 +270,22 @@ machine: user 100 10
 step: sh -c /etc/adduser
 expect: exit 1
 expect: output contains 'cannot execute'
+
+== end-of-input
+# src: the input ends before all is asked: no user is added, exit status 1, the new home directory is removed (issue #327)
+-- in1
+eofuser
+-- in2
+eofuser
+/usr/home/eofuser
+/bin/sh
+other
+-- case
+step: /etc/adduser
+stdin: in1
+step: /etc/adduser
+stdin: in2
+host: grep -c '^eofuser' $Z8K_OVERLAY/etc/passwd; test -d $Z8K_OVERLAY/usr/home/eofuser || echo removed
+expect: exit 1
+expect: output contains 'Okay to add (yes or no)?'
+expect: output contains 'removed'

@@ -384,7 +384,7 @@ findtmp(dir)
 	 * (actually the users "directory" option).
 	 */
 	searchdir(dir);
-	if (chdir(mydir) == 0)
+	if (chdir(mydir) == 0 && !eq(dir, mydir))
 		searchdir(mydir);
 	if (bestfd != -1) {
 		/*

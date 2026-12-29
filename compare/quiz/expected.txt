@@ -8,6 +8,19 @@ step 0 quiz: exit=0
  
  Rights 0, wrongs 2, extra guesses 1, score 0%
 file 644 t.in as given
+== no-newline (zeus)
+host 0: exit=0
+step 1 quiz: exit=0
+ one
+ Right!
+ 
+ Rights 1, wrongs 0, score 100%
+file 644 myidx
+ words:eng:fre
+file 644 t.in as given
+file 644 words
+ one:two
+\ no newline
 == noindex (zeus)
 step 0 quiz: exit=0
  No info

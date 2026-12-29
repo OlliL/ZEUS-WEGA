@@ -56,13 +56,13 @@ stdin: in
 host: cat t
 
 == passwd-shell
-# src: without -S the shell of the user in /etc/passwd (wega: /bin/csh, run as csh from PATH)
+# man: without -S the shell of the user in /etc/passwd, by its path (issue #415)
 -- in
 echo from csh
 -- case
 step: script -q t
 stdin: in
-host: cat t
+host: grep -c 'from csh' t; rm t
 
 == default-name
 # src: no file: typescript

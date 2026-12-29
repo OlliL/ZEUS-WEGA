@@ -507,6 +507,8 @@ register char	*comm, *cstr;
 {
 
 	char	xcomm[9];
+	char	part[10][9];		/* the parts ( )$0 to ( )$9 of the pattern, not used */
+	char	*regex();
 	register  i;
 
 	for(i=0;i<8;i++){
@@ -516,7 +518,8 @@ register char	*comm, *cstr;
 	}
 	xcomm[i] = '\0';
 
-	return(regex(cstr,xcomm));
+	return(regex(cstr,xcomm,part[0],part[1],part[2],part[3],part[4],
+		part[5],part[6],part[7],part[8],part[9]) != 0);
 }
 
 cmset(pattern)

@@ -1,3 +1,14 @@
+== bad-address (zeus)
+step 0 crash: exit=0
+ > error: address expected
+ > error: address expected
+ > error: physical address expected
+ > 	averyveryvelongbbbbname
+ > 
+\ no newline
+file 644 d as given
+file 644 n as given
+file 644 t.in as given
 == buf (zeus)
 step 0 crash: exit=0
  > BUF MAJ MIN   BLOCK FLAGS
@@ -575,7 +586,7 @@ file 644 t.in as given
 step 0 crash: exit=0
  > FUNCTION ARGUMENT TIME
  sioproc  02000010     3
- ounder   00000007     0
+ nounder  00000007     0
  wakeup   00000000    60
  > 
 \ no newline
@@ -607,7 +618,7 @@ step 0 crash: exit=0
  > SLOT  REF  INODE  FLAGS
     0    1     0   read
     1    2     1   read write
-    2    1   -    write append pipe
+    2    1   -    write append ndelay
  > SLOT  REF  INODE  FLAGS
     1    2     1   read write
     3    0   -   
@@ -633,7 +644,7 @@ file 644 t.in as given
 == flags (zeus)
 host 0: exit=0
 step 1 crash: exit=0
- > proc       no match
+ > proc       02001000  bss
  > 
 \ no newline
 file 644 d as given
@@ -824,7 +835,7 @@ file 644 t.in as given
 == inode-behind (zeus)
 step 0 crash: exit=0
  > SLOT MAJ  MIN INUMB REF LINK HASH LOCK UID  GID   SIZE   MODE  SMAJ SMIN FLAGS
-    6   0   00     0   0    0    -    -   0    0      0 ----000    -    -
+    6 out of range
  > 
 \ no newline
 file 644 d as given
@@ -841,15 +852,6 @@ step 1 crash: exit=1
  0130    16
  0400   200
  2 segments, 216 units
- 
-~\x02
- symbol not found
- 
-~\x10
- symbol not found
- 
-~\x10\x0b\x10\x0c\x10\x0d\x10\x0e\x10\x0f
- symbol not found
  
  > error: end of file on input
 file 644 d as given
@@ -890,9 +892,9 @@ step 0 crash: exit=0
  Nproc      02000100  data
  _averyvery 01000400  text
  > 	start
-~	sioproc\x01
+ 	sioproc
  	nounder
- 	averyver
+ 	averyveryvelongbbbbname
  > 	proc + 16.
  	proc + 0.
  	no match
@@ -903,8 +905,8 @@ file 644 n as given
 file 644 t.in as given
 == names-tail (zeus)
 step 0 crash: exit=0
- > 	ffer
- > ffer       616d655f  text
+ > 	etext
+ > ffer       no match
  _long_name 01000500  text
  > 
 \ no newline
@@ -952,14 +954,14 @@ file 644 t.in as given
 == od-long (zeus)
 step 0 crash: exit=0
  > 2001000:    17013769     1310720  1073741824           0
- 2001008:         256     1966592     1048576           0
- 2001010:           0           0
+ 2001010:         256     1966592     1048576           0
+ 2001020:           0           0
  > 2001000:    100716011      5000000  10000000000            0
- 2001008:          400      7401000      4000000            0
- 2001010:            0            0
+ 2001010:          400      7401000      4000000            0
+ 2001020:            0            0
  >   10000:         0         0         0         0
-   10008:         0         0         1     20003
-   10010:         0         0
+   10010:         0         0         1     20003
+   10020:         0         0
  > 
 \ no newline
 file 644 d as given
@@ -1041,7 +1043,7 @@ file 644 t.in as given
 == proc-behind (zeus)
 step 0 crash: exit=0
  > SLT ST PID   PPID  PGRP   UID PRI CPU   EVENT  NAME     FLAGS
-   6       0     0     0     0   0   0 00000000         
+   6  out of range
  > 
 \ no newline
 file 644 d as given

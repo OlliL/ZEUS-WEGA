@@ -37,7 +37,7 @@ step 0 sh: exit=0
 file 755 calci as given
 == no-a-out
 step 0 sh: exit=0
-  status 97
+  status 1
  -- stderr
  Usage: objhdr infile
 == not-aout
@@ -48,7 +48,7 @@ step 0 sh: exit=0
 file 644 t.in as given
 == not-found
 step 0 sh: exit=0
-  status 99
+  status 2
  -- stderr
  objhdr: input file not found: nofile
 == object
@@ -99,6 +99,28 @@ step 0 sh: exit=0
  bss:	0400
   status 0
 file 755 calcs as given
+== short-header
+host 0: exit=0
+step 1 objhdr: exit=1
+ -- stderr
+ File is not in a.out format
+step 2 objhdr: exit=1
+ magic:	e707	nonsegmented
+ imsize:	003c
+ bss:	0000
+ segt:	0010
+ syms:	0000
+ entry:	0000
+ flag:	0001:	no relocation info; 
+ lines:	0
+ -- stderr
+ objhdr: segment table is cut off
+file 644 a
+ 000000  e707 0000 003c 0000 0000                 .....<....
+file 644 b
+ 000000  e707 0000 003c 0000 0000 0010 0000 0000  .....<..........
+ 000010  0000 0001 0000 0000 0000 0000 0016       ..............
+file 755 tiny as given
 == stripped-flag
 step 0 sh: exit=0
  magic:	e707	nonsegmented
@@ -145,6 +167,6 @@ file 644 s
 file 755 tiny as given
 == too-many
 step 0 sh: exit=0
-  status 97
+  status 1
  -- stderr
  Usage: objhdr infile

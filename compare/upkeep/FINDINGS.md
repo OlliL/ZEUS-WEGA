@@ -12,10 +12,10 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | while (flags) switch (flags): two flags given as two arguments (-l -d) match no case and loop for ever (a bug of the original). |
-| list | 0x0256 | close(fd) of a register variable never set (a bug: closes what the caller left in r14); qsort gets (last - ep) / sizeof(struct entry), the pointer difference divided twice: only a part of the entries is sorted. |
+| main | 0x0042 | while (flags) switch (flags): two flags given as two arguments (-l -d) match no case and loop for ever (a bug of the original). Mended in 3.3. |
+| list | 0x0256 | close(fd) of a register variable never set (a bug: closes what the caller left in r14); qsort gets (last - ep) / sizeof(struct entry), the pointer difference divided twice: only a part of the entries is sorted. Mended in 3.3. |
 | modify | 0x03e4 | `if (getline(&ans, stdin) == 0) ;`: the result is compared and not used (a cp without a jump; also change and correct). |
-| readc | 0x0616 | `n = (int)st.st_size & 0377777L`: an odd form that gives the bytes (the int of the size, sign extended, the high word masked with 1); what was written is not known. The file is never closed. |
+| readc | 0x0616 | `n = (int)st.st_size & 0377777L`: an odd form that gives the bytes (the int of the size, sign extended, the high word masked with 1); what was written is not known. The file is never closed. Mended in 3.3. |
 | getline | 0x0a28 | `*pp = calloc(..); if (*pp == 0)` as two statements. |
 | finish | 0x0d20 | write(nfd, start, (last - start) * sizeof(struct entry)): the original multiplies rr2 in place (`mult rr2,#22; ld r5,r3`): OLD_D2MO of ccv0p (owner 2026-12-01; old/OLDCC.md), no source form gave it. |
 | change | 0x0f54 | `i = 0; for (;;) { if (feof(stdin)) { cfree(ans); return; } ... i = 0; }`: the return inside gives the place of the loop end; with `while`, `for (...)` or a break popt moves the loop head. `continue` (an unknown field) passes by the `i = 0` at the end: i stays negative and "huh ? what's that again ?" is printed. Until 2026-12-16 a goto into a do loop. |

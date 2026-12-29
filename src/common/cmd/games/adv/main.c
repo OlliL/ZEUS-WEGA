@@ -336,8 +336,7 @@ char **argv;
 			ciao(argv[0]);
 			continue;
 		    case 31:                    /* hours=8310           */
-			printf("Colossal cave is closed 9am-5pm Mon ");
-			printf("through Fri except holidays.\n");
+			printf("Colossal cave is open all day, every day.\n");
 			goto l2012;
 		    default: bug(23);
 		}

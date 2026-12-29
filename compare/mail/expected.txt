@@ -649,7 +649,7 @@ step 5 sh: exit=0
 ~From login Thu Jan  5 05:40:00 1989\x0d
 ~two\x0d
 ~\x0d
-~From root Thu Jan  5 05:40:00 1989\x0d
+~From hans Thu Jan  5 05:40:00 1989\x0d
 ~three\x0d
 ~\x0d
 ~== /usr/spool/mail/hans\x0d
@@ -675,7 +675,7 @@ file 664 /usr/spool/mail/fritz
  From login Thu Jan  5 05:40:00 1989
  two
  
- From root Thu Jan  5 05:40:00 1989
+ From hans Thu Jan  5 05:40:00 1989
  three
  
 file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given
@@ -699,7 +699,7 @@ step 5 sh: exit=0
 ~From login Thu Jan  5 02:40:00 1989\x0d
 ~two\x0d
 ~\x0d
-~From root Thu Jan  5 02:40:00 1989\x0d
+~From hans Thu Jan  5 02:40:00 1989\x0d
 ~three\x0d
 ~\x0d
 ~== /usr/spool/mail/hans\x0d
@@ -725,7 +725,7 @@ file 664 /usr/spool/mail/fritz
  From login Thu Jan  5 02:40:00 1989
  two
  
- From root Thu Jan  5 02:40:00 1989
+ From hans Thu Jan  5 02:40:00 1989
  three
  
 file 644 /usr/spool/mail/hans as L/usr/spool/mail/hans given

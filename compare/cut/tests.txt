@@ -150,7 +150,7 @@ step: cut -c600- t.in
 expect: output contains 'bad list'
 
 == msg-cannot-open
-# src: write(2, "Cannot open :", 14) writes the NUL too, then the name
+# src: the name behind the message
 -- case
 step: cut -c1 nosuch
 expect: output contains 'Cannot open'
@@ -171,10 +171,12 @@ step: cut -d: -f1,500- a
 step: cut -d: -f1 b
 
 == long-f-line
-# src: -f: a long line with few fields is no error (count counts fields)
+# src: a field that has no room in the output line: the message (issue #359)
 -- case
 host: awk 'BEGIN{for(i=0;i<700;i++)printf "a"; printf ":b\n"}' > t.in
 step: cut -d: -f2 t.in
+expect: output contains 'line too long'
+expect: exit 2
 
 == backspace
 # src (Release 1.5): -c: a single backspace takes back a position (nroff overstrike)
@@ -197,11 +199,11 @@ host: printf 'a\bb:c\b\bd\n' > t.in
 step: cut -d: -f1,2 t.in
 
 == no-newline-last
-# src: a last line without newline is dropped (endflag at EOF)
+# a last line without a newline is a line (issue #359)
 -- case
 host: printf 'abc\ndef' > t.in
 step: cut -c1-2 t.in
-expect: output is 'ab\n'
+expect: output is 'ab\nde\n'
 
 == trailing-delimiter
 # src: a trailing delimiter of the selection is suppressed

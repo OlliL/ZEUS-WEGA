@@ -129,9 +129,9 @@ step 1 last: exit=0
  
  e begins Thu Jan  5 02:40 
 step 2 cp: exit=0
-step 3 last: exit=0
- 
- wtmp begins Thu Jan  5 02:40 
+step 3 last: exit=1
+ -- stderr
+ usage: last [-f file] [name ...] [tty ...]
 step 4 last: exit=0
  
  wtmp begins Thu Jan  5 02:40 
@@ -179,9 +179,17 @@ step 5 last: exit=0
 file 644 w as given
 == names-behind (zeus)
 step 0 last: exit=0
+ root      tty1      Mon Mar 13 20:24   still logged in
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
  
  w begins Fri Mar 10 09:04 
 step 1 last: exit=0
+ olli      console   Mon Mar 13 20:27   still logged in
+ olli      tty4      Mon Mar 13 20:25   still logged in
+ root      tty1      Mon Mar 13 20:24   still logged in
+ olli      console   Fri Mar 10 10:27 - down   (01:06)
+ olli      tty2      Fri Mar 10 09:10 - 10:10  (01:00)
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
  
  w begins Fri Mar 10 09:04 
 file 644 w as given

@@ -57,6 +57,12 @@ step 0 dc: exit=0
  all 18 rel 6 headmor 1
  nbytes 1036
 file 644 t.dc as given
+== debug-Y-empty
+step 0 dc: exit=0
+ empty stack
+ all 8 rel 0 headmor 1
+ nbytes 1029
+file 644 t.dc as given
 == deep-nesting
 step 0 dc: exit=0
  98
@@ -98,26 +104,20 @@ step 0 dc: exit=0
  neg Q
  stack empty
  neg index
- 141 is unimplemented
  index too big
- 141 is unimplemented
  index too big
- 141 is unimplemented
  save:args
- stack empty
 file 644 t.dc as given
 == errors-2
 step 0 dc: exit=0
  L?
  save: args
  readstk?
-\ 4 lines more, as the 1 above over and over
  empty stack
 file 644 t.dc as given
 == execute-number
 step 0 dc: exit=0
- 5 is unimplemented
- 0 is unimplemented
+ 5
 file 644 t.dc as given
 == factorial-100
 step 0 dc: exit=0
@@ -201,6 +201,10 @@ step 0 dc: exit=0
  1.5
  -1
 file 644 t.dc as given
+== nesting-limit
+step 0 dc: exit=0
+ nesting depth
+file 644 t.dc as given
 == no-file
 step 0 dc: exit=1
  can't open file nosuchfile
@@ -245,7 +249,7 @@ file 644 t.dc as given
 == outbase-odd
 step 0 dc: exit=0
  11111
- 111
+ ddd
  dddd
 file 644 t.dc as given
 == power
@@ -349,17 +353,287 @@ step 0 dc: exit=0
  2
  5
  0
- 4
+ 3
 file 644 t.dc as given
 == strings
 step 0 dc: exit=0
  5
- inner.000000000000000000000000000000000000000329350913249
+ inner1 [2] 3
  [[deep]]
 file 644 t.dc as given
+== symbols-limit
+host 0: exit=0
+step 1 dc: exit=0
+ symbol table overflow
+ symbol table overflow
+ symbol table overflow
+ symbol table overflow
+ 255
+file 644 s.dc
+ 0Sa
+ 1Sa
+ 2Sa
+ 3Sa
+ 4Sa
+ 5Sa
+ 6Sa
+ 7Sa
+ 8Sa
+ 9Sa
+ 10Sa
+ 11Sa
+ 12Sa
+ 13Sa
+ 14Sa
+ 15Sa
+ 16Sa
+ 17Sa
+ 18Sa
+ 19Sa
+ 20Sa
+ 21Sa
+ 22Sa
+ 23Sa
+ 24Sa
+ 25Sa
+ 26Sa
+ 27Sa
+ 28Sa
+ 29Sa
+ 30Sa
+ 31Sa
+ 32Sa
+ 33Sa
+ 34Sa
+ 35Sa
+ 36Sa
+ 37Sa
+ 38Sa
+ 39Sa
+ 40Sa
+ 41Sa
+ 42Sa
+ 43Sa
+ 44Sa
+ 45Sa
+ 46Sa
+ 47Sa
+ 48Sa
+ 49Sa
+ 50Sa
+ 51Sa
+ 52Sa
+ 53Sa
+ 54Sa
+ 55Sa
+ 56Sa
+ 57Sa
+ 58Sa
+ 59Sa
+ 60Sa
+ 61Sa
+ 62Sa
+ 63Sa
+ 64Sa
+ 65Sa
+ 66Sa
+ 67Sa
+ 68Sa
+ 69Sa
+ 70Sa
+ 71Sa
+ 72Sa
+ 73Sa
+ 74Sa
+ 75Sa
+ 76Sa
+ 77Sa
+ 78Sa
+ 79Sa
+ 80Sa
+ 81Sa
+ 82Sa
+ 83Sa
+ 84Sa
+ 85Sa
+ 86Sa
+ 87Sa
+ 88Sa
+ 89Sa
+ 90Sa
+ 91Sa
+ 92Sa
+ 93Sa
+ 94Sa
+ 95Sa
+ 96Sa
+ 97Sa
+ 98Sa
+ 99Sa
+ 100Sa
+ 101Sa
+ 102Sa
+ 103Sa
+ 104Sa
+ 105Sa
+ 106Sa
+ 107Sa
+ 108Sa
+ 109Sa
+ 110Sa
+ 111Sa
+ 112Sa
+ 113Sa
+ 114Sa
+ 115Sa
+ 116Sa
+ 117Sa
+ 118Sa
+ 119Sa
+ 120Sa
+ 121Sa
+ 122Sa
+ 123Sa
+ 124Sa
+ 125Sa
+ 126Sa
+ 127Sa
+ 128Sa
+ 129Sa
+ 130Sa
+ 131Sa
+ 132Sa
+ 133Sa
+ 134Sa
+ 135Sa
+ 136Sa
+ 137Sa
+ 138Sa
+ 139Sa
+ 140Sa
+ 141Sa
+ 142Sa
+ 143Sa
+ 144Sa
+ 145Sa
+ 146Sa
+ 147Sa
+ 148Sa
+ 149Sa
+ 150Sa
+ 151Sa
+ 152Sa
+ 153Sa
+ 154Sa
+ 155Sa
+ 156Sa
+ 157Sa
+ 158Sa
+ 159Sa
+ 160Sa
+ 161Sa
+ 162Sa
+ 163Sa
+ 164Sa
+ 165Sa
+ 166Sa
+ 167Sa
+ 168Sa
+ 169Sa
+ 170Sa
+ 171Sa
+ 172Sa
+ 173Sa
+ 174Sa
+ 175Sa
+ 176Sa
+ 177Sa
+ 178Sa
+ 179Sa
+ 180Sa
+ 181Sa
+ 182Sa
+ 183Sa
+ 184Sa
+ 185Sa
+ 186Sa
+ 187Sa
+ 188Sa
+ 189Sa
+ 190Sa
+ 191Sa
+ 192Sa
+ 193Sa
+ 194Sa
+ 195Sa
+ 196Sa
+ 197Sa
+ 198Sa
+ 199Sa
+ 200Sa
+ 201Sa
+ 202Sa
+ 203Sa
+ 204Sa
+ 205Sa
+ 206Sa
+ 207Sa
+ 208Sa
+ 209Sa
+ 210Sa
+ 211Sa
+ 212Sa
+ 213Sa
+ 214Sa
+ 215Sa
+ 216Sa
+ 217Sa
+ 218Sa
+ 219Sa
+ 220Sa
+ 221Sa
+ 222Sa
+ 223Sa
+ 224Sa
+ 225Sa
+ 226Sa
+ 227Sa
+ 228Sa
+ 229Sa
+ 230Sa
+ 231Sa
+ 232Sa
+ 233Sa
+ 234Sa
+ 235Sa
+ 236Sa
+ 237Sa
+ 238Sa
+ 239Sa
+ 240Sa
+ 241Sa
+ 242Sa
+ 243Sa
+ 244Sa
+ 245Sa
+ 246Sa
+ 247Sa
+ 248Sa
+ 249Sa
+ 250Sa
+ 251Sa
+ 252Sa
+ 253Sa
+ 254Sa
+ 255Sa
+ 256Sa
+ 257Sa
+ 258Sa
+ 259Sa
+ Lap
 == two-points
-step 0 dc: exit=-999
- timeout
+step 0 dc: exit=0
+ 0.3
 file 644 t.dc as given
 == x-arith
 step 0 dc: exit=0
@@ -6456,7 +6730,7 @@ step 0 dc: exit=0
  10.11
  36
 step 1 dc: exit=0
- 11111
+ ddddd
  11111
   02 -5 05
   -1 00 -1 00
@@ -6654,7 +6928,8 @@ step 0 dc: exit=0
  1
  3
  sqrt of neg number
- 0
+ empty stack
+ save:args
  9
  10
  10
@@ -6666,7 +6941,8 @@ step 0 dc: exit=0
  save:args
  0.7
  sqrt of neg number
- 0
+ empty stack
+ save:args
  351364182882014
  sqrt of neg number
  empty stack
@@ -6862,7 +7138,8 @@ step 1 dc: exit=0
  1.7320
  3.1622
  sqrt of neg number
- 0
+ empty stack
+ save:args
  9.9498
  10.0000
  10.0498
@@ -6874,7 +7151,8 @@ step 1 dc: exit=0
  save:args
  .7071
  sqrt of neg number
- 0
+ empty stack
+ save:args
  351364182882014.4253
  sqrt of neg number
  empty stack
@@ -7070,7 +7348,8 @@ step 2 dc: exit=0
  1.732050807568877
  3.162277660168379
  sqrt of neg number
- 0
+ empty stack
+ save:args
  9.949874371066199
  10.000000000000000
  10.049875621120890
@@ -7082,7 +7361,8 @@ step 2 dc: exit=0
  save:args
  0.707106781186547
  sqrt of neg number
- 0
+ empty stack
+ save:args
  351364182882014.425311122238169
  sqrt of neg number
  empty stack
@@ -7113,14 +7393,10 @@ step 0 dc: exit=0
  8
  0
  index too big
- 141 is unimplemented
  index too big
- 141 is unimplemented
  8
  neg index
- 141 is unimplemented
  neg index
- 141 is unimplemented
  1.5
  text
  s
@@ -7149,7 +7425,7 @@ step 0 dc: exit=0
  2
  1
  0
- 4
+ 3
  5
  3
  2
@@ -7163,13 +7439,11 @@ step 0 dc: exit=0
  2
  0
  5
- 4
+ 3
  1
  2
  1
  0
- 2 is unimplemented
- 0 is unimplemented
  1
  2
  L?
@@ -7188,7 +7462,6 @@ step 1 dc: exit=0
  1
  1
  1
- 0 is unimplemented
  readstk?
  6
 step 2 dc: exit=0
@@ -7198,12 +7471,11 @@ step 3 dc: exit=0
  0000000000000000000000000000
  0
  divide by 0
- 0
- 0
+ b
+ c
  0
  divide by 0
- 0
- 0 is unimplemented
+ a
  176 is unimplemented
  46 is unimplemented
  100 is unimplemented
@@ -7213,7 +7485,6 @@ step 3 dc: exit=0
  hi
  !
  !
- 0 is unimplemented
 ~\x05\x05x\x01_\xff44 is unimplemented
  -- stderr
  sh: !: not found
@@ -7228,7 +7499,6 @@ step 4 dc: exit=0
  save: args
  stack empty
  readstk?
-\ 4 lines more, as the 1 above over and over
 step 5 dc: exit=0
  scale too big
  1

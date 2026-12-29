@@ -3,7 +3,7 @@ step 0 ed: exit=2
  8
  ?
  Illegal address count
-step 1 sh: exit=undefined
+step 1 sh: exit=0
  0000000  \0 002   8  \n   E   n   t   e   r       f   i   l   e       e
  0000020   n   c   r   y   p   t   i   o   n       k   e   y   :      \n
  0000040  \0 002   ?  \n  \0 032   t   h   a   t       c   o   m   m   a

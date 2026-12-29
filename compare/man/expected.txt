@@ -1,51 +1,51 @@
 == formatters
 host 0: exit=0
-step 1 man: exit=undefined
+step 1 man: exit=0
 ~Reformatting xx.1\x0d
 ~(nroff) -man\x0d
 ~.pl 4\x0d
 ~the entry\x0d
-step 2 man: exit=undefined
+step 2 man: exit=0
 ~Reformatting xx.1\x0d
 ~(troff) -man\x0d
 ~(eqn)\x0d
 ~.pl 4\x0d
 ~the entry\x0d
-step 3 man: exit=undefined
+step 3 man: exit=0
 ~Reformatting xx.1\x0d
 ~(nroff) -man\x0d
 ~(neqn)\x0d
 ~.pl 4\x0d
 ~the entry\x0d
-step 4 man: exit=undefined
+step 4 man: exit=0
 ~Reformatting xx.1\x0d
 ~(troff) -man\x0d
 ~.pl 4\x0d
 ~the entry\x0d
-step 5 man: exit=undefined
+step 5 man: exit=0
 ~Reformatting xx.1\x0d
 ~(nroff) -man -a -b -c -d -f -g -j\x0d
 ~.pl 4\x0d
 ~the entry\x0d
-step 6 man: exit=undefined
+step 6 man: exit=0
 ~Reformatting xx.1\x0d
 ~(nroff) -man -x\x0d
 ~.pl 4\x0d
 ~the entry\x0d
-step 7 sh: exit=undefined
-step 8 man: exit=undefined
+step 7 sh: exit=0
+step 8 man: exit=0
 ~Reformatting xx.1\x0d
 ~(nroff) -man\x0d
 ~(neqn)\x0d
 ~.pl 4\x0d
 ~the entry\x0d
-step 9 man: exit=undefined
+step 9 man: exit=0
 ~Reformatting xx.1\x0d
 ~(troff) -man -a -b\x0d
 ~(eqn)\x0d
 ~.pl 4\x0d
 ~the entry\x0d
-step 10 man: exit=undefined
+step 10 man: exit=0
 ~Reformatting xx.1\x0d
 ~(troff) -man -a -b\x0d
 ~.pl 4\x0d
@@ -62,7 +62,7 @@ file 755 /usr/bin/troff
  echo "(troff)" $*; cat
 file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
 == hard-copy (wega)
-step 0 man: exit=undefined
+step 0 man: exit=0
  
  
  
@@ -115,7 +115,7 @@ step 0 man: exit=undefined
  -- stderr
  Reformatting echo.1
 == hard-copy (zeus)
-step 0 man: exit=undefined
+step 0 man: exit=0
  
  
  
@@ -169,58 +169,61 @@ step 0 man: exit=undefined
  Reformatting echo.1
 == interrupt
 host 0: exit=0
-step 1 man: exit=undefined
+step 1 man: exit=0
 ~Reformatting xx.1\x0d
-step 2 ls: exit=undefined
+step 2 ls: exit=0
 --- the tree (layer) ---
 file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
 == make-directory
 host 0: exit=0
-step 1 rm: exit=undefined
-step 2 man: exit=undefined
+step 1 rm: exit=0
+step 2 man: exit=0
 ~Reformatting xx.1\x0d
 ~the entry\x0d
-step 3 sh: exit=undefined
+step 3 sh: exit=0
 ~drwxrwxrwx 2 bin      system  \x0d
 --- the tree (layer) ---
 file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
 == make-directory-fails
 host 0: exit=0
-step 1 rm: exit=undefined
-step 2 man: exit=undefined
+step 1 rm: exit=0
+step 2 man: exit=0
 ~mkdir: cannot make directory /tmp/man\x0d
 ~/tmp/man: No such file or directory\x0d
 ~Reformatting xx.1\x0d
 ~cat: cannot open /tmp/man/xx.1C\x0d
 --- the tree (layer) ---
 file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== name-too-long
+step 0 man: exit=1
+ Manual entry for abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz doesn't exist
 == no-directory
 host 0: exit=0
-step 1 man: exit=undefined
+step 1 man: exit=0
 ~Reformatting xx.1\x0d
 ~the entry\x0d
-step 2 man: exit=undefined
+step 2 man: exit=0
 ~Reformatting xx.1\x0d
 ~the entry\x0d
-step 3 man: exit=undefined
+step 3 man: exit=0
 ~Reformatting xx.1\x0d
 ~the entry\x0d
 --- the tree (layer) ---
 file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
 == no-manual
 host 0: exit=0
-step 1 man: exit=undefined
+step 1 man: exit=1
 ~man:  can't find manual entries\x0d
 host 2: exit=0
 == no-unlink
 host 0: exit=0
-step 1 man: exit=undefined
+step 1 man: exit=0
 ~Reformatting xx.1\x0d
 ~new entry\x0d
-step 2 man: exit=undefined
+step 2 man: exit=0
 ~Reformatting zz.3\x0d
 ~entry three\x0d
-step 3 man: exit=undefined
+step 3 man: exit=0
 ~Reformatting zz.3\x0d
 ~entry three\x0d
 host 4: exit=0
@@ -228,14 +231,14 @@ host 4: exit=0
 file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
 file 644 /usr/man/man3/zz.3 as L/usr/man/man3/zz.3 given
 == not-found
-step 0 man: exit=undefined
+step 0 man: exit=1
  Manual entry for nosuchentry doesn't exist
 == not-in-section
-step 0 man: exit=undefined
+step 0 man: exit=1
  Manual entry for ls doesn't exist in section 5
 == options-alone
-step 0 man: exit=undefined
- /usr/manman1/ls.1
+step 0 man: exit=1
+ /usr/man/man1/ls.1
  Manual entry for ls doesn't exist in section 2
  Manual entry for ls doesn't exist in section 3
  Manual entry for ls doesn't exist in section 4
@@ -243,17 +246,69 @@ step 0 man: exit=undefined
  Manual entry for ls doesn't exist in section 6
  Manual entry for ls doesn't exist in section 7
  Manual entry for ls doesn't exist in section M
-step 1 man: exit=undefined
-step 2 man: exit=undefined
+step 1 man: exit=0
+step 2 man: exit=0
+== options-eight (wega)
+host 0: exit=0
+step 1 man: exit=0
+ -- stderr
+ Reformatting xx.1
+step 2 man: exit=0
+ 
+ 
+ 
+ XX(1)                         WEGA                          XX(1)
+ 
+ 
+ 
+~N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E
+      xx - eight
+ 
+\ 52 lines more, as the 1 above over and over
+ 1                                                               1
+ 
+ 
+ 
+ -- stderr
+ Reformatting xx.1
+file 644 xx.1 as given
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as xx.1 given
+== options-eight (zeus)
+host 0: exit=0
+step 1 man: exit=0
+ -- stderr
+ Reformatting xx.1
+step 2 man: exit=0
+ 
+ 
+ 
+ XX(1)                         Zilog                         XX(1)
+ 
+ 
+ 
+~N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E
+      xx - eight
+ 
+\ 52 lines more, as the 1 above over and over
+ 1                                                               1
+ 
+ 
+ 
+ -- stderr
+ Reformatting xx.1
+file 644 xx.1 as given
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as xx.1 given
 == packed (wega)
 host 0: exit=0
-step 1 /usr/bin/pack: exit=undefined
+step 1 /usr/bin/pack: exit=0
 ~/usr/bin/pack: /usr/man/man1/zz.1: 42.5% Compression\x0d
 ~/usr/bin/pack: /usr/man/man1/yy.1C: 42.5% Compression\x0d
-step 2 man: exit=undefined
-~/usr/manman1/zz.1.z\x0d
-~/usr/manman1/yy.1C.z\x0d
-step 3 man: exit=undefined
+step 2 man: exit=0
+~/usr/man/man1/zz.1.z\x0d
+~/usr/man/man1/yy.1C.z\x0d
+step 3 man: exit=0
 ~Reformatting zz.1.z\x0d
 ~\x0d
 ~\x0d
@@ -599,13 +654,13 @@ file 644 /usr/man/man1/yy.1C.z
 file 644 /usr/man/man1/zz.1.z as /usr/man/man1/yy.1C.z
 == packed (zeus)
 host 0: exit=0
-step 1 /usr/bin/pack: exit=undefined
+step 1 /usr/bin/pack: exit=0
 ~/usr/bin/pack: /usr/man/man1/zz.1: 42.5% Compression\x0d
 ~/usr/bin/pack: /usr/man/man1/yy.1C: 42.5% Compression\x0d
-step 2 man: exit=undefined
-~/usr/manman1/zz.1.z\x0d
-~/usr/manman1/yy.1C.z\x0d
-step 3 man: exit=undefined
+step 2 man: exit=0
+~/usr/man/man1/zz.1.z\x0d
+~/usr/man/man1/yy.1C.z\x0d
+step 3 man: exit=0
 ~Reformatting zz.1.z\x0d
 ~\x0d
 ~\x0d
@@ -933,24 +988,24 @@ file 644 /usr/man/man1/yy.1C.z
 file 644 /usr/man/man1/zz.1.z as /usr/man/man1/yy.1C.z
 == packed-beside-plain
 host 0: exit=0
-step 1 man: exit=undefined
- /usr/manman1/zz.1
+step 1 man: exit=0
+ /usr/man/man1/zz.1
 --- the tree (layer) ---
 file 644 /usr/man/man1/zz.1 as L/usr/man/man1/zz.1 given
 file 644 /usr/man/man1/zz.1.z as L/usr/man/man1/zz.1.z given
 == page-states
 host 0: exit=0
-step 1 man: exit=undefined
+step 1 man: exit=0
 ~Reformatting xx.1\x0d
 ~new entry\x0d
-step 2 man: exit=undefined
+step 2 man: exit=0
 ~kept page of yy\x0d
-step 3 man: exit=undefined
+step 3 man: exit=0
 ~kept page of zz\x0d
-step 4 man: exit=undefined
+step 4 man: exit=0
 ~kept page of zz\x0d
 host 5: exit=0
-step 6 man: exit=undefined
+step 6 man: exit=0
 ~Reformatting zz.3\x0d
 ~entry three\x0d
 --- the tree (layer) ---
@@ -959,7 +1014,7 @@ file 644 /usr/man/man1/yy.1C as L/usr/man/man1/yy.1C given
 file 644 /usr/man/man3/zz.3 as L/usr/man/man3/zz.3 given
 == show (wega)
 host 0: exit=0
-step 1 man: exit=undefined
+step 1 man: exit=0
 ~Reformatting xx.1\x0d
 ~Cannot do ev_\x0d
 ~Cannot do ev_\x0d
@@ -1001,7 +1056,7 @@ step 1 man: exit=undefined
 ~\x0d
 ~<S>--More--(69%)--[Hit space to continue]<s>\x0d                                      \x0d
 \ no newline
-step 2 man: exit=undefined
+step 2 man: exit=0
 ~\x0d
 ~\x0d
 ~\x0d
@@ -1045,7 +1100,7 @@ step 2 man: exit=undefined
 ~5                                                               5\x0d
 ~\x0d
 \ 7 lines more, as the 1 above over and over
-step 3 man: exit=undefined
+step 3 man: exit=0
 ~\x0d
 ~\x0d
 ~\x0d
@@ -1089,9 +1144,9 @@ step 3 man: exit=undefined
 ~5                                                               5\x0d
 ~\x0d
 \ 7 lines more, as the 1 above over and over
-step 4 man: exit=undefined
-~/usr/manman1/xx.1\x0d
-step 5 man: exit=undefined
+step 4 man: exit=0
+~/usr/man/man1/xx.1\x0d
+step 5 man: exit=0
  <23,0>"/tmp/man/xx.1C" 65 lines, 715 characters <C>
  
  
@@ -1102,7 +1157,7 @@ file 644 kq as given
 file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
 == show (zeus)
 host 0: exit=0
-step 1 man: exit=undefined
+step 1 man: exit=0
 ~Reformatting xx.1\x0d
 ~Cannot do ev_\x0d
 ~Cannot do ev_\x0d
@@ -1144,7 +1199,7 @@ step 1 man: exit=undefined
 ~\x0d
 ~<S>--More--(69%)--[Hit space to continue]<s>\x0d                                      \x0d
 \ no newline
-step 2 man: exit=undefined
+step 2 man: exit=0
 ~\x0d
 ~\x0d
 ~\x0d
@@ -1188,7 +1243,7 @@ step 2 man: exit=undefined
 ~5                                                               5\x0d
 ~\x0d
 \ 7 lines more, as the 1 above over and over
-step 3 man: exit=undefined
+step 3 man: exit=0
 ~\x0d
 ~\x0d
 ~\x0d
@@ -1232,9 +1287,9 @@ step 3 man: exit=undefined
 ~5                                                               5\x0d
 ~\x0d
 \ 7 lines more, as the 1 above over and over
-step 4 man: exit=undefined
-~/usr/manman1/xx.1\x0d
-step 5 man: exit=undefined
+step 4 man: exit=0
+~/usr/man/man1/xx.1\x0d
+step 5 man: exit=0
  <23,0>"/tmp/man/xx.1C" 65 lines, 715 characters <C>
  
  
@@ -1244,19 +1299,19 @@ file 644 kq as given
 --- the tree (layer) ---
 file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
 == where
-step 0 man: exit=undefined
- /usr/manman1/ls.1
+step 0 man: exit=0
+ /usr/man/man1/ls.1
 == where-search-order
-step 0 man: exit=undefined
- /usr/manman1/chmod.1
- /usr/manman2/chmod.2
+step 0 man: exit=0
+ /usr/man/man1/chmod.1
+ /usr/man/man2/chmod.2
 == where-section
-step 0 man: exit=undefined
- /usr/manman2/read.2
+step 0 man: exit=0
+ /usr/man/man2/read.2
 == where-section-M
-step 0 man: exit=undefined
- /usr/manmanM/mount.M
+step 0 man: exit=0
+ /usr/man/manM/mount.M
 == where-two
-step 0 man: exit=undefined
- /usr/manman1/cat.1
- /usr/manman1/ls.1
+step 0 man: exit=0
+ /usr/man/man1/cat.1
+ /usr/man/man1/ls.1

@@ -3,11 +3,11 @@ static char sccsid[] = "@[$]misc.c\t2.4  05/26/84 15:55:51 - Zilog Inc";
 /*
  * misc.c: the active configuration file (openacf, closeacf), a destination "class:device" (parsedest, finddest),
  * abbreviations (abbrev), the scan of the request directory (findreq, countreq), a bad request file moved aside
- * (movebad), a sleep that an interrupt ends (qsleep). No source is known: written from the binary.
+ * (movebad). No source is known: written from the binary.
  */
 
 #include <signal.h>
-#include <setret.h>
+#include <errno.h>
 #include <sys/types.h>
 #include <sys/dir.h>
 #include "queuer.h"
@@ -18,7 +18,6 @@ int acffd = -1;
 
 char *strcpy(), *strcat();
 long lseek();
-int (*signal())();
 
 openacf()
 {
@@ -191,13 +190,14 @@ scan()
 	int dfd, fd;
 	struct direct dbuf;
 	long off;
-	int n, cnt, max;
+	int n, cnt, max, fcnt;
 	char path[130];
 
 	cnt = max = 0;
 	if ((dfd = open(REQDIR, 0)) == -1)
 		qlog(54, "cannot open request directory", FATAL);
-	strcpy(sdir, REQDIR);
+	if (sseq)
+		strcpy(sdir, REQDIR);
 	lseek(dfd, 0L, 0);
 	if ((n = read(dfd, &dbuf, sizeof(dbuf))) != sizeof(dbuf) && n != 0)
 		qlog(55, "error reading the request directory", FATAL);
@@ -205,27 +205,34 @@ scan()
 		if (dbuf.d_ino && dbuf.d_name[0] == 'R') {
 			strcpy(path, REQDIR);
 			strcat(path, dbuf.d_name);
-			strcpy(sname, dbuf.d_name);
+			if (sseq)
+				strcpy(sname, dbuf.d_name);
+			fcnt = cnt;
+			off = 0L;
 			if ((fd = open(path, 2)) == -1) {
-				qlog(56, "trying to open a req file", WARN);
-				movebad(dbuf.d_name, REQDIR);
-			}
-			lseek(fd, 0L, 0);
-			if (read(fd, &off, 4) != 4) {
+				if (errno != ENOENT) {	/* else printed in the meantime */
+					qlog(56, "trying to open a req file", WARN);
+					movebad(dbuf.d_name, REQDIR);
+				}
+			} else if (read(fd, &off, 4) != 4) {
 				qlog(57, "trouble reading first off_t in a reqfl", WARN);
 				movebad(dbuf.d_name, REQDIR);
+				off = 0L;
 			}
 			while (off) {
 				lseek(fd, off, 0);
 				if (read(fd, &srq, sizeof(srq)) != sizeof(srq)) {
 					qlog(58, "error while reading req in reqfl", WARN);
 					movebad(dbuf.d_name, REQDIR);
+					cnt = fcnt;	/* the file is no longer there */
+					break;
 				}
 				cnt++;
 				if (sseq) {
 					if (srq.rq_seq == sseq) {
 						*sfdp = fd;
 						*soffp = off;
+						close(dfd);
 						return (&srq);
 					}
 				}
@@ -233,13 +240,17 @@ scan()
 					max = srq.rq_seq;
 				off = srq.rq_next;
 			}
-			close(fd);
+			if (fd != -1)
+				close(fd);
 		}
 		if ((n = read(dfd, &dbuf, sizeof(dbuf))) != sizeof(dbuf) && n != 0)
 			qlog(59, "error reading the request directory", FATAL);
 	}
-	*scount = cnt;
-	*smax = max;
+	close(dfd);
+	if (sseq == 0) {
+		*scount = cnt;
+		*smax = max;
+	}
 	return (0);
 }
 
@@ -257,31 +268,4 @@ char *name, *dir;
 		qlog(131, "error linking out a bad file", WARN);
 	if (unlink(bad) == -1)
 		qlog(132, "error unlinking a bad file", WARN);
-}
-
-static ret_buf senv;
-
-qsleep(n)
-int n;
-{
-	int (*osig)();
-	int wakeup();
-
-	osig = 0;
-	if (n) {
-		alarm(1000);
-		if (setret(senv) == 0) {
-			osig = signal(SIGALRM, wakeup);
-			alarm(n);
-			pause();
-			alarm(0);
-		}
-		signal(SIGALRM, osig);
-	}
-}
-
-static
-wakeup()
-{
-	longret(senv, 1);
 }

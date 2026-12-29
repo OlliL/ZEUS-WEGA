@@ -3,6 +3,7 @@ static char sccsid[] = "@[$]sed1.c\t1.2  11/18/83 14:26:09 - Zilog Inc";
 #include "sed.h"
 #include <regexp.h>
 
+char	octal[5];
 char	*trans[040]  = {
 	"\\01",
 	"\\02",
@@ -360,7 +361,10 @@ union reptr	*ipc;
 						p2 = genbuf;
 					}
 				} else {
-					p3 = trans[*p1-1];
+					if(*p1 & 0200)
+						sprintf(p3 = octal, "\\%03o", *p1 & 0377);
+					else
+						p3 = trans[*p1-1];
 					while(*p2++ = *p3++)
 						if(p2 >= lcomend) {
 							*p2 = '\\';

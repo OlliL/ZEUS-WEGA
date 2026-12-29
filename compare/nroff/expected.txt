@@ -47,6 +47,25 @@ step 0 nroff: exit=0
  
  
 file 644 t.in as given
+== endless-names
+step 0 nroff: exit=64
+ before
+ 
+\ 64 lines more, as the 1 above over and over
+~\{AB*248}A<=
+ 
+\ 64 lines more, as the 1 above over and over
+ -- stderr
+ Word overflow.
+ Core limit reached.
+step 1 nroff: exit=64
+ before
+ 
+\ 64 lines more, as the 1 above over and over
+ -- stderr
+ Core limit reached.
+file 644 m as given
+file 644 s as given
 == env
 step 0 nroff: exit=0
       In  environment  one  the
@@ -227,9 +246,9 @@ step 0 nroff: exit=0
 file 644 t.in as given
 == name-long
 step 0 nroff: exit=0
- l dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+ l ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
  u u
- back ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddu
+ back ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
  a t.in
  u u
  b t.in
@@ -238,6 +257,17 @@ step 0 nroff: exit=0
 file 644 dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd as given
 file 644 t.in as given
 file 644 u as given
+== next-no-name
+step 0 nroff: exit=0
+ one three
+ 
+\ 64 lines more, as the 1 above over and over
+step 1 nroff: exit=0
+ one
+ 
+\ 64 lines more, as the 1 above over and over
+file 644 a as given
+file 644 b as given
 == nofile
 step 0 nroff: exit=2
  text
@@ -370,6 +400,14 @@ step 0 nroff: exit=0
  
 \ 17 lines more, as the 1 above over and over
 file 644 t.in as given
+== pipe-no-program
+step 0 nroff: exit=0
+ text
+ 
+\ 64 lines more, as the 1 above over and over
+ -- stderr
+ Cannot exec: /bin/nosuch
+file 644 t as given
 == shift
 step 0 nroff: exit=0
 ~a\x0eb\x0fz
@@ -381,7 +419,20 @@ step 1 nroff: exit=0
 \ 64 lines more, as the 1 above over and over
 file 644 t.in as given
 == so-deep
-step 0 nroff: exit=-11
+step 0 nroff: exit=0
+ s0 t.in
+ s1 s1
+ s2
+ s3
+ s4 s4
+ s5
+ back s4
+ s6 s6
+ back s3
+ back s2
+ back s1
+ 
+\ 54 lines more, as the 1 above over and over
 file 644 s1 as given
 file 644 s2 as given
 file 644 s3 as given
@@ -987,10 +1038,10 @@ file 644 inc.in as given
 file 644 t.in as given
 == x-limits
 step 0 nroff: exit=0
-~\{word*124}wo<=
-~\{x*498}<=
+~\{word*124}w<=
+~\{x*497}<=
 ~\{long line *67}long lin
-~\{y*498}<=
+~\{y*497}<=
  
 \ 7 lines more, as the 1 above over and over
  zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz

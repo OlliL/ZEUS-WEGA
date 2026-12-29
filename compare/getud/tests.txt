@@ -62,17 +62,16 @@ expect: output contains 'File NOSUCH Error C7'
 expect: file TEXT contains x
 
 == unable-to-create
-# man: "unable to open file": the file cannot be made under WEGA (here a directory of that name); src: the rest of the
-# first block is read, CAN, one byte read; then, after the file, one more byte is read: but the coupling software answers
-# the CAN with one ACK only (K.ACT.S SNDREC: WAITAK, CLOSE, SNDACK): getud waits for ever (a bug of getud, from the
-# sources and the model; the step ends by the TIMEOUT, its message is still in the buffer of stdio and is lost)
+# man: "unable to open file": the file cannot be made under WEGA (here a directory of that name): the first block is read, CAN, and the ACK of the coupling
+# software (issue #234)
 -- case
 machine: console
 machine: drive 0 disk.img
 host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && printf 'x\r' > t && python3 $WEGA_HOST/tools/udosfs.py put disk.img TEXT A 100 t
 host: mkdir TEXT
 step: getud TEXT
-expect: exit -999
+expect: exit 1
+expect: output contains 'unable to open file'
 
 == no-console
 # man: only on the system console
@@ -173,25 +172,24 @@ expect: output contains 'File x  Error 46'
 # are ignored. The read of /dev/ud is interruptible (src/wega/uts/dev/ud.c: UDPRI 45 > PZERO): a signal ends it with EINTR.
 
 == signal-int-waiting
-# src: the case unable-to-create, where getud waits for a byte that does not come; INT ends that read (EINTR): getud
-# ends as after the file, the message is printed, the exit status is the count of files not got (1)
+# src: getud waits in the open of a pipe nobody reads; INT ends that: getud ends as for a file it cannot make
 -- case
 machine: console
 machine: drive 0 disk.img
 host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && printf 'x\r' > t && python3 $WEGA_HOST/tools/udosfs.py put disk.img TEXT A 100 t
-host: mkdir TEXT
+host: mkfifo TEXT
 step: getud TEXT
 signal: INT after 2
 expect: output contains 'unable to open file'
 expect: exit 1
 
 == signal-term-ignored
-# src: TERM is ignored: getud goes on waiting (the step ends by its TIMEOUT)
+# src: TERM is ignored: getud goes on waiting in the open of a pipe nobody reads (the step ends by its TIMEOUT)
 -- case
 machine: console
 machine: drive 0 disk.img
 host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && printf 'x\r' > t && python3 $WEGA_HOST/tools/udosfs.py put disk.img TEXT A 100 t
-host: mkdir TEXT
+host: mkfifo TEXT
 step: getud TEXT
 signal: TERM after 2
 expect: exit -999

@@ -5,18 +5,18 @@ step 0 greek: exit=0
 step 0 greek: exit=1
  -T not implemented
 == not-there (zeus)
-step 0 greek: exit=1
- -- stderr
- /usr/bin/greek: hp: not found
-step 1 greek: exit=1
- -- stderr
- /usr/bin/greek: hp: not found
-step 2 greek: exit=1
- -- stderr
- /usr/bin/greek: 4014: not found
-step 3 greek: exit=1
- -- stderr
- /usr/bin/greek: 4014: not found
+step 0 greek: exit=0
+~plain \x0eA B +\x0f text\x0d
+~x\x1b&dBup\x1b&d@down\x0d
+step 1 greek: exit=0
+~plain \x0eA B +\x0f text\x0d
+~x\x1b&dBup\x1b&d@down\x0d
+step 2 greek: exit=0
+~\x1b\x0c\x1b;\x1d7l\x7f!^\x1d^\x1fplain\x1dn\x7f#L\x1f\x0eA\x1dl\x7f\\\x1fB\x1dn\x7f$K\x1fG\x0f\x1dl\x7f[\x1ftext\x1d`t!^\x1fx\x1doy"E\x1fup\x1datU\x1fdown\x1d ``!^\x1f\x1b;\x1f
+\ no newline
+step 3 greek: exit=0
+~\x1b\x0c\x1b;\x1d7l\x7f!^\x1d^\x1fplain\x1dn\x7f#L\x1f\x0eA\x1dl\x7f\\\x1fB\x1dn\x7f$K\x1fG\x0f\x1dl\x7f[\x1ftext\x1d`t!^\x1fx\x1doy"E\x1fup\x1datU\x1fdown\x1d ``!^\x1f\x1b;\x1f
+\ no newline
 file 644 g as given
 == terminals (zeus)
 step 0 sh: exit=0
@@ -83,7 +83,7 @@ step 0 sh: exit=0
  0000100   x   t  \r  \n   x 033   D 033   D 033   U   u   p 033   U   d
  0000120   o   w   n  \r  \n 033   4  \0
  0000127
-step 1 sh: exit=undefined
+step 1 sh: exit=0
  0000000   p   l   a   i   n     033   3  \b   c           (  \b 033   4
  0000020         033   3   B  \b  \b  \n  \n   |         033  \n 033  \n
  0000040 033   4         033   3  \b  \b   |         033  \n 033  \n 033

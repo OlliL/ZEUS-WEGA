@@ -12,7 +12,7 @@ static char sccsid[] = "@[$]objdu.c	1.3  11/18/83 13:50:51 - Zilog Inc";
 int	rflag, hflag, z8, rmode;
 extern int swap_flg;
 extern int optind;
-extern int end;
+char	*malloc();
 
 main(argc, argv)
 int argc;
@@ -22,8 +22,7 @@ char *argv[];
 	struct s_exec hdr;
 	struct segt *sp;
 	int magic;
-	int nseg;
-	unsigned off1, off2;
+	int nseg, sep;
 	int c;
 	char *usage;
 	unsigned i;
@@ -66,7 +65,7 @@ char *argv[];
 		exit(6);
 	}
 	if (swap_flg)
-		swab(&hdr, &hdr, 22);
+		swab(&hdr.s_imsize, &hdr.s_imsize, 22);
 	printf("File %s\nImage size:\t%ld\nBss size:\t%ld\n", argv[optind], hdr.s_imsize, hdr.s_bss);
 	printf("Entry point:\t0x%lx\n", hdr.s_entry);
 	if (rflag && (hdr.s_flag & SF_STRIP)) {
@@ -79,10 +78,12 @@ char *argv[];
 		printf("Invalid segment table\n");
 		exit(7);
 	}
-	sp = (struct segt *)((end + 1) & ~1);
-	sbrk(hdr.s_segt);
+	if ((sp = (struct segt *)malloc(hdr.s_segt)) == NULL) {
+		printf("Out of memory\n");
+		exit(8);
+	}
 	if (fread(sp, 1, hdr.s_segt, fp) != hdr.s_segt) {
-		printf("Unable to read segment table");
+		printf("Unable to read segment table\n");
 		exit(8);
 	}
 	for (i = 0; i < nseg; i++) {
@@ -92,42 +93,39 @@ char *argv[];
 		printf("Bss size:\t%u\n", sp[i].sg_bss);
 		if (hflag)
 			continue;
-		if (magic != N_MAGIC3 && magic != S_MAGIC3 && magic != X_MAGIC3) {
-			printf("Text+Data......\n");
-			if (!z8) {
-				dump(fp, sp[i].sg_code, off1 = sp[i].sg_atr & SG_OCODE ? sp[i].sg_coff << 8 : 0);
-				dump(fp, sp[i].sg_data, off2 = sp[i].sg_atr & SG_ODATA ? sp[i].sg_doff << 8 : off1 + sp[i].sg_code);
-			} else {
-				dump(fp, hdr.s_codesz, off1 = sp[i].sg_atr & SG_OCODE ? sp[i].sg_coff << 8 : 0);
-				dump(fp, (unsigned)hdr.s_imsize - hdr.s_codesz, off2 = sp[i].sg_atr & SG_ODATA ? sp[i].sg_doff << 8 : off1 + sp[i].sg_code);
-			}
-		} else {
-			if (!z8) {
-				printf("Text......\n");
-				dump(fp, sp[i].sg_code, off1 = sp[i].sg_atr & SG_OCODE ? sp[i].sg_coff << 8 : 0);
-				printf("Data......\n");
-				dump(fp, sp[i].sg_data, off2 = sp[i].sg_atr & SG_ODATA ? sp[i].sg_doff << 8 : 0);
-			} else {
-				printf("Text......\n");
-				dump(fp, hdr.s_codesz, off1 = sp[i].sg_atr & SG_OCODE ? sp[i].sg_coff << 8 : 0);
-				printf("Data......\n");
-				dump(fp, (unsigned)hdr.s_imsize - hdr.s_codesz, off2 = sp[i].sg_atr & SG_ODATA ? sp[i].sg_doff << 8 : 0);
-			}
-		}
+		sep = magic == N_MAGIC3 || magic == S_MAGIC3 || magic == X_MAGIC3;
+		printf(sep ? "Text......\n" : "Text+Data......\n");
+		dumpseg(fp, &hdr, &sp[i], sep);
 	}
 	if (rflag && !hflag) {
 		printf("Relocation bits......\n");
 		rmode = 1;
-		for (i = 0; i < nseg; i++) {
-			if (!z8) {
-				dump(fp, sp[i].sg_code, off1);
-				dump(fp, sp[i].sg_data, off2);
-			} else {
-				dump(fp, hdr.s_codesz, off1);
-				dump(fp, (unsigned)hdr.s_imsize - hdr.s_codesz, off2);
-			}
-		}
+		for (i = 0; i < nseg; i++)
+			dumpseg(fp, &hdr, &sp[i], sep);
 	}
+	exit(0);
+}
+
+/* text and data of a segment, each from its own address; sep: separate instructions and data */
+dumpseg(fp, hp, sp, sep)
+FILE *fp;
+struct s_exec *hp;
+register struct segt *sp;
+int sep;
+{
+	unsigned code, data, off;
+
+	code = z8 ? hp->s_codesz : sp->sg_code;
+	data = z8 ? (unsigned)hp->s_imsize - hp->s_codesz : sp->sg_data;
+	off = sp->sg_atr & SG_OCODE ? sp->sg_coff << 8 : 0;
+	dump(fp, code, off);
+	if (sep) {
+		if (rmode == 0)
+			printf("Data......\n");
+		off = 0;
+	} else
+		off += sp->sg_code;
+	dump(fp, data, sp->sg_atr & SG_ODATA ? sp->sg_doff << 8 : off);
 }
 
 int	w;

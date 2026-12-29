@@ -30,14 +30,15 @@ char **argv;
 
 	if (argc < 2)
 		fatal("Usage: icpcntrl icp# [-start [proto:ports] -stop [proto:ports] ]");
-	for (p = argv[1]; *p; p++)
+	for (p = argv[1]; *p; p++) {
 		if (isdigit(*p))
 			icpno = icpno * 10 + *p - '0';
 		else
 			fatal("`%s' Invalid icp number", argv[1]);
-	if (icpno < 0 || icpno > ICP_CMAX)
-		fatal("Invalid icp number: `%d'", icpno);
-	dev[8] = argv[1][0];
+		if (icpno >= ICP_CMAX)
+			fatal("Invalid icp number: `%s'", argv[1]);
+	}
+	dev[8] = icpno + '0';
 	if ((fd = open(dev, 2)) == -1)
 		fatal("Cannot open icp %d (error %d)", icpno, errno);
 	if (ioctl(fd, QUERY, &query) == -1)
@@ -127,7 +128,7 @@ char **av;
 		name = strtok(av[i], ":");
 		id = protoid(name);
 		s = strtok(0, "");
-		if ((ports = getports(s)) == 0)
+		if (s == 0 || (ports = getports(s)) == 0)
 			fatal("Usage: icpcntrl icp# [-start [proto:ports] -stop [proto:ports] ]");
 		for (j = 0; j < ICP_PMAX; j++) {
 			on = ports >> j;
@@ -157,7 +158,7 @@ char *list;
 	buf = calloc(1, strlen(list) + 1);
 	strcpy(buf, list);
 	p = strtok(list, "-,");
-	while (1) {
+	while (p) {
 		if (buf[strlen(p) + (p - list)] == '-') {
 			lo = atoi(p);
 			range = 1;

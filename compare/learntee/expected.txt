@@ -5,13 +5,14 @@ step 0 /usr/lib/learn/tee: exit=undefined
  $ $ pwd
  no newline at the end
 step 1 od: exit=undefined
- 0000000  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0
- *
- 0000045
+ 0000000   l   s  \n   a  \n   p   w   d  \n   n   o       n   e   w   l
+ 0000020   i   n   e       a   t       t   h   e       e   n   d  \n  \0
+ 0000037
 file 644 .ocopy
- 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
- *
- 000020  0000 0000 00                             .....
+ ls
+ a
+ pwd
+ no newline at the end
 file 644 in as given
 == count (zeus)
 step 0 /usr/lib/learn/ftuser/count: exit=undefined
@@ -101,8 +102,5 @@ host 0: exit=0
 step 1 /usr/lib/learn/tee: exit=undefined
 ~\{x*500}
 file 644 .ocopy
- 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
- *
- 0001f0  0000 0000 00                             .....
-file 644 in
 ~\{x*500}
+file 644 in as .ocopy

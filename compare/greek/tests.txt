@@ -11,7 +11,7 @@ step: sh -c 'TERM=450 greek < g | od -c'
 expect: output contains 'p   l   a   i   n'
 
 == not-there
-# src: hp and 4014 are called, but ZEUS does not have them (issue #639)
+# hp and 4014 are called (issue #639)
 -- g
 plain \016A B G\017 text
 x\0338up\0339down
@@ -22,6 +22,7 @@ step: greek -T2645
 stdin: g
 step: greek -Ttek
 stdin: g
+expect: exit 0
 step: greek -T4014
 stdin: g
 

@@ -22,28 +22,36 @@ main(argc, argv) char **argv; {
 	else
 		while (--argc > 0) {
 			if ((fin = fopen(*++argv, "r")) == NULL) {
-				printf("Can't open %s\n", *argv);
+				fprintf(stderr, "Can't open %s\n", *argv);
 				exit(1);
 			}
 			printf("%s:\n", *argv);
 			check(fin);
 			fclose(fin);
 		}
+	exit(0);
 }
 
 check(f)
 FILE	*f;
 {
+	register int c;
 	int start, line, eq, ndel, totdel;
 	char in[600], *p;
 
 	start = eq = line = ndel = totdel = 0;
-	while (fgets(in, 600, f) != NULL) {
+	while ((c = getc(f)) != EOF) {
 		line++;
 		ndel = 0;
-		for (p = in; *p; p++)
-			if (*p == delim)
+		for (p = in; c != EOF; c = getc(f)) {	/* a line of any length */
+			if (c == (delim & 0377) && c)
 				ndel++;
+			if (p < &in[599])
+				*p++ = c;
+			if (c == '\n')
+				break;
+		}
+		*p = 0;
 		if (*in=='.' && *(in+1)=='E' && *(in+2)=='Q') {
 			if (eq++)
 				printf("   Spurious EQ, line %d\n", line);

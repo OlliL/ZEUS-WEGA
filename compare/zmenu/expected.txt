@@ -202,6 +202,15 @@ step 0 zmenu: exit=0
 file 644 .menu as given
 file 644 .menu.hlp as given
 file 644 in as given
+== input-ends
+step 0 sh: exit=0
+ 
+ Left                       Centre                     Day Mon dd.     (hh:mm)Row                        Two                        [.menu         ] Port: ??.
+                         0. Exit
+ 
+ 
+                            Please make a selection:  status 0
+file 644 .menu as given
 == invalid
 step 0 zmenu: exit=0
  
@@ -510,7 +519,7 @@ step 1 zmenu: exit=0
 \ no newline
 step 2 zmenu: exit=1
  -- stderr
-~\x0dzmenu: can't access menu home directory fehlt.
+ zmenu: can't access menu home directory fehlt.
 d 755 d
 file 644 .menu as given
 file 644 in as given

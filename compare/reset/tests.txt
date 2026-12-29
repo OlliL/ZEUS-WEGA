@@ -48,8 +48,9 @@ step: /bin/stty -g
 # ---- what the source has besides (src) ---------------------------------------------------------------------------
 
 == no-tty
-# src: fd 2 no terminal: the ioctls fail, nothing is said (main returns without exit)
+# src: fd 2 is no terminal: the message, exit 1
 -- case
 machine: use none
 step: reset
-expect: output is ''
+expect: output is '-- stderr\nreset: Not a typewriter\n'
+expect: exit 1

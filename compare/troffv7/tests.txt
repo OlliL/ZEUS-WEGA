@@ -2249,3 +2249,31 @@ step: troffv7 -t hw.in
 step: troffv7 -t fc.in
 step: troffv7 -t di.in
 
+== endless-names
+# src: two strings that name each other, a macro that calls itself: the memory ends, the message says so, the text up to it is
+# printed (issue #500)
+-- s
+.ds a A\\*b
+.ds b B\\*a
+before \*a
+-- m
+before
+.de R
+.R
+..
+.R
+-- case
+step: troffv7 -a s
+expect: output contains 'Core limit reached'
+step: troffv7 -a m
+expect: output contains 'Core limit reached'
+expect: exit 64
+
+== pipe-no-program
+# src: .pi of a program that is not there: one message, the text goes to the standard output (issue #521)
+-- t
+.pi /bin/nosuch
+text
+-- case
+step: troffv7 -a t
+expect: output contains 'text'

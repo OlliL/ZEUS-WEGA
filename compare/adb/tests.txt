@@ -961,3 +961,30 @@ step: adb insns.o -
 stdin: t.in
 -- t.in
 0,1010?i
+
+== externals-many
+# $e with more names than one part of the symbol table holds: each name once, also when the data are read from the same file;
+# a name without a value (bss without a core file) gets a ? (issue #520); a name of more than 127 characters (issue #11)
+-- case
+host: python3 -c "open('m.c','w').write(''.join('int v%03d = %d;\n' % (i, i) for i in range(120)) + 'main() { return 0; }\n')"
+step: /bin/cc -o m m.c
+host: rm -f m.c m.o; printf '/m 0 1000 0\n$e\n' > t.in; python3 -c "open('u.in','w').write('a'*140 + '=x\nmain=x\n')"
+step: adb m m
+stdin: t.in
+expect: output contains '_v119'
+step: adb m m
+stdin: u.in
+host: rm -f m
+
+== externals-segmented
+# $e lists the data of a segmented program too
+-- m.c
+int aa = 5; int bb = 6;
+main() { return aa + bb; }
+-- case
+step: /bin/scc -o m m.c
+host: rm -f m.o; printf '$e\n' > t.in
+step: adb m m
+stdin: t.in
+expect: output contains '_aa'
+host: rm -f m

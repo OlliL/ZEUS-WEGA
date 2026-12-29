@@ -335,7 +335,7 @@ file 644 peer as given
 file 644 peer.log
  == call 1
  \n
- g\006\006\030logout\n
+ g\006\006\030\006logout\n
  logout\n
 --- the tree (layer) ---
 file 644 /usr/spool/uucp/remotelines
@@ -469,6 +469,28 @@ d 755 two/root/tmp
 --- the tree (layer) ---
 file 644 /usr/spool/uucp/remotelines
  WEGA_A /dev/tty2 9600
+== second-device
+host 0: exit=0
+host 1: exit=0
+step 2 remote: exit=0
+~ready\x0d
+~\x0d
+ $ 
+\ no newline
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ \n
+ glogout\n
+ logout\n
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LCK..tty2
+ hans
+ tty5
+file 644 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty2 9600
+ other /dev/tty4 9600
+ WEGA_A /dev/tty3 9600
 == send
 host 0: exit=0
 host 1: exit=0

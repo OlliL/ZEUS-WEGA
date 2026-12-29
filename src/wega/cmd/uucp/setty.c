@@ -51,7 +51,7 @@ char **argv;
 				line[5] = 'k';
 				line[17] = '1';
 				ok = atoi(&line[24]);
-				line[24] = '!';
+				strcpy(&line[24], "!\n");
 			}
 			fputs(line, fo);
 		}
@@ -87,20 +87,23 @@ char **argv;
 		mv();
 		exit(ok);
 	} else {
+		ok = 0;
 		fi = fopen(inittab, "r");
 		fo = fopen(inittmp, "w+");
 		while ((s = fgets(line, 300, fi)) != NULL) {
 			if (strncmp(&line[6], argv[1], 4) == 0) {
-				sprintf(buf, "c:/etc/UGETTY %s %s\n", argv[1], argv[2]);
-				strcpy(&line[5], buf);
-				line[26] = '\0';
+				sprintf(&line[5], "c:/etc/UGETTY %.14s %.14s\n", argv[1], argv[2]);
+				ok = 1;
 			}
 			fputs(line, fo);
 		}
 		fclose(fi);
 		fclose(fo);
 		mv();
-		chmod(buf, 0622);
+		if (ok) {
+			sprintf(buf, "/dev/%.14s", argv[1]);
+			chmod(buf, 0622);
+		}
 		if (fork() == 0) {
 			execl("/etc/init", "init", "2", 0);
 			exit(100);

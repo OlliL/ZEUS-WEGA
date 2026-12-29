@@ -1179,7 +1179,7 @@ host 0: exit=0
 step 1 datem: exit=0
  Last known date and time: Wed Oct 26 03:06:40 1983
  
- Enter Date (MM/DD/YY or <cr>): Enter Time (HH:MM): 10261030 0
+ Enter Date (MM/DD/YY or <cr>): Enter Time (HH:MM): 1026103083
 file 644 in as given
 --- the tree (layer) ---
 file 755 /bin/date
@@ -1226,7 +1226,7 @@ host 0: exit=0
 step 1 datem: exit=0
  Last known date and time: Wed Oct 26 00:06:40 1983
  
- Enter Date (MM/DD/YY or <cr>): Enter Time (HH:MM): 10261030 0
+ Enter Date (MM/DD/YY or <cr>): Enter Time (HH:MM): 1026103083
 file 644 in as given
 --- the tree (layer) ---
 file 755 /bin/date

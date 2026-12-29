@@ -23,6 +23,8 @@ main(argc, argv) int argc; char *argv[]; {
 		argc--;
 		argv++;
 		if (argv[0][0] == '-' && argv[0][1] == 'f') {
+			if (argc <= 1)
+				error(FATAL, "no file name behind -f");
 			yyin = fopen(argv[1], "r");
 			if (yyin == NULL)
 				error(FATAL, "can't open %s", argv[1]);

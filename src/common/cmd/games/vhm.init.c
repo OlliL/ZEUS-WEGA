@@ -76,9 +76,9 @@ help()
 	}
 	wrefresh(win2);
 	noecho();
-	c = wgetch(win2);
+	c = readch(win2);
 	while (c != '\n' && c != '\r')
-		c = wgetch(win2);
+		c = readch(win2);
 	echo();
 	werase(win2);
 	wrefresh(win2);
@@ -192,7 +192,7 @@ params()
 
 getparams()
 {
-	register unsigned n, j, i;
+	register unsigned n, i;
 	int col;
 
 	do {
@@ -206,8 +206,7 @@ getparams()
 		col = strlen(sizetext[1]) + 1;
 		n = getreply(win2, 2, col);
 		if (n)
-			for (j = 0, wordlen = 0; j < n; j++)
-				wordlen = wordlen * 10 + (ans[j] - '0');
+			wordlen = number(n);
 	} while (wordlen < 3 || wordlen > 15);
 	toguess = wordlen;
 	do {
@@ -221,8 +220,7 @@ getparams()
 		col = strlen(maxtext[1]) + 1;
 		n = getreply(win2, 2, col);
 		if (n)
-			for (j = 0, maxwrong = 0; j < n; j++)
-				maxwrong = maxwrong * 10 + (ans[j] - '0');
+			maxwrong = number(n);
 	} while (maxwrong < 1 || maxwrong > 11);
 	werase(win2);
 	wrefresh(win2);

@@ -77,9 +77,8 @@ long	time ();
 
 unsigned	sleep ();
 
-extern	long	timezone;
 
-struct	tm	*gmtime ();
+struct	tm	*localtime ();
 struct	termio	arg;
 struct	passwd	*getpwuid ();
 
@@ -87,7 +86,7 @@ struct {
 	long	l_on;
 	long	l_off;
 	short	l_uid;
-	char	l_spd[4];
+	char	l_spd[5];		/* closed by a 0 */
 } ct;
 
 ret_buf	env;
@@ -293,11 +292,9 @@ disc:
 	if (access (log, 0) >= 0 && (Log = fopen (log, "a")) != NULL) {
 		fprintf (Log, "%-8s ", getpwuid ((int) ct.l_uid)->pw_name);
 		fprintf (Log, "(%4s)  ", ct.l_spd);
-		ct.l_on -= timezone;
-		(aptr = asctime (gmtime (&ct.l_on)))[19] = '\0';
+		(aptr = asctime (localtime (&ct.l_on)))[19] = '\0';
 		fprintf (Log, "%s  ", aptr);
-		ct.l_off -= timezone;
-		(aptr = asctime (gmtime (&ct.l_off)))[19] = '\0';
+		(aptr = asctime (localtime (&ct.l_off)))[19] = '\0';
 		fprintf (Log, "%s  %s\n", aptr, num);
 		IGN fclose (Log);
 	}

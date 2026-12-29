@@ -24,10 +24,26 @@ step 0 sh: exit=0
  0000060   0       K 200   d       e   n   d  \n
  0000072
 file 644 t.in as given
+== last-bold (wega)
+host 0: exit=0
+step 1 sh: exit=0
+~x \x1bG\x80a\x1bH\x80
+\ no newline
+step 2 sh: exit=0
+~y\xffz \x1b-1\x80u\x1b-0\x80
+\ no newline
+step 3 sh: exit=0
+~\x1bG\x80b\x1bH\x80
+file 644 a
+~x a\x08a\x08a\x08a\x08a
+\ no newline
+file 644 b
+ 000000  79ff 7a20 5f08 75                        y.z _.u
+file 644 c
+~b\x08b\x08b\x08b\x08b
 == option-zero (wega)
 step 0 sh: exit=0
- bad option 0
-  status 1
+  status 0
 == plain (wega)
 step 0 sh: exit=0
  0000000   f   i   r   s   t       l   i   n   e  \n   s   e   c   o   n
@@ -43,9 +59,9 @@ step 0 sh: exit=0
 file 644 t.in as given
 == usage (wega)
 step 0 sh: exit=0
- Usage: filter[ -n]
-        with 'n' = 1 or 2
-        default: K6313/14
+ Usage: dfilter[ -n]
+        with 'n' = 0, 1 or 2
+        n = 0  : K6313/14 (default)
         n = 1  : K6311/12
         n = 2  : as desired
   status 1

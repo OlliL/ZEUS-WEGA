@@ -259,6 +259,8 @@ for (j = 1; j < argc; j++) {
 
 /*		SET CNT(LINE CTR) = STARTCNT	*/
 
+	if (width >= sizeof(nbuf))
+		width = sizeof(nbuf) - 1;
 	cnt=startcnt;
 
 /*		SET THE DEFAULT BODY TYPE TO NUMBER ALL LINES		*/
@@ -335,7 +337,7 @@ for (j = 1; j < argc; j++) {
 				break;
 			case 'b':
 				circf = bsave;
-				if (step(p,bexpbuf)) {
+				if (match(p,bexpbuf)) {
 					pnum(cnt);
 					cnt+=increment;
 				}
@@ -345,7 +347,7 @@ for (j = 1; j < argc; j++) {
 				break;
 			case 'h':
 				circf = hsave;
-				if (step(p,hexpbuf)) {
+				if (match(p,hexpbuf)) {
 					pnum(cnt);
 					cnt+=increment;
 				}
@@ -355,7 +357,7 @@ for (j = 1; j < argc; j++) {
 				break;
 			case 'f':
 				circf = fsave;
-				if (step(p,fexpbuf)) {
+				if (match(p,fexpbuf)) {
 					pnum(cnt);
 					cnt+=increment;
 				}
@@ -367,6 +369,26 @@ for (j = 1; j < argc; j++) {
 		fprintf(optr,"%s%s", sep,line);
 	}
 	}
+	exit(0);
+}
+
+/*		THE LINE WITHOUT ITS NEWLINE, FOR A $ AT THE END	*/
+
+match(p,exp)
+char *p, *exp;
+{
+	register char *e;
+	int r;
+
+	for (e = p; *e; e++)
+		;
+	if (e > p && e[-1] == '\n') {
+		*--e = '\0';
+		r = step(p,exp);
+		*e = '\n';
+	}
+	else r = step(p,exp);
+	return(r);
 }
 
 /*		REGEXP ERR ROUTINE		*/

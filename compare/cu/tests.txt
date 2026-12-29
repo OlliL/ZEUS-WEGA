@@ -12,10 +12,10 @@ expect: output contains 'usage: cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e
 expect: exit 1
 
 == bad-telno
-# src: a character that is not in legal[]; display takes the '%' of msg[20] for a format (quirk: '' in place of '%')
+# src: a character that is not in legal[] (issue #395)
 -- case
 step: cu 12x34
-expect: output contains "Only digits, '&', '', ' '(space) or '-'s in telno"
+expect: output contains "Only digits, '&', '%', ' '(space) or '-'s in telno"
 expect: exit 1
 
 == dir-no-line
@@ -132,11 +132,11 @@ expect: output contains "Connected"
 expect: output contains "Disconnected"
 
 == dial
-# man: cu TELNO: the number, ended with a carriage return (3.6: <). src find_dev: the dialer is the line itself, not the third word of L-devices (quirk)
+# man: cu TELNO: the number goes to the dialer, the third word of L-devices, ended with a carriage return; the line gets its carrier (issue #394)
 -- acu
-expect \r
--- peer
 expect 4711\r
+-- peer
+wait 2
 send \r\nlogin:\s
 -- case
 machine: console tty
@@ -146,7 +146,7 @@ machine: line tty3 acu
 host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp; echo 'ACU tty2 tty3 300' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
 step: cu 4711
 operator: at 'login: ' type '~.\r'
-expect: file peer.log contains "4711"
+expect: file acu.log contains "4711"
 
 == escapes
 # the escapes: one that is none, ~~, a break (~%b, ~%break), ~%nostop, a command that is none, wrong numbers of arguments, a file that is not there;
@@ -203,7 +203,7 @@ operator: at 'bye ' type '~..\r'
 expect: file peer.log contains "to the line"
 
 == take
-# ~%take from to: the commands for the other side, the diversion ~>:file ... ~>; ~>>:file adds to one (~>>file: the first character of the name is lost); a file that cannot be made; a lone ~>x line
+# ~%take from to: the commands for the other side, the diversion ~>:file ... ~>; ~>>:file adds to one (~>>file without the colon too, issue #398); a file that cannot be made; a lone ~>x line
 -- peer
 send \r\nlogin:\s
 expect mesg y
@@ -226,7 +226,7 @@ operator: at 'bye ' type '~.\r'
 expect: output contains '2 lines/'
 expect: output contains "Can't divert no/dir"
 expect: file to contains "line three"
-expect: file ew contains "x"
+expect: file new contains "x"
 
 == take-long
 # a line of more than 512 characters in a diversion
@@ -519,20 +519,20 @@ step: cu -l tty2 dir
 expect: output contains 'Device "tty2" not available'
 
 == acu-of-list
-# -a with an ACU line of the list; -a with a direct line
+# -a with the dialer of an ACU line of the list; -a with a direct line
 -- peer
-expect 12\r
+wait 2
 send \r\nlogin:\s
 
 -- acu
-expect \r
+expect 12\r
 -- case
 machine: console tty
 machine: user 0 0
 machine: line tty2 peer modem
 machine: line tty3 acu
 host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\nACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
-step: cu -a tty2 -d 12
+step: cu -a tty3 -d 12
 operator: at 'login: ' type '~.\r'
 expect: output contains 'dialing 12'
 
@@ -567,3 +567,30 @@ operator: at '~%put from' type '\177'
 operator: at 'bytes' type 'z\r'
 operator: at 'bye ' type '~.\r'
 expect: output contains 'file transmission interrupted'
+
+== dial-on-line
+# a modem that dials on its line: the line is named twice in L-devices (issue #396: the dialer is opened without waiting for the carrier)
+-- peer
+expect 4711\r
+send \r\nlogin:\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer modem
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp; echo 'ACU tty2 tty2 300' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu 4711
+operator: at 'login: ' type '~.\r'
+expect: file peer.log contains "4711"
+
+== input-ends
+# src transmit: the end of the input ends cu (issue #397)
+-- peer
+send \r\nlogin:\s
+-- case
+machine: console
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+stdin: /dev/null
+expect: output contains 'Disconnected'

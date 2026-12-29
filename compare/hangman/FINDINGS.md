@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| setup | 0x00a6 | tvec[2] is behind the array: issue #689. |
+| setup | 0x00a6 | tvec[2] is behind the array: issue #689. Mended in 3.3. |
 | frand | 0x00fe | ccv0p loses the double result; the instruction that hands it on in rq4 is put in by sed (Makefile). |
 
 ## Not reached by the corpus

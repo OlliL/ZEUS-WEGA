@@ -1,8 +1,6 @@
 == clean (zeus)
 host 0: exit=0
 step 1 uustat: exit=0
- 0001 root other 599990000 599990100 2048
- 
 step 2 sh: exit=0
  other 599999000 2
  third 599000000 0
@@ -45,8 +43,6 @@ file 644 /usr/work/f as L/usr/work/f given
 == debug (zeus)
 host 0: exit=0
 step 1 uustat: exit=0
- 0001 root other 599990000 599990100 2048
- 
  -- stderr
  enter clean mode, ca: 1
   Enter us_open, file: /usr/lib/uucp/R_stat
@@ -301,6 +297,7 @@ step 3 uustat: exit=0
  0004	root	third	09/11-18:53	09/11-18:53	511
 step 4 uustat: exit=0
 step 5 uustat: exit=0
+ 0002	hans	other	01/04-07:53	01/04-10:40	1024
 step 6 uustat: exit=0
  0004	root	third	09/11-18:53	09/11-18:53
  COPY FAIL

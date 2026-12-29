@@ -24,7 +24,7 @@ char **argv;
 
 	alg = 0;
 	i = 1;
-	if(argv[1][0]=='-' && argv[1][1]=='r') {
+	if(argc > 1 && argv[1][0]=='-' && argv[1][1]=='r') {
 		alg = 1;
 		i = 2;
 	}
@@ -59,7 +59,7 @@ char **argv;
 		}
 		if(ferror(f)) {
 			errflg++;
-			(void) fprintf(stderr, "sum: read error on %s\n", argc>1?argv[i]:"-");
+			(void) fprintf(stderr, "sum: read error on %s\n", i<argc?argv[i]:"-");
 		}
 		if (alg == 1)
 			(void) printf("%05u%6ld", sum, (nbytes+BUFSIZ-1)/BUFSIZ);
@@ -67,7 +67,7 @@ char **argv;
 			tempa.lg = (suma.hl.lo & WDMSK) + (suma.hl.hi & WDMSK);
 			(void) printf("%u %ld", (unsigned)(tempa.hl.hi+tempa.hl.lo), (nbytes+BUFSIZ-1)/BUFSIZ);
 		}
-		if(argc > 1)
+		if(i < argc)
 			(void) printf(" %s", argv[i]);
 		(void) printf("\n");
 		(void) fclose(f);

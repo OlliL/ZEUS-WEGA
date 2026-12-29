@@ -1,5 +1,5 @@
 == delay (zeus)
-step 0 sh: exit=undefined
+step 0 sh: exit=0
  0000000 033   *
  0000002
 file 644 t

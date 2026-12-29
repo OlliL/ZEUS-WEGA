@@ -641,6 +641,30 @@ step 0 adventure: exit=0
  You are obviously a rank amateur.  Better luck next time.
  To achieve the next higher rating, you need 4 more points.
 file 644 in as given
+== input-ends (zeus)
+step 0 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+step 1 adventure: exit=0
+ 
+ Welcome to adventure!!  Would you like instructions?
+ 
+ You are standing at the end of a road before a small brick building.
+ Around you is a forest.  A small stream flows out of the building and
+ down a gully.
+ 
+ You are inside a building, a well house for a large spring.
+ 
+ There are some keys on the ground here.
+ 
+ There is a shiny brass lamp nearby.
+ 
+ There is food here.
+ 
+ There is a bottle of water here.
+ 
+file 644 in as given
 == interrupt (zeus)
 step 0 adventure: exit=0
  
@@ -763,9 +787,9 @@ step 0 adventure: exit=0
  What would you like to call the saved version?
                      ^
  That should do it.  Gis revido.
-step 1 sh: exit=23
- -- stderr
- No adventure just now!
+step 1 sh: exit=0
+ This adventure was suspended a mere 0 minutes ago.
+ Even wizards have to wait longer than that!
 host 2: exit=0
 file 644 in as given
 == resume (zeus)
@@ -1079,7 +1103,7 @@ step 0 adventure: exit=0
  say what?
  
  Okay, "".
- Colossal cave is closed 9am-5pm Mon through Fri except holidays.
+ Colossal cave is open all day, every day.
  
  Sorry, but I am not allowed to give more detail.  I will repeat the
  long description of your location.

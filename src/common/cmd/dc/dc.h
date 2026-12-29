@@ -48,6 +48,7 @@ struct blk {
 	char	*wt;
 	char	*beg;
 	char	*last;
+	int	str;	/* a string, not a number */
 };
 struct	blk *hfree;
 struct	blk *getwd();
@@ -64,13 +65,13 @@ int	ifile;
 FILE	*curfile;
 struct	blk *scalptr, *basptr, *tenptr, *inbas;
 struct	blk *sqtemp, *chptr, *strptr, *divxyz;
-/* pushp tests stkptr == stkend before it increments: the 101st push writes stack[STKSZ] (a bug of the original) */
+/* stack[0] is never used */
 struct	blk *stack[STKSZ+1];
 struct	blk **stkptr,**stkbeg;
 struct	blk **stkend;
 int	stkerr;
 int	lastchar;
-struct	blk *readstk[RDSKSZ];
+struct	blk *readstk[RDSKSZ+1];	/* readstk[0] is never used */
 struct	blk **readptr;
 struct	blk *rem;
 int	k;

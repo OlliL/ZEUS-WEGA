@@ -12,14 +12,10 @@ static char sccsid[] = "@[$]su.c\t2.2  11/19/84 12:43:07 - Zilog Inc";
 long time();
 struct	passwd *pwd, *getpwnam();
 struct	tm *localtime();
-char	*malloc(), *strcpy();
+char	*malloc(), *strcpy(), *getenv(), *setting();
 char	*getpass(), *ttyname(), *strrchr();
 char	*shell = "/bin/sh";
 char	su[16] = "su";
-char	term[32] = "TERM=";
-char	homedir[64] = "HOME=";
-char	logname[20] = "LOGNAME=";
-char	shname[20] = "SHELL=";
 char	*path="PATH=:/bin:/usr/bin:/z/bin";
 char	*supath="PATH=/bin:/etc:/usr/bin:/z/bin";
 char	*envinit[31];
@@ -79,20 +75,15 @@ ok:
 		exit(2);
 	}
 	if (eflag) {
-		strcat(homedir, dir);
-		strcat(logname, name);
-		strcat(shname, shprog);
-		envinit[2] = logname;
-		envinit[3] = shname;
+		envinit[2] = setting("LOGNAME=", name);
+		envinit[3] = setting("SHELL=", shprog);
 		chdir(dir);
-		envinit[0] = homedir;
+		envinit[0] = setting("HOME=", dir);
 		if (uid == 0)
 			envinit[1] = supath;
 		else	envinit[1] = path;
 		/* without TERM the original copies from the null pointer, the text at address 0 (issue #546) */
-		if (getenv("TERM") != NULL)
-		strcat(term, getenv("TERM"));
-		envinit[4] = term;
+		envinit[4] = setting("TERM=", getenv("TERM") != NULL ? getenv("TERM") : "");
 		environ = envinit;
 		strcpy(su, "-su");
 	}
@@ -112,12 +103,28 @@ ok:
 		if(shprog[0] != '\0') {
 			pshell = shprog;
 			strcpy(su, eflag ? "-" : "");
-			strcat(su, strrchr(pshell,'/') + 1);
+			dir = strrchr(pshell,'/');
+			strncat(su, dir ? dir + 1 : pshell, sizeof su - 2);
 		}
 		execl(pshell, su, 0);
 	}
 	fprintf(stderr,"No shell\n");
 	exit(3);
+}
+
+char *
+setting(var, value)
+char *var, *value;
+{
+	register char *p;
+
+	if ((p = malloc(strlen(var) + strlen(value) + 1)) == NULL) {
+		fprintf(stderr,"No space\n");
+		exit(3);
+	}
+	strcpy(p, var);
+	strcat(p, value);
+	return(p);
 }
 
 envalt()
@@ -143,6 +150,7 @@ char **eptr=environ;
 
 	if(!pset)
 	{
+		i -= j;		/* what was left out */
 		i = (i < 29) ? i : 29;
 		envinit[i++]=supath;
 		envinit[i]=(char *)0;

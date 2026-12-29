@@ -9,6 +9,21 @@ step 1 /usr/bin/help: exit=0
  	    file1
  	    file2
  	    ...
+== conflict
+host 0: exit=0
+step 1 /usr/bin/help: exit=0
+ 
+ co25:
+ "begins"
+ An include/exclude conflict exists beginning here.  The
+ SID's in the include/exclude list change conflicting lines.
+ The lines involved may not be correct.
+ 
+ co26:
+ "ends"
+ An include/exclude conflict ends here.  The SID's in the 
+ include/exclude list change conflicting lines.  The lines
+ preceding this message may be incorrect.
 == default
 host 0: exit=0
 step 1 /usr/bin/help: exit=1

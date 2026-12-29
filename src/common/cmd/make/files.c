@@ -66,7 +66,6 @@ DEPBLOCK nextdbl;		/* final value for chain */
 	CHARSTAR p1, p2;
 	NAMEBLOCK q;
 	DEPBLOCK thisdbl;
-	OPENDIR od;
 	PATTERN patp;
 
 	struct direct entry[32];
@@ -106,24 +105,7 @@ DEPBLOCK nextdbl;		/* final value for chain */
 
 	dirf = NULL;
 
-	for(od=firstod ; od!=0; od = od->nextopendir)
-		if(equal(dirname, od->dirn))
-		{
-			dirf = od->dirfc;
-			fseek(dirf,0L,0); /* start over at the beginning  */
-			break;
-		}
-
-	if(dirf == NULL)
-	{
-		dirf = fopen(dirname, "r");
-		od = ALLOC(opendir);
-		od->nextopendir = firstod;
-		firstod = od;
-		od->dirfc = dirf;
-		od->dirn = copys(dirname);
-	}
-
+	dirf = fopen(dirname, "r");
 	if(dirf == NULL)
 	{
 		fprintf(stderr, "Directory %s: ", dirname);
@@ -155,7 +137,7 @@ DEPBLOCK nextdbl;		/* final value for chain */
 					}
 				}
 		} while(nread==32);
-
+	fclose(dirf);
 	if(endir != 0)
 		*endir = SLASH;
 

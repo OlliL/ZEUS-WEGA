@@ -2,6 +2,7 @@ frec (M)              - recover files from a backup tape
 ulimit (2)            - get and set user limits
 .menu (5)               - menu format file
 300, 300s (1)           - handle special functions of DASI terminals
+4014 (1)                - paginator for the Tektronix 4014 terminal
 450 (1)                 - handle special functions of the DASI 450 terminal
 GETTY (M)               - set the modes of a terminal
 INIT (M)                - process control initialization
@@ -208,6 +209,7 @@ head (1)                - give first few lines of a stream
 help (1)                - ask for help
 hier (7)                - file system hierarchy
 history (1C)            - print list of previous commands
+hp (1)                  - handle special functions of HP 2640 and 2621-series terminals
 hyphen (1)              - find hyphenated words
 hypot, cabs (3M)        - euclidean distance
 icheck (M)              - file system storage consistency check

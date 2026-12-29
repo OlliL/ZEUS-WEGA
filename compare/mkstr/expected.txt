@@ -7,7 +7,7 @@ step 2 cat: exit=0
  	error(0);
  	error(28);
  }
-step 3 od: exit=undefined
+step 3 od: exit=0
  0000000   f   i   r   s   t       m   e   s   s   a   g   e  \0  \n   s
  0000020   e   c   o   n   d  \t   o   n   e  \n  \0  \n   n   e   w    
  0000040   i   n       b  \0  \n
@@ -46,7 +46,7 @@ step 1 cat: exit=0
  {
  	error(0);
  }
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000   l   o   n   g       l   i   n   e  \0  \n  \0
  0000013
 file 644 a.c as given
@@ -77,7 +77,7 @@ step 1 cat: exit=0
  {
  	error(0);
  }
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000   a  \b   b  \f   c  \n   d  \r   e  \t   f   \   g   "   h   A
  0000020  \0  \n
  0000022
@@ -105,7 +105,7 @@ step 2 cat: exit=0
  	error(0);
  	error(15);
  }
-step 3 od: exit=undefined
+step 3 od: exit=0
  0000000   f   i   r   s   t       m   e   s   s   a   g   e  \0  \n   n
  0000020   e   w       i   n       b  \0  \n  \0
  0000031
@@ -134,7 +134,7 @@ step 0 mkstr: exit=0
 step 1 cat: exit=0
  int x;
  main(){ return 0; }
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000
 file 644 a.c as given
 file 644 strs empty
@@ -150,7 +150,7 @@ step 1 cat: exit=0
  	error(x);
  	errors("no");
  }
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000   f   i   r   s   t       m   e   s   s   a   g   e  \0  \n   s
  0000020   e   c   o   n   d  \t   o   n   e  \n  \0  \n
  0000034
@@ -183,7 +183,7 @@ step 1 cat: exit=0
  	error(0);
  	error(28);
  }
-step 2 od: exit=undefined
+step 2 od: exit=0
  0000000   f   i   r   s   t       m   e   s   s   a   g   e  \0  \n   s
  0000020   e   c   o   n   d  \t   o   n   e  \n  \0  \n   n   e   w    
  0000040   i   n       b  \0  \n

@@ -76,6 +76,8 @@ char *instring, *endbuf;
 		c = GETC();
 		if(c != '*' && ((c != '\\') || (PEEKC() != '{')))
 			lastep = ep;
+		if((c == eof || (c == '\n' && !sed)) && bracketp != bracket)
+			ERROR(42);
 		if(c == eof) {
 			*ep++ = CCEOF;
 			RETURN(ep);

@@ -409,14 +409,14 @@ char *a;
 mesg(f)
 int f;
 {
-	static int mode;
-
+	static int mode, did_mesg;
 	if(!f){
 		stat(ttyp,cbuf);
 		mode = ((struct stat *)(cbuf))->st_mode;
 		chmod(ttyp,mode & ~022);
+		did_mesg = 1;
 	}else{
-		chmod(ttyp,mode);
+		if(did_mesg)chmod(ttyp,mode);
 	}
 }
 prstrfl(s)

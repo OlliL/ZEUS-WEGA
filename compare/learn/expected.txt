@@ -418,6 +418,62 @@ file 644 sub/L0 as given
 file 644 sub/L1a as given
 file 644 sub/L2a as given
 file 644 sub/L3a as given
+== input-ends (wega)
+host 0: exit=0
+step 1 learn: exit=1
+ --Folgende Kurse sind verfuegbar:
+ --Wuenschen Sie weitere Informationen ueber die Kurse,
+ --druecken Sie die Taste ENTER. Andernfalls geben Sie
+ --den Namen des Kurses ein, gefolgt von ENTER.
+ 
+step 2 learn: exit=1
+ What is two and two?
+ $ --Das ist leider nicht richtig. Wollen Sie es noch einmal versuchen (yes, no)?  --Geben Sie bitte yes, no oder bye ein:  
+ --learn wird verlassen.
+step 3 ls: exit=0
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L2a as given
+== input-ends (zeus)
+host 0: exit=0
+step 1 learn: exit=1
+ --The available courses are:
+ --If you want more information about the courses,
+ --press the (RETURN) key. Otherwise type the name
+ --of the course you want, followed by (RETURN).
+ 
+step 2 learn: exit=1
+ What is two and two?
+ $ --Sorry, that's not right. Want to try again?  --Please type yes, no or bye:  
+ --Leaving learn.
+step 3 ls: exit=0
+d 755 play
+d 755 sub
+file 644 t.in as given
+file 644 sub/L0 as given
+file 644 sub/L2a as given
+== input-ends-prompt (wega)
+host 0: exit=0
+step 1 learn: exit=1
+ What is two and two?
+ $ $ $ $ $ $ $ $ $ $ --learn wird verlassen.
+step 2 ls: exit=0
+d 755 play
+d 755 sub
+file 644 sub/L0 as given
+file 644 sub/L2a as given
+== input-ends-prompt (zeus)
+host 0: exit=0
+step 1 learn: exit=1
+ What is two and two?
+ $ $ $ $ $ $ $ $ $ $ --Leaving learn.
+step 2 ls: exit=0
+d 755 play
+d 755 sub
+file 644 sub/L0 as given
+file 644 sub/L2a as given
 == interrupt (wega)
 host 0: exit=0
 step 1 sh: exit=3
@@ -997,7 +1053,8 @@ host 0: exit=0
 step 1 learn: exit=0
  Schreibe hallo.
  $ hallo
-~$ \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00gut
+ $ hallo
+ gut
  
  --Lesson 1a done.
  
@@ -1028,7 +1085,8 @@ host 0: exit=0
 step 1 learn: exit=0
  Schreibe hallo.
  $ hallo
-~$ \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00gut
+ $ hallo
+ gut
  
  --Richtig! Lektion 1a ist geschafft.
  
@@ -1408,6 +1466,57 @@ step 1 learn: exit=0
  veraendert.) Geben Sie 'answer NAME' ein, wobei 'NAME'
  der Name des groessten Files ist.
  $ --learn wird verlassen.
+step 2 rm: exit=0
+d 755 play
+file 644 t.in as given
+== zeus-C-object (zeus)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ Using the "getnum" routine on "getnum.o", write a program
+ that reads a list of positive numbers and prints their sum.  Stop reading
+ numbers when "getnum" returns a negative or zero value.
+ Compile and test your program; then type "ready".
+ $ $ $ /* Read numbers and count */
+ main()
+ {
+ 	int s, n;
+ 
+ 	s = 0;
+ 	while ((n=getnum()) > 0)
+ 		s += n;
+ 	printf("Sum is %d\n", s);
+ }
+ 
+ --Lesson 14.2a done.
+ 
+ Write a program which counts the number of five letter
+ words in its input (define a word as anything between
+ blanks, tabs or newlines).  Compile and run it, then type "ready".
+ Note that all that is wanted is the total number of
+ five letter words - nothing was said about distinct
+ words.  Just count the number of times exactly five
+ characters appear between spaces.
+ $ --Leaving learn.
+step 2 sh: exit=0
+ drwxrwxrwx
+d 755 play
+file 644 sum.c as given
+file 644 t.in as given
+== zeus-lcount (zeus)
+step 0 sh: exit=0
+step 1 learn: exit=0
+ Let's do a quick review of the things covered
+ in the files course. To begin, how many files
+ are there in the current directory? Type "answer N",
+ where N is the number that you found.
+ $ X1
+ X2
+ $ 
+ --Lesson 13.1a done.
+ 
+ There is a file in this directory whose name begins
+ with 'z'. Do what it tells you to, then type "ready".
+ $ --Leaving learn.
 step 2 rm: exit=0
 d 755 play
 file 644 t.in as given

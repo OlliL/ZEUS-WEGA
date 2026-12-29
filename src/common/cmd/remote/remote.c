@@ -87,10 +87,13 @@ char can = CAN;
 char esc = ESC;
 char exc = EXEC;
 
+#include <errno.h>
 #include <termio.h>
 #include <signal.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+
+extern int errno;
 
 int allstop, onestop, timeout;	/* signal flags */
 int printmsg;			/* flag to print non-fatal error messages */
@@ -283,6 +286,17 @@ time_out ()			/* set flag to indicate a read timed out */
   timeout = 1;
 }
 
+rread (pterm, cptr)	/* read a character; a signal of the child watching for aborts does not end it */
+int pterm;
+char *cptr;
+{
+  int n;
+
+  while ((n = read (pterm, cptr, 1)) < 0 && errno == EINTR)
+    ;
+  return (n);
+}
+
 message (pterm)		/* get a message from the remote system */
 int pterm;		/* an ETX ends the message */
 {
@@ -290,7 +304,7 @@ int pterm;		/* an ETX ends the message */
 
   while (1)
   {
-    read (pterm, &c, 1);
+    rread (pterm, &c);
     if (c == ETX) return;
     putchar (c);
   }
@@ -313,9 +327,10 @@ int pterm;
 {
   char c;
 
+  c = 0;
   while (c != ETX)	/* wait for etx */
-    read (pterm, &c, 1);
-  read (pterm, &c, 1);	/* throw away checksum */
+    rread (pterm, &c);
+  rread (pterm, &c);	/* throw away checksum */
 
   return;
 }    
@@ -331,7 +346,7 @@ char *name;
   while (1)		/* repeat if message or checksum error */
   {
     csum = '\0';	/* start checksum at zero */
-    read (pterm, &c, 1); /* first character of name string */
+    rread (pterm, &c); /* first character of name string */
     switch (c)
     {
       case CAN:		/* cancel signifies remote abort */
@@ -342,11 +357,11 @@ char *name;
       case STX:		/* true start of the file name */
         for (i=0; i<=NAMSIZ; i++)
         {
-          read (pterm, &c, 1);	/* a file name character */
+          rread (pterm, &c);	/* a file name character */
           if (c == ETX)	/* end of file name */
           {
             name[i] = '\0';	/* end of file name string */
-            read (pterm, &c, 1);	/* checksum */
+            rread (pterm, &c);	/* checksum */
 
             if (c == csum) return (0);	/* good file name */
             else		/* checksum error */
@@ -389,7 +404,7 @@ int fd;				/* file descriptor of local system file */
   char c, csum;
   int i, high_count, low_count, n_to_read, n_read, n_written;
 
-  read (pterm, &c, 1);	/* read first char of record format from remote */
+  rread (pterm, &c);	/* read first char of record format from remote */
   switch (c)
   {
     default:		/* unexpected (and meaningless) character */
@@ -410,9 +425,9 @@ int fd;				/* file descriptor of local system file */
 
     case STX:		/* a real data record is coming */
       csum = '\0';	/* start checksum at zero */
-      read (pterm, &c, 1);	/* get number of chars to follow */
+      rread (pterm, &c);	/* get number of chars to follow */
       high_count = c;
-      read (pterm, &c, 1);
+      rread (pterm, &c);
       low_count = c;
       n_to_read = (high_count*256) + low_count;
 
@@ -486,7 +501,7 @@ int pterm;
   int dnfd;			/* file descriptor for downloaded file */
 
   write (pterm, &ack, 1);
-  read (pterm, &flags, 1);	/* read flag byte */
+  rread (pterm, &flags);	/* read flag byte */
   write (pterm, &ack, 1);
 
   printmsg = (flags & FATAL) ? 0 : 1;	/* print or suppress non-fatal msgs */
@@ -507,11 +522,13 @@ int pterm;
   {
     write(pterm, &can, 1);	/* cancel the transfer */
     aread(pterm, &c);	/* wait for CAN from remote sys */
-    write(pterm &ack, 1);	/* tell remote sys to proceed */
+    write(pterm, &ack, 1);	/* tell remote sys to proceed */
     return;
   }
 
   printf ("\n\r%s", fname);	/* print file name */
+  allstop = 0;			/* reset abort flags, before the child can set them */
+  onestop = 0;
   if ((child = fork()) == 0)
     watch_for_abort (parent);	/* child watches user input */
   pmode = (flags & EXEC) ? 0755 : 0644;	/* set execution bits of file mode */
@@ -525,8 +542,6 @@ int pterm;
     write (pterm, &ack, 1);	/* send ack to remote system */
 
   printf ("\n\r");
-  allstop = 0;			/* reset abort flags */
-  onestop = 0;
   while (1)			/* loop until getrec returns quit status  */
   {
     timeout = 0;		/* reset timeout flag */
@@ -585,7 +600,7 @@ char *fname;			/* file name used for message only */
       write (pterm, &etx, 1);	/* end-of-text */
       write (pterm, &csum, 1);	/* checksum */
 
-      read (pterm, &c, 1);	/* get acknowledge from remote system */
+      rread (pterm, &c);	/* get acknowledge from remote system */
       if (c == NAK && printmsg)
         printf ("checksum error ... retry\n\r");
     }
@@ -628,10 +643,12 @@ int pterm;
   int upfd;			/* file descriptor of fname */
   struct stat stbuf;		/* structure used for fstat call */
 
+  allstop = 0;			/* clear error flags, before the child can set them */
+  onestop = 0;
   if((child = fork()) == 0)
     watch_for_abort(parent);	/* child watches user input */
   write (pterm, &ack, 1);	/* tell remote system to proceed */
-  read (pterm, &flags, 1);	/* read flag byte */
+  rread (pterm, &flags);	/* read flag byte */
   write (pterm, &ack, 1);
 
   printmsg = (flags & FATAL) ? 0 : 1;	/* print or suppress non-fatal msgs */
@@ -643,7 +660,7 @@ int pterm;
   {
     printf ("\n\nunable to open file on local system\n\r");
     write (pterm, &can, 1);	/* cancel the transfer */
-    read (pterm, &c, 1);
+    rread (pterm, &c);
     if (c != CAN)
       printf ("unexpected character received from remote system\n\r");
   }
@@ -660,9 +677,6 @@ int pterm;
 		write(pterm, &ack, 1);
 
 	printf ("\n\r");
-	allstop = 0;		/* clear error flags */
-	onestop = 0;
-  
 	while (sendrec (pterm, upfd, fname) == 0)
 	  putchar ('.');		/* positive feedback for user */
   
@@ -673,7 +687,7 @@ int pterm;
     {
 	printf(" on local system has length of zero\n");
 	write(pterm, &can, 1);	/* cancel the transfer */
-	read(pterm, &c, 1);
+	rread(pterm, &c);
 	if(c != CAN)
 	  printf("unexpected character received from remote system\n");
     }
@@ -692,7 +706,8 @@ char **argv;
   FILE *dbf;	/* file descriptor for database */
   int total_abort(), single_abort(), time_out(), cleanup(), intrupt();
   int inithookup;	/* initial hookup flag */
-  char *eof,*nxtdev;	/* end of file on database */
+  char system[100];	/* the system asked for */
+  int found;		/* it has a line in the database */
 
   inithookup = 1;
   signal(SIGHUP, cleanup);	/* watch for hangups */
@@ -706,74 +721,61 @@ char **argv;
      exit(-1);
   }
 	/* read database and parse into system (line), device and speed */
-  device = 0;
-  speed = "9600";
+	/* a system may have several lines: the first device that is free is taken */
   argc--;
-  eof = (char *)1;
-  while(eof  && !(device))
-  {  eof = fgets(line,100,dbf);
-     if (!(eof))
-	continue;
-     for(p=line ; p-line<=100 && *p ; p++)
+  found = 0;
+  while(!(pterm) && fgets(line,100,dbf))
+  {  device = 0;
+     speed = "9600";
+     for(p=line ; *p ; p++)
         if ((*p == '\t') || (*p == ' '))
 	{	device = p+1;
-		*(p--) = 0;
+		*p = '\0';
+		break;
 	}
-     for(p=p+1; p-line<=100 && *p; p++)
-        if ((*p == '\t') || (*p == ' '))
-	{
-		speed = p+1;
-		*(p--) = 0;
-	}
-     if (!(device) || (device == line))
+     if (!(device))
      {	fprintf(stderr,"remote: error in parsing database.\n");
 	exit(-1);
      }
+     for(p=device ; *p ; p++)
+        if ((*p == '\t') || (*p == ' '))
+	{	speed = p+1;
+		*p = '\0';
+		break;
+	}
+	else if (*p == '\n')
+		*p = '\0';
 	/* check command line option if present */
      if (argc)
-     	if (strcmp(line,argv[1]))
-		device = 0;
+     {	if (strcmp(line,argv[1]))
+		continue;
+     }
+     else if (found && strcmp(line,system))
+	continue;
+     strcpy(system,line);
+     found = 1;
+     try(device);
   }
   fclose(dbf);
-  if (!(device))
+  if (!(found))
   {  if (argc)
        fprintf(stderr,"remote: no remote line to system %s\n",argv[1]);
      else
        fprintf(stderr,"remote: no remote line\n");
      exit(-1);
   }
-	/* find device portion of lockfile */
-  for(p=device;*p && *p != '\n' && *p != '\t' && *p != ' ';p++);
-  if (*p != '\n' && *p)
-    nxtdev = p+1;
-  else
-    nxtdev = 0;
-  *p = '\0';
-  while (device && !(pterm))
-  { try(device);
-    if (!(pterm))
-    { device = nxtdev;
-      if (device)
-      { for(p=nxtdev;*p && *p != '\n' && *p != '\t' && *p != ' ';p++);
-        if (*p != '\n' && *p)
-          nxtdev = p+1;
-        else
-          nxtdev = 0;
-        *p = '\0';
-      }
-    }
-  }
   if (!(pterm))
   {
 	char buf[20];
 	char tbuf[10];
 
-	dbf = fopen(locknm, "r");
+	if ((dbf = fopen(locknm, "r")) == 0)
+		exit(-1);
 	fgets(buf, 20, dbf);
 	buf[strlen(buf) - 1] = '\0';
 	fgets(tbuf, 10, dbf);
 	tbuf[strlen(tbuf) - 1] = '\0';
-	fprintf(stderr,"remote: %s at %s is using the remote line to %s\n", buf, tbuf, line);
+	fprintf(stderr,"remote: %s at %s is using the remote line to %s\n", buf, tbuf, system);
 	fclose(dbf);
 	exit(0);
   }
@@ -854,6 +856,7 @@ char *device;
   char *p;
   char *n;
   char *getlogin(), *ttyname();
+  struct passwd *pw, *getpwuid();
 
   pterm = 0;
   for(p=device;*p;p++);
@@ -875,12 +878,13 @@ char *device;
     return 1;
   }
 
-  n = getlogin();		/* put login and tty name in the lockfile  */
+  if ((n = getlogin()) == NULL)
+    n = (pw = getpwuid(getuid())) != NULL ? pw->pw_name : "?";		/* put login and tty name in the lockfile  */
   write(lockfd, n, strlen(n));
   c = '\n';
   write(lockfd, &c, 1);
-  n = ttyname(0);
-  write(lockfd, &n[5], strlen(&n[5]));
+  if ((n = ttyname(0)) != NULL)
+    write(lockfd, &n[5], strlen(&n[5]));
   write(lockfd, &c, 1);
   close(lockfd);
 

@@ -20,7 +20,11 @@ step 5 sh: exit=1
  -- stderr
  permission denied /usr/work/f
  uux failed. code 1
-step 6 sh: exit=0
+step 6 sh: exit=1
+ -- stderr
+ can't copy /usr/work/none to D.otherA0019
+ uux failed. code 1
+step 7 sh: exit=0
  LOGFILE
  remotelines
  uucppublic
@@ -30,7 +34,7 @@ file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/hans/h as L/usr/hans/h given
 file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 666 /usr/lib/uucp/SEQF
- 0015
+ 0019
 \ no newline
 file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 664 /usr/spool/uucp/remotelines
@@ -59,7 +63,11 @@ step 5 sh: exit=1
  -- stderr
  permission denied /usr/work/f
  uux failed. code 1
-step 6 sh: exit=0
+step 6 sh: exit=1
+ -- stderr
+ can't copy /usr/work/none to D.otherA0019
+ uux failed. code 1
+step 7 sh: exit=0
  LOGFILE
  remotelines
  uucppublic
@@ -69,7 +77,7 @@ file 644 /etc/passwd as L/etc/passwd given
 file 644 /usr/hans/h as L/usr/hans/h given
 file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
 file 666 /usr/lib/uucp/SEQF
- 0015
+ 0019
 \ no newline
 file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
 file 664 /usr/spool/uucp/remotelines

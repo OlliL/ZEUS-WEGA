@@ -213,3 +213,11 @@ z
 machine: console
 step: vls averyveryverylongname1 short averyveryverylongname2
 stdin: in
+
+== input-ends
+# src: no key will come after the end of the input: vls ends (as :q)
+-- case
+machine: console
+step: vls
+stdin: /dev/null
+expect: exit 0

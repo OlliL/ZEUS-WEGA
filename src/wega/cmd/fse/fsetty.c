@@ -100,6 +100,8 @@ short x,y;
 }
 
 
+static int ttyend;
+
 char	getoc()  /* Zeichen original von der Tastatur nehmem */
 { char c;
 
@@ -109,7 +111,13 @@ char	getoc()  /* Zeichen original von der Tastatur nehmem */
   { kbdr= 0;
     kbdp= (unsigned char far *)0;
     ttyflush();
-    read(tty,&c,1);
+    if (read(tty,&c,1) <= 0)
+    { c= 0;                      /* Ende der Eingabe: wirkt wie Verlassen (FILEQUIT); */
+      if (++ttyend > 3)          /* eine Frage, die niemand mehr beantwortet          */
+      { ttydrop();
+        exit(1);
+      }
+    }
   }
   return c;
 }

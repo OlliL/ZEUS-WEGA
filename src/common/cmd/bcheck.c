@@ -47,6 +47,7 @@ char **argv;
 {
 	register int i;
 	register char *cp;
+	int status = 0;
 	long n;
 
 	printf("\nBCHECK  C-ISAM B-tree Checker version 1.00\n");
@@ -92,9 +93,11 @@ char **argv;
 			printf("%ld index node(s) used, %ld free -- ", n, nidx - n);
 			n = countbits(datmap, datsize);
 			printf("%ld data record(s) used, %ld free\n", n, ndat - n);
-		}
+		} else
+			status = 1;
 	}
 	printf("\n");
+	exit(status);
 }
 
 /*
@@ -111,7 +114,7 @@ char *name;
 	for (p = name; *p; p++)
 		;
 	p -= 4;
-	if (stcmpr(p, ".dat") == 0 || stcmpr(p, ".idx") == 0)
+	if (p > name && (stcmpr(p, ".dat") == 0 || stcmpr(p, ".idx") == 0))
 		*p = '\0';
 	if ((n = allocopen()) < 0)
 		return (-1);

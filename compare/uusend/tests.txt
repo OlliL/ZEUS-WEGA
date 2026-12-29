@@ -135,17 +135,17 @@ step: uusend - sysa!dir
 stdin: t.in
 
 == user
-# src main: ~user is his home directory, with the name of the source in it; ~user/name is looked up as a whole (the source looks
-# for the slash and then takes the end of the name): no such user
+# src main: ~user/name is the file in his home directory (issue #378); ~local is no user here: the public directory
 -- t.in
 the file
 -- case
 machine: use pub
-host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucppublic"
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucppublic"; mkdir -p "$Z8K_OVERLAY/usr/man"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucppublic" "$Z8K_OVERLAY/usr/man"
 step: uusend t.in ~local
-step: uusend -fother t.in ~local/x
-expect: output contains 'No such user as ~local/x'
-step: sh -c 'cat /tmp/t.in'
+step: uusend t.in ~local/x
+step: uusend t.in ~doc/x
+step: cat /usr/man/x
+expect: output is 'the file\n'
 
 # the public directory: that of WEGA 3.1 (the original), under the name of ZEUS 3.21 too (the build)
 

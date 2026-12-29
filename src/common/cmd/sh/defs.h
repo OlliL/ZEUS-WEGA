@@ -215,7 +215,6 @@ FILE		standin;
 #define eof	(standin->feof)
 INT		peekc;
 STRING		comdiv;
-INT		loginsh;
 MSG		devnull;
 
 /* flags */
@@ -294,8 +293,6 @@ MSG		illegal;
 MSG		restricted;
 MSG		execpmsg;
 MSG		notid;
-MSG		notlogin;
-MSG		noproc;
 MSG		badscript;
 MSG		wtfailed;
 MSG		badcreate;

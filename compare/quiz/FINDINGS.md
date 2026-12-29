@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| readline | 0x002a | quiz.c of V7 with line[200] (V7: 150). The last line without a newline: issue #690. The old stdio.h (old/head/oldv7). |
+| readline | 0x002a | quiz.c of V7 with line[200] (V7: 150). The last line without a newline: issue #690. The old stdio.h (old/head/oldv7). Mended in 3.3. |
 
 ## Not reached by the corpus
 

@@ -34,7 +34,9 @@ step 3 /bin/stty: exit=0
  isig icanon -xcase echo echoe echok echonl -noflsh 
  opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel tab3 
 == no-tty
-step 0 reset: exit=255
+step 0 reset: exit=1
+ -- stderr
+ reset: Not a typewriter
 == speed-kept
 step 0 /bin/stty: exit=0
 step 1 reset: exit=0

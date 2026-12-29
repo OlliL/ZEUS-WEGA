@@ -29,8 +29,11 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
    - [x] file systems and disks: fsck, fsdb, mkfs, ff, samkfs, sawbz, ... (dc824ac10)
    - [x] SCCS, passwd and the rest; with #765 also the year 2000: #841, #683; with it `pburn` 2.6 instead of 2.1 (owner 2026-12-29)
    - [x] checkall -b, then the one full run (CHECK-4), 2026-12-29: all corpora but find and mm, whose recorded results were wrong; both green on the same build after that
-6. [ ] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
+6. [x] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
    - [x] first #393 (owner 2026-12-29): the kernel counts the transfers of each disk (`hpstat`), on both systems, and `timex` prints them; what is wanted and its proof in MAME: the comment in the issue
+   - [x] 6a, 6b, 6c, 6d, 6e, 6f (2026-12-29): the packages of the inventory, committed one by one; what waits has the label `needs-decision`
+   - [x] 6g games, learn
+   - [x] 6h the rest; the full checkall that was released: 9 corpora red, each by a change that was meant (od, regexp.h, getNAME), recorded again and green on that build (2026-12-29)
 7. [ ] The issues with the label `needs-decision` (32 on 2026-12-28: proposed to stay as they are) gone through with the owner one by one: closed as they are, or mended in a step 8 behind it. What turns up in the steps before and is the
    owner's to decide gets the label too.
 
@@ -38,6 +41,9 @@ For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-1
 
 ## Decisions
 
+- 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
+  an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
+  `learn`: `lcount` is added, the modes are put right, the objects made anew by our compiler (#681, #691, #692).
 - 2026-12-28 (owner, for `zeus40`): issue #760 (`scc` stops at the assignment of a structure through a register pointer) is among the first to be fixed: `zeus40` then takes back its two ways around it in the network code (`in_control()`, `tcp_respond()`);
   so does `zeus33` with its own in `tty.c`.
 

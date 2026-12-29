@@ -71,16 +71,19 @@ expect: exit 2
 expect: output is '-- stderr\nwrite: cannot open /etc/utmp\nbob is not logged in.\n'
 
 == no-utmp-tty
-# src (a quirk): without /etc/utmp the terminal on the command line does not help: the test for "not logged in" looks at the
-# terminal only after the loop over utmp has set it (strcpy of /dev/ and the name is done there): write ends as without
+# man: a terminal on the command line helps without /etc/utmp too (issue #274)
+-- in
+hello
 -- case
 machine: console
 host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 host: : > t2
 machine: device tty2 image:t2
 step: write bob tty2
-expect: exit 2
-expect: output is '-- stderr\nwrite: cannot open /etc/utmp\nbob is not logged in.\n'
+stdin: in
+expect: exit 0
+host: cat -v t2
+expect: output contains 'hello'
 
 == twice
 # src: a user who is logged in twice: the message names the first terminal, the message goes there
@@ -195,18 +198,19 @@ expect: exit 0
 expect: output is 'from the shell\n!\n'
 
 == shell-not-first
-# src: only a read that begins with ! is a command: here the first read is the whole input, the ! stands in the second line
+# man: a line that begins with ! is a command, also inside of a block of the input (issue #274)
 -- in
 before
 !echo from the shell
+after
 -- case
 machine: console
 host: : > t2; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
 machine: device tty2 image:t2
 step: write bob
 stdin: in
+expect: output contains 'from the shell'
 host: cat -v t2
-expect: output contains '!echo from the shell'
 
 == interrupt
 # man: the interrupt (also hangup, quit) ends write as the end of the input does: EOF to the other terminal, status 0

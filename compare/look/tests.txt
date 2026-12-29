@@ -32,7 +32,7 @@ step: look ban f
 expect: output is 'banana\nband\nbandit\n'
 
 == file-case
-# src: with a file no -f: the case counts in the last loop
+# man: with a file no -f: the case counts
 -- f
 Band
 band
@@ -40,6 +40,7 @@ bandit
 can
 -- case
 step: look band f
+expect: output is 'band\nbandit\n'
 
 == file-fold
 # man: -f folds the case
@@ -97,10 +98,11 @@ step: look a nosuch
 expect: output contains "look: can't open nosuch"
 
 == no-word
-# src: no word: nothing
+# src: no word: the usage
 -- case
 step: look
-expect: output is ''
+expect: output is '-- stderr\nusage: look [-df] string [file]\n'
+expect: exit 1
 
 == options-only
 # src: unknown option letters are ignored

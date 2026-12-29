@@ -1,3 +1,23 @@
+== long-line
+host 0: exit=0
+step 1 make: exit=1
+ -- stderr
+ Make: line too long.  Stop.
+step 2 make: exit=0
+~\{x*2400}
+step 3 make: exit=1
+ -- stderr
+ Make: line too long.  Stop.
+file 644 m1
+ all:
+~	echo \{x*3000}
+file 644 m2
+ all:
+~	@echo \{x*2400}
+file 644 m3
+~A=\{x*1000}
+ all:
+ 	echo $(A) $(A) $(A)
 == man-Makefile
 host 0: exit=0
 step 1 make: exit=0
@@ -769,6 +789,149 @@ step 2 make: exit=0
 file 644 makefile as given
 file 644 x as given
 file 644 y as given
+== many-directories
+host 0: exit=0
+step 1 make: exit=0
+ 	echo d11/f.c
+ d11/f.c
+ 	echo d12/f.c
+ d12/f.c
+ 	echo d13/f.c
+ d13/f.c
+ 	echo d14/f.c
+ d14/f.c
+ 	echo d15/f.c
+ d15/f.c
+ 	echo d16/f.c
+ d16/f.c
+ 	echo d17/f.c
+ d17/f.c
+ 	echo d18/f.c
+ d18/f.c
+ 	echo d19/f.c
+ d19/f.c
+ 	echo d21/f.c
+ d21/f.c
+ 	echo d22/f.c
+ d22/f.c
+ 	echo d23/f.c
+ d23/f.c
+ 	echo d24/f.c
+ d24/f.c
+ 	echo d25/f.c
+ d25/f.c
+ 	echo d26/f.c
+ d26/f.c
+ 	echo d27/f.c
+ d27/f.c
+ 	echo d28/f.c
+ d28/f.c
+ 	echo d29/f.c
+ d29/f.c
+ 	echo d31/f.c
+ d31/f.c
+ 	echo d32/f.c
+ d32/f.c
+ 	echo d33/f.c
+ d33/f.c
+ 	echo d34/f.c
+ d34/f.c
+ 	echo d35/f.c
+ d35/f.c
+ 	echo d36/f.c
+ d36/f.c
+ 	echo d37/f.c
+ d37/f.c
+ 	echo d38/f.c
+ d38/f.c
+ 	echo d39/f.c
+ d39/f.c
+ 	echo all
+ all
+d 755 d11
+d 755 d12
+d 755 d13
+d 755 d14
+d 755 d15
+d 755 d16
+d 755 d17
+d 755 d18
+d 755 d19
+d 755 d21
+d 755 d22
+d 755 d23
+d 755 d24
+d 755 d25
+d 755 d26
+d 755 d27
+d 755 d28
+d 755 d29
+d 755 d31
+d 755 d32
+d 755 d33
+d 755 d34
+d 755 d35
+d 755 d36
+d 755 d37
+d 755 d38
+d 755 d39
+file 644 mk
+ all: d11/f.o d12/f.o d13/f.o d14/f.o d15/f.o d16/f.o d17/f.o d18/f.o d19/f.o d21/f.o d22/f.o d23/f.o d24/f.o d25/f.o d26/f.o d27/f.o d28/f.o d29/f.o d31/f.o d32/f.o d33/f.o d34/f.o d35/f.o d36/f.o d37/f.o d38/f.o d39/f.o
+ 	echo all
+ .c.o:
+ 	echo $<
+file 644 d11/f.c
+ x
+file 644 d12/f.c as d11/f.c
+file 644 d13/f.c as d11/f.c
+file 644 d14/f.c as d11/f.c
+file 644 d15/f.c as d11/f.c
+file 644 d16/f.c as d11/f.c
+file 644 d17/f.c as d11/f.c
+file 644 d18/f.c as d11/f.c
+file 644 d19/f.c as d11/f.c
+file 644 d21/f.c as d11/f.c
+file 644 d22/f.c as d11/f.c
+file 644 d23/f.c as d11/f.c
+file 644 d24/f.c as d11/f.c
+file 644 d25/f.c as d11/f.c
+file 644 d26/f.c as d11/f.c
+file 644 d27/f.c as d11/f.c
+file 644 d28/f.c as d11/f.c
+file 644 d29/f.c as d11/f.c
+file 644 d31/f.c as d11/f.c
+file 644 d32/f.c as d11/f.c
+file 644 d33/f.c as d11/f.c
+file 644 d34/f.c as d11/f.c
+file 644 d35/f.c as d11/f.c
+file 644 d36/f.c as d11/f.c
+file 644 d37/f.c as d11/f.c
+file 644 d38/f.c as d11/f.c
+file 644 d39/f.c as d11/f.c
+== no-newline-last
+host 0: exit=0
+step 1 make: exit=0
+ 	echo a
+ a
+ 	echo made
+ made
+file 644 mk
+ all: a
+ 	echo made
+ a:
+ 	echo a
+\ no newline
+== shell-builtin
+step 0 make: exit=1
+ 	# a comment behind a tab
+ 	cd /
+ 	umask 022
+ 	exit 3
+ *** Error code 3
+ -- stderr
+ 
+ Stop.
+file 644 makefile as given
 == src-dont-know
 step 0 make: exit=1
  -- stderr
@@ -792,6 +955,14 @@ file 644 makefile as given
 step 0 make: exit=1
  -- stderr
  Make: Unknown flag argument z.  Stop.
+file 644 makefile as given
+== status-255
+step 0 make: exit=1
+ 	(exit 255)
+ *** Error code 255
+ -- stderr
+ 
+ Stop.
 file 644 makefile as given
 == wega-builtin-c+
 host 0: exit=0
@@ -927,21 +1098,19 @@ step 1 make: exit=0
  	nosuch | cat
  *** Error code 1
  	exit 3
- *** Error code 1
+ *** Error code 3
  	./script arg
  script arg ./script
  	cd / ; pwd
  /
  	pwd > /dev/null
- *** Error code 1 (ignored)
+ *** Error code 2 (ignored)
  	./bad
  *** Error code 1
  `all' not remade because of errors
  -- stderr
  Make: Cannot load nosuchprogram.  Stop.
  sh: nosuch: not found
- Make: Cannot load exit.  Stop.
- Make: Cannot load exit.  Stop.
 ~./bad: \x01\x02: not found
 step 2 make: exit=0
  	echo a b  c	d
@@ -952,20 +1121,18 @@ step 2 make: exit=0
  	nosuch | cat
  *** Error code 1 (ignored)
  	exit 3
- *** Error code 1 (ignored)
+ *** Error code 3 (ignored)
  	./script arg
  script arg ./script
  	cd / ; pwd
  /
  	pwd > /dev/null
- *** Error code 1 (ignored)
+ *** Error code 2 (ignored)
  	./bad
  *** Error code 1 (ignored)
  -- stderr
  Make: Cannot load nosuchprogram.  Stop.
  sh: nosuch: not found
- Make: Cannot load exit.  Stop.
- Make: Cannot load exit.  Stop.
 ~./bad: \x01\x02: not found
 step 3 make: exit=1
  	nosuchprogram
@@ -976,9 +1143,8 @@ step 3 make: exit=1
  Stop.
 step 4 make: exit=1
  	exit 3
- *** Error code 1
+ *** Error code 3
  -- stderr
- Make: Cannot load exit.  Stop.
  
  Stop.
 step 5 make: exit=1
@@ -1001,11 +1167,10 @@ step 8 make: exit=1
  	cd / ; pwd
  /
  	pwd > /dev/null
- *** Error code 1 (ignored)
+ *** Error code 2 (ignored)
  	./bad
  *** Error code 1
  -- stderr
- Make: Cannot load exit.  Stop.
 ~./bad: \x01\x02: not found
  
  Stop.
@@ -1028,18 +1193,18 @@ file 755 script as given
 step 0 make: exit=1
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  -- stderr
  
  Stop.
 step 1 make: exit=0
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	echo after
  after
  	echo b
@@ -1050,16 +1215,16 @@ step 1 make: exit=0
 step 2 make: exit=0
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  `all' not remade because of errors
 step 3 make: exit=1
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  -- stderr
  
  Stop.
@@ -1079,15 +1244,15 @@ step 5 make: exit=0
  	echo all
 step 6 make: exit=1
  silent
- *** Error code -1 (ignored)
- *** Error code -1
+ *** Error code 255 (ignored)
+ *** Error code 255
  -- stderr
  
  Stop.
 step 7 make: exit=0
  silent
- *** Error code -1 (ignored)
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
+ *** Error code 255 (ignored)
  after
  b
  all
@@ -1118,9 +1283,9 @@ step 16 make: exit=1
 step 17 make: exit=1
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  -- stderr
  
  Stop.
@@ -1155,9 +1320,9 @@ step 23 make: exit=1
 step 24 make: exit=1
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  -- stderr
  
  Stop.
@@ -1190,18 +1355,18 @@ file 644 sub as given
 step 0 make: exit=1
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  -- stderr
  
  Stop.
 step 1 make: exit=0
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	echo after
  after
  	echo b
@@ -1212,16 +1377,16 @@ step 1 make: exit=0
 step 2 make: exit=0
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  `all' not remade because of errors
 step 3 make: exit=1
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  -- stderr
  
  Stop.
@@ -1241,15 +1406,15 @@ step 5 make: exit=0
  	echo all
 step 6 make: exit=1
  silent
- *** Error code -1 (ignored)
- *** Error code -1
+ *** Error code 255 (ignored)
+ *** Error code 255
  -- stderr
  
  Stop.
 step 7 make: exit=0
  silent
- *** Error code -1 (ignored)
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
+ *** Error code 255 (ignored)
  after
  b
  all
@@ -1280,9 +1445,9 @@ step 16 make: exit=1
 step 17 make: exit=1
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  -- stderr
  
  Stop.
@@ -1317,9 +1482,9 @@ step 23 make: exit=1
 step 24 make: exit=1
  silent
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	false
- *** Error code -1
+ *** Error code 255
  -- stderr
  
  Stop.
@@ -2287,7 +2452,7 @@ step 0 make: exit=0
  b
  two b
  three
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  all
 step 1 make: exit=0
  default unknown unknown
@@ -2296,7 +2461,7 @@ step 1 make: exit=0
  b
  two b
  three
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  all
 step 2 make: exit=0
  	echo 1
@@ -2327,7 +2492,7 @@ step 5 make: exit=0
 step 6 make: exit=0
 step 7 make: exit=0
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	echo on
  on
 step 8 make: exit=0
@@ -2337,7 +2502,7 @@ step 8 make: exit=0
  b
  two b
  three
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  all
 step 9 make: exit=0
  	TZ = EST5EDT
@@ -2379,7 +2544,7 @@ step 0 make: exit=0
  b
  two b
  three
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  all
 step 1 make: exit=0
  default unknown unknown
@@ -2388,7 +2553,7 @@ step 1 make: exit=0
  b
  two b
  three
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  all
 step 2 make: exit=0
  	echo 1
@@ -2419,7 +2584,7 @@ step 5 make: exit=0
 step 6 make: exit=0
 step 7 make: exit=0
  	false
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  	echo on
  on
 step 8 make: exit=0
@@ -2429,7 +2594,7 @@ step 8 make: exit=0
  b
  two b
  three
- *** Error code -1 (ignored)
+ *** Error code 255 (ignored)
  all
 step 9 make: exit=0
  	TZ = PST8PDT

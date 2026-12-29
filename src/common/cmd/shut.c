@@ -17,7 +17,6 @@ int argc;
 char **argv;
 {
 	int dtime, btime;
-	char c;
 
 	printf("AUTOMATIC SYSTEM SHUTDOWN PROGRAM\n");
 	if (argc != 3) {
@@ -25,21 +24,21 @@ char **argv;
 			error("Standard input is not a tty");
 		for (;;) {
 			printf("HOW MANY MINUTES UNTIL SYSTEM SHUTDOWN?\007 ");
-			scanf("%d%c", &dtime, &c);
+			dtime = number();
 			if (dtime >= 5)
 				break;
 			warn("Minimum time is 5; use halt(m) for fast take_down");
 		}
 		for (;;) {
 			printf("HOW MANY MINUTES BETWEEN WARNING MESSAGES?\007 ");
-			scanf("%d%c", &btime, &c);
+			btime = number();
 			if (btime > 0)
 				break;
 			warn("Time between warnings cannot be <= 0");
 		}
 	} else {
-		sscanf(argv[1], "%d", &dtime);
-		sscanf(argv[2], "%d", &btime);
+		dtime = atoi(argv[1]);
+		btime = atoi(argv[2]);
 		if (dtime < 5)
 			warn("Default minimum down time is 5 minutes");
 		if (btime <= 0)
@@ -47,6 +46,16 @@ char **argv;
 	}
 	shutdown(dtime, btime);
 	exit(0);
+}
+
+/* the number at the start of the next line of the input, 0 when there is none */
+number()
+{
+	char line[80];
+
+	if (fgets(line, sizeof(line), stdin) == NULL)
+		error("End of the input");
+	return(atoi(line));
 }
 
 shutdown(dtime, btime)
@@ -82,8 +91,8 @@ char *msg;
 	int n;
 
 	if ((f = fopen("/etc/utmp", "r")) == NULL) {
-		fprintf(stderr, "Cannot open /etc/utmp\n");
-		exit(1);
+		warn("Cannot open /etc/utmp");
+		return;
 	}
 	fread(utmp, sizeof(struct utmp), NUSERS, f);
 	fclose(f);
@@ -92,17 +101,20 @@ char *msg;
 		if (u->ut_name[0] == 0)
 			continue;
 		strcpy(tty, "/dev/");
-		strcat(tty, u->ut_line);
+		strncat(tty, u->ut_line, sizeof(u->ut_line));
+		tf = NULL;
 		if (setret(env)) {
-			fclose(tf);
+			if (tf != NULL)
+				fclose(tf);
 			printf("Timed out on write to '%s'\n", tty);
 			continue;
 		}
 		signal(SIGALRM, timeout);
 		alarm(60);
 		if ((tf = fopen(tty, "w")) == NULL) {
-			fprintf(stderr, "cannot open %s\n", tty);
-			exit(1);
+			alarm(0);
+			warn("cannot open %s", tty);
+			continue;
 		}
 		setbuf(tf, buf);
 		n = strlen(msg);
@@ -133,8 +145,10 @@ char *fmt;
 {
 	register FILE *fp;
 
-	if ((fp = fopen("/dev/console", "w")) == NULL)
-		error("Cannot open console");
+	if ((fp = fopen("/dev/console", "w")) == NULL) {
+		warn("Cannot open console");
+		return;
+	}
 	fprintf(fp, fmt, a);
 	fprintf(fp, "\n");
 	fflush(fp);

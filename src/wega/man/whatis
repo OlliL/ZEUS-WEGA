@@ -1,4 +1,5 @@
 300, 300s (1)           - Behandlung der Sonderfunktionen der DASI-Terminals 300 und 300s
+4014 (1)                - seitenweise Ausgabe auf dem Terminal Tektronix 4014
 450 (1)                 - Behandlung der Sonderfunktionen des DASI-Terminals 450
 GETTY (M)               - Setzen des Terminal-Modus
 INIT (M)                - Initialisierung der Prozesssteuerung
@@ -219,6 +220,7 @@ head (1)                - Ausgabe der ersten Zeilen eines Datenstromes
 help (1)                - Hilfeanforderung
 hier (7)                - Aufbau des Dateisystems
 history (1C)            - Ausgabe der Liste vorher benutzter Kommandos
+hp (1)                  - Behandlung der Sonderfunktionen der HP-Terminals 2640 und 2621
 hyphen (1)              - Finden von Worten mit Bindestrichen
 hypot, cabs (3M)        - Euklidischer Abstand
 icheck (M)              - Speicherkonsistenz eines Dateisystems ueberpruefen

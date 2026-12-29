@@ -1,18 +1,18 @@
 == man-file (wega)
-step 0 bd: exit=1
+step 0 bd: exit=0
  
     0   61 62 63 0a                                    	*abc.*
  
 file 644 a as given
 == man-stdin (wega)
-step 0 bd: exit=1
+step 0 bd: exit=0
  
     0   61 62 63 0a                                    	*abc.*
  
 file 644 a as given
 file 644 s.in as given
 == src-address-hex (wega)
-step 0 bd: exit=1
+step 0 bd: exit=0
  
     0   61 61 61 61 61 61 61 61 61 61 61 61 61 61 61 61	*aaaaaaaaaaaaaaaa*
    10   62 62 62 62 62 62 62 62 62 62 62 62 62 62 62 62	*bbbbbbbbbbbbbbbb*
@@ -20,34 +20,31 @@ step 0 bd: exit=1
  
 file 644 a as given
 == src-last-line-raw (wega)
-step 0 bd: exit=1
+step 0 bd: exit=0
  
-~   0   7f 80 78 0a                                    	*\x7f\x80x.*
+    0   7f 80 78 0a                                    	*..x.*
  
 file 644 a as given
 == src-no-file (wega)
 step 0 bd: exit=1
  can't open file nofile
- 
 file 644 a as given
 == src-sixteen (wega)
-step 0 bd: exit=1
+step 0 bd: exit=0
  
     0   30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 0a	*0123456789abcde.*
-   10                                                  	**
  
 file 644 a as given
 == src-two-lines (wega)
-step 0 bd: exit=1
+step 0 bd: exit=0
  
     0   30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46	*0123456789ABCDEF*
    10   78 79 7a 0a                                    	*xyz.*
  
 file 644 a as given
 == src-unprintable (wega)
-step 0 bd: exit=1
+step 0 bd: exit=0
  
     0   01 7f 80 20 61 61 61 61 61 61 61 61 61 61 61 0a	*... aaaaaaaaaaa.*
-   10                                                  	**
  
 file 644 a as given

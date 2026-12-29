@@ -2,12 +2,9 @@
 """mktabs.py TERMSDIR PART OUT: the terminal tables of nroff for the host maketerms (host only).
 
 maketerms of WEGA (src/common/cmd/text/roff.d/terms.d) includes the tables tab*.c of a part (-DPART1 .. 3, the #ifdef
-blocks of its maketerms.c) and copies their strings with putstr. For a codetab entry it copies at least two bytes
-(putstr(p, 2)): an entry "\\000" (1 byte and its end mark) is read beyond its end, into the string that follows it
-in memory. The compiler of WEGA puts the strings of the initializers into the data one behind the other, in the order
-of the source, none shared; gcc shares equal strings and orders them its own way. So the host maketerms gets its
-tables from here: all the strings of a part in one array in the order of the source, the tables as pointers into it
-(the struct termtable of terms.hd; the codetab entries without an initializer 0, zzz 0).
+blocks of its maketerms.c) and copies their strings with putstr. So the host maketerms gets its tables from here: all the
+strings of a part in one array in the order of the source, the tables as pointers into it (the struct termtable of terms.hd;
+the codetab entries without an initializer 0, zzz 0).
 
 OUT: a C file with the array (wlitPART) and the tables of PART; maketerms.c of host/gen includes it instead of the tab*.c."""
 import os

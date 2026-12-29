@@ -2352,7 +2352,7 @@ step: nroff t.in
 step: nroff -Tlp t.in
 
 == so-deep
-# .so five deep, then .nx: the fifth name lies over nnextf (issue #679)
+# .so five deep, then .nx (issue #679)
 .nf
 s0 \n(.F
 .so s1
@@ -2395,3 +2395,46 @@ l \n(.F
 back \n(.F
 -- case
 step: nroff dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd t.in
+
+== endless-names
+# src: two strings that name each other, a macro that calls itself: the memory ends, the message says so, the text up to it is
+# printed (issue #500)
+-- s
+.ds a A\\*b
+.ds b B\\*a
+before \*a
+-- m
+before
+.de R
+.R
+..
+.R
+-- case
+step: nroff s
+expect: output contains 'Core limit reached'
+step: nroff m
+expect: output contains 'Core limit reached'
+expect: exit 64
+
+== pipe-no-program
+# src: .pi of a program that is not there: one message, the text goes to the standard output (issue #521)
+-- t
+.pi /bin/nosuch
+text
+-- case
+step: nroff t
+expect: output contains 'text'
+expect: output contains 'Cannot exec: /bin/nosuch'
+
+== next-no-name
+# src: .nx without a name goes on with the next file of the command line (issue #678)
+-- a
+one
+.nx
+two
+-- b
+three
+-- case
+step: nroff a b
+expect: output contains 'three'
+step: nroff a

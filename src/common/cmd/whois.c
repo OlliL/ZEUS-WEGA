@@ -74,7 +74,8 @@ char *name;
 		if (getline(&line, stdin)) {
 			ans = which(line, yesno);
 			cfree(line);
-		}
+		} else
+			noinput();
 	}
 	if (ans == 1) {
 		if ((line = calloc(1, strlen(name) + 6)) == 0)
@@ -124,7 +125,7 @@ char *from, *to;
 		putc(c, out);
 		alarm(0);
 		if (ferror(out))
-			error('S', "%s: error on output", out);
+			error('S', "%s: error on output", to);
 	}
 	fclose(in);
 	fclose(out);
@@ -141,7 +142,7 @@ modify()
 	quit = 0;
 	i = getuid();
 	if (getpw(i, buf) == -1)
-		printf("The password file says you don't exist");
+		error('s', "The password file says you don't exist");
 	locked = 1;
 	signal(SIGHUP, intr);
 	signal(SIGQUIT, intr);
@@ -162,8 +163,10 @@ modify()
 	while (!quit) {
 		prentry(entry);
 		printf("\nOK? (y or n) ");
-		if (getline(&line, stdin) == 0)
+		if (getline(&line, stdin) == 0) {
+			noinput();
 			continue;
+		}
 		n = which(line, yesno);
 		cfree(line);
 		if (n == 1)
@@ -174,25 +177,29 @@ modify()
 		done = 0;
 		while (!done) {
 			printf("Field? ");
-			if (getline(&line, stdin) == 0)
+			if (getline(&line, stdin) == 0) {
+				noinput();
 				continue;
+			}
 			n = which(line, fields);
+			if (n == -1)
+				printf("%s: not a valid field\n", line);
+			else if (n == -2)
+				printf("%s: ambiguous field name\n", line);
 			cfree(line);
 			switch (n) {
 			case -1:
-				printf("%s: not a valid field\n", line);
+			case -2:
 				break;
 			case LOGIN:
 				warning('s', "You cannot modify the login name field");
 				break;
-			case -2:
-				printf("%s: ambiguous field name\n", line);
-				break;
 			default:
 				printf("\n%-20s", fields[n]);
-				if (getline(&line, stdin) == 0)
+				if (getline(&line, stdin) == 0) {
+					noinput();
 					setfield(&entry, n, "");
-				else {
+				} else {
 					setfield(&entry, n, line);
 					cfree(line);
 				}
@@ -360,7 +367,7 @@ int n;
 
 	p = entry;
 	for (i = 0; i < n; i++)
-		while (*p++ != ':')
+		while (*p && *p++ != ':')
 			;
 	q = p;
 	for (i = 1; *q != ':' && *q; q++)
@@ -452,6 +459,15 @@ char *name;
 		getline(&line, db);
 	}
 	return (0);
+}
+
+/* the input has ended where an answer is needed: as after an interrupt */
+noinput()
+{
+	if (feof(stdin)) {
+		printf("\n");
+		intr();
+	}
 }
 
 intr()
@@ -612,14 +628,18 @@ char *val;
 	register char *q, *p;
 	char *new;
 
-	i = strlen(*pe) + strlen(val) + 2;
+	i = strlen(*pe) + strlen(val) + n + 2;		/* n: an entry may have too few fields */
 	if ((new = calloc(1, i)) == 0)
 		error('s', "cannot allocate memory");
 	q = new;
 	p = *pe;
-	for (i = 0; i < n; i++)
-		while ((*q++ = *p++) != ':')
-			;
+	for (i = 0; i < n; i++) {
+		while (*p && *p != ':')
+			*q++ = *p++;
+		*q++ = ':';
+		if (*p)
+			p++;
+	}
 	q = copy(q, val);
 	while (*p && *p != ':')
 		p++;
@@ -652,16 +672,6 @@ char *a, *b;
 		copy(p, b);
 }
 
-any(s, c)
-register char *s;
-register c;
-{
-	while (*s)
-		if (c == *s++)
-			return (1);
-	return (0);
-}
-
 prefix(a, b)
 register char *a, *b;
 {
@@ -688,21 +698,18 @@ char *entry, *name;
 	if (fseek(db, 0L, 0) == -1)
 		error('s', "cannot reposition database file");
 	getline(&line, db);
-	if (feof(db))
-		fprintf(fp, "%s\n", entry);
-	else
-		while (!feof(db)) {
-			if (ferror(db))
-				error('s', "error on input");
-			f = field(line, LOGIN);
-			if (strcmp(name, f) == 0) {
-				found++;
-				fprintf(fp, "%s\n", entry);
-			} else
-				fprintf(fp, "%s\n", line);
-			cfree(line);
-			getline(&line, db);
-		}
+	while (!feof(db)) {
+		if (ferror(db))
+			error('s', "error on input");
+		f = field(line, LOGIN);
+		if (strcmp(name, f) == 0) {
+			found++;
+			fprintf(fp, "%s\n", entry);
+		} else
+			fprintf(fp, "%s\n", line);
+		cfree(line);
+		getline(&line, db);
+	}
 	if (!found)
 		fprintf(fp, "%s\n", entry);
 	fclose(db);
@@ -713,10 +720,10 @@ char *entry, *name;
 	old = oldname(dbfile);
 	mv(dbfile, old);
 	mv(tempfile, dbfile);
-	chown(dbfile, 3);
+	chown(dbfile, 3, 0);
 	chmod(dbfile, 0644);
 	old = oldname(dbfile);
-	chown(old, 3);
+	chown(old, 3, 0);
 	unlink(tempfile);
 	unlink(copyfile);
 }

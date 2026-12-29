@@ -2308,19 +2308,51 @@ host 1: exit=0
 host 2: exit=0
 step 3 sh: exit=undefined
  
-step 4 /usr/lib/acct/monacct: exit=0
- usage: monacct fiscal-number
+host 4: exit=0
 step 5 /usr/lib/acct/monacct: exit=0
-host 6: exit=0
+ usage: monacct fiscal-number
+step 6 /usr/lib/acct/monacct: exit=0
+host 7: exit=0
+ 644 96 ./acct/fiscal/cms01
+ 644 1186 ./acct/fiscal/fiscrpt01
  644 96 ./acct/fiscal/tacct01
- 644 96 ./acct/sum/cms
+ 664 0 ./acct/sum/cms
  644 14 ./acct/sum/loginlog
- 644 2 ./acct/sum/rprt0104
  664 0 ./acct/sum/tacct
  664 96 ./pacct
  664 0 ./wtmp
-host 7: exit=0
- no report
+host 8: exit=0
+ 
+ 
+ Jan  5 05:40 1989   Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 57 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  TOTAL COMMAND SUMMARY FOR FISCAL 01 Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         3        0.00       0.00         0.00   0.00    0.33     1.00         855           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ echo           1        0.00       0.00         0.00   0.00    1.00     1.00           1           0
+ sh             1        0.00       0.00         0.00   0.00    1.00     1.00         854           0
+ 
+\ 54 lines more, as the 1 above over and over
+ Jan  4 07:00 1989  LAST LOGIN Page 1
+ 
+ 
+ 89-01-05 root
+ 
+\ 59 lines more, as the 1 above over and over
 file 644 t as given
 --- the tree (layer) ---
 file 644 /etc/passwd
@@ -2336,6 +2368,45 @@ file 664 /usr/adm/pacct
  3 records
 \ no newline
 file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/fiscal/cms01
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6563 686f 0000 0000 0000 0001 0000 0000  echo............
+ 000030  0000 0000 0000 0000 0000 0001 0000 0000  ................
+ 000040  7368 0000 0000 0000 0000 0001 0000 0000  sh..............
+ 000050  0000 0000 0000 0000 0000 0356 0000 0000  ...........V....
+file 644 /usr/adm/acct/fiscal/fiscrpt01
+ 
+ 
+ Jan  5 05:40 1989   Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 57 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  TOTAL COMMAND SUMMARY FOR FISCAL 01 Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         3        0.00       0.00         0.00   0.00    0.33     1.00         855           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ echo           1        0.00       0.00         0.00   0.00    1.00     1.00           1           0
+ sh             1        0.00       0.00         0.00   0.00    1.00     1.00         854           0
+ 
+\ 54 lines more, as the 1 above over and over
+ Jan  4 07:00 1989  LAST LOGIN Page 1
+ 
+ 
+ 89-01-05 root
+ 
+\ 59 lines more, as the 1 above over and over
 file 644 /usr/adm/acct/fiscal/tacct01
  000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
  000010  0000 4040 0000 4080 0000 40a0 0000 40c0  ..@@..@...@...@.
@@ -2343,17 +2414,9 @@ file 644 /usr/adm/acct/fiscal/tacct01
  000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
  000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
  000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
-file 644 /usr/adm/acct/sum/cms
- 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
- 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
- 000020  6563 686f 0000 0000 0000 0001 0000 0000  echo............
- 000030  0000 0000 0000 0000 0000 0001 0000 0000  ................
- 000040  7368 0000 0000 0000 0000 0001 0000 0000  sh..............
- 000050  0000 0000 0000 0000 0000 0356 0000 0000  ...........V....
+file 664 /usr/adm/acct/sum/cms empty
 file 644 /usr/adm/acct/sum/loginlog
  89-01-05 root
-file 644 /usr/adm/acct/sum/rprt0104
- r
 file 664 /usr/adm/acct/sum/tacct empty
 file 644 /usr/lib/acct/holidays
  1989, 	/* this year */
@@ -2364,19 +2427,51 @@ host 1: exit=0
 host 2: exit=0
 step 3 sh: exit=undefined
  
-step 4 /usr/lib/acct/monacct: exit=0
- usage: monacct fiscal-number
+host 4: exit=0
 step 5 /usr/lib/acct/monacct: exit=0
-host 6: exit=0
+ usage: monacct fiscal-number
+step 6 /usr/lib/acct/monacct: exit=0
+host 7: exit=0
+ 644 96 ./acct/fiscal/cms01
+ 644 1186 ./acct/fiscal/fiscrpt01
  644 96 ./acct/fiscal/tacct01
- 644 96 ./acct/sum/cms
+ 664 0 ./acct/sum/cms
  644 14 ./acct/sum/loginlog
- 644 2 ./acct/sum/rprt0104
  664 0 ./acct/sum/tacct
  664 96 ./pacct
  664 0 ./wtmp
-host 7: exit=0
- no report
+host 8: exit=0
+ 
+ 
+ Jan  5 05:40 1989   Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 57 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  TOTAL COMMAND SUMMARY FOR FISCAL 01 Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         3        0.00       0.00         0.00   0.00    0.33     1.00         855           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ echo           1        0.00       0.00         0.00   0.00    1.00     1.00           1           0
+ sh             1        0.00       0.00         0.00   0.00    1.00     1.00         854           0
+ 
+\ 54 lines more, as the 1 above over and over
+ Jan  4 07:00 1989  LAST LOGIN Page 1
+ 
+ 
+ 89-01-05 root
+ 
+\ 59 lines more, as the 1 above over and over
 file 644 t as given
 --- the tree (layer) ---
 file 644 /etc/passwd
@@ -2392,6 +2487,45 @@ file 664 /usr/adm/pacct
  3 records
 \ no newline
 file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/fiscal/cms01
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6563 686f 0000 0000 0000 0001 0000 0000  echo............
+ 000030  0000 0000 0000 0000 0000 0001 0000 0000  ................
+ 000040  7368 0000 0000 0000 0000 0001 0000 0000  sh..............
+ 000050  0000 0000 0000 0000 0000 0356 0000 0000  ...........V....
+file 644 /usr/adm/acct/fiscal/fiscrpt01
+ 
+ 
+ Jan  5 05:40 1989   Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 57 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  TOTAL COMMAND SUMMARY FOR FISCAL 01 Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         3        0.00       0.00         0.00   0.00    0.33     1.00         855           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ echo           1        0.00       0.00         0.00   0.00    1.00     1.00           1           0
+ sh             1        0.00       0.00         0.00   0.00    1.00     1.00         854           0
+ 
+\ 54 lines more, as the 1 above over and over
+ Jan  4 07:00 1989  LAST LOGIN Page 1
+ 
+ 
+ 89-01-05 root
+ 
+\ 59 lines more, as the 1 above over and over
 file 644 /usr/adm/acct/fiscal/tacct01
  000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
  000010  0000 4040 0000 4080 0000 40a0 0000 40c0  ..@@..@...@...@.
@@ -2399,17 +2533,9 @@ file 644 /usr/adm/acct/fiscal/tacct01
  000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
  000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
  000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
-file 644 /usr/adm/acct/sum/cms
- 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
- 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
- 000020  6563 686f 0000 0000 0000 0001 0000 0000  echo............
- 000030  0000 0000 0000 0000 0000 0001 0000 0000  ................
- 000040  7368 0000 0000 0000 0000 0001 0000 0000  sh..............
- 000050  0000 0000 0000 0000 0000 0356 0000 0000  ...........V....
+file 664 /usr/adm/acct/sum/cms empty
 file 644 /usr/adm/acct/sum/loginlog
  89-01-05 root
-file 644 /usr/adm/acct/sum/rprt0104
- r
 file 664 /usr/adm/acct/sum/tacct empty
 file 644 /usr/lib/acct/holidays
  1989, 	/* this year */

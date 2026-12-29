@@ -151,8 +151,6 @@ step: nq -t x f
 step: nq -d
 step: /usr/bin/xq
 step: /etc/dqueuer -k
-# (src: -d, -q, -t, -p, -T as the last argument: next is 0; -d copies from address 0 and the two arguments taken step
-# past the end of argv: the first string of the environment becomes a file name; nq - reads arg[1] behind the end)
 
 == files
 # src: a file that is not there, a directory, a special file, an unreadable file, an empty file, a name too long
@@ -876,7 +874,7 @@ step: /etc/dqueuer -k
 
 == recount
 # src (seqno, scan, movebad): the count of the requests falls to zero: they are counted anew; request files that are empty, too short or
-# name a request that is not there are put aside as BR..., and counted all the same (issue #743)
+# # name a request that is not there are put aside as BR... and not counted (issue #743)
 -- f
 eins
 -- case
@@ -889,3 +887,15 @@ step: nq f
 step: /usr/bin/xq
 step: /etc/dqueuer -k
 step: /bin/cat /usr/spool/queuer/logfile
+
+== value-missing
+# src: an option with a value as the last argument: a message, no request (issue #431); - alone
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: nq -d
+step: nq -T
+step: nq -q
+step: nq -
+step: /usr/bin/xq
+step: /etc/dqueuer -k

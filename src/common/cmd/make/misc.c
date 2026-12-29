@@ -179,6 +179,19 @@ register int n;
 /* copy string a into b, substituting for arguments */
 extern NAMEBLOCK cur_name;
 
+/*
+ *	Where the buffer ends that subst() writes to: set by its caller.
+ */
+CHARSTAR substend;
+
+CHARSTAR bcopstr(b, s)
+CHARSTAR b, s;
+{
+	if(s != 0 && b + strlen(s) >= substend)
+		fatal("line too long");
+	return(copstr(b, s));
+}
+
 CHARSTAR subst(a,b)
 register CHARSTAR a, b;
 {
@@ -194,6 +207,8 @@ register CHARSTAR a, b;
 	{
 		while(*a)
 		{
+			if(b >= substend-1)
+				fatal("line too long");
 			if(*a != DOLLAR)
 				*b++ = *a++;
 			else if(*++a==CNULL || *a==DOLLAR)
@@ -210,7 +225,11 @@ register CHARSTAR a, b;
 					while(	*a!=BLANK  &&
 						*a!=closer &&
 						*a!=CNULL)
+					{
+						if(s >= &vname[sizeof vname - 1])
+							fatal("macro name too long");
 						*s++ = *a++;
+					}
 					while(*a!=closer && *a!=CNULL)
 						++a;
 					if(*a == closer)
@@ -253,8 +272,9 @@ char vname[];
 	register int i;
 	register CHARSTAR ps1;
 	int fromlen;
-	char from[30], to[70];
+	char from[100], to[100];
 	char dftemp[128];
+	CHARSTAR psend;
 	char tmp, nextchr;
 	CHARSTAR psave, pcolon;
 	VARBLOCK vbp;
@@ -282,7 +302,10 @@ char vname[];
 
 	if(amatch(vname, "[@*<%][DF]"))
 	{
+		psend = substend;
+		substend = dftemp + sizeof dftemp;
 		dftrans(dftemp, vname);
+		substend = psend;
 		ps1 = dftemp;
 	}
 	else
@@ -306,21 +329,23 @@ char vname[];
 				nextchr == BLANK ||
 				nextchr == CNULL)
 			{
-				b = copstr(b, psave);
-				b = copstr(b, to);
+				b = bcopstr(b, psave);
+				b = bcopstr(b, to);
 				*ps1 = tmp;
 				ps1 += fromlen;
 			}
 			else
 			{
-				b = copstr(b, psave);
-				*b++ = tmp;
+				b = bcopstr(b, psave);
 				*ps1 = tmp;
+				if(b >= substend-1)
+					fatal("line too long");
+				*b++ = tmp;
 				ps1++;
 			}
 			psave = ps1;
 		}
-		b = copstr(b, ps1);
+		b = bcopstr(b, ps1);
 	}
 	*pcolon = KOLON;
 	return(b);
@@ -354,20 +379,20 @@ char vname[];
 					p2++;
 				c = *p2;
 				*p2 = CNULL;
-				b = copstr(b,vbp->varval);
+				b = bcopstr(b,vbp->varval);
 				*p2 = c;
 			}
 			else
 			{
-				b = copstr(b, p2+1);
+				b = bcopstr(b, p2+1);
 			}
 		}
 		else
 		{
 			if(c1 == 'D')
-				b = copstr(b, ".");
+				b = bcopstr(b, ".");
 			else
-				b = copstr(b, p2);
+				b = bcopstr(b, p2);
 		}
 	}
 	vname[1] = c1;
@@ -397,10 +422,10 @@ char vname[];
 			{
 				pn = (NAMEBLOCK)pchain->datap;
 				if(pn->alias)
-					b=copstr(b, pn->alias);
+					b=bcopstr(b, pn->alias);
 				else
-					b=copstr(b,pn->namep);
-				*b++ = BLANK;
+					b=bcopstr(b,pn->namep);
+				b = bcopstr(b, " ");
 			}
 		}
 		else
@@ -799,7 +824,7 @@ setenv()
 		return;
 
 	es=ea=(CHARSTAR *)calloc(NENV, sizeof *ea);
-	if(es == (CHARSTAR *)-1)
+	if(es == 0)
 		fatal("Cannot alloc mem for envp.");
 
 	for(vp=firstvar; vp != 0; vp=vp->nextvar)
@@ -808,7 +833,7 @@ setenv()
 			if(++nenv >= NENV)
 				fatal("Too many env parameters.");
 			length = strlen(vp->varname) + strlen(vp->varval) + 2;
-			if((*ea = (CHARSTAR )calloc(length, sizeof **ea)) == (CHARSTAR )-1)
+			if((*ea = (CHARSTAR )calloc(length, sizeof **ea)) == 0)
 				fatal("Cannot alloc mem for env.");
 			p = copstr(*ea++, vp->varname);
 			p = copstr(p, "=");

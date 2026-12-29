@@ -36,7 +36,7 @@ second line
 step: sh -c 'dfilter < t.in | od -c; exit 0'
 
 == option-zero
-# man: x=0 is the default; src: -0 is a bad option (only 1 and 2 are taken)
+# man: x=0 is the default (issue #418)
 -- case
 step: sh -c 'dfilter -0 < /dev/null; echo " status $?"; exit 0'
 
@@ -46,6 +46,14 @@ step: sh -c 'dfilter -0 < /dev/null; echo " status $?"; exit 0'
 step: sh -c 'dfilter x < /dev/null; echo " status $?"; exit 0'
 
 == usage
-# src: more than one argument: the usage (it names "filter")
+# src: more than one argument: the usage
 -- case
 step: sh -c 'dfilter -1 -2 < /dev/null; echo " status $?"; exit 0'
+
+== last-bold
+# bold print and underlines up to the last character: the mode is switched off, nothing is put out twice; a byte 377 passes (issue #418)
+-- case
+host: python3 -c "open('a','wb').write(b'x a'+b'\\ba'*4); open('b','wb').write(b'y'+b'\\xff'+b'z _\\bu'); open('c','wb').write(b'b'+b'\\bb'*4+b'\\n')"
+step: sh -c 'dfilter < a'
+step: sh -c 'dfilter < b'
+step: sh -c 'dfilter < c'

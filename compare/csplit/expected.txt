@@ -337,12 +337,10 @@ file 644 xx02
  19
  20
 == open-group
-step 0 csplit: exit=0
- 0
- 51
+step 0 csplit: exit=1
+ -- stderr
+ /\(/: Illegal Regular Expression
 file 644 t.in as given
-file 644 xx00 empty
-file 644 xx01 as t.in given
 == prefix-too-long
 step 0 csplit: exit=1
  -- stderr
@@ -861,10 +859,32 @@ file 644 p01
  20
 file 644 t.in as given
 == stdin
-step 0 csplit: exit=1
- -- stderr
- Usage: csplit [-s] [-k] [-f prefix] file args ...
+step 0 csplit: exit=0
+ 8
+ 43
 file 644 t.in as given
+file 644 xx00
+ 1
+ 2
+ 3
+ 4
+file 644 xx01
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
 == too-many-files
 host 0: exit=0
 step 1 csplit: exit=1

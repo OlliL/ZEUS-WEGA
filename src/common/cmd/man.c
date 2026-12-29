@@ -40,7 +40,7 @@ int	eflag = 0;
 int	wflag = 0;
 int	hflag = 0;
 int	vflag = 0;
-
+int	missing = 0;		/* the exit status: 1 when an entry was not found */
 char	mandir[33];		/* the directory of the manual */
 int	pfd[10][2];
 int	ncmd;
@@ -48,7 +48,7 @@ int	lastcmd;
 char	*cmd[10][20];
 char	path[40];
 char	tmp[40];
-char	*opt[8];
+char	*opt[9];		/* a null pointer ends them */
 char	optbuf[8][20];
 
 char	*rindex();
@@ -108,6 +108,7 @@ char **argv;
 			break;
 		}
 	}
+	exit(missing);
 }
 
 setsig()
@@ -234,10 +235,11 @@ char *name;
 		switch (findpage(c, name)) {
 		case -1:
 			printf("%s%s%s%c\n", "Manual entry for ", name, " doesn't exist in section ", c);
+			missing = 1;
 			break;
 		default:
 			if (wflag) {
-				printf("%s", mandir);
+				printf("%s/", mandir);
 				printf("%s\n", path);
 				break;
 			}
@@ -259,7 +261,7 @@ char *name;
 				continue;
 			default:
 				if (wflag) {
-					printf("%s", mandir);
+					printf("%s/", mandir);
 					printf("%s\n", path);
 					found = 1;
 					break;
@@ -279,8 +281,10 @@ char *name;
 				found = 1;
 			}
 		}
-		if (!found)
+		if (!found) {
 			printf("Manual entry for %s doesn't exist\n", name);
+			missing = 1;
+		}
 	}
 }
 
@@ -293,6 +297,8 @@ char *name;
 	int r;
 	int found;
 
+	if (strlen(name) > 24)		/* no room in path and tmp */
+		return (-1);
 	found = 0;
 	r = 1;
 	strcpy(path, "man");
@@ -359,7 +365,7 @@ char *file;
 
 	ignsig();
 	if (wflag) {
-		printf("%s", mandir);
+		printf("%s/", mandir);
 		printf("%s\n", path);
 	} else {
 		switch (fork()) {

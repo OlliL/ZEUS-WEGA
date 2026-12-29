@@ -20,7 +20,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "two unused locals and two unused register variables (the frame and the saved registers of the original); issue #719: as main of icpcntrl",
+   "note": "two unused locals and two unused register variables (the frame and the saved registers of the original); issue #719: as main of icpcntrl Mended in 3.3.",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -62,7 +62,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "issue #719: returns a pointer into the buffer it has freed; without a colon strlen(0)",
+   "note": "issue #719: returns a pointer into the buffer it has freed; without a colon strlen(0) Mended in 3.3.",
    "symptoms": []
   },
   "load": {
@@ -112,7 +112,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "an unused local; issue #719: the test of the system data structures is never true (== binds stronger than &), nor the one of the segment boundary",
+   "note": "an unused local; issue #719: the test of the system data structures is never true (== binds stronger than &), nor the one of the segment boundary Mended in 3.3.",
    "symptoms": []
   },
   "status": {
@@ -184,7 +184,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "issue #719: the last message has two conversions and one argument",
+   "note": "issue #719: the last message has two conversions and one argument Mended in 3.3.",
    "symptoms": []
   }
  },

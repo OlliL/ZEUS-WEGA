@@ -17,7 +17,7 @@
    "size_orig": 88,
    "status": "exact",
    "kind": "proven",
-   "note": "tvec[2] is behind the array: issue #689.",
+   "note": "tvec[2] is behind the array: issue #689. Mended in 3.3.",
    "symptoms": []
   },
   "frand": {

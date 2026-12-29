@@ -32,9 +32,9 @@ char **argv;
 		exit(2);
 	}
 	if (argc == 2) {
-		if (*argv[1] == 'y' || strncmp(argv[1], "on") == 0)
+		if (*argv[1] == 'y' || strcmp(argv[1], "on") == 0)
 			val = 1;
-		else if (*argv[1] == 'n' || strncmp(argv[1], "off") == 0)
+		else if (*argv[1] == 'n' || strcmp(argv[1], "off") == 0)
 			val = 0;
 		else {
 			fprintf(stderr, "bad argument '%s'; must be one of y, n, on, or off\n", argv[1]);

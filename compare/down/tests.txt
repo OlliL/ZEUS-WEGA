@@ -23,15 +23,14 @@ expect: output contains 'motd-restored'
 expect: output contains 'motd utmp'
 
 == no-console
-# src (a quirk, KNOWLEDGE.md): without the console shut cannot start ("Cannot open console") and ends with 1: down leaves at once
-# and the motd keeps the message (the restore is only in the interrupt part)
+# src: without the console shut says so and goes on (issue #290); the interrupt ends it and down restores the motd
 -- case
 step: /etc/down 1 1
+signal: INT at 'Cannot open console'
 host: tail -c 45 $Z8K_OVERLAY/etc/motd; ls $Z8K_OVERLAY/etc | grep -v '^down$' | tr '\n' ' '
 expect: exit 1
 expect: output contains 'Cannot open console'
-expect: output contains '*** THE SYSTEM IS GOING DOWN SOON ***'
-expect: output contains 'motd motd.save utmp'
+expect: output contains 'motd utmp'
 
 == old-saved
 # src: an old motd.save is removed first (rm -f) and made again from the current motd
@@ -50,3 +49,14 @@ machine: user 100 10
 step: /etc/down 1 1
 expect: exit 1
 expect: output contains 'cannot execute'
+
+== shut-fails
+# src: shut refuses the times and ends with 1: down restores the motd and ends (issue #309)
+-- case
+host: cp $Z8K_OVERLAY/etc/motd motd.before
+step: /etc/down 5 0
+host: cmp $Z8K_OVERLAY/etc/motd motd.before && echo motd-restored; ls $Z8K_OVERLAY/etc | grep -v '^down$' | tr '\n' ' '
+expect: exit 1
+expect: output contains 'Time between messages cannot be <= 0'
+expect: output contains 'motd-restored'
+expect: output contains 'motd utmp'

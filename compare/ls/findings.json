@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "pwdf is opened (/etc/passwd, or /etc/group with gflg, which -l sets) and never read: left over from the base (4BSD), whose getname read it; the names come from getpwuid and getgrgid in pentry.",
+   "note": "pwdf is opened (/etc/passwd, or /etc/group with gflg, which -l sets) and never read: left over from the base (4BSD), whose getname read it; the names come from getpwuid and getgrgid in pentry. Gone in 3.3.",
    "symptoms": [],
    "deviations": [
     {
@@ -237,7 +237,7 @@
     "0x09fe",
     "0x0c30"
    ],
-   "note": "name guessed: the own printf of ls (int regs[5] as printf.c of libc), calls _doprnt with four arguments; the printf member of libc stays (fprintf) and calls this _doprnt with six (issue #5).",
+   "note": "name guessed: the own printf of ls (int regs[5] as printf.c of libc), calls _doprnt with four arguments; the printf member of libc stays (fprintf) and calls this _doprnt with six (issue #5). Mended in 3.3: the names of its parts are its own.",
    "symptoms": [
     "S-QUIRK"
    ],

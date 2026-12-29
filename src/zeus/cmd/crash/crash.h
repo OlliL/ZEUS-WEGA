@@ -56,17 +56,17 @@ extern	struct	state	state;
 #define	PSEEK(fd, a)	(virt ? pseek(fd, (long)(a)) : lseek(fd, (long)(a), 0))
 
 /*
- * The next symbol: a long name goes on in the entries behind its own. The division rounds down, one entry too few:
- * the tail of the name is taken for a symbol (issue #669).
+ * The next symbol: a long name goes on in the entries behind its own. The first seven letters
+ * (behind the length) stand in the first one.
  */
 #define	NEXTSYM(sp)	((sp->sn_name[0] & ~0177) ? \
-	(sp += ((sp->sn_name[0] & 0177) + 6) / sizeof (struct s_nlist)) : sp++)
+	(sp += ((sp->sn_name[0] & 0177) + 6) / sizeof (struct s_nlist) + 1) : sp++)
 
-/* a slot behind the end of a table; the table has n slots, slot n is let through (issue #670) */
-#define	BEHIND(c, n)	((c) > (n))
+/* a slot behind the end of a table; the table has the slots 0 to n - 1 */
+#define	BEHIND(c, n)	((c) >= (n))
 
-long	lseek(), kseek();
-char	*ctime(), *strcpy(), *strcat();
+long	lseek(), kseek(), pseek();
+char	*symname(), *ctime(), *strcpy(), *strcat();
 struct	s_nlist	*search(), *symsrch(), *nmsrch();
 #define	STACK	1
 #define	UAREA	2

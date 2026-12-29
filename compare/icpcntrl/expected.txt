@@ -38,7 +38,7 @@ step 0 icpcntrl: exit=1
 == number-3 (zeus)
 step 0 icpcntrl: exit=1
  -- stderr
- Cannot open icp 3 (error 2)
+ Invalid icp number: `3'
 == number-4 (zeus)
 step 0 icpcntrl: exit=1
  -- stderr

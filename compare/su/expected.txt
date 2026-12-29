@@ -48,17 +48,19 @@ file 644 /usr/adm/sulog
  SU 1/5 2:40 + tty?? zeus-bin
 == root-dash-longshell (wega)
 host 0: exit=0
-step 1 su: exit=1
- -- stderr
- : is not an identifier
+step 1 su: exit=0
+ /usr/lib/uucp/uucico
+ :/bin:/usr/bin:/z/bin
+ uucp
 --- the tree (layer) ---
 file 644 /usr/adm/sulog
  SU 1/5 5:40 + tty?? wega-uucp
 == root-dash-longshell (zeus)
 host 0: exit=0
-step 1 su: exit=1
- -- stderr
- : is not an identifier
+step 1 su: exit=0
+ /usr/lib/uucp/uucico
+ :/bin:/usr/bin:/z/bin
+ uucp
 --- the tree (layer) ---
 file 644 /usr/adm/sulog
  SU 1/5 2:40 + tty?? zeus-uucp

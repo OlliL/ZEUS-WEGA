@@ -10,7 +10,7 @@
 #   suftabmake  ../../src/common/cmd/text/roff.d/suftabmake.c (suftab.c): suftab of nroff
 #   bldtab      ../../src/common/cmd/text/roff.d/bldtab.c: nrtab.dt, rqtab.dt of nroff
 #   maketerms   ../../src/common/cmd/text/roff.d/terms.d/maketerms.c: the terminal tables of nroff; its tables made by
-#               mktabs.py from the tab*.c of terms.d (the strings laid out as by the compiler of WEGA, issue #575)
+#               mktabs.py from the tab*.c of terms.d
 #   fsepar      ../../src/wega/cmd/fse/fsepar.c (fsetab.h, wtermcap.c: termcap.c of the termlib): the parameters of fse
 #
 #   make                 build them

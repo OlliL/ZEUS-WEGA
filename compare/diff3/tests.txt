@@ -52,21 +52,21 @@ expect: exit 0
 expect: output is ''
 
 == two-files
-# src (a quirk, KNOWLEDGE.md): with two arguments the test of the third (-f $3) has no argument: the sh says "test: argument expected" and
-# the script ends with status 1; the usage message is not printed (the usage is only reached when the test is well formed)
+# src: with two arguments the usage (issue #332)
 -- a
 x
 -- case
 step: /usr/bin/diff3 a b
 expect: exit 1
-expect: output is '-- stderr\n/usr/bin/diff3: test: argument expected\n'
+expect: output is '-- stderr\nUsage: diff3 file1 file2 file3\n'
 
 == missing-file
+# src: a file that is not there: the usage
 -- a
 x
 -- b
 x
 -- case
 step: /usr/bin/diff3 a b nofile
-expect: exit 0
+expect: exit 1
 expect: output is '-- stderr\nUsage: diff3 file1 file2 file3\n'

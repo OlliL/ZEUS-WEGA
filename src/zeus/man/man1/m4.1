@@ -78,6 +78,13 @@ The word
 is predefined on UNIX versions of
 .IR m4 .
 .TP
+shift
+Returns all but its first argument.
+The other arguments are quoted and pushed back with
+commas in between.
+The quoting nullifies the effect of the extra scan that
+is subsequently performed.
+.TP
 changequote
 Change quote characters to the first and second arguments.
 .I Changequote

@@ -149,7 +149,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "bug kept: the bounds are declared pos (unsigned) but the callers pass longs (map b1/e1): the callee takes the low word of the lower bound and its high word as the upper bound.",
+   "note": "bug kept: the bounds are declared pos (unsigned) but the callers pass longs (map b1/e1): the callee takes the low word of the lower bound and its high word as the upper bound. Mended in 3.3.",
    "symptoms": [
     "S-EXPR-BYTE",
     "S-QUIRK"
@@ -310,7 +310,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "bug kept: tests getmmu() == -1, but getmmu returns 0 on an error: an unreadable table is not reported here (kvtop then answers -1 for every address, mmuok being 0).",
+   "note": "bug kept: tests getmmu() == -1, but getmmu returns 0 on an error: an unreadable table is not reported here (kvtop then answers -1 for every address, mmuok being 0). Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]

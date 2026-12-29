@@ -1,6 +1,6 @@
 == good
 host 0: exit=0
-step 1 bcheck: exit=1
+step 1 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -17,7 +17,7 @@ step 1 bcheck: exit=1
  ** Check Data Record and Index Node Free Lists
  8 index node(s) used, 0 free -- 40 data record(s) used, 19 free
  
-step 2 bcheck: exit=1
+step 2 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -34,7 +34,7 @@ step 2 bcheck: exit=1
  ** Check Data Record and Index Node Free Lists
  8 index node(s) used, 0 free -- 40 data record(s) used, 19 free
  
-step 3 bcheck: exit=1
+step 3 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -232,7 +232,7 @@ file 644 good.idx
  000ff0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
 == index
 host 0: exit=0
-step 1 bcheck: exit=1
+step 1 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -323,7 +323,7 @@ file 644 big.idx
  0017f0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
 == list
 host 0: exit=0
-step 1 bcheck: exit=1
+step 1 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -1022,7 +1022,7 @@ file 644 good.idx
  000ff0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
 == node
 host 0: exit=0
-step 1 bcheck: exit=1
+step 1 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -1039,7 +1039,7 @@ step 1 bcheck: exit=1
  ** Check Data Record and Index Node Free Lists
  12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
  
-step 2 bcheck: exit=1
+step 2 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -1056,7 +1056,7 @@ step 2 bcheck: exit=1
  ** Check Data Record and Index Node Free Lists
  12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
  
-step 3 bcheck: exit=1
+step 3 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -1149,7 +1149,7 @@ file 644 node.idx
  0017f0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
 == record
 host 0: exit=0
-step 1 bcheck: exit=1
+step 1 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -1182,7 +1182,7 @@ step 1 bcheck: exit=1
  ERROR: cannot find key for index
  4 index node(s) used, 4 free -- 39 data record(s) used, 20 free
  
-step 2 bcheck: exit=1
+step 2 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -1392,7 +1392,7 @@ file 644 rec.idx
  000ff0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
 == short
 host 0: exit=0
-step 1 bcheck: exit=1
+step 1 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -1425,7 +1425,7 @@ step 1 bcheck: exit=1
  
  4 index node(s) used, 6 free -- 0 data record(s) used, 100 free
  
-step 2 bcheck: exit=1
+step 2 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -1460,7 +1460,7 @@ step 2 bcheck: exit=1
  ** Recreate Data Record Free List
  4 index node(s) used, 6 free -- 0 data record(s) used, 100 free
  
-step 3 bcheck: exit=1
+step 3 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.
@@ -1558,7 +1558,7 @@ step 0 bcheck: exit=1
        -n   answer no to all questions
        -y   answer yes to all questions
  
-step 1 bcheck: exit=1
+step 1 bcheck: exit=0
  
  BCHECK  C-ISAM B-tree Checker version 1.00
  Copyright (C) 1982, Relational Database Systems, Inc.

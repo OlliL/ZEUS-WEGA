@@ -90,6 +90,7 @@ register LINEBLOCK lp;
 		pc1 = q->depname->namep;
 		if(is_dyn(pc1))
 		{
+			substend = buf + sizeof buf;
 			subst(pc1, buf);
 			temp.u_nam = srchname(buf);
 			if(temp.u_nam == 0)

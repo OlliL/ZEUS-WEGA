@@ -35,7 +35,7 @@ char *argv[];
 {
 	FILE *pdirf;
 	char file[NAMESIZE];
-	time_t nomtime, ptime;
+	time_t nomtime, ptime, atol();
 	struct stat stbuf;
 	int mflg=0;
 	extern int onintr();
@@ -52,11 +52,15 @@ char *argv[];
 			mflg = 1;
 			break;
 		case 'n':
-			nomtime = atoi(&argv[1][2]) * 3600L;
+			nomtime = atol(&argv[1][2]);
+			if (argv[1][2] < '0' || argv[1][2] > '9' || nomtime > 500000L) {
+				printf("bad time %s\n", argv[1]);
+				exit(1);
+			}
+			nomtime *= 3600L;
 			break;
 		case 'p':
-			if (&argv[1][2] != '\0')
-				stpre(&argv[1][2]);
+			stpre(&argv[1][2]);	/* an empty one: every file */
 			break;
 		case 'x':
 			Debug = atoi(&argv[1][2]);
@@ -70,9 +74,7 @@ char *argv[];
 	}
 
 	DEBUG(4, "DEBUG# %s\n", "START");
-	chdir(Spool);
-
-	if ((pdirf = fopen(Spool, "r")) == NULL) {
+	if (chdir(Spool) == -1 || (pdirf = fopen(".", "r")) == NULL) {
 		printf("%s directory unreadable\n", Spool);
 		exit(1);
 	}
@@ -105,7 +107,7 @@ char *argv[];
 
 
 #define MAXPRE 10
-char Pre[MAXPRE][DIRSIZ];
+char Pre[MAXPRE][DIRSIZ+1];
 int Npre = 0;
 /***
  *	chkpre(file)	check for prefix
@@ -138,8 +140,8 @@ char *file;
 stpre(p)
 char *p;
 {
-	if (Npre < MAXPRE - 2)
-		strcpy(Pre[Npre++], p);
+	if (Npre < MAXPRE)
+		strncpy(Pre[Npre++], p, DIRSIZ);
 	return;
 }
 
@@ -156,7 +158,7 @@ char *file;
 	int numrq;
 	char frqst[100], lrqst[100];
 	char msg[BUFSIZ];
-	char *args[10];
+	char *args[51];		/* a line of 100 characters has not more */
 
 	if ((fp = fopen(file, "r")) == NULL)
 		return;
@@ -180,8 +182,8 @@ char *file;
 		strcat(msg, "\nLAST REQUEST: ");
 		strcat(msg, lrqst);
 	}
-	getargs(frqst, args);
-	mailst(args[3], msg, "");
+	if (getargs(frqst, args) > 3)
+		mailst(args[3], msg, "");
 	return;
 }
 
@@ -199,16 +201,11 @@ char *file;
 sdmail(file, uid)
 char *file;
 {
-	static struct passwd *pwd;
+	struct passwd *pwd;
 	struct passwd *getpwuid();
 	char mstr[40];
 
 	sprintf(mstr, "uuclean deleted file %s\n", file);
-	if (pwd->pw_uid == uid) {
-		mailst(pwd->pw_name, mstr, "");
-	return(0);
-	}
-
 	setpwent();
 	if ((pwd = getpwuid(uid)) != NULL) {
 		mailst(pwd->pw_name, mstr, "");

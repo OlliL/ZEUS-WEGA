@@ -7,7 +7,7 @@
 	set tmp2 = /tmp/nu1$$
 	set tmp3 = /tmp/nu2$$
 
-# what to do if signals occur
+# what to do if signals occur, and when the input ends before all is asked (gets: status 1)
 	onintr byebye
 
 # set password and group file name
@@ -19,6 +19,7 @@
 	while ( 1 )
 		echo -n "New user's name: "
 		set uname = `gets`
+		if ( $status ) goto byebye
 		if ( "$uname" == "" ) continue
 		set len = `expr length $uname`
 		if ( $len > 8 ) then
@@ -67,12 +68,12 @@
 	while ( 1 )
 		echo -n "Home directory: "
 		set homedir = `gets`
+		if ( $status ) goto byebye
 		if ( "$homedir" == "" ) then
 			echo You must specify a home directory
 			continue
 		endif
 		if ( "$homedir" == "/" ) then
-			set dup = 1
 			break
 		endif
 		if ( ! `expr $homedir : '^/'` ) then
@@ -83,8 +84,8 @@
 				echo Warning: $homedir exists.
 				echo -n "Okay to use it? (y/n) "
 				set ok = `gets`
+				if ( $status ) goto byebye
 				if ( "$ok" == "y" || "$ok" == "yes" )  then
-					set dup=1
 					break
 				else
 				echo Please use another directory
@@ -117,6 +118,7 @@
 	while ( 1 )
 		echo -n "Default group at login ('other' is the default): "
 		set defgrp = `gets`
+		if ( $status ) goto byebye
 		if ( "$defgrp" == "" ) set defgrp = other
 		egrep  "^${defgrp}:" $grpfile >! $tmp3
 		if ( $status == 0 ) then
@@ -162,6 +164,7 @@
 	while ( 1 )
 		echo -n "Okay to add (yes or no)? "
 		set reply = `gets`
+		if ( $status ) goto byebye
 		if ( "$reply" == "" ) continue
 		if ( "$reply" == "yes" || "$reply" == "y" ) then
 			break
@@ -209,11 +212,7 @@
 byebye:
 	echo
 	rm -f $tmp1 $tmp2 $tmp3
-	if ( $?homedir && ! $?dup ) then
-		if ( -e $homedir ) then
-			if ( $newdir ) then
-				rmdir $homedir
-			endif
-		endif
+	if ( $?newdir ) then
+		if ( $newdir ) rmdir $homedir
 	endif
 	exit 1

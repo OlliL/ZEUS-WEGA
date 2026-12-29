@@ -196,7 +196,11 @@ yylex()
 	q = word;
 
 	while( ! ( funny[*p] & TERMINAL) )
+	{
+		if(q >= &word[sizeof word - 1])
+			fatal("name too long");
 		*q++ = *p++;
+	}
 
 	if(p != zznextc)
 	{
@@ -295,13 +299,14 @@ again:
 		yytext[0] = CNULL;
 		for(p=yytext ; ; ++p)
 		{
-			if(p > yytextl)
+			if(p >= yytextl-1)
 				fatal("line too long");
 			kc = GETC();
 			if(kc == EOF)
 			{
-				*p = CNULL;
-				return(0);
+				if(p == yytext)
+					return(0);
+				break;		/* a last line without its newline */
 			}
 			else if(kc == SKOLON)
 				++incom;
@@ -338,6 +343,8 @@ again:
 							nflg = YES;
 						}
 
+						if(p >= yytextl-2)
+							fatal("line too long");
 						*p++ = kc;
 					}
 					if(kc == NEWLINE)
@@ -345,10 +352,7 @@ again:
 				}
 
 				if(kc == EOF)
-				{
-					*p = CNULL;
-					return(0);
-				}
+					break;
 			}
 			*p = kc;
 		}
@@ -400,11 +404,14 @@ again:
 		lastch = *t;
 		*t = CNULL;
 
+		substend = templin + INMAX;
 		subst(yytext, templin);	/* Substitute for macros on dep lines */
 
 		if(lastch)
 		{
 			for(t = templin ; *t ; ++t);
+			if(t + strlen(lastchp) >= templin+INMAX-1)
+				fatal("line too long");
 			*t = lastch;
 			while( *++t = *++lastchp ) ;
 		}

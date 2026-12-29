@@ -35,7 +35,6 @@ char NEWS[] = "/usr/lib/news";
 
 int lines;
 int n_count;
-char stdbuf[BUFSIZ];
 
 ret_buf	save_addr;
 
@@ -338,12 +337,12 @@ onintr()
 
 more()
 {
-	char c;
+	int c;
 
 	if (++lines >= 22) {
 		putchar ('\07');
 		printf ("<CR> to continue");
-		while ((c = getchar ()) != '\n')
+		while ((c = getchar ()) != '\n' && c != EOF)
 			;
 		lines = 0;
 	}

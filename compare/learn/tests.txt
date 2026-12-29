@@ -945,7 +945,7 @@ expect-wega: output contains 'Lektion 1.1a ist geschafft.'
 step: rm -rf C newpage lcount tee Linfo Xinfo
 
 == wega-C-object
-# a lesson of the course C that hands out an object file (getline.o: on ZEUS the linker cannot read it, issue #681)
+# a lesson of the course C that hands out an object file, getline.o (issue #681; ZEUS: zeus-C-object)
 -- odd.c
 \043include <stdio.h>
 main()
@@ -1037,3 +1037,96 @@ step: sh -c 'mkdir play eqn; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /
 step: learn -. eqn 0
 stdin: t.in
 step: rm -rf eqn newpage lcount tee Linfo Xinfo
+
+== input-ends
+# src answer: learn ends with its input: at "Which subject?", and at the question behind a wrong answer (issue #680)
+-- t.in
+answer 7
+ready
+-- sub/L0
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043log
+\043next
+-- case
+host: mkdir play
+step: learn -.
+stdin: /dev/null
+step: learn -. sub 0
+stdin: t.in
+step: ls play
+expect: exit 0
+
+== input-ends-prompt
+# src copy: ten ends of the input in a row at the prompt of a lesson: nobody is there, learn ends (issue #680)
+-- sub/L0
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043user
+\043log
+\043next
+-- case
+host: mkdir play
+step: learn -. sub 0
+stdin: /dev/null
+step: ls play
+expect: exit 0
+
+== zeus-C-object
+# a lesson of the course C of ZEUS that hands out an object file, getnum.o (issue #681)
+-- sum.c
+main()
+{
+	int s, n;
+
+	s = 0;
+	while ((n = getnum()) > 0)
+		s += n;
+	printf("Sum is %d\n", s);
+}
+-- t.in
+cp ../../sum.c .
+cc sum.c getnum.o
+ready
+bye
+bye
+-- case
+system: zeus
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play C; cp /usr/lib/learn/Linfo /usr/lib/learn/Xinfo /usr/lib/learn/tee .; cp /usr/lib/learn/C/* C'
+step: learn -. C 13.1a
+stdin: t.in
+env: PATH=:/bin:/usr/bin
+step: sh -c 'ls -ld /usr/lib/learn/play | cut -c1-10; rm -rf C tee Linfo Xinfo'
+expect: output contains 'drwxrwxrwx'
+expect: output contains '--Lesson 14.2a done.'
+
+== zeus-lcount
+# a lesson of the course files that counts lines with lcount (issue #692)
+-- t.in
+ls
+answer 2
+bye
+bye
+-- case
+system: zeus
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play files; cp /usr/lib/learn/Linfo /usr/lib/learn/Xinfo /usr/lib/learn/lcount /usr/lib/learn/tee .; cp /usr/lib/learn/files/* files'
+step: learn -. files 12.1a
+stdin: t.in
+env: PATH=:/bin:/usr/bin
+step: rm -rf files lcount tee Linfo Xinfo
+expect: output contains '--Lesson 13.1a done.'

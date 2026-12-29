@@ -217,7 +217,6 @@ format:
 	if (H.Savedfile[0] == 0) {
 		strcpy(H.Savedfile, "LOST");
 		ignore(write(0, (char *) &H, sizeof H));
-		H.Savedfile[0] = 0;
 		lseek(0, 0l, 0);
 	}
 
@@ -323,7 +322,7 @@ notify(uid, fname, flag)
 	if (mf == NULL)
 		return;
 	setbuf(mf, cmd);
-	if (fname[0] == 0) {
+	if (strcmp(fname, "LOST") == 0) {
 		fprintf(mf,
 "A copy of an editor buffer of yours was saved when %s.\n",
 		flag ? "the system went down" : "your phone was hung up");

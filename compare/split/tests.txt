@@ -10023,7 +10023,7 @@ step: split -c t.in
 step: split -c5000 t.in c
 
 == joined-digits
-# src (quirk): the digits of several options are joined: -1 -2 is 12
+# src: the last number counts (issue #368)
 a
 b
 c
@@ -10038,7 +10038,7 @@ a
 step: split -x t.in
 
 == stdin
-# src: without a name the standard input; a lone - is skipped (quirk: it no longer selects the standard input)
+# src: without a name the standard input; man: a lone - too (issue #368)
 line 1
 line 2
 line 3

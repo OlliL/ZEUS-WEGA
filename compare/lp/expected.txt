@@ -46,7 +46,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == banner (zeus)
 host 0: exit=0
@@ -82,7 +82,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == banner-from (wega)
 host 0: exit=0
@@ -118,7 +118,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == banner-from (zeus)
 host 0: exit=0
@@ -154,7 +154,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == copies
 host 0: exit=0
@@ -170,7 +170,7 @@ step 1 sh: exit=0
 \ 13 lines more, as the 7 above over and over
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0008 ffff 005f       ............._
+ 000010  ffff ffff ffff ffff 0005 ffff 005f       ............._
 file 644 t.in as given
 == copy
 host 0: exit=0
@@ -184,7 +184,7 @@ step 1 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 == empty
 host 0: exit=0
@@ -454,7 +454,7 @@ step 2 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 --- the tree (layer) ---
 file 644 /etc/sitefile
@@ -494,7 +494,7 @@ step 2 sh: exit=0
  end
 file 644 st
  000000  ffff ffff ffff ffff ffff ffff ffff ffff  ................
- 000010  ffff ffff ffff ffff 0002 ffff 0056       .............V
+ 000010  ffff ffff ffff ffff 0001 ffff 0056       .............V
 file 644 t.in as given
 --- the tree (layer) ---
 file 644 /etc/sitefile
