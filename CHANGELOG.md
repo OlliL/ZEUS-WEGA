@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `08c7d3522`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `c5cbfc14f`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -25,6 +25,7 @@ Against the 3.21 update.
 
 - **csh**: `echo` puts a blank between all words, also behind one with an escape such as `\t`. `set path` no longer ends `PATH` with a colon, which had added the current directory ([#9](https://github.com/OlliL/ZEUS-WEGA/issues/9)).
 - **dc**: `x` leaves a number as it is, and `Z` of a string gives the number of its characters ([#210](https://github.com/OlliL/ZEUS-WEGA/issues/210)). An error at `s`, `S`, `:` or `;` no longer runs the name of the register as a command, and `Q` reports too few levels once ([#209](https://github.com/OlliL/ZEUS-WEGA/issues/209)).
+- **make**: a comment behind a tab, and commands only the shell has (`exit`, `cd`, `umask` ...), go to the shell also when they stand alone ([#317](https://github.com/OlliL/ZEUS-WEGA/issues/317), [#318](https://github.com/OlliL/ZEUS-WEGA/issues/318)).
 
 ##### Fixed Bugs
 
@@ -158,6 +159,7 @@ Against the 3.21 update.
 - **login**: the message of the day is shown for certain unless it was refused ([#6](https://github.com/OlliL/ZEUS-WEGA/issues/6)).
 - **look**: with a file of your own, upper and lower case count as `-f` says ([#413](https://github.com/OlliL/ZEUS-WEGA/issues/413)).
 - **ls**: the usage goes to the standard error, and `ls -l` no longer opens a file it does not read ([#5](https://github.com/OlliL/ZEUS-WEGA/issues/5)).
+- **make**: the exit status 255 of a command is reported as 255, not -1 ([#317](https://github.com/OlliL/ZEUS-WEGA/issues/317)). A last line without a newline counts ([#519](https://github.com/OlliL/ZEUS-WEGA/issues/519)). A line that is too long, also by its macros, is refused before it does harm ([#518](https://github.com/OlliL/ZEUS-WEGA/issues/518)). Makefiles with files in many directories no longer stop with "Cannot open" ([#319](https://github.com/OlliL/ZEUS-WEGA/issues/319)). A lack of memory for the environment gives a message ([#571](https://github.com/OlliL/ZEUS-WEGA/issues/571)).
 - **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756](https://github.com/OlliL/ZEUS-WEGA/issues/756)).
 - **mkdir**: `mkdir dir/` works ([#270](https://github.com/OlliL/ZEUS-WEGA/issues/270)).
 - **mkfs**: ends with a message when the prototype file ends too early or has a name that is too long; it ran on for ever ([#282](https://github.com/OlliL/ZEUS-WEGA/issues/282)).
