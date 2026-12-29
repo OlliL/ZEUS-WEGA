@@ -13,7 +13,7 @@ file 644 out
 == delete (zeus)
 host 0: exit=0
 step 1 SYS: exit=0
-~\x7f42data\x000*00000000/\x00*\x00\x7f
+~\x7f
 \ no newline
 file 644 data as given
 file 644 in
@@ -23,7 +23,7 @@ file 644 in
 host 0: exit=0
 host 1: exit=0
 step 2 SYS: exit=0
-~x2xdata\x000\x00x*000000003\x00*x0x3\x003\x00x*000000003\x00*(00/7?\xff\xff
+~x2xdata\x000\x00x*000000003\x00*x0x3\x003\x00x*000000003\x00*80??7?\xff\xff
 \ no newline
 file 644 data
  000000  80ff 7f                                  ...

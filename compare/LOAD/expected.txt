@@ -75,7 +75,7 @@ file 755 m
 file 644 t.in as given
 == no-file
 step 0 sh: exit=0
-~9\x0d//can't open file (null)\x0d status 1
+~9\x0d//usage: LOAD file\x0d status 1
 file 644 acks as given
 == not-executable
 step 0 sh: exit=0

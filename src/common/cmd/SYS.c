@@ -50,7 +50,7 @@ getch()
 
 	c = getchar();
 	putchar(c);
-	if (c == '\07F')
+	if (c == '\177')
 		bad();
 	return(c);
 }
@@ -160,8 +160,8 @@ bad()
 puthex(c)
 char c;
 {
-	putchar(c / 16 + '0');
-	putchar(c % 16 + '0');
+	putchar(((c >> 4) & 017) + '0');
+	putchar((c & 017) + '0');
 }
 
 main()

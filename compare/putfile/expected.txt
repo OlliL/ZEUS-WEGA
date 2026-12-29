@@ -28,8 +28,8 @@ file 644 e as given
 step 0 putfile: exit=50
 ~abc\x0d
  putfile: unable to write protect the terminal
-~\x01\x1bL\x00\x02t.in\x03]\x02\x00\x04\x03m\x1bt.in ... transfer aborted\x0d
-~\x03\x18
+~\x01\x1bL\x00\x02t.in\x03]\x02\x00\x04\x03m\x1bt.in ... transfer aborted\x03\x0d
+~\x18
  putfile: 0 successful transfers  1 unsuccessful transfers
  
  putfile: unable to un-write protect the terminal
