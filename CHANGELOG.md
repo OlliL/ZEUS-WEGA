@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `747cc2249`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `7059520db`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -34,6 +34,7 @@ Against the 3.21 update.
 ##### Fixed Bugs
 
 - **acctmerg**: the report prints all seven amounts right, also when the program is compiled anew on the system ([#539](https://github.com/OlliL/ZEUS-WEGA/issues/539)).
+- **adb**: `$e` lists every external name once; before it ended early or never with more than 100 names ([#520](https://github.com/OlliL/ZEUS-WEGA/issues/520)). It shows `?` for a name without a value, and works for segmented programs. A name of more than 127 characters no longer hangs it ([#11](https://github.com/OlliL/ZEUS-WEGA/issues/11)). The frame size is right behind a long jump ([#1](https://github.com/OlliL/ZEUS-WEGA/issues/1)).
 - **admin**: `-a` with several names and several files no longer writes over other data, and `-a` together with `-n` no longer crashes ([#622](https://github.com/OlliL/ZEUS-WEGA/issues/622), [#640](https://github.com/OlliL/ZEUS-WEGA/issues/640)).
 - **as**: errors in a source no longer end in a loop or a crash: a name declared twice in one LOCAL block ([#522](https://github.com/OlliL/ZEUS-WEGA/issues/522)), a string with a wrong escape at the end of its line ([#537](https://github.com/OlliL/ZEUS-WEGA/issues/537)), a character with the eighth bit ([#535](https://github.com/OlliL/ZEUS-WEGA/issues/535)), `$SECTION` with
   a number ([#529](https://github.com/OlliL/ZEUS-WEGA/issues/529)), IF, DO or CASE nested deeply ([#524](https://github.com/OlliL/ZEUS-WEGA/issues/524)). A line that is too long for one instruction gets its error 236 ([#536](https://github.com/OlliL/ZEUS-WEGA/issues/536)).
