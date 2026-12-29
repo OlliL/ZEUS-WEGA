@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `c5cbfc14f`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `c1db56d23`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -105,6 +105,7 @@ Against the 3.21 update.
 - **csh**: a script with `#!/path` no longer changes the shell of later scripts ([#9](https://github.com/OlliL/ZEUS-WEGA/issues/9)). An `unsetenv` before the first `setenv` no longer spoils the limit of the environment ([#623](https://github.com/OlliL/ZEUS-WEGA/issues/623)).
 - **csplit**: `-` as the file reads the standard input ([#389](https://github.com/OlliL/ZEUS-WEGA/issues/389)). An expression with a `\(` but no `\)` is refused ([#376](https://github.com/OlliL/ZEUS-WEGA/issues/376)).
 - **cut**: a last line without a newline is no longer dropped, and a field too long gives a message ([#359](https://github.com/OlliL/ZEUS-WEGA/issues/359)).
+- **cw**: a file that ends inside a request no longer makes it crash ([#509](https://github.com/OlliL/ZEUS-WEGA/issues/509)). Branches that could never be taken are gone; nothing changes in use ([#480](https://github.com/OlliL/ZEUS-WEGA/issues/480)).
 - **date**: the years 2000 to 2037 can be set (`00` to `37`), and `%y` and `%D` show them right ([#841](https://github.com/OlliL/ZEUS-WEGA/issues/841)). `date -u` takes a format or a time ([#354](https://github.com/OlliL/ZEUS-WEGA/issues/354)).
 - **datem**: an empty date keeps the year of the clock, and the end of the input no longer makes it ask for ever ([#289](https://github.com/OlliL/ZEUS-WEGA/issues/289)).
 - **daytime**: a negative time is refused ([#407](https://github.com/OlliL/ZEUS-WEGA/issues/407)).
@@ -113,6 +114,7 @@ Against the 3.21 update.
 - **dcheck**: `-i` with ten numbers reports every inode once ([#549](https://github.com/OlliL/ZEUS-WEGA/issues/549)).
 - **delta**: the changes included or excluded with `get -i`, `get -x` and `delta -g` are recorded in the new delta; before, `delta` often stopped with "delta list syntax" or left the list empty ([#447](https://github.com/OlliL/ZEUS-WEGA/issues/447), [#450](https://github.com/OlliL/ZEUS-WEGA/issues/450), [#859](https://github.com/OlliL/ZEUS-WEGA/issues/859)). A full file system stops it before the s-file is changed ([#452](https://github.com/OlliL/ZEUS-WEGA/issues/452)).
 - **delta**: null deltas (flag `n`, releases left out) no longer damage the s-file when the program is compiled anew on the system ([#538](https://github.com/OlliL/ZEUS-WEGA/issues/538)).
+- **deroff**: lines may have any length ([#477](https://github.com/OlliL/ZEUS-WEGA/issues/477)), and `\s` at the begin of a line overwrites nothing ([#478](https://github.com/OlliL/ZEUS-WEGA/issues/478)).
 - **df**: `df -f` names the right error number when a block of the disk cannot be read ([#616](https://github.com/OlliL/ZEUS-WEGA/issues/616)).
 - **diff3**: with fewer than three files it prints its usage ([#332](https://github.com/OlliL/ZEUS-WEGA/issues/332)).
 - **diff3prog**: called without files it gives a message, and errors have the exit status 1 ([#29](https://github.com/OlliL/ZEUS-WEGA/issues/29)).
@@ -133,6 +135,7 @@ Against the 3.21 update.
 - **fsdb**: `p1o` and `p1e` of a word that is 0 print one line and no longer run on until fsdb is killed ([#611](https://github.com/OlliL/ZEUS-WEGA/issues/611)). `=` with a long value was right already ([#283](https://github.com/OlliL/ZEUS-WEGA/issues/283)).
 - **fsdb**: the assignment of a byte (`1025B=65`) writes its value, a byte that is read shows it ([#610](https://github.com/OlliL/ZEUS-WEGA/issues/610)).
 - (ZEUS only) **get**, **delta**, **prs**: without TZ they no longer reckon with summer time when the kernel is set to have none ([#763](https://github.com/OlliL/ZEUS-WEGA/issues/763)).
+- **getNAME**: only a section with the name NAME is taken for it ([#408](https://github.com/OlliL/ZEUS-WEGA/issues/408)).
 - **getopt**: arguments of any length are taken ([#363](https://github.com/OlliL/ZEUS-WEGA/issues/363)).
 - **gets**: at the end of the input the default is printed for certain ([#614](https://github.com/OlliL/ZEUS-WEGA/issues/614)).
 - **getty**: a new `/usr/adm/wtmp` gets the mode 644 ([#281](https://github.com/OlliL/ZEUS-WEGA/issues/281)), and the wait for a key is set in the right place on both systems ([#615](https://github.com/OlliL/ZEUS-WEGA/issues/615)).
@@ -161,10 +164,13 @@ Against the 3.21 update.
 - **ls**: the usage goes to the standard error, and `ls -l` no longer opens a file it does not read ([#5](https://github.com/OlliL/ZEUS-WEGA/issues/5)).
 - **make**: the exit status 255 of a command is reported as 255, not -1 ([#317](https://github.com/OlliL/ZEUS-WEGA/issues/317)). A last line without a newline counts ([#519](https://github.com/OlliL/ZEUS-WEGA/issues/519)). A line that is too long, also by its macros, is refused before it does harm ([#518](https://github.com/OlliL/ZEUS-WEGA/issues/518)). Makefiles with files in many directories no longer stop with "Cannot open" ([#319](https://github.com/OlliL/ZEUS-WEGA/issues/319)). A lack of memory for the environment gives a message ([#571](https://github.com/OlliL/ZEUS-WEGA/issues/571)).
 - **make**: a command ended by a signal is reported as "Termination code", not as "Error code 0" ([#756](https://github.com/OlliL/ZEUS-WEGA/issues/756)).
+- **man**: `man -w` prints the right path ([#617](https://github.com/OlliL/ZEUS-WEGA/issues/617)). Eight options for the formatter work ([#618](https://github.com/OlliL/ZEUS-WEGA/issues/618)). The exit status is 1 when an entry was not found.
+- **man.dbmgr**: directories below `/tmp/man` no longer keep it running for ever ([#323](https://github.com/OlliL/ZEUS-WEGA/issues/323)).
 - **mkdir**: `mkdir dir/` works ([#270](https://github.com/OlliL/ZEUS-WEGA/issues/270)).
 - **mkfs**: ends with a message when the prototype file ends too early or has a name that is too long; it ran on for ever ([#282](https://github.com/OlliL/ZEUS-WEGA/issues/282)).
 - **mm** and the macro packages ms, me and mv: the date is right after 1999 ([#683](https://github.com/OlliL/ZEUS-WEGA/issues/683)).
 - **mm**: with the terminals 300, 300s and 450 the output comes; the filter `greek` it needs is there ([#335](https://github.com/OlliL/ZEUS-WEGA/issues/335)).
+- **mmchek**: a `.BE` is recognised, a file that is not there is reported, also behind a directory, and the exit status is then 1 ([#423](https://github.com/OlliL/ZEUS-WEGA/issues/423)).
 - **monacct**: the monthly report is written and the command summary is kept for the period; before, everything behind the first file was left out ([#723](https://github.com/OlliL/ZEUS-WEGA/issues/723)).
 - **more**: programs and archives are recognised as no text files ([#13](https://github.com/OlliL/ZEUS-WEGA/issues/13)). A tab at the start of a line is no longer lost on terminals without the function to clear a line ([#14](https://github.com/OlliL/ZEUS-WEGA/issues/14)).
 - **mount**: says so and ends with status 2 when `/etc/mnttab` is full ([#280](https://github.com/OlliL/ZEUS-WEGA/issues/280)).
