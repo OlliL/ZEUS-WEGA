@@ -6,46 +6,47 @@ int argc;
 char **argv;
 {
 	FILE *fp;
-	int i, j, addr;
-	int buf[200];
+	int i, j;
+	long addr;
+	int buf[16];
 	int c;
 
 	if (argc == 1)
 		fp = stdin;
 	else if ((fp = fopen(*++argv, "r")) == NULL) {
 		printf("can't open file %s\n", *argv);
-		goto out;
+		exit(1);
 	}
 	i = 0;
 	addr = 0;
-	printf("\n%4x  ", addr);
+	printf("\n");
 	while ((c = getc(fp)) != EOF) {
+		if (i == 0)
+			printf("%4lx  ", addr);
 		buf[i] = c;
 		printf(" %02x", c);
-		if (++i < 16)
-			continue;
-		printf("\t*");
-		for (j = 0; j < 16; j++)
-			if (buf[j] >= ' ' && buf[j] < 0177)
-				printf("%c", buf[j]);
-			else
-				printf(".");
-		i = 0;
-		addr += 16;
-		printf("*\n%4x  ", addr);
+		if (++i == 16) {
+			text(buf, i);
+			i = 0;
+			addr += 16;
+		}
 	}
-	j = i;
-	while (j++ < 16)
-		printf("   ");
-	printf("\t*");
-	for (addr = 0; addr < i; addr++)
-		if (buf[addr] >= ' ')
-			printf("%c", buf[addr]);
-		else
-			printf(".");
-	printf("*\n");
-	if (fp != stdin)
-		fclose(fp);
-out:
+	if (i > 0) {
+		for (j = i; j < 16; j++)
+			printf("   ");
+		text(buf, i);
+	}
 	printf("\n");
+	exit(0);
+}
+
+text(buf, n)
+int *buf;
+{
+	register int j;
+
+	printf("\t*");
+	for (j = 0; j < n; j++)
+		putchar(buf[j] >= ' ' && buf[j] < 0177 ? buf[j] : '.');
+	printf("*\n");
 }

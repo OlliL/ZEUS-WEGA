@@ -13,23 +13,25 @@ char **argv;
 	char c1, c2;
 	char diff;
 
-	if (argc == 2)
-		fp1 = stdin;
-	else {
+	if (argc != 2 && argc != 3) {
+		fprintf(stderr, "usage: bcmp [file1] file2\n");
+		exit(1);
+	}
+	fp1 = stdin;
+	if (argc == 3)
 		if ((fp1 = fopen(*++argv, "r")) == NULL) {
 			printf("can't open file %s\n", *argv);
 			exit(1);
 		}
-		if ((fp2 = fopen(*++argv, "r")) == NULL) {
-			printf("can't open file %s\n", *argv);
-			exit(1);
-		}
+	if ((fp2 = fopen(*++argv, "r")) == NULL) {
+		printf("can't open file %s\n", *argv);
+		exit(1);
 	}
 	n = 0;
 	diff = 0;
 	c1 = getc(fp1);
 	c2 = getc(fp2);
-	while (!(eof1 = feof(fp1)) && !(eof2 = feof(fp2))) {
+	while (eof1 = feof(fp1), eof2 = feof(fp2), !eof1 && !eof2) {
 		if ((c1 &= 0377) != (c2 &= 0377)) {
 			diff = 1;
 			printf("%6X :  ", n);
@@ -48,15 +50,16 @@ char **argv;
 		c2 = getc(fp2);
 		n++;
 	}
-	if (diff) {
+	if (diff || !eof1 != !eof2) {
 		printf("file ");
 		if (eof1)
 			putchar('1');
-		if (feof(fp2)) {
+		if (eof2) {
 			if (eof1)
 				printf(" and ");
 			putchar('2');
 		}
 		printf(" EOF\n");
 	}
+	exit(0);
 }

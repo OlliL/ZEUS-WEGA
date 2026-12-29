@@ -17,11 +17,10 @@ step: /usr/bin/basename /a/b/c.o .o
 expect: output is 'c\n'
 
 == suffix-is-a-pattern
-# src (a quirk, KNOWLEDGE.md): the suffix goes into the regular expression of expr as it is, the dot matches any character: with .c the
-# pattern ".*/\(.*\).c" matches "/c" of "/a/b/c.o" and what is left of the path in front of it is the answer: b
+# man: the suffix is a string: its dot is a dot (issue #330)
 -- case
 step: /usr/bin/basename /a/b/c.o .c
-expect: output is 'b\n'
+expect: output is 'c.o\n'
 
 == trailing-slash
 # src: trailing slashes are cut off first
@@ -41,8 +40,17 @@ step: /usr/bin/basename
 expect: output is '.\n'
 
 == root
-# src: the argument is cut to nothing, expr has no match: an empty line, status 1
+# a / alone is its own last part
 -- case
 step: /usr/bin/basename /
-expect: exit 1
-expect: output is '\n'
+expect: exit 0
+expect: output is '/\n'
+
+== suffix-special
+# man: a suffix with characters that mean something in a regular expression (issue #330); a name with a blank
+-- case
+step: /usr/bin/basename 'a*b' '*b'
+step: /usr/bin/basename 'x/a b.c' .c
+step: /usr/bin/basename 'a[1]' '[1]'
+step: /usr/bin/basename 'a^$' '^$'
+expect: output is 'a\n'
