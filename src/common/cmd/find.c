@@ -478,7 +478,7 @@ cerror:
 bintochar(t)
 long t;
 {
-	sprintf(Chdr, "%.6o%.6o%.6o%.6o%.6o%.6o%.6o%.6o%.11lo%.6o%.11lo%s",
+	sprintf(Chdr, "%06o%06o%06o%06o%06o%06o%06o%06o%011lo%06o%011lo%s",
 		MAGIC,Statb.st_dev,Statb.st_ino,Statb.st_mode,Statb.st_uid,
 		Statb.st_gid,Statb.st_nlink,Statb.st_rdev & 00000177777,
 		Statb.st_mtime,(short)strlen(hdr.h_name)+1,t,hdr.h_name);

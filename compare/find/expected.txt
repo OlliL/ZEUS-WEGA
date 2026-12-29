@@ -15011,12 +15011,11 @@ file 644 d/empty empty
 file 644 d/e/b as given
 == ncpio-read
 step 0 find: exit=0
-step 1 sh: exit=2
+step 1 sh: exit=0
  -- stderr
- Out of phase--get help
+ 1 blocks
 host 2: exit=0
- -- stderr
- cmp: n/d/a: No such file or directory
+ same
 d 755 d
 file 644 d/a as given
 == nested-not
