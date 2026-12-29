@@ -41,7 +41,7 @@ Acceptance, by the owner alone, before the merge (each takes more than 12 hours,
 their passes they find themselves): `set path=(/bin /usr/bin /etc /z/oldroot/bin)` and `setenv PATH "/bin:/usr/bin:/etc:/z/oldroot/bin"` (without the directory itself: in `old/sld` a `make` that goes on after a stop links `sld` anew, would start `./sld` and stop with "sld is write protected"; owner's build 2026-12-27):
 
 10. [x] The native build of WEGA in MAME, from disk 2 of the release, in `/z/src`: `make -e SHELL=/bin/sh OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
-11. [ ] The native build of ZEUS in MAME, from the disk `zeus-3.21-src`, in `/z/src`: `make -e SHELL=/bin/sh VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
+11. [x] The native build of ZEUS in MAME, from the disk `zeus-3.21-src`, in `/z/src`: `make -e SHELL=/bin/sh VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
     Found 2026-12-27 by the owner in step 10: `make` stopped in `src/common/lib/libc` (`cmp -s vdef.n vdef || mv ...`, no `vdef` yet: make runs `sh -ce`, whose `-e` ends also at the left side of `||`; GNU make has no `-e`).
     Repaired in the Makefile (`set +e`), by hand on the disks being built, the build went on. After it both systems built on the host with `make .SHELLFLAGS=-ec` (no other command fails inside a line), install trees as before.
     To find such faults without MAME: `make -C host nativebuild SYS=wega|zeus NAME=n` (2026-12-27, owner; CHECK-11, `host/tools/nativebuild.sh`), the same build under the emulator. The first full runs of both systems are through (step 11).
@@ -59,9 +59,12 @@ their passes they find themselves): `set path=(/bin /usr/bin /etc /z/oldroot/bin
     Still to do before 13: the release anew (its disks are of `08b2f4354`, without the SHELL lines and the time above): 8 and 9 again.
     Both systems under the emulator 2026-12-27, from nothing, names cut to 14 characters: `make all install` through and once more, no fault (WEGA 1810 of 1817, ZEUS 1844 of 1847 files as in the lists; the rest is what a
     native build cannot have alike, `host/release/nativecmp.py`: dates, the saved memory of adventure). About 31 min each. The disks of `make release` before `64f6bb108` do not have the corrections.
-12. [ ] Their install trees out of the images, against `expected-wega321.csv` and `expected-zeus321.csv` (`host/release/nativecmp.py`). A fault found here: repaired, then 8 and 9 again.
+12. [x] Their install trees out of the images, against `expected-wega321.csv` and `expected-zeus321.csv` (`host/release/nativecmp.py`). A fault found here: repaired, then 8 and 9 again.
     WEGA done 2026-12-27: the image of the owner's disk, all 1817 files there, no fault: 1810 as in the list, 7 what a native build cannot have alike (the heads of 5 archives, the memory of adventure, the
     kernel: 7 bytes, all in its date, against the one built under the emulator). The modes differ by the umask only. The disk was older than the repository (before `fc98d5a20`), what stopped it was repaired there by hand.
+    ZEUS done 2026-12-29: the image of the owner's disk, all 1847 files there, none too many, no fault: 1845 as in the list, 2 what a native build cannot have alike (the memory of adventure, the date in `cmp.n.d.m`). The links as in
+    the list, the modes differ by the umask only (and `/usr/sys/h/sysparm.h` 644 as on the original, 444 in the tree of checkall). The sources on the disk are those of `08b2f4354` without a repair by hand; since then only the SHELL lines
+    of 109 Makefiles came, which the call of make had on its command line.
 
 The end:
 
