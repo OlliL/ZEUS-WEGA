@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `dcaac6018`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `fc96cb347`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -20,6 +20,7 @@ Against the 3.21 update.
 ##### New Features
 
 - **getNAME**, **man**, **whereis**: manual pages packed by `pack` (`ls.1.z`) are read as they are, `makewhatis` takes them in as well. Pages others take in by `.so` must stay unpacked.
+- **hp**, **4014**: filters for the output of `nroff` on terminals 2640 and 2621 of Hewlett-Packard and on the Tektronix 4014; `greek` calls them for these terminals ([#639](https://github.com/OlliL/ZEUS-WEGA/issues/639)).
 
 ##### Changed Behaviour
 
