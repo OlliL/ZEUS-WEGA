@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `eee5c9aef`** (branch `zeus33`, 2026-12-28).
+**3.3 is in work: this changelog was written and checked up to commit `ef239ca6a`** (branch `zeus33`, 2026-12-28).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -245,11 +245,23 @@ Against the 3.21 update.
 
 ##### Changed Behaviour
 
+- **doscat**: a disk without a file name (`doscat /dev/fd0:`) gives a message; before, the raw disk was written to the terminal ([#256](https://github.com/OlliL/ZEUS-WEGA/issues/256)). A directory gives a message and status 2 ([#844](https://github.com/OlliL/ZEUS-WEGA/issues/844)).
+- **doscat**, **dosdir**, **dosls**, **dosmkdir**, **dosrmdir**, **doscp**: with a WEGA name (one without a colon) they end with the exit status of the `cat`, `ls`, `mkdir`, `rmdir` or `cp` that does the work; before always 0 ([#256](https://github.com/OlliL/ZEUS-WEGA/issues/256)).
+- **dosformat**: an option that does not fit the device, or that is not exactly `-48ds9`, `-96ds9` or `-96ds15`, is refused; before, the option was ignored for a device and the disk written in another format ([#260](https://github.com/OlliL/ZEUS-WEGA/issues/260)).
 - **new.install**: the manual pages stay packed on the disk, which leaves about 1000 blocks more free in `/usr`. The first `man` of a page takes a little longer; `pcat` prints its source. Nothing is unpacked into the mounted `/usr` any more ([#328](https://github.com/OlliL/ZEUS-WEGA/issues/328)).
 
 ##### Fixed Bugs
 
+- **doscat**, **doscp**: Control-Z ends a text file wherever it stands; before, the rest of a long file was copied from the next cluster on. A CR LF split between two clusters becomes one newline, without a blank in front ([#255](https://github.com/OlliL/ZEUS-WEGA/issues/255)).
+- **doscp**: a file that does not fit on the DCP disk gives the message "kein Platz", and the old version stays on the disk; before, files on it could be damaged ([#386](https://github.com/OlliL/ZEUS-WEGA/issues/386)). No remains of the memory stand behind the end of a file, and a failed copy leaves no clusters in use ([#173](https://github.com/OlliL/ZEUS-WEGA/issues/173)). A file can be copied under a new name into a directory of the disk ([#385](https://github.com/OlliL/ZEUS-WEGA/issues/385)). A copy that cannot be made leaves the file it was to replace as it is, on both sides, and the name of the target directory keeps its upper case ([#843](https://github.com/OlliL/ZEUS-WEGA/issues/843)).
+- **doscp**, **dosmkdir**: a directory of the disk that is full grows without damage to other files ([#172](https://github.com/OlliL/ZEUS-WEGA/issues/172)). The time of a new entry is right; before it was up to a minute early ([#251](https://github.com/OlliL/ZEUS-WEGA/issues/251)).
+- **dosdir**: the free bytes of a full disk are 0, not `???` ([#254](https://github.com/OlliL/ZEUS-WEGA/issues/254)). Years from 2000 on and the dates of `.` and `..` are right ([#252](https://github.com/OlliL/ZEUS-WEGA/issues/252)).
 - **dosdir**: the first letter of the first entry is right in every listing ([#544](https://github.com/OlliL/ZEUS-WEGA/issues/544)).
+- **dosformat**: the disk of `-48ds9` carries the right format mark in its FAT; an image file may lie in a directory named `dev` ([#260](https://github.com/OlliL/ZEUS-WEGA/issues/260)). A directory is refused ([#261](https://github.com/OlliL/ZEUS-WEGA/issues/261)).
+- **dosls**, **dosdir**, **doscat**, **doscp**, **dosrm**, **dosmkdir**, **dosrmdir**: `.` and `..` in a DCP path lead to the right directory ([#250](https://github.com/OlliL/ZEUS-WEGA/issues/250)). A path that is too long is refused with a message, not cut off ([#249](https://github.com/OlliL/ZEUS-WEGA/issues/249)). Hidden directories can be used, the label of the disk is not taken for a file, more than one `/` does no harm ([#844](https://github.com/OlliL/ZEUS-WEGA/issues/844)).
+- **dosmkdir**: when the disk has no room, nothing on it is changed, and the message says so ([#253](https://github.com/OlliL/ZEUS-WEGA/issues/253)).
+- **dosrm**: a file of length 0 written by another system can be removed without damage to the FAT ([#257](https://github.com/OlliL/ZEUS-WEGA/issues/257)).
+- **dosrmdir**: a directory in a large directory is really removed; before, a file on the disk was damaged instead ([#258](https://github.com/OlliL/ZEUS-WEGA/issues/258)). A large directory whose files are all removed counts as empty ([#259](https://github.com/OlliL/ZEUS-WEGA/issues/259)). `.` and `..` are refused ([#844](https://github.com/OlliL/ZEUS-WEGA/issues/844)).
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
 - **gld**: a directory behind `-L` may hold the letters `e`, `l` and `o`; before, `-L/usr/lib` failed ([#110](https://github.com/OlliL/ZEUS-WEGA/issues/110)). Functions with names of more than 8 characters are found in a library with a table of contents ([#111](https://github.com/OlliL/ZEUS-WEGA/issues/111)). A library may stand in front of the first object ([#112](https://github.com/OlliL/ZEUS-WEGA/issues/112)). Relative and short addresses to other modules and sections are resolved, without lines for debugging on the terminal ([#113](https://github.com/OlliL/ZEUS-WEGA/issues/113)). A section may have up to 65534 bytes; from 32 KB on `gld` could hang. With no object it says "nothing to load" ([#114](https://github.com/OlliL/ZEUS-WEGA/issues/114)). The size of a library member is rounded rightly ([#12](https://github.com/OlliL/ZEUS-WEGA/issues/12)). A run that fails leaves no half-written file of `-o`.
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
