@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `fc96cb347`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `1aa5b7d1b`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -173,6 +173,7 @@ Against the 3.21 update.
 - **grpck**: a group without members is no longer an error; it ends with status 1 when it has found one ([#454](https://github.com/OlliL/ZEUS-WEGA/issues/454)).
 - **hangman**: the start of the random numbers is the time alone; nothing changes in use ([#689](https://github.com/OlliL/ZEUS-WEGA/issues/689)).
 - **head**: a line of any length counts as one line, and `-` without a number is refused ([#411](https://github.com/OlliL/ZEUS-WEGA/issues/411)).
+- **help**: it knows the codes `co25` and `co26` of the message "Inex conflict" of `get`, `delta` and `prs` ([#764](https://github.com/OlliL/ZEUS-WEGA/issues/764)).
 - **hyphen**: a file that cannot be opened is reported, and the next ones are read ([#369](https://github.com/OlliL/ZEUS-WEGA/issues/369)).
 - **icheck**: FIFOs are counted, shown as `p=` behind the other kinds ([#288](https://github.com/OlliL/ZEUS-WEGA/issues/288)). Triple indirect blocks count in the sum of the used blocks, `-b` may be the last argument, and an unknown option is no longer opened as a file system ([#858](https://github.com/OlliL/ZEUS-WEGA/issues/858)).
 - **init**: `init N` changes the state at once, also while the shell runs that init starts when there are no processes ([#488](https://github.com/OlliL/ZEUS-WEGA/issues/488)). From state 1 to 2 init no longer sends signals to itself ([#489](https://github.com/OlliL/ZEUS-WEGA/issues/489)).
