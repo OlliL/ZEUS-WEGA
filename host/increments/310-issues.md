@@ -27,7 +27,7 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
    - [x] DOS disks: doscopy, doscp and the others (9c951c74a)
    - [x] archives: cpio, tar, volcopy, frec, labelit, dump, dumpdir, restor (697e2f3b7)
    - [x] file systems and disks: fsck, fsdb, mkfs, ff, samkfs, sawbz, ... (dc824ac10)
-   - [ ] SCCS, passwd and the rest; with #765 also the year 2000: #841, #683
+   - [x] SCCS, passwd and the rest; with #765 also the year 2000: #841, #683; with it `pburn` 2.6 instead of 2.1 (owner 2026-12-29)
    - [ ] checkall -b, then the one full run (CHECK-4)
 6. [ ] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
 7. [ ] The issues with the label `needs-decision` (32 on 2026-12-28: proposed to stay as they are) gone through with the owner one by one: closed as they are, or mended in a step 8 behind it. What turns up in the steps before and is the
