@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `d8649e02b`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `c1218784b`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -37,6 +37,7 @@ Against the 3.21 update.
 - **as**: a listing with more than 9999 statements no longer writes outside the field of the number ([#532](https://github.com/OlliL/ZEUS-WEGA/issues/532)).
 - **awk**: a regular expression of 256 characters and more gives "regular expression too long" ([#591](https://github.com/OlliL/ZEUS-WEGA/issues/591)); the usage message has no senseless record number any more ([#440](https://github.com/OlliL/ZEUS-WEGA/issues/440)).
 - **backgammon**: the exit status behind a game is 0 ([#833](https://github.com/OlliL/ZEUS-WEGA/issues/833)).
+- **basename**: the suffix is taken as it is written, a dot no longer stands for any character. `basename /` gives `/` ([#330](https://github.com/OlliL/ZEUS-WEGA/issues/330)).
 - **bc**: a file that cannot be opened ends the program ([#552](https://github.com/OlliL/ZEUS-WEGA/issues/552)).
 - **cas**: a big source with several sections no longer crashes it ([#54](https://github.com/OlliL/ZEUS-WEGA/issues/54)).
 - **cas**: `jpr` and `callr` to a label in another section or subsection take the long form, `djnz` and `ldr` to one are an error: they jumped to a wrong place ([#826](https://github.com/OlliL/ZEUS-WEGA/issues/826)). Any number of `jpr` and `callr` can jump to one label ([#53](https://github.com/OlliL/ZEUS-WEGA/issues/53)), the short form is
@@ -98,6 +99,8 @@ Against the 3.21 update.
 - **delta**: the changes included or excluded with `get -i`, `get -x` and `delta -g` are recorded in the new delta; before, `delta` often stopped with "delta list syntax" or left the list empty ([#447](https://github.com/OlliL/ZEUS-WEGA/issues/447), [#450](https://github.com/OlliL/ZEUS-WEGA/issues/450), [#859](https://github.com/OlliL/ZEUS-WEGA/issues/859)). A full file system stops it before the s-file is changed ([#452](https://github.com/OlliL/ZEUS-WEGA/issues/452)).
 - **delta**: null deltas (flag `n`, releases left out) no longer damage the s-file when the program is compiled anew on the system ([#538](https://github.com/OlliL/ZEUS-WEGA/issues/538)).
 - **df**: `df -f` names the right error number when a block of the disk cannot be read ([#616](https://github.com/OlliL/ZEUS-WEGA/issues/616)).
+- **diff3**: with fewer than three files it prints its usage ([#332](https://github.com/OlliL/ZEUS-WEGA/issues/332)).
+- **dirname**: a name without a slash gives `.`, and `/` gives `/` ([#331](https://github.com/OlliL/ZEUS-WEGA/issues/331)).
 - **dqueuer**: a request printed while the daemon looks through the requests is no longer reported in the log as a bad file ([#641](https://github.com/OlliL/ZEUS-WEGA/issues/641)).
 - **error**: the marks `e ---^---` and `E - ...` of the Pascal compiler are recognized ([#383](https://github.com/OlliL/ZEUS-WEGA/issues/383)).
 - **error**: an empty line in the input no longer makes it read outside its data; compiled anew on the system it crashed there ([#592](https://github.com/OlliL/ZEUS-WEGA/issues/592)).
@@ -323,6 +326,8 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
+- **bcmp**: it reports when one file is only the beginning of the other. With one name it compares the standard input with that file ([#313](https://github.com/OlliL/ZEUS-WEGA/issues/313)).
+- **bd**: unprintable bytes in the last line are shown as dots, and a file of full lines no longer ends with an empty one ([#314](https://github.com/OlliL/ZEUS-WEGA/issues/314)).
 - **doscat**, **doscp**: Control-Z ends a text file wherever it stands; before, the rest of a long file was copied from the next cluster on. A CR LF split between two clusters becomes one newline, without a blank in front ([#255](https://github.com/OlliL/ZEUS-WEGA/issues/255)).
 - **doscp**: a file that does not fit on the DCP disk gives the message "kein Platz", and the old version stays on the disk; before, files on it could be damaged ([#386](https://github.com/OlliL/ZEUS-WEGA/issues/386)). No remains of the memory stand behind the end of a file, and a failed copy leaves no clusters in use ([#173](https://github.com/OlliL/ZEUS-WEGA/issues/173)). A file can be copied under a new name into a directory of the disk ([#385](https://github.com/OlliL/ZEUS-WEGA/issues/385)). A copy that cannot be made leaves the file it was to replace as it is, on both sides, and the name of the target directory keeps its upper case ([#843](https://github.com/OlliL/ZEUS-WEGA/issues/843)).
 - **doscp**, **dosmkdir**: a directory of the disk that is full grows without damage to other files ([#172](https://github.com/OlliL/ZEUS-WEGA/issues/172)). The time of a new entry is right; before it was up to a minute early ([#251](https://github.com/OlliL/ZEUS-WEGA/issues/251)).
