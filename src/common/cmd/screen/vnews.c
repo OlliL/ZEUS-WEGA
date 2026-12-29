@@ -22,6 +22,8 @@ getk()
 	int c;
 
 	c = getkey();
+	if (feof(stdin))	/* no key will come */
+		quit();
 	return(c == 'h' ? LEFT : c);
 }
 #define getkey	getk
@@ -55,7 +57,7 @@ char **argv;
 {
 	hilite = TRUE;
 	if (argc == 2) {
-		if (argv[1][0] == '-' && argv[1][1] == 'h')
+		if (argv[1][0] == '-' && argv[1][1] == 'h' && argv[1][2] == '\0')
 			hilite = FALSE;
 		else {
 			fprintf(stderr, "Usage: vnews [-h]\n");

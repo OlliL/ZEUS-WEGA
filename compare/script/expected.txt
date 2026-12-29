@@ -86,20 +86,12 @@ step 0 script: exit=0
 file 644 f as given
 == passwd-shell
 step 0 script: exit=0
- #1 from csh
- #2 
+ $ from csh
+ $ 
 \ no newline
 host 1: exit=0
- echo from csh
- #1 from csh
- #2 
-\ no newline
+ 2
 file 644 in as given
-file 644 t
- echo from csh
- #1 from csh
- #2 
-\ no newline
 == quiet
 step 0 script: exit=0
  $ quiet

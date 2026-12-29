@@ -42,9 +42,9 @@ char *argv[];
 	them = argv[1];
 	if(argc > 2)
 		thattya = argv[2];
-	if ((uf = fopen("/etc/utmp", "r")) == NULL) {
-		fprintf(stderr, "write: cannot open /etc/utmp\n");
-		goto cont;
+	if (thattya) {
+		strcpy(thatty, "/dev/");
+		strcat(thatty, thattya);
 	}
 	if ((mytty=ttyname(1)) == NULL)
 		if ((mytty=ttyname(2)) == NULL)
@@ -59,9 +59,9 @@ char *argv[];
 	if (mytty == NULL)
 		mytty = "/tty???";
 	mytty = strrchr(mytty, '/') + 1;
-	if (thattya) {
-		strcpy(thatty, "/dev/");
-		strcat(thatty, thattya);
+	if ((uf = fopen("/etc/utmp", "r")) == NULL) {
+		fprintf(stderr, "write: cannot open /etc/utmp\n");
+		goto cont;
 	}
 	while (fread(&ubuf, sizeof(ubuf), 1, uf) == 1) {
 		if (strcmp(ubuf.ut_line, mytty)==0) {
@@ -132,19 +132,58 @@ cont:
 	for(;;) {
 		char buf[128];
 		i = read(0, buf, 128);
-		if(i <= 0)
+		if(i <= 0) {
+			copy((char *)NULL, 0);
 			eof();
-		if(buf[0] == '!') {
-			buf[i] = 0;
-			ex(buf);
-			continue;
 		}
-		write(fileno(tf), buf, i);
+		copy(buf, i);
 	}
 
 perm:
 	fprintf(stderr, "write: permission denied.\n");
 	exit(2);
+}
+
+/*
+**	a block of the input: a line that begins with ! is a command,
+**	wherever it stands in the block; n <= 0: the end
+*/
+copy(bp, n)
+register char *bp;
+register n;
+{
+	static char cmd[256];	/* the command so far */
+	static int ncmd = 0;
+	static int bol = 1;	/* at the beginning of a line */
+	register char *p;
+
+	while(n > 0) {
+		if(bol && *bp == '!' || ncmd) {
+			if(ncmd < sizeof cmd - 1)
+				cmd[ncmd++] = *bp;
+			bol = *bp++ == '\n';
+			--n;
+			if(!bol)
+				continue;
+		} else {
+			for(p=bp; n>0; ) {
+				--n;
+				if(bol = *p++ == '\n')
+					break;
+			}
+			write(fileno(tf), bp, p-bp);
+			bp = p;
+			continue;
+		}
+		cmd[ncmd] = 0;
+		ncmd = 0;
+		ex(cmd);
+	}
+	if(n <= 0 && bp == NULL && ncmd) {
+		cmd[ncmd] = 0;
+		ncmd = 0;
+		ex(cmd);
+	}
 }
 
 timout()

@@ -1,5 +1,5 @@
 == badkey (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/badkey.0/d:\x1e
  
  a 
@@ -16,7 +16,7 @@ d 755 d
 file 644 in as given
 file 644 d/a as given
 == badkey (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  directory /tmp/badkey.0/d:
  
  
@@ -38,7 +38,7 @@ d 755 d
 file 644 in as given
 file 644 d/a as given
 == dot (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/dot.0:\x1e
  
  d/	in 
@@ -51,7 +51,7 @@ d 755 d
 file 644 in as given
 file 644 d/a as given
 == dot (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  directory /tmp/dot.0:
  
  
@@ -69,7 +69,7 @@ file 644 in as given
 file 644 d/a as given
 == empty (wega)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/empty.0/d:\x1e
  
 ~\x1b=7 Directory is empty\x1e
@@ -82,7 +82,7 @@ d 755 d
 file 644 in as given
 == empty (zeus)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
  directory /tmp/empty.0/d:
  
 \ 21 lines more, as the 1 above over and over
@@ -96,7 +96,7 @@ step 1 vls: exit=2
 d 755 d
 file 644 in as given
 == files (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}
  
  f 	g 
@@ -127,7 +127,7 @@ file 644 in as given
 file 644 d/a as given
 file 644 e/b as given
 == files (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  
  
  
@@ -162,7 +162,7 @@ file 644 in as given
 file 644 d/a as given
 file 644 e/b as given
 == help (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/help.0/d:\x1e
  
  a 
@@ -218,7 +218,7 @@ d 755 d
 file 644 in as given
 file 644 d/a as given
 == help (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  directory /tmp/help.0/d:
  
  
@@ -268,8 +268,24 @@ step 0 vls: exit=2
 d 755 d
 file 644 in as given
 file 644 d/a as given
+== input-ends (wega)
+step 0 vls: exit=0
+~\x1b*\x1e\{\x00\x00*25}directory /tmp/input-ends.0:\x1e
+ 
+~\x1b=7 Directory is empty\x1e
+ 
+~\x1b=7 
+\ no newline
+== input-ends (zeus)
+step 0 vls: exit=0
+ directory /tmp/input-ends.0:
+ 
+\ 21 lines more, as the 1 above over and over
+~Directory is empty\x0d
+ 
+\ 19 lines more, as the 1 above over and over
 == into (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/into.0/d:\x1e
  
  a 	b 	sub/
@@ -296,7 +312,7 @@ file 644 d/b as given
 file 644 d/sub/x as given
 file 644 d/sub/y as given
 == into (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  directory /tmp/into.0/d:
  
  
@@ -345,7 +361,7 @@ file 644 d/sub/x as given
 file 644 d/sub/y as given
 == list (wega)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/list.0/d:\x1e
  
  a 	b*	c 	sub/
@@ -363,7 +379,7 @@ file 644 d/c as given
 file 644 d/sub/x as given
 == list (zeus)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
  directory /tmp/list.0/d:
  
  
@@ -389,7 +405,7 @@ file 644 d/c as given
 file 644 d/sub/x as given
 == long (wega)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/long.0/d:\x1e
  
  a 	b*
@@ -404,7 +420,7 @@ file 640 d/a as given
 file 4755 d/b as given
 == long (zeus)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
  directory /tmp/long.0/d:
  
  
@@ -433,7 +449,7 @@ file 644 in as given
 file 640 d/a as given
 file 4755 d/b as given
 == missing (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}\x1b=7 nosuch not found\x1e\x1b=7 \x1bT\x1edirectory /tmp/missing.0/d:\x1e
  
  a 
@@ -446,7 +462,7 @@ d 755 d
 file 644 in as given
 file 644 d/a as given
 == missing (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  
 \ 22 lines more, as the 1 above over and over
 ~nosuch not found\x0ddirectory /tmp/missing.0/d:
@@ -463,7 +479,7 @@ d 755 d
 file 644 in as given
 file 644 d/a as given
 == moves (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/moves.0/d:\x1e
  
  a 	b 	c 
@@ -476,7 +492,7 @@ file 644 d/a as given
 file 644 d/b as given
 file 644 d/c as given
 == moves (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  directory /tmp/moves.0/d:
  
  
@@ -510,7 +526,7 @@ file 644 d/a as given
 file 644 d/b as given
 file 644 d/c as given
 == noh (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/noh.0/d:\x1e
  
  a 	b 
@@ -524,7 +540,7 @@ file 644 in as given
 file 644 d/a as given
 file 644 d/b as given
 == noh (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  directory /tmp/noh.0/d:
  
  
@@ -542,7 +558,7 @@ file 644 in as given
 file 644 d/a as given
 file 644 d/b as given
 == notdir (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/notdir.0/d:\x1e
  
  a 	sub/
@@ -559,7 +575,7 @@ d 755 d/sub
 file 644 d/a as given
 file 644 d/sub/x as given
 == notdir (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  directory /tmp/notdir.0/d:
  
  
@@ -586,7 +602,7 @@ step 0 vls: exit=1
  vls: standard output must be a tty
 == page (wega)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/page.0/d:\x1e
  
  f00a 	f03a 	f06a 	f09a 	f12a 	f15a 	f18a 	f21a 	f24a 	f27a 
@@ -904,7 +920,7 @@ file 644 d/f29g as d/f29a
 file 644 d/f29h as d/f29a
 == page (zeus)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
  directory /tmp/page.0/d:
  
  
@@ -1670,7 +1686,7 @@ file 644 d/f29g as d/f29a
 file 644 d/f29h as d/f29a
 == pagel (wega)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}directory /tmp/pagel.0/d:\x1e
  
  f00a/	f03a/	f06a/	f09a/	f12a/	f15a/	f18a/	f21a/	f24a/	f27a/
@@ -1980,7 +1996,7 @@ d 755 d/f29g
 d 755 d/f29h
 == pagel (zeus)
 host 0: exit=0
-step 1 vls: exit=2
+step 1 vls: exit=0
  directory /tmp/pagel.0/d:
  
  
@@ -3098,7 +3114,7 @@ step 1 vls: exit=2
  -- stderr
  Usage: vls [-h] file ...
 == wide (wega)
-step 0 vls: exit=2
+step 0 vls: exit=0
 ~\x1b*\x1e\{\x00\x00*25}
  
  averyveryverylongname1  averyveryverylongname2  short 
@@ -3112,7 +3128,7 @@ file 644 averyveryverylongname2 as given
 file 644 in as given
 file 644 short as given
 == wide (zeus)
-step 0 vls: exit=2
+step 0 vls: exit=0
  
  
  
