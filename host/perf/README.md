@@ -20,7 +20,7 @@ A fixed row of tests, run in MAME on the kernel and the programs of a build (inc
 `WORK/result.csv` has it all, `WORK/console.txt` what the machine printed, `WORK/prof` the samples.
 
 `compare` marks a test that has become slower by more than 2 % (`comp3`: 6 %, `--limit`) and then ends with exit status 1. Two runs of the same kernel differ by up to 1.6 % on WEGA and 0.6 % on ZEUS, `comp3` by up to 4.2 %, as it swaps.
-`results/` holds the state to compare with: 2026-12-29, the kernels without the network of 4.0 (`0348f1a38`), 1 MB on WEGA, the standard number of buffers. A new one goes in only with a change that is meant, with its reason in the commit.
+`results/` holds the state to compare with: 2026-12-29, the kernels without the network of 4.0 (`22177905a`), the MAME with the right clocks (below), 1 MB on WEGA, the standard number of buffers. A new one goes in only with a change that is meant, with its reason in the commit.
 
 ## The tests (`guest/run`)
 
@@ -44,15 +44,15 @@ A fixed row of tests, run in MAME on the kernel and the programs of a build (inc
 
 - **The CPU**: on WEGA with a RAM disk (test `ramdisk`: a kernel with `dev/rd.c`, `--ram 4m`), against what the owner measured on the real P8000 with the same `dd` (www.pofo.de/P8000/wdcemu.php), in KB/s:
 
-  | | MAME | with `inirb` put right | the real machine |
+  | | MAME before | MAME now | the real machine |
   |---|---|---|---|
-  | a file on the RAM disk | 95 | 95 | 93 |
-  | /dev/rd0 | 121 | 121 | 128 |
+  | a file on the RAM disk | 95 | 100 | 93 |
+  | /dev/rd0 | 121 | 135 | 128 |
   | /dev/z | 80 | 104 | 99 to 101 (WDC emulator) |
-  | /dev/rz | 139 | 232 | 180 to 224 (WDC emulator) |
+  | /dev/rz | 139 | 237 | 180 to 224 (WDC emulator) |
 
-- **MAME counts repeated block instructions too high** (0.289): every byte of `inirb` with 21 clocks instead of 10, of `ldir` with 11 instead of 9. So `_mdin` and `_mdout`, the transfer from and to the WDC, take twice their real share.
-  It does not add the clocks of segmented addresses either. For the comparison of two runs that does not matter.
-  The block instructions are put right in the MAME of the owner (branch `p8k-clean`, `PULL_REQUEST_z8000_cycles.md`), not built yet on 2026-12-29. With the new MAME all times change: `results/` is then to be recorded again, before it is compared with.
+  So MAME is now 3 to 8 % faster than the real machine (/dev/rz: than with an IDE disk in the WDC emulator; the 180 are with an SD card). A likely reason, not proven: it does not add the clocks of segmented addresses.
+- **The MAME it needs**: that of the owner, branch `p8k-clean` from d78b66724c4 on (`PULL_REQUEST_z8000_cycles.md` there). "MAME before" counted the 11 clocks of overhead of a repeating block instruction for every element (`inirb`: 21 clocks a byte instead of 10),
+  so the transfer from and to the WDC took twice its real share. Figures of the two cannot be compared: `raw` takes 41 % less time now, `read`, `write` and `copy` 19 to 26 %, the others up to 5 %.
 - **The disk** of MAME answers at once: no heads, no turning. It is like the WDC emulator, not like the old WDC. What saves accesses to the disk brings more on the real machine than here; the figures of the kernel show it.
 - /dev/rrd0 is not in the table: its first opening tests all of the RAM, 38 of the 44 seconds.
