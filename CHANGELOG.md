@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `458acd8fb`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `ae6b0fd46`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -30,6 +30,7 @@ Against the 3.21 update.
 - **make**: a comment behind a tab, and commands only the shell has (`exit`, `cd`, `umask` ...), go to the shell also when they stand alone ([#317](https://github.com/OlliL/ZEUS-WEGA/issues/317), [#318](https://github.com/OlliL/ZEUS-WEGA/issues/318)).
 - **nq**, **xq**: the exit status is 0, and not 0 when something was refused ([#431](https://github.com/OlliL/ZEUS-WEGA/issues/431), [#432](https://github.com/OlliL/ZEUS-WEGA/issues/432)).
 - **objdu**, **objhdr**, **zmprint**: the exit status is 0 after a file that was all right ([#419](https://github.com/OlliL/ZEUS-WEGA/issues/419), [#420](https://github.com/OlliL/ZEUS-WEGA/issues/420), [#428](https://github.com/OlliL/ZEUS-WEGA/issues/428)).
+- **rmuser**: the exit status is 1 for a user who is not in `/etc/passwd` ([#325](https://github.com/OlliL/ZEUS-WEGA/issues/325)).
 - **vls**: the exit status is 0 when it ends in the normal way ([#430](https://github.com/OlliL/ZEUS-WEGA/issues/430)).
 - **xstr**: an unknown option ends it ([#372](https://github.com/OlliL/ZEUS-WEGA/issues/372)).
 
@@ -37,6 +38,7 @@ Against the 3.21 update.
 
 - **acctmerg**: the report prints all seven amounts right, also when the program is compiled anew on the system ([#539](https://github.com/OlliL/ZEUS-WEGA/issues/539)).
 - **adb**: `$e` lists every external name once; before it ended early or never with more than 100 names ([#520](https://github.com/OlliL/ZEUS-WEGA/issues/520)). It shows `?` for a name without a value, and works for segmented programs. A name of more than 127 characters no longer hangs it ([#11](https://github.com/OlliL/ZEUS-WEGA/issues/11)). The frame size is right behind a long jump ([#1](https://github.com/OlliL/ZEUS-WEGA/issues/1)).
+- **adduser**: it ends when the input ends before all is asked, and removes the home directory it has made ([#327](https://github.com/OlliL/ZEUS-WEGA/issues/327)).
 - **admin**: `-a` with several names and several files no longer writes over other data, and `-a` together with `-n` no longer crashes ([#622](https://github.com/OlliL/ZEUS-WEGA/issues/622), [#640](https://github.com/OlliL/ZEUS-WEGA/issues/640)).
 - **as**: errors in a source no longer end in a loop or a crash: a name declared twice in one LOCAL block ([#522](https://github.com/OlliL/ZEUS-WEGA/issues/522)), a string with a wrong escape at the end of its line ([#537](https://github.com/OlliL/ZEUS-WEGA/issues/537)), a character with the eighth bit ([#535](https://github.com/OlliL/ZEUS-WEGA/issues/535)), `$SECTION` with
   a number ([#529](https://github.com/OlliL/ZEUS-WEGA/issues/529)), IF, DO or CASE nested deeply ([#524](https://github.com/OlliL/ZEUS-WEGA/issues/524)). A line that is too long for one instruction gets its error 236 ([#536](https://github.com/OlliL/ZEUS-WEGA/issues/536)).
@@ -132,6 +134,7 @@ Against the 3.21 update.
 - **diff3prog**: called without files it gives a message, and errors have the exit status 1 ([#29](https://github.com/OlliL/ZEUS-WEGA/issues/29)).
 - **diffh**: the first file may be `-`, the standard input ([#30](https://github.com/OlliL/ZEUS-WEGA/issues/30)).
 - **dirname**: a name without a slash gives `.`, and `/` gives `/` ([#331](https://github.com/OlliL/ZEUS-WEGA/issues/331)).
+- **down**: when `shut` refuses the times, the message of the day is put back ([#309](https://github.com/OlliL/ZEUS-WEGA/issues/309)).
 - **dqueuer**: dead code out. Nothing changes in use ([#307](https://github.com/OlliL/ZEUS-WEGA/issues/307)).
 - **dqueuer**: after `-r` a new device starts with no failed tries ([#304](https://github.com/OlliL/ZEUS-WEGA/issues/304)), the status files hold no rubbish ([#494](https://github.com/OlliL/ZEUS-WEGA/issues/494)), and it no longer runs out of open files ([#298](https://github.com/OlliL/ZEUS-WEGA/issues/298)).
 - **dqueuer**: `R` as the priority of a queue is "rush" ([#300](https://github.com/OlliL/ZEUS-WEGA/issues/300)). The messages about the configuration file name the right fault, queue or device ([#299](https://github.com/OlliL/ZEUS-WEGA/issues/299), [#301](https://github.com/OlliL/ZEUS-WEGA/issues/301), [#302](https://github.com/OlliL/ZEUS-WEGA/issues/302), [#306](https://github.com/OlliL/ZEUS-WEGA/issues/306)).
@@ -243,6 +246,7 @@ Against the 3.21 update.
 - **setmnt**: more lines than the table holds no longer write rubbish into /etc/mnttab ([#551](https://github.com/OlliL/ZEUS-WEGA/issues/551)).
 - **sh**: a script with `#!/path` no longer overwrites memory, and `unset` neither ([#17](https://github.com/OlliL/ZEUS-WEGA/issues/17)). An unused function is gone; nothing changes in use ([#749](https://github.com/OlliL/ZEUS-WEGA/issues/749)).
 - **sh**: a script without `#!` started by its name runs whatever the size of the environment; before, the shell could run the entries of the directory as commands instead ([#567](https://github.com/OlliL/ZEUS-WEGA/issues/567)).
+- **shut**: a terminal that cannot be opened no longer ends the shutdown: the other users get their warning. The same without `/etc/utmp` or a console ([#290](https://github.com/OlliL/ZEUS-WEGA/issues/290)).
 - **size**: a file without segments, or with more than 256, gives the right sums ([#66](https://github.com/OlliL/ZEUS-WEGA/issues/66)).
 - **sld**: programs with several segments are laid out rightly: with `-i` and `-M` the bss no longer lies in a code segment without memory ([#823](https://github.com/OlliL/ZEUS-WEGA/issues/823)); large sections go on in the next segment without gaps or overlap, also when `-M` changes between
   the files or begins at an address ([#83](https://github.com/OlliL/ZEUS-WEGA/issues/83), [#85](https://github.com/OlliL/ZEUS-WEGA/issues/85), [#92](https://github.com/OlliL/ZEUS-WEGA/issues/92)); `_etext`, `_edata` and `_end` are the ends of the sections in memory ([#82](https://github.com/OlliL/ZEUS-WEGA/issues/82), [#84](https://github.com/OlliL/ZEUS-WEGA/issues/84)). `-td` and `-bd` with sections that overlap work instead of crashing ([#508](https://github.com/OlliL/ZEUS-WEGA/issues/508)).
