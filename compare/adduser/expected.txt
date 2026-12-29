@@ -352,6 +352,39 @@ file 644 /etc/passwd
 file 644 /etc/whois
  another:::::
 file 600 /usr/spool/mail/another empty
+== end-of-input
+host 0: exit=0
+step 1 /etc/adduser: exit=1
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: 
+step 2 /etc/adduser: exit=1
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `eofuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            eofuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/eofuser
+ Login shell:     /bin/sh
+ 
+ Okay to add (yes or no)? 
+host 3: exit=0
+ 0
+ removed
+file 644 in1 as given
+file 644 in2 as given
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois empty
 == group-members (wega)
 host 0: exit=0
 step 1 /etc/adduser: exit=0

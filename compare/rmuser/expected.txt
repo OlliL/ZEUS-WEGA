@@ -101,7 +101,7 @@ file 666 /etc/whois
 file 644 /usr/spool/mail/owned as thing given
 == no-argument (wega)
 host 0: exit=0
-step 1 /etc/rmuser: exit=0
+step 1 /etc/rmuser: exit=1
  is not in the passwd file.
 --- the tree (layer) ---
 file 644 /etc/group
@@ -127,7 +127,7 @@ file 644 /usr/spool/mail/zed
  mail for zed
 == no-argument (zeus)
 host 0: exit=0
-step 1 /etc/rmuser: exit=0
+step 1 /etc/rmuser: exit=1
  is not in the passwd file.
 --- the tree (layer) ---
 file 644 /etc/group
@@ -254,7 +254,7 @@ file 666 /etc/whois
  root:::::
 == prefix-name (wega)
 host 0: exit=0
-step 1 /etc/rmuser: exit=0
+step 1 /etc/rmuser: exit=1
  z is not in the passwd file.
 --- the tree (layer) ---
 file 644 /etc/group
@@ -280,7 +280,7 @@ file 644 /usr/spool/mail/zed
  mail for zed
 == prefix-name (zeus)
 host 0: exit=0
-step 1 /etc/rmuser: exit=0
+step 1 /etc/rmuser: exit=1
  z is not in the passwd file.
 --- the tree (layer) ---
 file 644 /etc/group
@@ -413,7 +413,7 @@ file 666 /etc/whois
  root:::::
 == unknown (wega)
 host 0: exit=0
-step 1 /etc/rmuser: exit=0
+step 1 /etc/rmuser: exit=1
  nobody1 is not in the passwd file.
 --- the tree (layer) ---
 file 644 /etc/group
@@ -439,7 +439,7 @@ file 644 /usr/spool/mail/zed
  mail for zed
 == unknown (zeus)
 host 0: exit=0
-step 1 /etc/rmuser: exit=0
+step 1 /etc/rmuser: exit=1
  nobody1 is not in the passwd file.
 --- the tree (layer) ---
 file 644 /etc/group

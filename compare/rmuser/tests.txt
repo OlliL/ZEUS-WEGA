@@ -39,25 +39,24 @@ host: cat files.zed | sed 's/ [A-Z][a-z][a-z] [ 0-9][0-9] .*[0-9] /  /'
 expect: output contains 'owned'
 
 == unknown
-# src (a quirk): a name that is not in /etc/passwd: "NAME is not in the passwd file."; the status is 0 although the script says exit 1:
-# the trap on exit (trap "rm -f ...;exit" 0 ...) ends it with the status of its own exit; nothing is changed
+# src: a name that is not in /etc/passwd: "NAME is not in the passwd file.", exit status 1 (issue #325); nothing is changed
 -- case
 step: /etc/rmuser nobody1
-expect: exit 0
+expect: exit 1
 expect: output is 'nobody1 is not in the passwd file.\n'
 
 == no-argument
 # src: without a name the test egrep "^:" finds nothing: the same message (echo drops the empty name)
 -- case
 step: /etc/rmuser
-expect: exit 0
+expect: exit 1
 expect: output is 'is not in the passwd file.\n'
 
 == prefix-name
 # src: egrep "^zed:" needs the whole name: z is not in the passwd file though zed begins with it
 -- case
 step: /etc/rmuser z
-expect: exit 0
+expect: exit 1
 expect: output is 'z is not in the passwd file.\n'
 
 == passwd-mismatch
