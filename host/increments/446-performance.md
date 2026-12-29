@@ -66,7 +66,7 @@ Measured by the owner in WEGA on the real machine, `dd` with 4 KB; milliseconds 
 
 1. [x] (2026-12-29: within 2 to 6 % with the RAM disk; the table and what MAME counts wrong: `host/perf/README.md`) **Is MAME right?** The `dd` with the RAM disk (`rd.c`) in MAME against the 93 and 128 KB/s of the real machine. Only when they agree are profiles from MAME worth anything. The times of a disk are not taken from MAME.
 2. [x] (2026-12-29, `host/perf/perf.py top`) **A profile of the kernel:** the program counter read at intervals by a script of MAME, summed up by function (`nm`); the kernel stays as it is. With the `dd`, and with the compilation of a program; WEGA and ZEUS.
-3. [ ] **Count the disk:** the drivers count their commands, blocks and the ticks the disk is at work; `timex` shows them (#393).
+3. [x] (2026-12-29, #393, by 3.3) **Count the disk:** the drivers count their commands, blocks and the ticks the disk is at work; `timex` shows them (#393).
 4. [ ] (2026-12-29: the row of tests for MAME is there, `host/perf/guest/run`; the part of the Ingres build is not) **A yardstick:** fixed tasks with `timex` (compile a program, start `ls` 100 times, copy a large file, `find` over /usr) and a part of the Ingres build of 10 to 20 minutes.
 5. [ ] **The measures,** one at a time, each measured before and after:
    - the expensive places of the read path that step 2 shows
@@ -102,3 +102,7 @@ Not planned: blocks of 1 KB (another format of the disks, `fsck`, `dump`, boot).
 - 2026-12-29: talked over with the owner; the measurements above are the owner's.
 - 2026-12-29: `host/perf` made and tried on both systems, two full runs each.
 - 2026-12-29: the clocks of the repeating block instructions put right in the MAME of the owner (branch `p8k-clean`), with the draft of a pull request. Next, when no MAME of the owner runs: build it, boot WEGA and ZEUS, repeat the calibration, record `host/perf/results` again, put the measured values into the draft.
+- 2026-12-29: the counts of the disk (#393) are in the kernel, `host/perf` reads them. The whole row ran on both systems (MAME with the old clocks, so against `results/`):
+  - `raw`: 4143 blocks in 559 commands on WEGA, 4121 in 537 on ZEUS, 8 blocks in most commands. `read`, `copy`, `find`, `comp`: one block in each command, on both. So reading ahead several blocks in one command has something to gain.
+  - `write` (reads `/dev/rz`, writes a file): 4207 blocks in 2415 commands on WEGA. `comp3`: 14977 blocks in 6512 commands, most of it swapping.
+  - Counting costs time: 1 to 1.5 % everywhere, 2 to 3 % in `read`, `write`, `copy`. Most of it is `clokint`, which looks at all 8 entries at each tick, also when no disk is at work: 1.8 % -> 3.2 % of the time on WEGA, 1.2 % -> 2.3 % on ZEUS. The rest is in the start of the command (`mdstart`, `smdstart`), about 0.07 to 0.09 ms each. Not mended yet; the source is that of 3.3.

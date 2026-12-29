@@ -15,6 +15,7 @@ A fixed row of tests, run in MAME on the kernel and the programs of a build (inc
 - **Time**: that of the machine, not of the host. A test writes `@@B NAME` and `@@E NAME` to the console; `perf.lua` reads them at the port of the console and takes the time of the emulated machine.
 - **Profile**: every 0.997 ms `perf.lua` reads the program counter of the CPU and whether it is in the kernel or in a program. `top` sums it up by the names of `nm`; a static function counts for the one before it.
 - **Figures of the kernel**: `timex` prints them after each test (blocks read and written, swapping, changes of the process, system calls). They say why a time has changed.
+- **The disk**: `disk0 I/O` are the commands to the drive, `disk0 blocks` the blocks they moved, swapping and the raw device included (`block reads` counts only what went through the buffers), `disk0 busy` the share of the time a command was at work. Blocks divided by commands shows how many go in one command.
 
 `WORK/result.csv` has it all, `WORK/console.txt` what the machine printed, `WORK/prof` the samples.
 

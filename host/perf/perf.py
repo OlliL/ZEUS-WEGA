@@ -28,7 +28,8 @@ LISTEN = {'wega': {'PERF_CPU': ':cpu16', 'PERF_LISTEN': ':maincpu', 'PERF_LO': '
           'zeus': {'PERF_CPU': ':slot_cpu:cpu_a:maincpu', 'PERF_LISTEN': ':slot_cpu:cpu_a:maincpu', 'PERF_LO': '0xff82', 'PERF_HI': '0xff83', 'PERF_PORT': '0xff83',
                    'PERF_WIDE': 'true', 'PERF_SPACE': 'io_std'}}
 LIMIT = {'comp3': 6}		# percent, where the default is too narrow: swapping comes out differently in each run
-FIGURES = ['block reads', 'logical reads', 'block writes', 'logical writes', 'swap in', 'swap out', 'p switch', 'syscall', 'iget', 'namei', 'dirblk']
+FIGURES = ['block reads', 'logical reads', 'block writes', 'logical writes', 'swap in', 'swap out', 'p switch', 'syscall', 'iget', 'namei', 'dirblk',
+           'disk0 I/O', 'disk0 blocks', 'disk0 busy']	# the drive itself, past the buffers too (issue #393); busy in percent
 
 
 def emu(root, *args, cwd=None):
@@ -232,10 +233,11 @@ def top(a):
 
 
 def show(rows):
-    print('%-6s %8s  %6s %6s %6s  %7s %7s' % ('test', 'seconds', 'prog%', 'kern%', 'idle%', 'reads', 'writes'))
+    print('%-6s %8s  %6s %6s %6s  %7s %7s  %8s %7s %6s' % ('test', 'seconds', 'prog%', 'kern%', 'idle%', 'reads', 'writes', 'commands', 'blocks', 'busy%'))
     for r in rows:
         t = max(1, r['cpu_user'] + r['cpu_kernel'] + r['cpu_idle'])
-        print('%-6s %8s  %6.1f %6.1f %6.1f  %7s %7s' % (r['test'], r['time'], *(100 * r[k] / t for k in ('cpu_user', 'cpu_kernel', 'cpu_idle')), r['block reads'], r['block writes']))
+        print('%-6s %8s  %6.1f %6.1f %6.1f  %7s %7s  %8s %7s %6s' % (r['test'], r['time'], *(100 * r[k] / t for k in ('cpu_user', 'cpu_kernel', 'cpu_idle')), r['block reads'], r['block writes'],
+              r['disk0 I/O'], r['disk0 blocks'], r['disk0 busy']))
 
 
 def compare(a):
@@ -251,7 +253,7 @@ def compare(a):
         c = 100 * (n - o) / o
         limit = max(a.limit, LIMIT.get(t, 0))
         bad |= c > limit
-        d = [(k, int(old[t][k] or 0), int(new[t][k] or 0)) for k in FIGURES]
+        d = [(k, int(old[t][k] or 0), int(new[t][k] or 0)) for k in FIGURES if k in old[t] and k in new[t]]
         print('%-6s %9.2f %9.2f %+7.1f %%%s  %s' % (t, o, n, c, ' !' if c > limit else '  ', ', '.join(
             '%s %d -> %d' % x for x in d if abs(x[2] - x[1]) > max(5, a.limit / 100 * x[1]))))
     return int(bad)
