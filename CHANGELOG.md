@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `b127f23c8`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `d8649e02b`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -20,6 +20,10 @@ Against the 3.21 update.
 ##### New Features
 
 - **getNAME**, **man**, **whereis**: manual pages packed by `pack` (`ls.1.z`) are read as they are, `makewhatis` takes them in as well. Pages others take in by `.so` must stay unpacked.
+
+##### Changed Behaviour
+
+- **csh**: `echo` puts a blank between all words, also behind one with an escape such as `\t`. `set path` no longer ends `PATH` with a colon, which had added the current directory ([#9](https://github.com/OlliL/ZEUS-WEGA/issues/9)).
 
 ##### Fixed Bugs
 
@@ -86,6 +90,7 @@ Against the 3.21 update.
 - **cpio**: `-s` swaps the bytes of the data only, so the files come out under their right names; with `-h` the names too ([#219](https://github.com/OlliL/ZEUS-WEGA/issues/219)). An archive that ends within a block of 512 bytes, as other systems write it, is read to its end ([#220](https://github.com/OlliL/ZEUS-WEGA/issues/220)). The numbers in the headers of `-c` have leading zeros, as on other systems ([#218](https://github.com/OlliL/ZEUS-WEGA/issues/218)). A file that cannot be read in full no longer makes the rest of the archive unreadable ([#845](https://github.com/OlliL/ZEUS-WEGA/issues/845)). Without arguments the usage is printed for certain ([#221](https://github.com/OlliL/ZEUS-WEGA/issues/221)). Reading the headers of `-c` no longer writes to a random address ([#217](https://github.com/OlliL/ZEUS-WEGA/issues/217)).
 - **cpp**: `#if` calculates with 32 bits (`#if 70000 > 65535`, [#68](https://github.com/OlliL/ZEUS-WEGA/issues/68)); a division by 0 there gives 0. Up to 32 directories with `-I` ([#578](https://github.com/OlliL/ZEUS-WEGA/issues/578)) and 100 names with `-D` and `-U`. Macro calls with too many or too long arguments, long names and long file names give a message
   instead of damaging other data ([#515](https://github.com/OlliL/ZEUS-WEGA/issues/515)).
+- **csh**: a script with `#!/path` no longer changes the shell of later scripts ([#9](https://github.com/OlliL/ZEUS-WEGA/issues/9)). An `unsetenv` before the first `setenv` no longer spoils the limit of the environment ([#623](https://github.com/OlliL/ZEUS-WEGA/issues/623)).
 - **csplit**: `-` as the file reads the standard input ([#389](https://github.com/OlliL/ZEUS-WEGA/issues/389)). An expression with a `\(` but no `\)` is refused ([#376](https://github.com/OlliL/ZEUS-WEGA/issues/376)).
 - **date**: the years 2000 to 2037 can be set (`00` to `37`), and `%y` and `%D` show them right ([#841](https://github.com/OlliL/ZEUS-WEGA/issues/841)). `date -u` takes a format or a time ([#354](https://github.com/OlliL/ZEUS-WEGA/issues/354)).
 - **dc**: one number more than the stack holds no longer overwrites other data.
@@ -156,6 +161,7 @@ Against the 3.21 update.
 - **sed**: an empty expression as the first one, a `y` without its end and `-e` without a script give a message instead of a crash or an endless run; `l` writes bytes above 0177 in octal ([#516](https://github.com/OlliL/ZEUS-WEGA/issues/516)).
 - **setmnt**: takes lines longer than 25 characters ([#277](https://github.com/OlliL/ZEUS-WEGA/issues/277)).
 - **setmnt**: more lines than the table holds no longer write rubbish into /etc/mnttab ([#551](https://github.com/OlliL/ZEUS-WEGA/issues/551)).
+- **sh**: a script with `#!/path` no longer overwrites memory, and `unset` neither ([#17](https://github.com/OlliL/ZEUS-WEGA/issues/17)). An unused function is gone; nothing changes in use ([#749](https://github.com/OlliL/ZEUS-WEGA/issues/749)).
 - **sh**: a script without `#!` started by its name runs whatever the size of the environment; before, the shell could run the entries of the directory as commands instead ([#567](https://github.com/OlliL/ZEUS-WEGA/issues/567)).
 - **size**: a file without segments, or with more than 256, gives the right sums ([#66](https://github.com/OlliL/ZEUS-WEGA/issues/66)).
 - **sld**: programs with several segments are laid out rightly: with `-i` and `-M` the bss no longer lies in a code segment without memory ([#823](https://github.com/OlliL/ZEUS-WEGA/issues/823)); large sections go on in the next segment without gaps or overlap, also when `-M` changes between
