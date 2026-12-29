@@ -66,3 +66,5 @@ a) The update tape; b) the full release with the update in it: the installation 
   ZEUS 3.21. The numbers `co25` and `co26` come from `get` only (`p_ixuser` is set nowhere else).
 - 2026-12-29: the native build of ZEUS in MAME done (owner), on the disk without a parent. `nativecmp.py zeus`: 1859 of 1861 files as expected, the other two differ as they must (the saved memory of adventure, the date in `cmp.n.d.m`);
   the file system of `/z` is consistent (blocks, free list, link counts). Open: the corpora with the changed emulator (their store is cold), the merge into `master`, the tag.
+- 2026-12-29: 3.21 is released (tag `v3.21`, owner); `zeus321` merged up to `47b0f3c34`, the tree of the tag. The section "3.21 update" has its date. ISS-9 up to this merge: since `2c9760d17` only documents and corpora
+  (dqueuer, nq, xq) changed, nothing to add.

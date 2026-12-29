@@ -7,7 +7,7 @@ What has changed from one release to the next, nothing else. The entries stand b
   all known faults are in the [issues](https://github.com/OlliL/ZEUS-WEGA/issues).
 - "(ZEUS only)" or "(WEGA only)": concerns the build for this system.
 
-## 3.21 update
+## 3.21 update (2026-12-29)
 
 The corrections Zilog delivered for ZEUS 3.21 on a tape of their own, and the same for WEGA. The entries say what is different from 3.21; everything not named here is as in 3.21. Whoever installs the tape on a running ZEUS 3.21
 must make a new kernel with `sysgen` afterwards, the tape brings only its parts.
@@ -89,7 +89,7 @@ must make a new kernel with `sysgen` afterwards, the tape brings only its parts.
 
 - **crypt**(3): describes `setkey` and the second argument of `encrypt` again.
 
-## 3.21
+## 3.21 (2026-12-29)
 
 Programs and libraries not named here do what they did in WEGA 3.1. The version lines inside the programs (`what`) and the copyright are those of ZEUS now.
 

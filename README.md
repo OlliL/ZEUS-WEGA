@@ -1,7 +1,7 @@
 # ZEUS-WEGA
 
-The sources of WEGA 3.1 and ZEUS 3.21 (planned), rebuilt so that they give the shipped systems again byte for byte,
-together with a cross tool chain that builds them on Linux and macOS.
+The sources of WEGA 3.21 and ZEUS 3.21, together with a cross tool chain that builds both on Linux and macOS. ZEUS 3.21 comes out
+byte for byte as Zilog shipped it; WEGA 3.21 is built from the same sources (WEGA 3.1, byte for byte as shipped: the tag `v3.1-wega`).
 
 ## What WEGA and ZEUS are
 
@@ -17,7 +17,7 @@ from the binaries where nothing else was there; every program is compared with i
 | Directory | What it holds |
 |---|---|
 | `src/` | the system: `common/` (both systems), `wega/` and `zeus/` (what only that system has, the kernel `wega/uts`); `src/Makefile` builds it |
-| `old/` | the old tool chain: the compiler versions a program of 3.1 was built with (`old/cc`, switches `OLD_...`), the old `cas`, the old libraries; gone after ZEUS 3.21 |
+| `old/` | the old tool chain: the compiler versions the programs of the originals were built with (`old/cc`, switches `OLD_...`), the old `cas`, the old libraries; gone with 3.3 |
 | `contrib/` | third-party sources that are not part of the system build |
 | `host/` | the cross tools (C99), the emulator `z8k-emu`, the release (`host/release`), the floppies (`host/floppies`), MAME scripts (`host/mame`), the tools of the work (`host/tools`, `host/recon`), the plan (`host/increments`) |
 | `compare/` | one corpus per program: cases run with the original and with the build, compared (`compare/README.md`) |
@@ -50,8 +50,8 @@ system there (`make all`, `make install`), compares the installed tree with `hos
 the 14 installation floppies, those of the packages, the start disk and two hard disks (raw, `.cqm`, `.td0`, `.chd`), then the same for ZEUS
 (`expected-zeus321.csv`; the update tape, the installation tape with the update in it, two hard disks), each kind as a ZIP in `build/out/release`, with `SHA256SUMS`. It needs
 nothing of `tmp/`: the files of the system that the build reads (the headers, the libraries, the passes the old compilers
-run) come from a pre-stage made from `src` (`build/wega/boot`). `RELEASE_WBIN=1` builds with the originals of
-`tmp/wega31_root` under the emulator instead, as `checkall` does.
+run) come from a pre-stage made from `src` (`build/wega/boot`). `checkall`
+builds by the same script (`host/tools/selfbuild.sh`).
 
 ### The host tools
 
@@ -64,31 +64,33 @@ make decides what these names are:
   `lex`, `chkout`, the PLZ tools (`host/plzdriver`, the submodule `host/PLZ`) and the `sh` of the host; `hrun`, the `$(RUN)`
   of the Makefiles (a program of the system a Makefile runs itself): `cpp`, `lint1` (`host/lint1`), `cp` and the generators
   of the build (`host/gen`: `mkstr`, `xstr`, `maketerms`, ...);
-- `host/tools/wbin.sh`: the original programs of the WEGA tree under the emulator `z8k-emu` (`checkall` and
-  `RELEASE_WBIN=1`: `tmp/wega31_root`; the release: only the old compilers, in the root of the pre-stage).
+- `host/tools/wbin.sh`: programs of the system under the emulator `z8k-emu`: only the old compilers, in the root of the pre-stage.
 
 A host tool needs no configuration: it finds what belongs to `host/` next to its own executable (the driver `cc` its passes),
 and the files of the WEGA system below `WEGA_ROOT` (`crt0`, `libc`, the headers, an absolute name such as `/lib/libc.a`).
 Each host tool is checked against its original by its corpus (`host/tools/corpus.sh --host NAME`).
 
-The old compilers (`ccv0`, `ccv1`, `sccvl`, ...) run under the emulator; they build the programs of 3.1 that were made with
-them and go away with ZEUS 3.21.
+The old compilers (`ccv0`, `ccv1`, `sccvl`, ...) run under the emulator; they build the programs of the originals that were made with
+them and go away with 3.3.
 
 ### Checks
 
-    make -C host checkall WEGA=tmp/wega31_root    # the whole tree from git, every installed file against the original, all corpora
+    make -C host checkall WEGA=tmp/wega31_root    # both systems from the files of git, every installed file of ZEUS against the original
+    make -C host checkall-full WHY=REASON WEGA=tmp/wega31_root   # the same, then all corpora
     host/tools/corpus.sh [--wega|--host] NAME     # the corpus of one program
 
-## Building under WEGA
+## Building under WEGA and ZEUS
 
 The Makefiles of `src/` and `old/` are written for the make of WEGA too (no `?=`, `cd dir ; $(MAKE)`, no line of more than
 511 characters). Disk 2 of the release holds `src` and `old` on `/z`; booted in MAME (`host/mame/wega_boot.lua` logs in and
 types a command):
 
-    set path=(. /bin /usr/bin /etc /z/oldroot/bin)
-    setenv PATH ":/bin:/usr/bin:/etc:/z/oldroot/bin"
+    set path=(/bin /usr/bin /etc /z/oldroot/bin)
+    setenv PATH "/bin:/usr/bin:/etc:/z/oldroot/bin"
     cd /z/src
-    make OLDROOT=/z/oldroot PREFIX=/z/install all install
+    make -e SHELL=/bin/sh OLDROOT=/z/oldroot PREFIX=/z/install all install
 
-This takes about 12 hours in MAME without throttle. The installed tree can be read from the disk image with
+On ZEUS (disk 2 of ZEUS) with `VARIANT=zeus VDEF=-DZEUS` behind `SHELL=/bin/sh`; set the clock first (`date 0601120089`), it must be later than the sources.
+
+This takes 12 hours and more in MAME without throttle. The installed tree can be read from the disk image with
 `host/tools/wegafs.py extract` and compared with the same list as on the host.
