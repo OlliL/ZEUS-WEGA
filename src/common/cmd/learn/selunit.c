@@ -18,7 +18,7 @@ selunit()
 	while (ask) {
 		printf(M_WHATLES);
 		fflush(stdout);
-		gets(dobuff);
+		answer(dobuff);
 		if (strcmp(dobuff, "bye") == 0)
 			wrapup(0);
 		level = todo = dobuff;

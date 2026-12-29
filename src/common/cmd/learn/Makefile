@@ -20,6 +20,7 @@ SHELL = /bin/sh
 
 CC = cc
 LD = ld
+STRIP = strip
 CFLAGS = -O
 PREFIX = /
 # where it goes: ZEUS /usr/lib/learn and /usr/bin, WEGA /z/learn and /z/bin, packages of their own (owner 2026-12-25; src/wega/pkg)
@@ -30,7 +31,7 @@ CRT0 = /lib/crt0.o
 OBJS = copy.o dounit.o learn.o list.o makpipe.o maktee.o mem.o mysys.o selsub.o selunit.o start.o whatnow.o wrapup.o
 COURSES = eqn ftuser macros
 
-all: learn learntee count fetch
+all: learn learntee count fetch lcount
 
 # linked as cc links (-X)
 learn: $(OBJS) $(LIBC)
@@ -52,6 +53,9 @@ count: count.o $(LIBC)
 fetch: fetch.o $(LIBC)
 	$(LD) -X -e start -o $@ $(CRT0) fetch.o $(LIBC)
 
+lcount: lcount.o $(LIBC)
+	$(LD) -X -e start -o $@ $(CRT0) lcount.o $(LIBC)
+
 tee.o: tee.c
 	$(CC) -c $(INC) tee.c
 
@@ -60,6 +64,9 @@ count.o: count.c
 
 fetch.o: fetch.c
 	$(CC) -c $(INC) fetch.c
+
+lcount.o: lcount.c
+	$(CC) $(CFLAGS) -c $(INC) lcount.c
 
 /lib/libc.a:
 
@@ -71,10 +78,11 @@ install: all
 	if [ $(VARIANT) = wega ]; then for f in L1b L2 ; do sed 's;/usr/lib/learn;/z/learn;' lessons/ftuser/$$f > $(LDIR)/ftuser/$$f ; done ; fi
 	cp learntee $(LDIR)/tee ; chmod 755 $(LDIR)/tee
 	for f in count fetch ; do cp $$f $(LDIR)/ftuser/$$f ; chmod 755 $(LDIR)/ftuser/$$f ; done
-	cd $(LDIR) ; chmod 755 . play $(COURSES)
+	cp lcount $(LDIR)/lcount ; $(STRIP) $(LDIR)/lcount ; chmod 755 $(LDIR)/lcount
+	cd $(LDIR) ; chmod 755 . $(COURSES) ; chmod 777 play
 
 clean:
-	rm -f learn learntee count fetch $(OBJS) tee.o count.o fetch.o vdef
+	rm -f learn learntee count fetch lcount $(OBJS) tee.o count.o fetch.o lcount.o vdef
 	rm -rf learn.t tee.t count.t fetch.t
 
 # vdef is made new when the system changes: learn is compiled again with the messages of the other one

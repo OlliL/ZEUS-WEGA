@@ -1,8 +1,7 @@
 # The cases of the corpus of learntee (compare/learntee/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/learn/tee.c, count.c, fetch.c.
 
 == copy
-# src tee: the input goes to the output and, without the "$ " in front of a line, into .ocopy; but there as zeros (read puts the
-# character into the high byte of an int, issue #725)
+# src tee: the input goes to the output and, without the "$ " in front of a line, into .ocopy (issue #725)
 -- in
 $ ls
 a

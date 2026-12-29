@@ -4,6 +4,8 @@ static char sccsid[] = "@[$]copy.c\t1.2  09/13/83 13:38:40 - Zilog Inc";
 #include "signal.h"
 #include "lrnref"
 
+#define	NEND	10	/* so many ends of the input in a row: nobody is there */
+
 char last[100];
 char logf[100];
 char subdir[100];
@@ -19,6 +21,7 @@ FILE *fin;
 	extern int intrpt(), *action();
 	extern char *wordb();
 	int nmatch = 0;
+	int nend = 0;
 
 	if (subdir[0]==0)
 		sprintf(subdir, "../../%s", sname);
@@ -27,9 +30,13 @@ FILE *fin;
 			if (fin == stdin) {
 				/* fprintf(stderr, "Don't type control-D\n"); */
 				/* this didn't work out very well */
+				if (++nend >= NEND)
+					wrapup(1);
+				clearerr(fin);
 				continue;
 			} else
 				break;
+		nend = 0;
 		trim(s);
 		/* change the sequence %s to lesson directory */
 		/* if needed */

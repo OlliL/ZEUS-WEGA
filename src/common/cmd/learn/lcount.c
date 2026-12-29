@@ -9,4 +9,5 @@ main()	/* count lines in something */
 		if (c == '\n')
 			n++;
 	printf("%d\n", n);
+	exit(0);
 }
