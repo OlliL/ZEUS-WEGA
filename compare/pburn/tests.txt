@@ -267,8 +267,7 @@ expect: output contains 'crc_checksum:'
 
 == bytemode
 # man: b, bytemode: one byte at a time; src (modprog): "address to program ?", the byte read from the EPROM, a new value
-# is programmed, q ends; then the CRC. sscanf("%x") stores a word at the address of a char (issue #238); the char stands at
-# an odd address and the CPU drops the lowest bit of a word address: the low byte, 55, is the one that lands in it
+# is programmed, q ends; then the CRC
 -- a
 b
 e2716
