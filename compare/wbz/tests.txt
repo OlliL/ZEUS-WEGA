@@ -347,7 +347,7 @@ stdin: ans
 step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
 
 == long-name
-# src: a name of more than 9 characters runs over buf (gets): the program ends by a signal (issue #698)
+# src: a name of more than 8 characters is asked for again (issue #698); at the end of the input wbz ends
 -- ans
 md
 0
@@ -365,6 +365,7 @@ y
 1
 50
 a name much too long for it
+eight_ch
 n
 n
 n
@@ -373,6 +374,7 @@ n
 machine: board 0x80
 step: wbz
 stdin: ans
+expect: exit 0
 
 == zd
 # src: booted from zd, which has no device here: status 255
@@ -390,3 +392,14 @@ step: wbz
 # src: the message, and the name without a type
 -- case
 step: wbz
+
+== no-more-answers
+# src: the end of the input at a question
+-- ans
+md
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+expect: exit 1
+expect: output contains 'no answer'

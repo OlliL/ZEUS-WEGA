@@ -41,10 +41,11 @@
 		set fsname = ( z usr )
 	endif
 	voldump.run "$devices" "$files" "$tape" "$fsname"
-	if ( $status != 0 )  then
+	set result = $status
+	if ( $result != 0 )  then
 		echo "Voldump error, exiting"
-		exit $status
 		dd if=/dev/frmt0 of=/dev/null bs=20b count=1 >& /dev/null
+		exit $result
 	endif
 	echo "Rewinding tape"
 	dd if=/dev/frmt0 of=/dev/null bs=20b count=1 >& /dev/null

@@ -7,6 +7,7 @@ y
 -- case
 step: /usr/pub/voldump
 stdin: in
+expect: exit 1
 expect: output contains 'Voldump error, exiting'
 
 == wrong-answer
@@ -17,7 +18,8 @@ y
 -- case
 step: /usr/pub/voldump
 stdin: in
-expect: output contains 'Event not found'
+expect: exit 1
+expect: output contains "Type 'y' when ready: Type 'y' when ready"
 
 == device
 # src: a device: the names are asked for; ff writes the list, volcopy asks because of the label, the
@@ -40,3 +42,10 @@ n
 -- case
 step: /usr/pub/voldump.run "/dev/rmd4" "/zz" /dev/rmd2 root
 stdin: in
+
+== no-answer
+# src: the end of the input at the question: the script ends
+-- case
+step: /usr/pub/voldump
+expect: exit 1
+expect: output contains 'Voldump error, exiting'
