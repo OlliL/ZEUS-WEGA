@@ -3218,3 +3218,22 @@ step: sort -T tt t.in
 -- case
 host: printf 'b\na' > t.in
 step: sort t.in
+
+== full
+# src: no room for the result (issue #495)
+-- case
+host: python3 -c "open('big','w').write('apple\n'*2000)"
+machine: space . 4
+step: sort -o out big
+expect: exit 1
+expect: output contains 'write error'
+
+== read-error
+# src: a block that cannot be read, sorting and merging
+-- case
+host: python3 -c "open('big','w').write('apple\n'*400)"
+machine: bad big 2
+step: sort big
+step: sort -m big
+expect: exit 1
+expect: output contains 'read error'

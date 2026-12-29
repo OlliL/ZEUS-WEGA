@@ -3056,6 +3056,19 @@ step 0 sort: exit=0
  cherry 2
  pear 3
 file 644 t.in as given
+== full
+host 0: exit=0
+step 1 sort: exit=1
+ -- stderr
+ sort: write error
+file 644 big
+ apple
+\ 1999 lines more, as the 1 above over and over
+file 644 out
+ apple
+\ 340 lines more, as the 1 above over and over
+ ap
+\ no newline
 == i
 step 0 sort: exit=0
  aa
@@ -3131,6 +3144,19 @@ step 0 sort: exit=0
  apple 1
  Apple 7
 file 644 t.in as given
+== read-error
+host 0: exit=0
+step 1 sort: exit=1
+ -- stderr
+ sort: read error big
+step 2 sort: exit=1
+ apple
+\ 169 lines more, as the 1 above over and over
+ -- stderr
+ sort: read error 
+file 644 big
+ apple
+\ 399 lines more, as the 1 above over and over
 == stdin
 step 0 sort: exit=0
  Apple 7
