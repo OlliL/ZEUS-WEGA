@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `10864ba07`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `08c7d3522`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -38,6 +38,7 @@ Against the 3.21 update.
 - **as**: a listing with more than 9999 statements no longer writes outside the field of the number ([#532](https://github.com/OlliL/ZEUS-WEGA/issues/532)).
 - **at**: a day the month does not have is refused, March 1 of a leap year is taken rightly, and a `'` in an environment variable no longer spoils the job ([#417](https://github.com/OlliL/ZEUS-WEGA/issues/417)).
 - **atrun**: it closes the file of each job. Nothing changes in use ([#38](https://github.com/OlliL/ZEUS-WEGA/issues/38)).
+- **awk**: `printf` makes texts of any length, takes `%c` and `%u`, and prints a `%` inside a string as it is. A field below 0, `-f` without a name and a variable alone as a statement give clear messages ([#517](https://github.com/OlliL/ZEUS-WEGA/issues/517)). `substr` and `split` take pieces of any length; a line, a record or a `$0` that is too long is refused before it does harm ([#860](https://github.com/OlliL/ZEUS-WEGA/issues/860)).
 - **awk**: a regular expression of 256 characters and more gives "regular expression too long" ([#591](https://github.com/OlliL/ZEUS-WEGA/issues/591)); the usage message has no senseless record number any more ([#440](https://github.com/OlliL/ZEUS-WEGA/issues/440)).
 - **backgammon**: the exit status behind a game is 0 ([#833](https://github.com/OlliL/ZEUS-WEGA/issues/833)).
 - **banner**: a character with the eighth bit set leaves a gap ([#367](https://github.com/OlliL/ZEUS-WEGA/issues/367)).
