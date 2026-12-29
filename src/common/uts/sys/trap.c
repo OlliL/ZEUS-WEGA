@@ -4,6 +4,7 @@ char trapwstr[] = "@[$]trap.c\t\tRev : 4.20 \t09/04/84 15:01:56";
 #include <sys/signal.h>
 #include <sys/state.h>
 #include <sys/sysinfo.h>
+#include <sys/iobuf.h>
 #include <sys/systm.h>
 #include <sys/callo.h>
 #include <sys/mmu.h>
@@ -529,6 +530,10 @@ register struct state *state;
  *resctc
  * CTC der Step Funktion zuruecksetzen, reti
  */
+struct iostat hpstat[NHPSTAT];	/* what the disks have done (sys/iobuf.h)	*/
+char hpbusy[NHPSTAT];		/* the drive has a command at work: set and	*/
+				/* cleared by its driver			*/
+
 /*---------------------------------------------------------------------------*/
 resctc()
 {
@@ -580,6 +585,17 @@ register struct state *state;
 	reti1();
 	lifetime++;
 	lbolt++;
+	{
+		register struct iostat *hp;
+		register char *hb;
+
+		hp = hpstat;
+		for (hb = hpbusy; hb < &hpbusy[NHPSTAT]; hb++) {
+			if (*hb)
+				hp->io_ticks++;
+			hp++;
+		}
+	}
 	if (inclock)
 		return;
 	inclock++;

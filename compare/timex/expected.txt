@@ -15,7 +15,7 @@ step 0 timex: exit=0
  cpu sys		P%
  swap in		0
  swap out	0
- chars read	-80
+ chars read	0
  chars written	0
  block reads	0
  logical reads	0
@@ -27,6 +27,14 @@ step 0 timex: exit=0
  disk1 I/O	0
  disk2 I/O	0
  disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
  p switch	0
  preempt		0
  syscall		-2
@@ -49,7 +57,7 @@ step 0 timex: exit=3
  cpu sys		P%
  swap in		0
  swap out	0
- chars read	-80
+ chars read	0
  chars written	0
  block reads	0
  logical reads	0
@@ -61,6 +69,14 @@ step 0 timex: exit=3
  disk1 I/O	0
  disk2 I/O	0
  disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
  p switch	0
  preempt		0
  syscall		20
@@ -86,7 +102,7 @@ step 0 timex: exit=1
  cpu sys		P%
  swap in		0
  swap out	0
- chars read	-80
+ chars read	0
  chars written	37
  block reads	0
  logical reads	0
@@ -98,6 +114,14 @@ step 0 timex: exit=1
  disk1 I/O	0
  disk2 I/O	0
  disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
  p switch	0
  preempt		0
  syscall		42
@@ -121,7 +145,7 @@ step 0 timex: exit=0
  cpu sys		P%
  swap in		0
  swap out	0
- chars read	-80
+ chars read	0
  chars written	3
  block reads	0
  logical reads	0
@@ -133,6 +157,14 @@ step 0 timex: exit=0
  disk1 I/O	0
  disk2 I/O	0
  disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
  p switch	0
  preempt		0
  syscall		6
@@ -156,7 +188,7 @@ step 1 timex: exit=0
  cpu sys		 0%
  swap in		0
  swap out	0
- chars read	3473
+ chars read	3553
  chars written	3553
  block reads	0
  logical reads	7
@@ -168,6 +200,14 @@ step 1 timex: exit=0
  disk1 I/O	0
  disk2 I/O	0
  disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
  p switch	0
  preempt		0
  syscall		42

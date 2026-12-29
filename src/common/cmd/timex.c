@@ -8,13 +8,6 @@ static char sccsid[] = "@[$]timex.c\t1.2  02/17/83 15:46:31 - Zilog Inc";
 #include <sys/sysinfo.h>
 #include <sys/iobuf.h>
 
-struct iostat {		/* of sys/elog.h of System III (WEGA has none) */
-	long	io_ops;		/* number of read/writes */
-	long	io_misc;	/* number of "other" operations */
-	ushort io_unlog;	/* number of unlogged errors */
-};
-
-
 time_t times();
 
 extern _sobuf;
@@ -22,7 +15,7 @@ extern int errno;
 extern char *sys_errlist[];
 
 struct sysinfo sia,sib;
-struct iostat ib[8],ia[8];
+struct iostat ib[NHPSTAT],ia[NHPSTAT];
 struct nlist setup[] = {
 	"_sysinfo",0,0,
 	"_hpstat",0,0,
@@ -36,7 +29,7 @@ char **argv;
 	register p;
 	time_t before, after;
 	int	fc;
-
+	double	cpu;
 	if ((fc = open("/dev/kmem", 0)) < 0) {
 		fprintf(stderr, "Can't read /dev/kmem\n");
 		exit(1);
@@ -52,8 +45,10 @@ char **argv;
 #endif
 		lseek(fc, (long)setup[0].nl_value, 0);
 		read(fc, &sib, sizeof sib);
-		lseek(fc,(long)setup[1].nl_value, 0);
-		read(fc, ib, sizeof ib);
+		if(setup[1].nl_value) {		/* an older kernel has no counts of the disks */
+			lseek(fc,(long)setup[1].nl_value, 0);
+			read(fc, ib, sizeof ib);
+		}
 		lseek(fc, (long)setup[0].nl_value, 0);
 		before = times(&obuffer);
 		if(argc<=1)
@@ -77,10 +72,14 @@ char **argv;
 			fprintf(stderr,"Command terminated abnormally.\n");
 	after = times(&buffer);
 	read(fc, &sia, sizeof sia);
-	sib.readch += sizeof sib + sizeof ib;
-	sib.syscall += 12;
-	lseek(fc,(long)setup[1].nl_value,0);
-	read(fc, ia, sizeof ia);
+	sib.readch += sizeof sib;
+	sib.syscall += 10;
+	if(setup[1].nl_value) {
+		sib.readch += sizeof ib;
+		sib.syscall += 2;
+		lseek(fc,(long)setup[1].nl_value,0);
+		read(fc, ia, sizeof ia);
+	}
 	fprintf(stderr,"\n");
 	printt("real", (after-before));
 	printt("user", buffer.tms_cutime - obuffer.tms_cutime);
@@ -122,10 +121,18 @@ char **argv;
 	fprintf(stderr, "logical writes\t%ld\n", sia.lwrite - sib.lwrite);
 	fprintf(stderr, "cached writes\t%2.0f%%\n", ((sia.lwrite - sib.lwrite) -
 		(sia.bwrite - sib.bwrite)) / (double) (sia.lwrite - sib.lwrite) * 100.);
-	fprintf(stderr, "disk0 I/O\t%ld\n",ia[0].io_ops -ib[0].io_ops);
-	fprintf(stderr, "disk1 I/O\t%ld\n",ia[1].io_ops -ib[1].io_ops);
-	fprintf(stderr, "disk2 I/O\t%ld\n",ia[2].io_ops -ib[2].io_ops);
-	fprintf(stderr, "disk3 I/O\t%ld\n",ia[3].io_ops -ib[3].io_ops);
+	if(setup[1].nl_value) {
+		for(p=0; p<4; p++)
+			fprintf(stderr, "disk%d I/O\t%ld\n", p, ia[p].io_ops - ib[p].io_ops);
+		cpu = (double)((sia.cpu[CPU_IDLE] - sib.cpu[CPU_IDLE]) +
+			(sia.cpu[CPU_KERNAL] - sib.cpu[CPU_KERNAL]) +
+			(sia.cpu[CPU_USER] - sib.cpu[CPU_USER]));
+		for(p=0; p<4; p++) {
+			fprintf(stderr, "disk%d blocks\t%ld\n", p, ia[p].io_blks - ib[p].io_blks);
+			fprintf(stderr, "disk%d busy\t%2.0f%%\n", p,
+				cpu ? (double)(ia[p].io_ticks - ib[p].io_ticks) / cpu * 100. : 0.);
+		}
+	}
 	fprintf(stderr, "p switch\t%ld\n", sia.pswitch - sib.pswitch);
 	fprintf(stderr, "preempt\t\t%ld\n", sia.preempt - sib.preempt);
 	fprintf(stderr, "syscall\t\t%ld\n", sia.syscall - sib.syscall);

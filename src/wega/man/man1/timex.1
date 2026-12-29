@@ -28,5 +28,20 @@ nicht nur die, die infolge
 des Kommandos 
 .IR command 
 ablaufen.
+.PP
+Fuer jedes der Laufwerke 0 bis 3 enthaelt der Bericht die Zeilen
+.PP
+.nf
+disk0 I/O	Auftraege an das Laufwerk
+disk0 blocks	uebertragene Bloecke zu 512 Byte
+disk0 busy	Anteil der Zeit, in der das Laufwerk arbeitete
+.fi
+.PP
+Uebertragungen an den Puffern vorbei (raw-Geraete, Swap) werden hier
+mitgezaehlt, nicht aber unter
+.I block reads
+und
+.IR "block writes" .
+Die Zeilen fehlen, wenn der Kern nicht zaehlt.
 .SH SIEHE AUCH
 time(1C)
