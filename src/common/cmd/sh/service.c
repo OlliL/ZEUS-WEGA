@@ -282,7 +282,7 @@ VOID	post(pcsid)
 VOID	await(i, bckg)
 	INT		i, bckg;
 {
-	INT		rc=0, wx=0;
+	INT		rc=0;
 	INT		w;
 	INT		ipwc = pwc;
 
@@ -336,14 +336,14 @@ VOID	await(i, bckg)
 			newline();
 		FI
 
-		IF rc==0 ANDF found != 0
+		/* the status of a pipeline is that of its last command, i; without one that of the first that failed */
+		IF found != 0 ANDF (p==i ORF (i<=0 ANDF rc==0))
 		THEN	rc = (sig ? sig|SIGFLG : w_hi);
 		FI
-		wx |= w;
 		IF p == i THEN break FI
 	OD
 
-	IF wx ANDF flags&errflg
+	IF rc ANDF flags&errflg
 	THEN	exitsh(rc);
 	FI
 	exitval=rc; exitset();

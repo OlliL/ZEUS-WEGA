@@ -94,7 +94,7 @@ step 0 sh: exit=0
  141
  3
  138
- 137
+ 0
  3
  0
  4
@@ -271,6 +271,20 @@ step 0 sh: exit=0
  2 b c
  <a>
  <b c>
+file 644 t.in as given
+== pipeline-status
+step 0 sh: exit=0
+ a 0
+ b 4
+ c 0
+ d 0
+ e 5
+ f yes
+ g on
+ h 6
+ i 0
+ j 7
+ k 8
 file 644 t.in as given
 == readonly
 step 0 sh: exit=1
