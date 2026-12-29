@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `af3d0f86a`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `ea17fcdcc`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -24,6 +24,7 @@ Against the 3.21 update.
 ##### Changed Behaviour
 
 - **csh**: `echo` puts a blank between all words, also behind one with an escape such as `\t`. `set path` no longer ends `PATH` with a colon, which had added the current directory ([#9](https://github.com/OlliL/ZEUS-WEGA/issues/9)).
+- **cu**: the number goes to the dialer named third in `L-devices`, and `-a` takes that name; for a modem that dials on its own line the line is named twice ([#394](https://github.com/OlliL/ZEUS-WEGA/issues/394)).
 - **dc**: `x` leaves a number as it is, and `Z` of a string gives the number of its characters ([#210](https://github.com/OlliL/ZEUS-WEGA/issues/210)). An error at `s`, `S`, `:` or `;` no longer runs the name of the register as a command, and `Q` reports too few levels once ([#209](https://github.com/OlliL/ZEUS-WEGA/issues/209)).
 - **make**: a comment behind a tab, and commands only the shell has (`exit`, `cd`, `umask` ...), go to the shell also when they stand alone ([#317](https://github.com/OlliL/ZEUS-WEGA/issues/317), [#318](https://github.com/OlliL/ZEUS-WEGA/issues/318)).
 
@@ -105,6 +106,7 @@ Against the 3.21 update.
 - **csh**: a script with `#!/path` no longer changes the shell of later scripts ([#9](https://github.com/OlliL/ZEUS-WEGA/issues/9)). An `unsetenv` before the first `setenv` no longer spoils the limit of the environment ([#623](https://github.com/OlliL/ZEUS-WEGA/issues/623)).
 - **csplit**: `-` as the file reads the standard input ([#389](https://github.com/OlliL/ZEUS-WEGA/issues/389)). An expression with a `\(` but no `\)` is refused ([#376](https://github.com/OlliL/ZEUS-WEGA/issues/376)).
 - **ct**: `/usr/adm/ctlog` has the time of the zone of the system ([#620](https://github.com/OlliL/ZEUS-WEGA/issues/620)) and no rubbish behind the speed ([#400](https://github.com/OlliL/ZEUS-WEGA/issues/400)).
+- **cu**: a dialer without a carrier does not hold it up ([#396](https://github.com/OlliL/ZEUS-WEGA/issues/396)). It ends at the end of its input ([#397](https://github.com/OlliL/ZEUS-WEGA/issues/397)). Messages show the right numbers and characters ([#395](https://github.com/OlliL/ZEUS-WEGA/issues/395), [#398](https://github.com/OlliL/ZEUS-WEGA/issues/398)).
 - **cut**: a last line without a newline is no longer dropped, and a field too long gives a message ([#359](https://github.com/OlliL/ZEUS-WEGA/issues/359)).
 - **cw**: a file that ends inside a request no longer makes it crash ([#509](https://github.com/OlliL/ZEUS-WEGA/issues/509)). Branches that could never be taken are gone; nothing changes in use ([#480](https://github.com/OlliL/ZEUS-WEGA/issues/480)).
 - **date**: the years 2000 to 2037 can be set (`00` to `37`), and `%y` and `%D` show them right ([#841](https://github.com/OlliL/ZEUS-WEGA/issues/841)). `date -u` takes a format or a time ([#354](https://github.com/OlliL/ZEUS-WEGA/issues/354)).
@@ -160,6 +162,7 @@ Against the 3.21 update.
 - **lint**: `char s[] = "abc"` gives no message ([#497](https://github.com/OlliL/ZEUS-WEGA/issues/497)).
 - **lint**: an initializer behind a syntax error gives its own message and the check goes on ([#573](https://github.com/OlliL/ZEUS-WEGA/issues/573)). A union handed to a function that expects another one is reported ([#745](https://github.com/OlliL/ZEUS-WEGA/issues/745)).
 - **lint**: a BCD constant of 100 characters (an error here) no longer writes behind its buffer ([#572](https://github.com/OlliL/ZEUS-WEGA/issues/572)).
+- **LOAD**: the check sum of a record is computed as meant, and without a file it prints its usage ([#433](https://github.com/OlliL/ZEUS-WEGA/issues/433)).
 - **login**: the message of the day is shown for certain unless it was refused ([#6](https://github.com/OlliL/ZEUS-WEGA/issues/6)).
 - **look**: with a file of your own, upper and lower case count as `-f` says ([#413](https://github.com/OlliL/ZEUS-WEGA/issues/413)).
 - **ls**: the usage goes to the standard error, and `ls -l` no longer opens a file it does not read ([#5](https://github.com/OlliL/ZEUS-WEGA/issues/5)).
@@ -201,7 +204,9 @@ Against the 3.21 update.
 - **prom**: ends at the end of its input, and says when the device cannot be opened ([#701](https://github.com/OlliL/ZEUS-WEGA/issues/701)). A function that was never called is gone ([#751](https://github.com/OlliL/ZEUS-WEGA/issues/751)).
 - **prs**: `:GB:` finds `get` by the search path ([#619](https://github.com/OlliL/ZEUS-WEGA/issues/619)). A damaged s-file gives a message, not a crash ([#448](https://github.com/OlliL/ZEUS-WEGA/issues/448), [#449](https://github.com/OlliL/ZEUS-WEGA/issues/449)).
 - **prs**, **admin**, **rmchg**, **get**, **delta**: with `-` an empty line in the list of the files no longer ends it ([#621](https://github.com/OlliL/ZEUS-WEGA/issues/621)).
+- **putfile**: the message of a transfer that was given up is printed in full ([#357](https://github.com/OlliL/ZEUS-WEGA/issues/357)).
 - **quot**: its messages have its own name ([#416](https://github.com/OlliL/ZEUS-WEGA/issues/416)). With several file systems the names of all users are shown ([#857](https://github.com/OlliL/ZEUS-WEGA/issues/857)).
+- **remote**: when the line of a system is in use, the next line of that system in `remotelines` is taken ([#401](https://github.com/OlliL/ZEUS-WEGA/issues/401)). The answer `n` to "replace?" lets the other system go on ([#402](https://github.com/OlliL/ZEUS-WEGA/issues/402)). A request to stop is no longer lost or taken for a fault of the line ([#401](https://github.com/OlliL/ZEUS-WEGA/issues/401)).
 - **reset**, **uname**, **sleep**, **users**, **what**: the exit status is no longer by chance; **reset** says when it is not used at a terminal ([#371](https://github.com/OlliL/ZEUS-WEGA/issues/371), [#273](https://github.com/OlliL/ZEUS-WEGA/issues/273), [#406](https://github.com/OlliL/ZEUS-WEGA/issues/406), [#445](https://github.com/OlliL/ZEUS-WEGA/issues/445)).
 - **rm**: `rm -r` counts a directory that cannot be removed as one error, so that the exit status is never 0 by mistake ([#222](https://github.com/OlliL/ZEUS-WEGA/issues/222)).
 - **rmdir**: `dir/.` and `dir/..` are refused, `rmdir dir/` works ([#225](https://github.com/OlliL/ZEUS-WEGA/issues/225)).
@@ -230,6 +235,7 @@ Against the 3.21 update.
 - **su**: `su -` works for users with a long shell name, home directory or `TERM` ([#613](https://github.com/OlliL/ZEUS-WEGA/issues/613)).
 - **su**: `su -` without TERM in the environment leaves TERM empty ([#546](https://github.com/OlliL/ZEUS-WEGA/issues/546)).
 - **sum**: `sum -r` on the standard input no longer prints `(null)`, and `sum` without arguments no longer relies on chance ([#215](https://github.com/OlliL/ZEUS-WEGA/issues/215), [#214](https://github.com/OlliL/ZEUS-WEGA/issues/214)).
+- **SYS**: DEL ends it and sets the terminal back. Bytes above 7F are sent right ([#699](https://github.com/OlliL/ZEUS-WEGA/issues/699)).
 - **tabs**: it no longer relies on chance when `TERM` is not set ([#370](https://github.com/OlliL/ZEUS-WEGA/issues/370)).
 - **tbl**: a table whose format has a line of rules only no longer reads foreign memory ([#512](https://github.com/OlliL/ZEUS-WEGA/issues/512)).
 - **timex**: `disk0 I/O` to `disk3 I/O` show the commands given to each disk; before, they were always 0. New lines show the blocks transferred (`disk0 blocks`) and the share of the time the disk was at work (`disk0 busy`), raw devices and swapping included ([#393](https://github.com/OlliL/ZEUS-WEGA/issues/393)).
@@ -408,8 +414,10 @@ Against the 3.21 update.
 - **dump**: the entries of /etc/ddate hold no leftover bytes behind the name ([#550](https://github.com/OlliL/ZEUS-WEGA/issues/550)).
 - **dumpdir**: reads an archive in a file too ([#855](https://github.com/OlliL/ZEUS-WEGA/issues/855)). A medium with nothing on it is no dump-archiv, and no temporary file stays behind ([#276](https://github.com/OlliL/ZEUS-WEGA/issues/276)).
 - **format**, **verify**, **copydisk**: a directory is refused as what it is, no device ([#246](https://github.com/OlliL/ZEUS-WEGA/issues/246)).
+- **getud**: a block that came with a fault is asked for again, up to three times ([#235](https://github.com/OlliL/ZEUS-WEGA/issues/235)). It no longer waits for ever when the file cannot be made ([#234](https://github.com/OlliL/ZEUS-WEGA/issues/234)).
 - **gld**: a directory behind `-L` may hold the letters `e`, `l` and `o`; before, `-L/usr/lib` failed ([#110](https://github.com/OlliL/ZEUS-WEGA/issues/110)). Functions with names of more than 8 characters are found in a library with a table of contents ([#111](https://github.com/OlliL/ZEUS-WEGA/issues/111)). A library may stand in front of the first object ([#112](https://github.com/OlliL/ZEUS-WEGA/issues/112)). Relative and short addresses to other modules and sections are resolved, without lines for debugging on the terminal ([#113](https://github.com/OlliL/ZEUS-WEGA/issues/113)). A section may have up to 65534 bytes; from 32 KB on `gld` could hang. With no object it says "nothing to load" ([#114](https://github.com/OlliL/ZEUS-WEGA/issues/114)). The size of a library member is rounded rightly ([#12](https://github.com/OlliL/ZEUS-WEGA/issues/12)). A run that fails leaves no half-written file of `-o`.
 - **pburn**: DEL while the card works waits for the end of the request ([#245](https://github.com/OlliL/ZEUS-WEGA/issues/245)). A byte you type in is read into a variable of the right size ([#238](https://github.com/OlliL/ZEUS-WEGA/issues/238)).
+- **putud**, **getud**: names longer than the 32 characters of UDOS are refused ([#236](https://github.com/OlliL/ZEUS-WEGA/issues/236)). `-f` changes no byte of a procedure file ([#237](https://github.com/OlliL/ZEUS-WEGA/issues/237)).
 - **restor**: `x` finds the files; before, every name was "not on the archiv" ([#337](https://github.com/OlliL/ZEUS-WEGA/issues/337)). An archive in a file can be read, and the numbers of free blocks and i-nodes are right after `r` ([#855](https://github.com/OlliL/ZEUS-WEGA/issues/855)). `r` no longer leaves bytes of its memory in the super block ([#336](https://github.com/OlliL/ZEUS-WEGA/issues/336)).
 - **tar**: a directory that is not there is reported; before, a file of the same name in the working directory was archived in its place ([#846](https://github.com/OlliL/ZEUS-WEGA/issues/846)). As a user who is not root, `x` puts the files into the directories it makes, also when they belong to somebody else in the archive ([#847](https://github.com/OlliL/ZEUS-WEGA/issues/847)), and sets their time ([#242](https://github.com/OlliL/ZEUS-WEGA/issues/242)). SIGTERM leaves a complete archive, as an interrupt does ([#241](https://github.com/OlliL/ZEUS-WEGA/issues/241)). A long name of the working directory does no harm ([#233](https://github.com/OlliL/ZEUS-WEGA/issues/233)). An archive that was cut off is reported, before tar never ended; a full medium is noticed at the last block too ([#849](https://github.com/OlliL/ZEUS-WEGA/issues/849)).
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
