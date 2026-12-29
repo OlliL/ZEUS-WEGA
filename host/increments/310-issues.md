@@ -79,6 +79,7 @@ Step 7 (owner; "step 8" = to be mended there):
 | #708 | 2026-12-29 | step 8: `tmac.z` is removed, from ZEUS and WEGA |
 | #831 | 2026-12-29 | step 8: `plz` removes the object file it made from the only source file, after a link without an error, as `cc` does; never an object file of the user; `host/plzdriver` too; cases for `m.p` and `x.o` |
 | #768 | 2026-12-29 | step 8: `sh`: the status of a pipeline is that of its last command, also for `if` and `sh -e` (away from System III, meant); a sentence in both pages sh(1); cases with a front command that fails before and after the end of the last one; the corpora of `diffmk` and `LOAD` looked at |
+| #457 | 2026-12-29 | step 8: `LuTable` of libp gets 20 words, a case with unit 19 in `compare/libp`; TRUNC, DELETE and OPEN stay (OPEN 3 and DELETE are as the handbook "Dienstprogramme Band A" describes them) |
 
 - 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
   an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
