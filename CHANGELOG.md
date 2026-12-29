@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `411bdd25a`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `a51a2a320`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -183,6 +183,7 @@ Against the 3.21 update.
   and never worked, is gone ([#102](https://github.com/OlliL/ZEUS-WEGA/issues/102)). Nothing changes in use: [#79](https://github.com/OlliL/ZEUS-WEGA/issues/79), [#103](https://github.com/OlliL/ZEUS-WEGA/issues/103), [#106](https://github.com/OlliL/ZEUS-WEGA/issues/106), [#151](https://github.com/OlliL/ZEUS-WEGA/issues/151).
 - **ld**, **sld**: `-u` and `-e` find names of more than 8 characters ([#828](https://github.com/OlliL/ZEUS-WEGA/issues/828)). The file of `-o l.out` stays ([#829](https://github.com/OlliL/ZEUS-WEGA/issues/829)). A library name of ten and more characters behind `-l` no longer damages other data ([#784](https://github.com/OlliL/ZEUS-WEGA/issues/784)). A wrong number behind `-t` or `-b` is an
   error, no crash ([#107](https://github.com/OlliL/ZEUS-WEGA/issues/107), [#508](https://github.com/OlliL/ZEUS-WEGA/issues/508)).
+- **learn**: it ends when its input ends ([#680](https://github.com/OlliL/ZEUS-WEGA/issues/680)). Every user can work with it: `play` may be written by all ([#691](https://github.com/OlliL/ZEUS-WEGA/issues/691)). What a lesson prints is kept as it is, not as zeros ([#725](https://github.com/OlliL/ZEUS-WEGA/issues/725)).
 - **leave**: `leave +N` calls you after N minutes ([#635](https://github.com/OlliL/ZEUS-WEGA/issues/635)).
 - **leave**: ends when nobody is logged in on the terminal, instead of possibly going on for ever ([#636](https://github.com/OlliL/ZEUS-WEGA/issues/636)).
 - **lex**: several input files are read one behind the other; before, a second one gave an error ([#412](https://github.com/OlliL/ZEUS-WEGA/issues/412), [#577](https://github.com/OlliL/ZEUS-WEGA/issues/577)). A file without `%%` ends with a message, no crash ([#570](https://github.com/OlliL/ZEUS-WEGA/issues/570)).
@@ -399,6 +400,7 @@ Against the 3.21 update.
 - **frec**: a file with holes comes back in its right length ([#663](https://github.com/OlliL/ZEUS-WEGA/issues/663)), a device file with its device number ([#664](https://github.com/OlliL/ZEUS-WEGA/issues/664)). A directory whose name begins with a dot is made ([#665](https://github.com/OlliL/ZEUS-WEGA/issues/665)), and a file that is there already is replaced as a whole ([#666](https://github.com/OlliL/ZEUS-WEGA/issues/666)). From a copy on several tapes, and from a file system of more than 32767 blocks, the right blocks are taken ([#851](https://github.com/OlliL/ZEUS-WEGA/issues/851)). The numbers in the messages are right ([#667](https://github.com/OlliL/ZEUS-WEGA/issues/667)).
 - **frec**: without `-f` it no longer depends on leftovers of the memory.
 - **icpcntrl**, **icpload**: a number above 2 is refused, `01` is the ICP 1. `icpload` finds a protocol that crosses a segment or lies over the tables of the system ([#719](https://github.com/OlliL/ZEUS-WEGA/issues/719)).
+- **learn**: the lessons that need `getline.o`, `getnum.o` ([#681](https://github.com/OlliL/ZEUS-WEGA/issues/681)) or `lcount` ([#692](https://github.com/OlliL/ZEUS-WEGA/issues/692)) can be solved.
 - **mkmt**: a wrong argument gives the usage and exit status 1 ([#694](https://github.com/OlliL/ZEUS-WEGA/issues/694)).
 - **reserv**, **taper**: `-f` no longer ends all processes when nobody has reserved the drive before ([#696](https://github.com/OlliL/ZEUS-WEGA/issues/696)).
 - **restor**: a "y" alone, after an answer with a new name, no longer writes the next file over the one before. A file that ends with a hole gets its full length, and a full file system is noticed ([#853](https://github.com/OlliL/ZEUS-WEGA/issues/853)). The number of free blocks is right after `r` for files with holes too ([#653](https://github.com/OlliL/ZEUS-WEGA/issues/653)). The answers can come from a file ([#651](https://github.com/OlliL/ZEUS-WEGA/issues/651)), the name of another drive may be longer than the first ([#650](https://github.com/OlliL/ZEUS-WEGA/issues/650)), and `v` without `l` is reported for `t` and `r` too ([#652](https://github.com/OlliL/ZEUS-WEGA/issues/652)).
