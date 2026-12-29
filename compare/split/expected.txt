@@ -9667,8 +9667,13 @@ step 0 split: exit=0
 step 1 ls: exit=0
  t.in
  xaa
+ xab
 file 644 t.in as given
-file 644 xaa as t.in given
+file 644 xaa
+ a
+ b
+file 644 xab
+ c
 == prefix
 step 0 split: exit=0
 file 644 partaa
@@ -12177,9 +12182,7 @@ file 644 partac
 file 644 t.in as given
 == stdin
 step 0 split: exit=0
-step 1 split: exit=1
- -- stderr
- cannot open input
+step 1 split: exit=0
 file 644 t.in as given
 file 644 xaa
  line 1
@@ -14684,6 +14687,9 @@ file 644 xac
  line 2498
  line 2499
  line 2500
+file 644 yaa as xaa
+file 644 yab as xab
+file 644 yac as xac
 == zz
 step 0 sh: exit=0
 step 1 split: exit=0

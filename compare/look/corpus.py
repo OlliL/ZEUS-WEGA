@@ -13,7 +13,6 @@ PROG = 'look'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30
-RC_UNDEFINED = True   # main ends with return without a value (V7)
 
 
 def generate(g):

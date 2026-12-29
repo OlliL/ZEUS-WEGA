@@ -22,19 +22,20 @@ char **argv;
 	struct sgttyb tty, save;
 	int i;
 	char c;
-	int oflag = 0;
+	int oflag = 0, istty;
 
 	if (argc > 2 || (argc == 2 && (argv[1][0] != '-' || argv[1][1] != 'o')))
 		usage("Usage: code [-o]");
 	else if (argc == 2)
 		oflag++;
-	gtty(0, &tty);
-	save = tty;
-	tty.sg_flags |= RAW;
-	tty.sg_flags &= ~ECHO;
-	stty(0, &tty);
+	if (istty = gtty(0, &tty) == 0) {
+		save = tty;
+		tty.sg_flags |= RAW;
+		tty.sg_flags &= ~ECHO;
+		stty(0, &tty);
+	}
 	setbuf(stdin, NULL);
-	for (c = getc(stdin), c &= 0177, i = c & 0177; c != '\261'; c = getc(stdin), c &= 0177, i = c & 0177) {
+	for (c = getc(stdin), c &= 0177, i = c & 0177; ; c = getc(stdin), c &= 0177, i = c & 0177) {
 		if (isprint(c) && !isspace(c))
 			printf(oflag ? "%c\t\t%03o" : "%c\t\t%02x", c, i);
 		else if (c == 0177) {
@@ -46,7 +47,9 @@ char **argv;
 			printf(oflag ? "<%s>\t(  )\t%03o" : "<%s>\t(  )\t\t%02x", names[i], i);
 		printf("\r\n");
 	}
-	stty(0, &save);
+	if (istty)
+		stty(0, &save);
+	exit(0);
 }
 
 usage(s)

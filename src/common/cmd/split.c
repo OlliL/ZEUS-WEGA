@@ -20,17 +20,17 @@ char *argv[];
 	long n;
 	char *p;
 	int iflg = 0;
+	int digits;
 	int zz = 0;
 	int cflg = 0;
 
 	for(i=1; i<argc; i++)
 		if(argv[i][0] == '-') {
 			p = argv[i];
+			if(p[1] == '\0')
+				iflg = 1;
+			digits = 0;
 			while(*p) {
-				if(*p == '\0') {
-					iflg = 1;
-					break;
-				}
 				switch(*p) {
 
 				case '-':
@@ -46,6 +46,8 @@ char *argv[];
 				case '7':
 				case '8':
 				case '9':
+					if(!digits++)
+						count = 0;
 					count = count*10 + *p - '0';
 					break;
 
@@ -74,6 +76,10 @@ char *argv[];
 		}
 	if(ofil == 0)
 		ofil = "x";
+	if(strlen(ofil) > sizeof fname - 3) {
+		fprintf(stderr,"output name too long\n");
+		exit(1);
+	}
 	if(count == 0)
 		count = cflg ? 10000L : 1000L;
 
@@ -104,7 +110,7 @@ loop:
 			if(zz == 1) {
 				fname[f-2] = 'z';
 				fname[f-1] = 'z';
-				if((os=fopen(fname,"a")) == NULL) {
+				if((os=fopen(fname, fnumber == 26*26 ? "w" : "a")) == NULL) {
 					fprintf(stderr,"Cannot create output\n");
 					exit(1);
 				}

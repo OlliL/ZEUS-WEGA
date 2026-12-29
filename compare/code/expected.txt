@@ -1,5 +1,5 @@
 == controls
-step 0 code: exit=255
+step 0 code: exit=0
 ~<soh>	(^A)	01\x0d
 ~<stx>	(^B)	02\x0d
 ~<etx>	(^C)	03\x0d
@@ -18,7 +18,7 @@ step 0 code: exit=255
 \ no newline
 file 644 k.in as given
 == eighth-bit
-step 0 code: exit=255
+step 0 code: exit=0
 ~A		41\x0d
 ~b		62\x0d
  <del>		7f
@@ -26,7 +26,7 @@ step 0 code: exit=255
 \ no newline
 file 644 k.in as given
 == printable
-step 0 code: exit=255
+step 0 code: exit=0
 ~a		61\x0d
 ~b		62\x0d
 ~c		63\x0d

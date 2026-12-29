@@ -582,7 +582,7 @@ step: diff3prog -3  d13 d23 f1 f2 f3
 step: diff3prog d13 d23 f1 f2
 
 == no-file
-# src main: a file that does not open (the message to stdout)
+# src main: a file that does not open: the message on the standard error
 -- d13
 -- d23
 -- case

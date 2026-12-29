@@ -441,6 +441,7 @@ atoix(p) register char **p;
 */
 #define EMPTY	14	/* length of " -- empty file" */
 typedef struct err { struct err *e_nextp; char *e_mess; } ERR;
+char *Mess;
 ERR *Err = NULL, *Lasterr = (ERR *)&Err;
 
 FILE *mustopen(s, f) char *s; register FILS *f;
@@ -456,8 +457,10 @@ FILE *mustopen(s, f) char *s; register FILS *f;
 	if (f->f_f != NULL) {
 		if ((f->f_nextc = getc(f->f_f)) != EOF || Multi == 'm')
 			return (f->f_f);
-		sprintf(s = (char *)getspace((UNS)(strlen(f->f_name) + 1 + EMPTY)),
-			"%s -- empty file", f->f_name);
+		s = f->f_name == nulls ? "standard input" : f->f_name;
+		sprintf(Mess = (char *)getspace((UNS)(strlen(s) + 1 + EMPTY)),
+			"%s -- empty file", s);
+		s = Mess;
 		fclose(f->f_f);
 	}
 	Error = 1;

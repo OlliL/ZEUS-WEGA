@@ -12,7 +12,6 @@ NAME = 'od'
 ORIG = 'bin/od'
 PROG = 'od'
 ALIASES = {'hd': 'bin/hd'}
-RC_UNDEFINED = True	# main ends without exit (System III od.c)
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

@@ -11,13 +11,12 @@ int argc; char **argv;
 	int del = '\t';
 	int i, j, count, poscnt, r, s, t;
 	int endflag, supflag, cflag, fflag, backflag, filenr;
-	int sel[NFIELDS];
+	static int sel[NFIELDS];
 	register int c;
 	register char *p1;
 	char *p2, outbuf[NFIELDS];
 	FILE *inptr;
- 
- 
+endflag = supflag = cflag = fflag = 0;
 while (argc > 1 && argv[1][0] == '-'){
 	for (i = 1; (c = argv[1][i]) != '\0'; i++) {
 		switch(c) {
@@ -75,7 +74,7 @@ do {	/* for all input files */
 	else inptr = stdin;
   
 	if (inptr == NULL) {
-		write(2,"Cannot open :",14);
+		write(2,"Cannot open :",13);
 		diag(argv[filenr]);
 	}
 	endflag = 0;
@@ -87,10 +86,14 @@ do {	/* for all input files */
 			c = fgetc(inptr);
 			if (c == EOF) {
 				endflag = 1;
-				break;
+				if (poscnt == 0 && count == 0 && p1 < outbuf) break;
+				c = '\n';	/* a last line without one */
 				}
 			if (count == NFIELDS - 1) diag("line too long\n");
-			if (c != '\n') *++p1 = c;
+			if (c != '\n') {
+				if (p1 >= &outbuf[NFIELDS - 2]) diag("line too long\n");
+				*++p1 = c;
+			}
 			if (cflag && (c == BACKSPACE)) backflag++ ; else 
 				{ if ( !backflag ) poscnt += 1 ; else backflag-- ;}
 			if ( backflag > 1 ) diag("cannot handle multiple adjacent backspaces\n");
@@ -100,14 +103,15 @@ do {	/* for all input files */
 				if (sel[poscnt]) p2 = p1; else p1 = p2;
 			}
 		}while (c != '\n');
-		if ( !endflag && (count > 0 || !supflag)) {
-			if (*p1 == del) *p1 = '\0';
+		if ( c != EOF && (count > 0 || !supflag)) {
+			if (p1 >= outbuf && *p1 == del) *p1 = '\0';
 				else *++p1 = '\0'; /*suppress trailing delimiter*/
 			puts(outbuf);
 			}
 	} while (!endflag) ;
 fclose(inptr);
 } while(++filenr <= argc);
+exit(0);
 }
 
 diag(s)

@@ -91,7 +91,7 @@ file 644 t.in as given
 == headnoarg
 step 0 pr: exit=1
  -- stderr
- pr:  -- empty file
+ pr: standard input -- empty file
 file 644 t.in as given
 == ignored
 step 0 pr: exit=0

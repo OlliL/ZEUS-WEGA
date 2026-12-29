@@ -74,13 +74,13 @@ stdin: t.in
 expect: exit 0
 
 == stdin-r
-# src: -r alone: the standard input; argc>1 so the name argv[2] is NULL and the line ends in "(null)" (a bug of the original)
+# src: -r alone: the standard input, no name (issue #215)
 -- t.in
 from stdin
 -- case
 step: sum -r
 stdin: t.in
-expect: output contains '(null)'
+expect: output is '46068     1\n'
 
 == empty-file
 # src: an empty file: sum 0, 0 blocks

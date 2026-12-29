@@ -101,7 +101,9 @@ bad:
 			fprintf(stderr, "Bad tab stop spec\n");
 			exit(1);
 		}
-		if (nstops > 0 && i <= tabstops[nstops])
+		if (nstops > 0 && i <= tabstops[nstops-1])
+			goto bad;
+		if (nstops >= sizeof tabstops / sizeof tabstops[0])
 			goto bad;
 		tabstops[nstops++] = i;
 		if (*cp == 0)

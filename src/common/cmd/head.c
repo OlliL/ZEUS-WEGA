@@ -47,18 +47,20 @@ main(Argc, argv)
 		copyout(linecnt);
 		fflush(stdout);
 	} while (argc > 0);
+	exit(0);
 }
 
 copyout(cnt)
 	register int cnt;
 {
 	register int c;
-	char lbuf[BUFSIZ];
 
-	while (cnt > 0 && fgets(lbuf, sizeof lbuf, stdin) != 0) {
-		printf("%s", lbuf);
-		fflush(stdout);
-		cnt--;
+	while (cnt > 0 && (c = getchar()) != EOF) {
+		putchar(c);
+		if (c == '\n') {
+			fflush(stdout);
+			cnt--;
+		}
 	}
 }
 
@@ -66,10 +68,11 @@ getnum(cp)
 	register char *cp;
 {
 	register int i;
+	char *s = cp;
 
 	for (i = 0; *cp >= '0' && *cp <= '9'; cp++)
 		i *= 10, i += *cp - '0';
-	if (*cp) {
+	if (*cp || cp == s) {
 		fprintf(stderr, "Badly formed number\n");
 		exit(1);
 	}

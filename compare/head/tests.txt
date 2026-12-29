@@ -90,11 +90,13 @@ step: head -1x f
 expect: output contains 'Badly formed number'
 
 == minus-only
-# src: a lone - is the count 0
+# src: a - without a number is refused (issue #411)
 -- f
 x
 -- case
 step: head - f
+expect: output contains 'Badly formed number'
+expect: exit 1
 
 == missing
 # src: a file that cannot be opened: perror and exit(1) (the status is not compared)
@@ -103,7 +105,7 @@ step: head nosuch
 expect: output contains 'nosuch'
 
 == long-line
-# src: a line longer than BUFSIZ is read in pieces, each counted as a line
+# a line of any length is one line (issue #411)
 -- case
 host: python3 -c "print('a' * 600); print('b')" > f
 step: head -1 f

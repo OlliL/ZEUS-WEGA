@@ -6,9 +6,8 @@ FILE *dfile;
 char *filenam  = "/usr/dict/words";
 
 int fold;
-int ofold;
 int dict;
-int odict;
+int words;	/* the file is the dictionary */
 int tab;
 char entry[250];
 char word[250];
@@ -44,11 +43,14 @@ char **argv;
 		argc --;
 		argv++;
 	}
-	if(argc<=1)
-		return;
+	if(argc<=1) {
+		fprintf(stderr,"usage: look [-df] string [file]\n");
+		exit(1);
+	}
 	if(argc==2) {
 		fold++;
 		dict++;
+		words++;
 	} else
 		filenam = argv[2];
 	dfile = fopen(filenam,"r");
@@ -59,10 +61,12 @@ char **argv;
 	bot = 0;
 	fseek(dfile,0L,2);
 	top = ftell(dfile);
-	odict = dict;
-	ofold = fold;
-	dict = 0;
-	fold = 1;
+	if(words)		/* its order is that of -f */
+		dict = 0;
+	if(strlen(argv[1]) >= sizeof(key)) {
+		fprintf(stderr,"look: string too long\n");
+		exit(1);
+	}
 	canon(argv[1],key);
 	for(;;) {
 		mid = (top+bot)/2;
@@ -92,11 +96,11 @@ char **argv;
 	fseek(dfile,bot,0);
 	while(ftell(dfile)<top) {
 		if(!getword(entry))
-			return;
+			exit(0);
 		canon(entry,word);
 		switch(compare(key,word)) {
 		case -2:
-			return;
+			exit(0);
 		case -1:
 		case 0:
 			puts(entry,stdout);
@@ -108,8 +112,7 @@ char **argv;
 		break;
 	}
 	while(getword(entry)) {
-		dict = odict;
-		fold = ofold;
+		dict = words ? 1 : dict;
 		canon(argv[1],key);
 		canon(entry,word);
 		switch(compare(key,word)) {
@@ -118,6 +121,8 @@ char **argv;
 			puts(entry,stdout);
 			continue;
 		}
+		if(!words)
+			break;
 		if(isupper(c1 = argv[1][0]))
 			c1 += 'a'-'A';
 		if(isupper(c2 = entry[0]))
@@ -125,6 +130,7 @@ char **argv;
 		if(c1 < c2)
 			break;
 	}
+	exit(0);
 }
 
 compare(s,t)
@@ -143,13 +149,15 @@ getword(w)
 char *w;
 {
 	register c;
+	char *end = w + sizeof(entry) - 1;
 	for(;;) {
 		c = getc(dfile);
 		if(c==EOF)
 			return(0);
 		if(c=='\n')
 			break;
-		*w++ = c;
+		if(w<end)
+			*w++ = c;
 	}
 	*w = 0;
 	return(1);

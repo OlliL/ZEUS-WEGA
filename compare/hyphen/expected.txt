@@ -1,17 +1,20 @@
 == cannot-open
-step 0 hyphen: exit=undefined
+step 0 hyphen: exit=1
  nofile:
   
+ t.in:
+  
+ -- stderr
  cannot open input file
 file 644 t.in as given
 == edge
-step 0 hyphen: exit=undefined
+step 0 hyphen: exit=0
  t.in:
   
  re-entry
 file 644 t.in as given
 == one-file
-step 0 hyphen: exit=undefined
+step 0 hyphen: exit=0
  t.in:
   
  exam-ple
@@ -20,7 +23,7 @@ step 0 hyphen: exit=undefined
  some-thing
 file 644 t.in as given
 == several
-step 0 hyphen: exit=undefined
+step 0 hyphen: exit=0
  t.in:
   
  fo-o
@@ -30,6 +33,6 @@ step 0 hyphen: exit=undefined
 file 644 b.in as given
 file 644 t.in as given
 == stdin
-step 0 hyphen: exit=undefined
+step 0 hyphen: exit=0
  exam-ple
 file 644 t.in as given

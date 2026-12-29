@@ -35,10 +35,10 @@ step: checkeq t.in b.in
 expect: output is 't.in:\n   Unfinished EQ\nb.in:\n   Spurious EN, line 1\n'
 
 == no-file
-# src: a file that does not open: the message on the standard output, exit 1
+# src: a file that does not open: the message on the standard error, exit 1
 -- case
 step: checkeq nosuch t.in
-expect: output is "Can't open nosuch\n"
+expect: output is "-- stderr\nCan't open nosuch\n"
 
 # ---- the messages of the source ----------------------------------------------------------------------------------
 
