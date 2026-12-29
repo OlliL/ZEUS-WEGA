@@ -14,6 +14,8 @@ static char Zid[] = "@[$]dump.c	2.11  06/16/84 08:54:50 - Zilog Inc";
 #include <dumprestor.h>
 
 #define	MAXREC	20		/* the largest blocking factor (b) */
+#define	MAXCOM	394		/* the characters of a comment (h) that a label holds */
+
 #define	CARTR	0		/* the kinds of the output: cartridge tape */
 #define	REEL	1		/* tape 1/2 inch */
 #define	FILEOUT	2		/* a file */
@@ -56,6 +58,7 @@ int	kind = CARTR;
 extern int	errno;
 extern int	deverr;	/* the error of the device: 3, 6 */
 char	*index();
+char	*strcpy();
 char	*ctime();
 char	*prdate();
 long	atol();
@@ -68,7 +71,6 @@ long	ntapes;
 long	length;
 int	mtdev;
 int	rmtdev;
-int	rctdev;
 int	tdev;
 int	sflag;
 int	nadr;
@@ -100,8 +102,6 @@ char *argv[];
 	mtdev = major(stbuf.st_rdev);
 	stat("/dev/rmt0", &stbuf);
 	rmtdev = major(stbuf.st_rdev);
-	stat("/dev/rct0", &stbuf);
-	rctdev = major(stbuf.st_rdev);
 	feet = 450L;
 	tape = dumpdev;
 	if(stat(dumpdev, &stbuf) == -1)
@@ -136,6 +136,10 @@ next:
 			argv++;
 			argc--;
 			ntrec = atoi(*argv);
+			if(ntrec < 1 || ntrec > MAXREC) {
+				printf("dump: blocking factor %s, not 1 to %d\n", *argv, MAXREC);
+				exit(1);
+			}
 		}
 		break;
 
@@ -143,7 +147,7 @@ next:
 		if(argc > 1) {
 			argv++;
 			argc--;
-			strcpy(spcl.c_block.c_dinfo.c_dev, *argv);
+			strncpy(device, *argv, sizeof(device)-1);
 		}
 		break;
 
@@ -151,7 +155,7 @@ next:
 		if(argc > 1) {
 			argv++;
 			argc--;
-			strcpy(spcl.c_block.c_dinfo.c_string, *argv);
+			strncpy(string, *argv, MAXCOM);
 		}
 		break;
 
@@ -160,6 +164,10 @@ next:
 			argv++;
 			argc--;
 			density = atoi(*argv) / 10;
+			if(density < 1) {
+				printf("dump: bad density %s\n", *argv);
+				exit(1);
+			}
 		}
 		break;
 
@@ -199,7 +207,7 @@ next:
 		break;
 
 	default:
-		printf("bad key '%c%'\n", arg[-1]);
+		printf("bad key '%c'\n", arg[-1]);
 		exit(1);
 	}
 	if(argc > 1) {
@@ -212,14 +220,13 @@ next:
 		goto next;
 	}
 
-	stat(tape, &stbuf);
-	tdev = major(stbuf.st_rdev);
-	if(tdev == mtdev || tdev == rmtdev)
-		kind = REEL;
-	else if(tdev == rctdev)
-		kind = CARTR;
-	if(stbuf.st_mode & S_IFREG)
-		kind = FILEOUT;
+	if(stat(tape, &stbuf) == -1 || (stbuf.st_mode & S_IFMT) == S_IFREG)
+		kind = FILEOUT;		/* one that is not there will be a file */
+	else {
+		tdev = major(stbuf.st_rdev);
+		if(tdev == mtdev || tdev == rmtdev)
+			kind = REEL;
+	}
 	if(kind == CARTR) {
 		reclen = (ntrec*BSIZE + 799)/800 + 1;
 		tsize *= 48L;
@@ -228,12 +235,9 @@ next:
 		if(sflag == 0)
 			tsize = 2400L;
 		feet = tsize;
-		reclen = (ntrec*BSIZE + 1599)/1600 + 1;
+		reclen = (ntrec*BSIZE + 10*density-1)/(10*density) + 1;
 		tsize *= 12L;
 	}
-	strcpy(device, spcl.c_block.c_dinfo.c_dev);
-	strcpy(string, spcl.c_block.c_dinfo.c_string);
-
 	getitime();
 	printf("     date = %s\n", prdate(spcl.c_date));
 	printf("dump date = %s\n", prdate(spcl.c_ddate));
@@ -293,6 +297,7 @@ next:
 	if(wflag)
 		while(open(tape, 2) < 0 && errno == EIO && deverr == 3)
 			;
+	exit(0);
 }
 
 pass(fn, map)
@@ -647,6 +652,11 @@ loop:
 again:
 	n = write(to, tblock[1], ntrec*BSIZE);
 	asize += reclen;
+	if(n != -1 && n != ntrec*BSIZE) {	/* the file system of a file is full */
+		lseek(to, -(long)n, 1);
+		errno = ENOSPC;
+		n = -1;
+	}
 	if(n == -1) {
 		if(isatty(0)) {
 			if(errno == EIO && deverr == 6)
@@ -673,6 +683,7 @@ chtape()
 {
 	char *cp;
 	char place[50];
+	static char newname[50];
 	int n;
 	register i;
 
@@ -683,10 +694,13 @@ chtape()
 		printf("dump: input error, dump aborted.\n");
 		exit(1);
 	}
-	cp = index(place, '\n');
+	if((cp = index(place, '\n')) == NULL) {
+		printf("dump: name too long, dump aborted.\n");
+		exit(1);
+	}
 	*cp = '\0';
 	if(place[0])
-		strcpy(tape, place);
+		tape = strcpy(newname, place);
 	spcl.c_tapea--;
 	newtape = 1;
 	errno = 0;
@@ -764,12 +778,8 @@ l2:
 		close(df);
 		return;
 	}
-	for(i=0;; i++) {
-		if(fname[i] != idbuf.id_name[i])
-			goto l2;
-		if(fname[i] == '\0')
-			break;
-	}
+	if(strncmp(fname, idbuf.id_name, sizeof(idbuf.id_name)-1) != 0)
+		goto l2;
 	if(idbuf.id_incno >= incno)
 		goto l2;
 	if(idbuf.id_ddate <= spcl.c_ddate)
@@ -807,23 +817,16 @@ l2:
 	if(i != sizeof(idbuf))
 		goto l3;
 	n++;
-	for(i=0;; i++) {
-		if(fname[i] != idbuf.id_name[i])
-			goto l2;
-		if(fname[i] == '\0')
-			break;
-	}
+	if(strncmp(fname, idbuf.id_name, sizeof(idbuf.id_name)-1) != 0)
+		goto l2;
 	if(idbuf.id_incno != incno)
 		goto l2;
+	n--;			/* this entry is replaced */
 l3:
 	lseek(df, (long)n*sizeof(idbuf), 0);
-	for(i=0; i<sizeof(idbuf); i++)	/* the original leaves what the stack or the record read last holds behind the name and in the pad byte */
+	for(i=0; i<sizeof(idbuf); i++)
 		((char *)&idbuf)[i] = 0;
-	for(i=0;; i++) {
-		idbuf.id_name[i] = fname[i];
-		if(fname[i] == '\0')
-			break;
-	}
+	strncpy(idbuf.id_name, fname, sizeof(idbuf.id_name)-1);
 	idbuf.id_incno = incno;
 	idbuf.id_ddate = spcl.c_date;
 	write(df, (char *)&idbuf, sizeof(idbuf));

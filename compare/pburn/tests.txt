@@ -1,7 +1,7 @@
 # The cases of the corpus of pburn (compare/pburn/corpus.py: every block for board 1 and board 2); the format:
 # host/recon/casefile.py. The answers of the dialogue are the file `a` (stdin). The EPROM is chip.bin; $MK makes its
 # contents: python3 -c "..." (a pattern, or erased: FFH).
-# Where an expectation comes from: man = /usr/man/man1/pburn.1, src = src/wega/cmd/pburn/2.1, k = the coupling software
+# Where an expectation comes from: man = /usr/man/man1/pburn.1, src = src/wega/cmd/pburn, k = the coupling software
 # (UDOS/WEGA/K.PROM.S, K.P8000.S: request P).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
@@ -24,7 +24,7 @@ expect: output contains 'pburn - prom programmer board {board}'
 expect: output contains 'q - quit'
 
 == list
-# man: l lists an EPROM; src: "promtype [-ol hex]", the range from -o for -l bytes, "?(y/r/s/q)", y lists it
+# man: l lists an EPROM; src: "prom [-ol hex]", the range from -o for -l bytes, "?(y/r/s/q)", y lists it
 -- a
 l
 e2716 -o 10 -l 20
@@ -164,7 +164,8 @@ host: python3 -c "import sys; sys.stdout.buffer.write(bytes(0x800))" > chip.bin
 host: printf '\001\002\003\004' > data
 step: pburn
 stdin: a
-expect: output contains '*** warning - program error Vcc=6 V'
+expect1: output contains '*** warning - program error Vcc=5 V'
+expect2: output contains '*** warning - program error Vcc=6 V'
 expect: output contains "*** warning - display program error's Vcc=5 V"
 expect: output contains '0000:  01'
 
@@ -266,8 +267,7 @@ expect: output contains 'crc_checksum:'
 
 == bytemode
 # man: b, bytemode: one byte at a time; src (modprog): "address to program ?", the byte read from the EPROM, a new value
-# is programmed, q ends; then the CRC. sscanf("%x") stores a word at the address of a char (issue #238); the char stands at
-# an odd address and the CPU drops the lowest bit of a word address: the low byte, 55, is the one that lands in it
+# is programmed, q ends; then the CRC
 -- a
 b
 e2716
@@ -319,7 +319,7 @@ expect: output contains 'change to next prom?'
 
 == program-aout
 # man: a file of the types S_MAGIC1 ... X_MAGIC4 (a.out; here /bin/sync of the tree, a file that does not change); without
-# -B the code section of segment 0 is programmed; a Z8000 program is word-oriented: -w (src readfile: in byte mode "break word-oriented files"), the low bytes first
+# -B the code section of segment 0 is programmed; a Z8000 program is word-oriented: -w (src readfile: in byte mode "break word-oriented files"), the even bytes first
 -- a
 p
 prog -w
@@ -333,7 +333,7 @@ host: cp $CORPUS_OBJECTS/ns/tiny prog
 step: pburn
 stdin: a
 expect: output contains 'program file prog to prom e2716'
-expect: output contains 'low byte'
+expect: output contains 'even_prom'
 
 == aout-bytes
 # src (readfile): a Z8000 a.out file (not an 8-bit one, X_MAGIC) in byte mode: warning "break word-oriented files"
@@ -372,11 +372,11 @@ expect: output contains '0008:  09'
 expect: output contains '000f:  09'
 
 == word
-# man: -w a word-oriented file: the even bytes into one EPROM (2.1: low byte, high byte)
+# man: -w a word-oriented file: the even bytes into one EPROM (even_prom), then the odd ones (odd_prom)
 -- a
 p
 data -B -w
-e2716 -l 4
+e2716 -l 8
 y
 q
 q
@@ -386,8 +386,8 @@ host: printf 'AaBbCcDd' > data
 step: pburn
 stdin: a
 host: head -c 4 chip.bin; echo
-expect: output contains 'low byte'
-expect: output contains 'abcd'
+expect: output contains 'even_prom'
+expect: output contains 'ABCD'
 
 == copy
 # man: c copies EPROMs (source, then destination in the same socket); here one EPROM: it is copied onto itself (the
@@ -407,8 +407,8 @@ machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(range(16)) + bytes([0xff]) * 0x7f0)" > chip.bin
 step: pburn
 stdin: a
-expect: output contains 'read source promtyp'
-expect: output contains 'change to destination promtyp'
+expect: output contains 'read source prom'
+expect: output contains 'change to destination prom'
 expect: output contains '*** warning - prom not erased'
 
 == copy-verify
@@ -609,8 +609,8 @@ expect: output contains '0020:	20 21 22'
 # (interruptible: UDPRI 45 > PZERO).
 
 == signal-int-in-work
-# src: INT while the card works on the question for the board: the message of del_pro; the read of header ends with
-# EINTR, header sets errflag, main returns (status 0) before its menu; nothing was programmed
+# src: INT while the card works on the question for the board: the message of del_pro, the request goes on to its end, then
+# res_del ends the program (status 0) before its menu; nothing was programmed
 -- a
 p
 data -B
@@ -655,3 +655,56 @@ stdin: a
 signal: INT after 2
 expect: exit -2
 
+== signal-int-in-programming
+# src: INT while the card works on the order to program: the request goes on to its end, the EPROM holds all of the
+# data, then res_del ends the program
+-- a
+p
+data -B
+e2716 -o 0 -l 100
+y
+q
+q
+-- case
+machine: eprom chip.bin e2716 board={board} busy=2
+host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i * 7 % 256 for i in range(0x100)))" > data
+step: pburn
+stdin: a
+signal: INT after 5
+expect: output contains 'please wait'
+expect: exit 0
+
+== word-odd-offset
+# man: an odd offset of the EPROM chooses the odd bytes first (odd_prom), then the even ones
+-- a
+p
+data -B -w
+e2716 -o 3 -l 5
+y
+q
+q
+-- case
+machine: eprom chip.bin e2716 board={board}
+host: printf 'AaBbCcDd' > data
+step: pburn
+stdin: a
+host: head -c 8 chip.bin | od -c
+expect: output contains 'odd_prom'
+
+== word-both
+# man: -w: the EPROM of the even bytes, then the one of the odd bytes (here the same socket: the second is not empty)
+-- a
+p
+data -B -w
+e2716 -l 8
+y
+y
+q
+q
+-- case
+machine: eprom chip.bin e2716 board={board}
+host: printf 'AaBbCcDd' > data
+step: pburn
+stdin: a
+expect: output contains 'even_prom'
+expect: output contains 'odd_prom'

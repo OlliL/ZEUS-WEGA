@@ -1,5 +1,4 @@
-"""Corpus of pburn (host/recon/corpusrun.py): the original /bin/pburn (version 2.1, the one the build makes) against the
-shipped build, on the cases of compare/pburn/tests.txt (host/recon/casefile.py). Every case runs on the console with the
+"""Corpus of pburn (host/recon/corpusrun.py): /bin/pburn (version 2.6) on the cases of compare/pburn/tests.txt (host/recon/casefile.py). Every case runs on the console with the
 8-bit part behind /dev/ud and its EPROM programmer (host/z8k-emu/models/ud8.py): the EPROM in the socket is a file of the
 case. Every block runs twice, with the old programmer card (board 1) and the new one (board 2): the generator puts the
 board for {board} and keeps the lines "expect1:" for board 1 and "expect2:" for board 2 (owner 2026-11-16: both cards

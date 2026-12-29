@@ -10,13 +10,13 @@ pburn - EPROM-Programmer
 .B Pburn
 ist ein universeller EPROM-Programmer. Das Programm
 arbeitet menuegesteuert.
-
+.br
 Das Kommando kann nur von der Systemkonsole ausgefuehrt werden. Das
 Betriebssystem WEGA muss dazu ueber die WEGA-Startdiskette gestartet werden.
-
+.br
 .B Pburn
 erkennt automatisch welcher EPROM-Programmer Board  angeschlossen ist.
-
+.br
 Nach Aufruf des Kommandos erfolgt auf der Standardausgabe folgende
 Dialogbereitschaft:
 .nf
@@ -62,10 +62,13 @@ Option -B.
 .TP
 .B \-w
 Programmierung wortorientierter Dateien
-in der Reihenfolge: low Byte, high Byte.
+in der Reihenfolge Byte 1, Byte 2, ... Byte n
+entsprechend der angegebenen Offset-Adresse even_prom (A0=0)
+und odd_prom (A0=1).
+.br
 Erstellung wortorientierter Dateien
 aus ein oder mehreren
-EPROM's in der Reihenfolge: low Byte, high Byte
+EPROM's in der Reihenfolge: high Byte, low Byte
 (bei a.out-Dateien wird eine Datei vom Typ S_MAGIC3
 bzw. N_MAGIC3 erzeugt). Diese Option ist standardmaessig nicht gesetzt.
 .TP
@@ -117,10 +120,36 @@ EPROM-Programmer Board 2:    e2716,   e2732
 .B \-o
 Offset-Adresse (Startadresse) des EPROM's.
 Standard ist 0.
+.br
+Bei Programmierung von wortorientierten Dateien (-w)
+ist die Angabe der Offset-Adresse wie folgt vorzunehmen:
+.nf
+
+even_prom (A0=0)
+----------------------------------
+|   |   |   |   |   |   |   |   | . . .
+----------------------------------
+  0   2   4   6   8   A   C   E   . . . 
+  ---> Offset-Adresse (even)
+
+odd_prom (A0=1)
+----------------------------------
+|   |   |   |   |   |   |   |   | . . .
+----------------------------------
+  1   3   5   7   9   B   D   F   . . . 
+  ---> Offset-Adresse (odd)
+
+.fi
+.br
+Die Programmierung des even_prom bzw. odd_prom stellt sich
+entsprechend der gewaehlten Offset-Adresse automatisch ein.
 .TP
 .B \-l
 Laenge des zu programmierenden Teils des EPROM's.
 Standard entspricht der Laenge des jeweiligen EPROM-Typs.
+.br
+Bei wortorientierter Programmierung der Laenge des even_prom
+und odd_prom.
 .TP
 .B \-V
 Eingabe der Programmierspannung. Es koennen 4 Programmierspannungen
@@ -130,7 +159,6 @@ Die Angabe "f" entspricht einer im EPROM-Programmer Board 2 ueber
 Widerstaende frei waehlbare Programmierspannung. Standardmaessig
 sind fuer die einzelnen EPROM-Typen folgende Programmierspannungen
 eingestellt:
-.bp
 .nf
 e2708    -  25   [V]
 e2716    -  25   [V]

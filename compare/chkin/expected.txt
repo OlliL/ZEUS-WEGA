@@ -275,7 +275,7 @@ file 644 a as given
 host 0: exit=0
 step 1 chkin: exit=0
 host 2: exit=0
- 2979908189 2282 a+
+ 4189811033 2279 a+
 file 444 a
 ~\{a*510}
 ~\{b*511}
@@ -287,17 +287,17 @@ file 644 a+
  a0
 ~\{a*510}
 ~\{b*511}
-~\x02
+ 
 ~\{c*511}
-~\x02\{c*511}
-~\x02cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+~\{c*511}
+ cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
  .
  &D
 == long-line (zeus)
 host 0: exit=0
 step 1 chkin: exit=0
 host 2: exit=0
- 1843002643 2282 a+
+ 1576715624 2279 a+
 file 444 a
 ~\{a*510}
 ~\{b*511}
@@ -309,10 +309,10 @@ file 644 a+
  a0
 ~\{a*510}
 ~\{b*511}
-~\x02
+ 
 ~\{c*511}
-~\x02\{c*511}
-~\x02cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+~\{c*511}
+ cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
  .
  &D
 == man-b-release (wega)
@@ -523,19 +523,19 @@ file 644 a+
  &D
 == names (wega)
 host 0: exit=0
-step 1 chkin: exit=0
+step 1 chkin: exit=1
  -- stderr
  chkin: b+ is not a plain file
-step 2 chkin: exit=0
+step 2 chkin: exit=1
  -- stderr
  chkin: e- is not a plain file
-step 3 chkin: exit=0
+step 3 chkin: exit=1
  -- stderr
  chkin: f is not a plain file
 step 4 chkin: exit=0
 step 5 chkin: exit=0
 step 6 chkin: exit=0
-step 7 chkin: exit=0
+step 7 chkin: exit=1
  -- stderr
  chkin: cannot access file a
 step 8 cat: exit=0
@@ -574,19 +574,19 @@ file 444 d/a as given
 file 644 d/a+ as a+
 == names (zeus)
 host 0: exit=0
-step 1 chkin: exit=0
+step 1 chkin: exit=1
  -- stderr
  chkin: b+ is not a plain file
-step 2 chkin: exit=0
+step 2 chkin: exit=1
  -- stderr
  chkin: e- is not a plain file
-step 3 chkin: exit=0
+step 3 chkin: exit=1
  -- stderr
  chkin: f is not a plain file
 step 4 chkin: exit=0
 step 5 chkin: exit=0
 step 6 chkin: exit=0
-step 7 chkin: exit=0
+step 7 chkin: exit=1
  -- stderr
  chkin: cannot access file a
 step 8 cat: exit=0
@@ -623,11 +623,11 @@ file 644 g+
  &D
 file 444 d/a as given
 file 644 d/a+ as a+
-== no-diff (wega)
+== no-diff
 step 0 rm: exit=0
-step 1 chkin: exit=0
+step 1 chkin: exit=1
  -- stderr
- sh: /bin/diff: not found
+ chkin: cannot run /bin/diff
 step 2 cat: exit=0
  &R
  &H hugo at Tue Jan 12 11:23:45 1988
@@ -650,93 +650,13 @@ step 2 cat: exit=0
  ONE
  .
  &D
- &H wega at Fri Mar 10 09:57:01 1989
- &C x
- &D
-file 444 a as given
-file 644 a+
- &R
- &H hugo at Tue Jan 12 11:23:45 1988
- &C first
- a0
- one
- two
- three
- four
- .
- &D
- &H hugo at Wed Jan 13 11:23:45 1988
- &C second
- d2
- a3
- three and a half
- &.
- .
- c1
- ONE
- .
- &D
- &H wega at Fri Mar 10 09:57:01 1989
- &C x
- &D
---- the tree (layer) ---
-w /bin/diff
-== no-diff (zeus)
-step 0 rm: exit=0
-step 1 chkin: exit=0
- -- stderr
- sh: /bin/diff: not found
-step 2 cat: exit=0
- &R
- &H hugo at Tue Jan 12 11:23:45 1988
- &C first
- a0
- one
- two
- three
- four
- .
- &D
- &H hugo at Wed Jan 13 11:23:45 1988
- &C second
- d2
- a3
- three and a half
- &.
- .
- c1
- ONE
- .
- &D
- &H zeus at Fri Mar 10 06:57:01 1989
- &C x
- &D
-file 444 a as given
-file 644 a+
- &R
- &H hugo at Tue Jan 12 11:23:45 1988
- &C first
- a0
- one
- two
- three
- four
- .
- &D
- &H hugo at Wed Jan 13 11:23:45 1988
- &C second
- d2
- a3
- three and a half
- &.
- .
- c1
- ONE
- .
- &D
- &H zeus at Fri Mar 10 06:57:01 1989
- &C x
- &D
+host 3: exit=0
+ a
+ a+
+ a-
+file 644 a as given
+file 644 a+ as given
+file 644 a- as given
 --- the tree (layer) ---
 w /bin/diff
 == no-remove (wega)
@@ -792,7 +712,7 @@ step 0 chkin: exit=1
 file 644 a as given
 file 644 a+ as given
 file 644 a- as given
-== options (wega)
+== options
 step 0 chkin: exit=1
  -- stderr
  Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
@@ -823,81 +743,27 @@ step 8 chkin: exit=1
 step 9 chkin: exit=1
  -- stderr
  chkin: 2.0: bad version
-step 10 chkin: exit=1
+step 10 chkin: exit=2
  -- stderr
  chkin: cannot access file nofile
- chkin: cannot truncate nodir/a+
+ chkin: cannot open nodir/a100
 step 11 chkin: exit=1
  -- stderr
  chkin: averylongname12+: filename too long
 file 644 a as given
-file 644 a100
- &R
- &H wega at Fri Mar 10 09:57:01 1989
- a0
- x
- .
- &D
-== options (zeus)
-step 0 chkin: exit=1
- -- stderr
- Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+== read-only
+host 0: exit=0
 step 1 chkin: exit=1
  -- stderr
- Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+ chkin: cannot write to a+
 step 2 chkin: exit=1
  -- stderr
- Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+ chkin: unable to open b
 step 3 chkin: exit=1
  -- stderr
- Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
+ chkin: cannot open e
 step 4 chkin: exit=1
  -- stderr
- Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
-step 5 chkin: exit=1
- -- stderr
- Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
-step 6 chkin: exit=1
- -- stderr
- Usage: chkin [-r] [-b] [-v rel.lev] [-c comment] [-d dir] file ...
-step 7 chkin: exit=1
- -- stderr
- chkin: 0.1: bad version
-step 8 chkin: exit=1
- -- stderr
- chkin: 2.2: bad version
-step 9 chkin: exit=1
- -- stderr
- chkin: 2.0: bad version
-step 10 chkin: exit=1
- -- stderr
- chkin: cannot access file nofile
- chkin: cannot truncate nodir/a+
-step 11 chkin: exit=1
- -- stderr
- chkin: averylongname12+: filename too long
-file 644 a as given
-file 644 a100
- &R
- &H zeus at Fri Mar 10 06:57:01 1989
- a0
- x
- .
- &D
-== read-only (wega)
-host 0: exit=0
-step 1 chkin: exit=1
- -- stderr
- chkin: cannot write to a+
-step 2 chkin: exit=1
- -- stderr
- chkin: unable to open b
-step 3 chkin: exit=2
- -- stderr
- chkin: cannot open e
- chkin: unable to open e
-step 4 chkin: exit=0
- -- stderr
  chkin: cannot access file d/c
 host 5: exit=0
  a
@@ -907,90 +773,15 @@ host 5: exit=0
  d
  e
  e+
+ e-
 d 755 d
 file 644 a as given
 file 444 a+ as given
 file 644 a- as given
 file 644 b as given
 file 644 e as given
-file 644 e+
- &R
- &H hugo at Tue Jan 12 11:23:45 1988
- &C first
- a0
- one
- two
- three
- four
- .
- &D
- &H hugo at Wed Jan 13 11:23:45 1988
- &C second
- d2
- a3
- three and a half
- &.
- .
- c1
- ONE
- .
- &D
- &H games at Fri Mar 10 09:57:01 1989
- &C x
-file 644 d/c as given
-== read-only (zeus)
-host 0: exit=0
-step 1 chkin: exit=1
- -- stderr
- chkin: cannot write to a+
-step 2 chkin: exit=1
- -- stderr
- chkin: unable to open b
-step 3 chkin: exit=2
- -- stderr
- chkin: cannot open e
- chkin: unable to open e
-step 4 chkin: exit=0
- -- stderr
- chkin: cannot access file d/c
-host 5: exit=0
- a
- a+
- a-
- b
- d
- e
- e+
-d 755 d
-file 644 a as given
-file 444 a+ as given
-file 644 a- as given
-file 644 b as given
-file 644 e as given
-file 644 e+
- &R
- &H hugo at Tue Jan 12 11:23:45 1988
- &C first
- a0
- one
- two
- three
- four
- .
- &D
- &H hugo at Wed Jan 13 11:23:45 1988
- &C second
- d2
- a3
- three and a half
- &.
- .
- c1
- ONE
- .
- &D
- &H games at Fri Mar 10 06:57:01 1989
- &C x
+file 644 e+ as given
+file 644 e- as given
 file 644 d/c as given
 == read-only-here (wega)
 host 0: exit=0
@@ -1090,10 +881,68 @@ step 0 chkin: exit=1
  chkin: 2.2: bad version
 file 644 a as given
 == src-cannot-access
-step 0 chkin: exit=0
+step 0 chkin: exit=1
  -- stderr
  chkin: cannot access file b
 file 644 a as given
+== src-directory (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ chkin: cannot remove f
+host 2: exit=0
+ .:
+ a
+ d
+ w
+ 
+ ./d:
+ f+
+ 
+ ./w:
+ f
+d 777 d
+d 555 w
+file 644 a as given
+file 644 d/f+
+ &R
+ &H  at Fri Mar 10 09:57:01 1989
+ &C first
+ a0
+ one
+ .
+ &D
+file 666 w/f
+ one
+== src-directory (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ chkin: cannot remove f
+host 2: exit=0
+ .:
+ a
+ d
+ w
+ 
+ ./d:
+ f+
+ 
+ ./w:
+ f
+d 777 d
+d 555 w
+file 644 a as given
+file 644 d/f+
+ &R
+ &H  at Fri Mar 10 06:57:01 1989
+ &C first
+ a0
+ one
+ .
+ &D
+file 666 w/f
+ one
 == src-escape-lines (wega)
 step 0 chkin: exit=0
 file 644 a+

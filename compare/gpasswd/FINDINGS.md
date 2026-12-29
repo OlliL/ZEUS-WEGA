@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | catlist | 0x0042 | name guessed; a spare local (the frame of the original) |
-| main | 0x0074 | no source; written from the code after System III passwd.c. Three spare locals x, y, z: words of the frame of the original (the shipped cc, no compiler gives them, measured 2026-11-25); exit(1) also after a change (kept). |
+| main | 0x0074 | no source; written from the code after System III passwd.c. Three spare locals x, y, z: words of the frame of the original (the shipped cc, no compiler gives them, measured 2026-11-25). |
 
 ## Differences from the base
 

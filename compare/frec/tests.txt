@@ -35,11 +35,12 @@ step: frec -p x /dev/rct0 5:p/q/a 7:./c
 step: frec -p nodir /dev/rct0 5:a
 
 == dot-name
-# src (pave): a directory whose name begins with a dot is not made (issue #665)
+# src (pave): a directory whose name begins with a dot is made too (issue #665)
 -- case
 step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
   operator: at '(y or n)' type 'y\n'
 step: frec /dev/rct0 5:.d/a
+expect: file .d/a contains 'alpha'
 
 == request-file
 # man: f: the requests from a file, one in a line
@@ -59,31 +60,33 @@ step: frec -l list /dev/rct0
 host: cat list
 
 == existing
-# src (make): a file that is there keeps its end (issue #666)
+# src (make): a file that is there is replaced as a whole (issue #666)
 -- case
 step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
   operator: at '(y or n)' type 'y\n'
 host: printf '0123456789' > a
 step: frec /dev/rct0 5:a
-host: cat a
+host: cat a; wc -c a
 
 == hole
-# src (saveblks): a file with a hole: the last block is written whole (issue #663). The first address of the i-node of /dir/b is cleared
+# src (saveblks): a file with a hole gets its length, 3001 bytes (issue #663). The first address of the i-node of /dir/b is cleared
 -- case
 host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 5 * 64 + 12); f.write(bytes(3))"
 step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
   operator: at '(y or n)' type 'y\n'
 step: frec /dev/rct0 6:b
 host: wc -c b
+expect: output contains '3001 b'
 
 == device
-# src (make): a device file (/a is made one, c 1 5) gets the number of the owner for its device number (issue #664)
+# src (make): a device file (/a is made one, c 1 5) keeps its device number (issue #664)
 -- case
 host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 4 * 64); f.write(bytes([0x21, 0xa4])); f.seek(6, 1); f.write(bytes([0, 0, 0, 0, 0, 1, 5]))"
 step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
   operator: at '(y or n)' type 'y\n'
 step: frec /dev/rct0 5:dev
 step: ls -l dev
+expect: output contains '1,  5'
 
 == errors
 # src: a request without a name, of an i-number that is none, twice the same, of a free i-node
@@ -106,7 +109,7 @@ step: frec /dev/nonex 5:a
 step: frec /etc/passwd 5:a
 
 == second-reel
-# src (newtp): a file whose blocks lie on the second tape (feet 4: 232 blocks on one): /a gets the block 300, with a text; the
+# src (newtp): a file whose blocks lie on the second tape (feet 4: 230 blocks on one): /a gets the block 300, with a text; the
 # first tape again, a name that is no device, then the second
 -- case
 host: : > t2.tap
@@ -122,3 +125,39 @@ step: frec /dev/rct0 5:a
 step: frec /dev/rct0 5:b
   operator: at 'swapped drives -' insert ct0 t.tap type '\n'
   operator: at 'swapped drives -' insert ct0 t2.tap type '\n'
+
+== first-of-second-reel
+# src (Vrecover): the first block of the second tape (feet 4: the block 230) is looked for there
+-- case
+host: : > t2.tap
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 4 * 64 + 12); f.write(bytes([0, 0, 230])); f.seek(230 * 512); f.write(b'first block\n')"
+step: /etc/volcopy -l -a -feet 4 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+  operator: at 'for yes): ' type '\n'
+  operator: at 'use first ID):' insert ct0 t2.tap type '\n'
+host: cp t.tap t1.tap
+step: frec /dev/rct0 5:a
+  operator: at 'swapped drives -' insert ct0 t.tap type '\n'
+  operator: at 'swapped drives -' insert ct0 t2.tap type '\n'
+host: cat a
+expect: file a contains 'first '
+
+== request-syntax
+# src (savereq): a request without a colon, one without a name, an i-number out of range
+-- case
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec /dev/rct0 5
+step: frec /dev/rct0 5:
+step: frec /dev/rct0 60000:a
+expect: output contains 'out of range'
+
+== hole-at-end
+# src (length): the last block of the file is a hole: it gets its length all the same. The seventh address of /dir/b is cleared
+-- case
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 5 * 64 + 12 + 15); f.write(bytes(6))"
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec /dev/rct0 6:b
+host: wc -c b
+expect: output contains '3001 b'

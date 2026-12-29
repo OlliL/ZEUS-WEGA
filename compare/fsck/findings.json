@@ -91,7 +91,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "Sets the global nblks (guessed name) to 0 beside filsize, never reads it. The free inode count check of the superblock is gone; the free block count check is an empty if body (the compare stays in the code). the two counts of the super block are checked (1.10 of ZEUS 3.21; issues #284, #285).",
+   "note": "The free inode count check of the superblock is gone; the free block count check is an empty if body (the compare stays in the code). the two counts of the super block are checked (1.10 of ZEUS 3.21; issues #284, #285).",
    "deviations": [
     {
      "verdict": "wega",

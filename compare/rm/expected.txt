@@ -96,13 +96,21 @@ file 644 keep as given
 step 0 rm: exit=0
 == rmdir-status
 host 0: exit=0
-step 1 rm: exit=1
+step 1 rm: exit=2
  -- stderr
  rmdir: d not empty
 host 2: exit=0
 d 755 d
 d 755 d/sub
 file 644 d/sub/f as given
+== rmdir-status-only
+host 0: exit=0
+step 1 rm: exit=1
+ -- stderr
+ rmdir: p/d: no permission
+host 2: exit=0
+d 755 p
+d 777 p/d
 == usage
 step 0 rm: exit=1
  usage: rm [-fir] file ...

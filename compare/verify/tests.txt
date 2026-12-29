@@ -1,7 +1,5 @@
 # The cases of the corpus of verify (compare/verify/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = /usr/man/man1/verify.1, src = src/wega/cmd/verify/1.5/verify.c, k = UDOS/WEGA/K.BLK.S (request V).
-# Not a case: a device that is not a floppy (src: fprintf("stderr,%s: ...") takes the text for the FILE: what it writes
-# depends on the layout of the binary).
+# comes from: man = /usr/man/man1/verify.1, src = src/wega/cmd/verify/verify.c, k = UDOS/WEGA/K.BLK.S (request V).
 
 == machine base default
 # the machine of every case of this file
@@ -74,3 +72,15 @@ expect: output contains 'unable to open /dev/rfd9'
 -- case
 step: verify
 expect: output contains 'unable to work with floppy'
+
+== directory
+# src: a directory, a file and another device are no floppy (issue #246)
+-- case
+machine: console
+machine: drive 1 d1
+host: python3 -c "open('d1','wb').write(bytes(737280))"
+step: verify /etc
+step: verify /etc/passwd
+step: verify /dev/null
+expect: exit 1
+expect: output contains 'is not a floppy device'

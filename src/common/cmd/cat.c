@@ -86,9 +86,20 @@ char **argv;
 				status = 2;
 				break;
 			}
+		if (ferror(fi)) {
+			if (!silent)
+				fprintf(stderr, "cat: read error on %s\n",
+				   fi==stdin?"-": *argv);
+			status = 2;
+		}
 		if (fi!=stdin)
 			if (fclose(fi) != 0) 
 				fprintf(stderr, "cat: close error\n");
+	}
+	if (!ferror(stdout) && fflush(stdout) == EOF) {
+		if (!silent)
+			fprintf (stderr, "cat: output error\n");
+		status = 2;
 	}
 	exit(status);
 }

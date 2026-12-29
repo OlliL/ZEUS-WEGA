@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| pass1 | 0x03ba | WEGA: a FIFO (IFIFO) is a known mode, not counted and not "bad file mode" (V7: "bad mode"). |
+| pass1 | 0x03ba | A FIFO is counted, p= (V7: "bad mode"). |
 
 ## Differences from the base
 

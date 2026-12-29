@@ -23,8 +23,14 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
    - 2b. [x] The others: as, plz, nm, strip, yacc, lex, lint, ...
 3. [x] The libraries.
 4. [x] The kernel (not #834, the names that agree in their first 8 characters: mended in ZEUS/WEGA 4.0, branch `zeus40`; owner 2026-12-28); at its end the boot of both systems in MAME (CHECK-13), from disks without a parent image (292, Log).
-5. [ ] The commands that can lose data: tar, dump, restor, cpio, volcopy, doscopy, ...
+5. [x] The commands that can lose data: tar, dump, restor, cpio, volcopy, doscopy, ...
+   - [x] DOS disks: doscopy, doscp and the others (9c951c74a)
+   - [x] archives: cpio, tar, volcopy, frec, labelit, dump, dumpdir, restor (697e2f3b7)
+   - [x] file systems and disks: fsck, fsdb, mkfs, ff, samkfs, sawbz, ... (dc824ac10)
+   - [x] SCCS, passwd and the rest; with #765 also the year 2000: #841, #683; with it `pburn` 2.6 instead of 2.1 (owner 2026-12-29)
+   - [x] checkall -b, then the one full run (CHECK-4), 2026-12-29: all corpora but find and mm, whose recorded results were wrong; both green on the same build after that
 6. [ ] The other commands, package by package; a part of its own, with its run and pause, when they are too many.
+   - [ ] first #393 (owner 2026-12-29): the kernel counts the transfers of each disk (`hpstat`), on both systems, and `timex` prints them; what is wanted and its proof in MAME: the comment in the issue
 7. [ ] The issues with the label `needs-decision` (32 on 2026-12-28: proposed to stay as they are) gone through with the owner one by one: closed as they are, or mended in a step 8 behind it. What turns up in the steps before and is the
    owner's to decide gets the label too.
 

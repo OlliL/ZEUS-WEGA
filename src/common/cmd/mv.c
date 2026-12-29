@@ -154,7 +154,7 @@ char *source, *target;
 			close(from);
 			return 1;
 		}
-		while((ct = read(from, fbuf, 512)) > 0)
+		while((ct = read(from, fbuf, 512)) != 0)
 			if(ct < 0 || write(to, fbuf, ct) != ct) {
 				sprintf(errbuf, "%s: bad copy to %s", cmd, target);
 				perror(errbuf);
@@ -187,14 +187,9 @@ char *source, *target;
 		fprintf(stderr, "%s: directory %s exists\n", cmd, target);
 		return(2);
 	}
-	if (EQ(source, target)) {
-		fprintf(stderr, "%s: source == target, source exists and target does not\n", cmd);
-		return(2);
-	}
 	p = dname(source);
 	if (EQ(p, DOT) || EQ(p, DOTDOT) || !*p || p[strlen(p)-1]=='/') {
-		sprintf(errbuf, "%s: cannot rename %s", cmd, p);
-		perror(errbuf);
+		fprintf(stderr, "%s: cannot rename %s\n", cmd, p);
 		return(2);
 	}
 	p = pname(source);

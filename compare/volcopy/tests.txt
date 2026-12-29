@@ -16,12 +16,13 @@ step: volcopy root /etc/passwd - /dev/rct0 -
 step: volcopy root /dev/rmd4 - /dev/nonex -
 
 == disk-to-disk
-# src: a copy without a tape writes nothing: "Not tape dev!!!!" (issue #DISK)
+# man: a copy from disk to disk (issue #658): the target is the same but for the names in its super block
 -- case
 step: volcopy -a root /dev/rmd4 - /dev/rmd3 -
   operator: at 'override:' type 'y\n'
   operator: at '(y or n)' type 'y\n'
-host: cmp -s z.img y.img; echo $?
+host: cmp -l z.img y.img | awk '$1 < 513 || $1 > 1024' | wc -l
+expect: output contains 'END: 400 blocks.'
 
 == stop
 # man: a: the question before the copy; no ends it
@@ -105,7 +106,7 @@ step: volcopy -a root /dev/rmd4 - /dev/rct0 other
   operator: at '(y or n)' type 'y\n'
 
 == reels
-# man: more than one tape (feet 4: 232 blocks on the four tracks): the second is put in, its name asked for; read back from both
+# man: more than one tape (feet 4: 230 blocks, whole transfers of 10, on the four tracks): the second is put in, its name asked for; read back from both
 -- case
 host: : > t2.tap
 step: volcopy -l -a -feet 4 root /dev/rmd4 - /dev/rct0 tape1
@@ -180,7 +181,7 @@ step: volcopy -l -a -feet 4 root /dev/rmd4 - /dev/rct0 tape1
 expect: output contains 'Writing REEL 2 of 2, VOL = tape2'
 
 == drive-forgotten
-# src (chgreel): the drive named at the change of the tape is lost when RETURN is given at the next question (issue #746): ^C ends it
+# src (chgreel): the drive named at the change of the tape is kept when RETURN is given at the next question (issue #746)
 -- case
 machine: console tty
 host: : > t2.tap
@@ -194,9 +195,8 @@ step: volcopy -l -a -feet 4 root /dev/rmd4 - /dev/rct0 tape1
   operator: at 'override?' type 'n\n'
   operator: at 'for yes): ' type '\n'
   operator: at 'use first ID):' type 'tape2\n'
-  operator: at 'Try again!' type '\177'
-  operator: at 'Want Shell?' type 'n\n'
-  operator: at 'Want to quit?' type 'y\n'
+  operator: at 'override?' type 'y\n'
+expect: output contains 'END: 400 blocks.'
 
 == interrupt
 # src: ^C at the question before the copy ends the program: the handler (sigint) is set later
@@ -204,3 +204,23 @@ step: volcopy -l -a -feet 4 root /dev/rmd4 - /dev/rct0 tape1
 machine: console tty
 step: volcopy -l -a root /dev/rmd4 - /dev/rct0 tape1
   operator: at '(y or n)' type '\177'
+
+== restart-reel
+# man: reel: the copy goes on with the second reel, which is the same as that of the whole copy (issue #660)
+-- case
+host: : > t2.tap
+step: volcopy -l -a -feet 4 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+  operator: at 'for yes): ' type '\n'
+  operator: at 'use first ID):' insert ct0 t2.tap type 'tape2\n'
+host: cp t2.tap t3.tap; : > t2.tap
+step: volcopy -l -a -feet 4 -reel 2 root /dev/rmd4 - /dev/rct0 tape2
+  operator: at '(y or n)' type 'y\n'
+host: tail -c +1025 t2.tap > n2; tail -c +1025 t3.tap > n3; wc -c < n2; cmp n2 n3 && echo same; rm n2 n3 t3.tap
+expect: output contains 'same'
+
+== no-answer
+# a question at the end of the input counts as no
+-- case
+step: volcopy -a root /dev/rmd4 - /dev/rmd3 -
+  operator: at 'override:' type '\004'

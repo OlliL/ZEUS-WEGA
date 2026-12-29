@@ -25,7 +25,7 @@ machine: time 600000000
 machine: pids
 
 == change
-# the group of the user, without a password before: the new one, the members get a mail; exit 1 also after a change
+# the group of the user, without a password before: the new one, the members get a mail; exit 0
 -- t.in
 Abc123
 Abc123
@@ -49,7 +49,7 @@ step: gpasswd
 stdin: t.in
 step: cat /usr/spool/mail/hans /usr/spool/mail/fritz
 expect: output contains 'Changing password for users group'
-expect: output contains 'hans has changed the password for users  group'
+expect: output contains 'hans has changed the password for users group'
 step: cat /etc/group
 
 == old-password
@@ -345,3 +345,22 @@ machine: use root
 machine: bad /etc/group 0
 host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
 step: gpasswd last
+
+== etc-full
+# no room for the new file: /etc/group stays as it is (issue #483)
+-- t.in
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+-- L/etc/group
+last::99:
+-- case
+machine: use root
+machine: space /etc 0 9
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd last
+stdin: t.in
+step: cat /etc/group
+expect: output contains 'no change made'
+expect: output contains 'last::99:'

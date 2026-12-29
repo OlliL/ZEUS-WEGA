@@ -209,13 +209,12 @@ step: chkdiff nofile
 expect: output contains 'chkout: cannot open nofile+'
 
 == subdirectory
-# src (a quirk): the directory part is split off for the control file (d/f+ is read) but the source file is the plain name f in
-# the current directory (diff - f)
+# src: the directory of the name counts for the file too, not only for its control file (issue #308)
 -- d/f
 one
 -- case
 step: /bin/chkin -d d -c first f
-host: mv f+ d/f+; printf 'one\ntwo\n' > f
+host: mv f+ d/f+; rm -f d/f; printf 'one\ntwo\n' > d/f; echo no > f
 step: chkdiff d/f
 expect: exit 0
 expect: output is '1a2\n> two\n'

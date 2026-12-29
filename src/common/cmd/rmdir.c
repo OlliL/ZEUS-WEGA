@@ -36,9 +36,18 @@ char *d;
 	struct	stat	st, cst;
 	struct	direct	dir;
 
+	if(strlen(d) > sizeof name - 5) {
+		fprintf(stderr, "rmdir: name too long\n");
+		++Errors;
+		return;
+	}
 	strcpy(name, d);
+	for(np = name + strlen(name) - 1; np > name && *np == '/'; np--)
+		*np = '\0';	/* d/ is d */
 	if((np = strrchr(name, '/')) == NULL)
 		np = name;
+	else
+		np++;
 	if(stat(name,&st) < 0) {
 		fprintf(stderr, "rmdir: %s non-existent\n", name);
 		++Errors;

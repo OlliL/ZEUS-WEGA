@@ -12,8 +12,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | names guessed (errors, nfiles, progname, wflag, usage). The usage message is an initialised array usage[] (the original has it in the data, padded to an even length, in front of the string pool), not a literal. An argument starting with - is -w whatever its letter; with no argument at all **argv reads the null pointer (quirks table). |
-| dowhat | 0x00ba | the string after @[$] is read by for (c = getc(fp); c && ...; c = getc(fp)) (two getc: the original shares their halves); the loop does not stop at EOF and a character that breaks the pattern is not tested again (quirks table). |
+| main | 0x0042 | names guessed (errors, nfiles, progname, wflag, usage). The usage message is an initialised array usage[] (the original has it in the data, padded to an even length, in front of the string pool), not a literal. |
+| dowhat | 0x00ba | the string after @[$] is read by for (c = getc(fp); c && ...; c = getc(fp)) (two getc: the original shares their halves). |
 
 ## Not reached by the corpus
 

@@ -1,5 +1,5 @@
 # The cases of the corpus of dosformat (compare/dosformat/corpus.py); the format: host/recon/casefile.py. Where an
-# expectation comes from: man = /usr/man/man1/dos.1, src = src/wega/cmd/doscopy/1.1/dosformat.c. A name that is not a device
+# expectation comes from: man = /usr/man/man1/dos.1, src = src/wega/cmd/doscopy/dosformat.c. A name that is not a device
 # (no /dev/ in it) is an image: dosformat writes the boot sector, the FATs and the directory into the file and nothing
 # else (the size is those sectors); on a floppy device it runs /bin/format first (the question on the console).
 
@@ -9,7 +9,7 @@
 step: dosformat -48ds9 img
 host: echo size=$(stat -c %s img) boot=$(od -An -tx1 -N32 img | tr -d '\n') sig=$(od -An -tx1 -j510 -N2 img | tr -d '\n') fat=$(od -An -tx1 -j512 -N3 img | tr -d '\n')
 expect: exit 0
-expect: output contains 'size=6144 boot= eb 34 90 57 45 47 41 2d 44 4f 53 00 02 02 01 00 02 70 00 d0 02 fd 02 00 09 00 02 00 00 00 00 00 sig= 55 aa fat= f9 ff ff'
+expect: output contains 'size=6144 boot= eb 34 90 57 45 47 41 2d 44 4f 53 00 02 02 01 00 02 70 00 d0 02 fd 02 00 09 00 02 00 00 00 00 00 sig= 55 aa fat= fd ff ff'
 
 == image-96ds9
 # man: -96ds9: 1440 sectors, 2 sectors per cluster, 112 entries, 2 FATs of 3 sectors: 1 + 6 + 7 = 14 sectors
@@ -50,12 +50,11 @@ host: echo mode=$(stat -c %a img)
 expect: output contains 'mode=644'
 
 == image-option-substring
-# src: cmp() looks for the format name anywhere in the option: -x48ds9y is the 48ds9 format
+# an option is the exact name of a format: -x48ds9y is refused (issue #260)
 -- case
 step: dosformat -x48ds9y img
 host: echo size=$(stat -c %s img) media=$(od -An -tx1 -j21 -N1 img)
-expect: exit 0
-expect: output contains 'size=6144 media= fd'
+expect: missing img
 
 == image-48ss9
 # src: 48ss9 is a format of the devices only (dev && ...): for an image it is a wrong format
@@ -97,8 +96,7 @@ expect: exit 1
 expect: output is '-- stderr\nusage: dosformat [[-96ds15|-96ds9|-48ds9] dosdev]\n'
 
 == usage-dev-path
-# src: a name with /dev/ in it that is not a device (the file does not exist) is refused, the check is a substring search:
-# an image in a directory named dev is refused too
+# a name below /dev that is no device is refused; an image in a directory named dev is not (x does not exist)
 -- case
 host: mkdir dev
 step: dosformat -96ds9 /dev/nonexistent
@@ -160,13 +158,12 @@ expect: exit 1
 expect: output contains 'first= e5 e5'
 
 == device-option-ignored
-# src: on a device the option is ignored (fdtyp = the device name): -48ds9 on /dev/rfd1 writes the 96ds9 boot sector
-# (neither ss nor ds in the name)
+# on a device an option that is not its format is refused before anything is written (issue #260)
 -- case
 step: dosformat -48ds9 /dev/rfd1
 stdin: y
 host: echo media=$(od -An -tx1 -j21 -N1 d1)
-expect: output contains 'media= f9'
+expect: output contains 'media= e5'
 
 == device-name-48ds9
 # src: the name of the device decides: 48ds9 in it gives the 48ds9 boot sector
@@ -210,3 +207,10 @@ step: dosformat /dev/rfd1:foo
 stdin: y
 expect: exit 0
 expect: output contains 'Format /dev/rfd1, ready ?'
+
+== directory
+# a directory is no disk (issue #261)
+-- case
+host: mkdir dir
+step: dosformat -96ds9 dir
+expect: exit 1

@@ -110,18 +110,18 @@ char	ff_inode[6];	/* its i-number, from the label */
 int	g_bufn,		/* index into buffer pool */
 	g_bsize = BSIZE,	/* BSIZE of tape */
 	g_nindir,	/* NINDIR of tape */
-	g_curb = -1,	/* current real or relative block number */
 	g_random = 0,	/* the next block is g_blkno */
 	g_blksize,	/* from tape hdr, blksize in bytes */
 	g_nblocks,	/* " "  " " blocking factor in BSIZE's */
 	g_reel,		/* reel number */
 	g_ilb,		/* ilist size in blocks, from super block */
-	g_inodes,	/* number of inodes in the ilist */
 	g_inopb,	/* inodes per block */
 	g_fpi,		/* input file pointer */
 	g_tprec;	/* the record at which the tape stands */
 
-long	g_reelblks,	/* size of reel in blocks, tape capacity */
+long	g_curb = -1,	/* current real or relative block number */
+	g_inodes,	/* number of inodes in the ilist */
+	g_reelblks,	/* size of reel in blocks, tape capacity */
 	g_fstblk,	/* real block number of first block on tape */
 	g_lstblk,	/* real blk no. of last block on tape */
 	g_blkno;	/* the block wanted from getblk */
@@ -148,7 +148,6 @@ char **argv;
 	g_cmd = argv[0];
 	g_path = "";
 	ifile = NULL;
-	/* not set: what the stack holds, another value than in the original (corpus frec) */
 	filect = 0;
 	while ((c=getopt(argc,argv,"f:p:l:")) != EOF)
 		switch (c) {
@@ -265,7 +264,7 @@ int super()
 	g_Bhead->type = HEAD;
 
 	g_inopb = g_bsize/sizeof(struct dinode);
-	g_inodes = g_ilb*g_inopb;
+	g_inodes = (long)g_ilb*g_inopb;
 
 	if (g_fstblk<=0 ||g_lstblk<=0 ||g_ilb<=0 ||
 		g_fstblk>g_lstblk ||g_ilb>g_lstblk) 
@@ -283,7 +282,7 @@ ilist()
 {
 
 	int	ipb, block;
-	int	curi = 0;
+	ino_t	curi = 0;
 	char	*getblk();
 	struct	Ireq	*pi;
 	struct	dinode	*dip;
@@ -338,7 +337,8 @@ int recover()
 			if (Bp == g_Bhead)
 				Bp = Bp->rlink;
 			else {
-				error("recovery failed for file %s, inode %d, a[%d]:%d\n",
+				error("");
+				fprintf(stderr, "recovery failed for file %s, inode %u, a[%ld]:%ld\n",
 				Bp->pip->fp, Bp->inum, Bp->bindex, Bp->blkno);
 				Bp = delnode(Bp);
 			}
@@ -356,23 +356,19 @@ int Vrecover(Bp)
 struct	Bdata	*Bp;
 {
 
-	int	blksontp; /* number of blocks on a tape reel */
 	char	*bufp, *getblk();
 
 	if (Bp->blkno == 0)
 		return(NODATA);
 
 
-	if (Bp->blkno * g_bsize / BSIZE > g_reel*g_reelblks)
+	if (Bp->blkno * g_bsize / BSIZE >= g_reel*g_reelblks)
 		newtp((Bp->blkno * g_bsize / BSIZE / g_reelblks)+1);
 
-	blksontp = (g_reelblks*(g_reel+1) < g_lstblk) ? g_reelblks*(g_reel+1) : g_lstblk;
 	g_random = 1;
 	g_blkno = Bp->blkno;
 	bufp = getblk();
 	if (g_curb == Bp->blkno) {
-		if (g_curb != Bp->blkno)	/* never true here */
-			printf("HELP %D %d\n", Bp->blkno, g_curb);
 		if (Bp->type == DATA)
 			datablk(Bp,bufp);
 		else
@@ -433,19 +429,19 @@ char	*bp;
 	if ((fp=open(Bp->pip->fp,1)) < 0)  
 		errmsg ="Open";
 	else
-	if (lseek(fp, (long)(Bp->bindex*g_bsize), 0) < 0)
+	if (lseek(fp, Bp->bindex*g_bsize, 0) < 0)
 		errmsg = "Seek";
 	else
-	if (write(fp, bp, Bp->count) < 0)
+	if (write(fp, bp, (int)Bp->count) != (int)Bp->count)
 		errmsg = "Write";
 
 	if (fp >= 0) 
 		close(fp);
 
 	if (*errmsg) 
-		error("%s failed(%d), can not recover block %d of %s\n",
+		error(""),
+		fprintf(stderr, "%s failed(%d), can not recover block %ld of %s\n",
 		errmsg, errno, Bp->bindex, Bp->pip->fp);
-
 	return;
 
 }
@@ -467,6 +463,7 @@ daddr_t	buf[NINDIR];
 			case SINGLE:
 				new = addnod(*buf);
 				new->pip = Bp->pip;
+				new->inum = Bp->inum;
 				new->type = DATA;
 				new->blkno = *buf;
 				new->bindex = Bp->bindex+i;
@@ -476,6 +473,7 @@ daddr_t	buf[NINDIR];
 			case DOUBLE:
 				new = addnod(*buf);
 				new->pip = Bp->pip;
+				new->inum = Bp->inum;
 				new->type = SINGLE;
 				new->blkno = *buf;
 				new->bindex = Bp->bindex + (i*g_nindir);
@@ -507,25 +505,24 @@ int savereq(str)
 char	*str;
 {
 
-	int	inew;
-	char	c, *strchr(), *p, *fnew, *malloc();
+	long	inew, atol();
+	char	*strchr(), *p, *fnew, *malloc();
 	struct	Ireq	*pi;
 
 	fnew=strchr(str,':');
-	c = *++fnew;
-	if (fnew == NULL || c == '\0' || c == '\n') {
+	if (fnew == NULL || *++fnew == '\0' || *fnew == '\n') {
 		error("invalid syntax for request %s\n",str);
 		return(-1);
 	}
 
-	if ((inew=atoi(str)) <= 0 || inew > g_inodes) {
-		error("requested inumber %d out of range\n",inew);
+	if ((inew=atol(str)) <= 0 || inew > g_inodes) {
+		error("requested inumber %u out of range\n",(unsigned)inew);
 		return(-1);
 	}
 
 	for (pi=Ireqlist; pi<pIreq; pi++)
 		if (pi->inum == inew) {
-			error("duplicate request for inumber %d ignored\n",inew);
+			error("duplicate request for inumber %u ignored\n",(unsigned)inew);
 			return(0);
 		}
 
@@ -555,14 +552,16 @@ int reel;
 {
 
 	FILE	*user;
-	char	newtape[24], savevol[6];
+	static char	newtape[24];	/* g_idev may point to it */
+	char	savevol[6];
 	int	tpopen();
 
 	if (reel > Thdr.t_reels)
 		errorx("reel %d > total reels %d, aborting!\n", reel, Thdr.t_reels);
 	newtape[0]= '\0';
 	strncpy(savevol,Thdr.t_volume,6);
-	user = fopen("/dev/tty","r");
+	if ((user = fopen("/dev/tty","r")) == NULL)
+		errorx("cannot open /dev/tty\n");
 	if (Vcop && reel != Thdr.t_reel)
 		error("prepare to mount reel %d of %s %s\n",reel,g_fsname,Thdr.t_magic);
 
@@ -573,8 +572,10 @@ again:
 	if (Vcop && reel != Thdr.t_reel)
 	while(1) {
 		error("Tape Ready? Hit Return to proceed, \n\tor `/dev/rxxx' if you swapped drives -");
-		fgets(newtape, 24, user);
-		newtape[strlen(newtape)-1] = '\0';
+		if (fgets(newtape, 24, user) == NULL)
+			errorx("no answer\n");
+		if (newtape[strlen(newtape)-1] == '\n')
+			newtape[strlen(newtape)-1] = '\0';
 		if ((strlen(newtape) == 0) ||
 		   ((stat(newtape,&statb)==0) && ((statb.st_mode & S_IFMT) == S_IFCHR) ))
 			break;
@@ -638,6 +639,7 @@ int tpopen()
 	error("%s of %.6s (reel %d/%d) made on %s",
 	Thdr.t_magic,Thdr.t_volume,Thdr.t_reel,Thdr.t_reels,ctime(&Thdr.t_time));
 
+	g_tprec = 0;		/* behind the header */
 	if (EQ(Thdr.t_magic,"Finc"))
 		Finc++;
 	else
@@ -709,13 +711,19 @@ struct	Ireq	*pi;
 		return(NOTOK);
 	}
 
+	if ((dip->di_mode&IFMT) != IFREG)
+		return(OK);
 	size = dip->di_size;
+	if (size > 0 && length(pi->fp, size) < 0) {
+		error("cannot give %s its length\n", pi->fp);
+		return(NOTOK);
+	}
 	pi->lastblk = ((size + g_bsize - 1) / g_bsize) - 1;
 	if ((pi->residual=size%g_bsize) == 0)
 		pi->residual = g_bsize;
 
 
-	for (i=0; i<NADDR-3 && size>0; i++) {
+	for (i=0; i<NADDR-3 && i<=pi->lastblk; i++) {
 		if (l[i] == 0)
 			continue;
 		Bp = addnod(l[i]);
@@ -724,7 +732,7 @@ struct	Ireq	*pi;
 		Bp->type = DATA;
 		Bp->blkno = l[i];
 		Bp->bindex = i;
-		Bp->count = (size > g_bsize ? size -= g_bsize, g_bsize : size);
+		Bp->count = (i == pi->lastblk ? pi->residual : g_bsize);
 	}
 
 	if ( l[NADDR-3] ) {
@@ -758,6 +766,21 @@ struct	Ireq	*pi;
 	return(OK);
 
 }
+/* the file gets its length at once: its last block may be a hole */
+length(name, size)
+char	*name;
+long	size;
+{
+	int	fd, n;
+
+	if ((fd = open(name, 1)) < 0)
+		return(-1);
+	lseek(fd, size-1, 0);
+	n = write(fd, "", 1);
+	close(fd);
+	return(n == 1 ? 0 : -1);
+}
+
 int make(dip,pi)
 struct	dinode	*dip;
 struct	Ireq	*pi;
@@ -769,19 +792,20 @@ struct	Ireq	*pi;
 		time_t	modtime;
 		} ft;
 
-	/* the same */
+	daddr_t	dev[1];
+
 	fp = 0;
 	exist = (stat(pi->fp,&statb) != -1);
 	switch(dip->di_mode&IFMT) {
 
 	case IFREG:
-		if (!exist) {
+		if (!exist)
 			pave(dip,pi);
-			fp=creat(pi->fp, (int)dip->di_mode);
-			if (fp != -1) {
-				close(fp);
-				fp=0;
-			}
+		/* a file that is there is emptied */
+		fp=creat(pi->fp, (int)dip->di_mode);
+		if (fp != -1) {
+			close(fp);
+			fp=0;
 		}
 		break;
 	case IFDIR:
@@ -793,7 +817,8 @@ struct	Ireq	*pi;
 	default:
 		if (!exist) {
 			pave(dip,pi);
-			fp=mknod(pi->fp, (int)dip->di_mode, (int)dip->di_uid);
+			l3tol(dev,dip->di_addr,1);	/* the device number */
+			fp=mknod(pi->fp, (int)dip->di_mode, (int)dev[0]);
 			break;
 		}
 	}
@@ -832,7 +857,7 @@ struct	Ireq	*pi;
 	register mstat=0;
 
 	np = pi->fp;
-	np = (*np=='.'&&*np+1=='/')?np+2:np;
+	np = (*np=='.'&&*(np+1)=='/')?np+2:np;
 	np = (*np=='/')?np+1:np;
 	for (; *np && mstat != -1 ; ++np)
 		if(*np == '/') {
@@ -920,8 +945,7 @@ char *getblk()
 			do {
 				i = read(g_fpi, g_ibuf, g_blksize);
 				if (i < 0 || i != g_blksize)
-					errorx("read failed(%d), %d=read(%d,%d,%d), for block %d\n",
-					errno,i,g_fpi,g_ibuf,g_blksize,g_curb+1);
+					rderr(i);
 				g_tprec++;
 			} while (g_tprec < rec);
 		}
@@ -934,8 +958,7 @@ char *getblk()
 		g_bufn = 0;
 		i = read(g_fpi, g_ibuf, g_blksize);
 		if (i < 0 || i != g_blksize) {
-			errorx("read failed(%d), %d=read(%d,%d,%d), for block %d\n",
-			errno,i,g_fpi,g_ibuf,g_blksize,g_curb+1);
+			rderr(i);
 		}
 		g_tprec++;
 	}
@@ -959,9 +982,18 @@ clrbuf()
 
 
 
+/* a record of the tape came short */
+rderr(i)
+int i;
+{
+	error("");
+	fprintf(stderr, "read failed(%d), %d of %d bytes, for block %ld\n",
+	errno, i, g_blksize, g_curb+1);
+	exit(1);
+}
+
 error(s,v1,v2,v3,v4,v5,v6,v7,v8,v9)
 {
-
 	fprintf(stderr,"%s: %s: ", g_cmd, g_idev);
 
 	fprintf(stderr, s,v1,v2,v3,v4,v5,v6,v7,v8,v9);
@@ -980,7 +1012,7 @@ int icomp(a,b)
 register struct Ireq *a, *b;
 {
 
-	return( (*a).inum - (*b).inum);
+	return( (*a).inum < (*b).inum ? -1 : (*a).inum > (*b).inum);
 
 }
 /*

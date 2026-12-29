@@ -11,6 +11,7 @@
 #define TBLOCK	512	/* Blocklaenge (512 Byte) */
 #define NBLOCK	20	/* max. Blockung (512 * 20 Byte) */
 #define NAMSIZ	100
+#define WDSIZ	512	/* max. Laenge des aktuellen Pfades */
 
 union hblock {
     char dummy[TBLOCK];
@@ -46,6 +47,8 @@ int	rflag, xflag, vflag, tflag, dflag, cflag, mflag;
 int	fd, term, chksum, wflag, recno, first, linkerrok;
 int	archuid, rhead, timeout;
 int	freemem = 1;
+int	nrec;		/* gelesene Bloecke in tbuf */
+int	errs;		/* eine Datei fehlt im Archiv oder auf Platte */
 int	nblock = 1;	/* default: nur bei tardev */
 int	BLOCKS, Blocks, disks;
 int	xbuf[TBLOCK];
@@ -155,10 +158,8 @@ if (dflag) fprintf(stderr, "tar: Version 1.8.88\n");	/* TEST */
 	    signal(SIGHUP, onhup);
 	if (signal(SIGQUIT, SIG_IGN) != SIG_IGN)
 	    signal(SIGQUIT, onquit);
-/* WOFUER ??? 
 	if (signal(SIGTERM, SIG_IGN) != SIG_IGN)
 	    signal(SIGTERM, onterm);
-*/
 	if (strcmp(usefile, "-") == 0) {
 	    if (cflag == 0) {
 		fprintf(stderr, "Can only create standard output archives\n");
@@ -214,7 +215,7 @@ if (dflag) fprintf(stderr, "tar: Version 1.8.88\n");	/* TEST */
 	if(BLOCKS)nblock = 1;
 	dotable(); }
     else    usage();
-    done(0);
+    done(term ? 1 : errs);
 }
 
 usage()
@@ -252,7 +253,8 @@ dorep(argv)
 char	*argv[];
 {
     register char *cp, *cp2;
-    char wdir[60];
+    char wdir[WDSIZ];
+    int used;
 
 if (dflag >= 2) fprintf(stderr, "dorep(argv)\n");	/* TEST */
     if (!cflag) {		/* vorheriges Archivlesen (Opt.: u,r) */
@@ -260,16 +262,12 @@ if (dflag >= 2) fprintf(stderr, "dorep(argv)\n");	/* TEST */
 	do {
 	    passarchiv();
 	    if (term)
-		done(0);
+		done(1);
 	    gethead();
 	} while (!endarchiv());
 	if (tfile != NULL) {
 	    char buf[200];
 
-	    strcat(buf, "sort +0 -1 +1nr ");
-	    strcat(buf, tname);
-	    strcat(buf, " -o ");
-	    strcat(buf, tname);
 	    sprintf(buf, "sort +0 -1 +1nr %s -o %s; awk '$1 != prev {print; prev=$1}' %s >%sX;mv %sX %s",
 		tname, tname, tname, tname, tname, tname);
 	    fflush(tfile);
@@ -291,20 +289,26 @@ if (dflag >= 2) fprintf(stderr, "dorep(argv)\n");	/* TEST */
 		cp2 = cp;
 	if (cp2 != *argv) {
 	    *cp2 = '\0';
-	    chdir(*argv);
+	    if (chdir(*argv) == -1) {
+		fprintf(stderr, "tar: cannot change into %s\n", *argv);
+		errs = 8;
+		argv++;
+		continue; }
 	    *cp2 = '/';
 	    cp2++; }
-	putfile(*argv++, cp2);
+	if (putfile(*argv++, cp2) != 0)
+	    errs = 8;
 	chdir(wdir); }
     putempty();
-if (dflag >= 2) fprintf(stderr, "getwd ruft diskend\n");
-    diskend();			/* NEU */
-    write(fd, tbuf, TBLOCK*nblock);	    /* ehemals flushtape(); */
+    putempty();
+    used = recno ? Blocks-nblock+recno : Blocks;
+    while (recno != 0)		/* den letzten Satz auffuellen */
+	putempty();
     if (linkerrok == 1)
         for (; ihead != NULL; ihead = ihead->nextp)
 	if (ihead->count != 0)
 	    fprintf(stderr, "Missing links to %s\n", ihead->pathname);
-    if (BLOCKS) printblocks(Blocks-nblock+recno+1);
+    if (BLOCKS) printblocks(used);
 }
 
 printblocks(lastdskspace)
@@ -415,23 +419,26 @@ char *shortname;
     infile = open(shortname, 0);
     if (infile < 0) {
 	fprintf(stderr, "tar: %s: cannot open file\n", longname);
-	return; }
+	return(8); }
 
     fstat(infile, &stbuf);
 
     if (tfile != NULL && checkupdate(longname) == 0) {
 	close(infile);
-	return; }
+	return(0); }
     if (checkw('r', longname) == 0) {
 	close(infile);
-	return; }
+	return(0); }
 
     if ((stbuf.st_mode & S_IFMT) == S_IFDIR) {		/* = Directory */
 	for (i = 0, cp = buf; *cp++ = longname[i++];);
 	*--cp = '/';
 	cp++;
 	i = 0;
-	chdir(shortname);
+	if (chdir(shortname) == -1) {
+	    fprintf(stderr, "tar: cannot change into %s\n", longname);
+	    close(infile);
+	    return(8); }
 	while (read(infile, (char *)&dbuf, sizeof(dbuf)) > 0 && !term) {
 	    if (dbuf.d_ino == 0) {
 		i++; continue; }
@@ -443,18 +450,20 @@ char *shortname;
 		*cp2++ = dbuf.d_name[j];
 	    *cp2 = '\0';
 	    close(infile);
-	    putfile(buf, cp);		/* rekursiv */
+	    if (putfile(buf, cp) != 0)	/* rekursiv */
+		errs = 8;
 	    infile = open(".", 0);
 	    i++;
 	    lseek(infile, (long) (sizeof(dbuf) * i), 0);
 	}
 	close(infile);
 	chdir("..");
-	return;
+	return(0);
     }
     if ((stbuf.st_mode & S_IFMT) != S_IFREG) {
 	fprintf(stderr, "tar: %s is not a file. Not archived\n", longname);
-	return;
+	close(infile);
+	return(8);
     }
 
     tomodes(&stbuf);
@@ -464,7 +473,7 @@ char *shortname;
     if (i >= NAMSIZ) {
 	fprintf(stderr, "%s: file name too long\n", longname);
 	close(infile);
-	return;
+	return(8);
     }
 
     if (stbuf.st_nlink > 1) {
@@ -488,7 +497,7 @@ char *shortname;
 	    }
 	    lp->count--;
 	    close(infile);
-	    return;
+	    return(0);
 	}
 	else {
 	    lp = (struct linkbuf *) malloc(sizeof(*lp));
@@ -529,6 +538,7 @@ char *shortname;
 	fprintf(stderr, "%s: file changed size\n", longname);
     while (blocks-- >  0)
 	putempty();
+    return(0);
 }
 
 /* Lese von Archiv, Schreibe auf Platte */
@@ -568,6 +578,7 @@ gotit:
 	    unlink(dblock.dbuf.name);
 	    if (link(dblock.dbuf.linkname, dblock.dbuf.name) < 0) {
 		fprintf(stderr, "%s: cannot link\n", dblock.dbuf.name);
+		errs = 8;
 		continue;
 	    }
 	    if (vflag)
@@ -576,11 +587,10 @@ gotit:
 	}
 	if ((ofile = creat(dblock.dbuf.name, stbuf.st_mode & 07777)) < 0) {
 	    fprintf(stderr, "tar: %s - cannot create\n", dblock.dbuf.name);
+	    errs = 8;
 	    passarchiv();
 	    continue;
 	}
-
-	chown(dblock.dbuf.name, stbuf.st_uid, stbuf.st_gid);
 
 	blocks = ((bytes = stbuf.st_size) + TBLOCK-1)/TBLOCK;
 	if (vflag)
@@ -608,11 +618,14 @@ gotit:
 	    timep[0] = time(NULL);
 	    timep[1] = stbuf.st_mtime;
 	    utime(dblock.dbuf.name, timep); }
+	/* zuletzt: danach gehoert die Datei vielleicht einem anderen */
+	chown(dblock.dbuf.name, stbuf.st_uid, stbuf.st_gid);
     }
     if (*argv) {
 	for (cp = argv, i = 0; *cp; cp++, i++)
-	    if (!xbuf[i])
-		fprintf(stderr, "tar: %s not in archiv\n", *cp); }
+	    if (!xbuf[i]) {
+		fprintf(stderr, "tar: %s not in archiv\n", *cp);
+		errs = 8; } }
 }
 
 /* Lese von Archiv (Realisierung t-Option) */
@@ -717,7 +730,9 @@ register char *name;
 		    done(0);
 		}
 		while (wait(&i) >= 0);
-		chown(name, stbuf.st_uid, stbuf.st_gid);
+		/* in das Verzeichnis eines anderen kaeme die Datei nicht mehr */
+		if (geteuid() == 0)
+		    chown(name, stbuf.st_uid, stbuf.st_gid);
 	    }
 	    *cp = '/';
 	}
@@ -808,7 +823,13 @@ register i;
 	printf("%c ", c);
 	if (vflag) longt(&stbuf);
 	printf("%s: ", name);
-	gets(estring);
+	if (fgets(estring, sizeof(estring), stdin) == NULL)
+	    return(0);
+	i = strlen(estring);
+	if (estring[i-1] == '\n')
+	    estring[i-1] = '\0';
+	else
+	    skipline();
 	if (estring[0] == 'y') {
 	    if (c == 'x' && estring[1] == ' ' && strlen(estring) > 2) {
 		for (i=1; estring[i] == ' '; i++) ;
@@ -819,14 +840,24 @@ register i;
     return(1);
 }
 
+/* den Rest einer Antwort ueberlesen; 0: Ende der Eingabe */
+skipline()
+{
+    register int c;
+
+    while ((c = getchar()) != '\n')
+	if (c == EOF)
+	    return(0);
+    return(1);
+}
+
 response()
 {
-    char c;
+    register int c;
 
     c = getchar();
-    if (c != '\n')
-	while (getchar() != '\n');
-    else c = 'n';
+    if (c == '\n' || c == EOF) return('n');
+    skipline();
     return(c);
 }
 
@@ -872,6 +903,7 @@ getwdir(s)
 char *s;
 {
     int	pipdes[2];
+    register int i, n;
 
     pipe(pipdes);
     if (fork() == 0) {
@@ -880,17 +912,20 @@ char *s;
 	execl("/bin/pwd", "pwd", 0);
 	execl("/usr/bin/pwd", "pwd", 0);
 	fprintf(stderr, "pwd failed!\n");
-	printf("/\n");
 	exit(1);
     }
+    close(pipdes[1]);
+    n = 0;
+    while (n < WDSIZ-1 && (i = read(pipdes[0], &s[n], WDSIZ-1-n)) > 0)
+	n += i;
+    close(pipdes[0]);
     while (wait((int *)NULL) != -1)
 	;
-    read(pipdes[0], s, 50);
-    while(*s != '\n')
-	s++;
-    *s = '\0';
-    close(pipdes[0]);
-    close(pipdes[1]);
+    if (n == 0 || s[n-1] != '\n') {
+	fprintf(stderr, "tar: cannot find the working directory\n");
+	done(1);
+    }
+    s[n-1] = '\0';
 }
 
 #define	N	200
@@ -974,15 +1009,29 @@ char *b, *s;
 readarchiv(buffer)
 char *buffer;
 {
-    int i, j;
+    int i, j, n;
+    struct stat st;
+    int tape;
 
-    if (recno >= nblock || first == 0) {
+    if (recno >= nrec || first == 0) {
+	fstat(fd, &st);
+	tape = (st.st_mode & S_IFMT) == S_IFCHR;
 	if (first == 0 && nblock == 0) j = NBLOCK;
 	else j = nblock;
 readblock:
 if (dflag >= 2) fprintf(stderr, "readarchiv ruft diskend\n");
 	diskend();			/* NEU */
-	if ((i = read(fd, tbuf, TBLOCK*j)) < 0) {
+	/* eine Pipe liefert vielleicht weniger als verlangt */
+	i = 0;
+	do {
+	    if ((n = read(fd, (char *)tbuf + i, TBLOCK*j - i)) > 0)
+		i += n;
+	} while (!tape && n > 0 && i < TBLOCK*j);
+	if (i == 0 && n == 0) {
+	    fprintf(stderr, "tar: archiv has no end\n");
+	    done(3);
+	}
+	if (n < 0 && i == 0) {
 	    fprintf(stderr, "tar: archiv read error\n");
 	    if (BLOCKS && Blocks == nblock) {
 		fprintf(stderr, "tar: change error-disk ? (y/n) : ");
@@ -995,7 +1044,9 @@ if (dflag >= 2) fprintf(stderr, "readarchiv ruft diskend\n");
 		fprintf(stderr, "tar: file %s is not complete\n", dblock.dbuf.name);
 	    fprintf(stderr, "     continue (y/n) : ");
 	    if (response() != 'y') done(3);
-	    lseek(fd, (long)(TBLOCK*j), 1); }		/*? *j ?*/
+	    lseek(fd, (long)(TBLOCK*j), 1);
+	    i = TBLOCK*j; }
+	nrec = (i + TBLOCK-1) / TBLOCK;
 	if (first == 0) {
 	    if (i % TBLOCK) {
 		fprintf(stderr, "tar: archiv blocksize error\n");
@@ -1008,7 +1059,8 @@ if (dflag >= 2) fprintf(stderr, "readarchiv ruft diskend\n");
 	    }
 	    if (i != nblock && i != 1) {
 if (dflag >= 2) fprintf(stderr, "i = %d, nblock = %d\n",i, nblock);
-		fprintf(stderr, "tar: blocksize = %d\n", i);
+		if (tape)
+		    fprintf(stderr, "tar: blocksize = %d\n", i);
 		nblock = i;
 	    }
 	}
@@ -1117,7 +1169,7 @@ if (dflag >= 2) fprintf(stderr, "diskend: Blocks = %d\n", Blocks+nblock);	/* TES
 	fprintf(stderr, "\007\ninsert previous disk : ");
 	disks--;
 	Blocks = 1;	/* da 'diskend' mit Blocks += nblock beginnt */
-	while (getchar() != '\n') ;
+	if (!skipline()) done(1);
 	if ((fd = open(usefile, 2)) < 0) {
 	    if (cflag == 0 || (fd =  creat(usefile, 0666)) < 0) {
 	        fprintf(stderr, "tar: cannot open %s\n", usefile);
@@ -1132,7 +1184,7 @@ if (dflag >= 2) fprintf(stderr, "diskend: Blocks = %d\n", Blocks+nblock);	/* TES
 	fprintf(stderr, "\007\ninsert next disk : ");
 	disks++;
 	Blocks = 1;
-	while (getchar() != '\n') ;
+	if (!skipline()) done(1);
 	if ((fd = open(usefile, 2)) < 0) {
 	    if (cflag == 0 || (fd =  creat(usefile, 0666)) < 0) {
 	        fprintf(stderr, "tar: cannot open %s\n", usefile);

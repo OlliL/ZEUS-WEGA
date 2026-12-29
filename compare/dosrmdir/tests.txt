@@ -80,10 +80,8 @@ expect: exit 0
 expect: output contains 'free=713'
 
 == second-cluster
-# src (a quirk, KNOWLEDGE.md): a directory in the second cluster of the directory above (30 files make the first one full):
-# the search for the entry reads the first cluster again (nxt is 0 after the count of the clusters), finds nothing and
-# marks as deleted the 32-byte entry that follows the cluster on the disk: the first byte of the data of the first file
-# (cluster 3). The directory is still listed, its cluster is free, status 0.
+# a directory in the second cluster of the directory above (30 files make the first one full) is found and marked there; the
+# data of the files stay (issue #258)
 -- case
 host: for i in $(seq 1 30); do echo $i > g$i; done; touch -d '1989-03-05 08:07:06 UTC' g*
 step: /usr/bin/dosmkdir /dev/rfd1:p
@@ -97,21 +95,18 @@ step: /usr/bin/dosdir /dev/rfd1:p
 expect: exit 0
 expect: output contains 'g1= 31 0d 0a free=682'
 expect: output contains 'free=680'
-expect: output contains 'g1= e5 0d 0a free=681'
-expect: output contains 'Q             <DIR>'
+expect: output contains 'g1= 31 0d 0a free=681'
 
 == directory-of-two-clusters
-# src (a quirk): the check "is it empty" reads on past the end of the cluster of the directory (not along the chain): a
-# directory whose first cluster is full of entries is searched into the data behind it: here the first file's data, so p is
-# "not empty" though every file is removed
+# the check "is it empty" follows the clusters of the directory: p had 30 files in two clusters, all removed: it goes
+# (issue #259)
 -- case
 host: for i in $(seq 1 30); do echo $i > g$i; done; touch -d '1989-03-05 08:07:06 UTC' g*
 step: /usr/bin/dosmkdir /dev/rfd1:p
 step: /usr/bin/doscp g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 g14 g15 g16 g17 g18 g19 g20 g21 g22 g23 g24 g25 g26 g27 g28 g29 g30 /dev/rfd1:p
 step: /usr/bin/dosrm /dev/rfd1:p/g1 /dev/rfd1:p/g2 /dev/rfd1:p/g3 /dev/rfd1:p/g4 /dev/rfd1:p/g5 /dev/rfd1:p/g6 /dev/rfd1:p/g7 /dev/rfd1:p/g8 /dev/rfd1:p/g9 /dev/rfd1:p/g10 /dev/rfd1:p/g11 /dev/rfd1:p/g12 /dev/rfd1:p/g13 /dev/rfd1:p/g14 /dev/rfd1:p/g15 /dev/rfd1:p/g16 /dev/rfd1:p/g17 /dev/rfd1:p/g18 /dev/rfd1:p/g19 /dev/rfd1:p/g20 /dev/rfd1:p/g21 /dev/rfd1:p/g22 /dev/rfd1:p/g23 /dev/rfd1:p/g24 /dev/rfd1:p/g25 /dev/rfd1:p/g26 /dev/rfd1:p/g27 /dev/rfd1:p/g28 /dev/rfd1:p/g29 /dev/rfd1:p/g30
 step: dosrmdir /dev/rfd1:p
-expect: exit 2
-expect: output is '-- stderr\ndosrmdir: P ist nicht leer\n'
+expect: exit 0
 
 == directory-of-two-clusters-ok
 # src: the same with the data behind the directory freed (the files removed: their clusters are zeros): the check ends at the
@@ -191,12 +186,12 @@ step: /usr/bin/dosls /dev/rfd1:
 expect: output is '\n/dev/rfd1:/\n'
 
 == native
-# man: an argument without a colon is a WEGA name: /bin/rmdir removes it (the status of system(): 0, as in doscat)
+# man: an argument without a colon is a WEGA name: /bin/rmdir removes it, its status is that of dosrmdir (issue #256)
 -- case
 host: mkdir wd
 step: dosrmdir wd
 step: dosrmdir wd
-expect: exit 0
+expect: exit 2
 expect: missing wd
 
 == drive-letter
@@ -256,3 +251,13 @@ step: /usr/bin/dosmkdir /dev/rfd1:sub /dev/rfd1:sub2
 step: dosrmdir /dev/rfd1:sub
 step: /usr/bin/dosls /dev/rfd1:
 expect: output contains ' SUB2 '
+
+== dot-dot
+# . and .. are not removed
+-- case
+step: /usr/bin/dosmkdir /dev/rfd1:d /dev/rfd1:d/e
+step: dosrmdir /dev/rfd1:d/e/.
+step: dosrmdir /dev/rfd1:d/e/..
+step: dosrmdir /dev/rfd1:d/..
+step: /usr/bin/dosls /dev/rfd1: /dev/rfd1:d
+expect: output contains ' E '

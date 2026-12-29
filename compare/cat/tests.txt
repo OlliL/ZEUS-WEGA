@@ -458,3 +458,22 @@ machine: space . 2
 host: python3 -c "open('big','w').write('x'*5000)"
 step: sh -c 'cat big > out; echo status $?'
 step: sh -c 'cat -s big > out2; echo status $?'
+
+== read-error
+# src: a block that cannot be read (issue #495)
+-- u
+second
+-- case
+host: python3 -c "open('big','w').write('x'*2000)"
+machine: bad big 2
+step: cat big u
+expect: exit 2
+expect: output contains 'read error on big'
+
+== output-error-short
+# src: the last piece does not fit on the full file system
+-- case
+machine: space . 0
+host: : > out
+step: sh -c 'echo x | cat > out; echo status $?'
+expect: output contains 'output error'

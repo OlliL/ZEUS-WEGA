@@ -129,11 +129,11 @@ expect: file a+ contains 'a0\n&&x\n&.\nz\n.\n&D\n'
 z
 
 == src-cannot-access
-# src: "cannot access file" when the file is missing; the exit status stays 0
+# src: "cannot access file" when the file is missing, exit status 1
 -- case
 step: chkin -c note b
 expect: output contains 'cannot access file b'
-expect: exit 0
+expect: exit 1
 
 == src-usage
 # src: the usage message for an unknown option, exit status 1
@@ -499,7 +499,7 @@ step: chkin -c x big
 host: ls big+; rm -f big big+
 
 == no-diff
-# src delta: diff fails
+# src delta: no diff: nothing is entered, the file (-r) and its lock stay (issue #387)
 -- a
 x
 -- a-
@@ -530,8 +530,10 @@ machine: time 605545021
 machine: user 0 0
 machine: pids
 step: rm /bin/diff
-step: chkin -c x a
+step: chkin -r -c x a
 step: cat a+
+host: ls
+expect: output contains 'cannot run /bin/diff'
 
 == interrupt
 # src onintr: the interrupt at the comments: the files it made go
@@ -556,3 +558,12 @@ machine: pids
 host: python3 -c "open('a','w').write('a'*510+'\n'+'b'*511+'\n'+'c'*1200+'\n')"
 step: chkin -c x a
 host: cksum a+
+
+== src-directory
+# src: the copy of the chkfile is made beside it, not in the current directory, which cannot be written here (issue #321)
+-- case
+machine: user 50 7
+machine: time 605545021
+host: mkdir -m 777 d w; echo one > w/f; chmod 666 w/f; chmod 555 w
+step: sh -c 'cd w; exec chkin -r -c first ../d/f'
+host: ls -R

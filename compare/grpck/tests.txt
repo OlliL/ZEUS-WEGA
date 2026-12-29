@@ -10,10 +10,11 @@ other::1:bin,uucp
 expect: output is ''
 
 == empty-list
-# src: a group without members is a null login name (the last field is empty)
+# src: a group without members has an empty last field (issue #454)
 system::0:
 -- case
-expect: output contains 'Null login name'
+expect: exit 0
+expect: output is ''
 
 == fields
 # src: too many or too few fields
@@ -54,10 +55,10 @@ g::5:nosuchuser
 expect: output contains 'Logname not found in password file'
 
 == default-file
-# man: without an argument /etc/group of the tree (its groups have no members: null login names)
+# man: without an argument /etc/group of the tree
 -- case
 step: grpck
-expect: output contains 'adm::4:'
+expect: exit 0
 
 == no-file
 # src: a file that does not open
@@ -70,3 +71,4 @@ expect: output contains 'cannot open file nosuch'
 -- case
 step: grpck a b
 expect: output contains 'usage:'
+

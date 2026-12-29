@@ -1,3 +1,18 @@
+== directory (wega)
+host 0: exit=0
+step 1 verify: exit=1
+ -- stderr
+ verify: /etc is not a floppy device
+step 2 verify: exit=1
+ -- stderr
+ verify: /etc/passwd is not a floppy device
+step 3 verify: exit=1
+ -- stderr
+ verify: /dev/null is not a floppy device
+file 644 d1
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0b3ff0  0000 0000 0000 0000 0000 0000 0000 0000  ................
 == good (wega)
 host 0: exit=0
 step 1 verify: exit=0

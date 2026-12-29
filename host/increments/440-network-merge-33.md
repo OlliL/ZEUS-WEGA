@@ -41,7 +41,7 @@ active since 2026-12-28 on `zeus40`; five merges of `zeus33` are made (302; 304,
    - [x] (2026-12-28, `e80f127cc`) in 310, after its step 2 (compiler, `cas`, `ld`, `sld`, the other tools): the network is built by the mended compiler
    - [x] (2026-12-28, `c687a7bdf`) in 310, after its step 3 (libraries): `setpgrp` of `slibnet` is gone, that of `slibc` works (#475)
    - [x] (2026-12-29, `48989da4e`) in 310, after its step 4 (kernel): `u_arg` has 8 words (#753); both kernels with the network ran in MAME, one after the other
-   - [ ] in 310, after its step 5 (commands that can lose data)
+   - [x] (2026-12-29, `e19a22b83`) in 310, after its step 5 (file systems, backups, packages, SCCS): no conflict
    - [ ] in 310, after its step 6 (the other commands)
    - [ ] after 350: the last one; then steps 3 to 5
 2. [x] (2026-12-28; the `sed` for `mch.s` stays: the assemblers know no `#ifdef`) After the first merge: the compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
@@ -99,3 +99,4 @@ New functions of the network.
   The test of the stack is ok on both systems. The kernels with the network are 470 (ZEUS) and 228 (WEGA) bytes smaller.
 - 2026-12-29: both kernels with the network of the seventh merge in MAME, one after the other (disk1 of 3.3 with `netdisk.py`; tty2, CSLIP, 9600 baud): multi-user, `ps`, `pstat`, `ifconfig`, `netstat`; `ping` to lo0 and in both directions without loss; telnet from Linux;
   ftp from Linux and from the machine, put and get, the files equal. No bad checksum, no mbuf refused, no error on the line. Not tried: a kernel linked by sysgen on the machine, 19200 baud, the new boot of ZEUS (#721; the disk has the one of 3.21). The next merge is after step 5 of 310.
+- 2026-12-29: the eighth merge (`zeus33` at `e19a22b83`: step 5 of 310). No conflict; `sarestor.c` and `sawbz.c` have the new checks of 3.3 and the sizes of 4.0. checkall -b: only files of the network differ from the build of 3.3 (67 WEGA, 82 ZEUS); the stack test and 17 corpora hold; the lists of the release written anew. No corpus covers `sarestor` and `sawbz`, and neither has run since the merge. #393 comes with step 6; then `host/perf` reads the new lines of `timex`.

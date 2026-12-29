@@ -1,5 +1,4 @@
-"""Corpus of dosformat (host/recon/corpusrun.py): /usr/bin/dosformat (doscopy version
-1.0, src/wega/cmd/doscopy/1.1), on the cases of compare/dosformat/tests.txt (host/recon/casefile.py). Man page:
+"""Corpus of dosformat (host/recon/corpusrun.py): /usr/bin/dosformat (doscopy version 1.3, src/wega/cmd/doscopy), on the cases of compare/dosformat/tests.txt (host/recon/casefile.py). Man page:
 /usr/man/man1/dos.1. On a floppy device dosformat runs /bin/format (the 8-bit part behind /dev/ud, the console) and writes the
 boot sector, the FATs and the directory; on a name that is not a device it writes only those into a file (the image files of
 the cases)."""

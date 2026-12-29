@@ -154,7 +154,7 @@ delta(file)
 		fputs(gpkt.p_line,gpkt.p_gout);
 		fflush(gpkt.p_gout);
 		if (ferror(gpkt.p_gout))
-			perror("d_file");
+			fatal("write error on the d-file");
 	}
 	fclose(gpkt.p_gout);
 	orig = gpkt.p_glnno;
@@ -403,7 +403,8 @@ char ch;
 	sprintf(str,"%c%c",CTLCHAR,ch);
 	putline(pkt,str);
 	for (n = maxser(pkt); n; n--) {
-		if (pkt->p_apply[n].a_reason == reason) {
+		/* a list of the file may name the delta too */
+		if ((pkt->p_apply[n].a_reason & reason) == reason) {
 			sprintf(str," %u",n);
 			putline(pkt,str);
 		}

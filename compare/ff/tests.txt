@@ -23,12 +23,13 @@ step: ff -su /dev/rz
 step: ff -p /mnt /dev/rz
 
 == links
-# man: l: the further names of files with several links. src (format): with s and u the size and the owner of a further name are what stands at
-# address 0. Here the entry /dir/a2 is written over that of /dir/b (block and place found by the name)
+# man: l: the further names of files with several links. With s and u the size and the owner are those of the file (issue #657).
+# Here the entry /dir/a2 is written over that of /dir/b (block and place found by the name)
 -- case
 host: python3 -c "d = bytearray(open('z.img', 'rb').read()); i = d.index(b'\0\6b' + bytes(13)); d[i:i + 16] = b'\0\5a2' + bytes(12); n = 1024 + 64 * 4; d[n + 2:n + 4] = b'\0\2'; open('z.img', 'wb').write(d)"
 step: ff -l /dev/rz
 step: ff /dev/rz
+step: ff -lsu /dev/rz
 
 == inodes
 # man: i: only the files with these i-numbers. src: a number that is not positive is ignored with a message
@@ -79,11 +80,11 @@ step: ff /etc/passwd
 step: ff -z /dev/rz
 
 == pieces
-# src (monikers, saveinod): the list of the selected files is in pieces of 8000; behind the last file of the first one the original reads
-# behind its segment: it dies
+# src (monikers, saveinod): the list of the selected files is in pieces of 8000; all of them are listed (issue #654)
 -- case
 host: python3 $WEGA_HOST/../compare/ff/bigfs.py z.img 8100 3000
 step: ff /dev/rz
+expect: exit 0
 host: rm -f z.img
 
 == limit
@@ -94,7 +95,14 @@ step: ff /dev/rz
 host: rm -f z.img
 
 == large-size
-# src (format): the size is printed as an int; the name of a file is the format of a printf
+# src (format): the size is a long, the name of a file no format of a printf (issue #656)
 -- case
 host: python3 -c "print('h' * 39999)" > fh && for n in long p%d%d q%%; do python3 $WEGA_HOST/tools/wegafs.py put z.img /$n fh 644 3 3 500000000; done
 step: ff -s /dev/rz
+
+== no-device
+# src: no argument
+-- case
+step: ff
+expect: exit 1
+expect: output contains 'Usage'

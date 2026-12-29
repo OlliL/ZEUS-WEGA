@@ -14,12 +14,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | super | 0x0422 | lstblk is a long local, retry stays unused. |
 | tables | 0x0602 | Name guessed. The tables in pieces of a segment by mkseg() (3500, 3500, 8000, 6400 entries). |
-| saveinod | 0x08b6 | A piece that is full is changed before the entry is stored; the number of the piece is a global (name guessed). |
-| readdirs | 0x0e16 | The next piece is taken only after the entry was used (issue #654). |
-| monikers | 0x0fd8 | The next piece is taken only after the entry was used: more than 8000 files end the program (issue #654); a further name is printed without its entry (issue #657). |
-| format | 0x110e | %d for a long, the path as the format (issue #656). |
 | seer | 0x1630 | lseek() is declared long; without it the result is widened from an int. |
-| error | 0x1842 | All arguments int: the halves of the third long are exchanged (issue #655). |
 
 ## Not reached by the corpus
 

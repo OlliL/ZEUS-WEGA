@@ -14,7 +14,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | the options in one argument, the table M of 64 entries (1.7 of ZEUS 3.21). |
 | printit | 0x021e | daddr_t is unsigned long, i a signed long: i / 64 > 65535L is extsl/divl, (daddr_t)i / 64 srll; the product is a statement of its own (inside the condition it takes a second temporary); the message is an array behind blkno (1.7 of ZEUS 3.21). |
-| bread | 0x03d8 | errno behind a printf (issue #616). |
 
 ## Differences from the base
 

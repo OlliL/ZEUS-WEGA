@@ -51,7 +51,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "the temporary copy of the chkfile: tmpname gets the directory of the chkfile (dirname) and is then overwritten by sprintf(tmpname, \"%.8s%d\", ...): the copy is made in the current directory (quirks table). \"cannot access file\" does not count as an error (exit status 0).",
+   "note": "the temporary copy of the chkfile stands in the directory of the chkfile.",
    "symptoms": [
     "S-QUIRK"
    ]

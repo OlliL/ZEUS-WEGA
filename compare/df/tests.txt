@@ -99,14 +99,14 @@ expect: output contains 'bad free block (400)'
 
 == read-error
 # src bread: the block of the next 50 free blocks (s_free[0]) behind the end of the partition md4 (60732 blocks; s_fsize
-# made larger): the read fails (md: EIO), "read error 65000", "count = -1; errno = 25" (issue #616: the isatty of the first printf), exit 0 (the rest of the table not)
+# made larger): the read fails (md: EIO), "read error 65000", "count = -1; errno = 5" (issue #616), exit 0 (the rest of the table not)
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000 && python3 $WEGA_HOST/tools/wegafs.py super z.img s_fsize=70000 s_free.0=65000
 machine: device z image:z.img
 step: df -f /dev/z
 expect: exit 0
 expect: output contains 'read error 65000'
-expect: output contains 'count = -1; errno = 25'
+expect: output contains 'count = -1; errno = 5'
 
 == not-block
 # src printit: an entry of /etc/mnttab whose device is no block device (the raw rmd4): the super block is read from it

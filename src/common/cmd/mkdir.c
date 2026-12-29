@@ -36,6 +36,14 @@ char *d;
 	char pname[128], dname[128];
 	register i, slash = 0;
 
+	i = strlen(d);
+	if(i > sizeof dname - 4) {
+		fprintf(stderr,"mkdir: name too long\n");
+		++Errors;
+		return;
+	}
+	while(--i > 0 && d[i] == '/')
+		d[i] = '\0';	/* d/ is d */
 	pname[0] = '\0';
 	for(i = 0; d[i]; ++i)
 		if(d[i] == '/')
@@ -65,7 +73,7 @@ char *d;
 	strcat(dname, ".");
 	if((link(pname, dname)) < 0) {
 		fprintf(stderr, "mkdir: cannot link %s\n",dname);
-		dname[strlen(dname)] = '\0';
+		dname[strlen(dname)-1] = '\0';	/* name/. */
 		unlink(dname);
 		unlink(d);
 		++Errors;

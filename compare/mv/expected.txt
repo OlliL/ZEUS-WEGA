@@ -123,10 +123,10 @@ file 644 dest/a empty
 == mv-dir-dot
 step 0 mv: exit=2
  -- stderr
- mv: cannot rename .: No such file or directory
+ mv: cannot rename .
 step 1 mv: exit=2
  -- stderr
- mv: cannot rename ..: No such file or directory
+ mv: cannot rename ..
 == mv-dir-exists
 step 0 mv: exit=2
  -- stderr
@@ -173,7 +173,7 @@ file 644 d/sub/f as given
 == mv-dir-trailing-slash
 step 0 mv: exit=2
  -- stderr
- mv: cannot rename d/: No such file or directory
+ mv: cannot rename d/
 d 755 d
 file 644 d/f as given
 == mv-force
@@ -257,6 +257,14 @@ step 0 copy: exit=0
  copy: command must be named cp | mv | ln -- defaults to `cp'
 file 644 a as given
 file 644 b as a given
+== read-error
+host 0: exit=0
+step 1 cp: exit=2
+ -- stderr
+ cp: bad copy to b2: I/O error
+file 644 big
+~\{x*5000}
+\ no newline
 == user-cp-owner
 step 0 cp: exit=0
 step 1 sh: exit=0

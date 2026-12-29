@@ -19,12 +19,12 @@ step: dump 0uf arch /dev/rz
 expect: output contains 'level 0 dump on'
 
 == ddate-twice
-# src (issue #275): the entry of the same file system and level is not replaced, a second one follows it
+# man (u): a date for each file system and level: the entry is replaced, one of 22 bytes
 -- case
 step: dump 0uf arch /dev/rz
 step: dump 0uf arch /dev/rz
 host: wc -c < $Z8K_OVERLAY/etc/ddate
-expect: output contains '44'
+expect: output contains '22'
 
 == incremental
 # man: level 9 behind a level 0: only the file changed since then
@@ -65,8 +65,10 @@ expect: exit 0
 == abort
 # man: a: ends when the dump does not fit on one tape; the length is that of a tape, so it takes one
 -- case
+machine: tape ct0 t.tap
+host: : > t.tap
 host: python3 -c "open('h','wb').write(b'x'*90000)" && python3 $WEGA_HOST/tools/wegafs.py put z.img /more h 644 3 3 500000000
-step: dump 0asf 1 arch /dev/rz
+step: dump 0asf 1 /dev/rct0 /dev/rz
 expect: exit 1
 expect: output contains 'More than one tape needed, dump aborts.'
 
@@ -148,3 +150,46 @@ expect: exit 1
 machine: tape ct0 none.tap
 step: dump 0 /dev/rz
 expect: exit 1
+
+== ddate-others
+# the entry of another file system behind the one replaced stays
+-- case
+step: dump 0uf arch /dev/rz
+step: dump 0uf arch /dev/rmd4
+step: dump 0uf arch /dev/rz
+host: python3 -c "d=open('$Z8K_OVERLAY/etc/ddate','rb').read(); print(len(d), d[:3], d[22:27])"
+expect: output contains "44 b'rz"
+expect: output contains "b'rmd4"
+
+== density
+# src: the density of a tape of 1/2 inch counts in the estimate (issue #648)
+-- case
+machine: tape mt0 t.tap
+host: : > t.tap
+step: /etc/mknod /dev/rmt0 c 3 192
+step: dump 0asdf 1 1600 /dev/rmt0 /dev/rz
+step: dump 0asdf 1 800 /dev/rmt0 /dev/rz
+step: dump 0df 5 /dev/rmt0 /dev/rz
+expect: output contains 'on 2 1 ft.'
+expect: output contains 'on 3 1 ft.'
+
+== bad-blocking
+# src: 1 to 20 blocks for a record (issue #649)
+-- case
+step: dump 0bf 0 arch /dev/rz
+step: dump 0bf 21 arch /dev/rz
+expect: exit 1
+expect: output contains 'blocking factor 21, not 1 to 20'
+
+== new-destination
+# src (chtape): a new name for the next tape, longer than the old one; RETURN then keeps it (issue #650)
+-- case
+machine: tape ct0 t.tap size=6000
+machine: console tty
+host: : > t.tap; : > t2.tap; : > t3.tap
+host: python3 -c "open('h','wb').write(b'x'*17000)" && python3 $WEGA_HOST/tools/wegafs.py put z.img /more h 644 3 3 500000000
+step: dump 0 /dev/rz
+  operator: at 'continue dumping of' insert ct0 t2.tap type '/dev/../dev/../dev/rct0\n'
+  operator: at 'continue dumping of' insert ct0 t3.tap type '\n'
+expect: output contains 'volume 2, continues on /dev/../dev/../dev/rct0'
+expect: output contains 'volume 3, continues on /dev/../dev/../dev/rct0'

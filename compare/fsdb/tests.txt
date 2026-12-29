@@ -437,3 +437,17 @@ operator: at '?' type '10b="abc\n'
 operator: type '1b\n'
 operator: at '1000:' type 'q\n'
 expect: output contains '10b="abc'
+
+== zero-word
+# src fprnt: a word that is 0 at the beginning of a line, alone and as the last of 9 (issue #611)
+-- t.in
+1664.p1o
+1664.p1e
+1664.p9o
+1664.p2o
+q
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: fsdb z.img
+stdin: t.in
+expect: exit 0

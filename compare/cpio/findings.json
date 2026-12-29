@@ -103,7 +103,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the sscanf format has 12 conversions (the last %s) but 11 pointers: the name goes through whatever word follows on the stack (kept, issue #217)",
+   "note": "the fields are taken by their width (field), with zeros or blanks in front; the original: a sscanf with 12 conversions and 11 pointers (issue #217)",
    "symptoms": [
     "S-QUIRK"
    ],

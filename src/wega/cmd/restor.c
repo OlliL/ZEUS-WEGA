@@ -24,8 +24,11 @@
 #define	BIC(i,w)	(MWORD(w,i) &= ~MBIT(i))
 #define	BIT(i,w)	(MWORD(w,i) & MBIT(i))
 
-struct	filsys	sblock;
-
+union {
+	struct	filsys	fs;
+	char	data[BSIZE];	/* it is written as a block */
+} super;
+#define	sblock	super.fs
 int	timeout;
 int	fi;
 ino_t	ino, maxi, curino;
@@ -59,10 +62,13 @@ int	ipos;
 struct xtrlist {
 	ino_t	x_ino;
 	char	x_flags;
+	char	*x_name;
 } xtrlist[MAXXTR];
-
-char	name[12];
-
+int	nfiles;
+int	status = 0;
+int	badfile;		/* a write to the file failed */
+int	hole;			/* the last block of the file is a hole */
+long	fsize;
 char	drblock[BSIZE];
 int	bpt;
 #endif
@@ -95,7 +101,7 @@ main(argc, argv)
 char *argv[];
 {
 	register char *cp;
-	char command;
+	char command = 0;
 	int done();
 
 #ifndef STANDALONE
@@ -108,6 +114,7 @@ char *argv[];
 		case '-':
 			break;
 		case 'f':
+			if (argc < 1) usage();
 			readfrom = *argv++;
 			argc--;
 			break;
@@ -121,11 +128,12 @@ char *argv[];
 			command = *cp;
 			break;
 		default:
-			printf("bad key '%c'%\n", *cp);
+			printf("bad key '%c'\n", *cp);
 			usage(); } }
 
 if (dflag) printf("restor: Version 25.11.87\n");
 
+	if (command == 0 || ((command == 'r' || command == 'R') && argc < 1)) usage();
 	if (command == 'x') {
 		if (signal(SIGINT, done) == SIG_IGN)
 			signal(SIGINT, SIG_IGN);
@@ -141,7 +149,7 @@ if (dflag) printf("restor: Version 25.11.87\n");
 	doit(command, argc, argv);
 	if (command == 'x')
 		unlink(dirfile);
-	exit(0);
+	exit(status);
 #else
 	readfrom = "archiv";
 	doit('r', 1, 0);
@@ -202,30 +210,40 @@ char	*argv[];
 	case 't':
 		if (readhdr(&spcl) == 0) {
 			printf("Not a dump-archiv\n");
-			exit(1); }
+			quit(); }
 		printf("Dump   date: %s", ctime(&spcl.c_date));
 		printf("Dumped from: %s", ctime(&spcl.c_ddate));
 		return;
 	case 'x':
 		if (readhdr(&spcl) == 0) {
 			printf("Not a dump-archiv\n");
-			exit(1); }
+			quit(); }
 		if (checkvol(&spcl, 1) == 0) {
 			printf("Not volume 1 of the dump\n");
-			exit(1); }
+			quit(); }
 		pass1();  /* This sets the various maps on the way by */
 		i = 0;
 		while (i < MAXXTR-1 && argc--) {
 			if ((d = psearch(*argv)) == 0 || BIT(d, dumpmap) == 0) {
 				printf("%s: not on the archiv\n", *argv++);
 				continue; }
+			nfiles++;
+			for (k = 0; k < i && xtrlist[k].x_ino != d; k++) ;
+			if (k < i) {
+				printf("%s is just a link to %s\n", *argv++, xtrlist[k].x_name);
+				continue; }
+			if (**argv == '/')
+				(*argv)++;
 			xtrlist[i].x_ino = d;
 			xtrlist[i].x_flags |= XINUSE;
+			xtrlist[i].x_name = *argv;
 			printf("%s: inode %u\n", *argv, d);
 			argv++;
 			i++; }
+		if (nfiles == 0) quit();
 newvol:
 		bct = NTREC+1;
+		nblock = 0;
 		close(fd);
 getvol:
 		printf("Mount desired archiv volume: Specify volume #: ");
@@ -273,14 +291,23 @@ checkdone:
 			d = spcl.c_inumber;
 			for (k = 0; xtrlist[k].x_flags; k++) {
 				if (d == xtrlist[k].x_ino) {
-					printf("extract file %u\n", xtrlist[k].x_ino);
-					sprintf(name, "%u", xtrlist[k].x_ino);
-					if ((ofile = creat(name, 0666)) < 0) {
-						printf("%s: cannot create file\n", name);
+					printf("extract file %s\n", xtrlist[k].x_name);
+					checkdir(xtrlist[k].x_name);
+					if ((ofile = creat(xtrlist[k].x_name, 0666)) < 0) {
+						printf("%s: cannot create file\n", xtrlist[k].x_name);
+						status = 1;
+						xtrlist[k].x_flags |= XTRACTD;
 						i--;
 						continue; }
-					chown(name, spcl.c_dinode.di_uid, spcl.c_dinode.di_gid);
-					getfile(ino, xtrfile, skip, spcl.c_dinode.di_size);
+					chmod(xtrlist[k].x_name, spcl.c_dinode.di_mode);
+					chown(xtrlist[k].x_name, spcl.c_dinode.di_uid, spcl.c_dinode.di_gid);
+					fsize = spcl.c_dinode.di_size;
+					hole = badfile = 0;
+					getfile(d, xtrfile, skip, fsize);
+					if (hole && fsize > 0) {	/* the file ends with a hole */
+						lseek(ofile, fsize-1, 0);
+						if (write(ofile, "", 1) != 1)
+							status = 1; }
 					i--;
 					xtrlist[k].x_flags |= XTRACTD;
 					close(ofile);
@@ -323,8 +350,8 @@ done:
 #else
 								*argv);
 #endif
-		while (getchar() != '\n');
-		dread((daddr_t)1, (char *)&sblock, sizeof(sblock));
+		waitnl();
+		dread((daddr_t)1, super.data, BSIZE);
 		maxi = (sblock.s_isize-2)*INOPB;
 		if (readhdr(&spcl) == 0) {
 			printf("Missing volume record\n");
@@ -356,6 +383,7 @@ if (dflag > 1) printf("\"doit\('r'\)\" TS_CLRI ruft \"readbits\"\n");
 							continue;
 						itrunc(&tino);
 						clri(&tino);
+						sblock.s_tinode++;
 						putdino(ino, &tino); }
 				dwrite( (daddr_t) 1, (char *) &sblock);
 				goto ragain;
@@ -380,6 +408,8 @@ if (dflag > 1) printf("\"doit\('r'\)\" TS_BITS ruft \"readbits\"\n");
 			dino = spcl.c_dinode;
 			getdino(ino, &tino);
 			curbno = 0;
+			if (tino.di_mode == 0)
+				sblock.s_tinode--;
 			itrunc(&tino);
 			clri(&tino);
 			for (i = 0; i < NADDR; i++)
@@ -431,6 +461,9 @@ finish:
 		ip = &spcl.c_dinode;
 		i = ip->di_mode & IFMT;
 		if (i != IFDIR) goto finish;
+		if (ipos >= MAXINO) {
+			printf("restor: more than %d directories\n", MAXINO);
+			quit(); }
 		inotab[ipos].t_ino = spcl.c_inumber;
 		inotab[ipos++].t_seekpt = seekpt;
 		getfile(spcl.c_inumber, putdir, null, spcl.c_dinode.di_size);
@@ -494,7 +527,7 @@ char *b;
 		for (i = 0; i < NTREC; i++)
 			((struct spcl *)&tbf[i*BSIZE])->c_magic = 0;
 		bct = 0;
-		if (BLOCKS && nblock < BLOCKS)
+		if (BLOCKS == 0 || nblock < BLOCKS)
 		if ((i = read(fd, tbf, NTREC*BSIZE)) < 0) {
 			printf("Archiv read error: inode %u\n", curino);
 			eflag++;
@@ -502,7 +535,8 @@ char *b;
 				clearbuf(&tbf[i*BSIZE]); }
 if ((dflag > 1) && (BLOCKS && nblock < BLOCKS)) printf("Lese Block %d bis %d\n",nblock*NTREC, (nblock+1)*NTREC-1);
 		nblock++;
-		if ((i == 0) || (BLOCKS && nblock > BLOCKS)) {
+		/* a medium with nothing on it is no dump: the block has no magic number */
+		if ((i == 0 && nblock != 1) || (BLOCKS && nblock > BLOCKS)) {
 if (dflag > 1) printf("i = %d, BLOCKS(%d) < nblock(%d)\n",i,BLOCKS,nblock);
 			bct = NTREC + 1;
 			volno++;
@@ -517,7 +551,7 @@ loop:
 			alarm(0);
 			if (BLOCKS) printf("insert disk %d : ",volno);
 			else printf("change archiv %d : ", volno);
-			while (getchar() != '\n') ;
+			waitnl();
 			if ((fd = open(readfrom, 0)) == -1) {
 				printf("Cannot open archiv!\n");
 				goto loop; }
@@ -684,8 +718,8 @@ register char *s1, *s2;
 	register i;
 
 	for (i = 0; i < DIRSIZ; i++)
-		if (*s1++ == *s2)
-			if (*s2++ == 0) return(1);
+		if (*s1++ == *s2) {
+			if (*s2++ == 0) return(1); }
 		else return(0);
 	return(1);
 }
@@ -843,6 +877,7 @@ daddr_t	bn;
 		struct	fblk frees;
 	} fbuf;
 
+	clearbuf(fbuf.data);
 	if(sblock.s_nfree >= NICFREE) {
 		fbuf.df_nfree = sblock.s_nfree;
 		for(i=0;i<NICFREE;i++)
@@ -851,6 +886,7 @@ daddr_t	bn;
 		dwrite(bn, fbuf.data);
 	}
 	sblock.s_free[sblock.s_nfree++] = bn;
+	sblock.s_tfree++;
 }
 
 /*
@@ -881,6 +917,7 @@ balloc()
 		for(i=0;i<NICFREE;i++)
 			sblock.s_free[i] = fbuf.df_free[i];
 	}
+	sblock.s_tfree--;
 	dwrite(bno, zeroes);
 	return(bno);
 }
@@ -1030,7 +1067,11 @@ xtrfile(b, size)
 char	*b;
 long	size;
 {
-	write(ofile, b, (int) size);
+	if (write(ofile, b, (int) size) != (int) size && !badfile) {
+		printf("restor: write error, file not complete\n");
+		badfile = status = 1;
+	}
+	hole = 0;
 }
 
 null() {;}
@@ -1038,6 +1079,7 @@ null() {;}
 skip()
 {
 	lseek(ofile, (long) BSIZE, 1);
+	hole = 1;
 }
 #endif
 
@@ -1121,6 +1163,54 @@ short	*m;
 	while (gethead(&spcl) == 0)
 		;
 }
+
+/* the end of a line from the standard input; without one restor ends */
+waitnl()
+{
+	register c;
+
+	while ((c = getchar()) != '\n')
+		if (c == EOF) {
+			printf("\nrestor: no answer\n");
+			quit(); }
+}
+
+quit()
+{
+#ifndef STANDALONE
+	unlink(dirfile);
+#endif
+	exit(1);
+}
+
+#ifndef STANDALONE
+/*
+ * the directories of a name, from tar
+ */
+checkdir(name)
+register char *name;
+{
+	register char *cp;
+	int i;
+
+	for (cp = name; *cp; cp++) {
+		if (*cp == '/') {
+			*cp = '\0';
+			if (access(name, 01) < 0) {
+				if (fork() == 0) {
+					execl("/bin/mkdir", "mkdir", name, 0);
+					execl("/usr/bin/mkdir", "mkdir", name, 0);
+					fprintf(stderr, "restor: cannot find mkdir!\n");
+					done(0);
+				}
+				while (wait(&i) >= 0);
+				chown(name, spcl.c_dinode.di_uid, spcl.c_dinode.di_gid);
+			}
+			*cp = '/';
+		}
+	}
+}
+#endif
 
 done()
 {

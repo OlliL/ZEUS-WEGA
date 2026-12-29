@@ -14,7 +14,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | nrec and ntapes: (esize + (ntrec-1)) / ntrec, the variable in front (5 forms by script). |
 | flusht | 0x0d54 | An unused int behind place (a word of the frame nothing uses). |
-| putitime | 0x10f6 | The entry found is counted before the compare: a second entry in /etc/ddate (issue #275); the bytes behind the name (issue #550). |
 
 ## Not reached by the corpus
 

@@ -21,6 +21,24 @@ step 0 date: exit=0
 == set
 step 0 date: exit=2
  date: no permission
+== set-2026
+step 0 date: exit=0
+ Tue Dec 29 10:15:00 GMT 2026
+step 1 date: exit=0
+ 26 12/29/26
+step 2 date: exit=0
+ Mon Jan 19 03:14:00 GMT 2037
+step 3 date: exit=2
+ date: bad conversion
+step 4 date: exit=2
+ date: bad conversion
+--- the tree (layer) ---
+file 664 /usr/adm/wtmp
+ 000000  7c00 0000 0000 0000 0000 0000 0000 0000  |...............
+ 000010  2417 e23d 7b00 0000 0000 0000 0000 0000  $..={...........
+ 000020  0000 0000 6b33 8824 7c00 0000 0000 0000  ....k3.$|.......
+ 000030  0000 0000 0000 0000 6b33 8824 7b00 0000  ........k3.${...
+ 000040  0000 0000 0000 0000 0000 0000 7e1e cc78  ............~..x
 == set-bad
 step 0 date: exit=2
  date: bad conversion
@@ -33,9 +51,12 @@ step 0 date: exit=2
 == u
 step 0 date: exit=0
  Fri Mar 10 14:57:01 GMT 1989
-== u-format
-step 0 date: exit=2
- date: bad conversion
+== u-format (wega)
+step 0 date: exit=0
+ 09
+== u-format (zeus)
+step 0 date: exit=0
+ 06
 == usage
 step 0 date: exit=2
  Usage: date [-u] [mmddhhmm[yy]] [+format]

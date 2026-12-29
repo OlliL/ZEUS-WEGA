@@ -30,8 +30,11 @@ extern int	errno;
 extern int	deverr;		/* the error of the device: 6, the end of the tape */
 
 struct	stat	stbuf;
-struct	filsys	sblock;
-
+union {
+	struct	filsys	fs;
+	char	data[BSIZE];	/* it is written as a block */
+} super;
+#define	sblock	super.fs
 int	fi;
 ino_t	ino, maxi, curino;
 
@@ -55,6 +58,11 @@ struct {
 	daddr_t	t_seekpt;
 } inotab[MAXINO];
 char	reply[30];
+char	line[NFILES];		/* an answer to w */
+int	status = 0;
+int	badfile;		/* a write to the file failed */
+int	hole;			/* the last block of the file is a hole */
+long	fsize;
 int	ipos;
 int	lflag;
 int	vflag;
@@ -108,12 +116,13 @@ char	*index();
 char	*mktemp();
 long	lseek();
 daddr_t	dtell();
-
+long	blocks(), indcnt();
+char	*strcpy();
 main(argc, argv)
 char *argv[];
 {
 	register char *cp;
-	char command;
+	char command = 0;
 	int done();
 
 	if (stat(tapename, &stbuf) == -1)
@@ -130,6 +139,8 @@ usage:
 		case '-':
 			break;
 		case 'd':
+			if (argc < 1)
+				goto usage;
 			filenr = atoi(*argv++);
 			if (filenr < 1) {
 				printf("Can't restor from #%d filesystem on the tape!\n", filenr);
@@ -138,14 +149,16 @@ usage:
 			argc--;
 			break;
 		case 'f':
+			if (argc < 1)
+				goto usage;
 			magtape = *argv++;
 			argc--;
 			break;
+		case 'l':
+			lflag++;
 		case 'r':
 		case 'R':
 		case 't':
-		case 'l':
-			lflag++;
 		case 'x':
 			command = *cp;
 			break;
@@ -160,6 +173,9 @@ usage:
 			goto usage;
 		}
 	}
+	if (command == 0 || ((command == 'r' || command == 'R') && argc < 1))
+		goto usage;
+
 	if (vflag && lflag == 0)
 		printf("restor: -l key not specified, verbose option ignored.\n");
 	if (command == 'x' || command == 'l') {
@@ -181,7 +197,7 @@ usage:
 	doit(command, argc, argv);
 	if (command == 'x' || command == 'l')
 		unlink(dirfile);
-	exit(0);
+	exit(status);
 }
 
 doit(command, argc, argv)
@@ -223,20 +239,14 @@ header:
 		if (command == 't')
 			return;
 		if (checkvol(&spcl, 1) == 0) {
-			int n;
-			char buf[2];
-
 			flsht();
 			close(mt);
 			printf("Please insert volume 1 and hit RETURN.\n");
-			if ((n = read(0, buf, 2)) <= 0) {
-				perror(prog);
-				exit(1);
-			}
+			getans(reply, sizeof(reply));
 			if ((mt = open(magtape, 0)) == -1) {
 				perror(prog);
 				printf("Restor aborts, resubmit.\n");
-				exit(1);
+				quit();
 			}
 			skipdump();
 			command = 'l';
@@ -308,7 +318,7 @@ newvol:
 		flsht();
 		close(mt);
 		if (nfiles == 0)
-			exit(1);
+			quit();
 		if (asked == 0) {
 			printf("\nMount desired volume that contains file or \n");
 			printf("the last volume if you aren't sure.\n\n");
@@ -316,14 +326,8 @@ newvol:
 		} else
 			printf("\nFile not found on this tape; please mount another.\n\n");
 		printf("Enter volume number (default 1) and hit RETURN when ready to continue: ");
-		if (read(0, reply, sizeof(reply)) <= 0) {
-			perror(prog);
-			exit(1);
-		}
-		for (i = 0; reply[i] != '\n'; i++)
-			;
-		reply[i] = '\0';
-		if (i == 0)
+		getans(reply, sizeof(reply));
+		if (reply[0] == '\0')
 			volno = 1;
 		else
 			volno = atoi(reply);
@@ -392,12 +396,21 @@ checkdone:
 					checkdir(np);
 					if ((ofile = creat(np, 0666)) < 0) {
 						printf("%s: cannot create file\n", np);
+						status = 1;
+						xtrlist[k].x_flags |= XTRACTD;
 						i--;
 						continue;
 					}
 					chmod(np, spcl.c_dinode.di_mode);
 					chown(np, spcl.c_dinode.di_uid, spcl.c_dinode.di_gid);
-					getfile(ino, xtrfile, skip, spcl.c_dinode.di_size);
+					fsize = spcl.c_dinode.di_size;
+					hole = badfile = 0;
+					getfile(d, xtrfile, skip, fsize);
+					if (hole && fsize > 0) {	/* the file ends with a hole */
+						lseek(ofile, fsize-1, 0);
+						if (write(ofile, "", 1) != 1)
+							status = 1;
+					}
 					i--;
 					xtrlist[k].x_flags |= XTRACTD;
 					close(ofile);
@@ -417,18 +430,14 @@ done:
 		}
 		if (command == 'R') {
 			printf("Enter starting volume number: ");
-			if (gets(tbf) == NULL) {
-				volno = 1;
-				printf("\n");
-			}
-			else
-				volno = atoi(tbf);
+			getans(tbf, 20);
+			volno = atoi(tbf);
 		}
 		else
 			volno = 1;
 		printf("Last chance before scribbling on %s. ", *argv);
-		while (getchar() != '\n');
-		dread((daddr_t)1, (char *)&sblock, sizeof(sblock));
+		getans(tbf, 20);
+		dread((daddr_t)1, super.data, BSIZE);
 		maxi = (sblock.s_isize-2)*INOPB;
 		if (readhdr(&spcl) == 0) {
 			printf("Missing volume record\n");
@@ -522,7 +531,7 @@ skipdump()
 		if (ret < 1) {
 			perror(prog);
 			printf("There aren't %d filesystems on this tape!\n", filenr);
-			exit(1);
+			quit();
 		}
 	}
 }
@@ -630,7 +639,7 @@ finish:
 				lseek(mt, 0L, 0);
 			else if ((ret = ioctl(mt, CTIOFR, 1)) < 1) {
 				perror("ioctl");
-				exit(1);
+				quit();
 			}
 			return;
 		}
@@ -638,6 +647,10 @@ finish:
 		i = ip->di_mode & IFMT;
 		if (i != IFDIR) {
 			goto finish;
+		}
+		if (ipos >= MAXINO) {
+			printf("restor: more than %d directories\n", MAXINO);
+			quit();
 		}
 		inotab[ipos].t_ino = spcl.c_inumber;
 		inotab[ipos++].t_seekpt = seekpt;
@@ -707,8 +720,7 @@ char *b;
 {
 	register i;
 	struct spcl tmpbuf;
-	char *cp;
-
+	static char newsrc[sizeof(reply)];
 	if (bct >= ntrec) {
 		for (i = 0; i < ntrec; i++)
 			((struct spcl *)&tbf[i*BSIZE])->c_magic = 0;
@@ -728,11 +740,9 @@ loop:
 			close(mt);
 			printf("Mount volume %d on %s or enter new source.\n", volno, magtape);
 			printf("Hit RETURN to continue restor.\n");
-			read(0, reply, sizeof(reply));
-			cp = index(reply, '\n');
-			*cp = '\0';
+			getans(reply, sizeof(reply));
 			if (reply[0])
-				strcpy(magtape, reply);
+				magtape = strcpy(newsrc, reply);
 			if ((mt = open(magtape, 0)) == -1) {
 				printf("Cannot open tape!\n");
 				goto loop;
@@ -1083,6 +1093,7 @@ daddr_t	bn;
 		struct	fblk frees;
 	} fbuf;
 
+	clearbuf(fbuf.data);
 	if(sblock.s_nfree >= NICFREE) {
 		fbuf.frees.df_nfree = sblock.s_nfree;
 		for(i=0;i<NICFREE;i++)
@@ -1280,7 +1291,11 @@ xtrfile(b, size)
 char	*b;
 long	size;
 {
-	write(ofile, b, (int) size);
+	if (write(ofile, b, (int) size) != (int) size && !badfile) {
+		printf("restor: write error, file not complete\n");
+		badfile = status = 1;
+	}
+	hole = 0;
 }
 
 null() {;}
@@ -1288,9 +1303,8 @@ null() {;}
 skip()
 {
 	lseek(ofile, (long) BSIZE, 1);
+	hole = 1;
 }
-
-
 rstrfile(b, s)
 char *b;
 long s;
@@ -1367,6 +1381,33 @@ short	*m;
 	}
 	while (gethead(&spcl) == 0)
 		;
+}
+
+/* an answer from the standard input; without one restor ends */
+getans(s, n)
+char *s;
+{
+	register i;
+	char c;
+
+	i = 0;
+	for (;;) {
+		if (read(0, &c, 1) <= 0) {
+			printf("\nrestor: no answer\n");
+			quit();
+		}
+		if (c == '\n')
+			break;
+		if (i < n-1)
+			s[i++] = c;
+	}
+	s[i] = '\0';
+}
+
+quit()
+{
+	unlink(dirfile);
+	exit(1);
 }
 
 done()
@@ -1460,43 +1501,30 @@ register char *name;
 	}
 }
 
+/* the answer to w: 0 for no; a name behind the yes goes into newname */
 checkw(c, name)
 char *name;
 {
-	char ch;
-	int i;
+	register char *cp;
 
-again:
-	if (wflag) {
+	newname[0] = '\0';
+	if (wflag == 0)
+		return(1);
+	for (;;) {
 		printf("%c ", c);
 		printf("%s: ", name);
-		ch = getchar();
-		if (ch == 'y' || ch == 'Y') {
-			ch = getchar();
-			while (isalnum(ch))
-				ch = getchar();
-			if (ch != '\n') {
-				if (!isspace(ch)) {
-					printf("usage: 'n' or 'y' [filename]\n");
-					while ((ch = getchar()) != '\n')
-						;
-					goto again;
-				}
-				while ((ch = getchar()) == ' ')
-					;
-				newname[0] = ch;
-				for (i = 1; i < NFILES; i++) {
-					if ((ch = getchar()) == '\n')
-						break;
-					newname[i] = ch;
-				}
-			}
-		} else {
-			while (getchar() != '\n')
-				;
+		getans(line, sizeof(line));
+		if (line[0] != 'y' && line[0] != 'Y')
 			return(0);
-		}
+		for (cp = line; isalnum(*cp); cp++)
+			;
+		if (*cp == '\0' || isspace(*cp))
+			break;
+		printf("usage: 'n' or 'y' [filename]\n");
 	}
+	while (isspace(*cp))
+		cp++;
+	strcpy(newname, cp);
 	return(1);
 }
 
@@ -1535,9 +1563,7 @@ struct filsys *sp;
 		used++;
 		for (j = 0; j < INOPB; j++, ip++) {
 			if (ip->di_nlink) {
-				used += (ip->di_size + BSIZE-1) / BSIZE;
-				if (ip->di_size > (long)(NADDR-3)*BSIZE)
-					indblks(ip, &used, fd);
+				used += blocks(ip, fd);
 				nino++;
 			}
 		}
@@ -1548,41 +1574,40 @@ struct filsys *sp;
 	sp->s_tinode = (sp->s_isize-2)*INOPB - nino;
 }
 
-/* the indirect blocks of an inode */
-indblks(ip, used, fd)
+/* the blocks of an inode, holes left out */
+long
+blocks(ip, fd)
 struct dinode *ip;
-long *used;
 {
-	char *cp;
-	daddr_t bn;
+	daddr_t addr[NADDR];
+	long n;
+	int i;
 
-	cp = &ip->di_addr[3*(NADDR-3)];
-	l3tol(&bn, cp, 1);
-	if (bn)
-		indcnt(bn, 1, used, fd);
-	cp += 3;
-	l3tol(&bn, cp, 1, used);
-	if (bn)
-		indcnt(bn, 2, used, fd);
-	cp += 3;
-	l3tol(&bn, cp, 1);
-	if (bn)
-		indcnt(bn, 3, used, fd);
+	i = ip->di_mode & IFMT;
+	if (i != IFREG && i != IFDIR)
+		return(0L);
+	l3tol(addr, ip->di_addr, NADDR);
+	n = 0;
+	for (i = 0; i < NADDR; i++)
+		if (addr[i])
+			n += i < NADDR-3 ? 1L : indcnt(addr[i], i-(NADDR-3), fd);
+	return(n);
 }
 
-indcnt(bn, level, used, fd)
+/* an indirect block and the blocks below it */
+long
+indcnt(bn, level, fd)
 daddr_t bn;
-long *used;
 {
 	daddr_t indir[NINDIR];
-	int n, i;
+	long n;
+	int i;
 
-	n = 0;
 	lseek(fd, bn*BSIZE, 0);
 	read(fd, (char *)indir, BSIZE);
-	(*used)++;
-	if (level != 1)
-		for (i = 0; i < NINDIR; i++)
-			if (indir[i])
-				indcnt(indir[i], level-1, used, fd);
+	n = 1;
+	for (i = 0; i < NINDIR; i++)
+		if (indir[i])
+			n += level ? indcnt(indir[i], level-1, fd) : 1L;
+	return(n);
 }

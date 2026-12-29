@@ -1,8 +1,7 @@
 # The cases of the corpus of dosls (compare/dosls/corpus.py); the format: host/recon/casefile.py. Every case starts with a
 # floppy in drive 1 formatted by the original dosformat (host/recon/dospre.py) and the guest clock at 600000000 (1989).
 # The files on the disk are put there by the original doscp and dosmkdir (their time: the doscp time of a WEGA file; the
-# guest zone is EST, so 1990-12-31 23:59:58 UTC is 18:59:58 and shows as 18:58 (the 2045 in putdir of doscp, dosmkdir; the
-# listing prints what stands in the entry). Where an expectation comes from: man = /usr/man/man1/dos.1, src = dosls.c.
+# guest zone is EST, so 1990-12-31 23:59:58 UTC is 18:59:58 and shows as 18:59 (issue #251). Where an expectation comes from: man = /usr/man/man1/dos.1, src = dosls.c.
 
 == empty
 # src: the root directory of an empty disk: the header (a blank line, device:/) and no entry
@@ -19,7 +18,7 @@ step: /usr/bin/doscp f1 f2 /dev/rfd1:
 step: /usr/bin/dosmkdir /dev/rfd1:sub
 step: dosls /dev/rfd1:
 expect: exit 0
-expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             5 12 31 18:58 F1          \n-rw-rw-rw- 1 dcp             5 12 31 18:58 F2          \ndrw-rw-rw- 1 dcp             0  1  5  5:39 SUB         \n'
+expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             5 12 31 18:59 F1          \n-rw-rw-rw- 1 dcp             5 12 31 18:59 F2          \ndrw-rw-rw- 1 dcp             0  1  5  5:40 SUB         \n'
 
 == lower
 # man: names in the DCP path are converted to upper case: dosls /dev/rfd1:Sub = SUB; the header shows the name as given
@@ -28,7 +27,7 @@ host: echo one > f1 && touch -d '1989-03-05 08:07:06 UTC' f1
 step: /usr/bin/dosmkdir /dev/rfd1:sub
 step: /usr/bin/doscp f1 /dev/rfd1:sub
 step: dosls /dev/rfd1:Sub
-expect: output is '\n/dev/rfd1:/SUB\ndrw-rw-rw- 1 dcp             0  1  5  5:39 .           \ndrw-rw-rw- 1 dcp             0  1  5  5:39 ..          \n-rw-rw-rw- 1 dcp             5  3  5  3: 6 F1          \n'
+expect: output is '\n/dev/rfd1:/SUB\ndrw-rw-rw- 1 dcp             0  1  5  5:40 .           \ndrw-rw-rw- 1 dcp             0  1  5  5:40 ..          \n-rw-rw-rw- 1 dcp             5  3  5  3: 7 F1          \n'
 
 == file
 # man: dosls on a file prints that file's line only, without the header
@@ -36,7 +35,7 @@ expect: output is '\n/dev/rfd1:/SUB\ndrw-rw-rw- 1 dcp             0  1  5  5:39 
 host: echo one > f1 && echo two > f2 && touch -d '1989-03-05 08:07:06 UTC' f1 f2
 step: /usr/bin/doscp f1 f2 /dev/rfd1:
 step: dosls /dev/rfd1:f2
-expect: output is '-rw-rw-rw- 1 dcp             5  3  5  3: 6 F2          \n'
+expect: output is '-rw-rw-rw- 1 dcp             5  3  5  3: 7 F2          \n'
 
 == extension
 # src: the name is printed as 8 characters, a blank, 3 characters of the extension
@@ -44,7 +43,7 @@ expect: output is '-rw-rw-rw- 1 dcp             5  3  5  3: 6 F2          \n'
 host: echo x > abcdefgh.xyz && echo y > a.b && touch -d '1989-03-05 08:07:06 UTC' abcdefgh.xyz a.b
 step: /usr/bin/doscp abcdefgh.xyz a.b /dev/rfd1:
 step: dosls /dev/rfd1:
-expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             3  3  5  3: 6 ABCDEFGH XYZ\n-rw-rw-rw- 1 dcp             3  3  5  3: 6 A        B  \n'
+expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             3  3  5  3: 7 ABCDEFGH XYZ\n-rw-rw-rw- 1 dcp             3  3  5  3: 7 A        B  \n'
 
 == attrs
 # src: the read-only attribute gives r--r--r--; a hidden or system file is listed as an ordinary one; a volume label entry
@@ -54,7 +53,7 @@ host: echo one > f1 && echo two > f2 && echo three > f3 && echo four > f4 && tou
 step: /usr/bin/doscp f1 f2 f3 f4 /dev/rfd1:
 host: for a in f1:01 f2:02 f3:04; do python3 $WEGA_HOST/tools/dcpimg.py attr d1 ${a%:*} ${a#*:}; done; python3 $WEGA_HOST/tools/dcpimg.py label d1 MYDISK
 step: dosls /dev/rfd1:
-expect: output is '\n/dev/rfd1:/\n-r--r--r-- 1 dcp             5 12 31 18:58 F1          \n-rw-rw-rw- 1 dcp             5 12 31 18:58 F2          \n-rw-rw-rw- 1 dcp             7 12 31 18:58 F3          \n-rw-rw-rw- 1 dcp             6 12 31 18:58 F4          \n-rw-rw-rw- 1 dcp             0  0  0  0: 0 MYDISK      \n'
+expect: output is '\n/dev/rfd1:/\n-r--r--r-- 1 dcp             5 12 31 18:59 F1          \n-rw-rw-rw- 1 dcp             5 12 31 18:59 F2          \n-rw-rw-rw- 1 dcp             7 12 31 18:59 F3          \n-rw-rw-rw- 1 dcp             6 12 31 18:59 F4          \n-rw-rw-rw- 1 dcp             0  0  0  0: 0 MYDISK      \n'
 
 == deleted
 # src: a deleted entry (first byte E5) is not listed, the next one is
@@ -63,7 +62,7 @@ host: echo one > f1 && echo two > f2 && echo three > f3 && touch -d '1989-03-05 
 step: /usr/bin/doscp f1 f2 f3 /dev/rfd1:
 step: /usr/bin/dosrm /dev/rfd1:f2
 step: dosls /dev/rfd1:
-expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             5  3  5  3: 6 F1          \n-rw-rw-rw- 1 dcp             7  3  5  3: 6 F3          \n'
+expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             5  3  5  3: 7 F1          \n-rw-rw-rw- 1 dcp             7  3  5  3: 7 F3          \n'
 
 == deleted-first
 # src: the first entry deleted: listing goes on after it (the end of the directory is a first byte 0, not E5)
@@ -72,7 +71,7 @@ host: echo one > f1 && echo two > f2 && touch -d '1989-03-05 08:07:06 UTC' f1 f2
 step: /usr/bin/doscp f1 f2 /dev/rfd1:
 step: /usr/bin/dosrm /dev/rfd1:f1
 step: dosls /dev/rfd1:
-expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             5  3  5  3: 6 F2          \n'
+expect: output is '\n/dev/rfd1:/\n-rw-rw-rw- 1 dcp             5  3  5  3: 7 F2          \n'
 
 == nested
 # man: the names in a DCP path are separated by /; the directory of a directory
@@ -84,7 +83,7 @@ step: dosls /dev/rfd1:a/b
 step: dosls /dev/rfd1:/a/b/f1
 step: dosls /dev/rfd1:a
 expect: output contains '/dev/rfd1:/A/B'
-expect: output contains '-rw-rw-rw- 1 dcp             5  3  5  3: 6 F1          '
+expect: output contains '-rw-rw-rw- 1 dcp             5  3  5  3: 7 F1          '
 expect: output contains '/dev/rfd1:/A'
 
 == slash
@@ -94,18 +93,17 @@ host: echo one > f1 && touch -d '1989-03-05 08:07:06 UTC' f1
 step: /usr/bin/dosmkdir /dev/rfd1:d
 step: /usr/bin/doscp f1 /dev/rfd1:d
 step: dosls /dev/rfd1:/d/
-expect: output is '\n/dev/rfd1:/D/\ndrw-rw-rw- 1 dcp             0  1  5  5:39 .           \ndrw-rw-rw- 1 dcp             0  1  5  5:39 ..          \n-rw-rw-rw- 1 dcp             5  3  5  3: 6 F1          \n'
+expect: output is '\n/dev/rfd1:/D/\ndrw-rw-rw- 1 dcp             0  1  5  5:40 .           \ndrw-rw-rw- 1 dcp             0  1  5  5:40 ..          \n-rw-rw-rw- 1 dcp             5  3  5  3: 7 F1          \n'
 
 == dotdot
-# src (a quirk, KNOWLEDGE.md): the entry looked for is d/.. : dosopn's name compare treats the second component (an empty
-# name, the extension '.') as matching the first entry '.', which is the directory d itself: d/.. lists d
+# d/.. is the directory above d, here the root (issue #250)
 -- case
 host: echo one > f1 && touch -d '1989-03-05 08:07:06 UTC' f1
 step: /usr/bin/dosmkdir /dev/rfd1:d
 step: /usr/bin/doscp f1 /dev/rfd1:d
 step: dosls /dev/rfd1:d/..
 expect: output contains '/dev/rfd1:/D/..'
-expect: output contains 'F1  '
+expect: output contains ' D  '
 
 == several
 # man: dosls dir ...: one listing after the other, in the order of the arguments
@@ -114,7 +112,7 @@ host: echo one > f1 && touch -d '1989-03-05 08:07:06 UTC' f1
 step: /usr/bin/dosmkdir /dev/rfd1:d
 step: /usr/bin/doscp f1 /dev/rfd1:d
 step: dosls /dev/rfd1:d /dev/rfd1: /dev/rfd1:d/f1
-expect: output is '\n/dev/rfd1:/D\ndrw-rw-rw- 1 dcp             0  1  5  5:39 .           \ndrw-rw-rw- 1 dcp             0  1  5  5:39 ..          \n-rw-rw-rw- 1 dcp             5  3  5  3: 6 F1          \n\n/dev/rfd1:/\ndrw-rw-rw- 1 dcp             0  1  5  5:39 D           \n-rw-rw-rw- 1 dcp             5  3  5  3: 6 F1          \n'
+expect: output is '\n/dev/rfd1:/D\ndrw-rw-rw- 1 dcp             0  1  5  5:40 .           \ndrw-rw-rw- 1 dcp             0  1  5  5:40 ..          \n-rw-rw-rw- 1 dcp             5  3  5  3: 7 F1          \n\n/dev/rfd1:/\ndrw-rw-rw- 1 dcp             0  1  5  5:40 D           \n-rw-rw-rw- 1 dcp             5  3  5  3: 7 F1          \n'
 
 == two-clusters
 # src: a directory of two clusters (32 entries of 32 bytes per cluster of 1024 bytes; . and .. and 34 files): the loop over
@@ -140,7 +138,7 @@ step: dosls B:
 step: dosls b:f1
 step: dosls b:/f1
 expect: output contains '/dev/fd196ds9:/'
-expect: output contains '-rw-rw-rw- 1 dcp             5  3  5  3: 6 F1          '
+expect: output contains '-rw-rw-rw- 1 dcp             5  3  5  3: 7 F1          '
 
 == drive-undefined
 # src: a letter that the file does not define: message, exit status 2, and the other arguments are still done
@@ -243,3 +241,13 @@ expect: exit 2
 expect: output contains 'NONEX nicht gefunden'
 expect: output contains ' F1  '
 expect: output contains 'Fehler in /dev/rfd2'
+
+== hidden-directory
+# a directory with the attribute hidden or system is one
+-- case
+host: echo a > a && touch -d '1989-03-05 08:07:06 UTC' a
+step: /usr/bin/dosmkdir /dev/rfd1:d
+step: /usr/bin/doscp a /dev/rfd1:d
+host: python3 $WEGA_HOST/tools/dcpimg.py attr d1 D 12
+step: dosls /dev/rfd1:d /dev/rfd1:
+expect: output contains ' A '

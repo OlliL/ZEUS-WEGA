@@ -102,8 +102,8 @@ host: printf 'one\nTWO\nthree\n' > a
 step: /usr/bin/delta -y"second" s.a
 step: /usr/bin/prs -d":BD:" s.a
 step: /bin/sh -c 'PATH=/bin:/usr/bin; export PATH; prs -r1.1 -d:GB: s.a'
-# execvp of the libc gets the index of libPW: PATH is not searched (issue #619)
-expect: output contains "cannot execute 'get'"
+# get is found by PATH (issue #619)
+expect: exit 0
 
 == nonexistent
 # src: a SID that does not exist
@@ -2151,3 +2151,24 @@ one
 machine: fail prs fork 1
 step: /usr/bin/admin -n -ia s.a
 step: /usr/bin/prs "-d:GB:" s.a
+
+== end-not-open
+# src remq: an end line whose number is not open: a message (issue #448)
+-- s.a
+\001h00000
+\001s 00001/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c x
+\001e
+\001u
+\001U
+\001t
+\001T
+\001I 1
+one
+\001E 1
+\001E 1
+-- case
+step: prs -d:BD:x:GB: s.a
+step: /usr/bin/get -p s.a
+expect: output contains 'format error'

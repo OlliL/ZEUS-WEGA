@@ -89,7 +89,7 @@ expect: output contains 'mv: directory d2 exists'
 expect: exit 2
 
 == mv-dir-dot
-# src (mvdir): . and .. cannot be renamed; perror adds the message of the last error (the failed stat of the target)
+# src (mvdir): . and .. cannot be renamed
 -- case
 step: mv . x
 step: mv .. y
@@ -524,3 +524,12 @@ host: chmod 755 d; ls d
 expect: output contains 'b'
 expect: exit 0
 
+== read-error
+# src (copy): a block that cannot be read: no short copy, and mv to another file system keeps the source (issue #495)
+-- case
+host: python3 -c "open('big','w').write('x'*5000)"
+machine: bad big 3
+step: cp big b2
+expect: exit 2
+expect: output contains 'bad copy'
+expect: missing b2

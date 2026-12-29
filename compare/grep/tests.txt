@@ -314,3 +314,13 @@ step: grep '\(a\)\2' t.in
 step: grep '\(\(\(\(\(\(\(\(\(\(a\)\)\)\)\)\)\)\)\)\)' t.in
 step: grep '[a-' t.in
 step: grep '*a' t.in
+
+== read-error
+# src: a block that cannot be read (issue #495)
+-- case
+host: python3 -c "open('big','w').write('apple\n'*400)"
+machine: bad big 2
+step: grep -c pear big
+step: grep -c -s apple big
+expect: exit 2
+expect: output contains 'read error on big'

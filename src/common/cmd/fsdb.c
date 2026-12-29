@@ -1083,7 +1083,7 @@ fprnt(style,count)
 				/*  this code deletes lines of zeros  */
 				tptr = iptr;
 				k = count -1;	/* always print last line */
-				for(j = i; k--; j++)
+				for(j = i; k > 0; k--, j++)
 				if(*tptr++ != 0) break;
 				if(j > (i + 7)) {
 					j = (j - i) >> 3;

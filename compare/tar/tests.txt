@@ -14,7 +14,7 @@ two
 -- case
 step: tar cf a.tar f1 f2
 step: tar tf a.tar
-expect: output is 'f1\nf2\n-- stderr\ntar: blocksize = 6\n'
+expect: output is 'f1\nf2\n'
 
 == c-verbose
 # man: v prints every name with the function letter; src: "a NAME N blocks" on the standard error
@@ -59,7 +59,7 @@ expect: output contains '1988'
 -- case
 step: tar cf a.tar f1 f2 f3
 step: tar tf a.tar f2
-expect: output is 'f1\nf2\nf3\n-- stderr\ntar: blocksize = 5\n'
+expect: output is 'f1\nf2\nf3\n'
 
 == x-all
 # man: x reads every file of the archive, with its mode and its time of change (src: utime)
@@ -141,7 +141,7 @@ expect: file f1 contains second
 step: tar cf a.tar f1
 step: tar rf a.tar f2
 step: tar tf a.tar
-expect: output is 'f1\nf2\n-- stderr\ntar: blocksize = 4\n'
+expect: output is 'f1\nf2\n'
 
 == u-update
 # man: u adds a file that is not in the archive or is newer than its copy there; src: the list of the archive in
@@ -153,7 +153,7 @@ step: tar cf a.tar f1 f2
 host: echo new > f2 && touch -d '1988-04-01 00:00:00 UTC' f2 && echo f3 > f3 && touch -d '1988-04-01 00:00:00 UTC' f3
 step: tar uvf a.tar f1 f2 f3
 step: tar tf a.tar
-expect: output is 'f1\nf2\nf2\nf3\n-- stderr\ntar: blocksize = 8\n'
+expect: output is 'f1\nf2\nf2\nf3\n'
 
 == links
 # src: a file with more than one link is archived once, the other names as links ("linked to"); x makes the link again
@@ -241,7 +241,7 @@ host: mkdir -p $Z8K_OVERLAY/etc && cp $CORPUS_OBJECTS/etc/group $Z8K_OVERLAY/etc
 host: touch -d '1988-03-04 05:06:07 UTC' $Z8K_OVERLAY/etc/group
 step: tar cf a.tar /etc/group
 step: tar tf a.tar
-expect: output is '/etc/group\n-- stderr\ntar: blocksize = 4\n'
+expect: output is '/etc/group\n'
 
 # ---- what the source has besides (src) ---------------------------------------------------------------------------
 
@@ -297,14 +297,14 @@ expect: output contains 'Invalid blocksize (Max 20)'
 
 == small-archive
 # src (readarchiv): the first read of an archive asks for 20 blocks; a shorter archive is taken as blocked with the
-# number of blocks it has: "tar: blocksize = 4" for one small file (header, data, the empty block, and the last record
+# number of blocks it has: "f1" for one small file (header, data, the empty block, and the last record
 # written once more by dorep: write(fd, tbuf, ...) after putempty)
 -- f1
 one
 -- case
 step: tar cf a.tar f1
 step: tar tf a.tar
-expect: output contains 'tar: blocksize = 4'
+expect: output contains 'f1'
 
 == checksum-error
 # src (gethead): a header whose checksum does not match: the message and the question to go on; n stops (exit 2), y
@@ -400,9 +400,9 @@ host: mkfifo p
 step: tar cvf a.tar f1 p f2
 signal: INT after 2
 step: tar tf a.tar
-expect: output contains 'step 2 tar: exit=0'
+expect: output contains 'step 2 tar: exit=1'
 expect: output contains 'tar: p: cannot open file'
-expect: output is 'f1\n-- stderr\ntar: blocksize = 4\n'
+expect: output is 'f1\n'
 
 == signal-hup-quit
 # src: HUP and QUIT act as INT
@@ -418,13 +418,12 @@ step: tar tf a.tar
 step: tar cf b.tar f1 p f2
 signal: QUIT after 2
 step: tar tf b.tar
-expect: output contains 'step 2 tar: exit=0'
-expect: output contains 'step 4 tar: exit=0'
-expect: output is 'f1\n-- stderr\ntar: blocksize = 4\n'
+expect: output contains 'step 2 tar: exit=1'
+expect: output contains 'step 4 tar: exit=1'
+expect: output is 'f1\n'
 
 == signal-term
-# src: TERM is not caught: tar dies by it; the archive stays as far as it was written (1024 bytes), without its end
-# (tar t on it does not end: not a step)
+# TERM ends tar as HUP, INT, QUIT do: the archive has its end (issue #241), the exit status is 1
 -- f1
 one
 -- f2
@@ -434,8 +433,8 @@ host: mkfifo p
 step: tar cf a.tar f1 p f2
 signal: TERM after 2
 host: wc -c < a.tar
-expect: output contains 'step 2 tar: exit=-15'
-expect: output contains '1024'
+expect: output contains 'step 2 tar: exit=1'
+expect: output contains '2048'
 
 == signal-x
 # src: x and t do not catch signals: INT kills tar while it reads the archive from a FIFO
@@ -595,3 +594,73 @@ step: tar tvf /dev/rfd148ss9
 expect: output contains 'tar: archiv write error'
 expect: output contains 'change error-disk ? (y/n) : '
 expect: output contains 'f1'
+
+== long-wd
+# the name of the working directory may be longer than 60 characters (issue #233)
+-- f1
+one
+-- case
+host: D=abcdefghijklmn/abcdefghijklmn/abcdefghijklmn/abcdefghijklmn/abcdefghijklmn; mkdir -p $D/s; echo one > $D/s/f1; echo two > $D/s/f2; touch -d '1988-03-04 05:06:07 UTC' $D/s/f1 $D/s/f2
+step: sh -c "cd abcdefghijklmn/abcdefghijklmn/abcdefghijklmn/abcdefghijklmn/abcdefghijklmn; tar cf a.tar s/f1 s/f2; tar tf a.tar"
+expect: output is 's/f1\ns/f2\n'
+
+== no-end
+# an archive that was cut off: a message, no endless run
+-- f1
+one
+-- case
+step: tar cf a.tar f1
+host: head -c 1024 a.tar > b.tar
+step: tar tf b.tar
+expect: output contains 'has no end'
+expect: exit 3
+
+== no-answer
+# w: the end of the input counts as no
+-- f1
+one
+-- case
+step: sh -c "tar cwf a.tar f1 < /dev/null"
+step: tar tf a.tar
+expect: output is ''
+
+== pipe
+# an archive from a pipe, which gives it in pieces
+-- case
+host: i=0; while [ $i -lt 900 ]; do echo line $i; i=`expr $i + 1`; done > big; touch -d '1988-03-04 05:06:07 UTC' big; mkdir d
+step: sh -c "tar cf - big | (sleep 1; cat) | (cd d; tar xf -)"
+host: cmp big d/big && echo same
+expect: file d/big contains 'line 899'
+
+== last-record
+# b 5: behind the end of the archive stand zeros, not blocks of a file
+-- f1
+one
+-- f2
+two
+-- case
+step: tar cbf 5 a.tar f1 f2
+host: tail -c +2049 a.tar | tr -d '\0' | wc -c; wc -c < a.tar
+step: tar tf a.tar
+expect: output is 'f1\nf2\n'
+
+== user-extract-directory
+# a user who is not root: the directory made for a file of another owner takes the file before it is given away
+-- case
+machine: user 200 20
+host: mkdir d; echo one > d/f1; touch -d '1988-03-04 05:06:07 UTC' d/f1
+step: chown 100 d/f1
+step: tar cf a.tar d/f1
+host: rm -r d
+step: tar xf a.tar
+step: cat d/f1
+expect: output is 'one\n'
+
+== no-directory
+# a directory that is not there: its file is not looked for in another place, exit status 8
+-- f1
+one
+-- case
+step: tar cf a.tar nodir/f1
+step: tar tf a.tar
+expect: output is ''

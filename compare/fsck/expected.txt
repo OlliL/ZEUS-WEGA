@@ -20025,7 +20025,7 @@ step 13 fsck: exit=4
 ~\x0d
 ~9 files 27 blocks 163 free\x0d
 ~\x0d
-~***** BOOT ZEUS (NO SYNC!) *****\x0d
+~***** BOOT WEGA (NO SYNC!) *****\x0d
 step 14 /bin/cat: exit=0
 ~\x0d
 ~/dev/md2\x0d
@@ -20075,7 +20075,7 @@ step 14 /bin/cat: exit=0
 ~\x0d
 ~9 files 27 blocks 163 free\x0d
 ~\x0d
-~***** BOOT ZEUS (NO SYNC!) *****\x0d
+~***** BOOT WEGA (NO SYNC!) *****\x0d
 file 644 big
  line of a file
 \ 639 lines more, as the 1 above over and over
@@ -22687,15 +22687,15 @@ host 9: exit=0
 step 10 fsck: exit=0
  
  /dev/md4 (NO WRITE)
- Size check: fsize 200 isize #
+ Size check: fsize 200 isize 300
 step 11 fsck: exit=0
  
  /dev/rmd4
- Size check: fsize 200 isize #
+ Size check: fsize 200 isize 300
 step 12 /bin/cat: exit=0
  
  /dev/rmd4
- Size check: fsize # isize #
+ Size check: fsize 200 isize 300
 file 644 big
  line of a file
 \ 639 lines more, as the 1 above over and over
@@ -22878,15 +22878,15 @@ host 9: exit=0
 step 10 fsck: exit=0
  
  /dev/md4 (NO WRITE)
- Size check: fsize 20000 isize #
+ Size check: fsize 20000 isize 9000
 step 11 fsck: exit=0
  
  /dev/rmd4
- Size check: fsize 20000 isize #
+ Size check: fsize 20000 isize 9000
 step 12 /bin/cat: exit=0
  
  /dev/rmd4
- Size check: fsize # isize #
+ Size check: fsize 20000 isize 9000
 file 644 big
  line of a file
 \ 639 lines more, as the 1 above over and over

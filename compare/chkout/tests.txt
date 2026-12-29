@@ -78,7 +78,7 @@ static char w[] = "@[$]a	1.1";
 
 == man-keywords-date
 # qcv(5): $D$ the date and time of the run; src: localtime of the libc (System III: without TZ the zone EST, summer
-# time EDT), printed as mm/dd/yy hh:mm:ss with tm_year (issue #191: 89 here). The clock: the machine's, CHKOUT_TIME for
+# time EDT), printed as mm/dd/yy hh:mm:ss with the last two digits of the year. The clock: the machine's, CHKOUT_TIME for
 # the host program
 -- case
 machine: time 614975893
@@ -322,3 +322,35 @@ a:
 x
 b:
 y
+
+== corrupt
+# src readchk: text before the first &H: a message (issue #316)
+-- f+
+text
+-- case
+step: chkout f
+expect: exit 1
+expect: output contains 'corrupt chkfile'
+
+== year-2026
+# src keyword: $D$ with the last two digits of the year (issue #191)
+-- f+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+a0
+$D$
+.
+&D
+-- case
+machine: time 1798329600
+env: CHKOUT_TIME=1798329600
+step: chkout -p f
+expect: output contains '/26 '
+
+== empty-chkfile
+# src readchk: no version at all
+-- f+
+-- case
+step: chkout f
+expect: exit 1
+expect: output contains 'corrupt chkfile'

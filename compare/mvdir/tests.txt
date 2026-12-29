@@ -12,12 +12,11 @@ expect: exit 2
 expect: output is 'Usage: mvdir fromdir newname\n'
 
 == dot
-# src (a quirk, KNOWLEDGE.md): the message of the first argument ".": the echo has an unbalanced ` in "cannot move `.'": the
-# shell makes a command of the rest of the line and reports it; the status is 2
+# src: the message for the first argument "." (issue #338)
 -- case
 step: /etc/mvdir . x
 expect: exit 2
-expect: output contains 'mvdir: cannot move'
+expect: output is "mvdir: cannot move `.'\n"
 
 == rename
 # src: a directory is renamed (a link of the new name, the unlink of the old one): the files in it are there

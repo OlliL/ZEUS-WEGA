@@ -23,6 +23,7 @@ FILE *fptr;
 int delim[512];
 long gid;
 int error();
+int code;		/* the exit status: 1 behind a message */
 
 main (argc,argv)
 int argc;
@@ -32,13 +33,13 @@ char *argv[];
     argv[1] = "/etc/group";
   else if ( argc != 2 )
        {
-	 printf ("\nusage: %s filename\n\n",*argv);
+	 fprintf (stderr,"\nusage: %s filename\n\n",*argv);
 	 exit(1);
        }
 
   if ( ( fptr = fopen (argv[1],"r" ) ) == NULL )
   { 
-	printf ("\ncannot open file %s\n\n",argv[1]);
+	fprintf (stderr,"\ncannot open file %s\n\n",argv[1]);
 	exit(1);
   }
 
@@ -54,7 +55,7 @@ char *argv[];
 	    tmpbuf[i] = ',';
 	}
 
-	for (i; i <= 512; ++i)     /* blanks out rest of tmpbuf */ 
+	for (; i < 512; ++i)     /* blanks out rest of tmpbuf */ 
 	{
 	  tmpbuf[i] = NULL;
 	}
@@ -123,6 +124,8 @@ char *argv[];
 
 	nptr = &tmpbuf[delim[2]];
 	nptr++;
+	if ( *nptr == ',' && nptr[1] == NULL )	/* a group without members */
+	  continue;
 	while ( ( cptr = strchr(nptr,',') ) != NULL )
 	{
 	  *cptr=NULL;
@@ -142,6 +145,7 @@ char *argv[];
 	}
 	
   }
+  exit(code);
 }
 
     /*	Error printing routine	*/
@@ -150,6 +154,7 @@ error(msg)
 
 char *msg;
 {
+	code = 1;
 	if ( eflag==0 )
 	{
 	  fprintf(stderr,"\n\n%s",buf);

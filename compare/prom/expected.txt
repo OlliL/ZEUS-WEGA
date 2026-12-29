@@ -9,9 +9,8 @@ step 0 prom: exit=92
 file 644 q as given
 file 755 tiny as given
 == bad-options[-o zz] (zeus)
-step 0 prom: exit=0
-  Ready: segment 0  start 0  end 7ff    ? (y/r/s/q)
-\ no newline
+step 0 prom: exit=92
+ Option usage -o <hex value>
 file 644 q as given
 file 755 tiny as given
 == bad-options[-s 1z] (zeus)
@@ -25,9 +24,8 @@ step 0 prom: exit=96
 file 644 q as given
 file 755 tiny as given
 == bad-options[-s zz] (zeus)
-step 0 prom: exit=0
-  Ready: segment 0  start 0  end 7ff    ? (y/r/s/q)
-\ no newline
+step 0 prom: exit=92
+ Option usage -s <hex value>
 file 644 q as given
 file 755 tiny as given
 == bad-options[-x] (zeus)
@@ -60,12 +58,26 @@ file 644 out
 ~/00D21E1EFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF84\x0d
 ~/00F01010FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE0\x0d
 ~/00000000\x0d
+== end-of-input (zeus)
+step 0 prom: exit=0
+  Ready: segment 0  start 0  end f    ? (y/r/s/q) Ready: segment 0  start 10  end 1f    ? (y/r/s/q)
+\ no newline
+file 644 answers as given
+file 644 out
+~/00001001BD0176010016210200267F04E702BD0084\x0d
+~/00000000\x0d
+file 755 tiny as given
 == end-of-memory (zeus)
 step 0 prom: exit=1
 ~ Ready: segment 0  start ff00  end ffff    ? (y/r/s/q)9\x0d//file read error\x0d
 \ no newline
 file 644 answers as given
 file 644 out empty
+file 755 tiny as given
+== no-device (zeus)
+step 0 prom: exit=100
+  Ready: segment 0  start 0  end 3f    ? (y/r/s/q)error in opening device no/out
+file 644 answers as given
 file 755 tiny as given
 == no-file (zeus)
 step 0 prom: exit=99

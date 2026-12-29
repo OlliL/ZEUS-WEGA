@@ -5,6 +5,7 @@ char sccsid[] = "@[$]wbz.c	4.7  08/21/84 16:33:54 - Zilog Inc";
  *
  * No source is known: written from the binary of ZEUS 3.21.
  */
+#include <stdio.h>
 #include <ctype.h>
 #undef tolower
 
@@ -62,7 +63,7 @@ struct {			/* syscon (sys4.c getsw) */
 	long	c_spare;
 } con;
 
-long lnum(), voffset(), lseek();
+long lnum(), asknum(), voffset(), lseek();
 
 main()
 {
@@ -100,7 +101,7 @@ main()
 		newdrive = getdrive();
 		do {
 			printf("  \nDo you wish to see the current data in block0 of '%s%d' (y or n)? ", newtype, newdrive);
-			gets(ans);
+			answer(ans, sizeof ans);
 		} while (!YES(ans) && !NO(ans));
 		if (YES(ans)) {
 			if (opendrive(newtype, newdrive) == -1) {
@@ -114,7 +115,7 @@ main()
 				showhead(&old);
 				do {
 					printf("Reconfigure this drive (y or n)? ");
-					gets(ans);
+					answer(ans, sizeof ans);
 				} while (!YES(ans) && !NO(ans));
 				if (NO(ans))
 					go = 0;
@@ -122,22 +123,62 @@ main()
 				printf("  \nThe current data in block0 of '%s%d' is INVALID\n", newtype, newdrive);
 		}
 		if (go) {
-			if (strcmp(curtype, newtype) == 0 && strcmp(curdrive, newdrive) == 0 || b0.b_magic != MAGIC)
+			if (strcmp(curtype, newtype) == 0 && curdrive == newdrive || b0.b_magic != MAGIC)
 				config();
 			clearvd();
 			getvd();
 			do {
 				printf("\nOk to write (y or n)? ");
-				gets(ans);
+				answer(ans, sizeof ans);
 			} while (!YES(ans) && !NO(ans));
 			if (YES(ans)) {
 				if (opendrive(newtype, newdrive) == -1)
-					return;
+					exit(-1);
 				wrblock(fd);
 				close(fd);
 			}
 		}
 		more();
+	}
+	exit(0);
+}
+
+/* an answer of less than n characters; at the end of the input wbz ends */
+answer(p, n)
+char *p;
+{
+	int c, i;
+
+	for (;;) {
+		for (i = 0; (c = getchar()) != '\n'; i++) {
+			if (c == EOF) {
+				printf("\nwbz: no answer\n");
+				exit(1);
+			}
+			if (i < n - 1)
+				p[i] = c;
+		}
+		if (i < n)
+			break;
+		printf("Error: more than %d characters, again: ", n - 1);
+	}
+	p[i] = '\0';
+}
+
+/* a number, asked for until it is one */
+long
+asknum(what)
+char *what;
+{
+	long n;
+	char buf[10];
+
+	for (;;) {
+		printf("%s", what);
+		answer(buf, sizeof buf);
+		if (buf[0] != '\0' && (n = lnum(buf)) != -1)
+			return(n);
+		printf("    Error: invalid response!\n");
 	}
 }
 
@@ -147,7 +188,7 @@ more()
 
 	do {
 		printf("\nDo you have more drives to configure (y or n)? ");
-		gets(ans);
+		answer(ans, sizeof ans);
 	} while (!YES(ans) && !NO(ans));
 	if (NO(ans))
 		done = 1;
@@ -168,7 +209,7 @@ char *what;
 			printf("\nDrive type for 'swap' area (md, zd or smd): ");
 		else
 			printf("\nDrive type for '%s' filesystem (md, zd or smd): ", what);
-		gets(inbuf);
+		answer(inbuf, sizeof inbuf);
 		if (strcmp(inbuf, "MD") == 0 || strcmp(inbuf, "ZD") == 0 || strcmp(inbuf, "SMD") == 0)
 			for (i = 0; inbuf[i]; i++)
 				inbuf[i] = tolower(inbuf[i]);
@@ -184,7 +225,7 @@ getdrive()
 
 	for (;;) {
 		printf("  drive number (0-%d): ", NDRIVE - 1);
-		gets(inbuf);
+		answer(inbuf, sizeof inbuf);
 		n = num(inbuf);
 		if (n >= 0 && n <= NDRIVE - 1)
 			return(n);
@@ -202,33 +243,27 @@ config()
 	gettype("root");
 	strcpy(roottype, inbuf);
 	b0.b_rdrive = getdrive();
-	printf("  offset: ");
-	gets(ans);
-	b0.b_roffset = lnum(ans);
+	b0.b_roffset = asknum("  offset: ");
 	min = getminor();
 	b0.b_rootdev = b0.b_pipedev = makedev(getmajor(roottype), min);
 	gettype("swap");
 	strcpy(swaptype, inbuf);
 	min = getminor();
 	b0.b_swapdev = makedev(getmajor(swaptype), min);
-	printf("  size (in blocks): ");
-	gets(ans);
-	b0.b_nswap = lnum(ans);
+	b0.b_nswap = asknum("  size (in blocks): ");
 	do {
 		printf("\nWould you like to change the location of the secondary bootstrapper (y or n)? ");
 		ans[0] = '\0';
-		gets(ans);
+		answer(ans, sizeof ans);
 	} while (!YES(ans) && !NO(ans));
 	if (YES(ans)) {
 		b0.b_bdrive = getdrive();
-		printf("  offset where 'boot' resides: ");
-		gets(ans);
-		b0.b_boffset = lnum(ans);
+		b0.b_boffset = asknum("  offset where 'boot' resides: ");
 	}
 	do {
 		printf("\nAre you using the 'root' filesystem for pipes (y or n)? ");
 		ans[0] = '\0';
-		gets(ans);
+		answer(ans, sizeof ans);
 	} while (!YES(ans) && !NO(ans));
 	if (NO(ans)) {
 		gettype("pipe");
@@ -257,7 +292,7 @@ char *what;
 
 	for (;;) {
 		printf("  minor device number (0-%d): ", NMINOR - 1);
-		gets(buf);
+		answer(buf, sizeof buf);
 		n = num(buf);
 		if (n >= 0 && n < NMINOR)
 			return(n);
@@ -274,7 +309,7 @@ getvd()
 	printf("\n\nDrive: %s   Unit: %d\n", newtype, newdrive);
 	for (;;) {
 		printf("\n    Number of virtual disks (1-%d): ", NVD);
-		gets(buf);
+		answer(buf, sizeof buf);
 		n = num(buf);
 		printf("\n");
 		if (n >= 1 && n <= NVD)
@@ -284,24 +319,17 @@ getvd()
 	}
 	for (i = 0; i < n; i++) {
 		printf("%s%d\n", "    virtual disk number: ", i);
-		for (;;) {
-			printf("%s", "                    size (in blocks): ");
-			gets(buf);
-			if (lnum(buf) != -1)
-				break;
-			printf("    Error: invalid response!\n");
-		}
-		b0.b_vd[i].v_size = lnum(buf);
+		b0.b_vd[i].v_size = asknum("                    size (in blocks): ");
 		b0.b_vd[i].v_offset = voffset(i);
 		printf("%s", "                    name (8 chars max): ");
 		buf[0] = '\0';
-		gets(buf);
+		answer(buf, 9);
 		strncpy(b0.b_vd[i].v_name, buf, 8);
 	}
 	do {
 		printf("\nDo you wish to see the disk layout (y or n)? ");
 		buf[0] = '\0';
-		gets(buf);
+		answer(buf, sizeof buf);
 	} while (!YES(buf) && !NO(buf));
 	if (YES(buf))
 		showvd(n, &b0);
@@ -337,7 +365,7 @@ struct block0 *b;
 	int i;
 	char name[10];
 
-	name[9] = '\0';
+	name[8] = '\0';
 	printf("\n  Drive: %s     Unit: %d\n", newtype, newdrive);
 	printf("  Disk    Offset            Size           Name\n");
 	for (i = 0; i < n; i++) {
@@ -357,6 +385,7 @@ int drive;
 		printf("Error: Can't open %s\n", name);
 		return(-1);
 	}
+	return(0);
 }
 
 rdblock(f, b)

@@ -1,5 +1,4 @@
 # The cases of the corpus of prom (compare/prom/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/prom.c, man = prom.1 of ZEUS.
-# prom reads for ever at the end of its input (issue #701): the last answer is q.
 # The answers to the prompt are the standard input, the records go to the file out (-d).
 
 == usage
@@ -222,3 +221,24 @@ host: dd conv=swab if=tiny of=sync 2>/dev/null
 step: prom -d out -l 40 sync
 stdin: answers
 
+== end-of-input
+# src: the end of the input is the answer q (issue #701)
+-- answers
+y
+-- tiny < ns/tiny
+-- case
+step: prom -d out -l 10 tiny
+stdin: answers
+expect: exit 0
+
+== no-device
+# src send: the device cannot be opened: a message
+-- answers
+y
+q
+-- tiny < ns/tiny
+-- case
+step: prom -d no/out -l 40 tiny
+stdin: answers
+expect: exit 100
+expect: output contains 'error in opening device no/out'

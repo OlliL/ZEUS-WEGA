@@ -11,6 +11,21 @@ file 644 d1
  *
  0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
 file 644 y as given
+== directory (wega)
+host 0: exit=0
+step 1 format: exit=1
+ -- stderr
+ format: /etc is not a floppy device
+step 2 format: exit=1
+ -- stderr
+ format: /etc/passwd is not a floppy device
+step 3 format: exit=1
+ -- stderr
+ format: /dev/null is not a floppy device
+file 644 d1
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0b3ff0  0000 0000 0000 0000 0000 0000 0000 0000  ................
 == drive0 (wega)
 host 0: exit=0
 step 1 format: exit=0

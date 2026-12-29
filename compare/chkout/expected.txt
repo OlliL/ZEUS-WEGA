@@ -1,3 +1,13 @@
+== corrupt
+step 0 chkout: exit=1
+ -- stderr
+ chkout: f+: corrupt chkfile
+file 644 f+ as given
+== empty-chkfile
+step 0 chkout: exit=1
+ -- stderr
+ chkout: f+: corrupt chkfile
+file 644 f+ as given
 == man-d-dir
 host 0: exit=0
 step 1 chkout: exit=0
@@ -122,3 +132,7 @@ file 644 b+ as given
 step 0 chkout: exit=1
  -- stderr
  Usage: chkout [-e] [-p] [-h] [-v rel.lev] [-d dir] file ...
+== year-2026
+step 0 chkout: exit=0
+ 12/26/26 19:00:00
+file 644 f+ as given

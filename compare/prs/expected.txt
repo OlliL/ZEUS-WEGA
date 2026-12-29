@@ -117,9 +117,9 @@ step 6 /usr/bin/prs: exit=0
 ~\x01E 1
  
 step 7 /bin/sh: exit=0
+ one
+ two
  
- -- stderr
- ERROR [s.a]: cannot execute 'get'
 file 444 s.a
 ~\x01h13339
 ~\x01s 00002/00001/00001
@@ -175,9 +175,9 @@ step 6 /usr/bin/prs: exit=0
 ~\x01E 1
  
 step 7 /bin/sh: exit=0
+ one
+ two
  
- -- stderr
- ERROR [s.a]: cannot execute 'get'
 file 444 s.a
 ~\x01h13435
 ~\x01s 00002/00001/00001
@@ -704,6 +704,18 @@ file 644 s as given
 file 644 d/s.f as given
 file 644 d/s.h as given
 file 644 d/x as given
+== end-not-open
+host 0: exit=0
+step 1 prs: exit=1
+ -- stderr
+ ERROR [s.a]: format error at line 13 (co4)
+step 2 /usr/bin/get: exit=1
+ one
+ -- stderr
+ Clock may be set wrong! (co11)
+ 1.1
+ ERROR [s.a]: format error at line 13 (co4)
+file 644 s.a as given
 == every-keyword (wega)
 host 0: exit=0
 step 1 /usr/bin/admin: exit=0
@@ -862,9 +874,11 @@ step 10 /usr/bin/prs: exit=0
 ~\x01E 1
  
 step 11 /usr/bin/prs: exit=0
+ one
+ 1.2.1.1
+ zeile 2
+ zeile 4
  
- -- stderr
- ERROR [s.a]: cannot execute 'get'
 step 12 /usr/bin/prs: exit=0
  
 ~:	\x08\x0d\x0c\\\\q'|:X:|:XX:|::|:::|:|a:b

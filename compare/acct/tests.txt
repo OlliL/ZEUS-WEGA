@@ -86,12 +86,12 @@ host: ls $Z8K_OVERLAY/usr/adm
 expect: output contains 'pacct1'
 
 == ckpacct-locked
-# src ckpacct: cklock1 is there, but ln removes an existing name: the lock does not hold, ckpacct goes on (issue #724)
+# src ckpacct: cklock1 is there: another run is active, nothing is done (issue #724)
 -- case
 host: touch $Z8K_OVERLAY/usr/adm/cklock1
 step: /usr/lib/acct/ckpacct 0
 host: ls $Z8K_OVERLAY/usr/adm
-expect: output contains 'wtmp'
+expect: output contains 'cklock1'
 
 == ckpacct-night
 # src ckpacct: not between 3:45 and 4:15, when runacct runs (the clock at 4:00 of EST)
@@ -208,13 +208,13 @@ host: cd $Z8K_OVERLAY/usr/adm/acct; cat sum/rprt0105 nite/active nite/statefile 
 expect: output contains 'restarting acctg for 0105 at MERGETACCT'
 
 == locked
-# src runacct: a lock is there, but ln removes it: the run begins all the same (issue #724); a day without pacct
+# src runacct: a lock is there: another run is active, or one was broken off (issue #724)
 -- case
 host: touch $Z8K_OVERLAY/usr/adm/acct/nite/lock
 step: runacct
 host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
 host: cat $Z8K_OVERLAY/usr/adm/acct/nite/active | sed "s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9] 20[0-9][0-9]/DATE/;/^-/s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9]/DATE/"
-expect: output contains 'system accounting completed'
+expect: output contains 'locks found, run aborted'
 
 == arguments
 # src runacct: three arguments: an error

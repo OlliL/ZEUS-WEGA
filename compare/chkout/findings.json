@@ -48,7 +48,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "names guessed. An open error path returns without closing the chkfile (cannot create lockfile)."
+   "note": "names guessed."
   },
   "history": {
    "file": "chkout.c",

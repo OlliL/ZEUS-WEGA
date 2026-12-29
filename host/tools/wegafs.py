@@ -312,7 +312,7 @@ def format_fs(path, nblocks, t, m=1, n=72):
         put_be(sb, 8 + 4 * nfree, 4, b)
         put_be(sb, 6, 2, nfree + 1)
 
-    def alloc():	# WEGA's mkfs does not count the block it takes (s_tfree one too high: measured)
+    def alloc():	# the block is not taken off s_tfree, which is one too high (the mkfs of WEGA 3.1; that of the tree counts it)
         nfree = be(sb, 6, 2) - 1
         b = be(sb, 8 + 4 * nfree, 4)
         if nfree <= 0:
