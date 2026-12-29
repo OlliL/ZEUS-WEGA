@@ -2,7 +2,7 @@
 
 ## Status
 
-in work since 2026-12-28: steps 1 to 7 done; step 8 mended, `checkall -b` and the corpora of the changed programs green (2026-12-29). #871 mended (a7c28555a). Left: the full run (released by the owner 2026-12-29), then the lists of the release and #871 closed.
+in work since 2026-12-28: steps 1 to 8 mended, every issue closed or placed (2026-12-29). Left: the word of the owner whether the full run of 2026-12-29 is enough (Log).
 
 ## Goal
 
@@ -152,3 +152,6 @@ What counts for each issue is not only what a user notices: also odd forms in th
   `checkall -b` green; the tape of ZEUS made and held against the tree. New: #871 (codgen, a missing symbol file), open. A change of `sh` reaches every script with a pipe: no corpus but those of sh, diffmk, sccsdiff and LOAD has run with it.
 - 2026-12-29: the open issues gone over: #758, #759, #834, #868 have `version:4.0`; #812, #818, #865, #867 are in 318; #247, #248, #262, #268 stay (owner); #585 stays open until the owner has a Mac (350); #871 is closed after the full run.
   #822 (z8k-emu) is not in the changelog: a tool of the host (ISS-3, owner 2026-12-29).
+- 2026-12-29: the full run (CHECK-4) on 179151795: all corpora but two. `make`: x-commands, the status of `nosuch | cat`, meant (#768), recorded again. `ccrun`: `loop` with `-O3`: gopt read the vector f18 of a new loop header through the null pointer (#872);
+  it had stayed hidden while the code of gopt ran over into a segment 0, and the change of #866 made it fit. Mended (1809f4a58), the corpus of gopt runs without `machine: segment0`; 2220 runs of the native pass on 346 files, `-1` to `-5`: as the host copy, no fault.
+  Then the merge of `zeus321update`; dqueuer, nq, xq recorded again (their new lines count as steps). gopt, ccrun, make, dqueuer, nq, xq green alone. `checkall -b` on 7cb73cebc: against the install trees of the full run only `/lib/gopt` differs, in both systems.
