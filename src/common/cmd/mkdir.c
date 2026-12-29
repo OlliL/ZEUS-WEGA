@@ -5,7 +5,7 @@
 #include	<signal.h>
 #include	<stdio.h>
 
-static char sccsid[] = "@[$]mkdir.c\t2.1  07/24/82 01:39:51 - 87wega3.2";
+static char sccsid[] = "@[$]mkdir.c\t2.1  07/24/82 01:39:51 - Zilog Inc";
 
 int	Errors = 0;
 char	*strcat();

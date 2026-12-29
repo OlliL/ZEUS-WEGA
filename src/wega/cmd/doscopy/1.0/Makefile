@@ -7,9 +7,21 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and the programs
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = cc
+# the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
+LD = ld
+LIBC_SYS = ../../../../common/lib/libc/build/nonseg/libc.a
+CRT0_SYS = ../../../../common/lib/libc/build/nonseg/crt0.o
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
@@ -24,32 +36,32 @@ I = /usr/include
 all: $(PROGS)
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 $(OBJECTS): dos.h
 
-doscat: doscat.o dosplit.o dosdev.o dosopn.o dosout.o
-	$(CC) doscat.o dosplit.o dosdev.o dosopn.o dosout.o -o $@
+doscat: doscat.o dosplit.o dosdev.o dosopn.o dosout.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) doscat.o dosplit.o dosdev.o dosopn.o dosout.o $(LIBC_SYS)
 
-dosrm: dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o
-	$(CC) dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o -o $@
+dosrm: dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o $(LIBC_SYS)
 
-doscp: doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosin.o dosout.o
-	$(CC) doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosin.o \
-	dosout.o -o $@
+doscp: doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosin.o dosout.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosin.o \
+	dosout.o $(LIBC_SYS)
 
-dosdir: dosdir.o dosplit.o dosdev.o dosopn.o
-	$(CC) dosdir.o dosplit.o dosdev.o dosopn.o -o $@
+dosdir: dosdir.o dosplit.o dosdev.o dosopn.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosdir.o dosplit.o dosdev.o dosopn.o $(LIBC_SYS)
 
-dosls: dosls.o dosplit.o dosdev.o dosopn.o
-	$(CC) dosls.o dosplit.o dosdev.o dosopn.o -o $@
+dosls: dosls.o dosplit.o dosdev.o dosopn.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosls.o dosplit.o dosdev.o dosopn.o $(LIBC_SYS)
 
 dosmkdir: dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o
-	$(CC) dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o \
+	$(CC) $(INC) dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o \
 	-o $@
 
-dosrmdir: dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o
-	$(CC) dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o -o $@
+dosrmdir: dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o $(LIBC_SYS)
 
 install: $(PROGS)
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin
@@ -71,5 +83,7 @@ dosdir.o:  dosdir.c $I/stdio.h $I/sys/types.h $I/sys/stat.h
 dosls.o:   dosls.c $I/stdio.h $I/sys/types.h $I/sys/stat.h
 dosmkdir.o: dosmkdir.c $I/time.h $I/stdio.h $I/sys/types.h $I/sys/stat.h
 dosrmdir.o: dosrmdir.c $I/stdio.h $I/sys/types.h $I/sys/stat.h
+
+/lib/libc.a /lib/crt0.o /lib/slibc.a /lib/scrt0.o:
 
 .PHONY: all install clean

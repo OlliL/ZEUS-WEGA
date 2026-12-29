@@ -1,4 +1,4 @@
-/* ino.h */
+/* @[$]ino.h	4.1  06/11/84 12:30:57 - Zilog Inc */
 
 /*
  * Inode structure as it appears on a disk block.

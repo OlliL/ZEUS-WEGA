@@ -1,0 +1,36 @@
+#print
+
+
+
+Lektion 2.1e (- zu Kap. 1.2)
+Besteht ein Unterschied zwischen :
+    printf("%s", s);
+und
+   printf(s);
+Antworten Sie yes oder no.
+Wenn Sie es richtig machen, bekommen Sie einen Fisch serviert.
+(wirklich!)
+#copyin
+#user
+#uncopyin
+#match yes
+#fail
+Das war leider nicht richtig.
+#succeed
+                     }}}
+                      }}}}}}}
+             (((((((((((((((((((ooooo
+  oo      (((((((((((((((((((((oooooooo
+   oooo  (((((((((((((((((((((ooooo  oooo
+   ooooo (((((((((((((((((((((ooooooooooo
+  oooooo((((((((((((((((((((((ooooooooo          Guten Appetit!
+   ooooo ((((((((((((((((((((((oooooooo
+  oooo    (((((((((((((((((((((((ooooooo
+ oo            ((((((((((((((((
+                   }}}}}}}}}}}
+                   }}}}}}}
+                  }}}}
+                }}}
+#log
+#next
+3.1a 10

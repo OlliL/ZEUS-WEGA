@@ -27,7 +27,7 @@
 .IP "\\*([F.\0"
 \\*([A, \\f2\\*([T\\f1,
 .ie \\n(TN \\*([M.
-.el internal memorandum (\\*([D).
+.el Bell Laboratories internal memorandum (\\*([D).
 .RT
 .FE
 ..

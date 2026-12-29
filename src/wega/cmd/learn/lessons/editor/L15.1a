@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+Sie koennen jetzt existierende Files mit dem Editor kopieren und
+deren Inhalt ausgeben. Wie erzeugt man aber neue Files?
+Mit dem Editor-Kommando "a" (append = anfuegen) koennen Sie
+Text in ein neues File einfuegen. Die Kommadofolge
+  ed 
+  a
+  Das ist eine neue Textzeile.
+  .
+  w file
+  q
+erzeugt ein File "file" mit der Zeile
+  Das ist eine neue Textzeile.
+als Inhalt.
+Beachten Sie, dass Sie einen einzelnen "." eingeben muessen
+um den mit "a" aktivierten Eingabemodus zu beenden.
+Erzeugen Sie ein File "Busch", welches die Zeile
+"Max und Moritz"
+(ohne Apostrophe!) enthaelt.
+Sehen Sie sich es nochmals mit "cat Busch" an.
+Geben Sie danach "ready" ein.
+#create Ref
+Max und Moritz
+#user
+#cmp Busch Ref
+#log
+#next
+15.1b 10

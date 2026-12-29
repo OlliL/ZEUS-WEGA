@@ -1,5 +1,5 @@
 %{
-static char sccsid[] = "@[$]m4y.y\t1.1  07/23/82 20:31:11 - 87wega3.2";
+static char sccsid[] = "@[$]m4y.y\t1.1  07/23/82 20:31:11 - Zilog Inc";
 extern long	evalval;
 #define	YYSTYPE	long
 %}

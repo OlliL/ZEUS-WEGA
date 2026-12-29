@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 180).
+done 2026-12-22 (owner): master holds WEGA 3.1 as one commit with the tag `v3.1-wega`, the release on GitHub has the artifacts of `build/out/wega`.
 
 ## Goal
 
@@ -34,8 +34,11 @@ tag `v3.1-wega`; the quirks of the originals leave `host/KNOWLEDGE.md` and becom
    Done 2026-12-22: the annotated tag `v3.1-wega` on 81145c9f in host/PLZ (on origin/master of PLZ; local, the owner pushes it:
    `git -C host/PLZ push origin v3.1-wega`). `release.sh` stops when host/PLZ is not the commit the repository pins or has changes, and
    copies PLZ into the build tree from that commit (`git archive`), not from its working tree.
-2. [ ] Squashed merge to master, tag `v3.1-wega` (the owner). The release on GitHub: the ZIPs and SHA256SUMS of `build/out/wega`
-   (`make -C host release`, last run 2026-12-22).
+2. [x] Squashed merge to master, tag `v3.1-wega` (the owner). The release on GitHub: the ZIPs and SHA256SUMS of `build/out/wega`
+   (`make -C host release`, last run 2026-12-22). Done (owner): master = one commit without parents, the tree of wega31 (`git commit-tree`),
+   tagged `v3.1-wega`; wega31 then got master as a second parent (`git merge -s ours --allow-unrelated-histories`, no file changed),
+   so that GitHub sees the two as related; the release `v3.1-wega` on GitHub with the 10 ZIPs and SHA256SUMS. The work goes on in the
+   branch `zeus321`, made from master.
 3. [x] (taken forward and done 2026-12-21: #1 to #567, by host/tools/quirkissues.py and quirkrefs.py, both deleted afterwards and in the history; the references turned in 178 step 7b, the tables of
    KNOWLEDGE.md deleted) The quirks as GitHub issues (owner 2026-12-20), the last step before increment 200 (ZEUS 3.21): every row of the two tables of `host/KNOWLEDGE.md`,
    "Bugs and quirks of the originals" and "Quirks fixed in the shipped build" (counted 2026-12-20: about 470 and 570 table lines, the same quirk can stand in

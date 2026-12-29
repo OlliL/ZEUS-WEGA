@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]printenv.c\t1.1  07/24/82 02:32:29 - 87wega3.2";
+static char sccsid[] = "@[$]printenv.c\t1.1  07/24/82 02:32:29 - Zilog Inc";
 /* Copyright (c) 1979 Regents of the University of California */
 /* will work on v7 only */
 /*

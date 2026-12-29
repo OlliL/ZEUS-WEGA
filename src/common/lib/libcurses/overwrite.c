@@ -1,32 +1,37 @@
-# include	"curses.ext"
+# include	"curses.h"
 
 # define	min(a,b)	(a < b ? a : b)
+# define	max(a,b)	(a < b ? b : a)
 
 /*
  *	This routine writes win1 on win2 destructively.
  *
- * 3/27/83 (Berkeley) @(#)overwrite.c	1.3
+ * the rectangle common to both windows, as overlay
  */
 overwrite(win1, win2)
 reg WINDOW	*win1, *win2; {
 
-	reg int		x, y, minx, miny, startx, starty;
+	reg char	*sp, *end;
+	reg int		x, y, endy, endx, starty, startx, y_top,
+			y_bot, x_left, x_right;
 
 # ifdef DEBUG
-	fprintf(outf, "OVERWRITE(0%o, 0%o);\n", win1, win2);
+	fprintf(outf, "OVERWRITE(%0.2o, %0.2o);\n", win1, win2);
 # endif
-	miny = min(win1->_maxy, win2->_maxy);
-	minx = min(win1->_maxx, win2->_maxx);
-# ifdef DEBUG
-	fprintf(outf, "OVERWRITE:\tminx = %d,  miny = %d\n", minx, miny);
-# endif
-	starty = win1->_begy - win2->_begy;
-	startx = win1->_begx - win2->_begx;
-	if (startx < 0)
-		startx = 0;
-	for (y = 0; y < miny; y++)
-		if (wmove(win2, y + starty, startx) != ERR)
-			for (x = 0; x < minx; x++)
-				waddch(win2, win1->_y[y][x]);
+	y_top = max(win1->_begy, win2->_begy);
+	y_bot = min(win1->_begy + win1->_maxy, win2->_begy + win2->_maxy);
+	x_left = max(win1->_begx, win2->_begx);
+	x_right = min(win1->_begx + win1->_maxx, win2->_begx + win2->_maxx);
+	starty = y_top - win1->_begy;
+	startx = x_left - win1->_begx;
+	endy = y_bot - win1->_begy;
+	endx = x_right - win1->_begx;
+	for (y = starty; y < endy; y++) {
+		end = &win1->_y[y][endx];
+		x = startx + win1->_begx - win2->_begx;
+		for (sp = &win1->_y[y][startx]; sp < end; sp++) {
+			mvwaddch(win2, y + win1->_begy - win2->_begy, x, *sp);
+			x++;
+		}
+	}
 }
-

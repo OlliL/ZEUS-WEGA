@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctdusg.c\t1.2  01/04/83 10:00:51 - 87wega3.2";
+static char sccsid[] = "@[$]acctdusg.c\t1.3  05/29/84 13:02:37 - Zilog Inc";
 /*
  *	disk [-u file] [-p file] > dtmp-file
  *	-u	file for names of files not charged to anyone
@@ -10,7 +10,7 @@ static char sccsid[] = "@[$]acctdusg.c\t1.2  01/04/83 10:00:51 - 87wega3.2";
 #include <sys/types.h>
 #include <sys/stat.h>
 
-#define NAMESZ 8
+#define NAMESZ 9
  
 struct	disk{
 	char	dsk_name[NAMESZ];	/* login name */
@@ -303,7 +303,12 @@ long
 inblks(bytes)
 long bytes;
 {
+#ifdef SHIPPED
+	/* reason (b): the cc of WEGA makes wrong code of the ?:, for small files too (issue #693) */
+	return((bytes + 511L)/512L);
+#else
 	return(bytes % 512L ? (bytes/512L) + 1L : bytes/512L );
+#endif
 }
 
 #ifdef DEBUG

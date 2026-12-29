@@ -1,4 +1,4 @@
-/* text.h */
+/* @[$]text.h	4.1  06/11/84 12:31:29 - Zilog Inc */
 
 /*
  * Text structure.  One allocated per pure procedure on swap device.

@@ -1,4 +1,4 @@
-# cparse, scparse: pass 1 of cc and scc (the PCC front end of WEGA) built for Linux (cross tools: they behave like /lib/cparse and /lib/scparse).
+# cparse, scparse: pass 1 of cc and scc (the PCC front end) built for Linux (cross tools: they behave like /lib/cparse and /lib/scparse of ZEUS 3.21).
 # Sources: taken over from ../../../src/common/cmd/cc/cparse by the port rules in ../../HANDOFF_wega_disasm.md; scparse is the same source with -DSEG.
 # cgram1.c is kept in the repository: made from cgram1.y by the yacc of WEGA (make parser, mkparser.sh); the tables of bison
 # have other default reductions, so a syntax error was found at another place.

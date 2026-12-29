@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]ti.c\t2.3 11/18/83 14:57:40 -87wega3.2";
+static char sccsid[] = "@[$]ti.c\t2.3 11/18/83 14:57:40 -Zilog Inc";
  /* ti.c: classify line intersections */
 # include "t..c"
 /* determine local environment for intersections */

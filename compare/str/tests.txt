@@ -1,14 +1,18 @@
 # The cases of the corpus of str (compare/str/corpus.py); the format: host/recon/casefile.py. man = usr/man/manM/str.M,
-# usr/man/man5/strfile.5; src = src/common/cmd/problems/str.c, getfield.c. The answers come from the file in (stdin), one field a line;
-# the description (the 8th field) ends with DEL; the last answer: s (submit), q or anything else (quit). The input must not end
-# before the type of problem is valid: at the end of the input str asks for it for ever (src).
+# usr/man/man5/strfile.5; src = src/common/cmd/problems/str.c, getfield.c. The answers come from the file in (stdin): the first
+# line is the answer to the question for a copy by mail, then one field a line; the description (the 10th field) ends with DEL;
+# the last answer: s (submit), q (quit), anything else asks again. The input must not end before the type of problem is valid:
+# at the end of the input str asks for it for ever (src).
 
 == submit
-# man: a report of a software problem: every field, the type, the description, s: the report NNN.prob, the sequence number,
-# the line in strfile
+# man: a report of a software problem: every field, the version of the system (uname), the type, the description, s: the
+# report NNN.prob, the sequence number, the line in strfile
 -- in
+n
 Hans Muster
-Strasse 1, Berlin
+Firma
+Strasse 1
+Berlin
 030 123456
 Absturz beim Start
 cc
@@ -20,18 +24,41 @@ stuerzt ab.
 -- case
 step: str
 stdin: in
+expect: output contains 'assigned sequence number'
 
 == quit
-# man: q at the end: no report, the temporary file is removed, exit status -1
+# man: q at the end: no report, the temporary files are removed, exit status -1
 -- in
-Name
-Adresse
-Telefon
-Titel
-prog
-docs
+n
+Hans Muster
+Firma
+Strasse 1
+Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
 mi
 Beschreibungq
+-- case
+step: str
+stdin: in
+
+== again
+# src: another answer than s and q at the end: the question again
+-- in
+n
+Hans Muster
+Firma
+Strasse 1
+Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
+mi
+Beschreibungx
+q
 -- case
 step: str
 stdin: in
@@ -39,12 +66,15 @@ stdin: in
 == type
 # src: the type of problem: ? lists the types, an invalid answer is repeated with its control characters (^X) and <cr>
 -- in
-Name
-Adresse
-Telefon
-Titel
-prog
-docs
+n
+Hans Muster
+Firma
+Strasse 1
+Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
 ?
 xy
 
@@ -53,12 +83,16 @@ textq
 -- case
 step: str
 stdin: in
+expect: output contains 'is an invalid response'
 
 == bang
 # src: !! at the start of a field gives !, ! and another character that character; a field may be empty
 -- in
+n
 !!Name
-!xAdresse
+!xFirma
+
+Berlin
 
 Titel !
 prog
@@ -69,34 +103,98 @@ s
 step: str
 stdin: in
 
-== options
-# src: -c is taken, -l prints the report (not here); another option: "Unknown option", the usage and exit status -13
+== empty
+# src: an empty description
 -- in
-N
-A
-T
-Ti
-p
-d
+n
+Hans Muster
+Firma
+Strasse 1
+Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
+su
+s
+-- case
+step: str
+stdin: in
+
+== options
+# src: -c is taken, another option: "Unknown option", the usage and exit status -13
+-- in
+n
+Hans Muster
+Firma
+Strasse 1
+Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
 su
 Dq
 -- case
 step: str -c
 stdin: in
 step: str -x
+expect: output contains 'USAGE: [str] [-c]'
 
-== dtr
-# src: called as dtr: the documentation report (other fields and files); its sequence number file /z/sw_trouble_rpt/seqno.dtr
-# is missing: "no sequence number file"
+== editor
+# src: !e NAME at the start of the description: the editor /bin/NAME with the file of the description (ls: a name of two letters
+# fits the array); an unknown one: the default editor is not reached here
 -- in
-Name
-Adresse
-Telefon
-Titel
-Handbuch S. 3
-Version 3
-ma
-Fehlers
+n
+Hans Muster
+Firma
+Strasse 1
+Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
+su
+!e ls
+q
 -- case
-step: dtr
+step: str
+stdin: in
+expect: output contains '/tmp/t.'
+
+== mail
+# src: y or Y: the report by mail to the login name after the submission
+-- in
+Y
+Hans Muster
+Firma
+Strasse 1
+Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
+su
+Texts
+-- case
+machine: console tty
+step: str
+stdin: in
+
+== list
+# src: -l: nq prints the report
+-- in
+n
+Hans Muster
+Firma
+Strasse 1
+Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
+su
+Texts
+-- case
+step: str -l
 stdin: in

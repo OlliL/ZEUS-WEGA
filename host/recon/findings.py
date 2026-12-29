@@ -1,78 +1,30 @@
 #!/usr/bin/env python3
-"""findings.py PROG: brings compare/PROG/findings.json up to the current model and writes FINDINGS.md from it.
-findings.py -w PROG ...: writes FINDINGS.md only, nothing is measured; -w alone: of all programs with a findings.json.
+"""findings.py PROG ...: writes compare/PROG/FINDINGS.md from its findings.json (nothing is measured); -w is the same, -w alone:
+of all programs with a findings.json.
 
-The status is measured only for the programs with a model of the old compiler v0p (MODELS; oldcc.sh model
-PROG first); for the others the json is taken as it is (byte-identical programs: every function exact). The status comes from strictcmp and is never
-edited by hand: exact (strictcmp -c finds no difference), masked (strictly equal, but call against calr differs: the old cas,
-OLDCC.md D17), open (strictly different; lines = differing lines). Written by hand: note, for an open difference, an odd
-source form, a guessed name, dead code; base and deviations, the source the program comes from and each place that differs from it
-(increments/171-odd-forms.md; checked by baserec.py check). Which function needs which switch: old/OLDCC_SWITCHES_<VERSION>.md.
-A program with "comparison" in its json (cas) is measured the same way, by the model in RECON_TMP (d12model.py).
+The status of a function (exact, masked, open; lines) is written by the work on the program (step 5 of
+host/HOWTO_reconstruct.md: strictcmp.py, cmp); the measurement by the models of the old compiler v0p (MODELS, oldcc.sh
+model, d12model.py) went away in increment 210 (owner 2026-12-22: the old passes are done). Written by hand: note, for an
+open difference, an odd source form, a guessed name, dead code; base and deviations, the source the program comes from and
+each place that differs from it (increments/171-odd-forms.md; checked by baserec.py check). Which function needs which
+switch: old/OLDCC_SWITCHES_<VERSION>.md.
 """
 import json
 import os
-import subprocess
 import sys
 
-# the programs with a model of the old compiler v0p (oldcc.sh model PROG)
-MODELS = ['cparse', 'popt', 'codgen', 'spopt', 'scparse', 'scodgen', 'cpp']
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 
 
-def measure(tools, opts):
-    r = subprocess.run([sys.executable, os.path.join(HERE, 'strictcmp.py')] + opts, cwd=os.path.dirname(tools),
-                       env=dict(os.environ, RECON_PROG=tools), capture_output=True, text=True)
-    res = {}
-    for line in r.stdout.split('\n'):
-        f = line.split()
-        if len(f) > 2 and f[-1] == 'SAME':
-            res[f[0]] = 0
-        elif len(f) > 2 and f[-2] == 'DIFF':
-            res[f[0]] = int(f[-1])
-    if not res:
-        sys.exit('no result from strictcmp: run oldcc.sh model first\n' + r.stderr[-400:])
-    return res
-
-
 def main():
-    if sys.argv[1] == '-w':
-        comp = os.path.join(REPO, 'compare')
-        for prog in sys.argv[2:] or sorted(p for p in os.listdir(comp) if os.path.exists(os.path.join(comp, p, 'findings.json'))):
-            d = json.load(open(os.path.join(comp, prog, 'findings.json')))
-            if 'functions' in d or 'members' not in d:	# a library has members
-                write_md(d, os.path.join(comp, prog, 'FINDINGS.md'), prog)
-        return
-    prog = sys.argv[1]
-    tools = os.path.join(REPO, 'compare', prog)
-    path = os.path.join(tools, 'findings.json')
-    d = json.load(open(path))
-    if prog not in MODELS and 'comparison' not in d:	# no model: the program is byte-identical (checkall), only FINDINGS.md is written
-        write_md(d, os.path.join(tools, 'FINDINGS.md'), prog)
-        return
-    strict = measure(tools, [])
-    forms = measure(tools, ['-c'])
-    for name, f in d['functions'].items():
-        if f.get('status') == 'crt0':
-            continue
-        f.pop('lines', None)
-        if name not in strict:
-            f['status'] = 'open'
-            f['lines'] = -1
-        elif strict[name]:
-            f['status'] = 'open'
-            f['lines'] = strict[name]
-        elif forms.get(name):
-            f['status'] = 'masked'
-            f['lines'] = forms[name]
-        else:
-            f['status'] = 'exact'
-    d['measured_at'] = subprocess.run(['git', '-C', REPO, 'log', '-1', '--format=%h'], capture_output=True,
-                                      text=True).stdout.strip()
-    json.dump(d, open(path, 'w'), indent=1)
-    open(path, 'a').write('\n')
-    write_md(d, os.path.join(tools, 'FINDINGS.md'), prog)
+    comp = os.path.join(REPO, 'compare')
+    progs = [p for p in sys.argv[1:] if p != '-w'] or sorted(p for p in os.listdir(comp)
+                                                            if os.path.exists(os.path.join(comp, p, 'findings.json')))
+    for prog in progs:
+        d = json.load(open(os.path.join(comp, prog, 'findings.json')))
+        if 'functions' in d or 'members' not in d:	# a library has members
+            write_md(d, os.path.join(comp, prog, 'FINDINGS.md'), prog)
 
 
 def cell(t):

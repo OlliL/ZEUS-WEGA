@@ -5,16 +5,16 @@
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 
 == where
-# man: -w prints the path of the entry
+# man: -w prints the path of the entry (ZEUS 3.21: without the / behind /usr/man, issue #617)
 -- case
 step: man -w ls
-expect: output contains '/usr/man/man1/ls.1'
+expect: output contains '/usr/manman1/ls.1'
 
 == where-section
 # man: a section number in front of the name
 -- case
 step: man -w 2 read
-expect: output contains '/usr/man/man2/read.2'
+expect: output contains '/usr/manman2/read.2'
 
 == where-two
 # src: several names
@@ -26,7 +26,7 @@ expect: output contains 'cat.1'
 # src: the section M (sections 1, 6, M, 2, 3, 4, 5, 7 in this order without a section)
 -- case
 step: man -w M mount
-expect: output contains '/usr/man/'
+expect: output contains '/usr/manmanM/mount.M'
 
 == where-search-order
 # src: without a section the first section of 16M23457 that has the entry
@@ -176,7 +176,7 @@ step: man -h xx
 
 == formatters
 # src options, mkcmd: -e, -en, -t, options for the formatter: the programs are here those of the case, which show
-# their arguments; more than 8 options; a later option word begins again
+# their arguments; seven options (eight fill the table, issue #618); a later option word begins again
 -- L/usr/man/man1/xx.1
 .pl 4
 the entry
@@ -189,7 +189,7 @@ step: man -h xx
 step: man -he 1 xx
 step: man -hen xx
 step: man -ht xx
-step: man -habcdfghij xx
+step: man -habcdfgj xx
 step: man -hta -hx xx
 step: sh -c 'rm -r /tmp/man; > /tmp/man'
 step: man -hen xx

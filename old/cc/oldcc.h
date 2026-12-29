@@ -8,6 +8,11 @@
  */
 
 #ifdef OLDCC_CPARSE
+#ifdef OLD_V0Y		/* nonsegv0y: v0 with these (arithmetic, 08/81) */
+#define OLD_V0
+#define OLD_D22
+#define OLD_D12M	/* equal double constants are not merged, each has a label of its own (fltlab) */
+#endif
 #ifdef OLD_V0		/* nonsegv0 */
 #define OLD_D12
 #define OLD_D4R
@@ -51,7 +56,7 @@
 #define OLD_D83
 #define OLD_D8L
 #endif
-#ifdef OLD_VZ		/* nonsegvz */
+#ifdef OLD_VZ		/* nonsegvz, segvz */
 #define OLD_D12B
 #endif
 #ifdef OLD_VC		/* segvc */
@@ -112,6 +117,12 @@
 #define OLD_D65
 #define OLD_D2X
 #endif
+#endif
+#ifdef OLD_VZ		/* segvz */
+#define OLD_D6Z
+#endif
+#ifdef OLD_VM		/* nonsegvm */
+#define OLD_D72		/* no save of rr4 for its own left operand (acctdusg inblks) */
 #endif
 #ifdef OLD_VQ		/* nonsegvq */
 #define OLD_D65
@@ -175,10 +186,19 @@
 #define OLD_D2TC	/* rbusy takes a free word register instead of stopping (reclaim of gopt operand: p->in.sname - symtab) */
 #endif
 
+#ifdef OLD_V0Y
+/* v0y, the compiler of arithmetic (08/81; one program: the owner's exception 2026-12-24): v0z and */
+#define OLD_V0Z
+#define OLD_D22		/* a double argument, parameter and result in rq4 */
+#define OLD_D2A1	/* the scratch word of an assignment memory to memory from the pair rr0: r1 (allocreg) */
+#endif
+
 #ifdef OLD_V0Z
-/* v0z, the compiler of Zilog (1981: uimage, plz, the overlay loader of /bin/as): v0 and */
+/* v0z, the compiler of Zilog (1981: uimage, plz, the overlay loader of /bin/as, adventure): v0 and */
 #define OLD_V0
 #define OLD_D2Z		/* a parameter already in the register it is wanted in is still moved there: ld r7,r7 (match) */
+#define OLD_D2O		/* a long loaded through an odd address register into the pair below it (allocreg; adventure linkdata) */
+#define OLD_D2MW	/* a product stays in the pair of its factor: wanted there, or rr0 lighter than the first free pair (allocreg; adventure liq2) */
 #endif
 
 #ifdef OLD_V0A
@@ -252,7 +272,7 @@
 #ifndef OLD_V0P
 #define OLD_D2QI	/* OLD_D2Q also when the odd partner is idle (given back; chkout getat) */
 #endif
-#define OLD_D5A		/* the address of a local array element whose value goes to a given register: no preference (rallo) */
+#define OLD_D5A		/* the address of a local array element, or of a[i].m[j] of a global a, whose value goes to a given register: no preference (rallo) */
 #define OLD_D5G		/* an element of a global array of arrays: (column + row) + address, the address last; behind a pointer: pointer + (row + column) (fixfld) */
 #endif
 

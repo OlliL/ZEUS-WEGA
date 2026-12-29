@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+In Ihrem Verzeichnis existiert ein File, dessen Name
+auf 'memo' endet. Finden Sie diesen Filenamen und geben
+Sie dessen Inhalt auf Bildschirm aus. Dann geben Sie bitte
+'ready' ein.
+#create mymemo
+Das ist das 7 Zeilen lange File 'mymemo';
+Sie haben sicherlich 'ls *memo' eingegeben.
+Als Ergebnis dessen erhielten Sie 'mymemo'.
+Das naechste Kommando lautete 'cat mymemo'.
+Oder Sie haben gleich mit dem Kommando 'cat *memo'
+gearbeitet. Aber wie Sie auch zur Loesung gelangt sind,
+sie ist richtig und Sie koennen jetzt 'ready' eingeben.
+#copyin
+#user
+#uncopyin
+grep 'cat  *mymemo' .copy >/dev/null
+#log
+#next
+6.1b 0
+6.1c 5
+6.1e 10

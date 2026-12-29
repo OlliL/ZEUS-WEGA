@@ -14,7 +14,8 @@ NAME = 'cref'
 ORIG = 'usr/bin/cref'
 PROG = 'cref'
 CANDIDATES = {'wega': 'src/common/cmd/cref/cref'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 120
 RC_UNDEFINED = True	# main and dexit end with exit() without a value: the status is the low byte of the address of tmp[4]
 			# (r7), so it moves with the data (the shipped build links /lib/crt0.o without the stamp: 210 against 10)

@@ -15,41 +15,43 @@ static const struct optab {
 	char	o_str[4];
 	int	o_tok;
 } optab[] = {
-	{ ",", 30 },
-	{ "+", 4 },
-	{ "-", 5 },
-	{ "/", 9 },
-	{ "*", 10 },
-	{ "|", 18 },
-	{ "@", 22 },
-	{ "{", 25 },
-	{ "}", 26 },
-	{ "(", 27 },
-	{ ")", 28 },
-	{ "=", 31 },
-	{ "::=", 32 },
-	{ "::", 20 },
-	{ ":=", 33 },
-	{ ":", 19 },
-	{ "^FS", 6 },
-	{ "^fs", 6 },
-	{ "^FD", 7 },
-	{ "^fd", 7 },
-	{ "^F", 8 },
-	{ "^f", 8 },
-	{ "^S", 23 },
-	{ "^s", 23 },
-	{ "^O", 24 },
-	{ "^o", 24 },
-	{ "^<", 11 },
-	{ "^>", 12 },
-	{ "^&", 13 },
-	{ "^|", 14 },
-	{ "^X", 15 },
-	{ "^x", 15 },
-	{ "#", 21 },
-	{ "<<", 16 },
-	{ ">>", 17 },
+	{ ",", 31 },
+	{ "+", 5 },
+	{ "-", 6 },
+	{ "/", 10 },
+	{ "*", 11 },
+	{ "|", 19 },
+	{ "@", 23 },
+	{ "{", 26 },
+	{ "}", 27 },
+	{ "(", 28 },
+	{ ")", 29 },
+	{ "=", 32 },
+	{ "::=", 33 },
+	{ "::", 21 },
+	{ ":=", 34 },
+	{ ":", 20 },
+	{ "^FS", 7 },
+	{ "^fs", 7 },
+	{ "^FD", 8 },
+	{ "^fd", 8 },
+	{ "^F", 9 },
+	{ "^f", 9 },
+	{ "^S", 24 },
+	{ "^s", 24 },
+	{ "^O", 25 },
+	{ "^o", 25 },
+	{ "^<", 12 },
+	{ "^>", 13 },
+	{ "^&", 14 },
+	{ "^|", 15 },
+	{ "^X", 16 },
+	{ "^x", 16 },
+	{ "^C", 1 },
+	{ "^c", 1 },
+	{ "#", 22 },
+	{ "<<", 17 },
+	{ ">>", 18 },
 	{ "", 0 }
 };
 
@@ -77,7 +79,7 @@ yylex(void)
 
 again:
 	toolong = 0;
-	tok = 0x22;
+	tok = 0x23;
 	bp = tokbuf;
 	cnt = 0;
 	do
@@ -89,19 +91,18 @@ again:
 		ADD(c);
 		switch (c) {
 		case '*':
-			c1 = ' ';
-			c2 = ' ';
-			while (c1 != '*' || c2 != '/') {
-				c1 = getch();
-				if (c1 == '\n' || c1 == '\r')
-					curline++;
-				if (c1 == '*') {
-					c2 = getch();
-					if (c2 == '\n' || c2 == '\r')
+			for (;;) {
+				do {
+					c1 = getch();
+					if (c1 == 0xFF)
+						error(4, "End of file encountered within comment\n");
+					if (c1 == '\n' || c1 == '\r')
 						curline++;
-				}
-				if (c1 == 0xFF && feof(stdin))
-					break;		/* the comment is not closed */
+				} while (c1 != '*');
+				c2 = getch();
+				if (c2 == '/')
+					break;
+				ungetch(c2);
 			}
 			goto again;
 		case '/':
@@ -128,7 +129,7 @@ again:
 		idx = stlook(tokbuf, 0);
 		if (idx == 0) {
 			yylval.p = tokbuf;
-			tok = 0x56;
+			tok = 0x57;
 			goto done;
 		}
 		p = stabp(idx);
@@ -146,11 +147,11 @@ again:
 		goto done;
 	value:
 		yylval.l = symval(idx);
-		tok = 0x55;
+		tok = 0x56;
 		goto done;
 	symidx:
 		yylval.i = idx;
-		tok = 0x24;
+		tok = 0x25;
 		goto done;
 	}
 	if (c == '~') {
@@ -168,7 +169,7 @@ again:
 		idx = stlook(tokbuf, 6);
 		if (idx == 0) {
 			yylval.p = tokbuf;
-			tok = 0x57;
+			tok = 0x58;
 			goto done;
 		}
 		p = stabp(idx);
@@ -184,7 +185,7 @@ again:
 		ADD(c);
 		if (isdigit(c)) {
 			UNGET();
-			tok = 2;
+			tok = 3;
 			goto fraction;
 		}
 		if (isalpha(c) || c == '?' || c == '_') {
@@ -197,11 +198,11 @@ again:
 			sym = pstlook(tokbuf);
 			if (sym)
 				goto found;
-			tok = 0x23;
+			tok = 0x24;
 			goto done;
 		}
 		UNGET();
-		tok = 3;
+		tok = 4;
 		goto done;
 	}
 	if (c == '%') {
@@ -216,7 +217,7 @@ again:
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[1], 16);
-			tok = 0x55;
+			tok = 0x56;
 			goto done;
 		}
 		if (c != '(')
@@ -236,7 +237,7 @@ again:
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[4], 2);
-			tok = 0x55;
+			tok = 0x56;
 			goto done;
 		case '8':
 			c = getch();
@@ -250,7 +251,7 @@ again:
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[4], 8);
-			tok = 0x55;
+			tok = 0x56;
 			goto done;
 		default:
 			goto done;
@@ -265,11 +266,11 @@ again:
 			UNGET();
 			TERM();
 			yylval.l = xtol(tokbuf, 10);
-			tok = 0x55;
+			tok = 0x56;
 			goto done;
 		}
 		if (c == '.') {
-			tok = 2;
+			tok = 3;
 		fraction:
 			do {
 				c = getch();
@@ -287,7 +288,7 @@ again:
 			ADD(c);
 		}
 		if (!isdigit(c)) {
-			tok = 0x22;
+			tok = 0x23;
 			goto done;
 		}
 		do {
@@ -299,7 +300,7 @@ again:
 		goto done;
 	}
 	if (c == '\n' || c == '\r') {
-		tok = 0x1d;
+		tok = 0x1e;
 		goto done;
 	}
 	if (c == 0xFF) {
@@ -316,7 +317,7 @@ again:
 		TERM();
 		toklen = cnt - 1;
 		yylval.p = tokbuf;
-		tok = 0x58;
+		tok = 0x59;
 		goto done;
 	}
 	/* an operator: compare with the table, one character after the other */
@@ -346,7 +347,7 @@ again:
 		tp++;
 	}
 done:
-	if (tok == 0x22) {
+	if (tok == 0x23) {
 		error(2, "Invalid token\n");
 		do
 			c = getch();
@@ -355,7 +356,7 @@ done:
 		UNGET();
 		return (tok);
 	}
-	if (tok == 0x23) {
+	if (tok == 0x24) {
 		error(2, "Unknown keyword\n");
 		return (tok);
 	}

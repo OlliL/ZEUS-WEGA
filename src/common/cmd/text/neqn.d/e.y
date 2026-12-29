@@ -1,5 +1,5 @@
 %{#
-static char sccsid[] = "@[$]e.y\t1.1  07/23/82 20:54:55 - 87wega3.2";
+static char sccsid[] = "@[$]e.y\t1.1  07/23/82 20:54:55 - Zilog Inc";
 #include "e.h"
 #
 int	fromflg;

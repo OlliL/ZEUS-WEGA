@@ -15,7 +15,8 @@ NAME = 'popt'
 ORIG = 'lib/popt'
 PROG = 'popt'
 CANDIDATES = {'wega': 'src/common/cmd/cc/popt/build/nonseg/popt', 'host': 'host/cc/popt/popt'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 PREP_FILES = ['bin/cc', 'lib/cpp', 'lib/cparse', 'lib/codgen', 'usr/include']
 EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file out.s contains _abs\n'}
 

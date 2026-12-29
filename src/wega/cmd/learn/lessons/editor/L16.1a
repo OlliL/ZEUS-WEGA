@@ -1,0 +1,38 @@
+%s/../newpage
+#print
+Wenn Sie nach einem "append"-Kommando Text eingeben, befindet sich
+der Editor im Eingabemodus und erkennt seine einfachen Kommandos
+nicht mehr. Nur eine Zeile, die nur einen
+.
+enthaelt, schaltet wieder in den Kommandomodus um.
+Wenn Sie also Text eingeben und anschliessend anzeigen wollen,
+muessen Sie ein Kommandofolge wie
+   ed file
+   a
+   eingabetext
+   .
+   1,$p
+   w
+   q
+eingeben, und Sie duerfen nicht "1,$p" eingeben, bevor Sie nicht  '.'.
+eingegeben haben. Haben Sie das verstanden?
+Frage: Wird die Kommandofolge
+   ed joker
+   a
+   eingabetext
+   $=
+   .
+   w
+   q
+die Zeilennummer der zuletzt eingegebenen Zeile anzeigen? Probieren Sie,
+falls Sie es nicht wissen. Danach geben Sie 'yes' oder 'no' ein.
+#copyin
+#pipe
+#user
+#unpipe
+#uncopyin
+#match no
+#log
+#next
+16.1b 10
+16.2a 5

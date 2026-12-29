@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]y3.c\t1.1  06/03/83 17:13:06 - 87wega3.2";
+static char sccsid[] = "@[$]y3.c\t1.1  06/03/83 17:13:06 - Zilog Inc";
 # include "dextern"
 
 	/* important local variables */

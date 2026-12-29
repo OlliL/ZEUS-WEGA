@@ -98,7 +98,7 @@ und
 .I sectors
 geben den Interleaving-Faktor (Sektorversatz) und die Anzahl
 der Bloecke pro Zylinder an. Die Standardwerte fuer das P8000
-sind 1 und 72.
+sind 9 und 72.
 .PP
 Eine einfache Prototypdatei sieht wie folgt aus:
 .RS

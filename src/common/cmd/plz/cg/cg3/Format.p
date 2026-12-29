@@ -34,7 +34,7 @@ EXTERNAL
   memmask BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Format.p%T1.1 11/05/81 12:41:44 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Format.p%T1.1 11/05/81 12:41:44 - Zilog, Inc.%00'
 
 GLOBAL
 

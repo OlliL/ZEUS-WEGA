@@ -1,0 +1,38 @@
+%s/../newpage
+#print
+Man kann sich auch mehrere Zeilen auf einmal ausgeben lassen,
+z. B. mit Kommandos wie
+   1,3p
+das die Zeilen 1, 2 und 3 ausgibt.
+Ich werde fuer Sie wieder den Editor aufrufen. Lassen Sie sich
+die Zeile 1 bis 3 des Beispielfiles anzeigen. Dann geben Sie
+wieder w, q und ready ein. Ihre Kommandofolge sollte
+folgendermassen aussehen:
+   1,3p
+   w
+   q
+   ready
+#create Ref
+Johann Wolfgang von Goethe
+Friedrich Schiller
+John Updike
+109
+#create file
+Johann Wolfgang von Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Karl May
+Lewis Carroll
+Stanislaw Lem
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -4 .ocopy >X1
+#cmp X1 Ref
+#log
+#next
+9.2b 5

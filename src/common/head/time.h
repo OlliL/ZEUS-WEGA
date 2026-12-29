@@ -1,5 +1,4 @@
-/* time.h */
-
+/* @[$]time.h	2.1  07/23/82 17:36:23 - Zilog Inc */
 struct	tm {	/* see ctime(3) */
 	int	tm_sec;
 	int	tm_min;

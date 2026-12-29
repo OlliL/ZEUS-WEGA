@@ -1,5 +1,4 @@
-/* regexp.h */
-
+/* @[$]regexp.h	1.3  04/20/83 15:33:08 - Zilog Inc */
 #define	CBRA	2
 #define	CCHR	4
 #define	CDOT	8

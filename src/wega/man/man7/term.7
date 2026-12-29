@@ -1,0 +1,51 @@
+.TH TERM 7 WEGA
+.ad
+.fi
+.SH NAME
+term \- Namen von Terminals und Druckern
+.SH BESCHREIBUNG
+Diese Namen werden von einigen Kommandos (z.B.
+.BR nroff (1),
+.BR greek (1),
+.BR tabs (1))
+benutzt und koennen in der Umgebungsvariablen
+.B TERM
+stehen (siehe
+.BR environ (5)).
+.PP
+.nf
+.ta \w'450\-12\-8  'u
+1620	DIABLO 1620 (und andere mit HyType II)
+1620\-12	dasselbe, 12 Zeichen pro Zoll
+300	DASI/DTC/GSI 300 (und andere mit HyType I)
+300\-12	dasselbe, 12 Zeichen pro Zoll
+300s	DASI/DTC 300/S
+300s\-12	dasselbe, 12 Zeichen pro Zoll
+33	TELETYPE Model 33
+37	TELETYPE Model 37
+40\-2	TELETYPE Model 40/2
+43	TELETYPE Model 43
+450	DASI 450 (wie Diablo 1620)
+450\-12	dasselbe, 12 Zeichen pro Zoll
+450\-12\-8	wie 450, 12 Zeichen und 8 Zeilen pro Zoll
+735	Texas Instruments TI735 (und TI725)
+745	Texas Instruments TI745
+dumb	Terminals ohne besondere Faehigkeiten
+hp	Hewlett-Packard Terminals der Serie HP264?
+4014	Tektronix 4014
+tn1200	General Electric TermiNet 1200
+tn300	General Electric TermiNet 300
+vt05	Digital Equipment Corp. VT05
+.fi
+.PP
+Kommandos, deren Arbeitsweise vom Terminal abhaengt, haben eine Option
+.BI \-T term
+mit einem dieser Namen. Fehlt sie, wird die Umgebungsvariable benutzt.
+.PP
+Die Namen fuer Bildschirmterminals stehen in /etc/termcap, siehe
+.BR termlist (7)
+und
+.BR termcap (5).
+.SH SIEHE AUCH
+greek(1), nroff(1), sh(1), stty(1), tabs(1), environ(5), termcap(5),
+termlist(7).

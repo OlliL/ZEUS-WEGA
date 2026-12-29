@@ -206,9 +206,10 @@
  },
  "note": "byte-identical with ccv0 and libc-v1.a (07/82, pipe added). The bss order of the original is given by a block of the commons at the head of bc.y (the cpp pattern).",
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 1105,
   "of": 1412,
+  "reason": "yyparse states of the grammar that only syntax errors in rare places reach.",
   "functions": {
    "yylex": {
     "reached": "225/234"
@@ -234,7 +235,6 @@
    "yyparse": {
     "reached": "542/817"
    }
-  },
-  "reason": "yyparse states of the grammar that only syntax errors in rare places reach."
+  }
  }
 }

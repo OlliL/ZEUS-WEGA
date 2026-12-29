@@ -1,0 +1,42 @@
+.TH TIME 1 WEGA
+.ad
+.fi
+.SH NAME
+time \- Zeitmessung fuer ein Kommando
+.SH SYNTAX
+.B time
+[
+.B \-v
+] \fIcommand\fR
+.SH BESCHREIBUNG
+Das angegebene Kommando wird ausgefuehrt. Danach gibt
+.B time
+die Zeit, die das Kommando im Nutzermodus und im System
+benoetigt hat, die vergangene Zeit und das Verhaeltnis der
+CPU-Zeit zur vergangenen Zeit in Prozent aus.
+Die Zeiten werden in Sekunden angegeben und auf die
+Standardfehlerausgabe ausgegeben.
+.PP
+Diese Seite beschreibt das Programm /bin/time. Die C-Shell hat ein
+eigenes Kommando
+.B time
+(siehe
+.BR time (1C)).
+.SH OPTIONEN
+.TP
+.B \-v
+Die Zeiten werden ausfuehrlich bezeichnet.
+.SH BEISPIELE
+.nf
+  $ time cc file.c
+  3.3u 3.5s 0:19 35%
+
+  $ time -v cc file.c
+  3.3 user-sec., 3.5 system-sec., 00:19 real-time, 35% of capacity
+.fi
+.SH SIEHE AUCH
+csh(1), sh(1), time(1C), timex(1).
+.SH EINSCHRAENKUNGEN
+Die vergangene Zeit ist auf eine Sekunde genau, die CPU-Zeiten werden in
+1/60 Sekunden gemessen. Die Summe der CPU-Zeiten kann deshalb bis zu einer
+Sekunde groesser sein als die vergangene Zeit.

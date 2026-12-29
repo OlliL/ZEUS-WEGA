@@ -1,0 +1,777 @@
+# The cases of the corpus of sysgen of ZEUS (compare/sysgenzeus/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/sysgen.c.
+# ver.o and z.o of a case are there (empty), sld, scc and make are scripts that print their arguments.
+
+== machine tools default
+-- case
+machine: time 500000000
+
+== type-11
+# src: -d: the drives of the type, no questions
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 11
+step: ls
+
+== type-11P
+# src: -d: the drives of the type, no questions
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 11P
+step: ls
+
+== type-21
+# src: -d: the drives of the type, no questions
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 21
+step: ls
+
+== type-21P
+# src: -d: the drives of the type, no questions
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 21P
+step: ls
+
+== type-22
+# src: -d: the drives of the type, no questions
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 22
+step: ls
+
+== type-31
+# src: -d: the drives of the type, no questions
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 31
+step: ls
+
+== type-31P
+# src: -d: the drives of the type, no questions
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 31P
+step: ls
+
+== type-32
+# src: -d: the drives of the type, no questions
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 32
+step: ls
+
+== type-bad
+# src: an unknown type: the usage
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 99
+step: ls
+
+== one-arg
+# src: one argument: the usage
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d
+step: ls
+
+== five-args
+# src: more than 4 arguments: the usage
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -f a -d 11 x
+step: ls
+
+== bad-option
+# src: an unknown option
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -x y
+step: ls
+
+== name
+# src: -f: the name of the kernel
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -f new.kernel -d 21
+step: ls
+
+== name-odd
+# src: -f twice
+-- a
+n
+n
+n
+y
+n
+n
+n
+n
+n
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -f a -f b
+stdin: a
+step: ls
+
+== make-objects
+# src: ver.o and z.o are not there: make and scc, ver.c, ver.o and z.o are removed
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+step: sysgen -d 11
+step: ls
+
+== make-fails
+# src: make fails
+-- sld
+: tool
+echo sld "$@"
+exit 1
+-- scc
+: tool
+echo scc "$@"
+exit 1
+-- make
+: tool
+echo make "$@"
+exit 1
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+step: sysgen -d 11
+step: ls
+
+== sld-fails
+# src: the loader fails
+-- sld
+: tool
+echo sld "$@"
+exit 1
+-- scc
+: tool
+echo scc "$@"
+exit 1
+-- make
+: tool
+echo make "$@"
+exit 1
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen -d 11
+step: ls
+
+== all-no
+# src: no drive: asked again until there is one
+-- a
+n
+n
+n
+n
+n
+n
+y
+n
+n
+n
+n
+n
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen
+stdin: a
+step: ls
+
+== all-yes
+# src: every question y, the ICP without its modules: the dummies
+-- a
+n
+y
+y
+y
+y
+y
+y
+y
+n
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen
+stdin: a
+step: ls
+
+== all-drives
+# src: the three drives, no tape, no printer
+-- a
+n
+y
+yes
+y please
+n
+n
+n
+n
+n
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen
+stdin: a
+step: ls
+
+== no-answer
+# src: an answer that is neither y nor n; behind an empty line the next line is eaten (issue #720)
+-- a
+n
+y
+n
+n
+x
+y
+
+(eaten)
+n
+maybe
+n
+q
+n
+n
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen
+stdin: a
+step: ls
+
+== drivers
+# src: own drivers: their names, an empty line ends (the end of the input would be an endless loop, issue #720)
+-- a
+n
+y
+n
+n
+n
+n
+n
+n
+y
+a.o
+../dev/b.o
+
+(not read)
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen
+stdin: a
+step: ls
+
+== drivers-six
+# src: six drivers, the most there are
+-- a
+n
+y
+n
+n
+n
+n
+n
+n
+y
+a.o
+b.o
+c.o
+d.o
+e.o
+f.o
+-- sld
+: tool
+echo sld "$@"
+exit 0
+-- scc
+: tool
+echo scc "$@"
+exit 0
+-- make
+: tool
+echo make "$@"
+exit 0
+-- size
+: tool
+echo size "$@"
+exit 0
+-- chmod
+: tool
+echo chmod "$@"
+exit 0
+-- case
+host: /bin/chmod 755 sld scc make size chmod
+host: touch ver.o z.o
+step: sysgen
+stdin: a
+step: ls
+
+== protocols
+# src: the modules of two protocols are there: asked, z is asked again, n takes the dummy
+-- a
+n
+y
+n
+n
+n
+n
+n
+y
+y
+z
+n
+n
+-- conf/sld
+: tool
+echo sld "$@"
+-- conf/size
+: tool
+echo size "$@"
+-- conf/chmod
+: tool
+echo chmod "$@"
+-- icp/zpd/itty/itty.o
+x
+-- icp/zpd/x25/x25.o
+x
+-- case
+host: /bin/chmod 755 conf/sld conf/size conf/chmod
+host: touch conf/ver.o conf/z.o
+step: sh -c 'cd conf; exec /etc/sysgen'
+stdin: a

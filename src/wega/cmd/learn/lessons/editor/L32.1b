@@ -1,0 +1,17 @@
+%s/../newpage
+#print
+Beachten Sie, dass durch das substitute-Kommando immer die erste
+mit dem Muster uebereinstimmende Zeichenkette der Zeile ersetzt
+wird. Betrachten Sie die Zeile
+   Fischers Fritze fischte frische Fische.
+und das darauf angewendetete substitute-Kommando
+   s/Fische/Krebse/
+Welches Wort der Zeile wird durch dieses Kommando veraendert?
+Geben Sie "answer WORT" ein, wobei WORT das geaenderte Wort ist.
+#copyin
+#user
+#uncopyin
+#match Fischers
+#log
+#next
+32.1c 10

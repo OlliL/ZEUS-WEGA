@@ -1,7 +1,7 @@
 /*
  * init2.c - gopt: the options and the files of the optimizer pass. Written from /lib/gopt (no source known); names guessed.
  */
-static char sccsid[] __attribute__((unused)) = "@[$]init2.c\t1.3  02/07/83 15:53:16 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]init2.c\t1.3  02/07/83 15:53:16 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 char ftitle[100] = {0};

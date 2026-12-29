@@ -302,8 +302,8 @@ fixfld(p)
 		return;
 	}
 #endif
-#if defined(OLD_D5G) && defined(SEG)
-	/* vc: a constant second index of a global array of arrays is folded into the address (_lctab+4(r3)) */
+#ifdef OLD_D5G
+	/* a constant second index of a global array of arrays, or of structures, is folded into the address (_lctab+4(r3)) */
 	if (subsr && a->in.op == PLUS && p->in.right->in.op == ICON && !p->in.right->in.sname &&
 	    ((a->in.left->in.op == ICON && a->in.left->in.sname) ||
 	     (a->in.left->in.op == UNARY AND && a->in.left->in.left->in.op == NAME))) {
@@ -446,6 +446,19 @@ mapregs(p)
 		m = p->in.left;
 		if (m->in.op == PLUS && m->in.left->in.op == REG && m->in.left->tn.rval == FP && m->in.right->in.op == ICON &&
 		    p->in.right->in.op != ICON) {
+			n = p->in.right;
+			if (n->in.op == MINUS && n->in.left->in.op == ICON && !n->in.left->in.sname) {
+				/* the variable part is constant - x: its constant goes to the offset, (offset + constant - x) + fp (backgammon
+				   eval newtry+25-first) */
+				m->in.right->tn.lval += n->in.left->tn.lval;
+				n->in.left->in.op = FREE;
+				n->in.left = m->in.right;
+				r = m->in.left;
+				m->in.op = FREE;
+				p->in.left = n;
+				p->in.right = r;
+				break;
+			}
 			r = m->in.left;
 			m->in.left = p->in.right;
 			m->in.type = p->in.right->in.type;
@@ -609,6 +622,13 @@ rnassign(p1, p2)
 #endif
 		a->sym = p2->in.sname;
 		a->off = p2->tn.lval;
+#if defined(OLD_D22) && !defined(SEG)
+		/* v0p: a float register keeps no name after a load or a store (hangman pscore; prof, sprof) */
+		if (a->cls == RCFLOAT) {
+			a->sym = 0;
+			a->off = 0;
+		}
+#endif
 #ifdef OLD_D2NW
 		/* v0: a word register keeps no name after an assignment (eqn shift2, bshiftb) */
 		if (a->cls == RCWORD) {

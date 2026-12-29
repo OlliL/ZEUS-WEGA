@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-static char sccsid[] __attribute__((unused)) = "@[$]symbols.c\t1.8  03/11/83 10:29:38 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]symbols.c\t1.9  05/26/84 22:23:49 - Zilog Inc";
 
 #include "ld.h"
 
@@ -153,13 +153,17 @@ struct symbol **pslookup(char *x)
 int16_t enter(struct symbol **hp)
 {
 	register struct symbol *sp;
+	int16_t n;
 
 	if (*hp == 0) {
 		if (symindex >= 0x0923)
 			error(2, "Symbol table overflow");
 		symhash[symindex] = hp;
 		*hp = lastsym = sp = table16_entry(symindex++);
-		symindex = unpack_run(cursym.sname, sp->sname) + symindex;
+		for (n = unpack_run(cursym.sname, sp->sname); n; n--) {
+			symhash[symindex] = 0;
+			symindex++;
+		}
 		sp->stype = cursym.stype;
 		SETSV(sp, SVALUE(&cursym));
 		return 1;

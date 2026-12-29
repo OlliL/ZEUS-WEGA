@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Analog der Beschreibung eines Filenamens mit Hilfe von Mustern,
+(siehe Kurs "files")
+koennen Sie auch in der Zeichenkette des substitute-Kommandos,
+die ersetzt werden soll, Muster angeben.
+Es ist leider so, dass sich die Musterzeichen des Editors und
+der Shell (die die Filenamen verarbeitet) unterscheiden,
+so dass Sie sich beide getrennt einpraegen muessen.
+(Das ist zwar unschoen, aber nicht zu aendern.)
+Das Symbol fuer ein beliebiges Zeichen ist in der Editor-Umgebung "."
+(bei Filenamen "?").
+Also ersetzt
+   s/c./am/p
+ein "c" gefolgt von einem beliebigen Zeichen durch "am",
+so dass die Zeile
+  Hcbpelmann
+dann
+  Hampelmann
+enthaelt. Wie veraendert das Kommando
+  s/n./wi/
+das Wort 'Schnaps'?
+Geben Sie "answer WORD" ein, wobei WORD das neue Wort ist.
+#copyin
+#user
+#uncopyin
+#match Schwips
+#log
+#next
+32.1b  10

@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Das Sonderzeichen "^" ist auch sehr guenstig,
+um etwas am Anfang einer Zeile einzufuegen.
+  s/^/***/
+baut "***" am Beginn der aktuellen Zeile ein.
+Editieren Sie das File "text"
+und fuegen sie ein '=' am Anfang der Zeilen 3 bis 5 ein.
+Schreiben Sie das File zurueck und geben Sie "ready" ein.
+#create Ref
+Schwein
+Schaf
+=Esel
+=Ente
+=Taube
+Gans
+Huhn
+#create text
+Schwein
+Schaf
+Esel
+Ente
+Taube
+Gans
+Huhn
+#user
+#cmp text Ref
+#log
+#next
+40.1a 10

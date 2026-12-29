@@ -20,7 +20,12 @@
 dir=`expr $0 : '\(.*\)/[^/]*'`
 name=$1
 case $name in
+backgam)	name=backgammon ;;
 diff3p)	name=diff3prog ;;
+icpcntl)	name=icpcntrl ;;
+lrncnt)	name=learncount ;;
+lrnfet)	name=learnfetch ;;
+lrntee)	name=learntee ;;
 prenv)	name=printenv ;;
 spout)	name=spellout ;;
 ttycfg)	name=ttyconfig ;;

@@ -1,0 +1,52 @@
+#print
+
+
+
+
+Lektion 32.1a
+Schreiben Sie ein Programm   "paar(a,b)" , das als Argumente 2 Zeiger
+auf integers erhaelt, und das die integers so tauscht (wenn noetig),
+dass das erste Argument auf das groessere von beiden zeigt, so dass bei
+    int x, y;
+    x = 9;
+    y = 15;
+    paar(&x, &y);
+das Ergebnis in x 15 und in y 9 ist. 
+Das Programm soll auf das file "paar.c"; uebersetzen, testen und --> ready.
+#create gumm.c
+main()
+{
+ int x,y;
+ y=200;
+ x=0;
+ paar(&y, &x);
+ if(x!=0 || y !=200) return(1);
+ paar(&x,&y);
+ if(x!=200 || y !=0) return(1);
+ x = 30;
+ y = 23097;
+ paar(&x, &y);
+ if (x!= 23097 || y!= 30) return(1);
+ return(0);
+}
+#user
+cc gumm.c paar.o
+a.out
+#succeed
+So waere es auch gegangen:
+
+paar(a, b)
+int *a, *b;
+{
+  int t;
+  if (*a <= *b) {
+      t = *a;
+      *a = *b;
+      *b = t;
+  }
+}
+#fail
+Das naechste Mal lassen Sie den Fehler bitte weg, ja?
+#log
+#next
+33.1a 10

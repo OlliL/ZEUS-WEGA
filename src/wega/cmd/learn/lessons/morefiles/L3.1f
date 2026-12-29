@@ -1,0 +1,19 @@
+%s/../newpage
+#print
+In Ihrem Verzeichnis gibt es zwei Files,
+deren Namen mit "r" beginnen.
+Kopieren Sie beide in ein neues File mit dem
+Namen "combine".
+Geben Sie "ready" ein, wenn Sie fertig sind.
+#create ref
+Da steh' ich nun, ich armer Tor,
+#create ref1
+und bin so klug als wie zuvor.
+#create X1
+Da steh' ich nun, ich armer Tor,
+und bin so klug als wie zuvor.
+#user
+#cmp X1 combine
+#log
+#next
+3.1g 10

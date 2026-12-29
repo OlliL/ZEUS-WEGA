@@ -195,7 +195,7 @@ nlwrite(int32_t v, int t, int sect, const char *name)
 		n = 1;
 		memcpy(nl + 6, name, len);
 	} else {
-		n = (len - 7) / 14 + 2;
+		n = 1 + (len - 7 + 13) / 14;
 		nl[6] = (len + 1) | 0x80;
 		memcpy(nl + 7, name, len);
 	}

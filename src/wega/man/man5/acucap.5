@@ -1,0 +1,98 @@
+.TH ACUCAP 5 WEGA
+.ad
+.fi
+.SH NAME
+acucap \- Eigenschaften der automatischen Waehlgeraete
+.SH SYNTAX
+.B /usr/acu/acucap
+.SH BESCHREIBUNG
+.B Acucap
+beschreibt automatische Waehlgeraete (ACU), die zum Bell-Typ 801
+kompatibel sind oder ueber eine serielle Schnittstelle gesteuert werden.
+Das Waehlgeraet stellt die Verbindung her, die Daten uebertraegt das
+Modem.
+.PP
+Ein Eintrag besteht aus Feldern, die durch Doppelpunkte getrennt sind.
+Das erste Feld enthaelt die Namen des Geraets, getrennt durch '|'.
+Der erste Name ist immer zwei Zeichen lang und wird in der Datei
+/usr/acu/acutype benutzt. Der zweite ist die uebliche Abkuerzung (ohne
+Leerzeichen), der letzte die vollstaendige Bezeichnung.
+.PP
+Alle anderen Felder haben die Form
+.IR AA = y... ,
+.I AA
+ist der Name der Eigenschaft,
+.I y...
+ein Zeichen, eine Zeichenkette oder eine Zahl.
+Ein Eintrag wird in der naechsten Zeile fortgesetzt, wenn die
+Zeile mit '\e' endet.
+.SH EIGENSCHAFTEN
+.nf
+Name  Typ     Bedeutung
+
+IF    char    Schnittstelle (S=seriell, P=parallel)
+SC    str     Zeichenfolge vor der Nummer
+EC    str     Zeichenfolge nach der Nummer
+TA    char    auf den naechsten Waehlton warten
+PA    char    Pause, deren Dauer das Geraet bestimmt
+LD    char    es folgen keine weiteren Ziffern
+EN    char    Ende der Telefonnummer
+RD    str     die letzte Nummer noch einmal waehlen
+RW    num     Sekunden zwischen den Wahlversuchen
+RA    num     Anzahl der Wahlversuche
+AB    str     Waehlen abbrechen
+
+              Antwort des Geraets:
+RC    char    Verbindung hergestellt
+RB    char    Leitung besetzt
+RN    char    keine Antwort
+RO    char    eigenes Modem wird bereits benutzt
+RE    char    unzulaessiges Zeichen in der Nummer
+.fi
+.PP
+Steuerzeichen und der Doppelpunkt werden als '\e' mit drei Oktalziffern
+angegeben (000 bis 177, der Doppelpunkt ist \e072).
+.SS Uebertragung an das Geraet
+An das Geraet wird
+.sp
+.RS
+<SC> [<Modemadresse>] Telefonnummer <EC>
+.RE
+.sp
+uebertragen. Die Telefonnummer besteht aus den Ziffern und den Zeichen
+<TA>, <PA>, <LD> und <EN>. <TA> und <PA> koennen zwischen den
+Ziffern stehen, <LD> und <EN> stehen in dieser Reihenfolge am Ende,
+<EN> kann fehlen.
+.SS Pausen
+<TA> wird vor allem bei Nebenstellenanlagen benoetigt: nach der
+Amtsziffer wartet das Geraet auf den Waehlton des Amtes. Mit
+<PA> unterbricht es das Waehlen fuer eine fest
+eingestellte Zeit.
+.SS Wiederholung
+Hat das Geraet die letzte Nummer gespeichert, wird sie mit der
+Zeichenfolge <RD> noch einmal gewaehlt.
+.BR Dial (3)
+versucht dies hoechstens <RA> mal im Abstand von <RW> Sekunden, ohne <RA>
+gibt es nur einen Versuch.
+.SH BEISPIEL
+.nf
+r8|rm8|UDS RM-801:IF=S:SC=\e002:EC=\e003:AB=\e004:\e
+        TA=\e072:PA=;:EN=<:LD=?:RD=Y:RC=C:RB=B:RN=A:RO=D:RE=E:\e
+        RW=5:RA=5
+.fi
+.SH DATEIEN
+/usr/acu/acucap
+.br
+/usr/acu/acutype	Konfiguration
+.SH SIEHE AUCH
+aculib(3), dial(3), acutype(5).
+.SH EINSCHRAENKUNGEN
+.BR Dial (3)
+laesst fuer Zeichenketten nur 20 Zeichen zu, die Laenge wird nicht
+geprueft. Ein Eintrag darf hoechstens 1024 Zeichen lang sein.
+.PP
+Die Wiederholung wird bei jedem Fehler versucht, auch wenn
+sie keinen Erfolg haben kann (z.B. bei einem unzulaessigen Zeichen).
+.PP
+Die Datei wird von vorn durchsucht. Haeufig benutzte Geraete sollten am
+Anfang stehen.

@@ -2,7 +2,7 @@
  * reg2.c - gopt: the optimizer driver and the register allocation (segment 5). Written from /lib/gopt (no source known);
  * names guessed, the callees by the address (fnXXXX).
  */
-static char sccsid[] = "@[$]reg2.c\t1.11  03/04/83 16:04:05 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@[$]reg2.c\t1.11  03/04/83 16:04:05 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 struct bl { struct bl *next; int blk; };	/* a list of blocks */

@@ -1,0 +1,22 @@
+# crt0 startup files
+**/crt0-*.s
+
+# files in cmd itself
+/tar
+/dump
+/restor
+/volcopy
+/frec
+/reserv
+/crash/crash
+/crash/scrt0.s
+/mktape
+/model
+/wbz
+/sysgen
+/icp/icpcntrl
+/icp/icpload
+/BOOT0/boot0.ct
+/standalone/samkfs
+/standalone/sarestor
+/standalone/sawbz

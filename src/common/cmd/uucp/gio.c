@@ -1,10 +1,13 @@
+static char Sccsid[] = "@[$]gio.c\t2.1 05/31/84 16:42:14 -Zilog Inc";
+	/*  gio 3.3  12/17/79  20:52:31  */
 #define USER 1
-#include <sys/pk.p>
+#include "pk.p"
 #include <sys/param.h>
 #include "pk.h"
 #include <sys/buf.h>
 #include <setret.h>
 #include "uucp.h"
+
 
 
 ret_buf Failbuf;
@@ -54,13 +57,10 @@ gturnoff()
 
 gwrmsg(type, str, fn)
 char type, *str;
-int fn;
 {
 	char bufr[BUFSIZ], *s;
-	int len, i, ret;
-	char dle;
+	int len, i;
 
-	dle = 0x10;
 	if(setret(Failbuf))
 		return(FAIL);
 	bufr[0] = type;
@@ -75,42 +75,35 @@ int fn;
 		len = len + PACKSIZE - i;
 		bufr[len - 1] = '\0';
 	}
-	if (Pkdrvon)
-		write(fn, &dle, 1);
-	ret = gwrblk(bufr, len, fn);
+	gwrblk(bufr, len, fn);
 	return(0);
 }
 
 
 grdmsg(str, fn)
 char *str;
-int fn;
 {
 	unsigned len;
-	int i, ret;
 
 	if(setret(Failbuf))
 		return(FAIL);
-	if (Pkdrvon)
-		while ((ret = read(fn, str, 1)) == 1 && *str != 0x10)
-			;
-	do {
-		if (Pkdrvon) {
+	for (;;) {
+		if (Pkdrvon)
 			len = read(fn, str, PACKSIZE);
-			for (i = 0; i < len; i++, str++)
-				*str = *str & 0177;
-		} else {
+		else
 			len = pkread(Pk, str, PACKSIZE);
-			str += len;
-		}
-	} while (*(str - 1) != '\0');
+		if (len == 0)
+			continue;
+		str += len;
+		if (*(str - 1) == '\0')
+			break;
+	}
 	return(0);
 }
 
 
 gwrdata(fp1, fn)
 FILE *fp1;
-int fn;
 {
 	char bufr[BUFSIZ];
 	int len;
@@ -118,15 +111,11 @@ int fn;
 	time_t t1, t2;
 	long bytes;
 	char text[BUFSIZ];
-	char dle;
 
-	dle = 0x10;
 	if(setret(Failbuf))
 		return(FAIL);
 	bytes = 0L;
 	time(&t1);
-	if (Pkdrvon)
-		write(fn, &dle, 1);
 	while ((len = fread(bufr, sizeof (char), BUFSIZ, fp1)) > 0) {
 		bytes += len;
 		ret = gwrblk(bufr, len, fn);
@@ -137,10 +126,8 @@ int fn;
 			break;
 	}
 	ret = gwrblk(bufr, 0, fn);
-	if (Pkdrvon)
-		write(fn, &dle, 1);
 	time(&t2);
-	sprintf(text, "sent data %D bytes %D secs", bytes, t2 - t1);
+	sprintf(text, "sent data %ld bytes %ld secs", bytes, t2 - t1);
 	DEBUG(1, "%s\n", text);
 	syslog(text);
 	sysacct(bytes, t2 - t1);
@@ -150,22 +137,17 @@ int fn;
 
 grddata(fn, fp2)
 FILE *fp2;
-int fn;
 {
-	int len, ret;
+	int len;
 	char bufr[BUFSIZ];
 	time_t t1, t2;
 	long bytes;
 	char text[BUFSIZ];
-	char *dlep;
 
 	if(setret(Failbuf))
 		return(FAIL);
 	bytes = 0L;
 	time(&t1);
-	if (Pkdrvon)
-		while ((ret = read(fn, dlep, 1)) == 1 && *dlep != 0x10)
-			;
 	for (;;) {
 		len = grdblk(bufr, BUFSIZ, fn);
 		if (len < 0) {
@@ -177,7 +159,7 @@ int fn;
 			break;
 	}
 	time(&t2);
-	sprintf(text, "received data %D bytes %D secs", bytes, t2 - t1);
+	sprintf(text, "received data %ld bytes %ld secs", bytes, t2 - t1);
 	DEBUG(1, "%s\n", text);
 	syslog(text);
 	sysacct(bytes, t2 - t1);
@@ -186,30 +168,18 @@ int fn;
 
 
 grdblk(blk, len,  fn)
-int fn, len;
 char *blk;
 {
-	int i, ret, j;
+	int i, ret;
 
 	for (i = 0; i < len; i += ret) {
-		if (Pkdrvon) {
+		if (Pkdrvon)
 			ret = read(fn, blk, len - i);
-			DEBUG(7, "read - %d : \n", ret);
-			for (j = 0; j < ret; j++, blk++) {
-				*blk = *blk & 0377;
-				DEBUG(7, "%o\n", *blk);
-				if (*blk == 0x10) {
-					DEBUG(7, "got %o - end of data\n", *blk);
-					i += ret;
-					return(i - 1);
-				}
-			}
-		} else {
+		else
 			ret = pkread(Pk, blk, len - i);
-			blk += ret;
-		}
 		if (ret < 0)
 			return(FAIL);
+		blk += ret;
 		if (ret == 0)
 			return(i);
 	}
@@ -219,8 +189,6 @@ char *blk;
 
 gwrblk(blk, len, fn)
 char *blk;
-unsigned len;
-int fn;
 {
 	int ret;
 

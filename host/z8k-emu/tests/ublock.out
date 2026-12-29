@@ -1,0 +1,6 @@
+stopped 127 5
+registers at the top less 40
+segmented 1
+fcw 1800
+f0 3fff 8000
+behind it errno 5

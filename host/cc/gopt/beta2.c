@@ -2,7 +2,7 @@
  * beta2.c - gopt: the beta table (segment 4): every temporary and every alias class gets an entry; the operands of the
  * quads are renumbered to it. Written from /lib/gopt (no source known); names guessed.
  */
-static char sccsid[] __attribute__((unused)) = "@[$]beta2.c\t1.5  01/07/83 13:38:14 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]beta2.c\t1.5  01/07/83 13:38:14 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 

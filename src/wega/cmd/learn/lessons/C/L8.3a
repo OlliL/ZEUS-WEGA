@@ -1,0 +1,72 @@
+#print
+
+
+
+
+Lektion 8.3a
+Schreiben Sie eine Funktion mit dem Namen 
+         'mittel(z, a)', 
+an die das rufende Programm die Anfangs-
+adresseeines Zahlenfeldes sowie die 
+Anzahl derZahlen als Argumente uebergibt. 
+Es handelt sich dabei um integer-Werte.
+Die Funktion hat nun die Aufgabe, den
+Mittelwert dieser Zahlen zu berechnen
+und diesen an das Hauptprogramm zurueck-
+zugeben. Um das Unterprogramm testen zu 
+koennen, muessten Sie sich auch ein
+Hauptprogramm ausdenken.
+Nachdem Sie uebersetzt und getestet
+haben, geben Sie bitte 'ready' ein.
+#create probmit.c
+main()						
+{						
+  int f[10], l, wert;				
+	for (l = 0; l <= 10; l++) {
+	     f[l] = getnum();
+		break;
+	}
+   if ((wert = mittel(f,l)) > 0)
+	printf("Das Mittel betraegt: %d\n", wert);
+	else
+	printf("Unsinn\n");
+}
+#create Zahlen
+34 8 98 21 7 3					
+
+#
+cp %s/getnum.o .
+#user
+
+cc probmit.c getnum.o mittel.o			
+						
+						
+						
+						
+						
+
+a.out <Zahlen >test				
+						
+						
+
+grep 28 test >/dev/null				
+#succeed
+Ich biete Ihnen folgende Variante an:
+
+mittel(f,l)
+
+int *z;		/* feld mit zahlen */
+int a;		/* anzahl der zahlen */
+
+{
+int s, m, b;
+b = s = 0;
+	for (; b < a; b++, z++)
+		s += *z;
+	m = s/a;
+  return(m);
+}
+#fail
+Das kann doch nicht so schwer sein.
+#log
+#next

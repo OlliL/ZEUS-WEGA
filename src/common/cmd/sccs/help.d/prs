@@ -1,4 +1,4 @@
-* @[$]prs	2.1  11/26/82 23:07:39 - 87wega3.2
+* @[$]prs	2.1  11/26/82 23:07:39 - Zilog Inc
 *
 *	Diagnostic messages for the 'prs' command
 *
@@ -9,10 +9,10 @@ an SID of the SCCS file.
 -2
 "curdir failed"
 Try the command again.  If the situation repeats, notify your
-Source Code Administrator or Project Administrator
+Source Code Administrator or PWB/UNIX Project Administrator
 for further assistence.
 -3
 "cannot change directory"
 Try the command again.  If the situation repeats, notify your
-Source Code Administrator or Project Administrator
+Source Code Administrator or PWB/UNIX Project Administrator
 for further assistence.

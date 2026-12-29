@@ -8,3 +8,7 @@
 - `setret(Fjmp)` for `setjmp(Fjmp)` (WEGA's fatal.h: `ret_buf Fjmp`, libPW fatal: `longret`).
 - Linked with comobj (`src/common/cmd/sccs/lib`, WEGA's changes in the head of its Makefile), libPW-v1.a (xalloc of System III) and libc-v4.a.
 - Installed as rmchg with the links cdc and rmdel (one inode).
+
+## ZEUS 3.21
+
+The tree holds the version 2.2 of 05/29/84: `user != fowner && user != downer` as in no other version (System III: ||); ccvm, lib/comobj.a, the libPW of the system, libc-v22.a. Byte-identical (2026-12-23).

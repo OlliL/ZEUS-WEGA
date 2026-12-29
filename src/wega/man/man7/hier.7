@@ -1,0 +1,94 @@
+.TH HIER 7 WEGA
+.ad
+.fi
+.SH NAME
+hier \- Aufbau des Dateisystems
+.SH BESCHREIBUNG
+Die folgende Uebersicht zeigt die wichtigsten Directorys und Dateien eines
+WEGA-Systems.
+.PP
+.nf
+.ta 24
+/	root-Directory
+/wega	der Kern des Betriebssystems
+
+/dev/	Geraetedateien (4)
+    console	Systemkonsole, tty(4)
+    tty*	Terminals, tty(4)
+    md*, rmd*	Winchester-Disk, md(4)
+    fd*, rfd*	Disketten, fd(4)
+    kmem, mem	Speicher, mem(4)
+    null	leeres Geraet, null(4)
+
+/bin/	wichtige Dienstprogramme (1)
+/usr/bin/	weitere Dienstprogramme (1)
+/usr/games/	Spiele (6)
+
+/lib/	Bibliotheken und Laeufe des C-Compilers
+    libc.a, slibc.a	Systemrufe und Routinen (2,3)
+    cpp, cparse, codgen	Laeufe von cc(1)
+    scparse, scodgen	Laeufe von scc(1)
+    crt0.o, scrt0.o	C-Startroutinen
+
+/etc/	Daten und Programme zur Systemverwaltung (M)
+    passwd, group	Nutzer und Gruppen, passwd(5), group(5)
+    motd	Nachricht des Tages, motd(5)
+    inittab	Terminals und Prozesse, inittab(5)
+    ttytype	Terminaltypen, ttytype(5)
+    termcap	Terminalcharakteristika, termcap(5)
+    mnttab	eingebundene Dateisysteme, mnttab(5)
+    checklist	Dateisysteme fuer fsck, checklist(5)
+    init, GETTY	init(M), getty(M)
+    rc, rc_csh	Startscripts, rc(M)
+    cron	Ausfuehrung zu festen Zeiten, cron(M)
+
+/tmp/	temporaere Dateien
+
+/usr/acu/	Waehlgeraete, acucap(5), acutype(5)
+
+/usr/adm/	Daten der Systemverwaltung
+    wtmp	Aufzeichnung der Logins, utmp(5)
+    pacct	Prozessabrechnung, acct(5)
+
+/usr/dict/	Wortlisten
+    words	Wortliste fuer look(1)
+    spellhist	Aufzeichnungen von spell(1)
+
+/usr/include/	Dateien fuer #include
+    stdio.h	Standardein- und -ausgabe, stdio(3)
+    s.out.h	Aufbau der Objektdateien, a.out(5)
+    sys/	Deklarationen des Betriebssystems
+
+/usr/lib/	weitere Bibliotheken und Dateien
+    acct/	Abrechnungssystem, acct(M)
+    atrun	Ausfuehrung der Auftraege von at(1)
+    crontab	Tabelle fuer cron(M)
+    font/	Font-Weiten-Tabellen fuer troff(1)
+    help/	Texte fuer help(1)
+    learn/	Kurse fuer learn(1)
+    lp, text	Ausgabeprogramme, backend(M)
+    macros/, tmac/	Makros fuer nroff(1)
+    term/	Druckertabellen fuer nroff(1)
+    uucp/	Programme und Daten fuer uucp(1)
+    whatis	Datenbasis fuer whatis(1)
+
+/usr/man/	Online-Handbuch, man(1)
+    man0/	Allgemeines
+    man1/ ... man7/	Kapitel 1 bis 7
+    manM/	Kapitel M (Systemverwaltung)
+
+/usr/pub/	Tabellen (ascii, greek, termlist)
+
+/usr/spool/	Auftraege
+    at/	Auftraege von at(1)
+    mail/	Post, mail(1)
+    queuer/	Druckerspooler, nq(1)
+    uucp/	Auftraege und Protokolle von uucp(1)
+    uucppublic/	oeffentliches Directory von uucp(1)
+
+/usr/src/, /usr/sys/	Quellen und Konfiguration des Systems
+.fi
+.SH SIEHE AUCH
+ls(1), find(1), ncheck(M).
+.SH EINSCHRAENKUNGEN
+Die Lage der Dateien kann von System zu System verschieden sein.

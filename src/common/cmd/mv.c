@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]mv.c\t2.2  06/30/83 13:46:19 - 87wega3.2";
+static char sccsid[] = "@[$]mv.c\t2.2  06/30/83 13:46:19 - Zilog Inc";
 
 /*
 ** Combined mv/cp/ln command:

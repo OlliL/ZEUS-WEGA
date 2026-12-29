@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]link.c\t2.1  07/23/82 20:26:16 - 87wega3.2";
+static char sccsid[] = "@[$]link.c\t2.1  07/23/82 20:26:16 - Zilog Inc";
 main(argc, argv) char *argv[]; {
 	if(argc!=3) {
 		write(2, "Usage: /etc/link from to\n", 25);

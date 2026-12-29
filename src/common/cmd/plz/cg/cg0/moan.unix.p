@@ -31,7 +31,7 @@ EXTERNAL
   closing BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]moan.unix.p%T1.1 11/05/81 11:44:03 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]moan.unix.p%T1.1 11/05/81 11:44:03 - Zilog, Inc.%00'
   tabort ARRAY [* BYTE] := 'error abort %00'
   tprog1 ARRAY [* BYTE] := 'plzcg: %00'
   tblank ARRAY [2 BYTE] := [%20 0]

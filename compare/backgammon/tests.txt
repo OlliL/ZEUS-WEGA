@@ -1,0 +1,46 @@
+# The cases of the corpus of backgammon (compare/backgammon/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/games/backgammon.c, man =
+# /usr/man/man6/backgammon.6. An empty line leaves out the move of red, so white plays alone, wins and the game ends (at the end of the
+# input it would run on for ever).
+
+== intro
+# the instructions; the beginner; red moves first; a move that is not allowed
+y
+b
+y
+1 1 1 1 1
+24 13
+-1 2
+12 12
+-- case
+host: python3 -c "print(600 * chr(10))" >> t.in
+machine: time 500000000
+step: backgammon
+stdin: t.in
+
+== expert
+# the expert, red moves first
+n
+e
+y
+1 1
+-12 1
+17 19
+-- case
+host: python3 -c "print(600 * chr(10))" >> t.in
+machine: time 500000555
+step: backgammon
+stdin: t.in
+
+== white
+# the intermediate, white moves first
+n
+i
+n
+1 12
+12 17
+19 1
+-- case
+host: python3 -c "print(600 * chr(10))" >> t.in
+machine: time 500000444
+step: backgammon
+stdin: t.in

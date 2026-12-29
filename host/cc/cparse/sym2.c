@@ -17,7 +17,3 @@ void put32(FILE *f, long v)
 	put16( f, (int) ((v >> 16) & 0xFFFF) );
 	put16( f, (int) (v & 0xFFFF) );
 	}
-
-void aobeg(void)
-{
-	}

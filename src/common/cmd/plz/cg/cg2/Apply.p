@@ -91,7 +91,7 @@ EXTERNAL
   forgetvar PROCEDURE (PDESC)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Apply.p%T1.1 11/05/81 12:04:27 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Apply.p%T1.1 11/05/81 12:04:27 - Zilog, Inc.%00'
 
 INTERNAL
 

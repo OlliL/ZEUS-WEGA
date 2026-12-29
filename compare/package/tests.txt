@@ -1,0 +1,51 @@
+# The cases of the corpus of package (compare/package/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/package.sh, man = package(M).
+
+== list
+# src: drive 0, the packages, a number that is none, the end of the input
+-- in
+
+0
+x
+10
+-- case
+step: /etc/package
+stdin: in
+signal: KILL after 2
+expect: output contains '9.) crash.'
+
+== drive
+# src: a drive without a device is refused, drive 1 is there; /usr/spool/reserv is there: the text about reserv(1)
+-- in
+7
+1
+4
+n
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/reserv
+step: /etc/package
+stdin: in
+expect: output contains 'Invalid drive number 7, try again.'
+expect: output contains 'Installing the sccs package.'
+
+== no-space
+# src: too few blocks on /usr
+-- in
+
+4
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format u.img 100 500000000
+step: /etc/package
+stdin: in
+
+== install
+# src: y: the tape is not there; the directories of the accounting are made
+-- in
+
+1
+maybe
+y
+y
+-- case
+step: /etc/package
+stdin: in
+host: find $Z8K_OVERLAY/usr/adm -type d | sed 's,.*/usr/,/usr/,' | sort

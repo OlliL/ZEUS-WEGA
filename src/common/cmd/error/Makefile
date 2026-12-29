@@ -7,11 +7,19 @@
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1p
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip
@@ -36,7 +44,7 @@ crt0.o: crt0.s
 $(OBJS): error.h
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 install: error
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin

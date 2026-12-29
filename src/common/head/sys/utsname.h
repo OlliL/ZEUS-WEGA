@@ -1,4 +1,4 @@
-/* utsname.h */
+/* @[$]utsname.h	4.2  06/11/84 12:31:39 - Zilog Inc */
 
 #define UTS_LENGTH	9
 

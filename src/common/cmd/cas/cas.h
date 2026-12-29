@@ -55,16 +55,8 @@ struct ilen {				/* length of an instruction and what the code generator needs *
 };
 extern struct ilen instlen[];
 
-/*
- * The address of an entry of the tables of the symbol table (segments 7, 8, 9: STAB, ITAB, NTAB): /bin/cas
- * has the form of the old scc of cas (ldl rr2,#%87000030; add r3,off); the shipped scc stops on it with
- * "register jam" (old/cas, make shipped), so for it the same sum is written as a long.
- */
-#ifdef SCCVC
-#define TABADDR(t, off)	((char *)(t) + (off))
-#else
-#define TABADDR(t, off)	((char *)((long)(t) + (unsigned)(off)))
-#endif
+/* the tables of the symbol table, each in a segment of its own (stable.c, itable.c, ntable.c) */
+extern char stable[], itable[], ntable[];
 
 extern int segmode;			/* set by .seg, cleared by .nonseg */
 extern int shortaddr;			/* a short segmented address was seen */
@@ -104,7 +96,7 @@ struct sym {
 
 extern NODE *mknode1(), *mknode2(), *mknode6(), *mknode7(), *mkstring(), *mknode25();	/* nodes.c */
 extern NODE *opadd(), *opsub(), *opmul(), *opdiv(), *opshl(), *opshr();	/* expr.c */
-extern NODE *opand(), *opor(), *opxor(), *opshort(), *opoff(), *opseg(), *opneg(), *opplus();
+extern NODE *opand(), *opor(), *opxor(), *opshort(), *opoff(), *opseg(), *opneg(), *opplus(), *opcom();
 extern unsigned char exprtype();	/* expr.c: the type of an expression */
 extern int evalint();			/* its value as an int */
 extern long exprval(), exprreloc();	/* its value and relocation (pass 2) */

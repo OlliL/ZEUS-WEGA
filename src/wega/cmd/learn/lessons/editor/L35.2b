@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Nehmen wir nun an, Sie wollen in der folgenden Zeile die grosse
+Anzahl Leerzeichen nach dem "t" loeschen:
+
+  Diese Zeile enthaelt              sehr viele Leerzeichen.
+
+Diese Zeile befindet sich im File "leer". Probieren Sie das mit
+den folgenden Kommandos:
+
+ed leer    1p     s/t  */t /p     w     q     ready
+#create Ref
+Diese Zeile enthaelt sehr viele Leerzeichen.
+#create leer
+Diese Zeile enthaelt              sehr viele Leerzeichen.
+#user
+#cmp leer  Ref
+#succeed
+Haben Sie erkannt, dass nur mit "t  *" die Leerzeichen beseitigt werden,
+denn das bedeutet, dass mindestens ein Leerzeichen nach "t" stehen muss.
+Dagegen bedeutet "t *" nach t steht kein, ein oder mehrere Leerzeichen,
+d. h. es wuerde das erste "t" in der Zeile als richtiges Muster erkannt.
+#log
+#next
+35.2c 5

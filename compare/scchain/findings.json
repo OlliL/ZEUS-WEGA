@@ -1,24 +1,25 @@
 {
  "note": "This file holds only the coverage of the corpus.",
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 864,
-  "of": 1816,
+  "measured": "2026-12-25",
+  "reached": 936,
+  "of": 1915,
+  "reason": "The host driver of the C compiler only; the shipped driver is measured as scc (B1).",
   "functions": {
    "main": {
-    "reached": "257/786"
+    "reached": "277/837"
    },
    "compile": {
-    "reached": "87/102"
+    "reached": "92/116"
    },
    "gopass": {
-    "reached": "36/93"
+    "reached": "40/101"
    },
    "asspass": {
-    "reached": "50/130"
+    "reached": "51/131"
    },
    "load": {
-    "reached": "43/73"
+    "reached": "46/76"
    },
    "callsys": {
     "reached": "101/117"
@@ -36,7 +37,7 @@
     "reached": "0/15"
    },
    "await": {
-    "reached": "18/36"
+    "reached": "26/36"
    },
    "testfile": {
     "reached": "15/19"
@@ -87,9 +88,8 @@
     "reached": "0/10"
    },
    "fatal3": {
-    "reached": "0/11"
+    "reached": "9/11"
    }
-  },
-  "reason": "The host driver of the C compiler only; the shipped driver is measured as scc (B1)."
+  }
  }
 }

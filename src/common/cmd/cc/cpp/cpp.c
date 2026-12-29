@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]cpp.c\t1.5  12/10/82 10:36:07 Copr.1981 87wega3.2.";
+static char sccsid[] = "@(#)cpp.c\t1.2  8/27/84 - Zilog Inc";
 
 # include "stdio.h"
 /* C command
@@ -98,7 +98,7 @@ char *ptrtab;
 #define eob(a) ((a)>=pend)
 #define bob(a) (pbeg>=(a))
 
-char buffer[8+BUFSIZ+BUFSIZ+8];
+char buffer[64+BUFSIZ+BUFSIZ+64];
 
 # define SBSIZE 16000
 char	sbf[SBSIZE];
@@ -841,7 +841,7 @@ struct symtab *
 slookup(p1,p2,enterf) register char *p1,*p2; int enterf;{
 	register char *p3; char c2,c3; struct symtab *np;
 	         c2= *p2; *p2='\0';	/* mark end of token */
-	if ((p2-p1)>8) p3=p1+8; else p3=p2;
+	if ((p2-p1)>64) p3=p1+64; else p3=p2;
 			 c3= *p3; *p3='\0';	/* truncate to 8 chars or less */
 	if (enterf) p1=copy(p1);
 	np=lookup(p1,enterf); *p3=c3; *p2=c2;
@@ -1155,7 +1155,7 @@ main(argc,argv)
 		lookup(*cp2++, DROP);
 	}
 	fnames[ifno]=tf;
-	pbeg=buffer+8; pbuf=pbeg+BUFSIZ; pend=pbuf+BUFSIZ;
+	pbeg=buffer+64; pbuf=pbeg+BUFSIZ; pend=pbuf+BUFSIZ;
 
 	trulvl = 0; flslvl = 0;
 	lineno[0] = 1; sayline();

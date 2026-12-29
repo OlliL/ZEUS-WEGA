@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+Wenn beim 'ls' Kommando ein Filename angegeben wird, be-
+kommen Sie mitgeteilt, ob das angegebene File existiert
+oder nicht. Wenn ja, dann wird der Filename angezeigt.
+Andernfalls wird ein Hinweis ausgegeben.
+Durch das Kommando
+   ls george
+z. B. wird 'george' auf dem Bildschirm ausgegeben, wenn
+das File 'george' existiert; oder Sie erhalten eine
+Nachricht, dass das File nicht gefunden wurde.
+
+Existiert in Ihrem aktuellen Verzeichnis ein File mit
+dem Namen 'alexander'? Finden Sie das heraus und geben
+Sie dann 'yes' oder 'no' ein.
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+4.2b 10

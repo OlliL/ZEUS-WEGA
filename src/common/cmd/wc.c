@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]wc.c\t1.1  07/24/82 03:48:45 - 87wega3.2";
+static char sccsid[] = "@[$]wc.c\t1.1  07/24/82 03:48:45 - Zilog Inc";
 /* wc line and word count */
 
 #include <stdio.h>

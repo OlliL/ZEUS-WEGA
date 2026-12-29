@@ -11,7 +11,9 @@ NAME = 'prof'
 ORIG = 'usr/bin/prof'
 PROG = 'prof'
 CANDIDATES = {'wega': 'src/common/cmd/prof'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
+INPUT_FILES = ['bin/echo', 'lib/libc.a']	# what the cases work on: the original's on both sides
 TIMEOUT = 60
 
 

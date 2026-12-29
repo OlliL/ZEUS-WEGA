@@ -4,13 +4,20 @@
 # libc-v20.a, the resident part (zdriver.p ... endres.s), then the overlay: of pass 1 (p1main.p ... end.one.p) for
 # /bin/as, of pass 2 (p2main.p ... end.two.p) for the files of pass 2; the modules and their names are those of u8as
 # (README.md). ld -i (separate I and D) with the bss at 0x6d00 (-bb 0x6d00: behind the data of the overlays). Pass 2 is linked as an overlay (ld -O -i, entry _main) and split by
-# ovsplit (a tool of this build, not of WEGA) into the code file and the data file the loader reads; its resident data
-# take version2.s (the copyright line as in the data files).
+# ovsplit (a tool of this build, not of WEGA) into the code file and the data file the loader reads.
 #
 #   make                       build build/as and the four files of pass 2
 #   make install PREFIX=dir    install below dir/bin (as: mode 751, stripped) and dir/lib (as2, asz2: 751; the d
 #                              files: 644)
 #   make clean
+
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
@@ -23,10 +30,10 @@ BSS = 0x6d00
 SHIP =
 AS = as
 CC = ccv0z
-OVCC = cc
+OVCC = ccvw
 CFLAGS =
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 STRIP = strip
 PREFIX = /
 LIBC = ../../../../../../old/lib/libc-v20.a
@@ -36,7 +43,7 @@ RES = extlib.o smain.o dsasov.o
 MODS = zdriver.o plzio.o unixio.o sstpage.o soverlay.o version.o fio.o pst.o cmdline.o symstore.o cmdio.o tables.o longmath.o cpu.o \
 	main.o endres.o p1main.o pass1.o init.o noncom.o jpr.o scanner.o symtab.o parser.o instruct.o ifile.o expr.o \
 	recur.o declare.o types.o initial.o xopcode.o direct.o ifdo.o end.one.o
-RES2 = zdriver.o plzio.o unixio.o sstpage.o soverlay.o version2.o fio.o pst.o cmdline.o symstore.o cmdio.o tables.o longmath.o cpu.o \
+RES2 = zdriver.o plzio.o unixio.o sstpage.o soverlay.o version.o fio.o pst.o cmdline.o symstore.o cmdio.o tables.o longmath.o cpu.o \
 	main.o endres.o p2main.o p2vars.o format.o pass2.o p2jpr.o getops.o ofile.o
 AOUT2 = sout.o listio.o files.o cpuasm.o end.two.o
 ZOBJ2 = zobj.o listio.o files.o cpuasm.o end.two.o
@@ -44,7 +51,7 @@ ZOBJ2 = zobj.o listio.o files.o cpuasm.o end.two.o
 all: build/as
 
 build/as: FORCE
-	test -d build || mkdir build ; cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" BSS=$(BSS) -f ../Makefile as as2 as2d asz2 asz2d
+	test -d build || mkdir build ; cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" BSS=$(BSS) -f ../Makefile as as2 as2d asz2 asz2d
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/lib
@@ -75,7 +82,7 @@ asz2 asz2d: asz2.ov ovsplit
 	$(RUN) ./ovsplit asz2.ov asz2 asz2d
 
 ovsplit: ../ovsplit.c
-	cp ../ovsplit.c . ; $(OVCC) -o $@ ovsplit.c
+	cp ../ovsplit.c . ; $(OVCC) -o $@ $(INC) ovsplit.c
 
 crt0-as.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh as > $@
@@ -87,7 +94,7 @@ crt0-as.o: crt0-as.s
 /lib/libc.a:
 
 dsasov.o: ../dsasov.c
-	cp ../dsasov.c . ; $(CC) $(CFLAGS) -c dsasov.c
+	cp ../dsasov.c . ; $(CC) $(CFLAGS) -c $(INC) dsasov.c
 
 # PLZ/SYS: plz names the object after the path of the source (plz -c ../x.p writes ../x.o; its -o goes to ld only),
 # so it runs on a copy here
@@ -174,27 +181,25 @@ zobj.o: ../zobj.p
 
 # PLZ/ASM
 extlib.o: ../extlib.s
-	$(RUN) /lib/cpp -P $(SHIP) ../extlib.s extlib.s && $(AS) -u -o extlib.o extlib.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../extlib.s extlib.s && $(AS) -u -o extlib.o extlib.s
 smain.o: ../smain.s
-	$(RUN) /lib/cpp -P $(SHIP) ../smain.s smain.s && $(AS) -u -o smain.o smain.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../smain.s smain.s && $(AS) -u -o smain.o smain.s
 unixio.o: ../unixio.s
-	$(RUN) /lib/cpp -P $(SHIP) ../unixio.s unixio.s && $(AS) -u -o unixio.o unixio.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../unixio.s unixio.s && $(AS) -u -o unixio.o unixio.s
 sstpage.o: ../sstpage.s
-	$(RUN) /lib/cpp -P $(SHIP) ../sstpage.s sstpage.s && $(AS) -u -o sstpage.o sstpage.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../sstpage.s sstpage.s && $(AS) -u -o sstpage.o sstpage.s
 soverlay.o: ../soverlay.s
-	$(RUN) /lib/cpp -P $(SHIP) ../soverlay.s soverlay.s && $(AS) -u -o soverlay.o soverlay.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../soverlay.s soverlay.s && $(AS) -u -o soverlay.o soverlay.s
 version.o: ../version.s
-	$(RUN) /lib/cpp -P $(SHIP) ../version.s version.s && $(AS) -u -o version.o version.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../version.s version.s && $(AS) -u -o version.o version.s
 pst.o: ../pst.s
-	$(RUN) /lib/cpp -P $(SHIP) ../pst.s pst.s && $(AS) -u -o pst.o pst.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../pst.s pst.s && $(AS) -u -o pst.o pst.s
 symstore.o: ../symstore.s
-	$(RUN) /lib/cpp -P $(SHIP) ../symstore.s symstore.s && $(AS) -u -o symstore.o symstore.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../symstore.s symstore.s && $(AS) -u -o symstore.o symstore.s
 tables.o: ../tables.s
-	$(RUN) /lib/cpp -P $(SHIP) ../tables.s tables.s && $(AS) -u -o tables.o tables.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../tables.s tables.s && $(AS) -u -o tables.o tables.s
 endres.o: ../endres.s
-	$(RUN) /lib/cpp -P $(SHIP) ../endres.s endres.s && $(AS) -u -o endres.o endres.s
-version2.o: ../version2.s
-	$(RUN) /lib/cpp -P $(SHIP) ../version2.s version2.s && $(AS) -u -o version2.o version2.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../endres.s endres.s && $(AS) -u -o endres.o endres.s
 
 FORCE:
 

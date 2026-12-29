@@ -1,2 +1,10 @@
-1987, 	/* this year */
+@WEGA@1987, 	/* this year */
+@ZEUS@1984, 	/* this year */
+@ZEUS@52,	/* Washingtons Birthday, Feb. 21 */
+@ZEUS@150,	/* Memorial Day, May 30 */
+@ZEUS@185,	/* Independence Day, July 4 */
+@ZEUS@248,	/* Labor Day, Sept. 5 */
+@ZEUS@328,	/* Thanksgiving Day, Nov. 24 */
+@ZEUS@359,	/* Christmas Day, Dec. 25 */
+@ZEUS@365,	/* New Year's Eve, Dec. 31 */
 -1	/* end of file */

@@ -1,10 +1,10 @@
 ! bstream.s: member bstream.o of /usr/lib/libp.a (PLZ/ASM, Zilog 11/09/81), written from the member;
-  the SCCS line as in WEGA (Zilog, Inc. patched to 87wega3.2c.) !
+  the SCCS line as in ZEUS 3.21 !
 
 Bstream MODULE
 
 INTERNAL
-sccsid ARRAY [* BYTE] := '@[$]bstream.s%T1.1 11/09/81 12:06:04 - 87wega3.2c.%00'
+sccsid ARRAY [* BYTE] := '@[$]bstream.s%T1.1 11/09/81 12:06:04 - Zilog, Inc.%00'
 
 EXTERNAL
 _LuTable ARRAY [20 WORD]

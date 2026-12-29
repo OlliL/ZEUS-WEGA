@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Dabei sollten Sie die Moeglichkeit der Kombination mit einfachen
+arithmetischen Ausdruecken zur Adressbildung nicht vergessen,
+z. B. beim "p"-Kommando. Die Adresse der aktuellen Zeile kann
+mit "." und die der darauffolgenden Zeile mit ".+1" angegeben
+werden. Erkennen Sie, wie man die aktuelle und die darauffolgende
+Zeile mit einem Kommando ausgeben koennte?
+Geben Sie "answer COMMAND" ein, wobei COMMAND wie das von Ihnen
+einzugebende "p"-Kommando aussehen soll.
+#copyin
+#user
+#uncopyin
+#match .,.+1p
+#match .,+p
+#match .,+1p
+#match .,.1p
+#log
+#next
+10.3d 5
+10.1b 10

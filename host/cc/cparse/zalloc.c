@@ -1,11 +1,11 @@
 /*
- * zalloc.c - the storage allocator of the WEGA libc (src/common/lib/libc/gen/malloc.c: circular first-fit, a freed block is searched first by the next
+ * zalloc.c - the storage allocator of the slibc (src/common/lib/libc/common/gen/malloc.c with SEG: circular first-fit, a freed block is searched first by the next
  * malloc), run on a model of its heap, so that the host gets the same block when the original reuses one.
  *
  * Why: cparse frees the symbols of an inner scope (clearst) and the entries of dimtab keep pointing to a structure tag that was freed. The
  * original reads it afterwards, and the next malloc (a new symbol) has taken its block by then: the output depends on which block that is.
- * The model holds the links of the blocks (in words of the Z8000: 2 bytes) and nothing else. scparse is a nonsegmented program as
- * cparse (E711, the same cc, -DSEG only for its output): the same libc, the same heap. The data of a block is a host object
+ * The model holds the links of the blocks (in words of the allocator: 4 bytes) and nothing else. cparse and scparse of ZEUS 3.21 are
+ * segmented programs (WEGA 3.1's were not: words of 2 bytes, other sizes): the same heap. The data of a block is a host object
  * that stays where it is; when the model gives the same block again for the same kind of object (a symbol for a symbol), the host object is
  * given again with its old contents, as the original does.
  */
@@ -13,10 +13,10 @@
 #include <stdlib.h>
 #include "mfile1"
 
-#define WORD 2		/* the libc of cparse and scparse (both nonsegmented programs) */
-#define BLOCK 1024
+#define WORD 4		/* the slibc of cparse and scparse (both segmented programs) */
+#define BLOCK 2048
 #define MAXBYTES 0xFFF8u
-#define MAXBLOCKS 64
+#define MAXBLOCKS 32
 
 /* the heap of the model: unit i is the word at the address i * WORD; a link is (index << 1) | busy */
 static uint32_t *mem;

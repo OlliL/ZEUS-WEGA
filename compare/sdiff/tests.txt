@@ -268,6 +268,7 @@ machine: console tty
 step: sdiff -o out t.in b.in
 operator: at '%' type '\177'
 step: sh -c 'ls /tmp/sdiff*'
+expect: output contains '/tmp/sdiff* not found'
 
 == stdin
 # src filename: - is the standard input, but as the second file only: as the first one it is taken for an option without a letter

@@ -1,5 +1,4 @@
-/* pk.h */
-
+	/*  @(#) pk.h 3.1@(#)  10/26/79  11:34:14  */
 struct header {
 	char	sync;
 	char	ksize;
@@ -19,7 +18,6 @@ struct pack {
 	char	*p_rptr;
 	char	p_mode;
 	char	**p_ipool;
-	short	p_unk;
 	char	p_xcount;	/* # active output buffers */
 	char	p_rcount;
 	char	p_nout,p_tout;
@@ -54,7 +52,6 @@ char	next[8];
 char	mask[8];
 int	npbits;
 int	pkactive;
-int	pkunk[2];
 
 /*
  * driver state

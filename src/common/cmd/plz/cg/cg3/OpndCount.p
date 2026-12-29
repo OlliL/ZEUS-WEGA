@@ -40,7 +40,7 @@ EXTERNAL
   idxsize BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]OpndCount.p%T1.1 11/05/81 12:43:50 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]OpndCount.p%T1.1 11/05/81 12:43:50 - Zilog, Inc.%00'
 
 GLOBAL
   opcount ARRAY [46 BYTE] := [2 2 2 1 1 1 2 2 2 2 1 2 2 2 2 2 2 2 2 3 2 1 0 2 2 2 2 1 2 2 2 2 2 2 3 2 1 2 4 4 2 1 2 3

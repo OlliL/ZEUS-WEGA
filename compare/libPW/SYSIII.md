@@ -4,6 +4,7 @@
 with -DSEG for the segmented one). Measured 2026-11-18.
 
 - All members: no `Sccsid` string (System III has one in 37 files).
+- `repl.c`: the characters in strings of their own (1.2, ZEUS 3.21).
 - `cat.c`, `regcmp.c`, `regex.c`: WEGA passes the first arguments in registers (nonsegmented 6, segmented 3 words or
   pointers), so the address of the first argument does not reach the others. Each copies the register arguments into an
   array (`regs`) and walks it first, then the stack arguments (`&args`); `cat` and `regex` through a helper (`_cat`,

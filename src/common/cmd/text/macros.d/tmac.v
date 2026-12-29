@@ -1,2 +1,2 @@
-'''\"	TMAC.V @(#)tmacs.src	1.6
+'\"	@(#)tmac.v	1.2
 .so /usr/lib/macros/vmca

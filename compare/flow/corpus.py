@@ -15,7 +15,8 @@ NAME = 'flow'
 ORIG = 'usr/bin/flow'
 PROG = 'flow'
 CANDIDATES = {'wega': 'src/common/cmd/flow'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 120
 TMPNAME = re.compile(rb'/tmp/flow\.[0-9]{6}')
 
@@ -34,4 +35,4 @@ def after_step(argv, rc, out, err, dir):
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'flow t.c', prefix=('machine: pids',))
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'flow t.c', prefix=('machine: pids', 'machine: time 600000000'))	# the date in the tables

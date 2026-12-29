@@ -116,9 +116,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 198,
   "of": 268,
+  "reason": "shutdown and timeout: the system going down in earnest (the corpus stops before it), broadcast to more terminals than the console.",
   "functions": {
    "main": {
     "reached": "59/64"
@@ -138,7 +139,6 @@
    "error": {
     "reached": "12/14"
    }
-  },
-  "reason": "shutdown and timeout: the system going down in earnest (the corpus stops before it), broadcast to more terminals than the console."
+  }
  }
 }

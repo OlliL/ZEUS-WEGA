@@ -1,0 +1,18 @@
+#print
+
+
+
+
+Lektion 2.1c (- zu Kap. 1.2)
+Welcher Wert wird bei diesem printf-Befehl ausgegeben:
+    printf("%.3f", 3.141592654);
+Antworten Sie mit "answer XXX", wobei XXX der Wert ist.
+#copyin
+#user
+#uncopyin
+#match 3.142
+#fail
+Erinnern Sie sich an's runden?
+#log
+#next
+2.1d 10

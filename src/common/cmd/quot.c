@@ -1,7 +1,13 @@
-static char sccsid[] = "@[$]quot.c\t2.4 11/18/83 16:28:27 - 87wega3.2";
+static char sccsid[] = "@[$]quot.c\t2.4 11/18/83 16:28:27 - Zilog Inc";
 /*
  * Disk usage by user
  */
+
+#ifdef ZEUS
+#define KERNEL	"/zeus"
+#else
+#define KERNEL	"/wega"
+#endif
 
 #include <stdio.h>
 #include <ctype.h>
@@ -304,9 +310,9 @@ struct mnttab **mp;
 	int	kfd;
 	int	n;
 
-	nlist("/wega", nl);
+	nlist(KERNEL, nl);
 	if(nl[0].nl_value == 0) {
-		fprintf(stderr, "%s: No namelist\n", "/wega");
+		fprintf(stderr, "%s: No namelist\n", KERNEL);
 		exit(2);
 	}
 	if((kfd = open("/dev/kmem", 0)) == -1) {

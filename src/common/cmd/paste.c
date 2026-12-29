@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]paste.c\t2.1  07/28/82 14:14:20 - 87wega3.2";
+static char sccsid[] = "@[$]paste.c\t2.1  07/28/82 14:14:20 - Zilog Inc";
 #
 /* paste: concatenate corresponding lines of each file in parallel. Release 1.4 (GWRL) */
 /*	(-s option: serial concatenation like old (127's) paste command */

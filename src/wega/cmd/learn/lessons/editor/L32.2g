@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Besonders nuetzlich ist der Punkt beim Aendern von Zeichen, die
+etwas schwieriger einzugeben sind, z. B. die Zeichen @, /, : usw.
+Das Kommando
+   s/a.b/xxx/
+veraendert z. B. "a#b" in "xxx".  In Ihrem Verzeichnis gibt es ein
+File "dumm", dessen zweite Zeile das Wort
+   richd/g
+enthaelt, was eigentlich "richtig" heissen soll. Aendern Sie das
+und schreiben Sie dann das File zurueck. Danach geben Sie "ready" ein.
+#create Ref
+Wer immer das eingegeben hat,
+konnte entweder nicht richtig eingeben
+oder nicht richtig schreiben.
+#create dumm
+Wer immer das eingegeben hat,
+konnte entweder nicht richd/g eingeben
+oder nicht richtig schreiben.
+#user
+#cmp dumm Ref
+#fail
+Haben Sie sich die Zeile vor und nach der Aenderung genau angesehen?
+Es wird immer die erste auf das Muster passende Zeichenfolge veraendert!
+#log
+#next
+32.1b 5

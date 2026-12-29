@@ -1,7 +1,7 @@
 # include	"../hdr/defines.h"
 # include	"../hdr/had.h"
 
-static char sccsid[] = "@[$]comb.c	2.1  01/26/83 17:00:44 - 87wega3.2";
+static char sccsid[] = "@[$]comb.c	2.1  01/26/83 17:00:44 - Zilog Inc";
 USXALLOC();
 
 struct packet gpkt;

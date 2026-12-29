@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]io.c\t1.1  07/23/82 19:28:56 - 87wega3.2";
+static char sccsid[] = "@[$]io.c\t1.1  07/23/82 19:28:56 - Zilog Inc";
 
 # include "e.h"
 #define	MAXLINE	1200	/* maximum input line */

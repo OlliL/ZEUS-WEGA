@@ -238,6 +238,7 @@ machine: line tty2 peer
 host: printf 'WEGA_A /dev/tty2\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
 step: remote
 operator: at 'over' type 'g\034'
+expect: output contains 'over'
 
 == end-quit
 # local of the other system: Q ends, K ends with the logout; a lone SOH, SOH ESC and another letter are shown
@@ -256,6 +257,7 @@ host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
 step: remote
 operator: at 'ready' type 'g'
 operator: at 'the end of remote'
+expect: output contains 'ready'
 
 == end-kill
 # K: the end with the logout
@@ -366,6 +368,7 @@ host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
 step: remote
 operator: at 'ready' type 'g'
 operator: at 'over' type '\034'
+expect: output contains 'over'
 
 == load-noise
 # records: a message, a wrong checksum, no ETX, a wrong first character; without messages (-f)
@@ -552,6 +555,7 @@ host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
 step: remote
 operator: at 'ready' type 'g'
 operator: at 'over' type '\034'
+expect: output contains 'disk write error'
 
 == load-no-file
 # the file cannot be made
@@ -701,6 +705,7 @@ host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
 step: remote
 operator: at 'ready' type 'g'
 operator: at 'over' type '\034'
+expect: output contains 'over'
 
 == send-none
 # a file that is not there; the other side answers with CAN or not
@@ -832,6 +837,7 @@ host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
 step: remote
 operator: at 'ready' type 'g'
 operator: at 'over' type '\034'
+expect: output contains 'over'
 
 == send-abort-this
 # the user stops this file; -f: no message when the signal has cut the read short and the block is sent again (peer.log then has it twice: not compared)

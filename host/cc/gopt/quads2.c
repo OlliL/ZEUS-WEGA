@@ -2,7 +2,7 @@
  * quads2.c - gopt: the quadruples (tree rewriting before them, the list of quads, the tables of constants). Written from /lib/gopt
  * (no source known); names guessed, the callees of other modules by the address (fnXXXX).
  */
-static char sccsid[] __attribute__((unused)) = "@[$]quads2.c\t1.8  03/04/83 16:00:29 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]quads2.c\t1.8  03/04/83 16:00:29 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 static void asgsimp(NODE *p);
 /* host: asgsimp as a function of fwalk (the original passes asgsimp itself) */

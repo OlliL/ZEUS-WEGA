@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Erzeugen Sie im File 'name' eine ausfuehrliche
+Informationsliste (mit 'ls -l') aller Files dieses
+Verzeichnisses, deren Namen mit den Buchstaben
+p, q, r, bis z beginnen.
+Geben Sie anschliessend 'ready' ein.
+#create stuff
+#create telefonbuch
+#create abc
+#create def
+#
+ls -l [p-z]* >X1
+#user
+#cmp X1 name
+#log
+#next
+3.1a 10

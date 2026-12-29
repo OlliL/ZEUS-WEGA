@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]jpr.c\t1.2 03/24/83 15:48:01 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/jpr.c\t1.3  07/31/84 11:49:07 Copr. 1981 Zilog Inc.";
 
 /*
  * jpr - jpr and callr: a jump or call that becomes jr/calr or jp/call
@@ -12,7 +12,6 @@ static char sccsid[] = "@[$]jpr.c\t1.2 03/24/83 15:48:01 - 87wega3.2";
  */
 #include "cas.h"
 
-#define ITAB	0x88000030L		/* the information table (ssymtab.c) */
 
 jpr(tok, list)
 int tok;
@@ -32,8 +31,8 @@ NODE *list;
 		if (p == 0)
 			goto done;
 		switch (p->n_type) {
-		case 0x36:
-			if (tok == 0x51)
+		case 0x37:
+			if (tok == 0x52)
 				error(2, "Invalid operand combination\n");
 			ncc++;
 			continue;
@@ -41,7 +40,7 @@ NODE *list;
 		plain:
 			jpput(tok, list);
 			return (0);
-		case 0x56:
+		case 0x57:
 			break;
 		}
 		e = p->n_u.p;
@@ -102,10 +101,10 @@ long off;
 	p->j_6 = off;
 	p->j_12 = 0;
 	p->j_13 = tok;
-	++lcaux[cursec][cursub].la_0;
+	lcaux[cursec][cursub].la_0++;
 	p->j_10 = lcaux[cursec][cursub].la_1;
-	lcaux[cursec][cursub].la_1 = (char *)p - (char *)ITAB;
-	return ((char *)p - (char *)ITAB);
+	lcaux[cursec][cursub].la_1 = (char *)p - itable;
+	return ((char *)p - itable);
 }
 
 /*
@@ -141,13 +140,13 @@ long off;
 		grow = (unsigned)((n1 - n0) << 1);
 	d2 = d1 - grow;
 	switch (tok) {
-	case 0x50:
+	case 0x51:
 		if (d1 <= 256L && d1 >= -254L && d2 <= 256L && d2 >= -254L)
 			return (0);
 		if ((d1 > 256L || d1 < -254L) && (d2 > 256L || d2 < -254L))
 			return (1);
 		return (2);
-	case 0x51:
+	case 0x52:
 		if (d1 <= 4098L && d1 >= -4092L && d2 <= 4098L && d2 >= -4092L)
 			return (0);
 		if ((d1 > 4098L || d1 < -4092L) && (d2 > 4098L || d2 < -4092L))
@@ -167,7 +166,7 @@ NODE *list;
 	register NODE *p;
 
 	locadv(2);
-	if (tok == 0x50)
+	if (tok == 0x51)
 		iputb(0x26);
 	else
 		iputb(0x27);
@@ -192,11 +191,11 @@ NODE *list;
 	struct pst *op;
 
 	switch (tok) {
-	case 0x50:
+	case 0x51:
 		op = pstlook("jp");
 		putins(op, list);
 		break;
-	case 0x51:
+	case 0x52:
 		op = pstlook("call");
 		putins(op, list);
 		break;
@@ -211,11 +210,11 @@ NODE *list;
 	struct pst *op;
 
 	switch (tok) {
-	case 0x50:
+	case 0x51:
 		op = pstlook("jr");
 		putins(op, list);
 		break;
-	case 0x51:
+	case 0x52:
 		op = pstlook("calr");
 		putins(op, list);
 		break;

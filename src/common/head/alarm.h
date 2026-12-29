@@ -1,5 +1,4 @@
-/* alarm.h */
-
+/* @[$]alarm.h	1.1  07/23/82 17:35:54 - Zilog Inc */
 /*
  * Hardware bits
  */

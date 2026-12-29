@@ -1,4 +1,4 @@
-: '@[$]shutacct.sh	1.2  01/18/83 12:30:20 - 87wega3.2'
+: '@[$]shutacct.sh	1.2  05/29/84 13:43:28 - Zilog Inc'
 :	"shutacct [arg] - shuts down acct, called from /etc/shutdown"
 :	"whenever system taken down"
 :	"arg	added to /usr/adm/wtmp to record reason, defaults to shutdown"

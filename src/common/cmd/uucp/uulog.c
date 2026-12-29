@@ -1,9 +1,11 @@
+static char Sccsid[] = "@[$]uulog.c\t2.1 05/26/84 15:28:38 -Zilog Inc";
+	/*  uulog 3.3  1/5/80  16:34:07  */
 #include "uucp.h"
-#include "uucpdefs.h"
 #include <signal.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/dir.h>
+
 
 int Stop = 0;
 
@@ -40,6 +42,7 @@ char *argv[];
 	extern int onintr(), intr1();
 	char buf[BUFSIZ], u[20], s[20];
 
+	strcpy(Progname, "uulog");
 	nomtime = NOMTIME;
 	system = user = NULL;
 
@@ -82,7 +85,7 @@ char *argv[];
 		exit(0);
 	}
 	lsp = fopen(LOGDIR, "r");
-	ASSERT(lsp != NULL, "CAN NOT OPEN %s", LOGDIR);
+	ASSERT(lsp != NULL, "CAN NOT OPEN", LOGDIR, 0);
 	while ((gnamef(lsp, filename)) != 0) {
 		DEBUG(4, "file-%s\n", filename);
 		if (prefix(LOGPREFIX, filename)) {
@@ -95,7 +98,7 @@ char *argv[];
 	fclose(lsp);
 	fclose(plogf);
 	chmod(LOGFILE, 0666);
-	rmlock(NULL);
+	rmlock(CNULL);
 	if (user == NULL && system == NULL)
 		exit(0);
 	if (Stop)
@@ -105,7 +108,7 @@ char *argv[];
 	signal(SIGQUIT, onintr);
 
 	plogf = fopen(LOGFILE, "r");
-	ASSERT(plogf != NULL, "CAN NOT OPEN %s", LOGFILE);
+	ASSERT(plogf != NULL, "CAN NOT OPEN", LOGFILE, 0);
 	while (fgets(buf, BUFSIZ, plogf) != NULL) {
 		sscanf(buf, "%s%s", u, s);
 		DEBUG(4, "u s %s ", u);
@@ -133,7 +136,7 @@ char *argv[];
 
 onintr()
 {
-	rmlock(NULL);
+	rmlock(CNULL);
 	exit(0);
 }
 

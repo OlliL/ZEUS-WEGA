@@ -115,6 +115,9 @@ fltlab( d ) double d; { /* the label of the floating constant d; crslab if it is
 	register struct fcon *p;
 	register h;
 
+#ifdef OLD_D12M
+	return( crslab );	/* v0y (arithmetic): no constant is looked for */
+#else
 	h = fhashv( &d, 61 );
 	for( p = fhash[h]; p; p = p->fnext ){
 		if( d == p->fval ) return( p->flab );
@@ -135,6 +138,7 @@ fltlab( d ) double d; { /* the label of the floating constant d; crslab if it is
 		fhash[h] = fcp;
 		}
 	return( crslab );
+#endif
 	}
 
 fhashv( p, n ) char *p; register n; { /* hash of the double at p */

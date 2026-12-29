@@ -1,5 +1,4 @@
-/* utmp.h */
-
+/* @[$]utmp.h	2.1  07/23/82 17:36:25 - Zilog Inc */
 /*
  * Format of /etc/utmp and /usr/adm/wtmp
  */

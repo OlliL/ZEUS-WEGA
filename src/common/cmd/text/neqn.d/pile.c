@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]pile.c\t1.1  07/23/82 20:56:31 - 87wega3.2";
+static char sccsid[] = "@[$]pile.c\t1.1  07/23/82 20:56:31 - Zilog Inc";
 # include "e.h"
 
 lpile(type, p1, p2) int type, p1, p2; {

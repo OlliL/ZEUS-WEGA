@@ -1,7 +1,7 @@
 /*
  * live2.c - gopt: the live variables. Written from /lib/gopt (no source known); names guessed.
  */
-static char sccsid[] __attribute__((unused)) = "@[$]live2.c\t1.9  01/07/83 13:42:01 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]live2.c\t1.9  01/07/83 13:42:01 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 extern int lvmark, nlv, lvidx;

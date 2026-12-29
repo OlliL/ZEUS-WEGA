@@ -14,7 +14,7 @@
 #include <sys/stat.h>
 #include "ld.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]printname.c\t2.2  10/27/83 12:24:42 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]printname.c\t2.2  08/07/84 21:30:52 - Zilog Inc";
 int16_t pnflag = 0;
 
 /* put_name: print a symbol name (0x6522..0x65c6 of /bin/sld) */

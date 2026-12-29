@@ -10,6 +10,9 @@ flow \- Analyse des Ablaufs von C-Programmen
 .B -bcors
 ]
 [
+.BI -I directory
+]
+[
 .I output-suffix
 ]
 .I files ...
@@ -44,6 +47,10 @@ Erzeugt die `CALLEDBY' Tabelle.
 .B \-c
 Erzeugt die `CALLS' Tabelle.
 .TP
+.BI \-I directory
+Directory, in dem nach #include-Dateien gesucht wird. Bis zu 8 Directories
+koennen angegeben werden.
+.TP
 .B \-o
 Das naechste Argument ist die vom Nutzer
 festgelegte Vorsilbe fuer die Namen der Ausgabetabellen
@@ -53,7 +60,7 @@ festgelegte Vorsilbe fuer die Namen der Ausgabetabellen
 Erzeugt die `RESIDES' Tabelle.
 .TP
 .B \-s
-Rettet die Trace-Dateien. Die Trace-Dateien haben den Pfadnamen der
+Rettet die Trace-Dateien. Die Trace-Dateien haben den Pfadnamen
 der C-Quelldateien.
 .SH DATEIEN
 /tmp/flow[ABCDE]  temporaere Bearbeitungsdateien

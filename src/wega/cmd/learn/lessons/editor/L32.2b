@@ -1,0 +1,15 @@
+%s/../newpage
+#print
+Hier ist noch ein anderes Beispiel: Das Kommando
+   s/n./wi/
+veraendert das Wort "naschen" in "wischen" - der '.' steht hier
+fuer 'a'. Was wuerde dieses Kommando aus dem Wort "Schnaps" machen?
+Geben Sie "answer WORD" ein, wobei WORD das vom substitute-Kommando
+erzeugte Wort ist.
+#copyin
+#user
+#uncopyin
+#match Schwips
+#log
+#next
+32.2c 5

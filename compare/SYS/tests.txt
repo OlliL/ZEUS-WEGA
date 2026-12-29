@@ -1,0 +1,80 @@
+# The cases of the corpus of SYS (compare/SYS/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/SYS.c.
+# A request: a character, the digit of the call, a character, the arguments (each ended by a null character), a character. Everything is echoed.
+
+== eof
+# src: no request: the first digit is missing, bad() ends with 0
+-- case
+step: SYS
+expect: exit 0
+
+== not-a-digit
+-- in
+xyz
+-- case
+step: SYS
+stdin: in
+expect: exit 0
+
+== wrong-call
+# src: the digit is no call: bad()
+-- in
+x7x
+-- case
+step: SYS
+stdin: in
+expect: exit 0
+
+== creat-write-close
+# src: 3 creat, 1 write, 4 close; every answer is *number of 9 digits, null*
+-- case
+host: printf 'x3xout\0000420\000xx1x3\0006\000xhello\nx4x3\000x' > in
+step: SYS
+stdin: in
+expect: exit 0
+expect: file out contains hello
+
+== open-read
+# src: 2 open, 5 lseek, 0 read: the bytes as hexadecimal digits (a digit above 9 is a character behind 9)
+-- data
+abcdefghijklmnopqrstuvwxyz
+-- case
+host: printf 'x2xdata\0000\000xx0x3\0005\000xx5x3\00020\0000\000xx0x3\000512\000xx4x3\000x' > in
+step: SYS
+stdin: in
+expect: exit 0
+
+== eight-bit
+# src: puthex of a byte with bit 7
+-- case
+host: printf '\200\377\177' > data
+host: printf 'x2xdata\0000\000xx0x3\0003\000x' > in
+step: SYS
+stdin: in
+expect: exit 0
+
+== errors
+# src: a call that fails answers -1, a count above 512 too
+-- case
+host: printf 'x2xmissing\0000\000xx4x9\000xx0x3\000513\000xx1x3\000600\000x' > in
+step: SYS
+stdin: in
+expect: exit 0
+
+== delete
+# src: DEL is compared with a character constant of two characters: it does not end SYS (issue #699)
+-- data
+abc
+-- case
+host: printf '\17742data\0000\000\17740\1773\0003\000x' > in
+step: SYS
+stdin: in
+expect: exit 0
+
+== terminal
+# src: raw mode, no echo; the modes are set back at the end
+-- case
+host: printf 'x4x9\000x' > in
+machine: console keep
+step: SYS
+stdin: in
+step: /bin/stty

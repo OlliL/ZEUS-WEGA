@@ -1,0 +1,66 @@
+{
+ "bad-format": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "bad-mode": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "bad-number": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "bad-octal": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "bad-ratio": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "file-missing": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "ilist-small": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "no-init": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "out-of-space": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "proto": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "proto-boot": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "size": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "size-m-n": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "size-m-n-bad": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "size-small": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "too-big": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

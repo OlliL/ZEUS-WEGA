@@ -70,7 +70,7 @@ EXTERNAL
   adrlen BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]CaseTables.p%T1.1 11/05/81 12:40:29 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]CaseTables.p%T1.1 11/05/81 12:40:29 - Zilog, Inc.%00'
   cases ARRAY [10 CTAB]  ! the open tables: the jump (ISJP), its table (ICASE), the label of ELSE !
   ncases BYTE
 

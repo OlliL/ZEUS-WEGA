@@ -5,6 +5,7 @@
  */
 #include "../z8000/macdefs"
 #include "../mip/manifest"
+#define MAXASCII	0x1194	/* the ascii table (the names of the symbols); codgen of ZEUS 3.21 has 0x1964 */
 #include "../mip/rdr.h"
 
 /* TREESZ (manifest): 350 nodes in the pool, node[0] .. node[TREESZ - 1] */
@@ -130,7 +131,7 @@ struct quad {
 	struct pos pos;		/* 0x18: the file name and the line of the source */
 };
 
-static char mfile2sccs[] = "@[$]mfile2.h\t1.7  03/04/83 16:06:50 Copr. 1981 87wega3.2.";
+static char mfile2sccs[] = "@[$]mfile2.h\t1.7  03/04/83 16:06:50 Copr. 1981 Zilog Inc.";
 
 /* what more than one module uses, in the same form (a module declares what only it uses, or what it sees in a
    form of its own) */

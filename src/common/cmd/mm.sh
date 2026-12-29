@@ -1,4 +1,4 @@
-: "@[$]mm	1.2   08/19/83 13:43:42 - 87wega3.2"
+: "@[$]mm	1.2   08/19/83 13:43:42 - Zilog Inc"
 if test $# = 0;		then help text3;	exit 1;	fi
 trap 'trap 0; if test "$m" = 0; then mesg -y; fi; exit $z' 0
 trap 'trap 0; if test "$m" = 0; then mesg -y; fi; exit 1' 1 2 3 15

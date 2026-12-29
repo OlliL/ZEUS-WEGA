@@ -59,7 +59,7 @@ EXTERNAL
   tok BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.PARD6.p%T1.1 11/05/81 11:26:36 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.PARD6.p%T1.1 11/05/81 11:26:36 - Zilog, Inc.%00'
 
 GLOBAL
   itok BYTE  ! the current token of the list !

@@ -8,4 +8,6 @@ Folgende Objekte haben Abweichungen zum Originalkernel und werden deshalb entwed
 
 ## ``conf/u.s``
 
-Das Array "u" (wird für den user-Struct verwendet) muss auf der Adresse 0xf600 im Segment 62 (0x3e) liegen. Der PLZ/ASM-Assembler `as` kann einem absoluten Symbol mit `$ABS` nur den Offset geben, als Segment trägt er die Nummer der aktuellen Sektion ein. `as` erzeugt aus `u.s` daher alle Bytes des Original-Objects bis auf die zwei, die das Segment von `_u` enthalten; diese setzt `conf/mku.sh` nach dem Assemblieren.
+Das Array "u" (wird für den user-Struct verwendet) muss auf der Adresse 0xf400 (WEGA 3.1: 0xf600) im Segment 62 (0x3e) liegen. Der PLZ/ASM-Assembler `as` kann einem absoluten Symbol mit `$ABS` nur den Offset geben, als Segment trägt er die Nummer der aktuellen Sektion ein. `as` erzeugt aus `u.s` daher alle Bytes des Original-Objects bis auf die zwei, die das Segment von `_u` enthalten; diese setzt `conf/mku.sh` nach dem Assemblieren.
+
+The Makefiles know no headers: after a change of a file in `head/sys`, `make clean` here first (objects of old headers give a kernel that hangs).

@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
+ "compiler": "ccvm",
  "binary": "/usr/bin/acctcom",
  "functions": {
   "start": {
@@ -255,8 +255,9 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop.",
+   "note": "WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop. ZEUS 3.21: two unused words (spare), as in libPW; an odd form: 0 to 96 entries in front, headers and the order of the declarations do not give them (2026-12-24).",
    "symptoms": [
+    "S-FRAME-SIZE",
     "S-QUIRK"
    ],
    "deviations": [
@@ -406,12 +407,20 @@
    "status": "exact",
    "kind": "proven",
    "callers": []
+  },
+  "(library)": {
+   "status": "exact",
+   "note": "cat.c and regex.c by ccvm as the rest: cat.c with sys/types.h and sys/stat.h in front (the symbol entries of OLD_D1S), as in libPW.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 2056,
-  "of": 2175,
+  "measured": "2026-12-25",
+  "reached": 2029,
+  "of": 2141,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
     "reached": "229/237"
@@ -446,28 +455,21 @@
    "cat": {
     "reached": "28/43"
    },
-   "zregex": {
-    "reached": "82/84"
-   },
    "advance": {
-    "reached": "356/375"
+    "reached": "350/369"
    },
    "xpush": {
     "reached": "19/25"
    },
    "xpop": {
-    "reached": "21/25"
-   },
-   "getrnge": {
-    "reached": "23/26"
+    "reached": "17/19"
    },
    "regcmp": {
-    "reached": "373/394"
+    "reached": "358/379"
    },
    "rpush": {
     "reached": "12/14"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

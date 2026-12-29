@@ -5,7 +5,7 @@
 #include <ctype.h>
 #include "z2.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]z23.c\t1.6  03/25/83 18:10:30 Copr.1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)z23.c\t1.2  8/27/84 - Zilog Inc";
 
 struct rent;
 static void regname(char *dst, int n);
@@ -371,7 +371,9 @@ usesreg(struct node *node, char *str, int reg)
 			}
 			if (p->subop != SLONG)
 				goto dflt;
-			if (ovlap(RT1, str) || reg == r10 + 2 || reg == r10 + 3)
+			if (ovlap(RT1, str))
+				goto out1;
+			if (reg == r10 + 2 || reg == r10 + 3)
 				goto out1;
 			if (reg != r10 && reg != r10 + 1) {
 			dflt:
@@ -407,13 +409,20 @@ usesreg(struct node *node, char *str, int reg)
 				continue;
 			goto out1;
 #else
-			if (reg >= 2)
-				continue;
+			/* ZEUS 3.21: a call through a register (@rN) reads it, also N >= 2 */
+			if (reg < 2) {
+				if (p->code[0] != '@')
+					goto out0;
+				r10 = isreg(p->code + 1);
+				if (reg != r10)
+					goto out0;
+				goto out1;
+			}
 			if (p->code[0] != '@')
-				goto out0;
+				continue;
 			r10 = isreg(p->code + 1);
 			if (reg != r10)
-				goto out0;
+				continue;
 			goto out1;
 #endif
 		}
@@ -443,8 +452,7 @@ itoa_(int n, char *buf)
 	i = 0;
 	do {
 		buf[i++] = n % 10 + '0';
-		n /= 10;
-	} while (n > 0);
+	} while ((n /= 10) > 0);
 	buf[i] = 0;
 	reverse(buf);
 }

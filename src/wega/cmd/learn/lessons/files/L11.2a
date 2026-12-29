@@ -1,0 +1,19 @@
+%s/../newpage
+#print
+Die Benutzung des 'cp' Kommandos ist die einfachste Moeg-
+lichkeit, ein File zu kopieren.
+Wenn Sie
+  cp x y
+eingeben, wird eine Kopie des Files 'x' erzeugt und 'y'
+genannt.
+
+In diesem Verzeichnis gibt es ein File 'george'.
+Fertigen Sie davon eine Kopie mit dem Namen 'steve' an und
+dann geben Sie 'ready' ein.
+#create george
+Das ist das File george
+#user
+#cmp steve george
+#log
+#next
+11.2b 5

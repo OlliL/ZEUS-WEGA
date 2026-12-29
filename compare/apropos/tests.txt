@@ -12,8 +12,8 @@ expect: exit 0
 == substring
 # man: the word may be part of a longer one
 -- case
-step: /usr/bin/apropos menue
-expect: output contains 'menu (5)'
+step: /usr/bin/apropos rchive
+expect: output contains 'cpio (1)'
 
 == case
 # src: lmatch ignores the case of letters

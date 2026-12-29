@@ -1,0 +1,41 @@
+%s/../newpage
+#print
+Die Adressierung der Zeilen durch Angabe der Zeilennummer
+ist bei kleinen Files noch ueberschaubar, bei groesseren Files
+wird das schon sehr aufwendig sein, da der Editor bei jeder
+Aenderung neu durchnumeriert.
+In den naechsten Lektionen lernen Sie deshalb einige andere
+Moeglichkeiten der Zeilenadressierung kennen.
+Die aktuelle Zeile wird durch das Symbol
+  .
+adressiert. Sie kann somit durch
+  .p
+angezeigt werden.
+Zeigen Sie sich die letzte Zeile des Files an. Beachten Sie, dass
+bei Beginn der Editorarbeit die letzte Zeile die aktuelle Zeile ist.
+Geben Sie danach "w", "q" und "ready" ein.
+
+Hier ist das gesamte File:
+
+#create Ref
+Stanislaw Lem
+96
+#create file
+Johann-Wolfgang Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Lewis Carroll
+Stanislaw Lem
+#print file
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -2 .ocopy >X1
+#cmp X1 Ref
+#log
+#next
+7.1b 10

@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Die in den letzten Lektionen behandelten Musterbildungssymbole
+bezogen sich auf die erste Zeichenkette
+(Musterzeichenkette, zwischen /.../) im "s"- Kommando.
+In der zweiten (Ersetzungs-)Zeichenkette werden
+diese Zeichen wie einfache Zeichen behandelt. Z. B. ersetzt
+  s/ab/a./
+"ab" durch "a.", ohne Besonderheiten.
+Ein Zeichen mit Sonderbedeutung in der Ersetzungszeichenkette
+ist das "&" (Ampersand). Es steht fuer das zu ersetzende Muster.
+Zum Beispiel:
+  s/Kaffee/&bohne/
+macht aus "Kaffee" eine "Kaffeebohne", falls "Kaffee" in der
+zu aendernden Zeile enthalten war.
+In Ihrem Verzeichnis gibt es das File "jagt".
+Machen Sie aus "Hase" "Hasen" und schreiben Sie das File zurueck.
+Geben Sie dann "ready" ein.
+#create Ref
+Es sassen zwei Hasen zwischen Berg und Tal.
+#create jagt
+Es sassen zwei Hase zwischen Berg und Tal.
+#user
+#cmp jagt Ref
+#log
+#next
+37.1a 10

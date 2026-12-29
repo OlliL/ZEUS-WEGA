@@ -1,0 +1,14 @@
+{
+ "bad-option": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "noreopen": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "noreopen-stdin": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

@@ -312,3 +312,10 @@ stays; `saved/` there holds the outputs of the first runs.
   tmprm needs 0 words and mktrace 1: K extra entries at the top (K = 4, 6..9, 20..23, 25..32 with the static of mktrace
   behind its register locals; real builds) fix tmprm; `<sys/types.h>` and `<sys/stat.h>` (unused) give them.
 - The v1 words of ld (main, endload, slookup, pslookup, index16): the place of a register declaration (section "v1").
+
+## The kernel of ZEUS 3.21, LIB1 (2026-12-24)
+
+Solved by the number of declarations in front (sys2, sys4, lock), by the names of locals in the functions in front (iget, sig, slp) and by the order of the locals (subr getsw). `clearst` frees along the
+hash chains, so a name decides the order in which the blocks come back: one renamed local in an earlier function moves the word to another function. The search: scparse alone (`scparse -E q < q.p`, `q.I`
+has the frame in bits behind each `[`), first over K dummy declarations with the list of the functions that are wrong at each K, then one renamed local at the K where the fewest are wrong. Details:
+`host/increments/250-zeus-kernel.md`.

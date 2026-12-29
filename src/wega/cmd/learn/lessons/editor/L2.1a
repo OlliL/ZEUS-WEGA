@@ -1,0 +1,16 @@
+%s/../newpage
+#print
+Nun wollen wir noch ueberpruefen, ob Sie fehlerfrei
+eingeben koennen:
+Geben Sie die letzte Zeile dieses Textes exakt so wieder ein,
+wie sie auf dem Bildschirm erscheint (einschliesslich der
+Doppelpunkte). Anschliessend geben Sie "ready" ein.
+
+: Fischers Fritze fischte frische Fische :
+#copyin
+#user
+#uncopyin
+#match : Fischers Fritze fischte frische Fische :
+#log
+#next
+3.1a 10

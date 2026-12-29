@@ -1,0 +1,48 @@
+# The cases of the corpus of icpload (compare/icpload/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/icp/icpload.c.
+
+== none
+# src: no argument
+-- case
+step: icpload
+
+== bad-number
+# src: not a number
+-- case
+step: icpload 1x
+
+== number-4
+# src: a number above 3
+-- case
+step: icpload 4
+
+== negative
+# src: a minus sign
+-- case
+step: icpload -1
+
+== number-3
+# src: 3 is let through though there are only 0 to 2 (issue #719): no such device
+-- case
+step: icpload 3
+
+== no-device
+# src: the device is not there
+-- case
+step: icpload 0
+
+== no-device-kernel
+# src: with a kernel
+-- case
+step: icpload 1 -k icp.kernel
+
+== long-number
+# src: the first digit names the device
+-- case
+step: icpload 02
+
+== file-device
+# src: an ordinary file in the place of the device: no answer to ioctl, or too short to read
+-- case
+host: mkdir -p $Z8K_OVERLAY/dev && head -c 70000 /dev/zero > $Z8K_OVERLAY/dev/icp0
+step: icpload 0
+step: icpload 0 -k x

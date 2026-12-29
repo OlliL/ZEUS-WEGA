@@ -5,7 +5,7 @@
  */
 
 # define CANBSIZ	256	/* max size of input line from terminal	*/
-# define DSTFLAG	0	/* Daylight Savings Time flag	     	*/
+# define DSTFLAG	1	/* Daylight Savings Time flag	     	*/
 # define MAXMEM		512	/* maximum memory per process           */
 # define MAXUPRC	20	/* maximum number of processes per user */
 

@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Das aktuelle Verzeichnis enthaelt ein File
+mit dem Namen 'hand'. 
+In ihm fehlt die Zeile 3 (es ist klar welche,
+wenn Sie sich das File angezeigt haben.)
+
+Fuegen Sie die Zeile ein, beenden Sie den Editor wie ueblich und
+geben Sie danach 'ready' ein.
+#create Ref
+Daumen
+Zeigefinger
+Mittelfinger
+Ringfinger
+Kleiner Finger
+#create hand
+Daumen
+Zeigefinger
+Ringfinger
+Kleiner Finger
+#create rhand
+Daumen
+Zeigefinger
+Ringfinger
+Kleiner Finger
+#pipe
+#user
+#unpipe
+#cmp hand Ref
+#log
+#next
+17.2a 5
+18.1a 10
+18.2a 7

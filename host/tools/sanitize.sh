@@ -18,7 +18,7 @@ set -u
 REPO=`cd "\`dirname "$0"\`/../.." && pwd`
 : "${WEGA:?WEGA: the WEGA 3.1 tree}"
 T=${SAN_TMP:-/tmp/wega_san}
-OLD=${OLDROOT:-$REPO/tmp/oldroot}
+OLD=${OLDROOT:-$REPO/tmp/self/oldroot}
 STORE=${CORPUS_DB:-$REPO/.corpus}
 NPROC=`nproc 2>/dev/null || sysctl -n hw.ncpu`
 # SAN: the sanitizers (default: macOS ASan and UBSan, else MSan; SAN given: those, e.g. the ones of macOS on Linux)

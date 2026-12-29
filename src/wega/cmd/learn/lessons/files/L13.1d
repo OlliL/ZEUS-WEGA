@@ -1,0 +1,20 @@
+%s/../newpage
+#print
+Ihr Verzeichnis enthaelt einige Files, deren Namen mit
+'easy' beginnen.
+Loeschen Sie diese Files und geben Sie dann 'ready' ein.
+
+#create X1
+#create X2
+#
+ls >X2
+#create easy1
+#create easyer
+#create easyrider
+#create easyenough
+#user
+ls >X1
+#cmp X1 X2
+#log
+#next
+13.1e

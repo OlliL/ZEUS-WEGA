@@ -1,7 +1,7 @@
 /*
  * ar - archive and library maintainer (WEGA, System III derived)
  *
- * Reconstructed from the original WEGA binary (/bin/ar, ar.c 2.2 11/18/83).
+ * Reconstructed from the original binary (/bin/ar of ZEUS 3.21, ar.c 2.2 05/28/84).
  * The object code produced by the original cc from this file must match
  * the original binary byte for byte, so statement structure, declaration
  * order and register usage follow the original.
@@ -39,7 +39,7 @@
 #define	OODD	4
 #define	HEAD	8
 
-static	char	sccsid[] __attribute__((unused)) = "@[$]ar.c\t2.2  11/18/83 12:48:00 - 87wega3.2";
+static	char	sccsid[] __attribute__((unused)) = "@[$]ar.c\t2.2  05/28/84 21:15:39 - Zilog Inc";
 
 struct	stat	stbuf;
 struct	ar_hdr {			/* struct ar_hdr of ar.h with the widths of the Z8000 */
@@ -603,6 +603,12 @@ movefil(int f)
 	arbuf.ar_uid = (signed char)stbuf.st_uid;
 	arbuf.ar_gid = (signed char)stbuf.st_gid;
 	arbuf.ar_mode = (int16_t)stbuf.st_mode;
+	/* only here on the host: AR_TIME=SECONDS (hbin.sh, the build of src): the same archive in every build, on every machine */
+	if((cp = getenv("AR_TIME")) != 0 && *cp) {
+		arbuf.ar_date = (int32_t)strtol(cp, (char **)0, 10);
+		arbuf.ar_uid = arbuf.ar_gid = 0;
+		arbuf.ar_mode = (int16_t)0100644;
+	}
 	copyfil(f, tf, OODD+HEAD);
 	close(f);
 }

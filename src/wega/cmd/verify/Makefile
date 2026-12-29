@@ -1,4 +1,5 @@
 # 1.5 is the version on WEGA 3.1
+SHELL = /bin/sh
 
 VERIFY_VERSION = 1.5
 PREFIX = /

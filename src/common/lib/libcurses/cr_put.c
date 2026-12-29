@@ -1,4 +1,5 @@
 # include	"curses.ext"
+# include	"cr_ex.h"
 
 # define	HARDTABS	8
 
@@ -11,7 +12,7 @@ int		plodput();
  * as formatting of lines (printing of control characters,
  * line numbering and the like).
  *
- * 3/27/83 (Berkeley) @(#)cr_put.c	1.4
+ * 1/26/81 (Berkeley) @(#)cr_put.c	1.1
  */
 
 /*
@@ -21,7 +22,7 @@ int		plodput();
  * rolling up the screen to get destline on the screen.
  */
 
-static int	outcol, outline, destcol, destline;
+static int	outcol, outline, destcol, destline, plodcnt;
 
 WINDOW		*_win;
 
@@ -38,18 +39,8 @@ int	ly, lx, y, x; {
 	fgoto();
 }
 
-char
-_putchar(c)
-reg char	c; {
+fgoto() {
 
-	putchar(c);
-#ifdef DEBUG
-	fprintf(outf, "_PUTCHAR(%s)\n", unctrl(c));
-#endif
-}
-
-fgoto()
-{
 	reg char	*cgp;
 	reg int		l, c;
 
@@ -63,15 +54,9 @@ fgoto()
 		outcol %= COLS;
 		if (AM == 0) {
 			while (l > 0) {
+				putchar('\n');
 				if (_pfast)
-					if (CR)
-						tputs(CR, 0, _putchar);
-					else
-						_putchar('\r');
-				if (NL)
-					tputs(NL, 0, _putchar);
-				else
-					_putchar('\n');
+					putchar('\r');
 				l--;
 			}
 			outcol = 0;
@@ -92,143 +77,83 @@ fgoto()
 			destcol = c;
 		}
 		while (l > LINES - 1) {
-			/*
-			 * The following linefeed (or simulation thereof)
-			 * is supposed to scroll up the screen, since we
-			 * are on the bottom line.  We make the assumption
-			 * that linefeed will scroll.  If ns is in the
-			 * capability list this won't work.  We should
-			 * probably have an sc capability but sf will
-			 * generally take the place if it works.
-			 *
-			 * Superbee glitch:  in the middle of the screen we
-			 * have to use esc B (down) because linefeed screws up
-			 * in "Efficient Paging" (what a joke) mode (which is
-			 * essential in some SB's because CRLF mode puts garbage
-			 * in at end of memory), but you must use linefeed to
-			 * scroll since down arrow won't go past memory end.
-			 * I turned this off after recieving Paul Eggert's
-			 * Superbee description which wins better.
-			 */
-			if (NL /* && !XB */ && _pfast)
-				tputs(NL, 0, _putchar);
-			else
-				_putchar('\n');
+			putchar('\n');
 			l--;
 			if (_pfast == 0)
 				outcol = 0;
 		}
 	}
-	if (destline < outline && !(CA || UP))
+	if (destline < outline && !(CA || UP != NULL))
 		destline = outline;
+	cgp = tgoto(CM, destcol, destline);
 	if (CA)
-	{
-		cgp = tgoto(CM, destcol, destline);
 		if (plod(strlen(cgp)) > 0)
 			plod(0);
 		else
 			tputs(cgp, 0, _putchar);
-	}
 	else
 		plod(0);
 	outline = destline;
 	outcol = destcol;
 }
 
-/*
- * Move (slowly) to destination.
- * Hard thing here is using home cursor on really deficient terminals.
- * Otherwise just use cursor motions, hacking use of tabs and overtabbing
- * and backspace.
- */
+char
+_putchar(c)
+reg char	c; {
 
-static int plodcnt, plodflg;
-
-plodput(c)
-{
-	if (plodflg)
-		plodcnt--;
-	else
-		_putchar(c);
+	putchar(c);
+#ifdef DEBUG
+	fprintf(outf, "_PUTCHAR(%s)\n", unctrl(c));
+#endif
 }
 
+extern bool	plodflg;
+extern int	plodcnt;
+
 plod(cnt)
-{
-	register int i, j, k;
-	register int soutcol, soutline;
+int	cnt; {
+
+	reg int		i, j, k;
+	reg int		soutcol, soutline;
+	reg char	c;
 
 	plodcnt = plodflg = cnt;
 	soutcol = outcol;
 	soutline = outline;
-	/*
-	 * Consider homing and moving down/right from there, vs moving
-	 * directly with local motions to the right spot.
-	 */
 	if (HO) {
-		/*
-		 * i is the cost to home and tab/space to the right to
-		 * get to the proper column.  This assumes ND space costs
-		 * 1 char.  So i+destcol is cost of motion with home.
-		 */
 		if (GT)
 			i = (destcol / HARDTABS) + (destcol % HARDTABS);
 		else
 			i = destcol;
-		/*
-		 * j is cost to move locally without homing
-		 */
-		if (destcol >= outcol) {	/* if motion is to the right */
-			j = destcol / HARDTABS - outcol / HARDTABS;
-			if (GT && j)
-				j += destcol % HARDTABS;
-			else
-				j = destcol - outcol;
-		}
+        if (destcol >= outcol) {
+                j = destcol / HARDTABS - outcol / HARDTABS;
+                if (GT && j)
+                        j += destcol % HARDTABS;
 		else
-			/* leftward motion only works if we can backspace. */
+			j = destcol - outcol;
+        } else
 			if (outcol - destcol <= i && (BS || BC))
-				i = j = outcol - destcol; /* cheaper to backspace */
+				i = j = outcol - destcol;
 			else
-				j = i + 1; /* impossibly expensive */
-
-		/* k is the absolute value of vertical distance */
+				j = i + 1;
 		k = outline - destline;
 		if (k < 0)
 			k = -k;
 		j += k;
-
-		/*
-		 * Decision.  We may not have a choice if no UP.
-		 */
-		if (i + destline < j || (!UP && destline < outline)) {
-			/*
-			 * Cheaper to home.  Do it now and pretend it's a
-			 * regular local motion.
-			 */
+		if (i + destline < j) {
 			tputs(HO, 0, plodput);
 			outcol = outline = 0;
-		}
-		else if (LL) {
-			/*
-			 * Quickly consider homing down and moving from there.
-			 * Assume cost of LL is 2.
-			 */
+		} else if (LL) {
 			k = (LINES - 1) - destline;
-			if (i + k + 2 < j && (k<=0 || UP)) {
+			if (i + k + 2 < j) {
 				tputs(LL, 0, plodput);
 				outcol = 0;
 				outline = LINES - 1;
 			}
 		}
 	}
-	else
-	/*
-	 * No home and no up means it's impossible.
-	 */
-		if (!UP && destline < outline)
-			return -1;
 	if (GT)
-		i = destcol % HARDTABS + destcol / HARDTABS;
+        i = destcol % HARDTABS + destcol / HARDTABS;
 	else
 		i = destcol;
 /*
@@ -238,8 +163,7 @@ plod(cnt)
 			j += 8 - (destcol&7);
 		else
 			j += k;
-	}
-	else
+	} else
 */
 		j = outcol - destcol;
 	/*
@@ -259,19 +183,9 @@ plod(cnt)
 	 * a return preliminarily.
 	 */
 	if (j > i + 1 || outcol > destcol && !BS && !BC) {
-		/*
-		 * BUG: this doesn't take the (possibly long) length
-		 * of CR into account.
-		 */
-		if (CR)
-			tputs(CR, 0, plodput);
-		else
-			plodput('\r');
+		plodput('\r');
 		if (NC) {
-			if (NL)
-				tputs(NL, 0, plodput);
-			else
-				plodput('\n');
+			plodput('\n');
 			outline++;
 		}
 		outcol = 0;
@@ -279,10 +193,7 @@ plod(cnt)
 dontcr:
 	while (outline < destline) {
 		outline++;
-		if (NL && _pfast)
-			tputs(NL, 0, plodput);
-		else
-			plodput('\n');
+		plodput('\n');
 		if (plodcnt < 0)
 			goto out;
 		if (NONL || _pfast == 0)
@@ -294,7 +205,7 @@ dontcr:
 		if (plodcnt < 0)
 			goto out;
 /*
-		if (BT && outcol - destcol > k + 4) {
+		if (BT && outcol - destcol > 4+k) {
 			tputs(BT, 0, plodput);
 			outcol--;
 			outcol &= ~7;
@@ -314,10 +225,10 @@ dontcr:
 			goto out;
 	}
 	if (GT && destcol - outcol > 1) {
-		for (;;) {
-			i = tabcol(outcol, HARDTABS);
-			if (i > destcol)
-				break;
+        for (;;) {
+                i = (outcol / HARDTABS + 1) * HARDTABS;
+                if (i > destcol)
+                        break;
 			if (TA)
 				tputs(TA, 0, plodput);
 			else
@@ -340,18 +251,15 @@ dontcr:
 		}
 	}
 	while (outcol < destcol) {
-		/*
-		 * move one char to the right.  We don't use ND space
-		 * because it's better to just print the char we are
-		 * moving over.
-		 */
 		if (_win != NULL)
 			if (plodflg)	/* avoid a complex calculation */
 				plodcnt--;
 			else {
-				i = curscr->_y[outline][outcol];
-				if ((i&_STANDOUT) == (curscr->_flags&_STANDOUT))
-					putchar(i);
+				if (outline < _win->_begy || outcol < _win->_begx)
+					goto nondes;
+				c = _win->_y[outline-_win->_begy][outcol-_win->_begx];
+				if ((c&_STANDOUT) == (curscr->_flags&_STANDOUT))
+					putchar(c);
 				else
 					goto nondes;
 			}
@@ -374,21 +282,36 @@ out:
 }
 
 /*
- * Return the column number that results from being in column col and
- * hitting a tab, where tabs are set every ts columns.  Work right for
- * the case where col > COLS, even if ts does not divide COLS.
+ * Move (slowly) to destination.
+ * Hard thing here is using home cursor on really deficient terminals.
+ * Otherwise just use cursor motions, hacking use of tabs and overtabbing
+ * and backspace.
  */
-tabcol(col, ts)
-int col, ts;
-{
-	int offset, result;
 
-	if (col >= COLS) {
-		offset = COLS * (col / COLS);
-		col -= offset;
+static	bool	plodflg;
+
+plodput(c)
+reg char	c; {
+
+	if (plodflg)
+		plodcnt--;
+	else {
+		putchar(c);
+#ifdef DEBUG
+		fprintf(outf, "PLODPUT(%s)\n", unctrl(c));
+#endif
 	}
-	else
-		offset = 0;
-	return col + ts - (col % ts) + offset;
 }
 
+/*
+ * Put with padding
+ */
+putpad(cp)
+reg char	*cp; {
+
+	fflush(stdout);
+#ifdef DEBUG
+	fprintf(outf, "PUTPAD: _puts(\"%s\")\n", cp);
+#endif
+	_puts(cp);
+}

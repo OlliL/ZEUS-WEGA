@@ -9,11 +9,13 @@ _s.loader.exec_module(_c)
 NAME = 'scc'
 ORIG = 'bin/scc'
 PROG = 'scc'
-CANDIDATES = {'wega': 'src/common/cmd/cc/build/seg/scc', 'host': 'host/cc/scc'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+CANDIDATES = {'wega': 'src/common/cmd/cc/build/nonseg/cc', 'host': 'host/cc/scc'}
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 normalize = _c.normalize
 host_setup = _c.make_host_setup(PROG, CANDIDATES['host'])
 
 
 def generate(g):
     yield g.case(None, None, _c.lines_case(PROG), name='cmdlines')
+    yield g.case(None, None, _c.fpp_case(PROG), name='cmdlines-fpp')

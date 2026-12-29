@@ -1,0 +1,30 @@
+#print
+
+
+
+
+Lektion 1.1a (- entsprechend Kapitel 1.1 im Buch)
+Um ein C-Programm zu uebersetzen, gibt man den Befehl:
+               cc name.c
+Dabei ist name der Name des files, in dem das Programm steht.
+Um das Programm auszufuehren, ist
+		 a.out
+einzugeben.
+Als Beispiel hier ein kurzes C-Programm, welches das Wort 'hello' schreibt.
+Geben Sie das Programm ein und lassen Sie es uebersetzen!
+Der Name ist wahlfrei, nur muss .c am Ende stehen.
+Quittieren Sie mit 'ready'!
+
+    
+main()  
+{ 
+       printf("hello\n");
+}
+#create Ref
+hello
+#user
+a.out >x
+#cmp x Ref
+#log
+#next
+1.1b 10

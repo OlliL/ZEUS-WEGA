@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Haeufig will man sich auch auf die letzte Zeile eines Files
+beziehen. Dazu muessen Sie nicht wissen, wieviele Zeilen das
+File hat, denn es existiert ein spezielles Adressymbol ,"$",
+das sich immer auf die letzte Zeile bezieht. So koennen Sie
+sich die letzte Zeile eines Files mit $p anzeigen lassen.
+Versuchen Sie das jetzt und geben Sie dann wie ueblich
+w, q und ready ein.
+#create Ref
+Das ist tatsaechlich die letzte Zeile des Files, die Sie ausgeben sollten.
+156
+#create file
+ Diese Zeile sollten Sie  n i c h t  mit ausgeben.
+ Diese Zeile ebenfalls nicht.
+Das ist tatsaechlich die letzte Zeile des Files, die Sie ausgeben sollten.
+#copyin
+#pipe
+ed file
+#user
+#unpipe
+#uncopyin
+grep \$p  .copy >/dev/null
+#fail
+Haben Sie zur Anzeige der letzten Zeile wirklich
+das Kommando  $p  verwendet?
+#log
+#next
+10.3b 5
+10.3c 10

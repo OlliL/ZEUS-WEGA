@@ -4,11 +4,18 @@
 #   make install PREFIX=dir
 #   make clean
 #   make oldcas	  old/cas: the cas of the old compilers v0, v0p and sccvc, -DOLD_CAS (the early jump optimization) and -DOLD_D13 (segmented code only)
-#   make oldinstall PREFIX=dir  dir/lib/old/cas
+#   make oldinstall PREFIX=dir  dir/lib/old/cas, dir/lib/v0y/cas
 #
 # The modules are linked in the order of MODULES. As in /bin/cas, text goes to segment 4, data
 # and bss to segment 5 and the three tables of the symbol table (stable, itable, ntable) to
 # the segments 7, 8 and 9.
+
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
@@ -28,25 +35,45 @@ ALL_OBJS = ifile.o instr.o scanner.o main.o nodes.o parser.o pst.o subr.o symbol
 
 all: build/cas
 
-oldcas: old/cas
+oldcas: old/cas oldy/cas oldvw/cas
 
 build/cas: FORCE
-	cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile cas
+	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile cas
 
 old/cas: FORCE
-	cd old ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../head/oldv7 -DOLD_CAS" ASMDEFS=-DOLD_D13 cas
+	cd old ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../head/oldv7 -DOLD_CAS" ASMDEFS=-DOLD_D13 cas
+
+# the cas of ccv0y (arithmetic, 08/81)
+oldy/cas: FORCE
+	cd oldy ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../head/oldv7 -DOLD_CAS -DOLD_CASY" ASMDEFS=-DOLD_D13 cas
+
+# vw, the first one: built by the tools of the system as the other old versions, as the old drivers need it for the old libraries; make vw (vwinstall)
+# puts the final one over it, built by old compilers with old libraries (increment 265)
+oldvw/cas: FORCE
+	cd oldvw ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../head/oldv7" cas
 
 install: build/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/bin
 	cp build/cas $(PREFIX)/bin/cas
 	$(STRIP) $(PREFIX)/bin/cas
 
-oldinstall: old/cas
+# vw: the shipped cas of WEGA 3.1, the old version vw (increment 205), dir/lib/vw; after make lib (its compiler and libc are old ones)
+vwinstall: build/cas
+	sh ../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp build/cas $(PREFIX)/lib/vw/cas
+
+oldinstall: old/cas oldy/cas oldvw/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/lib/old
 	cp old/cas $(PREFIX)/lib/old/cas
+	[ -d $(PREFIX)/lib/v0y ] || mkdir $(PREFIX)/lib/v0y
+	cp oldy/cas $(PREFIX)/lib/v0y/cas
+	[ -d $(PREFIX)/lib/vw ] || mkdir $(PREFIX)/lib/vw
+	cp oldvw/cas $(PREFIX)/lib/vw/cas
+	sh ../../src/mkdirs.sh $(PREFIX)/bin
+	cp oldvw/cas $(PREFIX)/bin/casvw
 
 clean:
-	for dir in build old ; do\
+	for dir in build old oldy oldvw ; do\
 		FILES="$$dir/cas $$dir/parser.c $$dir/y.tab.c $$dir/y.tab.h";\
 		for f in $(ALL_OBJS) stable.o itable.o ntable.o; do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
@@ -75,64 +102,64 @@ parser.c: ../parser.y
 scanner.o: y.tab.h
 
 parser.o: parser.c
-	$(SCC) $(ASMDEFS) -c -I../ $(NOOPT) parser.c
+	$(SCC) $(ASMDEFS) -c -I../ $(NOOPT) $(INC) parser.c
 # without -O, as in /bin/cas; ASMDEFS: the switch of old/cas (also in parser.c and p2loop.c)
 assemble.o: ../assemble.c
-	$(SCC) $(ASMDEFS) -c $(NOOPT) ../assemble.c
+	$(SCC) $(ASMDEFS) -c $(NOOPT) $(INC) ../assemble.c
 
 stable.o: ../stable.c
-	$(SCC) $(SCCFLAGS) -c ../stable.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../stable.c
 itable.o: ../itable.c
-	$(SCC) $(SCCFLAGS) -c ../itable.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../itable.c
 ntable.o: ../ntable.c
-	$(SCC) $(SCCFLAGS) -c ../ntable.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../ntable.c
 
 ifile.o: ../ifile.c
-	$(SCC) $(SCCFLAGS) -c ../ifile.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../ifile.c
 instr.o: ../instr.c
-	$(SCC) $(SCCFLAGS) -c ../instr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../instr.c
 scanner.o: ../scanner.c
-	$(SCC) $(SCCFLAGS) -I. -c ../scanner.c
+	$(SCC) $(SCCFLAGS) -I. -c $(INC) ../scanner.c
 main.o: ../main.c
-	$(SCC) $(SCCFLAGS) -c ../main.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../main.c
 nodes.o: ../nodes.c
-	$(SCC) $(SCCFLAGS) -c ../nodes.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../nodes.c
 pst.o: ../pst.c
-	$(SCC) $(SCCFLAGS) -c ../pst.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../pst.c
 subr.o: ../subr.c
-	$(SCC) $(SCCFLAGS) -c ../subr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../subr.c
 symbols.o: ../symbols.c
-	$(SCC) $(SCCFLAGS) -c ../symbols.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../symbols.c
 ssymtab.o: ../ssymtab.c ../plzperm.h
-	$(SCC) $(SCCFLAGS) -c ../ssymtab.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../ssymtab.c
 table1.o: ../table1.c
-	$(SCC) $(SCCFLAGS) -c ../table1.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../table1.c
 table2.o: ../table2.c
-	$(SCC) $(SCCFLAGS) -c ../table2.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../table2.c
 locntr.o: ../locntr.c
-	$(SCC) $(SCCFLAGS) -c ../locntr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../locntr.c
 expr.o: ../expr.c
-	$(SCC) $(SCCFLAGS) -c ../expr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../expr.c
 p2loop.o: ../p2loop.c
-	$(SCC) $(SCCFLAGS) $(ASMDEFS) -c ../p2loop.c
+	$(SCC) $(SCCFLAGS) $(ASMDEFS) -c $(INC) ../p2loop.c
 ofile.o: ../ofile.c
-	$(SCC) $(SCCFLAGS) -c ../ofile.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../ofile.c
 gen.o: ../gen.c
-	$(SCC) $(SCCFLAGS) -c ../gen.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../gen.c
 getops.o: ../getops.c
-	$(SCC) $(SCCFLAGS) -c ../getops.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../getops.c
 error.o: ../error.c
-	$(SCC) $(SCCFLAGS) -c ../error.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../error.c
 pstab.o: ../pstab.c
-	$(SCC) $(SCCFLAGS) -c ../pstab.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../pstab.c
 jpr.o: ../jpr.c
-	$(SCC) $(SCCFLAGS) -c ../jpr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../jpr.c
 jpr2.o: ../jpr2.c
-	$(SCC) $(SCCFLAGS) -c ../jpr2.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../jpr2.c
 optim.o: ../optim.c
-	$(SCC) $(SCCFLAGS) -c ../optim.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../optim.c
 listing.o: ../listing.c
-	$(SCC) $(SCCFLAGS) -c ../listing.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../listing.c
 
 FORCE:
 

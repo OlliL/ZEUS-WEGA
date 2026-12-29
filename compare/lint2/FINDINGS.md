@@ -25,21 +25,18 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 830 of 1133 instructions of the own code (73 %). ptb, pst, lerror (the debugging output, called only under a flag the driver never gives), onintr (an interrupt during the pass), unbuffer for a full buffer.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1076 of 1133 instructions of the own code (95 %). Not reached: errors of the temporary files (seek, read, write), more names or types than the tables hold.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
 | buffer | 64/72 |  |
-| chkcompat | 110/142 |  |
-| chktype | 35/58 |  |
+| chkcompat | 137/142 |  |
+| chktype | 57/58 |  |
 | find | 50/54 |  |
-| lastone | 79/83 |  |
-| lerror | 0/30 |  |
-| main | 68/74 |  |
-| onintr | 0/22 |  |
-| pst | 0/28 |  |
-| ptb | 0/36 |  |
+| lerror | 28/30 |  |
+| onintr | 21/22 |  |
+| ptb | 32/36 |  |
 | tget | 11/14 |  |
-| tmpopen | 30/39 |  |
-| un2buffer | 125/143 |  |
-| unbuffer | 18/98 |  |
+| tmpopen | 36/39 |  |
+| un2buffer | 135/143 |  |
+| unbuffer | 80/98 |  |

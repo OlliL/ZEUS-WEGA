@@ -4,7 +4,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 
-static char sccsid[] = "@[$]sort.c\t2.2  02/23/83 11:00:31 - 87wega3.2";
+static char sccsid[] = "@[$]sort.c\t2.2  02/23/83 11:00:31 - Zilog Inc";
 
 #define	L	512
 #define	N	7

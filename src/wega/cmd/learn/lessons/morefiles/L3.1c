@@ -1,0 +1,197 @@
+%s/../newpage
+#print
+Wir haben gesehen, dass das Kommando 'cat' ein oder
+mehrere Files auf den Bildschirm ausgeben kann
+(oder evtl. in ein File, wenn Sie die Fileumlenkung
+mit '>' benutzt haben).
+Mehr Service bei der Ausgabe von Files bietet das
+Kommando 'pr'. Es gibt ebenfalls Files aus, aber so, dass
+jedes File auf einer neuen Seite beginnt und der Anfang
+jeder Seite mit dem Datum und der Uhrzeit
+sowie einer laufenden Seitennummer versehen ist.
+
+Geben Sie mit 'pr' die Files in Ihrem Verzeichnis aus,
+deren Namen mit 'man' beginnen. Welche Seitennummer hat
+die letzte Seite? Geben Sie 'answer N' ein, wobei 'N' die
+Nummer der Seite ist.
+#create man1
+wc(1)                         June 29, 1986                          wc(1)
+
+NAME
+     wc - Worte, Zeichen, Zeilen zaehlen
+
+SYNOPSIS
+     wc [-lwc] [name ...]
+
+DESCRIPTION
+     Wc zaehlt Zeilen, Worte und Zeichen in den angegebenen Files bzw.  in
+     der Standardeingabe, wenn name  nicht angegeben wurde.  Als Wort  ist
+     dabei eine Zeichenkette zu verstehen, die durch Leerzeichen Tabulator
+     oder Newline begrenzt wird.
+
+     Wenn flags angegeben wurden, waehlt  wc die spezifizierten  Optionen,
+     d.h.  Zeilenzahler,  Wortezaehler   oder  Zeichenzaehler  durch   die
+     Buchstaben l, w, oder c.
+
+#create man2
+man(1)                       August 12, 1986                        man(1)
+
+NAME
+     man -  Anzeige  der Beschreibungen  von  Kommandos,  Systemrufen  und
+     Bibliotheksfunktionen
+
+SYNTAX
+     man [-0123] [-p] [-c] [-f name] title ...
+
+BESCHREIBUNG
+     Das Kommando  man  bietet  den Nutzern  die  Moeglichkeit,  sich  die
+     maschinenlesbare  Dokumentation,   d.h.  einzelne   Teile  des   WEGA-
+     Programmierhandbuches anzeigen oder ausdrucken  zu lassen.  Wird  ein
+     TErminal vom Typ  EC 7920  benutzt, so ruft  man das Kommando  ned(1)
+     auf, um die einzelnen  Teile anzuzeigen. Folgende  Optionen sind  bei
+     man moeglich:
+
+     -0123 Dieses Argument hebt die in der Shellvariablen $MAN getroffenen
+           Festlegungen   darueber   auf,    welche   Baende   des    WEGA-
+           Programmierhandbuches durchsucht werden  sollen 8siehe  unten).
+           Die Angabe -1 bedeutet  beispielsweise, dass - unabhaengig  von
+           der  Belegung   von  $MAN   -   nur  der   Band  1   des   WEGA-
+           Programmierhandbuches durchsucht werden  soll. Die Angabe  -123
+           bewirkt dagegen, dass die Baende 1-3 durchsucht werden, wogegen
+           die Angabe -0 zur Folge  hat, dass ueberhaupt keine der  Baende
+           des WEGA-Handbuches durchsucht werden.
+
+     -p    Die  angeforderten  Beschreibungen  werden  nicht  am  Terminal
+           angezeigt, sondern auf einem  Drucker vom Typ EC 7039  (mittels
+           opr ) ausgedruckt.
+
+     -c    Die   Beschreibungen    werden   mittels    cat(1)   auf    die
+           Standardausgabe geschrieben.
+
+     -f name
+           Unterdrueckt das Durchsuchen und formatiert das File name .
+
+     Wenn mehr als ein Titel angefordert wird, so werden die  betreffenden
+     Beschreibungen vor dem Aufruf von  ned verkettet.
+
+     Standardmaessig  werden  folgende  Funktionstasten    fuer  ned   neu
+     definiert:
+
+
+          PF  1   Finde die vorhergehende Seite des Handbuches
+          PF  2   Finde die naechste Seite des Handbuches
+          PF  3   quit
+          PF 10   Finde den vorhergehenden Abschnitt
+          PF 11   Finde den naechsten Abschnitt
+          CLEAR   Vorwaertsrollen um 22 Zeilen
+
+     Wenn das File $HOME/.../man existiert,so  nimmt man an, dass es  ned-
+     Kommandos  enthaelt,   die  ausgefuehrt  werden,   bevor  die   erste
+     Handbuchseite am Bildschirm angezeigt wird.   Das ermoeglicht es  dem
+     Anwender, die Funktionstasten anders zu definieren.
+
+     Die  Quelle  fuer  das   WEGA-Programmierhandbuch  befindet  sich   im
+     Verzeichnis /usr/man/man[1-3],  waehrend   sich  der  fuer  Terminals
+     formatierte Text im Unterverzeichnis  Out sowie der fuer 7039-Drucker
+     formatierte Text  im  Unterverzeichnis  Print  befindet.   Jedes  der
+     angegebenen Quellverzeichnisse  wird nach  jedem  der  Handbuchseiten
+     title durchsucht.  Ein Argument title passt auf einen Filename,  wenn
+     title und Filename identisch  sind oder wenn  der regulaere  Ausdruck
+     title.* auf den Filename  passt.  Alle darauf passenden Files  werden
+     angezeigt.
+
+     Ein Filename  der  Form    title.i ist  ein  Indirektfile.   Es  wird
+     verwendet, wenn eine Handbuchseite mehrere Eintragungen (z.B. strlen,
+     strcmp, usw.) enthaelt.  In diesem Fall enthaelt das Indirektfile den
+     Namen des Quellfiles und  vermeidet somit eine doppelte  Formatierung
+     der Handbuchseiten.  Ein Indirektfile kann  mehr als einen  Filenamen
+     (getrennt durch Leerzeichen, Tabulator  oder Newline) enthalten.  Das
+     Indirektfile darf  nur  Filenamen  enthalten,  Pfadnamen  sind  nicht
+     erlaubt.
+
+     Man prueft, ob die Quelle juenger als der formatierte Text ist.  Wenn
+     ja, so wird die  Quelle neu formatiert  und das Ausgabefile  ersetzt.
+     Es  erfolgt   vorher  die   Verarbeitung  durch   fonts(3)  und   die
+     Nachbereitung durch  den  entsprechenden  Ausgabefilter.   Der  ganze
+     Prozess ist  fuer den  Nutzer  transparent, obwohl  in  den  seltenen
+     Faellen, wenn eine Neuformatierung  notwendig ist, die Antwort  etwas
+     laenger auf sich warten laesst.
+
+     Das Verhalten von  man kann  durch die  Shellvariable $MAN  gesteuert
+     werden.      $MAN     ermoeglicht     die     Festlegung     privater
+     Dokumentationsquellen, die in der gleichen Weise wie die  oeffentlich
+     zugaenglichen Baende durchsucht  werden.  Die  Syntax ist eine  Liste
+     durch Doppelpunkte getrennter Eintragungen,  die die Reihenfolge  der
+     Suche angeben.  Eine  Eintragung besteht  aus einer Zeichenkette  von
+     Ziffern,  die  festlegen,  welche  oeffentlich  zuganglichen   Baende
+     durchsucht werden sollen.  Dabei legt 0 fest, dass keine Systembaende
+     durchsucht werden sollen, sondern  nur private Verzeichnisse.   Keine
+     Eintragung  bedeutet,  dass  der  Standardsystemband,  naemlich   '1'
+     durchsucht   wird.     Andere   Eintragungen    bezeichnen    private
+     verzeichnisse, die  Quellen  fuer Handbuchseiten  enthalten.   Solche
+     Eintragungen koennen wahlweise die Form
+
+          srcdir
+          srcdir,outdir
+          srcdir,outdir,printdir
+          srcdir,,printdir
+
+     besitzen.   Dabei   ist   outdir   der    Name   eines   zu    srcdir
+     korrespondierenden Verzeichnisses fuer formatierten Ausgabetext.  Man
+     wartet  outdir   in  der   gleichen  Weise   wie  die   Verzeichnisse
+     /usr/man/man[1-3]/Out .  Wenn das Verzeichnis outdir nicht  angegeben
+     wurde, so versucht man , auf Standardausgabeverzeichnisse 'out'  oder
+     'Out' innerhalb von srcdir zuzugreifen.
+
+     Die   Variable   $MAN   wird   typischerweise   in   dem   Nutzerfile
+     $HOME/.../profile gesetz  und muss exportiert  werden (siehe  sh(1)).
+     Beispiele:
+
+          MAN=123
+          MAN=$HOME/man:/thk/man:123
+          export MAN
+
+BEISPIELE
+     man -2 exit fork
+     man -123 ls strlen dofetch
+     man -q man
+     man -f thkman
+     man -c sh > sh.man
+
+FILES
+     /usr/man/man[1-3]/*      Quelle fuer Systemhandbuchseiten
+     /usr/man/man[1-3]/Out/*  Fuer Bildschirm formatierte Handbuchseiten
+     /usr/man/man[1-3]/Print/*
+                              Fuer Drucker formatierte Handbuchseiten
+     /usr/lib/man.browse      Standardbelegung der PF-Tasten fuer ned
+     $HOME/.../man            Vom Nutzer definierte PF-Tasten
+
+SIEHE AUCH
+     doc(1), findman(1), help(1), nroff(1), ms(1), fonts(3)
+     Formatierung von Beschreibungen des WEGA-Programmierhandbuches.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#copyin
+#user
+#uncopyin
+#match 2
+#log
+#next
+3.1d

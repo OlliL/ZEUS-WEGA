@@ -17,11 +17,6 @@ SRCDIR = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'common', 'cmd',
 MODULES = _p.MODULES
 TABLES = []
 D18 = True
-D6TABLES = True
 CCFLAGS = ['-DSPOPT']
-model_link = _p.model_link
-MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_spopt', 'poptm')
-STRICT_INPUT = MODEL_OUT
-STATICFUNCS = True
 
 

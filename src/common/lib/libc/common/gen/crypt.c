@@ -1,6 +1,11 @@
 /* @[$] crypt.c	2.1  09/12/83 11:20:53 - 87wega3.2 */
 
 /*
+ * ZEUS 3.21 (increment 210, from the binary): setkey is part of crypt (the key is the block of the password), encrypt only
+ * encrypts (no edflag); the uninitialised statics in the .bss (the cparse of ZEUS: ccvz).
+ */
+
+/*
  * This program implements the
  * Proposed Federal Information Processing
  *  Data Encryption Standard.
@@ -96,50 +101,6 @@ static	char	KS[16][48];
  * Set up the key schedule from the key.
  */
 
-setkey(key)
-char *key;
-{
-	register i, j, k;
-	int t;
-
-	/*
-	 * First, generate C and D by permuting
-	 * the key.  The low order bit of each
-	 * 8-bit char is not used, so C and D are only 28
-	 * bits apiece.
-	 */
-	for (i=0; i<28; i++) {
-		C[i] = key[PC1_C[i]-1];
-		D[i] = key[PC1_D[i]-1];
-	}
-	/*
-	 * To generate Ki, rotate C and D according
-	 * to schedule and pick up a permutation
-	 * using PC2.
-	 */
-	for (i=0; i<16; i++) {
-		/*
-		 * rotate.
-		 */
-		for (k=0; k<shifts[i]; k++) {
-			t = C[0];
-			for (j=0; j<28-1; j++)
-				C[j] = C[j+1];
-			C[27] = t;
-			t = D[0];
-			for (j=0; j<28-1; j++)
-				D[j] = D[j+1];
-			D[27] = t;
-		}
-		/*
-		 * get Ki. Note C and D are concatenated.
-		 */
-		for (j=0; j<24; j++) {
-			KS[i][j] = C[PC2_C[j]-1];
-			KS[i][j+24] = D[PC2_D[j]-28-1];
-		}
-	}
-}
 
 /*
  * The E bit-selection table.
@@ -234,10 +195,10 @@ static	char	preS[48];
  * The payoff: encrypt a block.
  */
 
-encrypt(block, edflag)
+encrypt(block)
 char *block;
 {
-	int i, ii;
+	int i;
 	register t, j, k;
 
 	/*
@@ -248,14 +209,10 @@ char *block;
 	/*
 	 * Perform an encryption operation 16 times.
 	 */
-	for (ii=0; ii<16; ii++) {
+	for (i=0; i<16; i++) {
 		/*
 		 * Set direction
 		 */
-		if (edflag)
-			i = 15-ii;
-		else
-			i = ii;
 		/*
 		 * Save the R array,
 		 * which will be the new L.
@@ -327,8 +284,8 @@ crypt(pw,salt)
 char *pw;
 char *salt;
 {
-	register i, j, c;
-	int temp;
+	register c, i, j, k;
+	int t, temp;
 	static char block[66], iobuf[16];
 	for(i=0; i<66; i++)
 		block[i] = 0;
@@ -337,14 +294,50 @@ char *salt;
 			block[i] = (c>>(6-j)) & 01;
 		i++;
 	}
-	
-	setkey(block);
-	
-	for(i=0; i<66; i++)
-		block[i] = 0;
+
+	/*
+	 * First, generate C and D by permuting
+	 * the key.  The low order bit of each
+	 * 8-bit char is not used, so C and D are only 28
+	 * bits apiece.
+	 */
+	for (i=0; i<28; i++) {
+		C[i] = block[PC1_C[i]-1];
+		D[i] = block[PC1_D[i]-1];
+	}
+	/*
+	 * To generate Ki, rotate C and D according
+	 * to schedule and pick up a permutation
+	 * using PC2.
+	 */
+	for (i=0; i<16; i++) {
+		/*
+		 * rotate.
+		 */
+		for (k=0; k<shifts[i]; k++) {
+			t = C[0];
+			for (j=0; j<28-1; j++)
+				C[j] = C[j+1];
+			C[27] = t;
+			t = D[0];
+			for (j=0; j<28-1; j++)
+				D[j] = D[j+1];
+			D[27] = t;
+		}
+		/*
+		 * get Ki. Note C and D are concatenated.
+		 */
+		for (j=0; j<24; j++) {
+			KS[i][j] = C[PC2_C[j]-1];
+			KS[i][j+24] = D[PC2_D[j]-28-1];
+		}
+	}
 
 	for(i=0;i<48;i++)
 		E[i] = e[i];
+
+	for(i=0; i<66; i++)
+		block[i] = 0;
 
 	for(i=0;i<2;i++){
 		c = *salt++;
@@ -362,7 +355,7 @@ char *salt;
 		}
 	
 	for(i=0; i<25; i++)
-		encrypt(block,0);
+		encrypt(block);
 	
 	for(i=0; i<11; i++){
 		c = 0;

@@ -1,0 +1,32 @@
+%s/../newpage
+#print
+Wie wuerden Sie die erste bis vorletzte Zeile eines Files ausgeben?
+Ich rufe fuer Sie den Editor auf - loesen Sie diese Aufgabe und
+geben Sie dann wie ueblich w, q und ready ein.
+#create Ref
+Boroughs
+  Manhattan
+  Brooklyn
+  Queens
+  the Bronx
+  Staten Island
+109
+#create file
+Boroughs
+  Manhattan
+  Brooklyn
+  Queens
+  the Bronx
+  Staten Island
+Diese Zeile sollten Sie nicht ausgeben!
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -7 .ocopy >X1
+#cmp X1 Ref
+#log
+#next
+10.1b 5

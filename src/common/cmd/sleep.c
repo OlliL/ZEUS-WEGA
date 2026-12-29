@@ -6,7 +6,7 @@
 
 #include	<stdio.h>
 
-static char sccsid[] = "@[$]sleep.c\t2.1  07/24/82 03:03:23 - 87wega3.2";
+static char sccsid[] = "@[$]sleep.c\t2.1  07/24/82 03:03:23 - Zilog Inc";
 
 main(argc, argv)
 char **argv;

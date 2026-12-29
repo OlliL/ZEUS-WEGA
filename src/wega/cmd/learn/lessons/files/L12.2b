@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Pruefen Sie jetzt, ob die Files 'dick' und 'harry' gleich
+sind. Antworten Sie wieder mit 'yes' oder 'no'.
+Falls zwischen beiden Files ein Unterschied besteht, wird
+das Kommando 'diff' diese unterschiedlichen Zeilen ausge-
+ben, wobei die vom ersten File mit '<' und die vom zweiten
+File mit '>' gekennzeichnet sind.
+#create dick
+Berlin
+Moskau
+Oslo
+London
+Wien
+Prag
+#create harry
+Berlin
+Moskau
+Oslo
+London
+Prag
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+12.2c 5

@@ -97,4 +97,4 @@ expect: output contains '/tmp/man: new sub'
 machine: user 100 10
 step: /etc/man.dbmgr
 expect: exit 1
-expect: output is '-- stderr\n/etc/man.dbmgr: Permission denied\n'
+expect: output is '-- stderr\n/etc/man.dbmgr: /etc/man.dbmgr: cannot execute\n'

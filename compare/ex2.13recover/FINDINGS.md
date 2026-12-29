@@ -24,7 +24,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 677 of 902 instructions of the own code (75 %). scrapbad (a buffer whose line pointers point beyond its end: a damaged temporary file), the write and system errors, the debug printf of exrecover; preserve is a stub.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 677 of 902 instructions of the own code (75 %). scrapbad (a buffer whose line pointers point beyond its end: a damaged temporary file), the write and system errors, the debug printf of exrecover; preserve is a stub.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

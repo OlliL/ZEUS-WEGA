@@ -1,8 +1,8 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "compiler": "ccvm",
  "binary": "/bin/adb",
- "libc": "/lib/libc.a",
+ "libc": "the libc of the system (ZEUS 3.21); libz8000",
  "functions": {
   "start": {
    "file": "crt0.s",
@@ -299,7 +299,7 @@
    "orig": "0x1d98",
    "size_orig": 1054,
    "status": "exact",
-   "note": "WEGA: formats as printed by the original (%%%04x, %06o, %6d ...), no I z Z, 'i' through printins; a long is masked to 31 bits; f and F convert the float with the EPU first. The long case as in Plexus (wx=itol(w,get(...))), the mask as a statement of its own. Source form: the long case with a local of its own block, THEN POS t; t=get(inkdot(2),itype); wx=itol(w,t); (t lands behind the autos at 0x28, the temporary of inkdot at 0x2a, w is loaded again; the name t is a guess).",
+   "note": "WEGA: formats as printed by the original (%%%04x, %06o, %6d ...), no I z Z, 'i' through printins; a long is masked to 31 bits; f passes the float itself, F the double (WEGA 3.1 converted the first long as a float in both, F was wrong). The long case as in Plexus (wx=itol(w,get(...))), the mask as a statement of its own. Source form: the long case with a local of its own block, THEN POS t; t=get(inkdot(2),itype); wx=itol(w,t); (t lands behind the autos at 0x28, the temporary of inkdot at 0x2a, w is loaded again; the name t is a guess).",
    "symptoms": [
     "S-REG-RELOAD",
     "S-SWITCH"
@@ -506,7 +506,8 @@
    "symptoms": [
     "S-POPT-MOVE",
     "S-SWITCH",
-    "S-LIB-MEMBER"
+    "S-LIB-MEMBER",
+    "S-FRAME-SIZE"
    ]
   },
   "atoip": {
@@ -520,7 +521,7 @@
    "orig": "0x3076",
    "size_orig": 84,
    "status": "exact",
-   "note": "%Y of _doprnt: the date of ctime into the buffer (guessed name). The local n is never used."
+   "note": "%Y of _doprnt: the date of ctime into the buffer (guessed name)."
   },
   "charpos": {
    "file": "output.c",
@@ -603,7 +604,7 @@
    "orig": "0x37d2",
    "size_orig": 106,
    "status": "exact",
-   "note": "WEGA: the eight EPU registers of u_fpstate (five words each and as double, through fpcvt.s). The parameter and the local k are not used."
+   "note": "WEGA: the eight EPU registers of u_fpstate (five words each and as double, through fpcvt.s). The parameter is not used."
   },
   "printregs": {
    "file": "print.c",
@@ -678,6 +679,10 @@
      "verdict": "wega",
      "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
     }
+   ],
+   "note": "In front of it a declaration (doexec; a guess): one name, else the register gets a frame word.",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "setup": {
@@ -781,10 +786,8 @@
    "orig": "0x42e0",
    "size_orig": 910,
    "status": "exact",
-   "note": "WEGA: the s.out header, the segment table (struct segtab) and the segment symbol table (struct segsym, 300 entries, grown by 101); findsym(&dot) is called before the header is read; nsyms is divided by sizeof twice (pointer difference / 12): a bug of the original, kept.",
-   "symptoms": [
-    "S-QUIRK"
-   ]
+   "note": "WEGA: the s.out header, the segment table (struct segtab) and the segment symbol table (struct segsym, 300 entries, grown by 101); findsym(&dot) is called before the header is read; nsyms is the pointer difference (WEGA 3.1 divided it by sizeof once more).",
+   "symptoms": []
   },
   "setcor": {
    "file": "setup.c",
@@ -1063,153 +1066,5 @@
    ]
   }
  },
- "coverage": {
-  "measured": "2026-12-21",
-  "reached": 5637,
-  "of": 6245,
-  "functions": {
-   "access": {
-    "reached": "198/244"
-   },
-   "chkmap": {
-    "reached": "93/101"
-   },
-   "within": {
-    "reached": "14/16"
-   },
-   "command": {
-    "reached": "450/517"
-   },
-   "expr": {
-    "reached": "77/79"
-   },
-   "item": {
-    "reached": "319/347"
-   },
-   "convdig": {
-    "reached": "30/34"
-   },
-   "symchar": {
-    "reached": "25/28"
-   },
-   "varchk": {
-    "reached": "34/38"
-   },
-   "chkloc": {
-    "reached": "0/3"
-   },
-   "stfind": {
-    "reached": "75/76"
-   },
-   "frsize": {
-    "reached": "59/99"
-   },
-   "stkoff": {
-    "reached": "119/130"
-   },
-   "findroutine": {
-    "reached": "168/256"
-   },
-   "scanform": {
-    "reached": "94/103"
-   },
-   "exform": {
-    "reached": "295/298"
-   },
-   "unox": {
-    "reached": "43/51"
-   },
-   "inkdot": {
-    "reached": "19/21"
-   },
-   "nullfn": {
-    "reached": "0/1"
-   },
-   "readchar": {
-    "reached": "35/39"
-   },
-   "nextchar": {
-    "reached": "11/14"
-   },
-   "quotchar": {
-    "reached": "12/14"
-   },
-   "error": {
-    "reached": "8/10"
-   },
-   "fault": {
-    "reached": "0/11"
-   },
-   "main": {
-    "reached": "141/150"
-   },
-   "done": {
-    "reached": "3/4"
-   },
-   "printins": {
-    "reached": "54/56"
-   },
-   "align": {
-    "reached": "29/34"
-   },
-   "doprnt": {
-    "reached": "283/303"
-   },
-   "atoip": {
-    "reached": "38/44"
-   },
-   "printdate": {
-    "reached": "0/29"
-   },
-   "subpcs": {
-    "reached": "120/131"
-   },
-   "printtrace": {
-    "reached": "265/274"
-   },
-   "getreg": {
-    "reached": "49/51"
-   },
-   "runpcs": {
-    "reached": "128/145"
-   },
-   "setup": {
-    "reached": "81/84"
-   },
-   "doexec": {
-    "reached": "59/74"
-   },
-   "setbp": {
-    "reached": "53/59"
-   },
-   "bpwait": {
-    "reached": "54/62"
-   },
-   "setsym": {
-    "reached": "247/268"
-   },
-   "setcor": {
-    "reached": "135/137"
-   },
-   "create": {
-    "reached": "15/16"
-   },
-   "chgdmap": {
-    "reached": "87/141"
-   },
-   "valpr": {
-    "reached": "0/24"
-   },
-   "localsym": {
-    "reached": "0/4"
-   },
-   "nextsym": {
-    "reached": "0/1"
-   },
-   "symcopy": {
-    "reached": "35/41"
-   }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
- }
+ "note": "The source is the one of ZEUS 3.21 (05/26/84): f and F, the count of the symbols (setsym), the address of the user block (UBASE), the names of the system (-DZEUS); byte-identical for ZEUS with ZEUS's headers. The frames (ccvm): two members more in struct suser (u_trace, u_lastfp of ZEUS's user.h), <sys/times.h> in defs.h, <stdio.h> and <ctype.h> in output.c, the declaration of doexec in front of endpcs (which headers and names is a guess), no unused locals in _date and printfregs. The corpus runs against the program of WEGA 3.1: its cases use the programs of that tree and the memory of that kernel. The addresses of the functions are those of WEGA 3.1."
 }

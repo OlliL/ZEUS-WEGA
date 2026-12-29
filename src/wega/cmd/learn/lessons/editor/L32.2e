@@ -1,0 +1,13 @@
+%s/../newpage
+#print
+Wird das Wort "stop" durch das Kommando
+   s/tp/xx/p
+veraendert? Geben Sie "answer ja" oder "answer nein" ein.
+#copyin
+#user
+#uncopyin
+#match nein
+#log
+#next
+32.2f 5
+32.1b 10

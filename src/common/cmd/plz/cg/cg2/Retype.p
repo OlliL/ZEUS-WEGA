@@ -44,7 +44,7 @@ EXTERNAL
   setnsize PROCEDURE (PNODE BYTE)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Retype.p%T1.1 11/05/81 12:18:46 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Retype.p%T1.1 11/05/81 12:18:46 - Zilog, Inc.%00'
 
 INTERNAL
 

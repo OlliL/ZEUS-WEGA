@@ -1,9 +1,10 @@
 {
  "note": "This file holds only the coverage of the corpus.",
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 280,
   "of": 356,
+  "reason": "The branches of main for a character device and a pipe that ends early; -f is in case follow.",
   "functions": {
    "main": {
     "reached": "272/334"
@@ -11,7 +12,6 @@
    "fexit": {
     "reached": "8/22"
    }
-  },
-  "reason": "The branches of main for a character device and a pipe that ends early; -f is in case follow."
+  }
  }
 }

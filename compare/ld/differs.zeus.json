@@ -1,0 +1,9 @@
+{
+ "r129": {
+  "diff": [
+   "-f 755 6612 7eaa19ee 1 t",
+   "+f 755 6612 ddea5bd1 1 t"
+  ],
+  "why": "issue #79: the segt byte of a global symbol is never written"
+ }
+}

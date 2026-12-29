@@ -2,7 +2,7 @@
 #include	"isint.h"
 
 char	*isversnumber = "C-ISAM version 1.03";
-char	*iscopyright = "xxxxxxxxx (C) 1982 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+char	*iscopyright = "Copyright (C) 1982 Relational Database Systems, Inc.";
 long	isserial = 1;
 int	nopens = 6;
 int	nfiles = 6;

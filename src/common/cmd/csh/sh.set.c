@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]sh.set.c\t2.1  08/10/83 16:16:09 - 87wega3.2";
+static char sccsid[] = "@[$]sh.set.c\t2.1  05/27/84 19:53:04 - Zilog Inc";
 /* Copyright (c) 1980 Regents of the University of California */
 #include "sh.h"
 
@@ -352,6 +352,9 @@ value1(var, head)
 	return (vp == 0 || vp->vec[0] == 0 ? "" : vp->vec[0]);
 }
 
+#ifdef SHIPPED
+static	char align[2];	/* issue #755: the cparse of 3.21 loses the alignment behind a static char of odd size; this one sets it right (only with the shipped compilers: SRC-7 b) */
+#endif
 static	struct varent *shprev;
 
 struct varent *

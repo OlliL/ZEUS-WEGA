@@ -12,7 +12,7 @@ ulimit module
 	ld	r1,r4
 	ld	r2,r5
 	ldl	rr4,#%00000000
-	sc	#54
+	sc	#64
 	ldl	rr2,rr4
 	ret	nc
 	jp	cerror

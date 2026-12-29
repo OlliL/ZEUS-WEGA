@@ -1,0 +1,33 @@
+%s/../newpage
+#print
+Bis jetzt koennten Sie auf folgende Art eine Zeile eines Files
+austauschen: Sie loeschen die alte Version dieser Zeile und
+fuegen danach eine neue Zeile ein. Zum Beispiel koennten Sie
+die Zeile 4 eines Files wie folgt ersetzen:
+   4d
+   3a
+   neue Version der Zeile 4
+   .
+stimmts? Versuchen Sie das jetzt. In Ihrem Verzeichnis gibt
+es ein File 'worte', dessen vierte Zeile einen Fehler enthaelt.
+Korrigieren Sie diesen, schreiben Sie das File zurueck und
+geben Sie danach 'ready' ein.
+#create Ref
+Affe
+Baer
+Elefant
+Biber
+Regenwurm
+Pferd
+#create worte
+Affe
+Baer
+Elefant
+Bieber
+Regenwurm
+Pferd
+#user
+#cmp worte Ref
+#log
+#next
+20.2b 5

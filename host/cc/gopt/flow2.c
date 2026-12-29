@@ -2,7 +2,7 @@
  * flow2.c - gopt: the flow graph (the basic blocks of the quads and the edges between them). Written from /lib/gopt (no source known);
  * names guessed, the callees of other modules by the address (fnXXXX).
  */
-static char sccsid[] __attribute__((unused)) = "@[$]flow2.c\t1.6  03/04/83 15:55:39 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]flow2.c\t1.6  03/04/83 15:55:39 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 extern int nedge;

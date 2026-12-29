@@ -1,0 +1,16 @@
+%s/../newpage
+#print
+Ist das File 'ref' groesser als das File 'ref1'?
+Antworten Sie mit 'yes' oder 'no'.
+#create ref
+eins, zwei, drei im sauseschritt
+#create ref1
+eins, zwei, drei im sauseschritt eilt die zeit -
+wir eilen mit.
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+0.1e 10

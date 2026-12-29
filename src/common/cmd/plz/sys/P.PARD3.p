@@ -77,7 +77,7 @@ EXTERNAL
   localsize WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.PARD3.p%T1.1 11/05/81 11:23:13 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.PARD3.p%T1.1 11/05/81 11:23:13 - Zilog, Inc.%00'
   dimension POBJ
   nextern WORD  ! the number of the next EXTERNAL object in use !
 

@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Sie haben nun einige praktische Erfahrungen mit der
+Verwendung des Zeichens '>' zur Umlenkung der Ausgabe
+eines Kommandos in ein File.
+Analog kann auch die Eingabe fuer ein Kommando nicht vom
+Bildschirm sondern aus einem File kommen. Die meisten
+WEGA-Kommandos wurden so geschrieben, dass sie entweder vom
+Bildschirm oder aus einem File lesen koennen.
+Wenn Sie fuer ein Kommando erreichen wollen, dass statt
+vom Bildschirm aus einem File gelesen wird, verwenden Sie
+das Zeichen '<', wie z. B. bei
+   pr <file
+Es folgt ein einfaches Experiment:
+Stellen Sie fest, ob
+   pr <file
+identisch ist mit
+   pr file
+Antworten Sie mit 'yes' oder 'no'.
+Sie koennen vorher probieren!
+#create junk
+Sie koennen dieses File zum Experimentieren benutzen.
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+4.1b 10
+4.2a  5

@@ -1,5 +1,4 @@
-/* saio.h */
-
+/* @[$]saio.h	1.1  07/23/82 17:36:13 - Zilog Inc */
 /*
  * header file for standalone package
  */

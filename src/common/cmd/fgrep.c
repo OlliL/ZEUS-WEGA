@@ -7,7 +7,7 @@
  *		2 - some error
  */
 
-static char sccsid[] = "@[$]fgrep.c\t2.2  11/18/83 13:24:11 - 87wega3.2";
+static char sccsid[] = "@[$]fgrep.c\t2.2  11/18/83 13:24:11 - Zilog Inc";
 
 #include <stdio.h>
 

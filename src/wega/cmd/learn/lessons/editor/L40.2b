@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Im file "section" muessen alle Zeilen, die auf
+  ",
+enden, so geaendert werden, dass sie auf
+  ,"
+enden.
+Schreiben Sie das File zurueck und beenden Sie
+mit "ready".
+#create Ref
+Dieses File enthaelt mehrere,
+in Apostrophe eingeschlossene "Zeichenketten,"
+einige von ihnen stehen "in der Mitte einer Zeile", einige
+"am Anfang einer Zeile", und
+einige "am Ende einer Zeile,"
+aber alle werden durch ein Komma beendet.
+#create section
+Dieses File enthaelt mehrere,
+in Apostrophe eingeschlossene "Zeichenketten",
+einige von ihnen stehen "in der Mitte einer Zeile", einige
+"am Anfang einer Zeile", und
+einige "am Ende einer Zeile",
+aber alle werden durch ein Komma beendet.
+#user
+#cmp section Ref
+#log
+#next
+40.2c 10

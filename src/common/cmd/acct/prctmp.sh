@@ -1,4 +1,4 @@
-: '@[$]prctmp.sh	1.1  01/04/83 09:17:51 - 87wega3.2'
+: '@[$]prctmp.sh	1.1  05/29/84 13:43:04 - Zilog Inc'
 :	"print session record file (ctmp.h/ascii) with headings"
 :	"prctmp file [heading]"
 PATH=/usr/lib/acct:/bin:/usr/bin:/etc

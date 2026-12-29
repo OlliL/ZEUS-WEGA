@@ -40,6 +40,11 @@ Ein
 ohne
 .I pre
 loescht alle Dateien, die aelter als die angegebene Zeit sind.
+Wird die Option
+.B \-p
+nicht angegeben, loescht
+.B uuclean
+keine Datei.
 .TP
 .BI \-x num
 Angabe der gewuenschten Debugging-Ebene.

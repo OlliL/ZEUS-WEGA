@@ -11,7 +11,8 @@ NAME = 'checkeq'
 ORIG = 'usr/bin/checkeq'
 PROG = 'checkeq'
 CANDIDATES = {'wega': 'src/common/cmd/checkeq'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit: the status is what main leaves in r2
 

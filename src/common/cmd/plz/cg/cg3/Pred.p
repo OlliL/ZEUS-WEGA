@@ -34,7 +34,7 @@ EXTERNAL
   opabs PROCEDURE (PADRO) RETURNS (BYTE WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Pred.p%T1.1 11/05/81 12:44:23 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Pred.p%T1.1 11/05/81 12:44:23 - Zilog, Inc.%00'
 
 GLOBAL
 

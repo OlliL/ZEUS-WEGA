@@ -8,11 +8,19 @@
 #   make install PREFIX=dir    install dir/usr/bin/units (751, stripped) and dir/usr/lib/units (mode 664)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1l
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip
@@ -34,12 +42,12 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 units.o: units.c
-	$(CC) $(CFLAGS) -c units.c
+	$(CC) $(CFLAGS) -c $(INC) units.c
 
 install: units
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
 	cp units $(PREFIX)/usr/bin/units ; $(STRIP) $(PREFIX)/usr/bin/units ; chmod 751 $(PREFIX)/usr/bin/units
-	cp unittab.sh $(PREFIX)/usr/lib/units ; chmod 664 $(PREFIX)/usr/lib/units
+	sh ../../etc/sys.sh $(VARIANT) < unittab.sh > $(PREFIX)/usr/lib/units ; chmod 664 $(PREFIX)/usr/lib/units
 
 clean:
 	rm -f crt0.o units.o crt0.s units

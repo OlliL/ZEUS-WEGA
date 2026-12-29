@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]b.c\t1.1  03/11/83 16:36:13 - 87wega3.2";
+static char sccsid[] = "@[$]b.c\t1.1  03/11/83 16:36:13 - Zilog Inc";
 #include "awk.def"
 #include "stdio.h"
 #include "awk.h"
@@ -63,6 +63,11 @@ node *p;
 {
 	switch(type(p)) {
 		LEAF
+#ifdef SHIPPED
+			/* point, foll and setvec hold MAXLIN leaves, the last one is FINAL (issue #591) */
+			if (line >= MAXLIN-1)
+				error(FATAL, "regular expression too long\n");
+#endif
 			left(p) = (node *) line;
 			point[line++] = p;
 			break;

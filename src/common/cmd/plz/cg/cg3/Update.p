@@ -32,7 +32,7 @@ EXTERNAL
   curline BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Update.p%T1.1 11/05/81 12:44:55 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Update.p%T1.1 11/05/81 12:44:55 - Zilog, Inc.%00'
   rec6 ARRAY [4 BYTE]
   rec6hi BYTE
   rec6lo BYTE

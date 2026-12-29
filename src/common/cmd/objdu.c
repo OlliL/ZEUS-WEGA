@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]objdu.c	1.3  11/18/83 13:50:51 - 87wega3.2";
+static char sccsid[] = "@[$]objdu.c	1.3  11/18/83 13:50:51 - Zilog Inc";
 
 /*
  * objdu: an s.out file word by word in hex at its link addresses, the header and the segment table, with -r the

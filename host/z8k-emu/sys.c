@@ -66,7 +66,7 @@ Ad a_ptr(Args *a)
 int sc_ok(Z8K *c, uint32_t v) { c->r[4] = v; c->fl &= ~F_C; return 0; }
 int sc_ok2(Z8K *c, uint16_t a, uint16_t b) { c->r[4] = a; c->r[5] = b; c->fl &= ~F_C; return 0; }
 static int sc_long(Z8K *c, uint32_t v) { c->r[4] = v >> 16; c->r[5] = v; c->fl &= ~F_C; return 0; }
-int sc_err(Z8K *c, int e) { c->r[4] = e; c->r[5] = 0; c->fl |= F_C; return 0; }
+int sc_err(Z8K *c, int e) { c->r[4] = e; c->r[5] = u_deverr; u_deverr = 0; c->fl |= F_C; return 0; }
 static int sc_res(Z8K *c, long v) { return v < 0 ? sc_err(c, errno) : sc_ok(c, v); }
 
 /* Z8K_TMPLOG=FILE: one line per event, appended with one write (parallel processes): the pids the guest sees, its
@@ -128,18 +128,94 @@ static void name_count(Z8K *c, unsigned n)
 	ktab_count(KI_DIRBLK, parts);
 }
 
+static int sc_read(Z8K *c, int i, Ad p, int j)
+{
+	static unsigned char buf[65536];
+	int k, e = 0;
+	Dir *d;
+	if (j > (int)sizeof buf) j = sizeof buf;
+	if ((d = dirof(i)) != NULL) {	/* a directory: from its WEGA image */
+		k = d->len - d->pos < j ? d->len - d->pos : j;
+		if (k < 0) k = 0;
+		memcpy(buf, d->buf + d->pos, k);
+		d->pos += k;
+	} else {
+		if (j > 0 && (k = lk_wait(i, 0, j))) return sc_err(c, k);
+		if ((k = fault_rw(i, 0, j, &e)) >= 0) {	/* up to the bad block, then the error */
+			if (k > 0 && dev_rw(i, 0, buf, k) == -2 && read(i, buf, k) < 0) { /* the error is the same */ }
+			return sc_err(c, e);
+		}
+		k = dev_rw(i, 0, buf, j);	/* a device whose driver reads itself (md) */
+		if (k == -2 && run_tty() && con_is(i)) k = tty_read(-1, buf, j, 0);
+		if (k == -2) k = read(conhost(i, 0), buf, j);
+		else if (k < 0) { errno = -k; k = -1; }
+	}
+	if (k < 0) return sc_err(c, errno);
+	gwrite(c, p, buf, k);
+	kc_count(k);
+	rw_count(i, 0, k);
+	return sc_ok(c, k);
+}
+
+static int sc_write(Z8K *c, int i, Ad p, int j)
+{
+	static unsigned char buf[65536];
+	int k, e = 0;
+	if (j > (int)sizeof buf) j = sizeof buf;
+	gread(c, p, buf, j);
+	if (c->efault) return sc_err(c, EFAULT);
+	if (j > 0 && (k = lk_wait(i, 1, j))) return sc_err(c, k);
+	if ((k = fault_rw(i, 1, j, &e)) >= 0) {	/* what fits, then the error */
+		if (k > 0 && dev_rw(i, 1, buf, k) == -2 && write(i, buf, k) < 0) { /* the error is the same */ }
+		return sc_err(c, e);
+	}
+	k = dev_rw(i, 1, buf, j);
+	if (k == -2 && run_tty() && con_is(i)) k = tty_write(-1, buf, j);
+	if (k == -2) k = write(conhost(i, 1), buf, j);
+	else if (k < 0) { errno = -k; k = -1; }
+	kc_count(k);
+	rw_count(i, 1, k);
+	return sc_res(c, k);
+}
+
+/* sread, swrite (ZEUS 3.21, src/common/uts/sys/srdwr.c): the write of (wfd, wbuf, wcount), then the read or write of the second file; two processes
+   that do so with one file follow each other: the second one waits before its write until the first one has moved its data */
+static int sc_srdwr(Z8K *c, int wr, Args *a)
+{
+	int wfd = a_int(a), wn, fd, n, l, k;
+	Ad wb = a_ptr(a), b;
+	char nm[64], f[1200];
+	struct stat st;
+	wn = a_int(a); fd = a_int(a); b = a_ptr(a); n = a_int(a);
+	if (fcntl(fd, F_GETFD) < 0) return sc_err(c, EBADF);
+	l = -1;
+	if (fstat(fd, &st) == 0) {
+		snprintf(nm, sizeof nm, "seq.%lx.%lx", (unsigned long)st.st_dev, (unsigned long)st.st_ino);
+		if (run_file(nm, f, sizeof f)) l = open(f, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
+	}
+	if (l >= 0) while (flock(l, LOCK_EX) < 0 && errno == EINTR) ;
+	c->fl &= ~F_C;
+	k = sc_write(c, wfd, wb, wn);
+	if (!(c->fl & F_C)) k = wr ? sc_write(c, fd, b, n) : sc_read(c, fd, b, n);
+	if (l >= 0) close(l);
+	return k;
+}
+
 static int sys_call_impl(Z8K *c, unsigned n)
 {
 	Args a = { c, 0 };
 	char gp[1024], hb[1100], gp2[1024], hb2[1100], hbw[1100];	/* hbw: a name of ROOT moved into the layer (layer_cow) */
 	const char *hp;
 	Ad p, p2;
-	int i, j, k, e = 0;
+	int i, j, k;
 	Dir *d;
-	static unsigned char buf[65536];
 
 	ktab_count(KI_SYSCALL, 1);
 	if (n) name_count(c, n);
+	if ((k = fault_call(n))) {
+		if (n == 2) c->pc += 2;	/* fork: the caller is the parent */
+		return sc_err(c, k);
+	}
 	if (fault_space() && (n == 5 || n == 8 || n == 14)) {	/* a new file: an i-node for it */
 		Args f = { c, 0 };
 		p = a_ptr(&f);
@@ -180,9 +256,10 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		pid = fork();
 		lp_fork(pid == 0 ? 1 : 2, lps);
 		tr_fork(c, pid == 0 ? 1 : 2, pid, trs);
-		if (pid < 0) return sc_err(c, errno);
+		if (pid < 0) { c->pc += 2; return sc_err(c, errno); }	/* sys1.c out: skipped here too */
 		if (pid == 0) {	/* the child: nothing pending (a new process) */
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
+			cover_fork(c);
 			run_alive_pid();	/* the lock on DIR/alive is inherited: the run waits for this process too */
 			kc_fork();
 			if (kc_pgrp()) pid_setgroup(0, kc_pgrp());
@@ -199,45 +276,13 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		return sc_ok(c, ng ? ng : gpid(pid)); }
 	case 3:		/* read */
 		i = a_int(&a); p = a_ptr(&a); j = a_int(&a);
-		if (j > (int)sizeof buf) j = sizeof buf;
-		if ((d = dirof(i)) != NULL) {	/* a directory: from its WEGA image */
-			k = d->len - d->pos < j ? d->len - d->pos : j;
-			if (k < 0) k = 0;
-			memcpy(buf, d->buf + d->pos, k);
-			d->pos += k;
-		} else {
-			if (j > 0 && (k = lk_wait(i, 0, j))) return sc_err(c, k);
-			if ((k = fault_rw(i, 0, j, &e)) >= 0) {	/* up to the bad block, then the error */
-				if (k > 0 && dev_rw(i, 0, buf, k) == -2 && read(i, buf, k) < 0) { /* the error is the same */ }
-				return sc_err(c, e);
-			}
-			k = dev_rw(i, 0, buf, j);	/* a device whose driver reads itself (md) */
-			if (k == -2 && run_tty() && con_is(i)) k = tty_read(-1, buf, j, 0);
-			if (k == -2) k = read(conhost(i, 0), buf, j);
-			else if (k < 0) { errno = -k; k = -1; }
-		}
-		if (k < 0) return sc_err(c, errno);
-		gwrite(c, p, buf, k);
-		kc_count(k);
-		rw_count(i, 0, k);
-		return sc_ok(c, k);
+		return sc_read(c, i, p, j);
 	case 4:		/* write */
 		i = a_int(&a); p = a_ptr(&a); j = a_int(&a);
-		if (j > (int)sizeof buf) j = sizeof buf;
-		gread(c, p, buf, j);
-		if (c->efault) return sc_err(c, EFAULT);
-		if (j > 0 && (k = lk_wait(i, 1, j))) return sc_err(c, k);
-		if ((k = fault_rw(i, 1, j, &e)) >= 0) {	/* what fits, then the error */
-			if (k > 0 && dev_rw(i, 1, buf, k) == -2 && write(i, buf, k) < 0) { /* the error is the same */ }
-			return sc_err(c, e);
-		}
-		k = dev_rw(i, 1, buf, j);
-		if (k == -2 && run_tty() && con_is(i)) k = tty_write(-1, buf, j);
-		if (k == -2) k = write(conhost(i, 1), buf, j);
-		else if (k < 0) { errno = -k; k = -1; }
-		kc_count(k);
-		rw_count(i, 1, k);
-		return sc_res(c, k);
+		return sc_write(c, i, p, j);
+	case 65: case 66:
+		if (!kernel_321()) break;
+		return sc_srdwr(c, n == 66, &a);
 	case 5:		/* open */
 		p = a_ptr(&a); i = a_int(&a);
 		gstr(c, p, gp, sizeof gp);
@@ -247,6 +292,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 		if (((i & 3) != 0 || (i & 01400)) && !(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_MOD)))	/* writing: the layer, not ROOT */
 			return sc_err(c, errno);
+#ifdef TXTBSY
+		if ((i & 3) != 0 && txt_busy(hp)) return sc_err(c, ETXTBSY);
+#endif
 		if (i & 0400) {		/* FCREAT, FEXCL, FTRUNC of the kernel's open (sys2.c copen); the mode is the third argument */
 			int cm = a_int(&a);
 			k = open(hp, open_acc(i) | O_CREAT | ((i & 02000) ? O_EXCL : 0) | ((i & 01000) ? O_TRUNC : 0), cm & 0777);
@@ -264,6 +312,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 		if (!(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_MOD)))
 			return sc_err(c, errno);
+#ifdef TXTBSY
+		if (txt_busy(hp)) return sc_err(c, ETXTBSY);
+#endif
 		if ((k = lk_wait_path(hp))) return sc_err(c, k);
 		k = open(hp, O_WRONLY | O_CREAT | O_TRUNC, i & 07777);
 		tmplog("creat %s -> %d", gp, k < 0 ? -errno : k);
@@ -341,6 +392,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 				if (k == 0) layer_whiteout(hp);
 				return sc_res(c, k);
 			}
+#ifdef TXTBSY
+			if (lstat(hp, &st) == 0 && st.st_nlink == 1 && txt_busy(hp)) return sc_err(c, ETXTBSY);
+#endif
 			k = unlink(hp);
 			tmplog("unlink %s -> %d", gp, k < 0 ? -errno : 0);
 			if (k == 0) layer_whiteout(hp);
@@ -370,7 +424,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		return sc_res(c, r); }
 	case 13: {	/* time; "time SECONDS" of the machine fixes it (reproducible builds: ver.c is made by chkout from $D$) */
 		return sc_long(c, guest_time()); }
-	case 35: {	/* ftime(tp): struct timeb (seconds, milliseconds, Timezone, Dstflag) as the kernel of WEGA: -60, 0 (conf/wpar.c) */
+	case 35: {	/* ftime(tp): struct timeb (seconds, milliseconds, Timezone, Dstflag) as the kernel of WEGA: -60, 1 (h/sysparm.h) */
 		long ft; struct timespec ts; uint8_t b[10] = { 0 };
 		p = a_ptr(&a);
 		clock_gettime(CLOCK_REALTIME, &ts);
@@ -380,6 +434,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		for (j = 0; j < 4; j++) b[j] = (uint8_t)(ts.tv_sec >> (24 - 8 * j));
 		b[4] = (uint8_t)(i >> 8); b[5] = (uint8_t)i;
 		b[6] = (uint8_t)(-60 >> 8); b[7] = (uint8_t)-60;
+		b[9] = 1;
 		gwrite(c, p, b, sizeof b);
 		return sc_ok(c, 0); }
 	case 14:	/* mknod (mkdir uses this for directories); a device: a special file (dev.c), the number j = major << 8 | minor */
@@ -557,6 +612,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			if (stat(hp, &st) == 0 && spec_get(hp, &st, &sp))
 				return ((i & 7) & ~(st.st_mode & 7)) ? sc_err(c, EACCES) : sc_ok(c, 0);
 		}
+#ifdef TXTBSY
+		if ((i & 2) && txt_busy(hp)) return sc_err(c, ETXTBSY);
+#endif
 		return sc_res(c, access(hp, i & 7));
 	case 34: return sc_ok(c, 0);
 	case 36: sync(); return sc_ok(c, 0);
@@ -621,10 +679,17 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		gwrite(c, p, b, 16);
 		return sc_long(c, r); }
 	case 57: {	/* utssys(buf, mv, type): type 0 is uname, the utsname of the WEGA kernel (src/wega/uts/h/ver.h, conf/ver.c+: release 3.2);
-		   ustat (type 2) is not modelled: EINVAL */
+		   type 2 is ustat(dev, buf) (the ed of ZEUS 3.21 asks before it writes): a mounted device has 10000 free blocks and 4000
+		   free i-nodes (not those of the host: a run must not depend on them) and no name; another device EINVAL, type 1 EFAULT */
 		static const char u[36] = "P8000\0\0\0\0" "WEGA\0\0\0\0\0" "3.2\0\0\0\0\0\0" " 3.1 4/5";
 		p = a_ptr(&a); i = a_int(&a); j = a_int(&a);
-		if (j != 0) return sc_err(c, EINVAL);
+		if (j == 2) {
+			static const uint8_t us[18] = { 0, 0, 10000 >> 8, 10000 & 255, 4000 >> 8, 4000 & 255 };
+			if (!mnt_isdev((unsigned)i & 0xFFFF)) return sc_err(c, EINVAL);
+			gwrite(c, p, us, 18);
+			return sc_ok(c, 0);
+		}
+		if (j != 0) return sc_err(c, j == 1 ? EFAULT : EINVAL);
 		gwrite(c, p, (const uint8_t *)u, 36);
 		return sc_ok(c, 0); }
 	case 55: {	/* mkseg(segaddr): create a segment of the given size, returns seg<<8 */
@@ -660,17 +725,35 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		int fd = a_int(&a); unsigned cmd = (uint16_t)a_int(&a);
 		p = a_ptr(&a);
 		k = devioctl(c, fd, cmd, p);
-		return k < 0 ? sc_err(c, -k) : sc_ok(c, 0); }
+		if (k == -ENOTTY && cmd == ('d' << 8) && run_board(2)) return sc_ok(c, run_board(2));	/* the type of the drive (model, ZEUS 3.21) */
+		return k < 0 ? sc_err(c, -k) : sc_ok(c, k); }	/* a tape: r_val1 */
 	case 49: case 50: {	/* lkdata, unlk: the start of the region (a long) */
 		uint32_t at = 0;
 		k = lk_call(c, n, &at);
 		return k ? sc_err(c, k) : sc_long(c, at); }
 	case 26: case 58: return tr_call(c, n);	/* ptrace, sptrace */
 	case 60: i = a_int(&a); return sc_ok(c, umask(i));
-	default:
-		fprintf(stderr, "z8k: unimplemented system call %u at %02x:%04x\n", n, c->cur_seg, c->cur_pc);
-		return sc_err(c, EINVAL);
+	case 64: {	/* ulimit(cmd, long): as sys4.c of both kernels: no value at the start, no write is checked against it (issue #637) */
+		static int32_t u_limit;
+		int cmd = a_int(&a); int32_t v = a_long(&a);
+		if (cmd == 2) {
+			if (v > u_limit && (um_on ? um_euid : (int)geteuid())) return sc_err(c, EPERM);
+			u_limit = v;
+		}
+		if (cmd == 1 || cmd == 2) return sc_long(c, u_limit);
+		if (cmd == 3) return c->segmode ? sc_ok2(c, mainseg, 0) : sc_ok2(c, 0, (256 - c->ssize) << 8);
+		return sc_ok(c, 0); }
+	case 67:	/* getsw(struct sysconf *), syscon of libc: the values of the WEGA kernel on a P8000 with 1 MB (measured in MAME) */
+		p = a_ptr(&a);
+		gputw(c, p, run_board(0)); p.off += 2;	/* c_switch */
+		gputl(c, p, 172288); p.off += 4;	/* c_kernel */
+		gputl(c, p, 876288); p.off += 4;	/* c_memory */
+		gputw(c, p, 8 << 8 | (run_board(1) & 255)); p.off += 2;	/* c_numterm, c_flags */
+		gputl(c, p, 0);				/* c_spare */
+		return sc_ok(c, 0);
 	}
+	fprintf(stderr, "z8k: unimplemented system call %u at %02x:%04x\n", n, c->cur_seg, c->cur_pc);
+	return sc_err(c, EINVAL);
 }
 
 /* optional system call trace: Z8K_SC_TRACE=FILE (appended; every line with the host pid, the processes of a run share
@@ -703,7 +786,7 @@ int sys_call(Z8K *c, unsigned n)
 		fprintf(sc_tf, "%d sc %u r0-3=%04x %04x %04x %04x\n", (int)getpid(), n, c->r[0], c->r[1], c->r[2], c->r[3]);
 		fflush(sc_tf);
 	}
-	c->efault = 0;
+	c->efault = u_deverr = 0;
 	rc = sys_call_impl(c, n);
 	if (c->efault) { c->efault = 0; limit_note(c, n); if (n != 59 && n != 11) rc = sc_err(c, EFAULT); }
 	if (sc_trace_on()) {

@@ -1,7 +1,7 @@
 /*
- * ar - archive and library maintainer (WEGA, System III derived)
+ * ar - archive and library maintainer (System III derived)
  *
- * Reconstructed from the original WEGA binary (/bin/ar, ar.c 2.2 11/18/83).
+ * Reconstructed from the original binary (/bin/ar of ZEUS 3.21, ar.c 2.2 05/28/84; the code is that of WEGA 3.1).
  * The object code produced by the original cc from this file must match
  * the original binary byte for byte, so statement structure, declaration
  * order and register usage follow the original.
@@ -12,7 +12,7 @@
 #include <ar.h>
 #include <signal.h>
 
-static	char	sccsid[] = "@[$]ar.c\t2.2  11/18/83 12:48:00 - 87wega3.2";
+static	char	sccsid[] = "@[$]ar.c\t2.2  05/28/84 21:15:39 - Zilog Inc";
 
 struct	stat	stbuf;
 struct	ar_hdr	arbuf;

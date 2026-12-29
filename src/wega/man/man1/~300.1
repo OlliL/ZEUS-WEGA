@@ -1,0 +1,112 @@
+.TH 300 1 WEGA
+.ad
+.fi
+.SH NAME
+300, 300s \- Behandlung der Sonderfunktionen der DASI-Terminals 300 und 300s
+.SH SYNTAX
+\fB300\fR  [\fB\-d\fIt,l,c\fR] [\fB\-\fIn\fR] [\fB+12\fR]
+.br
+\fB300s\fR [\fB\-d\fIt,l,c\fR] [\fB\-\fIn\fR] [\fB+12\fR]
+.SH BESCHREIBUNG
+.B 300
+unterstuetzt die Sonderfunktionen der Terminals DASI 300 (GSI 300, DTC 300)
+und optimiert deren Benutzung.
+.B 300s
+leistet dasselbe fuer das Terminal DASI 300s (GSI 300s, DTC 300s).
+.PP
+Halbe Zeilenschritte vorwaerts und rueckwaerts und ganze Zeilenschritte
+rueckwaerts werden in die richtigen senkrechten Bewegungen umgesetzt.
+Griechische Buchstaben und andere Sonderzeichen werden gezeichnet.
+Text mit 12 Zeichen pro Zoll ist moeglich.
+.PP
+Formeln koennen mit
+.PP
+.RS
+\fBneqn \fIfile \fB| nroff | 300\fR
+.RE
+.PP
+sauber ausgegeben werden.
+.PP
+Hat das Terminal einen Schalter PLOT, muss er eingeschaltet sein,
+bevor
+.B 300
+benutzt wird.
+.PP
+Zusammen mit der Option
+.B \-s
+von
+.BR nroff (1)
+oder mit der Anforderung
+.B \&.rd
+ist beim Einlegen von Papier oder Wechseln der Schrift
+anstelle von Return die Taste Linefeed zu betaetigen.
+.PP
+Oft koennen die Kommandofolgen durch eine Option von
+.B nroff
+ersetzt werden; es entsprechen sich
+.PP
+.RS
+.nf
+nroff \-T300 files        und   nroff files | 300
+nroff \-T300\-12 files     und   nroff files | 300 +12
+.fi
+.RE
+.PP
+Diese Seite wird mit
+.B "man '~300'"
+ausgegeben, da
+.BR man (1)
+eine Ziffer am Anfang als Kapitelnummer betrachtet.
+.SH OPTIONEN
+.TP 9
+.BI \-d t,l,c
+Steuert die Verzoegerungen durch eingefuegte Null-Zeichen.
+Voreingestellt ist
+.BR \-d3,90,20 .
+Ein Null-Zeichen wird nach jeweils
+.I t
+Tabulatoren und nach jeweils
+.I c
+aufeinander folgenden Zeichen, die weder Leerzeichen noch
+Tabulator sind, eingefuegt. Ist eine Zeile laenger als
+.I l
+Zeichen, werden an ihrem Ende Null-Zeichen eingefuegt
+(1 + Laenge/20). Werte am Ende der Liste koennen weggelassen werden.
+Ist
+.I t
+oder
+.I c
+gleich 0, werden zwei Null-Zeichen pro Tabulator oder Zeichen
+eingefuegt.
+.IP
+Die Option ist nur fuer die Faelle gedacht, die sonst nicht richtig
+gedruckt werden. Fuer C-Programme mit tiefer Einrueckung ist
+.B \-d0,1
+geeignet, fuer die Datei /etc/passwd
+.BR \-d3,30,5 .
+Die Einstellung "nl0 cr2" oder "nl0 cr3" von
+.BR stty (1)
+ist zu empfehlen.
+.TP 9
+.BI \- n
+Legt die Groesse eines halben Zeilenschritts fest
+.RI ( n
+ist eine Ziffer von 1 bis 9), voreingestellt sind 4 senkrechte
+Schritte zu 1/48 Zoll. Ein ganzer Zeilenschritt besteht bei
+10 Zeichen pro Zoll aus 8, mit
+.B +12
+aus 6 Schritten.
+.TP 9
+.B +12
+Erlaubt Text mit 12 Zeichen pro Zoll und 6 Zeilen pro Zoll. Der Schalter
+PITCH des Terminals ist auf 12 zu stellen.
+.SH SIEHE AUCH
+450(1), eqn(1), mesg(1), nroff(1), stty(1), tabs(1), tbl(1), greek(7).
+.SH EINSCHRAENKUNGEN
+Einige Sonderzeichen koennen in Spalte 1 nicht richtig gedruckt werden,
+da der Druckkopf von dort nicht nach links bewegt werden kann.
+.PP
+Fuer Ausgaben mit griechischen Buchstaben oder rueckwaertigen
+Zeilenschritten sollte das Papier durch Reibung und nicht mit
+Stachelwalzen transportiert werden, da es sonst beim Wechsel der
+Richtung verrutschen kann.

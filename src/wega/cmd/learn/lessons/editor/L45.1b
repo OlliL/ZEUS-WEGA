@@ -1,0 +1,32 @@
+%s/../newpage
+#print
+Fuer manche Anwendungsfaelle ist auch das Editor-Kommando
+"j" (join) sehr nuetzlich. Es verbindet die adressierten Zeilen
+zu einer Zeile (ohne trennendes Leerzeichen).
+   4,8j
+erzeugt also aus den Zeilen 4 bis 8 eine einzige Zeile.
+Ohne Angabe von Adressen verbindet Ihnen
+"j" die aktuelle Zeile mit der folgenden.
+(D.h. Standardadressen sind .,.+1)
+Verbinden Sie im File "defi" jeweils zwei aufeinanderfolgende
+Zeilen miteinander. Beachten Sie, dass "j" in keinem
+Falle von selbst Leerzeichen einfuegt.
+(Ich wuensche mir aber ein Leerzeichen nach dem ":").
+Wenn Sie fertig sind, schreiben Sie das File zurueck
+und geben Sie "ready" ein.
+#create defi
+EC1040:
+Rechner der Reihe ESER 1
+EC1057:
+Rechner der Reihe ESER 2
+A6402:
+Kommerzieller Basisrechner auf Basis K1630
+#create Ref
+EC1040: Rechner der Reihe ESER 1
+EC1057: Rechner der Reihe ESER 2
+A6402: Kommerzieller Basisrechner auf Basis K1630
+#user
+#cmp Ref defi
+#log
+#next
+50.1a 10

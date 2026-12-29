@@ -236,6 +236,7 @@ expect: output contains 'e/g'
 == absolute
 # man: a full path name is kept in the archive (only listed here: x would write into the tree)
 -- case
+machine: user 0 0
 step: tar cf a.tar /etc/group
 step: tar tf a.tar
 expect: output is '/etc/group\n-- stderr\ntar: blocksize = 4\n'

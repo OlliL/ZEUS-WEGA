@@ -1,0 +1,196 @@
+# The cases of the corpus of uuto and uupick (compare/uuto and uupick/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/uucp/uuto.sh, uupick.sh, man = uuto(1).
+
+== usage
+# src uuto: no argument, an option it does not know
+-- case
+step: uuto
+step: uuto -q f other!hans
+expect: output contains 'Usage: '
+
+== remote
+# src uuto: a file for a user of another system: uucp -c -d -nUSER FILE SYSTEM!~/receive/USER/THIS/ (the work file in the spool)
+-- f
+one
+-- g
+two
+-- case
+host: cp f g $Z8K_OVERLAY/usr/work
+step: sh -c 'cd /usr/work; uuto f g other!hans'
+step: sh -c 'cd /usr/spool/uucp; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== options
+# src uuto: -p copies the files to the spool, -m mail to the sender
+-- f
+one
+-- case
+host: cp f $Z8K_OVERLAY/usr/work
+step: sh -c 'cd /usr/work; uuto -p f other!hans; uuto -m f other!hans'
+step: sh -c 'cd /usr/spool/uucp; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== directory
+# src uuto: a directory: uuto for its files, its name in the path
+-- d/a
+one
+-- d/b
+two
+-- d/e/c
+three
+-- case
+host: cp -r d $Z8K_OVERLAY/usr/work
+step: sh -c 'cd /usr/work; uuto d other!hans'
+step: sh -c 'cd /usr/spool/uucp; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== not-found
+# src uuto: a file that is not there
+-- f
+one
+-- case
+step: uuto f nosuch other!hans
+expect: output contains 'nosuch: file/directory not found'
+
+== no-file
+# src uuto: only the receiver: ends without a word (issue #631: test error = 1)
+-- case
+step: uuto other!hans
+step: uuto unknown!hans
+
+== here
+# man: a user of this system: the file goes to the public directory at once; uupick finds it
+-- f
+one
+-- case
+host: cp f $Z8K_OVERLAY/usr/work
+step: sh -c 'cd /usr/work; uuto f `uname -n`!adm'
+step: sh -c 'find /usr/spool/uucppublic -print'
+step: uupick
+stdin: /dev/null
+
+== pick-delete
+# src uupick: d deletes the entry, an empty line leaves it
+-- P/sys1/a
+content of a
+-- P/sys1/dir/x
+content of x
+-- P/sys2/b
+content of b
+-- ans
+d
+
+d
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && cp -r P/. $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && rm -rf P && chmod -R a+rwX $Z8K_OVERLAY/usr/spool/uucppublic/receive; mkdir -p $Z8K_OVERLAY/usr/work/in
+step: sh -c 'cd /usr/work; uupick'
+stdin: ans
+expect: output contains 'from system sys1: file a'
+
+== pick-move
+# src uupick: m moves the entry to the current directory, m DIR to DIR (a relative DIR is looked for below the public directory)
+-- P/sys1/a
+content of a
+-- P/sys1/dir/x
+content of x
+-- P/sys2/b
+content of b
+-- ans
+m
+m /usr/work/in
+m in
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && cp -r P/. $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && rm -rf P && chmod -R a+rwX $Z8K_OVERLAY/usr/spool/uucppublic/receive; mkdir -p $Z8K_OVERLAY/usr/work/in
+step: sh -c 'cd /usr/work; uupick'
+stdin: ans
+
+== pick-all
+# src uupick: a moves all entries of the system, then the next system
+-- P/sys1/a
+content of a
+-- P/sys1/dir/x
+content of x
+-- P/sys2/b
+content of b
+-- ans
+a
+q
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && cp -r P/. $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && rm -rf P && chmod -R a+rwX $Z8K_OVERLAY/usr/spool/uucppublic/receive; mkdir -p $Z8K_OVERLAY/usr/work/in
+step: sh -c 'cd /usr/work; uupick'
+stdin: ans
+
+== pick-print
+# src uupick: p prints the entry (issue #722: a file the list of names, a directory its bytes)
+-- P/sys1/a
+content of a
+-- P/sys1/dir/x
+content of x
+-- P/sys2/b
+content of b
+-- ans
+p
+
+q
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && cp -r P/. $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && rm -rf P && chmod -R a+rwX $Z8K_OVERLAY/usr/spool/uucppublic/receive; mkdir -p $Z8K_OVERLAY/usr/work/in
+step: sh -c 'cd /usr/work; uupick'
+stdin: ans
+
+== pick-escape
+# src uupick: ! runs a command in the directory uupick was called from; another word: the usage
+-- P/sys1/a
+content of a
+-- P/sys1/dir/x
+content of x
+-- P/sys2/b
+content of b
+-- ans
+!ls
+z
+*
+q
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && cp -r P/. $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && rm -rf P && chmod -R a+rwX $Z8K_OVERLAY/usr/spool/uucppublic/receive; mkdir -p $Z8K_OVERLAY/usr/work/in
+step: sh -c 'cd /usr/work; uupick'
+stdin: ans
+expect: output contains 'usage: [d][m dir][a dir][p][q]'
+
+== pick-system
+# src uupick: -s: only the entries of one system
+-- P/sys1/a
+content of a
+-- P/sys1/dir/x
+content of x
+-- P/sys2/b
+content of b
+-- ans
+
+
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && cp -r P/. $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && rm -rf P && chmod -R a+rwX $Z8K_OVERLAY/usr/spool/uucppublic/receive; mkdir -p $Z8K_OVERLAY/usr/work/in
+step: sh -c 'cd /usr/work; uupick -s sys2'
+stdin: ans
+expect: output contains 'from system sys2: file b'
+
+== pick-end
+# src uupick: the end of the input ends it
+-- P/sys1/a
+content of a
+-- P/sys1/dir/x
+content of x
+-- P/sys2/b
+content of b
+-- ans
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && cp -r P/. $Z8K_OVERLAY/usr/spool/uucppublic/receive/adm && rm -rf P && chmod -R a+rwX $Z8K_OVERLAY/usr/spool/uucppublic/receive; mkdir -p $Z8K_OVERLAY/usr/work/in
+step: sh -c 'cd /usr/work; uupick -s sys1'
+stdin: ans
+
+== pick-nothing
+# src uupick: nothing there
+-- case
+step: uupick
+expect: output is 'Nothing to pick.\n'
+
+== pick-usage
+# src uupick: two arguments, the first no -s
+-- case
+step: uupick -x sys1
+expect: output contains 'Usage: '

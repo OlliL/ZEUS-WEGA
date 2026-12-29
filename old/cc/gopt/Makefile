@@ -18,6 +18,14 @@
 # with a table entry, -z 127 and the flag 0x21. So gopt is linked by sldo (src/cmd/sld: make old, an old sld whose stack segment of
 # -Ms without contents gets no table entry), installed to OLDROOT/bin/sldo by stage2 of src/Makefile.
 # The compiler is sccvc by measurement (compare/gopt/findings.json), not the one of the date (v1).
+SHELL = /bin/sh
+
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
 
 SCC = sccvc
 CFLAGS = -O -I../../head/oldv7
@@ -64,40 +72,45 @@ install: gopt
 	cp gopt $(PREFIX)/lib/gopt
 	$(STRIP) $(PREFIX)/lib/gopt
 
+# vw: the gopt of WEGA 3.1, the old version vw (increment 265), dir/lib/vw; in stage2 (it needs sldo and the old slibc)
+vwinstall: gopt
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp gopt $(PREFIX)/lib/vw/gopt
+
 reader2.o: reader2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c reader2.c
+	$(SCC) $(CFLAGS) -c $(INC) reader2.c
 quads2.o: quads2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c quads2.c
+	$(SCC) $(CFLAGS) -c $(INC) quads2.c
 debug2.o: debug2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c debug2.c
+	$(SCC) $(CFLAGS) -c $(INC) debug2.c
 rdr2.o: rdr2.c ../mip/rdr.2.4 $(HEADERS)
-	$(SCC) $(CFLAGS) -c rdr2.c
+	$(SCC) $(CFLAGS) -c $(INC) rdr2.c
 comm2.o: comm2.c ../mip/common.2.4 $(HEADERS)
-	$(SCC) $(CFLAGS) -c comm2.c
+	$(SCC) $(CFLAGS) -c $(INC) comm2.c
 wrtil2.o: wrtil2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c wrtil2.c
+	$(SCC) $(CFLAGS) -c $(INC) wrtil2.c
 alias2.o: alias2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c alias2.c
+	$(SCC) $(CFLAGS) -c $(INC) alias2.c
 flow2.o: flow2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c flow2.c
+	$(SCC) $(CFLAGS) -c $(INC) flow2.c
 dom2.o: dom2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c dom2.c
+	$(SCC) $(CFLAGS) -c $(INC) dom2.c
 init2.o: init2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c init2.c
+	$(SCC) $(CFLAGS) -c $(INC) init2.c
 live2.o: live2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c live2.c
+	$(SCC) $(CFLAGS) -c $(INC) live2.c
 ebbo2.o: ebbo2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c ebbo2.c
+	$(SCC) $(CFLAGS) -c $(INC) ebbo2.c
 lpinv2.o: lpinv2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c lpinv2.c
+	$(SCC) $(CFLAGS) -c $(INC) lpinv2.c
 lpind2.o: lpind2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c lpind2.c
+	$(SCC) $(CFLAGS) -c $(INC) lpind2.c
 beta2.o: beta2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c beta2.c
+	$(SCC) $(CFLAGS) -c $(INC) beta2.c
 reg2.o: reg2.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c reg2.c
+	$(SCC) $(CFLAGS) -c $(INC) reg2.c
 alias2b.o: alias2b.c $(HEADERS)
-	$(SCC) $(CFLAGS) -c alias2b.c
+	$(SCC) $(CFLAGS) -c $(INC) alias2b.c
 
 clean:
 	rm -f $(OBJS) $(LIBC4) gopt

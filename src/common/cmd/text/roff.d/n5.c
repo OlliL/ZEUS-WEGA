@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]n5.c\t2.1  07/08/83 11:42:18 - 87wega3.2";
+static char sccsid[] = "@[$]n5.c\t2.2  05/30/84 09:09:44 - Zilog Inc";
 #include "tdef.hd"
 #ifdef unix
 #include "sys/ioctl.h"
@@ -474,15 +474,17 @@ int inblk;
 		    else
 			i = getch0() & CMASK;
 		if (i == ESC) cnt++;
-		    else if (cnt == 1)
-			     if (i == '{') i = LEFT;
-				 else if (i == '}') i = RIGHT;
-					  else cnt = 0;
-			     else cnt = 0;
+		   else	{ if (cnt == 1)
+			     switch (i)	{
+				case '{':  i = LEFT; break;
+				case '}':  i = RIGHT; break;
+				case '\n': i = 'x'; break;
+				default:   break;	}
+			  cnt = 0;	}
 		if (i == LEFT) eatblk(1);	}
 	    while ((!inblk && (i != '\n')) || (inblk && (i != RIGHT)));
 
-	if (i = '\n') nlflg++;
+	if (i == '\n') nlflg++;
 }
 cmpstr(delim)
 int delim;
@@ -607,11 +609,13 @@ caseeo(){
 }
 caseta(){
 	register i;
+	int j;
 
 	tabtab[0] = nonumb = 0;
 	for(i=0; ((i < (NTAB-1)) && !nonumb); i++){
 		if(skip())break;
-		tabtab[i] = max(hnumb(&tabtab[max(i-1,0)]),0) & TMASK;
+		j = tabtab[max(i-1,0)] & TMASK;
+		tabtab[i] = max(hnumb(&j),0) & TMASK;
 		if(!nonumb) switch(ch & CMASK){
 			case 'C':
 				tabtab[i] |= CTAB;

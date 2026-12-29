@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Erzeugen Sie jetzt ein File 'staedte', das die Zeilen
+arnstadt
+joehstadt
+neustadt
+johanngeorgenstadt
+stadt wehlen
+enthaelt, und lassen Sie sich anschliessend zur Kontrolle den
+Inhalt des Files anzeigen. Danach geben Sie "ready" ein.
+#create Ref
+arnstadt
+joehstadt
+neustadt
+johanngeorgenstadt
+stadt wehlen
+#user
+#cmp staedte Ref
+#log
+#next
+16.1a 10

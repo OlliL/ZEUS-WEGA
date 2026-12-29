@@ -19,6 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 P8000 = REPO	# tmp/ is in the top of the repository
 
+sys.path.insert(0, HERE)
+import paths  # noqa: E402
+
 _COVERAGE_SPEC = importlib.util.spec_from_file_location(
     'wega_coverage', os.path.join(HERE, 'coverage.py')
 )
@@ -341,11 +344,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         'wega_root', nargs='?',
-        default=os.path.join(P8000, 'tmp', 'wega31_root')
+        default=paths.WEGA_ROOT
     )
     parser.add_argument(
         'zeus_root', nargs='?',
-        default=os.path.join(P8000, 'tmp', 'zeus321_root')
+        default=paths.ZEUS_ROOT
     )
     parser.add_argument(
         'report', nargs='?',

@@ -1,0 +1,20 @@
+%s/../newpage
+#print
+Sie koennen die Zeichen '[]' an einer beliebigen Stelle
+innerhalb eines Filenamens verwenden.
+Das Kommando
+   ls a[bc]d
+gilt fuer 'abd' oder fuer 'acd', stimmt's?
+
+Wie lautet das Kommando, das die Files 'ax' oder 'bx'
+findet? Geben Sie dieses Kommando und anschliessend
+'ready' ein.
+#create ax
+#create bx
+#copyin
+#user
+#uncopyin
+#match ls [ab]x
+#log
+#next
+7.3c 2

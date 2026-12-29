@@ -1,4 +1,4 @@
-/* sysinfo.h */
+/* @[$]sysinfo.h	4.1  06/11/84 12:31:24 - Zilog Inc */
 
 struct sysinfo 
 {

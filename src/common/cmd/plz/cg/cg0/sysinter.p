@@ -10,7 +10,7 @@ EXTERNAL
   Exit PROCEDURE (WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]sysinter.p%T1.1 11/05/81 11:45:33 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]sysinter.p%T1.1 11/05/81 11:45:33 - Zilog, Inc.%00'
   heap ARRAY [20001 BYTE]
 
 INTERNAL

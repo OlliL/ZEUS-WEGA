@@ -1,0 +1,27 @@
+#
+# INSTALL - Installation von Learn-System, Teil 2 (englische Kurse) fuer WEGA 3.21, von der tar-Diskette im Laufwerk 1
+echo Installation: Learn-System, Teil 2, englische Kurse
+echo Die Diskette muss im Laufwerk 1 eingelegt sein.
+echo
+if (`whoami` != "wega") then
+	echo Die Installation wird abgebrochen, Sie sind nicht als Superuser
+	echo im System angemeldet.
+	exit 1
+endif
+if (! -e /z/bin/learn) then
+	echo Zuerst ist die Diskette mit dem Teil 1 des Learn-Systems zu installieren.
+	exit 1
+endif
+echo In /z werden @Z@ Bloecke benoetigt. Freie Bloecke:
+df -f /z
+echo
+set a = 'a'
+while ($a != 'j' && $a != 'n')
+	echo -n 'Moechten Sie die Dateien in /z installieren? (j/n): '
+	set a = `gets`
+end
+if ($a == 'j') then
+	cd /z
+	tar -Xv learn
+	chmod 755 /z/learn/eqn /z/learn/ftuser /z/learn/macros
+endif

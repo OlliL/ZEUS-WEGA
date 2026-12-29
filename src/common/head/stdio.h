@@ -1,7 +1,6 @@
-/* stdio.h */
-
+/* @[$]stdio.h	1.8  05/23/84 17:10:11 - Zilog Inc */
 #define	BUFSIZ	512
-#define	_NFILE	20
+#define	_NFILE	40
 #ifndef FILE
 extern	struct	_iobuf {
 #ifdef vax

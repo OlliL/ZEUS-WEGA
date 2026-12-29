@@ -1,0 +1,8 @@
+{
+ "no-utmp": {
+  "diff": [
+   "+tspeed==0"
+  ],
+  "why": "WEGA 3.1 has no /etc/utmp, 3.21 installs it empty, as ZEUS (increment 272)"
+ }
+}

@@ -22,7 +22,7 @@ und
 .I yy
 die letzten beiden Ziffern des Jahres sind, angegeben werden.
 Es kann aber auch die Form:
-. I mm/dd/yy,
+.I mm/dd/yy,
 wobei
 .I mm
 der
@@ -52,6 +52,7 @@ auf und das Programm endet.
 wird normalerweise von
 .I /etc/rc_csh,
 dem WEGA-Startskript, aufgerufen.
+Es werden die Jahre 1970 bis 1999 angenommen.
 .SH DATEIEN
 /etc/datem 	dieses Programm
 .SH SIEHE AUCH

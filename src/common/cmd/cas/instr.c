@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]instr.c\t1.1 03/16/83 18:59:17 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/instr.c\t1.2  07/31/84 11:49:01 Copr. 1981 Zilog Inc.";
 
 /*
  * instr - choose the form of an instruction and write it to the intermediate file
@@ -25,19 +25,19 @@ NODE *args;
 		if (opmatch(op->p_rows[i].ir_cls, args) == 0) {
 			putrow(&op->p_rows[i], args);
 			switch (op->p_tok) {
-			case 63:
+			case 64:
 				iputb(1);
 				iputb(4);
 				break;
-			case 64:
+			case 65:
 				iputb(1);
 				iputb(3);
 				break;
-			case 65:
+			case 66:
 				iputb(1);
 				iputb(1);
 				break;
-			case 62:
+			case 63:
 				iputb(1);
 				iputb(0);
 				break;
@@ -62,7 +62,7 @@ NODE *q;
 	for (j = 0, p = q; p; j++, p = p->n_next) {
 		c = opcls[a + j];
 		if (clstype[c] != p->n_type)
-			if (p->n_type != '4' || c != 0x14)
+			if (p->n_type != '5' || c != 0x14)
 				return(-1);
 	}
 	if (opcls[a + j] == 0x12 || opcls[a + j] == 0x1c)

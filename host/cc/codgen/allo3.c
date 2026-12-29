@@ -3,7 +3,7 @@
  */
 #include "mfile3"
 
-static char sccsid[] __attribute__((unused)) = "@[$]allo3.c\t2.4  08/24/83 11:29:34 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)allo3.c\t1.2  8/28/84 - Zilog Inc";
 
 
 /* count the register of an operand as busy; sym and lval are only passed on */
@@ -22,7 +22,10 @@ rbusy(int reg, int type, struct sym *sym, long lv)
 		if (n->cls == cls && n->reg == reg)
 			goto found;
 	if (cls == RCWORD) {
-		l = reg & 1 ? reg - 1 : reg;		/* the long register that holds the word register */
+		if (reg & 1)			/* the long register that holds the word register */
+			l = reg - 1;
+		else
+			l = reg;
 		for (prev = n = rsuse; n; prev = n, n = n->next)
 			if (n->cls == RCPAIR && n->reg == l) {
 				rsreturn(RCPAIR, l);
@@ -48,7 +51,7 @@ freeparm(int k)
 
 	tmpoff += k << 4;
 	if (tmpoff > maxoff)
-		cerror("paroff exceeds parmax, %d, %ld", (int)tmpoff / SZCHAR, maxoff / SZCHAR);
+		cerror("paroff exceeds parmax, %ld, %ld", tmpoff / SZCHAR, maxoff / SZCHAR);
 	return t;
 }
 
@@ -63,7 +66,6 @@ allo(NODE *p, struct optab *q)
 	register int need, k, k0;
 	register int b;
 	register struct rs *s;
-	int cls;
 
 	need = q->needs;
 	b = need;
@@ -80,6 +82,8 @@ allo(NODE *p, struct optab *q)
 	}
 	k0 = k;
 	while (b & NACOUNT) {				/* the registers stay busy only for the code of the entry */
+		int cls;
+
 		if (((b & NAMASK) && szty(p->in.type) == 2) || (p->in.op == STASG && p->stn.stsize == 4) ||
 		    (dope[p->in.op] & DIVFLG))
 			cls = RCPAIR;
@@ -102,6 +106,8 @@ allo(NODE *p, struct optab *q)
 	}
 	k0 = k;
 	while (b & NBCOUNT) {
+		int cls;
+
 		cls = rclass(p->in.type, resc[k0].tn.rval);
 		b -= NBREG;
 		k0--;
@@ -222,38 +228,34 @@ allocreg(NODE *p, int cookie)
 int
 freereg(NODE *p, int r, int cookie)
 {
-	register NODE *q;
 	register int ty;
 	register int reg;
 	register struct sym *sym;
 	char side;
-	int cls;
 
-	if ((cookie & NASL) | NBSL)	/* sic: always true (precedence in the original), see the quirks table */
+	if (cookie & NASL | NBSL)	/* sic: always true (precedence), see the quirks table */
 		side = 'L';
-	else if ((cookie & NASR) | NBSR)
+	else if (cookie & NASR | NBSR)
 		side = 'R';
 	else
 		return -1;
-	q = getlr(p, side);
-	(void)q;
 	ty = p->in.type;
 	sym = p->in.sname;
 	if (r == -1) {
-		if ((cookie & NASL) | NASR) {
+		if (cookie & NASL | NASR) {
 			for (reg = R0; reg <= R7; reg++)
 				if (usable(p, side, reg) > 0) {
-				found:
 					rfree(reg, ty);
-					cls = rclass(ty, reg);
-					return getreg(cls, reg, RJAM, sym);
+					return getreg(rclass(ty, reg), reg, RJAM, sym);
 				}
-		} else if ((cookie & NBSL) | NBSR) {
+		} else if (cookie & NBSL | NBSR) {
 			for (reg = F0; ; reg++) {
 				if (reg > F3)
 					return -1;
-				if (usable(p, side, reg) > 0)
-					goto found;
+				if (usable(p, side, reg) > 0) {
+					rfree(reg, ty);
+					return getreg(rclass(ty, reg), reg, RJAM, sym);
+				}
 			}
 		}
 		return -1;
@@ -261,8 +263,7 @@ freereg(NODE *p, int r, int cookie)
 	if (usable(p, side, r) <= 0)
 		return -1;
 	rfree(r, ty);
-	cls = rclass(ty, r);
-	return getreg(cls, r, RJAM, sym);
+	return getreg(rclass(ty, r), r, RJAM, sym);
 }
 
 /* ---- getting registers ------------------------------------------------------------------------------- */
@@ -386,8 +387,8 @@ reclaim(NODE *p, int rw, int cookie)
 	register NODE *c;
 	register NODE **ap;
 	register int o;
-	register struct respref *r;
 	NODE *a[5];
+	register struct respref *r;	/* in the frame: no register is left */
 
 	o = p->in.op;
 	if (rw == RNOP)
@@ -421,13 +422,11 @@ reclaim(NODE *p, int rw, int cookie)
 	if (ap == a)
 		cerror("illegal reclaim");
 	*ap = NIL;
-	for (r = respref; r->cform; ++r) {
-		if (!(cookie & r->cform))
-			continue;
-		for (ap = a; (c = *ap) != NIL; ap++)
-			if (tshape(c, r->mform))
-				goto found;
-	}
+	for (r = respref; r->cform; ++r)
+		if (cookie & r->cform)
+			for (ap = a; (c = *ap) != NIL; ap++)
+				if (tshape(c, r->mform))
+					goto found;
 	cerror("cannot reclaim");
 found:
 	if (o == STARG)
@@ -444,7 +443,53 @@ found:
 	c->in.op = FREE;
 	switch (p->in.op) {
 	case REG:
-		goto isreg;
+		if (!rtyflg) {
+			if (p->in.type == SHORT)
+				p->in.type = INT;
+			else if (p->in.type == USHORT)
+				p->in.type = UNSIGNED;
+		}
+		if (rw & RESC) {			/* the second register of a long result */
+			want = p->tn.rval;
+			want++;
+			if (!(p->in.rall & MUSTDO))
+				p->in.rall = (p->in.rall & NOPREF) | want;
+			rfree(p->tn.rval, p->in.type);
+			if (getreg(RCWORD, want, RJAM, p->in.sname) != want)
+				cerror("reclaim: cannot find register free");
+			p->tn.rval = want;
+			if (p->in.type == LONG)
+				p->in.type = INT;
+			else if (p->in.type == ULONG)
+				;
+			p->in.type = UNSIGNED;		/* sic: also after the LONG case (the original jumps to this store) */
+			if (p->in.rall & MUSTDO)
+				want = p->in.rall & ~MUSTDO;
+		} else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
+			if (p->in.type == LONG || p->in.type == ULONG) {
+				rfree(p->tn.rval, p->in.type);
+				if (getreg(RCPAIR, R4, RJAM, 0) != R4)
+					cerror("reclaim: cannot find register free");
+				p->tn.rval = R4;
+				if (!(p->in.rall & MUSTDO))
+					p->in.rall = (p->in.rall & NOPREF) | R4;
+			}
+		}
+		if (!(p->in.rall & MUSTDO))
+			goto done;
+		if (!(rw & RESC)) {
+			want = p->in.rall & ~MUSTDO;
+			if (want & NOPREF)
+				goto done;
+		}
+		if (want == p->tn.rval)
+			goto done;
+		rfree(p->tn.rval, p->in.type);
+		if (getreg(rclass(p->in.type, want), want, RJAM, p->in.sname) != want)
+			cerror("reclaim dest reg not free");
+		rmove(want, p->tn.rval, p->in.type);
+		p->tn.rval = want;
+		break;
 	case OREG:
 		break;
 	}
@@ -452,52 +497,4 @@ done:
 	tmpcleanup();
 	rfreeall(0);
 	return;
-isreg:
-	if (!rtyflg) {
-		if (p->in.type == SHORT)
-			p->in.type = INT;
-		else if (p->in.type == USHORT)
-			p->in.type = UNSIGNED;
-	}
-	if (rw & RESC) {			/* the second register of a long result */
-		want = p->tn.rval;
-		want++;
-		if (!(p->in.rall & MUSTDO))
-			p->in.rall = (p->in.rall & NOPREF) | want;
-		rfree(p->tn.rval, p->in.type);
-		if (getreg(RCWORD, want, RJAM, p->in.sname) != want)
-			cerror("reclaim: cannot find register free");
-		p->tn.rval = want;
-		if (p->in.type == LONG)
-			p->in.type = INT;
-		else if (p->in.type == ULONG) {
-		}
-		p->in.type = UNSIGNED;		/* sic: also after the LONG case (the original jumps to this store) */
-		if (p->in.rall & MUSTDO)
-			want = p->in.rall & ~MUSTDO;
-	} else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
-		if (p->in.type == LONG || p->in.type == ULONG) {
-			rfree(p->tn.rval, p->in.type);
-			if (getreg(RCPAIR, R4, RJAM, p->in.sname) != R4)
-				cerror("reclaim: cannot find register free");
-			p->tn.rval = R4;
-			if (!(p->in.rall & MUSTDO))
-				p->in.rall = (p->in.rall & NOPREF) | R4;
-		}
-	}
-	if (!(p->in.rall & MUSTDO))
-		goto done;
-	if (!(rw & RESC)) {
-		want = p->in.rall & ~MUSTDO;
-		if (want & NOPREF)
-			goto done;
-	}
-	if (want == p->tn.rval)
-		goto done;
-	rfree(p->tn.rval, p->in.type);
-	if (getreg(rclass(p->in.type, want), want, RJAM, p->in.sname) != want)
-		cerror("reclaim dest reg not free");
-	rmove(want, p->tn.rval, p->in.type);
-	p->tn.rval = want;
-	goto done;
 }

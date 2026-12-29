@@ -1,4 +1,4 @@
-/* @[$]llib-port	2.1  05/10/83 17:24:29 - 87wega3.2. */
+/* @[$]llib-port	2.1  05/10/83 17:24:29 - Zilog Inc. */
 	/*LINTLIBRARY*/
 #include <stdio.h>
 	exit(s) {;}

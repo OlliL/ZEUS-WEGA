@@ -1,0 +1,38 @@
+%s/../newpage
+#print
+Es ist klar, wenn Sie den Editor mit "q" verlassen,
+koennen Sie wieder die ueblichen Shell-Kommandos eingeben.
+Oft ist es aber nuetzlich, wenn man waehrend der Arbeit
+des Editors Shell-Kommandos eingeben kann.
+Durch Voranstellen eines "!" ist es moeglich,
+innerhalb des Editors beliebige Shell-Kommandos einzugeben.
+So wird durch
+ !date
+waehrend der Editorarbeit die aktuelle Tageszeit angezeigt.
+Versetzen Sie sich in den Editor fuer das file staedte,
+lassen Sie sich den gesamten Fileinhalt anzeigen,
+dann kontrollieren Sie, ob ein File mit dem Namen 'meier'
+im aktuellen Verzeichnis enthalten ist.
+Verlassen Sie danach den Editor wieder und geben Sie
+"answer ja" oder "answer nein" ein.
+#create staedte
+Athen
+Berlin
+Dublin
+London
+Kopenhagen
+Moskau
+Sofia
+Warschau
+#create meier
+#copyin
+#pipe
+#user
+#unpipe
+#uncopyin
+grep '\!ls' .copy >/dev/null
+#fail
+Sie sollten das ls-Kommando waehrend der Editor-Arbeit eingeben.
+#log
+#next
+74.1a 10

@@ -26,5 +26,5 @@ extern void sortsyms();
 extern int stflag;
 extern long symbase;
 extern struct tagent tagtab[];
-static char sccsid[] = "@[$]rdr3.c\t2.1  11/15/82 12:49:01 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)rdr3.c\t1.2  8/28/84 - Zilog Inc";
 #include "../mip/rdr.2.5"

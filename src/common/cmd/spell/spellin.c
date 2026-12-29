@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]spellin.c\t1.1  07/23/82 22:12:58 - 87wega3.2";
+static char sccsid[] = "@[$]spellin.c\t1.1  07/23/82 22:12:58 - Zilog Inc";
 #include "spell.h"
 /* add entries to hash table for use by spell
    preexisting hash table is first argument

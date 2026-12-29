@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]main.c\t2.1 11/18/83 13:33:40 - 87wega3.2";
+static char sccsid[] = "@[$]main.c\t2.1 11/18/83 13:33:40 - Zilog Inc";
 # include "defs"
 /*
 command make to update programs.

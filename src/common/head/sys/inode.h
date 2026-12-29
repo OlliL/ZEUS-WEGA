@@ -1,7 +1,7 @@
-/* inode.h */
+/* @[$]inode.h	4.1  06/11/84 12:30:58 - Zilog Inc */
 
 /*
- * The I node is the focus of all file activity in wega. There is a unique
+ * The I node is the focus of all file activity in unix. There is a unique
  * inode allocated for each active file, each current directory, each mounted-on
  * file, text file, and the root. An inode is 'named' by its dev/inumber pair. 
  * (iget/iget.c) Data, from mode on, is read in from permanent inode on volume.

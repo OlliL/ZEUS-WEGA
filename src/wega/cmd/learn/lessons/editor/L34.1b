@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Veraendert das Kommando
+   s/ab[^cde]/xx/p
+die Zeile
+   abcxyzabfxyz
+Geben Sie "answer ja" oder "answer nein" ein.
+#copyin
+#user
+#uncopyin
+#match ja
+#fail
+Bedenken Sie, dass das s/.../../-Kommando die
+gesamte Zeile nach dem Muster durchsucht.
+#log
+#next
+35.1a 10
+35.2a 5

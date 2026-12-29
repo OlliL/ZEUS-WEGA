@@ -141,3 +141,46 @@ step: flow a.c
 # src: a C file that does not exist: cpp fails
 -- case
 step: flow nichtda.c
+
+== include
+# src (flow.c 2.4): -I goes to cpp, as the first argument
+-- inc/a.h
+\043define CALL sub()
+-- a.c
+\043include "a.h"
+main() { CALL; }
+sub() { }
+-- case
+step: flow -Iinc a.c
+expect: file flow.CALLS contains 'sub'
+
+== include-behind
+# src: -I between the files and with other options in front
+-- inc/a.h
+\043define CALL sub()
+-- a.c
+\043include "a.h"
+main() { CALL; }
+sub() { }
+-- case
+step: flow -c a.c -Iinc
+expect: file flow.CALLS contains 'sub'
+
+== include-joined
+# src: the letter I behind another one: the whole word goes to cpp (-cIinc)
+-- inc/a.h
+\043define CALL sub()
+-- a.c
+\043include "a.h"
+main() { CALL; }
+sub() { }
+-- case
+step: flow -cIinc a.c
+
+== include-many
+# src: at most eight
+-- a.c
+main() { }
+-- case
+step: flow a.c -I1 -I2 -I3 -I4 -I5 -I6 -I7 -I8 -I9
+expect: output contains 'Too many -I options'

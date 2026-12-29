@@ -10,7 +10,7 @@ whole word in:
   - the tables: progcfg TABLES (files of compare/NAME)
   - findings.json (keys of functions and manual_classes, and the text of the notes)
   - every .md of compare/NAME, progcfg DOCS, host/KNOWLEDGE.md, host/HANDOFF_wega_disasm.md
-then FINDINGS.md is generated again (ld, sld: their findings_md.py; the new form: oldcc.sh findings). A text in KNOWLEDGE.md that belongs to another program with the
+then FINDINGS.md is generated again (ld, sld: their findings_md.py; the new form: findings.py). A text in KNOWLEDGE.md that belongs to another program with the
 same identifier is changed too: check the diff of the documents (-n first).
 
 Unlike compare/sld/rename.py the documents are changed too. Prose like "NEW (OLD)" or "OLD (NEW)", which the
@@ -106,7 +106,7 @@ def main():
         print('%5d  %s' % (n, p))
     if not dry:
         if 'compiler' in json.load(open(CFG.FINDINGS)):
-            pass	# (new form: FINDINGS.md is written by oldcc.sh findings)
+            pass	# (new form: FINDINGS.md is written by findings.py)
         else:
             subprocess.run([sys.executable, os.path.join(HERE, 'findings_md.py')], cwd=HERE, check=True,
                            stdout=subprocess.DEVNULL)

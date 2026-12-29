@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]t4.c\t2.2 11/18/83 14:48:15 - 87wega3.2";
+static char sccsid[] = "@[$]t4.c\t2.2 11/18/83 14:48:15 - Zilog Inc";
  /* t4.c: read table specification */
 # include "t..c"
 int oncol;

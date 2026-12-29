@@ -18,11 +18,6 @@
  *	in units of BLOCK bytes (at most 32 blocks per call); when it cannot
  *	grow, a new segment is made.
  */
-#ifndef SEG
-static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:32:30 - 87wega3.2";
-#else
-static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:36:52 - 87wega3.2";
-#endif
 
 #ifndef SEG
 #define INT int
@@ -121,7 +116,7 @@ register unsigned nbytes;
 		last = alloct;
 	}
 #endif
-	temp =((long)(nw - (alloct - last) + first)*WORD + BLOCK-1)/BLOCK;
+	temp = ((long)(nw - (alloct - last) + first)*WORD + BLOCK-1)/BLOCK;
 	if(temp > maxblocks)
 		return(NULL);
 #ifndef SEG
@@ -260,7 +255,11 @@ unsigned nbytes;
 char *
 calloc(num, size)
 unsigned num;
-int size;
+#ifndef SEG
+unsigned size;
+#else
+int size;		/* ZEUS 3.21: unsigned in libc.a only */
+#endif
 {
 #ifndef SEG
 	register int *q;
@@ -270,7 +269,7 @@ int size;
 	register m;
 	register char *mp;
 #ifdef SEG
-	int spare;		/* unused: the frame of the original is 2 bytes larger (cause not found) */
+	long spare;		/* unused: the frame of the original is 4 bytes larger (cause not found; WEGA 3.1: 2, an int) */
 #endif
 	char *malloc();
 

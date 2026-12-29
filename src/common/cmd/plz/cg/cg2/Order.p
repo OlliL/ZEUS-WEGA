@@ -50,7 +50,7 @@ EXTERNAL
   setfirst PROCEDURE (PNODE BYTE)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Order.p%T1.1 11/05/81 12:16:01 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Order.p%T1.1 11/05/81 12:16:01 - Zilog, Inc.%00'
 
 GLOBAL
   revcmp2 ARRAY [* BYTE] := '$&%%(%Q)+*-,'  ! the comparison with its sides exchanged !

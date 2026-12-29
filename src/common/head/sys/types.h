@@ -1,5 +1,4 @@
-/* types.h */
-
+/* @[$]types.h	4.1  06/11/84 12:31:36 - Zilog Inc */
 typedef	struct { int r[1]; } *	physadr;
 typedef	unsigned short	ushort;
 typedef	char		cnt_t;

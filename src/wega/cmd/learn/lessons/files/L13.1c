@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+In Ihrem Verzeichnis gibt es zwei Files, deren Namen mit
+'r' beginnen. In welcher Zeile unterscheiden sie sich?
+Geben Sie 'answer N' ein, wobei 'N' die Nummer der Zeile
+ist, in der sie sich das erste mal unterscheiden.
+#create ref
+Das ist ein sehr kurzes File,
+das mehrere Zeilen enthaelt.
+Irgendeine davon ist in der
+anderen Version geaendert.
+und Sie sollen diese Zeile finden.
+#create refnew
+Das ist ein sehr kurzes File,
+das mehrere Zeilen enthaelt.
+Irgendeine davon   ist in der
+anderen Version geaendert.
+und Sie sollen diese Zeile finden.
+#copyin
+#user
+#uncopyin
+#match 3
+#log
+#next
+13.1d

@@ -1,4 +1,4 @@
-# cas: the WEGA U8000 assembler built for Linux (a cross tool: it behaves like /bin/cas of WEGA
+# cas: the Z8000 assembler built for Linux (a cross tool: it behaves like /bin/cas of ZEUS 3.21
 # and writes the same object files). Source: derived from src/common/cmd/cas (the decompilation of
 # /bin/cas); table1.c, table2.c, pstab.c and pstdata.h are the generated tables of that directory.
 #
@@ -14,7 +14,8 @@ CFLAGS = -O2 -g -Wall -Wno-unused -Wno-implicit-fallthrough -funsigned-char
 ifeq ($(shell uname -s),Darwin)
 LDFLAGS += -Wl,-S
 endif
-WEGA = ../../tmp/wega31_root
+# the WEGA 3.1 tree: WEGA_ROOT of ../tools/paths.sh
+WEGA := $(shell PATHS_MODE=print sh ../tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
 EMU  = $(abspath ../z8k-emu/z8k-emu)
 
 OBJS = main.o error.o ifile.o getops.o instr.o scanner.o nodes.o parser.o pst.o subr.o symbols.o \

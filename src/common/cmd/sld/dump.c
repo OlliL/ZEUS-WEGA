@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]dump.c\t3.1  10/27/83 12:14:51 - 87wega3.2";
+static char sccsid[] = "@[$]dump.c\t3.1  08/07/84 21:20:46 - Zilog Inc";
 
 /* walk_entries: dump all entries of the symbol table (SYM TABLE DUMP) (0x01d2..0x0220 of /bin/sld) */
 walk_entries()
@@ -82,7 +82,6 @@ int dmp_p1()
 {
 	register struct p1seg *p;
 	register int i;
-	int z;
 
 	printf("\nPASS ONE SEG TABLE:\n");
 	for (i = 0; i < nblk; i++) {

@@ -10,7 +10,7 @@
 #include	<sys/stat.h>
 #include	<sys/dir.h>
 
-static char sccsid[] = "@[$]du.c\t2.1  11/18/83 13:12:05 - 87wega3.2";
+static char sccsid[] = "@[$]du.c\t2.1  11/18/83 13:12:05 - Zilog Inc";
 
 #define EQ(x,y)	(strcmp(x,y)==0)
 #define ML	500

@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Das am hauefigsten benutzte Editor-Subkommando ist wohl
+  p
+Es zeigt Ihnen eine Zeile an. Versuchen Sie das jetzt.
+Geben Sie die Kommandofolge
+
+p
+w
+q
+
+ein. Damit wird eine Zeile angezeigt, das File zurueckgeschrieben
+und die Editorarbeit beendet. Anschliessend geben Sie "ready" ein.
+#create Ref
+Das ist eine Zeile. Vergessen Sie nicht w und danach q einzugeben.
+67
+#create file
+Das ist eine Zeile. Vergessen Sie nicht w und danach q einzugeben.
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -2 .ocopy >X2
+#cmp Ref X2
+#log
+#next
+6.1a 5
+6.2a 2

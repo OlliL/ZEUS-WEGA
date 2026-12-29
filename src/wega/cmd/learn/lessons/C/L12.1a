@@ -1,0 +1,44 @@
+#print
+
+
+
+
+Lektion 12.1a
+Der Befehl
+   x = ((n > m) ? n : m);
+ist eine rationellere Schreibweise an Stelle der Befehlsfolge:
+   if(n > m)
+      x = n;
+   else
+      x = m;
+   (nachzulesen in Kap. 2.11)
+Erarbeiten Sie sich ein Programm, welches die groessere zweier Zahlen
+in dezimaler Form ausgibt. Sie koennen dafuer das Unterprogramm getnum()
+benutzen.
+#create Ref1
+13 28
+#create Ref2
+896 5
+#
+cp %s/getnum.o .
+#user
+a.out <Ref1 >x1
+a.out <Ref2 >x2
+grep 28 x1 >/dev/null && grep 896  x2 >/dev/null
+#succeed
+Obwohl das nicht schwer war, praesentiere ich Ihnen hier meine Loesung:
+
+main() {
+        int n, m;
+        n = getnum();
+        m = getnum();
+        printf("%d\n", n > m ? n : m);
+}
+
+Wenn Sie if verwendet haben, geht es natuerlich genauso gut.
+Es ist nur eine Geschmackssache, welche Form der Alternative man verwendet.
+#fail
+Lassen Sie sich nicht die Laune verderben, aber
+#log
+#next
+12.1b 10

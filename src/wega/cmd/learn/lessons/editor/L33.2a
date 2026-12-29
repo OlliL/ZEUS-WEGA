@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+Analog zur Filenamengenerierung kann man auch im Editor Muster
+bilden, die an der entsprechenden Position nur die angegebene
+Menge von Zeichen zulassen. Das heisst,
+   [abc]
+erkennt an dieser Stelle nur die Buchstaben 'a', 'b' oder 'c'
+und nichts anderes.
+Probieren Sie die folgenden Kommandos aus und beobachten Sie,
+was passiert:
+
+ed lines 1,$p 1s/[123]/9/ 2s/[123]/9/ 1,$p w q ready
+#create Ref
+599
+948
+#create lines
+519
+348
+#user
+#cmp lines Ref
+#log
+#next
+33.2b 5

@@ -227,6 +227,7 @@ f3:
 
 	filsys.s_time = utime;
 	filsys.s_mach = 0;
+	filsys.s_tfree--;	/* die 0 am Ende der Freiblock-Liste (bflist) ist kein Block */
 /* Schreibe Superblock (Blocknr. 1 des Filesystems) auf Disk */
 	wtfs((long)1, (char *)&filsys);
 	exit(error);

@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Sie koennen selbstverstaendlich mit "=" auch die Zeilennummer
+der aktuellen Zeile herausfinden.
+Da die aktuelle Zeile mit "." adressiert wird, ist das Kommando
+  .=
+dazu verwendbar.
+Geben Sie nacheinander
+  3p
+  .=
+ein, wird nach dem zweiten Kommando eine "3" ausgegeben.
+Sollten Sie das nicht glauben, probieren Sie es am File "zweifel"
+aus. Geben Sie die beiden o. a. Kommandos und anschliessend
+w, q und ready ein.
+#create zweifel
+Diese Zeile sollten Sie nicht ausgeben.
+Diese Zeile sollten Sie nicht ausgeben.
+Irren ist menschlich, um aber etwas wirklich falsch zu machen,
+braucht man einen Computer.
+Diese Zeile sollten Sie nicht ausgeben.
+#copyout
+#user
+#uncopyout
+grep 3 .ocopy >/dev/null
+#log
+#next
+14.2b 5

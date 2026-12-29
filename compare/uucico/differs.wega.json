@@ -1,0 +1,270 @@
+{
+ "bad-system": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "call": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-arguments": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-bad-before": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-callback": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-debug": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-executes": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-hand-garbage": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-hand-no-protocol": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-hand-sequence": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-locked": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-noise": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-packets": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-protocol": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-receives": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-requests": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-sends": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-sequence": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-signal-ill": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-signal-int": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "called-signal-term": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "debug": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-codes": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-codes-unknown": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-empty": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-few-fields": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-many": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-no-acu": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-no-carrier": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-no-device": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-short-line": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "dial-speed": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "direct": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "direct-every": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "direct-in-use": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "every-system": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "execute": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "flags": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "hand-callback": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "hand-lost": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "hand-protocol": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "hand-refused": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "locked": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "login-dialogue": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "login-long": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "login-lost": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "login-timeout": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "receive": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "receive-directory": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "send": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "sequence": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "sequence-wrong": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "status-0": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "status-1": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "status-2": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "status-3-new": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "status-3-old": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "status-4": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "status-4-few": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "status-5": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "time-Any0800-1000": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "time-Fr": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "time-SuMoTh": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "time-Wk0500-0600": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "turn": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "unknown-flag": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (L.sys, the names of the system) and the time zone"
+ },
+ "unknown-user": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

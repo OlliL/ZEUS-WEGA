@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "/bin/ccv1",
+ "compiler": "ccvm",
  "binary": "/bin/csh",
  "functions": {
   "start": {
@@ -122,7 +122,7 @@
    "size_orig": 1194,
    "status": "exact",
    "lines": 0,
-   "note": "WEGA: the environment imported as lowercase shell variables (block local ep, val; the register v, cp declared behind name and i, j: their slots); prompt and intrflg (guessed name, for the **av = '-' of Berkeley) are globals of sh.c; /etc/cshprofile before .cshrc.",
+   "note": "Zilog's: the environment imported as lowercase shell variables (block local ep, val; the register v, cp declared behind name and i, j: their slots); prompt and intrflg (guessed name, for the **av = '-' of Berkeley) are globals of sh.c; /etc/cshprofile before .cshrc. 2.5: every character of an imported value gets QUOTE; an error of set (setexit) goes on with the next variable (the name qp is a guess).",
    "symptoms": [
     "S-FRAME-ORDER"
    ],
@@ -191,6 +191,10 @@
      "verdict": "wega",
      "reason": "as srcunit; prompt is a global"
     }
+   ],
+   "note": "An unused int between cp and osetexit, and one name more behind process (the declaration of gethdir; a guess): the frames of process, dosource and mailchk.",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "dosource": {
@@ -786,7 +790,11 @@
    "file": "sh.func.c",
    "orig": "0x3ed0",
    "size_orig": 176,
-   "status": "exact"
+   "status": "exact",
+   "note": "ZEUS 3.21: envsz (guessed name; defined at the top of the file, 2 at first) counts the environment as exec does; 4000 bytes at most, else an error; the two names declared in front of environ (a guess): the frames of dounsetenv and unsetenv.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "dounsetenv": {
    "status": "exact",
@@ -799,7 +807,10 @@
    "file": "sh.func.c",
    "orig": "0x3fa0",
    "size_orig": 106,
-   "note": "4.1BSD csh, as in WEGA."
+   "note": "4.1BSD csh. ZEUS 3.21: takes the string off envsz. In front of the first setenv this spoils the count (issue #623).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "doumask": {
    "file": "sh.func.c",
@@ -812,13 +823,9 @@
    "orig": "0x408e",
    "size_orig": 174,
    "status": "exact",
-   "deviations": [
-    {
-     "base": "agargv[GAVSIZ]",
-     "ours": "agargv[GAVSIZ + 1]",
-     "verdict": "wega",
-     "reason": "one more, as dobackp: the frame says so"
-    }
+   "note": "agargv[GAVSIZ] as in Berkeley's source (the binary of WEGA 3.1, ccv1, had a word more: +1).",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "ginit": {
@@ -934,13 +941,9 @@
    "orig": "0x4b02",
    "size_orig": 212,
    "status": "exact",
-   "deviations": [
-    {
-     "base": "apargv[GAVSIZ + 2]",
-     "ours": "apargv[GAVSIZ + 3]",
-     "verdict": "wega",
-     "reason": "as glob"
-    }
+   "note": "apargv[GAVSIZ + 2] as in Berkeley's source (WEGA 3.1: +3, as glob).",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "backeval": {
@@ -1450,7 +1453,8 @@
    "file": "sh.print.c",
    "orig": "0x758e",
    "size_orig": 102,
-   "status": "exact"
+   "status": "exact",
+   "note": "ZEUS 3.21: writes a control character as it is (WEGA 3.1: ^X)."
   },
   "draino": {
    "file": "sh.print.c",
@@ -1799,13 +1803,24 @@
    "orig": "0x8d88",
    "size_orig": 42,
    "status": "exact"
+  },
+  "envsize": {
+   "file": "sh.func.c",
+   "orig": "",
+   "size_orig": 0,
+   "status": "exact",
+   "callers": [
+    "setenv"
+   ],
+   "note": "ZEUS 3.21, guessed name: the size of the environment the shell was started with."
   }
  },
- "libc": "libc-v9 (extended for csh 2026-11-26): the libc code equals the original, its data up to code addresses",
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "note": "The source is the one of ZEUS 3.21 (05/27/84, 05/28/84): sh.c 2.5, sh.func.c (setenv with a limit), sh.print.c (putchar), the rest differs by the dates; ccvm with the headers of ZEUS. The addresses of the functions are those of the binary of WEGA 3.1.",
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 10597,
-  "of": 12158,
+  "measured": "2026-12-25",
+  "reached": 11088,
+  "of": 12216,
   "functions": {
    "malloc": {
     "reached": "108/110"
@@ -1826,7 +1841,7 @@
     "reached": "38/44"
    },
    "main": {
-    "reached": "320/369"
+    "reached": "335/386"
    },
    "srcunit": {
     "reached": "109/126"
@@ -1871,7 +1886,7 @@
     "reached": "26/28"
    },
    "heredoc": {
-    "reached": "180/217"
+    "reached": "207/217"
    },
    "error": {
     "reached": "45/51"
@@ -1889,7 +1904,7 @@
     "reached": "8/9"
    },
    "texec": {
-    "reached": "102/154"
+    "reached": "103/154"
    },
    "execash": {
     "reached": "13/16"
@@ -1904,16 +1919,13 @@
     "reached": "49/51"
    },
    "func": {
-    "reached": "84/91"
+    "reached": "88/91"
    },
    "doonintr": {
     "reached": "48/51"
    },
    "donohup": {
-    "reached": "0/10"
-   },
-   "chngd": {
-    "reached": "45/74"
+    "reached": "5/10"
    },
    "doalias": {
     "reached": "46/52"
@@ -1925,7 +1937,7 @@
     "reached": "3/21"
    },
    "donewgrp": {
-    "reached": "0/26"
+    "reached": "3/26"
    },
    "islogin": {
     "reached": "4/5"
@@ -1966,6 +1978,9 @@
    "echo": {
     "reached": "110/143"
    },
+   "setenv": {
+    "reached": "94/95"
+   },
    "collect": {
     "reached": "42/51"
    },
@@ -1973,16 +1988,16 @@
     "reached": "109/123"
    },
    "matchdir": {
-    "reached": "56/63"
+    "reached": "60/63"
    },
    "execbrc": {
-    "reached": "97/125"
+    "reached": "122/125"
    },
    "amatch": {
-    "reached": "122/136"
+    "reached": "128/136"
    },
    "Gmatch": {
-    "reached": "71/88"
+    "reached": "73/88"
    },
    "Gcat": {
     "reached": "36/38"
@@ -2021,13 +2036,10 @@
     "reached": "140/142"
    },
    "getsub": {
-    "reached": "118/149"
-   },
-   "dosub": {
-    "reached": "51/55"
+    "reached": "138/149"
    },
    "subword": {
-    "reached": "38/101"
+    "reached": "97/101"
    },
    "domod": {
     "reached": "73/75"
@@ -2077,20 +2089,11 @@
    "syn3": {
     "reached": "255/265"
    },
-   "p60ths": {
-    "reached": "0/22"
-   },
    "psecs": {
-    "reached": "0/45"
-   },
-   "p2dig": {
-    "reached": "0/16"
-   },
-   "putchar": {
-    "reached": "28/35"
+    "reached": "32/45"
    },
    "execute": {
-    "reached": "342/423"
+    "reached": "349/423"
    },
    "doio": {
     "reached": "122/128"
@@ -2123,7 +2126,7 @@
     "reached": "25/29"
    },
    "getn": {
-    "reached": "42/48"
+    "reached": "45/48"
    },
    "set1": {
     "reached": "25/30"
@@ -2137,31 +2140,22 @@
    "deletev": {
     "reached": "0/11"
    },
-   "secs": {
-    "reached": "0/11"
-   },
-   "dotime": {
-    "reached": "0/57"
-   },
    "donice": {
-    "reached": "22/42"
+    "reached": "36/42"
    },
    "pwait": {
-    "reached": "136/168"
-   },
-   "ptimes": {
-    "reached": "0/52"
+    "reached": "161/168"
    },
    "endwait": {
     "reached": "0/7"
    },
    "cname": {
-    "reached": "15/17"
+    "reached": "16/17"
    },
    "cleft": {
     "reached": "0/14"
    }
   },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  "reason": "A login shell (goodbye with .logout, dologin, donewgrp: they start other programs), waiting for mail (mailchk), formats of printf no message uses (doprnt, align), cleft (children left at the end); the rest: errors of the syntax and of system calls."
  }
 }

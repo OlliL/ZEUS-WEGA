@@ -1,0 +1,45 @@
+#print
+
+
+
+
+Lektion 5.1d (- zu Kap. 1.5)
+Erstellen Sie ein Programm, welches alle blanks, tabs und newlines einer
+Eingabe zaehlt und ihre Gesamtzahl mitteilt.
+Am Anfang muessen Sie die EOF-Bedingung vereinbaren. Dies geschieht durch
+den Befehl
+ "#include <stdio.h>",
+der noch vor dem "main()" im Programm stehen muss.
+Dieser Befehl bewirkt das Einfuegen der Datei stdio.h (Standardmakro-
+bibliothek) als Quelltext. Diese Datei enthaelt Definitionen von:
+Speicherklassenbenennungen, (z.B. GLOBAL, LOCAL, INTERN),
+Typbenennungen, (z.B. TINY, UTINY, COUNT, BOOL, FILE, ARGINT),
+und Systemparametern (z.B. STDIN, YES, NO, EOF, READ).
+
+Wenn Sie genug uebersetzt und getestet haben --> ready.
+#create Ref
+Das waere doch gelacht, wenn wir das nicht packen wuerden.
+Und sie schaffen es auch.
+#user
+a.out <Ref >test1
+a.out </dev/null >test2
+grep 15 test1 >/dev/null && grep 0 test2 >/dev/null
+#succeed
+Ein moegliches Programm:
+
+ #include <stdio.h>
+main()
+{
+     int n, c;
+     n = 0;
+     while ((c = getchar()) != EOF)
+           if (c == ' ' || c == '\t' || c == '\n')
+               n++;
+     printf("%d\n", n);
+}
+Dieses Programm kann nicht mit uebermaessig grossen files arbeiten, 
+da der int-Typ nicht gross genug ist.
+#log
+#next
+5.2c 10
+5.2a 5

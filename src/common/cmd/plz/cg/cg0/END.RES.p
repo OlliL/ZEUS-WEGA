@@ -4,7 +4,7 @@
 end_res MODULE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]END.RES.p%T1.1 11/05/81 11:40:20 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]END.RES.p%T1.1 11/05/81 11:40:20 - Zilog, Inc.%00'
 
 GLOBAL
   ovbase WORD := %8E38

@@ -13,7 +13,7 @@ NAME = 'dosrm'
 ORIG = 'usr/bin/dosrm'
 PROG = 'dosrm'
 CANDIDATES = {'wega': 'src/wega/cmd/doscopy/1.1/dosrm'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

@@ -1,5 +1,5 @@
 #include <stdio.h>
-static char sccsid[] = "@[$]pr.c\t1.2  11/18/83 14:12:23 - 87wega3.2";
+static char sccsid[] = "@[$]pr.c\t1.2  11/18/83 14:12:23 - Zilog Inc";
 /*
  *	PR command (print files in pages and columns, with headings)
  *	2+head+2+page[56]+5

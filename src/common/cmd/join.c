@@ -1,6 +1,6 @@
 /*	join F1 F2 on stuff */
 
-static char sccsid[] = "@[$]join.c\t2.1  07/24/82 01:00:40 - 87wega3.2";
+static char sccsid[] = "@[$]join.c\t2.1  07/24/82 01:00:40 - Zilog Inc";
 
 #include	<stdio.h>
 #define F1 0

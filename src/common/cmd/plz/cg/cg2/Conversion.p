@@ -63,7 +63,7 @@ EXTERNAL
   ranges ARRAY [40 RNG]
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Conversion.p%T1.1 11/05/81 12:08:20 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Conversion.p%T1.1 11/05/81 12:08:20 - Zilog, Inc.%00'
 
 INTERNAL
 

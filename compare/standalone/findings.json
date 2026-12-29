@@ -1,0 +1,459 @@
+{
+ "schema": "functions: name (with its program in front) -> file (below src/zeus/cmd/standalone), status, note (by hand), symptoms. The programs have their symbols: all names are those of the original, the static ones and the locals are guessed. The modules of ../../uts/boot are in compare/bootzeus. No corpus: they run without a system.",
+ "compiler": "ccvq -O; srt0: cas",
+ "binary": "the files 2 to 4 of the installation tape of ZEUS 3.21: sawbz, samkfs, sarestor (not installed)",
+ "functions": {
+  "start": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "_ret": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "otirb": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "outb": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "inb": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "out": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "in": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "printf": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "get_sys": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs main": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "the interleave is copied into string without a zero: issue #736. The tail of mkfs (argc >= 5) is dead: argc is 0",
+   "symptoms": []
+  },
+  "samkfs cfile": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs gmode": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs getnum": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs getstr": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs rdfs": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs wtfs": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs alloc": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs bfree": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs entry": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs newblk": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs getch": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs bflist": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs iput": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "utime is 0: issue #736",
+   "symptoms": []
+  },
+  "samkfs badblk": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz main": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "numbers compared with strcmp: issue #740; two unused locals; an argument too much for the printf of the drive type",
+   "symptoms": []
+  },
+  "sawbz get_bootdrv_info": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz use_defaults": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz change_disk_config": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "16 refused: issue #740",
+   "symptoms": []
+  },
+  "sawbz calc_off": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz get_unit": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "gets to a pointer never set: issue #740",
+   "symptoms": []
+  },
+  "sawbz get_minor": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "gets to a pointer never set: issue #740",
+   "symptoms": []
+  },
+  "sawbz do_write": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz clear_vfs": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz size_drive": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz get_major": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz strncpy": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz strlen": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz print_layout": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "vname[9]: issue #740; casts to unsigned long: vd_size of conf.h has long, the original was compiled with unsigned long there or has casts",
+   "symptoms": []
+  },
+  "sawbz print_blkhead": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "an unused local",
+   "symptoms": []
+  },
+  "sarestor main": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "five unused locals; one loop as a goto form (a for loop has its test at another place); the lengths of the answers: issue #742",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "sarestor get_type": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "no return after exit",
+   "symptoms": []
+  },
+  "sarestor get_answer": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor doit": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "an unused local",
+   "symptoms": []
+  },
+  "sarestor getfile": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor read_blk": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor readtape": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "an unused local; the blocking factor after a read error: issue #742",
+   "symptoms": []
+  },
+  "sarestor flsht": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor copy": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor clearbuf": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor dwrite": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor dread": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor clri": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor itrunc": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor tloop": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor bfree": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor balloc": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor bmap": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor gethead": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor ishead": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor checktype": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor checksum": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor checkvol": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor readhdr": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor rstrfile": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor rstrskip": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor getdino": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor putdino": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor readbits": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor custom": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "gets into the 8 bytes of mbuf: issue #742",
+   "symptoms": []
+  },
+  "sarestor find_usroff": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor get_major": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "no value for an unknown type: issue #742",
+   "symptoms": []
+  },
+  "sarestor write_blk0": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "three unused locals (guess: the frame has 6 bytes more than used)",
+   "symptoms": []
+  },
+  "sarestor upkeep": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor calc": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor indirect": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

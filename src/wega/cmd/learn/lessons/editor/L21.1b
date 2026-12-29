@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+Ihr Verzeichnis enthaelt ein File mit dem Namen "fix". Eine
+Zeile ist falsch. Korrigieren Sie diese und
+schreiben Sie das File zurueck.
+Dann geben Sie "ready" ein.
+#create Ref
+Alle meine Entchen schwimmen auf dem See,
+Koepfchen in das Wasser, Schwaenzchen in die Hoeh.
+Alle meine Taeubchen gurren auf dem Dach,
+fliegt eins in die Luefte, fliegen alle nach.
+#create fix
+Alle meine Entchen schwimmen auf dem See,
+Schwaenzchen in das Wasser, Koepfchen in die Hoeh.
+Alle meine Taeubchen gurren auf dem Dach,
+fliegt eins in die Luefte, fliegen alle nach.
+#user
+#cmp Ref fix
+#log
+#next
+21.1c 5
+21.1e 10

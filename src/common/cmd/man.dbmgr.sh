@@ -1,5 +1,5 @@
 #
-# '@[$]man.dbmgr	1.6  04/18/83 11:52:46 - 87wega3.2'
+# '@[$]man.dbmgr	1.6  04/18/83 11:52:46 - Zilog Inc'
 # rjr 21Jul82 changed from /dev/zd3 to /dev/tmp
 
 set age = 3

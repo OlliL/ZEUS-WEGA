@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Fuegen Sie vor der letzten Zeile des Files "airlines"
+die Zeile
+
+Interflug
+
+ein, schreiben Sie das File zurueck und beenden Sie mit
+"ready".
+#create Ref
+American
+Scandinavien
+Continental
+Eastern
+LOT
+CSA
+PAN AM
+Interflug
+Aeroflot
+#create airlines
+American
+Scandinavien
+Continental
+Eastern
+LOT
+CSA
+PAN AM
+Aeroflot
+#user
+#cmp airlines Ref
+#log
+#next
+19.1a 10
+19.2a 5

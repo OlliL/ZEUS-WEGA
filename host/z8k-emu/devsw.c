@@ -28,6 +28,13 @@ const Driver *const cdevsw[16] = {
 	0, 0, 0, 0, 0, 0	/* 10..15 u1..u6 */
 };
 
+/* ZEUS 3.21 (src/zeus/uts/conf/conf1.c). zd, smd: the other disks; without a model there is none (drv_md.c) */
+const Driver *const zbdevsw[NZDEV] = { [0] = &drv_md, [1] = &drv_tape, [8] = &drv_md, [9] = &drv_tape, [10] = &drv_md };
+const Driver *const zcdevsw[NZDEV] = {
+	[1] = &drv_tape, [2] = &drv_md, [3] = &drv_tape, [4] = &drv_md, [6] = &drv_mm, [7] = &drv_sy, [8] = &drv_sio, [9] = &drv_lp, [10] = &drv_lp,
+	[32] = &drv_md
+};
+
 int drv_noioctl(Z8K *c, int e, int fd, unsigned cmd, Ad p)
 {
 	(void)c; (void)e; (void)fd; (void)cmd; (void)p;

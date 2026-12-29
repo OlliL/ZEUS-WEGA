@@ -1,4 +1,4 @@
-/* ct.h */
+/* @[$]ct.h	4.1  06/11/84 12:30:54 - Zilog Inc */
 
 /*
  * Cartridge tape unit device error codes

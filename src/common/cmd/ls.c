@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]ls.c\t1.7  02/23/83 23:37:28 - 87wega3.2";
+static char sccsid[] = "@[$]ls.c\t1.7  02/23/83 23:37:28 - Zilog Inc";
 #define UCB			/* Controls output format for -F */
 
 /*

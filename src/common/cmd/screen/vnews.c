@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]vnews.c\t1.2  07/26/82 08:11:58 - 87wega3.2";
+static char sccsid[] = "@[$]vnews.c\t1.2  07/26/82 08:11:58 - Zilog Inc";
 /*
  *	vnews		the news items of /usr/lib/news on the screen
  *	vnews -h	without the highlighting of the item under the cursor

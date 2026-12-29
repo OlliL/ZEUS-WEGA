@@ -1,0 +1,20 @@
+%s/../newpage
+#print
+Haben die Files 'memo1' und 'memo2' den gleichen Inhalt?
+Das Komando 'diff' gibt Ihnen die Zeilen aus, die nicht
+gleich sind.
+
+Antworten sie mit 'yes' oder 'no'.
+#create memo1
+''Gott erschuf die 'integer'.
+alles weitere ist das Werk von Menschen.''
+#create memo2
+''Gott erschuf die 'integer'.
+alles weitere ist das Werk von Menschen.''
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+12.3c 2

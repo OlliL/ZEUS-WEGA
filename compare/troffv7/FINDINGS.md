@@ -26,9 +26,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/common/cmd/text/roffv7.d/n1.c` | `V7 usr/src/cmd/troff/n1.c` |  |
 | `src/common/cmd/text/roffv7.d/t10.c` | `V7 usr/src/cmd/troff/t10.c` |  |
 | `src/common/cmd/text/roffv7.d/t6.c` | `V7 usr/src/cmd/troff/t6.c` |  |
-| `src/common/cmd/text/troff.d/n1.c` | `V7 usr/src/cmd/troff/n1.c` |  |
-| `src/common/cmd/text/troff.d/t10.c` | `V7 usr/src/cmd/troff/t10.c` |  |
-| `src/common/cmd/text/troff.d/t6.c` | `V7 usr/src/cmd/troff/t6.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -16,3 +16,31 @@ script types through the natural keyboard of MAME and reads the screen of the te
 
 The tests of the release drive MAME from Python instead (`host/tools/mamerun.py`, `host/release/boottest.py`,
 `host/release/installtest.py`: the console on a socket, without picture).
+
+## ZEUS 3.21 on the System 8000
+
+The cartridge tape (and the controllers of the other disks) are in no release of MAME, only in the branch `s8000-development` of Mattis Lind (github.com/OlliL/mame, commit d9cf926ff0b). `MAME_ZEUS` of
+`host/tools/paths.sh`, default `~/git/mame/s8000`:
+
+    git clone -b s8000-development https://github.com/OlliL/mame.git ~/git/mame && cd ~/git/mame
+    make -j5 SUBTARGET=s8000 SOURCES=src/mame/zilog/s8k.cpp REGENIE=1          # the S8000 only
+
+ROMs in `~/git/mame/roms`: `s8000/` as `$MAME_S8000/roms`; `s8k_tcc/`: `tcc_34-0607-01a.u97` (CRC 106a23a2), `tcc_34-0608-01a.u96` (ebc69875), the EPROMs u97 and u96 of the tape controller.
+
+
+The machine `s8000` of MAME (CPU-A, monitor 3.0, SMD controller; its other disk controllers and the cartridge tape are only in the branch `s8000-development`). ROMs, the setting of the
+jumper "Support Segmented OS" (`s8000.cfg`; without it the segmented kernel does not run) and disks with ZEUS: `MAME_S8000` of `host/tools/paths.sh`, the repository github.com/tpaxia/Zilog_S8000.
+
+| Script | What it does |
+|---|---|
+| `zeus_boot.py` | boots ZEUS on a copy of the disk without picture, the console on a socket; logs in, types the commands given, halts the system. |
+| `zeus_install.py` | installs ZEUS from its tape onto an empty disk (needs `MAME_ZEUS`). |
+
+    python3 host/mame/zeus_boot.py 'uname -a' 'sum /zeus'          # -d DISK.chd: another disk; -w DIR: the work directory
+
+By hand, in a window (MAME writes into the disk: take a copy):
+
+    mame s8000 -window -rompath $MAME_S8000/roms -cfg_directory $MAME_S8000 -hard1 COPY.chd
+
+The way: "Press START to Load System": the button START (`+` of the number pad); the monitor tests the hardware and loads `stand/boot`, that `smd(0,15200)zeus`; fsck; the date (RETURN takes the last one), the
+time (HH:MM, must be given), `login:` zeus, password jupiter. The boot program of the disk has the sum of ours; its kernel was made with sysgen for the model 31 Plus and is not `/zeus` of the release.

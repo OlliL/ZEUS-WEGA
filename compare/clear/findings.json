@@ -1,0 +1,27 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/bin/clear (ZEUS 3.21)",
+ "libc": "libc-v4, the stdio.h of old/head/oldv7",
+ "functions": {
+  "main": {
+   "file": "clear.c",
+   "orig": "0x0042",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven"
+  }
+ },
+ "note": "",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 54,
+  "of": 56,
+  "functions": {
+   "main": {
+    "reached": "54/56"
+   }
+  },
+  "reason": "Two instructions; no case."
+ }
+}

@@ -1,0 +1,20 @@
+%s/../newpage
+#print
+Worauf passt das Muster '*b*'?
+Selbstverstaendlich auf ein File, in dessen Name irgendwo
+ein 'b' vorkommt.
+
+Wieviele Files existieren in Ihrem Verzeichnis, in
+deren Namen irgendwo 'se' steht? Geben Sie 'answer N' ein,
+wenn Sie die Filenamen gefunden haben; wobei N die Anzahl
+der entsprechenden Files ist.
+#create arise
+#create reset
+#create set
+#copyin
+#user
+#uncopyin
+#match 3
+#log
+#next
+6.1e

@@ -1,4 +1,4 @@
-: @[$]install	2.2  03/25/83 08:41:40 - 87wega3.2
+: @[$]install	2.2  03/25/83 08:41:40 - Zilog Inc
 :	INSTALL COMMAND
 
 DEFAULT="/bin /usr/bin /etc /lib /usr/lib" FOUND="" MOVOLD=""

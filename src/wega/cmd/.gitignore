@@ -53,3 +53,6 @@
 /standalone/vf41.c
 /verify/*/verify
 /dfilter
+/uucp/uusend
+/uucp/uusetty
+/learn/lcount

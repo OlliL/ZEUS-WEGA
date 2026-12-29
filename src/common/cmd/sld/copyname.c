@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]copyname.c\t3.1  10/27/83 12:14:19 - 87wega3.2";
+static char sccsid[] = "@[$]copyname.c\t3.3  08/07/84 21:19:28 - Zilog Inc";
 
 /*
  * The global variables of sld (all uninitialized ones; the initialized ones are defined in the file that owns them).
@@ -99,7 +99,7 @@ int bseg;
 int maxseg;
 struct rlent *rltab;
 int rlcnt;
-char liblist[1024];
+char liblist[2048];
 struct areas areas[5];
 char secspec;
 char secflg[128][5];
@@ -117,7 +117,8 @@ char libname[30];
 char libpath[40];
 long rlbuf;
 
-/* unpack_run: copy the name field of a symbol (8 or 14 bytes, or the long form with length byte 0x80|n) zero padded; returns the number of extra 16 byte entries (0x0056..0x00ee of /bin/sld) */
+/* unpack_run: copy the name field of a symbol (8 or 14 bytes, or the long form with length byte 0x80|n) zero padded; returns the number of
+   extra entries, 14 bytes of the name in each (0x0018..0x00ee of /bin/sld) */
 int unpack_run(src, dst)
 char *src;
 char *dst;
@@ -132,8 +133,8 @@ char *dst;
 	d = dst;
 	if ((ch = *s) & 0x80) {
 		ch &= 0x7f;
-		n = (ch + 7) / 16;
-		ch = n * 16 + 8;
+		n = (ch - 9) / 14 + 1;
+		ch = n * 14 + 8;
 	} else if (cmpmode > 0)
 		ch = 14;
 	else
@@ -170,7 +171,7 @@ char *to;
 			*t++ = *q++;
 		cnt -= 8;
 		while (cnt > 0)
-			cnt -= 16;
+			cnt -= 14;
 		while (cnt-- != 0)
 			*t++ = 0;
 	}

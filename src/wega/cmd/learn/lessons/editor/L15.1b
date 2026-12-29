@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+Sie koennen natuerlich zwischen "a" und dem "." mehrere Zeilen
+auf einmal eingeben. Es folgen mehrere Zeilen, die Sie in einem
+File mit dem Namen "obst" eingeben sollen. Wenn Sie damit fertig
+sind, geben Sie bitte "ready" ein.
+Eingabezeilen:
+Apfel
+Pfirsich
+Kirsche
+Banane
+Nektarine
+Orange
+#create Ref
+Apfel
+Pfirsich
+Kirsche
+Banane
+Nektarine
+Orange
+#user
+#cmp Ref obst
+#fail
+Haben Sie auch alles richtig geschrieben?
+Oder haben Sie erst den "." vergessen?
+Geben Sie das naechste mal korrekt ein!
+#log
+#next
+16.1a 10

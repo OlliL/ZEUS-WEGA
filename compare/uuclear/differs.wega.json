@@ -1,0 +1,10 @@
+{
+ "no-logfile": {
+  "diff": [
+   "-cp: cannot access /usr/spool/uucp/LOGFILE: No such file or directory",
+   "-f 644 0 00000000 1 /usr/spool/uucp/LOGFILE",
+   "+f 666 0 00000000 1 /usr/spool/uucp/LOGFILE"
+  ],
+  "why": "the logfile gets the mode of ZEUS 3.21"
+ }
+}

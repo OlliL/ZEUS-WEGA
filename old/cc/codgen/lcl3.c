@@ -41,7 +41,13 @@ gswitch(p)
 		printf("\tcp\t%s,#%ld\n", rnames[reg], n);
 		printf("\tjpr\tugt,L%d\n", dlab);
 		if (reg == 0) {
+#ifdef OLD_D6Z
+			/* the scc of ZEUS 3.21: r0 is taken from the list first, so the new register is another one */
+			if ((save = getreg(RCWORD, reg, RJAM, 0)) == -1)
+				cerror("switch tmp cannot be put on rslist");
+#else
 			save = reg;
+#endif
 			reg = getreg(RCWORD, -1, RJAM, 0);
 			rmove(reg, save, SHORT);
 			rfree(save, SHORT);

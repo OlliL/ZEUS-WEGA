@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]sprof.c\t2.1  11/01/82 15:13:29 - 87wega3.2";
+static char sccsid[] = "@[$]sprof.c\t2.1  11/01/82 15:13:29 - Zilog Inc";
 
 /*
  *  Print execution profile of a segmented program (the mon.out of segmon(3)); prof.c for segmented addresses:

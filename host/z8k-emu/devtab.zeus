@@ -1,0 +1,77 @@
+# The /dev of ZEUS 3.21: the special files of the installation tape (tmp/zeus321_root/dev: numbers, modes, owners, links), and the links of an
+# installed system with the 5 1/4 inch disk md (devnames.4: root, usr, tmp, z and the raw ones; swap: /dev/swap of ps). The magnetic tapes (mt0, rmt0, frmt0 ...)
+# are not here: /etc/mkmt makes them. The format: devtab.wega.
+b---640 3 0 0 0 zd0
+b---644 3 0 0 1 zd1
+b---640 3 0 0 2 zd2
+b---640 3 0 0 3 zd3
+b---640 3 0 0 4 zd4
+b---666 3 0 1 0 ct0a
+b---666 3 0 1 1 ct0b
+b---666 3 0 1 2 ct0c
+b---666 3 0 1 3 ct0d
+b---666 3 0 1 4 ct0
+b---666 3 0 1 128 nct0a
+b---666 3 0 1 129 nct0b
+b---666 3 0 1 130 nct0c
+b---666 3 0 1 131 nct0d
+b---666 3 0 1 132 nct0
+b---640 3 0 8 0 smd0
+b---644 3 0 8 1 smd1
+b---640 3 0 8 2 smd2
+b---640 3 0 8 3 smd3
+b---640 3 0 8 4 smd4
+b---640 3 0 10 0 md0
+l usr
+b---644 3 0 10 1 md1
+l swap
+b---640 3 0 10 2 md2
+l root
+b---640 3 0 10 3 md3
+l tmp
+b---640 3 0 10 4 md4
+l z
+c---666 3 0 1 0 rct0a
+c---666 3 0 1 1 rct0b
+c---666 3 0 1 2 rct0c
+c---666 3 0 1 3 rct0d
+c---666 3 0 1 4 rct0
+l dumpdev
+l resdev
+l tardev
+c---666 3 0 1 128 nrct0a
+c---666 3 0 1 129 nrct0b
+c---666 3 0 1 130 nrct0c
+c---666 3 0 1 131 nrct0d
+c---666 3 0 1 132 nrct0
+c---640 3 0 2 0 rsmd0
+c---640 3 0 2 2 rsmd2
+c---640 3 0 2 3 rsmd3
+c---640 3 0 2 4 rsmd4
+c---640 3 0 4 0 rmd0
+l rusr
+c---640 3 0 4 2 rmd2
+l rroot
+c---640 3 0 4 3 rmd3
+l rtmp
+c---640 3 0 4 4 rmd4
+l rz
+c---644 3 0 6 0 mem
+c---644 3 0 6 1 kmem
+c---666 3 0 6 2 null
+c---666 0 0 7 0 tty
+c---622 0 0 8 0 tty0
+c---622 0 0 8 1 console
+l tty1
+c---622 0 0 8 2 tty2
+c---622 0 0 8 3 tty3
+c---622 0 0 8 4 tty4
+c---622 0 0 8 5 tty5
+c---622 0 0 8 6 tty6
+c---622 0 0 8 7 tty7
+c---666 0 0 9 0 lp
+c---666 0 0 9 1 lp2
+c---640 3 0 32 0 rzd0
+c---640 3 0 32 2 rzd2
+c---640 3 0 32 3 rzd3
+c---640 3 0 32 4 rzd4

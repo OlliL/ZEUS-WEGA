@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]n4.c\t2.1  07/08/83 11:21:50 - 87wega3.2";
+static char sccsid[] = "@[$]n4.c\t2.2  05/30/84 09:06:14 - Zilog Inc";
 #include "tdef.hd"
 #include "strs.hd"
 #ifdef NROFF
@@ -49,6 +49,8 @@ extern int cwidth;
 extern int dotT;
 extern int print;
 int regcnt = NNAMES;
+extern char cfname[][NS];
+extern int ifi;
 setn()
 {
 	register i,j;
@@ -96,6 +98,9 @@ int regcnt = NNAMES;
 			setcp(cbuf);
 			return;
 		case 'b': i = bdtab[font];		break;
+		case 'F': for (i=0; cbuf[i] = cfname[ifi][i]; i++) ;
+			  setcp(cbuf);		/* give current filename */
+			  return;
 
 		default:
 			goto s0;
@@ -412,7 +417,6 @@ a2:
 	return(acc);
 }
 caserr(){
-	int j;
 	register i;
 
 	lgf++;
@@ -423,7 +427,6 @@ a2:
 }
 casenr(){
 	register i;
-	int k;
 	register j;
 
 	lgf++;

@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+Beachten Sie bitte unbedingt, dass jede eingefuegte Zeilenfolge
+mit einer Zeile abgeschlossen werden muss, die nur einen
+Punkt '.' enthaelt. Das ist noetig, um ins Kommandoniveau des
+Editors zurueckzukehren. Immer, wenn Sie Zeilen eingefuegt
+haben und anschliessend ein 'p'- oder 'w'-Kommando eingeben und
+der Editor scheint nicht zu reagieren, kontrollieren Sie, ob Sie
+an den '.' zur Beendigung des Einfuegemodus gedacht haben.
+Das ist ein sehr haeufiger Fehler, sogar bei erfahrenen Nutzern.
+Angenommen Sie geben fuenf Zeilen ein, die an ein File angefuegt
+werden. Was muessen Sie auf der sechsten Zeile eingeben, bevor
+Sie 'w' eingeben koennen? Geben Sie "answer X" ein, wobei X dieses
+Zeichen ist.
+#copyin
+#user
+#uncopyin
+#match .
+#log
+#next
+15.2d 5
+15.3d 2

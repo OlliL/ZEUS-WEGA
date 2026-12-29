@@ -1,0 +1,34 @@
+#print
+
+
+
+
+Lektion 5.1c (- zu Kap. 1.5)
+Denken Sie sich ein Programm aus, das ein Zeichen liest.
+Wenn dieses Zeichen ? ist, soll 'yes' auf dem Bildschirm erscheinen,
+ansonsten 'no'.
+Nach dem Uebersetzen und Testen ist 'ready' eizutasten.
+#create Ref1
+? is here
+#once #create Ref2
+no ? at beginning
+#user
+a.out <Ref1 >test1
+a.out <Ref2 >test2
+grep yes test1 >/dev/null && grep no test2 >/dev/null
+#succeed
+Hier wieder eine Loesungsmoeglichkeit:
+
+main()
+{
+       if (getchar() =='?')
+       printf("yes\n");
+       else
+
+       printf("no\n");
+}
+Um die Uebersichtlichkeit zu garantieren, wuerde ich Ihnen die eingerueckte
+Form empfehlen.
+#log
+#next
+5.1d 10

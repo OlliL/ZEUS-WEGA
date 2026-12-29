@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | putfile.c 1.8 of ZEUS 3.21 (tmp/zeus321_root/usr/src, Zilog 11/19/84) set back to 1.5: the version line; without the test for a directory (15dec83). |
+| main | 0x0042 | 1.8: a directory is refused (15dec83) |
 
 ## Differences from the base
 
@@ -22,17 +22,11 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/common/cmd/remote/putfile.c` | `zeus321 putfile.c` |  |
 
-### Changed by WEGA (or by ZEUS before it)
-
-| Function | What |
-|---|---|
-| main | no test for a directory (added by Zilog 15dec83) |
-
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 270 of 282 instructions of the own code (96 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 277 of 289 instructions of the own code (96 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| main | 270/277 |  |
+| main | 277/284 |  |
 | time_out | 0/5 |  |

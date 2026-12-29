@@ -33,7 +33,9 @@ ORIG = 'bin/as'
 PROG = 'as'
 B = 'src/common/cmd/plz/asm/build/'
 CANDIDATES = {'wega': B + 'as', 'host': 'host/PLZ/z8000/plzasm/plzasmz8000'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
+ENV = {'TZ': None}	# no zone: as prints no time, and the size of the environment moves the stack the cases of nest.txt overflow
 # the files of pass 2 come from the directory of the candidate: CORPUS_BIN_WEGA=DIR/as (a shipped build elsewhere,
 # host/increments/170-plz.md 3.5) takes DIR/as2 ...
 _BD = os.path.dirname(os.environ['CORPUS_BIN_WEGA']) + '/' if os.environ.get('CORPUS_BIN_WEGA') else B
@@ -46,6 +48,11 @@ ROOT_WRITES = ['lib/as2', 'lib/as2d', 'lib/asz2', 'lib/asz2d']	# the ovl_ cases 
 
 SRC = os.path.normpath(os.path.join(HERE, '..', '..', 'src'))
 MODULE_RE = re.compile(rb'^\s*\w+\s+module\b', re.I | re.M)
+
+
+def normalize(name, data):
+    """the overlays a case damages (ovl_*): made from those of the side, no result of the run"""
+    return b'an overlay' if isinstance(data, bytes) and re.search(r'lib/asz?2d?$', name) else data
 
 
 def tree_sources():

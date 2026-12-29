@@ -3,11 +3,27 @@
 !**/build/*/.keep
 crt0.s
 scrt0.s
+# the start-up sources of the libc of WEGA 3.1 are sources, not made (increment 205)
+!/lib/libc/nonseg/csu/crt0.s
+!/lib/libc/seg/csu/scrt0.s
 /cas/old/*
 !/cas/old/.keep
+/cas/oldy/*
+!/cas/oldy/.keep
+/cas/oldvw/*
+!/cas/oldvw/.keep
 /sld/sldo
 /lib/*.a
 /lib/*.d/
 /lib/oldslibc/tmp/*
 !/lib/oldslibc/tmp/.keep
 /lib/oldslibc/errlst/0_2.s
+# vw (increment 205): the shipped tools of WEGA 3.1 built in old/
+/cas/build/*
+!/cas/build/.keep
+/cc/cpp/cpp
+/cc/cpp/cpy.c
+/cc/cpp/build/
+/cc/gopt/gopt
+/ld/ld
+/sld/sld

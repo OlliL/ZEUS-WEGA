@@ -28,7 +28,7 @@ EXTERNAL
   optverb BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Main.s8k.p%T1.1 11/05/81 11:41:08 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Main.s8k.p%T1.1 11/05/81 11:41:08 - Zilog, Inc.%00'
 
 GLOBAL
   passno WORD := 1

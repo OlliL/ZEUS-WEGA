@@ -504,9 +504,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 992,
+  "measured": "2026-12-25",
+  "reached": 978,
   "of": 1330,
+  "reason": "Functions of the shared SCCS modules (comobj.a) it never calls; fork that fails (B2b).",
   "functions": {
    "malloc": {
     "reached": "9/10"
@@ -515,10 +516,10 @@
     "reached": "138/141"
    },
    "unget": {
-    "reached": "115/118"
+    "reached": "107/118"
    },
    "edpfile": {
-    "reached": "114/115"
+    "reached": "108/115"
    },
    "chksid": {
     "reached": "20/24"
@@ -559,7 +560,6 @@
    "auxf": {
     "reached": "35/41"
    }
-  },
-  "reason": "Functions of the shared SCCS modules (comobj.a) it never calls; fork that fails (B2b)."
+  }
  }
 }

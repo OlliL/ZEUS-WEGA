@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]upost.c\t1.2  07/26/82 10:00:06 - 87wega3.2";
+static char sccsid[] = "@[$]upost.c\t1.2  07/26/82 10:00:06 - Zilog Inc";
 /*int	mbuf[1024];	/*INSTR*/
 int	psw =	1;
 int	initf =	1;

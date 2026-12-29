@@ -8,8 +8,15 @@
 # root; this script stops when they are missing). A copy on the case-sensitive work volume (host/tools/macvol.sh; copied with
 # ditto, which keeps the hard links, the set-user-id bits are set again) gets GETTY and INIT as hard links of getty and init.
 # It is made once and made again when the root of the checkout is newer.
+# wegaroot.sh zeus: the same for the root of ZEUS 3.21 (ZEUS_ROOT, tmp/zeus321_root; the same four names, increment 207).
 HERE=`cd "\`dirname "$0"\`" && pwd`
-W=${WEGA_ROOT:-${WEGA:-$HERE/../../tmp/wega31_root}}
+if [ "$1" = zeus ]; then
+	W=${ZEUS_ROOT:-$HERE/../../tmp/zeus321_root}
+	N=zeus321_root
+else
+	W=${WEGA_ROOT:-${WEGA:-$HERE/../../tmp/wega31_root}}
+	N=wega31_root
+fi
 if [ "`uname -s`" != Darwin ]; then
 	echo $W
 	exit 0
@@ -20,11 +27,12 @@ if [ -e $W/etc/getty ] && [ -e $W/etc/GETTY ] && [ -e $W/etc/init ] && [ -e $W/e
 	exit 0
 fi
 if [ ! -f $W/etc/getty ] || [ ! -f $W/etc/init ]; then
+	[ $N = wega31_root ] || { echo "wegaroot: etc/getty or etc/init is missing in $W (a checkout on a case-insensitive file system keeps one of getty/GETTY, init/INIT): restore them from the tape of ZEUS" >&2; exit 1; }
 	echo "wegaroot: etc/getty or etc/init is missing in $W: restore them once from the floppy w31root4 (python3 host/tools/wegafs.py extract tmp/wega31_disks/w31root4.raw DIR; copy DIR/getty and DIR/init to $W/etc)" >&2
 	exit 1
 fi
 VOL=`sh $HERE/macvol.sh` || { echo "wegaroot: cannot prepare the work volume" >&2; exit 1; }
-D=$VOL/wega31_root
+D=$VOL/$N
 if [ -f $D/.complete ] && [ -z "`find $W -newer $D/.complete 2>/dev/null | head -1`" ]; then
 	echo $D
 	exit 0

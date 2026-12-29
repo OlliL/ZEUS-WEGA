@@ -29,8 +29,8 @@ split, link) read `host/HOWTO_reconstruct.md` first. This file holds the facts.
   (`binutils`): their source is in the same directory, they behave like the
   WEGA originals and replace the emulator calls later. Check scripts and
   `Makefile` targets: `make -C host check` (cc, ar, binutils, cas, popt,
-  libc, oldcc). `make -C host checkall` builds `src` with the original
-  tools under the emulator (`host/tools/wbin.sh`), installs it into an empty root
+  libc, oldcc). `make -C host checkall` builds `src` with the
+  tools of the repository alone (`host/tools/selfbuild.sh`, increment 265), installs it into an empty root
   and compares every file with the original (`cas` differs, see "cas: decompilation").
 - `contrib/wega/...` third-party and own extras, unchanged.
 
@@ -130,6 +130,9 @@ carries its revision string (e.g. `_breakwstr`).
 
 The kernel assembler sources (mch.s, event.s, fpe.s, ...) are PLZ/ASM
 (`as`), not cas syntax. They are still a ground truth for encodings.
+Those of ZEUS are cas, but for fpe.o. `as` writes the symbols in the order of its hash table (`src/common/cmd/plz/asm/symtab.p`: 2039
+places, the next one 47 further; the permanent names first, then every name in the order it is first met, labels and constants too): the
+order of an original tells which name came before which, and how many names are missing (`src/zeus/uts/fpe/zall.s`).
 
 ## Compiler pipeline (cc(1), scc(1))
 
@@ -510,6 +513,12 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   (`old/lib/oldslibc`, `slibc-v9.a`; README.md there).
 - Sources of the cut use the names of `host/tools/link_libc_seg.py` (module starts by module name, others `f<addr>`).
 
+## cparse of 3.21: the alignment of the .bss (issue #755)
+
+`bsscode` of cparse and scparse 3.21 counts one byte too many for every static `char` without a value: the next `int`, `long` or pointer behind a `char` (or an odd array of it) can stand
+at an odd address and overlaps the variable in front of it. WEGA 3.1 and the older versions do not. The sources of this tree that the shipped build hits have a filler `align[2]` under
+SHIPPED (csh/sh.set.c, make/files.c, queuer/xq.c, libPW/username.c, libz8000/disasm.c); symptom: a value that changes although nobody sets it, `.even` missing in front of a word of `cc -S`.
+
 ## codgen / scodgen (`/lib/codgen`, `/lib/scodgen`): reconstruction status
 
 Second pass of a Portable C Compiler (PCC) derivation: `cparse` (pass 1) writes three files, `codgen` reads them and prints cas source.
@@ -765,7 +774,7 @@ directory renames it (mv dir1 dir2); the guest /tmp of `Z8K_TMPDIR` is a mount
 whose `..` is ROOT, so that /bin/pwd finds /tmp/NAME (without it pwd walks the
 host tree with 14-character names and 16-bit inodes and prints a wrong path).
 
-Results (all byte-identical to the objects shipped with WEGA, see
+Results (measured with WEGA 3.1; all byte-identical to the objects shipped with it, see
 `z8k-emu/selftest.sh`, `make check-oracle`):
 
 - `scc -O -c` reproduces kernel LIB2 members lp, bio, mem, partab, sys, md, ud,
@@ -1606,6 +1615,19 @@ Consequence: not a cause of the length, nlist, swap, malloc differences.
   `extsb r6; ld r7,r6`, `if ((c = *str++) < '0' || c > '9')` keeps c in rl3, `_align` falls into the
   swap after the first branch, float tail jumps to the shared `len = r2` store).
 
+## The tool chain of WEGA 3.1 as an old version (vw, increment 205)
+
+Before ZEUS 3.21 takes `src/common/cmd/cc` and `src/common/lib/libc`, the shipped compiler and libc of WEGA 3.1 are versions of
+`old/` (`old/OLDCC.md`, "vw"): ccvw and sccvw run cpp, cparse, scparse, codgen, scodgen, popt, spopt, cas, ld, sld and libc.a,
+slibc.a of `/lib/vw` (gopt and crt0 of the system: ZEUS changes only the strings of gopt). `old/lib/libc` is the libc of WEGA 3.1
+(libc-v21.a, slibc-v14.a, byte-identical; libc-v22.a is the libc of the system with the gets of 05/84, `old/lib/oldlibc84`), the base of every libc-vN.a and slibc-vN.a; `old/head/wega31` holds only the stdio.h of WEGA 3.1
+(_NFILE 20: libc-v21, slibc-v14, oldlibc data 0_1, oldlibPW fdfopen); every compile of src/ and old/ takes the headers of the tree by -I (`INC`,
+increment 210), never /usr/include of the system that builds. `src/common` builds with ccvw, sccvw, casvw, ldvw, sldvw (OLDROOT/bin) and libc-v21, slibc-v14; `src/wega` and make shipped
+with the tools of the system; the other old versions take the parts of the system (one goes to vw when they change its output).
+make lib of `src` runs: old `make libc` (libc-v21, oldlibc, oldslibc), old `make vw`, common/lib (casvw), old `make librest` (oldlibPW
+and oldscreen take of common/lib). Measured 2026-12-22: the ten parts and the two libraries byte-identical with WEGA 3.1; checkall
+ALL OK with src/common on vw.
+
 ## oldlibc: libc versions and assembler sources of objects made by the old cc
 
 Objects that an older cc revision produced cannot be rebuilt from C with the shipped cc. For those
@@ -1677,8 +1699,8 @@ No cpp symbol of scc tells it from cc except `NULL` (`0L` in scc). What differs:
 
 Programs were linked from real libraries: with `ar` archives of the members, `ld` gives the original bytes (`make` in `src/`, `checkall`). Programs whose module versions and order do not conflict share a library. `old/lib/oldlibc/Makefile` builds them:
 
-Which program takes which library and which version of each member: `host/LIBC_MEMBERS.md` (generated by
-`host/recon/libc.py table`). Why a library has its members and their order (the program that forced a member or a place,
+Which program takes which library and which version of each member, per system: `host/LIBC_MEMBERS.md`, `host/LIBC_MEMBERS_ZEUS.md` (generated by
+`host/recon/libc.py table` from the build log). Why a library has its members and their order (the program that forced a member or a place,
 the users measured unchanged, the conflicts, the owner's decisions with their dates): the comment at the head of
 `old/lib/oldlibc/Makefile`, kept current there (2026-12-05; the table that stood here repeated both).
 
@@ -1759,6 +1781,11 @@ for the decompilation (`src/common/cmd/cas/`, then `host/cas`); ranges are text 
 two passes with an ifile as well, but hand written scanner/parser, other messages and tables); the module
 names `ifile`, `ofile`, `expr`, `symbols`, `table1`, `table2` coincide, so a relation is possible.
 Plexus is read only where a place in the binary is unclear.
+
+**ZEUS 3.21** (07/31/84, gen.c 09/17/84; `src/common/cmd/cas` since 2026-12-23, byte-identical; the text below describes the cas of WEGA 3.1, whose
+source is in `old/cas`): same modules and tables; the operator `^C` is token 1, all others one higher, its node 0x2D; the unused head of the
+symbol table segments has 0x36 bytes (0x30); genl clears the reserved bits of a relocated address and sets bit 31 of a segmented one; the
+addresses of the functions are in `compare/cas/findings.json`.
 
 **File.** E611 (segmented, separate I&D), `-e` entry `04000000`, flags STRIP|7FSTK. Segments: 4 code
 (46848 bytes), 5 data (38360) + bss (12328), 7, 8, 9 each 1280 bytes data. Code from `scrt0` (0x0..0x41), the
@@ -1883,9 +1910,8 @@ intermediate files: the small functions of `ifile` (0x42-0x1d0) write single byt
 
 ## cas: decompilation (src/common/cmd/cas)
 
-Method and tools: `compare/cas/check.sh` (compile a module with the original `scc` under the oracle, compare
-with the range of `/bin/cas` by `tools/cmpmod.py`), `MODULES` (ranges and state), `ADDRESSES` (names against
-addresses), `DATA` (data ranges), `findings.json`/`FINDINGS.md` (the state per function, `host/recon/findings.py cas`), the corpus
+Method and tools (WEGA 3.1; `compare/cas`): `MODULES` (ranges of the text), `ADDRESSES` (names against
+addresses), `DATA` (data ranges); for ZEUS 3.21 `findings.json`/`FINDINGS.md` (the state per function, `host/recon/findings.py cas`), the corpus
 (`host/tools/corpus.sh cas`: the `cc -S -O` and `scc -S -O` output of every C source, assembled by both). The work goes in link order; the
 aim is the same code and then the same behaviour of the complete program (tested against the original, see "Test of the complete cas"
 below: the code comparison alone is not enough); byte identity is not expected.
@@ -2232,7 +2258,7 @@ empty). What the last steps were: jpr by two switches of the vc spopt (`OLD_D50`
 by the way its members were made: the cut members `old/lib/oldslibc/NAME/0_2.s` are assembled by the shipped `cas` (the libc of
 /bin/cas has bit 31 of its address constants clear, the modules of cas itself have it set), `errlst` is compiled by sccvc (both
 pointer tables in front of the strings), and the commons `_rc` (printf) and `__pfile` (doprnt) get their addresses in the order
-of the symbols of printf.o (`.comm 2,_rc` first). The way to jpr: `old/OLDCC_LOG.md` ("cas jpr"), the scripts in `host/recon/poptveto/README.md`.
+of the symbols of printf.o (`.comm 2,_rc` first). The way to jpr: `old/OLDCC_LOG.md` ("cas jpr"; the scripts of host/recon/poptveto went away in increment 210, in git).
 
 ## cas on the host (`host/cas`)
 
@@ -2281,7 +2307,8 @@ shipped `libc.a` and `slibc.a`. All identical.
   the magic `FF 65` are packed by hand; widths of the Z8000 are kept where visible (uid/gid are
   signed chars, dates 32 bit).
 - `tv` prints with the WEGA `ctime`, not with the host's: `host/tools/lib/wctime.c` is a port of
-  `src/common/lib/libc/common/gen/ctime.c`. Without `TZ` the time zone is EST5EDT with the US rule of that time
+  the `ctime.c` of WEGA 3.1 (`src/common/lib/libc/common/gen/ctime.c`, which without `TZ` asks the kernel since
+  2026-12-23: WEGA -60 minutes with summer time). In `tv`, without `TZ` the time zone is EST5EDT with the US rule of that time
   (last Sunday in April to last Sunday in October, special days in 1974/75); `TZ` has the form
   `ESTn` or `ESTnEDT` (e.g. `MET-1MEST`), the same as on WEGA. Verified with `-e TZ=...` in the oracle.
 - Temporary files: `mkstemp` instead of `mktemp`; the `l` option keeps them in the current directory.
@@ -2348,6 +2375,16 @@ compares output, exit code and every file afterwards: all identical.
 - `dumpblock()` (debug dump of the header block, `dflag >= 2`) prints each byte as `%02x`, then
   `"%c"` for printable characters or three blanks, and at the end `Checksummme: gelesen = %o berechnet = %o`.
 
+## The tape controller of the System 8000 (firmware 34-0607-01a, 34-0608-01a; disassembled 2026-12-25)
+
+The ROMs of the cartridge controller (TCC, a Z80); the addresses are those of the firmware. What the emulator takes from it stands in `host/z8k-emu/drv_tape.c`.
+
+- LOAD with a tape already loaded (093a..0944) is refused and does not move the tape; the driver (`ct.c`, ctint) ignores the refusal: so `/dev/nrct0` keeps its place from one
+  open to the next. The model of MAME (`s8k_tcc.cpp`) rewinds at every LOAD and loses the place.
+- A search over a blank tape ends with BLKTAP (072c), not with the logical end of the tape.
+- BFILE does not look at the first block it passes; the start of the tape, reached after at least one block, counts as a file mark (06d4..06e6). restor
+  lives by it: CTIOFR 1 in the first file goes to its start.
+
 ## popt (C optimizer, /lib/popt)
 
 Source: `src/common/cmd/cc/popt/` (K&R, modules z20.c, z21.c, z22.c, z23.c, as in the original; z20 tables, z21 input/output and jump
@@ -2364,6 +2401,12 @@ Reproduced quirks: singop reads address 0 when a node has no operand text; conlo
 counters ndirect, nbrbr; movedat clears nothing; fixldm uses strrchr. See the issues labelled `prog:popt`.
 
 ## cc (compiler driver, /bin/cc)
+
+Since increment 210 (2026-12-22) `src/common/cmd/cc/cc.c` is the driver of ZEUS 3.21 (Zilog's `driver.c` 1.4, 8/31/84),
+byte-identical by ccvw with libc-v15: one program, `/bin/scc` is a copy of `/bin/cc`; `seg()` sets the segmented passes when the
+name ends in scc (`strrchr(argv[0], 's')`) or at `-Z`. New against WEGA's: `-g`, `-W`, `-Tv`, `fas` with `libfpc.a` and `libfp.a`
+in place of `fpf`, the letters of `-a`. `host/cc/cc.c` follows it (scc a copy of cc). What stands below about two programs,
+`-DSCC`, `fpf`, sizes and the libc is that of WEGA 3.1 (tag v3.1-wega).
 
 `host/cc/cc.c` is a decompilation of the WEGA `/bin/cc` driver (14208 bytes, E707
 combined I/D; own code 0x2a-0x15f0, libc from 0x15f2).  It is a portable K&R
@@ -2508,7 +2551,8 @@ What differs from the original source besides the K&R to ANSI conversion (each i
 - The symbol file (`x.S`) is decoded field by field, big endian (`rd16`, `rd32`, `symdecode`; the host `struct sym` has another size); the nodes are separate fields, `bn.label` is `long`.
 - `setbuf(dfile, malloc(0x200))`: glibc writes `BUFSIZ` bytes into it; `setvbuf(..., 0x200)`. A bump allocator on one arena replaces the break (`allocinit`, `alloc`, `inarena`: words of `sname` that hold numbers are not read as symbols).
 - `opclass[]`, `dope[]`, `opptr[]` have 129 entries (`setrew` runs to `op 128`); `rweight[16]` (the original has 8 entries and reads past them for the registers 8..15; defined values here, the value is used only for the classes 2 and 3).
-- Reads through a null `sname` (the original reads address 0, a zero word): `fixname` returns for a `NAME` without symbol (a label); `zzzcode` tests `op == NAME` before `sname->sclass`; `mkoreg` (SEG) and `oreg2` test the symbol of an `ICON` before `nameoff` and `sclass`; `mapnm(NULL)`.
+- Reads through a null `sname` (the original reads address 0, a zero word): `fixname` returns for a `NAME` without symbol (a label); `zzzcode` tests `op == NAME` before `sname->sclass`; `mkoreg` (SEG) and `oreg2` test the symbol of an `ICON` before `nameoff` and `sclass`; `mapnm(NULL)`; `oregfix` returns for a `NAME` at a constant address (`((int *)0x8000)[1] ^= 1`, issue #149).
+- `foldadd` adds in 16 bits (`short x`, the int of the original): `((struct s *)0x8000)->b` is `-32766`. The name of `-E` may have 1021 characters (47 in the original).
 - `prolog()` is called with three arguments by the original (`w`, `tot` are stack leftovers); the STREF/UAND rewrite in `mapregs` (`lcl3.c`) copies `left` and `right` as well (the original's `lval`/`rval` overlay them).
 - `oregput` (SEG): the bar test is `(lval & 0xFFFF) <= 0xFF` for `symtab0`, `((lval + maxoff) & 0xFFFF) <= 0xFF` for `fpsym1` (`maxoff`, not `frame0`; found with a memory dump of the emulator).
 - `clocal` returns `p` where the original has `return;` without value; `cerror` and `dexit` are `noreturn`; the format strings of `printf(cnames[i])` and the like go through `fputs`; the old `printf` ignores the precision of an integer (`%0.2x`), so the messages use `%x`.
@@ -2516,16 +2560,18 @@ What differs from the original source besides the K&R to ANSI conversion (each i
 ### cparse host version (`host/cc/cparse`, ANSI C)
 
 Taken over anew from `src/common/cmd/cc/cparse` (same files; `scparse` is the same source with `-DSEG`; `cgram1.y` for `bison -y`, K&R definitions converted by `host/tools/kr2ansi.py`, prototypes in `cpproto.h`). Corpus (`compare/cparse`, `compare/scparse`): 287 of 287 inputs identical for each (cpp output of every C source of the tree, the `.I`, `.D` and `.S` file compared), also built with `-fsanitize=address,undefined`; `-Wall -Wextra` fgets. The rules it needed are in `HANDOFF_wega_disasm.md` ("Front end of the compiler"); the places where the original reads outside its data are in the quirks table.
+Since increment 210 (2026-12-22) it follows ZEUS 3.21's cparse, a segmented program: the heap model `zalloc.c` has the slibc's sizes
+(words of 4 bytes, blocks of 2048; `struct symtab` 26, `struct fcon` 14 bytes). `rval` (int) and `rsym` (the symbol of a NAME) share
+one place as in the original: `rval` is the high word of the pointer there, 0 when there is no symbol; the host aligns `rval` to 8 so
+that it lies on `rsym` and `right`. Corpora against ZEUS: 1136 of 1136 for both; of these 20 where the original dies and the host gives
+a message (issue #154, and no `-E`). The tag number of a structure that is never defined is undefined in the original and not compared.
+- `cprint` writes an address constant in 16 bits (`.addr -32768+6`); `prtree` writes 2 for a `NAME` without symbol (`*(int *)0x4002`, issue #705: the messages of ZEUS 3.21 follow); the name of `-E` may have 1021 characters (47 in the original).
 
 
-- The release without the originals (2026-12-22, `host/release/release.sh`): every tool is a C99 tool of `host/` but the old
-  compilers, which run under the emulator in a root made from `src` (`build/wega/boot`). That root needs the headers, the
-  libraries, `yaccpar`, and the programs the old drivers start: `/lib/cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`,
-  `spopt`, `/lib/gopt`, `/bin/cas`, `/bin/ld`, `/bin/sld` and `/bin/mv` (old/cc/cc.c moves the files of gopt and fpf with it).
-  Those of `make shipped` (cc, -DSHIPPED) are not enough: with them `/bin/sld` and `/usr/bin/nroff` differ (nroff in 4 bytes, the
-  offsets of a frame; the shipped gopt and cas behave as the originals only where these do not read what their frame holds),
-  so the pre-stage makes them twice: first by make shipped, then by the old compilers that the first half makes possible, as
-  the release does; with the second ones the release is byte-identical.
+- The build without the originals (2026-12-26, increment 265, `host/tools/selfbuild.sh`; checkall and the release): every tool is a C99 tool of `host/` but the old compilers, which run under the
+  emulator. The root they and the tools read (DIR/boot) is made from `src` by the C99 tools: the headers, the libraries of `make shipinstall`, `yaccpar`, `/bin/mv` (the old drivers), `/bin/cat`
+  (adventure copies its texts with it), `suftab`, `term/` and `font/` of nroff and troff (read when the macros are packed). No pass, cas or ld of the system is in it: the old drivers have those of `/lib/vw`.
+- The cpp of 3.21 tells names apart up to 64 characters, that of WEGA 3.1 up to 8: a macro spelled otherwise behind the 8th character (CPU_KERNEL for CPU_KERNAL, timex.c) passes only with 3.1.
 
 ## sld: how far the reconstruction is
 
@@ -2645,6 +2691,8 @@ Language Zilog) is a family: PLZ/ASM (the assembler `as`) and PLZ/SYS (`plzsys`,
 - **The C parts and the libc of the Zilog programs** (2026-12-13): the moves `ld r7,r7` come from the compiler of
   Zilog, rebuilt as ccv0z (v0 and OLD_D2Z, old/OLDCC.md). plz and uimage (1981) link libc-v19.a (length `i<=256`),
   /bin/as (05/82) libc-v20.a (length `i<=512`, execve). All three are byte-identical.
+- The libc of the games of ZEUS 3.21 (/usr/games, 2026-12-24): wump and arithmetic (08/81) and adventure (no date) libc-v25.a (the start-up is a member), fortune (02/82) and quiz
+  (05/82) libc-v24.a (no __callex, brk behind read), craps, backgammon, hangman (07/82) libc-v1.a. vhm (07/82) fits libc-v1.a too.
 - **u8as of the cross package** (tmp/wega_cross: w30crs13, /z/bin/u8as and /z/u8asm/u8as2, u8as2d, u8asz2, u8asz2d):
   the U881 assembler, built from the sources of /bin/as (the same scheme: resident part, overlay of pass 1, pass 2 as
   code file and data file, E705); not stripped, so its symbols name the modules (s.plzio, dsasov, e.cmdlin, e.p2main,

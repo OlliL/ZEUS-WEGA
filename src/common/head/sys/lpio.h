@@ -1,4 +1,4 @@
-/* lpio.h */
+/* @[$]lpio.h	4.1  06/11/84 12:31:03 - Zilog Inc */
 
 /*
  *	This is the structure of the arguments to the lpr ioctl program

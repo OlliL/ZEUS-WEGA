@@ -1,0 +1,91 @@
+%s/../newpage
+#print
+Gibt es einen Unterschied zwischen den Kommandos
+   grep 'das' man[12]
+und
+   cat man[12] >temp
+   grep 'das' <temp
+Antworten Sie mit 'yes' oder 'no'.
+
+Wenn Sie erst einmal probieren moechten, so stehen Ihnen
+in Ihrem Verzeichnis zwei Files mit den Namen man1 und
+man2 zur Verfuegung.
+#create man1
+news(1)                       July 10, 1986                        news(1)
+
+NAME
+     news - Drucken von Systemneuigkeiten
+
+SYNOPSIS
+     news [-r] [-p] [-q] [cutoff time]
+
+DESCRIPTION
+     News druckt  alle  nach der  cutoff  time  entstandenen  Neuigkeiten.
+     Standard  fuer  die  cutoff  time  ist  der  Zeitpunkt  des   letzten
+     Anschauens von Neuigkeiten.
+
+          news epoch
+
+     druckt alle Neuigkeiten.  Die Options sind:
+
+     -r   Neuigkeiten werden in der Reihenfolge first-in/first-out anstatt
+          last-in/first-out (Standard) angezeigt
+
+     -p   Neuigkeiten werden lediglich angezeigt, keine Fragen gestellt
+
+     -q   Abbruch des Kommandos  news bei  Auftreten einer  Unterbrechung.
+          Normalerweise stoppt  eine Unterbrechung  lediglich die  Ausgabe
+          der aktuellen Neuigkeit
+
+     Das Argument cutoff time kann auf verschiedene Art und Weise  kodiert
+     werden, so als  '4/27', 'yesterday at 3:00 P.M.', 'Sunday',  'January
+     15', etc.
+
+     Das  mail(1)-Programm  wird  zur  Anzeige  einzelner  Neuigkeiten  zu
+     beliebigem Zeitpunkt genutzt.
+
+     Wenn das 'cutoff-File'  "$HOME/.../topics" existiert  und nicht  leer
+     ist, dann  wird dieses  File nach  'topic-Namen' und  'cutoff-Zeiten'
+     durchsucht; neue  Eintraege  fuer jedes  topic  (Thema)  werden  dann
+     gemeinsam mit  den regulaeren  Neuigkeiten  angezeigt.  Das  Kommando
+     topic(1) kann  zum  Anzeigen einer  Liste  aktueller  Themen  genutzt
+     werden.
+
+FILES
+     /usr/spool/mail/news     mailbox fuer Systemneuigkeiten
+     $HOME/.../news           Zeitpunkt   des   letzten   Anschauens   von
+                              Systemneuigkeiten
+     $HOME/.../topics         Namen von Themen und Zeitpunkte des  letzten
+                              Anschauens
+
+SEE ALSO
+     mail(1), topic(1), timec(2)
+
+BUGS
+     Das Argument cutoff time  fuer news wird  ignoriert, wenn mit  Themen
+     gearbeitet wird.
+#create man2
+touch(1)                      June 30, 1986                       touch(1)
+
+NAME
+     touch - Aktualisieren des Datums der letzten Modifikation eines Files
+
+SYNOPSIS
+     touch [-c] file ...
+
+DESCRIPTION
+     Touch versucht, das Datum  der letzten Modifikation  fuer jedes  File
+     file zu setzen. Das  geschieht durch Lesen  eines Zeichens des  Files
+     und Zurueckschreiben dieses Zeichens.
+
+     Wenn  file  nicht  existiert,  wird      versucht,  dieses  File   zu
+     erzeugen, falls nicht das Flag -c angegeben ist.
+
+
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+4.1c 10

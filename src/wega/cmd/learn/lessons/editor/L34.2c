@@ -1,0 +1,15 @@
+%s/../newpage
+#print
+Passt das Muster
+   D[abc]
+auf das Wort 'Da'?
+Antworten Sie mit "answer ja" oder "answer nein".
+#copyin
+#user
+#uncopyin
+#match ja
+#fail
+Diesmal war nicht die Negation angegeben!
+#log
+#next
+34.2d 5

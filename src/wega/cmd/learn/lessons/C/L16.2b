@@ -1,0 +1,54 @@
+#print
+
+
+
+
+Lektion 16.2b
+Schreiben Sie ein Programm, das alle Zeilen ausdruckt, die den Buchstaben
+'p' enthalten. Dazu steht Ihnen das file 'waffel' bereit.
+(Wenn Sie wollen, koennen Sie die Funktion getline verwenden ).
+(Dann muessten Sie allerdings mit "cc name.c getline.o" uebersetzen.)
+Uebersetzen und testen Sie (wenn Sie wollen - mit "a.out <waffel") , beenden Sie mit ready.
+#once #create Ref
+pppppppppppppppppppppppppppppppppppp
+du Pflaume!
+Kopf hoch, es wird schon noch werden.
+#create waffel
+Elefant
+Hirsch
+Dackel
+pppppppppppppppppppppppppppppppppppp
+Garten
+du Pflaume!
+Kopf hoch, es wird schon noch werden.
+#
+cp %s/getline.o .
+#user
+a.out <waffel >xxx
+#cmp Ref xxx
+#succeed
+
+  so findet man z.B. die Zeilen mit 'p' :
+
+ #include <stdio.h>
+
+main()
+{
+      char zeile[500];
+      int k;
+
+      while (getline(zeile, 500) > 0)
+             for (k = 0; zeile[k] != '\0'; k++)
+                if (zeile[k] == 'p' || zeile[k] == 'P') {
+                   printf("%s", zeile);
+                   break;
+                }
+}
+#fail
+
+Haben Sie auch an die Grossbuchstaben gedacht?
+
+#log
+#next
+16.2c 5
+17.1a 10

@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Sie koennen natuerlich jede beliebige Zeilennummer als Adresse
+im "p"-Kommando angeben. Geben Sie in analoger Form zur
+vorherigen Lektion die Zeilen 2 bis 5 des Beispielfiles aus.
+Anschliessend geben Sie w, q und ready ein.
+#create Ref
+Champignons
+Blumenkohl
+Erbsen
+Karotten
+78
+#create file
+Brokkoli
+Champignons
+Blumenkohl
+Erbsen
+Karotten
+Paprika
+Bohnen
+Gurken
+Rettich
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -5 .ocopy >X1
+#cmp X1 Ref
+#log
+#next
+9.3c 3
+9.2d 7

@@ -1,0 +1,35 @@
+#print
+
+
+
+Lektion 9.1a (lesen Sie dazu Kap. 1.6 - 1.9)
+Schreiben Sie ein Programm, das folgendes aus der Eingabe entfernt:
+blanks, die sich am Zeilenende befinden, Zeilen, die ausschliess-
+lich aus blanks bestehen  und alle tabs.
+Um sich die Arbeit zu erleichtern, koennen Sie die Funktion getline.c 
+verwenden. Sie koennen Ihr Programm mittels eines eigenen files testen mit
+"a.out <file" .
+Wenn Sie Ihre Bemuehungen beendet haben --> ready.
+#once #create Ref
+   Dieses file enthaelt   
+einige blanks vorn  sowie hinten 
+nebst tabs	
+
+
+   
+und ganz leeren 	Zeilen.
+#once #create Ref1
+   Dieses file enthaelt
+einige blanks vorn  sowie hinten
+nebst tabs
+und ganz leeren Zeilen.
+#
+cp %s/getline.c .
+#user
+a.out <Ref >hase
+#cmp hase Ref1
+#succeed
+ Pardon - diesmal habe ich keine Antwort fuer Sie.
+#log
+#next
+9.2a 10

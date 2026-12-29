@@ -86,7 +86,8 @@ stdin: in
 host: cat old fresh
 expect: output contains 'exists; overwrite it (y/n)?'
 
-== overwrite-yes
+== overwrite
+# src: y: the old menu is written over. The name of the case is the directory: UNIX keeps 14 characters, pwd gives no more
 -- old
 old content
 -- in

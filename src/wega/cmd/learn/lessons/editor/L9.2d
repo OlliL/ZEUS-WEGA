@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+Der "." als Adresse der aktuellen Zeile kann auch bei der Angabe
+mehrerer Adressen, sowohl in der ersten als auch in der zweiten
+Position (oder in beiden), als Bezug auf die aktuelle Zeile
+benutzt werden. Zum Beispiel koennten Sie sich die Zeilen
+von der aktuellen bis zur 6-ten Zeile durch das Kommando
+   .,6p
+anzeigen lassen. Analoges gilt fuer jede beliebige andere Zeile.
+Ich versetze Sie jetzt wieder in die Editor-Umgebung, wobei ich
+die aktuelle Zeile in der Mitte eines kurzen Files positioniere.
+Geben Sie die Zeilen von der aktuellen bis zur fuenften Zeile aus.
+Dann geben Sie wieder w, q und ready ein.
+#create Ref
+  2. WEGA
+  4. software
+  5. manuals
+103
+#create file
+  2. WEGA
+  3. hardware
+  4. software
+  5. manuals
+Diese Zeile sollten Sie nicht mit ausgeben.
+#copyout
+#pipe
+ed file
+1t2
+#user
+#unpipe
+#uncopyout
+tail -4 .ocopy >X1
+#cmp X1 Ref
+#log
+#next
+9.2e 5

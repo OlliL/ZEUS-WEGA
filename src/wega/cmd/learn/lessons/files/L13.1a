@@ -1,0 +1,19 @@
+%s/../newpage
+#print
+Es folgt nun ein kurzer Ueberblick ueber die Dinge,
+die Sie im Kurs 'files' gelernt haben.
+Beantworten Sie zuerst folgende Frage:
+Wieviele Files sind in Ihrem aktuellen Verzeichnis ent-
+halten? Geben Sie 'answer N' ein, wobei 'N' die Anzahl der
+gefundenen Files ist.
+#create X1
+#create X2
+#copyin
+#user
+#uncopyin
+ls | %s/../lcount >X1
+tail -1 .copy >X2
+#cmp X1 X2
+#log
+#next
+13.1b 5

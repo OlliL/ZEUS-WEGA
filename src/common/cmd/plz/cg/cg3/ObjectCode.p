@@ -23,7 +23,7 @@ EXTERNAL
   opcount ARRAY [46 BYTE]
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]ObjectCode.p%T1.1 11/05/81 12:43:39 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]ObjectCode.p%T1.1 11/05/81 12:43:39 - Zilog, Inc.%00'
 
 GLOBAL
   words ARRAY [21 WORD]  ! the words of code not written yet !

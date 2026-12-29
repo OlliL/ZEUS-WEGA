@@ -1,10 +1,14 @@
 # oldlibc/pow10: the modules of the libraries, made by ../Makefile (target objs)
+SHELL = /bin/sh
 
-CAS = cas
+CAS = casvw
 
-objs: 0_1.o
+objs: 0_1.o 0_2.o
 
 0_1.o: 0_1.s
 	$(CAS) -u -o 0_1.o 0_1.s
+
+0_2.o: 0_2.s
+	$(CAS) -u -o 0_2.o 0_2.s
 
 .PHONY: objs

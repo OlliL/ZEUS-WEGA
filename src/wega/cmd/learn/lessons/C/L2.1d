@@ -1,0 +1,20 @@
+#print
+
+
+
+Lektion 2.1d (- zu Kap. 1.2)
+Achtung, Reaktionstest!
+Wird bei dem folgenden Befehl "3.1" ausgegeben?
+                      printf("%%3.1f", 3.141592654);
+Antworten Sie mit "yes" oder "no"!
+#copyin
+#user
+#uncopyin
+#match no
+#succeed
+Das war ja auch nicht so schwer!
+#fail
+Sehen Sie noch einmal genau hin, es steht %% da.
+#log
+#next
+2.1e 10

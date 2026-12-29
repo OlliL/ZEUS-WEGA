@@ -464,8 +464,10 @@ step: /usr/bin/nq -q fifo -p rush /usr/spool/queuer/in/f
 step: /usr/bin/nq -q fifo -p deferred /usr/spool/queuer/in/g
 step: /usr/bin/xq
 step: /usr/bin/xq -q size:1 -Ud
+host: i=0; while [ `ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -c "^R"` -gt 7 ] && [ $i -lt 600 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until the five of size are printed, also under load
 step: /usr/bin/xq
 step: /usr/bin/xq -q fifo:1 -Ud
+host: i=0; while [ `ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -c "^R"` -gt 1 ] && [ $i -lt 600 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until only the deferred one of size is left
 step: /usr/bin/xq
 step: dqueuer -k
 step: /bin/cat /usr/spool/queuer/out
@@ -749,9 +751,11 @@ step: cp be /usr/lib/be
 host: rm -f be be.o
 step: dqueuer
 step: /usr/bin/nq /usr/spool/queuer/in/f
+host: i=0; while ! grep -q "device offline" "$Z8K_OVERLAY/usr/spool/queuer/logfile" 2>/dev/null && [ $i -lt 600 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until the second try is over, also under load
 step: /usr/bin/xq
 host: mkdir "$Z8K_OVERLAY/usr/spool/queuer/no"; > "$Z8K_OVERLAY/usr/spool/queuer/no/out"
 step: /usr/bin/nq /usr/spool/queuer/in/g
+host: i=0; while ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -q "^R" && [ $i -lt 600 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until all is printed
 step: /usr/bin/xq
 step: /bin/cat /usr/spool/queuer/no/out
 step: dqueuer -k
@@ -980,6 +984,7 @@ host: printf '\043\303\106\144\000\002' | dd of="$Z8K_OVERLAY/usr/spool/queuer/s
 step: /usr/bin/nq /usr/spool/queuer/in/f
 step: /usr/bin/xq
 step: /usr/bin/xq -q lpr:1 -Ud
+host: i=0; while ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -q "^R" && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until all is printed
 step: /usr/bin/xq
 step: dqueuer -k
 step: /bin/cat /usr/spool/queuer/out
@@ -1090,6 +1095,7 @@ step: /usr/bin/nq /usr/spool/queuer/in/g
 host: cd "$Z8K_OVERLAY/usr/spool/queuer/requestdir"; set R*; printf '\000\005\043\303\106\144' | dd of=$1 bs=1 seek=314 conv=notrunc 2>/dev/null; printf '\000\005' | dd of=$2 bs=1 seek=314 conv=notrunc 2>/dev/null
 step: /usr/bin/xq
 step: /usr/bin/xq -q lpr:1 -Ud
+host: i=0; while [ `ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -c "^R"` -gt 1 ] && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until the first is printed
 step: /usr/bin/xq
 step: dqueuer -k
 step: /bin/cat /usr/spool/queuer/out
@@ -1252,7 +1258,9 @@ host: printf 'Qlpr,R,N,S\nD1,R,/usr/spool/queuer/out,/usr/lib/be -neu\nQzwei,R,N
 step: dqueuer -r
 host: printf '\000\000' | dd of="$Z8K_OVERLAY/usr/spool/queuer/statusdir/zwei:1" bs=1 seek=18 conv=notrunc 2>/dev/null
 step: /usr/bin/xq -q lpr:1 -Ud
+host: i=0; while ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -q "^R" && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until all is printed
 step: /usr/bin/nq -q zwei /usr/spool/queuer/in/f
+host: i=0; while ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -q "^R" && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until all is printed
 step: /usr/bin/xq
 host: echo unsinn > "$Z8K_OVERLAY/usr/spool/queuer/config"
 step: dqueuer -r
@@ -1269,7 +1277,7 @@ step: /bin/cat /usr/spool/queuer/logfile
 expect: output contains 'error while parsing. Cannot continue'
 
 == signals
-# the signals to the daemon: EMT (7) looks for requests, USR1 (10) reads the configuration, TERM (15) ends it, the others end it without a word (the functions for them are never installed)
+# the signals to the daemon: EMT (7) looks for requests, USR1 (10) reads the configuration, TERM (15) ends it, the others are written to the log and end it (issue #305: not in WEGA 3.1)
 -- L/usr/spool/queuer/in/f
 eins
 zwei
@@ -1348,3 +1356,139 @@ step: /bin/rm -f /usr/spool/queuer/logfile
 step: dqueuer
 step: dqueuer -k
 step: /bin/cat /usr/spool/queuer/out
+
+== several-in-a-file
+# delreq: the requests of one request file are printed by their size: the link of the one before (or the start of the file) is set, the last one
+# takes the file away
+-- L/usr/spool/queuer/in/c
+ccccccccccc
+-- L/usr/spool/queuer/in/a
+a
+-- L/usr/spool/queuer/in/d
+ddddddddddddddddd
+-- L/usr/spool/queuer/in/b
+bbbbb
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq -nb /usr/spool/queuer/in/c /usr/spool/queuer/in/a /usr/spool/queuer/in/d /usr/spool/queuer/in/b
+step: /usr/bin/xq
+step: /usr/bin/xq -q lpr:1 -Ud
+host: i=0; while [ `ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -c "^R"` -gt 0 ] && [ $i -lt 600 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until all is printed, also under load
+step: /usr/bin/xq
+step: /bin/ls /usr/spool/queuer/requestdir
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== status-no-inode
+# queue, device (qparse.c): no i-node for the status file of a queue: a message in the log (when there is room for it), the daemon ends
+-- L/usr/spool/queuer/config
+# zwei
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qtext,R,N,S
+D1,D,/dev/tty6,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer/statusdir 99 0
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/ls /usr/spool/queuer/statusdir
+step: /bin/cat /usr/spool/queuer/logfile
+
+== status-no-inode-device
+# queue, device (qparse.c): no i-node for the status file of a device: a message in the log (when there is room for it), the daemon ends
+-- L/usr/spool/queuer/config
+# zwei
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qtext,R,N,S
+D1,D,/dev/tty6,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer/statusdir 99 1
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/ls /usr/spool/queuer/statusdir
+step: /bin/cat /usr/spool/queuer/logfile
+
+== status-no-room
+# queue, device (qparse.c): no room for the status file of a queue: a message in the log (when there is room for it), the daemon ends
+-- L/usr/spool/queuer/config
+# zwei
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qtext,R,N,S
+D1,D,/dev/tty6,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer/statusdir 0 9
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/ls /usr/spool/queuer/statusdir
+step: /bin/cat /usr/spool/queuer/logfile
+
+== acf-no-room
+# queue, device (qparse.c): no room for the active configuration file: a message in the log (when there is room for it), the daemon ends
+-- L/usr/spool/queuer/config
+# zwei
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qtext,R,N,S
+D1,D,/dev/tty6,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer 0 99
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/ls /usr/spool/queuer/statusdir
+step: /bin/cat /usr/spool/queuer/logfile

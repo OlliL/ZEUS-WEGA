@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+In vielen Faellen ist es wuenschenswert, wenn man sich nicht nur
+eine, sondern mehrere Zeilen auf einmal anzeigen lassen kann.
+Dazu kann man ein Kommando wie z. B.
+   1,3p
+benutzen, das die Zeilen 1, 2 und 3 ausgibt.
+Ich rufe fuer Sie den Editor fuer das bekannte File auf.
+Lassen Sie sich die Zeilen 2 bis 5 diese Files anzeigen.
+Anschliessend geben Sie w, q und ready ein.
+#create Ref
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Karl May
+109
+#create file
+Johann Wolfgang von Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Karl May
+Lewis Carroll
+Stanislaw Lem
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -5 .ocopy >X1
+#cmp X1 Ref
+#log
+#next
+10.1a 10
+9.2e 5

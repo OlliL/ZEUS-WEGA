@@ -1,5 +1,5 @@
 /*
- * exbss.c - the common data of ex in the order of /bin/ex (the name is a guess; as bss3.c of codgen). Linked first behind
+ * exbss.c - the common data of ex in the order of /bin/ex of ZEUS 3.21 (the name is a guess; as bss3.c of codgen). Linked first behind
  * crt0, it gives the order of the commons (the linker allocates them in the order of their first mention); no code, no data.
  * Each is declared by its size only (the headers of ex define their variables, an #include would give the order of the
  * headers); its declaration in the sources is the comment. Not referenced by any code, their places guessed by their
@@ -28,26 +28,25 @@ int	DO;	/* char *DO */
 int	EO;	/* bool EO */
 int	HO;	/* char *HO */
 int	io;	/* short io */
-int	ruptible;	/* bool ruptible */
 int	SO;	/* char *SO */
 char	tty[6];
 int	hitin2;	/* bool hitin2 */
 int	addr1;	/* line *addr1 */
 int	addr2;	/* line *addr2 */
+int	ruptible;	/* bool ruptible */
 int	vcatch;	/* bool vcatch */
 int	globp;	/* char *globp */
-int	nleft;	/* short nleft */
-int	intty;	/* bool intty */
 int	tline;	/* short tline */
 int	UP;	/* char *UP */
+int	intty;	/* bool intty */
 int	iblock2;	/* short iblock2 */
 int	XX;	/* bool XX */
 int	IP;	/* char *IP */
 char	names[54];	/* line names['z'-'a'+2] */
+int	nleft;	/* short nleft */
 int	fendcore;	/* line *fendcore */
 int	inglobal;	/* bool inglobal */
 int	shudclob;	/* bool shudclob */
-int	OCOLUMNS;	/* short OCOLUMNS */
 int	firstpat;	/* char *firstpat */
 int	die;	/* bool die */
 int	destcol;	/* short destcol */
@@ -57,6 +56,7 @@ int	normtty;	/* bool normtty */
 int	DA;	/* bool DA */
 int	UPPERCASE;	/* bool UPPERCASE */
 int	pid;	/* int pid */
+int	OCOLUMNS;	/* short OCOLUMNS */
 int	MA;	/* char *MA */
 int	MI;	/* bool MI */
 int	TA;	/* char *TA */
@@ -71,14 +71,13 @@ int	unddol;	/* line *unddol */
 int	oldhup;
 int	input;	/* char *input */
 int	DB;	/* bool DB */
-char	pkill[4];	/* char *pkill[2] */
 int	VB;	/* char *VB */
-int	XB;	/* bool XB */
+char	pkill[4];	/* char *pkill[2] */
 int	HZ;	/* bool HZ */
+int	XB;	/* bool XB */
 int	SR;	/* char *SR */
 int	aiflag;	/* bool aiflag */
 int	undap2;	/* line *undap2 */
-int	anymarks;	/* bool anymarks */
 int	numberf;	/* bool numberf */
 int	BC;	/* char *BC */
 int	HC;	/* bool HC */
@@ -93,29 +92,30 @@ int	xNL;	/* char *xNL */
 int	DC;	/* char *DC */
 int	VS;	/* char *VS */
 char	frob[720];
+int	anymarks;	/* bool anymarks */
 int	loc1;	/* char *loc1 */
 int	argv0;	/* char **argv0 */
-int	inopen;	/* bool inopen */
 int	initev;	/* char *initev */
 char	ibuff[512];	/* char ibuff[BUFSIZ] */
 int	chng;	/* short chng */
 char	file[128];	/* char file[FNSIZE] */
 int	args;	/* char *args */
+int	inopen;	/* bool inopen */
 int	peekc;	/* short peekc */
 int	normf;	/* ttymode normf */
-int	argc;	/* short argc */
-int	ED;	/* char *ED */
 int	AL;	/* char *AL */
 int	CL;	/* char *CL */
 int	DL;	/* char *DL */
-int	BT;	/* char *BT */
 int	ND;	/* char *ND */
 int	GT;	/* bool GT */
 int	LL;	/* char *LL */
-char	obuff[512];	/* char obuff[BUFSIZ] */
+int	argc;	/* short argc */
 int	UL;	/* bool UL */
 int	CD;	/* char *CD */
+int	ED;	/* char *ED */
 int	XT;	/* bool XT */
+int	BT;	/* char *BT */
+char	obuff[512];	/* char obuff[BUFSIZ] */
 char	ibuff2[512];	/* char ibuff2[BUFSIZ] */
 int	holdcm;	/* bool holdcm */
 int	undadot;	/* line *undadot */
@@ -131,7 +131,6 @@ int	WBOT;	/* short WBOT */
 char	resetlab[20];	/* ret_buf resetlab */
 int	AM;	/* bool AM */
 int	dol;	/* line *dol */
-int	DM;	/* char *DM */
 int	dot;	/* line *dot */
 int	status;	/* int status */
 int	IM;	/* char *IM */
@@ -139,23 +138,24 @@ int	truedol;	/* line *truedol */
 int	SE;	/* char *SE */
 int	VE;	/* char *VE */
 int	CE;	/* char *CE */
+int	DM;	/* char *DM */
 char	altfile[128];	/* char altfile[FNSIZE] */
 int	TE;	/* char *TE */
-int	CM;	/* char *CM */
 int	costCM;	/* short costCM */
 int	argc0;	/* short argc0 */
 int	xCR;	/* char *xCR */
 int	edited;	/* bool edited */
 int	linebp;	/* char *linebp */
 char	genbuf[512];	/* char genbuf[LBSIZE] */
+int	CM;	/* char *CM */
 int	args0;	/* char *args0 */
 int	ninbuf;	/* short ninbuf */
 int	WECHO;	/* short WECHO */
-int	outcol;	/* short outcol */
-int	xchng;	/* short xchng */
 int	pfast;	/* bool pfast */
 int	laste;	/* bool laste */
+int	outcol;	/* short outcol */
 int	zero;	/* line *zero */
+int	xchng;	/* short xchng */
 char	uxb[130];	/* char uxb[UXBSIZE + 2] */
 char	nttyc[6];
 char	ottyc[6];
@@ -170,18 +170,18 @@ char	subre[134];	/* struct regexp subre */
 char	rhsbuf[256];	/* char rhsbuf[RHSSIZE] */
 char	braslist[18];	/* char *braslist[NBRA] */
 char	re[134];	/* struct regexp re */
-int	nflag;	/* bool pflag, nflag */
 int	pflag;	/* bool pflag */
+int	nflag;	/* bool pflag, nflag */
 int	poffset;	/* int poffset */
 int	insmode;	/* bool insmode */
-char	workcmd[5];	/* char workcmd[5] */
 int	basWTOP;	/* short basWTOP */
-int	hold;	/* short hold */
 int	vcnt;	/* short vcnt */
 int	lastcnt;	/* short lastcnt */
+int	hold;	/* short hold */
 int	notesgn;	/* char *notesgn */
 int	Xcnt;	/* short Xcnt */
 int	vcline;	/* short vcline */
+char	workcmd[5];	/* char workcmd[5] */
 int	holdupd;	/* short holdupd */
 int	wdkind;	/* short wdkind */
 int	HADUP;	/* bool HADUP */
@@ -191,15 +191,15 @@ char	vtube[88];	/* char *vtube[TUBELINES] */
 char	op[1];	/* char op */
 char	vreg[1];	/* char vreg */
 int	heldech;	/* bool heldech */
-int	lastvgk;	/* short lastvgk */
 int	WLINES;	/* short WLINES */
 int	vmcurs;	/* char *vmcurs */
 int	wcursor;	/* char *wcursor */
+int	lastvgk;	/* short lastvgk */
 int	Vlines;	/* short Vlines */
 char	DEL[128];	/* char DEL[VBSIZE] */
 int	vUNDdot;	/* line *vUNDdot */
-int	wdot;	/* line *wdot */
 int	dir;	/* short dir */
+int	wdot;	/* line *wdot */
 int	WCOLS;	/* short WCOLS */
 char	ncols[54];	/* char *ncols['z'-'a'+2] */
 int	Peekkey;	/* short Peekkey */
@@ -209,10 +209,10 @@ char	tcommand[20];	/* char tcommand[20] */
 int	HADZERO;	/* bool HADZERO */
 int	basWLINES;	/* short basWLINES */
 int	notenam;	/* char *notenam */
-int	splitw;	/* bool splitw */
 int	vSCROLL;	/* short vSCROLL */
 char	INS[128];	/* char INS[VBSIZE] */
 int	vmoving;	/* bool vmoving */
+int	splitw;	/* bool splitw */
 int	lastcp;	/* char *lastcp */
 int	cursor;	/* char *cursor */
 int	state;	/* short state */

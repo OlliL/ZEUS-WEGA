@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Zum Vergleichen zweier Files koennen sie das Kommando
+'diff' (differences) verwenden.
+Das Kommando
+   diff xx yy
+vergleicht das File xx mit yy und teilt Ihnen als Ergeb-
+nis den Unterschied zwischen beiden mit. Sind die Files
+inhaltlich gleich, erhalten Sie keine Nachricht.
+
+Sind in diesem Verzeichnis die Files 'tom' und 'dick' in-
+haltlich gleich? Finden Sie es heraus (falls Sie sich un-
+sicher sind, geben sie die beiden Files aus) und antwor-
+ten sie mit 'yes' oder 'no'.
+#create dick
+Dieser Satz befindet sich nicht nur im File 'tom', sondern
+auch im File 'dick'.
+#create tom
+Dieser Satz befindet sich nicht nur im File 'tom', sondern
+auch im File 'dick'.
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+12.2b 5

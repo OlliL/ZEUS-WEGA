@@ -1,0 +1,10 @@
+{
+ "new-options": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; admin -n -a ends with a segmentation violation as in ZEUS (issue #640)"
+ },
+ "users-twice": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; admin -n -a ends with a segmentation violation as in ZEUS (issue #640)"
+ }
+}

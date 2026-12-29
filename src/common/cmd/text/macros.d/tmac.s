@@ -729,7 +729,7 @@ Computing Science Technical Report No. \\*(MN
 .de FO
 .rn FO FZ
 .if \\n(K1>0 .tm This memo has a multi-page cover sheet.  You are
-.if \\n(K1>0 .tm rebuked in the name of the Technical Memoranda.
+.if \\n(K1>0 .tm rebuked in the name of the Committee on Technical Memoranda.
 .if \\n(IT>0 .nr T. 1
 .if \\n(IT>0 .if \\n(FC=0  .T# 1
 .if \\n(IT>0 .br
@@ -819,8 +819,12 @@ Computing Science Technical Report No. \\*(MN
 .	\".nr LT \\n(.l
 .	\"..
 .de MH
+Bell Laboratories
+Murray Hill, New Jersey 07974
 ..
 .de PY
+Bell Laboratories
+Piscataway, New Jersey 08854
 ..
 .de BT
 .nr PX \\n(.s
@@ -943,7 +947,7 @@ Computing Science Technical Report No. \\*(MN
 .vs \\n(.s+2p
 .ev
 .if \\n(KG=0 .nr FP 0 
-.if \\n(GA>1 .if \\n(KG=0 .nr GA 0 \" next WEGA must be flagged.
+.if \\n(GA>1 .if \\n(KG=0 .nr GA 0 \" next UNIX must be flagged.
 .nr KG 0 
 .if \\n(FP>0 .FS
 .if \\n(FP>0 .FG
@@ -1239,10 +1243,16 @@ Computing Science Technical Report No. \\*(MN
 .ev
 ..
 .de HO
+Bell Laboratories
+Holmdel, New Jersey 07733
 ..
 .de WH
+Bell Laboratories
+Whippany, New Jersey 07981
 ..
 .de IH
+Bell Laboratories
+Naperville, Illinois 60540
 ..
 .de UL \" underline argument, don't italicize
 .if t \\$1\l'|0\(ul'\\$2
@@ -1279,6 +1289,8 @@ Computing Science Technical Report No. \\*(MN
 .FS
 .if n *UNIX
 .if t \(dgUNIX
+.ie \\$3=1 is a Footnote of Bell Laboratories.
+.el is a Trademark of Bell Laboratories.
 .FE
 .nr GA 1\}
 ..

@@ -1,0 +1,392 @@
+# The cases of the corpus of wbz (compare/wbz/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/wbz.c, man = wbz.M of ZEUS.
+# The answers stand in the file ans. Every case gives them all: at the end of the input wbz asks the same question for ever.
+
+== boot-drive
+# src: the drive the system is booted from, all of it
+-- ans
+md
+0
+n
+md
+0
+100
+2
+md
+0
+1
+2000
+n
+y
+2
+5000
+root
+7000
+usr
+y
+y
+n
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
+
+== see-again
+# src: block 0 is shown and configured again
+-- ans
+md
+0
+n
+md
+0
+100
+2
+md
+0
+1
+2000
+n
+y
+2
+5000
+root
+7000
+usr
+n
+y
+y
+md
+0
+y
+y
+md
+0
+100
+2
+md
+0
+1
+2000
+n
+y
+1
+300
+all
+y
+y
+n
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
+
+== see-only
+# src: shown, not configured again
+-- ans
+md
+0
+n
+md
+0
+100
+2
+md
+0
+1
+2000
+n
+y
+2
+5000
+root
+7000
+usr
+n
+y
+y
+md
+0
+y
+n
+n
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
+
+== invalid
+# src: block 0 without the magic number
+-- ans
+MD
+0
+y
+md
+0
+100
+2
+md
+0
+1
+2000
+n
+y
+2
+5000
+root
+7000
+usr
+n
+n
+n
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
+
+== boot-pipes
+# src: the bootstrapper moved, pipes elsewhere
+-- ans
+md
+0
+n
+md
+1
+0
+3
+zd
+1
+4
+0
+y
+2
+64
+n
+smd
+5
+2
+5000
+root
+7000
+usr
+y
+y
+n
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
+
+== bad-answers
+# src: every question again after a wrong answer
+-- ans
+xx
+md
+4
+-1
+x
+0
+?
+n
+ab
+SMD
+0
+12x
+99
+-3
+63
+ZD
+3
+64
+7
++15
+maybe
+n
+
+y
+0
+17
+1
+abc
+40
+abcdefgh
+q
+y
+?
+y
+?
+n
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
+
+== no-drive
+# src: no device of the type: the message, then more drives
+-- ans
+smd
+1
+y
+y
+md
+0
+n
+md
+0
+100
+2
+md
+0
+1
+2000
+n
+y
+2
+5000
+root
+7000
+usr
+n
+n
+n
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
+
+== write-no-drive
+# src: no device at the end: wbz ends
+-- ans
+smd
+1
+n
+md
+0
+100
+2
+md
+0
+1
+2000
+n
+y
+2
+5000
+root
+7000
+usr
+n
+y
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
+
+== sixteen
+# src: all virtual disks, one of them empty
+-- ans
+md
+0
+n
+md
+0
+100
+2
+md
+0
+1
+2000
+n
+y
+16
+1
+d0
+11
+d1
+21
+d2
+31
+d3
+41
+d4
+0
+d5
+61
+d6
+71
+d7
+81
+d8
+91
+d9
+101
+d10
+111
+d11
+121
+d12
+131
+d13
+141
+d14
+151
+d15
+y
+y
+n
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+step: sh -c 'dd if=/dev/rmd0 count=1 2>/dev/null | od -x; exit 0'
+
+== long-name
+# src: a name of more than 9 characters runs over buf (gets): the program ends by a signal (issue #698)
+-- ans
+md
+0
+n
+md
+0
+100
+2
+md
+0
+1
+2000
+n
+y
+1
+50
+a name much too long for it
+n
+n
+n
+
+-- case
+machine: board 0x80
+step: wbz
+stdin: ans
+
+== zd
+# src: booted from zd, which has no device here: status 255
+-- case
+machine: board 0xc0
+step: wbz
+
+== smd
+# src: the same for smd
+-- case
+machine: board 0x40
+step: wbz
+
+== no-switch
+# src: the message, and the name without a type
+-- case
+step: wbz

@@ -1,0 +1,98 @@
+{
+ "acf-no-room": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "active": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "active-user": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "backend-killed": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "backend-missing": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "backend-options": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "backend-status": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "bad-requests": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "bad-requests-start": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "daemon": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "daemon-ends": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "device-missing": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "devices": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "dispatched": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "order": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "reparse": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "request-dispatched": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "several-in-a-file": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "signals": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "spool": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "status-no-inode": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "status-no-inode-device": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "status-no-room": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "timed-out": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ }
+}

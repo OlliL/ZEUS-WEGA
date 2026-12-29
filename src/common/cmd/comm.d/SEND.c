@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]SEND.c	1.2  07/23/82 21:54:46 - 87wega3.2";
+static char sccsid[] = "@[$]SEND.c	1.2  07/23/82 21:54:46 - Zilog Inc";
 
 /*
  * SEND: started by the monitor of the P8000 emulator; reads the memory

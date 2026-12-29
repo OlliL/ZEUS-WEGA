@@ -78,7 +78,7 @@ EXTERNAL
   dccmi DESC
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Multiply.p%T1.1 11/05/81 12:14:47 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Multiply.p%T1.1 11/05/81 12:14:47 - Zilog, Inc.%00'
 
 INTERNAL
 

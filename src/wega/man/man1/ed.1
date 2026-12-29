@@ -12,6 +12,8 @@ ed \- Texteditor
 .B \-
 ] [
 .B \-x
+] [
+.BI \-p " string"
 ] [ file ]
 .SH BESCHREIBUNG
 .B Ed
@@ -415,7 +417,11 @@ Die letzte Zeile der eingelesenen Datei wird zur aktuellen Zeile.
 .br
 .ns
 .TP 5
-(\| \fB.\fR\|, \fB.\fR\|)\|s/regular expression/replacement/g
+(\| \fB.\fR\|, \fB.\fR\|)\|s/regular expression/replacement/g       oder,
+.br
+.ns
+.TP 5
+(\| \fB.\fR\|, \fB.\fR\|)\|s/regular expression/replacement/n
 Das Subkommando substitute durchsucht jede adressierte Zeile
 nach dem Auftreten des angegebenen regulaeren Ausdrucks.
 Ist das Kennzeichen fuer eine globale Ersetzung g nachgestellt,
@@ -423,6 +429,8 @@ werden in den Zeilen alle gefundenen Zeichenfolgen durch
 den angegebenen Ersatz ausgetauscht, sonst
 wird nur die jeweils erste Zeichenfolge
 in einer Zeile ausgetauscht.
+Ist eine Zahl n (1 bis 512) nachgestellt, wird nur die n-te
+gefundene Zeichenfolge jeder Zeile ausgetauscht.
 Es wird als Fehler betrachtet, wenn eine Substitution
 in keiner angegebenen Zeile ausgefuehrt werden kann.
 Als Begrenzungszeichen fuer den regulaeren Ausdruck und den Ersatz
@@ -539,11 +547,30 @@ Unterdrueckt die Ausgabe der Zeichenanzahl beim
 und
 .I w
 Subkommando.
+.TP
+.BI \-p " string"
+Die Zeichenkette
+.I string
+(hoechstens 16 Zeichen) wird als Prompt vor jedem Subkommando ausgegeben.
+.SH TABULATOREN
+Enthaelt die erste Zeile einer Datei eine Formatangabe wie
+.sp
+.RS
+\&<:t5,10,15 s72:>
+.RE
+.sp
+werden beim Lesen der Datei Tabulatoren auf die Spalten 5, 10 und 15
+gesetzt, und die Zeilenlaenge wird auf 72 Zeichen begrenzt.
+Voraussetzung ist, dass das Terminal mit
+.B "stty \-tabs"
+eingestellt ist (siehe
+.BR stty (1)).
 .SH DATEIEN
 /tmp/e*
 .TP
 ed.hup
 Die Arbeit wird hier gerettet, wenn das Terminal abgeschaltet wird.
+Ist das aktuelle Directory nicht beschreibbar, wird $HOME/ed.hup benutzt.
 .SH SIEHE AUCH
 .br
 edit(1), ex(1), vi(1), sed(1). 
@@ -566,6 +593,10 @@ Ein zweites
 oder
 .I e
 wird immer befolgt!
+.PP
+Ist auf dem Datentraeger kaum noch Platz, meldet das erste
+.I w
+einen Fehler, das zweite wird ausgefuehrt.
 .SH EINSCHRAENKUNGEN
 Es existieren folgende Groessenbeschraenkungen: 512 Zeichen pro Zeile,
 256 Zeichen pro globaler Subkommandoliste,

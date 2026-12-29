@@ -10,10 +10,13 @@ NAME = 'scparse'
 ORIG = 'lib/scparse'
 PROG = 'scparse'
 CANDIDATES = {'wega': 'src/common/cmd/cc/cparse/build/seg/scparse', 'host': 'host/cc/cparse/scparse'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 ROOT_FILES = _c.ROOT_FILES
 PREP_FILES = _c.PREP_FILES
 normalize = _c.normalize
+host_fixed = _c.host_fixed
+SHIPPED_FIXED = _c.SHIPPED_FIXED
 
 
 def generate(g):

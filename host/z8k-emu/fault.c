@@ -201,3 +201,28 @@ int fault_new(const char *hp)	/* a new name of the host: ENOSPC when its file sy
 	used(s, &b, &in);
 	return in - sp[s].ibase >= sp[s].inodes ? ENOSPC : 0;
 }
+
+/* "fail PROG CALL N [ERRNO]": the Nth call CALL of the program PROG (its last path component) ends with ERRNO and does nothing.
+   Counted from the exec; a child counts on from its parent's number. */
+static int fcount[8], fmine[8], nfail;
+
+void fault_exec(const char *prog)
+{
+	const char *p, *b = strrchr(prog, '/');
+	int i, x;
+	b = b ? b + 1 : prog;
+	for (i = 0; i < 8 && run_fail(i, &p, &x, &x, &x); i++) {
+		fcount[i] = 0;
+		fmine[i] = !strcmp(p, b);
+	}
+	nfail = i;
+}
+
+int fault_call(unsigned n)	/* 0, or the error of this call */
+{
+	const char *p;
+	int i, call, nth, err, r = 0;
+	for (i = 0; i < nfail; i++)
+		if (fmine[i] && run_fail(i, &p, &call, &nth, &err) && (unsigned)call == n && ++fcount[i] == nth) r = err;
+	return r;
+}

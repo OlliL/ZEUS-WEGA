@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]dyndep.c\t2.1 11/18/83 13:43:40 - 87wega3.2";
+static char sccsid[] = "@[$]dyndep.c\t2.1 11/18/83 13:43:40 - Zilog Inc";
 #include "defs"
 /*
  *	Dynamicdep() checks each dependency by calling runtime().

@@ -102,7 +102,7 @@ EXTERNAL
   dlabel DESC
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/LoadStore.p%T1.2 02/07/82 11:11:33 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/LoadStore.p%T1.2 02/07/82 11:11:33 - Zilog, Inc.%00'
   wantadr ARRAY [8 BYTE] := [5 0 5 ...]
 
 GLOBAL

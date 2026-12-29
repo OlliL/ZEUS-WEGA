@@ -10,18 +10,16 @@ A program (codgen, popt, sld, ...) keeps a file `progcfg.py` in its directory co
   ORIG_BIN    original binary below the WEGA root if it differs from ORIG (sld: 'bin/sld')
   ORIG_LIM    upper address limit for disassembling the original (default OWN_LIM; 0x10000 for stripped files)
 
-Used by strictcmp, fncheck, inventory, own_table, d12model, rename (defaults in brackets):
+Used by strictcmp, fncheck, inventory, own_table, rename (defaults in brackets):
   SEG         segmented code (False)
   CC          compiler in the emulator ('/bin/cc'; '/bin/scc' for segmented programs)
   SRCDIR      directory of our sources (src/common/cmd/NAME; src/common/cmd for a program of one file)
   LINKED      our linked program with symbols (SRCDIR/NAME, made by the Makefile)
   FINDINGS    findings.json of the program (compare/NAME)
-  MODULES     C modules in link order, without .c (for d12model)
-  model_link(work, objs)  argv of the link of the d12model objects (objs: our modules' objects in link order)
+  MODULES     C modules in link order, without .c
   D18         treat @r15 and %0000(r15) as equal in the comparisons (the original was compiled by a cc that never
               writes @r15; False)
-  MODEL_OUT   output of d12model.py (TMP/d12model_NAME/NAMEm)
-  STRICT_INPUT  default input of strictcmp.py (LINKED; MODEL_OUT when our data layout differs only by D12)
+  STRICT_INPUT  default input of strictcmp.py (LINKED)
   TABLES, DOCS  extra text files for rename.py (beside the sources, findings.json and the .md files of compare/NAME)
 
 The directory is taken from the environment variable RECON_PROG: a program name (its compare/NAME) or a
@@ -70,8 +68,6 @@ def load():
             setattr(m, k, v)
     if not hasattr(m, 'LINKED'):
         m.LINKED = os.path.join(m.SRCDIR, m.NAME)
-    if not hasattr(m, 'MODEL_OUT'):
-        m.MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_' + m.NAME, m.NAME + 'm')
     if not hasattr(m, 'STRICT_INPUT'):
         m.STRICT_INPUT = m.LINKED
     if not hasattr(m, 'FINDINGS'):

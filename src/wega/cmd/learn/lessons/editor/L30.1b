@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+Wie bei anderen Editor Kommandos koennen Sie
+vor dem "s" Kommando eine Zeilennummer angeben.
+  3s/x/a/
+tauscht in der dritten Zeile das erste "x" gegen ein
+"a" aus.
+Korrigieren Sie im File "staedte" die unkorrekte Schreib-
+weise von "Neubrandenburg" (letzte Zeile!).
+#create Ref
+Berlin
+Dresden
+Leipzig
+Magdeburg
+Rostock
+Schwerin
+Gera
+Suhl
+Karl-Marx-Stadt
+Neubrandenburg
+#create staedte
+Berlin
+Dresden
+Leipzig
+Magdeburg
+Rostock
+Schwerin
+Gera
+Suhl
+Karl-Marx-Stadt
+Newbrandenburg
+#user
+#cmp staedte Ref
+#log
+#next
+31.1a 10

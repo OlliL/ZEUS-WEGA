@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+Hier ist eine Liste der Zeichen,
+die im Editor Sonderbedeutung besitzen:
+    . [ ] * ^ $ & /
+(& nur in der Ersetzungszeichenkette eines "s"-Kommandos).
+Was wuerden Sie tun, wenn Sie in einem beliebigen Text solch
+ein Zeichen ersetzen sollen.
+Das Ueberschreiben der Zeile mit dem "c"-Kommando ist immer
+moeglich - eine andere Moeglichkeit besteht darin, das 
+Spezialzeichen zu fluechten. Das Fluchtsymbol ist der Backslash "\".
+  s/\./,/p
+aendert die Zeile
+  x, y. and z
+in die Zeile
+  x, y, and z
+Nehmen wir an, Sie moechten in der aktuellen Zeile einen
+  *
+durch ein
+  c
+ersetzen. Geben Sie "answer KOMMANDO" ein, wobei KOMMANDO
+das gesuchte Kommando ist.
+#copyin
+#user
+#uncopyin
+#match .s/\*/c/p
+#match .s/\*/c/
+Im Dialog sollten Sie sich an das "p" am Ende des
+"s" Kommandos gewoehnen.
+#match s/\*/c/p
+#match s/\*/c/
+Im Dialog sollten Sie sich an das "p" am Ende des
+"s" Kommandos gewoehnen.
+#log
+#next
+44.1g 10

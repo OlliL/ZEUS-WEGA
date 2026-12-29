@@ -789,7 +789,7 @@ zzzcode(p, c)
 		if (R2TEST(u->tn.rval) || u->tn.lval != 0 || u->in.sname != 0 || (u->in.op == OREG && u->stn.stsize < 0)) {
 #ifdef SEG
 			expand(p, FOREFF, "\tlda\tVA1X,AL\n");
-#ifdef OLD_D24
+#if defined(OLD_D24) && defined(OLD_VC)
 			/* the address of a frame place is not masked (vc gopt: struct copies to a local) */
 			if (!(u->in.op == OREG && u->tn.rval == FP && (u->in.sname == 0 || u->in.sname == symtab0 || ascii[u->in.sname->nameoff] == '~')))
 #endif

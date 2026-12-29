@@ -1,5 +1,7 @@
 # ed against System III and Plexus
 
+This is the ed of WEGA 3.1 (branch wega31); since 2026-12-23 `src/common/cmd/ed/ed.c` is that of ZEUS 3.21 (`findings.json`).
+
 `/bin/ed` of WEGA against `cmd/ed/ed.c` of System III. Plexus has the same text. Measured 2026-11-25.
 
 ## Lines

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]glob.c\t1.1  07/23/82 19:28:53 - 87wega3.2";
+static char sccsid[] = "@[$]glob.c\t1.1  07/23/82 19:28:53 - Zilog Inc";
 #include "e.h"
 
 int	dbg;	/* debugging print if non-zero */

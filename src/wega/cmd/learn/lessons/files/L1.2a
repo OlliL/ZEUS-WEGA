@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Verwenden Sie das 'ls'-Kommando, um festzustellen, ob
+im aktuellen Verzeichnis ein nach einer Sportart
+benanntes File enthalten ist.
+Finden Sie das heraus und geben Sie 'yes' oder 'no' ein.
+(Benutzen Sie nicht die vorhergehende Liste  -  sie wurde
+veraendert.)
+#create fussball
+bfc, fck, fcv, fcm usw.
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+2.1a  10
+2.2a  5

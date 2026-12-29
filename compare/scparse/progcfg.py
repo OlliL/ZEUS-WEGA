@@ -12,10 +12,6 @@ globals().update({k: v for k, v in vars(_p).items() if k.isupper()})
 
 NAME = 'scparse'
 ORIG = 'lib/scparse'
-OWN_LIM = 0xa056    # the own code ends here; the libc part follows
+OWN_LIM = 0xcae2    # the own code ends here; the libc part follows
 SRCDIR = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'common', 'cmd', 'cc', 'cparse'))
 CCFLAGS = ['-DSEG']
-model_link = _p.model_link
-model_prepare = _p.model_prepare
-MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_scparse', os.path.basename(_p.MODEL_OUT))
-STRICT_INPUT = MODEL_OUT

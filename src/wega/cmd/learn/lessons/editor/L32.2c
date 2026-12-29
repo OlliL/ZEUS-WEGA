@@ -1,0 +1,14 @@
+%s/../newpage
+#print
+Wie veraendert sich das Wort "Tintenklecks" durch Eingabe des
+Kommandos
+   s/i./or/
+Geben Sie "answer WORD" ein, wobei WORD das neue Wort ist.
+#copyin
+#user
+#uncopyin
+#match Tortenklecks
+#log
+#next
+32.2d 5
+32.1b 10

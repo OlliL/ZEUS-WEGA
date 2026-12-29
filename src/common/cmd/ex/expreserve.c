@@ -1,5 +1,5 @@
 /* Copyright (c) 1979 Regents of the University of California */
-static char sccsid[] = "@[$]expreserve.c\t1.1  10/29/82 14:40:41 - 87wega3.2";
+static char sccsid[] = "@[$]expreserve.c\t1.1  10/29/82 14:40:41 - Zilog Inc";
 #ifdef V6
 #include <retrofit.h>
 #endif

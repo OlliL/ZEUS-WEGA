@@ -1,5 +1,5 @@
 #
-# "@[$]down	1.6  07/23/82 20:10:01 - 87wega3.2"
+# "@[$]down	1.6  07/23/82 20:10:01 - Zilog Inc"
 # shell variables used are
 #	$* -  passed directly to shut
 # executes shut, which sends out the messages

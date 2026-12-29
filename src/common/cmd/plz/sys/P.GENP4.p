@@ -56,7 +56,7 @@ EXTERNAL
   tlong POBJ
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.GENP4.p%T1.1 11/05/81 10:25:19 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.GENP4.p%T1.1 11/05/81 10:25:19 - Zilog, Inc.%00'
 
 GLOBAL
 

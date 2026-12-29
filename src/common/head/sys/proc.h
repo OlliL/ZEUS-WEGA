@@ -1,4 +1,4 @@
-/* proc.h */
+/* @[$]proc.h	4.2  06/11/84 12:31:11 - Zilog Inc */
 
 /*
  * One structure allocated per active process. It contains all data needed about
@@ -23,6 +23,8 @@ struct	proc
 	caddr_t		p_wchan;	/* event process is awaiting 	      */
 	struct text 	*p_textp;	/* pointer to text structure 	      */
 	struct proc 	*p_link;	/* linked list of running processes   */
+	struct proc	*p_rlink;	/* back pointer for same list 	      */
+	struct rq	*p_rqh;		/* ptr to run queue header	      */
 	int		p_clktim;	/* time to alarm clock signal 	      */
 };
 

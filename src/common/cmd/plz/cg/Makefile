@@ -5,13 +5,23 @@
 # part cg0 with the overlay loader scgov.c (ccv0z without -O), libc-v20.a, END.RES.p, then the overlay: cg1 (pass 1) for
 # plzcg, cg2 and cg3 for the files of the passes. ld -i (separate I and D) with the bss at 0xa600 (-bb 0xa600: behind the
 # data of the overlays). The passes are linked as overlays (ld -O -i, entry _main) and split by plz/asm/ovsplit.c (a
-# tool of this build, not of WEGA); in them the resident part has moan.wega.p (pass 2) and moan.unix.p (pass 3).
+# tool of this build, not of WEGA); the resident part of all is the same.
 #
 #   make                       build build/plzcg and the four files of the passes
 #   make install PREFIX=dir    install below dir/usr/bin (plzcg: mode 751, stripped) and dir/usr/lib (plzcg2, plzcg3:
 #                              751; plzcg2d, plzcg3d, plzcg.errs: 644)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
+# the system (-DWEGA, -DZEUS; ../Makefile) for a source that differs by it: its object depends on vdef (vdef.sh)
+VDEF = -DWEGA
 SHELL = /bin/sh
 
 PLZDRV = plz
@@ -21,10 +31,10 @@ BSS = 0xa600
 SHIP =
 AS = as
 CC = ccv0z
-OVCC = cc
+OVCC = ccvw
 CFLAGS =
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 STRIP = strip
 PREFIX = /
 LIBC = ../../../../../../old/lib/libc-v20.a
@@ -48,11 +58,11 @@ all: build/plzcg
 
 build/plzcg: FORCE
 	for d in build build/cg0 build/cg1 build/cg2 build/cg3 ; do test -d $$d || mkdir $$d ; done
-	cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" BSS=$(BSS) -f ../Makefile plzcg plzcg2 plzcg2d plzcg3 plzcg3d
+	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" VDEF=$(VDEF) BSS=$(BSS) -f ../Makefile plzcg plzcg2 plzcg2d plzcg3 plzcg3d
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
-	rm -f $(PREFIX)/usr/bin/plzcg ; cp build/plzcg $(PREFIX)/usr/bin/plzcg ; $(STRIP) $(PREFIX)/usr/bin/plzcg ; chmod 751 $(PREFIX)/usr/bin/plzcg
+	if [ $(VARIANT) = wega ]; then rm -f $(PREFIX)/usr/bin/plzcg ; cp build/plzcg $(PREFIX)/usr/bin/plzcg ; $(STRIP) $(PREFIX)/usr/bin/plzcg ; chmod 751 $(PREFIX)/usr/bin/plzcg ; fi	# ZEUS does not have it
 	for f in plzcg2 plzcg3 ; do rm -f $(PREFIX)/usr/lib/$$f ; cp build/$$f $(PREFIX)/usr/lib/$$f ; chmod 751 $(PREFIX)/usr/lib/$$f ; done
 	for f in plzcg2d plzcg3d ; do rm -f $(PREFIX)/usr/lib/$$f ; cp build/$$f $(PREFIX)/usr/lib/$$f ; chmod 644 $(PREFIX)/usr/lib/$$f ; done
 	rm -f $(PREFIX)/usr/lib/plzcg.errs ; cp plzcg.errs $(PREFIX)/usr/lib/plzcg.errs ; chmod 644 $(PREFIX)/usr/lib/plzcg.errs
@@ -67,8 +77,8 @@ clean:
 plzcg: crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL1)
 	$(LD) -X -i -e start -bb $(BSS) -o $@ crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL1)
 
-plzcg2.ov: crt0-plzcg.o $(RES1) cg0/moan.wega.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
-	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0-plzcg.o $(RES1) cg0/moan.wega.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
+plzcg2.ov: crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
+	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
 
 plzcg2d: plzcg2
 
@@ -84,7 +94,7 @@ plzcg3: plzcg3.ov ovsplit
 	$(RUN) ./ovsplit plzcg3.ov plzcg3 plzcg3d 256
 
 ovsplit: ../../asm/ovsplit.c
-	cp ../../asm/ovsplit.c . ; $(OVCC) -o $@ ovsplit.c
+	cp ../../asm/ovsplit.c . ; $(OVCC) -o $@ $(INC) ovsplit.c
 
 crt0-plzcg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh plzcg > $@
@@ -96,15 +106,15 @@ crt0-plzcg.o: crt0-plzcg.s
 /lib/libc.a:
 
 cg0/scgov.o: ../cg0/scgov.c
-	cp ../cg0/scgov.c cg0 ; cd cg0 ; $(CC) $(CFLAGS) -c scgov.c
+	cp ../cg0/scgov.c cg0 ; cd cg0 ; $(CC) $(CFLAGS) -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head scgov.c
 
 # PLZ/SYS: plz names the object after the path of the source (plz -c ../x.p writes ../x.o), so it runs on a copy here
 cg0/AddrMath.o: ../cg0/AddrMath.p
 	cp ../cg0/AddrMath.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c AddrMath.p
 cg0/CloseFiles.o: ../cg0/CloseFiles.p
 	cp ../cg0/CloseFiles.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c CloseFiles.p
-cg0/DateCode.o: ../cg0/DateCode.p
-	cp ../cg0/DateCode.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c DateCode.p
+cg0/DateCode.o: ../cg0/DateCode.p vdef
+	cp ../cg0/DateCode.p cg0 ; cd cg0 ; $(PLZDRV) $(VDEF) $(SHIP) -c DateCode.p
 cg0/Driver.u.o: ../cg0/Driver.u.p
 	cp ../cg0/Driver.u.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c Driver.u.p
 cg0/Flags.o: ../cg0/Flags.p
@@ -121,8 +131,6 @@ cg0/MemManager.o: ../cg0/MemManager.p
 	cp ../cg0/MemManager.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c MemManager.p
 cg0/moan.unix.o: ../cg0/moan.unix.p
 	cp ../cg0/moan.unix.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c moan.unix.p
-cg0/moan.wega.o: ../cg0/moan.wega.p
-	cp ../cg0/moan.wega.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c moan.wega.p
 cg0/PLZ.IO.N.o: ../cg0/PLZ.IO.N.p
 	cp ../cg0/PLZ.IO.N.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c PLZ.IO.N.p
 cg0/sysinter.o: ../cg0/sysinter.p
@@ -270,25 +278,28 @@ cg3/END.OVL.o: ../cg3/END.OVL.p
 
 # PLZ/ASM
 cg0/ovrlay1.o: ../cg0/ovrlay1.s
-	$(RUN) /lib/cpp -P $(SHIP) ../cg0/ovrlay1.s cg0/ovrlay1.s && $(AS) -u -o cg0/ovrlay1.o cg0/ovrlay1.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg0/ovrlay1.s cg0/ovrlay1.s && $(AS) -u -o cg0/ovrlay1.o cg0/ovrlay1.s
 cg0/ssmain.o: ../cg0/ssmain.s
-	$(RUN) /lib/cpp -P $(SHIP) ../cg0/ssmain.s cg0/ssmain.s && $(AS) -u -o cg0/ssmain.o cg0/ssmain.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg0/ssmain.s cg0/ssmain.s && $(AS) -u -o cg0/ssmain.o cg0/ssmain.s
 cg0/io.asm.o: ../cg0/io.asm.s
-	$(RUN) /lib/cpp -P $(SHIP) ../cg0/io.asm.s cg0/io.asm.s && $(AS) -u -o cg0/io.asm.o cg0/io.asm.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg0/io.asm.s cg0/io.asm.s && $(AS) -u -o cg0/io.asm.o cg0/io.asm.s
 
 cg3/ptime.o: ../cg3/ptime.s
-	$(RUN) /lib/cpp -P $(SHIP) ../cg3/ptime.s cg3/ptime.s && $(AS) -u -o cg3/ptime.o cg3/ptime.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg3/ptime.s cg3/ptime.s && $(AS) -u -o cg3/ptime.o cg3/ptime.s
 
 # the zero bytes behind the groups of modules (README.md)
 pad2.o: ../cg0/pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=2 ../cg0/pad.s pad2.s && $(AS) -u -o pad2.o pad2.s
+	$(RUN) /lib/cpp -P -DPADSIZE=2 $(INC) ../cg0/pad.s pad2.s && $(AS) -u -o pad2.o pad2.s
 pad250.o: ../cg0/pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=250 ../cg0/pad.s pad250.s && $(AS) -u -o pad250.o pad250.s
+	$(RUN) /lib/cpp -P -DPADSIZE=250 $(INC) ../cg0/pad.s pad250.s && $(AS) -u -o pad250.o pad250.s
 pad74.o: ../cg0/pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=74 ../cg0/pad.s pad74.s && $(AS) -u -o pad74.o pad74.s
+	$(RUN) /lib/cpp -P -DPADSIZE=74 $(INC) ../cg0/pad.s pad74.s && $(AS) -u -o pad74.o pad74.s
 pad20.o: ../cg0/pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=20 ../cg0/pad.s pad20.s && $(AS) -u -o pad20.o pad20.s
+	$(RUN) /lib/cpp -P -DPADSIZE=20 $(INC) ../cg0/pad.s pad20.s && $(AS) -u -o pad20.o pad20.s
 
 FORCE:
 
 .PHONY: all install clean FORCE
+
+vdef: FORCE
+	sh ../../../../../vdef.sh '$(VDEF)'

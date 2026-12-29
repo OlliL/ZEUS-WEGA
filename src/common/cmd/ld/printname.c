@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-static char sccsid[] = "@[$]printname.c\t1.5  03/11/83 10:29:11 - 87wega3.2";
+static char sccsid[] = "@[$]printname.c\t1.5  05/26/84 22:23:23 - Zilog Inc";
 
 #include "ld.h"
 
@@ -37,7 +37,7 @@ char *p;
 	while (n-- != 0) {
 		if (*q == 0)
 			break;
-		(--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = *q) : _flsbuf((unsigned)(*q), stderr));
+		putc(*q, stderr);
 		k++;
 		q++;
 	}

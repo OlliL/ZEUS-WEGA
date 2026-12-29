@@ -11,10 +11,12 @@ import casefile  # noqa: E402
 NAME = 'getfile'
 ORIG = 'bin/getfile'
 PROG = 'getfile'
+INSTALLED = True	# the steps through sh -c must find the candidate
 CANDIDATES = {'wega': 'src/common/cmd/remote/getfile'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 90
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'getfile', prefix=['machine: pace 10 10'])
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'getfile', prefix=['machine: pace 10 10', 'machine: time 600000000'])	# ls -l shows the times of the files

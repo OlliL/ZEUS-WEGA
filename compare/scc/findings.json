@@ -1,24 +1,25 @@
 {
  "note": "This file holds only the coverage of the corpus.",
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 1450,
-  "of": 1816,
+  "measured": "2026-12-25",
+  "reached": 1581,
+  "of": 1915,
+  "reason": "The shipped driver: the failures of fork, exec and wait (doexec, await, fatal*), closeout and nonempty of the profiling and of -S paths that need a pass to fail.",
   "functions": {
    "main": {
-    "reached": "715/786"
+    "reached": "805/837"
    },
    "compile": {
-    "reached": "92/102"
+    "reached": "99/116"
    },
    "gopass": {
-    "reached": "84/93"
+    "reached": "92/101"
    },
    "asspass": {
-    "reached": "114/130"
+    "reached": "115/131"
    },
    "load": {
-    "reached": "39/73"
+    "reached": "42/76"
    },
    "callsys": {
     "reached": "79/117"
@@ -77,7 +78,6 @@
    "fatal3": {
     "reached": "0/11"
    }
-  },
-  "reason": "The shipped driver: the failures of fork, exec and wait (doexec, await, fatal*), closeout and nonempty of the profiling and of -S paths that need a pass to fail."
+  }
  }
 }

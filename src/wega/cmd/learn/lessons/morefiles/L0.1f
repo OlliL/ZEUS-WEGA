@@ -1,0 +1,17 @@
+%s/../newpage
+#print
+Sie koennen die wahlfreien Argumente von 'ls' auch kom-
+binieren; z. B. erhalten Sie eine ausfuehrliche Infor-
+mationsliste, die nach dem Zeitpunkt der letzten Modifi-
+kation sortiert ist, wenn Sie
+   ls -lt
+eingeben.
+
+Versuchen Sie das und geben Sie dann 'ready' ein.
+#copyin
+#user
+#uncopyin
+#match ls -lt
+#log
+#next
+0.1g 10

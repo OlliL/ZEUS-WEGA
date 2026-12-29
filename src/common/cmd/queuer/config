@@ -9,4 +9,5 @@ D1,R,/dev/lp,/usr/lib/lp
 #
 Qtext,R,N,S
 # spinwriter
-D1,R,/dev/tty6,/usr/lib/text -T "9600 -nl"
+@WEGA@D1,R,/dev/tty6,/usr/lib/text -T "9600 -nl"
+@ZEUS@D1,R,/dev/tty6,/usr/lib/text -T "9600 onlcr"

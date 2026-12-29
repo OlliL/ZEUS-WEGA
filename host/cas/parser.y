@@ -38,7 +38,7 @@ static void yyerror(const char *s);
 #define SYNERR(m) do { \
 		snprintf(errmsg, sizeof errmsg, "%s\n", m); \
 		error(3, errmsg); \
-		while (yychar != 29 && yychar != -1 && yychar != 0) \
+		while (yychar != 30 && yychar != -1 && yychar != 0) \
 			yychar = yylex(); \
 		yyerrflag = 0; \
 		yyval.np = synnode(); \
@@ -54,86 +54,87 @@ static void yyerror(const char *s);
 	NODE	*np;
 }
 
-%token DOT 3
-%token PLUS 4
-%token MINUS 5
-%token DIV 9
-%token MUL 10
-%token SHL 11
-%token SHR 12
-%token AND 13
-%token OR 14
-%token XOR 15
-%token LSEG 16
-%token RSEG 17
-%token BAR 18
-%token COLON 19
-%token DCOLON 20
-%token HASH 21
-%token AT 22
-%token SSEG 23
-%token OSEG 24
-%token LBRACE 25
-%token RBRACE 26
-%token LPAR 27
-%token RPAR 28
-%token NL 29
-%token COMMA 30
-%token EQ 31
-%token GASSIGN 32
-%token LASSIGN 33
-%token <i> SYMBOL 36
-%token <pp> COMM 37
-%token <pp> EXTERN 38
-%token <pp> EVEN 39
-%token <pp> ODD 40
-%token <pp> BYTE 41
-%token <pp> WORD 42
-%token <pp> LONG 43
-%token <pp> BLKB 44
-%token <pp> BLKW 45
-%token <pp> BLKL 46
-%token <pp> STABL 47
-%token <pp> STABN 48
-%token <pp> STABP 49
-%token <pp> STABR 50
-%token <pp> REG 51
-%token <pp> REGPAIR 52
-%token <pp> BREG 53
-%token <pp> COND 54
-%token <pp> NVI 55
-%token <pp> OPCODE 56
-%token <pp> FLAGS 58
-%token <pp> CTLREG 59
-%token <pp> REGQUAD 60
-%token <pp> FPREG 61
-%token <pp> TOK62 62
-%token <pp> TOK63 63
-%token <pp> TOK64 64
-%token <pp> TOK65 65
-%token <pp> TOK66 66
-%token <pp> TOK67 67
-%token <pp> TOK68 68
-%token <pp> TOK69 69
-%token <pp> TOK70 70
-%token <pp> TOK71 71
-%token <pp> TOK72 72
-%token <pp> FPFLAG 73
-%token <pp> FPMODE 74
-%token <pp> CODE 75
-%token <pp> DATA 76
-%token <pp> BSS 77
-%token <pp> SEG 78
-%token <pp> NONSEG 79
-%token <pp> JPR 80
-%token <pp> CALLR 81
-%token <pp> PSEC 82
-%token <pp> ADDR 83
-%token <pp> LINE 84
-%token <l> NUMBER 85
-%token <p> NEWNAME 86
-%token <p> NEWLOCAL 87
-%token <p> STRING 88
+%token COMPL 1
+%token DOT 4
+%token PLUS 5
+%token MINUS 6
+%token DIV 10
+%token MUL 11
+%token SHL 12
+%token SHR 13
+%token AND 14
+%token OR 15
+%token XOR 16
+%token LSEG 17
+%token RSEG 18
+%token BAR 19
+%token COLON 20
+%token DCOLON 21
+%token HASH 22
+%token AT 23
+%token SSEG 24
+%token OSEG 25
+%token LBRACE 26
+%token RBRACE 27
+%token LPAR 28
+%token RPAR 29
+%token NL 30
+%token COMMA 31
+%token EQ 32
+%token GASSIGN 33
+%token LASSIGN 34
+%token <i> SYMBOL 37
+%token <pp> COMM 38
+%token <pp> EXTERN 39
+%token <pp> EVEN 40
+%token <pp> ODD 41
+%token <pp> BYTE 42
+%token <pp> WORD 43
+%token <pp> LONG 44
+%token <pp> BLKB 45
+%token <pp> BLKW 46
+%token <pp> BLKL 47
+%token <pp> STABL 48
+%token <pp> STABN 49
+%token <pp> STABP 50
+%token <pp> STABR 51
+%token <pp> REG 52
+%token <pp> REGPAIR 53
+%token <pp> BREG 54
+%token <pp> COND 55
+%token <pp> NVI 56
+%token <pp> OPCODE 57
+%token <pp> FLAGS 59
+%token <pp> CTLREG 60
+%token <pp> REGQUAD 61
+%token <pp> FPREG 62
+%token <pp> TOK62 63
+%token <pp> TOK63 64
+%token <pp> TOK64 65
+%token <pp> TOK65 66
+%token <pp> TOK66 67
+%token <pp> TOK67 68
+%token <pp> TOK68 69
+%token <pp> TOK69 70
+%token <pp> TOK70 71
+%token <pp> TOK71 72
+%token <pp> TOK72 73
+%token <pp> FPFLAG 74
+%token <pp> FPMODE 75
+%token <pp> CODE 76
+%token <pp> DATA 77
+%token <pp> BSS 78
+%token <pp> SEG 79
+%token <pp> NONSEG 80
+%token <pp> JPR 81
+%token <pp> CALLR 82
+%token <pp> PSEC 83
+%token <pp> ADDR 84
+%token <pp> LINE 85
+%token <l> NUMBER 86
+%token <p> NEWNAME 87
+%token <p> NEWLOCAL 88
+%token <p> STRING 89
 
 %type <np> label name belem blist welem wlist lelem llist symref operand operands immop addrop indop idxop baseop bidxop regop expr sexpr bexpr externs commnames fpflags fpspec fpmodes term primary unary
 %type <pp> adrdir
@@ -385,6 +386,8 @@ flag	: FPFLAG	;
 
 idxop	: sexpr LPAR REG RPAR
 		{
+		if ($3->p_n == 0)
+			error(2, "Cannot use r0 as an index register\n");
 		$$ = mknode2(0x61, $1, mknode1(1, $3->p_n));
 		}
 	| sexpr LPAR error
@@ -398,6 +401,8 @@ idxop	: sexpr LPAR REG RPAR
 
 baseop	: REG LPAR HASH sexpr RPAR
 		{
+		if ($1->p_n == 0)
+			error(2, "Cannot use r0 as a base register\n");
 		$$ = mknode2(0x63, mknode1(1, $1->p_n), $4);
 		}
 	| REG LPAR error
@@ -414,6 +419,8 @@ baseop	: REG LPAR HASH sexpr RPAR
 		}
 	| REGPAIR LPAR HASH sexpr RPAR
 		{
+		if ($1->p_n == 0)
+			error(2, "Cannot use rr0 as a base register\n");
 		$$ = mknode2(0x63, mknode1(1, $1->p_n), $4);
 		}
 	| REGPAIR LPAR error
@@ -431,6 +438,10 @@ baseop	: REG LPAR HASH sexpr RPAR
 
 bidxop	: REG LPAR REG RPAR
 		{
+		if ($1->p_n == 0)
+			error(2, "Cannot use r0 as a base register\n");
+		if ($3->p_n == 0)
+			error(2, "Cannot use r0 as an index register\n");
 		$$ = mknode2(0x64, mknode1(1, $1->p_n), mknode1(1, $3->p_n));
 		}
 	| REG LPAR REG error
@@ -439,6 +450,10 @@ bidxop	: REG LPAR REG RPAR
 		}
 	| REGPAIR LPAR REG RPAR
 		{
+		if ($1->p_n == 0)
+			error(2, "Cannot use rr0 as a base register\n");
+		if ($3->p_n == 0)
+			error(2, "Cannot use r0 as an index register\n");
 		$$ = mknode2(0x64, mknode1(1, $1->p_n), mknode1(1, $3->p_n));
 		}
 	| REGPAIR LPAR REG error
@@ -457,19 +472,19 @@ immop	: HASH sexpr
 
 addrop	: sexpr
 		{
-		$$ = mknode2(0x56, $1, 0);
+		$$ = mknode2(0x57, $1, 0);
 		}	;
 
 indop	: AT REG
 		{
-		if ($2->p_n == 0) {
+		if ($2->p_n == 0)
 			error(2, "Cannot perform an indirection on r0\n");
-			$$ = errnode();
-		} else
-			$$ = mknode2(0x60, mknode1(1, $2->p_n), 0);
+		$$ = mknode2(0x60, mknode1(1, $2->p_n), 0);
 		}
 	| AT REGPAIR
 		{
+		if ($2->p_n == 0)
+			error(2, "Cannot perform an indirection on rr0\n");
 		$$ = mknode2(0x60, mknode1(1, $2->p_n), 0);
 		}
 	| AT error
@@ -887,7 +902,7 @@ alist	: alist COMMA aelem
 			else
 				locadv(2);
 		}
-		$1->n_next = $3;
+		$1->n_next = $3;	/* sic: a third element replaces the second (issue #600) */
 		}
 	| alist COMMA error
 		{
@@ -1082,7 +1097,6 @@ sexpr	: BAR expr BAR
 	| SSEG expr
 		{
 		$$ = opseg($2);
-		shortaddr++;
 		}
 	| SSEG error
 		{
@@ -1091,7 +1105,6 @@ sexpr	: BAR expr BAR
 	| OSEG expr
 		{
 		$$ = opoff($2);
-		shortaddr++;
 		}
 	| OSEG error
 		{
@@ -1192,6 +1205,14 @@ unary	: MINUS primary
 	| PLUS error
 		{
 		SYNERR("Expecting numeric expression after unary plus");
+		}
+	| COMPL primary
+		{
+		$$ = opcom($2);
+		}
+	| COMPL error
+		{
+		SYNERR("Expecting numeric expression after ^C operator");
 		}
 	| primary	;
 

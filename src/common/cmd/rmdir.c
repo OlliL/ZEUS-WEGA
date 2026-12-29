@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]rmdir.c\t2.1  01/05/83 17:27:46 - 87wega3.2";
+static char sccsid[] = "@[$]rmdir.c\t2.1  01/05/83 17:27:46 - Zilog Inc";
 
 /*
  * Remove directory

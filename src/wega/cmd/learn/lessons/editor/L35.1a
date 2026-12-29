@@ -1,0 +1,38 @@
+%s/../newpage
+#print
+Auch das Symbol "*" kann im Muster des substitute-Kommandos
+verwendet werden, nur mit einer etwas anderen Bedeutung. Es
+steht hier fuer "eine beliebige Anzahl des vorhergehenden
+Zeichens" (einschliesslich Null!). Folglich steht
+   a*
+fuer eine beliebige Menge 'a's und
+   [ab]*
+fuer eine beliebige Menge 'a's oder 'b's. Demzufolge sucht
+   s/ab*/xy/
+nach einem 'a' gefolgt von einer beliebigen Menge 'b's und
+ersetzt z. B.
+   abbb cde
+durch
+   xy cde
+Sie koennen den '*' nach einem beliebigen Zeichen angeben, zum
+Beispiel auch nach einem Leerzeichen. Folglich loescht
+   s/a */a/
+alle Leerzeichen nach dem Buchstaben 'a'.
+In Ihrem Verzeichnis existiert ein File 'text'. Loeschen Sie in der
+dritten Zeile die Leerzeichen nach dem Wort 'des', schreiben Sie
+dann das File zurueck und geben Sie 'ready' ein.
+#create Ref
+Das ist das File
+zum Test
+des(substitute)
+Kommandos s.
+#create text
+Das ist das File
+zum Test
+des                        (substitute)
+Kommandos s.
+#user
+#cmp text Ref
+#log
+#next
+36.1a 10

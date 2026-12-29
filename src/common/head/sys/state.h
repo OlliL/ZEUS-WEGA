@@ -1,4 +1,4 @@
-/* state.h */
+/* @[$]state.h	4.3  06/11/84 12:31:21 - Zilog Inc */
 
 /*
  *  state.h:
@@ -45,3 +45,26 @@ struct state
 
 # define FPRUN		0x0001
 # define FPSTEP		0x0002
+
+/*
+ *  interrupt vector for floating point board.
+ */
+#define	FPPINTV		0xfc		/* see event.s			*/
+
+/*
+ *  Syscon register bits for the floating point board set:
+ */
+
+#define FP_IVMASK	0xFFL		/* mask for interrupt vector 	*/
+#define	FP_SHFTV	0x200L		/* Shift interrupt vector left 1 */
+#define	FP_VIS		0x400L		/* Interrupt vector includes status */
+#define	FP_NOVECT	0x800L		/* No interrupt vector. 		 */
+#define	FP_DIELC	0x1000L		/* Disable ints-lower daisy chain*/
+#define	FP_MIE		0x8000L		/* Enable interrupts			*/
+#define	FP_IR0		0x10000000L	/* Interrupt reason bit 0 	*/
+#define	FP_IR1		0x20000000L	/* Interrupt reason bit 1 	*/
+#define	FP_IRBITS	FP_IR0&FP_IR1	/* Interrupt reason bits	*/
+#define	IRARITH		0L		/* Arithmetic interrupt		*/
+#define	IRINVOP		FP_IR0		/* Invalid opcode		*/
+#define	IRINVID 	FP_IR1		/* Invalid EPU i.d.		*/
+#define	IRPRIV  	FP_IR0|FP_IR1	/* Privileged mode violation.	*/

@@ -1,0 +1,12 @@
+
+Die Kurse files, morefiles, editor und C sind in deutscher Sprache, ftuser,
+macros und eqn in englischer. Bearbeiten Sie die Kurse am besten in dieser
+Reihenfolge: files, editor, morefiles; danach macros, eqn oder C.
+
+Durch die Eingabe von "bye" (und Druecken der Taste ENTER) koennen
+Sie die Arbeit mit "learn" jederzeit beenden!
+Wenn "learn" Ihre Antwort nicht akzeptiert, obwohl Sie sicher sind,
+dass Sie recht haben, dann antworten Sie mit "no" auf die Frage,
+ob Sie es noch einmal versuchen wollen. Dann wird Ihnen die naechste
+Aufgabe gestellt.
+

@@ -37,7 +37,7 @@ expect: output contains 'GET.tty5'
 machine: user 100 10
 step: /etc/UGETT1 tty5 9600
 expect: exit 1
-expect: output is '-- stderr\n/etc/UGETT1: /etc/UGETT1: cannot open\n'
+expect: output is '-- stderr\n/etc/UGETT1: /etc/UGETT1: cannot execute\n'
 
 # Not cases: a line that is no device, and no argument at all. The original /etc/GETTY then waits for ever (the run did not end in
 # 250 seconds), so the script never gets to empty GET.LINE.

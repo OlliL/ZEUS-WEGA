@@ -1,0 +1,44 @@
+.TH BCHECK 1 WEGA
+.ad
+.fi
+.SH NAME
+bcheck \- Pruefen der Indexdateien von C-ISAM
+.SH SYNTAX
+.B bcheck
+[
+.B \-ilny
+]
+.I cisamfile ...
+.SH BESCHREIBUNG
+.B Bcheck
+prueft und repariert Indexdateien (B-Baeume) von C-ISAM.
+Es wird geprueft, ob die zusammengehoerenden Dateien mit den Endungen
+\&.dat und .idx zueinander passen. Das Programm sollte aufgerufen werden,
+wenn der Verdacht besteht, dass die Dateien zerstoert sind.
+.PP
+.B Bcheck
+fragt bei jedem gefundenen Fehler, ob er behoben werden soll,
+wenn nicht die Option
+.B \-n
+oder
+.B \-y
+angegeben ist.
+.PP
+Fuer jeden Index wird eine Gruppe von Zahlen ausgegeben. Diese Zahlen
+geben die Lage des Schluessels im Satz an. Ein Index kann bis zu
+acht solche Gruppen haben.
+.SH OPTIONEN
+.TP
+.B \-i
+Nur die Indexdatei wird geprueft.
+.TP
+.B \-l
+Die Eintraege der B-Baeume werden aufgelistet.
+.TP
+.B \-n
+Alle Fragen werden mit "no" beantwortet, es wird nichts repariert.
+.TP
+.B \-y
+Alle Fragen werden mit "yes" beantwortet, die Dateien werden
+wenn moeglich repariert. Diese Option sollte
+nicht bei der ersten Pruefung benutzt werden.

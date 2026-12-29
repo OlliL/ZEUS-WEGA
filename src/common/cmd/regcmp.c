@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]regcmp.c\t2.1  01/24/83 16:33:54 - 87wega3.2.";
+static char sccsid[] = "@[$]regcmp.c\t2.1  01/24/83 16:33:54 - Zilog Inc.";
 #include <stdio.h>
 FILE *fopen();
 FILE *iobuf;

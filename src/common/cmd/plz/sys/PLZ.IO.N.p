@@ -21,7 +21,7 @@ EXTERNAL
   unlink PROCEDURE (^BYTE) RETURNS (WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]PLZ.IO.N.p%T1.1 11/05/81 10:44:59 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]PLZ.IO.N.p%T1.1 11/05/81 10:44:59 - Zilog, Inc.%00'
   version ARRAY [* BYTE] := 'PLZ.IO.U 800918'
   fname ARRAY [69 BYTE]
   istemp ARRAY [20 BYTE]

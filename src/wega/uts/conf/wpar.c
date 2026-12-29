@@ -119,13 +119,22 @@ struct 	hbuf
 
 struct	file 
 	{
-	char	boop[10];
+	char	boop[12];
 	}	file[NFILE];
 
 struct	proc 
 	{
-	char	doop[36];
+	char	doop[44];
 	}	proc[NPROC];
+
+struct rq
+	{
+	short 		rq_pgrp;		
+	unsigned int 	rq_cpu;
+	struct proc 	*rq_link;
+	struct rq 	*rq_nxt;
+	struct rq 	*rq_prev;
+	}	run_q[NPROC+1];
 
 struct	text 
 	{

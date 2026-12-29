@@ -222,13 +222,11 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 830,
+  "measured": "2026-12-25",
+  "reached": 1076,
   "of": 1133,
+  "reason": "Not reached: errors of the temporary files (seek, read, write), more names or types than the tables hold.",
   "functions": {
-   "main": {
-    "reached": "68/74"
-   },
    "find": {
     "reached": "50/54"
    },
@@ -236,39 +234,32 @@
     "reached": "11/14"
    },
    "chkcompat": {
-    "reached": "110/142"
-   },
-   "lastone": {
-    "reached": "79/83"
+    "reached": "137/142"
    },
    "chktype": {
-    "reached": "35/58"
+    "reached": "57/58"
    },
    "ptb": {
-    "reached": "0/36"
-   },
-   "pst": {
-    "reached": "0/28"
+    "reached": "32/36"
    },
    "tmpopen": {
-    "reached": "30/39"
+    "reached": "36/39"
    },
    "lerror": {
-    "reached": "0/30"
+    "reached": "28/30"
    },
    "unbuffer": {
-    "reached": "18/98"
+    "reached": "80/98"
    },
    "onintr": {
-    "reached": "0/22"
+    "reached": "21/22"
    },
    "buffer": {
     "reached": "64/72"
    },
    "un2buffer": {
-    "reached": "125/143"
+    "reached": "135/143"
    }
-  },
-  "reason": "ptb, pst, lerror (the debugging output, called only under a flag the driver never gives), onintr (an interrupt during the pass), unbuffer for a full buffer."
+  }
  }
 }

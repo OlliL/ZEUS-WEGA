@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
- "compiler": "ccvm",
+ "compiler": "ccvq",
  "binary": "/usr/bin/nq",
  "functions": {
   "f0000": {
@@ -42,7 +42,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "the request file is written behind a 4-byte offset; rq_next is set to 0 only after the write of a request (the next one points to it by the offset write at prev), so the first request has the stack word there; the special-file check tests S_IFCHR twice; the loop for -r starts at rq_x32[64] and steps back while the byte is not 0 (the name is not searched for its end); the cut of the working directory as two ifs (one || takes r3); the file case as the then part, the option case (argv += n) as else; ends without return or exit: the exit status is what r2 holds",
+   "note": "the request file is written behind a 4-byte offset; rq_next is set to 0 only after the write of a request (the next one points to it by the offset write at prev), so the first request has the stack word there; the special-file check tests S_IFCHR twice; the loop for -r starts at rq_x32[64] and steps back while the byte is not 0 (the name is not searched for its end); the cut of the working directory as two ifs (one || takes r3); the file case as the then part, the option case (argv += n) as else; ends without return or exit: the exit status is what r2 holds The temporary file is requestdir/rXXXXXX (WEGA 3.1 gave mktemp the name of the directory alone).",
    "symptoms": []
   },
   "parseopt": {
@@ -422,16 +422,18 @@
    "symptoms": []
   }
  },
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "note": "The source is the one of ZEUS 3.21 (05/84), byte-identical for ZEUS with -DZEUS (the title of the summary): ccvq (the shipped passes with the codgen of OLD_D65: OFF(s, m) of the first member is subtracted at run time), the modules in common for the three programs. The addresses of the functions are those of WEGA 3.1.",
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 2133,
+  "measured": "2026-12-25",
+  "reached": 2247,
   "of": 3049,
   "functions": {
    "main": {
-    "reached": "581/767"
+    "reached": "591/767"
    },
    "parseopt": {
-    "reached": "365/392"
+    "reached": "378/392"
    },
    "onintr": {
     "reached": "3/4"
@@ -497,15 +499,15 @@
     "reached": "0/10"
    },
    "scan": {
-    "reached": "47/144"
+    "reached": "110/144"
    },
    "movebad": {
-    "reached": "0/36"
+    "reached": "28/36"
    },
    "qsleep": {
     "reached": "0/29"
    }
   },
-  "reason": "Functions of the shared spooler modules it never calls (82 % without them); errors of lkdata, fork and write that nothing brings about (B1f)."
+  "reason": "Never called: functions of the shared objects of the spooler (icom.o, misc.o, acfdiges.o) that this program does not use; the rest: errors of system calls and of the files of the spooler."
  }
 }

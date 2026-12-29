@@ -1,0 +1,16 @@
+%s/../newpage
+#print
+Sie haben gesehen, dass das 'a'-Kommando Zeilen nach der
+adressierten Zeile einfuegt. Wenn Sie waehrend der Editor-Arbeit
+das Kommando
+   2a
+eingeben, welche Zeilennummer wird dann die erste eingefuegte
+Zeile haben? Geben Sie "answer N" ein, wobei N die gesuchte
+Zeilennummer ist.
+#copyin
+#user
+#uncopyin
+#match 3
+#log
+#next
+16.1c 5

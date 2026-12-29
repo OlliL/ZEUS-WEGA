@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+Zur Erinnerung: Sie koennen beliebig viele verschiedene Kommandos
+eingeben, bevor Sie den Editor aufrufen.
+Ihr Verzeichnis enthaelt ein File, dessen Name mit "h" beginnt.
+Erzeugen Sie von diesem File eine Kopie mit dem Namen "autor".
+Kontrollieren Sie die Gleichheit der Files entweder mit dem
+Editor oder mit dem "cat"-Kommando. Geben Sie anschliessend
+"ready" ein.
+#create harry
+Johann Wolfgang von Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Karl May
+Lewis Carroll
+Stanislaw Lem
+#user
+#cmp harry autor
+#log
+#next
+12.1b 10

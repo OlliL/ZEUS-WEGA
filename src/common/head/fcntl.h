@@ -1,4 +1,4 @@
-/* fcntl.h */
+/* @[$]fcntl.h	2.1  01/14/83 20:03:27 - Zilog Inc */
 
 /* Flag values accessible to open(2) and fcntl(2) */
 /*  (The first three can only be set by open) */

@@ -7,7 +7,7 @@
  *	kpa.c), the arguments of a process read through its user stack.
  */
 
-static char sccsid[] = "@[$]ps.c\t3.2  11/18/83 14:13:13 - 87wega3.2";
+static char sccsid[] = "@[$]ps.c\t3.3  05/22/84 19:28:40 - Zilog Inc";
 
 #include <stdio.h>
 #include <nlist.h>
@@ -17,6 +17,7 @@ static char sccsid[] = "@[$]ps.c\t3.2  11/18/83 14:13:13 - 87wega3.2";
 #include <sys/dir.h>
 #include <sys/s.out.h>
 #include <sys/mmu.h>
+#include <sys/signal.h>	/* NSIG (that of WEGA is in sys/param.h too, the same value) */
 #include <sys/user.h>
 #include <core.h>
 
@@ -104,7 +105,11 @@ char **argv;
 	unsigned size;
 
 	getstr = "lfeadn:s:c:t:p:g:u:k:";
+#ifdef ZEUS
+	system = "/zeus";
+#else
 	system = "/wega";
+#endif
 	coref = "/dev/kmem";
 	memf = "/dev/mem";
 	while ((c = getopt(argc,argv,getstr)) != EOF)
@@ -387,6 +392,7 @@ int puid,found;
 {
 	int abuf[BSIZE/sizeof(int)];
 	long addr;
+	char *ap;
 	register int *ip;
 	register char *cp, *cp1;
 	char *cp2;
@@ -622,7 +628,6 @@ int size;
 char *buf;
 {
 	int *word = 0;
-	char *wp;
 	register struct map *amap = &datmap;
 	long adr = aadr;
 

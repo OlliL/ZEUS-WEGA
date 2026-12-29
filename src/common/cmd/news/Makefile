@@ -5,15 +5,24 @@
 #   make install PREFIX=dir    install dir/usr/bin/news (755, stripped) and the items below dir/usr/lib/news (mode 664)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
-CC = cc
-CAS = cas
-LD = ld
+CC = ccvw
+CAS = casvw
+LD = ldvw
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = /lib/libc.a
+# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
+LIBC = ../../../../old/lib/libc-v21.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)
@@ -31,12 +40,12 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 news.o: news.c
-	$(CC) $(CFLAGS) -c news.c
+	$(CC) $(CFLAGS) -c $(INC) news.c
 
 install: news
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib/news
 	cp news $(PREFIX)/usr/bin/news ; $(STRIP) $(PREFIX)/usr/bin/news ; chmod 755 $(PREFIX)/usr/bin/news
-	for f in news wega ; do cp items/$$f $(PREFIX)/usr/lib/news/$$f ; chmod 664 $(PREFIX)/usr/lib/news/$$f ; done
+	for f in news $(VARIANT) ; do sh ../../etc/sys.sh $(VARIANT) < items/$$f > $(PREFIX)/usr/lib/news/$$f ; chmod 664 $(PREFIX)/usr/lib/news/$$f ; done
 
 clean:
 	rm -f crt0.o news.o crt0.s news

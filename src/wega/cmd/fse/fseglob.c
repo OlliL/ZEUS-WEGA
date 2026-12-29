@@ -130,7 +130,7 @@ register byte far *helpline;
     }
   }
   if (parm._vmod==1)   /* VENIX */
-  { while (++i<=TTYCOLUM) ttych(' ');
+  { while (++i<=TTYCOLUMN) ttych(' ');
     ttystr(parm._nvideo);
   }
   else  clreol();
@@ -535,7 +535,7 @@ void loadfile()
     gotoXY(1,fcb.minY-1);
     ttystr("File: ");
     ttystr(fcb.fname);
-    gotoXY(TTYCOLUM-11,fcb.minY-1);
+    gotoXY(TTYCOLUMN-11,fcb.minY-1);
     ttystr("Line:");
   }
   fcb.bytemask= parm.bytemask;

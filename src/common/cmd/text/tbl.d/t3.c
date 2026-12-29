@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]t3.c\t2.2 11/18/83 14:46:31 - 87wega3.2";
+static char sccsid[] = "@[$]t3.c\t2.2 11/18/83 14:46:31 - Zilog Inc";
  /* t3.c: interpret commands affecting whole table */
 # include "t..c"
 struct optstr {char *optnam; int *optadd;} options [] = {

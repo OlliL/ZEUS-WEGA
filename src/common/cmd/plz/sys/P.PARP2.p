@@ -64,7 +64,7 @@ EXTERNAL
   ident PB
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.PARP2.p%T1.1 11/05/81 11:30:54 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.PARP2.p%T1.1 11/05/81 11:30:54 - Zilog, Inc.%00'
 
 GLOBAL
   retjumps WORD  ! the jumps of the RETURN !

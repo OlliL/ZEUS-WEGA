@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Ein sehr nuetzliches Kommando ist das Kommando
+   diff  x  y .
+Dieses Kommando vergleicht die zwei Files x und y und
+teilt Ihnen die Unterschiede zwischen beiden Files mit.
+Sind die Files gleich, wird keine Nachricht ausgegeben.
+
+Testen Sie das, indem Sie das File 'george' in das File
+'harry' kopieren.
+Um die Gleichheit der beiden Files zu kontrollieren, geben
+Sie
+     diff george harry
+ein.
+#create george
+London bridge
+is falling down.
+#copyin
+#user
+#uncopyin
+#match diff george harry
+#match diff harry george
+#log
+#next
+12.3b 2

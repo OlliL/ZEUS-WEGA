@@ -14,7 +14,7 @@ EXTERNAL
   nodeval PROCEDURE (PNODE) RETURNS (WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]OperandSor.p%T1.1 11/05/81 12:15:37 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]OperandSor.p%T1.1 11/05/81 12:15:37 - Zilog, Inc.%00'
 
 GLOBAL
 

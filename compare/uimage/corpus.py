@@ -14,7 +14,8 @@ NAME = 'uimage'
 ORIG = 'usr/bin/uimage'
 PROG = 'uimage'
 CANDIDATES = {'wega': 'src/common/cmd/plz/uimage/uimage', 'host': 'host/plzdriver/uimage'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 60
 NATIVE_NA = ['no-temp']		# the guest /tmp without space (machine: space): the host candidate takes the host's /tmp
 
@@ -22,6 +23,7 @@ NATIVE_NA = ['no-temp']		# the guest /tmp without space (machine: space): the ho
 def normalize(what, data):
     """the host candidate is called by its path (the usage and the messages name argv[0])"""
     if isinstance(data, str):
+        data = data.replace('not wega compatible', 'not unix compatible')	# the texts of ZEUS in both systems (owner, 2026-12-23)
         data = re.sub(r'/\S*\.prog/uimage', 'uimage', data)
     return data
 

@@ -50,8 +50,8 @@ char **argv;
 	long n;
 
 	printf("\nBCHECK  C-ISAM B-tree Checker version 1.00\n");
-	printf("xxxxxxxxx (C) 1982, xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n");
-	printf("xxxxxxxxxxxxxxxxxxxxxx %ld\n", isserial);
+	printf("Copyright (C) 1982, Relational Database Systems, Inc.\n");
+	printf("Software Serial Number %ld\n", isserial);
 	printf("\n");
 	if (argc <= 1) {
 		printf("usage: bcheck -ilny cisamfiles ...\n");

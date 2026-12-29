@@ -1,0 +1,7 @@
+-F a.c
+-F -O2 a.c
+-TP/bin/q -F a.c
+-Sl -F a.c
+-F -g a.c
+-Z -O2 -F a.c
+-F -Z a.c

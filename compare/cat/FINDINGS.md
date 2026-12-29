@@ -6,7 +6,7 @@ This file holds only the coverage of the corpus.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 166 of 187 instructions of the own code (89 %). The failure of fstat (on stdout or a file that is open), the close error.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 166 of 187 instructions of the own code (89 %). The failure of fstat (on stdout or a file that is open), the close error.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

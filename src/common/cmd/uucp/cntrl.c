@@ -1,9 +1,9 @@
-	/*  cntrl  2.7  5/24/79  21:37:36  */
+static char Sccsid[] = "@[$]cntrl.c\t2.1 05/31/84 16:37:22 -Zilog Inc";
+	/*  cntrl 3.8  1/7/80  16:12:31  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <sys/stat.h>
-#include <signal.h>
-#include <setret.h>
+#include "uust.h"
 
 
 
@@ -29,7 +29,6 @@ struct Proto Ptbl[]={
 	'\0'
 };
 
-ret_buf Stbuf;
 int (*Rdmsg)()=imsg, (*Rddata)();
 int (*Wrmsg)()=omsg, (*Wrdata)();
 int (*Turnon)(), (*Turnoff)();
@@ -67,6 +66,7 @@ char *Em_msg[] = {
 #define SNDFILE 'S'	/* send file (string) */
 #define RQSTCMPT 'C'	/* request complete (string - yes | no) */
 #define HUP     'H'	/* ready to hangup (string - yes | no) */
+#define RESET	'X'	/* reset line modes */
 
 
 #define W_TYPE		wrkvec[0]
@@ -76,6 +76,7 @@ char *Em_msg[] = {
 #define W_OPTNS		wrkvec[4]
 #define W_DFILE		wrkvec[5]
 #define W_MODE		wrkvec[6]
+#define W_NUSER		wrkvec[7]
 
 #define RMESG(m, s) if (rmesg(m, s) != 0) {(*Turnoff)(); return(FAIL);}
 #define RAMESG(s) if (rmesg('\0', s) != 0) {(*Turnoff)(); return(FAIL);}
@@ -109,53 +110,52 @@ char *wkpre;
 	char filename[MAXFULLNAME], wrktype, *wrkvec[20];
 	extern (*Rdmsg)(), (*Wrmsg)();
 	extern char *index(), *lastpart();
-	int status = 1, i;
-	int mailopt;
+	int status = 1;
+	int i, narg;
+	int mailopt, ntfyopt;
 	int ret;
 	static int pnum, tmpnum = 0;
 
 	pnum = getpid();
+	Wfile[0] = '\0';
 top:
 	DEBUG(4, "*** TOP ***  -  role=%d, ", role);
+	setline(RESET);
 	if (role == MASTER) {
 		/* get work */
-		if ((i = gtwvec(Wfile, Spool, wkpre, wrkvec)) == 0) {
+		if ((narg = gtwvec(Wfile, Spool, wkpre, wrkvec)) == 0) {
 			WMESG(HUP, "");
 			RMESG(HUP, msg);
 			goto process;
 		}
 		wrktype = W_TYPE[0];
-		mailopt = uucpindex(W_OPTNS, 'm') != NULL;
+		mailopt = index(W_OPTNS, 'm') != NULL;
+		ntfyopt = index(W_OPTNS, 'n') != NULL;
 
-		DEBUG(4, "wrktype %c, ", wrktype);
+		msg[0] = '\0';
+		for (i = 1; i < narg; i++) {
+			strcat(msg, " ");
+			strcat(msg, wrkvec[i]);
+		}
+
 		if (wrktype == XUUCP) {
-			int n;
-			msg[0] = '\0';
-			for (n = 1; n < i; n++) {
-				strcat(msg, " ");
-				strcat(msg, wrkvec[n]);
-			}
 			sprintf(rqstr, "X %s", msg);
 			logent(rqstr, "REQUEST");
 			goto sendmsg;
 		}
 
-		ASSERT(i > 4, "ARG COUNT - %d\n", i);
-		sprintf(msg, " %s %s %s %s %s %s",
-			W_FILE1, W_FILE2, W_USER,
-			W_OPTNS, W_DFILE, W_MODE);
-		strcpy(User, W_USER);
-		ASSERT(strlen(User) <= 10, "User - %s\n", User);
+		ASSERT(narg > 4, "ARG COUNT<5", "", i);
+		sprintf(User, "%.9s", W_USER);
 		sprintf(rqstr, "%s %s %s %s", W_TYPE, W_FILE1,
 		  W_FILE2, W_USER);
 		logent(rqstr, "REQUEST");
-		DEBUG(4, "User - %s\n", User);
 		if (wrktype == SNDFILE ) {
 			strcpy(filename, W_FILE1);
 			expfile(filename);
 			if (chkpth(User, "", filename) || anyread(filename)) {
 				/*  access denied  */
 				logent("DENIED", "ACCESS");
+				USRF(USR_LOCACC);
 				unlinkdf(W_DFILE);
 				lnotify(User, filename, "access denied");
 				goto top;
@@ -163,25 +163,28 @@ top:
 
 			strcpy(Dfile, W_DFILE);
 			fp = NULL;
-			if (uucpindex(W_OPTNS, 'c') == NULL)
+			if (index(W_OPTNS, 'c') == NULL)
 				fp = fopen(Dfile, "r");
 			if (fp == NULL &&
 			   (fp = fopen(filename, "r")) == NULL) {
 				/*  can not read data file  */
 				logent("CAN'T READ DATA", "FAILED");
+				USRF(USR_LOCACC);
 				unlinkdf(Dfile);
 				lnotify(User, filename, "can't access");
 				goto top;
 			}
+			setline(SNDFILE);
 		}
 
 		if (wrktype == RCVFILE) {
 			strcpy(filename, W_FILE2);
 			expfile(filename);
 			if (chkpth(User, "", filename)
-			 || chkperm(filename, User, uucpindex(W_OPTNS, 'd'))) {
+			 || chkperm(filename, index(W_OPTNS, 'd'))) {
 				/*  access denied  */
 				logent("DENIED", "ACCESS");
+				USRF(USR_LOCACC);
 				lnotify(User, filename, "access denied");
 				goto top;
 			}
@@ -189,14 +192,14 @@ top:
 			if ((fp = fopen(Dfile, "w")) == NULL) {
 				/*  can not create temp  */
 				logent("CAN'T CREATE TM", "FAILED");
+				USRF(USR_LNOTMP);
 				unlinkdf(Dfile);
 				goto top;
 			}
-			chmod(Dfile, 0666);
+			setline(RCVFILE);
 		}
 sendmsg:
-		DEBUG(4, "wrktype - %c, ", wrktype);
-		DEBUG(4, " fileno - %d\n", fileno(fp));
+		DEBUG(4, "wrktype - %c\n ", wrktype);
 		WMESG(wrktype, msg);
 		RMESG(wrktype, msg);
 		goto process;
@@ -213,6 +216,13 @@ process:
 
 	case RQSTCMPT:
 		DEBUG(4, "%s\n", "RQSTCMPT:");
+		if (msg[1] == 'N') {
+			i = atoi(&msg[2]);
+			if (i<0 || i>EM_MAX) i=0;
+			USRF( 1 << i );
+		}
+		if (msg[1] = 'Y')
+			USRF(USR_COK);
 		logent(msg, "REQUESTED");
 		if (role == MASTER) {
 			notify(mailopt, W_USER, W_FILE1, Rmtname, &msg[1]);
@@ -231,7 +241,7 @@ process:
 
 		if (msg[1] == 'N') {
 			ASSERT(role == MASTER,
-				"role - %d", role);
+			  "WRONG ROLE", "", role);
 			role = SLAVE;
 			goto top;
 		}
@@ -255,8 +265,8 @@ process:
 		/*  slave part  */
 		i = getargs(msg, wrkvec);
 		strcpy(filename, W_FILE1);
-		if (uucpindex(filename, ';') != NULL
-		  || uucpindex(W_FILE2, ';') != NULL
+		if (index(filename, ';') != NULL
+		  || index(W_FILE2, ';') != NULL
 		  || i < 3) {
 			WMESG(XUUCP, NO);
 			goto top;
@@ -265,12 +275,10 @@ process:
 		if (chkpth("", Rmtname, filename)) {
 			WMESG(XUUCP, NO);
 			logent("XUUCP DENIED", filename);
+				USRF(USR_XUUCP);
 			goto top;
 		}
-		if (i > 4)
-			sprintf(rqstr, "%s %s %s", W_OPTNS, filename, W_FILE2);
-		else
-			sprintf(rqstr, "%s %s", filename, W_FILE2);
+		sprintf(rqstr, "%s %s", filename, W_FILE2);
 		xuucp(rqstr);
 		WMESG(XUUCP, YES);
 		goto top;
@@ -284,22 +292,25 @@ process:
 			if (i < 0 || i > EM_MAX)
 				i = 0;
 			logent(Em_msg[i], "REQUEST");
+			USRF( 1 << i );
 			notify(mailopt, W_USER, W_FILE1, Rmtname, &msg[1]);
 			ASSERT(role == MASTER,
-				"role - %d", role);
+			  "WRONG ROLE", "", role);
 			fclose(fp);
-			unlinkdf(W_DFILE);
+			if (msg[1] != '4')
+				unlinkdf(W_DFILE);
 			goto top;
 		}
 
 		if (msg[1] == 'Y') {
 			/* send file */
 			ASSERT(role == MASTER,
-				"role - %d", role);
+			  "WRONG ROLE", "", role);
 			ret = (*Wrdata)(fp, Ofn);
 			fclose(fp);
 			if (ret != 0) {
 				(*Turnoff)();
+				USRF(USR_CFAIL);
 				return(FAIL);
 			}
 			unlinkdf(W_DFILE);
@@ -309,21 +320,20 @@ process:
 
 		/*  SLAVE section of SNDFILE  */
 		ASSERT(role == SLAVE,
-			"role - %d", role);
+			  "WRONG ROLE", "", role);
 
 		/* request to receive file */
 		/* check permissions */
 		i = getargs(msg, wrkvec);
-		ASSERT(i > 4, "ARG COUNT - %d\n", i);
+		ASSERT(i > 4, "ARG COUNT<5", "", i);
 		sprintf(rqstr, "%s %s %s %s", W_TYPE, W_FILE1,
 		  W_FILE2, W_USER);
 		logent(rqstr, "REQUESTED");
 		DEBUG(4, "msg - %s\n", msg);
-		DEBUG(4, "W_FILE2 - %s\n", W_FILE2);
 		strcpy(filename, W_FILE2);
 		expfile(filename);
 		if (chkpth("", Rmtname, filename)
-		 || chkperm(filename, Loginuser, uucpindex(W_OPTNS, 'd'))) {
+		 || chkperm(filename, index(W_OPTNS, 'd'))) {
 			WMESG(SNDFILE, EM_RMTACC);
 			logent("DENIED", "PERMISSION");
 			goto top;
@@ -332,8 +342,7 @@ process:
 			strcat(filename, "/");
 			strcat(filename, lastpart(W_FILE1));
 		}
-		strcpy(User, W_USER);
-		ASSERT(strlen(User) <= 10, "User - %s\n", User);
+		sprintf(User, "%.9s", W_USER);
 
 		DEBUG(4, "chkpth ok Rmtname - %s\n", Rmtname);
 		sprintf(Dfile, "%s/TM.%05d.%03d", Spool, pnum, tmpnum++);
@@ -343,7 +352,6 @@ process:
 			unlinkdf(Dfile);
 			goto top;
 		}
-		chmod(Dfile, 0666);
 
 		WMESG(SNDFILE, YES);
 		ret = (*Rddata)(Ifn, fp);
@@ -353,18 +361,23 @@ process:
 			return(FAIL);
 		}
 		/* copy to user directory */
+		ntfyopt = index(W_OPTNS, 'n') != NULL;
 		status = xmv(Dfile, filename);
 		WMESG(RQSTCMPT, status ? EM_RMTCP : YES);
 		logent(status ? "FAILED" : "SUCCEEDED", "COPY");
 		if (status == 0) {
 			sscanf(W_MODE, "%o", &filemode);
-			DEBUG(4, "mode - %o\n", filemode);
 			if (filemode <= 0)
 				filemode = 0666;
 			chmod(filename, filemode | 0666);
+			arrived(ntfyopt, filename, W_NUSER, Rmtname, User);
 		}
 		else {
-			putinpub(filename, Dfile, W_USER);
+			status = putinpub(filename, Dfile, W_USER);
+			DEBUG(4, "->PUBDIR %d\n", status);
+			if (status == 0)
+				arrived(ntfyopt, filename, W_NUSER,
+				  Rmtname, User);
 		}
 
 		goto top;
@@ -378,21 +391,24 @@ process:
 			if (i < 0 || i > EM_MAX)
 				i = 0;
 			logent(Em_msg[i], "REQUEST");
+			USRF( 1 << i );
 			notify(mailopt, W_USER, W_FILE1, Rmtname, &msg[1]);
 			ASSERT(role == MASTER,
-				"role - %d", role);
+			  "WRONG ROLE", "", role);
 			fclose(fp);
+			unlinkdf(Dfile);
 			goto top;
 		}
 
 		if (msg[1] == 'Y') {
 			/* receive file */
 			ASSERT(role == MASTER,
-				"role - %d", role);
+			  "WRONG ROLE", "", role);
 			ret = (*Rddata)(Ifn, fp);
 			fclose(fp);
 			if (ret != 0) {
 				(*Turnoff)();
+				USRF(USR_CFAIL);
 				return(FAIL);
 			}
 			/* copy to user directory */
@@ -407,20 +423,21 @@ process:
 			  status ? EM_LOCCP : YES);
 			if (status == 0) {
 				sscanf(&msg[2], "%o", &filemode);
-				DEBUG(4, "mode - %o\n", filemode);
 				if (filemode <= 0)
 					filemode = 0666;
 				chmod(filename, filemode | 0666);
+				USRF(USR_COK);
 			}
 			else {
 				putinpub(filename, Dfile, W_USER);
+				USRF(USR_LOCCP);
 			}
 			goto top;
 		}
 
 		/*  SLAVE section of RCVFILE  */
 		ASSERT(role == SLAVE,
-			"role - %d", role);
+			  "WRONG ROLE", "", role);
 
 		/* request to send file */
 		strcpy(rqstr, msg);
@@ -428,7 +445,7 @@ process:
 
 		/* check permissions */
 		i = getargs(msg, wrkvec);
-		ASSERT(i > 3, "ARG COUNT - %d\n", i);
+		ASSERT(i > 3, "ARG COUNT<4", "", i);
 		DEBUG(4, "msg - %s\n", msg);
 		DEBUG(4, "W_FILE1 - %s\n", W_FILE1);
 		strcpy(filename, W_FILE1);
@@ -437,8 +454,7 @@ process:
 			strcat(filename, "/");
 			strcat(filename, lastpart(W_FILE2));
 		}
-		strcpy(User, W_USER);
-		ASSERT(strlen(User) <= 10, "User - %s\n", User);
+		sprintf(User, "%.9s", W_USER);
 		if (chkpth("", Rmtname, filename) || anyread(filename)) {
 			WMESG(RCVFILE, EM_RMTACC);
 			logent("DENIED", "PERMISSION");
@@ -454,7 +470,7 @@ process:
 
 		/*  ok to send file */
 		ret = stat(filename, &stbuf);
-		ASSERT(ret != -1, "STAT FAILED %s", filename);
+		ASSERT(ret != -1, "STAT FAILED", filename, 0);
 		sprintf(msg, "%s %o", YES, stbuf.st_mode & 0777);
 		WMESG(RCVFILE, msg);
 		ret = (*Wrdata)(fp, Ofn);
@@ -483,7 +499,7 @@ char *msg, c;
 {
 	char str[50];
 
-	DEBUG(4, "rmesg - '%c' ", c);
+	DEBUG(4, "rmesg - '%c'\n", c);
 	if ((*Rdmsg)(msg, Ifn) != 0) {
 		DEBUG(4, "got %s\n", "FAIL");
 		sprintf(str, "expected '%c' got FAIL", c);
@@ -496,7 +512,7 @@ char *msg, c;
 		logent(str, "BAD READ");
 		return(FAIL);
 	}
-	DEBUG(4, "got %.25s\n", msg);
+	DEBUG(4, "got %s\n", msg);
 	return(0);
 }
 
@@ -512,7 +528,7 @@ wmesg(m, s)
 char *s, m;
 {
 	DEBUG(4, "wmesg '%c'", m);
-	DEBUG(4, "%.25s\n", s);
+	DEBUG(4, "%s\n", s);
 	return((*Wrmsg)(m, s, Ofn));
 }
 
@@ -542,7 +558,7 @@ char *user, *file, *sys, *msgcode;
 	}
 	sprintf(str, "file %s, system %s\n%s\n",
 		file, sys, msg);
-	mailst(user, str);
+	mailst(user, str, "");
 	return;
 }
 
@@ -557,7 +573,7 @@ char *user, *file, *mesg;
 {
 	char mbuf[200];
 	sprintf(mbuf, "file %s on %s\n%s\n", file, Myname, mesg);
-	mailst(user, mbuf);
+	mailst(user, mbuf, "");
 	return;
 }
 
@@ -575,8 +591,6 @@ char *user, *file, *mesg;
  *		FAIL - can't find common or open failed
  */
 
-int stalarm();
-
 startup(role)
 int role;
 {
@@ -585,33 +599,25 @@ int role;
 	extern char *blptcl(), fptcl();
 	char msg[BUFSIZ], str[BUFSIZ];
 
-	if (setret(Stbuf))
-		return(FAIL);
 	Rdmsg = imsg;
 	Wrmsg = omsg;
-	signal(SIGALRM, stalarm);
 	if (role == MASTER) {
-		alarm(45);
 		RMESG(SLTPTCL, msg);
 		if ((str[0] = fptcl(&msg[1])) == NULL) {
 			/* no protocol match */
 			WMESG(USEPTCL, NO);
-			alarm(0);
 			return(FAIL);
 		}
 		str[1] = '\0';
 		WMESG(USEPTCL, str);
-		alarm(0);
 		if (stptcl(str) != 0)
 			return(FAIL);
 		DEBUG(4, "protocol %s\n", str);
 		return(SUCCESS);
 	}
 	else {
-		alarm(45);
 		WMESG(SLTPTCL, blptcl(str));
 		RMESG(USEPTCL, msg);
-		alarm(0);
 		if (msg[1] == 'N') {
 			return(FAIL);
 		}
@@ -621,11 +627,6 @@ int role;
 		DEBUG(4, "Protocol %s\n", msg);
 		return(SUCCESS);
 	}
-}
-
-stalarm()
-{
-	longret(Stbuf, 1);
 }
 
 
@@ -650,7 +651,7 @@ char *str;
 	extern char *index();
 
 	for (p = Ptbl; p->P_id != '\0'; p++) {
-		if (uucpindex(str, p->P_id) != NULL) {
+		if (index(str, p->P_id) != NULL) {
 			return(p->P_id);
 		}
 	}
@@ -723,6 +724,7 @@ char *c;
 
 /***
  *	putinpub	put file in public place
+ *			if successful, filename is modified
  *
  *	return code  0 | FAIL
  */
@@ -732,6 +734,7 @@ char *file, *user, *tmp;
 {
 	char fullname[MAXFULLNAME];
 	char *lastpart();
+	int status;
 
 	sprintf(fullname, "%s/%s/", PUBDIR, user);
 	if (mkdirs(fullname) != 0) {
@@ -739,8 +742,10 @@ char *file, *user, *tmp;
 		return(FAIL);
 	}
 	strcat(fullname, lastpart(file));
-	xmv(tmp, fullname);
-	return(0);
+	status = xmv(tmp, fullname);
+	if (status == 0)
+		strcpy(file, fullname);
+	return(status);
 }
 
 /***
@@ -754,5 +759,23 @@ char *file;
 {
 	if (strlen(file) > 6)
 		unlink(file);
+	return;
+}
+
+/***
+ *	arrived - notify receiver of arrived file
+ *
+ *	return code - none
+ */
+
+arrived(opt, file, nuser, rmtsys, rmtuser)
+char *file, *nuser, *rmtsys, *rmtuser;
+{
+	char mbuf[200];
+
+	if (!opt)
+		return;
+	sprintf(mbuf, "%s from %s!%s arrived\n", file, rmtsys, rmtuser);
+	mailst(nuser, mbuf, "");
 	return;
 }

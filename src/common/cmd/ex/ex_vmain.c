@@ -92,7 +92,11 @@ vmain()
 		 * Gobble up counts and named buffer specifications.
 		 */
 		for (;;) {
+#ifdef SHIPPED		/* ATTN is -2: isdigit takes the byte in front of its table (issue #633) */
+			if (peekkey() != ATTN && isdigit(peekkey()) && peekkey() != '0') {
+#else
 			if (isdigit(peekkey()) && peekkey() != '0') {
+#endif
 				hadcnt = 1;
 				cnt = vgetcnt();
 				forbid (cnt <= 0);
@@ -106,7 +110,11 @@ vmain()
 			 * an 'empty' named buffer spec in the routine
 			 * kshift (see ex_temp.c).
 			 */
+#ifdef SHIPPED		/* issue #633 */
+			forbid (c == ATTN || c == '0' || !isalpha(c) && !isdigit(c));
+#else
 			forbid (c == '0' || !isalpha(c) && !isdigit(c));
+#endif
 			vreg = c;
 		}
 reread:

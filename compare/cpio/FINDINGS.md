@@ -14,6 +14,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0082 | WEGA calls fprintf(stderr, ...) where System III calls err(); err() is gone from the program (compare/cpio/SYSIII.md) |
 | chartobin | 0x0a0e | the sscanf format has 12 conversions (the last %s) but 11 pointers: the name goes through whatever word follows on the stack (kept, issue #217) |
+| gethdr | 0x0ae2 | i and c in the block of the else, not at the head: a frame word less; <sgtty.h> (a guess) for the counts of the functions behind |
+| missdir | 0x1540 | one declaration of an unused name directly in front of it takes the extra frame word (vm, the count of entries); which name is a guess |
 
 ## Differences from the base
 
@@ -40,17 +42,17 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1440 of 1812 instructions of the own code (79 %). postml (the links of -l across file systems), gmatch of character classes in patterns; chgreel is reached on a floppy (case reel-write).
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1459 of 1831 instructions of the own code (80 %). postml (the links of -l across file systems), gmatch of character classes in patterns; chgreel is reached on a floppy (case reel-write).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
 | cd | 80/93 |  |
 | chartobin | 44/56 |  |
 | ckname | 22/54 |  |
-| gethdr | 62/64 |  |
+| gethdr | 79/81 |  |
 | getname | 97/115 |  |
 | gmatch | 43/75 |  |
-| main | 487/558 |  |
+| main | 489/560 |  |
 | makdir | 28/32 |  |
 | mklong | 14/20 |  |
 | nmatch | 29/37 |  |

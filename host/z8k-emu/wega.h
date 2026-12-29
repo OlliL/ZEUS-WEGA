@@ -73,7 +73,7 @@ typedef struct { char type; unsigned mode, uid, gid, major, minor, ino, nlink; c
  * of 65536 became 0 (the parent of a fork took itself for the child: cc ran popt in place of the rest of the chain) and one
  * above 32767 negative (fork() < 0). gpid maps a host pid to 1..GPIDMAX, the same in every emulator process (getpid, the
  * result of fork and wait); pids up to GPIDMAX stay as they are. kill maps back through the processes this one knows.
- * GPIDMAX is the last number the WEGA kernel gives (newproc, src/wega/uts/sys/slp.c: mpid goes back to 0 at 30000); /bin/kill
+ * GPIDMAX is the last number the WEGA kernel gives (newproc, src/common/uts/sys/slp.c: mpid goes back to 0 at 30000); /bin/kill
  * takes no number above 32000 ("usage"), so a guest number of 32001..32767 made `kill -16 $$` of the signal test fail.
  */
 #define GPIDMAX	29999
@@ -136,6 +136,9 @@ int limit_grow(Z8K *c, unsigned sp);
 void limit_trap(Z8K *c);
 void limit_note(Z8K *c, unsigned n);
 int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp);
+void txt_exec(const char *hp, const Exec *x);	/* txtbsy.c: only with -DTXTBSY */
+const char *txt_name(const char *g, char *buf, size_t n);
+int txt_busy(const char *hp);
 const char *guesttmp(void);
 const char *realroot(void);
 const char *realtmp(void);
@@ -216,11 +219,16 @@ int lk_wait_path(const char *hp);
 void lk_fork(void);
 void lk_close(void);
 int um_writable(const char *hp);
+int um_execok(const char *hp);
 
 /* fault.c: space, bad */
 int run_space(int i, const char **dir, long *blocks, long *inodes);
 int run_bad(int i, const char **file, long *block, int *wr);
+int run_board(int i);
+int run_fail(int i, const char **prog, int *call, int *nth, int *err);
 void fault_start(void);
+void fault_exec(const char *prog);
+int fault_call(unsigned n);
 int fault_rw(int fd, int wr, int n, int *err);
 int fault_new(const char *hp);
 int fault_space(void);
@@ -243,6 +251,8 @@ unsigned pace_alarm(unsigned n);
 void pace_pause(void);
 void dirclose(int fd);
 
+int kernel_zeus(void);			/* tty.c: the root is that of ZEUS 3.21 */
+int kernel_321(void);			/* tty.c: the kernel of 3.21, of ZEUS or of WEGA (one source of sys, increment 262) */
 /* trace.c: ptrace */
 extern int tr_on;
 void tr_fork(Z8K *c, int when, pid_t pid, int *sv);
@@ -281,6 +291,7 @@ void run_alive(void);
 int run_mount(int i, const char **dev, const char **dir);
 const char *run_memory(void);
 unsigned mnt_dev(const char *hp);
+int mnt_isdev(unsigned dev);
 int mnt_root(const char *hp);
 int dev_named(const char *name);
 void run_alive_pid(void);
@@ -311,7 +322,9 @@ int kc_chrooted(void);
 const char *kc_path(const char *g, char *out, size_t n, int *host);
 int ktab_view(off_t *p0, int *size, int *count, uint8_t *hide, int max);
 int run_device(int i, const char **name, const char **back);
-extern const char devtab_wega[];
+extern const char devtab_wega[], devtab_zeus[];
+const char *run_tape(const char *drive, long *size);	/* the image in the drive ct0, mt0 (the line tape), NULL */
+extern int u_deverr;			/* drv_tape.c: u.u_deverr, r5 of a failed call */
 
 #include "dev.h"
 

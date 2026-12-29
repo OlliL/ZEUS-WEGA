@@ -1,0 +1,56 @@
+#print
+
+
+
+
+Lektion 18.1a
+Es gibt nichts und niemanden, das oder der sie zwingt, auf 
+jedem file ein main-Programm zu schreiben, ebenso habe ich
+"getnum" auf ein separates file gesetzt. Sie koennen verschiedene
+Routinen auf verschiedene files setzen.
+ Schreiben Sie eine Funktion "length(s)", die bei einem gegebenen
+Zeichenfolgen-argument "s"  dessen Laenge zurueckgibt.
+ Dies soll auf das file "length.c" , und lassen Sie das Ziel-file
+auf "length.o".
+ Schreiben Sie das main-Programm dazu, damit Sie es testen koennen. 
+Testen Sie mit Hilfe des files Wichtig!
+Uebersetzen Sie die files gleichzeitig .
+Tippen Sie "ready" nach dem Uebersetzen und Testen.
+#create antwort
+75
+7
+0
+70
+50
+#once #create Wichtig
+Dieses file zaehlt jetzt mal verschiedene Zeilen von ganz unterschiedlicher
+Laenge.
+
+Sie sollten es sorgfaeltig behandeln, nicht beschmutzen oder herunter-
+schmeissen ! Machen Sie alles genau richtig damit!
+#create kontr.c
+main() {
+      char s[200];
+      while (gets(s))  
+           printf("%d\n", length(s));
+}
+#user
+cc kontr.c length.c -lS
+a.out <Wichtig >vollk
+#cmp vollk antwort
+#succeed
+/*    ein Weg  zum  Erfolg :   */
+length(s)
+char *s;
+{
+      int k;
+ 
+      for(k = 0; s[k]; k++)
+      ;
+      return(k);
+}
+Das haben Sie ja ganz toll hingekriegt, das haette ich Ihnen gar nicht 
+zugetraut!
+#log
+#next
+19.1a 10

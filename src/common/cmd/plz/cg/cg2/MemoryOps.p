@@ -22,7 +22,7 @@ EXTERNAL
   dval PROCEDURE (PDESC) RETURNS (WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]MemoryOps.p%T1.1 11/05/81 12:13:45 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]MemoryOps.p%T1.1 11/05/81 12:13:45 - Zilog, Inc.%00'
 
 GLOBAL
 

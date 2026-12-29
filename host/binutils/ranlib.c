@@ -149,12 +149,8 @@ main(int argc, char **argv)
 }
 
 /*
- * readsym of the OLD libc that is linked into the original ranlib (old/lib/oldlibc/readsym):
- * it reads the continuation entries over the symbol itself (not behind it as the readsym of
- * the shipped libc.a does). So after a long name sym holds the first piece of the name text,
- * and main tests and stashes that; most long names are lost and some enter the table with
- * garbage. Kept as it is: the host ranlib has to write the same __.SYMDEF. Returns -1 at
- * the end of the file (the original: 0xffff).
+ * readsym of the libc (src/common/lib/libc/common/gen/readsym.c): the pieces of a long name are read behind the symbol.
+ * Returns -1 at the end of the file (the original: 0xffff).
  */
 static int
 readsym(unsigned char *sym, FILE *stream)
@@ -167,7 +163,7 @@ readsym(unsigned char *sym, FILE *stream)
 		return(0);
 	len = (sym[6] & 127) - 8;
 	foo2 = (len + 13) / 14;
-	if((int)fread(sym, NLIST_SIZE, foo2, stream) != foo2)
+	if((int)fread(sym + NLIST_SIZE, NLIST_SIZE, foo2, stream) != foo2)
 		foo2 = -1;
 	return(foo2);
 }

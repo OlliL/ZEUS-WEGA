@@ -1,6 +1,6 @@
 #include	<stdio.h>
 
-static char sccsid[] = "@[$]nohup.c\t2.1  07/24/82 02:07:06 - 87wega3.2.";
+static char sccsid[] = "@[$]nohup.c\t2.1  07/24/82 02:07:06 - Zilog Inc.";
 
 char	nout[100] = "nohup.out";
 char	*getenv();

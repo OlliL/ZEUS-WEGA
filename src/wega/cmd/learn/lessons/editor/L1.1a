@@ -1,0 +1,26 @@
+%s/../newpage
+#print
+Dieser Kurs soll Ihnen dabei helfen, zunaechst den Umgang
+mit dem zeilenorientierten Editor  ed  zu erlernen.
+
+Generell setzen wir voraus, dass Sie wissen, was Files sind
+und wie man damit arbeiten kann. Es gibt einen Learn-Kurs  files,
+der Ihnen das notwendige Wissen vermitteln kann.
+Ueberpruefen Sie nochmals Ihr Wissen:
+Das aktuelle Verzeichnis enthaelt einige Files, deren Namen
+mit "do" beginnen. Diese enthalten eine Aufgabe, die Sie ausfuehren
+sollen. Finden Sie heraus, was zu tun ist, fuehren Sie diese
+Aufgabe aus und geben Sie anschliessend "ready" ein.
+#create Berlin
+#create do1
+Im aktuellen Verzeichnis existiert
+ein File, das nach einer Stadt benannt ist.
+#create do2
+Aendern Sie den Namen dieses Files
+in 'Leipzig'.
+#user
+test ! -r Berlin && test -r Leipzig
+#log
+#next
+2.1a 1
+2.2a 10

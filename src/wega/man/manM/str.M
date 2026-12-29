@@ -9,19 +9,24 @@ str \- Eingabeprogramm fuer Software-Fehlerberichte
 .SH BESCHREIBUNG
 Dieses Programm wird fuer die Registrierung von Software-Fehlern
 benutzt. Das Programm fragt den Benutzer nach allen benoetigten
-Informationen. Der Benutzer hat auch die Moeglichkeit, den
+Informationen. Am Anfang wird gefragt, ob eine Kopie des Berichts ueber
+.BR mail (1)
+gesendet werden soll.
+Der Benutzer hat auch die Moeglichkeit, den
 Editor
 .BR vi (1)
 aufzurufen. Der Benutzer kann den Editor zu Beginn des
 Fehlerbeschreibungsfeldes oder kurz vor dem Einordnen des
-Berichts aufrufen.
+Berichts aufrufen. Im Editor erscheint nur die Fehlerbeschreibung.
 .PP
 Jedem  eingeordneten Fehlerbericht wird eine laufende Nummer zugeordnet
 und es erfolgt eine Eintragung in die "master tracking"-Datei.
 .SH OPTIONEN
 .TP
 .B \-l
-erzeugt nach Abschluss des Fehlerberichtes ein Druckerlisting.
+gibt den Fehlerbericht nach Abschluss mit
+.BR nq (1)
+auf dem Drucker aus.
 .SH DATEIEN
 /usr/bin/str
 .br
@@ -45,5 +50,6 @@ erzeugt nach Abschluss des Fehlerberichtes ein Druckerlisting.
 .br
 	enthaelt Datum des naechsten Treffens zur Fehlerauswertung
 .SH SIEHE AUCH
+nq(1),
 strfile(5),
 strprint(M).

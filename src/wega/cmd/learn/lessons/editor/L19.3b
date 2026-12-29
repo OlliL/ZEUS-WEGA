@@ -1,0 +1,33 @@
+%s/../newpage
+#print
+Sie koennen natuerlich auch beim 'd'-Kommando jede moegliche Art
+von Adressen angeben. Zum Beispiel loescht
+   .d
+die aktuelle Zeile. Erinnern Sie sich an die Adresse der letzten
+Zeile? Editieren Sie jetzt das File "flower", loeschen Sie die
+letzte Zeile und schreiben Sie dann das File zurueck. Danach
+geben Sie 'ready' ein.
+#create Ref
+Aster
+Chrysantheme
+Nelke
+Narzisse
+Petunie
+Rose
+Tulpe
+Zinie
+#create flower
+Aster
+Chrysantheme
+Nelke
+Narzisse
+Petunie
+Rose
+Tulpe
+Zinie
+Gladiole
+#user
+#cmp flower Ref
+#log
+#next
+19.2c 10

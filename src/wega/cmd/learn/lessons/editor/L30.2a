@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+In den meisten Faellen waere es viel zu aufwendig, mit dem
+'c'-Kommando ein ganze Zeile auszutauschen, wenn in der Zeile
+nur wenige Buchstaben geaendert werden muessen.
+Mit dem Kommando 's' (subsitute) koennen Sie Zeichen in einer
+Zeile ersetzen. Z. B. wird durch das Kommando
+   .s/abc/def/   oder   s/abc/def/
+die aktuelle Zeile
+   xxxabcxxxxx
+in die Zeile
+   xxxdefxxxxx
+umgewandelt, indem die Zeichenkette 'abc' durch 'def' ersetzt wird.
+(Der Punkt als Adresse der aktuellen Zeile kann auch weggelassen werden.)
+Probieren Sie die folgenden Kommandos mit dem File 'test' in Ihrem
+Verzeichnis selbst aus. (Sie veraendern die erste Zeile dieses Files.)
+
+ed test 1p s/Narr/Tor/ 1p w q ready
+#create Ref
+Da steh' ich nun, ich armer Tor,
+und bin so klug als wie zuvor.
+#create test
+Da steh' ich nun, ich armer Narr,
+und bin so klug als wie zuvor.
+#user
+#cmp test Ref
+#log
+#next
+30.2b 5

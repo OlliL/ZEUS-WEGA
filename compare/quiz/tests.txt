@@ -1,0 +1,69 @@
+# The cases of the corpus of quiz (compare/quiz/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/games/quiz.c, man = /usr/man/man6/quiz.6.
+
+== subjects
+# no argument: the list of the subjects
+
+-- case
+step: quiz
+stdin: t.in
+
+== pres
+# questions; a wrong answer, an empty line (the answer is shown)
+Paris
+
+Washington
+-- case
+step: quiz president term
+stdin: t.in
+
+== back
+# the categories in the other order
+x
+
+y
+-- case
+step: quiz term president
+stdin: t.in
+
+== tutorial
+# man: -t, repeat what was wrong, new material step by step
+x
+
+y
+
+z
+-- case
+step: quiz -t africa capital
+stdin: t.in
+
+== own
+# man: -i another index; alternatives and options in the answer
+one
+une
+deux
+
+three
+-- myidx
+words:eng{lish}:fre{nch}
+-- words
+one:un|une
+two:deux
+three:tro{is}
+four:quat\162e
+-- case
+step: quiz -i myidx eng fre
+stdin: t.in
+
+== nosubject
+# a subject that does not exist
+
+-- case
+step: quiz foo bar
+stdin: t.in
+
+== noindex
+# no index
+
+-- case
+step: quiz -i nofile a b
+stdin: t.in

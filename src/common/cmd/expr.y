@@ -1,5 +1,5 @@
 %{
-static char sccsid[] = "@[$]expr.y\t1.2  11/18/83 15:57:11 - 87wega3.2";
+static char sccsid[] = "@[$]expr.y\t1.2  11/18/83 15:57:11 - Zilog Inc";
 %}
 
 /* Yacc productions for "expr" command: */

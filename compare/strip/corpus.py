@@ -14,7 +14,8 @@ NAME = 'strip'
 ORIG = 'usr/bin/strip'
 PROG = 'strip'
 CANDIDATES = {'wega': 'src/common/cmd/strip', 'host': 'host/binutils/strip'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 ROOT_FILES = ['bin/ar', 'bin/sh']
 
 

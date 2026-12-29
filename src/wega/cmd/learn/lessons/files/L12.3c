@@ -1,0 +1,26 @@
+%s/../newpage
+#print
+Sind im aktuellen Verzeichnis die Files 'old' und 'new'
+inhaltlich gleich?
+Denken Sie daran: bei Ungleichheit zweier Files gibt
+'diff' die sich unterscheidenden Zeilen mit der ent-
+sprechenden Markierung (vom ersten File mit '<' und vom
+zweiten File mit '>') aus. Kontrollieren Sie das Ergebnis
+des Kommandos 'diff', indem Sie sich die Files anzeigen
+lassen, dann geben Sie 'yes' oder 'no' ein.
+#create new
+Zeile 1
+Zeile 2
+Zeile 3
+Zeile 4
+#create old
+Zeile 1
+Zeile 2
+Zeile 3
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+12.2c 5

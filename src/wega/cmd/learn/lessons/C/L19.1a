@@ -1,0 +1,52 @@
+#print
+
+
+
+
+Lektion 19.1a
+Schreiben Sie ein Unterprogramm, das zaehlt, wie oft es aufgerufen wird
+und das diese Zahl jedes Mal zurueckgibt. Es soll "count()" heissen und auf ein file namens "count.c" geschrieben werden.
+Also: uebersetzen, testen und "ready"-en.
+#once #create Ref
+23080
+#create pocco.c
+main() {
+   int i;
+   for (i = 0; i < 23079; i++)
+       count();
+   printf("%d\n" , count());
+}
+#user
+cc pocco.c count.o
+a.out  >miffi
+#cmp miffi Ref
+#succeed
+/*  ein Weg (muss nicht so sein) :  */
+count() {
+      static int n = 0;
+      return(++n);
+}
+
+                                    oo           hh
+                                    oo           hh
+                   aa               oo           hh       ll
+     jj  jjjjj     aa      wwwww    oo           hh       ll     !!!!!
+     jjjjjjjjjjj         wwwwwwwww  oo  ooooo    hhhhh         !!!!!!!!!
+     jj        jj  aa   ww      ww  oooooooooo   hhhhh    ll  !!      !!!
+     jj            aa   ww          oo       oo  hh       ll  !!      !!!
+     jj            aa   ww          oo       oo  hh       ll  !!      !!!
+     jj            aa   ww          oo       oo  hh       ll  !!      !!!
+     jj            aa   ww          oo       oo  hh       ll  !!      !!!
+     jj            aa   www     ww  oo       oo  hh   hh  ll  !!      !!!
+     jj            aa    wwwwwwwww  oo       oo   hhhhhh  ll   !!!!!!!!!!
+     jj            aa      wwwww    oo       oo    hhhh   ll     !!!!! !!
+                                                                       !!
+                                                                       !!
+                                                               !!    !!!
+                                                                !!!!!!
+#fail
+Ich bin sicher, Sie bekommen das noch hin.
+#log
+#next
+30.1a 10
+20.1a 5

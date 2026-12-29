@@ -15,7 +15,8 @@ NAME = 'vnews'
 ORIG = 'usr/bin/vnews'
 PROG = 'vnews'
 CANDIDATES = {'wega': 'src/common/cmd/screen/vnews'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 60
 CLOCK = re.compile(r'[A-Z][a-z][a-z] [A-Z][a-z][a-z] [ 0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9] [0-9]{4}')
 
@@ -27,4 +28,4 @@ def after_step(argv, rc, out, err, dir):
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'vnews', prefix=('env: TERM=p8000-A',))
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'vnews', prefix=('env: TERM=p8000-A', 'machine: user 0 0'))	# the owner of the files is shown: root's, not that of the tree's copy

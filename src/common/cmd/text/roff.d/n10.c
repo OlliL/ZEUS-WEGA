@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]n10.c\t2.1  07/08/83 11:30:10 - 87wega3.2";
+static char sccsid[] = "@[$]n10.c\t2.2  05/30/84 10:28:18 - Zilog Inc";
 #include "tdef.hd"
 #ifdef unix
 #include "sys/ioctl.h"
@@ -170,6 +170,10 @@ ptout1()
 				   break;
 			case 007:  codep = "\000\007";	/* ascii bel */
 				   break;
+			case 016:   codep = "\000\016";	/* shift out of ASCII */
+				    break;
+			case 017:   codep = "\000\017";	/* shift into ASCII */
+				    break;
 			case COLON: codep = "\000\013";	/* lem's character */
 				    break;
 			default:  codep = (char *)0;

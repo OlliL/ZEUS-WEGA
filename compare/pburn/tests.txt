@@ -266,8 +266,8 @@ expect: output contains 'crc_checksum:'
 
 == bytemode
 # man: b, bytemode: one byte at a time; src (modprog): "address to program ?", the byte read from the EPROM, a new value
-# is programmed, q ends; then the CRC. A bug of pburn: the value is read by sscanf("%x") into a char, the Z8000 is
-# big-endian: the high byte of the int (00) lands in the char, the 55 behind it; 00 is programmed
+# is programmed, q ends; then the CRC. sscanf("%x") stores a word at the address of a char (issue #238); the char stands at
+# an odd address and the CPU drops the lowest bit of a word address: the low byte, 55, is the one that lands in it
 -- a
 b
 e2716
@@ -284,7 +284,7 @@ stdin: a
 host: od -An -tx1 -j 16 -N 2 chip.bin
 expect: output contains 'address to program ?'
 expect: output contains '0010:	ff'
-expect: output contains ' 00 ff'
+expect: output contains ' 55 ff'
 
 == bytemode-2708
 # src (plpepr): bytemode with the 2708 is not possible
@@ -557,7 +557,7 @@ expect: output contains 'abc'
 
 == modify
 # src (program, ready: m; modprog): the buffer of the file is changed before programming ("address to modify ?"; q at
-# the value goes back to the address, q at the address ends it); the bug of sscanf("%x") into a char: 41 becomes 00
+# the value goes back to the address, q at the address ends it); sscanf("%x") into a char: see bytemode
 -- a
 p
 data -B
@@ -577,7 +577,7 @@ step: pburn
 stdin: a
 host: od -An -tx1 -N 4 chip.bin
 expect: output contains 'address to modify ?'
-expect: output contains '77 78 00 7a'
+expect: output contains '77 78 41 7a'
 
 == list-repeat-skip
 # src (ready): after a listing the next range is offered; r goes back and lists the same range again, s skips the

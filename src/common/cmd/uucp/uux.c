@@ -1,6 +1,6 @@
-	/*  uux 2.2  5/24/79  18:33:11  */
+static char Sccsid[] = "@[$]uux.c\t2.2 05/26/84 15:36:00 -Zilog Inc";
+	/*  uux 3.7  1/11/80  14:16:55  */
 #include "uucp.h"
-#include "uucpdefs.h"
 
 
 #define NOSYSPART 0
@@ -36,7 +36,6 @@ char *argv[];
 	char buf[BUFSIZ];
 	char inargs[BUFSIZ];
 	int pipein = 0;
-	int startjob = 1;
 	char path[MAXFULLNAME];
 	char cmd[BUFSIZ];
 	char *ap, *cmdp;
@@ -46,10 +45,13 @@ char *argv[];
 	FILE *fprx, *fpc, *fpd, *fp;
 	FILE *xqtstr();
 	extern char *getprm(), *index(), *lastpart();
+	extern FILE *ufopen();
 	int uid, ret;
 	char redir = '\0';
 
+	strcpy(Progname, argv[0]);
 	uucpname(Myname);
+	umask(WFMASK);
 	Ofn = 1;
 	Ifn = 0;
 	while (argc>1 && argv[1][0] == '-') {
@@ -59,7 +61,7 @@ char *argv[];
 			pipein = 1;
 			break;
 		case 'r':
-			startjob = 0;
+			Startjob = 0;
 			break;
 		case 'x':
 			Debug = atoi(&argv[1][2]);
@@ -77,67 +79,57 @@ char *argv[];
 
 	inargs[0] = '\0';
 	for (argv++; argc > 1; argc--) {
-		DEBUG(4, "arg - %s:", *argv);
 		strcat(inargs, " ");
 		strcat(inargs, *argv++);
 	}
 	DEBUG(4, "arg - %s\n", inargs);
-	ret = gwd(Wrkdir);
-	if (ret != 0) {
-		fprintf(stderr, "can't get working directory; will try to continue\n");
-		strcpy(Wrkdir, "/UNKNOWN");
-	}
+	gwd(Wrkdir);
 	chdir(Spool);
 	uid = getuid();
 	guinfo(uid, User, path);
+	if (getuid() == 0)
+		uidset("/bin/uux");
 
 	sprintf(local, "%.7s", Myname);
 	cmdp = cmd;
 	*cmdp = '\0';
 	gename(DATAPRE, local, 'X', rxfile);
-	fprx = fopen(rxfile, "w");
-	ASSERT(fprx != NULL, "CAN'T OPEN %s", rxfile);
-	chmod(rxfile, 0666);
+	fprx = ufopen(rxfile, "w");
+	ASSERT(fprx != NULL, "CAN'T OPEN", rxfile, 0);
 	gename(DATAPRE, local, 'T', tcfile);
-	fpc = fopen(tcfile, "w");
-	ASSERT(fpc != NULL, "CAN'T OPEN %s", tcfile);
-	chmod(tcfile, 0666);
+	fpc = ufopen(tcfile, "w");
+	ASSERT(fpc != NULL, "CAN'T OPEN", tcfile, 0);
 	fprintf(fprx, "%c %s %s\n", X_USER, User, local);
 
 	/* find remote system name */
 	ap = inargs;
+	xsys[0] = '\0';
 	while ((ap = getprm(ap, prm)) != NULL) {
 		if (prm[0] == '>' || prm[0] == '<') {
 			ap = getprm(ap, prm);
 			continue;
 		}
 
-		if (prm[0] == ';') {
-			APPCMD(prm);
-			continue;
-		}
 
 		split(prm, xsys, rest);
-		if (xsys[0] == '\0')
-			strcpy(xsys, local);
 		break;
 	}
+	if (xsys[0] == '\0')
+		strcpy(xsys, local);
+	sprintf(Rmtname, "%.7s", xsys);
 	DEBUG(4, "xsys %s\n", xsys);
 	if (versys(xsys) != 0) {
 		/*  bad system name  */
 		fprintf(stderr, "bad system name: %s\n", xsys);
 		fclose(fprx);
 		fclose(fpc);
-		unlink(rxfile);
-		unlink(tcfile);
 		cleanup(101);
 	}
 
 	if (pipein) {
 		gename(DATAPRE, xsys, 'B', dfile);
-		fpd = fopen(dfile, "w");
-		ASSERT(fpd != NULL, "CAN'T OPEN %s", dfile);
-		chmod(dfile, 0666);
+		fpd = ufopen(dfile, "w");
+		ASSERT(fpd != NULL, "CAN'T OPEN", dfile, 0);
 		while (!feof(stdin)) {
 			ret = fread(buf, 1, BUFSIZ, stdin);
 			fwrite(buf, 1, ret, fpd);
@@ -159,6 +151,11 @@ char *argv[];
 			continue;
 		}
 
+		if (prm[0] == ';') {
+			APPCMD(prm);
+			continue;
+		}
+
 		if (prm[0] == '|' || prm[0] == '^') {
 			if (cmdp != cmd)
 				APPCMD(prm);
@@ -167,9 +164,9 @@ char *argv[];
 
 		/* process command or file or option */
 		ret = split(prm, syspart, rest);
-		DEBUG(4, "s - %s, ", syspart);
-		DEBUG(4, "r - %s, ", rest);
-		DEBUG(4, "ret - %d\n", ret);
+		DEBUG(4, "syspart - %s, ", syspart);
+		DEBUG(4, "rest - %s, ", rest);
+		DEBUG(4, "ret - %s\n", ret ? "HASSYSPART" : "NOSYSPART");
 		if (syspart[0] == '\0')
 			strcpy(syspart, local);
 
@@ -185,14 +182,15 @@ char *argv[];
 		/* process file */
 		if (redir == '>') {
 			if (rest[0] != '~')
-				expfile(rest);
+				if (ckexpf(rest))
+					cleanup(2);
 			fprintf(fprx, "%c %s %s\n", X_STDOUT, rest,
 			 syspart);
 			redir = '\0';
 			continue;
 		}
 
-		if (ret == NOSYSPART) {
+		if (ret == NOSYSPART && redir == '\0') {
 			/* option */
 			APPCMD(rest);
 			continue;
@@ -200,7 +198,8 @@ char *argv[];
 
 		if (strcmp(xsys, local) == SAME
 		 && strcmp(xsys, syspart) == SAME) {
-			expfile(rest);
+			if (ckexpf(rest))
+				cleanup(2);
 			if (redir == '<')
 				fprintf(fprx, "%c %s\n", X_STDIN, rest);
 			else
@@ -211,7 +210,8 @@ char *argv[];
 
 		if (strcmp(syspart, local) == SAME) {
 			/*  generate send file */
-			expfile(rest);
+			if (ckexpf(rest))
+				cleanup(2);
 			gename(DATAPRE, xsys, 'A', dfile);
 			DEBUG(4, "rest %s\n", rest);
 			if ((chkpth(User, "", rest) || anyread(rest)) != 0) {
@@ -242,14 +242,16 @@ char *argv[];
 			gename(CMDPRE, syspart, 'R', tfile);
 			strcpy(dfile, tfile);
 			dfile[0] = DATAPRE;
-			fp = fopen(tfile, "w");
-			ASSERT(fp != NULL, "CAN'T OPEN %s", tfile);
-			chmod(tfile, 0666);
+			fp = ufopen(tfile, "w");
+			ASSERT(fp != NULL, "CAN'T OPEN", tfile, 0);
+			if (ckexpf(rest))
+				cleanup(2);
 			GENRCV(fp, rest, dfile, User);
 			fclose(fp);
 			rflag++;
 			if (rest[0] != '~')
-				expfile(rest);
+				if (ckexpf(rest))
+					cleanup(2);
 			if (redir == '<') {
 				fprintf(fprx, "%c %s\n", X_RQDFILE, dfile);
 				fprintf(fprx, "%c %s\n", X_STDIN, dfile);
@@ -269,9 +271,8 @@ char *argv[];
 			gename(DATAPRE, syspart, 'R', dfile);
 			strcpy(tfile, dfile);
 			tfile[0] = CMDPRE;
-			fpd = fopen(dfile, "w");
-			ASSERT(fpd != NULL, "CAN'T OPEN %s", dfile);
-			chmod(dfile, 0666);
+			fpd = ufopen(dfile, "w");
+			ASSERT(fpd != NULL, "CAN'T OPEN", dfile, 0);
 			gename(DATAPRE, xsys, 'T', t2file);
 			GENRCV(fpd, rest, t2file, User);
 			fclose(fpd);
@@ -292,7 +293,8 @@ char *argv[];
 
 		/* file on remote system */
 		if (rest[0] != '~')
-			expfile(rest);
+			if (ckexpf(rest))
+				cleanup(2);
 		if (redir == '<')
 			fprintf(fprx, "%c %s\n", X_STDIN, rest);
 		else
@@ -303,6 +305,7 @@ char *argv[];
 	}
 
 	fprintf(fprx, "%c %s\n", X_CMD, cmd);
+	logent(cmd, "XQT QUE'D");
 	fclose(fprx);
 
 	strcpy(tfile, rxfile);
@@ -310,7 +313,7 @@ char *argv[];
 	if (strcmp(xsys, local) == SAME) {
 		link(rxfile, tfile);
 		unlink(rxfile);
-		if (startjob)
+		if (Startjob)
 			if (rflag)
 				xuucico("");
 			else
@@ -326,7 +329,7 @@ char *argv[];
 		gename(CMDPRE, xsys, 'A', cfile);
 		link(tcfile, cfile);
 		unlink(tcfile);
-		if (startjob)
+		if (Startjob)
 			xuucico(xsys);
 		cleanup(0);
 	}
@@ -334,11 +337,43 @@ char *argv[];
 		unlink(tcfile);
 }
 
+#define FTABSIZE 30
+char Fname[FTABSIZE][NAMESIZE];
+int Fnamect = 0;
+
+/***
+ *	cleanup - cleanup and unlink if error
+ *
+ *	return - none - do exit()
+ */
 
 cleanup(code)
 int code;
 {
-	rmlock(NULL);
+	int i;
+
+	rmlock(CNULL);
+	if (code) {
+		for (i = 0; i < Fnamect; i++)
+			unlink(Fname[i]);
+		fprintf(stderr, "uux failed. code %d\n", code);
+	}
+	else
+		logcls();
 	DEBUG(1, "exit code %d\n", code);
 	exit(code);
+}
+
+/***
+ *	ufopen - open file and record name
+ *
+ *	return file pointer.
+ */
+
+FILE *ufopen(file, mode)
+char *file, *mode;
+{
+	if (Fnamect < FTABSIZE)
+		strcpy(Fname[Fnamect++], file);
+	return(fopen(file, mode));
 }

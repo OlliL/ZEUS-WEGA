@@ -1,6 +1,6 @@
 # include	"../hdr/defines.h"
 
-static char sccsid[] = "@[$]help.c	2.1 01/26/83 17:08:24 - 87wega3.2 ";
+static char sccsid[] = "@[$]help.c	2.1 01/26/83 17:08:24 - Zilog Inc ";
 
 /*
 	Program to locate helpful info in an ascii file.

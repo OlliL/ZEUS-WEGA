@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]nm.c\t2.6 11/18/83 13:50:10 - 87wega3.2";
+static char sccsid[] = "@[$]nm.c\t2.6 11/18/83 13:50:10 - Zilog Inc";
 
 /*
 **	print symbol tables for

@@ -1,0 +1,80 @@
+# The cases of the corpus of leave (compare/leave); the format: host/recon/casefile.py. The child calls until its user has logged out: u and v are an
+# /etc/utmp with olli and with anna on every line: v in place of u ends it. The first times are the clock of the machine (06:57:01).
+
+== usage
+# the wrong words
+-- case
+step: leave x
+step: leave 1290
+step: leave -5
+step: leave 2500
+
+== empty
+# the question, answered by return
+-- i
+
+-- case
+step: leave
+stdin: i
+
+== no-login
+# nobody is logged in: the child ends
+-- case
+machine: console tty
+machine: pids
+machine: time 605545021
+machine: pace 200
+step: leave 704
+
+== minutes
+# six minutes: the calls at 5 minutes, 1 minute, the time and behind it; then the user has logged out
+-- u
+console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000
+-- v
+console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000console\000anna\000\000\000\000\044\030\000\000
+-- case
+machine: console tty
+machine: pids
+machine: time 605545021
+machine: pace 45
+step: cp u /etc/utmp
+step: sh -c 'leave 703 ; sleep 450 ; cp v /etc/utmp ; sleep 90'
+expect: output contains '5 minutes'
+expect: output contains 'one more'
+expect: output contains 'Time to'
+expect: output contains 'late'
+
+== asked
+# the hour comes from the standard input
+-- i
+703
+-- case
+machine: console tty
+machine: pids
+machine: time 605545021
+machine: pace 60
+step: leave
+stdin: i
+
+== passed
+# a time that is over: said, and the alarm set for the next one; the child ends, nobody is logged in
+-- case
+machine: console tty
+machine: pids
+machine: time 605545021
+machine: pace 60
+step: leave 600
+expect: output contains 'already passed'
+
+== plus
+# +N, minutes from now: the name of the user is not taken yet, the child ends without a call (issue #635)
+-- u
+console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000console\000olli\000\000\000\000\044\030\000\000
+-- case
+machine: console tty
+machine: pids
+machine: time 605545021
+machine: pace 60
+step: cp u /etc/utmp
+step: sh -c 'leave +1 ; sleep 150'
+expect: output contains 'Alarm set for'

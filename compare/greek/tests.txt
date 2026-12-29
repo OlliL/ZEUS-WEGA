@@ -1,0 +1,45 @@
+# The cases of the corpus of greek (compare/greek/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/text/shells.d/greek.sh, man = greek(1).
+
+== terminals
+# src: the terminals with a filter; $TERM without an argument
+-- g
+plain \016A B G\017 text
+x\0338up\0339down
+-- case
+step: sh -c 'for i in 300 300-12 300s 300s-12 450 450-12 1620 1620-12; do echo "== $i"; greek -T$i < g | od -c; done; exit 0'
+step: sh -c 'TERM=450 greek < g | od -c'
+expect: output contains 'p   l   a   i   n'
+
+== not-there
+# src: hp and 4014 are called, but ZEUS does not have them (issue #639)
+-- g
+plain \016A B G\017 text
+x\0338up\0339down
+-- case
+step: greek -Thp
+stdin: g
+step: greek -T2645
+stdin: g
+step: greek -Ttek
+stdin: g
+step: greek -T4014
+stdin: g
+
+== unknown
+# src: "TERM not implemented", status 1
+-- case
+step: greek -Tvt100
+expect: exit 1
+expect: output is '-Tvt100 not implemented\n'
+
+== empty
+# src: an empty argument: the usage
+-- case
+step: greek ''
+expect: output contains 'usage: greek'
+
+== no-term
+# src: no argument and no TERM: -T is no terminal
+-- case
+env: TERM=
+step: greek

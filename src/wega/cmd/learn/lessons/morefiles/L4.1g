@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Standardmaessig gibt Ihnen 'tail' die letzten 10 Zeilen
+des oder der Eingabefiles aus. Sie koennen diesen Standard-
+wert veraendern, indem Sie einen anderen Wert als wahl-
+freies Argument angeben, z. B.
+   tail -5 file
+gibt Ihnen die letzten 5 Zeilen von 'file' aus.
+
+Erfassen Sie die letzte Zeile des Files 'lit' in einem
+neuen File mit dem Namen 'last'. Geben Sie 'ready' ein,
+wenn Sie fertig sind.
+(Uebrigens gibt es eine obere Grenze fuer den Wert des wahl-
+freien Arguments, die aber in der Regel 60 bis 70
+Zeilen des normalen Textes entspricht.)
+#create lit
+boehm,b.w.,software engineering economics,englewood cliffs:prentice hall 1981
+bonanni,l.e.,salemi,c.a.,source code control system,user's guide,in:programmer's manual for unix system iii,vol.2b,murray hill:bell telephone laboratories 1981
+bourne,s.r.,an introduction to the unix shell,unix 7.programmer's manual vol.2,1979,**mc**pr**
+bourne,s.r.,the unix shell, bstj 57,6(1978),1971-1990,**mc**pk**
+bourne,s.r.,the unix system,addison wesley,publ.comp. ,1983
+#create X1
+bourne,s.r.,the unix system,addison wesley,publ.comp. ,1983
+#user
+#cmp X1 last
+#log
+#next
+5.1a 10

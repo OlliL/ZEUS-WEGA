@@ -16,7 +16,7 @@ EXTERNAL
   ndepth BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Spec.p%T1.1 11/05/81 12:31:40 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Spec.p%T1.1 11/05/81 12:31:40 - Zilog, Inc.%00'
   specs ARRAY [31 SPEC]  ! the specifications; the list of the free ones starts in element 0 !
 
 GLOBAL

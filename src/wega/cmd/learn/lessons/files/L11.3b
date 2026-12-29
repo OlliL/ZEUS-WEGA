@@ -1,0 +1,14 @@
+%s/../newpage
+#print
+In diesem Verzeichnis existiert ein File mit dem Namen
+'good'. Fertigen Sie eine Kopie namens 'better' an und ge-
+ben Sie dann 'ready' ein.
+#create good
+dieses file
+besteht aus
+drei zeilen.
+#user
+#cmp good better
+#log
+#next
+11.3c 2

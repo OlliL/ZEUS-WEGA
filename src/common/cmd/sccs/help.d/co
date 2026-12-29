@@ -1,4 +1,4 @@
-* @[$]co	2.1  11/26/82 23:07:22 - 87wega3.2
+* @[$]co	2.1  11/26/82 23:07:22 - Zilog Inc
 *
 *	Messages from routines in 'com' directory of sccs.
 *
@@ -15,6 +15,7 @@ and then links to the new file.
 "format error at line ..."
 
 FIRST OF ALL, ARE YOU SURE THAT THE NAMED FILE IS A RELEASE 4 SCCS FILE?
+(see PIB 77-05).
 
 The format of the SCCS file is logically invalid.  The error
 was discovered at the stated line.  See if you can
@@ -28,7 +29,7 @@ have to go to a backup copy.
 "corrupted file"
 The computed hash count of the input SCCS file did not check with the
 stored hash count.  The file may have been damaged since it was last
-accessed.
+accessed.  See your local SCCS maintenance person.
 -7
 "too long"
 The pathname is too long.
@@ -37,7 +38,7 @@ The pathname is too long.
 The specified sid is syntactically incorrect.
 -10
 "clock set wrong!!!"
-The time of day is wrong.
+The time of day is wrong.  Contact your local UNIX support group immediately!
 (Try a "date" command.)
 (This error is produced whenever the creation date of the newest delta
 in the SCCS file is newer than the current date.  This will happen
@@ -50,6 +51,7 @@ delta is wrong.)
 "Clock may be set wrong!"
 The time of day may be set wrong.
 Check the current time with the "date" command.
+If it is wrong, contact your local UNIX support group immediately!
 (This message is produced whenever the difference between
 the current date and the creation date of the newest delta in
 the SCCS file is greater than one year.)
@@ -73,14 +75,18 @@ group ID on the list.
 -15
 "release ... < ... (floor)"
 Either the release you specified or else the default release is lower
-than the lowest allowable release (the floor).
+than the lowest allowable release (the floor).  If you're not sure what's
+wrong see your SCCS administrator.
 -16
 "release ... > ... (ceiling)"
 Either the release you specified or else the default release is higher
-than the highest allowable release (the ceiling).  
+than the highest allowable release (the ceiling).  If you're not sure what's
+wrong see your SCCS administrator.
 -17
 "bad p-file format"
 The p-file is messed up.
+Get your local source code administrator to
+fix it.
 -18
 "line too long"
 Don't type so much on a line.

@@ -171,7 +171,7 @@ char **argv;
         { gotoXY(0,TTYLINES-1);
           invers();
           ap= (unsigned char far *)err[errpos].text;
-          i= TTYCOLUM-1;
+          i= TTYCOLUMN-1;
           while (--i)
           { if (*ap)  ttych(*(ap++));
             else      ttych(' ');
@@ -209,7 +209,7 @@ char **argv;
     }
     if (fcb.oldlncnt != fcb.linecnt)
     { fcb.oldlncnt= fcb.linecnt;
-      gotoXY(TTYCOLUM-6,fcb.minY-1);
+      gotoXY(TTYCOLUMN-6,fcb.minY-1);
       decout(fcb.linecnt);
     }
 
@@ -325,11 +325,11 @@ char **argv;
                      gotoXY(30,fcb.minY); ttystr(">> MetaKey's <<");
                      i= 0;
                      do
-                     { gotoXY( (i%3)*(TTYCOLUM/3), fcb.minY+1+i/3);
+                     { gotoXY( (i%3)*(TTYCOLUMN/3), fcb.minY+1+i/3);
                        ttych('a'+i);  ttystr(": ");
                        ap= kbd.k[i];
                        j= 0;
-                       while ((c= *(ap++)) && j<(TTYCOLUM/3-6))
+                       while ((c= *(ap++)) && j<(TTYCOLUMN/3-6))
                        { if (c<32)
                          { ttych('^');
                            c+= '@';

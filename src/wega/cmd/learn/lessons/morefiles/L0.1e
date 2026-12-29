@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Man kann sich mit dem 'ls'-Kommando auch eine Liste der
+Filenamen erzeugen, die nach dem Datum der letzten Modi-
+fikation der Files sortiert ist.
+Diese Liste beginnt mit dem neuesten File. Sie wird durch
+das Kommando 'ls -t' erzeugt.
+
+Welches ist das aelteste File im aktuellen Verzeichnis?
+Geben Sie 'answer NAME' ein, wobei 'NAME' der Name des
+aeltesten Files ist.
+#create X1
+stuff
+#create X2
+stuff
+#create X3
+stuff
+#
+#copyin
+#user
+#uncopyin
+ls -t | tail -1 >X1
+tail -1 .copy >test
+#cmp X1 test
+#log
+#next
+0.1f 10

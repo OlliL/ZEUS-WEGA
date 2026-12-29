@@ -25,7 +25,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 852 of 975 instructions of the own code (87 %). Rules whose stems the hlist of the tree does not hold; the -b (British) forms.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 859 of 975 instructions of the own code (88 %). Rules whose stems the hlist of the tree does not hold; the -b (British) forms.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
@@ -39,5 +39,5 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 852 of 975 instru
 | putw | 60/83 |  |
 | s | 15/17 |  |
 | skipv | 0/23 |  |
-| tion | 14/25 |  |
+| tion | 21/25 |  |
 | vowel | 20/21 |  |

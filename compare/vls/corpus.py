@@ -16,7 +16,8 @@ NAME = 'vls'
 ORIG = 'usr/bin/vls'
 PROG = 'vls'
 CANDIDATES = {'wega': 'src/common/cmd/screen/vls'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 60
 IN_TMP = True
 PRE = ('env: TERM=p8000-A', 'machine: user 5 0', 'machine: time 600000000')

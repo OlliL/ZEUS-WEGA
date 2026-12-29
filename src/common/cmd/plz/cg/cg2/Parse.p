@@ -25,7 +25,7 @@ EXTERNAL
   setnval2 PROCEDURE (PNODE WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Parse.p%T1.1 11/05/81 12:16:52 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Parse.p%T1.1 11/05/81 12:16:52 - Zilog, Inc.%00'
 
 GLOBAL
   ! by the Z code: code, how the operands follow, size, tag, sign, operator, suboperator !

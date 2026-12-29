@@ -1,5 +1,5 @@
-'''\"	9442 Memorandum Macros - 15.110 of 5/6/80
-'''\"	TROFF Version	@(#) mmt.src 15.110@(#)
+'''\"	UNIX Memorandum Macros - 15.130 of 10/7/82
+'''\"	TROFF Version	@(#) mmt.src 15.130@(#)
 '\"	*** COMMENTING CONVENTIONS ***
 '\"	'''\"tab ==> prime comment, used in most terse macro summary
 '\"	''\"tab  ==> additional external comments
@@ -29,16 +29,16 @@
 ''\"			;X (function return; temporaries (esp. ;n))
 '\"	Available Name List
 '\"	macros:
-'\"	)HOPacdegijp03456789
+'\"	)acdegijHOP03456789
 '\"	(A-Za-z0-9
-'\"	>FGHIJLMOPQUVZacdefghijklmno
+'\"	>FGHIJLMOPQUVZaefghijklmno
 '\"	strings:
-'\"	]ABDGHIJKLMOPQRSTUVWXYijklmnopqsu0789
-'\"	}BEFGIJKMNOPQRTUVWXYZacdghijklmnqrsu56789
+'\"	]ABDGHIJKLMOPQRSTUVWXYijklmopqsu0789
+'\"	}FGJKMNOPQRTUVWXYZacdghijklmnqrsu56789
 '\"	registers:
-'\"	:EGKMW
+'\"	:KMW
 '\"	;GHLOQV
-'\"	!EGHIJMRSU46789
+'\"	!EGHIJMRSU689
 '\"	*** INTERNAL STRINGS ***
 '\"	]a: list stack for counter :a
 '\"	]b: list stack for text indent :b
@@ -107,17 +107,13 @@
 '\"	}0: .H, .)F
 '\"	}1: .H
 '\"	}2: .H, .MT, .AF
-'\"	following allows for override by .AF
-.ds }2 
+'\"	following allows for override of Bell Laboratories by .AF
+.ds }2 Bell Laboratories
 '\"	}3: .)I return value; .H
 '\"	*** TEMPORARY MACROS ***
 '\"	>A: .H
 '''\"	*** EXTERNALLY AVAILABLE STRINGS ***
 '''\"	Notation: [n] means n arguments; [n:m] means n to m args
-'''\"	- : Minus sign (for nroff/troff compatibility)
-.ds - \-
-'''\"	An: Addressee's name 
-.ds An
 '''\"	BU: Bullet (for nroff/troff compatibility)
 .ds BU \s-2\(bu\s0
 '''\"	EM: Dash (for nroff/troff compatibility)
@@ -138,7 +134,7 @@
 '''\"	Le: title for List of Equations
 .ds Le LIST OF EQUATIONS
 '''\"	RE: SCCS Release.Level of memomacs
-.ds RE 15.110
+.ds RE 15.130
 '''\"	Rf: reference numberer
 .ds Rf \v'-.4m'\s-3[\\n+(:R]\s0\v'.4m'\" in the text.\*(Rf
 '''\"	Rp: title for references page
@@ -274,9 +270,9 @@
 ''\"	= 0 ==> use period
 ''\"	= 1 ==> use dash
 .nr Of 0
-'''\"	P1: counter for numbered paragraphs
-.nr P1 0 1
-.af P1 01
+'''\"	!4: counter for numbered paragraphs
+.nr !4 0 1
+.af !4 01
 '''\"	Pi: std paragraph indent, default 5
 .nr Pi 3
 '''\"	Ps: amount of paragraph spacing, default 1
@@ -571,10 +567,10 @@
 '\"	call user exit macro (if any exists) to override numbering
 .HX \\n(;1 0\\$1 "\\$2\\$3"
 '\" for double line indent reset counter if first or second level
-.if \\$1<3 .nr pN 0 1
-.af pN 01
+.if \\$1<3 .nr !5 0 1
+.af !5 01
 '\"	if numbered paragraphs restart counter for .H 1
-.if (\\$1=1)&(\\n(Np=1) .nr P1 0
+.if (\\$1=1)&(\\n(Np=1) .nr !4 0
 '\"	figure out number of lines for .ne
 .di >A
 \&\\*(}0\\$2\\$3\\*(}2
@@ -873,26 +869,26 @@
 .if \\n(Pt>1&(\\n(:I) .ti+\\n(Pin
 .if \\n(Pt>1&(\\n(:I=0)&(\\n(:J>0) .ti+\\n(Pin \}
 .if \\n(Np \{\
-\\n(H1.\\n+(P1\ \ \c
+\\n(H1.\\n+(!4\ \ \c
 'br \}
 .nr :I 1 \}		\"force indent on following .P (for Pt 2)
 .nr :u  0
 ..
 '''\"	nP: double-line indented paragraph (from ASC)
 '''\"	.nP
-'\"	uses pN as paragraph number counter (set in .H)
+'\"	uses !5 as paragraph number counter (set in .H)
 .de nP
 .P 0
  
 .br
-.sp -\\n(.L
-.de mP
+.sp -\\n(!7
+.de )p
 'ti 6n
-.rm mP
-.wh \\n(.du+\\n(.L
+.rm )p
+.wh \\n(.du+\\n(!7
 \\..
-.wh \\n(.du+\\n(.L mP
-\\n(H2.\\n+(pN\h'|6n'\\c
+.wh \\n(.du+\\n(!7 )p
+\\n(H2.\\n+(!5\h'|6n'\\c
 ..
 '''\"	S : set point size and vertical spacing
 '''\"	.S [arg1] [arg2] [0:2]
@@ -904,7 +900,7 @@
 .de S
 .if !\\n(:Q .nr :Q \\nS
 .if !\\n(.$ .nr ;0 \\n(:Q
-.if \\(.$ .if !\w@\\$1@ \{\
+.if \\n(.$ .if !\w@\\$1@ \{\
 .	nr ;J 2
 .	nr ;0 \\n(:P \}
 .if \w@\\$1@ \{\
@@ -929,14 +925,14 @@
 .ps \\n(:Pp
 .nr ;J 0
 .if !\\n(!Q .nr !Q \\nS+2
-.if !\\(.$-1 \{\
-.   ie \\$1 \{\
+.if !\\n(.$-1 \{\
+.   ie \\n(.$ \{\
 .	nr ;K 1
 .	nr ;7 \\n(.s+2 \}
 .   el \{\
 .	nr ;K 3
 .	nr ;7 \\n(!Q \}\}
-.if \\(.$-1 .if !\w@\\$2@ \{\
+.if \\n(.$-1 .if !\w@\\$2@ \{\
 .	nr ;K 2
 .	nr ;7 \\n(!P \}
 .if \w@\\$2@ \{\
@@ -951,7 +947,7 @@
 .	    ie @\\$2@P@ \{\
 .		nr ;K 3
 .		nr ;7 \\n(!Q \}
-.	    el \{.if !\\n(;J \{\
+.	    el \{.if !\\n(;K \{\
 .		nr ;7 \\n(!P
 .		nr ;7 \\$2 \}\}\}\}\}
 .if 0\\$2-99 .nr ;7 \\n(.s+2
@@ -1023,7 +1019,6 @@
 .ie \\n(:D .)S \\$1\" -mm diversion
 .el .ie !'\\n(.z'' .)S \\$1\" tbl T{...}T diversion
 .el \{.rr ;D ;E\"no diversion;remove the SP-in-diversion registers
-.	rm ;E
 .	nr ;4 1v
 .	if \\n(.$ .nr ;4 \\$1v
 .	if !(\\n(nl=\\n(:N) .nr :A 0\" different place for sure
@@ -1153,7 +1148,7 @@
 'di
 .nr :D 0
 .fl
-.tm ERROR:input line \\n(.c:\\$1
+.tm ERROR:(\\n(.F)input line \\n(.c:\\$1
 .if !\\nD .ab \&
 ..
 '''\"	TB: Table Title Line(s)
@@ -1478,7 +1473,7 @@
 .nr H5 +\\n(H4
 .nr H6 +\\n(H5
 .nr H7 +\\n(H6
-.if !\w'\*(Ci' .ds Ci 0 \\n(H1 \\n(H2 \\n(H3 \\n(H4 \\n(H5 \\n(H6
+.if !\w'\\*(Ci' .ds Ci 0 \\n(H1 \\n(H2 \\n(H3 \\n(H4 \\n(H5 \\n(H6
 .ds }2 \\n(H1 \\n(H2 \\n(H3 \\n(H4 \\n(H5 \\n(H6 \\n(H7
 '\"	more set up here for lists
 .>C
@@ -1515,8 +1510,8 @@ CONTENTS
 '\"	:1 temp loc'n of prevailing indent	REUSED
 '\"	:2 mark location	REUSED
 '\"	:3 indent for Abstract REUSED
-'\"	;2 flag to suppress etc. 
-'\"	}2 company name. 
+'\"	;2 flag to suppress Bell Laboratories, etc. 
+'\"	}2 Bell Laboratories or other company name. 
 '''\"	TL: title of memo [0:2]
 '''\"	.TL [ [case] [file case] ]
 '''\"	{text of title}
@@ -1591,10 +1586,17 @@ CONTENTS
 .nr :V +\\n(dnu
 .nr dn 0
 '\"	released paper author info
+.nr :H 0
 .ds }L \\$3\" get location string
 .if '\\$3'HOH' .ds }L HO\"change to 2-char name for HOH
 .if '\\$3'HOH' .nr :H 1
 .if '\\$3'HP' .ds }L }A\"used for HP location
+.if '\\$3'AL' .ds }L }B\"used for AL location
+.if '\\$3'ALF' .ds }L }B\"used for ALF location
+.if '\\$3'RD' .ds }L }E\"used for RD location
+.if '\\$3'INH' .ds }L }I\"used for INH location
+.if '\\$3'FJ' .ds }L HO\"used for FJ location
+.if '\\$3'IW' .ds }L IH\"used for IW location
 .am >4
 .ps +1
 .ft2
@@ -1723,11 +1725,10 @@ File Case \\*(>2
 '\"	:3 register containing indent amount (passed to MT)
 '\"	:t ;1 :3 REUSED
 .de AS
-.nr :D 2 \"s/d/f flag & flag for other diversions
-.nr ;c 2 \" set FE flag
+.nr :D 3 \"s/d/f flag & flag for other diversions
+.nr ;c 3 \" set FE flag
 .rm TL\"free up space
 .nr :t 0\\$1 \" set flag for type of abstract
-.if !(\\n(:t=2) .nr :t 1	\" make :t positive for footnote on p.1 check
 .if \\n(:t=1 .nr ;s \\n(:s \" save value of footnote flag - AS/AE footnotes don't go in
 .nr :3 0	\" no indent by default
 .if \\n(.$-1 .nr :3 0\\$2n \" get optional indent
@@ -1783,8 +1784,8 @@ ABSTRACT
 '\"	note that they use :2
 '\"	second arg (except MT=4) adds addressee name to page header
 '\"	must check width of $1 because .if !0\\$1=4 doesn't work for string
-.ie \w@\\$1@u<2n .if !0\\$1=4 .if \\n(.$=2 .ds An \\$2
-.el .if \\n(.$=2 .ds An \\$2
+.ie \w@\\$1@u<2n .if !0\\$1=4 .if \\n(.$=2 .ds ]n \\$2
+.el .if \\n(.$=2 .ds ]n \\$2
 .if !\\n(.$ .>6
 .if \\n(.$ .if \w@\\$1@u-\w'0'u .>6 "\\$1"
 .if \\n(.$ .nr ;y 0\\$1
@@ -1894,6 +1895,10 @@ TM
 .sp 3
 .di
 .rs
+'''\"	produce abstract page conditionally, depending
+'''\"	upon the existence of a abstract and whether
+'''\"	or not ".AS 1" was specified.
+'''\"	".AS" or ".AS 0" puts abstract on page 1 and saves for CS
 '''\"	".AS 2" makes memo-style cover sheet with abstract
 .ie \\n(;3 \{\
 .	ie \\n(:t=2 \{\
@@ -1905,15 +1910,36 @@ TM
 .		sp 3
 .		)N  \"put out copy to
 .		in -\\n(:3u
-.		wh 0  \"disable page-top trap
+.		wh 0 )k  \"disable page-top trap except for cutmarks
 .		bp
 .		nr P 1  \"necessary for tbl of cntnts
 .		af P \\g(!S \" restore format of P register
 .		]t  \"put out heading
 .		wh 0 )h  \"re-enable page top trap
+.		if \\n(:G \{\
+.			nr :s +1  \"put ftnt from cs -- increment cntr
+.			da >y
+.			>d
+\!.			br
+.			di
+'			nr dn +4v+.5p	\" leave space for 2 blank lines and rule
+'			nr :o +\\n(dnu
+'			nr :O +\\n(dnu
+.			nr dn 0
+'\"			Move up footer trap, but not above current position on page,
+'			if !\\n(.pu-\\n(nlu-.5p-\\n(:ou 'nr :o \\n(.pu-\\n(nlu-.5p
+'\"			or below :m!
+'			if !\\n(:ou-\\n(:mu 'nr :o \\n(:mu
+'			ch )f -\\n(:ou \" move footer trap
+'			br \}
 .		rm CS \}  \"can't have both kinds of cover sheet
-.	el .]t  \" just put out heading (no abstract)
-'	br \}
+.	el .ie \\n(:t=1 .]t  \" just put out heading (no abstract)
+.		el \{\
+.			]t  \" put out heading
+.			in +\\n(:3u
+.			>3  \" put out abstract
+.			sp 3
+.			in -\\n(:3u \} \}
 .el .]t  \"no abstract just put out heading
 .ns
 .ne 10
@@ -1947,18 +1973,20 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .ds WH "Whippany, New Jersey 07981\"
 .ds HO "Holmdel, New Jersey 07733\"
 .ds RR "Piscataway, New Jersey 08854\"
-'\".ds AL Allentown, PA 18103\"CONFLICT w/ AL macro!!
-.ds AK Norcross, GA 30071
-.ds CP Piscataway, NJ 08854
-.ds CH Chester, NJ 07930
-.ds CB Columbus, OH 43213
-.ds DR Denver, CO 80234
-.ds IN Indianapolis, IN 46206
-.ds IH Naperville, IL 60566
-.ds MV North Andover, MA 01845
-.ds RD Reading, PA 19604
+.ds }B Allentown, Pennsylvania 18103\"
+.ds AK Norcross, Georgia 30071\"
+.ds CP Piscataway, New Jersey 08854\"
+.ds CH Chester, New Jersey 07930\"
+.ds CB Columbus, Ohio 43213\"
+.ds DR Denver, Colorado 80234\"
+.ds IN Indianapolis, Indiana 46206\"
+.ds }I Indianapolis, Indiana 46250\"
+.ds IH Naperville, Illinois 60566\"
+.ds MV North Andover, Maine 01845\"
+.ds }E Reading, Pennsylvania 19604\"
 .ds WB "West Long Branch, New Jersey 07764\"
-.ds WV Warren, NJ 07060
+.ds WV Warren, New Jersey 07060\"
+.ds HL Short Hills, New Jersey 07078\"
 .ll \\nWu
 .fi
 .na
@@ -1967,7 +1995,9 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .ps +2
 .vs \\n(.sp+4p
 .if \\nE .ft3
+.nr ;X 1
 .>T
+.nr ;X 0
 .ps
 .vs \\n(.sp+2p
 .if \\nE .ft1
@@ -1988,12 +2018,16 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .if !\\n(:2 \\*(}z
 .ce 0
 .sp 
+'\"	if abstract (;3 non zero), output according to flag :t
+.if \\n(;3 .if !\\n(:t .in +\\n(:3u
+.if \\n(;3 .if !\\n(:t .>3
+.if \\n(;3 .if !\\n(:t .in -\\n(:3u
+.if \\n(;3 .if !\\n(:t .sp 
 .ns
 .br\"needed so that RP maintains fill mode via )R in MT (bug??)
 .)Y\"build RP style cover sheet
-.rm )Y >6 PY MH WH HO RR }H WB
-'\".rm AL
-.rm AK CP CH CB DR IN IH MV RD WV SG )N )M
+.rm )Y >6 PY MH WH HO RR }H WB }A }B }E HL }I
+.rm AK CP CH CB DR IN IH MV WV SG )N )M
 .de NS
 .br
 .di
@@ -2029,7 +2063,7 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 \!.ll +.45i
 \!.lt +.45i
 \!.sp 3
-\!.tl '\s24\(bs\s0\s14\f3  \s0\fP''\s16Cover Sheet for Technical Memorandum\s0'
+\!.tl '\s24\(bs\s0\s14\f3  Bell Laboratories\s0\fP''\s16Cover Sheet for Technical Memorandum\s0'
 \!.if !\n(.A \l@\\\\n(.lu@
 \!.if \n(.A __________
 \!.br
@@ -2039,7 +2073,7 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 \!.ps 9
 \!.ft 2
 \!The information contained herein is for the use of
-\!employees
+\!employees of Bell Laboratories
 \!and is not for publication
 \!(see GEI 13.9-3)\\\\p
 \!.ps
@@ -2467,7 +2501,7 @@ See next page
 .nr !U \\n(;0>=\\n(.tu	\" will the list be continued?
 .if \\n(!U \{\
 .	ds ]w Continued next page\"	for footer
-.	ds ]x \\*(}4\ \-\ contd.\"	for header
+.	ds ]x \\\\*(}4\ \-\ contd.\"	for header
 .	ch )f -(\\n(:ou+1v) \}	\" move up footer
 .}C			\" output copy to list
 .if \\n(!U \{\
@@ -2505,7 +2539,7 @@ APPROVED:
 .if !\\n(.$ .)D "ND:missing arg"
 .ds DT "\\$1
 ..
-'''\"	AF: Override Format Subject/Date/From
+'''\"	AF: Override Format of Bell Laboratories, Subject/Date/From
 '''\"	.AF ["company"]
 ''\"	.AF "company" replaces BTL by company
 ''\"	.AF "" suppresses BTL only (so stamp) can be used
@@ -2676,7 +2710,7 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .if !\\n(;P-1 .if \\nN 'sp
 .if !\\n(;P-1 .if \\n(:S .tl \\*(}t
 .if !\\n(;P-1 .if !\\nN .tl \\*(}t
-.if \\n(;P-1 .ie \w'\\*(An' .tl '\\*(An - \\nP'''
+.if \\n(;P-1 .ie \w'\\*(]n' .tl '\\*(]n - \\nP'''
 .	el .tl \\*(}t
 'if !\\n(;P%2 'tl \\*(}e
 'if \\n(;P%2 'tl \\*(}o
@@ -2689,13 +2723,15 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 '''\"	.de PM [N:P:BP:BR:]
 '\"	disclosure notice invoking macro.
 .de PM
-.if @\\$1@@ .nr !K 0
+.if @\\$1@@ \{\
+.	nr !K 0
+.	nr :U 0-5v	\}
 .if \w@\\$1@ \{\
 .   ie @\\$1@P@ .nr !K 1
 .   el .ie @\\$1@BP@ .nr !K 3
 .	el .ie @\\$1@BR@ .nr !K 4
-.	   el .nr !K 2 \}
-.nr :U 5v	\" size of disclosure message
+.	   el .nr !K 2 
+.   nr :U 5v  \}	\" size of disclosure message
 .)G		\" reserve bottom
 ..
 '\"	.)b
@@ -2705,19 +2741,19 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .ie \\n(!K=1 \{\
 .	tl @@\fBPRIVATE\fR@@
 .	tl @@This information should not be disclosed to unauthorized persons.@@
-.	tl @@It is meant solely for use by authorized employees.@@ \}
+.	tl @@It is meant solely for use by authorized Bell System employees.@@ \}
 .el .ie \\n(!K=3 \{\
-.	tl @@\fBPROPRIETARY\fR@@
-.	tl @@Not for use or disclosure outside except by@@
+.	tl @@\fBBELL LABORATORIES PROPRIETARY\fR@@
+.	tl @@Not for use or disclosure outside Bell Laboratories except by@@
 .	tl @@written approval of the director of the distributing organization.@@ \}
 .el .ie \\n(!K=4 \{\
-.	tl @@\fBRESTRICTED\fR@@
+.	tl @@\fBBELL LABORATORIES RESTRICTED\fR@@
 .	tl @@The information herein is meant solely for use by authorized@@
-.	tl @@employees and is not to be disclosed to others.@@ \}
+.	tl @@Bell Laboratories employees and is not to be disclosed to others.@@ \}
 .el .if \\n(!K=2 \{\
 .	tl @@\fBNOTICE\fR@@
-.	tl @@Not for use or disclosure@@
-.	tl @@except under written agreement.@@ \}
+.	tl @@Not for use or disclosure outside the@@
+.	tl @@Bell System except under written agreement.@@ \}
 .if \\n(!K .tl @@@@
 .)R
 .af ;P \\gP	\" save format of P
@@ -3018,8 +3054,15 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .	>b
 \!.	br
 '	di
+.	if !(\\n(:D=3) \{\
+.		nr :G 1	\" save footnt for reprint on P. 1 of .AS 2
+.		da >d
+.		>b
+\!.		br
+.		di
+'		br \}
 '	br \}
-.if !((\\n%=0)*(\\n(:D=2)*(\\n(:t=1):(\\n(;X)) \{\
+.if !((\\n%=0)*(\\n(:D=3)*(\\n(:t=1):(\\n(;X)) \{\
 '	da >y
 .	>b
 \!.	br
@@ -3031,7 +3074,7 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .nr :F 0\"indicate footnote ended
 .>R		\" revert from possible temporary width
 '\"	add a space if this is the first footnote
-.if !((\\n%=0)*(\\n(:D=2)*(\\n(:t=1):(\\n(;X)) \{\
+.if !((\\n%=0)*(\\n(:D=3)*(\\n(:t=1):(\\n(;X)) \{\
 .if !((\\n(!A=1):((\\n(;C=2)&(\\n(!F=1))) \{\
 '\"	No footnotes now if they are wide in 2C, or there are already
 '\"	wide ones on this page
@@ -3277,7 +3320,8 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 'rs
 .nr :x \\n(:x+1%26	\" get index of the next in the queue
 .?\\n(;w		\" lay out one keep
-.rm ?\\n(;w !\\n(;w	\" and remove it
+.rm ?\\n(;w
+.rr ?\\n(;w !\\n(;w	\" and remove it
 .if \\n(!\\n(;w=1 .nr !B 1	\" mark wide display
 .)R			\" reset all things
 .if \\n(De \{\
@@ -3377,7 +3421,7 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 '\"	keep, then the tests for available space must be made again.
 .de )t
 .br
-.nr !L \\n(.L		\" save line spacing
+.nr !L \\n(!7		\" save line spacing
 .ls 1			\" output display in ls 1
 .)r			\" perform page/display length tests and leave setup
 .ti \\n(.iu		\" preserve against .ti of .H
@@ -3453,6 +3497,7 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .if !\\n(;x .)t		\" process fixed style 
 .if \\n(;x .)u		\" process floating keep
 .nr :y 0		\" flag indicating DE
+.nr :Y 0		\"clear width-of-block register
 ..
 '\"	.)R
 '\"	reset all things
@@ -3479,10 +3524,10 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .nr ;R 2 \" indicate a reference exists and is currently in progress
 .nr Rf +1 \" total reference count for CS
 .if \\n(.$ .ds \\$1 \v'-.4m'\s-3[\\n(:R]\s0\v'.4m'
-.ev 1
+.ev 2
 .)R
-.in \w@\0\0.\ @u
-.ti -\w@\\*(]r.\ @u
+'in \w@\0\0.\ @u
+'ti -\w@\\*(]r.\ @u
 .nr :D 1
 .da >r
 \!.ne 2
@@ -3495,9 +3540,9 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .if !(\\n(;R=2) .)D "RF: no RS active"
 .nr ;R 1
 .br
-\!.sp
+\!.if \\\\n(Ls .sp .5
 .di
-.in
+'in
 .nr :D 0
 .ev
 ..
@@ -3512,21 +3557,30 @@ PRIVATE\h'-\w'PRIVATE'u'\l'\w'PRIVATE'u'
 .nr ;R 0 \" turn off references flag
 .if !(0\\$1) .nr :R 0 1 \" restart counter
 .)R
+.ie (0\\$2=2):(0\\$2=3) \{\
+.if \\n(;e \&\c
+'ne 8
+.sp 1 \}
+.el \{\
 .ie \\n(;e .SK
 .el \{\
 \&\c
 .bp \" can't use .SK when called from )q
-'br \}
+'br \} \}
 .ce 1
 .ul
 \\*(Rp
-.sp 3v
+.if \w@\\*(Rp@ \{
+.am >C
+.)T 1 1 "" "\\*(Rp" \\nP 
+\\..
+'br \}
 .nf
 .>r
 .br
 .rm >r
 .)R
-.if !(0\\$2) .SK
+.if (0\\$2=0):(0\\$2=2) .SK
 'br \}
 ..
 '\"	.)q

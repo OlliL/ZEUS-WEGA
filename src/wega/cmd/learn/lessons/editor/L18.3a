@@ -1,0 +1,14 @@
+%s/../newpage
+#print
+Da, abgesehen von der Stellung des eingefuegten Textes, 'i' das
+gleiche bewirkt wie 'a', mit welchem Zeichen koennen Sie dann beim
+'i'-Kommando die Eingabe einer Anzahl von Zeilen beenden?
+Geben Sie "answer X" ein, wobei X das gesuchte Zeichen ist.
+#copyin
+#user
+#uncopyin
+#match .
+#log
+#next
+18.3b 5
+18.2c 10

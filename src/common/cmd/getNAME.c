@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]getNAME.c\t1.1  11/01/82 08:20:48 - 87wega3.2";
+static char sccsid[] = "@[$]getNAME.c\t1.1  11/01/82 08:20:48 - Zilog Inc";
 /* Copyright (c) 1979 Regents of the University of California */
 #ifdef V6
 #include <retrofit.h>

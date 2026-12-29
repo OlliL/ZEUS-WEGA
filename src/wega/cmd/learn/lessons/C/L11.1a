@@ -1,0 +1,34 @@
+#print
+
+
+
+
+Lektion 11.1a
+Mit Hilfe des 'cc' -Kommandos koennen Sie den Namen eines Objektfiles
+und den Ihres Programmes angeben, um beide miteinander zu verbinden.
+Z.B.:
+      cc xx.c yy.o
+Uebersetzt das Programm xx.c und verbindet das erstellte Objektfile
+mit dem schon uebersetzten yy.o.
+Erstellen Sie ein Programm, welches eine eingegebene Groesse oktal
+umgewandelt wieder ausgibt.
+Benutzen Sie dazu das Unterprogramm "getnum()". Es bewirkt die Eingabe des
+Wertes vom Bildschirm (die Ziffern von der Standardeingabe werden in's binaere
+konvertiert und als integer-Wert zurueckgegeben).
+Es ist bereits uebersetzt und befindet sich auf 'getnum.o'.
+#create Ref
+254
+#
+cp %s/getnum.o .
+#user
+a.out <Ref >test
+grep 376 test >/dev/null
+#succeed
+Obwohl dies ein Kinderspiel war, biete ich Ihnen trotzdem eine Version an:
+
+main() {
+        printf("%o\n", getnum());
+}
+#log
+#next
+11.1b 10

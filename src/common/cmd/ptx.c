@@ -16,7 +16,7 @@
 	make: cc ptx.c -lS
 	*/
 
-static char sccsid[] = "@[$]ptx.c\t2.1  07/24/82 02:42:23 - 87wega3.2";
+static char sccsid[] = "@[$]ptx.c\t2.1  07/24/82 02:42:23 - Zilog Inc";
 
 #include <stdio.h>
 #include <ctype.h>

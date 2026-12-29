@@ -1,0 +1,6 @@
+700 .login
+700 .logout
+700 .profile
+644 etc/utmp
+664 usr/adm/wtmp
+666 usr/lib/cronlog

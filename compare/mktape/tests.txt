@@ -1,0 +1,44 @@
+# The cases of the corpus of mktape (compare/mktape/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/mktape.c, man = mktape.M of ZEUS.
+
+== unit-0
+# src: without a unit: 0
+-- case
+step: mktape
+step: sh -c 'ls -l /dev/*ct* | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+
+== units
+# src: man: some units
+-- case
+step: mktape 1 3
+step: sh -c 'ls -l /dev/*ct* | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+
+== all
+# src: every unit
+-- case
+step: mktape 0 1 2 3
+step: sh -c 'ls -l /dev/*ct* | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+
+== range
+# src: out of range: the message, the others are made
+-- case
+step: mktape 4 2 -1
+step: sh -c 'ls -l /dev/*ct* | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+
+== no-number
+# src: atoi: 0
+-- case
+step: mktape x
+step: sh -c 'ls -l /dev/*ct* | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+
+== twice
+# src: the devices are there
+-- case
+step: mktape 2
+step: mktape 2
+step: sh -c 'ls -l /dev/*ct* | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+
+== user
+# src: not the super-user
+-- case
+machine: user 100 1
+step: mktape 1

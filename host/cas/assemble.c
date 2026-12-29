@@ -388,10 +388,10 @@ asmrel(int i, int32_t pc, int cls)
 		nfreed++;
 		switch (cls) {
 		case 9:
-			ops[i] = mknode1(0x13, ((int32_t)(uint16_t)v - pc) >> 1);
+			ops[i] = mknode1(0x13, ((int32_t)(uint16_t)v - pc) / 2);
 			break;
 		case 11:
-			ops[i] = mknode1(0x13, (pc - (int32_t)(uint16_t)v) >> 1);
+			ops[i] = mknode1(0x13, (pc - (int32_t)(uint16_t)v) / 2);
 			break;
 		case 10:
 			ops[i] = mknode1(0x13, (int32_t)(uint16_t)v - pc);

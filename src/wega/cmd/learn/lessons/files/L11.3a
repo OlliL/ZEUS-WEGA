@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Eine Kopie eines Files koennen Sie mit dem 'cp' (copy)
+Kommando erzeugen.
+Durch das Kommando
+   cp old new
+wird z. B. eine Kopie des Files 'old' mit dem Namen 'new'
+erzeugt.
+Ihr Verzeichnis enthaelt ein File 'old'; erzeugen Sie
+mit dem 'cp' Kommando ein File 'new'. Lassen Sie sich dann
+zur Kontrolle den Fileinhalt von beiden Files ausgeben,
+dann geben Sie bitte 'ready' ein.
+#create old
+Sektion Informatik
+TH Karl-Marx-Stadt
+Str. der Nationen 62/64
+#user
+#cmp old new
+#log
+#next
+11.3b 2

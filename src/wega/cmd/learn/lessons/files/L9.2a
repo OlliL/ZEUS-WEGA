@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Die Musterbildung fuer Filenamen kann nicht nur beim
+'ls'-Kommando, sondern auch bei anderen Kommandos
+verwendet werden. Sie koennen sie z.B. auch beim 'cat'-
+Kommando zur Ausgabe von Files benutzen.
+
+Ihr Verzeichnis enthaelt drei Files
+   parta
+   partb
+   partc
+Sie koennen das Kommando
+   cat part?
+benutzen, um alle drei Files auf einmal auszugeben.
+Versuchen Sie es und geben Sie dann 'ready' ein.
+#create parta
+Das ist das File parta;
+Es besteht aus zwei Zeilen.
+#create partb
+Das File partb hat nur eine Zeile.
+#create partc
+Und das ist das File partc,
+das die enorme Laenge
+von drei Zeilen hat.
+#create partxxx
+Dieses File sollten Sie nicht mit ausgeben.
+Ueberlegen Sie, was Sie falsch gemacht haben.
+#copyin
+#user
+#uncopyin
+grep 'cat part?' .copy >/dev/null
+#log
+#next
+9.2b 5

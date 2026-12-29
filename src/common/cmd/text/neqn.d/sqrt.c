@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]sqrt.c\t1.1  07/23/82 20:56:49 - 87wega3.2";
+static char sccsid[] = "@[$]sqrt.c\t1.1  07/23/82 20:56:49 - Zilog Inc";
 # include "e.h"
 
 sqrt(p2) int p2; {

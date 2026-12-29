@@ -1,4 +1,4 @@
-: "@[$]lorder	1.1  07/24/82 01:20:24 - 87wega3.2"
+: "@[$]lorder	1.1  07/24/82 01:20:24 - Zilog Inc"
 trap "rm -f $$sym?ef; exit" 0 1 2 13 15
 case $# in
 0)	echo usage: lorder file ...

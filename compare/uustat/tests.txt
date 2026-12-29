@@ -1,0 +1,359 @@
+# The cases of the corpus of uustat (compare/uustat/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/uucp/uustat.c.
+
+== usage
+-- case
+step: uustat -z
+step: uustat -j0001 -mall
+step: uustat -c1 -k2
+step: uustat -uhans -k2
+expect: output contains 'Usage: uustat'
+
+== none
+# without an option: the jobs of the user
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat
+step: uustat -v
+
+== none-user
+# the same as an other user
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 50 7
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat
+step: uustat -v
+
+== job
+# -j: one job, all, one that is not there
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat -j0001
+step: uustat -j0002 -v
+step: uustat -jall
+step: uustat -jall -v
+step: uustat -j9999
+expect: output contains '0003'
+
+== machine-status
+# -m: one system, all, one that is not there
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat -mall
+step: uustat -mother
+step: uustat -mnosys
+expect: output contains 'other'
+
+== select
+# -u, -s, -o, -y, alone and together
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat -uhans
+step: uustat -sthird -v
+step: uustat -o2
+step: uustat -y2
+step: uustat -uhans -sother
+step: uustat -uroot -o24 -v
+step: uustat -unobody
+
+== kill
+# -k: a job of the user, of another, one that is not there
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: /bin/uucp -r /usr/work/f other!/tmp/f
+step: uustat -uroot
+step: uustat -k0002
+step: uustat -k9999
+step: sh -c 'cd /usr/lib/uucp; cat R_stat L_stat; ls /usr/spool/uucp'
+
+== kill-user
+# -k by a user: own and foreign job
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 50 7
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat -k0001
+step: uustat -k0002
+step: sh -c 'cd /usr/lib/uucp; cat R_stat L_stat; ls /usr/spool/uucp'
+
+== clean
+# -c: the entries older than N hours; every line is printed, the first old one ends the loop
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat -c1
+step: sh -c 'cd /usr/lib/uucp; cat R_stat L_stat; ls /usr/spool/uucp'
+step: uustat -c0
+step: sh -c 'cd /usr/lib/uucp; cat R_stat L_stat; ls /usr/spool/uucp'
+
+== clean-user
+# -c is for uucp and root only
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 50 7
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat -c1
+expect: output contains 'Only uucp or root is allowed'
+
+== no-files
+# without R_stat and L_stat
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat
+step: uustat -mall
+step: uustat -jall
+
+== debug
+# -x
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/lib/uucp/R_stat
+0001 root other 599990000 599990100 2048
+0002 hans other 599900000 599910000 1024
+0003 hans third 599000000 599000500 1537
+0004 root third 590000000 590000001 511
+-- L/usr/lib/uucp/L_stat
+other 599999000 2
+third 599000000 0
+WEGA_A 590000000 11
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: uustat -x9 -c1
+step: uustat -x5 -k0002

@@ -6,6 +6,13 @@ Against /bin/pstat, built with sccvk. 12 functions: 12 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+## Exact, with a note
+
+Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
+
+| Function | Address | Note |
+|---|---|---|
+| getnum |  | 3.4: without the unused long of 3.2 (WEGA 3.1). |
 
 ## Differences from the base
 

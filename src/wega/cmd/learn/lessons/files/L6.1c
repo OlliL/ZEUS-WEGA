@@ -1,0 +1,15 @@
+%s/../newpage
+#print
+In diesem Verzeichnis existiert ein File, dessen Name mit
+'g' beginnt.
+Benennen Sie dieses File um, indem Sie den Anfangsbuch-
+staben 'g' durch 'h' ersetzen. Dann geben Sie bitte 'ready'
+ein.
+#create g23
+das ist tatsaechlich file g23
+#user
+test -r h23 && test ! -r g23
+#log
+#next
+6.1d 0
+6.1e 5

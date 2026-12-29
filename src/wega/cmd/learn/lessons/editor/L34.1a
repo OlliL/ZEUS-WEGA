@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Sie koennen auch festlegen, dass an der entsprechenden Stelle
+"alle Zeichen ausser den angegebenen" stehen duerfen. Das Muster
+dafuer lautet
+   [^ab]
+was bedeutet "alle Zeichen ausser 'a' oder 'b'".  Veraendert das Muster
+   s/ab[^cde]/xyz23/p
+die Zeichenfolge
+   xbcabfgh
+Geben Sie "answer ja" oder "answer nein" ein.
+#copyin
+#user
+#uncopyin
+#match ja
+#log
+#next
+34.1b 10

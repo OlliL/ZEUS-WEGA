@@ -2,6 +2,7 @@
 # define msg(s,help)	fprintf(pkt->p_stdout,msgstr,s,pkt->p_glnno,help)
 
 
+
 static char msgstr[]  =  "Inex conflict %s at line %u (%s)\n";
 
 readmod(pkt)
@@ -60,17 +61,12 @@ int iord;
 {
 	register struct queue *cur, *prev, *q;
 
-	for (cur = pkt->p_q; cur && (cur = (prev = cur)->q_next); )
+	for (cur = &pkt->p_q; cur = (prev = cur)->q_next; )
 		if (cur->q_sernum <= ser)
 			break;
-	if (cur && cur->q_sernum == ser)
+	if (cur->q_sernum == ser)
 		fmterr(pkt);
-	q = alloc(sizeof(*q));
-	if (pkt->p_q == 0) {
-		pkt->p_q = prev = cur = q;
-		q = alloc(sizeof(*q));
-	}
-	prev->q_next = q;
+	prev->q_next = q = alloc(sizeof(*q));
 	q->q_next = cur;
 	q->q_sernum = ser;
 	q->q_keep = keep;
@@ -91,7 +87,7 @@ int ser;
 {
 	register struct queue *cur, *prev;
 
-	for (cur = pkt->p_q; cur = (prev = cur)->q_next; )
+	for (cur = &pkt->p_q; cur = (prev = cur)->q_next; )
 		if (cur->q_sernum == ser)
 			break;
 	if (cur) {
@@ -99,10 +95,6 @@ int ser;
 			--(pkt->p_ixmsg);
 		prev->q_next = cur->q_next;
 		free(cur);
-		if (prev->q_next == pkt->p_q) {
-			pkt->p_q = 0;
-			free(prev);
-		}
 		setkeep(pkt);
 	}
 	else
@@ -116,7 +108,7 @@ register struct packet *pkt;
 	register struct queue *q;
 	register struct sid *sp;
 
-	for (q = pkt->p_q; q && (q = q->q_next); )
+	for (q = &pkt->p_q; q = q->q_next; )
 		if (q->q_keep != NULL) {
 			if ((pkt->p_keep = q->q_keep) == YES) {
 				sp = &pkt->p_idel[q->q_sernum].i_sid;
@@ -143,7 +135,7 @@ struct queue *head;
 
 	if (!apply(new))
 		return(0);
-	for (cur = head; (cur = cur->q_next) && cur != head->q_next; )
+	for (cur = head; cur = cur->q_next; )
 		if (cur->q_user)
 			break;
 	if (!cur)
@@ -151,7 +143,7 @@ struct queue *head;
 	retval = 0;
 	firstins = 0;
 	lastdel = 0;
-	for (cur = head; (cur = cur->q_next) && cur != head->q_next; ) {
+	for (cur = head; cur = cur->q_next; ) {
 		if (apply(cur)) {
 			if (cur->q_iord == DEL)
 				lastdel = cur->q_sernum;

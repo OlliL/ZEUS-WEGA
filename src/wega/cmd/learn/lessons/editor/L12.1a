@@ -1,0 +1,35 @@
+%s/../newpage
+#print
+Jedes "w"-Kommando schreibt den editierten Text in das Originalfile
+zurueck.
+Dies kann durch Angabe eines Filenamens im "w"-Kommando geaendert werden:
+  w hoppel
+schreibt den aktuellen Editor-Pufferinhalt in das File "hoppel".
+Was macht die Kommandofolge 
+   ed old
+   w new
+   q
+Wie Sie sehen koennen, wird der Editor fuer das File "old"
+aufgerufen und der Pufferinhalt ohne Veraenderungen ins File "new"
+zurueckgeschrieben. Das hat die gleiche Wirkung wie
+   cp old new
+
+Ihr Verzeichnis enthaelt ein File, dessen Name mit "h" beginnt.
+Kopieren Sie dieses File in das File "norman" mit Hilfe des Editors.
+Vergleichen Sie beide Files durch Anzeigen.
+Geben Sie danach "ready" ein.
+#create harry
+Stoffel hackte mit dem Beile.
+Dabei tat er sich sehr wehe,
+Denn er traf in aller Eile
+Ganz genau die grosse Zehe.
+
+Ohne jedes Schmerzgewimmer,
+Nur mit Ruh, mit einer festen,
+Sprach er:"Ja,ich sag es immer,
+Nebenzu trifft man am besten."
+#user
+#cmp harry norman
+#log
+#next
+12.1b 10

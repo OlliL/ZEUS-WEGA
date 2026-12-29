@@ -239,6 +239,7 @@ INT		flags;
 INT		rwait;	/* flags read waiting */
 
 /* error exits from various parts of shell */
+#include	<sgtty.h>
 #include	<setret.h>
 ret_buf		subshell;
 ret_buf		errshell;

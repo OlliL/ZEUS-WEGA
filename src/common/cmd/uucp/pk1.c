@@ -1,17 +1,20 @@
+static char Sccsid[] = "@[$]pk1.c\t2.1 05/31/84 16:40:59 -Zilog Inc";
+	/*  pk1 3.5  1/27/80  09:55:31  */
 #define USER	1
 #include <stdio.h>
-#include <sys/pk.p>
+#include "pk.p"
 #include <sys/param.h>
 #include "pk.h"
 #include <sys/buf.h>
 #include <setret.h>
 #include <signal.h>
 
-#define PKTIME 10
+
+#define PKMAXSTMSG 40
 int Errorrate;
-int Conbad = 0;
+int Connodata = 0;
 int Ntimeout = 0;
-#define CONBAD 5
+#define CONNODATA 10
 #define NTIMEOUT 50
 /*
  * packet driver support routines
@@ -64,9 +67,13 @@ int ifn, ofn;
 		return(NULL);
 	pkoutput(pk);
 
-	while ((pk->p_state & LIVE) == 0) {
+	for (i = 0; i < PKMAXSTMSG; i++) {
 		PKGETPKT(pk);
+		if ((pk->p_state & LIVE) != 0)
+			break;
 	}
+	if (i >= PKMAXSTMSG)
+		return(NULL);
 
 	pkreset(pk);
 	return(pk);
@@ -92,7 +99,7 @@ int pksizes[] = {
 	1, 32, 64, 128, 256, 512, 1024, 2048, 4096, 1
 };
 
-#define GETRIES 8
+#define GETRIES 5
 /*
  * Pseudo-dma byte collection.
  */
@@ -109,10 +116,10 @@ struct pack *ipk;
 	char **bp;
 	char hdchk;
 
-	PKDEBUG(7, " pkgetpack %s \n ", "");
-	if (Conbad > CONBAD /* || Ntimeout > NTIMEOUT */)
-		pkfail();
 	pk = PADDR;
+	if ((pk->p_state & DOWN) ||
+	  Connodata > CONNODATA /* || Ntimeout > NTIMEOUT */)
+		pkfail();
 	ifn = pk->p_ifn;
 
 	/* find HEADER */
@@ -142,6 +149,7 @@ struct pack *ipk;
 		pkfail();
 	}
 
+	Connodata++;
 	h = (struct header * ) &pk->p_ihbuf;
 	p = (caddr_t) h;
 	hdchk = p[1] ^ p[2] ^ p[3] ^ p[4];
@@ -149,24 +157,21 @@ struct pack *ipk;
 	sum = (unsigned) *p++ & 0377;
 	sum |= (unsigned) *p << 8;
 	h->sum = sum;
-	PKDEBUG(7, "rec h->cntl %o\n", (unsigned) h->cntl);
+	PKDEBUG(9, "rec h->cntl %o\n", (unsigned) h->cntl);
 	k = h->ksize;
 	if (hdchk != h->ccntl) {
 		/* bad header */
 		PKDEBUG(7, "bad header %o,", hdchk);
 		PKDEBUG(7, "h->ccntl %o\n", h->ccntl);
-		Conbad++;
 		return;
 	}
 	if (k == 9) {
 		if (h->sum + h->cntl == CHECK) {
 			pkcntl(h->cntl, pk);
-			Conbad = 0;
 			PKDEBUG(7, "state - %o\n", pk->p_state);
 		}
 		else {
 			/*  bad header */
-			Conbad++;
 			PKDEBUG(7, "bad header %o\n", h->cntl);
 			pk->p_state |= BADFRAME;
 		}
@@ -175,7 +180,7 @@ struct pack *ipk;
 	if (k && pksizes[k] == pk->p_rsize) {
 		pk->p_rpr = h->cntl & MOD8;
 		pksack(pk);
-		Conbad = 0;
+		Connodata = 0;
 		bp = pk->p_ipool;
 		pk->p_ipool = (char **) *bp;
 		if (bp == NULL) {
@@ -184,13 +189,11 @@ struct pack *ipk;
 		}
 	}
 	else {
-		Conbad++;
 		return;
 	}
 	ret = pkcget(pk->p_ifn, (char *) bp, pk->p_rsize);
-	if (ret < 0)
-		PKDEBUG(7, "CAN'T READ -- RETURN CODE - %d \n", ret);
-	pkdata(h->cntl, h->sum, pk, (char *) bp);
+	if (ret == 0)
+		pkdata(h->cntl, h->sum, pk, (char *) bp);
 	return;
 }
 
@@ -205,7 +208,6 @@ register x;
 int t;
 char m;
 
-	PKDEBUG(7, "pkdata %s \n", "");
 	if (pk->p_state & DRAINO || !(pk->p_state & LIVE)) {
 		pk->p_msg |= pk->p_rmsg;
 		pkoutput(pk);
@@ -238,6 +240,7 @@ slot:
 pkrstart(pk)
 {}
 
+#define PKMAXBUF 128
 /*
  * Start transmission on output device associated with pk.
  * For asynch devices (t_line==1) framing is
@@ -263,7 +266,7 @@ register x;
 	}
 	else {
 		*p++ = hdchk = pk->p_lpsize;
-		checkword = pk->p_osum[x] ^ (unsigned)(cntl&0377);
+		checkword = pk->p_osum[x] ^ (unsigned)(cntl & 0377);
 	}
 	checkword = CHECK - checkword;
 	*p = checkword;
@@ -274,24 +277,29 @@ register x;
 	hdchk ^= *p++;
 	*p = hdchk;
  /*  writes  */
-PKDEBUG(7, "send %o\n", (unsigned) cntl);
+PKDEBUG(9, "send %o\n", (unsigned) cntl);
 	p = (caddr_t) & pk->p_ohbuf;
 	if (x < 0) {
+#ifdef PROTODEBUG
 		GENERROR(p, HDRSIZ);
+#endif
 		ret = write(pk->p_ofn, p, HDRSIZ);
-		PKASSERT(ret == HDRSIZ, "PKXSTART ret %d", ret);
+		PKASSERT(ret == HDRSIZ, "PKXSTART ret", "", ret);
 	}
 	else {
-		char buf[PACKSIZE + HDRSIZ], *b;
+		char buf[PKMAXBUF + HDRSIZ], *b;
 		int i;
 		for (i = 0, b = buf; i < HDRSIZ; i++) 
 			*b++ = *p++;
-		for (i = 0, p = pk->p_ob[x]; i < pk->p_rsize; i++)
+		for (i = 0, p = pk->p_ob[x]; i < pk->p_xsize; i++)
 			*b++ = *p++;
-		GENERROR(buf, pk->p_rsize + HDRSIZ);
-		ret = write(pk->p_ofn, buf, pk->p_rsize + HDRSIZ);
-		PKASSERT(ret == pk->p_rsize + HDRSIZ,
-		  "PKXSTART ret %d", ret);
+#ifdef PROTODEBUG
+		GENERROR(buf, pk->p_xsize + HDRSIZ);
+#endif
+		ret = write(pk->p_ofn, buf, pk->p_xsize + HDRSIZ);
+		PKASSERT(ret == pk->p_xsize + HDRSIZ,
+		  "PKXSTART ret", "", ret);
+		Connodata = 0;
 	}
 	if (pk->p_msg)
 		pkoutput(pk);
@@ -338,7 +346,6 @@ int fn, n;
 char *b;
 {
 	int nchars, ret;
-	int i, j;
 
 	if (setret(Getjbuf)) {
 		Ntimeout++;
@@ -346,15 +353,15 @@ char *b;
 		return(-1);
 	}
 	signal(SIGALRM, cgalarm);
-	PKDEBUG(7, "pkcget -%d:\n", n);
 
+	alarm(n < HDRSIZ ? 10 : 20);
 	for (nchars = 0; nchars < n; nchars += ret) {
-		alarm(20);
 		ret = read(fn, b, n - nchars);
-		if (ret <= 0) {
+		if (ret == 0) {
 			alarm(0);
 			return(-1);
 		}
+		PKASSERT(ret > 0, "PKCGET READ", "", ret);
 		b += ret;
 	}
 	alarm(0);
@@ -362,6 +369,7 @@ char *b;
 }
 
 
+#ifdef PROTODEBUG
 generror(p, s)
 char *p;
 int s;
@@ -376,3 +384,4 @@ fprintf(stderr, "gen err at %o, (%o), ", r, (unsigned) *(p + r));
 }
 
 
+#endif

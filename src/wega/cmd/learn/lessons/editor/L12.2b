@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+Benutzen Sie jetzt den Editor, um eine Kopie des Files "first"
+im File "second" zu erzeugen. Geben Sie anschliessend "ready" ein.
+(Hinweis: Diese Uebungen dienen nur der Arbeit mit dem Editor.
+Normalerweise wuerde man die Kopie eines Files mit dem
+Shell-Kommando "cp" erzeugen.)
+#create Ref
+Technische Universitaet
+  Strasse der Nationen
+  Karl-Marx-Stadt
+  9001
+#create first
+Technische Universitaet
+  Strasse der Nationen
+  Karl-Marx-Stadt
+  9001
+#user
+#cmp Ref second
+#log
+#next
+12.2c 5

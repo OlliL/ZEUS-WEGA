@@ -17,7 +17,8 @@ NAME = 'make'
 ORIG = 'bin/make'
 PROG = 'make'
 CANDIDATES = {'wega': 'src/common/cmd/make/make'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30
 

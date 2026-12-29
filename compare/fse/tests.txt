@@ -234,9 +234,10 @@ expect: output contains 'file too big, memoryoverflow'
 == permission
 -- case
 machine: user 100 10
-step: fse -c /.cshrc
+host: echo secret > "$Z8K_OVERLAY"/locked; chmod 0 "$Z8K_OVERLAY"/locked
+step: fse -c /locked
 operator: type '\r\x15e'
-# src fseglob.c error: the message of EACCES (/.cshrc of the tree has no read permission for others)
+# src fseglob.c error: the message of EACCES
 expect: output contains 'permission denied'
 
 == window

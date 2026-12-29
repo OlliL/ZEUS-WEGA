@@ -13,6 +13,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | Only bp is a register variable (System III: cptr, c, iptr too). |
+| get | 0x0da6 | lobyte of the sys/param.h of the time names the high byte (old/head/oldlobyte; issue #610). |
+| put | 0x103c | lobyte of the sys/param.h of the time names the high byte (old/head/oldlobyte; issue #610). |
 | fprnt | 0x15f0 | maj and min decimal (%3.3d) from di_addr[1] and di_addr[2] (System III: octal, di_addr[1] and di_addr[0]). |
 
 ## Differences from the base

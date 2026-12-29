@@ -50,19 +50,24 @@ beginnender Pfadname. Dabei ist das Argument
 .I user\^
 ein Login-Name auf dem spezifizierten System.
 Bei der Ausfuehrung wird
-.I user\^
-durch dessen Login-Directory ersetzt wird.
+.BI ~ user\^
+durch dessen Login-Directory ersetzt.
 Diese Ausdehnung erfolgt an dem System,
 in dem die entsprechende Datei gespeichert ist.
 .TP
 (3)
+ein mit
+.B ~/\^
+beginnender Pfadname. Dabei wird
+.B ~\^
+durch das oeffentliche Directory /usr/spool/uucppublic
+des spezifizierten Systems ersetzt;
+.TP
+(4)
 Jeder anderen Angabe wird das aktuelle Directory auf
 dem lokalen System vorangestellt.
 .PP
-Ist fuer das abgesetzte System bei nicht
-angegebener
-.B \-d
-Option ein Pfadname falsch
+Ist fuer das abgesetzte System ein Pfadname falsch
 spezifiziert, ist der Kopiervorgang fehlerhaft.
 Ist das Argument
 .I destination-file\^
@@ -76,20 +81,36 @@ und vergibt Lese- und Schreiberlaubnis (Modus 0666, siehe
 .SH OPTIONEN
 .TP 6
 .B \-c
-benutzt die Quelldatei beim Kopieren in das andere System
-(Standard: eine Kopie aus dem Spool-Directory wird benutzt).
+benutzt die Quelldatei selbst beim Kopieren in das andere System
+(Standard).
+.TP
+.B \-C
+Die Quelldatei wird zuerst in das Spool-Directory kopiert; die
+Uebertragung benutzt diese Kopie.
 .TP
 .B \-d
-Alle notwendigen Directories werden erzeugt.
+Alle fuer die Kopie notwendigen Directories werden erzeugt (Standard).
+.TP
+.B \-f
+Es werden keine Directories erzeugt.
 .TP
 .BI \-g letter
-Einfuegen einer Mitteilung in den Namen des aktuellen Directorys.
+Der Buchstabe
+.I letter
+wird als Klasse in den Namen der Auftragsdatei eingefuegt.
 .TP 
 .B \-m
 Nach beendetem Transfer wird an den Initiator eine Nachricht
 ueber
 .BR mail (1)
 gesendet.
+.TP
+.BI \-n user
+Der Nutzer
+.I user
+des abgesetzten Systems wird ueber
+.BR mail (1)
+vom Eintreffen der Datei benachrichtigt.
 .TP
 .B \-r
 Verhinderung des automatischen Starts des Programms
@@ -118,11 +139,15 @@ durch /usr/lib/uucp/uuxqt auszufuehren.)
 .SH DATEIEN
 /usr/spool/uucp     Spool-Directory
 .br
+/usr/spool/uucppublic     oeffentliches Directory zum Senden und Empfangen
+.br
 /usr/lib/uucp/\(**     Andere Daten- und Programmdateien
 .SH SIEHE AUCH
 mail(1),
 uulog(1),
 uuname(1),
+uustat(1),
+uuto(1),
 uuclean(M),
 uucico(M),
 uux(1).
@@ -131,6 +156,10 @@ uux(1).
 .SH ACHTUNG
 Der Umfang der Dateien, die ueber die Kopplung zugreifbar sind,
 kann (und sollte aus Sicherheitsgruenden) eingeschraenkt werden.
+Die Pfade, die fuer einen Nutzer oder ein anderes System zugreifbar
+sind, stehen in der Datei /usr/lib/uucp/USERFILE. Im
+Auslieferungszustand gibt sie alle Dateien frei (Eintrag ", /");
+sie ist vor der Inbetriebnahme einer Kopplung anzupassen.
 .SH EINSCHRAENKUNGEN
 .br
 Alle Dateien, die von

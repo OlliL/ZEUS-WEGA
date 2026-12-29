@@ -1,0 +1,96 @@
+{
+  "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libacu.a (ccvl -O) and slibacu.a (sccvl -O).",
+  "compiler": "vl (ccvl, sccvl), dated 05/26/84 by Library.SC (ZEUS 3.21); v1, vm, vw and vz give bld_telno and agetent too",
+  "binary": "/usr/lib/libacu.a, /usr/lib/slibacu.a",
+  "members": {
+    "getconfig.o": {
+      "file": "getconfig.c",
+      "status": "exact",
+      "note": "The loop over the MD name is for (;;) with both ends inside (72 forms tried): the others put the test of mfound elsewhere."
+    },
+    "get_acap.o": {
+      "file": "get_acap.c",
+      "status": "exact"
+    },
+    "bld_telno.o": {
+      "file": "bld_telno.c",
+      "status": "exact"
+    },
+    "agetent.o": {
+      "file": "agetent.c",
+      "status": "exact",
+      "note": "An unused int behind found (a frame word)."
+    },
+    "agetchar.o": {
+      "file": "agetchar.c",
+      "status": "exact",
+      "note": "As agetflag."
+    },
+    "agetflag.o": {
+      "file": "agetflag.c",
+      "status": "exact",
+      "note": "The comparison with != 0, the skip in the first arm: only so the loops turn as in the original (126 forms tried); the same in agetchar, agetnum, agetstr."
+    },
+    "agetnum.o": {
+      "file": "agetnum.c",
+      "status": "exact",
+      "note": "As agetflag."
+    },
+    "agetstr.o": {
+      "file": "agetstr.c",
+      "status": "exact",
+      "note": "An unused int behind c (a frame word); both failures go to the end by goto."
+    }
+  },
+  "functions": {
+    "getconfig": {
+      "file": "getconfig.c",
+      "status": "exact",
+      "note": "The loop over the MD name is for (;;) with both ends inside (72 forms tried): the others put the test of mfound elsewhere.",
+      "symptoms": [
+        "S-LOOP-LAYOUT"
+      ]
+    },
+    "agetent": {
+      "file": "agetent.c",
+      "status": "exact",
+      "note": "An unused int behind found (a frame word).",
+      "symptoms": [
+        "S-FRAME-SIZE"
+      ]
+    },
+    "agetchar": {
+      "file": "agetchar.c",
+      "status": "exact",
+      "note": "As agetflag.",
+      "symptoms": [
+        "S-LOOP-LAYOUT"
+      ]
+    },
+    "agetflag": {
+      "file": "agetflag.c",
+      "status": "exact",
+      "note": "The comparison with != 0, the skip in the first arm: only so the loops turn as in the original (126 forms tried); the same in agetchar, agetnum, agetstr.",
+      "symptoms": [
+        "S-LOOP-LAYOUT"
+      ]
+    },
+    "agetnum": {
+      "file": "agetnum.c",
+      "status": "exact",
+      "note": "As agetflag.",
+      "symptoms": [
+        "S-LOOP-LAYOUT"
+      ]
+    },
+    "agetstr": {
+      "file": "agetstr.c",
+      "status": "exact",
+      "note": "An unused int behind c (a frame word); both failures go to the end by goto.",
+      "symptoms": [
+        "S-FRAME-SIZE",
+        "S-LOOP-LAYOUT"
+      ]
+    }
+  }
+}

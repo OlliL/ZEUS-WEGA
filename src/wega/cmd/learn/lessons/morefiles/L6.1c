@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Genauso, wie Sie mit Hilfe einer Pipe von 'cat' und
+'grep' die Filenamen aus der 'grep'-Ausgabe beseitigt
+haben, koennen Sie 'cat' und 'wc' in einer Pipe
+benutzen, um, wenn es gewuenscht wird, die Zwischen-
+summen aus der 'wc'-Ausgabe zu entfernen.
+
+Wieviele Zeilen insgesamt sind in den Files Ihres
+Verzeichnisses enthalten, deren Namen mit
+Grossbuchstaben beginnen? Geben Sie 'answer N'
+ein, wobei 'N' die Anzahl der Zeilen ist.
+#create X1
+Das ist ein kurzes File.
+#create Stuff
+Das ist auch nicht laenger.
+#create Junk
+asdfadfasdfasdfasdfasf
+#copyin
+#user
+#uncopyin
+cat [A-Z]* | %s/../lcount >x1
+tail -1 .copy >x2
+#cmp x1 x2
+#log
+#next
+6.1d

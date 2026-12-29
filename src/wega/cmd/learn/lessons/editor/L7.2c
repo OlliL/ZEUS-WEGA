@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Lassen Sie sich nach dem gleichen Schema die vierte Zeile des
+Files zweimal anzeigen. Das File ist wiederum das gleiche und
+Sie sollten nach Ausgabe der Zeile die Arbeit in der ueblichen
+Form (w, q, ready) beenden.
+#create Ref
+4p
+.p
+w
+q
+#create file
+Johann Wolfgang Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Lewis Carroll
+Stanislaw Lem
+#pipe
+#copyin
+ed file
+#user
+#uncopyin
+#unpipe
+tail -4  .copy >X1
+#cmp X1 Ref
+#log
+#next
+8.1a 10
+8.2a 5

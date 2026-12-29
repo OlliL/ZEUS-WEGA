@@ -1,0 +1,72 @@
+#print
+
+
+
+
+Lektion 17.1a
+Schreiben Sie ein Programm, das die Eingabe wieder ausgibt, aber mit 
+Zeilennumerierung. Es soll eine 3-stellige Nummer sein (beginnend bei 1),
+gefolgt von einem Leerzeichen und danach von der Originalzeile.
+Merke: das printf-Zeichen '%3d' wird eine 3-stellige Zahl drucken.
+ Sie koennen die Funktion 'fgets' (Teil der Standardbibliothek) benutzen.
+    fgets(speich, laenge, stdin)          
+ liest vom terminal ("stdin") bis zur Zeichenlaenge in den Speicher.
+Es wird NULL als End-of-file zurueckgegeben.                       
+
+Uebersetzen und testen und "ready"-en Sie.
+Testen Sie mit Hilfe des files Fruechte (mit "a.out  <Fruechte") !
+#once #create Fruechte
+Birne
+Apfelsine
+Apfel
+Zitrone
+Kaugummi
+Pflaume
+Haselnuss
+Melone
+Kuerbis
+Feige
+Dattel
+Quitte
+Nudel
+Walnuss
+Kirsche
+#create nordpol
+  1 Birne
+  2 Apfelsine
+  3 Apfel
+  4 Zitrone
+  5 Kaugummi
+  6 Pflaume
+  7 Haselnuss
+  8 Melone
+  9 Kuerbis
+ 10 Feige
+ 11 Dattel
+ 12 Quitte
+ 13 Nudel
+ 14 Walnuss
+ 15 Kirsche
+#user
+a.out <Fruechte >xxx
+#cmp xxx nordpol
+#succeed
+
+
+ #include <stdio.h>
+
+main()
+{
+     char s[200];
+     int k;
+
+     k = 0;
+     while (fgets(s, 200, stdin) != NULL)
+            printf("%3d %s", ++k, s);
+}
+#fail
+Das wird doch nicht soooo schwer sein!
+#log
+#next
+18.1a 10
+17.1c 5

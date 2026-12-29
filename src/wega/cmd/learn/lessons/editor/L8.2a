@@ -1,0 +1,44 @@
+%s/../newpage
+#print
+Zur Adressierung der Zeilen koennen auch einfache arithmetische
+Ausdruecke verwendet werden. Das Editor-Subkommando
+   3+1p
+bewirkt zum Beispiel das gleiche wie
+   4p
+Dieses Beispiel ist natuerlich nicht sehr sinnvoll, wenn aber die
+Zeile 3 die aktuelle Zeile (".") ist, dann entspricht
+   .+1p
+dem Kommando "4p". Es wird die naechste Zeile ausgegeben. Mit der
+Kommandofolge
+   3p
+   .+1p
+   w
+   q
+wird die dritte und vierte Zeile des Files ausgegeben, wobei
+"3p" wie ueblich die dritte Zeile ausgibt und ".+1p" die naechste,
+also die vierte Zeile ausgibt. Probieren Sie das aus und geben
+Sie anschliessend "ready" ein.
+#create Ref
+Deutsch
+Englisch
+62
+#create file
+Astronomie
+Chemie
+Deutsch
+Englisch
+Mathematik
+Physik
+Russisch
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -3 .ocopy >X1
+#cmp Ref X1
+#log
+#next
+8.2b 5
+9.1a 10

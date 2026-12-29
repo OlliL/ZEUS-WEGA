@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Der [] Operator kann natuerlich an beliebiger Stelle im Muster
+verwendet werden. Die Muster im Editor werden uebrigens
+"regulaere Ausdruecke" genannt. Nehmen wir an, Sie haben in einer
+Zeile entweder das Wort "Meier" oder das Wort "Meyer" stehen
+und wollen es durch "Mayer" ersetzen.
+Wie wuerde das entsprechende Kommando aussehen? Erkennen Sie, dass
+das Kommando
+   s/Me[iy]er/Mayer/p
+bzw. auch
+   s/Me[iy]/May/p
+die richtige Substitution ausfuehrt?
+Finden Sie jetzt das Kommando, das sowohl "Bett" als auch "Beet"
+in "Beil" umwandelt und anschliessend die geaenderte Zeile ausgibt.
+Geben Sie bitte im Muster die vollstaendigen Worte an. Antworten
+Sie bitte mit "answer KOMMANDO", wobei KOMMANDO das gesuchte
+Kommando ist.
+#copyin
+#user
+#uncopyin
+#match s/Be[et]t/Beil/p
+#match s/Be[te]t/Beil/p
+#match s/Be[et]t/Beil/
+Sie haben das "p" zur Ausgabe der geaenderten Zeile vergessen.
+#match s/Be[te]t/Beil/
+Sie haben das "p" zur Ausgabe der geaenderten Zeile vergessen.
+#log
+#next
+33.2c 5

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]msgbuf2.c\t2.1  05/10/83 17:24:37 - 87wega3.2.";
+static char sccsid[] = "@[$]msgbuf2.c\t2.1  05/10/83 17:24:37 - Zilog Inc.";
 # include	"lerror.h"
 
 char	*msg2text[ NUM2MSGS ] = {

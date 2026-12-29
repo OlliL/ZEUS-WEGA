@@ -1,0 +1,75 @@
+%s/../newpage
+#print
+In WEGA gibt es noch eine Reihe weiterer einfacher
+Kommandos, die sowohl fuer sich allein nuetzlich sein
+koennen, als auch in Kombination mit anderen Kommandos
+zur Erzeugung komplizierterer Operationen. Eines der davon
+am haeufigsten benutzten ist das Kommando 'wc', das die
+Zeilen, Woerter und Buchstaben in einem File zaehlt.
+Wenn Sie
+   wc file
+oder
+   wc <file
+angeben, so gibt Ihnen 'wc' drei Zahlen aus:
+die Anzahl der Zeilen, Woerter und Buchstaben im File.
+Ist mehr als ein Eingabefile angegeben, wie z. B.
+   wc file1 file2 file3 file4
+so erhalten Sie von 'wc' die Angaben fuer jedes File
+separat und auch die Gesamtzahlen.
+
+Wie lautet die Gesamtanzahl der Woerter in den beiden Files,
+deren Namen mit 'man' beginnen? Geben Sie 'answer N' ein,
+wobei 'N' die Gesamtwortzahl ist.
+#create manwho
+who(1)                        June 30, 1986                         who(1)
+
+NAME
+     who - Anzeigen, wer gerade im System angemeldet ist
+
+SYNOPSIS
+     who [am I]
+
+DESCRIPTION
+     Who listet  den Login-Namen,  den Terminal-Namen  und die  Login-Zeit
+     fuer jeden momentan angemeldeten Nutzer aus.
+
+     Mit zwei  Argumenten, wie  bei 'who  am I'  (und auch  bei  'who  are
+     you'), zeigt who  an, wann  und an welchem  Terminal sich der  Nutzer
+     angemeldet hat.
+
+FILES
+     /etc/utmp      um die Informationen zu erhalten.
+
+SEE ALSO
+     getuid(2), utmp(3)
+
+#create mancb
+cb(1)                         August 8, 1986                         cb(1)
+
+NAME
+     cb - Strukturierte Ausgabe eines C-Quelltextes
+
+SYNTAX
+     cb
+
+BESCHREIBUNG
+     Cb liest ein  C-Programm von  der Standardeingabe  und schreibt  eine
+     Kopie dieses Programmes in  die Standardausgabe.  Dabei erfolgt  eine
+     Aufbereitung des Quelltextes nach strukturellen Gesichtspunkten.
+
+
+
+
+
+
+
+
+
+
+#copyin
+#user
+#uncopyin
+#match 113
+#log
+#next
+4.1e 10

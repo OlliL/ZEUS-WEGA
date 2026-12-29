@@ -1,23 +1,31 @@
-# csh: /bin/csh from Plexus' cmd/plx/csh (the Berkeley csh of 2.7BSD) as WEGA changed it (SCCS lines 08/10/83):
+# csh: /bin/csh from Plexus' cmd/plx/csh (the Berkeley csh of 2.7BSD) as ZEUS 3.21 has it (SCCS lines 05/27/84):
 # variables from the environment, cshprofile before .cshrc, script type by its first line (#!), echo with escapes and -n,
-# time -v, unsetenv, if( and while(, the ESC-B builtin; printf.c is the small printf of ls. ccv1 -DSYS3 (no TELL, BUFSIZ 512),
-# separate I and D (-i), the files in alphabetical order (cc *.o). Four functions are open (popt block order:
-# compare/csh/findings.json). libc-v9 (extended for csh, owner 2026-11-26).
+# time -v, unsetenv, if( and while(, the ESC-B builtin; a limit for the environment (setenv);
+# printf.c is the small printf of ls. ccvm -DSYS3 (no TELL, BUFSIZ 512), the libc of the system,
+# separate I and D (-i), the files in alphabetical order (cc *.o).
 #
 #   make              build ./csh
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
-CC = ccv1
-CAS = cas
-LD = ld
-CFLAGS = -O -I../../../../old/head/oldv7
+CC = ccvm
+CAS = casvw
+LD = ldvw
+CFLAGS = -O
 DEFS = -DSYS3
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../old/lib/libc-v9.a
+LIBC = ../../lib/libc/build/nonseg/libc.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -40,7 +48,7 @@ crt0.o: crt0.s
 $(OBJECTS): sh.h sh.local.h
 
 .c.o:
-	$(CC) $(CFLAGS) $(DEFS) -c $<
+	$(CC) $(CFLAGS) $(DEFS) -c $(INC) $<
 
 install: csh
 	sh ../../../mkdirs.sh $(PREFIX)/bin

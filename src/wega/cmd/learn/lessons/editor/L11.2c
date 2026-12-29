@@ -1,0 +1,31 @@
+%s/../newpage
+#print
+Bevor Sie den Editor aufrufen, koennen Sie natuerlich beliebige
+andere Kommandos eingeben. In Ihrem Verzeichnis gibt es z. B. ein
+File mit dem Namen von Voegeln. Finden Sie heraus, welches File
+das ist. Dann geben Sie den Inhalt des Files zunaechst mit "cat"
+aus und danach mit Hilfe des Editors. Kontrollieren Sie, ob die
+Ausgabe gleich ist. Anschliessend geben Sie "ready" ein.
+#create Ref
+375g gesiebtes Mehl
+2 Eier
+1 Teeloeffel Salz
+1/4l Wasser
+1 Essloeffel Oel
+#create spatzen
+375g gesiebtes Mehl
+2 Eier
+1 Teeloeffel Salz
+1/4l Wasser
+1 Essloeffel Oel
+#copyout
+#pipe
+#user
+#unpipe
+#uncopyout
+grep '....' .ocopy | tail -5 >X1
+#cmp X1 Ref
+#log
+#next
+12.1a 10
+12.2a 5

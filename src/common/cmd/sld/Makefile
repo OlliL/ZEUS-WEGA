@@ -1,20 +1,30 @@
-# sld: the segmented loader of WEGA, reconstructed from /bin/sld.
+# sld: the segmented loader of ZEUS 3.21, byte-identical with /bin/sld.
 #
-#   make link        sld, linked with slibc-v9.a
+#   make link        sld, linked with the slibc.a of the system (../../lib/libc)
 #   (sldo, the old sld of the old compilers, is in ../../../../old/sld)
 #   make install PREFIX=dir
 #   make clean
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
+CC = ccvw
 SHELL = /bin/sh
 
-SCC = scc
+SCC = sccvw
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
-LDBIN = sld
-CAS = cas
-LIBC = ../../../../old/lib/slibc-v9.a
+LDBIN = sldvw
+CAS = casvw
+LIBC = ../../lib/libc/build/seg/slibc.a
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
@@ -35,28 +45,28 @@ install: sld
 	$(STRIP) $(PREFIX)/bin/sld
 
 copyname.o: copyname.c ld.h
-	$(SCC) $(CFLAGS) -c copyname.c
+	$(SCC) $(CFLAGS) -c $(INC) copyname.c
 
 dump.o: dump.c ld.h
-	$(SCC) $(CFLAGS) -c dump.c
+	$(SCC) $(CFLAGS) -c $(INC) dump.c
 
 ext.o: ext.c ld.h
-	$(SCC) $(CFLAGS) -c ext.c
+	$(SCC) $(CFLAGS) -c $(INC) ext.c
 
 ld.o: ld.c ld.h
-	$(SCC) $(CFLAGS) -c ld.c
+	$(SCC) $(CFLAGS) -c $(INC) ld.c
 
 ldm.o: ldm.c ld.h
-	$(SCC) $(CFLAGS) -c ldm.c
+	$(SCC) $(CFLAGS) -c $(INC) ldm.c
 
 printname.o: printname.c ld.h
-	$(SCC) $(CFLAGS) -c printname.c
+	$(SCC) $(CFLAGS) -c $(INC) printname.c
 
 swap.o: swap.c ld.h
-	$(SCC) $(CFLAGS) -c swap.c
+	$(SCC) $(CFLAGS) -c $(INC) swap.c
 
 symbols.o: symbols.c ld.h
-	$(SCC) $(CFLAGS) -c symbols.c
+	$(SCC) $(CFLAGS) -c $(INC) symbols.c
 
 scrt0.s: $(CRT)/mkcrt0.sh $(CRT)/scrt0.s.in $(CRT)/crt0.list
 	sh $(CRT)/mkcrt0.sh sld > $@

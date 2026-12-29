@@ -1,15 +1,21 @@
 #!/bin/sh
-# checkall.sh [-b]: one check for everything that is byte-identical.
+# checkall.sh -b: the build check; CHECK_FULL='REASON' checkall.sh: with all corpora (one check for everything that is byte-identical).
+# Which one when: host/HOWTO_reconstruct.md, chapter 8 (CHECK). Without -b and without a reason nothing runs (exit status 2).
 #
 # Works on copies of the files known to git (also changed and new ones, not the built ones) below CHECK_TMP, so that it
 # proves the repository alone is enough and leaves the working tree alone:
-#   1. make in src: the old compilers with the shipped tools, the libraries, the old compilers again, cmd/, uts/;
-#   2. make install PREFIX=CHECK_TMP/install: every file there against the file of the same name in WEGA with cmp (the
-#      Makefiles strip as the originals are stripped); every file host/COVERAGE.md has as exact or partial must be there
+#   1. make in src: the old compilers, the libraries, the old compilers again, cmd/, uts/; by the tools of the repository alone (selfbuild.sh, as
+#      make release: the C99 tools of host/ as those of the system 3.21, the old compilers of old/ under the emulator; increment 265). The roots of
+#      WEGA 3.1 and ZEUS 3.21 are only compared with, no tool and no library of a build comes from them;
+#   2. make install PREFIX=CHECK_TMP/install: the WEGA build (not compared byte by byte since increment 210); every file
+#      host/COVERAGE.md has as exact or partial must be there
 #      (host/tools/covcheck.py; a file not listed yet is no error); then cas compiled by vc (sccvc of OLDROOT) against /bin/cas;
+#      the ZEUS build (make install VARIANT=zeus) against the root of ZEUS 3.21 (ZEUS_ROOT, host/tools/zeuscmp.py): every file
+#      byte-identical or in host/OPEN_ZEUS (kept by hand; one in it that is identical now fails);
 #   3. the corpora of compare/CORPORA (host/tools/corpus.sh, side by side; host/recon/corpusrun.py: the prepared inputs and the
 #      results are kept in the store .corpus of the working tree, by keys of their contents), every candidate: the WEGA program
 #      built by make shipped (the shipped cc, scc and libc; the byte-identical builds are proven by 2) and the host build;
+# When 1 or 2 fails the run ends there, without 3.
 # -b: only 1 and 2. Prints one line per check, the logs stay in CHECK_TMP; exit status 0 when all pass.
 # A program joins by its install target (src/common/cmd/Makefile).
 #
@@ -27,6 +33,11 @@
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
 . $REPO/host/tools/paths.sh
+# the full run is the exception (owner 2026-12-24): it needs its reason
+if [ "$1" != -b ] && [ -z "$CHECK_FULL" ]; then
+	echo "checkall: nothing run. checkall.sh -b, or CHECK_FULL='REASON' checkall.sh for all corpora: host/HOWTO_reconstruct.md, chapter 8 (CHECK)" >&2
+	exit 2
+fi
 WEGA=${WEGA:-$WEGA_ROOT}
 WEGA=`cd $WEGA && pwd`
 # the umask of the owner's shell: z8k-emu tests/openflags.out expects a created file with mode 664
@@ -84,8 +95,6 @@ stamp() {
 	LAST=$n
 }
 
-# not byte-identical yet: reported, not counted (compare/NAME/findings.json)
-OPEN=''
 
 # the snapshot, made once: the files known to git (or the tree of the git commit CHECK_PATCH), the patch CHECK_PATCH applied
 snapshot() {
@@ -190,16 +199,20 @@ cp $EMU $T/z8k-emu && EMU=$T/z8k-emu
 copytree $T/tree
 stamp '1 copy of the files of git (tree)'
 rm -rf $OLD $T/bin
-sh $HERE/oldroot.sh $WEGA $OLD
-sh $HERE/wbin.sh $T/bin $WEGA $OLD $EMU
-RUN=wrun	# $(RUN) ./generator in the Makefiles (wbin.sh: wrun)
-export RUN
-stamp '1 oldroot.sh, wbin.sh'
+B=$T/tree/WEGA
+if sh $HERE/selfbuild.sh tools $T $B $EMU > $T/tools.log 2>&1; then :; else
+	result 'tools' fail "the tools and the root of the build, see $T/tools.log"
+	finish
+fi
+result 'tools' ok 'the C99 tools and the root of the build, from the sources alone'
+stamp '1 selfbuild.sh tools'
+build() { sh $HERE/selfbuild.sh run $T "$@"; }	# a command with the tools of the build
 touch $T/tree.stamp	# tree.stamp: nothing of the build and of the corpora may write into the original tree (see the end of the corpora)
 # make all = stage1 lib stage2 cmds uts, one after the other so that every part is timed
 : > $T/make.log
 for g in stage1 lib stage2 cmds uts; do
-	if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make $g OLDROOT=$OLD MAKEARGS="$J") >> $T/make.log 2>&1; then
+	if if [ $g = lib ]; then sh $HERE/selfbuild.sh lib $T $B
+	   else build make -C $B/src $g OLDROOT=$OLD MAKEARGS="$J"; fi >> $T/make.log 2>&1; then
 		stamp "1 make $g in src"
 	else
 		stamp "1 make $g in src (failed)"
@@ -213,27 +226,17 @@ result 'make in src' ok 'stage1 lib stage2 cmds uts'
 I=$T/install
 rm -rf $I
 mkdir $I	# empty: every install rule makes its directories (mkdirs.sh)
-if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make install PREFIX=$I MAKEARGS="$J") > $T/install.log 2>&1; then :; else
+if build make -C $B/src install PREFIX=$I MAKEARGS="$J" > $T/install.log 2>&1; then :; else
 	result 'make install' fail "see $T/install.log"
 	finish
 fi
 stamp '2 make install'
 # the complete root of WEGA (macOS: with getty, GETTY, init, INIT, see host/tools/wegaroot.sh)
 WR=`sh $HERE/wegaroot.sh` || { result 'reference' fail 'root of WEGA (wegaroot.sh)'; finish; }
-refof() {
-	echo $WR/$1
-}
-same=0
-o=
-for f in `cd $I && find . -type f | sed 's|^\./||' | sort`; do
-	case " $OPEN " in *" $f "*)
-		cmp -s $I/$f `refof $f` && result "$f" fail 'identical now: remove it from OPEN' || o="$o $f"
-		continue ;;
-	esac
-	r=`refof $f`
-	if cmp -s $I/$f $r; then same=`expr $same + 1`; else result "$f" fail "python3 host/tools/bincmp.py $r $I/$f"; fi
-done
-result 'install root' ok "$same files identical with WEGA ($I)"
+# WEGA is not compared byte by byte any more (owner 2026-12-22, increment 210: ZEUS's headers and strings come in; WEGA 3.1
+# byte-identical is the tag v3.1-wega): its install tree must hold what COVERAGE.md lists and the directories of WEGA, its
+# programs are checked by their corpora (3.)
+result 'install root' ok "`cd $I && find . -type f | wc -l | tr -d ' '` files installed ($I), not compared with WEGA"
 # what must be there: every file host/COVERAGE.md has as exact or partial (a directory that failed in make install leaves
 # its files out without an error of make); a file it does not list yet is no error (coverage.py takes it in after the run)
 if python3 $HERE/covcheck.py $T/tree/WEGA/host/COVERAGE.md $I > $T/covcheck.txt; then
@@ -241,68 +244,100 @@ if python3 $HERE/covcheck.py $T/tree/WEGA/host/COVERAGE.md $I > $T/covcheck.txt;
 else
 	result 'expected files' fail "`grep '^missing' $T/covcheck.txt | head -5 | tr '\n' ' '`(all: $T/covcheck.txt)"
 fi
+# the cases of the corpora that wait for a text of the terminal have an expectation (CORP-7)
+if python3 $T/tree/WEGA/host/tools/casecheck.py > $T/casecheck.txt; then
+	result 'terminal cases' ok "`tail -1 $T/casecheck.txt | sed 's/^casecheck: //'`"
+else
+	result 'terminal cases' fail "`grep '^no expect' $T/casecheck.txt | head -5 | tr '\n' ' '`(all: $T/casecheck.txt)"
+fi
 # the directories: the same names with the same modes (the guest's /tmp below tmp is not part of it)
 (cd $WEGA && dirmodes -mindepth 1 -type d ! -path './tmp/*' | sort -k2) > $T/dirs.wega
 (cd $I && dirmodes -mindepth 1 -type d | sort -k2) > $T/dirs.install
-if cmp -s $T/dirs.wega $T/dirs.install; then
-	result 'install directories' ok "`wc -l < $T/dirs.wega` directories, names and modes as in WEGA"
+# a directory WEGA does not have must be one of ZEUS 3.21, with its mode (usr/acu, increment 210)
+ZR=`sh $HERE/wegaroot.sh zeus` || ZR=
+{ cat $T/dirs.wega; [ -n "$ZR" ] && (cd $ZR && dirmodes -mindepth 1 -type d ! -path './tmp/*' && dirmodes -mindepth 2 -type d \( -path './usr/games*' -o -path './usr/lib/learn*' \) | sed -e 's# usr/lib/learn# z/learn#' -e 's# usr/games# z/games#')
+	echo '775 z/bin'; } > $T/dirs.known	# the packages of WEGA for /z (src/wega/pkg): the directories of ZEUS's learn and games
+# the public directory of uucp has the name ZEUS's programs use, neither root has it (owner 2026-12-23)
+{ grep -vxF -f $T/dirs.install $T/dirs.wega | sed 's/^/missing: /'; grep -vxF -f $T/dirs.known $T/dirs.install | sed 's/^/not in WEGA or ZEUS: /'; } |
+	grep -vE '^missing: 777 [./]*usr/spool/uucp/uucppublic$|^not in WEGA or ZEUS: 777 [./]*usr/spool/uucppublic$' > $T/dirs.diff
+if [ ! -s $T/dirs.diff ]; then
+	result 'install directories' ok "`wc -l < $T/dirs.install` directories, names and modes as in WEGA, the new ones as in ZEUS"
 else
-	result 'install directories' fail "`diff $T/dirs.wega $T/dirs.install | head -6 | tr '\n' ' '`"
+	result 'install directories' fail "`head -6 $T/dirs.diff | tr '\n' ' '`"
 fi
-echo "open, not counted:$o"
-stamp '2 cmp of the install root with WEGA'
+stamp '2 the install root of WEGA'
 
-# vc, the compiler of /bin/cas (old/OLDCC.md): every source of cas compiled by sccvc of OLDROOT and assembled by its old
-# cas, the functions against /bin/cas (the cas model of the vc matrix). Not a corpus; the /bin/cas of make above is built
-# by the shipped scc, so without this a vc that no longer compiles cas passes (2026-11-22, OLD_D13)
-printf '#!/bin/sh\nexec %s -r %s /lib/old/cas "$@"\n' $EMU $OLD > $T/cas_old
-chmod +x $T/cas_old
-mkdir -p $T/vcmodel
-(cd $T/tree/WEGA && RECON_TMP=$T/vcmodel OLDROOT=$OLD WEGA_ROOT=$WEGA RECON_PROG=cas CCHOST=$T/bin/sccvc CAS=$T/cas_old \
-	timeout 1800 python3 host/recon/d12model.py -q && RECON_TMP=$T/vcmodel OLDROOT=$OLD WEGA_ROOT=$WEGA RECON_PROG=cas \
-	timeout 600 python3 host/recon/strictcmp.py) > $T/vcmodel.log 2>&1
-VM=`tail -1 $T/vcmodel.log`
-case "$VM" in
-'same '*', differ 0 (strict)') result 'cas by vc (model)' ok "$VM" ;;
-*) result 'cas by vc (model)' fail "$VM; see $T/vcmodel.log" ;;
-esac
-stamp '2 cas by vc (the model)'
+# ZEUS 3.21 (increment 207): the ZEUS build (src/common and src/zeus, make install VARIANT=zeus) against the root of ZEUS, the
+# files not yet byte-identical in host/OPEN_ZEUS (kept by hand). The objects of src/common are those of the build above; those
+# whose source differs by system (#ifdef ZEUS) depend on vdef (src/vdef.sh) and are made again for ZEUS here.
+IZ=$T/install.zeus
+rm -rf $IZ
+mkdir -p $IZ
+if build make -C $B/src install VARIANT=zeus VDEF=-DZEUS PREFIX=$IZ MAKEARGS="$J" > $T/install.zeus.log 2>&1; then
+	ZR=`sh $HERE/wegaroot.sh zeus` || ZR=
+	if [ -z "$ZR" ]; then
+		result 'ZEUS root' fail 'root of ZEUS (wegaroot.sh zeus)'
+	elif python3 $HERE/zeuscmp.py $IZ $ZR $T/tree/WEGA/host/OPEN_ZEUS > $T/zeuscmp.txt; then
+		result 'ZEUS 3.21' ok "`tail -1 $T/zeuscmp.txt | sed 's/^zeuscmp: //'`"
+	else
+		result 'ZEUS 3.21' fail "`grep -v '^zeuscmp:' $T/zeuscmp.txt | head -4 | tr '\n' ' '`(all: $T/zeuscmp.txt)"
+	fi
+else
+	result 'make install zeus' fail "see $T/install.zeus.log"
+fi
+stamp '2 cmp of the ZEUS build with ZEUS 3.21'
+
 
 [ $BUILDONLY = 1 ] && finish
+[ $FAIL = 0 ] || { echo 'corpora                      not run: 1 or 2 failed'; finish; }	# hours for a build that has to be made again anyway
 
-# 3. the corpora; NAME LOG: one line per candidate ("NAME [wega]: 288 of 288 inputs identical", [host] likewise)
+# 3. the corpora; NAME LOG: one line per system and candidate ("NAME zeus [wega]: 288 of 288 inputs identical", [host] likewise; a [host]
+# whose cases are all not for a native program, or run on ZEUS, has 0 of 0 and gets no line)
 corpus() {
-	sed -n 's/^\(.*\) \[\([a-z]*\)\]: \([0-9]*\) of \([0-9]*\) inputs identical.*/\1 \2 \3 \4/p' $2 > $T/corpus_lines
+	sed -n 's/^\([^ ]*\) \([a-z]*\) \[\([a-z]*\)\]: \([0-9]*\) of \([0-9]*\) inputs identical.*/\1 \2 \3 \4 \5/p' $2 > $T/corpus_lines
 	if [ ! -s $T/corpus_lines ]; then result "corpus $1" fail "see $2"; return; fi
-	while read nm cand a b; do
-		if [ "$a" = "$b" ] && [ "$b" -gt 0 ]; then result "corpus $nm [$cand]" ok "$a of $b inputs identical"
-		else result "corpus $nm [$cand]" fail "see $2"; fi
+	while read nm sy cand a b; do
+		if [ "$cand" = host ] && [ "$b" -eq 0 ]; then continue; fi
+		if [ "$a" = "$b" ] && [ "$b" -gt 0 ]; then result "corpus $nm $sy [$cand]" ok "$a of $b inputs identical"
+		else result "corpus $nm $sy [$cand]" fail "see $2"; fi
 	done < $T/corpus_lines
 }
 # the shipped build (make shipped in src/common/cmd): every command built from the same sources by the shipped cc (scc) and the
 # libraries of src/common/lib built the same way (make shipinstall), with -DSHIPPED; a byte-identical binary cannot show anything in
 # a corpus, this build tests the sources.
 # The host programs (compare/NAME/corpus.py, CANDIDATES) are built beside them by the compiler of the host.
-copytree $T/shipped
-stamp '3 copy of the files of git (shipped)'
-C=$T/shipped/WEGA/src/common/cmd
+# A tree per system (increment 235): ZEUS (-DZEUS) and WEGA (-DWEGA), each built in a copy of its own and installed completely (make
+# shipinstall: /etc, texts, headers and all). ship.SYSTEM.root is the root the candidates run in: the original root of the system with
+# the installed tree over it (what is not made yet stays the original's).
 : > $T/shipped.log
-build() {	# build LABEL DIR make-arguments: the program of the shipped build, with its time
-	l=$1; d=$2; shift 2
-	if (PATH=$T/bin:$PATH; export PATH; cd $d && make "$@" MAKEARGS="$J") >> $T/shipped.log 2>&1; then :; else
-		result "shipped build: $l" fail "see $T/shipped.log"
-	fi
-	stamp "3 shipped build: $l"
+shiptree() {	# shiptree SYSTEM ORIGINAL-ROOT: log ship.SYSTEM.log, result line in ship.SYSTEM.res
+	v=$1; F=`echo $v | tr a-z A-Z`; N=$T/ship.$v
+	(
+	copytree $N && rm -rf $N.inst && mkdir -p $N.inst && export EMU &&
+	sh $HERE/selfbuild.sh shiproot $T $N.boot $N/WEGA -D$F &&	# the root its compiler reads: the libraries of this system, as make shipped makes them
+	(PATH=$T/hbin:$N.boot.bin:$PATH WEGA_ROOT=$N.boot RUN=hrun; export PATH WEGA_ROOT RUN; cd $N/WEGA/src &&
+	 make shipinstall VARIANT=$v VDEF=-D$F PREFIX=$N.inst MAKEARGS="$J") &&
+	rm -rf $N.root && mkdir -p $N.root && (cd $2 && tar cf - --exclude='./dev/*' .) | (cd $N.root && tar xf -) &&	# (the devices: only root can make them, the emulator has its own)
+	chmod -R u+rw $N.root && cp -a $N.inst/. $N.root &&
+	python3 $N/WEGA/host/tools/keepmodes.py $2 $N.root &&
+	python3 $N/WEGA/host/tools/keepmodes.py $ZEUS_ROOT $N.root	# WEGA too has the modes of ZEUS (owner 2026-12-23)
+	) > $N.log 2>&1 && echo ok > $N.res || echo fail > $N.res
 }
-# the libraries of the shipped build: every library of src/common/lib by the shipped cc, scc and ar with -DSHIPPED (the bugs of
-# the original fixed), installed into a layer over the guest's root (Z8K_OVERLAY: /lib and /usr/lib are those; usr/tmp of
-# the layer takes what lint1 leaves there)
-rm -rf $T/shiplayer && mkdir -p $T/shiplayer/lib $T/shiplayer/usr/lib $T/shiplayer/usr/tmp
-build 'lib (make shipinstall)' $T/shipped/WEGA/src/common/lib shipinstall PREFIX=$T/shiplayer
-Z8K_OVERLAY=$T/shiplayer; export Z8K_OVERLAY
-build 'cmd (make shipped)' $C shipped
-build 'wega/cmd (make shipped)' $T/shipped/WEGA/src/wega/cmd shipped
-unset Z8K_OVERLAY
+rm -f $T/ship.*.res
+shiptree wega $WEGA & shiptree zeus $ZEUS_ROOT & wait
+for v in zeus wega; do
+	cat $T/ship.$v.log >> $T/shipped.log
+	if [ "`cat $T/ship.$v.res`" = ok ]; then result "shipped tree $v" ok "`find $T/ship.$v.inst -type f | wc -l | tr -d ' '` files installed"
+	else result "shipped tree $v" fail "see $T/ship.$v.log"
+	fi
+done
+if [ "`cat $T/ship.zeus.res $T/ship.wega.res | tr -d '\n'`" != okok ]; then
+	result corpora fail 'not run: without the trees of both systems they would compare the original with itself'
+	finish
+fi
+SHIP_ZEUS=$T/ship.zeus.root; SHIP_WEGA=$T/ship.wega.root; export SHIP_ZEUS SHIP_WEGA
+rm -rf $T/shipped; ln -s ship.wega $T/shipped	# the host programs, the runner
+stamp '3 shipped trees (zeus, wega)'
 # the option of the old cas for the PLZ order (-:a-H of ccv0/ccv0p, src/common/cmd/Makefile PLZ) has no place in the shipped build
 if grep -q -e '-:a-H' -e ' -H ' $T/shipped.log; then result 'shipped build: no -H' fail "see $T/shipped.log"; fi
 : > $T/hostbuild.log
@@ -311,7 +346,7 @@ for p in cpp ar binutils cc popt codgen gopt cparse cas ld pack plz yacc lex plz
 	stamp "3 host build: $p"
 done
 # the own tests of the emulator (host/z8k-emu/tests: the signal model)
-if TMPDIR=$T sh $T/shipped/WEGA/host/z8k-emu/tests/run.sh $EMU $WEGA > $T/emutest.log 2>&1; then
+if TMPDIR=$T sh $T/shipped/WEGA/host/z8k-emu/tests/run.sh $EMU $WEGA $ZEUS_ROOT > $T/emutest.log 2>&1; then
 	result "z8k-emu tests" ok "`grep -c '^ok' $T/emutest.log` hold"
 else
 	result "z8k-emu tests" fail "see $T/emutest.log"

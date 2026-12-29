@@ -1,0 +1,22 @@
+{
+ "not-in-table": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "not-mounted": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
+ },
+ "two-arguments": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
+ },
+ "unmount": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
+ },
+ "usage": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
+ }
+}

@@ -7,9 +7,18 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and LIB2
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 AS = as
+AR = ar
 CAS = cas
 SCCVK = sccvk
 CC = scc
@@ -20,7 +29,7 @@ IDIR = $(PREFIX)/usr/sys/dev
 # the order of the members is the order of the shipped LIB2
 OBJ = bio.o siok.o koppel.o ud.o fd.o mem.o sys.o tty.o tt0.o partab.o md.o \
 	disk.o lp.o rd.o mt.o cpu2.o udev1.o udev2.o udev3.o udev4.o udev5.o \
-	udev6.o clist.o dump.o
+	udev6.o clist.o dump.o timer.o hwprobe.o
 
 IFILES = blockdev.c chardev.c lp.c ttydev.c udev1.c udev2.c udev3.c udev4.c \
 	udev5.c udev6.c LIB2
@@ -28,38 +37,44 @@ IFILES = blockdev.c chardev.c lp.c ttydev.c udev1.c udev2.c udev3.c udev4.c \
 all: LIB2
 	cd wega ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
 
-# the headers of the shipped archive: arhdr.s, ../mkar.sh
-LIB2: $(OBJ) arhdr.s ../mkar.sh
-	$(CAS) -u -o arhdr.o arhdr.s
-	sh ../mkar.sh LIB2 arhdr.o $(OBJ)
+LIB2: $(OBJ)
+	rm -f LIB2
+	$(AR) rc LIB2 $(OBJ)
 
 .c.o:
-	$(SCCVK) $(CFLAGS) -c $<
+	$(SCCVK) $(CFLAGS) -c $(INC) $<
 
 # the modules of WEGA (no version string): the shipped scc
 bio.o: bio.c
-	$(CC) $(CFLAGS) -c bio.c
+	$(CC) $(CFLAGS) -c $(INC) bio.c
 
 cpu2.o: cpu2.c
-	$(CC) $(CFLAGS) -c cpu2.c
+	$(CC) $(CFLAGS) -c $(INC) cpu2.c
 
 dump.o: dump.c
-	$(CC) $(CFLAGS) -c dump.c
+	$(CC) $(CFLAGS) -c $(INC) dump.c
 
 fd.o: fd.c
-	$(CC) $(CFLAGS) -c fd.c
+	$(CC) $(CFLAGS) -c $(INC) fd.c
 
 lp.o: lp.c
-	$(CC) $(CFLAGS) -c lp.c
+	$(CC) $(CFLAGS) -c $(INC) lp.c
 
 md.o: md.c
-	$(CC) $(CFLAGS) -c md.c
+	$(CC) $(CFLAGS) -c $(INC) md.c
 
 siok.o: siok.c
-	$(CC) $(CFLAGS) -c siok.c
+	$(CC) $(CFLAGS) -c $(INC) siok.c
 
 ud.o: ud.c
-	$(CC) $(CFLAGS) -c ud.c
+	$(CC) $(CFLAGS) -c $(INC) ud.c
+
+# the clock module, and what hardware is there: called by main.c of ../../../common/uts/sys
+timer.o: timer.c
+	$(CC) $(CFLAGS) -c $(INC) timer.c
+
+hwprobe.o: hwprobe.c
+	$(CC) $(CFLAGS) -c $(INC) hwprobe.c
 
 koppel.o: koppel.s
 	$(AS) -u -o $@ koppel.s
@@ -94,7 +109,7 @@ install: LIB2
 	for f in $(IFILES); do cp $$f $(IDIR)/$$f; done
 
 clean:
-	rm -f $(OBJ) arhdr.o LIB2
+	rm -f $(OBJ) LIB2
 	cd wega ; $(MAKE) clean
 
 .PHONY: all install clean

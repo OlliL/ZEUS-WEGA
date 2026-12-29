@@ -1,4 +1,4 @@
-/* file.h */
+/* @[$]file.h	4.2  06/11/84 12:30:55 - Zilog Inc */
 
 /*
  * One file structure is allocated for each open/creat/pipe call. Main use is to
@@ -14,6 +14,8 @@ struct	file
 	{
 		off_t	f_off;		/* read/write character pointer */
 	} f_un;
+	unsigned 	f_smcnt;	/* semaphore count used by 	*/
+					/* sequenced reads & writes	*/
 };
 
 # define f_offset	f_un.f_off

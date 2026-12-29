@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+Vergleichen Sie das Kommando
+   cp old new
+mit dem Kommando
+   mv old new;
+bei beiden erhalten wir als Ergebnis das File 'new',
+aber 'cp' loescht das File 'old' nicht!
+Existiert im aktuellen Verzeichnis bereits ein File 'new',
+wird durch beide Kommandos dessen alter Inhalt ueber-
+schrieben.
+
+Im aktuellen Verzeichnis gibt es ein File, dessen Name auf
+'x' endet. Benutzen Sie 'ls' mit '*x' und finden Sie die-
+sen Namen, dann kopieren Sie es in das File 'new' und ge-
+ben 'ready' ein.
+#create new
+alter text
+#create pix
+neuer text
+#create xip
+falscher text
+#user
+#cmp pix new
+#log
+#next
+12.1a 10
+12.2a 5
+12.3a 2

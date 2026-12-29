@@ -1,0 +1,70 @@
+#print
+
+
+
+
+Lektion 43.1a
+Jetzt erwartet Sie ein niveauvolleres Programm.
+Sie sollen naemlich eine Funktion schreiben, mit deren Hilfe man die
+Kubikwurzel aus Gleitkommazahlen ziehen kann.
+Diese Funktion ist "kubwrz.c" zu nennen.
+( Wenn Sie wollen, koennen Sie Newton's Methode anwenden. )
+#create haupt.c
+double haupt(a,b)
+ double a,b;
+{
+double c,d;
+if (a == 0. && b == 0.) return(0.);
+c = a>0 ? a :-a;
+d = b>0 ? b :-b;
+c = c>d ? c : d;
+return( (a-b)/c );
+}
+#create zweite.c
+main()  {
+	double haupt();
+	double kubwrz();
+	double a, b, eps;
+	a = 8.;
+	b = 2.;
+	eps = 1e-5;
+	if (haupt(kubwrz(a), b) > eps)
+		exit(1);
+	a = 0.;
+	b = 0.;
+ 	if (haupt(kubwrz(a), b) > eps)
+		exit(1);
+	a = 1e6;
+	b = 1e2;
+	if (haupt(kubwrz(a), b) > eps)
+		exit(1);
+	exit(0);
+}
+#user
+cc -f haupt.c zweite.c kubwrz.o
+a.out
+#succeed
+
+Freut mich, dass Sie es geschafft haben.
+double kubwrz (x)
+double x;           /* Newton's Methode: x <- x - (x**3-a)/(3*x*x)  */
+{
+	double y,yn, dabs();
+y = 0.;
+yn = x;
+	while (dabs(y-yn) > y*1.e-8) {
+		y = yn;
+		yn = x;          /* was soll das denn hier? */
+		yn = y - (y*y*y-x)/(3*y*y);
+	}
+	return(yn);
+}
+double dabs(x)
+double x;
+{
+		return(x>0 ? x : -x);
+}
+#log
+#next
+50.1a  10
+43.1b  4

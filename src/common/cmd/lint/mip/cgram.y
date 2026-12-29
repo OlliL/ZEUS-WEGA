@@ -105,7 +105,7 @@
 %right INCOP SIZEOF
 %left LB LP STROP
 %{
-static char sccsid[] = "@[$]cgram.c\t2.1  05/10/83 17:24:04 - 87wega3.2.";
+static char sccsid[] = "@[$]cgram.c\t2.1  05/10/83 17:24:04 - Zilog Inc.";
 # include "messages.h"
 # include "mfile1"
 %}

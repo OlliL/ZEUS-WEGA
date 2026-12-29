@@ -1,0 +1,28 @@
+.TH WHICH 1 WEGA
+.ad
+.fi
+.SH NAME
+which \- Suchen eines Programms unter Beachtung von Alias und Pfad
+.SH SYNTAX
+.B which
+[ \fIcommand\fR ] ...
+.SH BESCHREIBUNG
+.B Which
+gibt aus, welche Datei bei der Eingabe des Kommandos
+.I command
+ausgefuehrt wird. Ist fuer das Kommando ein Alias vereinbart, wird
+dieses eingesetzt. Danach werden die Directories des Suchpfades
+durchsucht. Alias-Vereinbarungen und Suchpfad werden der Datei .cshrc
+des Nutzers entnommen.
+.SH DATEIEN
+~/.cshrc	Alias-Vereinbarungen und Suchpfad
+.SH SIEHE AUCH
+alias(1C), csh(1), whereis(1).
+.SH DIAGNOSTIK
+Eine Meldung wird ausgegeben, wenn das Alias eines Namens aus mehr als
+einem Wort besteht und wenn im Suchpfad keine ausfuehrbare Datei dieses
+Namens gefunden wurde.
+.SH EINSCHRAENKUNGEN
+Es wird nur die Datei ~/.cshrc ausgewertet, Aenderungen in der laufenden
+Shell bleiben unbeachtet. Das Programm ist ein Script der C-Shell und nur
+fuer deren Nutzer sinnvoll.

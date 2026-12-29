@@ -1,4 +1,4 @@
-: '@[$]runacct.sh	1.2  02/24/83 09:49:11 - 87wega3.2'
+: '@[$]runacct.sh	1.2  05/29/84 13:43:16 - Zilog Inc'
 :       "nitely accounting shell, should be run from cron (adm) at 4am"
 :	"does process, connect, disk, and fee accounting"
 :	"prepares command summaries"
@@ -21,7 +21,8 @@ ln $b/lock1 $b/lock
 if test $? -ne 0; then
 	l="\n\n\n\n*************** 2 CRONS or ACCT PROBLEMS ***************\n\n\n\n"
 	(date ; echo "$l" ) >/dev/console
-	echo "$l" | mail adm wega
+@WEGA@	echo "$l" | mail adm wega
+@ZEUS@	echo "$l" | mail adm zeus
 	echo "ERROR: locks found, run aborted" >> ${active}
 	rm -f ${c}/lock*
 	exit 1
@@ -37,7 +38,8 @@ case $# in
 	fi
 	if test "${d}" = "`cat ${lastdate}`"; then
 		(date; echo "${errormsg}") > /dev/console
-		echo "${errormsg}" | mail wega adm
+@WEGA@		echo "${errormsg}" | mail wega adm
+@ZEUS@		echo "${errormsg}" | mail zeus adm
 		echo "ERROR: acctg already run for `date`: check ${lastdate}" >> ${active}
 		rm -f ${c}/lock*
 		mv ${active} ${active}${d}
@@ -66,7 +68,8 @@ case $# in
 	;;
 *)
 	(date; echo "${errormsg}") > /dev/console
-	echo "${errormsg}" | mail wega adm
+@WEGA@	echo "${errormsg}" | mail wega adm
+@ZEUS@	echo "${errormsg}" | mail zeus adm
 	echo "ERROR: runacct called with invalid arguments" > ${active}
 	rm -f ${c}/lock*
 	mv ${active} ${active}${d}
@@ -91,7 +94,8 @@ turnacct switch
 rc=$?
 if test ${rc} -ne 0; then
 	(date ; echo "${errormsg}" ) > /dev/console
-	echo "${errormsg}" | mail wega adm
+@WEGA@	echo "${errormsg}" | mail wega adm
+@ZEUS@	echo "${errormsg}" | mail zeus adm
 	echo "ERROR: turnacct switch returned rc=${rc}" >> ${active}
 	rm -f ${c}/lock*
 	mv ${active} ${active}${d}
@@ -103,7 +107,8 @@ for i in pacct?
 do
 	if test -r S${i}.${d} ; then
 		 (date ; echo "${errormsg}" ) > /dev/console
-		echo "${errormsg}" | mail wega adm
+@WEGA@		echo "${errormsg}" | mail wega adm
+@ZEUS@		echo "${errormsg}" | mail zeus adm
 		echo "ERROR: S${i}.${d} already exists" >> ${active}
 		echo "file setups probably already run" >> ${active}
 		rm -f ${c}/lock*
@@ -117,7 +122,8 @@ done
 :	"add current time on end"
 if test -r ${b}/wtmp.${d} ; then
 	(date ; echo "${errormsg}" ) > /dev/console
-	echo "${errormsg}" | mail wega adm
+@WEGA@	echo "${errormsg}" | mail wega adm
+@ZEUS@	echo "${errormsg}" | mail zeus adm
 	echo "ERROR: ${b}/wtmp.${d} already exists: run setup manually" > ${active}
 	rm -f ${c}/lock*
 	mv ${active} ${active}${d}
@@ -148,7 +154,8 @@ cd $c
 nulladm tmpwtmp wtmperror
 wtmpfix < wtmp.${d} > tmpwtmp 2>wtmperror
 if test $? -ne 0 ; then
-	(date ; echo "${errormsg}") | mail wega adm
+@WEGA@	(date ; echo "${errormsg}") | mail wega adm
+@ZEUS@	(date ; echo "${errormsg}") | mail zeus adm
 	echo "${errormsg}" > /dev/console
 	echo "ERROR: wtmpfix errors see ${c}/wtmperror${d}" >> ${active}
 	rm -f ${c}/lock*
@@ -170,7 +177,8 @@ nulladm lineuse reboots ctmp log
 acctcon1 -t -l lineuse -o reboots < tmpwtmp  2> log |\
 sort +1n +2 > ctmp 
 if test -s log ; then
-	(date ; echo "${errormsg}") | mail adm wega
+@WEGA@	(date ; echo "${errormsg}") | mail adm wega
+@ZEUS@	(date ; echo "${errormsg}") | mail adm zeus
 	echo "${errormsg}" > /dev/console
 	echo "ERROR: connect acctg failed:  check ${c}/log" >> ${active}
 	rm -f ${c}/lock*
@@ -330,7 +338,8 @@ exit 0
 
 *)
 	(date;echo "${errormsg}") > /dev/console
-	echo "${errormsg}" | mail adm wega
+@WEGA@	echo "${errormsg}" | mail adm wega
+@ZEUS@	echo "${errormsg}" | mail adm zeus
 	echo "ERROR: invalid state, check ${statefile}" >> active
 	rm -f ${c}/lock*
 	mv ${active} ${active}${d}

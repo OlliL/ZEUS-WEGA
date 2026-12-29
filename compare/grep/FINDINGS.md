@@ -6,7 +6,7 @@ This file holds only the coverage of the corpus.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 859 of 904 instructions of the own code (95 %). The branches for a line longer than the buffer and for errors of reading.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 859 of 904 instructions of the own code (95 %). The branches for a line longer than the buffer and for errors of reading.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

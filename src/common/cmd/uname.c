@@ -1,7 +1,7 @@
 #include	<stdio.h>
 #include	<sys/utsname.h>
 
-static char sccsid[] = "@[$]uname.c\t2.1  01/24/83 16:26:38 - 87wega3.2.";
+static char sccsid[] = "@[$]uname.c\t2.1  01/24/83 16:26:38 - Zilog Inc.";
 struct utsname unstr, *un;
 main(argc, argv)
 char **argv;

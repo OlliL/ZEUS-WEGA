@@ -2,7 +2,7 @@
 **	process common lines of two files
 */
 
-static char sccsid[] = "@[$]comm.c\t2.1  11/18/83 12:55:06 - 87wega3.2";
+static char sccsid[] = "@[$]comm.c\t2.1  11/18/83 12:55:06 - Zilog Inc";
 
 #include	<stdio.h>
 

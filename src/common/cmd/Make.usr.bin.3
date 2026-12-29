@@ -1,0 +1,134 @@
+# Make.usr.bin.3: the commands of /usr/bin (last: /bin) that only ZEUS 3.21 has (WEGA gets them too): 300 300s 450 clear last leave which SYS isrio prom slink vtzset (greek calls the filters: text/shells.d)
+
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
+include Make.vars
+
+PROGS = 300 300s 450 clear last leave SYS isrio prom slink vtzset
+
+all: $(PROGS)
+
+# 300, 300s: the filters of the DASI 300 and 300s, System III with the SCCS lines of Zilog; ccv1, libc-v6, the stdio.h of the time (01/83)
+300.o: 300.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) 300.c
+
+300: crt0-300.o 300.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-300.o 300.o $(LIBC_V6)
+
+300s.o: 300s.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) 300s.c
+
+300s: crt0-300s.o 300s.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-300s.o 300s.o $(LIBC_V6)
+
+# 450: the filter of the DASI 450, System III with the SCCS line of Zilog and 8 bits a character (CS8); ccvm, libc-v12 (12/83)
+450.o: 450.c
+	$(CCVM) $(CFLAGS) -c $(INC) 450.c
+
+450: crt0-450.o 450.o $(LIBC_V12)
+	$(LD) -e start -o $@ crt0-450.o 450.o $(LIBC_V12)
+
+# clear: Berkeley 4.1, as Plexus has it (cmd/plx/clear.c); ccv1 without -O, libc-v4, the stdio.h of the time (05/83). Not stripped in ZEUS 3.21: the names of
+# its modules stand in the symbols, crt0.o and the scratch file of the original cc, cc.7810.o (the PID); -X as cc gives it to ld;
+# WEGA strips it (owner 2026-12-26)
+clear.o: clear.c
+	$(CCV1) $(NOOPT) $(OLDV7) -c $(INC) clear.c
+
+clear: crt0-clear.o clear.o $(TERMLIB) $(LIBC_V4)
+	cp crt0-clear.o crt0.o ; cp clear.o cc.7810.o
+	$(LD) -X -e start -o $@ crt0.o cc.7810.o $(TERMLIB) $(LIBC_V4)
+	rm -f crt0.o cc.7810.o
+
+# last, leave: Berkeley (4.1cBSD ucb) with the SCCS lines of Zilog, last with the option -f of Zilog; ccvq, the libc of the system
+last.o: last.c
+	$(CCVQ) $(CFLAGS) -c $(INC) last.c
+
+last: crt0-last.o last.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-last.o last.o $(LIBC_SYS)
+
+leave.o: leave.c
+	$(CCVQ) $(CFLAGS) -c $(INC) leave.c
+
+leave: crt0-leave.o leave.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-leave.o leave.o $(LIBC_SYS)
+
+# SYS, isrio, vtzset, prom: no source known, written from the binaries (07/82); ccv0, libc-v1, the stdio.h of the time. A module libc-v1 does not
+# have (getchar) or has further behind (fputc) stands in front of it (Make.vars)
+SYS.o: SYS.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) SYS.c
+
+SYS: crt0-SYS.o SYS.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-SYS.o SYS.o $(GETCHAR_V1) $(LIBC_V1)
+
+isrio.o: isrio.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) isrio.c
+
+isrio: crt0-isrio.o isrio.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-isrio.o isrio.o $(LIBC_V1)
+
+vtzset.o: vtzset.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) vtzset.c
+
+vtzset: crt0-vtzset.o vtzset.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-vtzset.o vtzset.o $(FPUTC_V1) $(LIBC_V1)
+
+prom.o: prom.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) prom.c
+
+prom: crt0-prom.o prom.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-prom.o prom.o $(LIBC_V1)
+
+# slink: no source known, written from the binary (1.5 05/09/83); ccv1, libc-v9, the stdio.h of the time
+slink.o: slink.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) slink.c
+
+slink: crt0-slink.o slink.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-slink.o slink.o $(LIBC_V9)
+
+crt0-300.s crt0-300s.s crt0-450.s crt0-clear.s crt0-last.s crt0-leave.s crt0-SYS.s crt0-isrio.s crt0-prom.s crt0-slink.s crt0-vtzset.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
+
+crt0-300.o: crt0-300.s
+crt0-300s.o: crt0-300s.s
+crt0-450.o: crt0-450.s
+crt0-clear.o: crt0-clear.s
+crt0-last.o: crt0-last.s
+crt0-leave.o: crt0-leave.s
+crt0-SYS.o: crt0-SYS.s
+crt0-isrio.o: crt0-isrio.s
+crt0-prom.o: crt0-prom.s
+crt0-slink.o: crt0-slink.s
+crt0-vtzset.o: crt0-vtzset.s
+
+crt0-300.o crt0-300s.o crt0-450.o crt0-clear.o crt0-last.o crt0-leave.o crt0-SYS.o crt0-isrio.o crt0-prom.o crt0-slink.o crt0-vtzset.o:
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+
+/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a:
+
+install: $(PROGS)
+	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/bin $(PREFIX)/usr/lib/vtz
+	cp 300       $(PREFIX)/usr/bin/300   ; $(STRIP) $(PREFIX)/usr/bin/300   ; chmod 755 $(PREFIX)/usr/bin/300
+	cp 300s      $(PREFIX)/usr/bin/300s  ; $(STRIP) $(PREFIX)/usr/bin/300s  ; chmod 755 $(PREFIX)/usr/bin/300s
+	cp 450       $(PREFIX)/usr/bin/450   ; $(STRIP) $(PREFIX)/usr/bin/450   ; chmod 755 $(PREFIX)/usr/bin/450
+	cp clear     $(PREFIX)/usr/bin/clear ; if [ $(VARIANT) = wega ]; then $(STRIP) $(PREFIX)/usr/bin/clear ; fi ; chmod 755 $(PREFIX)/usr/bin/clear
+	cp leave     $(PREFIX)/usr/bin/leave ; $(STRIP) $(PREFIX)/usr/bin/leave ; chmod 755 $(PREFIX)/usr/bin/leave
+	cp last      $(PREFIX)/bin/last      ; $(STRIP) $(PREFIX)/bin/last      ; chmod 755 $(PREFIX)/bin/last
+	cp SYS       $(PREFIX)/usr/bin/SYS ; $(STRIP) $(PREFIX)/usr/bin/SYS ; chmod 755 $(PREFIX)/usr/bin/SYS
+	cp isrio     $(PREFIX)/usr/bin/isrio ; $(STRIP) $(PREFIX)/usr/bin/isrio ; chmod 755 $(PREFIX)/usr/bin/isrio
+	cp prom      $(PREFIX)/usr/bin/prom ; $(STRIP) $(PREFIX)/usr/bin/prom ; chmod 755 $(PREFIX)/usr/bin/prom
+	cp slink     $(PREFIX)/usr/bin/slink ; $(STRIP) $(PREFIX)/usr/bin/slink ; chmod 755 $(PREFIX)/usr/bin/slink
+	cp vtzset    $(PREFIX)/usr/bin/vtzset ; $(STRIP) $(PREFIX)/usr/bin/vtzset ; chmod 755 $(PREFIX)/usr/bin/vtzset
+	cp vtz/numpad $(PREFIX)/usr/lib/vtz/numpad ; cp vtz/vipad $(PREFIX)/usr/lib/vtz/vipad ; chmod 644 $(PREFIX)/usr/lib/vtz/numpad $(PREFIX)/usr/lib/vtz/vipad
+	cp which.csh $(PREFIX)/usr/bin/which ; chmod 755 $(PREFIX)/usr/bin/which
+
+clean:
+	rm -f $(PROGS) 300.o 300s.o 450.o clear.o last.o leave.o crt0-clear.o crt0-clear.s crt0-last.o crt0-last.s crt0-leave.o crt0-leave.s crt0-300.o crt0-300.s crt0-300s.o crt0-300s.s crt0-450.o crt0-450.s
+	rm -f SYS.o crt0-SYS.o crt0-SYS.s isrio.o crt0-isrio.o crt0-isrio.s prom.o crt0-prom.o crt0-prom.s slink.o crt0-slink.o crt0-slink.s vtzset.o crt0-vtzset.o crt0-vtzset.s
+
+.PHONY: all install clean

@@ -33,7 +33,7 @@ EXTERNAL
   cached BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.HASHLOOK.p%T1.1 11/05/81 10:37:01 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.HASHLOOK.p%T1.1 11/05/81 10:37:01 - Zilog, Inc.%00'
 
 GLOBAL
   objfirst POBJ  ! the first object of the table !

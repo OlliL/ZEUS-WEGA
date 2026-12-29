@@ -6,7 +6,7 @@
 #include	<sys/types.h>
 #include	<sys/stat.h>
 
-static char sccsid[] = "@[$]cat.c\t2.1  10/29/82 13:17:12 - 87wega3.2";
+static char sccsid[] = "@[$]cat.c\t2.1  10/29/82 13:17:12 - Zilog Inc";
 
 char	stdbuf[BUFSIZ];
 

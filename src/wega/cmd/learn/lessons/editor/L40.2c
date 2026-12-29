@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+Loeschen Sie im File "limerick" alle Punkte am Ende einer Zeile.
+Es koennen auch mehrere sein ! (Denken Sie an den "*" und daran,
+dass der Punkt im Muster Sonderbedeutung hat!)
+Schreiben Sie das File zurueck und antworten Sie mit "ready".
+#create Ref
+Es war eine Lady in Riga,
+die machte 'nen Ritt auf 'nem Tiga,
+von dem Ritte zurueck,
+grinste der Tiger voll Glueck
+und die Dame stak drin in dem Tiga!
+#create limerick
+Es war eine Lady in Riga,....
+die machte 'nen Ritt auf 'nem Tiga,....
+von dem Ritte zurueck,...
+grinste der Tiger voll Glueck
+und die Dame stak drin in dem Tiga!....
+#user
+#cmp limerick Ref
+#log
+#next
+42.1a 10

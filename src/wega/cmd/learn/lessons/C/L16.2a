@@ -1,0 +1,71 @@
+#print
+
+
+
+
+Lektion 16.2a
+Schreiben Sie ein Programm, das ein file (hier party) mit Zeilen bis zu 200
+Zeichen liest und diese auf 60 Zeichen kuerzt. Dabei sollen alle
+Zeichen nach den ersten 60 je Zeile unter den Tisch fallen.
+Sie koennen sich ruhig erst das file party ansehen (damit Sie die Wirkung
+Ihres Programmes ueberpruefen koennen ).
+Uebersetzen und testen Sie das Programm, dann tippen Sie 'ready' .
+#once #create Ref
+Apfelmus Schlagcrem Himbeertorte Puffmais Plumpudding Tinten
+Kartoffelpuffer Flunder Flussbarsch Wintermakrele Karpfentei
+Farbenmaerz
+und
+Flaschenbier Hundeschnitzel Rinderbraten tafelfertig Nachteu
+Plunder Flaschenzug Flaschenpfand Korkenzieher Flaschenoeffn
+ausschenken riechen geniessen austrinken-auf ex  noch mal au
+hat es allen geschmeckt?  Soll ich mir noch mal eingiessen- 
+blubber - gluck gluck gluck gluck gluck gluck gluck gluck gl
+etc. etc. etc.
+(morgen hat er einen Kater - wetten?)
+#create party
+Apfelmus Schlagcrem Himbeertorte Puffmais Plumpudding Tintenfisch ofenfrisch
+Kartoffelpuffer Flunder Flussbarsch Wintermakrele Karpfenteich Faschingszeit
+Farbenmaerz
+und
+Flaschenbier Hundeschnitzel Rinderbraten tafelfertig Nachteule alles alter 
+Plunder Flaschenzug Flaschenpfand Korkenzieher Flaschenoeffner Knallbumm
+ausschenken riechen geniessen austrinken-auf ex  noch mal ausschenken
+hat es allen geschmeckt?  Soll ich mir noch mal eingiessen- blubber blubber blubber blubber oder soll ich noch mal eingiessen- blubber blubber
+blubber - gluck gluck gluck gluck gluck gluck gluck gluck gluck gluck gluck
+etc. etc. etc.
+(morgen hat er einen Kater - wetten?)
+#user
+a.out <party >xxx
+#cmp Ref xxx
+#succeed
+
+Sehr gut geloest!
+
+    eine moegliche Loesung :
+
+ #include <stdio.h>
+
+main()
+{
+        char line[61];
+        int c, k;
+
+        k = 0;
+        while ((c = getchar()) != EOF) {
+                if (c == '\n') {
+                        line[k] = 0;
+                        printf("%s\n", line);
+                        k = 0;
+                }
+                else if (k < 60)
+                         line[k++] = c;
+        }
+}
+
+Diese Version vernachlaessigt allerdings die Zeilenlaenge der Eingabe.
+Ist dies auch der Fall, wenn Sie getline verwenden??
+#fail
+So strengen Sie Ihre kleinen grauen Zellen doch etwas an!
+#log
+#next
+16.2b 10

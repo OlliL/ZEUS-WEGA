@@ -11,7 +11,8 @@ NAME = 'unpack'
 ORIG = 'usr/bin/unpack'
 PROG = 'unpack'
 CANDIDATES = {'wega': 'src/common/cmd/unpack'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 60
 
 

@@ -10,11 +10,13 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
 import casefile  # noqa: E402
 
 NAME = 'whodo'
+VERSION = '3.21'
 ORIG = 'bin/whodo'
 PROG = 'whodo'
 CANDIDATES = {'wega': 'src/common/cmd/whodo.sh'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 INSTALLED = True
+ENV = {'TZ': 'EST5EDT'}	# the times of the cases
 TIMEOUT = 120
 PRE = ['machine: user 0 0', 'machine: pids', 'machine: time 600000000', 'machine: console', 'host: mkdir -p $Z8K_OVERLAY/etc $Z8K_OVERLAY/tmp']
 

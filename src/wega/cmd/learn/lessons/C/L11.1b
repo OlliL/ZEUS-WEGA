@@ -1,0 +1,58 @@
+#print
+
+
+
+
+Lektion 11.1b (- entsprechend Kap. 2.11)
+In der Programmiersprache C existiert der Entscheidungsoperator
+                          '?'.
+Er stellt eine verkuerzte Form einer if-else-Anweisung dar.
+Um herauszufinden, ob ein Jahr ein Schaltjahr ist, koennte man
+folgende if-else-Anweisung programmieren:
+
+if(jahr % 4 == 0 && jahr % 100 != 0 || jahr % 400 == 0)
+   printf("%d ist ein Schaltjahr\n", jahr);
+else
+   printf("%d ist kein Schaltjahr\n", jahr);
+
+Ihre Aufgabe besteht nun darin, eine Funktion zu schreiben, in
+der sie dies mittels Entscheidungsoperator herausgefunden wird.
+Handelt es sich um ein Schaltjahr soll die Funktion den Wert 1
+zurueckgeben; ansonsten 0.
+Nennen Sie Ihr file bitte schaltj.c, und die Funktion 'schaltj.c'
+Nach dem Uebersetzen und Testen geben Sie 'ready'.
+#create haupt.c
+ #include <stdio.h>
+main()  {
+int jahr;
+	while((jahr = getnum()) != EOF)
+printf("%d\n" , schaltj(jahr));
+}
+#create Ref
+1980 1981 1982
+#create Kon
+1
+0
+0
+#user
+grep ? schaltj.c
+#bad
+Bitte nicht schummeln! Ich hatte Sie doch gebeten, den Entscheidungs-
+operator '?' zu verwenden.
+#
+cc haupt.c schaltj.o getnum.o
+a.out <Ref >vgl
+#cmp Kon vgl
+#succeed
+Mit folgender Loesung koennten Sie Erfolg gehabt haben:
+
+schaltj(jahrz)
+  int jahrz;
+{
+  int z;
+z = ((jahrz % 4 == 0 && jahrz % 100 != 0) || jahrz % 400 == 0) ? 1:0;
+return z;
+}
+#log
+#next
+12.1a

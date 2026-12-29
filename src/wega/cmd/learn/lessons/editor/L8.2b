@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Geben Sie analog zur vorigen Lektion die Zeilen 2 und 3 des
+bekannten Files aus. Dann beenden Sie die Lektion in der
+ueblichen Weise.
+#create Ref
+Friedrich Schiller
+John Updike
+100
+#create file
+Johann Wolfgang von Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Lewis Carroll
+Stanislaw Lem
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -3 .ocopy >X1
+#cmp Ref X1
+#log
+#next
+8.2c 3
+8.1b 8

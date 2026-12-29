@@ -141,6 +141,9 @@ B2400;  feste Geschwindigkeit.
 .B 7
 EXTA (19200); feste Geschwindigkeit.
 .TP
+.B 8
+B4800;  feste Geschwindigkeit.
+.TP
 .B !
 Aktualisierung der Accounting-Dateien und Beendigung von GETTY.
 .RE

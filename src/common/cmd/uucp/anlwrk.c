@@ -1,12 +1,17 @@
-	/*  anlwrk 2.1  5/22/79  09:59:09  */
+static char Sccsid[] = "@[$]anlwrk.c\t2.1 05/31/84 16:43:05 -Zilog Inc";
+	/*  anlwrk 3.5  10/26/79  11:20:30  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <sys/stat.h>
+#include "uust.h"
 
 
 
-#define LLEN 20
-#define SAME 0
+#define LLEN 50
+#define MAXRQST 250
+int Nfiles = 0;
+char Filent[LLEN][NAMESIZE];
+
 
 /*******
  *	anlwrk(file, wvec)	create a vector of command arguments
@@ -20,25 +25,35 @@
 anlwrk(file, wvec)
 char *file, **wvec;
 {
-	static char str[BUFSIZ];
+	static char str[MAXRQST];
 	static FILE *fp = NULL;
 
-	if (file[0] == '\0')
+	DEBUG(6, " ANLWRK  file - %s:\n", file);
+	if (file[0] == '\0') {
+		if (fp != NULL)
+			fclose(fp);
+		fp = NULL;
 		return(0);
+	}
 	if (fp == NULL) {
 		fp = fopen(file, "r");
 		if (fp == NULL)
 			return(0);
+		Usrf = 0;	/* for UUSTAT stuff */
 	}
 
-	if (fgets(str, BUFSIZ, fp) == NULL) {
+	if (fgets(str, MAXRQST, fp) == NULL) {
 		fclose(fp);
 		unlink(file);
+		USRF(USR_COMP);
+		US_RRS(file, Usrf);
+		Usrf = 0;
 		file[0] = '\0';
 		fp = NULL;
 		return(0);
 	}
 
+	DEBUG(6, " ( %s )\n", str);
 	return(getargs(str, wvec));
 }
 
@@ -61,29 +76,102 @@ char *file, **wvec;
 iswrk(file, reqst, dir, pre)
 char *file, *reqst, *dir, *pre;
 {
-	static char **listp, *list[LLEN];
 
-	if (listp == NULL || *listp == NULL || listp > (list + LLEN)
-	  || !prefix(pre, *listp)) {
-		int i;
-		for (i = 0, listp = list; i < LLEN; i++) {
-			if (*listp != NULL)
-				free(*listp);
-			*listp++ = NULL;
-		}
-		if (gtwrk(dir, pre, listp = list, LLEN) != 0)
-			/* alloc error */
-			return(0);
-	}
-
-	if (*listp == NULL)
+	if (Nfiles == 0)
+		bldflst(dir, pre);
+	if (Nfiles == 0)
 		return(0);
 
-	if (strcmp(reqst, "get") == SAME)
-		sprintf(file, "%s/%s", dir, *listp++);
+	if (*reqst == 'g')
+		gtwrkf(dir, file);
+	else
+		Nfiles = 0;
 	return(1);
 }
 
+/***
+ *	bldflst - build list of work files for given system
+ *	 Nfiles, Filent are global
+ *
+ *	return value - none
+ */
+
+bldflst(dir, pre)
+char *dir, *pre;
+{
+	FILE *pdir;
+	char filename[NAMESIZE];
+	struct stat s;
+
+	Nfiles = 0;
+	if ((pdir = fopen(dir, "r")) == NULL)
+		return;
+	while (gnamef(pdir, filename)) {
+		if (!prefix(pre, filename))
+			continue;
+		if (stat(filename, &s) == -1)
+			continue;
+		if ((s.st_mode & ANYREAD) == 0)
+			continue;
+		entflst(filename);
+	}
+
+	fclose(pdir);
+	return;
+}
+
+/***
+ *	entflst - put new name if list is not full
+ *		  or new name is less than the MAX
+ *		  now in the list.
+ *	Nfiles, Filent[] are modified.
+ *	return value - none
+ */
+
+entflst(file)
+char *file;
+{
+	char *p;
+	int i;
+
+	if (Nfiles < LLEN) {
+		strcpy(Filent[Nfiles++], file);
+		return;
+	}
+
+	/* find MAX in table  */
+	p = Filent[0];
+	for (i = 1; i < Nfiles; i++)
+		if (strcmp(Filent[i], p) > 0)
+			p = Filent[i];
+
+	if (strcmp(p, file) > 0)
+		strcpy(p, file);
+
+	return;
+}
+
+/***
+ *	gtwrkf - get next work file
+ *	 Nfiles, Filent[] are modified.
+ *
+ *	return value - none
+ */
+
+gtwrkf(dir, file)
+char *file, *dir;
+{
+	char *p;
+	int i;
+
+	p = Filent[0];
+	for (i = 1; i < Nfiles; i++) 
+		if (strcmp(Filent[i], p) < 0)
+			p = Filent[i];
+	sprintf(file, "%s/%s", dir, p);
+	strcpy(p, Filent[--Nfiles]);
+	return;
+}
 
 /***
  *	gtwvec(file, dir, wkpre, wrkvec)	get work vector 
@@ -99,73 +187,10 @@ char *file, *dir, *wkpre, **wrkvec;
 {
 	int nargs;
 
+	DEBUG(6, "GTWVEC\n", 0);
 	while ((nargs = anlwrk(file, wrkvec)) == 0) {
 		if (!iswrk(file, "get", dir, wkpre))
 			return(0);
 	}
 	return(nargs);
-}
-
-
-/***
- *	gtwrk(dir, pre, list, llen)
- *	char *dir, *pre, **list;
- *	int llen;
- *
- *	gtwrk  -  this routine will build a sorted list
- *	of files in a directory.
- *	"dir" is the directory name to search for file names
- *	beginning with the prefix (pre).
- *	"list" is the pointer to the list and "llen" is the
- *	length of the list.
- *
- *	return codes:  0  |  FAIL
- */
-
-gtwrk(dir, pre, list, llen)
-char *dir, *pre, **list;
-int llen;
-{
-	struct stat s;
-	char filename[NAMESIZE], *p;
-	char **first, **last;
-	FILE *pdir;
-	extern int compar();
-	extern char *calloc();
-
-	first = last = list;
-	if ((pdir = fopen(dir, "r")) == NULL)
-		return(FAIL);
-	while (gnamef(pdir, filename) && (last - first) < llen) {
-		if (!prefix(pre, filename))
-			continue;
-		if (stat(filename, &s) == -1)
-			continue;
-		if ((s.st_mode & ANYREAD) == 0)
-			continue;
-		if ((p = calloc(strlen(filename) + 1, sizeof (char))) == NULL)
-			return(FAIL);
-
-		strcpy(p, filename);
-		*last++ = p;
-	}
-
-	fclose(pdir);
-	qsort(first, last - first, sizeof *last, compar);
-	return(0);
-}
-
-
-/***
- *	compar(p1, p2)
- *	char **p1, **p2;
- *
- *	compar  -  this routine is used by qsort.
- *
- */
-
-compar(p1, p2)
-char **p1, **p2;
-{
-	return(strcmp(*p1, *p2));
 }

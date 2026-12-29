@@ -1,0 +1,47 @@
+# The cases of the corpus of isrio (compare/isrio/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/isrio.c, man = isrio.1 of ZEUS.
+
+== rio
+# man: the terminal answers ESC ? with qq
+-- in
+qq
+-- case
+step: isrio
+stdin: in
+expect: output contains y
+
+== other
+-- in
+xq
+-- case
+step: isrio
+stdin: in
+expect: output contains n
+
+== second
+-- in
+qx
+-- case
+step: isrio
+stdin: in
+expect: output contains n
+
+== eof
+-- case
+step: isrio
+expect: output contains n
+
+== timeout
+# src: no answer in 3 seconds: n (the manual says y, issue #700)
+-- case
+step: sh -c '/bin/sleep 5 | /usr/bin/isrio'
+expect: output contains n
+
+== terminal
+# src: raw mode without echo; the flags are set back
+-- in
+qq
+-- case
+machine: console keep
+step: isrio
+stdin: in
+step: /bin/stty

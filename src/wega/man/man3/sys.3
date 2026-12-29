@@ -1,0 +1,27 @@
+.TH SYS 3 WEGA
+.ad
+.fi
+.SH NAME
+SYS \- Ausfuehrung der Systemrufe eines Entwicklungsmoduls
+.SH SYNTAX
+\fBexecl ( "/usr/bin/SYS", "SYS", 0 );\fR
+.SH BESCHREIBUNG
+Das Programm
+.B SYS
+laeuft auf dem WEGA-System, waehrend auf einem angeschlossenen
+U8000-Entwicklungsmodul ein Programm laeuft, und fuehrt fuer dieses die
+Systemrufe aus. Es wird von
+.BR load (1)
+als letzter Schritt des Ladens gestartet, auch wenn das geladene
+Programm keine Systemrufe benutzt.
+.PP
+.B SYS
+endet mit dem normalen Ende des geladenen Programms.
+.SH DATEIEN
+/usr/bin/SYS
+.SH SIEHE AUCH
+load(1), exec(2), dm(3).
+.SH EINSCHRAENKUNGEN
+Endet das geladene Programm nicht normal, laeuft
+.B SYS
+weiter. Es wird dann mit DEL beendet.

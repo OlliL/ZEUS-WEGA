@@ -1,4 +1,5 @@
-/* 2.2. LINTLIBRARY */
+/* @[$]llib-lc	2.2  08/19/83 15:57:36 - Zilog Inc. */
+	/*LINTLIBRARY*/
 #include <stdio.h>
 #include <sgtty.h>
 #include <sys/types.h>
@@ -7,7 +8,7 @@
 #include <sys/utsname.h>
 #include <pwd.h>
 #include <grp.h>
-#define _JBLEN 3 /* SM4 default */
+#define _JBLEN 3 /* PDP11 default */
 typedef int jmp_buf[_JBLEN];
 #include <time.h>
 #include <ustat.h>
@@ -210,7 +211,7 @@ struct	_iobuf _iob[_NFILE];
 char	_ctype[];
 	/*VARAGRS3*/
 int	syscall(n, r0, r1, a) { return(0); }
-/* the following are peculiar to the P8000 */
+/* the following are peculiar to the S8000 */
 #include <sys/lockblk.h>
 long lkdata(fildes, flag, lkblk) struct lockblk *lkblk; { return((long) 0);}
 long unlk(fildes, flag, lkblk) struct lockblk *lkblk; { return((long) 0);}

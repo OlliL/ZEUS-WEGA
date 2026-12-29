@@ -74,3 +74,140 @@ int add(a, b) int a, b; { return a + b; }
 main() { return add(1, 2); }
 -- case
 step: /usr/bin/lint a.c
+
+== header
+# lerror2.c unbuffer: the messages about a header, of every type (a name, a number, a character, none), each with its line
+-- defs.h
+static int unusedst;
+struct s { int a; };
+hfun(arg) int arg; {
+	int unset, i;
+	long l;
+	i = unset;
+	i == 3;
+	if (i = 1) ;
+	l = 5L;
+	i = l;
+	return;
+	i = 2;
+}
+hval(x) { if (x) return 1; }
+-- a.c
+\043include "defs.h"
+main() { hfun(1); return hval(2); }
+-- b.c
+\043include "defs.h"
+other() { return 0; }
+-- case
+step: /usr/bin/lint a.c
+step: /usr/bin/lint -h -a -b a.c b.c
+
+== constants
+# chktype: a constant for an unsigned and for an unsigned long, on either side; an enum is an int
+-- a.c
+enum e { red, green };
+fu(u) unsigned u; { return u != 0; }
+ful(u) unsigned long u; { return u != 0; }
+fe(e) enum e e; { return e == green; }
+fi(i) int i; { return i; }
+-- b.c
+enum e { red, green };
+main() {
+	unsigned u;
+	int i;
+	enum e e;
+	u = 3; i = 4; e = red;
+	fu(1); ful(1L); fe(i); fi(e); fi(u); fu(i); ful(1);
+	und(1); und(u); undl(1L); undl((unsigned long)u);
+	return 0;
+}
+-- case
+step: /usr/bin/lint a.c b.c
+step: /usr/bin/lint b.c a.c
+
+== structs
+# chktype: a structure and a union as argument (another union is not noticed: issue #745); chkcompat: a function that returns one, called before it is declared
+-- a.c
+struct s { int a; }; struct t { int b, c; }; union u { int a; char c; };
+fs(v) struct s v; { return v.a; }
+fv(v) union u v; { return v.a; }
+union u uf() { union u v; v.a = 1; return v; }
+struct s sf() { struct s v; v.a = 1; return v; }
+-- b.c
+struct s { int a; }; struct t { int b, c; }; union u { int a; char c; }; union w { long a, b; };
+main() {
+	struct s s; struct t t; union u u; union w w;
+	s.a = t.b = t.c = u.a = 1;
+	fs(s); fs(t); fv(u); fv(s);
+	w.a = w.b = 1L; fv(w);
+	uf(); sf();
+	return 0;
+}
+-- case
+step: /usr/bin/lint a.c b.c
+step: /usr/bin/lint b.c a.c
+
+== declared
+# chkcompat: declared with another type, an external never defined; -x, -p; VARARGS
+-- a.c
+int one; long two;
+extern int never;
+/*VARARGS1*/
+va(a) int a; { return a; }
+-- b.c
+extern long one; extern int two; extern int gone;
+long va2();
+main() { one = 1; two = 2; gone = 3; va(1); va(1, 2, 3); va2(1); va2(1, 2); return 0; }
+-- case
+step: /usr/bin/lint a.c b.c
+step: /usr/bin/lint -x a.c b.c
+step: /usr/bin/lint -p b.c a.c
+
+== debug
+# lpass2.c pst, ptb: -X writes every name with its flags
+-- a.c
+int glob;
+int f(a, b) int a; char *b; { return a; }
+main() { extern long far(); glob = f(1, "x"); (void)far(); f(2, "y"); return 0; }
+-- case
+step: /usr/bin/lint -n -X a.c
+
+== many
+# lerror2.c: more messages of one kind than are kept: their number only
+-- mk
+i=0
+while test $i -lt 110; do echo "un$i() { return $i; }"; i=`expr $i + 1`; done > a.c
+echo 'main() { return 0; }' >> a.c
+-- case
+step: sh mk
+step: /usr/bin/lint -n a.c
+
+== no-files
+# the errors of lint2 itself: no intermediate file, no header buffer, a short one, none that can be written
+-- short
+xx
+-- case
+step: /usr/lib/lint2
+step: /usr/lib/lint2 -Tnowhere
+step: /usr/lib/lint2 -Tshort -Hnowhere
+step: /usr/lib/lint2 -Tshort -Hshort
+step: sh -c 'ls short /tmp/clint* 2>&1'
+
+== no-intermediate
+# main: the header buffer is good, the intermediate file missing: both temporary files go
+-- a.c
+main() { return 0; }
+-- case
+step: sh -c '/lib/cpp -Dlint a.c | /usr/lib/lint1 -Hhead a.c > inter; ls head inter'
+step: /usr/lib/lint2 -Tnowhere -Hhead
+step: sh -c 'ls head /tmp/clint* 2>&1'
+
+== interrupt
+# lerror2.c onintr: ^C while the intermediate file is read (a pipe nobody writes): both temporary files go
+-- a.c
+main() { return 0; }
+-- case
+step: sh -c '/lib/cpp -Dlint a.c | /usr/lib/lint1 -Hhead a.c > inter; /etc/mknod pipe p; ls'
+step: sh -c 'echo start; exec /usr/lib/lint2 -Tpipe -Hhead'
+signal: INT at 'start'
+step: sh -c 'ls head /tmp/clint* 2>&1; rm pipe'

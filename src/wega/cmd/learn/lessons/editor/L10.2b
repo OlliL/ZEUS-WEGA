@@ -1,0 +1,32 @@
+%s/../newpage
+#print
+Sie koennen natuerlich das Zeichen "$" auch in Verbindung mit
+anderen Adressen benutzen. Lassen Sie sich zum Beispiel von diesem
+File die dritte bis letzte Zeile anzeigen; anschliessend geben
+Sie wie ueblich w, q und ready ein.
+#create Ref
+Lothar Otto
+Henry Buettner
+Karl Schrader
+Henryk Berg
+90
+#create file
+Karrikaturisten der DDR
+Theo Immisch
+Lothar Otto
+Henry Buettner
+Karl Schrader
+Henryk Berg
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -5 .ocopy >X1
+#cmp X1 Ref
+#log
+#next
+10.3c 2
+10.2c 5
+10.1b 10

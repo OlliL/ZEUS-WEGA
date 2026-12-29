@@ -12,9 +12,10 @@ gets \- Uebernahme einer Zeichenkette von der Standardeingabe
 liest unter
 .BR csh (1)
 eine Zeichenkette von der Standardeingabe.
-Bei Auftreten eines Fehlers wird ein Standardwert
+Bei Eingabe einer leeren Zeile oder bei Auftreten eines Fehlers wird der
+Standardwert
 .I default
-gesetzt.
+benutzt.
 Die resultierende Zeichenkette (entweder das "default" oder die von der
 Standardeingabe gelesene) wird an die Standardausgabe ausgegeben.
 Ist kein Standardwert

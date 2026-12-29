@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Verwenden Sie jetzt zum Vergleich das Shell-Kommando "diff",
+um die Unterschiede zwischen den beiden Files 'obst' und
+'angebot' festzustellen. Geben Sie anschliessend "ready" ein.
+#create angebot
+Aepfel
+Birnen
+Pampelmusen
+Rharbarber
+#create obst
+Aepfel
+Bananen
+Nektarinen
+Orangen
+Erdbeeren
+Birnen
+Pampelmusen
+Rharbarber
+#copyin
+#user
+#uncopyin
+#match diff obst angebot
+#match diff angebot obst
+#log
+#next
+19.2f

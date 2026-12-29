@@ -1,6 +1,6 @@
 #!/bin/sh
 # makecand.sh DIR: build the make sources in DIR with ccx, print the functions whose frame differs from bin/make
-H=$(cd $(dirname $0) && pwd); WEGA=$(cd $H/../../.. && pwd); W=${RS_WORK:-$(cd $WEGA/.. && pwd)/tmp/tmp/regslots}; ROOT=${WEGA_ROOT:-$(cd $WEGA/.. && pwd)/tmp/wega31_root}
+H=$(cd $(dirname $0) && pwd); WEGA=$(cd $H/../../.. && pwd); W=${RS_WORK:-$(cd $WEGA/.. && pwd)/tmp/tmp/regslots}; ROOT=$(PATHS_MODE=print sh $WEGA/host/tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
 cd $1; tot=0
 for f in main.c doname.c misc.c files.c dosys.c gram.c dyndep.c; do
   rm -f ${f%.c}.o; $W/ccx -O -c $f >/dev/null 2>&1

@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Sie koennen mit dem 'rm'-Kommando mehrere Files gleich-
+zeitig loeschen. Die Zeichen '*' und '?' werden dabei
+benutzt, um die Angabe mehrerer Filenamen abzukuerzen.
+aber Vorsicht - 'rm' ist irreversibel und es ist z.B. sehr
+schnell  'rm *'  eingegeben, womit Sie sich alle Ihre
+Files loeschen!
+
+In diesem Verzeichnis gibt es zwei Files  part1 und part2
+genannt.
+Loeschen Sie beide und geben Sie dann 'ready' ein.
+#create part1
+#create part2
+#user
+test ! -r part1 && test ! -r part2
+#log
+#next
+11.1a 10
+11.2a 5
+11.3a 2

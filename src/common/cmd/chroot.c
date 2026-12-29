@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]chroot.c\t2.1  01/24/83 16:40:51 - 87wega3.2";
+static char sccsid[] = "@[$]chroot.c\t2.1  01/24/83 16:40:51 - Zilog Inc";
 
 # include <stdio.h>
 /* chroot */

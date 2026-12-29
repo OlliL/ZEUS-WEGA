@@ -3,7 +3,7 @@
  * codgen/scodgen (optim3.c); the text of cparse (near the optim of System III). What codgen has of its own stands
  * under PASS3 (defined in mfile3), cparse's in the # else; the declarations a pass needs are in its wrapper.
  */
-static char sccsid2[] = "@[$]optim\t2.5  10/06/83 10:17:28 Copr. 1981 87wega3.2.";
+static char sccsid2[] = "@(#)optim\t1.2  8/28/84 - Zilog Inc";
 
 # define SWAP(p,q) {sp=p; p=q; q=sp;}
 # define RCON(p) (p->in.right->in.op==ICON)
@@ -36,10 +36,18 @@ optim(p) register NODE *p; {
 	/* local optimizations, most of which are probably machine independent */
 
 	register o, ty;
+# ifdef PASS3
 	register NODE *a, *b;
+# else
+	register NODE *a;
+# endif
 	int i;
 	NODE *sp;
 	TWORD t;
+# ifndef PASS3
+	NODE *t1;	/* ZEUS 3.21: one variable of the function in both places below (the frame of cparse) */
+# define b t1
+# endif
 
 # ifndef PASS3
 	if( (t=BTYPE(p->in.type))==ENUMTY || t==MOETY ) econvert(p);
@@ -139,7 +147,7 @@ optim(p) register NODE *p; {
 			p->tn.lval = 0;
 			return( p );
 # else
-			p->tn.rval = NONAME;
+			p->sn.rsym = NONAME;
 			p->tn.lval = 0;
 			p = clocal( p );
 			break;
@@ -156,13 +164,18 @@ optim(p) register NODE *p; {
 	case ER:
 		/* commutative ops; for now, just collect constants */
 		/* someday, do it right */
-		if( nncon(p->in.left) || ( LCON(p) && !RCON(p) && !( RO(p) == REG && p->in.right->tn.rval == 15 ) &&
+		if( nncon(p->in.left) && ( !ISPTR(p->in.left->in.type) || LO(p) != ICON ) ||
+				( LCON(p) && !RCON(p) && !( RO(p) == REG && p->in.right->tn.rval == 15 ) &&
 				!ISPTR(p->in.type) ) ) SWAP( p->in.left, p->in.right );
 		/* (OLD_D23: codgen v0p, an exception in mip: host/increments/155) */
 		if( (o == MINUS || o == PLUS) && nncon(p->in.right) && RV(p) == 0 ) goto zapright;
 		/* make ops tower to the left, not the right */
 		if( RO(p) == o && !ISPTR(p->in.type) && !ISPTR(p->in.right->in.left->in.type) ){
+# ifdef PASS3
 			NODE *t1, *t2, *t3;
+# else
+			NODE *t2, *t3;
+# endif
 			t1 = p->in.left;
 			sp = p->in.right;
 			t2 = sp->in.left;
@@ -222,7 +235,7 @@ optim(p) register NODE *p; {
 			p->in.right->in.type = p->in.right->fn.csiz = INT;
 			RV(p) = i;
 			p->in.op = FREE;
-			p = buildtree( o, p->in.left, p->in.right );
+			p = buildtree( LS, p->in.left, p->in.right );
 			}
 
 		/* change +'s of negative consts back to - */
@@ -244,8 +257,12 @@ optim(p) register NODE *p; {
 		if( ISUNSIGNED(p->in.type) && nncon(a) && ispow2(a->tn.lval) > 0 ){
 			if( o == MOD || o == ASG MOD ){
 				p->in.op = (o == ASG MOD) ? ASG AND : AND;
-				a->tn.lval -= 1;
-				a->in.type = p->in.type = p->in.left->in.type;
+				a->tn.lval--;
+# ifndef PASS3
+				if( p->in.left->in.type != p->in.type )
+					p->in.left = makety( p->in.left, p->in.type, p->fn.cdim, p->fn.csiz );
+# endif
+				a->in.type = p->in.left->in.type;
 				}
 			else {
 				p->in.op = (o == ASG DIV) ? ASG RS : RS;
@@ -297,6 +314,10 @@ optim(p) register NODE *p; {
 	return(p);
 	}
 
+# ifndef PASS3
+# undef b
+# endif
+
 conval( p, o, q ) register NODE *p, *q; {
 	/* apply the op o to the lval part of p; if binary, rhs is val */
 	int i, u;
@@ -315,34 +336,35 @@ conval( p, o, q ) register NODE *p, *q; {
 	case PLUS:
 #ifdef SEG
 		if( ISPTR(p->in.type) ){
-			p->tn.lval = ((val & 0x7f00ffffL) + p->tn.lval) & 0x7f00ffffL;
-			break;
-			}
-#endif
-		p->tn.lval += val;
-		if( nncon(p) ){
-			p->in.type = q->in.type;
-			p->tn.rval = q->tn.rval;
 # ifdef PASS3
-			p->in.sname = q->in.sname ? q->in.sname : p->in.sname;
+			if( p->in.sname ) p->tn.lval += val;	/* ZEUS 3.21: with a name the whole sum */
+			else p->tn.lval = ((unsigned)val + p->tn.lval) & 0x7f00ffffL;
+# else
+			if( p->sn.rsym ) p->tn.lval += val;
+			else p->tn.lval = (p->tn.lval + (unsigned)val) & 0x7f00ffffL;
 # endif
+			}
+		else
+#endif
+			{
+			p->tn.lval += val;
+			if( nncon(p) ){
+				p->in.type = q->in.type;
+# ifdef PASS3
+				p->in.sname = q->in.sname ? q->in.sname : p->in.sname;
+# else
+				p->sn.rsym = q->sn.rsym;
+# endif
+				}
 			}
 		break;
 	case MINUS:
 #ifdef SEG
-# ifdef PASS3
-		if( ISPTR(p->in.type) ){	/* the difference of pointer constants: its offset */
-			p->tn.lval = (p->tn.lval - val) & 0xffL;
-			return( 1 );
-			}
-		p->tn.lval -= val;
-# else
 		if( ISPTR(p->in.type) ) p->tn.lval = (p->tn.lval - val) & 0xffL;
-		else p->tn.lval -= val;
-# endif
-#else
-		p->tn.lval -= val;
+		else
 #endif
+		p->tn.lval -= val;
+		if( p->in.type == UNSIGNED ) p->tn.lval &= 0xffffL;	/* ZEUS 3.21 */
 		break;
 	case MUL:
 		p->tn.lval *= val;
@@ -366,11 +388,11 @@ conval( p, o, q ) register NODE *p, *q; {
 		break;
 	case LS:
 		i = val;
-		p->tn.lval = p->tn.lval << i;
+		p->tn.lval <<= i;
 		break;
 	case RS:
 		i = val;
-		p->tn.lval = p->tn.lval >> i;
+		p->tn.lval >>= i;
 		break;
 
 	case UNARY MINUS:
@@ -426,9 +448,11 @@ treeeq( p, q ) register NODE *p, *q; { /* are the trees p and q equal */
 
 	case LTYPE:
 # ifdef PASS3
-		if( o == NAME ) return( p->in.sname == q->in.sname && p->tn.lval == q->tn.lval );
-# endif
+		if( o == NAME || o == ICON ) return( p->in.sname == q->in.sname && p->tn.lval == q->tn.lval );
 		return( p->tn.lval == q->tn.lval && p->tn.rval == q->tn.rval );
+# else
+		return( p->tn.lval == q->tn.lval && p->sn.rsym == q->sn.rsym );
+# endif
 
 	case BITYPE:
 		if( !treeeq( p->in.right, q->in.right ) ) return( 0 );

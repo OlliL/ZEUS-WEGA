@@ -216,16 +216,8 @@ typedef int filedes;
 /*	MMASK	0100000		macro (not request)	*/
 #define HBMASK	0177400		/* high order byte mask */
 
-#ifdef SHIPPED
-/* the cc folds the constant HASH of a v_* register in long arithmetic (v_pn: -37, abs 37, for the 99 of findr);
-   the mask with a long and the cast make the folded difference unsigned (the compiler of the original computed it at
-   run time) */
-#define HASH(NMPR,SIZE)	(((unsigned)(((((unsigned)(NMPR&HBMASK))>>3)- \
-				(NMPR&BMASK))&0177777L))%SIZE)
-#else
-#define HASH(NMPR,SIZE)	(((((unsigned)(NMPR&HBMASK))>>3)- \
-				(NMPR&BMASK))%SIZE)
-#endif
+#define HASH(NMPR,SIZE)	((((((unsigned)(NMPR&HBMASK))>>3)- \
+				(NMPR&BMASK))&0177777)%SIZE)
 			/* NOTE: this may return a negative, which must
 				be made positive	*/
 

@@ -2,7 +2,7 @@
  * debug2.c - gopt: the names of the quad operators and the printing of the quads (debug output). Written from /lib/gopt (no source known);
  * names guessed.
  */
-static char sccsid[] __attribute__((unused)) = "@[$]debug2.c\t1.3  02/07/83 15:51:07 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]debug2.c\t1.3  02/07/83 15:51:07 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 extern char *qname[];

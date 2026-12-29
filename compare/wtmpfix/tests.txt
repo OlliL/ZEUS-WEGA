@@ -60,7 +60,7 @@ machine: pids
 step: wtmpfix w
 expect: exit 1
 expect: output contains 'New date expected'
-fixed: output 'offset 8037' 'offset 0'
+fixed: output 'offset 9018' 'offset 0'
 
 == trunc
 # src main: "|" as the last record
@@ -70,4 +70,4 @@ machine: pids
 step: wtmpfix w
 expect: exit 1
 expect: output contains 'Input truncated'
-fixed: output 'offset 3942174' 'offset 60'
+fixed: output 'offset 3943598' 'offset 60'

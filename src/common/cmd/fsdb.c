@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]fsdb.c\t3.2  09/01/83 14:32:47 - 87wega3.2";
+static char sccsid[] = "@[$]fsdb.c\t3.2  09/01/83 14:32:47 - Zilog Inc";
 
 
 	/*  fsdb - file system debugger    */
@@ -104,7 +104,11 @@ main(argc,argv)
 		exit(1);
 	}
 
+#ifdef ZEUS
+	printf("\nZEUS %s assembly\n",ASSEM);
+#else
 	printf("\nWEGA %s assembly\n",ASSEM);
+#endif
 	if((fd = open(argv[1],2)) < 0) {
 #ifdef STANDALONE
 		cptr = argv[1];

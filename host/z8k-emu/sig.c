@@ -7,7 +7,7 @@ static void sig_catch(int h);
 uint32_t sig_kernel[32];		/* u.u_signal: the handler of each WEGA signal (0 default, odd ignore) */
 
 /* ---------------------------------------------------------------- signals
- * The model of the kernel (src/wega/uts/sys/sig.c psig, sys4.c ssig, machdep.c sendsig, sysiret): a signal with a handler
+ * The model of the kernel (src/common/uts/sys/sig.c psig, sys4.c ssig, machdep.c sendsig, sysiret): a signal with a handler
  * of the guest is taken by a host handler that only marks it pending; between two instructions (after a system call:
  * with its error, EINTR for an interrupted one, as trap.c) the lowest pending signal is delivered: PC and FCW are put
  * on the guest stack like an interrupt (stack - 6: the PC segment word, the PC, the FCW), the PC is set to the handler,

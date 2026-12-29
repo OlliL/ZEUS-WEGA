@@ -129,8 +129,11 @@ int gpid(pid_t pid)
 		pid_set(pid, my_g);
 		return my_g;
 	}
-	g = pid_child(1, (int)(pid & 0xFFFF));	/* an unknown process (not forked by the guest): a number of its own */
-	pid_set(pid, g);
+	/* an unknown process, not forked by the guest (the parent of an orphan is the systemd of the user): a number of its own, but
+	   gNUM stays empty: no kill of the guest or of a case (kill -9 of every gNUM) may reach a process of the host */
+	g = pid_child(1, (int)(pid & 0xFFFF));
+	n = snprintf(b, sizeof b, "%d", g);
+	pid_file(f, b, n);
 	return g;
 }
 /*
@@ -182,7 +185,8 @@ pid_t hostpid(int g)
 	}
 	if (g == gpid(getpid())) return getpid();
 	for (int i = 0; i < NKIDS; i++) if (kids[i] && g == gpid(kids[i])) return kids[i];
-	if (g == gpid(getppid())) return getppid();
+	/* the parent of an orphan is a process of the host in another session (the systemd of the user): never reached */
+	if (g == gpid(getppid()) && getsid(getppid()) == getsid(0)) return getppid();
 	{	/* another emulator of this session: the host pids g + k*GPIDMAX (host_exe: the same program, the same session) */
 		char self[PATH_MAX], exe[PATH_MAX];
 		ssize_t n = host_exe(0, self, sizeof self);

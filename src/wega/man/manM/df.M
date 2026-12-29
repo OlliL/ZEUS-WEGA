@@ -26,7 +26,7 @@ verbundenen Dateisysteme ausgegeben.
 Das Flag
 .B \-t
 bewirkt, dass zusaetzlich die Anzahl, der in den Dateisystemen insgesamt
-verfuegbaren Bloecke, ausgegeben wird.
+verfuegbaren Bloecke und Inodes, ausgegeben wird.
 .PP
 Ist das Flag
 .B \-f
@@ -35,6 +35,9 @@ Freispeicherliste enthalten sind, ausgegeben. (Freie Inodes
 werden nicht angegeben.) Mit dieser Option benutzt 
 .B df\^
 das raw-Geraet.
+.PP
+Die Flags koennen zusammengefasst werden
+.RB ( \-ft ).
 .SH DATEIEN
 /bin/df		dieses Programm
 .br

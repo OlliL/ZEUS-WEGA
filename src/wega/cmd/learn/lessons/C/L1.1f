@@ -1,0 +1,33 @@
+#print
+
+
+
+
+Lektion 1.1f (- entsprechend Kap. 1.2)
+Durch den Befehl     'printf("Die Gesamtmenge ist %d.\n", mges);'
+wird die Variable mges als Dezimalzahl ausgedruckt, zwischen dem "ist"
+und dem Punkt.
+ Um eine Variable als oktalen Wert auszugeben steht:   %o
+		  als hexadezimalen Wert:  %x
+		  als Gleitkommazahl:  %f
+		  als vorzeichenlose Dezimalzahl:   %u
+		  als einzelnes Zeichen:  %c
+		  als Zeichenkette:  %s
+
+Fuer eine 4-stellige Dezi-zahl steht:  %4d
+fuer eine Gleitkom. 6-stellig, davon 2 Kommastellen:  %6,2f
+fuer eine Gleitkom. unbestimmter Laenge mit 3 kommast.:  %,3f
+Folgt nach dem "%" kein Konvertierungszeichen, wird dieses Zeichen
+selbst ausgegeben.        Haben Sie's?
+  Was wird bei dem folgenden Befehl ausgegeben, wenn x = 3 und y = 2 ist?
+      printf("%d %d\n", x+4, y*3+x);
+  Antworten Sie mit "answer XXX", wobei XXX der ausgedruckte Wert ist!
+#copyin
+#user
+#uncopyin
+#match 7 9
+#fail
+Sie koennen es auch erst ausprobieren.
+#log
+#next
+1.1g 10

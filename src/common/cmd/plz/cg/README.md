@@ -30,7 +30,7 @@ half of the group: RR0) R0 and R1, 4 RR0, 8 RQ0, 3 and 1 RH0 and RL0, and so on.
 
 The PLZ/SYS sources are written by `host/recon/plzdec.py` from the machine code and the symbol files
 `host/recon/plzdec.d/plzcg.res` (the resident part), `plzcg.sym`, `plzcg2.sym`, `plzcg3.sym`. By hand: PLZ.IO.N.p,
-moan.wega.p (moan.unix.p with another SCCS name, in pass 2), scgov.c and the .s files.
+scgov.c and the .s files.
 
 ## The link
 

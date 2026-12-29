@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]/as/as/ifile.c\t1.2 05/27/83 15:47:57 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/ifile.c\t1.3  07/31/84 11:48:48 Copr. 1981 Zilog Inc.";
 
 /*
  * ifile - the intermediate files
@@ -12,8 +12,8 @@ static char sccsid[] = "@[$]/as/as/ifile.c\t1.2 05/27/83 15:47:57 - 87wega3.2";
 
 int curline = 1;			/* line number of the statement */
 int lastline = 1;			/* line number of the last record */
-FILE *sfile;
 FILE *ifile;
+FILE *sfile;
 
 extern char *ifname, *sfname;
 
@@ -27,16 +27,16 @@ char c;
 }
 
 iputw(w)
-int w;
+unsigned w;
 {
-	iputb((unsigned char)((unsigned)w >> 8));
+	iputb((unsigned char)(w >> 8));
 	iputb((unsigned char)w);
 }
 
 iputl(l)
-long l;
+unsigned long l;
 {
-	iputw((int)((unsigned long)l >> 16));
+	iputw((int)(l >> 16));
 	iputw((int)l);
 }
 
@@ -50,16 +50,16 @@ char c;
 }
 
 sputw(w)
-int w;
+unsigned w;
 {
-	sputb((unsigned char)((unsigned)w >> 8));
+	sputb((unsigned char)(w >> 8));
 	sputb((unsigned char)w);
 }
 
 sputl(l)
-long l;
+unsigned long l;
 {
-	sputw((int)((unsigned long)l >> 16));
+	sputw((int)(l >> 16));
 	sputw((int)l);
 }
 
@@ -130,10 +130,10 @@ struct irow *
 igetaddr()
 {
 	switch (sizeof(struct irow *)) {
-	case 4:
-		return((struct irow *)igetl());
 	case 2:
 		return((struct irow *)igetw());
+	case 4:
+		return((struct irow *)igetl());
 	}
 }
 
@@ -268,10 +268,6 @@ iputloc()
 iputline()
 {
 	switch (curline - lastline) {
-	default:
-		iputb(15);
-		iputw(curline);
-		break;
 	case 1:
 		iputb(16);
 		break;
@@ -280,6 +276,10 @@ iputline()
 		break;
 	case 3:
 		iputb(18);
+		break;
+	default:
+		iputb(15);
+		iputw(curline);
 		break;
 	}
 	lastline = curline;

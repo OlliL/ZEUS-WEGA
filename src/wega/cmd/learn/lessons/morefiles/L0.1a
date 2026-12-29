@@ -1,0 +1,35 @@
+%s/../newpage
+#print
+Im Grundkurs 'files' haben Sie u. a. das 'ls'-Kommando
+kennengelernt, mit dem man sich die Filenamen des aktuel-
+len Verzeichnisses anzeigen lassen kann.
+In den folgenden Lektionen erhalten Sie einen Ueberblick
+ueber die zusaetzlichen Moeglichkeiten, die das 'ls'-
+Kommando dem Nutzer bietet.
+Im System WEGA werden eine Menge mehr Informationen ueber
+ein File gespeichert als nur dessen Name.
+Dazu gehoeren die Groesse eines Files, das Datum und die
+Zeit der letzten Aenderung, die Nutzernummer des Eigen-
+tuemers und einige andere Einzelheiten.
+Wenn Sie diese 'lange' Informationsliste angezeigt haben
+wollen, muessen sie das 'ls'-Kommando in der Form
+   ls -l
+eingeben.
+'-l' wird dabei als 'wahlfreies Argument' (flag) bezeich-
+net, da es angegeben werden kann, aber nicht unbedingt
+vorhanden sein muss.
+
+Versuchen Sie zu Beginn nur ein 'ls -l' und geben Sie dann
+'ready' ein. Da Ihnen in der naechsten Lektion der Aufbau
+einer Ausgabezeile dieses Kommandos erlaeutert wird, ist
+es sinnvoll, wenn Sie sich eine der Ausgabezeilen vom
+Bildschirm abschreiben.
+#create junk
+Viel Spass beim Ueben.
+#copyin
+#user
+#uncopyin
+#match ls -l
+#log
+#next
+0.1b 10

@@ -3,18 +3,14 @@
 .ad
 .fi
 .SH NAME
-crypt, setkey, encrypt \- Verschluesseln und Entschluesseln
+crypt, encrypt \- Verschluesseln und Entschluesseln
 .SH SYNTAX
-exnf
+.nf
 \fBchar *crypt\fR(\fIkey, salt\fR)
 \fBchar \fI*key, *salt\fR;
 .sp
-\fBsetkey\fR(\fIkey\fR)
-\fBchar \fI*key\fR;
-.sp
-\fBencrypt\fR(\fIblock, edflag\fR)
+\fBencrypt\fR(\fIblock\fR)
 \fBchar \fI*block\fR;
-\fBint edflag;\fR
 .fi
 .SH BESCHREIBUNG
 .B Crypt
@@ -37,29 +33,24 @@ Passwort. Es besteht aus Zeichen desselben Alphabets wie
 Die ersten zwei Zeichen sind
 \fIsalt\fR selbst.
 .PP
-Die anderen Eintragungen gestatten einen (primitiven)
+Die Funktion
+.B encrypt
+gestattet einen (primitiven)
 Zugang zum eigentlichen Algorithmus.
-Das Argument von
-.B setkey
-ist ein Zeichenfeld der Laenge 64, das nur die Zeichen mit
-dem numerischen Wert  0 und 1 enthaelt.
-Wird diese Zeichenkette in Gruppen zu je acht aufgeteilt,
-wird das niederwertige Bit in jeder Gruppe ignoriert. Das fuehrt zu
-einem 56-Bit-Schluessel, der gespeichert wird.
+Der Schluessel dafuer wird von
+.B crypt
+aus dem Passwort gebildet und gespeichert.
 .PP
 Das Argument von
 .B encrypt
-ist ebenfalls ein Zeichenfeld der Laenge 64, das die Werte 0 und 1
+ist ein Zeichenfeld der Laenge 64, das die Werte 0 und 1
 enthaelt.
 Das Argumentfeld wird zu einem aehnlichen Feld umgebildet,
 das die Bits des Arguments enthaelt, nachdem diese 
-dem Algorithmus unterzogen worden sind, der den durch
-.B setkey
+dem Algorithmus unterzogen worden sind, der den durch den letzten Aufruf von
+.B crypt
 erzeugten Schluessel benutzt.
-Ist
-.I edflag
-gleich 0, wird das Argument verschluesselt, ist es ungleich Null, wird
-es entschluesselt.
+Eine Entschluesselung ist nicht moeglich.
 .SH SIEHE AUCH
 crypt(1), passwd(1), login(1), getpass(3), passwd(5).
 .SH EINSCHRAENKUNGEN

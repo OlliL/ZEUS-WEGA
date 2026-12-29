@@ -1,4 +1,4 @@
-: '@[$]monacct.sh	1.1  01/04/83 09:17:50 - 87wega3.2'
+: '@[$]monacct.sh	1.1  05/29/84 13:42:59 - Zilog Inc'
 :	"this procedure should be run periodically ( by mounth or fiscal )"
 a=/usr/adm
 b=acct/nite

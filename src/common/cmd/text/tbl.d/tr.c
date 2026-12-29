@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tr.c\t2.3 11/18/83 14:59:12 - 87wega3.2";
+static char sccsid[] = "@[$]tr.c\t2.3 11/18/83 14:59:12 - Zilog Inc";
 # include "t..c"
  /* tr.c: number register allocation */
 char * nregs[] = {

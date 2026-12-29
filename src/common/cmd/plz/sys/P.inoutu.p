@@ -37,7 +37,7 @@ EXTERNAL
   ch BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.inoutu.p%T1.1 11/05/81 10:41:44 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.inoutu.p%T1.1 11/05/81 10:41:44 - Zilog, Inc.%00'
 
 GLOBAL
   lumsg BYTE := 2  ! the logical units: messages, the standard output !

@@ -5,7 +5,7 @@
 HERE=$(cd $(dirname $0) && pwd)
 WEGA=$(cd $HERE/../../.. && pwd)
 WORK=${RS_WORK:-$(cd $WEGA/.. && pwd)/tmp/tmp/regslots}
-ROOT=${WEGA_ROOT:-$(cd $WEGA/.. && pwd)/tmp/wega31_root}
+ROOT=$(PATHS_MODE=print sh $WEGA/host/tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
 cc=$1; tag=$2; D=$WORK/run/$tag; mkdir -p $D
 tot=0
 while read prog orig files; do

@@ -50,6 +50,31 @@ Backup-E/A-Geraet, veranlasst ein E/A-Geraet zum Sichern der
 aktuellen Seite seiner Ausgabe. Dies wird fuer den Fall verwendet,
 dass der Drucker ausfaellt bzw. neues Papier benoetigt.
 .TP 3
+.BR \-cp " " R | N | D
+Setzt die Prioritaet der mit
+.B \-q
+angegebenen Warteschlange auf
+.B R
+(rush, eilig),
+.B N
+(normal) oder
+.B D
+(deferred, zurueckgestellt). Auftraege mit einer geringeren Prioritaet
+(siehe
+.BR nq (1))
+werden dann nicht ausgegeben; mit
+.B D
+werden alle ausgegeben. Kleinbuchstaben sind erlaubt.
+.TP 3
+.BR \-cs " " F | S
+Setzt die Reihenfolge der Auftraege der mit
+.B \-q
+angegebenen Warteschlange:
+.B F
+in der Reihenfolge des Eingangs,
+.B S
+nach der Groesse, kleine Auftraege zuerst. Kleinbuchstaben sind erlaubt.
+.TP 3
 .BI \-d " SEQ#" 
 Loeschen des noch nicht ausgedruckten Auftrags mit der laufenden
 Nummer
@@ -137,6 +162,15 @@ lauten:
    
                    \fBxq -q \fIque \fB-Uq\fR
 .fi
+.sp
+Die Reihenfolge der Auftraege wird mit
+.nf
+.sp
+                   \fBxq -q \fIque \fB-cs F\fR
+.fi
+.sp
+eingestellt. Prioritaet und Reihenfolge gelten fuer die gesamte
+Warteschlange, ein E/A-Geraet darf nicht angegeben werden.
 .SH DATEIEN
 /usr/bin/xq				dieses Programm
 .br

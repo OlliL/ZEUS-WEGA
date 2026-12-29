@@ -47,7 +47,7 @@ EXTERNAL
   putext PROCEDURE (WORD WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]MachCode2.p%T1.1 11/05/81 12:43:15 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]MachCode2.p%T1.1 11/05/81 12:43:15 - Zilog, Inc.%00'
   tmode ARRAY [* BYTE] := 'RegA:unknown mode%00'
   timrel ARRAY [* BYTE] := 'AddrFin:IM:invalid reltag%00'
   timabs ARRAY [* BYTE] := 'AddrFin:IM:invalid abstag%00'

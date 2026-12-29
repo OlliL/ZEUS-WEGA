@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]scanner.c\t1.2  07/18/83 13:26:36 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@[$]/as/as/scanner.c\t1.4  07/31/84 11:51:33 Copr. 1981 Zilog Inc.";
 
 /*
  * scanner - the lexical analyser
@@ -18,41 +18,43 @@ struct optab {
 	char	o_str[4];
 	int	o_tok;
 } optab[] = {
-	{ ",", 30 },
-	{ "+", 4 },
-	{ "-", 5 },
-	{ "/", 9 },
-	{ "*", 10 },
-	{ "|", 18 },
-	{ "@", 22 },
-	{ "{", 25 },
-	{ "}", 26 },
-	{ "(", 27 },
-	{ ")", 28 },
-	{ "=", 31 },
-	{ "::=", 32 },
-	{ "::", 20 },
-	{ ":=", 33 },
-	{ ":", 19 },
-	{ "^FS", 6 },
-	{ "^fs", 6 },
-	{ "^FD", 7 },
-	{ "^fd", 7 },
-	{ "^F", 8 },
-	{ "^f", 8 },
-	{ "^S", 23 },
-	{ "^s", 23 },
-	{ "^O", 24 },
-	{ "^o", 24 },
-	{ "^<", 11 },
-	{ "^>", 12 },
-	{ "^&", 13 },
-	{ "^|", 14 },
-	{ "^X", 15 },
-	{ "^x", 15 },
-	{ "#", 21 },
-	{ "<<", 16 },
-	{ ">>", 17 },
+	{ ",", 31 },
+	{ "+", 5 },
+	{ "-", 6 },
+	{ "/", 10 },
+	{ "*", 11 },
+	{ "|", 19 },
+	{ "@", 23 },
+	{ "{", 26 },
+	{ "}", 27 },
+	{ "(", 28 },
+	{ ")", 29 },
+	{ "=", 32 },
+	{ "::=", 33 },
+	{ "::", 21 },
+	{ ":=", 34 },
+	{ ":", 20 },
+	{ "^FS", 7 },
+	{ "^fs", 7 },
+	{ "^FD", 8 },
+	{ "^fd", 8 },
+	{ "^F", 9 },
+	{ "^f", 9 },
+	{ "^S", 24 },
+	{ "^s", 24 },
+	{ "^O", 25 },
+	{ "^o", 25 },
+	{ "^<", 12 },
+	{ "^>", 13 },
+	{ "^&", 14 },
+	{ "^|", 15 },
+	{ "^X", 16 },
+	{ "^x", 16 },
+	{ "^C", 1 },
+	{ "^c", 1 },
+	{ "#", 22 },
+	{ "<<", 17 },
+	{ ">>", 18 },
 	{ "", 0 }
 };
 
@@ -82,7 +84,7 @@ yylex()
 
 again:
 	toolong = 0;
-	tok = 0x22;
+	tok = 0x23;
 	bp = tokbuf;
 	cnt = 0;
 	do
@@ -102,15 +104,17 @@ again:
 		case '*':
 			c1 = ' ';
 			c2 = ' ';
-			while (c1 != '*' || c2 != '/') {
-				c1 = getch();
-				if (c1 == '\n' || c1 == '\r')
-					curline++;
-				if (c1 == '*') {
-					c2 = getch();
-					if (c2 == '\n' || c2 == '\r')
+			for (;; ungetch(c2)) {
+				do {
+					c1 = getch();
+					if (c1 == 0xFF)
+						error(4, "End of file encountered within comment\n");
+					if (c1 == '\n' || c1 == '\r')
 						curline++;
-				}
+				} while (c1 != '*');
+				c2 = getch();
+				if (c2 == '/')
+					break;
 			}
 			goto again;
 		default:
@@ -130,11 +134,11 @@ again:
 			goto found;
 		if ((long)(unsigned)(idx = stlook(tokbuf, (unsigned char)0)) == 0) {
 			yylval.p = tokbuf;
-			tok = 0x56;
+			tok = 0x57;
 			goto done;
 		alias:
 			q = itabp(p->s_8);
-			sym = (struct pst *)(q->s_2 & 0x7F00FFFFL);
+			sym = (struct pst *)q->s_2;
 		found:
 			yylval.p = (char *)sym;
 			tok = sym->p_tok;
@@ -147,11 +151,12 @@ again:
 			goto symidx;
 	value:
 		yylval.l = symval(idx);
-		tok = 0x55;
+	number:
+		tok = 0x56;
 		goto done;
 	symidx:
 		yylval.i = idx;
-		tok = 0x24;
+		tok = 0x25;
 		goto done;
 	}
 	goto other;
@@ -176,7 +181,7 @@ tilde:
 		goto symidx;
 	}
 	yylval.p = tokbuf;
-	tok = 0x57;
+	tok = 0x58;
 	goto done;
 dot:
 	/* the location counter, a number .5 or a directive */
@@ -184,7 +189,7 @@ dot:
 	ADD(c);
 	if (isdigit(c)) {
 		UNGET();
-		tok = 2;
+		tok = 3;
 		goto fraction;
 	}
 	if (isalpha(c) || c == '?' || c == '_') {
@@ -197,16 +202,16 @@ dot:
 		sym = pstlook(tokbuf);
 		if (sym)
 			goto found;
-		tok = 0x23;
+		tok = 0x24;
 		goto done;
 	}
 	UNGET();
-	tok = 3;
+	tok = 4;
 done:
 	switch (tok) {
-	case 0x22:
-		goto invalid;
 	case 0x23:
+		goto invalid;
+	case 0x24:
 		goto unknown;
 	}
 ret:
@@ -228,8 +233,7 @@ other:
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[1], 16);
-			tok = 0x55;
-			goto done;
+			goto number;
 		}
 		if (c != '(')
 			goto done;
@@ -248,8 +252,7 @@ other:
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[4], 2);
-			tok = 0x55;
-			goto done;
+			goto number;
 		case '8':
 			c = getch();
 			ADD(c);
@@ -262,8 +265,7 @@ other:
 			UNGET();
 			TERM();
 			yylval.l = xtol(&tokbuf[4], 8);
-			tok = 0x55;
-			goto done;
+			goto number;
 		default:
 			goto done;
 		}
@@ -275,7 +277,7 @@ other:
 		} while (isdigit(c));
 		if (c == '.' || c == 'e' || c == 'E') {
 			if (c == '.') {
-				tok = 2;
+				tok = 3;
 			fraction:
 				do {
 					c = getch();
@@ -301,17 +303,16 @@ other:
 				TERM();
 				goto done;
 			}
-			tok = 0x22;
+			tok = 0x23;
 			goto done;
 		}
 		UNGET();
 		TERM();
 		yylval.l = xtol(tokbuf, 10);
-		tok = 0x55;
-		goto done;
+		goto number;
 	}
 	if (c == '\n' || c == '\r') {
-		tok = 0x1d;
+		tok = 0x1e;
 		goto done;
 	}
 	if (c == 0xFF) {
@@ -327,7 +328,7 @@ other:
 		} while (c != c1);
 		TERM();
 		yylval.p = tokbuf;
-		tok = 0x58;
+		tok = 0x59;
 		goto done;
 	}
 	/* an operator: compare with the table, one character after the other */

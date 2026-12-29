@@ -56,7 +56,7 @@ EXTERNAL
   loclen WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]FormTab.p%T1.3 02/03/82 15:16:41 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]FormTab.p%T1.3 02/03/82 15:16:41 - Zilog, Inc.%00'
   y6F80 ARRAY [126 BYTE]
   inframe BYTE  ! always 0: the parameters in registers are saved in the frame !
   ninparms BYTE

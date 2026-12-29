@@ -17,7 +17,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 424 of 583 instructions of the own code (73 %). The branches of main and dump for object kinds no tool of WEGA writes any more (8-bit files, other magics).
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 424 of 583 instructions of the own code (73 %). The branches of main and dump for object kinds no tool of WEGA writes any more (8-bit files, other magics).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

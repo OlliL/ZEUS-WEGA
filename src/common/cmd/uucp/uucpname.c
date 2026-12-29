@@ -1,3 +1,6 @@
+static char Sccsid[] = "@[$]uucpname.c\t2.1 05/26/84 14:16:21 -Zilog Inc";
+	/*  uucpname  3.1  10/26/79  11:44:15  */
+
 #include "uucp.h"
 
 #ifdef UNAME
@@ -13,13 +16,12 @@ uucpname(name)
 char *name;
 {
 	char *s, *d;
-	int i;
 
 #ifdef UNAME
-	struct utsname utsname;
+	struct utsname utsn;
 
-	uname(&utsname);
-	s = &utsname.nodename;
+	uname(&utsn);
+	s = utsn.nodename;
 #endif
 
 #ifndef UNAME

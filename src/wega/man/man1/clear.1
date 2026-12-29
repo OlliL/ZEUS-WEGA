@@ -1,0 +1,18 @@
+.TH CLEAR 1 WEGA
+.ad
+.fi
+.SH NAME
+clear \- Loeschen des Bildschirms
+.SH SYNTAX
+.B clear
+.SH BESCHREIBUNG
+.B Clear
+loescht den Bildschirm des Terminals.
+Der Terminaltyp wird der Umgebungsvariablen
+.B TERM
+entnommen, die Zeichenfolge zum Loeschen der Datei /etc/termcap.
+Ist der Terminaltyp nicht bekannt, geschieht nichts.
+.SH DATEIEN
+/etc/termcap	Terminalcharakteristika
+.SH SIEHE AUCH
+reset(1), termcap(5), environ(5).

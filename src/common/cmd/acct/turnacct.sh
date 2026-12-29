@@ -1,5 +1,5 @@
-: '@[$]turnacct.sh	1.1  01/04/83 09:17:58 - 87wega3.2'
-:	"control process accounting (must be root)"
+: '@[$]turnacct.sh	1.2  05/29/84 13:43:33 - Zilog Inc'
+:	"control process accounting (must be zeus)"
 :	"turnacct on	makes sure it's on"
 :	"turnacct off	turns it off"
 :	"turnacct switch	switches pacct to pacct?, starts fresh one"

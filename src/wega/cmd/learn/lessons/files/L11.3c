@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Jetzt wird es etwas schwieriger. Ein File, dessen Name
+mit 'p' beginnt, enthaelt die Erlaeuterung der naechsten
+Aufgabe.
+Lassen Sie sich den Inhalt dieses Files anzeigen. Loesen
+Sie die im File enthaltene Aufgabe und geben Sie dann
+'ready' ein.
+#create sachsen
+Leipzig
+Dresden
+Karl-Marx-Stadt
+Zwickau
+Glauchau
+Aue
+#create pub
+Fertigen sie eine Kopie des Files 'sachsen' mit dem Namen
+'preussen' an.
+#user
+#cmp sachsen preussen
+#log
+#next
+12.1a 10
+12.2a 5
+12.3a 2

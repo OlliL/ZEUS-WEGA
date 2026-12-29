@@ -1,0 +1,38 @@
+%s/../newpage
+#print
+Erinnern Sie sich daran, dass "$" die Adresse der letzten Zeile
+des Files ist. Nehmen wir aber an, Sie wollen wissen, wie lang Ihr
+File ist, d. h. welche Zeilennummer die letzte Zeile hat.
+Das Kommando
+   $=
+gibt Ihnen diese Zeilennummer aus. Sie koennen also die Laenge des
+Files "data" durch Eingabe der Kommandofolge
+   ed data
+   $=
+   w
+   q
+herausfinden. Versuchen Sie das selbst! Anschliessend koennen Sie
+mit dem "cat"-Kommando die Laenge ueberpruefen. Anschliessend
+geben Sie "ready" ein.
+#create data
+Das ist das File,
+von dem Sie die
+Anzahl der Zeilen
+mit Hilfe des Editors,
+durch Eingabe von "$=",
+ermitteln sollten.
+Anschliessend sollten Sie
+mit dem "cat"-Kommando kontrollieren,
+ob die Ausgabe genau neun Zeilen lang ist.
+#copyout
+#pipe
+#user
+#unpipe
+#uncopyout
+grep 9 .ocopy >/dev/null
+#succeed
+Hinweis: Es existiert fuer diesen Zweck auch das shell-Kommando "wc".
+(s. Kurs morefiles)
+#log
+#next
+13.2b 5

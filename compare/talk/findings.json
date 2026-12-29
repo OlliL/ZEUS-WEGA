@@ -95,9 +95,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 243,
   "of": 306,
+  "reason": "timout and ex: the other user does not answer (a peer on the line: machine: line tty2 SCRIPT could play him; not written, 176), the end by a signal.",
   "functions": {
    "main": {
     "reached": "217/239"
@@ -111,7 +112,6 @@
    "ex": {
     "reached": "0/35"
    }
-  },
-  "reason": "timout and ex: the other user does not answer (a peer on the line: machine: line tty2 SCRIPT could play him; not written, 176), the end by a signal."
+  }
  }
 }

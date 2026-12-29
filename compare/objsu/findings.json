@@ -124,9 +124,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 484,
   "of": 645,
+  "reason": "longsym and the branches for long symbol tables and relocation kinds of object kinds no tool of WEGA writes.",
   "functions": {
    "main": {
     "reached": "43/56"
@@ -149,7 +150,6 @@
    "copy": {
     "reached": "30/37"
    }
-  },
-  "reason": "longsym and the branches for long symbol tables and relocation kinds of object kinds no tool of WEGA writes."
+  }
  }
 }

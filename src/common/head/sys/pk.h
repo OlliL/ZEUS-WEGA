@@ -1,4 +1,4 @@
-/* pk.h */
+/* @[$]pk.h	4.1  06/11/84 12:31:09 - Zilog Inc */
 
 struct header {
 	char	sync;

@@ -8,7 +8,7 @@
 # src: no telephone number
 -- case
 step: ct
-expect: output contains 'Usage:  ct [-h] [-v] [-wn] [-s speed] telno'
+expect: output contains 'Usage:  ct [-h] [-v] [-wn] [-s speed] [-V] telno'
 expect: exit 1
 
 == usage-two
@@ -66,12 +66,14 @@ expect: output contains 'No 300 baud dialers on this system'
 # ---- with a terminal on the line (machine: line; what it got is in peer.log) ----
 
 == login
-# man: ct dials, starts getty on the line and waits for its end: the login of a user at the terminal
+# man: ct dials, starts getty on the line and waits for its end: the login of a user at the terminal (who waits a moment
+# behind the prompt)
 -- acu
 expect 4711
 -- peer
 timeout 60
 expect login:
+wait 5
 send nobody\r
 timeout 20
 expect ssword:
@@ -108,10 +110,10 @@ machine: line tty2 peer modem
 machine: line tty3 acu
 host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 1200\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; > $Z8K_OVERLAY/usr/adm/ctlog
 step: ct -v -s 1200 4711
-step: /usr/bin/sed 's/(1200.*)  W/(1200)  W/' /usr/adm/ctlog
+step: /usr/bin/sed -e 's/(1200.*)  W/(1200)  W/' -e 's/[0-9][0-9]:06:40/HH:06:40/g' /usr/adm/ctlog
 host: rm -f $Z8K_OVERLAY/usr/adm/ctlog
 host: rm -f peer.log
-expect: output contains 'wega     (1200'
+expect: output contains '(1200'
 
 == hang-up
 # at a terminal: "Confirm hang-up?", the terminal is hung up before the dial

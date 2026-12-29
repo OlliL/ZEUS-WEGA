@@ -65,7 +65,7 @@ kernel does.
 | `Z8K_WEGAFS=PATH` | the path of `host/tools/wegafs.py` (mount unpacks a file system image with it) |
 | `Z8K_SC_TRACE=FILE` | every system call (host pid, number, r0-r3, result) and the host path of each open appended to FILE (the processes of a run share it; corpora: `CORPUS_SC_TRACE=NAME,...`, the file `CASE.sctrace` beside the case directory) |
 | `Z8K_EXEC_TRACE=1` | every exec (path and arguments) on stderr |
-| `Z8K_COVER=FILE` | the addresses of the instructions each program image executed, a line per image (at the exec of the next one and at the end of the process) appended to FILE: the guest path, then the addresses in hex (segment << 16 \| offset); `host/tools/execcov.py` merges them per procedure (the coverage of a corpus) |
+| `Z8K_COVER=FILE` | the addresses of the instructions each program image executed, a line per image (at the exec of the next one and at the end of the process) appended to FILE: the guest path, then the addresses in hex (segment << 16 \| offset); `host/tools/execcov.py` merges them per procedure (the coverage of a corpus). Of a process ended by SIGKILL the file FILE.live.PID.N stays (its path in 1024 bytes, then a bit per address); `host/tools/corpuscov.py` reads it |
 | `Z8K_SEGV_TRACE=FILE` | a line for every access outside the memory of a program, appended to FILE: the program, the instruction and its address, the address of the access, the size of the segment, where the stack begins ("Limits of the segments") |
 | `Z8K_TMPLOG=FILE` | the process numbers, programs and what they do below /tmp, one line each (clashes of temporary names) |
 
@@ -87,7 +87,10 @@ runner writes it from the `machine:` lines of a case (`compare/README.md`).
 | `pace SLEEP [ALARM]` | the waits go by faster: a pause that waits for an alarm (sleep of the library) SLEEP times, an alarm over another call (a read, an open) ALARM times (default 1); the clock does not. Two waits that a program or a case measures against each other need the same factor. Test: `tests/pgrp.c` |
 | `space DIR BLOCKS [INODES]` | the file system of the files below DIR (a guest directory, `.` the one the steps start in) has that many free blocks of 512 bytes (and i-nodes) when the run begins: beyond them ENOSPC, as the kernel allocates (`fault.c`) |
 | `bad FILE BLOCK [write]` | block BLOCK (from 0) of FILE (a guest path, a file of the starting directory, the image of a device) gives EIO when read; `write`: when written too |
+| `board SWITCH [FLAGS [DRIVE]]` | the CPU board of a System 8000: c_switch and the low byte of c_flags of syscon (0), and the type of the disk drives (ioctl 'd'<<8; without it ENOTTY); model and wbz of ZEUS |
+| `fail PROG CALL N [ERRNO]` | the Nth system call CALL (`fork`, `pipe`, `break` or a number) of the program PROG (the last component of its path) does nothing and gives ERRNO (default: EAGAIN, ENFILE, ENOMEM; for a number it must stand there); counted from the exec, a child counts on from its parent's number. Test: `tests/fail.c` |
 | `memory FILE` | the memory of the machine: FILE in the format of a WEGA crash dump (see Memory) |
+| `tape ctN\|mtN FILE [size=BYTES]` | ZEUS: the tape FILE (a SIMH `.tap`, relative to DIR) is in drive N of the cartridge (ct) or of the streaming tape (mt); an empty file: a blank tape, no write permission: write protected, no file: no tape. size: the bytes per track (ct has four), for a short tape (`drv_tape.c`) |
 | `device NAME BACKEND [excl] [console]` | the device of NAME gets the backend: `image:FILE` (relative to DIR), `host:PATH`, `proc:CMD` (a model program: a byte stream on its stdin and stdout), `console`, `line:CMD` [modem] (a serial line with a peer, see Lines; `line:none`: nobody there); `excl`: one open at a time, `console`: only with the console |
 
 The other files of DIR are the state of the run, made by the emulator: `devfs/` the guest's /dev, `mounts` (and
@@ -123,8 +126,8 @@ results in r4 (r5), on an error the carry set and the error number in r4. Carrie
 (with the kernel's FCREAT, FTRUNC, FEXCL and the mode as third argument), close, wait, creat, link, unlink, exec,
 exece, chdir, time, ftime, mknod, chmod, chown, break, ssgbrk, stat, fstat, fcntl, lseek, getpid (r5 the parent's number),
 getuid, getgid, setuid, setgid, alarm, pause, utime, access, nice, sync, kill, dup, dup2, pipe, times, signal,
-ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"), mount, umount, lkdata,
-unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`). Another call prints `unimplemented system call N` and fails with EINVAL.
+ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"; ustat: a mounted device has 10000 free blocks and 4000 free i-nodes), mount, umount, lkdata,
+unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`), ulimit (a value only, no write is checked: as both kernels, issue #637), getsw (syscon: the values of a P8000 with 1 MB). On ZEUS also 65 and 66 (sread, swrite: a read or write that tells another process by a pipe; volcopy). exec and exece take at most 5119 characters of arguments and environment, each string with its null byte (NCARGS, `sys1.c`; more: E2BIG); the first program of the run, started by the host, has no such limit. Another call prints `unimplemented system call N` and fails with EINVAL.
 
 ### Users
 
@@ -133,7 +136,8 @@ host decides. The model follows the kernel (`fio.c` access, owner, suser; `sys4.
 on its directory; mknod and the unlink or link of a directory only for the super-user; a set-user-id program makes its
 owner the effective user. The owners: a file made by the guest belongs to its effective ids, chown changes them; a
 file without an entry belongs to root below ROOT (outside the guest /tmp), to the user of the machine elsewhere. Not
-modelled: the search permission of the directories along a path; exec permission (the host decides).
+modelled: the search permission of the directories along a path; exec permission (the host decides; a file
+below ROOT that belongs to another user of the host, as the tree of ZEUS, by its mode: as the user of the model, else as its owner). The first program of the run is checked like one that is exec'd: "Permission denied", exit status 126.
 
 ### Signals
 
@@ -147,7 +151,7 @@ modelled); the host core limit is 1.
 
 ptrace and sptrace (`trace.c`, test `tests/trace.c`): adb runs a program (:r), with breakpoints, single steps, signals, the registers and the memory
 read and written. A traced process stops at every signal, at an exec, at a privileged instruction (halt, adb's breakpoint) and after a step. Of the
-user block the registers, the floating point state, the ids, sizes and handlers are there, the rest is 0. Not modelled: the core file, the
+user block the registers, the floating point state, the ids, sizes and handlers are there, the rest is 0; its layout is that of the kernel of the root (WEGA, ZEUS 3.21; test `tests/ublock.c`). Not modelled: the core file, the
 text that another process uses. halt outside of adb goes to the program's SIGILL handler; without one it ends the emulator as before.
 
 ### Processes
@@ -156,6 +160,9 @@ text that another process uses. halt outside of adb goes to the program's SIGILL
   of a step is 100 and a child's number is made of its parent's number and the count of its forks (the same in every
   run, whatever the host's timing). `pids/log` lists the forks and execs. With `pids` a process group made by setpgrp is known
   too (`pids/rGROUP.NUMBER`): kill of -GROUP, and of 0 in such a group, reaches its processes only. Test: `tests/pgrp.c`.
+- A process of the host that is no guest (the parent of an orphan is the `systemd --user` of the session, the leader of the group
+  the caller of the run) gets a number, but its `pids/gNUMBER` is empty: neither a kill of the guest nor a case that kills every
+  `pids/g*` reaches it. Until 2026-12-23 the file held the host's pid: the case no-shell of init ended the session of the user. Test: `tests/hostpid.c`.
 - kill of a number that no guest process has (a process of the description) is written to `kill.log` as "PID SIGNAL"
   and granted.
 - The process table: the kernel's `_proc` in the memory of the machine holds the processes of the description and
@@ -172,7 +179,8 @@ cache, no block I/O), names searched with an i-node and a directory block for ea
 
 ### Devices
 
-- /dev is WEGA's (`devtab.wega`: the names, modes, owners and numbers of the installation): the directory `devfs` of
+- /dev is that of the system of the root: `devtab.wega`, on ZEUS `devtab.zeus` with the numbers and the switch of its kernel (md is 10, raw 4; the names root, usr, tmp, z, swap
+  and their raw ones are links to md). WEGA's (`devtab.wega`: the names, modes, owners and numbers of the installation): the directory `devfs` of
   the run, listed in the order of the table. A special file is a host file of 32 bytes (`#z8k-emu special file c 006
   001`); mknod makes one anywhere, and every open of one goes through the kernel's switch by (type, major, minor).
 - md (0): the partitions of WEGA's table (md0 13000, md1 3000 (swap), md2 7000, md3 4000, md4 60732 blocks; md5 ..
@@ -181,6 +189,11 @@ cache, no block I/O), names searched with an i-node and a directory block for ea
 - fd (1): the image of the drive; ioctl SHOWFD gives the blocks of the format in the minor. An image without write permission
   is a write protected disk (it opens, a write ends with EIO: C3 of the 8-bit part); a disk put into the drive while the device
   is open (operator insert) is read and written from then on, at the same offset.
+- ct (block 1, raw 1) and mt (block 9, raw 3) of ZEUS: the tapes (`drv_tape.c`, test `tests/tape.c`): the drivers `ct.c` and `mt.c` of the kernel on an image, with the four
+  tracks, the devices that do not rewind, the file marks, the ioctls CTIO*, MTIO*; what the controller of the cartridge answers is taken from its firmware. The
+  position is the state of the run (`tape.ct0`): the next process goes on where the last one stopped. The code of the driver (u_deverr) is in r5 of a call that
+  failed (dump, restor and volcopy know the end of the tape by it). Not modelled: times, gaps, the buffer cache. What the streaming tape answers has no document: a guess.
+- smd, zd of ZEUS: only with a backend, else ENXIO.
 - ud (2): the 8-bit part of the P8000, a model program (`models/ud8.py`).
 - mm (6): mem (physical addresses) and kmem (kernel addresses, segment << 24 | offset, through the kernel's MMU table
   by the rules of the U8010) read and write the memory of the machine byte by byte, ENXIO at the first byte that
@@ -271,7 +284,7 @@ A machine of one's own:
 
 ## Tests
 
-    tests/run.sh EMU ROOT        # the emulator's own tests (tests/*.c with cc and scc, against tests/*.out); in checkall
+    tests/run.sh EMU ROOT [ZEUS_ROOT]   # (TESTS="NAME ...": only these) the emulator's own tests (tests/*.c with cc and scc, against tests/*.out); in checkall
     selftest.sh WEGA_ROOT UTS_DIR KERNEL_OBJ_DIR   # kernel objects rebuilt with the original compilers, compared
 
 ## Calls of the kernel kept in kcall.c
@@ -290,6 +303,13 @@ kernel a read waits for a region another process holds exclusively, a write and 
 unlk and with its last close of the file. Not modelled: EDEADLOCK (two processes that wait for each other do so for ever) and the size of
 the lock table. Test: `tests/lock.c`. With `pids` a number of a process that an earlier step has left running (a daemon) is known to
 the later steps: kill reaches it, no new process gets it.
+
+## z8k-emu-native
+
+`make z8k-emu-native`: the same emulator with `-DTXTBSY` (`txtbsy.c`): a program with shared text cannot be opened for writing, created anew or removed
+while it runs (ETXTBSY), as in the kernel. For `host/tools/nativebuild.sh`. A binary of its own, so that `z8k-emu` keeps its bytes: they are in the keys of
+the corpora.
+And a name in a path is cut to 14 characters, without an error, as the kernel does (DIRSIZ): two longer names can be one file.
 
 ## Limitations
 

@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Sie koennen alle fuer Muster im "s"-Kommando gueltigen
+Sonderzeichen zur Adressbildung benutzen. So finden Sie mittels
+ /^emmi/
+die erste Zeile nach der aktuellen Zeile, die mit "emmi" beginnt.
+(Die Suche beginnt immer bei der aktuellen Zeile.)
+Der Editor zeigt Ihnen die Zeile an,
+da bei fehlender Kommandobezeichnung "p" Standard ist.
+Durch das Muster
+ /a.b/
+wird die naechste Zeile, die "abb", "a1b" oder ein aehnliches
+passendes Muster enthaelt, angezeigt.
+Lassen Sie sich im File "text" die erste Zeile anzeigen,
+die "Frage" am Ende der Zeile enthaelt.
+Verlassen Sie dann den Editor und geben Sie "ready" ein.
+#create text
+Dies wird ein wirklich sinnloses
+File, es enthaelt einige sehr
+nette Muster am Ende der Zeile.
+Diese Frage ist aber nett.
+Was ist hier die schlimme Frage
+Wer geht jetzt nach Hause.
+Warum ist der Editor so maechtig.
+#copyout
+#user
+#uncopyout
+grep 'Frage$' text >X1
+grep 'Frage' .ocopy >X3
+tail -1 X3 >X2
+#cmp X1 X2
+#log
+#next
+51.1a 10

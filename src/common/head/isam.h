@@ -1,8 +1,8 @@
-/* isam.h */
-
+/* @[$]isam.h	1.1 03/07/83 17:28:43 - Zilog, Inc. */
 /*
  *       C-ISAM version 1.03
  *  Indexed Sequential Access Method
+ *  Relational Database Systems, Inc.
  */
 
 #define CHARTYPE	0
@@ -143,8 +143,8 @@ extern int iserrio;		/* system call error code	*/
 extern char isstat1;		/* cobol status characters	*/
 extern char isstat2;
 extern char *isversnumber;	/* C-ISAM version number	*/
-extern char *iscopyright;	
-extern long isserial;		
+extern char *iscopyright;	/* RDS copyright		*/
+extern long isserial;		/* C-ISAM software serial number */
 
 struct audhead
     {

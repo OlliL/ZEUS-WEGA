@@ -3,7 +3,7 @@
 dummy MODULE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Dummy.p%T1.1 11/05/81 12:41:11 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Dummy.p%T1.1 11/05/81 12:41:11 - Zilog, Inc.%00'
 
 GLOBAL
 

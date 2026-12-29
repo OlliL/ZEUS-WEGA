@@ -77,4 +77,4 @@ expect: output contains 'deleting zed from groups in /etc/group'
 machine: user 100 10
 step: /etc/rmuser zed
 expect: exit 1
-expect: output is '-- stderr\n/etc/rmuser: /etc/rmuser: cannot open\n'
+expect: output is '/etc/rmuser: /etc/rmuser: cannot execute\n'

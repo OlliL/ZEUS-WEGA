@@ -1579,7 +1579,7 @@
  "src/common/cmd/make/prtmem.c": {
   "base": "sys3 usr/src/cmd/make/prtmem.c"
  },
- "src/common/cmd/make/wegarules.c": {
+ "src/common/cmd/make/zeusrules.c": {
   "base": null
  },
  "src/common/cmd/makekey.c": {
@@ -2361,48 +2361,6 @@
  "src/common/cmd/text/roff.d/fonts.d/ftXM.c": {
   "base": "V7 usr/src/cmd/troff/font/ftXM.c"
  },
- "src/common/cmd/text/roff.d/hytab.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/hytab.c"
- },
- "src/common/cmd/text/roff.d/n1.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n1.c"
- },
- "src/common/cmd/text/roff.d/n10.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n10.c"
- },
- "src/common/cmd/text/roff.d/n2.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n2.c"
- },
- "src/common/cmd/text/roff.d/n3.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n3.c"
- },
- "src/common/cmd/text/roff.d/n4.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n4.c"
- },
- "src/common/cmd/text/roff.d/n5.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n5.c"
- },
- "src/common/cmd/text/roff.d/n6.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n6.c"
- },
- "src/common/cmd/text/roff.d/n7.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n7.c"
- },
- "src/common/cmd/text/roff.d/n8.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n8.c"
- },
- "src/common/cmd/text/roff.d/n9.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n9.c"
- },
- "src/common/cmd/text/roff.d/ni.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/ni.c"
- },
- "src/common/cmd/text/roff.d/nii.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/nii.c"
- },
- "src/common/cmd/text/roff.d/ntab.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/ntab.c"
- },
  "src/common/cmd/text/roff.d/suftab.c": {
   "base": "sys3 usr/src/cmd/text/roff.d/suftab.c"
  },
@@ -2622,51 +2580,6 @@
  "src/common/cmd/text/tbl.d/tv.c": {
   "base": "sys3 usr/src/cmd/text/tbl.d/tv.c"
  },
- "src/common/cmd/text/troff.d/hytab.c": {
-  "base": "V7 usr/src/cmd/troff/hytab.c"
- },
- "src/common/cmd/text/troff.d/n1.c": {
-  "base": "V7 usr/src/cmd/troff/n1.c"
- },
- "src/common/cmd/text/troff.d/n2.c": {
-  "base": "V7 usr/src/cmd/troff/n2.c"
- },
- "src/common/cmd/text/troff.d/n3.c": {
-  "base": "V7 usr/src/cmd/troff/n3.c"
- },
- "src/common/cmd/text/troff.d/n4.c": {
-  "base": "V7 usr/src/cmd/troff/n4.c"
- },
- "src/common/cmd/text/troff.d/n5.c": {
-  "base": "V7 usr/src/cmd/troff/n5.c"
- },
- "src/common/cmd/text/troff.d/n7.c": {
-  "base": "V7 usr/src/cmd/troff/n7.c"
- },
- "src/common/cmd/text/troff.d/n8.c": {
-  "base": "V7 usr/src/cmd/troff/n8.c"
- },
- "src/common/cmd/text/troff.d/n9.c": {
-  "base": "V7 usr/src/cmd/troff/n9.c"
- },
- "src/common/cmd/text/troff.d/ni.c": {
-  "base": "V7 usr/src/cmd/troff/ni.c"
- },
- "src/common/cmd/text/troff.d/nii.c": {
-  "base": "V7 usr/src/cmd/troff/nii.c"
- },
- "src/common/cmd/text/troff.d/suftab.c": {
-  "base": "V7 usr/src/cmd/troff/suftab.c"
- },
- "src/common/cmd/text/troff.d/t10.c": {
-  "base": "V7 usr/src/cmd/troff/t10.c"
- },
- "src/common/cmd/text/troff.d/t6.c": {
-  "base": "V7 usr/src/cmd/troff/t6.c"
- },
- "src/common/cmd/text/troff.d/tab3.c": {
-  "base": "V7 usr/src/cmd/troff/tab3.c"
- },
  "src/common/cmd/time.c": {
   "base": "V7 usr/src/cmd/time.c",
   "other": {
@@ -2729,139 +2642,151 @@
   "base": "4BSD usr/src/cmd/users.c"
  },
  "src/common/cmd/uucp/anlwrk.c": {
-  "base": "3BSD usr/src/cmd/uucp/anlwrk.c"
+  "base": "sys3 usr/src/cmd/uucp/anlwrk.c"
  },
  "src/common/cmd/uucp/anyread.c": {
-  "base": "3BSD usr/src/cmd/uucp/anyread.c"
+  "base": "sys3 usr/src/cmd/uucp/anyread.c"
+ },
+ "src/common/cmd/uucp/assert.c": {
+  "base": "sys3 usr/src/cmd/uucp/assert.c"
  },
  "src/common/cmd/uucp/chkpth.c": {
-  "base": "3BSD usr/src/cmd/uucp/chkpth.c"
+  "base": "sys3 usr/src/cmd/uucp/chkpth.c"
  },
  "src/common/cmd/uucp/cico.c": {
-  "base": "3BSD usr/src/cmd/uucp/cico.c"
+  "base": "sys3 usr/src/cmd/uucp/cico.c"
  },
  "src/common/cmd/uucp/cntrl.c": {
-  "base": "3BSD usr/src/cmd/uucp/cntrl.c",
-  "none": [
-   "stalarm"
-  ]
+  "base": "sys3 usr/src/cmd/uucp/cntrl.c"
  },
  "src/common/cmd/uucp/conn.c": {
-  "base": "3BSD usr/src/cmd/uucp/conn.c",
-  "none": [
-   "gettty"
-  ]
+  "base": "sys3 usr/src/cmd/uucp/conn.c"
  },
  "src/common/cmd/uucp/cpmv.c": {
-  "base": "3BSD usr/src/cmd/uucp/cpmv.c"
+  "base": "sys3 usr/src/cmd/uucp/cpmv.c"
  },
  "src/common/cmd/uucp/expfile.c": {
-  "base": "3BSD usr/src/cmd/uucp/expfile.c"
+  "base": "sys3 usr/src/cmd/uucp/expfile.c"
  },
  "src/common/cmd/uucp/gename.c": {
-  "base": "3BSD usr/src/cmd/uucp/gename.c"
+  "base": "sys3 usr/src/cmd/uucp/gename.c"
  },
  "src/common/cmd/uucp/getargs.c": {
-  "base": "3BSD usr/src/cmd/uucp/getargs.c"
+  "base": "sys3 usr/src/cmd/uucp/getargs.c"
  },
  "src/common/cmd/uucp/getprm.c": {
-  "base": "3BSD usr/src/cmd/uucp/getprm.c"
+  "base": "sys3 usr/src/cmd/uucp/getprm.c"
  },
  "src/common/cmd/uucp/getpwinfo.c": {
-  "base": "3BSD usr/src/cmd/uucp/getpwinfo.c"
+  "base": "sys3 usr/src/cmd/uucp/getpwinfo.c"
  },
  "src/common/cmd/uucp/gio.c": {
-  "base": "3BSD usr/src/cmd/uucp/gio.c"
+  "base": "sys3 usr/src/cmd/uucp/gio.c"
  },
  "src/common/cmd/uucp/gnamef.c": {
-  "base": "3BSD usr/src/cmd/uucp/gnamef.c"
+  "base": "sys3 usr/src/cmd/uucp/gnamef.c"
  },
  "src/common/cmd/uucp/gnsys.c": {
-  "base": "3BSD usr/src/cmd/uucp/gnsys.c"
+  "base": "sys3 usr/src/cmd/uucp/gnsys.c"
  },
  "src/common/cmd/uucp/gnxseq.c": {
-  "base": "3BSD usr/src/cmd/uucp/gnxseq.c"
+  "base": "sys3 usr/src/cmd/uucp/gnxseq.c"
  },
  "src/common/cmd/uucp/gwd.c": {
-  "base": "3BSD usr/src/cmd/uucp/gwd.c"
+  "base": "sys3 usr/src/cmd/uucp/gwd.c"
  },
  "src/common/cmd/uucp/imsg.c": {
-  "base": "3BSD usr/src/cmd/uucp/imsg.c"
- },
- "src/common/cmd/uucp/index.c": {
-  "base": null
+  "base": "sys3 usr/src/cmd/uucp/imsg.c"
  },
  "src/common/cmd/uucp/lastpart.c": {
-  "base": "3BSD usr/src/cmd/uucp/lastpart.c"
+  "base": "sys3 usr/src/cmd/uucp/lastpart.c"
  },
  "src/common/cmd/uucp/logent.c": {
-  "base": "3BSD usr/src/cmd/uucp/logent.c"
+  "base": "sys3 usr/src/cmd/uucp/logent.c"
+ },
+ "src/common/cmd/uucp/mailst.c": {
+  "base": "sys3 usr/src/cmd/uucp/mailst.c"
  },
  "src/common/cmd/uucp/pk0.c": {
-  "base": "3BSD usr/src/cmd/uucp/pk0.c"
+  "base": "sys3 usr/src/cmd/uucp/pk0.c"
  },
  "src/common/cmd/uucp/pk1.c": {
-  "base": "3BSD usr/src/cmd/uucp/pk1.c"
+  "base": "sys3 usr/src/cmd/uucp/pk1.c"
  },
  "src/common/cmd/uucp/pkon.c": {
-  "base": "3BSD usr/src/cmd/uucp/pkon.c"
+  "base": "sys3 usr/src/cmd/uucp/pkon.c"
  },
  "src/common/cmd/uucp/prefix.c": {
-  "base": "3BSD usr/src/cmd/uucp/prefix.c"
+  "base": "sys3 usr/src/cmd/uucp/prefix.c"
  },
- "src/common/cmd/uucp/sdmail.c": {
-  "base": "3BSD usr/src/cmd/uucp/sdmail.c"
- },
- "src/common/cmd/uucp/setty.c": {
-  "base": null
+ "src/common/cmd/uucp/setline.c": {
+  "base": "sys3 usr/src/cmd/uucp/setline.c"
  },
  "src/common/cmd/uucp/shio.c": {
-  "base": "3BSD usr/src/cmd/uucp/shio.c"
+  "base": "sys3 usr/src/cmd/uucp/shio.c"
  },
  "src/common/cmd/uucp/sysacct.c": {
-  "base": "3BSD usr/src/cmd/uucp/sysacct.c"
+  "base": "sys3 usr/src/cmd/uucp/sysacct.c"
  },
  "src/common/cmd/uucp/systat.c": {
-  "base": "3BSD usr/src/cmd/uucp/systat.c"
+  "base": "sys3 usr/src/cmd/uucp/systat.c"
+ },
+ "src/common/cmd/uucp/ub_sst.c": {
+  "base": "sys3 usr/src/cmd/uucp/ub_sst.c"
+ },
+ "src/common/cmd/uucp/uidset.c": {
+  "base": null
  },
  "src/common/cmd/uucp/ulockf.c": {
-  "base": "3BSD usr/src/cmd/uucp/ulockf.c"
+  "base": "sys3 usr/src/cmd/uucp/ulockf.c"
+ },
+ "src/common/cmd/uucp/us_crs.c": {
+  "base": "sys3 usr/src/cmd/uucp/us_crs.c"
+ },
+ "src/common/cmd/uucp/us_open.c": {
+  "base": "sys3 usr/src/cmd/uucp/us_open.c"
+ },
+ "src/common/cmd/uucp/us_rrs.c": {
+  "base": "sys3 usr/src/cmd/uucp/us_rrs.c"
+ },
+ "src/common/cmd/uucp/us_sst.c": {
+  "base": "sys3 usr/src/cmd/uucp/us_sst.c"
  },
  "src/common/cmd/uucp/uuclean.c": {
-  "base": "3BSD usr/src/cmd/uucp/uuclean.c"
+  "base": "sys3 usr/src/cmd/uucp/uuclean.c"
  },
  "src/common/cmd/uucp/uucp.c": {
-  "base": "3BSD usr/src/cmd/uucp/uucp.c"
+  "base": "sys3 usr/src/cmd/uucp/uucp.c"
+ },
+ "src/common/cmd/uucp/uucpdefs.c": {
+  "base": "sys3 usr/src/cmd/uucp/uucpdefs.c"
  },
  "src/common/cmd/uucp/uucpname.c": {
-  "base": "3BSD usr/src/cmd/uucp/uucpname.c"
+  "base": "sys3 usr/src/cmd/uucp/uucpname.c"
  },
  "src/common/cmd/uucp/uulog.c": {
-  "base": "3BSD usr/src/cmd/uucp/uulog.c"
+  "base": "sys3 usr/src/cmd/uucp/uulog.c"
  },
  "src/common/cmd/uucp/uuname.c": {
-  "base": "3BSD usr/src/cmd/uucp/uuname.c"
+  "base": "sys3 usr/src/cmd/uucp/uuname.c"
  },
- "src/common/cmd/uucp/uusend.c": {
-  "base": "2.9BSD usr/src/cmd/uucp/uusend.c",
-  "none": [
-   "makedir"
-  ]
+ "src/common/cmd/uucp/uustat.c": {
+  "base": "sys3 usr/src/cmd/uucp/uustat.c"
+ },
+ "src/common/cmd/uucp/uusub.c": {
+  "base": "sys3 usr/src/cmd/uucp/uusub.c"
  },
  "src/common/cmd/uucp/uux.c": {
-  "base": "3BSD usr/src/cmd/uucp/uux.c"
+  "base": "sys3 usr/src/cmd/uucp/uux.c"
  },
  "src/common/cmd/uucp/uuxqt.c": {
-  "base": "3BSD usr/src/cmd/uucp/uuxqt.c",
-  "none": [
-   "cmdok"
-  ]
+  "base": "sys3 usr/src/cmd/uucp/uuxqt.c"
  },
  "src/common/cmd/uucp/versys.c": {
-  "base": "3BSD usr/src/cmd/uucp/versys.c"
+  "base": "sys3 usr/src/cmd/uucp/versys.c"
  },
  "src/common/cmd/uucp/xqt.c": {
-  "base": "3BSD usr/src/cmd/uucp/xqt.c"
+  "base": "sys3 usr/src/cmd/uucp/xqt.c"
  },
  "src/common/cmd/wall.c": {
   "base": "V7 usr/src/cmd/wall.c"
@@ -3439,106 +3364,106 @@
   "base": null
  },
  "src/common/lib/libcurses/addch.c": {
-  "base": "2.9BSD usr/src/lib/curses/addch.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/addch.c"
  },
  "src/common/lib/libcurses/addstr.c": {
-  "base": "2.9BSD usr/src/lib/curses/addstr.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/addstr.c"
  },
  "src/common/lib/libcurses/box.c": {
-  "base": "2.9BSD usr/src/lib/curses/box.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/box.c"
  },
  "src/common/lib/libcurses/clear.c": {
-  "base": "2.9BSD usr/src/lib/curses/clear.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/clear.c"
  },
  "src/common/lib/libcurses/clrtobot.c": {
-  "base": "2.9BSD usr/src/lib/curses/clrtobot.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/clrtobot.c"
  },
  "src/common/lib/libcurses/clrtoeol.c": {
-  "base": "2.9BSD usr/src/lib/curses/clrtoeol.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/clrtoeol.c"
  },
  "src/common/lib/libcurses/cr_put.c": {
-  "base": "2.9BSD usr/src/lib/curses/cr_put.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/cr_put.c"
  },
  "src/common/lib/libcurses/cr_tty.c": {
-  "base": "2.9BSD usr/src/lib/curses/cr_tty.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/cr_tty.c"
  },
  "src/common/lib/libcurses/curses.c": {
-  "base": "2.9BSD usr/src/lib/curses/curses.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/curses.c"
  },
  "src/common/lib/libcurses/delch.c": {
-  "base": "2.9BSD usr/src/lib/curses/delch.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/delch.c"
  },
  "src/common/lib/libcurses/deleteln.c": {
-  "base": "2.9BSD usr/src/lib/curses/deleteln.c"
+  "base": "V8 usr/src/lib/libcurses/deleteln.c"
  },
  "src/common/lib/libcurses/delwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/delwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/delwin.c"
  },
  "src/common/lib/libcurses/endwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/endwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/endwin.c"
  },
  "src/common/lib/libcurses/erase.c": {
-  "base": "2.9BSD usr/src/lib/curses/erase.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/erase.c"
  },
  "src/common/lib/libcurses/getch.c": {
-  "base": "2.9BSD usr/src/lib/curses/getch.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/getch.c"
  },
  "src/common/lib/libcurses/getstr.c": {
-  "base": "2.9BSD usr/src/lib/curses/getstr.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/getstr.c"
  },
  "src/common/lib/libcurses/initscr.c": {
-  "base": "2.9BSD usr/src/lib/curses/initscr.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/initscr.c"
  },
  "src/common/lib/libcurses/insch.c": {
-  "base": "2.9BSD usr/src/lib/curses/insch.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/insch.c"
  },
  "src/common/lib/libcurses/insertln.c": {
-  "base": "2.9BSD usr/src/lib/curses/insertln.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/insertln.c"
  },
  "src/common/lib/libcurses/longname.c": {
-  "base": "2.9BSD usr/src/lib/curses/longname.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/longname.c"
  },
  "src/common/lib/libcurses/move.c": {
-  "base": "2.9BSD usr/src/lib/curses/move.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/move.c"
  },
  "src/common/lib/libcurses/mvprintw.c": {
-  "base": "2.9BSD usr/src/lib/curses/mvprintw.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/mvprintw.c"
  },
  "src/common/lib/libcurses/mvscanw.c": {
-  "base": "2.9BSD usr/src/lib/curses/mvscanw.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/mvscanw.c"
  },
  "src/common/lib/libcurses/mvwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/mvwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/mvwin.c"
  },
  "src/common/lib/libcurses/newwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/newwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/newwin.c"
  },
  "src/common/lib/libcurses/overlay.c": {
-  "base": "2.9BSD usr/src/lib/curses/overlay.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/overlay.c"
  },
  "src/common/lib/libcurses/overwrite.c": {
-  "base": "2.9BSD usr/src/lib/curses/overwrite.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/overwrite.c"
  },
  "src/common/lib/libcurses/printw.c": {
-  "base": null
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/printw.c"
  },
  "src/common/lib/libcurses/refresh.c": {
-  "base": "2.9BSD usr/src/lib/curses/refresh.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/refresh.c"
  },
  "src/common/lib/libcurses/scanw.c": {
-  "base": null
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/scanw.c"
  },
  "src/common/lib/libcurses/scroll.c": {
-  "base": "2.9BSD usr/src/lib/curses/scroll.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/scroll.c"
  },
  "src/common/lib/libcurses/standout.c": {
-  "base": "2.9BSD usr/src/lib/curses/standout.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/standout.c"
  },
  "src/common/lib/libcurses/touchwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/touchwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/touchwin.c"
  },
  "src/common/lib/libcurses/unctrl.c": {
-  "base": "2.9BSD usr/src/lib/curses/unctrl.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/unctrl.c"
  },
  "src/common/lib/libl/allprint.c": {
   "base": "sys3 usr/src/lib/libl/lib/allprint.c"
@@ -3645,7 +3570,7 @@
  "src/common/lib/libtermlib/tputs.c": {
   "base": "4BSD usr/src/lib/libtermlib/tputs.c"
  },
- "src/common/lib/libu8000/disasm.c": {
+ "src/common/lib/libz8000/disasm.c": {
   "base": null
  },
  "src/common/lib/liby/main.c": {
@@ -3679,9 +3604,6 @@
   "base": null
  },
  "src/wega/uts/conf/wpar.c": {
-  "base": null
- },
- "src/wega/uts/conf/wpar30/wpar.c": {
   "base": null
  },
  "src/wega/uts/dev/bio.c": {
@@ -3780,131 +3702,169 @@
  "src/wega/uts/dev/wega/siok.c": {
   "base": null
  },
- "src/wega/uts/sys/acct.c": {
-  "base": "sys3 usr/src/uts/vax/os/acct.c",
-  "other": {
-   "syslock": "V7 usr/sys/sys/acct.c"
-  }
- },
- "src/wega/uts/sys/alloc.c": {
-  "base": "V7 usr/sys/sys/alloc.c"
- },
- "src/wega/uts/sys/break.c": {
+ "src/common/lib/libacu/getconfig.c": {
   "base": null
  },
- "src/wega/uts/sys/debug.c": {
+ "src/common/lib/libacu/get_acap.c": {
   "base": null
  },
- "src/wega/uts/sys/fio.c": {
-  "base": "sys3 usr/src/uts/pdp11/os/fio.c"
+ "src/common/lib/libacu/bld_telno.c": {
+  "base": null
  },
- "src/wega/uts/sys/iget.c": {
-  "base": "V7 usr/sys/sys/iget.c",
-  "other": {
-   "ihinit": "2.9BSD usr/net/sys/sys/iget.c",
-   "ifind": "2.9BSD usr/net/sys/sys/iget.c"
-  },
+ "src/common/lib/libacu/agetent.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/agetchar.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/agetflag.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/agetnum.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/agetstr.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/abs.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/close.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/getc.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/getchar.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/goodmagic.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/lseek.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/opencreat.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/printf.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/doprnt.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/atoi.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/cnvt.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/length.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/putc.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/putchar.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/read.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/swab.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/swap.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/symscan.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/readsym.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/write.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/defs.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/drivers.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/proto.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/tabs.c": {
+  "base": null
+ },
+ "src/wega/cmd/uucp/setty.c": {
+  "base": null
+ },
+ "src/wega/cmd/uucp/uusend.c": {
+  "base": "2.9BSD usr/src/cmd/uucp/uusend.c",
   "none": [
-   "iexpand"
+   "makedir"
   ]
  },
- "src/wega/uts/sys/lock.c": {
-  "base": null
+ "src/common/cmd/300.c": {
+  "base": "sys3 usr/src/cmd/300.c"
  },
- "src/wega/uts/sys/machdep.c": {
-  "base": null
+ "src/common/cmd/300s.c": {
+  "base": "sys3 usr/src/cmd/300s.c"
  },
- "src/wega/uts/sys/main.c": {
-  "base": "V7 usr/sys/sys/main.c",
-  "other": {
-   "cinit": "sys3 usr/src/uts/pdp11/os/main.c"
-  }
+ "src/common/cmd/450.c": {
+  "base": "sys3 usr/src/cmd/450.c"
  },
- "src/wega/uts/sys/malloc.c": {
-  "base": "V7 usr/sys/sys/malloc.c"
+ "src/common/cmd/clear.c": {
+  "base": "plexus/cmd/plx/clear.c"
  },
- "src/wega/uts/sys/mkseg.c": {
-  "base": null
+ "src/common/cmd/last.c": {
+  "base": "4.1cBSD usr/src/ucb/last.c"
  },
- "src/wega/uts/sys/nami.c": {
-  "base": "32V usr/src/slowsys/sys/nami.c"
+ "src/common/cmd/leave.c": {
+  "base": "4.1cBSD usr/src/ucb/leave.c"
  },
- "src/wega/uts/sys/pipe.c": {
-  "base": "sys3 usr/src/uts/pdp11/os/pipe.c"
+ "src/common/cmd/text/roff.d/hytab.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/hytab.c"
  },
- "src/wega/uts/sys/prf.c": {
-  "base": null
+ "src/common/cmd/text/roff.d/n1.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n1.c"
  },
- "src/wega/uts/sys/rdwri.c": {
-  "base": "sys3 usr/src/uts/vax/os/rdwri.c",
-  "other": {
-   "max": "V7 usr/src/cmd/prof.c",
-   "min": "V7 usr/src/cmd/prof.c"
-  }
+ "src/common/cmd/text/roff.d/n10.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n10.c"
  },
- "src/wega/uts/sys/sig.c": {
-  "base": "plexus uts/z8000/os/sig.c"
+ "src/common/cmd/text/roff.d/n2.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n2.c"
  },
- "src/wega/uts/sys/slp.c": {
-  "base": "V7 usr/sys/sys/slp.c"
+ "src/common/cmd/text/roff.d/n3.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n3.c"
  },
- "src/wega/uts/sys/subr.c": {
-  "base": "V7 usr/sys/sys/subr.c"
+ "src/common/cmd/text/roff.d/n4.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n4.c"
  },
- "src/wega/uts/sys/sys1.c": {
-  "base": "sys3 usr/src/uts/pdp11/os/sys1.c",
-  "none": [
-   "exece",
-   "getxfile",
-   "setregs"
-  ]
+ "src/common/cmd/text/roff.d/n5.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n5.c"
  },
- "src/wega/uts/sys/sys2.c": {
-  "base": "sys3 usr/src/uts/vax/os/sys2.c",
-  "other": {
-   "link": "V7 usr/sys/sys/sys2.c"
-  }
+ "src/common/cmd/text/roff.d/n6.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n6.c"
  },
- "src/wega/uts/sys/sys3.c": {
-  "base": "V7 usr/sys/sys/sys3.c",
-  "other": {
-   "fcntl": "sys3 usr/src/uts/pdp11/os/sys3.c",
-   "ioctl": "sys3 usr/src/uts/pdp11/os/sys3.c"
-  },
-  "none": [
-   "stty",
-   "gtty",
-   "mdmctl"
-  ]
+ "src/common/cmd/text/roff.d/n7.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n7.c"
  },
- "src/wega/uts/sys/sys4.c": {
-  "base": "sys3 usr/src/uts/vax/os/sys4.c",
-  "other": {
-   "ftime": "V7 usr/sys/sys/sys4.c",
-   "stime": "V7 usr/sys/sys/sys4.c",
-   "chmod": "V7 usr/sys/sys/sys4.c",
-   "nosys": "V7 usr/sys/sys/trap.c",
-   "nullsys": "sys3 usr/src/uts/pdp11/os/trap.c",
-   "utssys": "sys3 usr/src/uts/vax/os/utssys.c"
-  },
-  "none": [
-   "sprofil",
-   "bpt"
-  ]
+ "src/common/cmd/text/roff.d/n8.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n8.c"
  },
- "src/wega/uts/sys/sysent.c": {
-  "base": null
+ "src/common/cmd/text/roff.d/n9.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n9.c"
  },
- "src/wega/uts/sys/text.c": {
-  "base": "V7 usr/sys/sys/text.c"
+ "src/common/cmd/text/roff.d/ni.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/ni.c"
  },
- "src/wega/uts/sys/timer.c": {
-  "base": null
+ "src/common/cmd/text/roff.d/nii.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/nii.c"
  },
- "src/wega/uts/sys/trap.c": {
-  "base": null
- },
- "src/wega/uts/sys/ureg.c": {
-  "base": null
+ "src/common/cmd/text/roff.d/ntab.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/ntab.c"
  }
 }

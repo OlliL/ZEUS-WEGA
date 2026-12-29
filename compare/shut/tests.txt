@@ -30,6 +30,7 @@ expect: output contains 'Time between messages cannot be <= 0'
 # src warning, broadcast: the warning goes to the console first, then /etc/utmp is read (the tree has none)
 -- case
 machine: console
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 step: shut 10 2
 expect: exit 1
 expect: output contains '10 MINUTE WARNING SENT'
@@ -39,6 +40,7 @@ expect: output contains 'Cannot open /etc/utmp'
 # src main: dtime < 5 only warns; shutdown then starts at the 5 minute mark (man: from 5 minutes on every minute)
 -- case
 machine: console
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 step: shut 3 1
 expect: exit 1
 expect: output contains 'Default minimum down time is 5 minutes'
@@ -80,6 +82,7 @@ expect: output contains 'cannot open /dev/tty7'
 # man: without arguments the times are asked for; src main: dtime < 5 and btime <= 0 are asked again (scanf "%d%c")
 -- case
 machine: console
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 step: shut
 operator: at 'SYSTEM SHUTDOWN?' type '3\n'
 operator: at 'SYSTEM SHUTDOWN?' type '8\n'

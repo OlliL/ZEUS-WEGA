@@ -1,0 +1,23 @@
+{
+ "line": {
+  "diff": [
+   "-f 4 20 64268cdc 1 /usr/adm/wtmp",
+   "+f 664 20 64268cdc 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "made": {
+  "diff": [
+   "-f 4 20 64268cdc 1 /usr/adm/wtmp",
+   "+f 664 20 64268cdc 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "speed-only": {
+  "diff": [
+   "-f 4 20 64268cdc 1 /usr/adm/wtmp",
+   "+f 664 20 64268cdc 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ }
+}

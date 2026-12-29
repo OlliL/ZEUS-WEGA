@@ -1,4 +1,4 @@
-static char sccsid[] = " @[$]vls.c\t1.2 07/26/82 08:32:28 - 87wega3.2 ";
+static char sccsid[] = " @[$]vls.c\t1.2 07/26/82 08:32:28 - Zilog Inc ";
 /*
  *	vls [-h] file ...	the files and directories on the screen
  *

@@ -1,4 +1,5 @@
-	/*  chkpth  2.2  5/21/79  13:20:43  */
+static char Sccsid[] = "@[$]chkpth.c\t2.3 05/26/84 14:09:35 -Zilog Inc";
+	/*  chkpth  3.2  1/5/80  13:50:18  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -13,7 +14,7 @@ struct userpath {
 	char us_callback;
 	char **us_path;
 };
-struct userpath Upt[15];
+struct userpath Upt[MAXUSERS];
 struct userpath *Mchdef = NULL, *Logdef = NULL;
 int Nbrusers = 0;
 int Uptfirst = 1;
@@ -39,15 +40,19 @@ char *path, *logname, *mchname;
 	char c;
 	int ret, i;
 
+	DEBUG(4, "CHECK PATH:\n", 0);
+	DEBUG(4, " logname=(%s)\n", logname);
+	DEBUG(4, " mchname=(%s)\n", mchname);
+	DEBUG(4, " path=(%s)\n", path);
 	if (Uptfirst) {
 		ret = rdpth(Upt);
-		ASSERT(ret == 0, "INIT USERFILE %d", Nbrusers);
+		ASSERT(ret == 0, "BAD USERFILE", "", Nbrusers);
 		Uptfirst = 0;
 	}
 	for (u = Upt, i = 0; i < Nbrusers; i++, u++) {
 		if (*logname != '\0' && strcmp(logname, u->us_lname) == SAME)
 			break;
-		if (*mchname != '\0' && strcmp(mchname, u->us_mname) == SAME)
+		if (*mchname != '\0' && strncmp(mchname, u->us_mname, 7) == SAME)
 			break;
 
 	}
@@ -56,15 +61,21 @@ char *path, *logname, *mchname;
 			u = Mchdef;
 		else
 			u = Logdef;
-		if (u == NULL)
+		if (u == NULL) {
+			DEBUG(4, " CHKPTH 1 FAIL\n", 0);
 			return(FAIL);
+		}
 	}
 	/* found user name */
 	p = u->us_path;
 	/*  check for /../ in path name  */
 	for (s = path; *s != '\0'; s++) {
-		if (*s == '/' && prefix("../", (++s)))
+		while (prefix("//", s))
+			s++;
+		if (*s == '/' && prefix("../", (++s))) {
+			DEBUG(4, "CHKPTH 2 FAIL\n", 0);
 			return(FAIL);
+		}
 	}
 
 	for (p = u->us_path; *p != NULL; p++)
@@ -77,6 +88,7 @@ char *path, *logname, *mchname;
 			return(0);
 	}
 	/* path name not valid */
+	DEBUG(4, " CHKPTH 3 FAIL\n", 0);
 	return(FAIL);
 }
 
@@ -85,7 +97,7 @@ char *path, *logname, *mchname;
  *	rdpth(u)
  *	struct userpath *u;
  *
- *	rdpth  -  this routine will read the USFILE and
+ *	rdpth  -  this routine will read the USERFILE and
  *	construct the userpath structure pointed to by (u);
  *
  *	return codes:  0  |  FAIL
@@ -95,11 +107,13 @@ rdpth(u)
 struct userpath *u;
 {
 	char buf[BUFSIZ + 1], *pbuf[BUFSIZ + 1], *pc, **cp;
-	extern char *calloc(), *uucpindex();
+	char *calloc(), *index();
 	FILE *uf;
 
+	DEBUG(4, "rdpth\n", 0);
 	if ((uf = fopen(USERFILE, "r")) == NULL) {
 		/* can not open file */
+		DEBUG(1, "cannot open %s\n", USERFILE);
 		return(FAIL);
 	}
 
@@ -107,23 +121,25 @@ struct userpath *u;
 		int nargs, i;
 		if (++Nbrusers > MAXUSERS) {
 			fclose(uf);
+			DEBUG(1, "too many entries in %s (20 max)\n", USERFILE);
 			return(FAIL);
 		}
 		if ((pc = calloc(strlen(buf) + 1, sizeof (char)))
 			== NULL) {
 			/* can not allocate space */
 			fclose(uf);
+			DEBUG(1, "cannot calloc, out of space\n", 0);
 			return(FAIL);
 		}
 
 		strcpy(pc, buf);
 		nargs = getargs(pc, pbuf);
 		u->us_lname = pbuf[0];
-		pc = uucpindex(u->us_lname, ',');
+		pc = index(u->us_lname, ',');
 		if (pc != NULL)
 			*pc++ = '\0';
 		else
-			pc = (char *)u + strlen(u->us_lname);
+			pc = u->us_lname + strlen(u->us_lname);
 		u->us_mname = pc;
 		if (*u->us_lname == '\0' && Logdef == NULL)
 			Logdef = u;
@@ -137,9 +153,10 @@ struct userpath *u;
 		else
 			u->us_callback = 0;
 		if ((cp = u->us_path =
-		  calloc(nargs - i + 1, sizeof (char *))) == NULL) {
+		  (char **) calloc(nargs - i + 1, sizeof (char *))) == NULL) {
 			/*  can not allocate space */
 			fclose(uf);
+			DEBUG(1, "cannot calloc, out of space\n", 0);
 			return(FAIL);
 		}
 
@@ -171,12 +188,12 @@ char *name;
 
 	if (Uptfirst) {
 		ret = rdpth(Upt);
-		ASSERT(ret == 0, "INIT USERFILE %d", Nbrusers);
+		ASSERT(ret == 0, "BAD USERFILE", "", Nbrusers);
 		Uptfirst = 0;
 	}
 
 	for (u = Upt, i = 0; i < Nbrusers; u++, i++) {
-		if (strcmp(u->us_lname, name) != SAME)
+		if (strcmp(u->us_mname, name) != SAME)
 			continue;
 
 		/* found user name */
@@ -189,8 +206,7 @@ char *name;
 
 
 /***
- *	chkperm(file, user, mopt)	check write permission of file
- *	char *file, *user;
+ *	chkperm(file, mopt)	check write permission of file
  *	char *mopt;		none NULL - create directories
  *
  *	if mopt != NULL and permissions are ok,
@@ -201,15 +217,17 @@ char *name;
  *	return 0 | FAIL
  */
 
-chkperm(file, user, mopt)
-char *file, *user, *mopt;
+chkperm(file, mopt)
+char *file, *mopt;
 {
 	struct stat s;
 	int ret;
 	char dir[MAXFULLNAME];
 	extern char *lastpart();
 
-	DEBUG(4, "chkperm %s \n", "");
+	DEBUG(4, "CHECK PERM\n", 0);
+	DEBUG(4, " file=(%s)\n", file);
+	DEBUG(4, " mopt=(%s)\n", mopt);
 	if (stat(file, &s) != -1)
 		return(0);
 
@@ -217,14 +235,21 @@ char *file, *user, *mopt;
 	*lastpart(dir) = '\0';
 	if ((ret = stat(dir, &s)) == -1
 	  && mopt == NULL) {
-		DEBUG(4, "stat==-1 and mopt==NULL %s \n", "");
+		DEBUG(4, "CHECK PERM 1 FAIL\n", 0);
 		return(FAIL);
 	}
 
-	if (ret != -1)
-		return(0);
+	if (ret != -1) {
+		if (prefix(SPOOL, dir))
+			return(0);
+		if ((s.st_mode & ANYWRITE) == 0) {
+			DEBUG(4, "CHECK PERM 2 FAIL\n", 0);
+			return(FAIL);
+		}
+		else
+			return(0);
+	}
 
 	/*  make directories  */
-	DEBUG(4, "make directories %s \n", "");
 	return(mkdirs(file));
 }

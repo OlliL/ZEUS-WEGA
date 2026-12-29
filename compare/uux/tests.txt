@@ -2,6 +2,7 @@
 
 == none
 -- case
+machine: time 600000000
 step: uux
 
 == unknown-system
@@ -20,6 +21,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei
@@ -50,6 +62,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei
@@ -84,6 +107,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei
@@ -118,6 +152,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei
@@ -149,6 +194,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei
@@ -211,6 +267,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei
@@ -238,6 +305,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei
@@ -268,6 +346,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei
@@ -283,7 +372,7 @@ machine: space /usr/spool/uucp 99 0
 host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
 step: sh -c 'cd /usr/work; uux -r other!date'
 step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
-expect: output contains 'AERROR'
+expect: output contains 'uux failed. code -1'
 
 == sequence
 # getseq: a number that is there, 9999, a file that cannot be read; an old lock is taken away
@@ -297,6 +386,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei
@@ -327,6 +427,17 @@ other Never tty7 9600 tty7 "" login:
 third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
+-- L/usr/lib/uucp/L-cmds
+rmail
+lpr
+echo
+pr
+cat
+ls
+mail
+uucp
+uux
+uusend
 -- L/usr/work/f
 eins
 zwei

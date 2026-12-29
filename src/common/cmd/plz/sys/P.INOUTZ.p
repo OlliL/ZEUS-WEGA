@@ -12,7 +12,7 @@ EXTERNAL
   lineno WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.INOUTZ.p%T1.1 11/05/81 10:37:51 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.INOUTZ.p%T1.1 11/05/81 10:37:51 - Zilog, Inc.%00'
 
 GLOBAL
 

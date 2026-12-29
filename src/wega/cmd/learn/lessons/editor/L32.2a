@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Analog der Beschreibung eines Filenamens mit Hilfe von Mustern,
+(siehe Kurs "files")
+koennen Sie auch in der Zeichenkette des substitute-Kommandos,
+die ersetzt werden soll, Muster angeben.
+Es ist leider so, dass sich die Musterzeichen des Editors und der
+der Shell (die die Filenamen verarbeitet) unterscheiden,
+so dass Sie sich beide getrennt einpraegen muessen.
+(Das ist zwar unschoen, aber nicht zu aendern.)
+Das Symbol fuer ein beliebiges Zeichen ist in der Editor-Umgebung "."
+(bei Filenamen "?").
+Also ersetzt
+   s/u./ba/p
+ein "u" gefolgt von einem beliebigen Zeichen durch "ba",
+so dass die Zeile
+  ich und du
+dann
+  ich bad du
+enthaelt. Probieren Sie die Kommandofolge
+
+ed line p s/u./ba/p w q ready
+
+selbst aus.
+#create Ref
+ich bad du
+#create line
+ich und du
+#user
+#cmp line Ref
+#log
+#next
+32.2b 5
+32.2c 10

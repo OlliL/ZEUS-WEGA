@@ -32,7 +32,7 @@
 #define WGUTTER 6
 #define WLEN	(WGUTTER * 2 + WGUTTER + 2)
 #define PROMPT '%'
-static char sccsid[] = "@[$]sdiff.c\t2.1  07/28/82 15:40:30 - 87wega3.2";
+static char sccsid[] = "@[$]sdiff.c\t2.1  07/28/82 15:40:30 - Zilog Inc";
 
 #include <stdio.h>
 #include <ctype.h>

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]over.c\t1.1  07/23/82 19:29:08 - 87wega3.2";
+static char sccsid[] = "@[$]over.c\t1.1  07/23/82 19:29:08 - Zilog Inc";
 # include "e.h"
 
 boverb(p1, p2) int p1, p2; {

@@ -5,17 +5,26 @@
 #   make install PREFIX=dir    install dir/usr/bin/nroffv7 and troffv7 (751, stripped)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvm
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O
 # nroff, the allocation list of 511 blocks with long offsets (tdef.h); not in CFLAGS: make shipped sets those
 DEFS = -DNROFF -DBIG=511
 PREFIX = /
 STRIP = strip
-LIBC = /lib/libc.a
+# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
+LIBC = ../../../../../old/lib/libc-v21.a
 # troffv7 (09/09/83) has the library of that time: libc-v9.a (ttyname, mktemp, strcat, strcpy differ)
 LIBC_V9 = ../../../../../old/lib/libc-v9.a
 CRT = ../../../lib/libc/nonseg/crt
@@ -51,16 +60,16 @@ crt0-troffv7.o: crt0-troffv7.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-troffv7.s; fi
 
 tobjs: n1.c n2.c n3.c n4.c n5.c n7.c n8.c n9.c ni.c nii.c hytab.c suftab.c t6.c t10.c tab3.c $(HDRS)
-	for f in $(TSHARED) ; do cp $$f.c t$$f.c ; $(CC) $(CFLAGS) $(TDEFS) -c t$$f.c || exit 1 ; rm -f t$$f.c ; done
-	$(CC) $(CFLAGS) $(TDEFS) -c t6.c
-	$(CC) $(CFLAGS) $(TDEFS) -c t10.c
-	$(CC) $(CFLAGS) $(TDEFS) -c tab3.c
+	for f in $(TSHARED) ; do cp $$f.c t$$f.c ; $(CC) $(CFLAGS) $(TDEFS) -c $(INC) t$$f.c || exit 1 ; rm -f t$$f.c ; done
+	$(CC) $(CFLAGS) $(TDEFS) -c $(INC) t6.c
+	$(CC) $(CFLAGS) $(TDEFS) -c $(INC) t10.c
+	$(CC) $(CFLAGS) $(TDEFS) -c $(INC) tab3.c
 	touch tobjs
 
 $(NOBJS): $(HDRS)
 
 .c.o:
-	$(CC) $(CFLAGS) $(DEFS) -c $<
+	$(CC) $(CFLAGS) $(DEFS) -c $(INC) $<
 
 install: nroffv7 troffv7
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin

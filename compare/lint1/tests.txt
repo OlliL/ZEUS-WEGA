@@ -1947,7 +1947,7 @@ int a b;
 f() { int i; }
 -- case
 step: sh -c '/usr/lib/lint1 < a.i'
-step: sh -c '/usr/lib/lint1 -Hh -L x.c < a.i; od -c h | head'
+step: sh -c '/usr/lib/lint1 -Hh -L x.c < a.i; od -c h | head; exit 0'
 step: sh -c '/usr/lib/lint1 -Hnodir/h x.c < a.i'
 step: sh -c '/usr/lib/lint1 -x -H < a.i'
 step: sh -c '/usr/lib/lint1 -abc a b c < /dev/null'

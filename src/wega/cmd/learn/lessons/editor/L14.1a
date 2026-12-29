@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+Sie koennen selbstverstaendlich mit "=" auch die Zeilennummer
+der aktuellen Zeile herausfinden.
+Da die aktuelle Zeile mit "." adressiert wird, ist das Kommando
+  .=
+dazu verwendbar.
+Geben Sie nacheinander
+  3p
+  .=
+ein, wird nach dem zweiten Kommando eine "3" ausgegeben.
+Zeigen Sie sich im File "roger" die vorletzte Zeile an
+und verwenden Sie dann ".=" um deren Zeilennummer festzustellen.
+Vergessen Sie nicht mit "w" und "q" den ed zu verlassen.
+Geben Sie danach "answer N" ein, wobei N die gesuchte Zeilennummer ist.
+#create roger
+Das ist ein kurzes,
+fuenf Zeilen langes File
+in dem
+diese Zeile die vorletzte ist.
+Das ist doch die letzte Zeile! ("$-1" ist die Adresse der vorletzten)
+#copyin
+#user
+#uncopyin
+#match 4
+#log
+#next
+15.1a 10
+15.2a 5

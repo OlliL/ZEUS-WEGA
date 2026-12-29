@@ -13,7 +13,7 @@ NAME = 'format'
 ORIG = 'bin/format'
 PROG = 'format'
 CANDIDATES = {'wega': 'src/wega/cmd/format/1.5/format'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

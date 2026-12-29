@@ -69,10 +69,10 @@ expect: exit 2
 expect: output contains 'bad debug flag (1234)'
 
 == no-namelist
-# src: /wega without _kdebug
+# src: the kernel (/wega, /zeus) without _kdebug
 -- case
-machine: kernel /wega
-host: mkdir -p "$Z8K_OVERLAY"; : > "$Z8K_OVERLAY/wega"
+machine: kernel default
+host: mkdir -p "$Z8K_OVERLAY"; : > "$Z8K_OVERLAY/wega"; : > "$Z8K_OVERLAY/zeus"
 step: kdb
 expect: exit 2
 expect: output contains 'kdb: no namelist'

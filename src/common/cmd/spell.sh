@@ -1,4 +1,4 @@
-: "@[$]spell.ubin	1.2  09/01/83 14:17:35 - 87wega3.2"
+: "@[$]spell.ubin	1.2  09/01/83 14:17:35 - Zilog Inc"
 : B flags, D dictionary, F files, H history, S stop, V data for -v
 H=${H-/usr/dict/spellhist}
 T=/tmp/spell.$$

@@ -1,0 +1,45 @@
+%s/../newpage
+#print
+Die einfachste Moeglichkeit, eine Kopie eines Files anzu-
+fertigen, ist das Kommando 'cp' (copy). Wenn Sie
+   cp x y
+eingeben, wird vom File 'x' eine Kopie erzeugt und 'y' ge-
+nannt. Zu beachten ist, dass aehnlich wie bei 'mv' ein
+neues Files 'y' erzeugt wird. Der Unterschied besteht
+aber beim 'cp' - Kommando darin, dass das alte File nicht
+geloescht wird.
+Sollte bereits ein File 'y' vorhanden sein, geht folglich
+dessen Inhalt verloren. Es ist Vorsicht geboten!
+
+In Ihrem Verzeichnis gibt es ein File, dessen Name aus fuenf
+Buchstaben besteht, wobei die ersten vier Buchstaben
+'part' heissen.
+Lassen Sie sich dessen Inhalt anzeigen. Er wird Ihnen mit-
+teilen, dass sie das File kopieren sollen und welchen Na-
+men die Kopie haben soll.
+Erledigen Sie das und geben Sie dann 'ready' ein.
+#create part00
+Das ist nicht das richtige File.
+Sie sollten nicht dieses File ausgeben.
+Geben Sie in diesem Beispiel
+    part?
+und nicht
+    part*
+ein.
+#create part3
+Das ist das File 'part3'.
+Ich hoffe, Sie haben das Kommando
+    ls part?
+bzw.
+    cat part?
+verwendet, um es zu finden.
+Kopieren Sie dieses File in das File 'george'.
+#create X1
+#create george
+#user
+#cmp george part3
+#log
+#next
+12.1a 10
+12.2a 5
+12.3a 2

@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Mit dem 'rm'-Kommando koennen auch mehrere Files gleich-
+zeitig geloescht werden. Das Kommando
+       rm tom dick harry
+z. B. loescht die Files 'tom', 'dick' und 'harry'.
+
+In Ihrem Verzeichnis existieren zwei Files, die nach
+Voegeln benannt sind.
+Loeschen Sie beide gleichzeitig und geben Sie dann
+'ready' ein.
+#create spatz
+#create strauss
+#user
+test ! -r spatz && test ! -r strauss
+#log
+#next
+10.3d 2

@@ -3,7 +3,7 @@
 
   mkdisk.py --tree PREFIX --out IMAGE [--drive K5504|MAME151] [--kernel FILE] [--z DIR] [--zgit] [--time SECONDS]
 
-  --tree    the install tree (make install PREFIX=...): every entry of host/release/expected-wega31.csv is taken from it
+  --tree    the install tree (make install PREFIX=...): every entry of host/release/expected-wega321.csv is taken from it
             (mode, owner, devices and links from the list; a file must have the size and checksum of the list)
   --kernel  the kernel of the disk, /wega (default: PREFIX/wega). Its table md_sizes gives the partitions of the drive 0:
             the file systems are made as large as the kernel will use them, so a kernel with another Z needs its own disk
@@ -37,7 +37,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import wegafs as W  # noqa: E402
 import mkzfs  # noqa: E402
 
-LIST = os.path.join(HERE, 'expected-wega31.csv')
+LIST = os.path.join(HERE, 'expected-wega321.csv')
 BS = W.BSIZE
 # drive types: name (12), cylinders, heads, sectors, precompensation, ramp, z0 z1 n0 x0 n1 x1 (sa.format.c typ[]; MAME151 as
 # measured in sector 0 of the owner's formatted disk)
@@ -189,6 +189,11 @@ class Fs:
         return n
 
 
+def place(p):
+    """the partition of a path of the list, and the path there"""
+    return (0, p[4:]) if p.startswith('/usr/') else (4, p[2:]) if p.startswith('/z/') else (2, p)
+
+
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 
@@ -216,8 +221,7 @@ def main():
     byname, bad = {}, []
     for r in rows:
         p = r['path']
-        k = 0 if p.startswith('/usr/') else 2
-        rel = p[4:] if k == 0 else p
+        k, rel = place(p)
         if r['links'].startswith('='):
             continue
         node = dict(kind=r['type'], mode=int(r['mode'], 8), uid=int(r['uid']), gid=int(r['gid']), kids={})
@@ -240,12 +244,12 @@ def main():
     for r in rows:
         if r['links'].startswith('='):
             p, first_name = r['path'], r['links'][1:]
-            k = 0 if p.startswith('/usr/') else 2
-            if (0 if first_name.startswith('/usr/') else 2) != k:
+            k, rel = place(p)
+            if place(first_name)[0] != k:
                 bad.append('link %s to %s: another file system' % (p, first_name))
                 continue
             if first_name in byname:
-                fs[k].add(p[4:] if k == 0 else p, byname[first_name])
+                fs[k].add(rel, byname[first_name])
     if a.z:
         for d, ds, fl in os.walk(a.z):
             ds.sort()
@@ -273,13 +277,13 @@ def main():
             img[o:o + f.blocks * BS] = open(p, 'rb').read()
     with open(a.out, 'wb') as h:
         h.write(img)
-    check(a.out, rows, parts, first, kernel, fs)
+    check(a.out, rows, parts, first, kernel, fs, a.tree)
     print('%s: drive %s, %d blocks; md0 /usr %d, md1 swap %d, md2 / %d, md3 /tmp %d, md4 /z %d blocks' %
           (a.out, a.drive, cyl * heads * sec, *[parts[k][1] for k in range(5)]))
 
 
-def check(out, rows, parts, first, kernel, fs):
-    """read the image back: every entry of the list with its type, mode, owner, links, device, data"""
+def check(out, rows, parts, first, kernel, fs, tree):
+    """read the image back: every entry of the list with its type, mode, owner, links, device, its data as in the install tree"""
     img = open(out, 'rb').read()
     with tempfile.TemporaryDirectory() as t:
         im = {}
@@ -292,9 +296,9 @@ def check(out, rows, parts, first, kernel, fs):
         nlink = {}
         for r in rows:
             p = r['path']
-            k = 0 if p.startswith('/usr/') else 2
+            k, rel = place(p)
             try:
-                ino = im[k].lookup(p[4:] if k == 0 else p)
+                ino = im[k].lookup(rel)
             except KeyError:
                 bad.append('not on the disk: %s' % p)
                 continue
@@ -304,7 +308,7 @@ def check(out, rows, parts, first, kernel, fs):
             if kind in 'bc' and ino.addr[0] != int(r['major']) << 8 | int(r['minor']):
                 bad.append('%s: device' % p)
             if kind == 'f':
-                want = sha(open(kernel, 'rb').read()) if p == '/wega' else r['sha256']
+                want = sha(open(kernel if p == '/wega' else os.path.join(tree, p.lstrip('/')), 'rb').read())
                 if sha(im[k].read(ino)) != want:
                     bad.append('%s: data' % p)
                 first_name = r['links'][1:] if r['links'].startswith('=') else p

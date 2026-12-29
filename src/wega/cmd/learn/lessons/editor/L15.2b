@@ -1,0 +1,14 @@
+%s/../newpage
+#print
+Erzeugen Sie jetzt ein File, das nur die Zeile
+
+Technische Universitaet Karl-Marx-Stadt
+
+enthaelt und "adresse" heisst. Anschliessend geben Sie "ready" ein.
+#create Ref
+Technische Universitaet Karl-Marx-Stadt
+#user
+#cmp adresse Ref
+#log
+#next
+15.1b 10

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]/as/as/getops.c\t1.2 05/27/83 15:47:17 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/getops.c\t1.4  07/31/84 11:48:43 Copr. 1981 Zilog Inc.";
 
 /*
  * getops - read operands and expressions from the intermediate file and the symbol file
@@ -75,6 +75,9 @@ igetexpr()
 	case 37:
 		l = igetexpr();
 		return (opseg(l));
+	case 0x2D:
+		l = igetexpr();
+		return (opcom(l));
 	}
 }
 
@@ -142,6 +145,9 @@ sgetexpr()
 	case 37:
 		l = sgetexpr();
 		return (opseg(l));
+	case 0x2D:
+		l = sgetexpr();
+		return (opcom(l));
 	}
 }
 

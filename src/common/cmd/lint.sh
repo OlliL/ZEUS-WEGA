@@ -1,9 +1,9 @@
-: "@[$]lint.sh	2.2  05/12/83 15:22:03 - 87wega3.2."
+: "@[$]lint.sh	2.2  05/12/83 15:22:03 - Zilog Inc."
 T=/tmp/lint.$$					#intermediate file
 H=/tmp/hlint$$					#header buffer file
 L=/usr/lib	LL=/usr/lib			#directories
 PATH=/bin:/usr/bin 
-O="-C -Dlint"  X=  P=wega			#default parameters
+O="-C -Dlint"  X=  P=unix			#default parameters
 trap "rm -f $T $H; exit" 0 1 2 3 15		#trap on exit
 for A in $*					#process arguments
 do
@@ -21,7 +21,7 @@ do
 	esac
 done
 case $P in					#select appropriate library
-	wega)	cat $LL/llib-lc.ln >>$T ;;
+	unix)	cat $LL/llib-lc.ln >>$T ;;
 	port)	cat $LL/llib-port.ln >>$T ;;
 esac
 if [ -s $H ]

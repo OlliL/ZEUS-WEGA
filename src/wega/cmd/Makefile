@@ -1,11 +1,19 @@
 # wega/cmd: the commands only of WEGA (increment 178; the others are in ../../common/cmd), in the V7 layout: a command with a
 # single source file is a file here (its rules below), a command with several files has its own subdirectory with its own
-# Makefile (BOOT0, doscopy, pburn, standalone, verify, copydisk, format, fse).
+# Makefile (BOOT0, doscopy, pburn, standalone, verify, copydisk, format, fse, uucp, learn).
 #
 #   make                       build everything
 #   make install PREFIX=dir    install below dir (default /)
 #   make shipped               everything with the shipped cc and scc (-DSHIPPED), as ../../common/cmd
 #   make clean                 remove the objects and the programs
+
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
@@ -19,7 +27,9 @@ CFLAGS = -O
 PREFIX = /
 SLIBC = ../../common/lib/libc/build/seg/slibc.a
 SCRT0 = ../../common/lib/libc/build/seg/scrt0.o
-CRT = ../../common/lib/libc/nonseg/crt
+# the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
+LIBC_SYS = ../../common/lib/libc/build/nonseg/libc.a
+CRT0_SYS = ../../common/lib/libc/build/nonseg/crt0.o
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest ($(RUN):
 # the emulator; empty on WEGA itself); SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build)
 CRT0MODE =
@@ -27,7 +37,7 @@ SHIP =
 
 PROGS = getud putud bcmp bd dump dumpdir restor tar gld dfilter
 
-SUBDIRS=	doscopy BOOT0 pburn standalone verify copydisk format fse
+SUBDIRS=	doscopy BOOT0 pburn standalone verify copydisk format fse uucp learn
 
 all: $(PROGS) subdirs
 
@@ -43,8 +53,10 @@ SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 C
 	LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a \
 	LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a \
 	LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a \
-	SCRT0=/lib/scrt0.o
+	SCRT0=/lib/scrt0.o STERMLIB=/usr/lib/slibtermlib.a LIBC_SYS=/lib/libc.a CRT0_SYS=/lib/crt0.o
 
+# SHIPT, shipinstall: as in ../../common/cmd/Makefile
+SHIPT = all
 shipped:
 	$(MAKE) $(MAKEARGS) $(PROGS) $(SHIPCC) LIBC=/lib/libc.a
 	for d in $(SUBDIRS) ; do \
@@ -52,11 +64,15 @@ shipped:
 		fse) X="CC=scc" ;; \
 		*) X="" ;; \
 		esac ; \
-		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all '$(SHIPCC)' $$X) || exit 1 ; \
+		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPT) '$(SHIPCC)' $$X) || exit 1 ; \
 	done
 
 subdirs:
 	for d in $(SUBDIRS); do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
+
+shipinstall: shipped
+	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install SUBDIRS= PREFIX=$(PREFIX) $(SHIPCC) LIBC=/lib/libc.a
+	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) shipped SHIPT=install PREFIX=$(PREFIX) VDEF=$(VDEF)
 
 install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc $(PREFIX)/usr/bin
@@ -83,84 +99,50 @@ install: $(PROGS)
 
 clean:
 	rm -f bcmp bd dfilter dump dumpdir getud gld putud restor tar
-	rm -f dfilter.o dump.o dumpdir.o gld.o restor.o tar.o crt0-dfilter.o crt0-dfilter.s
+	rm -f bcmp.o bd.o dfilter.o dump.o dumpdir.o getud.o gld.o putud.o restor.o tar.o
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean) ; done
 
 
-# getud, putud, bcmp, bd (and local in remote/, fc in fse/): the name of the scratch file of the original cc is patched in at
-# a fixed offset of the byte-identical build; make shipped ($(SHIP) set) has another layout, there the offset is other data
-# (in bd, getud, putud the statics of malloc: the first malloc looped)
-getud: getud.c
-	$(CC) $(SHIP) -o $@ getud.c
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching getud with scratchfilename used in original cc (contains PID)" ; \
-		dd if=getud of=getud1 bs=1 count=6975 >/dev/null 2>&1 ; \
-		/bin/echo -n '524.o' >>getud1 ; \
-		dd if=getud of=getud2 bs=1 skip=6980 >/dev/null 2>&1 ; \
-		cat getud2 >> getud1 ; \
-		mv getud1 getud ; \
-		rm getud2 ; \
-	fi
+# getud, putud, bcmp, bd: WEGA programs (no System III source), not stripped (ld -X as cc calls it: no section names in the symbol table); bcmp with separate I and D (-i)
+getud.o: getud.c
+	$(CC) $(SHIP) -c $(INC) getud.c
+getud: getud.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -X -e start -o $@ $(CRT0_SYS) getud.o $(LIBC_SYS)
 
-putud: putud.c
-	$(CC) $(SHIP) -o $@ putud.c
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching putud with scratchfilename used in original cc (contains PID)" ; \
-		dd if=putud of=putud1 bs=1 count=6885 >/dev/null 2>&1 ; \
-		/bin/echo -n '330.o' >>putud1 ; \
-		dd if=putud of=putud2 bs=1 skip=6890 >/dev/null 2>&1 ; \
-		cat putud2 >> putud1 ; \
-		mv putud1 putud ; \
-		rm putud2 ; \
-	fi
+putud.o: putud.c
+	$(CC) $(SHIP) -c $(INC) putud.c
+putud: putud.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -X -e start -o $@ $(CRT0_SYS) putud.o $(LIBC_SYS)
 
-# bcmp: a WEGA program (no System III source), separate I and D (-i), not stripped: the name of its object in the symbol table
-# is the scratch file of the original cc, cc.211.o (the PID)
-bcmp: bcmp.c
-	$(CC) -i -O $(SHIP) -o $@ bcmp.c
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching bcmp with scratchfilename used in original cc (contains PID)" ; \
-		dd if=bcmp of=bcmp1 bs=1 count=6965 >/dev/null 2>&1 ; \
-		/bin/echo -n '211.o' >>bcmp1 ; \
-		dd if=bcmp of=bcmp2 bs=1 skip=6970 >/dev/null 2>&1 ; \
-		cat bcmp2 >> bcmp1 ; \
-		mv bcmp1 bcmp ; \
-		rm bcmp2 ; \
-	fi
+bcmp.o: bcmp.c
+	$(CC) -O $(SHIP) -c $(INC) bcmp.c
+bcmp: bcmp.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -X -i -e start -o $@ $(CRT0_SYS) bcmp.o $(LIBC_SYS)
 
-# bd: a WEGA program (no System III source), not stripped: the name of its object in the symbol table is the scratch file of
-# the original cc, cc.818.o (the PID)
-bd: bd.c
-	$(CC) -O $(SHIP) -o $@ bd.c
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching bd with scratchfilename used in original cc (contains PID)" ; \
-		dd if=bd of=bd1 bs=1 count=6539 >/dev/null 2>&1 ; \
-		/bin/echo -n '818.o' >>bd1 ; \
-		dd if=bd of=bd2 bs=1 skip=6544 >/dev/null 2>&1 ; \
-		cat bd2 >> bd1 ; \
-		mv bd1 bd ; \
-		rm bd2 ; \
-	fi
+bd.o: bd.c
+	$(CC) -O $(SHIP) -c $(INC) bd.c
+bd: bd.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -X -e start -o $@ $(CRT0_SYS) bd.o $(LIBC_SYS)
 
 dump.o: dump.c
-	$(CC) $(CFLAGS) -c dump.c
-dump: dump.o
-	$(LD) -e start -o $@ /lib/crt0.o dump.o -lc
+	$(CC) $(CFLAGS) -c $(INC) dump.c
+dump: dump.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dump.o $(LIBC_SYS)
 
 dumpdir.o: dumpdir.c
-	$(CC) $(CFLAGS) -c $@ dumpdir.c
-dumpdir: dumpdir.o
-	$(LD) -e start -o $@ /lib/crt0.o dumpdir.o -lc
+	$(CC) $(CFLAGS) -c $(INC) $@ dumpdir.c
+dumpdir: dumpdir.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dumpdir.o $(LIBC_SYS)
 
 restor.o: restor.c
-	$(CC) $(CFLAGS) -c $@ restor.c
-restor: restor.o
-	$(LD) -e start -o $@ /lib/crt0.o restor.o -lc
+	$(CC) $(CFLAGS) -c $(INC) $@ restor.c
+restor: restor.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) restor.o $(LIBC_SYS)
 
 tar.o: tar.c
-	$(CC) $(CFLAGS) -c $@ tar.c
-tar: tar.o
-	$(LD) -e start -o $@ /lib/crt0.o tar.o -lc
+	$(CC) $(CFLAGS) -c $(INC) $@ tar.c
+tar: tar.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) tar.o $(LIBC_SYS)
 
 # gld: /bin/gld (segmented), the loader of the segmented programs, "wega 6/22/88 09:30 gld.c V1.0 (C) ZFT-KEAW" (its
 # identification string; no SCCS stamp, no crt0 stamp). WEGA's own development; the source is the lld of the Akademie
@@ -172,35 +154,16 @@ gld: gld.o $(SCRT0) $(SLIBC)
 	$(SLD) -z -e start -o $@ $(SCRT0) gld.o $(SLIBC)
 
 gld.o: gld.c
-	$(SCC) $(SHIP) -c gld.c
+	$(SCC) $(SHIP) -c $(INC) gld.c
 
 
 # dfilter: no source in WEGA 3.1 (the printer filter of dfilter.1): written from the binary, the names from its symbol
-# table (not stripped); the shipped cc without -O, linked as cc -o links (ld -X: no section names of PLZ/ASM) with an
-# older /lib/crt0.o (crt0.list: old; as dfilter.t/crt0.o, the name in the symbol table); the PID of the scratch file
-# of the original cc (cc.1315.o) and the stamp of malloc.c of its libc.a ("WEGA2 187") are patched in, not in make shipped
-dfilter: crt0-dfilter.o dfilter.c
-	if [ -d dfilter.t ] ; then : ; else mkdir dfilter.t ; fi ; cp crt0-dfilter.o dfilter.t/crt0.o
-	$(CC) $(SHIP) -TFdfilter.t/crt0.o -o $@ dfilter.c
-	rm -rf dfilter.t
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching dfilter with scratchfilename used in original cc (contains PID) and the stamp of malloc.c" ; \
-		dd if=dfilter of=dfilter1 bs=1 count=6952 >/dev/null 2>&1 ; \
-		/bin/echo -n 'WEGA2 187' >>dfilter1 ; \
-		dd if=dfilter of=dfilter2 bs=1 skip=6961 count=44 >/dev/null 2>&1 ; \
-		cat dfilter2 >> dfilter1 ; \
-		/bin/echo -n '1315.' >>dfilter1 ; \
-		dd if=dfilter of=dfilter2 bs=1 skip=7010 >/dev/null 2>&1 ; \
-		cat dfilter2 >> dfilter1 ; \
-		mv dfilter1 dfilter ; \
-		rm dfilter2 ; \
-	fi
-crt0-dfilter.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh dfilter > $@
+# table (not stripped); without -O
+dfilter.o: dfilter.c
+	$(CC) $(SHIP) -c $(INC) dfilter.c
+dfilter: dfilter.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -X -e start -o $@ $(CRT0_SYS) dfilter.o $(LIBC_SYS)
 
-crt0-dfilter.o: crt0-dfilter.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-dfilter.s; fi
-
-/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
+/lib/libc.a /lib/crt0.o /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
 
 .PHONY: all shipped subdirs clean install

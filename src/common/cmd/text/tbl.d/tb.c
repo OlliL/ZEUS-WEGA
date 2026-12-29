@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tb.c\t2.3 11/18/83 14:55:07 - 87wega3.2 ";
+static char sccsid[] = "@[$]tb.c\t2.3 11/18/83 14:55:07 - Zilog Inc ";
  /* tb.c: check which entries exist, also storage allocation */
 # include "t..c"
 checkuse()

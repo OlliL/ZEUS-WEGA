@@ -36,7 +36,7 @@ EXTERNAL
   snot0 PROCEDURE (PSPEC) RETURNS (BYTE)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]ClearReg.p%T1.1 11/05/81 12:06:21 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]ClearReg.p%T1.1 11/05/81 12:06:21 - Zilog, Inc.%00'
 
 GLOBAL
 

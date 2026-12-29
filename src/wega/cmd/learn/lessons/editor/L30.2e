@@ -1,0 +1,33 @@
+%s/../newpage
+#print
+Editieren Sie jetzt das File 'staedte' und ersetzen Sie das 'w'
+in der letzten Zeile durch ein 'u'. Schreiben Sie das korrigierte
+File zurueck und geben Sie 'ready' ein.
+#create Ref
+Berlin
+Dresden
+Leipzig
+Magdeburg
+Rostock
+Schwerin
+Gera
+Suhl
+Karl-Marx-Stadt
+Neubrandenburg
+#create staedte
+Berlin
+Dresden
+Leipzig
+Magdeburg
+Rostock
+Schwerin
+Gera
+Suhl
+Karl-Marx-Stadt
+Newbrandenburg
+#user
+#cmp staedte Ref
+#log
+#next
+30.2f 5
+31.1a 10

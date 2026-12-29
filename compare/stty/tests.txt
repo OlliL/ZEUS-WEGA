@@ -31,7 +31,7 @@ step: stty -a
 step: stty -g
 
 == speeds
-# each one set and printed; 50, 1800, extb (System III) are no WEGA speeds
+# each one set and printed; 50, 1800, extb (System III) are no WEGA speeds; exta is 016 (19200), 017 in WEGA 3.1
 -- case
 step: stty sane
 step: stty 0

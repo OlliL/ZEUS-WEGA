@@ -10,8 +10,10 @@ import casefile  # noqa: E402
 NAME = 'paste'
 ORIG = 'usr/bin/paste'
 PROG = 'paste'
+INSTALLED = True	# the steps through sh -c must find the candidate
 CANDIDATES = {'wega': 'src/common/cmd/paste'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit: the status is what main leaves in r2
 

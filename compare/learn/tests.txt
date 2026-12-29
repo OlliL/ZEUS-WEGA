@@ -1,0 +1,1036 @@
+# The cases of the corpus of learn (compare/learn/corpus.py); the format: host/recon/casefile.py. \043 is #. Each case has a course "sub" of its own.
+
+== course
+# a course from the beginning to the end
+
+cp one two
+ready
+answer 4
+yes
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- case
+host: mkdir play
+step: learn -. sub
+stdin: t.in
+step: ls play sub
+
+== answers
+# right and wrong answers, again, no, bye
+
+cp one three
+ready
+y
+cp one two
+ready
+answer 5
+maybe
+n
+ready
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- case
+host: mkdir play
+step: learn -. sub
+stdin: t.in
+step: ls play sub
+
+== match
+# #copyin, #match, #bad with what the user types
+answer 4
+ready
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/Lz2a
+\043next
+2a 10
+-- case
+host: mkdir play
+step: learn -. sub z2a
+stdin: t.in
+step: ls play sub
+
+== lesson
+# a lesson by its number; where, cd, learn, again; bye
+x
+where
+cd /
+learn
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/Lz3a
+\043next
+3a 10
+-- case
+host: mkdir play
+step: learn -. sub z3a
+stdin: t.in
+step: ls play sub
+
+== nolesson
+# a lesson that is not there, a name that is too long
+x
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- case
+host: mkdir play
+step: learn -. sub 9z
+stdin: t.in
+step: learn -. sub
+stdin: t.in
+step: learn -. none
+stdin: t.in
+step: learn -none sub
+stdin: t.in
+step: ls play sub
+
+== ask
+# the question for the subject; Linfo, Xinfo
+
+sub
+3a
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- Linfo
+sub: a small course
+-- Xinfo
+more about the courses
+-- case
+host: mkdir play
+step: learn -.
+stdin: t.in
+step: ls play sub
+
+== ask-info
+# the question for the subject, answered by return at once
+
+sub
+
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- Linfo
+sub: a small course
+-- Xinfo
+more about the courses
+-- case
+host: mkdir play
+step: learn -.
+stdin: t.in
+step: ls play sub
+
+== ok
+# the answer ok (new in ZEUS) in a lesson that looks at it
+ok
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/L4a
+\043print
+Type ok.
+\043copyin
+\043user
+\043uncopyin
+\043match ok
+\043next
+-- sub/Lz4a
+\043next
+4a 10
+-- case
+host: mkdir play
+step: learn -. sub z4a
+stdin: t.in
+step: ls play sub
+
+== nocleanup
+# #nocleanup and #cleanup: the files of a lesson stay for the next
+ls
+ready
+ls
+ready
+ls
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/L5a
+\043print
+Five.
+\043nocleanup
+\043create keep
+kept
+\043user
+\043succeed
+\043next
+5b 10
+-- sub/L5b
+\043print
+Five b.
+\043user
+\043cleanup
+\043succeed
+\043next
+5c 10
+-- sub/L5c
+\043print
+Five c.
+\043user
+\043succeed
+\043next
+-- sub/Lz5a
+\043next
+5a 10
+-- case
+host: mkdir play
+step: learn -. sub z5a
+stdin: t.in
+step: ls play sub
+
+== once-mv
+# #once, #mv
+echo hello
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/L6a
+\043print
+Six.
+\043once echo once
+\043create want
+hello
+\043user
+\043mv want
+\043succeed
+\043next
+-- sub/Lz6a
+\043next
+6a 10
+-- case
+host: mkdir play
+step: learn -. sub z6a
+stdin: t.in
+step: ls play sub
+
+== init
+# a course with a program Init that fails, one that does not
+
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/Init
+echo init $1
+exit 1
+-- case
+host: mkdir play; chmod 755 sub/Init
+step: learn -. sub
+stdin: t.in
+step: ls play sub
+
+== alternatives
+# src selunit: several lessons to go on with: the one nearest to the speed, back to the last choice when nothing is left; done; speed as an argument
+-- sub/L0
+\043next
+1a 1
+1b 5
+1c 9
+-- sub/L1a
+\043print
+Eins a.
+\043user
+\043succeed
+\043next
+1b 5
+-- sub/L1b
+\043print
+Eins b.
+\043user
+\043fail
+Falsch.
+\043next
+1a 1
+-- sub/L1c
+\043print
+Eins c.
+\043user
+\043succeed
+\043next
+1c 9
+-- t.in
+true
+ready
+false
+ready
+n
+true
+ready
+y
+true
+ready
+bye
+bye
+bye
+-- case
+machine: pids
+machine: time 605545021
+host: mkdir play
+step: learn -. sub 0 5
+stdin: t.in
+step: learn -. sub 0 9
+stdin: t.in
+step: learn -. sub 0
+stdin: t.in
+
+== pipe
+# src makpipe: the commands of the script between #pipe and #unpipe go to one shell; %s the directory of the course; #print FILE
+-- sub/L0
+\043next
+1a 1
+-- sub/text
+der Text der Datei
+-- sub/L1a
+\043print %s/text
+\043pipe
+a=wert
+echo $a
+cd ..
+\043unpipe
+\043where
+\043chdir
+\043learn
+\043user
+\043succeed
+gut
+\043next
+-- t.in
+ready
+bye
+bye
+-- case
+machine: pids
+machine: time 605545021
+host: mkdir play
+step: learn -. sub 0
+stdin: t.in
+
+== tee
+# src maktee: what a command prints also goes to the file .ocopy, by the program tee of the directory of learn; without the program
+-- L0
+\043next
+1a 1
+-- L1a
+\043print
+Schreibe hallo.
+\043copyout
+\043user
+\043uncopyout
+\043pipe
+cat .ocopy
+\043unpipe
+\043succeed
+gut
+\043next
+-- t.in
+echo hallo
+ready
+bye
+bye
+-- case
+system: zeus
+machine: pids
+machine: time 605545021
+host: mkdir -p sub play $Z8K_OVERLAY/usr/lib/learn/kurs $Z8K_OVERLAY/usr/lib/learn/play; cp L0 L1a sub; cp L0 L1a $Z8K_OVERLAY/usr/lib/learn/kurs
+step: learn -/usr/lib/learn kurs 0
+stdin: t.in
+step: learn -. sub 0
+stdin: t.in
+
+== tee-wega
+# as tee, with the directory of learn of WEGA: what a command prints also goes to the file .ocopy, by the program tee of the directory of learn; without the program
+-- L0
+\043next
+1a 1
+-- L1a
+\043print
+Schreibe hallo.
+\043copyout
+\043user
+\043uncopyout
+\043pipe
+cat .ocopy
+\043unpipe
+\043succeed
+gut
+\043next
+-- t.in
+echo hallo
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+host: mkdir -p sub play $Z8K_OVERLAY/z/learn/kurs $Z8K_OVERLAY/z/learn/play; cp L0 L1a sub; cp L0 L1a $Z8K_OVERLAY/z/learn/kurs
+step: learn -/z/learn kurs 0
+stdin: t.in
+step: learn -. sub 0
+stdin: t.in
+
+== mv-log
+# src fcopy, copy: #mv keeps a file of the user in the directory of the course, #log with a name and without, #match after a match, #next of a script
+-- sub/L0
+\043next
+1a 1
+-- sub/L1a
+\043print
+Mache die Datei neu.
+\043copyin
+\043user
+\043uncopyin
+\043match echo eins
+erste Antwort
+\043match echo eins
+nie
+\043mv neu
+\043pipe
+cat neu
+\043unpipe
+\043log
+\043log ../../eigenes
+\043next
+-- sub/L1a.neu
+aus dem Kurs
+-- t.in
+echo x > neu
+echo eins
+ready
+bye
+bye
+-- case
+machine: pids
+machine: time 605545021
+host: mkdir play log
+step: learn -. sub 0
+stdin: t.in
+
+== no-play
+# src selsub, start: no directory play; no lesson; a lesson without #next; many files in the directory of the user
+-- sub/L0
+\043next
+1a 1
+-- sub/L1a
+\043print
+nur dies
+\043create a1
+x
+\043user
+i=0; while test $i -lt 70; do : > g$i; i=`expr $i + 1`; done
+\043succeed
+\043next
+1b 1
+-- sub/L1b
+\043user
+\043succeed
+\043next
+9z 1
+-- t.in
+ready
+ready
+bye
+bye
+-- case
+machine: pids
+machine: time 605545021
+step: learn -. sub 0
+expect: exit 1
+host: mkdir play
+step: learn -. sub 0
+stdin: t.in
+
+== interrupt
+# src intrpt, stop, hangup: the interrupt key in a command, in a long text and at the prompt: no goes on, y ends it; the line is lost.
+# The key comes when the command runs: cat has written the file and reads the terminal
+-- sub/L0
+\043next
+1a 1
+-- sub/L1a
+\043create f
+laeuft
+\043print
+Ein Text.
+\043user
+\043succeed
+gut
+\043next
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+host: mkdir play
+step: sh
+env: HOME=.
+env: PATH=/bin:/usr/bin:/z/bin
+expect: output contains 'Leaving learn.'
+operator: at '# ' type 'learn -. sub 0\n'
+operator: at '$ ' type 'cat -u f -\n'
+operator: at 'laeuft' type '\177'
+operator: at '$ ' type '\177'
+operator: at '?' type 'y\n'
+operator: at '$ ' type '\177'
+operator: at '?' type 'n\n'
+operator: at '# ' type 'exit\n'
+
+== wega-courses
+# the courses installed on WEGA (the case copies the one it takes: learn works in play below them): the list, the information, a name that is none; then the first lesson of files
+-- t.in
+
+files
+
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play files; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/files/* files'
+step: learn -.
+stdin: t.in
+step: rm -rf files newpage lcount tee Linfo Xinfo
+
+== wega-editor
+# the German course editor: the first lesson, wrong, then right
+-- t.in
+ready
+yes
+mv Berlin Leipzig
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play editor; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/editor/* editor'
+step: learn -. editor 0
+stdin: t.in
+step: rm -rf editor newpage lcount tee Linfo Xinfo
+
+== wega-C
+# the German course C: the first question, then the first program with cc
+-- hello.c
+main()
+{
+	printf("hello\n");
+}
+-- t.in
+no
+cp ../../hello.c .
+cc hello.c
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play C; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/C/* C'
+step: learn -. C 0
+stdin: t.in
+env: PATH=:/bin:/usr/bin
+expect: output contains '--Lesson 1.1a done.'
+step: rm -rf C newpage lcount tee Linfo Xinfo
+
+== wega-C-object
+# a lesson of the course C that hands out an object file (getline.o: on ZEUS the linker cannot read it, issue #681)
+-- odd.c
+\043include <stdio.h>
+main()
+{
+	char line[500];
+	int n;
+	while ((n = getline(line, 500)) > 0)
+		if (n % 2 == 1)
+			printf("%s", line);
+}
+-- t.in
+cp ../../odd.c .
+cc odd.c getline.o
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play C; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/C/* C'
+step: learn -. C 14.2b
+stdin: t.in
+env: PATH=:/bin:/usr/bin
+expect: output contains '--Lesson 15.1a done.'
+step: rm -rf C newpage lcount tee Linfo Xinfo
+
+== wega-morefiles
+# the German course morefiles: ls -l
+-- t.in
+ls -l
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play morefiles; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/morefiles/* morefiles'
+step: learn -. morefiles 0
+stdin: t.in
+step: rm -rf morefiles newpage lcount tee Linfo Xinfo
+
+== wega-ftuser
+# the English course for first-time users (/z/learn in its lessons)
+-- t.in
+ok
+date
+ok
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play ftuser; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/ftuser/* ftuser'
+step: learn -. ftuser 0
+stdin: t.in
+step: rm -rf ftuser newpage lcount tee Linfo Xinfo
+
+== wega-macros
+# the English course macros
+-- t.in
+cp Ref decl
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play macros; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/macros/* macros'
+step: learn -. macros 0
+stdin: t.in
+step: rm -rf macros newpage lcount tee Linfo Xinfo
+
+== wega-eqn
+# the English course eqn: neqn and nroff of WEGA
+-- t.in
+yes
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play eqn; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/eqn/* eqn'
+step: learn -. eqn 0
+stdin: t.in
+step: rm -rf eqn newpage lcount tee Linfo Xinfo

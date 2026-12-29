@@ -13,7 +13,7 @@ EXTERNAL
   regspo WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Desc.Const.p%T1.1 11/05/81 12:08:34 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Desc.Const.p%T1.1 11/05/81 12:08:34 - Zilog, Inc.%00'
   dtos DESC := [1 3 0 ...]  ! the value on top of the stack: @SP !
 
 GLOBAL

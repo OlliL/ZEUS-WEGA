@@ -70,6 +70,7 @@ char **stk;
 	int in;
 	register PINT *adx;
 	register char *p1, *p2;
+	char *spare[2];		/* unused, as in libPW: the frame of ZEUS 3.21 (host/SYMPTOMS.md, S-FRAME-SIZE) */
 
 	for(in=0;in<NBRA;in++) {
 		__braslist[in] = 0;

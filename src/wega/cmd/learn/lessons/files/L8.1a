@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+Mitunter besteht die Forderung nach der Auswahl aus einem
+begrenzten Zeichenintervall. Das wird durch einen Ausdruck
+der Form
+   [a-d]
+moeglich, der fuer a, b, c oder d gilt (als Beispiel).
+Fuer das Muster
+   ab[c-f]
+sind dann die Filenamen
+   abc, abd, abe, abf
+zutreffend.
+
+Versuchen Sie das Kommando
+   ls a[0-9]
+und stellen Sie fest, fuer wieviele Files das Muster gilt.
+Geben Sie die gefundene Anzahl in der Form 'answer N' ein.
+#create a0
+#create a1
+#create a5
+#create ax
+#copyin
+#user
+#uncopyin
+#match 3
+#log
+#next
+9.1a 10
+9.2a 4

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]cut.c\t2.1  07/28/82 13:53:39 - 87wega3.2";
+static char sccsid[] = "@[$]cut.c\t2.1  07/28/82 13:53:39 - Zilog Inc";
 #
 /* cut : cut and paste columns of a table (projection of a relation)  (GWRL) */
 /* Release 1.5; handles single backspaces as produced by nroff    */

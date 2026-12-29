@@ -5,7 +5,7 @@
 #include	<stdio.h>
 #include	<ctype.h>
 
-static char sccsid[] = "@[$]cmp.c\t2.1  11/18/83 12:54:32 - 87wega3.2";
+static char sccsid[] = "@[$]cmp.c\t2.1  11/18/83 12:54:32 - Zilog Inc";
 
 FILE	*file1,*file2;
 

@@ -1,0 +1,41 @@
+%s/../newpage
+#print
+Ich hoffe, Sie haben die Wirkung Ihrer substitute-Kommandos
+ueberprueft, indem Sie vor und nach der Veraenderung ein
+p-Kommando eingegeben haben. Da diese Kombination haeufig
+verwendet wird, ist es moeglich, das 'p' auf der gleichen Zeile
+wie das 's'-Kommando einzugeben.
+Das Kommando
+   s/ab/cd/p
+ersetzt folglich in der aktuellen Zeile 'ab' durch 'cd'
+und gibt danach die veraenderte Zeile aus.
+Ihr Verzeichnis enthaelt ein File 'baum'. In der vierten Zeile steht
+Buhce
+statt
+Buche
+Korrigieren Sie diesen Fehler und schreiben Sie dann das File zurueck.
+Anschliessend geben Sie 'ready' ein.
+#create Ref
+Pappel
+Eiche
+Palme
+Buche
+Birke
+Rosskastanie
+Gummibaum
+Apfelbaum
+#create baum
+Pappel
+Eiche
+Palme
+Buhce
+Birke
+Rosskastanie
+Gummibaum
+Apfelbaum
+#user
+#cmp Ref baum
+#log
+#next
+32.1a 10
+31.2b 5

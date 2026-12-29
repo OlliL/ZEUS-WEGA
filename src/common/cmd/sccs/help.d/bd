@@ -1,4 +1,4 @@
-* @[$]bd	2.1  11/26/82 23:07:07 - 87wega3.2.
+* @[$]bd	2.1  11/26/82 23:07:07 - Zilog Inc.
 *
 *	Messages for bdiff.
 *
@@ -25,7 +25,9 @@ Only numeric characters may appear in this argument.
 "cannot execute ..."
 The named program could not be executed by bdiff.
 It may be unexecutable, or it may have been removed.
+Contact SCCS support personnel for further assistance.
 -6
 "... failed"
 The named program terminated with an error.
 It may have discovered an error condition or may have been interrupted.
+Contact SCCS support personnel for further assistance.

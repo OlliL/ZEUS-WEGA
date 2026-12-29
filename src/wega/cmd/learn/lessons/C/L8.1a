@@ -1,0 +1,44 @@
+#print
+
+
+
+
+					
+					
+					
+Lektion 8.1a				
+In der C-Sprache gibt es den		
+bedingten Ausdruck '?'.			
+Er bietet beispielsweise eine		
+alternative Moeglichkeit zu
+if-Anweisungen.
+Wie wuerde die Anweisung
+	
+	if (a>b)
+	    z = a;
+	else
+	    z = b;
+die das Maximum von a und b
+ermittelt, mit dem Operator
+'?' ausgedrueckt, aussehen?
+Antworten Sie mit
+'answer Kommando'. Es ist
+nur ein Kommando.
+#copyin
+					
+					
+
+#user
+					
+
+#uncopyin
+					
+
+#match z = (a>b) ? a:b;
+					
+
+#log
+					
+
+#next
+8.2a 10					

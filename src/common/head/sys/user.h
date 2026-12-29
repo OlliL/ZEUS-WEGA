@@ -1,14 +1,16 @@
-/* user.h */
+/* @[$]user.h	4.6  06/11/84 12:31:38 - Zilog Inc */
 
 /*
  * The user structure. One allocated per process. Contains all per process data
  * that doesn't need to be referenced while the process is swapped. The user 
- * block is USIZE*256 bytes long; resides at virtual kernel loc 0xFC00; contains
+ * block is USIZE*256 bytes long; resides at virtual kernel loc 0xF400 contains
  * the system stack per user; is cross referenced with the proc structure for 
  * the same process.
  */
 
 # define EXCLOSE	01
+
+# define USWARN		02	/* user stack warning, in u_trace by backup()*/
 
 struct	user
 {
@@ -107,10 +109,13 @@ struct	user
 	    int		uf_creg[32];
 	} 		u_fpstate;
 	int		u_stakseg;
+	int		u_trace;	/* TBIT: trace trap pending--segvio()*/
+					/* USWARN: user stack warn--backup()*/
 	int		u_stack[1]; 	/* kernel stack per user
 				 	 * extends from u + USIZE*256
 					 * backward not to reach here
 					 */
+	struct file 	*u_lastfp;
 };
 
 extern struct user 	u;
@@ -155,6 +160,7 @@ extern struct user 	u;
 # define EDEADLOCK	35
 # define ENOSEG		36
 # define ENOPROF	37
+# define ETSN2BIG	38	/* text segment number > 0x3e		*/
 
 # define DGEN		0	/* General device-dependent error	*/
 # define DNUNIT		1	/* No such unit				*/

@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Eine sehr nuetzliche Konstruktion ist ".*", was fuer "beliebig
+viele beliebige Zeichen" (denken Sie an die Bedeutung von '.')
+steht. Zum Beispiel wuerden durch das Kommando
+  s/a.*b/.../
+folgende Zeichenketten veraendert:
+  axyzb,  aaaaaab,   a1234b,  abbbb       (aber auch "ab" !)
+da nach einer Zeichenkette gesucht wird, die mit 'a' beginnt und
+mit 'b' endet, wobei zwischen 'a' und 'b' beliebig viele beliebige
+Zeichen stehen koennen. Oder Sie koennten z. B. mit dem Kommando
+  s/stop.*/stop/
+alles loeschen, was in der aktuellen Zeile nach dem Wort "stop"
+steht. Ihr Verzeichnis enthaelt ein File "satz". Loeschen Sie alles,
+was in der zweiten Zeile nach dem Wort "letzte" steht.
+#create Ref
+Diese File enthaelt einen Satz, in dem dieses Wort
+das letzte
+#create satz
+Diese File enthaelt einen Satz, in dem dieses Wort
+das letzte Wort ist, das stehenbleiben soll.
+#user
+#cmp satz Ref
+#next
+36.1a 10

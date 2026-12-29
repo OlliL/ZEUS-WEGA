@@ -1,0 +1,12 @@
+%s/../newpage
+#print
+Wird der normale Kommandointerpreter ('shell' genannt) durch
+    q
+beendet? Geben Sie "yes" oder "no" ein.
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+5.1a 10

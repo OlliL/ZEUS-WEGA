@@ -1,0 +1,15 @@
+%s/../newpage
+#print
+Die Kommandos 'ls' und 'rm' werden oefters zusammen be-
+nutzt, um zuerst den Namen eines Files zu finden und
+dieses dann zu loeschen.
+Dieses Verzeichnis enthaelt ein File, dessen Name
+mit 'g' beginnt.
+Finden Sie dieses File und loeschen Sie es. Dann geben
+Sie bitte 'ready' ein.
+#create george
+#user
+test ! -r george
+#log
+#next
+10.3c 2

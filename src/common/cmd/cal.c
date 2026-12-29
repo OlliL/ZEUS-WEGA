@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]cal.c\t1.1  07/23/82 22:14:38 - 87wega3.2";
+static char sccsid[] = "@[$]cal.c\t1.1  07/23/82 22:14:38 - Zilog Inc";
 char	dayw[] = {
 	" S  M Tu  W Th  F  S"
 };

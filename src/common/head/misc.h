@@ -1,5 +1,4 @@
-/* misc.h */
-
+/* @[$]misc.h	1.1  07/23/82 17:36:06 - Zilog Inc */
 /*
  * structure to access an
  * integer in bytes

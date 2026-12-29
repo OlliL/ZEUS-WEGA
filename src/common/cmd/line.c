@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]line.c\t2.1 07/24/82 01:06:23 - 87wega3.2";
+static char sccsid[] = "@[$]line.c\t2.1 07/24/82 01:06:23 - Zilog Inc";
 /*
 	This program reads a single line from the standard input
 	and writes it on the standard output. It is probably most useful

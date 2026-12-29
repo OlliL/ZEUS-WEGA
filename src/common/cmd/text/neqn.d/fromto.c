@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]fromto.c\t1.1  07/23/82 20:55:24 - 87wega3.2";
+static char sccsid[] = "@[$]fromto.c\t1.1  07/23/82 20:55:24 - Zilog Inc";
 # include "e.h"
 
 fromto(p1, p2, p3) int p1, p2, p3; {

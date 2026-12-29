@@ -1,0 +1,17 @@
+%s/../newpage
+#print
+Sie muessen sich immer genau ueberlegen, was der Computer gerade
+von Ihnen erwartet:
+Shell-Kommandos, Editor-Kommandos oder Eingabetext nach einem
+'append'-Kommando.
+Nehmen wir an, Sie fuegen im Eingabemodus gerade Text ein -
+was muessen Sie eingeben, um in den Kommandomodus des Editors
+zurueckzukehren? Geben Sie "answer X" ein, wobei Sie X durch
+das ersetzen, was Sie zur Loesung der Aufgabe eingeben muessten.
+#copyin
+#user
+#uncopyin
+#match .
+#log
+#next
+17.2b 5

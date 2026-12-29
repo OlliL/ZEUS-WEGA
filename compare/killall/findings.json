@@ -1,0 +1,19 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "sccvw (sccvz gives the same)",
+ "binary": "/etc/killall (ZEUS 3.21)",
+ "libc": "the slibc of the system",
+ "functions": {
+  "main": {
+   "file": "killall.c",
+   "orig": "0x0056",
+   "size_orig": 668,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The two sleep(1) around the read and the size kept in a variable are of Zilog; nl_value of _Nproc is not checked (issue #647).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  }
+ }
+}

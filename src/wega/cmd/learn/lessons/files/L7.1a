@@ -1,0 +1,45 @@
+%s/../newpage
+#print
+Manchmal ist das Zeichen '?' jedoch noch zu flexibel,
+Wenn Sie z.B. an der entsprechenden Stelle nur einige
+Zeichen auswaehlen moechten.
+Angenommen, Sie wollen das Kommando
+   ls memo.ab memo.ac
+abkuerzen, ohne jedoch die Namen 'memo.ad', 'memo.ae'
+usw. mit auszuwaehlen. Sie koennen im Filenamenmuster
+anstelle eines einzelnen Zeichens in der Klammerung
+[....] den gewuenschten Zeichenvorrat angeben
+(einzelne Buchstaben bzw. Intervalle). Z. B. gilt
+   [bc]
+fuer b oder c (an dieser Stelle), aber nicht fuer andere
+Buchstaben. Die Abkuerzung fuer 'ls memo.ab memo.ac'
+lautet dann:
+   ls memo.a[bc]
+Sie koennen zwischen '[' und ']' die erforderliche
+Anzahl von Zeichen angeben.
+
+Geben Sie das ls-Kommando ein, das die Files
+   a1cat
+   a2cat
+   a3cat
+auswaehlt, aber keine anderen Files.
+Dann geben Sie bitte 'ready' ein.
+#create a1bat
+#create a1cat
+#create a2cat
+#create a3cat
+#create a4cat
+#create acat
+#copyin
+#user
+#uncopyin
+#match ls a[123]cat
+#match ls a[1-3]cat
+#match ls a1cat a2cat a3cat
+sie sollten eigentlich  a[123]cat eingeben. stellen sie
+sich vor, sie sollen das kommando mit zehn filenamen
+eingeben!
+#log
+#next
+8.1a 10
+8.2a 5

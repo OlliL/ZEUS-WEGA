@@ -16,7 +16,7 @@ EXTERNAL
   closelu PROCEDURE (BYTE)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]CloseFiles.p%T1.1 11/05/81 11:39:52 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]CloseFiles.p%T1.1 11/05/81 11:39:52 - Zilog, Inc.%00'
   errfile ARRAY [* BYTE] := '(ErrorMessageFile) '
 
 GLOBAL

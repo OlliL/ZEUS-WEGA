@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Sie koennen sich mit dem ls-Kommando auch ueber mehrere
+Files gleichzeitig informieren. Bezueglich des vorher-
+gehenden Beispiels koennten Sie
+   ls arthur alan
+eingeben, um Informationen ueber die beiden Files zu
+erhalten.
+
+Welches der beiden Files 'bruce' und  'ben' existiert in
+Ihrem Verzeichnis? Geben Sie 'answer NAME' ein, wobei
+'NAME' der gefundene Filename ist.
+#create bruce
+Das ist das File bruce
+#copyin
+#user
+#uncopyin
+#match bruce
+#log
+#next
+4.3c 2

@@ -1,0 +1,250 @@
+# The cases of the corpus of crash (compare/crash/corpus.py); the format: host/recon/casefile.py. The input (t.in) is the commands, the
+# dump d and its name list n are made by mkdump.py. src = src/zeus/cmd/crash, man = /usr/man/manM/crash.M of ZEUS.
+
+== help
+# man: ? the list of the commands; echo; an unknown command
+?
+echo one two  three
+e
+foo bar
+q
+
+== stat-var
+# man: stat, var
+stat
+var x y
+v
+quit
+
+== proc
+# man: proc, proc -, proc -r, a list of slots; the slot behind the last is let through (issue #670)
+proc
+proc -
+proc -r
+p 1 3
+p - 2 4
+p -r 1 2
+p 7
+q
+
+== proc-behind
+# src (prproc): the table has 6 slots, slot 6 is shown (issue #670)
+proc 6
+q
+
+== inode-behind
+# src (prinode): the table has 6 slots, slot 6 is shown (issue #670)
+inode 6
+q
+
+== user
+# man: u, stack; a zombie (its p_addr is still the exit status), a process that is swapped out, a slot out of range
+u
+u 1
+user 4
+u_area 9
+stack 1
+kernel
+s 4
+k 9
+q
+
+== file
+# man: file; the flag of FNDELAY is shown as pipe (issue #673)
+file
+f 1 3
+f 4
+q
+
+== file-named
+# man: file, slots without the flag FNDELAY
+file 0 1 3 9
+q
+
+== inode
+# man: inode, inode -, a list; the locks of an inode; a fifo
+inode
+inode -
+i 1 5
+i - 1
+i 77
+q
+
+== mount-text
+# man: mount, text
+mount
+m 0 1 2
+text
+x 0 2 3
+q
+
+== tty
+# man: tty, tty -
+tty
+tty -
+tty 1
+tty - 0 1
+tty 2
+q
+
+== buf
+# src (prbufhdr): a buffer that is written later is shown as write, any other not (issue #676)
+buf
+q
+
+== buf-slots
+# man: buf, a list of buffers
+bufhdr 0 1 3
+buf 4 99
+q
+
+== buffer
+# man: buffer, every format
+buffer 0
+buffer dec 0
+buffer octal 0
+b char 3
+b byte 3
+b hexbyte 3
+b dir 2
+b inode 1
+b 9
+b nothing 1
+b d
+q
+
+== buffer-write
+# man: buffer write
+buffer write 3 0
+q
+-- case
+step: crash d n
+stdin: t.in
+host: cksum buf.0 buf.3
+
+== tables
+# man: map, hbuf, flock
+map _coremap _swapmap coremap none
+hbuf
+hb 1 2 3
+flock
+ll 0 1 2
+q
+
+== callout
+# src (prcallout): a function whose name has no _ in front loses its first letter (issue #673)
+callout
+q
+
+== names
+# man: nm, ts, ds
+nm proc nounder u undef crash.o none Nproc _averyveryvelongbbbbname
+ts 01000000 01000101 01000204 01000450
+ds 02001010 02001000 02000000
+q
+
+== names-tail
+# src (search): the end of a long name is taken for a symbol (issue #669)
+ts 7f000000
+nm ffer _long_name_buffer
+q
+
+== od
+# man: hd, every format; an address and a name
+hd proc
+od 02001000 10
+od 02001000 10 dec
+od 02001000 3 oct
+od 02001000 20 c
+od 03000600 20 byte
+od 03000600 20 hb
+od 02001001 2 hex
+od proc 0
+od none
+od
+od proc x
+od proc 2 nothing
+q
+
+== od-unmapped
+# src (kseek): an address that is not mapped
+od 05000000 2
+od 3e000000 2
+q
+
+== od-long
+# src (prod): the address before each line of long values (issue #671)
+od 02001000 10 ld
+od 02001000 10 lo
+pd 10000 10 lh
+q
+
+== od-long-line
+# src: the long formats, one line
+od 02001000 4 longdec
+od 02001000 4 longoct
+od 02001000 4 longhex
+q
+
+== pd
+# man: pd
+pd 10000 4
+pd 5000 20 char
+phys 1000 8 dec
+physdump
+q
+
+== end
+# src (token): the end of the input
+stat
+
+== last-line
+# src (token): the last line has no newline (issue #675)
+var
+-- case
+host: printf 'var\nmap _coremap' > u.in
+step: crash d n
+stdin: u.in
+
+== shell
+# man: ! the shell
+!echo hello
+q
+
+== usage
+# man: too many arguments
+-- case
+step: crash d n x
+
+== no-files
+# src (init): files that are not there, a name list that is none
+-- case
+step: crash nofile n
+step: crash d nofile
+step: crash d d
+
+== flags
+# src (init): a name list with relocation and another flag (issue #672)
+nm proc
+q
+-- case
+host: python3 -c "b=bytearray(open('n','rb').read()); b[18:20]=bytes([0,32]); open('m','wb').write(b[:40]+bytes(16)+b[40:])"
+step: crash d m
+stdin: t.in
+
+== flags-0
+# src (init): a name list with relocation, no flag
+nm proc
+q
+-- case
+host: python3 -c "b=bytearray(open('n','rb').read()); b[18:20]=bytes(2); open('m','wb').write(b[:40]+bytes(16)+b[40:])"
+step: crash d m
+stdin: t.in
+
+== zeus
+# the name list of the system itself
+nm proc u inode Nproc
+q
+-- case
+step: crash d /zeus
+stdin: t.in

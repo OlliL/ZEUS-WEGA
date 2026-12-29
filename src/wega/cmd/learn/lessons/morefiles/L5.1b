@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Eigentlich scheint es etwas sinnlos zu sein, ein temporae-
+res File zu verwenden, wenn es nur dazu gebraucht wird,
+die Ausgabe eines Kommandos, wie z. B. 'ls', unmittelbar
+danach dem naechsten Kommando, wie z. B. 'wc', als Eingabe
+zu uebergeben. In WEGA wurde dafuer eine sehr elegante
+Loesung gefunden, die   'pipe'   (von pipeline) genannt
+und durch das Sonderzeichen   '|'   dargestellt wird.
+Durch die Form
+   ls | wc
+sind die beiden Kommandos 'ls' und 'wc' durch eine 'pipe'
+verbunden.
+
+Versuchen Sie jetzt selbst, diese beiden Kommandos in
+einer Pipe einzugeben, um die Files Ihres Verzeich-
+nisses zu zaehlen, deren Namen mit 'X' beginnen.
+Zur Kontrolle geben Sie vorher ein einfaches 'ls'-Kommando
+ein. Anschliessend geben Sie 'ready' ein.
+#create X22
+#create X1
+#copyin
+#user
+#uncopyin
+grep 'ls *X\* *| *wc' .copy >/dev/null
+#log
+#next
+5.1c

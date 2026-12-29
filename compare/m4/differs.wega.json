@@ -1,0 +1,9 @@
+{
+ "wega": {
+  "diff": [
+   "-on  no UNIX",
+   "+on  UNIX"
+  ],
+  "why": "the name unix is defined, as ZEUS 3.21 (CHANGELOG)"
+ }
+}

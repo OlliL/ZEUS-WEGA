@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Bei dem Kommando 'ls' koennen auch ein oder mehrere File-
+namen angegeben werden. In diesem Falle wird Ihnen mit-
+geteilt, welche der angegebenen Files existieren.
+
+Wieviele der folgenden Files gibt es in Ihrem Verzeich-
+nis: 'doug', 'dave', 'dennis'? Geben Sie 'answer N'
+ein, wobei N die Anzahl der gefundenen Files ist.
+#create dennis
+#create doug
+#copyin
+#user
+#uncopyin
+#match 2
+#log
+#next
+5.1a  10

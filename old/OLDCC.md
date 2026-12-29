@@ -8,7 +8,7 @@ found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which
 
 ## State
 
-With `make PROG CC=ccv0p` and strip these are byte-identical with the originals: cpp, cparse, scparse, codgen, scodgen,
+With `make PROG CC=ccv0p` and strip these are byte-identical with the originals of WEGA 3.1 (tag `v3.1-wega`; the passes in `src/common` are ZEUS 3.21's since increment 210): cpp, cparse, scparse, codgen, scodgen,
 popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1p: prs, objsu, error, bcheck, lint1, lint2. With v1l: lex, size, od (hd). With v1j: dd, write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `host/COVERAGE.md` built by an old compiler is exact.
 
 ## 1 Terms and building
@@ -22,7 +22,7 @@ popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. 
   The normal build sets none, so it stays byte-identical with the shipped passes.
 - **version** vN: a set of switches that together give one old compiler (section 2), built in `src/common/cmd/<pass>/vN` and
   run through the driver `ccvN`.
-- **witness**: a function whose original code a switch makes equal. **Test bench**: `host/recon/witness.py`, the
+- **witness**: a function whose original code a switch makes equal. **Test bench** (gone since increment 210, in git): `host/recon/witness.py`, the
   System III sources of WEGA programs of one compiler time, compiled with a version and aligned with the originals. WEGA
   changed many of these sources, so a difference on the bench is not a compiler difference by itself.
 
@@ -66,6 +66,7 @@ The compiler of each exact program (`host/COVERAGE.md`, `LIBC_MEMBERS.md`), by i
 
 | Time (build stamp) | D12 of the data | Programs (examples) | Compiler |
 |---|---|---|---|
+| no crt0 stamp, the start-up a member of the libc (libc-v25), 08/81 | - | arithmetic | v0y |
 | no crt0 stamp (Zilog), sources 11/81, 12/81 | packed | plz, uimage, as (dsasov.c) | v0z |
 | no crt0 stamp, sources 07/82 | packed | chmod, dc, file, kill, mkdir, cron, bc, ranlib, makekey, whereis (30 programs) | v0 (D1 tight) |
 | 10/28/82 .. 11/01/82 (crt0 3.1) | packed | edit (ex), cat, mkstr | edit: v0a; cat, mkstr: v0 |
@@ -104,8 +105,8 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 - `OLD_D24` and `OLD_D25` (a long cast to a pointer is masked through a copy) are in the segmented v1 since slibPW (07/83):
   xalloc (`(char *)((long)np + usize)`, `(char *)Lastbrk`), regcmp (`sp = (char *)*adx++` through a `long *`), regex.
 - Byte-identical: `/bin/size`, `/usr/bin/strip`, `/bin/mv` (also cp, ln), `/bin/rm`, `/lib/libm.a`, `/lib/slibm.a` (Library.SC 01/83),
-  `/usr/lib/libPW.a`, `/usr/lib/slibPW.a` (Library.SC 07/22/83), `/usr/lib/libscreen.a`, `slibscreen.a` (01/30/83),
-  `/usr/lib/libu8000.a`, `slibu8000.a` (01/29/83, without -O).
+  the libPW of WEGA 3.1 (Library.SC 07/22/83; `libPW-v2.a`, the segmented one no longer built), `/usr/lib/libscreen.a`, `slibscreen.a` (01/30/83),
+  the libu8000 of WEGA 3.1 (01/29/83, without -O; `libu8000-v1.a`, the segmented one no longer built).
 - Test bench (System III sources of 26 programs from 01/83 .. 07/83): 89 of 121 functions equal, the shipped cc 27.
 - Folding (cparse, all compilers): a cast of an integer constant to a pointer (PCONV) is folded only in optim, not in
   buildtree; a unary minus or an operator above it then stays: `-(long)(char *)sizeof(x)` gives codgen the minus of a
@@ -136,7 +137,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   `/lib/v1/cparse`, `/lib/v1/codgen`, `/lib/v1j/popt`.
 - Byte-identical: `/usr/bin/prs` (01/26/83), `/usr/bin/objsu` (03/25/83). With the popt of v1 `OLD_D20` moves a block
   behind the tail that comjump made common (prs printflags, objsu longsym); the originals have no such move: popt took
-  `OLD_D20`, `OLD_D52` after 03/83 (measured with `host/recon/poptrace.sh`, 2026-12-08).
+  `OLD_D20`, `OLD_D52` after 03/83 (measured with `host/recon/poptrace.sh`, 2026-12-08; gone since increment 210).
 - Byte-identical too: `/usr/bin/error` (02/04/83; errorsubr.c no longer by ccv1l), `/usr/lib/lint1`, `/usr/lib/lint2`
   (05/10/83; chkstr with the plain returns of System III), and the code of `/usr/bin/bcheck` (03/83; chkdict a plain
   for). Measured with popt built with one switch alone: OLD_D20 is what these need off (OLD_D52 changes none of
@@ -186,7 +187,7 @@ v1j (11/82 .. 01/07/83): no temporary for a return, `?:` through a temporary, an
 - Switches: `OLDCC_SWITCHES_ccv0.md` (codgen: the block `OLD_V0` of `oldcc.h`, which v0a, v0p and vc take too; none
   in popt). cparse: `OLD_D85` (two labels more for each function; not in v0p). Not `OLD_D1`, not `OLD_D3`. cas: the old one (D17).
 - Byte-identical modules of libc-v1.a from C: getpwuid 0_2, getpwent 0_2, fdopen 0_2, isatty 0_1, stty 0_1, ftell 0_1, readsym 0_1, system 0_1, swap 0_2, printf 0_3, fseek 0_2.
-- Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`): 171 of 175 functions equal, 107 differing lines.
+- Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`, gone since increment 210): 171 of 175 functions equal, 107 differing lines.
 - Byte-identical: `/bin/dc`, `/usr/bin/ranlib`, `/bin/sum`, `/bin/mkdir` (the address form of `OLD_D5S`), `/bin/bc` (yacc output of bc.y), `/bin/chkout` (07/23/82; its witness of `OLD_D2LP` and `OLD_D19K`).
 
 ### v0a (10/82, ex)
@@ -206,11 +207,27 @@ v1j (11/82 .. 01/07/83): no temporary for a return, `?:` through a temporary, an
 
 ### v0z (1981, the Zilog programs)
 
-- v0 with `OLD_D2Z` (the block `OLD_V0Z` of `oldcc.h`; `ccv0z`, `/lib/v0z/codgen`; cparse and popt those of v0). The C
+- v0 with `OLD_D2Z`, `OLD_D2O` and `OLD_D2MW` (the block `OLD_V0Z` of `oldcc.h`; `ccv0z`, `/lib/v0z/codgen`; cparse and popt those of v0). The C
   parts of the Zilog programs without crt0 stamp (SCCS dates 11/81, 12/81): plz (nplz.c), uimage (ztoc.1.c) and the
   overlay loader of /bin/as (dsasov.c). A version of its own, not a switch of v0: the programs of 07/82 take such a
   parameter as it is (v0, `OLD_D2C`). /bin/as is byte-identical with it; plz and uimage differ only in `length` of
   libc-v19 (`i<=256` there, `i<=512` in /bin/as).
+
+- `OLD_D2MW` (allocreg; adventure liq2 `(1-p)*water+(p/2)*(water+oil)`; one witness, the owner's exception 2026-12-24): a product
+  wanted in the even register its factor is in stays in that pair (`mult rr2`, v0 takes the pair the weights name); a product whose factor
+  is in r1 stays in rr0 when rr0 weighs less than the first free pair (v0 copies the factor, see `OLD_D2MO`: neqn needs that).
+
+### v0y (08/81, arithmetic only)
+
+- v0z with `OLD_D22`, `OLD_D12M` and `OLD_D2A1` (the block `OLD_V0Y` of `oldcc.h`; `ccv0y`, `/lib/v0y`: cparse, codgen and cas; popt that of v0) and `OLD_CASY` in cas. One
+  program, /usr/games/arithmetic of ZEUS 3.21: byte-identical. Fitted: the last three have one witness each (the owner's exception, 2026-12-24).
+- A version of its own, not switches of v0z: adventure and nplz, byte-identical with ccv0z, have r0 where `OLD_D2A1` gives r1.
+- `OLD_D12M` (cparse, fltlab): equal double constants are not merged, each has a label (the 0. of `rights + 0.` and of `rights + wrongs == 0.`).
+- `OLD_D2A1` (codgen, allocreg): the scratch word of an assignment memory to memory (template 011, not for a byte) is r1 when only the pair rr0 is free (main `left[range] = left[i]`,
+  `right[range++] = right[j]`). A name loaded in the same state goes into r0. 228 source forms do not give it. No other program of ZEUS 3.21 has such a pair of instructions over r1.
+- `OLD_CASY` (cas, instlen[97] in table2.c): an EPU instruction with two float registers ends with the size field as the form with a memory operand, not with 0: `fdiv f0,f1` is
+  8e04 41a4 (hangman, prof of 07/82: 41a0). That fadd, fsub, fmul, fcp, fld are concerned too is a guess: no witness.
+- `OLDCC_SWITCHES_ccv0y.md` shows 0 modules: the matrix does not reach the games (as with adventure).
 
 ### v0p (the compiler of the passes)
 
@@ -237,7 +254,7 @@ The C members of `/lib/libc.a` and `/lib/slibc.a` (sources 08/83 and 09/83) come
 their compiler was the shipped one a little earlier. `ccvl` and `sccvl` (`-DOLD_VL` in `src/common/cmd/cc`, built in
 `build/nonsegvl`, `build/segvl`) run `/lib/vm/cparse` (the shipped one with `OLD_D1S`), the shipped gopt and popt (spopt), `/lib/vl/scparse` (the shipped one with `OLD_D25` and `OLD_D1S`) and `/lib/vl/codgen`,
 `/lib/vl/scodgen` (`src/common/cmd/cc/codgen/build/nonsegvl`, `build/segvl`; `OLD_VL` in `oldcc.h` = `OLD_D53`, `OLD_D57` and `OLD_D24`).
-All 206 C members of the two libraries come out exact; the source forms they need are in the sources (doprnt: `_pfile != NULL &&
+ZEUS 3.21's `/usr/lib/libPW.a` and `slibPW.a`, `libcurses.a`, `slibcurses.a`, `libacu.a` and `slibacu.a` (05/26/84; newwin.c of 10/01/84 by vz) are of vl too. All 206 C members of the two libraries come out exact; the source forms they need are in the sources (doprnt: `_pfile != NULL &&
 ferror(_pfile)` and the block `lng:` behind the cases `O X U D l`; segmon: `char *mkseg()`, `sr[0].sr_seg`, `(i = i + 1) <=
 *nsegs`; slibc malloc: `union store *r` in front of `register unsigned onw` in realloc and an unused `int spare` in calloc).
 Both libraries are built by vl
@@ -246,11 +263,11 @@ checkall measures every rule of vl on all their members. vl itself is compiled b
 the shipped /lib/libc.a and the old printf (stage 1), as every old pass but the scparse of vk (`libc-v5.a`, stage 2: the malloc counts,
 src/common/cmd/cc/cparse/Makefile). No member of the two libraries is left in `oldcc/`.
 
-### vm: the cparse of the programs of 11/18/83
+### vm: the cparse of the programs of 11/18/83, and the codgen of acctdusg
 
 The programs with the SCCS lines of 11/16/83 .. 11/18/83 (`87wega3.2`) give some register locals an unused frame word
-(D1, register slots). `ccvm` (`-DOLD_VM` in `src/common/cmd/cc`, `build/nonsegvm`) runs the shipped passes with `/lib/vm/cparse`:
-the shipped cparse with `OLD_D1S` (`lookup` in sym1.c does not clear `sfldc` of a new symbol entry; the entry is
+(D1, register slots). `ccvm` (`-DOLD_VM` in `src/common/cmd/cc`, `build/nonsegvm`) runs the shipped cpp and popt with `/lib/vm/codgen` (the shipped codgen
+with `OLD_D72`, for acctdusg of 05/29/84) and `/lib/vm/cparse`: the shipped cparse with `OLD_D1S` (`lookup` in sym1.c does not clear `sfldc` of a new symbol entry; the entry is
 malloc'd and can be a freed one whose `sfldc` still holds the 1 of a register parameter, and `oalloc` then gives the
 register local a frame word). Built by cc with the libc of stage 1 as the other old passes (the malloc decides which entries are stale: those of
 `libc-v7.a`, linked into the shipped cparse, and of `/lib/libc.a` give the same words, measured on the test set). Which local gets a word depends on every symbol entry made before it in the file (`OLDCC_REGSLOTS.md`).
@@ -274,7 +291,7 @@ Which entries the original had is not in the bytes; a form that fits is recorded
 
 ### vz: the cparse of local (02/84)
 
-local 1.5 (02/28/84) is a binary of Zilog as it seems: its SCCS line has the path and the trailer overwritten as in the ZEUS
+local 1.5 (02/28/84; WEGA 3.1 only, its source in git before increment 230) is a binary of Zilog as it seems: its SCCS line has the path and the trailer overwritten as in the ZEUS
 binaries the WEGA developers patched. The whole chain of ZEUS 3.21 (`tmp/zeus321_root`: `/bin/cc`, `/lib/libc.a`) gives the
 binary; of the passes only the cparse makes a difference (the ZEUS cparse with the shipped cpp, codgen, popt gives the object of the ZEUS chain, measured).
 `ccvz` (`-DOLD_VZ` in `src/common/cmd/cc`, `build/nonsegvz`) runs the shipped passes with `/lib/vz/cparse`: the shipped cparse with
@@ -282,13 +299,34 @@ binary; of the passes only the cparse makes a difference (the ZEUS cparse with t
 lines that make no bytes (`.data` at the head, the order of `sp`, `fp`, an `.even` behind each initialised item): not modelled.
 Measured: local.c and three test files with every kind of static (char, char arrays, structs, pointers, float, double, long,
 short, unsigned, unions, enums, statics of a function) give the object of the ZEUS cparse.
+`sccvz` (`-DOLD_VZ -DSCC`, `build/segvz`; increment 210) runs the shipped segmented passes with `/lib/vz/scparse` and `/lib/vz/scodgen`
+(the shipped scodgen with `OLD_D6Z`, D6: the r0 rule of ZEUS's lcl3.c 1.2 of 08/28/84). The scparse is the shipped
+scparse with `OLD_D12B`, whose `.bss` gets the named section in front (`.psec modul_b`, as code1.c writes it for segmented code):
+the segmented cc of ZEUS 3.21 as far as measured. Its witness: crypt of slibc.a of ZEUS (the statics in the .bss of segment 2, the
+initialised tables behind the first `.bss` with them), byte-identical; ZEUS's own `scc -S` writes the same `.psec modul_b` lines.
+Its users: crypt of slibc.a; cas, cparse, scparse of ZEUS (segmented programs, E611) are built by it (increment 210). ZEUS's own scc gives the same
+objects for all of them.
 
 ### vq: the codgen of the spooler programs (09/12/83)
 
 dqueuer (09/12/83, crt0 3.2, padded, D1 loose: the shipped generation) subtracts the frame offsets of `OFFSET` of a first
 member at run time, as v0 and v1 do (D65), the shipped codgen not. `ccvq` (`-DOLD_VQ` in `src/common/cmd/cc`, `build/nonsegvq`) runs
-the shipped cpp, cparse and popt with `/lib/vq/codgen`: the shipped codgen with `OLD_D65`, built by the shipped cc as every old pass. Its
+the cpp, cparse and popt of vw with `/lib/vq/codgen`: the shipped codgen with `OLD_D65`, built by the shipped cc as every old pass. Its
 users: dqueuer (nq, xq and lpr have the same idiom in setstat of icom.c).
+
+### vw: the shipped compiler of WEGA 3.1 as an old version
+
+ZEUS 3.21 has another compiler (cpp, cparse, codgen, popt, the drivers), another cas, ld and sld (increment 205). `ccvw` and `sccvw`
+(`-DOLD_VW`, `build/nonsegvw`, `build/segvw`) run `/lib/vw/cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`, `spopt`, `cas`, `ld`,
+`sld`, `gopt`, `/lib/vw/libc.a` and `slibc.a` (libc-v21.a, slibc-v14.a), all relative to the driver. Every other old version takes from
+`/lib/vw` what it has not of its own (cpp, cas, ld, gopt, libc; vm, vz, vq, vl also shipped passes), never from the system that builds:
+the passes of 3.21 there gave 31 files of ZEUS other bytes (measured 2026-12-26, increment 265). Of the system come only `crt0.o`, `mcrt0.o`
+(the same in 3.1 and 3.21) and `/bin/mv`. The parts are the default builds of `old/cc`, `old/cas`, `old/ld`, `old/sld` without any switch, made
+twice: a first set (cpp, the passes, cas) in stage1 by the tools of the system, as every old pass, because the old drivers need it for the
+old libraries; the final one by `make vw` in `old/` (in make lib, after the old libc: built by old compilers with old libraries) over
+it; gopt in stage2 (it needs sldo). `../src/common` and `lib/` call them as ccvw,
+sccvw, casvw, ldvw, sldvw. Measured 2026-12-22: the ten parts, stripped, byte-identical with those of WEGA 3.1; cat, ls, sort,
+stty, sum built with ccvw and sccvw, stripped, the bytes of cc and scc (unstripped only the name of the temporary object differs).
 
 ### The old scc of cas
 
@@ -445,7 +483,7 @@ Where a value goes:
   is free, also when that pair is the wanted one (cparse; chkout readchk). v0 `OLD_D2QI` (not v0p): also when the odd half is idle (a
   parameter no longer used), it is given back as with `OLD_D2O` (chkout getat `ldl rr4,4(r4)`, libc ctime 0_2 localtime). `OLD_D2QO`: also when an odd word register is wanted for the value
   (getstr). `OLD_D2O`: a long loaded through an odd address register goes into the pair below it when the even half is
-  free or idle; segmented (vc) also when an odd word register is wanted (cas iputloc), as `OLD_D2QO`. Segmented (vc): through base and index (`ldl rr2,rr4(r2)`) into the pair of an even index, also when another
+  free or idle (v0p; v0z: adventure linkdata, the only witness there, the owner's exception 2026-12-24; the matrix shows 0: it does not reach the modules of lib/adventure, a file the program writes itself); segmented (vc) also when an odd word register is wanted (cas iputloc), as `OLD_D2QO`. Segmented (vc): through base and index (`ldl rr2,rr4(r2)`) into the pair of an even index, also when another
   pair is wanted (a copy follows; cas seekout); of an odd index (`ldl rr2,rr6(r3)`) into the pair below it when the even half is free or idle
   or the index is the low half of a product in that pair (gopt prcgraph).
 - v0, v0a, v0z, v0p, v1, v1c, v1j, v1l, not segmented, and vc, `OLD_D2X` (allocreg): a long result of a binary operator goes into the pair of its left operand
@@ -619,17 +657,22 @@ All in codgen, fixfld, mapregs, rallo.
 
 - Old scc: `a[3]` of a local array addressed directly (`ldb S5(r15),rl2`), the shipped scc computes the address. cas.
 - v0 `OLD_D5S`: an element of a local array with a variable index is (index + offset) + fp, the frame pointer added last (`add
-  r2,#%0006; add r2,r15; ld r2,@r2`); not for a constant index.
+  r2,#%0006; add r2,r15; ld r2,@r2`); not for a constant index. The address `array + constant - x`: the constant
+  joins the offset, `(offset + constant - x) + fp` (`ld r3,#58; sub r3,r2; add r3,r15`; backgammon eval `newtry+25-first`: one
+  witness, the owner's exception 2026-12-24).
 - v0 (with `OLD_D5S`, not v0p): an element of a member array is base + (index + offset) (`s->name[i]`: `ld r2,i; inc r2,#6; ld r3,s; add r3,r2`); of a global array of structures (index*size + member + index) + address (`tab[t].n[i]`). ranlib.
 - v0, v0a, v0p `OLD_D5A`: the address of such an element whose value goes to a given register (also a register preference passed down
   through an operator: troff setov `makem(-((w[k]+w[k+1])/2))`, the addresses in r2 and r3, the sum in r7; 2026-12-12) gets no register preference: it is computed in
   a scratch register and the load goes to the wanted one (dclargs; v0: paste main, `_filbuf(inptr[i])` of getc: `add r2,r15; ld r7,@r2`,
-  without the switch `ld r7,@r7`). No source form gives it (the same in every small test of v0).
+  without the switch `ld r7,@r7`). No source form gives it (the same in every small test of v0). The same for an element of an
+  array in a structure of a global array (backgammon prtmov, `printf(.., moves[k].mov[n])`: `add r2,r3; ld r5,_moves(r2)`, without it
+  `ld r5,_moves(r5)`): one witness, the owner's exception (2026-12-24); not claimed for `a[i][j]`, where no program shows either form.
 - v0, v0a, v0p `OLD_D5G`: an element of a global array of arrays is `(column + row) + address`, the address added last
   (newsect, popt memreg); behind a pointer (`p->a[i][j]`) `pointer + (row + column)`, the sum first, a constant column too
   (banner banfil, banset, banprt: `ld r3,i; mult rr2,#85; add r3,j; ld r2,p; add r2,r3`). Segmented (vc): the address
-  first, the index behind it (`_a(r3)`); a constant second index is folded into the address (`lctab[i][1]` as
-  `_lctab+4(r3)`; cas ohdrinit, symadjust, also `buf[1]` of a local array as a frame operand: escape).
+  first, the index behind it (`_a(r3)`). Not segmented and segmented: a constant second index is folded into the address
+  (`lctab[i][1]` as `_lctab+4(r3)`; vc: cas ohdrinit, symadjust; v0: backgammon moverecord `moves[i].mov[3]`; v0z: adventure
+  score, checkhints `hints[i][2]`); segmented also `buf[1]` of a local array as a frame operand (escape).
 - v0, v0a `OLD_D5GR`: OLD_D5G with the row first, `(row + column) + address` (cb: `ld r3,row; mult rr2,#20; add
   r3,r2; ld _spflg(r3)`; join output). Not in v0p: popt memreg then computes `&regs[TL + i][len] + 1` in r7 where the
   original has r2 and a copy (`regs[TL + i] + len + 1`, `[len + 1]` tried, 2026-12-05).
@@ -662,6 +705,11 @@ bodies in source order. The shipped compiler uses `cpir` from 1 or 3 cases on, v
   `fldsz`; doprnt 0_5: 4 cases over a range of 14 by cpir).
 - v0, v0p `OLD_D6S` (codgen, match): the value of a switch assigned to its register when it is already there prints no `ld r2,r2`
   (falloc; spell vowel: the `?:` as switch value; with the `ld r2,r2` in place the first sweep of popt does not see a jump behind the true arm, and codemove moves the head at the join of the arms instead of the true arm). No source form found (`OLDCC_LOG.md`, 2026-11-08, 2026-12-03).
+
+- vz `OLD_D6Z` (codgen gswitch, segmented): the value of a dense switch in r0 cannot index and goes to another register. The scodgen of ZEUS 3.21
+  (lcl3.c 1.2, 08/28/84) takes r0 from the list first (`getreg(RCWORD, reg, ...)`), the older one does not, so the new register is
+  another one: `ld r1,r0; rl r1,#2; ldl rr2,Lt(r1)`. cas genwop, genbop (two functions of one program; the third evidence is the source
+  of ZEUS's scodgen itself, byte-identical in `src/common/cmd/cc/codgen`; owner 2026-12-23).
 
 ### D7 Loop layout
 
@@ -706,7 +754,7 @@ Not reproduced in v1: ld load1 (the store behind a dead `ldl rr4,rr2` shared wit
   behind them as one pool, aligned only at its start and end, equal strings not merged. The shipped one writes the strings of a
   function in front of it, each padded to an even address.
 - vz `OLD_D12B` (cparse, sym1.c nidcl, d12bss): an uninitialised static goes into the .bss (`.bss`, the name, `.=.+n`, `.data`)
-  instead of zeros in the data; a char, an array of chars and a float (not an array of floats) have `.even` on both sides (measured on the ZEUS cparse). Witness: local.
+  instead of zeros in the data; a char, an array of chars and a float (not an array of floats) have `.even` on both sides (measured on the ZEUS cparse). Witness: local.; segmented (sccvz): `.psec` with the name of the data section in front of the `.bss` (crypt of slibc.a of ZEUS 3.21)
 - v0p `OLD_D12K` (codgen, reader3.c: d12kdata instead of rddata, a walk behind eread): a double constant goes into the data at its statement, not with the .D data at the head of
   the function (buildtree). The owner's exception (`OLDCC_LOG.md`).
 - vc `OLD_D12R` (scparse; scan1.c, code1.c): the static area of a function that returns a structure is zeros in the data,
@@ -794,7 +842,7 @@ The programs of v0 and v0p (measured 2026-11-29, OLDCC_LOG.md):
 | not decidable | cat, echo, echo2, env, gets, kill, link, mkdir, nohup, printenv, sleep, unlink | fewer than two commons of their own |
 | PLZ for the most part, the rest not explained | ex (v0a: without exbss.c 12 of 282 commons off, table without the EPU names), ex2.13recover (v0p: without exrecbss.c `_nb` off, table without the name in slot 1861) | increment 172 |
 
-ex and ex2.13recover keep the data modules exbss.c and exrecbss.c, which set the order (owner 2026-12-19); no version of ex has such a module.
+adventure (ccv0z) keeps `advbss.c` (owner 2026-12-24): 4 of 137 commons off with `-H` alone. ex and ex2.13recover keep the data modules exbss.c and exrecbss.c, which set the order (owner 2026-12-19); no version of ex has such a module.
 
 A `call` also comes from a callee in another module, because `calr` cannot leave a module. So sputc and aobeg of cparse are a module of
 their own (sym2.c, the name is a guess), and hash, upoff, oalloc belong to sym1.c.
@@ -848,15 +896,18 @@ write these operands in the order that gives the bytes (`argregs`, `rmconv`, `cl
 - How popt places a block, and so what the source must look like: `codemove` moves a block behind a jump to the site of a jump to it. What
   decides is whether the node in front of a target is a jump: `if (c) goto L; L:` leaves `jpr L2; L:` and codemove takes the block,
   `if (!c) { L: ... }` does not. `xjump` in iterate looks one hop along a chain of jumps, and `comjump` runs before `rmove`: how many jumps
-  stand behind a statement decides which copy of a tail stays (sucomp). `poptrace.sh` shows the passes for one function.
+  stand behind a statement decides which copy of a tail stays (sucomp). popt built with `-DTRACE` shows the passes for one function.
 
 ### D22 Doubles in rq4
 
-v0p, vc `OLD_D22` (cparse getpreg, argregs; codgen argscan, argplace, regargs, gencall, match): a double argument goes by its size, into rq4 (r4..r7)
+v0p, vc `OLD_D22` (codgen sucomp, rnassign; cparse getpreg, argregs; codgen argscan, argplace, regargs, gencall, match): a double argument goes by its size, into rq4 (r4..r7)
 when it is the first one; the next word argument then takes r3. A double parameter arrives in rq4 and is stored with the word parameters; a
 double result comes back in rq4. The shipped compiler uses the EPU registers (f3 down). A floating compare with memory has no rounding `fld dbl`
-of the left operand; its register forgets the name it holds all the same, as the rounding fld would have changed it (match3.c, 2026-12-09:
-prof and sprof `if (ftime > maxtime) maxtime = ftime;` load ftime again). The shipped atof of /lib/cparse returns in rq4 as well.
+of the left operand. Not segmented (v0p) a float register keeps no name at all behind a load or a store (rnassign, as OLD_D2NW for words): prof and
+sprof `if (ftime > maxtime) maxtime = ftime;` load ftime again, hangman pscore `printf(.., errors/words, words)` loads words again, into f0. Segmented
+(vc) only the register of such a compare forgets its name (match3.c). Not segmented a call with a double result has the float need 1, not ffregs:
+`frand()*dictlen` keeps the result in f0 (hangman startnew; the owner's exception to one witness, 2026-12-24), a call with an int result has ffregs
+as before (`rand()/32768.` goes through the frame: hangman frand, wump rnum). The shipped atof of /lib/cparse returns in rq4 as well.
 
 ### D23 Zero addend
 
@@ -868,7 +919,7 @@ v0p `OLD_D23` (codgen, optim, mapregs): the optim of codgen does not take a zero
 The kernel masks a user address with `(caddr_t)((long)x & 0x7F00FFFF)`. Original: `ldl rr4,rr2; and r4,#%7F00; ldl y,rr4` (a copy in a new pair, the mask on the copy); the shipped scparse and scodgen: `and r2,#%7F00; ldl y,rr2`.
 
 - vk `OLD_D25` (cparse local1.c, SEG, PCONV): a cast of a long to a pointer stays a conversion (SCONV); the shipped scparse paints the type.
-- vk `OLD_D24` (codgen, reader3.c optpre and optpost around optim): `rmconv` keeps a conversion between a pointer and a non-pointer of the same size. The SCONV of a long to a pointer then uses the template 040a (`ldl VA1,ALX; and A1,#%7f00`: the copy and the mask), and an `& 0x7f00ffff` under it is dropped. The address of a frame place (a local struct, the argument area at 0(fp)) is loaded by `lda` without that mask (local3.c ZL): vc /lib/gopt has 31 such lda (struct copies to a local, struct arguments), none with the mask; neutral on cas, the kernel (vk) and the libraries (v1, vl).
+- vk `OLD_D24` (codgen, reader3.c optpre and optpost around optim): `rmconv` keeps a conversion between a pointer and a non-pointer of the same size. The SCONV of a long to a pointer then uses the template 040a (`ldl VA1,ALX; and A1,#%7f00`: the copy and the mask), and an `& 0x7f00ffff` under it is dropped. In vc only (srdwr of the ZEUS kernel, vl, has the mask; 2026-12-24): the address of a frame place (a local struct, the argument area at 0(fp)) is loaded by `lda` without that mask (local3.c ZL): vc /lib/gopt has 31 such lda (struct copies to a local, struct arguments), none with the mask; neutral on cas, the kernel (vk) and the libraries (v1, vl).
 
 The two work only together: each alone gives the code of the shipped compiler. Witnesses: `sig`, `sys2`, `sys3`, `debug` of the kernel. vc has both too (`OLD_D24` in `OLD_VC`, `OLD_D25` in the segvc rule of scparse): cas `yylex` (`(struct pst *)(q->s_2 & 0x7F00FFFFL)`: `ldl rr2,rr0; and r2,#%7F00`) and `igetaddr` (`return ((struct irow *)igetl());`: `ldl rr0,rr2; and r0,#%7F00; ldl rr2,rr0`). In cas a node holds its operands in pointer members of its union and a symbol its name in `s_name` (a union with the value `s_2`), so that only these two casts of a long to a pointer are left; with a cast at every node operand D25 would mask them all. vl has both too (`OLD_D24` in `OLD_VL`, `OLD_D25` in the segvl rule of scparse, `/lib/vl/scparse`): slibc malloc (`setbusy`, `clearbusy` with `INT` = `long`: `(union store *)((long)(p)|BUSY)`; the first call sets `allocs[0].ptr = setbusy(&allocs[1])`: `ldl rr4,rr2; and r4,#%7f00`); D24 alone changes nothing there, nonsegmented D24 changes no libc member. No source form replaces them: 25 forms of the statement in `sig` (casts, `L` constants, order of the operands, `~`, `+ 0`, `| 0`, a long lvalue, parentheses) give the same code, temporaries are worse.
 
@@ -1058,7 +1109,9 @@ to the free list before the statement (acctdusg makdlst).
 ### D72 No save of rr4 for its own left operand
 
 v1j `OLD_D72` (regs3.c nxwork case 34, the long divide): rr4 is not moved away when the left operand itself is in rr4
-(acctdusg inblks: `bytes % 512L ? bytes/512L + 1L : ...`, the then arm divides without `ldl rr2,rr4` / `ldl rr4,rr2`).
+(acctdusg inblks: `bytes % 512L ? bytes/512L + 1L : ...`, the then arm divides without `ldl rr2,rr4` / `ldl rr4,rr2`). Also in vm
+(acctdusg of ZEUS 3.21, 05/29/84): the owner's exception (2026-12-24), this one function is its only witness there; no other module of vm changes with it.
+The code is wrong with and without it (issue #693).
 
 ### D73 The temporaries lie behind the stack part of the arguments
 

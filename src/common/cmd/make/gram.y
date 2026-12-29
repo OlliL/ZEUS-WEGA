@@ -1,6 +1,6 @@
 
 %{#include "defs"
-static char sccsid[] = "@[$]gram.y\t2.1 11/18/83 13:42:06 - 87wega3.2";
+static char sccsid[] = "@[$]gram.y\t2.1 11/18/83 13:42:06 - Zilog Inc";
 %}
 
 %term NAME SHELLINE START COLON DOUBLECOLON EQUAL A_STRING VERSION

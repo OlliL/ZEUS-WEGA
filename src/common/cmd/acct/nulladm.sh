@@ -1,9 +1,9 @@
-: '@[$]nulladm.sh	1.1  01/04/83 09:17:51 - 87wega3.2'
+: '@[$]nulladm.sh	1.3  05/29/84 13:43:02 - Zilog Inc'
 :	"nulladm name..."
 :	"creates each named file mode 664"
-:	"make sure owned by adm (in case created by root)"
+:	"make sure owned by adm (in case created by zeus)"
 for i
 do
 	cp /dev/null $i
-	/bin/chmod 664 $i
+	chmod 664 $i
 done

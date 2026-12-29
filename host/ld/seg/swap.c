@@ -14,7 +14,7 @@
 #include <sys/stat.h>
 #include "ld.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]swap.c\t2.1  10/27/83 12:25:00 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]swap.c\t2.1  08/07/84 21:31:12 - Zilog Inc";
 
 /* swap_bytes: swap the bytes of a word (0x65c6..0x65ec of /bin/sld) */
 int16_t swap_bytes(int16_t x)

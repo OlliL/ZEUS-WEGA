@@ -1,9 +1,10 @@
 {
  "note": "This file holds only the coverage of the corpus.",
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 859,
   "of": 904,
+  "reason": "The branches for a line longer than the buffer and for errors of reading.",
   "functions": {
    "compile": {
     "reached": "302/323"
@@ -23,7 +24,6 @@
    "errexit": {
     "reached": "8/10"
    }
-  },
-  "reason": "The branches for a line longer than the buffer and for errors of reading."
+  }
  }
 }

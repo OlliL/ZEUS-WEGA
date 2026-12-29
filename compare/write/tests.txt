@@ -65,6 +65,7 @@ expect: output is '-- stderr\nalice is not logged in.\n'
 # src: without /etc/utmp: the message, then the same "not logged in" (the loop is skipped)
 -- case
 machine: console
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 step: write bob
 expect: exit 2
 expect: output is '-- stderr\nwrite: cannot open /etc/utmp\nbob is not logged in.\n'
@@ -74,6 +75,7 @@ expect: output is '-- stderr\nwrite: cannot open /etc/utmp\nbob is not logged in
 # terminal only after the loop over utmp has set it (strcpy of /dev/ and the name is done there): write ends as without
 -- case
 machine: console
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 host: : > t2
 machine: device tty2 image:t2
 step: write bob tty2

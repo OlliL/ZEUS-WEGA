@@ -1,0 +1,24 @@
+#print
+
+
+
+Lektion 2.1b (- zu Kap. 1.2)
+Schreiben Sie ein C-Programm, das eine Summe aus 3 Summanden ausdruckt:
+aus 23, 197, und dem Produkt von 23 und 197! 
+Uebersetzen und testen Sie wieder! Und vergessen Sie nicht 'ready'!
+#user
+a.out >test
+grep 4751 test >/dev/null
+#succeed
+ Eine Moeglichkeit waere z.B. diese:
+ 
+main()
+{
+   printf("%d\n", 23 + 197 + 23*197);
+}
+#fail
+Ueberlegen Sie doch mal, Sie koennten es auch in einer einzigen
+printf-Anweisung ausdruecken.
+#log
+#next
+2.1c 10

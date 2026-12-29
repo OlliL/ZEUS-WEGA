@@ -3,7 +3,7 @@
 traceu MODULE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.TRACEU.p%T1.1 11/05/81 10:41:21 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.TRACEU.p%T1.1 11/05/81 10:41:21 - Zilog, Inc.%00'
 
 GLOBAL
   lutrace BYTE := 2

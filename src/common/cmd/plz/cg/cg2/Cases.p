@@ -50,7 +50,7 @@ EXTERNAL
   dlabel DESC
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Cases.p%T1.1 11/05/81 12:06:03 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Cases.p%T1.1 11/05/81 12:06:03 - Zilog, Inc.%00'
 
 GLOBAL
 

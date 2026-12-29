@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Innerhalb eines Namens koennen auch mehrere '?' als
+Zeichen auftreten.
+Das Muster
+  g??rge
+passt u. a. auf 'george' und 'goerge'.
+Ein weiteres Muster 'a??' passt auf 'abc' oder 'a11'
+(aber nicht auf 'ax'!).
+
+Lassen Sie sich die in Ihrem Verzeichnis vorhandenen
+Filenamen anzeigen und entscheiden Sie, wieviele Namen
+auf das Muster
+   a?b?c
+passen. Sie koennen dies erst ausprobieren, indem Sie das
+Ergebnis eines einfachen 'ls' mit dem des Kommandos
+'ls a?b?c'  vergleichen.
+Wenn Sie herausgefunden haben, wieviele Namen zutreffend
+sind, geben Sie 'answer n' ein, wobei n die Anzahl der
+Filenamen ist.
+#create a0b0c
+#create a0bc
+#create a0x0c
+#create a1bxc
+#create aabbc
+#create azbzcz
+#copyin
+#user
+#uncopyin
+#match 3
+#log
+#next
+6.1a 5
+6.2a 2

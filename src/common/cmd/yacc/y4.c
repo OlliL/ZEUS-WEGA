@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]y4.c\t1.1  06/03/83 17:13:08 - 87wega3.2";
+static char sccsid[] = "@[$]y4.c\t1.1  06/03/83 17:13:08 - Zilog Inc";
 # include "dextern"
 
 # define a amem

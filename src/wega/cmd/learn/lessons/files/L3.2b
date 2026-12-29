@@ -1,0 +1,32 @@
+%s/../newpage
+#print
+Das 'cat'-Kommando kann auch mehrere Files zugleich aus-
+geben. Der Name 'cat' ist eine Abkuerzung von 'concatinate'.
+Wollen Sie die Files 'hund' und 'katze' nachein-
+ander ausgeben, so ist das mit den Kommandos
+   cat hund
+   cat katze
+moeglich. Das gleiche erreichen Sie mit dem Kommando
+   cat hund katze.
+Die Files werden dann unmittelbar nacheinander ausgegeben.
+
+Dieses Verzeichnis enthaelt zwei Files mit dem Namen
+'chester' und 'charley'. Welches ist das laengste Wort in
+den beiden Files? Geben Sie 'answer WORT' ein,
+wobei 'WORT' das laengste Wort ist, das Sie gefunden
+haben.
+#create charley
+Fischers Fritze fischt frische Fische.
+#create chester
+Der Potsdamer Postkutscher
+putzt den Potsdamer
+Postkutschkasten.
+#copyin
+#user
+#uncopyin
+#match Postkutschkasten
+#log
+#next
+4.1a  10
+4.2a    5
+4.3a    2

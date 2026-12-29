@@ -1,4 +1,4 @@
-static char sccsid[] __attribute__((unused)) = "@[$]y1.c\t1.1  06/03/83 17:12:57 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]y1.c\t1.1  06/03/83 17:12:57 - Zilog Inc";
 # include "dextern"
 # include <stdint.h>	/* host: uintptr_t */
 

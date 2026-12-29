@@ -5,6 +5,13 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv0p
@@ -17,7 +24,7 @@ CFLAGS = -O -I../../head/oldv7
 PLZ = -:a-H
 PREFIX = /
 STRIP = strip
-CRT = ../../../src/common/lib/libc/nonseg/crt
+CRT = ../../../old/lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
@@ -30,10 +37,10 @@ cpp: crt0.o $(COBJS) $(LIBC)
 	$(LD) -e start crt0.o $(COBJS) $(LIBC) -o $@
 
 cpp.o: cpp.c
-	$(CC) $(PLZ) $(CFLAGS) -c cpp.c
+	$(CC) $(PLZ) $(CFLAGS) -c $(INC) cpp.c
 
 cpy.o: cpy.c yylex.c
-	$(CC) $(CFLAGS) -c cpy.c
+	$(CC) $(CFLAGS) -c $(INC) cpy.c
 
 cpy.c: cpy.y
 	$(YACC) cpy.y
@@ -47,6 +54,22 @@ crt0.s: $(CRT)/mkcrt0.sh $(CRT)/crt0.s.in $(CRT)/crt0.list
 crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
+# vw, the first one: built by the tools of the system as the other old versions, as the old drivers need it for the old libraries; make vw (vwinstall)
+# puts the final one over it, built by old compilers with old libraries (increment 265)
+oldinstall: cpp.c cpy.c yylex.c crt0.o
+	[ -d build ] || mkdir build
+	cp cpp.c cpy.c yylex.c build
+	cd build ; cc -O -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head cpp.c
+	cd build ; cc -O -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head cpy.c
+	cd build ; $(LD) -e start ../crt0.o cpp.o cpy.o $(LIBC) -o cpp
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp build/cpp $(PREFIX)/lib/vw/cpp
+
+# vw: the shipped cpp of WEGA 3.1, the old version vw (increment 205), dir/lib/vw; after make lib (its compiler and libc are old ones)
+vwinstall: cpp
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp cpp $(PREFIX)/lib/vw/cpp
+
 install: cpp
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib
 	cp cpp $(PREFIX)/lib/cpp
@@ -54,6 +77,7 @@ install: cpp
 
 clean:
 	rm -f crt0.s cpy.c cpp cpp.o cpy.o crt0.o
+	rm -rf build
 
 .PHONY: all install clean
 

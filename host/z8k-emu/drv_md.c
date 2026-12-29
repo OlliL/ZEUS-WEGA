@@ -21,10 +21,20 @@ static long md_size(int e)	/* the bytes of the partition of device e */
 	return m < NMD ? md_nblocks[m] * 512L : 0;
 }
 
+static int md_other(int e)	/* a disk of ZEUS that this machine does not have: smd, zd (only as a model of the case) */
+{
+	return kernel_zeus() && devent[e].major != (devent[e].type == 'b' ? 10 : 4);
+}
+
 /* the other name of the same partition (the raw device of a block device, the block device of a raw one) */
 static int md_twin(int e)
 {
-	return dev_find(devent[e].type == 'b' ? 'c' : 'b', devent[e].major, devent[e].minor);
+	static const int pair[3][2] = { { 10, 4 }, { 8, 2 }, { 0, 32 } };	/* ZEUS: md, smd, zd: the block and the raw major */
+	int raw = devent[e].type == 'c', i;
+	unsigned ma = devent[e].major;
+	if (kernel_zeus())
+		for (i = 0; i < 3; i++) if ((int)devent[e].major == pair[i][raw]) ma = pair[i][!raw];
+	return dev_find(raw ? 'b' : 'c', ma, devent[e].minor);
 }
 
 static int md_open(int e, int mode)
@@ -37,6 +47,7 @@ static int md_open(int e, int mode)
 		if (fd >= 0) { devent[t].opens--; devent[e].opens++; }
 		return fd;
 	}
+	if (md_other(e)) return -ENXIO;
 	snprintf(n, sizeof n, "disk.md%u", devent[e].minor);
 	if (!run_file(n, f, sizeof f)) return -ENXIO;	/* no machine: no disk */
 	if ((fd = open(f, O_RDWR | O_CREAT, 0644)) < 0) return -errno;	/* made at the first open, of the partition's size */
@@ -57,6 +68,7 @@ static int md_rw(int e, int fd, int wr, uint8_t *buf, int n)
 	int k;
 	if (off < 0) return -errno;
 	if (n <= 0) return 0;
+	if (md_other(e)) return -2;	/* the image as it is */
 	/* the blocks of the request: raw (physio) blkno = offset / 512 and count / 512 rounded up; block (readi, writei)
 	   every block the bytes touch */
 	if ((off >> 9) + ((devent[e].type == 'c' ? 0 : (off & 511)) + n + 511) / 512 > nb)

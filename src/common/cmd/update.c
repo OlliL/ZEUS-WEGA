@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]update.c\t1.2  03/31/83 12:05:52 - 87wega3.2";
+static char sccsid[] = "@[$]update.c\t1.2  03/31/83 12:05:52 - Zilog Inc";
 /*
  * Update the file system every 30 seconds.
  * For cache benefit, open certain system directories.

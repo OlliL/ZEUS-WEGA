@@ -1,0 +1,9 @@
+{
+ "r-incremental": {
+  "diff": [
+   "-f 644 22 4bbe4cd6 1 /etc/ddate",
+   "+f 644 22 0793360c 1 /etc/ddate"
+  ],
+  "why": "dump writes bytes of the stack behind the name in /etc/ddate (issue #550)"
+ }
+}

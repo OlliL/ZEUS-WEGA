@@ -12,11 +12,17 @@ NAME = 'rmchg'
 ORIG = 'usr/bin/rmchg'
 PROG = 'rmchg'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/rmchg'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 INSTALLED = True
 TIMEOUT = 120
 
 PRE = ['machine: user 0 0', 'machine: time 600000000', 'host: mkdir -p $Z8K_OVERLAY/tmp']
+
+
+def normalize(name, data):
+    """nrmdel: a copy of the program itself under another name"""
+    return b'the program' if name.endswith('nrmdel') and isinstance(data, bytes) else data
 
 
 def generate(g):

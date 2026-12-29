@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]pcat.c\t2.1  07/28/82 15:01:40 - 87wega3.2";
+static char sccsid[] = "@[$]pcat.c\t2.1  07/28/82 15:01:40 - Zilog Inc";
 /*
  *	Huffman decompressor  (new files to standard output)
  *	Adapted April 1979, from program by T.G. Szymanski, March 1978.

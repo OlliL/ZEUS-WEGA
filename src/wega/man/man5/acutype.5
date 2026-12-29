@@ -1,0 +1,54 @@
+.TH ACUTYPE 5 WEGA
+.ad
+.fi
+.SH NAME
+acutype \- Konfiguration der automatischen Waehlgeraete
+.SH SYNTAX
+.B /usr/acu/acutype
+.SH BESCHREIBUNG
+.B Acutype
+beschreibt, welche Waehlgeraete (ACU) und Modems angeschlossen sind.
+Jede Zeile hat die Form
+.sp
+.RS
+.IR Typ = Angabe :\| Kommentar
+.RE
+.sp
+Der Kommentar mit dem Doppelpunkt kann fehlen. Die Zeilen eines
+Waehlgeraets stehen in dieser Reihenfolge:
+.PP
+.nf
+PN   Geraetename des Waehlgeraets
+TY   Typ des Waehlgeraets, Name in /usr/acu/acucap
+DO   Amtsziffer der Nebenstellenanlage
+MD   angeschlossenes Modem in der Form Leitung.Modemadresse
+.fi
+.PP
+Zu jeder Zeile PN gehoert eine Zeile TY, eine Zeile DO kann vorhanden
+sein. Fuer jedes Modem, das vom Waehlgeraet benutzt werden kann, wird eine
+Zeile MD angegeben. Die Modemadresse ist vom Geraet abhaengig. Sie
+entfaellt, wenn nur ein Modem angeschlossen ist.
+.SH BEISPIEL
+.nf
+PN=acu0
+TY=r8:Waehlgeraet UDS RM-801
+DO=9:Amtsziffer
+MD=tty5.4A:Modem an tty5
+MD=tty6.4B:Modem an tty6
+
+PN=acu1
+TY=rv:Racal-Vadic 811
+MD=tty4:einzelnes Modem
+.fi
+.PP
+Das erste Waehlgeraet steuert zwei Modems. Um das Modem an tty6 zu
+benutzen, wird die Adresse "4B" uebertragen. Ob ueber die Amtsziffer
+gewaehlt wird, haengt von der Telefonnummer ab.
+Das zweite Geraet ist mit nur einem Modem verbunden und an eine
+Amtsleitung angeschlossen.
+.SH DATEIEN
+/usr/acu/acutype
+.br
+/usr/acu/acucap	Eigenschaften der Waehlgeraete
+.SH SIEHE AUCH
+aculib(3), dial(3), acucap(5).

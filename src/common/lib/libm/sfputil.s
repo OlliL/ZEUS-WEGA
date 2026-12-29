@@ -1,4 +1,4 @@
-! @[$] fputil.s	1.8 01/18/83 13:46:56 - 87wega3.2 !
+! @[$] fputil.s	1.8 01/18/83 13:46:56 - Zilog Inc !
 
 fputil module
 

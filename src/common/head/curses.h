@@ -1,5 +1,5 @@
-/* curses.h */
-
+/* @[$]curses.h	1.1  07/23/82 17:35:58 - Zilog Inc */
+/* 4/17/81 (Berkeley) @(#)curses.h	1.7 */
 # ifndef WINDOW
 
 # include	<stdio.h>
@@ -14,10 +14,11 @@
 # define	ERR	(0)
 # define	OK	(1)
 
-# define	_ENDLINE	001
-# define	_FULLWIN	002
-# define	_SCROLLWIN	004
-# define	_FLUSH		010
+# define	_SUBWIN		01
+# define	_ENDLINE	02
+# define	_FULLWIN	04
+# define	_SCROLLWIN	010
+# define	_FLUSH		020
 # define	_STANDOUT	0200
 # define	_NOCHANGE	-1
 
@@ -31,10 +32,10 @@ typedef	struct sgttyb	SGTTY;
 
 extern bool     AM, BS, CA, DA, DB, EO, GT, HZ, IN, MI, MS, NC, OS, UL,
 		XN;
-extern char     *AL, *BC, *BT, *CD, *CE, *CL, *CM, *CR, *DC, *DL, *DM,
-		*DO, *ED, *EI, *HO, *IC, *IM, *IP, *LL, *MA, *ND, *NL,
-		*SE, *SF, *SO, *SR, *TA, *TE, *TI, *UC, *UE, *UP, *US,
-		*VB, *VE, *VS, PC;
+extern char     *AL, *BC, *BT, *CD, *CE, *CL, *CM, *DC, *DL, *DM, *DO,
+		*ED, *EI, *HO, *IC, *IM, *IP, *LL, *MA, *ND, *SE, *SF,
+		*SO, *SR, *TA, *TE, *TI, *UC, *UE, *UP, *US, *VB, *VE,
+		*VS, PC;
 
 /*
  * From the tty modes...
@@ -43,17 +44,16 @@ extern char     *AL, *BC, *BT, *CD, *CE, *CL, *CM, *CR, *DC, *DL, *DM,
 extern bool	NONL, UPPERCASE, normtty, _pfast;
 
 struct _win_st {
-	short		_cury, _curx;
-	short		_maxy, _maxx;
-	short		_begy, _begx;
-	short		_flags;
-	bool		_clear;
-	bool		_leave;
-	bool		_scroll;
-	char		**_y;
-	short		*_firstch;
-	short		*_lastch;
-	struct _win_st	*_nextp, *_orig;
+	short	_cury, _curx;
+	short	_maxy, _maxx;
+	short	_begy, _begx;
+	short	_flags;
+	bool	_clear;
+	bool	_leave;
+	bool	_scroll;
+	char	**_y;
+	short	*_firstch;
+	short	*_lastch;
 };
 
 # define	WINDOW	struct _win_st
@@ -106,14 +106,14 @@ int	__void__;
 #define	mvwaddch(win,y,x,ch)	VOID(wmove(win,y,x)==ERR?ERR:waddch(win,ch))
 #define	mvwgetch(win,y,x)	VOID(wmove(win,y,x)==ERR?ERR:wgetch(win))
 #define	mvwaddstr(win,y,x,str)	VOID(wmove(win,y,x)==ERR?ERR:waddstr(win,str))
-#define mvwgetstr(win,y,x,str)  VOID(wmove(win,y,x)==ERR?ERR:wgetstr(win,str))
+#define	mvwgetstr(win,y,x)	VOID(wmove(win,y,x)==ERR?ERR:wgetstr(win))
 #define	mvwinch(win,y,x)	VOID(wmove(win,y,x) == ERR ? ERR : winch(win))
 #define	mvwdelch(win,y,x)	VOID(wmove(win,y,x) == ERR ? ERR : wdelch(win))
 #define	mvwinsch(win,y,x,c)	VOID(wmove(win,y,x) == ERR ? ERR:winsch(win,c))
 #define	mvaddch(y,x,ch)		mvwaddch(stdscr,y,x,ch)
 #define	mvgetch(y,x)		mvwgetch(stdscr,y,x)
 #define	mvaddstr(y,x,str)	mvwaddstr(stdscr,y,x,str)
-#define mvgetstr(y,x,str)       mvwgetstr(stdscr,y,x,str)
+#define	mvgetstr(y,x)		mvwgetstr(stdscr,y,x)
 #define	mvinch(y,x)		mvwinch(stdscr,y,x)
 #define	mvdelch(y,x)		mvwdelch(stdscr,y,x)
 #define	mvinsch(y,x,c)		mvwinsch(stdscr,y,x,c)
@@ -127,7 +127,7 @@ int	__void__;
 #define	scrollok(win,bf) (win->_scroll = bf)
 #define flushok(win,bf)	 (bf ? (win->_flags |= _FLUSH):(win->_flags &= ~_FLUSH))
 #define	getyx(win,y,x)	 y = win->_cury, x = win->_curx
-#define	winch(win)	 (win->_y[win->_cury][win->_curx] & 0177)
+#define	winch(win)	 (win->_y[win->_cury][win->_curx])
 
 #define raw()	 (_tty.sg_flags|=RAW, _pfast=_rawmode=TRUE, stty(_tty_ch,&_tty))
 #define noraw()	 (_tty.sg_flags&=~RAW,_rawmode=FALSE,_pfast=!(_tty.sg_flags&CRMOD),stty(_tty_ch,&_tty))
@@ -141,7 +141,6 @@ int	__void__;
 #define	resetty() (_tty.sg_flags = _res_flg, stty(_tty_ch, &_tty))
 
 WINDOW	*initscr(), *newwin(), *subwin();
-char	*longname(), *getcap();
+char	*longname();
 
 # endif
-

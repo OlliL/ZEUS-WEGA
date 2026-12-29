@@ -1,0 +1,35 @@
+%s/../newpage
+#print
+Wieviele Ausgabezeilen (im Sinne von 'wc') erzeugt das
+Kommando
+   cat word* | pr
+fuer die Files Ihres Verzeichnisse?
+Geben Sie 'answer N' ein, wobei 'N' die gesuchte Zeilen-
+zahl sein soll.
+(Verwenden Sie eine 'pipe' und kein temporaeres File.
+Hinweis: In einer Pipe koennen auch mehr als zwei
+Kommandos miteinander verbunden werden.)
+#create word1
+Da
+steh'
+ich
+nun,
+#create word2
+ich
+armer
+Tor,
+#create word3
+und
+bin
+so
+klug
+als
+wie
+zuvor.
+#copyin
+#user
+#uncopyin
+#match 72
+#log
+#next
+5.1e 10

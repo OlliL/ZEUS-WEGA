@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]te.c\t2.3 11/18/83 14:56:08 - 87wega3.2";
+static char sccsid[] = "@[$]te.c\t2.3 11/18/83 14:56:08 - Zilog Inc";
  /* te.c: error message control, input line count */
 # include "t..c"
 error(s)

@@ -62,7 +62,7 @@
 *	3*(number of k-candidates installed),  typically about
 *	6n words for files of length n. 
 */
-static char sccsid[] = "@[$]diff.c\t1.1  11/18/83 13:03:33 - 87wega3.2";
+static char sccsid[] = "@[$]diff.c\t1.1  11/18/83 13:03:33 - Zilog Inc";
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/types.h>

@@ -1,0 +1,67 @@
+.TH 450 1 WEGA
+.ad
+.fi
+.SH NAME
+450 \- Behandlung der Sonderfunktionen des DASI-Terminals 450
+.SH SYNTAX
+.B 450
+[
+.B \-f
+]
+.SH BESCHREIBUNG
+.B 450
+unterstuetzt die Sonderfunktionen des Terminals DASI 450 und
+gleicher Geraete (z.B. DIABLO 1620, XEROX 1700)
+und optimiert deren Benutzung.
+.PP
+Halbe Zeilenschritte vorwaerts und rueckwaerts und ganze Zeilenschritte
+rueckwaerts werden in die richtigen senkrechten Bewegungen umgesetzt.
+Griechische Buchstaben und andere Sonderzeichen werden wie bei
+.BR 300 (1)
+gezeichnet. Formeln koennen mit
+.PP
+.RS
+\fBneqn \fIfile \fB| nroff | 450\fR
+.RE
+.PP
+sauber ausgegeben werden.
+.PP
+Der Schalter PLOT des Terminals muss eingeschaltet sein, bevor
+.B 450
+benutzt wird. Der Schalter SPACING kann auf 10 oder 12 Zeichen pro Zoll
+stehen. Es werden 6 Zeilen pro Zoll gedruckt, wenn nicht durch eine
+Escape-Folge auf 8 Zeilen umgeschaltet wird.
+.PP
+Zusammen mit der Option
+.B \-s
+von
+.BR nroff (1)
+oder mit der Anforderung
+.B \&.rd
+ist beim Einlegen von Papier oder Wechseln der Schrift
+anstelle von Return die Taste Linefeed zu betaetigen.
+.PP
+Oft kann anstelle von
+.B 450
+.PP
+.RS
+nroff \-T450 files      oder      nroff \-T450\-12 files
+.RE
+.PP
+benutzt werden.
+.PP
+Diese Seite wird mit
+.B "man '~450'"
+ausgegeben, da
+.BR man (1)
+eine Ziffer am Anfang als Kapitelnummer betrachtet.
+.SH OPTIONEN
+.TP
+.B \-f
+Die Ausgabe wird mit den Zeichen ETX und ACK gesteuert: nach jedem Block
+wird auf die Quittung des Terminals gewartet.
+.SH SIEHE AUCH
+300(1), eqn(1), mesg(1), nroff(1), stty(1), tabs(1), tbl(1), greek(7).
+.SH EINSCHRAENKUNGEN
+Es gelten die Einschraenkungen von
+.BR 300 (1).

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]/as/as/pst.c\t1.2 05/27/83 15:56:58 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/pst.c\t1.2 07/31/84 11:51:23 - Zilog Inc";
 
 /*
  * pst - the permanent symbol table: mnemonics, registers, directives and the
@@ -13,8 +13,6 @@ static char sccsid[] = "@[$]/as/as/pst.c\t1.2 05/27/83 15:56:58 - 87wega3.2";
 
 #include "pstdata.h"
 
-struct lwalk lwalk;		/* listp (parser.y) is its second member; the first word is never used */
-int symmode;			/* how a name is looked up: 6 local, 0 global (not used) */
 
 /* the permanent symbol with this name (letters in either case) */
 struct pst *
@@ -43,12 +41,10 @@ char *t, *s;
 	char c;
 
 	i = 0;
-	do {
-		if ((c = isupper(s[i]) ? tolower(s[i]) : s[i]) != t[i])
-			goto bad;
-	} while (s[i++] != 0);
-	return(0);
-bad:
+	while ((c = isupper(s[i]) ? tolower(s[i]) : s[i]) == t[i]) {
+		if (s[i++] == 0)
+			return(0);
+	}
 	return(-1);
 }
 

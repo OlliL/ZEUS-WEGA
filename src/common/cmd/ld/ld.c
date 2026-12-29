@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "ld.h"
 
-static char sccsid[] = "@[$]ld.c\t1.18  06/27/83 16:44:24 - 87wega3.2";
+static char sccsid[] = "@[$]ld.c\t1.18  05/26/84 22:15:38 - Zilog Inc";
 
 char premeof[] = "Premature EOF";
 char symdef[] = "__.SYMDEF";
@@ -117,9 +117,9 @@ char **argv;
 {
 	register int c;
 	register int i;
+	int num;
 	register char *ap;
 	register char **p;
-	int num;
 	int found;
 	int vscan;
 	char save;
@@ -499,59 +499,59 @@ int ranlib_scan()
 
 /* add: sum of two words, error(1) with the message a when the sum is 0x10000 or more (sld
    add, Plexus add; 0x089a..0x08cc of /bin/ld) */
-add(x, y, a)
-int x, y;
-char *a;
+add(a, b, s)
+int a, b;
+char *s;
 {
-	long s;
+	long r;
 
-	s = (long)(unsigned)x + (long)(unsigned)y;
-	if (s >= 0x10000)
-		error(1, a);
-	return(s);
+	r = (long)(unsigned)a + (long)(unsigned)b;
+	if (r >= 0x10000)
+		error(1, s);
+	return(r);
 }
 
 /* load1: pass one for one object (a = 1 for an archive member): read the header and the symbol table, enter the
    symbols and add the sizes to the totals; 0 when an archive member defines nothing that is needed (its symbols are
-   removed again). The putc forms with (char) casts: see warn_sym_redef (sld load1, Plexus load1; 0x08cc..0x0b6e
+   removed again). (sld load1, Plexus load1; 0x08cc..0x0b6e
    of /bin/ld) */
-load1(libflg, c)
+load1(libflg, off)
 int libflg;
-long c;
+long off;
 {
 	register struct symbol *sp;
 	int savindex;
-	int cnt;
-	char ch;
+	int ndef;
 	char type;
-	int k;
+	char mtype;
+	int nloc;
 	int n;
 
-	readhdr(c);
+	readhdr(off);
 	ctrel = tsize;
 	cdrel += dsize;
 	cbrel += bsize;
-	cnt = 0;
-	k = 1;
+	ndef = 0;
+	nloc = 1;
 	savindex = symindex;
 	if ((filhdr.relflg & 1) == 1) {
 		error(1, "No relocation bits");
-		goto done;
+		return 0;
 	}
-	c = ((unsigned long)((unsigned)(hdrsz + segtsz) >> 1) + filhdr.ftsize + filhdr.fdsize) + c;
-	dseek(&text, c, filhdr.ssize);
+	off = ((unsigned long)((unsigned)(hdrsz + segtsz) >> 1) + filhdr.ftsize + filhdr.fdsize) + off;
+	dseek(&text, off, filhdr.ssize);
 	while (text.size > 0) {
 		n = read_entry_hdr();
-		ch = cursym.stype;
-		type = ch & 0x1f;
-		if (Sflag && (type == 1 || type > 4))
+		type = cursym.stype;
+		mtype = type & 0x1f;
+		if (Sflag && (mtype == 1 || mtype > 4))
 			continue;
-		if (Xflag && type == 0x1e)
+		if (Xflag && mtype == 0x1e)
 			continue;
-		if ((ch & 0x20) == 0) {
+		if ((type & 0x20) == 0) {
 			if (Xflag && cursym.sname[0] == 'L')
 				continue;
-			k += n + 1;
+			nloc += n + 1;
 			continue;
 		}
 		symreloc();
@@ -572,32 +572,30 @@ long c;
 			if (libflg)
 				continue;
 			if (put_name(cursym.sname) < 8)
-				--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\t') : _flsbuf(9, stderr);
-			--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = ' ') : _flsbuf(' ', stderr);
+				putc('\t', stderr);
+			putc(' ', stderr);
 			error(0, "warning: external data item refers to text symbol");
 		}
-		cnt++;
+		ndef++;
 		sp->stype = cursym.stype;
 		sp->svalue = cursym.svalue;
 	}
-	if (libflg && cnt == 0)
-		goto clean;
-	tsize = add(tsize, filhdr.tsize, "text overflow");
-	dsize = add(dsize, filhdr.dsize, "data overflow");
-	bsize = add(bsize, filhdr.bsize, "bss overflow");
-	ssize = add(ssize, k * 14, "symbol table overflow");
-	if (rflag) {
-		fttotal = add(fttotal, filhdr.ftsize, "file text overflow");
-		fdtotal = add(fdtotal, filhdr.fdsize, "file data overflow");
+	if (!libflg || ndef != 0) {
+		tsize = add(tsize, filhdr.tsize, "text overflow");
+		dsize = add(dsize, filhdr.dsize, "data overflow");
+		bsize = add(bsize, filhdr.bsize, "bss overflow");
+		ssize = add(ssize, nloc * 14, "symbol table overflow");
+		if (rflag) {
+			fttotal = add(fttotal, filhdr.ftsize, "file text overflow");
+			fdtotal = add(fdtotal, filhdr.fdsize, "file data overflow");
+		}
+		return 1;
 	}
-	return 1;
-clean:
 	while (symindex > savindex) {
 		symindex--;
 		*symhash[symindex] = 0;
 		symhash[symindex] = 0;
 	}
-done:
 	return 0;
 }
 
@@ -607,31 +605,31 @@ done:
    0x0b6e..0x0d9c of /bin/ld) */
 middle()
 {
-	register struct symbol *ep;
-	register struct symbol *end;
-	register int i;
+	register struct symbol *s;
+	register struct symbol *ep1;
+	register int t;
 
 	p_etext = *slookup("_etext");
 	p_edata = *slookup("_edata");
 	p_end = *slookup("_end");
-	end = table16_entry(symindex);
+	ep1 = table16_entry(symindex);
 	if (!rflag) {
-		ep = table16_entry(0);
-		while (ep < end) {
-			if (ep->stype == ' ' && ep->svalue == 0 && ep != p_end && ep != p_edata && ep != p_etext) {
+		s = table16_entry(0);
+		while (s < ep1) {
+			if (s->stype == ' ' && s->svalue == 0 && s != p_end && s != p_edata && s != p_etext) {
 				rflag++;
 				dflag = 0;
 				break;
 			}
-			ep = next_entry(ep);
+			s = next_entry(s);
 		}
 	}
 	if (rflag) {
 		oflag = 0;
 		sflag = 0;
 		secspec = 0;
-		for (i = 0; i < 4; i++)
-			secflg[i] = 0;
+		for (t = 0; t < 4; t++)
+			secflg[t] = 0;
 	}
 	comsize = 0;
 	if (dflag == 0 && rflag)
@@ -639,53 +637,53 @@ middle()
 	ldrsym(p_etext, (unsigned long)(unsigned)tsize, '"');
 	ldrsym(p_edata, (unsigned long)(unsigned)dsize, '#');
 	ldrsym(p_end, (unsigned long)(unsigned)bsize, '$');
-	ep = table16_entry(0);
-	while (ep < end) {
-		if (ep->stype == ' ') {
-			i = ep->svalue;
-			if (i) {
+	s = table16_entry(0);
+	while (s < ep1) {
+		if (s->stype == ' ') {
+			t = s->svalue;
+			if (t) {
 				if (!n8rel4 && !n8swap)
-					i = (i + 1) & ~1;
-				ep->svalue = (unsigned)comsize;
-				ep->stype = '%';
-				comsize = add(comsize, i, "bss overflow");
+					t = (t + 1) & ~1;
+				s->svalue = (unsigned)comsize;
+				s->stype = '%';
+				comsize = add(comsize, t, "bss overflow");
 			}
 		}
-		ep = next_entry(ep);
+		s = next_entry(s);
 	}
 dolayout:
 	place_sec();
 	nundef = 0;
-	ep = table16_entry(0);
-	while (ep < end) {
-		switch (ep->stype) {
+	s = table16_entry(0);
+	while (s < ep1) {
+		switch (s->stype) {
 		case ' ':
 			if (arflag == 0) {
 				errlev |= 1;
-				if (ep->svalue == 0) {
+				if (s->svalue == 0) {
 					if (nundef == 0)
 						fprintf(stderr, "Undefined:\n");
 					nundef++;
-					put_name(ep->sname);
-					--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\n') : _flsbuf(10, stderr);
+					put_name(s->sname);
+					putc('\n', stderr);
 				}
 			}
 			break;
 		case '"':
-			ep->svalue += (unsigned)torigin;
+			s->svalue += (unsigned)torigin;
 			break;
 		case '#':
-			ep->svalue += (unsigned)dorigin;
+			s->svalue += (unsigned)dorigin;
 			break;
 		case '$':
-			ep->svalue += (unsigned)borigin;
+			s->svalue += (unsigned)borigin;
 			break;
 		case '%':
-			ep->stype = '$';
-			ep->svalue += (unsigned)corigin;
+			s->stype = '$';
+			s->svalue += (unsigned)corigin;
 			break;
 		}
-		ep = next_entry(ep);
+		s = next_entry(s);
 	}
 	if (sflag || xflag)
 		ssize = 0;
@@ -697,9 +695,9 @@ dolayout:
    bytes, the wrap and overlap checks, then the relocation bases (sld place_sec; 0x0d9c..0x108e of /bin/ld) */
 place_sec()
 {
-	register struct areas *q;
-	register unsigned r8;
-	register int j;
+	register struct areas *ap;
+	register unsigned org;
+	register int n;
 	int i;
 
 	areas[1].kind = iflag ? 4 : 0;
@@ -718,39 +716,39 @@ place_sec()
 		areas[0].kind = 4;
 		areas[0].tsize = dsize + comsize + bsize + iflag ? 0 : tsize;
 	}
-	for (j = secflg[0] ? 0 : 1; j < 4; j++) {
-		q = &areas[j];
-		r8 = areas[q->kind].tend;
-		switch (secflg[j]) {
+	for (n = secflg[0] ? 0 : 1; n < 4; n++) {
+		ap = &areas[n];
+		org = areas[ap->kind].tend;
+		switch (secflg[n]) {
 		case 't':
-			if ((unsigned)q->tsize > (unsigned)secorg[j])
-				error(1, "-t%c: top address too low", *secnam[j]);
-			r8 = secorg[j] - q->tsize;
-			r8 = r8 & 0xff00;
-			q->tsize = (q->tsize + 255) & 0xff00;
+			if ((unsigned)ap->tsize > (unsigned)secorg[n])
+				error(1, "-t%c: top address too low", *secnam[n]);
+			org = secorg[n] - ap->tsize;
+			org = org & 0xff00;
+			ap->tsize = (ap->tsize + 255) & 0xff00;
 			break;
 		case 'b':
-			r8 = (secorg[j] + 255) & 0xff00;
-			if (r8 != (unsigned)secorg[j])
-				fprintf(stderr, "%s: -b%c:warning, %s top or bottom rounded to 0x%x\n", pname, *secnam[j], secnam[j], r8);
+			org = (secorg[n] + 255) & 0xff00;
+			if (org != (unsigned)secorg[n])
+				fprintf(stderr, "%s: -b%c:warning, %s top or bottom rounded to 0x%x\n", pname, *secnam[n], secnam[n], org);
 			break;
 		}
 		areas[0].tsize = 0;
-		q->tend = r8 + q->tsize;
-		if (secflg[j + 1]) {
+		ap->tend = org + ap->tsize;
+		if (secflg[n + 1]) {
 			if (n8rel4 == 0 && n8swap == 0)
-				q->tend = (q->tend + 255) & 0xff00;
-			q->tsize = q->tend - r8;
+				ap->tend = (ap->tend + 255) & 0xff00;
+			ap->tsize = ap->tend - org;
 		}
-		if (r8 > (unsigned)q->tend)
-			error(1, "%s area wrap around", secnam[j]);
+		if (org > (unsigned)ap->tend)
+			error(1, "%s area wrap around", secnam[n]);
 		if (n8rel4 == 0) {
-			for (i = iflag ? 2 : 1; i < j; i++) {
-				if (r8 < (unsigned)areas[i].tend && (unsigned)q->tend > (unsigned)areas[i].tstart)
-					error(1, "%s and %s areas overlap", secnam[j], secnam[i]);
+			for (i = iflag ? 2 : 1; i < n; i++) {
+				if (org < (unsigned)areas[i].tend && (unsigned)ap->tend > (unsigned)areas[i].tstart)
+					error(1, "%s and %s areas overlap", secnam[n], secnam[i]);
 			}
 		}
-		q->tstart = r8;
+		ap->tstart = org;
 	}
 	if (comsize + bsize != areas[3].tsize)
 		bsize = areas[3].tsize - comsize;
@@ -805,7 +803,7 @@ setupout()
 	init_entry(&hdr, &seg);
 	if (swapflg) {
 		swab(&hdr, &hdr, 0x18);
-		swap_quad(&seg);
+		swapsegt(&seg);
 	}
 	mput(&toutb, &hdr, 0x18);
 	mput(&toutb, &seg, 0x10);
@@ -817,8 +815,8 @@ tcreat(buf, tempflg)
 struct buf *buf;
 int tempflg;
 {
-	register int ufd;
 	char *nam;
+	register int ufd;
 
 	nam = tempflg ? tfname : ofilename;
 	ufd = creat(nam, 0x1b6);
@@ -841,46 +839,46 @@ int tempflg;
 
 /* init_entry: fill the header of the output (struct objhdr) and its segment record (struct fseg) from filhdr and the
    section options (sld init_entry; 0x12a8..0x13ca of /bin/ld) */
-init_entry(hdr, seg)
-struct objhdr *hdr;
-struct fseg *seg;
+init_entry(objhdr, fseg)
+struct objhdr *objhdr;
+struct fseg *fseg;
 {
-	register char *q;
-	register int n;
+	register char *cp;
+	register int i;
 
-	hdr->hmagic = filhdr.fmagic;
-	hdr->hx = (long)filhdr.tsize + filhdr.dsize;
-	hdr->hbss = filhdr.bsize;
-	hdr->hsegsz = 0x10;
-	hdr->hrelflg = filhdr.relflg;
-	hdr->hsymsz = filhdr.ssize;
-	hdr->hentry = filhdr.entry;
+	objhdr->hmagic = filhdr.fmagic;
+	objhdr->hx = (long)filhdr.tsize + filhdr.dsize;
+	objhdr->hbss = filhdr.bsize;
+	objhdr->hsegsz = 0x10;
+	objhdr->hrelflg = filhdr.relflg;
+	objhdr->hsymsz = filhdr.ssize;
+	objhdr->hentry = filhdr.entry;
 	if (n8rel4 || n8swap)
-		hdr->hy = filhdr.ftsize;
+		objhdr->hy = filhdr.ftsize;
 	else
-		hdr->hy = 0;
-	hdr->hz = 0;
-	q = (char *)seg;
-	n = 16;
+		objhdr->hy = 0;
+	objhdr->hz = 0;
+	cp = (char *)fseg;
+	i = 16;
 	do {
-		*q++ = 0;
-		n--;
-	} while (n != 0);
-	seg->s_code = filhdr.tsize;
-	seg->atr = 7;
-	seg->s_data = filhdr.dsize;
-	seg->s_bss = filhdr.bsize;
+		*cp++ = 0;
+		i--;
+	} while (i != 0);
+	fseg->s_code = filhdr.tsize;
+	fseg->atr = 7;
+	fseg->s_data = filhdr.dsize;
+	fseg->s_bss = filhdr.bsize;
 	if (secflg[1]) {
-		seg->atr |= 0x10;
-		seg->s_coff = high_byte(torigin);
+		fseg->atr |= 0x10;
+		fseg->s_coff = high_byte(torigin);
 	}
 	if (secflg[2]) {
-		seg->atr |= 0x20;
-		seg->s_doff = high_byte(dorigin);
+		fseg->atr |= 0x20;
+		fseg->s_doff = high_byte(dorigin);
 	}
 	if (secflg[3]) {
-		seg->atr |= 0x40;
-		seg->s_boff = high_byte(corigin);
+		fseg->atr |= 0x40;
+		fseg->s_boff = high_byte(corigin);
 	}
 }
 
@@ -921,8 +919,9 @@ char *acp;
 }
 
 /* load2: pass two for one object: its local symbols into the local table, its global symbols checked against the
-   table, then the text and the data with load2td. The putc forms with (char) casts: see warn_sym_redef (sld load2,
+   table, then the text and the data with load2td. (sld load2,
    Plexus load2; 0x1452..0x172e of /bin/ld) */
+char *calloc();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 load2(a)
 long a;
 {
@@ -964,8 +963,8 @@ long a;
 		sp = *lookup_name();
 		if (!sp) {
 			if (put_name(cursym.sname) < 8)
-				--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\t') : _flsbuf(9, stderr);
-			--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = ' ') : _flsbuf(' ', stderr);
+				putc('\t', stderr);
+			putc(' ', stderr);
 			error(2, "internal error: symbol not found");
 		}
 		if (cursym.stype == 0x20) {
@@ -979,8 +978,8 @@ long a;
 		if (cursym.stype == sp->stype && cursym.svalue == sp->svalue)
 			continue;
 		if (put_name(cursym.sname) < 8)
-			--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\t') : _flsbuf(9, stderr);
-		--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = ' ') : _flsbuf(' ', stderr);
+			putc('\t', stderr);
+		putc(' ', stderr);
 		error(1, "- Multiply defined");
 	}
 	dseek(&text, a, filhdr.ftsize);
@@ -1154,8 +1153,8 @@ finishout()
 copy(buf)
 struct buf *buf;
 {
-	register f;
-	register n;
+	register f, n;
+	int spare;
 	unsigned char *q;
 
 	flush(buf);
@@ -1275,6 +1274,7 @@ int i;
 
 /* get: next word of the input stream p; "Premature EOF" when the stream is exhausted (sld get, Plexus get;
    0x1c6c..0x1ce2 of /bin/ld) */
+char *strchr();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 get(asp)
 struct stream *asp;
 {
@@ -1306,6 +1306,7 @@ static char pfx2[] = "/z/bin";
 /* getfile: open an input file; -lx searches /lib/libx.a (or .8), /usr/lib, /z/bin/lib; 0 for an object, 1 for an
    archive, 2 for an archive with a current __.SYMDEF, 3 for an outdated one (sld getfile, Plexus getfile;
    0x1ce2..0x1e86 of /bin/ld) */
+char *strrchr();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 getfile(acp)
 char *acp;
 {
@@ -1420,6 +1421,7 @@ int r;
 
 /* readhdr: read the header of the object at word offset a and set filhdr (sizes, entry, symbols, relocation flag) from
    its segment records (sld readhdr, Plexus readhdr; 0x1f64..0x21f2 of /bin/ld) */
+int atoi();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 readhdr(a)
 long a;
 {
@@ -1446,9 +1448,9 @@ long a;
 		dseek(&text, a + (unsigned)(hdrsz >> 1), segtsz);
 		mget(rec, segtsz);
 		if (swapflg) {
-			swap_quad(&rec[0]);
+			swapsegt(&rec[0]);
 			if (n > 1)
-				swap_quad(&rec[1]);
+				swapsegt(&rec[1]);
 		}
 		c2 = 0;
 		c1 = 0;
@@ -1555,16 +1557,3 @@ register struct buf *b;
 	b->nleft = 0x100;
 }
 
-
-#ifdef SHIPPED
-/* swap_quad of the old libc (oldlibc/swap/0_1.s): the words 2 to 5 of the structure, each swapped when not zero; the shipped libc.a has no swap_quad */
-swap_quad(p)
-unsigned *p;
-{
-	int i;
-
-	for (i = 2; i < 6; i++)
-		if (p[i])
-			p[i] = swap(p[i]);
-}
-#endif

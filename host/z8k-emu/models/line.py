@@ -15,9 +15,11 @@ SCRIPT, a line each (# at the start: a comment; TEXT to the end of the line, a b
                      the line is now the terminal (console tty) of a second WEGA, which runs PROGRAM to its end; DIR/machine: more lines of
                      its machine (z8k-emu run.c), DIR/root: its layer over the tree (Z8K_OVERLAY), it works in DIR
   call N             what follows is for the N-th call of the line (without it: for every one, or those that have no part of their own)
-Behind the script: until the guest has closed the line.
+Behind the script: until the guest has closed the line. When it closes, everything it has sent before still counts: the rest of the script runs on
+it, what is sent then goes nowhere (so the log does not depend on how fast this program is).
 
-SCRIPT.log: what came from the guest, an entry per call ("call N", then the text in lines, escaped; an expect that did not come is named).
+SCRIPT.log: what came from the guest (with hangup: up to the end of the last expect, what comes behind it depends on the time), an entry per call ("call N", then the text in lines, escaped; an expect that did not come is named).
+A call that is hung up (speed 0) before a character has gone either way leaves no entry.
 WORKDIR: where the run directory of a second WEGA is made (default beside Z8K_MACHINE)."""
 import os
 import re
@@ -52,13 +54,33 @@ class Line:
         self.low = b''		# without bit 7
         self.pos = 0
         self.eof = False
+        self.hung = self.sent = False
+        self.gone, self.wake = os.pipe()	# readable: the guest has closed the line (SIGHUP)
+        os.set_blocking(self.wake, False)
+        self.sending = False
+
+    def hup(self, *_):
+        self.hung = True
+        try:
+            os.write(self.wake, b'x')
+        except BlockingIOError:
+            pass
+        if self.sending:
+            raise Gone
+
+    def closed(self, secs=0):
+        return bool(select.select([self.gone], [], [], secs)[0])
 
     def read(self, secs):
         """False: nothing came in secs"""
         if self.eof:
             raise Gone
-        if not select.select([0], [], [], secs)[0]:
+        r = select.select([0, self.gone], [], [], secs)[0]
+        if not r:
             return False
+        if 0 not in r and not select.select([0], [], [], 0)[0]:	# closed, and all that was sent is read
+            self.eof = True
+            raise Gone
         b = os.read(0, 4096)
         if not b:
             self.eof = True
@@ -78,8 +100,15 @@ class Line:
                 return False
 
     def send(self, b):
-        while b:
-            b = b[os.write(1, b):]
+        try:
+            self.sending = True
+            while b and not self.closed():
+                b = b[os.write(1, b):]
+                self.sent = True
+        except (Gone, BrokenPipeError):
+            pass
+        finally:
+            self.sending = False
 
 
 def pace():
@@ -131,6 +160,7 @@ def parts(lines):
 
 
 def main():
+    os.umask(0o022)	# not the umask of the guest program that opened the line (uucico of ZEUS 3.21 sets 0133): the peer is a machine of its own
     script = sys.argv[1]
     work = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.environ.get('Z8K_MACHINE', 'line'))
     logf = script + '.log'
@@ -138,10 +168,8 @@ def main():
     with open(script) as f:
         p = parts(f)
     line, note, secs, k, a = Line(), '', 30.0, '', ''
-
-    def hup(*_):
-        raise Gone
-    signal.signal(signal.SIGHUP, hup)
+    signal.signal(signal.SIGHUP, line.hup)
+    signal.signal(signal.SIGPIPE, signal.SIG_IGN)
     ended = False
     try:
         for k, a in p.get(call, p[0]):
@@ -155,15 +183,17 @@ def main():
                 with open(a, 'rb') as f:
                     line.send(f.read())
             elif k == 'wait':
-                time.sleep(float(a) / int((pace() or 'pace 1').split()[1]))
+                line.closed(float(a) / int((pace() or 'pace 1').split()[1]))
             elif k == 'timeout':
                 secs = float(a)
             elif k == 'system':
                 w = a.split()
+                line.sending = True	# a hangup ends it at once
                 note = 'system: exit %d\n' % system(w[0], w[1:], work)
                 ended = True
                 break
             elif k == 'hangup':
+                line.got = line.got[:line.pos]
                 ended = True
                 break
             else:
@@ -174,6 +204,8 @@ def main():
     except (Gone, BrokenPipeError):
         if k == 'expect' and not note and text(a) not in line.low:
             note = 'not seen: %s\n' % a
+    if line.hung and not line.got and not line.sent:	# opened and hung up at once (the getty of ct for utmp): mostly the signal comes before this
+        return						# program can take it, then there is no log either
     with open(logf, 'a') as f:
         f.write('== call %d\n%s%s' % (call, show(line.got), note))
 

@@ -1,0 +1,9 @@
+{
+ "errors": {
+  "diff": [
+   "-ff: : Usage: ff ",
+   "+ff: : Usage: ff _"
+  ],
+  "why": "issue #655: the argument that is missing is what the register holds"
+ }
+}

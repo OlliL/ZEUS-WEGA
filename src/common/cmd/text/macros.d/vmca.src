@@ -1,15 +1,17 @@
-'''\"	PWB View Graph and Slide Macros - 1.8 of @(#)vmca.src	1.8
-'''\"	Nroff/Troff Version @(#)1.8
-''\"	For 4014 scope, use "... troff -rX1 -t..." and pipe into tc.
+'''\"	UNIX View Graph and Slide Macros - 1.9 of @(#)vmca.src	1.9
+'''\"	Nroff/Troff Version @(#)1.9
+''\"	For Tektronix 4014 scope, use "... troff -rX1 -t..." and pipe into tc.
 ''\"	Macro names used: )I )P )V )Z )e )g )j )m )t )z A AD B BR C CE D DF
-''\"	FI HY I NA NF NH NX S SH SP SW Sh SO Sw T TA
-''\"	TI U VH VS VW Vh Vw
-''\"	String names used: )B )C )D )F )N )Y )f ]A ]B ]C ]D
+''\"	FI HY I NA NF NH NX S SH SP SW Sh SO Sw T TA TI U VH VS VW Vh Vw
+''\"	String names used: )B )C )D )F )N )Y )f ]A ]B ]C ]D Tm
 ''\"	Number register names used: )A )E )G )H )J )K )L )M )O )Q )R )S )T
-''\"	)U )W )X )a )b )c )d )i )k )l )n )o )p )q )r )s )u )v
-''\"	)w )x )y ]a ]b ]c ]d ]x X
+''\"	)U )W )X )a )b )c )d )i )k )l )n )o )p )q )r )s )u )v )w )x )y
+''\"	]a ]b ]c ]d ]x ]X X
 ''\"	names of the form )? not used: none
-''\"	names of the form ]? USED: ]A ]B ]C ]D ]a ]b ]c ]d ]x
+''\"	names of the form ]? USED: ]A ]B ]C ]D ]X ]a ]b ]c ]d ]x
+'''\"	Tm: Trademark indicator
+.if n .ds Tm \uTM\d
+.if t .ds Tm \v'-0.5m'\s-8TM\s+8\v'0.5m'
 '\"	FOIL-SIZE DEFINITION MACROS
 '\"	.VS - foil start (V_iew graph:   7 * 7 S_quare)    E-7351 or E-7351-R
 .de VS
@@ -158,7 +160,7 @@
 .de )V\"	common part of foil start macro
 .fc\"			in case tbl left them on
 .wh 0i\"			remove page shortener trap
-.if \\nX .wh -0.5i\"		remove scope trap
+.if \\nX .wh -0.5i\"		remove Tek scope trap
 .nr )o 0u
 .if \\n()i .nr )o 10p
 .nr )U +\\n()ou
@@ -178,7 +180,7 @@
 .nr )i 0\"		reset first foil flag
 .)t "'\l'0.38i'''\l'0.38i''" 1\"	put out cut marks
 .sp 0.5v
-.po 0.48i
+.po 0.23i
 .lt 7.06i
 .if \\n(.$-1 .ds )N "\\$2
 .if \\n(.$-2 .ds )Y "\\$3
@@ -188,19 +190,19 @@
 .if !\\n(.$ .tl @@@\\*()F %@
 .po
 .sp |0.68i+\\n()ou
-.po 0.51i+\\n()Lu+\\n()Ou
+.po 0.26i+\\n()Lu+\\n()Ou
 .lt 7.03i-\\n()Lu-\\n()Lu-\\n()Ou-\\n()Ou
 .if \\n()H .)t "'|''|'"
 .po
 .sp |1i+\\n()Ou+\\n()ou
 .if !\\n(.A .)e		\" force to left margin
 .po 0.1i
-.lt 7.54i\"		this overflows on purpose
+.lt 7.4i\"		this overflows on purpose
 .if \\n()W .)t "'_''_'"
 .po
 .sp |1i+\\n()ou
 .if !\\n(.A .)e		\" force to left margin
-.po 0.48i+\\n()Lu
+.po 0.23i+\\n()Lu
 .lt 7.06i-\\n()Lu-\\n()Lu
 .tl @+@@+@
 .sp -3p
@@ -222,18 +224,18 @@
 .)g
 'sp |\\n()Uu
 .if !\\n(.A .)e		\" force to left margin
-.po 0.48i+\\n()Lu
+.po 0.23i+\\n()Lu
 .lt 7.06i-\\n()Lu-\\n()Lu
 .tl @+@@+@
 .po
 'sp |\\n()Uu-\\n()Ou
 .if !\\n(.A .)e		\" force to left margin
 .po 0.1i
-.lt 7.54i\"		this overflows on purpose
+.lt 7.4i\"		this overflows on purpose
 .if \\n()W .)t "'_''_'"
 .po
 'sp |\\n()Uu+0.32i
-.po 0.51i+\\n()Lu+\\n()Ou
+.po 0.26i+\\n()Lu+\\n()Ou
 .lt 7.03i-\\n()Lu-\\n()Lu-\\n()Ou-\\n()Ou
 .if \\n()H .)t "'|''|'"
 .po
@@ -241,10 +243,10 @@
 'sp 1v
 .ev
 .if \\nX .pl \\n()Gu
-.if \\nX .wh -0.5i )m\"		plant scope overflow flag
+.if \\nX .wh -0.5i )m\"		plant Tek scope overflow flag
 .wh 0i )P\"			shorten page for overflow
 ..
-.de )m\" page break for scope
+.de )m\" 	page break for Tek scope
 .bp
 ..
 .de )z\"	end of last foil (called by .em)
@@ -256,7 +258,7 @@
 .if !\\n()i \{ .nr )x \\n(.vu+\\n()Eu-\\n(nlu/\\n(.vu
 .		nr )v \\n()w
 .		sp |\\n(.pu-2.8i\"	force a trap to )Z if no overflow
-.		if \\nX .wh -0.5i\"	remove trap, if any
+.		if \\nX .wh -0.5i\"	remove Tek trap, if any
 .		if \\nX .pl \\n(.pu+2i\" avoid .em effect
 \&\"			force out any garbage
 .		br
@@ -359,26 +361,20 @@ check for overflow.
 '\"					if arg1=0, don't change ps.
 .vs \\n(.sp*5u/4u
 .ss 16
-.nr )a 1i+\\n()Ku\"	first level (left margin)
+.nr )a .8i+\\n()Ku\"	first level (left margin)
 .nr ]c \\n(.s\"		save prevailing current & previous point sizes
 .ps
 .nr ]d \\n(.s
 .ps
-.if \\n(.s-35 .nr )A \\n(.s-\\n()Q-\\n()Q-\\n()Q-\\n()Q
-.if \\n(.s-19 .if !\\n(.s-35 .nr )A \\n(.s-\\n()Q-\\n()Q
-.if !\\n(.s-19 .nr )A \\n(.s-\\n()Q
+.nr )A \\n(.s*\\n()Q/\\n(]X
 .ps \\n()A
 .nr )b \w@\\*()B~@u\"	second level indent for normal case (large bullet)
 .ps
-.if \\n(.s-35 .nr )A \\n(.s-\\n()R-\\n()R-\\n()R-\\n()R
-.if \\n(.s-19 .if !\\n(.s-35 .nr )A \\n(.s-\\n()R-\\n()R
-.if !\\n(.s-19 .nr )A \\n(.s-\\n()R
+.nr )A \\n(.s*\\n()R/\\n(]X
 .ps \\n()A
 .nr )c \\n()bu+\w@\\*()C~@u\"	3rd level indent for normal case (dash)
 .ps
-.if \\n(.s-35 .nr )A \\n(.s-\\n()S-\\n()S-\\n()S-\\n()S
-.if \\n(.s-19 .if !\\n(.s-35 .nr )A \\n(.s-\\n()S-\\n()S
-.if !\\n(.s-19 .nr )A \\n(.s-\\n()S
+.nr )A \\n(.s*\\n()S/\\n(]X
 .ps \\n()A
 .nr )d \\n()cu+\w@\\*()D~@u\"	4th level ind. for normal case (small bullet)
 .ps \\n(]d\"		restore prevailing current & previous point sizes
@@ -424,9 +420,9 @@ check for overflow.
 .lt \\n()qu
 .nr )l 0
 .nr ]x \\n()bu\"		set standard stub outdent amount
-.if !\\n(.$ .)I \\*()B -\\n()Q
-.if \\n(.$ .if !\\n(.$-1 .)I "\\$1" -0
-.if \\n(.$-1 .if \\$2-99 .)I "\\$1~\|" -\\n()Q
+.if !\\n(.$ .)I \\*()B \\n()Q
+.if \\n(.$ .if !\\n(.$-1 .)I "\\$1" 0
+.if \\n(.$-1 .if \\$2-99 .)I "\\$1~\|" \\n()Q
 .if \\n(.$-1 .if !\\$2-99 .nr )l 1
 .if \\n(.$-1 .if !\\$2-99 .)I "\\$1" "\\$2"
 ..
@@ -440,9 +436,9 @@ check for overflow.
 .lt \\n()ru
 .nr )l 0
 .nr ]x \\n()cu-\\n()bu\"	set standard stub outdent amount
-.if !\\n(.$ .)I \\*()C -\\n()R
-.if \\n(.$ .if !\\n(.$-1 .)I "\\$1" -0
-.if \\n(.$-1 .if \\$2-99 .)I "\\$1~\|" -\\n()R
+.if !\\n(.$ .)I \\*()C \\n()R
+.if \\n(.$ .if !\\n(.$-1 .)I "\\$1" 0
+.if \\n(.$-1 .if \\$2-99 .)I "\\$1~\|" \\n()R
 .if \\n(.$-1 .if !\\$2-99 .nr )l 1
 .if \\n(.$-1 .if !\\$2-99 .)I "\\$1" "\\$2"
 ..
@@ -456,9 +452,9 @@ check for overflow.
 .lt \\n()su
 .nr )l 0
 .nr ]x \\n()du-\\n()cu\"	set standard stub outdent amount
-.if !\\n(.$ .)I \\*()D -\\n()S
-.if \\n(.$ .if !\\n(.$-1 .)I "\\$1" -0
-.if \\n(.$-1 .if \\$2-99 .)I "\\$1~\|" -\\n()S
+.if !\\n(.$ .)I \\*()D \\n()S
+.if \\n(.$ .if !\\n(.$-1 .)I "\\$1" 0
+.if \\n(.$-1 .if \\$2-99 .)I "\\$1~\|" \\n()S
 .if \\n(.$-1 .if !\\$2-99 .nr )l 1
 .if \\n(.$-1 .if !\\$2-99 .)I "\\$1" "\\$2"
 ..
@@ -467,9 +463,8 @@ check for overflow.
 .ps
 .nr ]b \\n(.s
 .ps
-.if !\\n()l .if \\n(.s-35 .nr )A \\n(.s+\\$2+\\$2+\\$2+\\$2
-.if !\\n()l .if \\n(.s-19 .if !\\n(.s-35 .nr )A \\n(.s+\\$2+\\$2
-.if !\\n()l .if !\\n(.s-19 .nr )A \\n(.s+\\$2
+.if !\\n()l .if !\\$2 .nr )A \\n(.s
+.if !\\n()l .if \\$2 .nr )A \\n(.s*\\$2/\\n(]X
 .if \\n()l .nr )A \\n(.s+\\$2
 .ps \\n()A
 .ti -\w@\\$1~@u
@@ -563,10 +558,11 @@ check for overflow.
 .ds ]B .5v\"	level B pre-space
 .ds ]C .5v\"	level C pre-space
 .ds ]D 0v\"	level D pre-space
-.nr )G 11i-7.5p\" page length for scope
-.nr )Q 2\"	second level reduction
-.nr )R 2\"	third level reduction
-.nr )S 4\"	fourth level reduction
+.nr )G 11i-7.5p\" page length for Tek scope
+.nr )Q 5\"	constant for second level reduction
+.nr )R 5\"	constant for third level reduction
+.nr )S 3\"	constant for fourth level reduction
+.nr ]X 6\"	reduction divider
 .nr )i 1\"	first foil flag
 .nr )w 0\"	previous foil overflow flag (set=0)
 .em )z		\" plant an EOF trap

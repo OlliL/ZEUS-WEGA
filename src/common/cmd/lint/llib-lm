@@ -1,5 +1,5 @@
 /*LINTLIBRARY*/
-/* @[$]llib-lm	1.1  07/26/82 15:53:50 - 87wega3.2 */
+/* @[$]llib-lm	1.1  07/26/82 15:53:50 - Zilog Inc */
 #include <math.h>
 double acos(x)double x;{return x;}
 double asin(x)double x;{return x;}

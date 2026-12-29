@@ -1,4 +1,4 @@
-/* ustat.h */
+/* @[$]ustat.h	2.1 07/23/82 17:36:24 - Zilog Inc */
 
 struct  ustat {
 	daddr_t	f_tfree;	/* total free */

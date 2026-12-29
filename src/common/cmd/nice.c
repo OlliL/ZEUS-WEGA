@@ -1,6 +1,6 @@
 /* nice */
 
-static char sccsid[] = "@[$]nice.c\t2.1  01/30/83 16:54:46 - 87wega3.2";
+static char sccsid[] = "@[$]nice.c\t2.1  01/30/83 16:54:46 - Zilog Inc";
 
 #include <stdio.h>
 

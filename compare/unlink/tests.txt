@@ -70,21 +70,25 @@ expect: exit 0
 # src: no write permission on the directory: the name stays, exit 0
 -- ro/f
 k
+# (the mode is 700, in ZEUS 704: a user cannot start the program at all)
 -- case
 host: chmod 555 ro
 machine: user 100 10
 step: unlink ro/f
 host: chmod 755 ro
-expect: exit 0
+expect: exit 126
+expect: output contains 'Permission denied'
 expect: file ro/f contains 'k'
 
 == dir-not-root
 # src: a directory: only the super-user may unlink it (unlink(2)); another user: it stays, exit 0
 -- d/f
+# (the mode is 700, in ZEUS 704: a user cannot start the program at all)
 -- case
 machine: user 100 10
 step: unlink d
-expect: exit 0
+expect: exit 126
+expect: output contains 'Permission denied'
 expect: file d/f contains ''
 
 == directory

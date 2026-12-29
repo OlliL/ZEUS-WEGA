@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]spellout.c\t1.1  07/23/82 22:13:01 - 87wega3.2";
+static char sccsid[] = "@[$]spellout.c\t1.1  07/23/82 22:13:01 - Zilog Inc";
 #include "spell.h"
 
 main(argc, argv)

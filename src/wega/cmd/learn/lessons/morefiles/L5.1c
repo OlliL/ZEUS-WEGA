@@ -1,0 +1,42 @@
+%s/../newpage
+#print
+In einer frueheren Lektion hatten Sie die Aufgabe, eine
+Menge kleiner Files mit 'pr', aber direkt nacheinander
+auszugeben, um Papier einzusparen (im Normalfall
+wird ja mit 'pr' jedes File auf eine Seite gedruckt).
+Dafuer fanden wir die Kommandofolge
+   cat memo* >temp
+   pr  temp
+   rm  temp
+Das ist aber etwas umstaendlich (ausserdem hat die Ausgabe
+den titel 'temp') und eine Pipe ist dafuer eine viel
+bessere Loesung.
+
+In Ihrem Verzeichnis gibt es einige Files, deren Namen mit
+'word' beginnen. Geben Sie diese mit Hilfe der Kommandos
+'cat' und 'pr' in einer Pipe aus. Anschliessend geben Sie
+'ready' ein.
+#create word1
+Da
+steh'
+ich
+nun,
+#create word2
+ich
+armer
+Tor,
+und
+bin
+so
+klug
+#create word3
+als
+wie
+zuvor.
+#copyin
+#user
+#uncopyin
+grep 'cat word.*| *pr'  .copy >/dev/null
+#log
+#next
+5.1d 10

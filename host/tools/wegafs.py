@@ -204,7 +204,8 @@ class Disk(Image):
 
     def ialloc(self):
         for num in range(1, (self.isize - 2) * INOPB + 1):
-            if self.inode(num).mode == 0:
+            o = (2 + (num - 1) // INOPB) * BSIZE + (num - 1) % INOPB * ISIZE
+            if self.data[o:o + 2] in (b'\0\0', b''):	# the mode alone: Inode() for each took most of the time of a big disk
                 put_be(self.sb, SB_TINODE, 2, be(self.sb, SB_TINODE, 2) - 1)
                 return num
         raise ValueError('out of i-nodes')
@@ -237,7 +238,8 @@ class Disk(Image):
 
     def free_data(self, ino):
         """the blocks of a file back onto the free list (mkfs.c bfree)"""
-        for b in [b for b in self.blocks(ino) if b] + [a for a in ino.addr[10:12] if a]:
+        inner = [be(self.block(ino.addr[11]), 4 * i, 4) for i in range(BSIZE // 4)] if ino.addr[11] else []
+        for b in [b for b in self.blocks(ino) if b] + [a for a in inner + list(ino.addr[10:12]) if a]:
             nfree = be(self.sb, 6, 2)
             if nfree >= 50:
                 self.put(b, self.sb[6:8] + self.sb[8:208])
@@ -286,16 +288,17 @@ class Disk(Image):
         return num
 
 
-def format_fs(path, nblocks, t):
-    """an empty file system as WEGA's /etc/mkfs PATH NBLOCKS makes it (System III mkfs.c with WEGA's sizes)"""
+def format_fs(path, nblocks, t, m=1, n=72):
+    """an empty file system as WEGA's /etc/mkfs PATH NBLOCKS makes it (System III mkfs.c with WEGA's sizes); m, n: the interleave
+    and the blocks of a cylinder (the default: WEGA's)"""
     img = {}
     sb = bytearray(BSIZE)
-    isize = nblocks // 25 + 2
+    isize = min(nblocks // 25 + 2, 65535 // INOPB)
     put_be(sb, 0, 2, isize)
     put_be(sb, 2, 4, nblocks)
-    put_be(sb, SB_M, 2, 1)
-    put_be(sb, SB_N, 2, 72)
-    fm, fn = 1, 72
+    put_be(sb, SB_M, 2, m)
+    put_be(sb, SB_N, 2, n)
+    fm, fn = m, n
     for n in range(2, isize):
         img[n] = bytes(BSIZE)
     put_be(sb, SB_TINODE, 2, (isize - 2) * INOPB)

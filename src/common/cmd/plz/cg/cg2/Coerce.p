@@ -99,7 +99,7 @@ EXTERNAL
   sbyte SPEC
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/Coerce.p%T1.2 02/07/82 11:06:43 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/Coerce.p%T1.2 02/07/82 11:06:43 - Zilog, Inc.%00'
   ! what coerce does: by what is wanted (W...), mem and mode (M...) of the descriptor !
   actions ARRAY [10 ARRAY [2 ARRAY [9 BYTE]]] := [[[1 2 6 %0F 3 3 3 3 1] [1 1 1 2 2 2 2 2 9]] [[1 ...] ...] [[1 0 6
       %0F 3 3 3 3 1] [1 1 1 %10 %10 %10 2 2 9]] [[1 1 7 0 0 0 %0E %0E 1] [1 1 1 8 8 8 8 8 %0A]] [[1 0 6 %0F 3 3 3 3

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]units.c\t2.1  01/14/83 20:29:51 - 87wega3.2";
+static char sccsid[] = "@[$]units.c\t2.1  01/14/83 20:29:51 - Zilog Inc";
 #include <stdio.h>
 
 #define	NDIM	10

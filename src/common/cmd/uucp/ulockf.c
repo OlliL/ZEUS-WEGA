@@ -1,4 +1,5 @@
-	/*  @(#)ulockf	2.3  5/18/79  11:52:11  */
+static char Sccsid[] = "@[$]ulockf.c\t2.1 05/26/84 14:23:25 -Zilog Inc";
+	/*  ulockf 3.3  1/5/80  13:52:38  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -76,11 +77,11 @@ char *name;
 		if (Lockfile[i] == NULL)
 			break;
 	}
-	ASSERT(i < MAXLOCKS, "TOO MANY LOCKS %d", i);
+	ASSERT(i < MAXLOCKS, "TOO MANY LOCKS", "", i);
 	if (i >= Nlocks)
 		i = Nlocks++;
 	p = calloc(strlen(name) + 1, sizeof (char));
-	ASSERT(p != NULL, "CAN NOT ALLOCATE FOR %s", name);
+	ASSERT(p != NULL, "CAN NOT ALLOCATE FOR", name, 0);
 	strcpy(p, name);
 	Lockfile[i] = p;
 	return;
@@ -98,14 +99,13 @@ rmlock(name)
 char *name;
 {
 	int i;
-	int ret;
 
 	for (i = 0; i < Nlocks; i++) {
 		if (Lockfile[i] == NULL)
 			continue;
 		if (name == NULL
 		|| strcmp(name, Lockfile[i]) == SAME) {
-			ret = unlink(Lockfile[i]);
+			unlink(Lockfile[i]);
 			free(Lockfile[i]);
 			Lockfile[i] = NULL;
 		}
@@ -139,13 +139,25 @@ onelock(pid,tempfile,name) char *tempfile,*name;
 {	int fd;
 	fd=creat(tempfile,0444);
 	if(fd<0) return(-1);
-	write(fd,&pid,sizeof(int));
+	{ char *msg; int len;
+	msg = "uucico\ndaemon\n";
+	len = strlen(msg);
+	write(fd, msg, len); }
 	close(fd);
 	if(link(tempfile,name)<0)
 	{	unlink(tempfile);
 		return(-1);
 	}
 	unlink(tempfile);
+	return(0);
+}
+lock(pid,tempfile,names) char *tempfile,**names;
+{	int i,j;
+	for(i=0;names[i]!=0;i++)
+	{	if(onelock(pid,tempfile,names[i])==0) continue;
+		for(j=0;j<i;j++) unlink(names[j]);
+		return(-1);
+	}
 	return(0);
 }
 
@@ -180,7 +192,7 @@ char *sys;
 {
 	char lname[30];
 	sprintf(lname, "%s.%s", LOCKPRE, sys);
-	return(ulockf(lname, (time_t) 5400 ) < 0 ? FAIL : 0);
+	return(ulockf(lname, (time_t) SLCKTIME ) < 0 ? FAIL : 0);
 }
 
 
@@ -193,7 +205,6 @@ char *sys;
 
 ultouch()
 {
-	time_t ptime;
 	int i;
 	struct ut {
 		time_t actime;

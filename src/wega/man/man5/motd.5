@@ -1,0 +1,28 @@
+.TH MOTD 5 WEGA
+.ad
+.fi
+.SH NAME
+motd \- Nachricht des Tages
+.SH BESCHREIBUNG
+Der Text der Datei
+.B /etc/motd
+wird bei jedem Login
+.RB ( login (1))
+auf dem Terminal ausgegeben.
+Die Datei sollte kurze Mitteilungen ueber wichtige Ereignisse
+enthalten, z.B. wann das System nicht verfuegbar ist, und danach je eine
+Zeile fuer jede Nachricht von
+.BR news (1).
+.SH BEISPIEL
+.nf
+Das System wird heute von 12 bis 13 Uhr gewartet.
+
+Neue Nachrichten (Ausgabe mit: news name):
+
+14.3.   news      Benutzung des Programms news
+12.3.   meeting   Tagesordnung fuer Freitag
+.fi
+.SH DATEIEN
+/etc/motd
+.SH SIEHE AUCH
+login(1), news(1).

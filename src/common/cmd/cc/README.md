@@ -4,7 +4,7 @@ The driver and the passes of the C compiler in one tree, cut as the SCCS lines o
 cut, and as close to cc/pcc of System III (and Plexus) as byte identity allows (host/increments/155-compiler-tree.md).
 
 ```
-cc.c        the driver: cc (nonsegmented), scc (-DSCC); the drivers of the old compilers (OLD_V0 ... OLD_VL)
+cc.c        the driver: cc, and scc under its name (the drivers of the old compilers: old/cc/cc.c)
 Makefile    the driver
 mip/        the machine-independent units the passes share, one file per SCCS version, included by the wrappers:
             common.2.4 (gopt), common.2.5 (cparse, codgen), optim.2.5 (cparse, codgen), rdr.2.4 (gopt),
@@ -21,8 +21,8 @@ popt/       the peephole optimizer (/lib/popt, /lib/spopt): z20.c ... z23.c
 - A wrapper has the SCCS line of its own (comm3.c 2.1) and includes the unit, which starts with its SCCS line, as
   comm1.c and comm2.c of System III include common: `#include "../mip/common.2.5"`; the pass headers include
   `../z8000/macdefs` and `../mip/manifest`. Relative paths, not -I: two more -I options overflow the command buffer
-  of the shipped cc in the vc builds (the issues labelled prog:cc). Tools that copy a pass (d12model,
-  matrixrun, oldvar.sh) copy mip/ and z8000/ too.
+  of the shipped cc in the vc builds (the issues labelled prog:cc). Tools that copy a pass (matrixrun)
+  copy mip/ and z8000/ too.
 - A pass has one header, as in System III: mfile1 (cparse), mfile2.h (gopt, the name of the original), mfile3 (codgen); it includes macdefs, manifest
   and holds what the modules of the pass share. A module declares what only it uses (in codgen: the symbol table of
   cparse v0p, which builds the shipped codgen, has no room for all declarations in local3.c); functions that return

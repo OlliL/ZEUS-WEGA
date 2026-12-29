@@ -1,0 +1,13 @@
+%s/../newpage
+#print
+Was muessen Sie eingeben, um vom Kommandomodus des Editors in den
+Eingabemodus zum Einfuegen von Text zu gelangen?
+Geben Sie "answer X" ein, wobei Sie X durch das einzugebende
+Kommando ersetzen.
+#copyin
+#user
+#uncopyin
+#match a
+#log
+#next
+17.2c 5

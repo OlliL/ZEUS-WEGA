@@ -1,4 +1,4 @@
-/* @[$]ncform	2.1  */
+/* @[$]ncform	2.1  01/17/83 15:47:17 - Zilog Inc */
 int yylineno =1;
 # define YYU(x) x
 # define NLSTATE yyprevious=YYNEWLINE

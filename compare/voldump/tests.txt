@@ -1,0 +1,42 @@
+# The cases of the corpus of voldump (compare/voldump/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/voldump.sh, voldump.run.sh, man = the comment of the script.
+
+== default
+# src: without an argument the disks of /z and /usr (rsmd0, rsmd4), which are not there: ff fails, "Voldump aborted due to error."
+-- in
+y
+-- case
+step: /usr/pub/voldump
+stdin: in
+expect: output contains 'Voldump error, exiting'
+
+== wrong-answer
+# src voldump.run: another answer than y: the echo with !!!! is a history substitution of the csh: "0: Event not found." (issue #726)
+-- in
+n
+y
+-- case
+step: /usr/pub/voldump
+stdin: in
+expect: output contains 'Event not found'
+
+== device
+# src: a device: the names are asked for; ff writes the list, volcopy asks because of the label, the
+# answer is n: the copy itself needs the system calls sread and swrite, which the emulator does not have (increment 255)
+-- in
+/zz
+root
+y
+n
+-- case
+step: ln /dev/rmd2 /dev/fnrmt0
+step: /usr/pub/voldump /dev/rmd4
+stdin: in
+
+== run
+# src voldump.run: called alone
+-- in
+y
+n
+-- case
+step: /usr/pub/voldump.run "/dev/rmd4" "/zz" /dev/rmd2 root
+stdin: in

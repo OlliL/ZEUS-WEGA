@@ -1,4 +1,4 @@
-/* dirlink.c - the names of a directory (increment 175, A6): the super-user may link and unlink one (src/wega/uts/sys/sys2.c, sys4.c),
+/* dirlink.c - the names of a directory (increment 175, A6): the super-user may link and unlink one (src/common/uts/sys/sys2.c, sys4.c),
  * the host does not allow it.
  *
  * link: the second name is a symbolic link of the host to the first; the guest sees two names of one directory (a stat follows

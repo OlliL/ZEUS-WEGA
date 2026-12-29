@@ -1,6 +1,6 @@
 # cxref
-# "@[$]cxref	1.1  07/23/82 23:01:26 - 87wega3.2"
-# (c) 1979 .......................................
+# "@[$]cxref	1.1  07/23/82 23:01:26 - Zilog Inc"
+# (c) 1979 Regents of the University of California
 grep -n "^[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ]" $* > /tmp/$$
 ex - /tmp/$$ << 'DAEND'
 v/(.*)$/d

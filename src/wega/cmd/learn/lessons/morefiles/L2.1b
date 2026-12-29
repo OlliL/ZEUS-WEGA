@@ -1,0 +1,20 @@
+%s/../newpage
+#print
+Speichern Sie jetzt die Liste der Files Ihres Verzeich-
+nisses, die mit 't' beginnen, in das File 'tfiles' ab.
+Anschliessend geben Sie 'ready' ein.
+#create X1
+#create tfiles
+#create this
+#create Ref
+tfiles
+that
+theother
+this
+#create that
+#create theother
+#user
+#cmp tfiles Ref
+#log
+#next
+2.1c 10

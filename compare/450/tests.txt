@@ -1,0 +1,60 @@
+# The cases of the corpus of 450; the format: host/recon/casefile.py. $P is the program (corpus.py). The output goes through od:
+# control characters. Every state of main, special (SO: the greek letters).
+
+== plain
+# text, tabs, new lines at the end, a long line (the delays)
+-- t.in
+one line of text
+
+two	tabs	here	a	b	c	d	e	f	g	h	i	j	k
+a line that is long enough to need the null characters of the delay in the middle of it and at its end: 0123456789 0123456789
+
+
+
+the end
+-- case
+step: sh -c '$P < t.in | od -c'
+step: sh -c '$P other < t.in | od -c'
+
+== motion
+# half lines up and down, whole lines back, a back space, an escape that is not known
+-- t.in
+x\0338up\0339down
+one
+two\0337\0337back
+b\010c\033zq
+\0337
+\0337
+last
+-- case
+step: sh -c '$P < t.in | od -c'
+
+== greek
+# special: the letters behind SO, one that is none, SI
+-- t.in
+\016A\017 \016B\017 \016D\017 \016W\017 \016S\017 \016N\017 \016\\\017 \016G\017 \016o\017 \016^\017 \016L\017 \016E\017
+\016M\017 \016[\017 \016_\017 \016@\017 \016C\017 \016Z\017 \016]\017 \016U\017 \016F\017 \016V\017 \016H\017 \016J\017
+\016P\017 \016K\017 \016Y\017 \016R\017 \016I\017 \016T\017 \016O\017 \016X\017 \016Q\017 \016a\017 \016ABD\017x
+-- case
+step: sh -c '$P < t.in | od -c'
+
+== terminal
+# fixtty, restore: a terminal, its modes and those of its file come back
+-- t.in
+one
+two
+-- case
+machine: console tty
+step: sh -c 'stty; $P < t.in; stty'
+
+== empty
+-- t.in
+-- case
+step: sh -c '$P < t.in | od -c'
+
+== fast
+# -f: the output must be a terminal (restore 1), and one that answers ETX with ACK
+-- t.in
+one
+-- case
+step: sh -c '$P -f < t.in > out; echo $?; od -c out'

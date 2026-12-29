@@ -1,0 +1,9 @@
+{
+ "user": {
+  "diff": [
+   "-/etc/sysgen: Permission denied",
+   "+/etc/sysgen: /etc/sysgen: cannot execute"
+  ],
+  "why": "the script has the mode of ZEUS 3.21: a user cannot start it"
+ }
+}

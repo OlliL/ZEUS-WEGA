@@ -10,7 +10,21 @@ Hello world.
 .P
 Second paragraph.
 -- case
+system: wega
 step: /usr/bin/mmt -a t.mm
+expect: exit 0
+expect: output contains 'Hello world.'
+
+== terminal-zeus
+# with -y: the compacted macros of ZEUS (-cm) do not fit its troff, which runs without an end (issue #682)
+-- t.mm
+.P
+Hello world.
+.P
+Second paragraph.
+-- case
+system: zeus
+step: /usr/bin/mmt -y -a t.mm
 expect: exit 0
 expect: output contains 'Hello world.'
 
@@ -30,7 +44,20 @@ l l.
 a	b
 .TE
 -- case
+system: wega
 step: /usr/bin/mmt -a -t tb.mm
+expect: output contains 'a'
+
+== tbl-zeus
+# with -y: the compacted macros of ZEUS (-cm) do not fit its troff, which runs without an end (issue #682)
+-- tb.mm
+.TS
+l l.
+a	b
+.TE
+-- case
+system: zeus
+step: /usr/bin/mmt -y -a -t tb.mm
 expect: output contains 'a'
 
 == eqn
@@ -39,7 +66,19 @@ expect: output contains 'a'
 x sup 2
 .EN
 -- case
+system: wega
 step: /usr/bin/mmt -a -e eq.mm
+expect: output contains 'x'
+
+== eqn-zeus
+# with -y: the compacted macros of ZEUS (-cm) do not fit its troff, which runs without an end (issue #682)
+-- eq.mm
+.EQ
+x sup 2
+.EN
+-- case
+system: zeus
+step: /usr/bin/mmt -y -a -e eq.mm
 expect: output contains 'x'
 
 == macros-mm
@@ -56,7 +95,19 @@ expect: output contains 'Hello world.'
 .P
 from the standard input.
 -- case
+system: wega
 step: /usr/bin/mmt -a -
+stdin: in
+expect: output contains 'from the standard input.'
+
+== standard-input-zeus
+# with -y: the compacted macros of ZEUS (-cm) do not fit its troff, which runs without an end (issue #682)
+-- in
+.P
+from the standard input.
+-- case
+system: zeus
+step: /usr/bin/mmt -y -a -
 stdin: in
 expect: output contains 'from the standard input.'
 

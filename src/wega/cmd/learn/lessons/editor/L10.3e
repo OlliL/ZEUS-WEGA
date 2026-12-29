@@ -1,0 +1,15 @@
+%s/../newpage
+#print
+Denken Sie nun wieder an die Moeglichkeit der Adressarithmetik.
+Wie kann man die vorletzte Zeile eines Files adressieren, wenn
+"$" die Adresse der letzten Zeile ist?
+Geben Sie "answer XXX" ein, wobei "XXX" die Adresse ist, mit der
+Sie sich auf die vorletzte Zeile des Files beziehen wuerden.
+#copyin
+#user
+#uncopyin
+#match $-1
+#match $-
+#log
+#next
+10.3f 10

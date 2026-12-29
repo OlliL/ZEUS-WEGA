@@ -40,7 +40,7 @@
     "S-POPT-MOVE",
     "S-LOOP-LAYOUT"
    ],
-   "note": "for (c = acf->h_class.p; c; ...) shares the tail of init and step (same offset 0xA); if/else around the kill block merges the error tails; return after exit(-1)."
+   "note": "for (c = acf->h_class.p; c; ...) shares the tail of init and step (same offset 0xA); if/else around the kill block merges the error tails; return after exit(-1). ZEUS installs the functions for the signals 4 to 8 and 10 to 13 (issue #305)."
   },
   "sched": {
    "file": "dqueuer.c",
@@ -273,7 +273,8 @@
    "size_orig": 94,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "note": "ZEUS removes the temporary file of the request (rq_x73)."
   },
   "sigfpe": {
    "file": "backmgr.c",
@@ -611,20 +612,21 @@
    "callers": []
   }
  },
- "note": "Compiler ccvq: the shipped passes with the codgen of OLD_D68 (OLDCC.md D68): OFF(s, m) of the first member is subtracted at run time; the call arguments are written `off + (long)OFF(...)`. Byte-identical (2026-12-01).",
+ "note": "The source is the one of ZEUS 3.21 (05/84), byte-identical for ZEUS with -DZEUS (the title of the summary): ccvq (the shipped passes with the codgen of OLD_D65: OFF(s, m) of the first member is subtracted at run time), the modules in common for the three programs. The addresses of the functions are those of WEGA 3.1.",
+ "libc": "the libc of the system (ZEUS 3.21)",
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 3659,
-  "of": 5048,
+  "measured": "2026-12-25",
+  "reached": 3815,
+  "of": 5078,
   "functions": {
    "main": {
-    "reached": "323/370"
+    "reached": "350/397"
    },
    "sched": {
     "reached": "126/140"
    },
    "dispatch": {
-    "reached": "413/470"
+    "reached": "412/470"
    },
    "reparse": {
     "reached": "83/108"
@@ -633,19 +635,19 @@
     "reached": "6/7"
    },
    "reparsesig": {
-    "reached": "7/52"
+    "reached": "39/52"
    },
    "parse": {
-    "reached": "132/152"
+    "reached": "143/152"
    },
    "queue": {
-    "reached": "332/420"
+    "reached": "359/420"
    },
    "device": {
-    "reached": "234/321"
+    "reached": "249/321"
    },
    "backmgr": {
-    "reached": "792/931"
+    "reached": "795/934"
    },
    "summary": {
     "reached": "161/525"
@@ -687,7 +689,7 @@
     "reached": "68/70"
    },
    "delreq": {
-    "reached": "56/134"
+    "reached": "98/134"
    },
    "addname": {
     "reached": "0/26"
@@ -717,6 +719,6 @@
     "reached": "25/29"
    }
   },
-  "reason": "Functions of the shared spooler modules it never calls (84 % without them); errors of lkdata, fork and write; the messages of parse in the log (B1f)."
+  "reason": "Never called: functions of the shared objects of the spooler (icom.o, misc.o, acfdiges.o) that this program does not use; the rest: errors of system calls and of the files of the spooler."
  }
 }

@@ -33,14 +33,14 @@ step: /usr/bin/mm -Tlp t.mm
 expect: output contains 'Hello world.'
 
 == terminal-300
-# src: 300: col -f and greek -T300; greek is not in the tree (the original says so: a missing command in a pipe, no output, status 0)
+# src: 300: col -f and greek -T300; greek is in the tree of ZEUS (WEGA has none)
 -- t.mm
 .P
 Hello world.
 -- case
 step: /usr/bin/mm -c -T300 t.mm
 expect: exit 0
-expect: output is '-- stderr\n/usr/bin/mm: greek: not found\n'
+expect: output contains 'Hello world.'
 
 == twelve
 # src: -12 with the default terminal 450 selects 450-12 (12 pitch)

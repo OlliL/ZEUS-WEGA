@@ -1,6 +1,9 @@
+static char Sccsid[] = "@[$]anyread.c\t2.1 05/26/84 14:08:24 -Zilog Inc";
+	/*  anyread 3.1  10/26/79  11:21:09  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <sys/stat.h>
+
 
 /*******
  *	anyread		check if anybody can read

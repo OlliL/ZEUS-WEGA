@@ -1,3 +1,4 @@
+# the /bin/cas of WEGA 3.1 (source: old/cas); ZEUS 3.21: findings.json
 # names used in the source <-> addresses in /bin/cas (text, segment 4)
 # address = the call target (entry; in modules built without -O a jump or jr to the prologue behind the body)
 # ifile.c

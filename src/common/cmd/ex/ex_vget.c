@@ -415,7 +415,11 @@ vgetcnt()
 	cnt = 0;
 	for (;;) {
 		c = getkey();
+#ifdef SHIPPED		/* issue #633 */
+		if (c == ATTN || !isdigit(c))
+#else
 		if (!isdigit(c))
+#endif
 			break;
 		cnt *= 10, cnt += c - '0';
 	}

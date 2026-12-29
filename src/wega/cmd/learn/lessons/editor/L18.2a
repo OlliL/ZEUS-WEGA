@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Es koennte aber auch sein, dass Sie einmal vor einer bestimmten
+Zeile Text einfuegen wollen, und nicht danach. Fuer diesen
+Zweck existiert ein Editor-Kommando 'i' (insert), das im Prinzip
+das gleiche ist wie 'a', ausser dass der Text  v o r  der
+adressierten Zeile eingefuegt wird. Zum Beispiel ist
+   3i
+das gleiche wie
+   2a
+Probieren Sie die folgenden Kommandos aus, die auch den Pufferinhalt
+vor und nach dem Einfuegen der angegebenen Zeilen anzeigen.
+
+ed autos 1,$p 3i Golf Fiat . 1,$p w q ready
+#create Ref
+Ford
+Rolls Royce
+Golf
+Fiat
+Mercedes
+Lada
+Trabant
+#create autos
+Ford
+Rolls Royce
+Mercedes
+Lada
+Trabant
+#user
+#cmp autos Ref
+#log
+#next
+18.2c 7
+18.3a 3

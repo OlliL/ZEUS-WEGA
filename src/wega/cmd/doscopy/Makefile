@@ -1,4 +1,5 @@
 # 1.1 is the version on WEGA 3.1
+SHELL = /bin/sh
 
 DOSCOPY_VERSION = 1.1
 PREFIX = /

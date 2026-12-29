@@ -16,19 +16,20 @@ NAME = 'cparse'
 ORIG = 'lib/cparse'
 PROG = 'cparse'
 CANDIDATES = {'wega': 'src/common/cmd/cc/cparse/build/nonseg/cparse', 'host': 'host/cc/cparse/cparse'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 ROOT_FILES = ['usr/include']
 PREP_FILES = ['lib/cpp', 'usr/include']
 EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file t.I contains abs\n'}
 
-# the message gives the offset of the name in place of the name (issue #501)
-FIXED = {'void f() { return 1; }': "fixed: output 'function p not entered at top cannot' 'function f cannot'\n"}
+UNDEF_TAG = (10, 12, 15)	# STNAME, UNAME, ENAME (cc/mip/manifest)
 
 
 def normalize(what, data):
     """the .S file without the register byte (+5) of the symbols that are no register variable and no field: cparse sets
     it only for these, else the byte is what the heap held before (issue #180); it differs in a
-    build with another data layout"""
+    build with another data layout; and without the tag number (+18) of a structure, union or enumeration that is never
+    defined (size 0): the original leaves it undefined (issue #154)"""
     if isinstance(data, str) or not what.endswith('.S'):
         return data
     d = bytearray(data)
@@ -39,8 +40,39 @@ def normalize(what, data):
         for k in range(pos + 14, pos + 14 + ns, 22):
             if k + 5 < len(d) and d[k + 4] != 4 and d[k + 4] < 0x40:
                 d[k + 5] = 0
+            if k + 22 <= len(d) and d[k + 4] in UNDEF_TAG and not any(d[k + 12:k + 16]):
+                d[k + 18:k + 20] = b'\0\0'
         pos += 14 + ns + na + nn + nm
     return bytes(d)
+
+
+SHIPPED_FIXED = ('wega',)	# instk has the fix under -DSHIPPED too
+
+
+def host_fixed(name, orig, host, kept, d):
+    """the original dies (signal 11): instk takes dimtab[-1] for a member when a structure that is never defined is initialized (issue
+    #154), the host program and the shipped build say so, behind the same messages; without -E it writes to a file it never opened, the host program stops"""
+    o, h = orig['steps'][0], host['steps'][0]
+    if len(orig['steps']) != 1 or 'exit=-11' not in o or 'exit=3' not in h:
+        return None
+    if name == 'option00' and "can't access intermediate file" in h:
+        return 'no -E'
+    om, hm = ([x for x in t.split('\n')[1:] if x and x != '-- stderr'] for t in (o, h))
+    if len(hm) != len(om) + 1 or hm[:-1] != om:
+        return None
+    return 'undefined-struct' if hm[-1].endswith(('cannot recover from earlier errors', 'insane structure member list')) else None
+
+
+def fixed_void(prog):
+    """void f() { return 1; }: the message gets the offset of the name in place of the name; the segmented pass of ZEUS takes it
+    for an address and dies, the files stay empty (issue #501). What the fixed pass writes; 14/13: the line of the return"""
+    t_i = '{1\t00000\t0000\t0\t\n.0\t\n119\t0\t40\t\n2\t0\t1\t40\t\n[0\t%d\t23\t\nB11\t\n]\nL11\t\n}\n' % (14 if prog == 'cparse' else 13)
+    t_s = bytes.fromhex('00000018000100000000000000000000000600000000000000000000001600000002000000000000'
+                        '002005000001000000' '0a00000000001000' '00ffff6600')
+    new = {'t.D': '0000000\t\n' * 3, 't.I': t_i, 't.S': normalize('t.S', t_s).decode('latin-1')}
+    esc = {f: ''.join(c if ' ' < c < '\x7f' and c not in "\\'" else '\\x%02x' % ord(c) for c in v) for f, v in new.items()}
+    return ("fixed: output '%s: exit=-11\\n-- stderr\\n:0: void function ' '%s: exit=1\\n-- stderr\\n:0: void function f cannot return value\\n"
+            ":0: operands of RETURN have incompatible types \\n'\n" % (prog, prog)) + ''.join("fixed: file %s '' '%s'\n" % (f, v) for f, v in esc.items())
 
 
 def sources(g):
@@ -64,7 +96,7 @@ def generate(g, prog=PROG):
     # errors.txt: small sources with the messages of the pass, an empty line between them (increment 175)
     with open(os.path.join(HERE, 'errors.txt'), encoding='latin-1') as f:
         for k, t in enumerate(f.read().rstrip('\n').split('\n\n')):
-            yield g.case(None, functools.partial(prepare_error, text=t), step + FIXED.get(t, ''), name='e%03d' % k)
+            yield g.case(None, functools.partial(prepare_error, text=t), step + (fixed_void(prog) if t == 'void f() { return 1; }' else ''), name='e%03d' % k)
     # the options (cgram, code1.c: main, openfiles, fnfile) and files that cannot be made
     src = corpusc.pass_cases()[0]
     for k, opt in enumerate(('', '-l -E t', '-p -E t', '-L -E t', '-O -E t', '-F names -E t', '-x -E t', 'word -E t', '-E /nodir/t', '-F /nodir/t -E t', '-p -l -L -O -F names -E t')):

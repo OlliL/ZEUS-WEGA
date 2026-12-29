@@ -72,7 +72,7 @@ EXTERNAL
   extd ARRAY [3 BYTE]
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]ProcDatSec.p%T1.1 11/05/81 11:57:24 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]ProcDatSec.p%T1.1 11/05/81 11:57:24 - Zilog, Inc.%00'
   lastglob PLNK
   lasttab PLTAB
 

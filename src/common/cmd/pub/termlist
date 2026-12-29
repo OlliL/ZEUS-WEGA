@@ -10,7 +10,7 @@ command:
 	setenv TERM code
 
 For example, for a Vtz-2/10 terminal, the possible codes are "vz", "vtz",
-"mcz-2/60" and "vtz-2/10"; therefore, any one of these codes can be used in
+"mcz2/60" and "vtz2/10"; therefore, any one of these codes can be used in
 the "setenv" command.
 
 In the following list, an asterisk (*) following the terminal name indicates
@@ -32,6 +32,7 @@ Addrinfo*			| ia | addrinfo
 Addrinfo			| si
 Adds Regent 25			| cR | regent 25 | adds25
 Adds Regent 25*			| a3 | regent25
+Adds Regent 40*			| a4 | regent40 | adds regent 40
 Adds Regent 60*			| a6 | regent60 | regent200
 Adds consul 980*		| ac | a980
 Adds regent 100*		| a1 | regent100
@@ -47,6 +48,7 @@ Ann Arbor Ambassador 48		| MB | aaadb
 Ann Arbor Ambassador/48 lines*	| Mb | aaa | ambas | ambassador
 Arpanet network*		| sa | arpanet | network
 Beehive IIIm			| bh | bh3m | beehiveIIIm
+Beehive atl-004*		| b1 | bee004 | atl004 | beehive atl-004
 Beehive super bee*		| bs | sb1 | superbee | superb
 Beehive super bee (fixed)*	| b2 | sb2 | sb3
 Beehive super Bee w/insert char*| bi | superbeeic
@@ -115,6 +117,11 @@ Execuport 4000*			| e2 | ep40 | ep4000
 Execuport 4080*			| e1 | ep48 | ep4080
 Exidy smart*			| qs | sexidy
 Exidy sorcerer as dm2500*	| qe | exidy | exidy2500
+Falco TS100/132	or Endura	| f1 | falco | falco ts100
+Falco TS100/132 for 132-column	| f2 | falco132
+Falco TS/100 with cursor keys	| f3 | falco-init
+				|falco ts100 with programmed cursor keys
+Fortune system*			| FT | fos | fortune | Fortune system
 Fox 1100			| cf | fox
 General Terminal 100A*		| i1 | i100 | gt100 | gt100a
 Gsi*				| Gs | gsi
@@ -127,6 +134,7 @@ Hazeltine 1520*			| H8 | h1520
 Hazeltine 2000*			| H7 | h2000
 Hazeltine 2000			| h7 | h2000
 Hazeltine Esprit I*		| H9 | esprit | hazeltine esprit
+Hazeltine Executive 80*		| h9 | h80 | hazeltine exec 80
 Heathkit h19			| kb | h19 | heath | h19b | heathkit
 Heathkit w/keypad shifted	| kB | h19bs
 Heathkit w/keypad shifted	| kU | h19us
@@ -147,6 +155,7 @@ Hewlett-Packard 2648a		| h8 | hp2648 | hp2648a | 2648a | 2648
 Hewlett-Packard 264x series*	| h4 | hp | hp2645 | 2645 | hp2640b | 2640b
 Hewlett-Packard 48 line 2621*	| hb | big2621
 IBM 3101-10*			| I9 | ibm | ibm3101 | 3101 | i3101
+IBM				| ip | ibmpc |ibm-pc
 ISC 8001*			| I8 | 8001 | ISC8001
 ISC modified owl 1200*		| It | intext
 Infoton 100			| cl | i100
@@ -156,6 +165,8 @@ InfotonKAS			| ci | InfotonKAS
 InfotonKAS*			| ik | infotonKAS
 Lear Siegler adm3		| cl | adm3 | 3
 Lear Siegler adm3*		| l3 | adm3 | 3
+Lear Siegler adm11*		| l5 | 11 | adm11 | lsi adm11
+Lear Siegler adm12*		| l6 | 12 | adm12 | lsi adm12
 Lear Siegler adm31		| C1 | adm31 | 31
 Lear Siegler adm31*		| l1 | adm31 | 31
 Lear Siegler adm3a		| ca | adm3a | 3a
@@ -166,6 +177,8 @@ Mcz vdb				| mz | mcz
 Mcz vdb*			| mz | mcz
 Micro bee series*		| bm | microb | microbee
 Microterm			| c4 | act4 | microterm
+Microterm 201 (emulating act-5)*| m2 | ergo201
+Microterm 301*			| me | ergo301
 Microterm Mime2a (emulating	| ms | mime2as
 	enhanced soroc iq120)*
 Microterm Mime2a (emulating	| mv | mime2a | mime2av
@@ -190,6 +203,8 @@ Perkin Elmer 1200*		| po | owl
 Plasma panel*			| Mp | plasma
 Plugboard*			| sp | plugboard
 Qume Sprint 5*			| Aq | qume5 | qume
+Qume 102*			| q2 | q102 | qvt102 | qume102
+Qume 103*			| q3 | q103 | qvt103 | qume QVT103
 Sol*				| Ml
 Soroc 120*			| MS | soroc
 Southwest Technical Products	| Ms | swtp | ct82
@@ -199,6 +214,7 @@ TI silent 700*			| t3 | ti | ti700 | ti733 | 735 | ti735
 TI silent 700			| ti | ti700 | ti733
 TI silent 745*			| t4 | ti745 | 745 | 743
 TI silent 745			| tI | ti745
+Tandberg tdv 2220*		| tb | 2220 | tdv2220 | tdv 2220
 Tektronix 4012*			| X1 | tek | tek4012 | 4012 | tek4013 | 4013
 Tektronix 4014*			| X2 | tek4014 | tek4015 | 4014 | 4015
 Tektronix 4014			| gk | tk4014 | 4014
@@ -219,8 +235,10 @@ Teletec Datascreen*		| Mk | teletec | tec
 Televideo 			| cT | tvi920 | tvi912 | tvisp | tvi
 Televideo (new)*		| v2 | 912b | 912c | 920b | 920c | tvi
 Televideo (old)*		| v1 | tvi912 | 912 | 920 | tvi920
+Televideo 914 and 924*		|v7 | 914 | 924 | tvi924 | televideo 914/924
 Televideo 925*			| v3 | 925 | tvi925
 Televideo 950*			| v5 | tvi950 |950
+Televideo 970*			| v6 | 970 | tvi970
 Terak emulating Datamedia 1520*	| Mt | terak
 Terminet 1200			| T2 | 1200
 Terminet 1200*			| g2 | 1200 | tn1200
@@ -235,13 +253,19 @@ Ubellchar*			| qu | ubell
 Ubellchar			| tu | ubell | ubellchar
 Unknown*			| su | dumb | un | unknown
 Unknown				| un | pb | dumb | unknown
+Visual 55*			| V5 | vi55 | visual 55
+Visual 102*			|V1 | v102 | visual 102
 Visual 200*			| V2 | vi200 | visual
 Visual 200 reverse video*	| Vr | vi200rv
 Visual 200 reverse video using	| VR | vi200rvic
 	insert char*
 Visual 200 using insert char*	| Vt | vi200ic
-Vtz-2/10 or mcz-2/60		| vz | vtz | mcz-2/60 | vtz-2/10
+Vtz-2/10 or mcz-2/60		| vz | vtz | mcz2/60 | vtz2/10
+Wyse 75*			| w1 | wyse-75 | wyse 75
 Xerox 1720*			| x1 | x1720
 Xitex sct-100			| cx | xitex
 Xitex sct-100*			| qx | xitex
 Zentec 30*			| Mz | zen30 | z30
+Zentec 1021a*			| z1 | z1021a | zentec 1021a
+Zentec 1051 			| z2 | zen | z1051 | vtz3/20 | zentec 1051
+Zentec 1051 for 132 cols	| z3 | zenw |zw | z132 | 132-col zentec 1051

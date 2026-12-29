@@ -1,0 +1,41 @@
+%s/../newpage
+#print
+Sie koennen aber auch mehrere Zeilen auf einmal ersetzen, und Sie
+brauchen diese Zeilen auch nicht durch die gleiche Anzahl von
+Zeilen zu ersetzen. Sie koennen zwischen dem Kommando 'c' und
+dem abschliessenden '.' eine beliebige Menge Text eingeben.
+Zum Beispiel wuerde
+   2,5c
+   erste neue Zeile
+   zweite neue Zeile
+   .
+die VIER Zeilen 2, 3, 4 und 5 durch die ZWEI neuen Zeilen ersetzen.
+Natuerlich koennen Sie auch Adressen mit $ und . verwenden.
+Ihr Verzeichnis enthaelt ein File 'sport'. Ersetzen Sie die letzten
+beiden Zeilen dieses Files durch die Zeile
+Segeln
+und schreiben Sie danach eine neue Version des Files mit dem Namen
+'newsport'. Verwenden Sie das Kommando "diff" zum Vergleich der
+beiden Versionen. Geben Sie schliesslich "ready" ein.
+#create Ref
+Schwimmen
+Tennis
+Fussball
+Eislauf
+Leichathletik
+Rudern
+Segeln
+#create sport
+Schwimmen
+Tennis
+Fussball
+Eislauf
+Leichathletik
+Rudern
+Aerobic
+Tanzen
+#user
+#cmp newsport Ref
+#log
+#next
+21.1a 10

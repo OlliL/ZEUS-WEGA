@@ -1,0 +1,110 @@
+.TH ACULIB 3 WEGA
+.ad
+.fi
+.SH NAME
+agetent, agetnum, agetflag, agetchar, agetstr, getconfig, get_acap,
+bld_telno \- Routinen fuer automatische Waehlgeraete
+.SH SYNTAX
+.nf
+.B agetent(bp, name)
+.B char *bp, *name;
+.PP
+.B agetnum(bp, id)
+.B char *bp, *id;
+.PP
+.B agetflag(bp, id)
+.B char *bp, *id;
+.PP
+.B agetchar(bp, id)
+.B char *bp, *id;
+.PP
+.B agetstr(bp, id, str)
+.B char *bp, *id, *str;
+.PP
+.B getconfig(acuname, linename)
+.B char *acuname, *linename;
+.PP
+.B get_acap()
+.PP
+.B bld_telno(number, buffer)
+.B char *number, *buffer;
+.PP
+.B char acutype[5], do_num[5], md_addr[20];
+.B char IF, TA, PA, LD, EN, RD, RW, RA, AB, RC, RB, RN, RO, RE;
+.B char SC[20], EC[20];
+.fi
+.SH BESCHREIBUNG
+Diese Routinen lesen die Beschreibung automatischer Waehlgeraete (ACU)
+aus der Datei /usr/acu/acucap
+(siehe
+.BR acucap (5))
+und bereiten Telefonnummern fuer die Uebertragung an das Geraet auf.
+.PP
+.B Agetent
+liest den Eintrag des Waehlgeraets
+.I name
+in den Puffer
+.IR bp ,
+der 1024 Zeichen lang sein und allen folgenden Aufrufen
+uebergeben werden muss. Der Rueckgabewert ist \-1, wenn die Datei nicht
+geoeffnet werden kann, 0, wenn das Geraet nicht enthalten ist, und sonst 1.
+.PP
+.B Agetnum
+liefert den Zahlenwert der Eigenschaft
+.I id
+oder \-1, wenn sie nicht angegeben ist.
+.B Agetflag
+liefert 1, wenn die Eigenschaft angegeben ist, sonst 0.
+.PP
+.B Agetstr
+legt die Zeichenkette der Eigenschaft
+.I id
+in
+.I str
+ab und liefert deren Laenge oder \-1, wenn sie nicht angegeben ist.
+.B Agetchar
+liefert das Zeichen der Eigenschaft
+.IR id ,
+\-1, wenn sie nicht angegeben ist, und 0, wenn sie eine Zeichenkette ist.
+.PP
+.B Getconfig
+prueft in der Datei /usr/acu/acutype, ob das Waehlgeraet
+.I acuname
+mit der Leitung
+.I linename
+verbunden ist, und liefert dann 1, sonst 0. Der Typ des Geraets wird in
+.IR acutype ,
+die Amtsziffer in
+.I do_num
+und die Adresse des Modems in
+.I md_addr
+abgelegt.
+.PP
+.B Get_acap
+liest die Eigenschaften des Typs
+.I acutype
+und legt sie in den Variablen IF, SC, EC usw. ab.
+.PP
+.B Bld_telno
+wandelt die Telefonnummer
+.I number
+mit Hilfe dieser Variablen in die Form um, die das Waehlgeraet
+benoetigt, und legt sie in
+.I buffer
+ab.
+Stimmt die erste Ziffer mit
+.I do_num
+ueberein und sind 8, 11 oder 12 Ziffern zu waehlen, wird danach das
+Zeichen TA (Warten auf den Waehlton) eingefuegt.
+.SH DATEIEN
+/usr/lib/libacu.a	nichtsegmentierte Bibliothek
+.br
+/usr/lib/slibacu.a	segmentierte Bibliothek
+.br
+/usr/acu/acucap	Eigenschaften der Waehlgeraete
+.br
+/usr/acu/acutype	Konfiguration
+.SH SIEHE AUCH
+dial(3), acucap(5), acutype(5).
+.SH EINSCHRAENKUNGEN
+Die Laenge der Zeichenketten wird nicht geprueft.

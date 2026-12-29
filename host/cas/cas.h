@@ -132,7 +132,7 @@ NODE *mknode25(int c1, int c2, NODE *a, NODE *b);
 NODE *opadd(NODE *l, NODE *r), *opsub(NODE *l, NODE *r), *opmul(NODE *l, NODE *r);
 NODE *opdiv(NODE *l, NODE *r), *opshl(NODE *l, NODE *r), *opshr(NODE *l, NODE *r);
 NODE *opand(NODE *l, NODE *r), *opor(NODE *l, NODE *r), *opxor(NODE *l, NODE *r);
-NODE *opshort(NODE *np), *opoff(NODE *np), *opseg(NODE *np), *opneg(NODE *np), *opplus(NODE *np);
+NODE *opshort(NODE *np), *opoff(NODE *np), *opseg(NODE *np), *opcom(NODE *np), *opneg(NODE *np), *opplus(NODE *np);
 int exprtype(NODE *np);			/* the type of an expression */
 int evalint(NODE *np);			/* its value as an int */
 int32_t exprval(NODE *np), exprreloc(NODE *np);	/* its value and relocation (pass 2) */

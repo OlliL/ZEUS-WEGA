@@ -1,0 +1,55 @@
+# The cases of the corpus of learntee (compare/learntee/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/learn/tee.c, count.c, fetch.c.
+
+== copy
+# src tee: the input goes to the output and, without the "$ " in front of a line, into .ocopy; but there as zeros (read puts the
+# character into the high byte of an int, issue #725)
+-- in
+$ ls
+a
+$ $ pwd
+no newline at the end
+-- case
+step: /usr/lib/learn/tee
+stdin: in
+step: od -c .ocopy
+
+== empty
+-- in
+-- case
+step: /usr/lib/learn/tee
+stdin: in
+
+== long-line
+# src tee: a line shorter than the buffer (512)
+-- case
+host: python3 -c "print('x' * 500)" > in
+step: /usr/lib/learn/tee
+stdin: in
+
+== count
+# src count: from 10 down to 1, "hello, world" (file 5 is not open), or the text of file 5
+-- name
+hans
+-- case
+step: /usr/lib/learn/ftuser/count
+step: sh -c '/usr/lib/learn/ftuser/count 5<name'
+expect: output contains 'hello, hans'
+
+== fetch
+# src fetch: writes count.c of the lesson; the name of file 5 in it; an existing count.c is written over from its start; then compiled and run
+-- case
+step: /usr/lib/learn/ftuser/fetch
+step: cat count.c
+step: cc -o c count.c
+step: ./c
+host: rm c
+host: printf hans > name
+step: sh -c '/usr/lib/learn/ftuser/fetch 5<name'
+step: cat count.c
+
+== fetch-readonly
+# src fetch: count.c cannot be opened nor made: the message, status 100
+-- case
+machine: user 100 10
+host: mkdir count.c
+step: /usr/lib/learn/ftuser/fetch

@@ -1,6 +1,5 @@
-static char sccsid[] = "@[$]n1.c\t2.1  07/08/83 11:09:24 - 87wega3.2";
 /*
- *	roff.src  -  v 1.115 of 5/8/80
+ *	roff.src  -  v 1.123 of 2/26/81
  *
  *	This is the first file of the nroff/troff program (n1.c).
  *
@@ -10,9 +9,8 @@ static char sccsid[] = "@[$]n1.c\t2.1  07/08/83 11:09:24 - 87wega3.2";
 
 
 #ifdef NROFF
-char ntversion[] = "@(#)nroff:	1.115";
 #else
-char ntversion[] = "@(#)troff:	1.115";
+static char sccsid[] = "@[$]n1.c	2.4  05/30/84 08:57:00 - Zilog Inc";
 #endif
 
 #ifndef unix
@@ -43,14 +41,12 @@ char ntNOCOMPACT[] = "@(#)	NOCOMPACT";
 
 
 
-int version = 1115;		/* nroff/troff version tag */
+int version = 1123;		/* nroff/troff version tag */
 
 #ifdef unix
 #include <sys/types.h>
 #include <sys/stat.h>
 #endif
-#include <stdio.h>
-#include <ctype.h>
 #include "tdef.hd"
 #include "strs.hd"
 #ifndef INCORE
@@ -62,11 +58,7 @@ extern struct ttable t;
 #endif
 #ifdef unix
 #include <setret.h>
-#ifdef SHIPPED
 ret_buf sjbuf;
-#else
-int sjbuf[3];	/* three words as the jmp_buf of System III; setret stores nine (r7 .. r15): it overwrites ipl (quirk) */
-#endif
 #include "sys/ioctl.h"
 #include "termio.h"
 #endif
@@ -172,6 +164,8 @@ extern int raw;
 extern struct	{
 	char buf[NS];
 		}  nextf[NSN];
+/* the name of the fifth .so goes behind the end, over nnextf (issue #679) */
+char cfname[NSO][NS] = "<standard input";	/* file name stack */
 extern char newf[];
 extern int nfi;
 #ifdef NROFF
@@ -326,7 +320,6 @@ char **argv, **envp;
 
 			cmpctf[cmpcti-2] = 't';		/* now tmp file */
 			if ((i = open(cmpctf,0)) < 0)	{
-				printf("can't find compacted tmp file %s\n", cmpctf);
 				prstr("can't find compacted tmp file\n");
 				exit(1);	}
 			Mcp(i, ibf);		/* copy tmp file */
@@ -973,7 +966,7 @@ g2:
 	return(i);
 }
 char ifilt[32] = {0,001,002,003,0,005,006,007,010,
-		  011,012,0,0,0,0,0,0,
+		  011,012,0,0,0,016,017,0,
 		  0,0,0,0,0,0,0,0,
 		  0,0,033};
 getch0(){
@@ -1001,7 +994,7 @@ ipagain:
 		if(nx || (ibufp >= eibuf)){
 			if(nfo)goto g1;
 		g0:
-			if (nextfile())	{
+			if (nextfile(0))	{
 				if (ip.b) goto ipagain;
 				if (ibufp < eibuf) goto g2;	}
 		g1:
@@ -1036,8 +1029,11 @@ g4:
 	if((i & CMASK) == eschar)i = (i & ~CMASK) | ESC;
 	return(i);
 }
-nextfile(){
+nextfile(nxtog)
+int nxtog;
+{
 	register char *p;
+	register int i;
 
 n0:
 #ifdef unix
@@ -1059,22 +1055,26 @@ n0:
 		if((nfo -= mflg) && !stdi)done(0);
 		nfo++;
 		cd = stdi = mflg = 0;
+		for (i=0,p="<standard input>"; cfname[ifi][i] = p[i]; i++) ;
 		ifile = (filedes)0;
 		ioff = 0;
 		return(0);	}
 	p = (argp++)[0];
 n1:
 	if((p[0] == '-') && (p[1] == 0)){
+		for (i=0,p="<standard input>"; cfname[ifi][i] = p[i]; i++) ;
 		ifile = (filedes)0;
 	}else
 #ifdef unix
-	      if((ifile=open(p,0)) < 0)
+	      if((ifile=open(p,0)) >= 0)
 #endif
 #ifdef tso
-		if ((ifile=fopen(fname(p),"r")) == NULL)
+		if ((ifile=fopen(fname(p),"r")) != NULL)
 #endif
-					{
-		if (nnextf <= mflg)	{
+/* a name of more than NS-1 letters runs on (issue #679) */
+			for (i=0; cfname[ifi][i] = p[i]; i++) ;
+				else	{
+		if ((nnextf <= mflg) && !nxtog)	{
 			prstr("Non-existent macro file (");
 			aprstr(&nextf[nnextf-1].buf[nfi]);
 			prstr(")");	}
@@ -1165,11 +1165,18 @@ getname(){
 	return(newf[0]);
 }
 casenx(){
+	register int i;
+
 	lgf++;
 	skip();
 	getname();
 	nx++;
-	nextfile();
+	nnextf--;
+	for (i=0; (nextf[nnextf].buf[i] = newf[i]); i++) ;
+	i = mflg;
+	if (mflg <= nnextf)  mflg = nnextf + 1;
+	nextfile(1);
+	mflg = i;
 	nlflg++;
 	cstkl = pendt = ip.b = 0;
 	cstk[CH0] = cstk[AP] = (int *)0;
@@ -1200,6 +1207,7 @@ caseso()
 		prstr("\n");
 		done(02);
 	}
+	for (p=cfname[ifi+1],q=newf;  *p = *q;  p++,q++) ;
 	flushi();
 #ifdef tso
 	for (p=ibuf,q=hibuf[ifi]; p<eibuf; )

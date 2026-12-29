@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Die meisten der bisher behandelten Kommandos erzeugen eine
+Bildschirmausgabe, z. B. 'ls', 'grep', 'date' usw.
+Andere wiederum, wie z. B. 'mv', 'cp' und 'rm', erzeugen
+keinerlei Ausgabe.
+Manchmal ist es aber sehr vorteilhaft, wenn man die Aus-
+gabe eines Kommandos in einem File abspeichern kann, um
+sie spaeter weiterzuverarbeiten. Das ist ganz einfach:
+Sie koennen z. B. das aktuelle Datum und die Zeit in
+einem File mit dem Namen 'now' abspeichern, indem Sie
+lediglich
+   date >now
+eingeben.
+Das Symbol '>' teilt dem Kommandointerpreter mit, dass
+die Ausgabe in dem File, dessen Name anschliessend folgt,
+abgespeichert wird. Existiert dieses File bereits, wird
+der alte Inhalt ueberschrieben. Arbeiten Sie also bitte
+sorgfaeltig!
+
+Ihre Aufgabe besteht darin, die Namensliste der in Ihrem
+Verzeichnis enthaltenen Files in das File 'liste'
+abzuspeichern, anschliessend geben Sie 'ready' ein.
+#create X1
+#create junk1
+asdfadfaf
+#create junk2
+qerqerqrq
+#user
+ls >X1
+#cmp X1 liste
+#log
+#next
+2.1b 10

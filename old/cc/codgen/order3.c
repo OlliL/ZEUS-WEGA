@@ -116,7 +116,11 @@ sucomp(p)
 	}
 	if callop(o) {			/* a call takes all registers */
 		p->in.su = fregs;
+#if defined(OLD_D22) && !defined(SEG)
+		p->in.fsu = nf ? nf : ffregs;	/* v0p: a double result comes back in rq4, one float register takes it (hangman startnew) */
+#else
 		p->in.fsu = ffregs;
+#endif
 		return;
 	}
 	switch (ty) {
@@ -298,6 +302,10 @@ rallo(p, down)
 	case UNARY MUL:
 		if ((p->in.rall & ~MUSTDO) != NOPREF && p->in.left->in.op == PLUS && p->in.left->in.right->in.op == REG && p->in.left->in.right->tn.rval == FP)
 			down1 = NOPREF;	/* v0p: the address of a local array element wanted in a given register goes anywhere */
+		/* v0: and that of an element of an array in a structure of a global array (moves[k].mov[n]) */
+		if ((p->in.rall & ~MUSTDO) != NOPREF && p->in.left->in.op == PLUS && p->in.left->in.right->in.op == ICON && p->in.left->in.right->in.sname &&
+		    p->in.left->in.left->in.op == PLUS && (p->in.left->in.left->in.left->in.op == PLUS || p->in.left->in.left->in.right->in.op == PLUS))
+			down1 = NOPREF;
 		break;
 #endif
 	case RET:

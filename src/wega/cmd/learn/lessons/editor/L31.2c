@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+In ihrem Verzeichnis existiert ein File "man", das zwei
+Schreibfehler enthaelt. Korrigieren Sie diese und schreiben Sie
+danach das File zurueck. Anschliessend geben Sie "ready" ein.
+#create Ref
+     Learn  ist  ein  System  zum  rechnergesteuerten  Erlernen  von  WEGA-
+     Grundkenntnissen. Das  System selbst  besteht  aus zwei  Hauptteilen:
+     einem Driver, der  die Lektionen  interpretiert und  die in  mehreren
+     Komplexen zusammengefassten Lektionen. Learn nutzt die Moeglichkeiten
+     des WEGA, um dem Nutzer eine WEGA-Umgebung  zu schaffen, in der er  mit
+     dem in den Lektionen  vermitteltem Wissen experimentieren kann.  Eine
+     Lektion besteht i.a. aus einem erlaeuternden Text, gefolgt von  einer
+     Uebungsaufgabe, in der das erworbene Wissen ueberprueft wird.
+#create man
+     Learn  ist  ein  System  zum  rechnergesteuerten  Erlernen  von  WEGA-
+     Grundkenntnissen. Das  System selbst  besteht  aus zewi  Hauptteilen:
+     einem Driver, der  die Lektionen  interpretiert und  die in  mehreren
+     Komplexen zusammengefassten Lektionen. Learn nutzt die Moeglichkeiten
+     des WEGA, um dem Nutzer eine WEGA-Umgebung  zu schaffen, in der er  mit
+     dem in den Lektionen  vermitteltem Wissen experimentieren kann.  Eine
+     Lektion besteht i.a. aus einem erlaeuternden Text, gefolgt von  einer
+     Uebungsaufgabe, in der dsa erworbene Wissen ueberprueft wird.
+#user
+#cmp man Ref
+#fail
+Haben Sie beim Aendern der letzten Zeile darauf geachtet, dass die
+zu aendernde Zeichenkombination "sa" nicht die erste in dieser Zeile war.
+In so einem Fall muss die Zeichenkombination bis zur Eindeutigkeit
+erweitert werden: z.B.   $s/dsa/das/p
+#log
+#next
+32.1a 10
+32.2a 5

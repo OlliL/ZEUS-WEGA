@@ -1,0 +1,24 @@
+%s/../newpage
+#print
+Wiederholen Sie die Basiskommandos "a", "w", "q" ,"i" und "c" und 
+das Shell-Kommando "ed" und erzeugen Sie damit das File "test".
+Beenden Sie mit "ready".
+Das File soll folgenden Inhalt haben:
+Pudding
+Brezeln
+Auflauf
+Sahneeis
+Spekulatius
+Schlagsahne
+#create Ref
+Pudding
+Brezeln
+Auflauf
+Sahneeis
+Spekulatius
+Schlagsahne
+#user
+#cmp Ref test
+#log
+#next
+21.1b 5

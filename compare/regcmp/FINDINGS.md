@@ -31,7 +31,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 770 of 913 instructions of the own code (84 %). The errors of fopen and of writing the output file; the escapes of strings that regcmp(3) of the libc rejects first.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 770 of 913 instructions of the own code (84 %). The errors of fopen and of writing the output file; the escapes of strings that regcmp(3) of the libc rejects first.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

@@ -11,6 +11,7 @@
 #include <unistd.h>
 #include "../z8000/macdefs"
 #include "../mip/manifest"
+#define MAXASCII	0x1194	/* the ascii table (the names of the symbols); codgen of ZEUS 3.21 has 0x1964 */
 #include "../mip/rdr.h"
 
 union ndu {
@@ -135,7 +136,7 @@ struct quad {
 	struct brec *rec;	/* host: the record of a BBLOCK quad that the original keeps in the bytes of c (at 6) */
 };
 
-static char mfile2sccs[] __attribute__((unused)) = "@[$]mfile2.h\t1.7  03/04/83 16:06:50 Copr. 1981 87wega3.2.";
+static char mfile2sccs[] __attribute__((unused)) = "@[$]mfile2.h\t1.7  03/04/83 16:06:50 Copr. 1981 Zilog Inc.";
 
 /* host: the structures that the modules of the original declare each for itself (the same memory, some with more fields
    or other names); one definition here. Sizes in the comments are those of the Z8000. */

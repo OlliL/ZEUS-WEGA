@@ -1,0 +1,63 @@
+.TH ECHO 1 WEGA
+.ad
+.fi
+.SH NAME
+echo \- Ausgabe der Argumente auf die Standardausgabe
+.SH SYNTAX
+.B echo
+[
+.B \-n
+] [ \fIarg\fR ] ...
+.SH BESCHREIBUNG
+.B Echo
+gibt seine Argumente, getrennt durch Leerzeichen und abgeschlossen durch
+ein Newline-Zeichen, auf die Standardausgabe aus.
+Folgende Zeichenfolgen werden wie in C umgesetzt
+(die besondere Bedeutung des Zeichens \fB\e\fP fuer die Shell ist zu
+beachten):
+.PP
+.RS
+.PD 0
+.TP
+.B \eb
+Backspace
+.TP
+.B \ec
+Ausgabe der Zeile ohne Newline
+.TP
+.B \ef
+Formfeed
+.TP
+.B \en
+Newline
+.TP
+.B \er
+Carriage Return
+.TP
+.B \et
+Tabulator
+.TP
+.B \e\e
+Backslash
+.TP
+.BI \e n
+das Zeichen, dessen ASCII-Code die ein- bis dreistellige Oktalzahl
+.I n
+ist; sie muss mit einer Null beginnen.
+.RE
+.PD
+.PP
+.B Echo
+wird benutzt, um Meldungen in Kommandodateien auszugeben und um bekannte
+Daten in ein Pipe zu geben.
+.SH OPTIONEN
+.TP
+.B \-n
+Es wird kein Newline-Zeichen angefuegt.
+.SH BEISPIEL
+.nf
+     % \fBecho\fR das ist das Kommando echo
+     das ist das Kommando echo
+.fi
+.SH SIEHE AUCH
+csh(1), sh(1), echo(1C), echo2(1).

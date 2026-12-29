@@ -1,0 +1,17 @@
+floppy,name,source
+learn1,bin/learn,z/bin/learn
+learn1,learn/Linfo,z/learn/Linfo
+learn1,learn/Xinfo,z/learn/Xinfo
+learn1,learn/lcount,z/learn/lcount
+learn1,learn/newpage,z/learn/newpage
+learn1,learn/tee,z/learn/tee
+learn1,learn/files,z/learn/files
+learn1,learn/morefiles,z/learn/morefiles
+learn1,learn/editor,z/learn/editor
+learn1,learn/C,z/learn/C
+learn1,man/man1/learn.1,usr/man/man1/learn.1
+learn2,learn/ftuser,z/learn/ftuser
+learn2,learn/macros,z/learn/macros
+learn2,learn/eqn,z/learn/eqn
+games,games,z/games
+games,man/man6,usr/man/man6

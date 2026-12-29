@@ -1,0 +1,83 @@
+#print
+
+
+
+
+Lektion 16.2c
+Schreiben Sie ein Programm, das die Eingabe vom file 'Ref' liest und das
+das Wort mit den meisten Selbstlauten (a,e,i,o oder u) herausfindet.
+Drucken Sie das Wort aus. Uebersetzen und testen Sie, vergessen Sie
+aber das "ready" nicht!!
+#once #create Ref
+Es war einmal ein alter Kaefer. Der lebte in einem dunklen grossen
+tiefen Wald. Der Wald war so dicht, dass kein Lichtstrahl bis auf die
+Erde reichen konnte. Der Wohnort von Quirli - so hiess der Kaefer -
+war eine uralte Eiche. Auf dieser Eiche hatten auch andere Tiere
+ihren Wohnsitz, z.B. die Eichhoernchen Fiffi und Dixi, die Kohlmeisen
+Waschi und Kohli und die Paradiesvoegel Paradiesi und Quatschi.
+Alle diese Tiere lebten schon lange Jahre in Eintracht und Frieden.
+Es war schon lange her, dass ihre Ruhe durch laute und vorlaute
+Saurier gestoert wurde. Aber es sollte noch einmal anders kommen.
+Es kam naemlich ein dummes Nilpferd in diese liebliche dunkle
+Gegend gestolpert. Es hatte sich verirrt, es war aus dem weit entfernten
+Zoo von Karl - Marx - Stadt ausgebrochen. Sein Name war Auenaugenostereierfee...
+und es war sooo dumm, so dumm wie sein Name. In einem ungluecklichen Moment
+war Quirli,der Kaefer gerade auf der Weide um zu aesen ,als das Nilpferd
+vorbei kam und - pfatsch! trat es auf den Kaefer. Quirli konnte gerade
+noch auauauauauauauauauauauauauauauau ... sagen, dann war er ohnmaechtig
+geworden. Alle Tiere kamen erschrocken aus ihren Nestern und sahen
+das Nilpferd boese an. Es fragte dumm: "Ist was? Warum schaut ihr mich
+so an? Ich bin doch kein Schokoladenilpferd, ich bin doch das
+Auenaugenostereierfeenilpferd! " Die Tiere sagten wie aus einem Munde
+"Ja, genauso siehst du auch aus!" Als das Nili mitgekriegt hat, was es
+angestellt hat, sagte es : "Aber das ist doch kein Problem! Ich brauche 
+doch nur unseren Zooarzt Doktor Tierpflegi anzurufen, und schon kann
+dem kleinen Kaefi geholfen werden." - So kam es, dass Quirli in den Zoo
+als Patient eingeliefert wurde. Es wurde von einem vierfachen
+Schluesselbeinbruch, einem Innenohrzungenriss , mehrfachen 
+Fluegel- und Oberschenkelquetschungen und gefaehrlichen Fussnagelbett-
+verschiebungen geheilt . 
+Das war die im Moment letzte groessere Begebenheit in diesem tiefen
+dunklen hohen grossen weiten Wald.
+#user
+a.out <Ref >xxx
+grep auauauauauauauauauauauauauauauau  xxx >/dev/null
+#succeed
+/*    dies ist eine Moeglichkeit der Loesung:   */
+ #include <stdio.h>
+ 
+main()
+{
+     char langwort[100], jetztwort[100];
+     int zselb, maxselb, c, k;
+
+     zselb = maxselb = k = 0;
+     while ((c = getchar()) != EOF) {
+           if (c == '\n' || c == ' ') {
+               if (zselb > maxselb) {
+                   copy(jetztwort, langwort, k);
+                   maxselb = zselb;
+               }
+               zselb = k = 0;
+           } else {
+               jetztwort[k++] = c;
+               switch (c) {
+               case 'a': case 'e': case 'i': case 'o': case 'u':
+                    zselb++;
+               }
+           }
+      }
+      printf("%s\n", langwort);
+}
+copy(a, b, n)
+char a[], b[];
+{
+     int i;
+
+     for(i = 0; i < n; i++)
+         b[i] = a[i];
+     b[i] = 0;
+}
+#log
+#next
+17.1a 10

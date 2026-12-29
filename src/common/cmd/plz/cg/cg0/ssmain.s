@@ -10,7 +10,7 @@ _pmain PROCEDURE
 _passno WORD
 
 INTERNAL
-sccsid ARRAY [* BYTE] := '@[$]ssmain.s%T1.1 11/05/81 11:45:21 - 87wega3.2c.%00'
+sccsid ARRAY [* BYTE] := '@[$]ssmain.s%T1.1 11/05/81 11:45:21 - Zilog, Inc.%00'
 
 GLOBAL
 _main PROCEDURE

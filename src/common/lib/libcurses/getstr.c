@@ -3,13 +3,13 @@
 /*
  *	This routine gets a string starting at (_cury,_curx)
  *
- * 6/21/83 (Berkeley) @(#)getstr.c	1.4
+ * 3/28/82 (Berkeley) @(#)getstr.c	1.4
  */
 wgetstr(win,str)
 reg WINDOW	*win; 
 reg char	*str; {
 
-	while ((*str = wgetch(win)) != ERR && *str != '\n' && *str != '\r')
+	while ((*str = wgetch(win)) != ERR && *str != '\n')
 		str++;
 	if (*str == ERR) {
 		*str = '\0';

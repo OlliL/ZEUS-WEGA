@@ -1,0 +1,47 @@
+.TH USTAT 2 WEGA
+.ad
+.fi
+.SH NAME
+ustat \- Angaben ueber ein Dateisystem
+.SH SYNTAX
+.nf
+.B #include <sys/types.h>
+.B #include <ustat.h>
+.sp
+.B int ustat (dev, buf)
+.B int dev;
+.B struct ustat \(**buf;
+.fi
+.SH BESCHREIBUNG
+Der Systemruf
+.B ustat
+liefert Angaben ueber ein eingebundenes Dateisystem.
+.I Dev
+ist die Geraetenummer des Geraets mit dem Dateisystem.
+.I Buf
+zeigt auf eine Struktur mit den folgenden Elementen:
+.PP
+.nf
+.RS
+daddr_t f_tfree;     /* Anzahl der freien Bloecke */
+ino_t   f_tinode;    /* Anzahl der freien Inodes */
+char    f_fname[6];  /* Name des Dateisystems */
+char    f_fpack[6];  /* Name des Datentraegers */
+.RE
+.fi
+.SH DIAGNOSTIK
+.TP 11
+\%[EINVAL]
+.I Dev
+ist nicht die Nummer eines Geraets mit einem eingebundenen Dateisystem.
+.TP
+\%[EFAULT]
+.I Buf
+zeigt auf eine Adresse ausserhalb des Adressraums des Prozesses.
+.SH RUECKGABEWERT
+Nach erfolgreicher Ausfuehrung wird 0 zurueckgegeben.
+Sonst wird der Wert \-1 zurueckgegeben und
+.B errno
+wird zur Anzeige des Fehlers gesetzt.
+.SH SIEHE AUCH
+stat(2), filsys(5).

@@ -1,0 +1,245 @@
+# The cases of the corpus of the accounting scripts (compare/acct/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/NAME.sh,
+# man = runacct(M), acctsh(M). Every case runs as root with the clock at 600000000 (1989-01-05) on a /usr/adm of its own in the layer.
+
+== nulladm
+# src nulladm: every named file made empty, mode 664
+-- case
+host: echo old > a; chmod 600 a
+step: /usr/lib/acct/nulladm a b
+host: stat -c '%a %s %n' a b
+expect: output contains '664 0 a'
+
+== chargefee
+# src chargefee: a line "uid name 0 ... number" is added to /usr/adm/fee (nulladm makes it); a negative number is allowed
+-- case
+step: /usr/lib/acct/chargefee adm 12
+step: /usr/lib/acct/chargefee root -5
+step: /usr/lib/acct/chargefee bin 3x
+host: cat $Z8K_OVERLAY/usr/adm/fee
+expect: output contains '6 adm 0 0 0 0 0 0 0 0 0 0 12'
+
+== chargefee-errors
+# src chargefee: too few arguments, a name that /etc/passwd does not have, no number; the exit status stays 0
+-- case
+step: /usr/lib/acct/chargefee adm
+step: /usr/lib/acct/chargefee nobody1 5
+step: /usr/lib/acct/chargefee adm x5
+host: ls $Z8K_OVERLAY/usr/adm
+expect: output contains 'usage: chargefee name number'
+expect: output contains "can't find login name nobody1"
+expect: output contains 'charge invalid: x5'
+
+== remove
+# src remove: the copies of wtmp and pacct in acct/sum go
+-- case
+host: cd $Z8K_OVERLAY/usr/adm/acct/sum; touch wtmp.0104 pacct.0104 rprt0104 tacct
+step: /usr/lib/acct/remove
+host: ls $Z8K_OVERLAY/usr/adm/acct/sum
+expect: exit 0
+
+== turnacct
+# src turnacct: on (makes pacct), the records of the commands, switch (pacct1, pacct2: the first free number), off; then nothing is counted
+-- case
+step: /usr/lib/acct/turnacct on
+step: /bin/echo one
+step: /usr/lib/acct/turnacct switch
+step: /bin/echo two
+step: /usr/lib/acct/turnacct switch
+step: /usr/lib/acct/turnacct off
+step: /bin/echo three
+step: sh -c 'PATH=/bin:/usr/bin:/usr/lib/acct acctcom $0' /usr/adm/pacct1
+step: sh -c 'PATH=/bin:/usr/bin:/usr/lib/acct acctcom $0' /usr/adm/pacct2
+step: sh -c 'PATH=/bin:/usr/bin:/usr/lib/acct acctcom $0' /usr/adm/pacct
+expect: output contains 'NAME'
+
+== turnacct-usage
+# src turnacct: another word or none: the usage, status 1
+-- case
+step: /usr/lib/acct/turnacct
+step: /usr/lib/acct/turnacct up
+expect: exit 1
+expect: output is 'usage: turnacct on|off|switch\n'
+
+== startup-shutacct
+# src startup: a record with the name of the system in wtmp, the accounting on, remove; shutacct: a record with the reason, the accounting off
+-- case
+host: touch $Z8K_OVERLAY/usr/adm/acct/sum/wtmp.0104
+step: /usr/lib/acct/startup
+step: /bin/echo hi
+step: /usr/lib/acct/shutacct
+step: /usr/lib/acct/shutacct why
+step: /usr/lib/acct/fwtmp
+step: sh -c '/usr/lib/acct/fwtmp </usr/adm/wtmp'
+step: sh -c 'PATH=/bin:/usr/bin:/usr/lib/acct acctcom $0' /usr/adm/pacct
+host: ls $Z8K_OVERLAY/usr/adm/acct/sum
+expect: output contains 'why'
+expect: output contains 'shutdown'
+
+== ckpacct
+# src ckpacct: the accounting on, so pacct grows while ckpacct looks: more than 0 blocks: turnacct switch; more than the default: nothing
+-- case
+step: /usr/lib/acct/turnacct on
+step: /usr/lib/acct/ckpacct
+step: /usr/lib/acct/ckpacct 0
+step: /usr/lib/acct/turnacct off
+host: ls $Z8K_OVERLAY/usr/adm
+expect: output contains 'pacct1'
+
+== ckpacct-locked
+# src ckpacct: cklock1 is there, but ln removes an existing name: the lock does not hold, ckpacct goes on (issue #724)
+-- case
+host: touch $Z8K_OVERLAY/usr/adm/cklock1
+step: /usr/lib/acct/ckpacct 0
+host: ls $Z8K_OVERLAY/usr/adm
+expect: output contains 'wtmp'
+
+== ckpacct-night
+# src ckpacct: not between 3:45 and 4:15, when runacct runs (the clock at 4:00 of EST)
+-- case
+machine: time 599994000
+step: /usr/lib/acct/turnacct on
+step: /usr/lib/acct/ckpacct 0
+step: /usr/lib/acct/turnacct off
+host: ls $Z8K_OVERLAY/usr/adm
+
+== prctmp
+# src prctmp: a session file with its heading
+-- ctmp
+1	0	root	3400	0	599950600	Thu
+-- case
+step: /usr/lib/acct/prctmp ctmp
+expect: output contains 'SESSIONS, SORTED BY ENDING TIME'
+
+== prtacct
+# src prtacct: a file of tacct records with the total and a heading of its own
+-- t
+0	root	1	2	3	4	5	6	7	8	9	1	2
+2	bin	10	20	30	40	50	60	70	80	90	1	0
+-- case
+step: sh -c '/usr/lib/acct/acctmerg -i <t >tacct'
+step: /usr/lib/acct/prtacct tacct "THE HEADING"
+expect: output contains 'THE HEADING'
+expect: output contains 'bin'
+
+== lastlogin
+# src lastlogin: loginlog gets every name of /etc/passwd (00-00-00), the ones that are gone (old) leave it, the ones of ctacct of today get its date
+-- t
+0	root	1	2	3	4	5	6	7	8	9	1	2
+2	bin	10	20	30	40	50	60	70	80	90	1	0
+-- case
+host: cd $Z8K_OVERLAY/usr/adm/acct/sum; printf '88-12-24  bin\n88-12-24  old\n' > loginlog
+step: sh -c '/usr/lib/acct/acctmerg -i <t >/usr/adm/acct/nite/ctacct.0105'
+step: /usr/lib/acct/lastlogin
+host: cat $Z8K_OVERLAY/usr/adm/acct/sum/loginlog
+expect: output contains '89-01-05  root'
+
+== monacct
+# src monacct: tacct and cms of the period go to fiscal with its number, the daily files are removed; without a number the usage. The comment before the
+# mv of cms has no closing quote, so nothing behind it is done: no cms, no report fiscrpt (issue #723)
+-- t
+0	root	1	2	3	4	5	6	7	8	9	1	2
+2	bin	10	20	30	40	50	60	70	80	90	1	0
+-- case
+step: sh -c 'cd /usr/adm/acct/sum; /usr/lib/acct/acctmerg -i >tacct; cp tacct tacct0104; echo r >rprt0104; echo 89-01-05  root >loginlog; /usr/lib/acct/turnacct on; echo; /usr/lib/acct/turnacct off; /usr/lib/acct/acctcms /usr/adm/pacct >cms'
+stdin: t
+step: /usr/lib/acct/monacct
+step: /usr/lib/acct/monacct 01
+host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
+host: test -f $Z8K_OVERLAY/usr/adm/acct/fiscal/fiscrpt01 || echo no report
+expect: output contains 'no report'
+
+== dodisk
+# src dodisk: find / through acctdusg and acctdisk: the disk records of the users in nite/disktacct (what find says of the entries it cannot read, and
+# the sizes, belong to the tree: only the names of the users are shown)
+-- case
+step: sh -c '/usr/lib/acct/dodisk >out 2>/dev/null'
+host: rm -f out $Z8K_OVERLAY/usr/adm/dtmp; test -f $Z8K_OVERLAY/usr/adm/acct/nite/disktacct && echo there; rm -f $Z8K_OVERLAY/usr/adm/acct/nite/disktacct; ls $Z8K_OVERLAY/usr/adm
+expect: output contains 'there'
+
+== day
+# src runacct: a whole day: all states from SETUP to COMPLETE; the report (prdaily), the files left
+-- t
+0	root	1	2	3	4	5	6	7	8	9	1	2
+2	bin	10	20	30	40	50	60	70	80	90	1	0
+-- case
+host: python3 -c "open('$Z8K_OVERLAY/usr/adm/wtmp','wb').write(bytes.fromhex('7e00000000000000000000000000000023c282b07474793100000000726f6f740000000023c28508747479320000000062696e000000000023c286347474793100000000000000000000000023c292507474793200000000000000000000000023c2a5d8747479330000000061646d000000000023c2a95c'))"
+step: /usr/lib/acct/turnacct on
+step: /bin/echo work
+step: /bin/ls -d /
+step: /usr/lib/acct/chargefee adm 17
+step: sh -c '/usr/lib/acct/acctmerg -i <t >/usr/adm/acct/nite/disktacct'
+step: runacct
+step: /usr/lib/acct/turnacct off
+host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
+host: cd $Z8K_OVERLAY/usr/adm/acct; cat sum/rprt0105 nite/active nite/statefile | sed "s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9] 20[0-9][0-9]/DATE/;/^-/s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9]/DATE/"
+expect: output contains 'system accounting completed'
+expect: output contains 'DAILY USAGE REPORT FOR'
+
+== day-twice
+# src runacct: a second run on the same day: "acctg already run", mail to the administrator and adm, status 1
+-- case
+host: python3 -c "open('$Z8K_OVERLAY/usr/adm/wtmp','wb').write(bytes.fromhex('7e00000000000000000000000000000023c282b07474793100000000726f6f740000000023c28508747479320000000062696e000000000023c286347474793100000000000000000000000023c292507474793200000000000000000000000023c2a5d8747479330000000061646d000000000023c2a95c'))"
+step: /usr/lib/acct/turnacct on
+step: /bin/echo work
+step: /bin/ls -d /
+step: /usr/lib/acct/chargefee adm 17
+step: runacct
+step: runacct
+step: /usr/lib/acct/turnacct off
+host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
+host: cd $Z8K_OVERLAY/usr/spool/mail; head -50 *
+expect: output contains 'acct/nite/active0105'
+
+== restart
+# src runacct MMDD STATE: begins at the state named; runacct MMDD: at the state of statefile
+-- case
+host: python3 -c "open('$Z8K_OVERLAY/usr/adm/wtmp','wb').write(bytes.fromhex('7e00000000000000000000000000000023c282b07474793100000000726f6f740000000023c28508747479320000000062696e000000000023c286347474793100000000000000000000000023c292507474793200000000000000000000000023c2a5d8747479330000000061646d000000000023c2a95c'))"
+step: /usr/lib/acct/turnacct on
+step: /bin/echo work
+step: /bin/ls -d /
+step: /usr/lib/acct/chargefee adm 17
+step: runacct
+step: runacct 0105 MERGETACCT
+host: echo USEREXIT > $Z8K_OVERLAY/usr/adm/acct/nite/statefile
+step: runacct 0105
+step: /usr/lib/acct/turnacct off
+host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
+host: cd $Z8K_OVERLAY/usr/adm/acct; cat sum/rprt0105 nite/active nite/statefile | sed "s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9] 20[0-9][0-9]/DATE/;/^-/s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9]/DATE/"
+expect: output contains 'restarting acctg for 0105 at MERGETACCT'
+
+== locked
+# src runacct: a lock is there, but ln removes it: the run begins all the same (issue #724); a day without pacct
+-- case
+host: touch $Z8K_OVERLAY/usr/adm/acct/nite/lock
+step: runacct
+host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
+host: cat $Z8K_OVERLAY/usr/adm/acct/nite/active | sed "s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9] 20[0-9][0-9]/DATE/;/^-/s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9]/DATE/"
+expect: output contains 'system accounting completed'
+
+== arguments
+# src runacct: three arguments: an error
+-- case
+step: runacct a b c
+host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
+host: cat $Z8K_OVERLAY/usr/adm/acct/nite/active* | sed "s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9] 20[0-9][0-9]/DATE/;/^-/s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9]/DATE/"
+expect: output contains 'ERROR: runacct called with invalid arguments'
+
+== bad-state
+# src runacct: a state that does not exist
+-- case
+host: python3 -c "open('$Z8K_OVERLAY/usr/adm/wtmp','wb').write(bytes.fromhex('7e00000000000000000000000000000023c282b07474793100000000726f6f740000000023c28508747479320000000062696e000000000023c286347474793100000000000000000000000023c292507474793200000000000000000000000023c2a5d8747479330000000061646d000000000023c2a95c'))"
+step: /usr/lib/acct/turnacct on
+step: /bin/echo work
+step: /bin/ls -d /
+step: /usr/lib/acct/chargefee adm 17
+step: runacct 0105 NOSTATE
+step: /usr/lib/acct/turnacct off
+host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
+host: cat $Z8K_OVERLAY/usr/adm/acct/nite/active* | sed "s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9] 20[0-9][0-9]/DATE/;/^-/s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9]/DATE/"
+
+== sdisk
+# src sdisk: dodisk in the background with nohup, its messages in /usr/adm/diskdiag
+-- case
+step: /usr/lib/acct/sdisk
+host: rm -f $Z8K_OVERLAY/usr/adm/dtmp $Z8K_OVERLAY/usr/adm/acct/nite/disktacct $Z8K_OVERLAY/usr/adm/diskdiag; ls $Z8K_OVERLAY/usr/adm
+

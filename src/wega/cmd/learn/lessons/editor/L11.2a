@@ -1,0 +1,49 @@
+%s/../newpage
+#print
+Bis jetzt habe ich immer fuer Sie den Editor aufgerufen. Jetzt
+sollen Sie erfahren, wie Sie das selbst tun koennen:
+Der Kommandointerpreter (die Shell) erkennt
+   ed
+als den Namen des Editors. (In einigen Systemen kann auch die
+uebliche Abkuerzung "e" verwendet werden). Sie koennen aber
+auch gleich das Kommando
+   ed file1
+eingeben, wobei der Editor sofort fuer das aktuelle File "file1"
+aufgerufen wird. Sie koennten sich also z. B. mit der Kommandofolge
+   ed NAME
+   $p
+   w
+   q
+die letzte Zeile des Files NAME ausgeben lassen.
+
+Ihr Verzeichnis enthaelt das File "file45". Lassen Sie sich die
+letzte Zeile dieses Files anzeigen und beenden Sie dann die Arbeit
+wie oben.
+#create Ref
+Dieses File enthaelt
+keine Geheimnisse aber
+Sie sollten sich diese Zeilen
+gar nicht anzeigen lassen,
+denn die einzige Zeile, nach der wir fragten,
+war
+diese Zeile, die letzte Zeile des Files.
+#create file45
+Dieses File enthaelt
+keine Geheimnisse aber
+Sie sollten sich diese Zeilen
+gar nicht anzeigen lassen,
+denn die einzige Zeile, nach der wir fragten,
+war
+diese Zeile, die letzte Zeile des Files.
+#copyout
+#pipe
+#user
+#unpipe
+#uncopyout
+grep letzte .ocopy >X1
+tail -1 Ref >X2
+#cmp X1 X2
+#log
+#next
+11.2b 10
+12.2a 5

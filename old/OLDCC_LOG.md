@@ -3683,3 +3683,150 @@ byte-identical (scratch and tree).
   old cas reads cas:old, was old:old); the drivers call their passes relative to their own directory (/bin/../lib/v0/codgen), the variant
   passes stood under /lib/v0/codgen: no module was built with a variant, every witness 0 (matrixstage guest_bin: the normal path; every
   measurement since the drivers were changed would have shown it).
+- 2026-12-22 (increment 205): the version vw, the shipped compiler of WEGA 3.1 before ZEUS 3.21 takes `src/common/cmd/cc`: `old/cc`
+  with every `OLD_` switch taken out (unifdef) is the source of `src/common/cmd/cc` but for the include of oldcc.h; old/cas, old/sld
+  the same as src/common/cmd/cas, sld; ld copied to old/ld. The drivers now look for cpp and ld relative to themselves too (only vw has
+  them in /lib/vw). The ten parts of `make vw` byte-identical with WEGA's (stripped); five programs with ccvw and sccvw as with cc and scc.
+- 2026-12-22 (increment 205): the old drivers on the parts of vw (cpp, cas, ld, libc) taken back: they needed vw before it is built
+  (by old compilers with the old libc), a first vw by the system's tools and a second build. They take the system's parts again;
+  only ccvw, sccvw take vw. make lib of ../src: old libc (libc-v21, oldlibc, oldslibc), vw, common/lib, the rest of the old libraries.
+- 2026-12-22 (increment 210): sccvz, the segmented vz: cparse, scparse and gopt of ZEUS 3.21 are segmented programs (E611), built by
+  ZEUS's scc; crypt of ZEUS's slibc.a has its statics in the .bss of a second segment. scparse with OLD_D12B alone put them into the
+  .bss but kept all data in segment 1; ZEUS's `scc -S` showed `.psec modul_b` in front of each `.bss` (the initialised data
+  after it then lie in that section too); d12bss writes it under SEG as code1.c does. crypt of slibc.a byte-identical with sccvz;
+  the assembler is not the cause (ZEUS's cas gives the same object from our .s).
+
+## 2026-12-22: the binary src/common/cmd/yacc/sldp removed
+
+A linker of 52752 bytes (the strings of sld 10/27/83, the symbol `_sldpseg`) that no Makefile and no document named: by its
+name, its symbol and its commit a trial build of sld with `OLD_SLDP`, committed by mistake with 980154b7 (2026-12-09, yacc
+exact; on the branch wega31). The switch went into sldo (`old/sld/Makefile`), which links yacc. Deleted by commit 134432b5; the
+file is in the history before it.
+
+## 2026-12-23: OLD_D6Z, the scodgen of sccvz (cas of ZEUS 3.21)
+
+- cas of ZEUS 3.21 (07/31/84, gen.c 09/17/84): 213 functions, all equal with ZEUS's installed scc, 211 with sccvz and sccvw: genwop and genbop
+  copy the switch value from r0 to r1, the scodgen of WEGA to another register. About 40 source forms, all orders of the arms, the types of error() and
+  every other compiler version had no effect. The reason is one rule of lcl3.c (ZEUS 1.2, 08/28/84). Owner 2026-12-23: a switch of vz,
+  no new version. With it cas is byte-identical; scparse and crypt stay so; cparse, scparse and crypt give the same objects with ZEUS's scc.
+- `OLD_VZ` stands in both parts of oldcc.h: under OLDCC_CPARSE (OLD_D12B) and under OLDCC_CODGEN (OLD_D6Z).
+
+## 2026-12-23: libPW of ZEUS 3.21 is of vl
+
+- The sources are those of 07/83 (repl 1.2 is new), all made again on 05/26/84: ccvl and sccvl give 38 of the 42 C members at once, vw 38 and 36,
+  vz 34 and 32. cat needs the words of OLD_D1S: with K `extern int` in front _cat is right for K = 24..26 (nonseg) and 23 (seg);
+  with sys/types.h and sys/stat.h and two plain locals in place of the structure both forms are identical. regex does not
+  react to K = 0..419, headers, names or order: unused locals.
+- slibPW of WEGA 3.1 (sccv1: OLD_D24, OLD_D25, OLD_D2CW) is no longer built; its witnesses go with the next measurement of the matrix.
+- libcurses, slibcurses of ZEUS 3.21 (05/26/84) are of vl with -O too: 33 of 34 members; newwin.c 1.3 (10/01/84) is of vz (makenew: vl gives it a
+  frame word more for K = 0..60; vw and vz are right). With cas (09/84) the change from vl to vz lies between 05/26/84 and 09/17/84.
+- libz8000 of ZEUS 3.21 (05/20/84) is of vw without -O; with ccvl disasm differs in 66 instructions. libacu (05/26/84): vl; v1, vm, vw, vz give the
+  members tried (bld_telno, agetent) too, so it is no witness.
+- libdm of ZEUS 3.21 (03/29/83, slibdm 01/23/83) is of v1 with -O, both forms, 47 C members; v1c differs in opencreat (and symscan), vk and vl in
+  close, lseek, opencreat, drivers, proto (slibdm). No new switch.
+- Matrix measured again (2026-12-23, 1648 modules, sccvz for the first time: D12B in 57 functions and data areas, D6Z in 2 functions of cas). No witness any
+  more, since the installed program is ZEUS's: ccv0p D12K, D16A, D23, D2A, D2PT, D2QO, D2X, D3KC, D3SL, D5A, D5G, D5T, D6S (the passes
+  of WEGA's cc), sccvc D20S, D2S, D2U, D45, D49, D50, D6S (cas), sccv1 D24, D25, D2CW, D8L (slibPW). The matrix takes only modules of installed
+  files: `old/cc` (62 modules by ccv0p) and `old/cas` (28 by sccvc) are still built with these switches, so 0 there does not mean unused.
+
+- 2026-12-24: WEGA takes the nroff and troff of ZEUS (ccvw); the old sources of nroff (System III, ccv1m) and troff (V7, ccv0) are no longer in the tree. They were
+  witnesses of ccv1m and ccv0 (troff roman0, findr, setov, quant, storeline ...): the sources and findings are in the tag `v3.1-wega`. The switches stay.
+
+## 2026-12-24: the games of ZEUS 3.21
+
+- craps, quiz, fortune, wump byte-identical with ccv0p -O. Three games stay open; no switch was made for them (a new one goes only into vz):
+  - backgammon (ccv0 -O): `moverecord`, `prtmov`: the original has the address of a member behind a constant index in one operand (`ld moves+6(r2),r3`), ccv0 adds
+    it first; `eval`: it takes the constants of `newtry+25-first` together.
+  - arithmetic (ccv0p -O): `left[range] = left[i]` over r1, not r0; `++k%20` with `inc` in memory (as ccv0); one load of a parameter less in `skrand`.
+  - hangman (ccv0p -O): the result of `frand` stays in f0 (`startnew`), the second argument in `pscore` is loaded again as words.
+- ccv0p loses the double result of a function (`frand`: the load of rq4 from f0 behind the division is missing), so OLD_D22 is incomplete there. Not changed; the
+  Makefile of the games puts the instruction in with sed.
+
+## 2026-12-24: OLD_D72 in ccvm (acctdusg of ZEUS 3.21; the owner's exception)
+- acctdusg 1.3 (05/29/84) is ccvm but for inblks: the divl of the then arm without the save of rr4. Of ccv0, v0p, v1, v1m, v1j, v1l, v1c, vm, vl, vw, vz, vq only v0, v0p and v1j
+  have no save there; v1j's codgen behind vm's cparse does not fit the rest (16 blocks). The cc of ZEUS 3.21 reloads `bytes` (right code). 12 forms of the expression: none.
+  The source is the same in System III, Plexus and System V.
+- With OLD_D72 in a codgen of vm: identical. Every call of ccvm -c of a whole build (443) made with and without it: only acctdusg.o differs.
+- regex.o of acctcom, taken for a mixed compiler (frames of v1, strings of vm), is ccvm with two unused words, as in libPW.
+- The switch matrix measured again for all 20 versions (2026-12-24, the build of 2e9d51a7): OLD_D72 in ccvm has one witness, inblks of acctdusg (4 lines). Many counts fell, as the programs of ZEUS 3.21
+  are built by newer compilers than those of WEGA 3.1; the old witnesses are in the tag `v3.1-wega`.
+
+## 2026-12-24: OLD_D2O in ccv0z (lib/adventure of ZEUS 3.21; the owner's exception)
+- lib/adventure (no date, the libc of 08/81) is ccv0z without -O but for linkdata (`if (ltext[i].seekadr != 0)`: `ldl rr2,_ltext(r3)`, 3 places), score and checkhints (`hints[i][2]`, the constant
+  index folded into the address, 5 places) and liq2 (the pairs of two products).
+- Measured in copies: every switch of the codgen of v0 taken out of v0z alone, every one of v0p added alone. OLD_D2O gives the three places of linkdata; none gives the others. Without D2P the pair of
+  the quotient in liq2 is used again, but rdesc and linkdata lose places. The set of arithmetic (v0p without D16A, D3AW, D3KC) leaves more functions open than v0z.
+- nplz, ztoc.1, dsasov, scgov (all other users of ccv0z): unchanged with OLD_D2O.
+
+## 2026-12-24: the constant second index of OLD_D5G not segmented too (backgammon, lib/adventure of ZEUS 3.21; owner: yes)
+- The rule of vc (cas) without its `defined(SEG)`: backgammon moverecord (6 places, ccv0), adventure score and checkhints (5 places, ccv0z) exact.
+- Every call of ccv0, ccv0a, ccv0z, ccv0p of a whole build (453) made again with it: only backgammon.o and done.o, subr.o of adventure differ (the unstripped xstr differs by 2 bytes from run to
+  run, with the old pass too).
+- Left: adventure liq2; backgammon prtmov (the address of the argument `moves[k].mov[n]` computed in r2, ours in r5) and eval (`newtry+25-first`: one constant 58).
+
+## 2026-12-24: source forms for the last places of backgammon and adventure (6 each, none fits)
+- prtmov (ccv0): `moves[k].mov[n]`, `+0`, `(moves+k)->mov[n]`: the address in r5; `*(moves[k].mov+n)`, `*(n+moves[k].mov)`: in a scratch register, but the factors in the other order and the address
+  added (`add r3,r2; ld r5,@r3`); `.pos[n+4]`: no. The original: (index + member) + 2*n in r2, `ld r5,_moves(r2)`. As OLD_D5A does for an element of a local array.
+- eval (ccv0): `newtry+25-first`: -2*first + 50 + 8 + fp; `newtry+(25-first)`, `&newtry[25-first]`, `(25-first)+newtry`: 2*(25-first) + 8 + fp; `&newtry[25]-first`, `newtry-first+25`: the
+  address first. The original: (58 - 2*first) + fp.
+- liq2 (ccv0z): the terms and factors in four orders, `p/2` without its parentheses: rr0 first. `int r; r = ...; return(r);`: the first product and the quotient in the pairs of the original (rr2, rr0),
+  the second product not (rr4, the original again rr0), and a frame the original has not.
+
+## 2026-12-24: more source forms for liq2, eval, prtmov (by script, compared by the instructions of the place; none fits)
+- liq2: 394 forms (casts, factor and term orders, types of p, one or two locals), then 833 (seven declarations of p x seven of a local x 19 statements), the 833 also with water and oil as elements of
+  `prop[]`, as extern, with -O, and with ccv0, ccv0a, ccv0p, ccv1. The nearest: the value through a local (`r = ...; return(r);`, `(r = ..., r)`): the first product in rr2 and the quotient in rr0 as the
+  original, but the quotient is copied for the second product (`ld r5,r1; mult rr4,r2`), where the original multiplies in place (`mult rr0,r2`).
+- eval: 286 forms (46 expressions, five declarations of first and r, as a statement and in the `for`; ten in two statements): `ld r3,#58` never comes. Mind `r=&x`: the old cparse reads `=&`; write `r= &x`.
+- prtmov: 140 forms (48 expressions of the argument, types of k and n), 8 for each of six other declarations of the structure, 288 with a way round by a variable, a pointer, `?:`, a comma; the 288 also with
+  ccv0 without -O, ccv0a, ccv0p, ccv0z. The address is computed in r2 as in the original when the value does not go straight to the argument register (`!!moves[k].mov[n]`, `(t = moves[k].mov[n], t)`), but
+  then the value is not loaded into r5 in one instruction. So the original treats the argument as such a value: the picture of S-REG-SCRATCH 10 (`OLD_D5A`), for a global array of structures.
+
+## 2026-12-24: OLD_D5A for `moves[k].mov[n]` of a global array of structures too (backgammon prtmov; owner: yes, the exception to one witness)
+- Three conditions measured in copies: A an index that is a sum (`a[i][j]` too), B every element of a global array, C a sum with a member offset in it. Each gives prtmov; of the 453 calls of ccv0, ccv0a,
+  ccv0p, ccv0z of a whole build only backgammon.o changes with any of them. C, the narrowest, is taken.
+- A second witness was looked for in the nonsegmented programs of ZEUS (`add rX,rY; ld r4..r7,TABLE(rX)` behind an sla or mult and in front of a call): join (ccv0, the same with and without the rule), adb
+  (ccvm), tbl and codgen (other code at the places looked at), scodgen (not looked at). The address in the argument register itself: none.
+- Left in backgammon: eval.
+
+## 2026-12-24: OLD_D5S: the constant of `array + constant - x` joins the frame offset (backgammon eval; owner: yes, the exception to one witness)
+- `r = newtry+25-first` is fp + offset + (50 - 2*first) in mapregs; ccv0 gave `ld r3,r2; neg r3; add r3,#50; add r3,#8; add r3,r15`, the original has `ld r3,#58; sub r3,r2; add r3,r15`.
+- The offset added to the 50: one constant, but still `neg; add` (template 093, which wants a constant without a name). The 50 added to the offset, whose node carries the name of the frame symbol
+  (fpsym1): template 093 does not match and `ld #; sub` comes by itself. backgammon identical (cmp).
+- Of the 453 calls of ccv0, ccv0a, ccv0p, ccv0z of a whole build only backgammon.o changes, also when `x + constant` is treated alike; that wider form has no witness and is not taken. In the
+  nonsegmented programs of ZEUS (bin, etc, lib, usr/bin, usr/games, usr/lib) `ld rX,#K; sub rX,rY; add rX,fp` stands only here.
+
+## 2026-12-24: OLD_D22 completed for v0p (hangman startnew, pscore; owner: yes)
+- Source forms: 1710 for startnew (declarations of frand, dictlen, pos, a variable between), 606 for pscore: none.
+- startnew `frand()*dictlen`: the result of the call went through the frame because sucomp gives the product a float need of 5. The rule of OLD_D77 (v1l) keeps it in f0, but breaks wump rnum and
+  hangman frand (`rand()/32768.`, an int call, goes through the frame in the original): refuted. Taken: a call with a double result has the float need 1 (it comes back in rq4). `the min formula when
+  the right side needs a float register` gives the same bytes; not taken, it does not follow from anything known.
+- pscore: no float register serves for a name (regforsym): the load comes again, but into f1, as f1 still counts as taken. The name not entered at all (rnassign): f0, as the original. The forgetting behind a
+  float compare (prof, sprof) is then not needed any more in v0p: both stay exact without it. It stays for vc, which was not touched.
+- Of the 138 calls of ccv0p of a whole build only hangman changes. The rest of hangman was the place of gets in libc-v1 (in front of ungetc): of the 77 links with libc-v1 no other changes.
+
+## 2026-12-24: arithmetic (08/81), every difference known, no compiler built yet
+- ccv0z (not v0p without switches) with `OLD_D22`, no merging of equal double constants, the scratch of an assignment memory to memory in r1, and `fdiv f0,f1` as 8e04 41a4 in cas
+  gives the original (in copies; the fdiv only by the comparison: the one byte left). Table: compare/arithmetic/SWITCH_CANDIDATES.md.
+- The scratch in r1 as a rule of ccv0z: refuted, adventure (init, subr, vocab) and nplz change, which are byte-identical with r0. 228 source forms: none gives r1.
+- `ld rN,X(r2); ld Y(r3),rN` over r1 and the register form of fdiv with a4 stand only in arithmetic in all of ZEUS 3.21.
+
+## 2026-12-24: liq2 of adventure, OLD_D2MW built in v0z (owner: yes, the exception to one witness)
+- Two rules in allocreg, measured in copies on 452 recorded calls of v0, v0a, v0z, v0p. W (wanted in the even register of the factor): changes subr.o of adventure only, in all four versions.
+  O (factor in r1, rr0 lighter than the first free pair): changes text/neqn.d/move.o with v0, so only in v0z. arithmetic (v0y, which takes over v0z): unchanged.
+- The rest of lib/adventure was the source: two unused ints, fd, header and seg in the inner block of main (the place is used again for results of calls), the order of three longs in doseek.
+
+## 2026-12-24: ccv0y built (arithmetic; owner: yes, a version for this program, the exception to one witness)
+- fdiv: the register form of an EPU instruction is instlen[97] of cas (`55,15,2,10`: the 10 writes a zero); its neighbour 101 (`55,15,2,16`) writes the size operand. With 16 in 97 too: 41a4.
+- The table of the entry before went to compare/arithmetic/COMPILER.md; the switches: OLDCC.md, "v0y".
+
+## 2026-12-24: OLD_D24, the frame address of a structure copy: only vc leaves the mask out (owner: yes, when no user loses)
+- srdwr.o of the ZEUS kernel (sread, swrite: `args = *uap`, sccvl) has `lda rr6,0(r15); and r6,#%7F00`; the exception of local3.c, case 'L', was found on vc (gopt) and vk, vl and the segmented v1 had
+  it by inheritance. Seven source forms of the copy did not give the mask. Now `defined(OLD_D24) && defined(OLD_VC)`.
+- Measured: the 401 recorded calls of sccvl (292), sccv1 (65), sccvk (30) and sccv1c (14) of the builds of both systems give the same objects; srdwr.o byte-identical.
+
+## 2026-12-26: the old drivers on vw alone (increment 265; owner: they use the programs in old/ that are the state of 3.1, nothing of ZEUS)
+- With the tools of 3.21 as the system 31 of 1847 files of ZEUS differed: 18 by ccvm, ccvq, ccvz, ccvl, sccvl (passes, cpp, cas, ld of the system), 13 by `CC = cc` in old/lib (doprnt 0_4, 0_9, 0_10,
+  filbuf 0_5, malloc 0_7). Measured alone: the parts of vw in the place of the system's /lib and /bin: 13 left; old/lib with ccvw, sccvw, casvw too: 0.
+- A circle: the old libraries need vw, vw is built by old compilers with those libraries. Broken by a first vw of stage1 (made by the cc of the system without a switch, only used); `make vw` lays the final one over it: the
+  twelve parts are the bytes of before.
+- `cmd[200]` of the driver ran over with the paths `bin/../lib/vw/...` and the -I of the Makefiles ("Can't create /tmp/cc.29/bin/../lib/vw/cpp"): 1000 in the old drivers, the shipped one unchanged.

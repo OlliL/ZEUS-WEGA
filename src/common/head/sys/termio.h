@@ -1,4 +1,4 @@
-/* termio.h */
+/* @[$]termio.h	4.1  06/11/84 12:31:28 - Zilog Inc */
 
 /*
  * user tty include file

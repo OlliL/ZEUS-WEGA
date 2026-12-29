@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]calprog.c\t2.1  07/23/82 18:24:08 - 87wega3.2.";
+static char sccsid[] = "@[$]calprog.c\t2.1  07/23/82 18:24:08 - Zilog Inc.";
 /* /usr/lib/calendar produces an egrep -f file
    that will select today's and tomorrow's
    calendar entries, with special weekend provisions

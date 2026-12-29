@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Ein dem "m" aehnliches Kommando ist "t".
+Das Kommando
+  2,8t15
+waehlt die Zeilen 2 bis 8 aus und plaziert eine Kopie
+von ihnen hinter die Zeile 15. Es unterscheidet sich von
+"m" nur dadurch, dass die alten Zeilen an der alten Stelle
+erhalten bleiben.
+Im Verzeichnis ist ein File "nonsens" welches nur zwei Zeilen
+enthaelt. Erzeugen Sie daraus ein  File, welches folgende
+Zeilenfolge besitzt.
+ 1. Zeile des alten Files
+ 8 mal die 2. Zeile des alten Files
+ 1. Zeile des alten Files
+#create Ref
+ba, ba, bu, bi, oh ba, blub blum blam ---- ba, ba, ba, baeh
+ja - bla bla , bla bla bla blab blum bla blum [1m bloed [0m
+ja - bla bla , bla bla bla blab blum bla blum [1m bloed [0m
+ja - bla bla , bla bla bla blab blum bla blum [1m bloed [0m
+ja - bla bla , bla bla bla blab blum bla blum [1m bloed [0m
+ja - bla bla , bla bla bla blab blum bla blum [1m bloed [0m
+ja - bla bla , bla bla bla blab blum bla blum [1m bloed [0m
+ja - bla bla , bla bla bla blab blum bla blum [1m bloed [0m
+ja - bla bla , bla bla bla blab blum bla blum [1m bloed [0m
+ba, ba, bu, bi, oh ba, blub blum blam ---- ba, ba, ba, baeh
+#create nonsens
+ba, ba, bu, bi, oh ba, blub blum blam ---- ba, ba, ba, baeh
+ja - bla bla , bla bla bla blab blum bla blum [1m bloed [0m
+#user
+#cmp nonsens Ref
+#log
+#next
+70.1a 10

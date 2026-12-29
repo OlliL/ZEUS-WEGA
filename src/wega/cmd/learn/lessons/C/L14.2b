@@ -1,0 +1,38 @@
+#print
+
+
+
+
+Lektion 14.2b
+Sie haben die altbekannte Aufgabenstellung, sich ein Programm auszudenken.
+Dieses Programm hat wiederum die Aufgabe, alle fuenfbuchstabigen Woerter
+eines Textes zu zaehlen. Die Gesamtsumme soll mitgeteilt werden.
+Als Wort gilt eine Aufeinanderfolge von Zeichen, die nicht durch blanks,
+tabs bzw. newlines getrennt sind.
+#create Ref
+leben liebe mein dein Brief Bein
+raten raetsel von
+#user
+a.out <Ref >test
+grep 4 test >/dev/null
+#succeed
+Hier spricht der Computerservice.
+Haben Sie Ihr Programm analog?
+ #include <stdio.h>
+main() {
+       int since, wdnum, c;
+       since = 0;
+       while ((c = getchar()) != EOF) {
+             if (c == ' ' || c == '\t' || c == '\n') {
+                    if (since == 5)
+                        wdnum++;
+                        since = 0;
+             }
+             else  
+                        since++;
+      }
+      printf("%d\n", wdnum);
+}
+#log
+#next
+15.1a 10

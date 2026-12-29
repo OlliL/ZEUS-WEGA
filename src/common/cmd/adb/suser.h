@@ -107,10 +107,12 @@ struct	suser
 	    int		uf_creg[32];
 	} 		u_fpstate;
 	int		u_stakseg;
+	int		u_trace;	/* TBIT: trace trap pending */
 	int		u_stack[1]; 	/* kernel stack per user
 				 	 * extends from u + USIZE*256
 					 * backward not to reach here
 					 */
+	long		u_lastfp;
 };
 
 

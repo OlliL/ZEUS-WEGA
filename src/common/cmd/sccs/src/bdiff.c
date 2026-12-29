@@ -1,6 +1,6 @@
 # include "../hdr/defines.h"
 
-static char sccsid[] = "@[$]bdiff.c	2.1  01/26/83 16:57:54 - 87wega3.2";
+static char sccsid[] = "@[$]bdiff.c	2.1  01/26/83 16:57:54 - Zilog Inc";
 
 /*
 	This program segments two files into pieces of <= seglim lines

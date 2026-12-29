@@ -20,7 +20,7 @@ step: sh -c 'crypt abc < t.in > c; crypt abc < c'
 # src: only the first 8 characters of the key count
 hello
 -- case
-step: sh -c 'crypt abcdefgh < t.in | od -c | head -3; crypt abcdefghXYZ < t.in | od -c | head -3; crypt x < t.in | od -c | head -3'
+step: sh -c 'crypt abcdefgh < t.in | od -c | head -3; crypt abcdefghXYZ < t.in | od -c | head -3; crypt x < t.in | od -c | head -3; exit 0'
 
 == long-input
 # src: the rotors turn over after 256 characters (exit 0 at the end: tail ends main without exit, its status is what

@@ -1,0 +1,195 @@
+# The cases of the corpus of vtzset (compare/vtzset/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/vtzset.c, man = vtzset.1 of ZEUS.
+
+== usage
+-- case
+step: vtzset
+expect: exit 1
+
+== no-file
+-- case
+env: TERM=vz
+step: vtzset nofile
+expect: exit 2
+
+== wrong-terminal
+-- keys
+1 a
+-- case
+env: TERM=adm31
+step: vtzset keys
+expect: exit 3
+
+== terminals
+# src: the names of the terminal
+-- keys
+1 a
+-- case
+step: vtzset keys
+variant: TERM=vz
+variant: TERM=vtz
+variant: TERM=mcz-2/60
+variant: TERM=vtz-2/10
+
+== all-keys
+# man: every key and every escape
+-- keys
+pf1 \n
+pf2 a\ b
+pf3 ^A^z
+pf4 \\x
+1 \r
+2 \e[A
+3 \t
+4 123456
+5 a
+6 b
+7 c
+8 d
+9 e
+0 f
+- g
+, h
+. i
+enter \n
+u ^K
+d ^J
+l ^H
+r ^L
+^u 1
+^d 2
+^l 3
+^r 4
+U 5
+D 6
+L 7
+R 8
+^U 9
+^D 0
+^L a
+^R b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== installed
+# man: the two files of /usr/lib/vtz
+-- case
+env: TERM=vtz
+step: vtzset $V
+variant: /usr/lib/vtz/numpad
+variant: /usr/lib/vtz/vipad
+
+== blanks
+# src: any number of blanks between key and sequence
+-- keys
+1     a
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== terminal
+# src: raw mode while the sequences go out, then the modes of before
+-- keys
+1 a
+-- case
+machine: console keep
+env: TERM=vtz
+step: vtzset keys
+step: /bin/stty
+
+== unknown-key
+-- keys
+x a
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== pf5
+-- keys
+pf5 a
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== p1
+-- keys
+p11 a
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== control-key
+-- keys
+^x a
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== enterx
+-- keys
+entex a
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== long-key
+-- keys
+abcdefg a
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== empty
+-- keys
+1 
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== bad-escape
+-- keys
+1 \q
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== too-long
+-- keys
+1 1234567
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== much-too-long
+-- keys
+1 abcdefghijklmn
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== backslash-pair
+-- keys
+1 \\\\
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys
+
+== caret-pair
+-- keys
+1 ^^a
+2 b
+-- case
+env: TERM=vtz
+step: vtzset keys

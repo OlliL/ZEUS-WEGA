@@ -1,0 +1,35 @@
+.TH TERMLIST 7 WEGA
+.ad
+.fi
+.SH NAME
+termlist \- Namen und Bezeichnungen der Terminals
+.SH BESCHREIBUNG
+Die Datei
+.B /usr/pub/termlist
+enthaelt die Liste der Terminals, die in /etc/termcap und
+/etc/termcap.others beschrieben sind.
+Unter "Terminal" stehen Hersteller und Modell, unter "Code" die
+moeglichen Namen. Mit
+.sp
+.RS
+\fBsetenv TERM \fIcode\fR
+.RE
+.sp
+wird der Terminaltyp eingestellt. Fuer das Terminal VTZ-2/10 kann z.B.
+vz, vtz, mcz-2/60 oder vtz-2/10 angegeben werden.
+.PP
+Ein Stern (*) nach dem Namen bedeutet, dass die Beschreibung in der Datei
+/etc/termcap.others steht. Sie muss dann nach /etc/termcap uebertragen
+werden, oder es ist
+.sp
+.RS
+\fBsetenv TERMCAP /etc/termcap.others\fR
+.RE
+.sp
+einzugeben.
+.SH DATEIEN
+/usr/pub/termlist
+.br
+/etc/termcap, /etc/termcap.others
+.SH SIEHE AUCH
+ex(1), vi(1), environ(5), termcap(5).

@@ -1,31 +1,24 @@
 /*
- * cc, scc - C compiler drivers (WEGA)
+ * cc, scc - the C compiler drivers (Zilog's driver.c 1.4)
  *
- * Reconstructed from the original WEGA binaries /bin/cc and /bin/scc. The object
- * code produced by the original cc from this file matches the original binaries
- * (all functions, the data and the strings), so statement structure, declaration
- * order and the odd constructs follow the original. scc is the same source
- * compiled with -DSCC: it runs the segmented passes (scparse, scodgen, spopt,
- * sld, slibc.a, scrt0.o, ...), passes "-z" to the loader, "-Z" to gopt and
- * "-DNULL=0L" to cpp. Both are linked as non-segmented programs.
+ * Reconstructed from /bin/cc of ZEUS 3.21, byte-identical; /bin/scc is the same file. Called by a name that ends in scc,
+ * or with -Z, it runs the segmented passes (seg(): scparse, scodgen, spopt, sld, slibc.a, scrt0.o, ...).
  *
- * Passes: cpp > cparse > [gopt] > codgen > [fpf] > [popt] > cas > ld, with temporary
- * files /tmp/cc.<pid>.<x>. Options: -c -S -Sl -E -P -O[0-5lr] -p -F -o file -D -I -U -C
- * -N{s,l} -a<ids> -B<dir> -T<x><path> -:<x><flags> (-:v -:d -:z -:n -:r), all others
- * go to ld.
+ * Passes: cpp > cparse > [gopt] > codgen > [fas] > [popt] > cas > ld, with temporary files /tmp/cc.<pid>.<x>.
+ * Options: -c -S -Sl -E -P -O[0-5lr] -p -g -F -Z -o file -D -I -U -C -N{s,l} -a<ids> -B<dir> -T<x><path> -:<x><flags>
+ * (-:v -:d -:z -:n -:r) -W<x>,<flags>, all others go to ld.
  *
  * Things that look wrong but are what the original does:
  *  - "-o" looks at argv[i + 1] with an i that was never set (a register variable that
  *    still holds 0 at this point of main)
  *  - an error in a "-:" option falls through into the "-N" case
  *  - cutsuf() does not set r when the name has no '.'
- *  - several functions and variables are never used (closeout, nonempty, cantopen,
- *    any, fatal1, cbuf, xflags, ...); they are kept because they are part of the
- *    binary. error1/error2 and fatal1/fatal2 are two identical pairs of functions.
+ *  - several functions and variables are never used (closeout, nonempty, cantopen, any, cbuf, xflags, libp, ...); they are
+ *    kept because they are part of the binary. error1/error2 and fatal1/fatal2 are two identical pairs of functions.
  *
  * Host version (Linux, gcc): made from src/common/cmd/cc/cc.c by the port rules in host/HANDOFF_wega_disasm.md.
  * The passes are those of host/ next to the driver (cpp/cpp, cparse/cparse, ..., ../cas/cas, ../ld/ld; found from the
- * executable, symbolic links resolved); the files of the WEGA system (crt0, libc, the fpf files) are taken below
+ * executable, symbolic links resolved); the files of the WEGA system (crt0, libc, the floating point files) are taken below
  * $WEGA_ROOT (the file tree the build makes; not set: as on WEGA). -T replaces a pass; a pass may be a command
  * with arguments (an emulator and the original program). The OLD_* switches of the old compilers are not part of it.
  */
@@ -43,12 +36,6 @@
 
 #include "exedir.h"
 
-#ifdef SCC
-#define SEG(c, s)	s
-#else
-#define SEG(c, s)	c
-#endif
-
 typedef void (*sigfn)(int);
 
 char	*libs[4];			/* libraries for ld, libs[0] set in main */
@@ -58,28 +45,27 @@ int	nfiles;				/* number of source files */
 
 /* pass programs */
 char	*cpp		= "/lib/cpp";
-char	*cparse		= SEG("/lib/cparse", "/lib/scparse");
-char	*gopt		= "/lib/gopt";
-char	*codgen		= SEG("/lib/codgen", "/lib/scodgen");
-char	*popt		= SEG("/lib/popt", "/lib/spopt");
-char	*clist		= "/lib/clist";
+char	*cparse		= "/lib/cparse";
+char	*codgen		= "/lib/codgen";
+char	*popt		= "/lib/popt";
 char	*cas		= "/bin/cas";
-char	*ld		= SEG("/bin/ld", "/bin/sld");
-char	*fpf		= "/z/bin/lib/fpf";
-char	*fpe		= SEG("/z/bin/lib/fpe.o", "/z/bin/lib/sfpe.o");
-char	*fpent		= SEG("/z/bin/lib/fpent.o", "/z/bin/lib/sfpent.o");
-char	*libcfpf	= SEG("/z/bin/lib/libcfpf.a", "/z/bin/lib/slibcfpf.a");
-char	*crt0		= SEG("/lib/crt0.o", "/lib/scrt0.o");
-char	*mcrt0		= SEG("/lib/mcrt0.o", "/lib/smcrt0.o");
-char	*m4		= "/usr/bin/m4";
-char	*basicc		= SEG("/z/bin/basic", "/z/bin/sbasic");
-char	*f77		= SEG("/z/bin/f77", "/z/bin/sf77");
+char	*ld		= "/bin/ld";
+char	*crt0		= "/lib/crt0.o";
+char	*mcrt0		= "/lib/mcrt0.o";
+char	*nulldef	= " ";
+char	*gopt		= "/lib/gopt";
+char	*f77		= "/z/bin/f77";
+char	*basicc		= "/z/bin/basic";
+char	*fas		= "/z/bin/lib/fas";
+char	*libfpc		= "/z/bin/lib/libfpc.a";
+char	*libfp		= "/z/bin/lib/libfp.a";
+char	*clist		= "/lib/clist";
 char	*shell		= "/bin/sh";
-char	*mv		= "/bin/mv";
-char	*tmpdir		= "/tmp";	/* directory of the temporary files */
-char	*libc		= SEG("/lib/libc.a", "/lib/slibc.a");
 char	*outfile	= "a.out";
 char	*cfile		= "<command line>";
+char	*mv		= "/bin/mv";
+char	*tmpdir		= "/tmp";	/* directory of the temporary files */
+char	*libc		= "/lib/libc.a";
 
 /* flag strings for the passes */
 char	*cppflags	= " ";		/* -:p */
@@ -96,17 +82,13 @@ char	optlev		= '0';		/* gopt level */
 char	cparsebuf[256];			/* flags collected for cparse */
 char	f77buf[32]	= "-";		/* flags collected for f77 */
 char	xopt[4]		= "-x";		/* unknown option, passed to ld */
-#ifdef SCC
-char	gbuf[4]		= "-Z";		/* flags of gopt: segmented */
-#else
-char	gbuf[4];			/* flags buffer of gopt (empty) */
-#endif
+char	*gbuf		= "";		/* flags of gopt */
 char	cppbuf[512];			/* flags collected for cpp */
 char	*cppp		= cppbuf;
 char	*cparsep	= cparsebuf;
 char	*f77p		= f77buf + 1;
 char	*Bdir		= "";		/* -B directory */
-char	*apass		= "p1O2o";	/* -a pass ids */
+char	*apass		= "p1O2"; 	/* -a pass ids */
 
 int	errflag;
 int	lflag;				/* -Sl */
@@ -114,6 +96,7 @@ int	loadflag	= 1;		/* run ld */
 int	Sflag;				/* -S */
 int	cflag;				/* -c */
 int	pflag;				/* -p */
+int	gflag;				/* -g */
 int	oflag;				/* -O: run popt */
 int	dflag;				/* -:d */
 int	zflag;				/* -:z */
@@ -137,8 +120,10 @@ char	fbuf[256];			/* the original has 20 */
 
 int main(int argc, char **argv);
 int compile(char *f);
+void seg(void);
+char *segpass(char *rel);
 int gopass(void);
-void asspass(void);
+int asspass(void);
 int passexists(char *p);
 void ldexec(char **v);
 void hostpaths(char *argv0);
@@ -213,16 +198,17 @@ ldexec(char **v)
 	execv(w[0], w);
 }
 
+static char	*own;		/* argv[0], for seg() */
+
 /* the passes of host/ next to the driver, the files of the system below $WEGA_ROOT; -T comes later */
 void
 hostpaths(char *argv0)
 {
 	char	**f, ***v;
-	static char **rooted[] = { &fpf, &fpe, &fpent, &libcfpf, &crt0, &mcrt0, &libc, 0 };
+	static char **rooted[] = { &fas, &libfpc, &libfp, &crt0, &mcrt0, &libc, 0 };
 	static struct { char **var; char *rel; } passes[] = {
-		{ &cpp, "cpp/cpp" }, { &cparse, SEG("cparse/cparse", "cparse/scparse") }, { &gopt, "gopt/gopt" },
-		{ &codgen, SEG("codgen/codgen", "codgen/scodgen") }, { &popt, SEG("popt/popt", "popt/spopt") },
-		{ &cas, "../cas/cas" }, { &ld, SEG("../ld/ld", "../ld/sld") }, { 0, 0 }
+		{ &cpp, "cpp/cpp" }, { &cparse, "cparse/cparse" }, { &gopt, "gopt/gopt" },
+		{ &codgen, "codgen/codgen" }, { &popt, "popt/popt" }, { &cas, "../cas/cas" }, { &ld, "../ld/ld" }, { 0, 0 }
 	};
 	int	k;
 
@@ -244,6 +230,7 @@ main(int argc, char **argv)
 	char *s;
 
 	diag = stderr;
+	own = argv[0];
 	hostpaths(argv[0]);
 	libs[0] = libc;
 	intign = signal(SIGINT, SIG_IGN) == SIG_IGN;
@@ -252,28 +239,39 @@ main(int argc, char **argv)
 	termign = signal(SIGTERM, SIG_IGN) == SIG_IGN;
 	setsigs(idexit);
 	av = (char **)alloc((argc + 20) * sizeof (char *));
-	av[1] = "-X";
-	clp = av + 2;
+	clp = av + 1;
+	*clp++ = "-X";
 	*clp++ = "-e";
 	*clp++ = "start";
-#ifdef SCC
-	*clp++ = "-z";
-#endif
+	/* the original does not test for a name without an s (it reads address 0 then) */
+	t = strrchr(argv[0], 's');
+	if (t && *t == 's' && *++t == 'c' && *++t == 'c' && strrchr(t, '/') == 0)
+		seg();
 	while (argc--, argv++, argc > 0 && argv[0][0] == '-' && argv[0][1]) {
 		for (t = argv[0] + 1; *t; t++)
 			switch (*t) {
+			case 'Z':
+				seg();
+				goto next;
 			case 'B':
 				if (t[1])
 					Bdir = t + 1;
 				else
-					Bdir = "/copt/passes/";
+					Bdir = "/lib/n";
 				goto next;
 			case 'a':
 				if (t[1])
 					apass = t + 1;
 				else
-					error1("Bad option '-a' must be followed by path identifiers, -ap1O2o assumed.");
+					apass = "p1O2";
+				if (*Bdir == 0)
+					Bdir = "/lib/n";
 				goto next;
+			case 'F':
+				Fflag = 1;
+				libs[0] = libfpc;
+				libs[1] = libfp;
+				break;
 			case 'T':
 				t++;
 				switch (*t) {
@@ -308,7 +306,10 @@ main(int argc, char **argv)
 					crt0 = t + 1;
 					goto next;
 				case 'P':
-					fpf = t + 1;
+					fas = t + 1;
+					goto next;
+				case 'v':
+					libs[0] = t + 1;
 					goto next;
 				default:
 					error1("Bad option '-T%c'.", *t);
@@ -393,12 +394,6 @@ main(int argc, char **argv)
 				if (t[1] == 'p')
 					oflag = 1;
 				goto next;
-			case 'F':
-				Fflag = 1;
-				libs[0] = fpe;
-				libs[1] = fpent;
-				libs[2] = libcfpf;
-				break;
 			case 'S':
 				Sflag = 1;
 				if (t[1] == 'l') {
@@ -446,6 +441,43 @@ main(int argc, char **argv)
 				*cparsep++ = ' ';
 				*f77p++ = 'p';
 				break;
+			case 'g':
+				gflag = 1;
+				libs[1] = "-lg";
+				*cparsep++ = '-';
+				*cparsep++ = 'g';
+				*cparsep++ = ' ';
+				break;
+			case 'W':
+				t++;
+				switch (*t) {
+				case 'p':
+					cppflags = t + 2;
+					break;
+				case '0':
+					cparseflags = t + 2;
+					break;
+				case '1':
+					codgenflags = t + 2;
+					break;
+				case '2':
+					poptflags = t + 2;
+					break;
+				case 'a':
+					asflags = t + 2;
+					break;
+				case 'l':
+					ldflags = t + 2;
+					break;
+				}
+				for (t = t + 2; *t; t++)
+					if (*t == ',')
+						*t = ' ';
+				if (ldflags) {
+					*clp++ = ldflags;
+					ldflags = 0;
+				}
+				goto next;
 			case 'o':
 				if ((char)getsuf(argv[i + 1]) == 'c') {
 					fprintf(diag, "would overwrite %s\n", argv[i + 1]);
@@ -476,16 +508,13 @@ main(int argc, char **argv)
 			case 'p':
 				cpp = cat(Bdir, basename(cpp));
 				break;
-			case '1':
+			case '0':
 				cparse = cat(Bdir, basename(cparse));
 				break;
-			case 'O':
-				gopt = cat(Bdir, basename(gopt));
-				break;
-			case '2':
+			case '1':
 				codgen = cat(Bdir, basename(codgen));
 				break;
-			case 'o':
+			case '2':
 				popt = cat(Bdir, basename(popt));
 				break;
 			case 'a':
@@ -494,17 +523,8 @@ main(int argc, char **argv)
 			case 'l':
 				ld = cat(Bdir, basename(ld));
 				break;
-			case 'b':
-				basicc = cat(Bdir, basename(basicc));
-				break;
-			case 'f':
-				f77 = cat(Bdir, basename(f77));
-				break;
-			case 'F':
-				crt0 = cat(Bdir, basename(crt0));
-				break;
 			default:
-				error1("Bad option '-a%c'.", apass[-1]);
+				error1("Bad option '-t%c'.", apass[-1]);
 			}
 	av[0] = ld;
 	*clp++ = pflag ? mcrt0 : crt0;
@@ -611,6 +631,41 @@ main(int argc, char **argv)
 	dexit(errflag);
 }
 
+/* a pass of host/ next to the driver */
+char *
+segpass(char *rel)
+{
+	char	*p;
+
+	if ((p = exe_sibling(own, rel)) == 0)
+		exit(1);
+	return (p);
+}
+
+/* the segmented passes */
+void
+seg(void)
+{
+	*clp++ = "-z";
+	cpp = segpass("cpp/cpp");
+	cparse = segpass("cparse/scparse");
+	codgen = segpass("codgen/scodgen");
+	popt = segpass("popt/spopt");
+	cas = segpass("../cas/cas");
+	ld = segpass("../ld/sld");
+	crt0 = wega_root("/lib/scrt0.o");
+	mcrt0 = wega_root("/lib/smcrt0.o");
+	libs[0] = wega_root("/lib/slibc.a");
+	nulldef = "-DNULL=0L";
+	gopt = segpass("gopt/gopt");
+	f77 = "/z/bin/sf77";
+	basicc = "/z/bin/sbasic";
+	fas = wega_root("/z/bin/lib/fas");
+	libfpc = wega_root("/z/bin/lib/slibfpc.a");
+	libfp = wega_root("/z/bin/lib/slibfp.a");
+	gbuf = "-Z";
+}
+
 /* preprocess, parse, optimize, generate and assemble one C file; returns 0, 1 (error) or 2 (compiler error) */
 int
 compile(char *f)
@@ -636,18 +691,19 @@ compile(char *f)
 		*lastchar(t_p) = 'i';
 	}
 	dbg("CPP.");
-	sprintf(cmd, SEG("%s %s %s  %s %s", "%s -DNULL=0L %s %s  %s %s"), cpp, cppflags, cppbuf, cfile, t_p);
+	sprintf(cmd, "%s %s %s %s  %s %s", cpp, nulldef, cppflags, cppbuf, cfile, t_p);
 	if (callsys(cmd) != 0)
 		goto err;
 	if (Pflag)
 		goto ok;
 	dbg("CPARSE.");
 	sprintf(cmd, "%s %s %s -E %s <%s", cparse, cparsebuf, cparseflags, cutsuf(t_I), t_p);
-	switch (callsys(cmd)) {
+	switch (x = callsys(cmd)) {
 	case 0:
-		if (gopass() != 0)
-			goto bad;
-		asspass();
+		if ((x = gopass()) != 0)
+			goto bad1;
+		if ((x = asspass()) != 0)
+			goto bad2;
 	ok:
 		x = 0;
 	done:
@@ -658,8 +714,14 @@ compile(char *f)
 		x = 1;
 		goto done;
 	default:
-	bad:
-		fatal("Compiler error.");
+		fatal1("Compiler error in pass1: %d", x);
+		x = 2;
+		goto done;
+	bad1:
+		fatal1("Compiler error in pass2: %d", x);
+		x = 2;
+	bad2:
+		fatal1("Compiler error in assembly: %d", x);
 		x = 2;
 		goto done;
 	}
@@ -691,22 +753,24 @@ gopass(void)
 		codgenflags = cat(codgenflags, " -p");
 	if (gonce && (optlev == '3' || optlev == '5'))
 		codgenflags = cat(codgenflags, " -R");
+	if (gonce && gflag)
+		codgenflags = cat(codgenflags, " -g");
 	gonce = 0;
 	dbg("CODGEN.");
 	sprintf(cmd, "%s %s -E %s <%s >%s", codgen, codgenflags, cutsuf(t_D), t_I, t_s);
 	return (callsys(cmd));
 }
 
-/* floating point filter, peephole optimizer, then assembler or listing (-S, -Sl) */
-void
+/* floating point assembler, peephole optimizer, then assembler or listing (-S, -Sl) */
+int
 asspass(void)
 {
 	char	buf[256];		/* the original has 26 */
 
 	if (Fflag) {
-		dbg("FPF.");
-		sprintf(cmd, "%s <%s >%s", fpf, t_s, t_z);
-		if (!passexists(fpf))
+		dbg("FAS.");
+		sprintf(cmd, "%s %s >%s", fas, t_s, t_z);
+		if (!passexists(fas))
 			fprintf(diag, "Floating point filter not on system- no optimization performed\n");
 		else if (callsys(cmd) != 0)
 			fprintf(diag, "Floating point filter error - no optimization performed\n");
@@ -719,7 +783,7 @@ asspass(void)
 	}
 	if (oflag) {
 		dbg("POPT.");
-		sprintf(cmd, "%s <%s >%s", popt, t_s, t_z);
+		sprintf(cmd, "%s %s <%s >%s", popt, poptflags, t_s, t_z);
 		if (callsys(cmd) != 0)
 			fprintf(diag, "Peephole optimizer error - no optimization performed\n");
 		else {
@@ -752,6 +816,7 @@ asspass(void)
 		if (callsys(cmd) != 0)
 			fatal("assembler error");
 	}
+	return (0);		/* the original falls off the end behind a callsys() that gave 0 */
 }
 
 /* run the loader: libraries, "-o outfile" and the command line v up to e */
@@ -766,6 +831,7 @@ load(char **v, char **e)
 	*e++ = "-o";
 	*e++ = outfile;
 	*e = 0;
+	strcpy(curpass, ld);
 	dbg("LOAD.");
 	if (zflag) {
 		for (p = v; p < e; p++)

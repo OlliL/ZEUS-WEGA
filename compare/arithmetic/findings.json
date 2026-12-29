@@ -1,0 +1,81 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0y -O",
+ "binary": "/usr/games/arithmetic (ZEUS 3.21)",
+ "libc": "libc-v25.a",
+ "functions": {
+  "main": {
+   "file": "arithmetic.c",
+   "orig": "0x0000",
+   "size_orig": 724,
+   "status": "exact",
+   "kind": "proven",
+   "note": "arithmetic.c of V7.",
+   "symptoms": []
+  },
+  "getline": {
+   "file": "arithmetic.c",
+   "orig": "0x02d4",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "note": "No end at the end of the input: issue #686.",
+   "symptoms": []
+  },
+  "getnum": {
+   "file": "arithmetic.c",
+   "orig": "0x0342",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "random": {
+   "file": "arithmetic.c",
+   "orig": "0x038a",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "skrand": {
+   "file": "arithmetic.c",
+   "orig": "0x03a2",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "score": {
+   "file": "arithmetic.c",
+   "orig": "0x03e0",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "delete": {
+   "file": "arithmetic.c",
+   "orig": "0x046e",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven"
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 273,
+  "of": 351,
+  "functions": {
+   "main": {
+    "reached": "162/212"
+   },
+   "getline": {
+    "reached": "29/40"
+   },
+   "score": {
+    "reached": "19/35"
+   },
+   "delete": {
+    "reached": "12/13"
+   }
+  },
+  "reason": "The score with a right answer: with the clock standing it prints 0.0 seconds and never ends (issue #748)."
+ }
+}

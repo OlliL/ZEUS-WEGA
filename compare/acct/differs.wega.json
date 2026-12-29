@@ -1,0 +1,30 @@
+{
+ "day": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "3.21: acctcon1 reads the holidays from /usr/lib/acct/holidays (no RECOMPILE), the scripts and the message of the shell differ, so do the characters counted for sh"
+ },
+ "day-twice": {
+  "diff": [
+   "-***RECOMPILE pnpsplit WITH NEW HOLIDAYS***",
+   "-f 644 1415 6fec5cbc 1 /usr/adm/acct/nite/cms",
+   "+f 644 1415 4f527300 1 /usr/adm/acct/nite/cms",
+   "-f 644 1415 6fec5cbc 1 /usr/adm/acct/nite/daycms",
+   "+f 644 1415 4f527300 1 /usr/adm/acct/nite/daycms",
+   "-f 664 352 47dcde8b 1 /usr/adm/acct/sum/cms",
+   "+f 664 352 555a458c 1 /usr/adm/acct/sum/cms",
+   "-f 664 352 47dcde8b 1 /usr/adm/acct/sum/daycms",
+   "+f 664 352 555a458c 1 /usr/adm/acct/sum/daycms",
+   "-f 644 4045 b18e5a8c 1 /usr/adm/acct/sum/rprt0105",
+   "+f 644 4045 a983bf87 1 /usr/adm/acct/sum/rprt0105"
+  ],
+  "why": "3.21: acctcon1 reads the holidays from /usr/lib/acct/holidays (no RECOMPILE), the scripts and the message of the shell differ, so do the characters counted for sh"
+ },
+ "monacct": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "restart": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "3.21: acctcon1 reads the holidays from /usr/lib/acct/holidays (no RECOMPILE), the scripts and the message of the shell differ, so do the characters counted for sh"
+ }
+}

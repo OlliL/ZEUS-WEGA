@@ -16,7 +16,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 198 of 268 instructions of the own code (74 %). shutdown and timeout: the system going down in earnest (the corpus stops before it), broadcast to more terminals than the console.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 198 of 268 instructions of the own code (74 %). shutdown and timeout: the system going down in earnest (the corpus stops before it), broadcast to more terminals than the console.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

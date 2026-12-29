@@ -1,0 +1,91 @@
+.TH PROM 1 WEGA
+.ad
+.fi
+.SH NAME
+prom \- Ausgabe einer Datei an ein PROM-Programmiergeraet
+.SH SYNTAX
+.B prom
+[
+.B \-b
+] [
+.B \-D
+] [
+.BI \-d " device"
+] [
+.BI \-l " hex"
+] [
+.BI \-o " hex"
+] [
+.BI \-s " hex"
+] \fIfile\fR
+.SH BESCHREIBUNG
+.B Prom
+gibt den Code oder die Daten eines Lademoduls (siehe
+.BR a.out (5))
+an ein PROM-Programmiergeraet aus.
+Die Laenge des PROMs, das Segment und die Anfangsadresse koennen
+angegeben werden. Das Format der Ausgabe ist Tektronix-Hex ohne
+Quittungen. Die Ausgabe kann auf jedes Geraet oder in eine Datei
+erfolgen.
+.PP
+Vor jeder Uebertragung fragt
+.B prom
+in der Form
+.sp
+.RS
+Ready: segment 0  start 0  end 7ff  low byte ? (y/r/s/q)
+.RE
+.sp
+Moegliche Antworten sind:
+.TP 6
+.B y
+Uebertragen, danach weiter mit dem naechsten Adressbereich
+.TP 6
+.B r
+Uebertragen, danach noch einmal derselbe Adressbereich
+.TP 6
+.B s
+Nicht uebertragen, weiter mit dem naechsten Adressbereich
+.TP 6
+.B q
+Beenden ohne Uebertragung
+.PP
+Das Programmiergeraet ist meistens an einen anderen Kanal
+angeschlossen als das Terminal des Nutzers.
+Das Programm wurde fuer das Geraet Data I/O Modell 19 im
+"Translation Mode" entwickelt.
+.SH OPTIONEN
+.TP
+.B \-b
+Worte werden in niederwertige und hoeherwertige Bytes zerlegt, so dass
+16-Bit-Daten in zwei 8-Bit-PROMs geschrieben werden koennen. Begonnen
+wird mit dem niederwertigen Byte.
+.TP
+.BI \-d " device"
+Pfadname des Ausgabegeraets oder der Ausgabedatei. Standard ist /dev/tty.
+.TP
+.B \-D
+Bei Programmen mit getrenntem Befehls- und Datenbereich werden die Daten
+ausgegeben, sonst nur der Code.
+.TP
+.BI \-l " hex"
+Laenge des PROMs, Standard ist 800 (hexadezimal). Bereiche, fuer die
+die Datei keinen Inhalt hat, werden mit FF aufgefuellt.
+.TP
+.BI \-o " hex"
+Anfangsadresse der Uebertragung, Standard ist 0. Fuer
+U8000-Programme sollte sie gerade sein, dies wird nicht geprueft.
+.TP
+.BI \-s " hex"
+Nummer des Segments (0 bis 80 hexadezimal), Standard ist 0.
+Pro Aufruf kann nur ein Segment ausgegeben werden.
+.SH DATEIEN
+/dev/tty	Standard fuer die Ausgabe
+.br
+/tmp/prm*	temporaere Datei
+.SH SIEHE AUCH
+load(1), pburn(1), a.out(5).
+.SH DIAGNOSTIK
+Meldungen werden ausgegeben, wenn die Datei kein Lademodul ist,
+das Segment nicht enthalten oder leer ist oder der Adressbereich weder
+Code noch Daten enthaelt.

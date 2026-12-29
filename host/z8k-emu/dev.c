@@ -57,7 +57,7 @@ static void devtab_backend(const char *name, const char *back)
 		}
 }
 
-/* the /dev of the machine: WEGA's table (devent, devname) and the backends of the device lines; with the console of the
+/* the /dev of the machine: the table of WEGA or of ZEUS (devent, devname) and the backends of the device lines; with the console of the
    machine the console (sio 1) and /dev/tty (sy) are it */
 static void devtab_load(void)
 {
@@ -69,7 +69,7 @@ static void devtab_load(void)
 	devtab_on = 0;
 	if (!run_active()) return;
 	devtab_on = 1;
-	for (p = devtab_wega; *p; ) {
+	for (p = kernel_zeus() ? devtab_zeus : devtab_wega; *p; ) {
 		size_t k = strcspn(p, "\n");
 		snprintf(line, sizeof line, "%.*s\n", (int)(k < sizeof line - 2 ? k : sizeof line - 2), p);
 		devtab_line(line, &last);
@@ -122,7 +122,8 @@ int spec_get(const char *hp, const struct stat *st, Spec *s)
 	char b[SPEC_LEN];
 	int fd, n;
 	if (!S_ISREG(st->st_mode) || st->st_size != SPEC_LEN) return 0;
-	if ((fd = open(hp, O_RDONLY)) < 0) return 0;
+	/* a node without the read bit of its owner (chmod 0: reserv) stays a node */
+	if ((fd = UM_RETRY(hp, S_IRUSR, open(hp, O_RDONLY))) < 0) return 0;
 	n = read(fd, b, SPEC_LEN);
 	close(fd);
 	if (n != SPEC_LEN || memcmp(b, SPEC_HEAD, 22) || (b[22] != 'b' && b[22] != 'c') || b[23] != ' ' || b[27] != ' ' ||
@@ -358,6 +359,7 @@ void dev_setcon(int fd)	/* fd is a copy of fd 0, 1, 2 as the console */
 static const Driver *dev_driver(int e)
 {
 	const Driver *const *sw = devent[e].type == 'b' ? bdevsw : cdevsw;
+	if (kernel_zeus()) return devent[e].major >= NZDEV ? NULL : (devent[e].type == 'b' ? zbdevsw : zcdevsw)[devent[e].major];
 	return devent[e].major < 16 ? sw[devent[e].major] : NULL;
 }
 

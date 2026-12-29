@@ -7,27 +7,37 @@
 #   slibc-v11.a  cas
 #   slibc-v12.a  gopt (03/83): the slibc sources by sccvc -O -DSEG with the old stdio.h (v12/NAME.o), the older ones as NAME/0_3.s
 #   slibc-v13.a  yacc (07/83): slibc-v11 with malloc 0_4 (cut from /usr/bin/yacc) in place of 0_2 (cas needs 0_2; owner 2026-12-08)
+#   slibc-v15.a  cparse, scparse of ZEUS 3.21 (08/84): slibc-v14 with doprnt 0_4 (doprnt/0_4.c by sccvl without -O)
 #
-#   make        (needs sccvc in OLDROOT for errlst)
+#   make        (needs sccvc in OLDROOT for errlst, sccvl for doprnt 0_4)
 #   make clean
+SHELL = /bin/sh
 
-CAS = cas
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
+CAS = casvw
 AR = ar
 
-LIBS =  ../slibc-v9.a ../slibc-v11.a ../slibc-v12.a ../slibc-v13.a
+LIBS =  ../slibc-v9.a ../slibc-v11.a ../slibc-v12.a ../slibc-v13.a ../slibc-v15.a
 # slibc-v11.a: cas; NAME/0_2.s are cut from /bin/cas (host/recon/libc.py cut -s), the other members are those of /lib/slibc.a.
 # The members were made by the shipped assembler (bit 31 of an address constant clear, not as the modules of cas itself): the
-# 0_2.s go through $(CAS), not through the assembler of sccvc. errlst is ../../../src/common/lib/libc/common/gen/errlst.c by sccvc (the strings behind
+# 0_2.s go through $(CAS), not through the assembler of sccvc. errlst is ../../../old/lib/libc/common/gen/errlst.c by sccvc (the strings behind
 # both tables, the data order of the old compiler), assembled by $(CAS) too.
 SCCVC = sccvc
+SCCVL = sccvl
 
 all: $(LIBS)
 
 # The modules, in groups with a make of their own: the make of WEGA keeps every directory of a target or source open and has
 # no more than 20 files ("Directory strlen/: Make: Cannot open."): no group may have more than about 12 directories, and
 # the libraries do not name the modules as their sources.
-ARGS = CAS=$(CAS) SCCVC=$(SCCVC)
-OBJS_1 = printf/0_1.o printf/0_2.o printf/0_3.o doprnt/0_1.o doprnt/0_2.o doprnt/0_3.o fseek/0_2.o fseek/0_3.o \
+ARGS = CAS=$(CAS) SCCVC=$(SCCVC) SCCVL=$(SCCVL)
+OBJS_1 = printf/0_1.o printf/0_2.o printf/0_3.o doprnt/0_1.o doprnt/0_2.o doprnt/0_3.o doprnt/0_4.o fseek/0_2.o fseek/0_3.o \
 	rdwr/0_2.o filbuf/0_2.o flsbuf/0_2.o flsbuf/0_3.o endopen/0_2.o endopen/0_3.o findiop/0_2.o
 OBJS_2 = perror/0_2.o cnvt/0_2.o length/0_2.o malloc/0_2.o malloc/0_3.o malloc/0_4.o errlst/0_2.o mktemp/0_2.o \
 	strcpy/0_2.o strncpy/0_2.o strlen/0_2.o
@@ -86,8 +96,16 @@ LIBv13 = tmp/freopen.o fseek/0_2.o rdwr/0_2.o tmp/fopen.o printf/0_2.o doprnt/0_
 ../slibc-v13.a: objs
 	sh -x mklib.sh $@ $(AR) $(LIBv13)
 
-tmp/created:
-	cd tmp ; ar x /lib/slibc.a
+# cparse, scparse of ZEUS 3.21: the library of WEGA 3.1 with doprnt 0_4
+../slibc-v15.a: objs ../slibc-v14.a
+	rm -rf v15.d ; mkdir v15.d ; cp doprnt/0_4.o v15.d/doprnt.o
+	rm -f $@ ; cp ../slibc-v14.a $@
+	cd v15.d ; $(AR) r ../../slibc-v15.a doprnt.o
+	rm -rf v15.d
+
+# the members of the slibc.a of WEGA 3.1 (slibc-v14.a of ../libc, increment 205), not of the system
+tmp/created: ../slibc-v14.a
+	cd tmp ; ar x ../../slibc-v14.a
 	touch tmp/created
 
 doprnt/0_1.o: doprnt/0_1.s
@@ -145,7 +163,7 @@ strlen/0_2.o: strlen/0_2.s
 	cd strlen ; $(CAS) -o 0_2.o -u 0_2.s
 
 errlst/0_2.o: errlst/0_2.c
-	cd errlst ; $(SCCVC) -S -O 0_2.c
+	cd errlst ; $(SCCVC) -S -O -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_2.c
 	cd errlst ; $(CAS) -o 0_2.o -u 0_2.s
 
 # slibc-v12.a: gopt. v12/NAME.o: the shipped source by sccvc (-DSEG, the old stdio.h char *_ptr); NAME/0_3.s cut from /lib/gopt
@@ -163,101 +181,104 @@ LIBv12 = fseek/0_3.o ftell/0_3.o v12/rdwr.o v12/fopen.o v12/getw.o fltioc/0_3.o 
 ../slibc-v12.a: objs
 	sh -x mklib.sh $@ $(AR) $(LIBv12)
 
-v12/data.o: ../../../src/common/lib/libc/common/stdio/data.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/data.c
+v12/data.o: ../../../old/lib/libc/common/stdio/data.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/stdio/data.c
 
-v12/cnvt.o: ../../../src/common/lib/libc/common/gen/cnvt.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/cnvt.c
+v12/cnvt.o: ../../../old/lib/libc/common/gen/cnvt.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/gen/cnvt.c
 
-v12/filbuf.o: ../../../src/common/lib/libc/common/stdio/filbuf.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/filbuf.c
+v12/filbuf.o: ../../../old/lib/libc/common/stdio/filbuf.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/stdio/filbuf.c
 
-v12/findiop.o: ../../../src/common/lib/libc/common/stdio/findiop.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/findiop.c
+v12/findiop.o: ../../../old/lib/libc/common/stdio/findiop.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/stdio/findiop.c
 
-v12/fopen.o: ../../../src/common/lib/libc/common/stdio/fopen.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/fopen.c
+v12/fopen.o: ../../../old/lib/libc/common/stdio/fopen.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/stdio/fopen.c
 
-v12/isatty.o: ../../../src/common/lib/libc/common/gen/isatty.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/isatty.c
+v12/isatty.o: ../../../old/lib/libc/common/gen/isatty.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/gen/isatty.c
 
-v12/length.o: ../../../src/common/lib/libc/common/gen/length.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/length.c
+v12/length.o: ../../../old/lib/libc/common/gen/length.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/gen/length.c
 
-v12/rdwr.o: ../../../src/common/lib/libc/common/stdio/rdwr.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/rdwr.c
+v12/rdwr.o: ../../../old/lib/libc/common/stdio/rdwr.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/stdio/rdwr.c
 
-v12/scanf.o: ../../../src/common/lib/libc/common/stdio/scanf.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/scanf.c
+v12/scanf.o: ../../../old/lib/libc/common/stdio/scanf.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/stdio/scanf.c
 
-v12/strcat.o: ../../../src/common/lib/libc/common/gen/strcat.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/strcat.c
+v12/strcat.o: ../../../old/lib/libc/common/gen/strcat.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/gen/strcat.c
 
-v12/strcpy.o: ../../../src/common/lib/libc/common/gen/strcpy.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/strcpy.c
+v12/strcpy.o: ../../../old/lib/libc/common/gen/strcpy.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/gen/strcpy.c
 
-v12/stty.o: ../../../src/common/lib/libc/common/gen/stty.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/stty.c
+v12/stty.o: ../../../old/lib/libc/common/gen/stty.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/gen/stty.c
 
-v12/tolower.o: ../../../src/common/lib/libc/common/gen/tolower.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/tolower.c
+v12/tolower.o: ../../../old/lib/libc/common/gen/tolower.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/gen/tolower.c
 
-v12/ungetc.o: ../../../src/common/lib/libc/common/stdio/ungetc.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/ungetc.c
+v12/ungetc.o: ../../../old/lib/libc/common/stdio/ungetc.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/stdio/ungetc.c
 
-v12/getw.o: ../../../src/common/lib/libc/common/stdio/getw.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/getw.c
+v12/getw.o: ../../../old/lib/libc/common/stdio/getw.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../../../../old/lib/libc/common/stdio/getw.c
 
 flsbuf/0_3.o: flsbuf/0_3.c
-	cd flsbuf ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c 0_3.c
+	cd flsbuf ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.c
 
 fseek/0_3.o: fseek/0_3.s
-	cd fseek ; $(SCCVC) -c 0_3.s
+	cd fseek ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 ftell/0_3.o: ftell/0_3.s
-	cd ftell ; $(SCCVC) -c 0_3.s
+	cd ftell ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 fltioc/0_3.o: fltioc/0_3.s
-	cd fltioc ; $(SCCVC) -c 0_3.s
+	cd fltioc ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 doscan/0_3.o: doscan/0_3.s
-	cd doscan ; $(SCCVC) -c 0_3.s
+	cd doscan ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 printf/0_3.o: printf/0_3.s
-	cd printf ; $(SCCVC) -c 0_3.s
+	cd printf ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
+
+doprnt/0_4.o: doprnt/0_4.c
+	cd doprnt ; $(SCCVL) -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_4.c
 
 doprnt/0_3.o: doprnt/0_3.s
-	cd doprnt ; $(SCCVC) -c 0_3.s
+	cd doprnt ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 ecvt/0_3.o: ecvt/0_3.s
-	cd ecvt ; $(SCCVC) -c 0_3.s
+	cd ecvt ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 endopen/0_3.o: endopen/0_3.s
-	cd endopen ; $(SCCVC) -c 0_3.s
+	cd endopen ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 malloc/0_3.o: malloc/0_3.s
-	cd malloc ; $(SCCVC) -c 0_3.s
+	cd malloc ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 # malloc 0_4 (cut from /usr/bin/yacc: malloc, free, realloc without calloc): slibc-v13
 malloc/0_4.o: malloc/0_4.s
 	cd malloc ; $(CAS) -o 0_4.o -u 0_4.s
 
 chmod/0_3.o: chmod/0_3.s
-	cd chmod ; $(SCCVC) -c 0_3.s
+	cd chmod ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 creat/0_3.o: creat/0_3.s
-	cd creat ; $(SCCVC) -c 0_3.s
+	cd creat ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 open/0_3.o: open/0_3.s
-	cd open ; $(SCCVC) -c 0_3.s
+	cd open ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 read/0_3.o: read/0_3.s
-	cd read ; $(SCCVC) -c 0_3.s
+	cd read ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
 write/0_3.o: write/0_3.s
-	cd write ; $(SCCVC) -c 0_3.s
+	cd write ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
-CLEAN_OBJECTS_1 = chmod/0_3.o cnvt/0_2.o creat/0_3.o doprnt/0_1.o doprnt/0_2.o doprnt/0_3.o doscan/0_3.o ecvt/0_3.o \
+CLEAN_OBJECTS_1 = chmod/0_3.o cnvt/0_2.o creat/0_3.o doprnt/0_1.o doprnt/0_2.o doprnt/0_3.o doprnt/0_4.o doscan/0_3.o ecvt/0_3.o \
 	endopen/0_2.o endopen/0_3.o errlst/0_2.o filbuf/0_2.o findiop/0_2.o flsbuf/0_2.o flsbuf/0_3.o fltioc/0_3.o \
 	fseek/0_2.o fseek/0_3.o ftell/0_3.o length/0_2.o malloc/0_2.o malloc/0_3.o malloc/0_4.o mktemp/0_2.o \
 	open/0_3.o perror/0_2.o printf/0_1.o printf/0_2.o printf/0_3.o rdwr/0_2.o read/0_3.o strcpy/0_2.o \

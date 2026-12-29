@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+Bis jetzt haben Sie gelernt, wie man mit Hilfe des Editors
+existierende Files kopieren und ausgeben kann. Nun wollen Sie
+sicher auch wissen, wie man zu einem File neuen Text hinzufuegt.
+Das koennen Sie mit dem Editor-Kommando "a" (append)
+erledigen. Die Kommandofolge
+   ed test
+   a
+   Ein Mann, ein Plan, ein Kanal - Panama.
+   .
+   w
+   q
+fuegt z. B. die Zeile
+   Ein Mann, ein Plan, ein Kanal - Panama.
+an den Pufferinhalt an und schreibt dann den Pufferinhalt
+in das File "test". (Wenn "test" noch nicht existiert, gibt der
+Editor ein "?" aus. Das ist aber kein Fehler, nur eine
+Warnung.)
+Probieren Sie das jetzt aus. Zur Kontrolle geben Sie anschliessend
+"cat test" und danach "ready" ein.
+#create Ref
+Ein Mann, ein Plan, ein Kanal - Panama.
+#user
+#cmp test Ref
+#log
+#next
+15.2b 5
+15.3b 2

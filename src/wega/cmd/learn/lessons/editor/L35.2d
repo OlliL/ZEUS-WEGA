@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+Haeufig muss eine Folge von mehreren Leerzeichen durch genau ein
+Leerzeichen ersetzt werden. Beachten Sie, dass das Kommando
+  s/ */ /
+nicht ausreicht, da " *" fuer eine beliebige Anzahl von Leerzeichen,
+einschliesslich Null, steht. Folglich passt das Muster schon auf den
+Anfang der Zeile, auch wenn dort gar kein Leerzeichen steht. Richtig
+ist das Kommando
+  s/  */ /
+wodurch die Substitution nur dann ausgefuehrt wird, wenn mindestens
+ein Leerzeichen erkannt wird. Probieren Sie dieses Kommando an der
+Zeile aus, die im File 'line' enthalten ist. Anschliessend schreiben
+Sie zurueck und geben 'ready' ein.
+#create Ref
+Hier ist viel Platz.
+#create line
+Hier            ist viel Platz.
+#user
+#cmp line Ref
+#log
+#next
+35.2e 5

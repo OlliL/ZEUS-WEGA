@@ -1,0 +1,80 @@
+{
+ "denied": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "flags": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "local": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "no-directory": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "no-spool-inode": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "none": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "pipe-in": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "redirect": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "remote": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "sequence": {
+  "diff": [
+   "-1001",
+   "+0001",
+   "+C.otherA0001",
+   "-C.otherA1001",
+   "+LOGFILE",
+   "+== C.otherA0001",
+   "+S D.WEGAX9999 X.WEGAX9999 root - D.WEGAX9999 0666",
+   "-== C.otherA1001",
+   "-S D.WEGAX9999 X.WEGAX9999 root - D.WEGAX9999 0666",
+   "+== LOGFILE",
+   "+root other (7/18-15:20-24051) XQT QUE'D (date )",
+   "+root other (7/18-15:20-24051) XQT QUE'D (date )",
+   "-f 644 110 6e3a47ee 1 /usr/lib/uucp/L.sys",
+   "-f 666 4 c3209381 1 /usr/lib/uucp/SEQF",
+   "+f 604 110 6e3a47ee 1 /usr/lib/uucp/L.sys",
+   "+f 666 4 7b9cf4e4 1 /usr/lib/uucp/SEQF",
+   "-f 666 50 ee93ce3b 1 /usr/spool/uucp/C.otherA0003",
+   "-f 666 50 5a085643 1 /usr/spool/uucp/C.otherA1001",
+   "-f 666 20 1f458735 1 /usr/spool/uucp/D.WEGAX0001",
+   "-f 666 20 1f458735 1 /usr/spool/uucp/D.WEGAX9999",
+   "+f 644 50 5a085643 1 /usr/spool/uucp/C.otherA0001",
+   "+f 644 50 ee93ce3b 1 /usr/spool/uucp/C.otherA0003",
+   "+f 644 20 1f458735 1 /usr/spool/uucp/D.WEGAX0001",
+   "+f 644 20 1f458735 1 /usr/spool/uucp/D.WEGAX9999",
+   "+f 666 96 eaa97adf 1 /usr/spool/uucp/LOGFILE"
+  ],
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "sequence-locked": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "start": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ },
+ "unknown-system": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
+ }
+}

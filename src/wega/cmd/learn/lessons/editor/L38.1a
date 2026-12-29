@@ -1,0 +1,31 @@
+%s/../newpage
+#print
+Oft ist es notwendig, den Anfang einer Zeile zu modifizieren.
+Dafuer kann im Muster das Sonderzeichen "^" verwendet werden.
+So aendert
+  s/^ab/xy/p
+"ab" in "xy"  N U R  dann, wenn "ab" am Anfang der Zeile steht.
+Erinnern Sie sich, dass
+  s/ab/xy/p
+das erste "ab" an irgend einer Stelle der Zeile aendert.
+
+In Ihrem Verzeichnis gibt es ein File "text". Aendern Sie jede
+"Katze" am Anfang einer Zeile in eine "Maus". Lassen Sie die
+"Katze", die nicht am Anfang der Zeile steht, eine "Katze" sein.
+(Versuchen Sie, diese Modifikation mit nur einem Kommando auszufuehren!)
+Schreiben Sie das File zurueck und geben Sie "ready" ein.
+#create Ref
+Maus im Stall.
+Diese liebe Katze.
+Maus hat die Maus gefressen.
+Eine Katze hat neun Leben.
+#create text
+Katze im Stall.
+Diese liebe Katze.
+Katze hat die Maus gefressen.
+Eine Katze hat neun Leben.
+#user
+#cmp Ref text
+#log
+#next
+39.1a 10

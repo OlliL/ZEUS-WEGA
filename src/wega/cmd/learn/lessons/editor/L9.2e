@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+Sie koennen aber auch bei dieser Form der Kommandos einfache
+arithmetische Ausdruecke zur Adressierung verwenden.
+Welches "p"-Kommando wuerde zum Beispiel die Zeilen 2 bis zu
+der Zeile vor der aktuellen Zeile des Files ausgeben?
+Erinnern Sie sich, wie die Zeile vor der aktuellen Zeile
+adressiert wurde:
+   .-1
+Stimmt's?
+Geben Sie "answer COMMAND" ein, wobei COMMAND das entsprechende "p"-
+Kommando ist.
+#copyin
+#user
+#uncopyin
+#match 2,.-1p
+#match 2,-p
+#match 2,.-p
+#log
+#next
+10.1a 10
+10.2a 5
+10.3a 2

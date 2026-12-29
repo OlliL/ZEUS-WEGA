@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+In Ihrem Verzeichnis existiert ein File 'sport', in dem entweder
+die fuenfte oder sechste Zeile falsch ist. Editieren Sie dieses
+File, schauen Sie sich die zweifelhaften Zeilen an, loeschen Sie
+die falsche und schreiben Sie dann das File zurueck. Danach geben
+Sie 'ready' ein.
+#create Ref
+Schwimmen
+Tennis
+Fussball
+Eislauf
+Leichtathletik
+Rudern
+#create sport
+Schwimmen
+Tennis
+Fussball
+Eislauf
+Leichtathletik
+Da steh' ich nun, ich armer Tor und bin so klug als wie zuvor.
+Rudern
+#user
+#cmp sport Ref
+#log
+#next
+19.2d 5

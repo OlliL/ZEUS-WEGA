@@ -15,8 +15,14 @@ NAME = 'ps'
 ORIG = 'bin/ps'
 PROG = 'ps'
 CANDIDATES = {'wega': 'src/common/cmd/ps/ps'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')
+
+
+def normalize(name, data):
+    """core: the memory the case starts with (made with the kernel of the tree, no result), by its size"""
+    return b'the memory, %d bytes' % len(data) if name == 'core' and isinstance(data, bytes) and len(data) > 1000000 else data
 
 
 def generate(g):

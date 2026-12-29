@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]t9.c\t2.3 11/18/83 14:54:25 - 87wega3.2";
+static char sccsid[] = "@[$]t9.c\t2.3 11/18/83 14:54:25 - Zilog Inc";
  /* t9.c: write lines for tables over 200 lines */
 # include "t..c"
 static useln;

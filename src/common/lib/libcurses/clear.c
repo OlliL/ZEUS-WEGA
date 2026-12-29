@@ -21,4 +21,3 @@ reg WINDOW	*win; {
 	win->_clear = TRUE;
 	return OK;
 }
-

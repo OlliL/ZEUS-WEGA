@@ -57,7 +57,7 @@ EXTERNAL
   tok BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.PARP4.p%T1.2 04/21/82 11:39:16 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.PARP4.p%T1.2 04/21/82 11:39:16 - Zilog, Inc.%00'
   targets ARRAY [32 BYTE]  ! the types of the variables before the := (a, b := f) !
   targget PPOBJ
   targput PPOBJ

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""dataname.py - the data address of every global of a program without symbols (gopt), from the code.
+"""dataname.py - the data address of every global of a program without symbols (gopt, codgen), from the code.
 
 Usage: RECON_PROG=NAME dataname.py OBJ.o ... [-w FILE]     (the objects of the reconstructed modules)
 
 For every function of findings.json (file = the module of the object) (the equal blocks of the masked code are aligned), the external
 relocations of the object (symbol, addend) are matched with the data address (<<7>>%XXXX, <<8>>%XXXX, #%870 0XXXX) in the same
-instruction of the original: address of the symbol = original address - addend. Prints `name seg addr` per symbol, the conflicts
+instruction of the original: address of the symbol = original address - addend (nonsegmented: the operand %XXXX at the
+place where ours holds the addend; seg 0). Prints `name seg addr` per symbol, the conflicts
 and the symbols without an address; -w writes `name seg addr` lines to FILE (the table of the data definitions).
 """
 import bisect
@@ -49,7 +50,7 @@ def main():
         rel = o.reloc
         starts = sorted(s['value'] for s in o.symbols if s['type'] == 34)
         syms = {s['name']: s['value'] for s in o.symbols if s['type'] == 34}
-        names = [k for k, f in FN.items() if f.get('file') == base and not f.get('part_of')
+        names = [k for k, f in FN.items() if f.get('file') == base and not f.get('part_of') and 'orig' in f
                  and not re.match(r'f\d_', k)]
         for k in names:
             if '_' + k not in syms:
@@ -57,10 +58,15 @@ def main():
             s = syms['_' + k]
             e = min([t for t in starts if t > s] + [len(oc)])
             k0, k1 = fnc.span(k)
-            sg, lo = FN[k0]['orig'].split(':')
-            sg, lo = int(sg), int(lo, 16)
-            hi = int(FN[k1]['orig'].split(':')[1], 16) + FN[k1]['size_orig']
-            off, n = CFG.CODESEGS[sg]
+            if CFG.SEG:
+                sg, lo = FN[k0]['orig'].split(':')
+                sg, lo = int(sg), int(lo, 16)
+                hi = int(FN[k1]['orig'].split(':')[1], 16) + FN[k1]['size_orig']
+                off, n = CFG.CODESEGS[sg]
+            else:                                   # nonsegmented: one code segment from the start of the image
+                sg, lo = 0, int(FN[k0]['orig'], 16)
+                hi = int(FN[k1]['orig'], 16) + FN[k1]['size_orig']
+                off, n = 0, g.segs[0]['code']
             gcode = gimg[off:off + n]
             ol = [(pc, t, nm(t)) for pc, t in zcode.insns(oc, s, e, CFG.SEG)]
             ol = [x for x in ol if not DROP.match(x[2])]
@@ -91,7 +97,13 @@ def main():
                     continue
                 t = gl[omap[ix]][1]
                 hit = None
-                for rx in ADDR:
+                if not CFG.SEG:                     # the operand at the same place in our instruction holds the addend
+                    on = re.findall(r'%([0-9A-Fa-f]{1,8})', ol[ix][1])
+                    gn = re.findall(r'%([0-9A-Fa-f]{1,8})', t)
+                    j = [q for q, v in enumerate(on) if int(v, 16) == (add & 0xffff)]
+                    if len(on) == len(gn) and len(j) == 1:
+                        hit = (0, int(gn[j[0]], 16) - add)
+                for rx in ADDR * bool(CFG.SEG):
                     m = rx.search(t)
                     if m:
                         hit = (int(m.group(1)), int(m.group(2), 16) - add)

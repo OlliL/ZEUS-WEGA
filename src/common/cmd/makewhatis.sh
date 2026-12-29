@@ -1,5 +1,6 @@
-# '@[$]makewhatis
-
+# makewhatis
+# '@[$]makewhatis	1.2  03/11/83 14:09:48 - Zilog Inc'
+# (c) 1979 Regents of the University of California
 rm -f /tmp/whatis
 cd /usr/man
 onintr out

@@ -1,0 +1,12 @@
+%s/../newpage
+#print
+Wer wird das Kommando 'w' erkennen?
+Geben Sie "answer shell" oder "answer editor" ein.
+#copyin
+#user
+#uncopyin
+#match editor
+#log
+#next
+4.1b 5
+5.1a 10

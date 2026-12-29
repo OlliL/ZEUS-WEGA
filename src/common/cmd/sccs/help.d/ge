@@ -1,4 +1,4 @@
-* @[$]ge	2.2  12/10/82 18:40:58 - 87wega3.2
+* @[$]ge	2.2  12/10/82 18:40:58 - Zilog Inc
 *
 *	Messages for get command of SCCS.
 *
@@ -48,11 +48,13 @@ is locked against further editing.
 The `admin' command is used to lock and unlock releases.
 -20
 "curdir failed"
-Re-check what you did.  Re-try the command.  
+Re-check what you did.  Re-try the command.  If the problem persists,
+contact your local UNIX administrator.
 -21
 "cannot change directory"
 If you know the directory name, then check to see if it exists.
-Re-try the command.  
+Re-try the command.  If the problem persists, contact your
+local UNIX administrator.
 -22
 "r out of range"
 The release number specified with the -r keyletter is out of range.

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tty.c\t1.1  07/24/82 03:35:58 - 87wega3.2";
+static char sccsid[] = "@[$]tty.c\t1.1  07/24/82 03:35:58 - Zilog Inc";
 /*
  * Type tty name
  */

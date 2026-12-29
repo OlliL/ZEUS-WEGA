@@ -109,6 +109,23 @@ static void lock(int l)
 	if (pread(lockfd, &t, sizeof t, 0) != sizeof t || t.magic != 0x747479) ttinit();
 }
 
+/* the other end of the terminal line may be gone (models/line.py: the first WEGA has closed the line): what is written is lost then, there
+   is no SIGPIPE as on a pipe */
+static ssize_t con_write(const uint8_t *b, size_t n)
+{
+	struct sigaction ig, old;
+	ssize_t k;
+	int e;
+	memset(&ig, 0, sizeof ig);
+	ig.sa_handler = SIG_IGN;
+	sigaction(SIGPIPE, &ig, &old);
+	k = write(con_fd(1), b, n);
+	e = errno;
+	sigaction(SIGPIPE, &old, NULL);
+	errno = e;
+	return k;
+}
+
 static void unlock(void)	/* the echo out, the state back */
 {
 	int k = 0, n;
@@ -123,7 +140,7 @@ static void unlock(void)	/* the echo out, the state back */
 		if (n) line_send(cur, out, n);
 		return;
 	}
-	while (k < nout && ((n = write(con_fd(1), out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
+	while (k < nout && ((n = con_write(out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
 	nout = 0;
 	if (lockfd < 0) return;
 	if (pwrite(lockfd, &t, sizeof t, 0) < 0) { /* nothing */ }
@@ -135,7 +152,7 @@ static void oput(int c)
 {
 	if (nout == sizeof out && cur < 0) {
 		int k = 0, n;
-		while (k < nout && ((n = write(con_fd(1), out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
+		while (k < nout && ((n = con_write(out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
 		nout = 0;
 	}
 	out[nout++] = c;
@@ -380,6 +397,33 @@ static int key(int l, int ms, uint8_t *ch)	/* 1: a character; 0: the end of the 
 	return con_key(ms, ch);
 }
 
+/* the kernel of the root (ZEUS: /zeus and no /wega). canon of ZEUS 3.21 (/zeus, 02007c3c) sleeps with VMIN 0 and VTIME 0 until a key comes, that of WEGA (dev/tty.c)
+   returns at once (issue #615) */
+int kernel_zeus(void)
+{
+	static int z = -1;
+	char p[1200];
+	if (z < 0) {
+		snprintf(p, sizeof p, "%s/zeus", root ? root : "");
+		z = access(p, F_OK) == 0;
+		snprintf(p, sizeof p, "%s/wega", root ? root : "");
+		if (z && access(p, F_OK) == 0) z = 0;
+	}
+	return z;
+}
+
+/* the kernel proper of 3.21: the root is ZEUS, or a WEGA with the header of the run queues, which WEGA 3.1 does not have */
+int kernel_321(void)
+{
+	static int z = -1;
+	char p[1200];
+	if (z < 0) {
+		snprintf(p, sizeof p, "%s/usr/include/sys/sched.h", root ? root : "");
+		z = kernel_zeus() || access(p, F_OK) == 0;
+	}
+	return z;
+}
+
 int tty_read(int l, uint8_t *buf, int n, int ndelay)	/* ttread: the count or -errno */
 {
 	uint8_t ch;
@@ -404,7 +448,7 @@ int tty_read(int l, uint8_t *buf, int n, int ndelay)	/* ttread: the count or -er
 		}
 		unlock();
 		if (ndelay || (l >= 0 && !t.carr)) return 0;	/* FNDELAY: canon is not called */
-		r = key(l, canonical ? -1 : vmin == 0 ? vtime : have && vtime ? vtime : -1, &ch);
+		r = key(l, canonical || (vmin == 0 && vtime == 0 && kernel_zeus()) ? -1 : vmin == 0 ? vtime : have && vtime ? vtime : -1, &ch);
 		if (r == -1000 || r == 0) {	/* the time is over, or nobody types any more: what there is */
 			lock(l);
 			if (canonical) canon();

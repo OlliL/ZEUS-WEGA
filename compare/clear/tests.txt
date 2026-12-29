@@ -1,0 +1,56 @@
+# The cases of the corpus of clear (compare/clear); the format: host/recon/casefile.py. The output goes through od (control characters).
+# (echo behind a pipeline: the shell takes the status of the process that ends last.) The terminals come from TERMCAP, not from /etc/termcap (the two systems have other ones).
+
+== no-term
+# getenv: no TERM
+-- case
+step: clear
+
+== unknown
+# tgetent: a terminal that is not in the entry, a termcap file that is not there
+-- case
+step: clear
+env: TERM=nosuch
+env: TERMCAP=/nosuch
+
+== plain
+# tgetstr cl, tputs, the exit status
+-- case
+step: sh -c 'clear | od -c ; clear ; echo $?'
+env: TERM=t1
+env: TERMCAP=t1:cl=\E[H\E[2J:li#24:
+expect: output contains '033   [   H 033   [   2   J'
+
+== delay
+# a delay that counts by lines, with a pad character; no terminal, no speed
+-- case
+step: sh -c 'clear | od -c ; echo end'
+env: TERM=t1
+env: TERMCAP=t1:cl=5*\E*:li#24:pc=\200:
+
+== no-cl
+# a terminal without cl
+-- case
+step: clear
+env: TERM=t1
+env: TERMCAP=t1:li#24:
+
+== tty
+# the speed of the terminal: the delay becomes pad characters
+-- case
+machine: console tty
+step: clear
+env: TERM=t1
+env: TERMCAP=t1:cl=50\E*:li#24:
+
+== termcap-file
+# the entry comes from a file, tc= follows
+-- tc
+# comment
+t0|other:cl=^L:
+t1|the first:li#5:tc=t0:
+-- case
+step: cp tc /tmp/tc
+step: sh -c 'TERMCAP=/tmp/tc clear | od -c ; echo end'
+env: TERM=t1
+expect: output contains '\f'

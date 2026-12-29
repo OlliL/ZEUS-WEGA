@@ -21,7 +21,7 @@ EXTERNAL
   nextinst PROCEDURE (PINST) RETURNS (PINST)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]StmtFixups.p%T1.1 11/05/81 12:44:49 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]StmtFixups.p%T1.1 11/05/81 12:44:49 - Zilog, Inc.%00'
 
 GLOBAL
   curtab PLTAB

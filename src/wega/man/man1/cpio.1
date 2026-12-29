@@ -14,7 +14,7 @@ cpio \- Schreiben/Lesen von Dateien in/aus Dateiarchiven
 .B cpio
 .B \-i
 [
-.B Bdmrtuvs
+.B Bdhmrtuvs
 ] [ patterns ]
 .PP
 .B cpio
@@ -72,6 +72,11 @@ als ASCII-Zeichen geschrieben.
 .TP
 .B d
 Directorys werden angelegt, wenn sie benoetigt werden.
+.TP
+.B h
+Liest ein Archiv mit binaeren Kopfinformationen, das auf einem Rechner
+mit der anderen Bytereihenfolge geschrieben wurde
+(nur bei der Option -i wirksam).
 .TP
 .B l
 Wenn moeglich, werden fuer die Dateien Links hergestellt, um

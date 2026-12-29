@@ -1,0 +1,18 @@
+{
+ "x-commands": {
+  "diff": [
+   "-*** Error code 0",
+   "+*** Termination code 9"
+  ],
+  "why": "issue #756: the original is miscompiled by its old compiler: status>>8 as a test reads old flags, a command ended by a signal is \"Error code 0\"; the compiler of 3.21 builds it rightly, \"Termination code 9\""
+ },
+ "x-syntax": {
+  "diff": [
+   "-step 17 make: exit=-11",
+   "+step 17 make: exit=1",
+   "+-- stderr",
+   "+Make: line too long.  Stop."
+  ],
+  "why": "issue #518: a line of 2500 characters writes one byte behind yytext; in the original that is the end pointer yytextl and the check never holds (crash), the compiler of 3.21 puts another variable there: \"line too long\""
+ }
+}

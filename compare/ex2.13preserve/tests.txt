@@ -242,6 +242,8 @@ step: ls /usr/preserve /tmp
 
 == ex
 # the editor: :preserve calls it, the copy comes back with ex -r
+# (the commands of ex -r come from a file through sh: `stdin:` is typed at the console here, and ZEUS 3.21 has no terminal P8 in its
+# termcap: ex reports that, skips its input as after every error, lseek(0, 0, 2), and then prints "At EOF" at the dead terminal for ever)
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 hans::50:7::/usr/hans:/bin/sh
@@ -263,7 +265,7 @@ step: ex a
 operator: type '$a\nadded\n.\npreserve\n'
 operator: at 'reserved' type 'q!\n'
 step: sh -c 'for i in /usr/spool/mail/*; do echo == $i; cat $i; done; ls /usr/preserve /tmp'
-step: ex -r a
-stdin: k1
+step: sh -c 'ex -r a <k1 2>&1 | cat'
 step: cat b
-expect: output contains 'added'
+expect: output contains '"b" [New file] 3 lines, 24 characters'
+expect: file b contains "added"

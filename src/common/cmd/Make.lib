@@ -1,5 +1,13 @@
 # Make.lib: the single-file commands installed to /lib (Makefile: "The parts"): clist.
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 include Make.vars
 
 PROGS = clist
@@ -7,7 +15,7 @@ PROGS = clist
 all: $(PROGS)
 
 clist.o: clist.c
-	$(CCV0P) $(CFLAGS) $(OLDV7) -c clist.c
+	$(CCV0P) $(CFLAGS) $(OLDV7) -c $(INC) clist.c
 
 clist: crt0-clist.o clist.o $(LIBC_V2)
 	$(LD) -e start -o $@ crt0-clist.o clist.o $(LIBC_V2)

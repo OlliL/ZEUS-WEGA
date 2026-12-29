@@ -1,5 +1,5 @@
 char *dev = "/dev/lp";
-static char sccsid[] = "@[$]setlp.c\t1.3  10/25/83 13:56:19 - 87wega3.2";
+static char sccsid[] = "@[$]setlp.c\t1.3  10/25/83 13:56:19 - Zilog Inc";
 
 #include <stdio.h>
 #include <sgtty.h>

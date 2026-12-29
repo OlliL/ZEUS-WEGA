@@ -1,4 +1,4 @@
-: '@[$]diffmk	2.1  07/23/82 23:35:29 - 87wega3.2'
+: '@[$]diffmk	2.1  07/23/82 23:35:29 - Zilog Inc'
 
 if test -z "$3" -o "$3" = "$1" -o "$3" = "$2"; then
 	echo "usage: name1 name2 name3 -- name3 must be different from name1 and name2"

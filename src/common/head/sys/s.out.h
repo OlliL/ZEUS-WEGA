@@ -1,4 +1,4 @@
-/* s.out.h */
+/* @[$]s.out.h	4.1  06/11/84 12:31:13 - Zilog Inc */
 
 /******************************************************************************
 ** Note:
@@ -40,8 +40,8 @@
 
 #define	    SF_STRIP    0x0001      /* Relocation info has been stripped */
 #define	    SF_OPREP    0x0002      /* Module changed by OPREP program */
-#define     SF_Z8       0x0004      /* U8 program */
-#define     SF_Z80      0x0008      /* U880 program */
+#define     SF_Z8       0x0004      /* Z8 program */
+#define     SF_Z80      0x0008      /* Z80 program */
 #define     SF_SEND	0x0010      /* module created by SEND */
 #define     SF_7FSTK    0x0020      /* Stack resides in segment 0x7f */
 

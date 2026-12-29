@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Die Filenamen sind im wesentlichen frei waehlbar, sollten
+aber in der Regel sinnvoll sein, z.B. koennten die Files,
+die einen Literaturnachweis vervollstaendigen 'lit1',
+'lit2' usw. heissen.
+Der Inhalt eines Files ist ebenfalls von Ihnen abhaengig.
+ein File namens 'lit' koennte z.B. folgendes enthalten:
+   'C-Sprache unter den Betriebssystemen MUTOS 8000
+und MUTOS 1630', Sprachbeschreibung
+   Clauss, M., Fischer, G.,
+   Systemunterlagendokumentation MOS K 1520, MOS K 1600
+
+Um auf den Inhalt eines Files zuzugreifen, benutzen Sie
+dessen Filenamen, in diesem Falle lit.
+
+Gibt es einen Unterschied zwischen dem Namen eines Files
+und dem Inhalt eines Files?
+Geben sie 'yes' oder 'no' ein.
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+1.1a    10
+1.2a    5

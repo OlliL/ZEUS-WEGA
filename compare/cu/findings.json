@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "compiler": "ccvz",
  "binary": "/usr/bin/cu",
  "functions": {
   "start": {
@@ -56,6 +56,11 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "escape = (cx.c == '~'): no extsb behind tcc and the loop turned round with ccvz; ccvm gives both otherwise (the sign that cu.c 3.8 is not of the compiler of 05/84)",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-EXPR-BYTE"
    ]
   },
   "flush": {
@@ -98,7 +103,8 @@
    "size_orig": 786,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "note": "3.8: the counts go to fprintf itself, not through display (issue #398); \"after %ld bytes\" still through display"
   },
   "receive": {
    "file": "cu.c",
@@ -273,7 +279,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "WEGA: CSTOPB, CS8 and PARODD cleared, no DIALER program, a number starting with K dialled over the line.",
+   "note": "WEGA: CSTOPB, CS8 and PARODD cleared, no DIALER program, a number starting with K dialled over the line. 3.8: the number ends with a carriage return (3.6: <).",
    "deviations": [
     {
      "verdict": "wega",
@@ -301,9 +307,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 1420,
-  "of": 1573,
+  "measured": "2026-12-25",
+  "reached": 1422,
+  "of": 1577,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
     "reached": "277/283"
@@ -315,10 +322,10 @@
     "reached": "54/58"
    },
    "dopercen": {
-    "reached": "229/232"
+    "reached": "231/234"
    },
    "receive": {
-    "reached": "47/130"
+    "reached": "47/132"
    },
    "tdmp": {
     "reached": "56/63"
@@ -347,7 +354,6 @@
    "connect": {
     "reached": "246/270"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

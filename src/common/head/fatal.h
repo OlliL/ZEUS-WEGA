@@ -1,5 +1,4 @@
-/* fatal.h */
-
+/* @[$]fatal.h	2.1  07/23/82 17:36:02 - Zilog Inc */
 #include	<setret.h>
 extern	int	Fflags;
 extern	char	*Ffile;

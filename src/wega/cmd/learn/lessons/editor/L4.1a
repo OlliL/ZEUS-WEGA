@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+Sie muessen beachten, dass die Subkommandos des Editors sich
+von den "normalen" WEGA-Kommandos unterscheiden.
+Der Editor stellt eine neue Umgebung dar.
+Wenn Sie WEGA-Kommandos eingeben sollen, werden Sie
+durch das Prompt-Zeichen "$" dazu aufgefordert. Dadurch
+koennen Sie auch unterscheiden, ob der Kommandointerpreter
+oder der Editor die eingegeben Kommandos verarbeitet.
+
+Die Kommandos "w" und "q" sind Subkommandos des Editors,
+die Kommandos "ls", "mv" usw. (siehe auch Kurs files) sind WEGA-Kommandos.
+Versteht der Editor das Kommando
+  cat meier
+Antworten Sie mit "yes" oder "no".
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+4.1b 5
+5.1a 10

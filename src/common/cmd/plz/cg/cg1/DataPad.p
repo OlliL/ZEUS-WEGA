@@ -4,7 +4,7 @@
 datapad MODULE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]DataPad.p%T1.1 11/05/81 11:56:21 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]DataPad.p%T1.1 11/05/81 11:56:21 - Zilog, Inc.%00'
   y62C2 ARRAY [17000 BYTE]
 
 END datapad

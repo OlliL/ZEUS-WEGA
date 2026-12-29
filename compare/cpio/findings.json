@@ -126,6 +126,10 @@
      "verdict": "wega",
      "reason": "fprintf(stderr, ...) in place of err(...)"
     }
+   ],
+   "note": "i and c in the block of the else, not at the head: a frame word less; <sgtty.h> (a guess) for the counts of the functions behind",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "ckname": {
@@ -272,7 +276,11 @@
    "size_orig": 78,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "note": "one declaration of an unused name directly in front of it takes the extra frame word (vm, the count of entries); which name is a guess",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "pwd": {
    "file": "src/common/cmd/cpio.c",
@@ -298,16 +306,16 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 1440,
-  "of": 1812,
+  "measured": "2026-12-25",
+  "reached": 1459,
+  "of": 1831,
   "reason": "postml (the links of -l across file systems), gmatch of character classes in patterns; chgreel is reached on a floppy (case reel-write).",
   "functions": {
    "mklong": {
     "reached": "14/20"
    },
    "main": {
-    "reached": "487/558"
+    "reached": "489/560"
    },
    "usage": {
     "reached": "7/8"
@@ -319,7 +327,7 @@
     "reached": "44/56"
    },
    "gethdr": {
-    "reached": "62/64"
+    "reached": "79/81"
    },
    "ckname": {
     "reached": "22/54"

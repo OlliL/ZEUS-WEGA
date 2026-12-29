@@ -1,0 +1,423 @@
+# Changelog
+
+What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
+
+- New Features: what a user can do now. Changed Behaviour: what works differently. Fixed Bugs: what went wrong in the release before.
+- Known Limitations: only what worked in the release before and does not work now. A fault that was there already, or one of a new program, is not listed:
+  all known faults are in the [issues](https://github.com/OlliL/ZEUS-WEGA/issues).
+- "(ZEUS only)" or "(WEGA only)": concerns the build for this system.
+
+## 3.21 (2026-12-29)
+
+Programs and libraries not named here do what they did in WEGA 3.1. The version lines inside the programs (`what`) and the copyright are those of ZEUS now.
+
+### common: src/common, the sources of both systems
+
+#### common/cmd
+
+##### New Features
+
+- **300**, **300s**, **450** (new): filters that prepare output of nroff for the printing terminals DASI 300, 300s and 450.
+- **adventure** (new): the treasure hunt in the Colossal Cave, in /usr/games (WEGA: /z/games, on the floppy `games`), played with commands of one or two words (`help`, `info`); `suspend` keeps a game in a file.
+- **arithmetic**, **backgammon**, **craps**, **fortune**, **hangman**, **quiz**, **wump** (new): games in /usr/games (WEGA: /z/games, on the floppy `games`). arithmetic asks sums, backgammon and craps are played against
+  the computer, hangman lets a word of /usr/dict/words be guessed, wump is the hunt in the caves, quiz asks from the lists of its directory quiz.k (capitals, presidents,
+  Latin ...; without an argument it shows them), fortune prints a saying.
+- **cas**: the operator `^C` gives the complement of a constant expression.
+- **cc**, **scc**: `-g` adds what a debugger needs and links `-lg`; `-W<pass>,<options>` hands options to one pass (p, 0, 1, 2, a, l); `-Tv<file>` takes another C library.
+- **clear** (new): clears the screen of the terminal.
+- **code**: the option `-o` shows the codes in octal.
+- **codgen**, **scodgen**: Fortran functions with several entries (`-F`); functions with up to 119 parameters (WEGA 3.1: 10); more room for the names of a source file.
+- **cparse**, **scparse**: string constants of up to 800 bytes (WEGA 3.1: 512); more parameters, local variables and nested loops in a function; `-f` names the source file for the messages.
+- **cpio**: the option `-h` reads an archive with binary headers from a machine with the other byte order.
+- **cpp**: names differ up to the 64th character (WEGA 3.1: the 8th).
+- **ct**: the option `-V` for a Vadic dialer.
+- **cu**: a telephone number may hold the letter `V`, as in `ATDV...`.
+- **datem**: accepts the years from 1970 on (WEGA 3.1: from 1981 on).
+- **df**: options can be written together (`-ft`); a device without a file system gives "is not a file system"; `-t` also prints the total number of blocks and i-nodes.
+- **ed**: `s/x/y/N` replaces only the N-th match in a line (1 to 512); `-p STRING` sets a prompt; tab stops given in the first line of a file (`<:t...:>`) are followed; `w` asks
+  again when the disk is nearly full, writes an empty buffer too and keeps the permissions of the file; on a hangup the text is saved in `$HOME/ed.hup` when
+  the current directory cannot be written; `w` and `q` warn first when the file held illegal characters.
+- **ff** (new): lists the names and i-numbers of the files of a file system, fast, read from the raw device. Keys choose the files by age (`a`, `m`, `c`), by i-number (`i`) or newer than a file (`n`), and show
+  size (`s`), owner (`u`) and further names (`l`).
+- **flow**: the option `-I` names directories for include files (at most eight).
+- **getty**: speed 8 stands for 4800 baud.
+- **greek** (new): filters output for the printing terminal given by `-T` or `$TERM`, by calling 300, 300s or 450.
+- **isrio** (new): asks the terminal whether it is a RIO system (MCZ) and prints y or n; for shell scripts.
+- **labelit**: knows the names of streamer and cartridge tape drives and the tapes of `finc`; `-n FF_INODE` writes the i-node number for `ff` on a tape; shows the number of i-nodes.
+- **last** (new): lists who logged in and out, the newest first; for all, or for the users and terminals named; `-f FILE` reads another file than `/usr/adm/wtmp`.
+- **learn** (new): lessons at the terminal: `learn` asks for the course (files, morefiles, editor, macros, eqn, C, and ftuser for first-time users), explains, lets the user try and checks the result; a course can be
+  continued at a lesson number. Of UNIX V7, with a course and messages of Zilog. WEGA speaks German: the messages and the courses files, morefiles, editor (shorter than the
+  English one) and C; ftuser, macros and eqn are English. In WEGA learn is not part of the system: it comes on two floppies of its own, `learn1` (the program and the German courses) and `learn2`
+  (the English ones), each with README and INSTALL, and goes to /z/bin and /z/learn.
+- **leave** (new): reminds you to go at a given time (`leave hhmm`): 5 minutes and 1 minute before, at the time, then every minute until you log out.
+- **m4**: the name `unix` is defined, so a file can test for it with `ifdef`.
+- **mount**, **umount**, **setmnt**: the table of mounted file systems holds 64 entries (WEGA 3.1: 40).
+- **nroff** `-T300-12`: finds its terminal table (WEGA 3.1 had it as `tab-12` only; `-T-12` still works).
+- **nroff**: the nroff of ZEUS 3.21. The register `.F` (`\n(.F`) gives the name of the input file; the codes SO and SI (016, 017) in the text go to the output; a type behind a tab stop (`.ta 1iR +1i`) no longer
+  counts in the next relative stop; vertical tabs (013) and other control codes in the text are no longer cut ([#563], [#564]). nroffv7 and troffv7 stay in WEGA.
+- **prom** (new): sends an executable file to a PROM programmer, in the Tektronix format: part by part of the size of the PROM (`-l`), each after a question; `-b` splits it into low and high bytes, `-s` and
+  `-o` choose segment and beginning, `-d` the device.
+- **slink** (new): links modules to fixed addresses for downloading to other hardware (`-S ADDRESS FILE ...`); a gap in front of a module is filled.
+- **str**: asks also for a copy by mail, the business name and the city; the report names the version of the system.
+- **su**: `su -` also sets LOGNAME and SHELL in the environment.
+- **/usr/lib/tabset** (four new files): the tab settings of the terminals beehive, diablo, teleray and xerox1720, for the entries of termcap that name them (`if=`).
+- **SYS** (new): does system calls (open, creat, read, write, lseek, close) for a machine at the other end of the terminal line.
+- **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA 3.1 was the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`), right codes for the half point sizes
+  ([#439]). In WEGA the one of V7 is still there as troffv7, and the compacted form of mm is not delivered: `-cm` takes the normal one, as in WEGA 3.1.
+- **/usr/lib/macros**, **/usr/lib/tmac** (new): the macros for OSDD documents (`osdd`, `tmac.osd`), for the output of ptx (`ptx`, `tmac.ptx`).
+- **/usr/src** (new): the sources of local, remote, getfile and putfile with a Makefile, as ZEUS delivers them, to build the programs on another UNIX system.
+- **uuclear**, **uustart** (new, `/usr/lib/uucp`): scripts for the administrator: uuclear empties the logs and removes what was left behind, uustart starts the waiting jobs.
+- **uucp**, **uux** and the programs around them: every request has a job number and a status; options `-m` (mail when it is done), `-n` (tell the user on the other system) and `-r`
+  (queue it only); lines with 8 bits, with 2400 and with 19200 baud; a system can be marked `passive` in L.sys. See also Changed Behaviour.
+- **uustat** (new): shows the state of the uucp jobs and of the other systems; `-k` cancels a job.
+- **uusub** (new, `/usr/lib/uucp`): watches the traffic with the systems of a subnetwork.
+- **uuto**, **uupick** (new): send files to a user of another system, and fetch files that came this way.
+- **vhm** (new): the game hangman on the whole screen, in /usr/games (WEGA: /z/games): the man is drawn part by part; the length of the word and the number of wrong guesses can be chosen.
+- **vtzset** (new): loads the function keys of a VTZ terminal from a file; two such files, for a number pad and for vi, are in /usr/lib/vtz.
+- **which** (new): shows which program a command name of csh stands for (aliases and path).
+- **xq**: `-q QUEUE -cp R|N|D` sets the priority of a queue (rush, normal, deferred), `-cs F|S` the order of its jobs (first in first out, or by size).
+
+##### Changed Behaviour
+
+- **File modes**: are those of ZEUS: every user can run `/etc/dumpdir` and read `/usr/lib/uucp/L-devices`; `/etc/mnttab`, `/bin`, `/lib`, `/usr/lib` and `/usr/bin` can be written by their owner only; the manual pages belong to
+  the user `doc`.
+- **acctcms**, **acctprc2**: the figures for memory (K core) are four times those of WEGA 3.1, because a unit of memory is counted as 256 bytes.
+- **acctcom** is in `/bin` (WEGA 3.1: `/usr/bin`).
+- **acctprc1**: takes the holidays from `/usr/lib/acct/holidays`, as acctcon1 does (WEGA 3.1: from a table of 1983 inside the program).
+- (ZEUS only) **adb**: the version line and the name of the kernel are those of ZEUS (S8000, `/zeus`).
+- **admin**: a user name given twice with `-a`, or already in the list, is not entered again.
+- **at**: a job for sh gets the variables of the environment quoted and exported.
+- **bcheck**: prints its copyright line.
+- **cas**: `^S` and `^O` alone no longer make an instruction use the short form of an address; `-v` prints "Z8000 assembler".
+- **cc**, **scc**: are one program now, which works as scc when called by that name or with `-Z`; messages name the pass that failed; options for popt (`-:o`) reach it;
+  `-a` takes the letters p, 0, 1, 2, a and l.
+- (WEGA only) **cc**, **scc**: the option `-F` is gone, the P8000 has no floating point processor. (ZEUS: it runs `/z/bin/lib/fas` and links libfpc.a and libfp.a.)
+- **ckpacct**: starts a new `/usr/adm/pacct` when the file has 1000 blocks (WEGA 3.1: 800).
+- **codgen**, **scodgen**: a file name as argument is an error; after a fatal error the exit status is 3 (WEGA 3.1: 64).
+- **cparse**, **scparse**: a static variable without an initial value takes no room in the object file any more (it goes to `.bss`); the table for
+  arrays and structures has 950 entries (WEGA 3.1: 1000).
+- **csh**: `setenv` refuses more than 4000 bytes of environment ("Would exceed string limit"); control characters are written as they are (WEGA 3.1: `^X`); a special character in a
+  variable of the environment does not end the shell at its start.
+- **cu**: a telephone number is ended with a carriage return (WEGA 3.1: `<`).
+- **df**: is faster: the free blocks and i-nodes come from the super block, only `-f` counts the free list; it no longer needs `/dev/kmem` ([#324]).
+- **dqueuer**: when it dies by a signal it writes this to the log; `xq -s` also removes the copy of a cancelled file.
+- **file**: writes ", not stripped" with a blank behind the comma.
+- **fsck**: when the super block does not name the spacing of the free list, 7 and 102 are taken (WEGA 3.1: 9 and 72); up to 256 blocks in a cylinder.
+- (ZEUS only) **fsdb**, **kdb**, **quot**, **timex**, **ps**, **pstat**, **fsck**, **init**, **xq**, **plzcg**, **LOAD**: name ZEUS, `/zeus` and Z8000 in messages and as default.
+- **getty**: with the speeds 0 and 1 the line stays at 300 or 1200 baud for the whole login (WEGA 3.1 changed the speed after the name).
+- **init**: gives no message when a file or program cannot be opened.
+- **lint**: calls its description of the standard library `unix` (WEGA 3.1: `wega`).
+- **local**: runs only from the login shell ("Not login shell"); `local CMD` of WEGA 3.1, which no manual described and `remote` did not understand, is gone.
+- **lp_nf**, **text_nf**: no longer count pages.
+- **man**: without `/usr/man` it takes the first directory named in `/usr/lib/man.paths` that exists.
+- **mkfs**: without an argument for it, consecutive blocks of a file are laid 9 blocks apart (WEGA 3.1: 1).
+- **mm**, **mmt**, `/usr/lib/macros/vmca`: the versions of System V; the strings `*-` and `An` are gone, `Tm` (trademark) is new in vmca; the company name is Bell Laboratories unless
+  `.AF` sets another.
+- (ZEUS only) **more**: the help is in English.
+- **more**, **page**: an unknown option prints how to call the program.
+- **putfile**: refuses a directory with a message.
+- **remote**: waits for the line without a limit (WEGA 3.1 gave up a read after one second without a character).
+- **sh**: a script that does not begin with `#`, or begins with `#!sh`, runs in the shell itself, not in a new `/bin/sh`; whether a file is a text is decided by its first 80 bytes.
+- (ZEUS only) **spell**: has the American word lists.
+- **str**: the editor shows only the description; `-l` prints with nq (WEGA 3.1: lpr); the documentation report (`dtr`) is gone.
+- **strprint**: waits 5 seconds before it removes the file it gave to lpr.
+- **stty** `raw`: a read waits for a character without a limit (VTIME 0; WEGA 3.1: 1).
+- (ZEUS only) **su**: without a name the user is zeus.
+- **tmac.an** (`man`): the line length can be set by the register `LL`; the bottom line names the system.
+- **tmac.s**, **tmac.e**, **help** (SCCS): have the texts of ZEUS; tmac.s names Bell Laboratories with its addresses.
+- **uimage**: its messages say "not unix compatible" (WEGA 3.1: "not wega compatible").
+- (ZEUS only) **units**: knows the disk zd.
+- **uucp**, **uux**, **uuxqt**, **uucico**, **uulog**, **uuname**, **uuclean**: are those of System III with the changes of Zilog, in place of those of BSD; the public directory is `/usr/spool/uucppublic` (WEGA 3.1:
+  `/usr/spool/uucp/uucppublic`).
+- **uuxqt**: the commands another system may run stand in `/usr/lib/uucp/L-cmds` (WEGA 3.1: L-cmd; [#43]); `Any` allows all; without the file none is allowed (WEGA 3.1: every one).
+- **whodo**: shows the columns of `ps -af` (WEGA 3.1: `ps -a`).
+- **whois**: gives up after 2 seconds when another user has the data base open.
+
+##### Fixed Bugs
+
+- **acctdusg**: the disk usage of a user with a login name of 8 characters is charged to his user id (WEGA 3.1: to 0).
+- **accton**: an error gives one message, not a second one "accton error::" behind it ([#32]).
+- **adb**: `F` shows a double number right.
+- **adduser**: an empty answer, or one of several words, no longer ends in a syntax error.
+- **admin**, **get**, **prs**, **rmchg**: the messages about included and excluded deltas appear again ([#449]).
+- **as**: `CASE` statements nested too deeply give an error (WEGA 3.1: memory fault).
+- **cas**: r0 as index or base register and rr0 as base or indirect register are refused, the processor cannot do this; a comment without an end gives an error (WEGA 3.1 ran for ever);
+  an operator with operands of the wrong type no longer crashes the assembler behind its message ([#513]); `^O` of a constant gives the constant ([#554]); a long name of certain lengths
+  took one entry too many in the symbol table.
+- **codgen**, **scodgen**: two values were missing when the end of a function was generated ([#190]); a test that could never be true is gone, without a visible effect ([#189]).
+- **cparse**, **scparse**: `typedef void NAME;` and `->` behind an array of structures are accepted; an octal constant too large for 16 bits is always a long; a structure that is used
+  but never defined no longer gets members in the symbol table ([#178]); `!` no longer looks at a second operand it does not have ([#153]).
+- **cpp**: the hexadecimal digits a to f in `#if` have the values 10 to 15 (WEGA 3.1: 0 to 5).
+- **cu**: the number of characters it reports after `~%put` and after a diversion is right ([#398]).
+- **df**: notices when it gets no memory ([#353]).
+- **dqueuer**: its handling of the signals SEGV to PIPE takes effect ([#305]).
+- **ed**: no longer reads the beginning of a file once more for nothing ([#4]).
+- **ex**, **edit**, **vi**, **view**: clearing a line outside the screen no longer ends in "Internal error: vclreol".
+- **fsck**: also checks and corrects the counts of free blocks and free i-nodes in the super block ([#285]); recognizes a mounted file system reliably ([#284]).
+- **getfile**: the answer of the local system is stored where it belongs, after a refused file and at the end of a file ([#355]).
+- **gets**: an empty line gives the default from the argument (WEGA 3.1 never wrote it).
+- **init**: a terminal type of up to eight characters fits into TERM.
+- **killall**: ends all processes but the first two (swapper and init) and those of its own group, whatever they are called. The script of WEGA 3.1 mostly ended only cron,
+  update and dqueuer, and with a signal as argument often nothing ([#326]).
+- **ld**: loading an archive member and dropping it again no longer damages the search for symbols with long names.
+- **lp_nf**, **text_nf**: spaces at the end of a line are printed, and overstrikes stay on their line.
+- **mkfs**: the count of free blocks no longer includes the block of the root directory ([#244]).
+- **more**, **page**: run without a terminal behind the standard error (WEGA 3.1: "Can't reopen stderr for reading").
+- **nq**, **lpr**: each request gets a temporary file with a name of its own.
+- **popt**, **spopt**: a shift by 8 in front of a jump is left as it is; a register that only a call through it uses counts as used; a name of more than 19 characters no longer
+  overwrites the statistics of `-d` ([#78]).
+- **prs**: the keywords of two letters (`:Dt:`, `:DL:`, `:FL:` ...) are replaced by their values, so the default output is right as well ([#446]).
+- **ranlib**: long names are entered in the table of an archive ([#64]).
+- **rm** `-i` without a file: the question for a directory names it ([#65], [#223]).
+- **rmchg**, **rmdel**, **cdc**: the owner of the file or of the directory may change the delta of another user (WEGA 3.1: only who owns both).
+- **sld**: long symbol names are counted as in the object file; the list of archive members has 512 entries (WEGA 3.1: 256), and one too many is an error; a link that gives no segment at all no longer ends with a memory fault.
+- **uucp**, **uux**, **uucico**: a copy into a directory no longer takes away the right to enter the directory ([#403]).
+- **uuname**: the usage message gives its right name (WEGA 3.1: uunames).
+- **whois**: the message about a wrong field name shows the name ([#562]).
+
+##### Known Limitations
+
+- **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation and makes no file ([#640]). Make the file first, then `admin -aNAME s.FILE`.
+- **admin**, **cdc**, **prs**, **rmchg**, **rmdel**: when the names of the files come from the standard input (`-`), an empty line ends the list: the files behind it are left out without a message ([#621]).
+- **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596]). With the passes named it works (`-Bdir/ -ap0` for cpp and cparse).
+- **cc**, **scc**: a static `int`, `long` or pointer without a value, declared behind a static `char` (or an array of `char` with an odd number of elements), can overlap the variable in front of it: setting one changes the other ([#755]). Declare the `char` variables last, or give them an even number of elements.
+- **man** `-w`: the path is printed without the `/` behind the directory (`/usr/manman1/ls.1`; [#617]).
+- **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault ([#679]).
+- **su** `-`: for a user whose shell has a path of 14 characters or more, the environment is damaged and the shell may not run ([#613]).
+- (ZEUS only) **troff** `-cm` never ends, and **mmt** calls it so; use `troff -mm` or `mmt -y` ([#682]).
+- **uucico**: after a file was received the line can stand still for minutes, above all when the two sides then change their roles ([#747]).
+- **uuxqt**: a job whose output is to go to `~/` on another system is refused, and with it all jobs that follow in the same run ([#627]).
+
+#### common/lib
+
+##### New Features
+
+- **include** `dial.h`, `sys/signal.h` (new): the declarations for `dial`; the signals, `SIGSEG` and `SIGTRM` are second names of two of them.
+- **libacu** (new; `/usr/acu/acutype`, `/usr/acu/acucap`): the dialers `dial` can use; a program that calls `dial` is linked with `-lacu`.
+- **libc** `calloc` (non-segmented): an element may have up to 65535 bytes (WEGA 3.1: 32767).
+- **libc** `dial`, `undial` (new): open and close a line to another system, by a telephone number or a direct line from `L-devices`.
+- **libc** `syscon` (new): tells what the machine has: memory, terminals, switches.
+- **libc** `sys_errlist`: three more messages: "Deadlock imminent", "No such segment", "Profiling failed".
+- **libc**, **include** `stdio.h`: a program can have 40 files open with stdio (WEGA 3.1: 20).
+- **libdm** (new): for programs that run on a development module, see dm(3).
+
+##### Changed Behaviour
+
+- **doprnt.o**, **sdoprnt.o** (`/lib`, linked in front of libc for `%X` in upper case): `_doprnt` takes the same arguments as in libc; WEGA 3.1 wanted a buffer as the third one.
+- **include** `termio.h`: `EXTA` has the value 016 (WEGA 3.1: 017), and 017 is `EXTB`. Both are 19200 baud on the P8000.
+- **libc** `crypt`: `setkey` is gone; `encrypt` has one argument and only encrypts.
+- **libc** `mpx`, and `chkseg` of the segmented library, are gone.
+- **libc** `tzset`: when TZ is not set, the time zone comes from the kernel (WEGA 3.1: always EST, 5 hours west of Greenwich).
+- **libcurses**, `curses.h`: are those of ZEUS 3.21, which are older (4.1cBSD) than those of WEGA 3.1 (4.2BSD). Finished programs are not affected; object files compiled with the old
+  `curses.h` must be compiled again before they are linked with the new library.
+- **libz8000**, **slibz8000**: the disassembler library has this name now (WEGA 3.1: libu8000, slibu8000), so it is linked with `-lz8000`. It shows system calls by their
+  names in ZEUS. On WEGA the old names stay as hard links to the new files: Makefiles and scripts with `-lu8000` work unchanged.
+
+##### Fixed Bugs
+
+- **include** `segio.h`: is complete; that of WEGA 3.1 ended in the middle of a comment.
+- **libc** `ulimit`: works; that of WEGA 3.1 called the wrong system calls ([#203]). What it can do on WEGA: see wega/uts.
+- **libcurses**: `printw` takes any number of arguments and prints them right ([#24], [#25]); `subwin` writes no messages of its own ([#26]).
+- **libPW** `repl`: replaces only the character given (WEGA 3.1 replaced others too; [#560]).
+
+##### Known Limitations
+
+- (ZEUS only) **libc** `tzset` when TZ is not set: a zone east of Greenwich reads beside the table of the names and can crash the program ([#586]); with a zone
+  more than 9 hours west of Greenwich the local time is wrong by 65536 seconds ([#632]).
+- **libcurses**: `scanw` stores only the first item ([#602]); a program with `mvscanw` cannot be linked ([#603]); after `delch` the rest of the line may not be drawn ([#601]).
+
+#### common/etc
+
+##### New Features
+
+- **/etc/termcap.others** (new): descriptions of some 170 terminals, to be copied into `/etc/termcap` when needed.
+- **/usr/adm/wtmp**, **/etc/utmp**, **/usr/lib/cronlog** (new, empty): from now on every login is recorded in `wtmp`, which `last` and the accounting read; it grows until somebody empties it. `who` and `users` no longer complain that `utmp` is missing.
+- **/usr/pub/termlist**: names some twenty terminals more.
+
+##### Changed Behaviour
+
+- **/.cshrc**: the one of ZEUS 3.21, with WEGA's alias `ll`; the alias `gb` no longer prints the directory it goes to.
+- **/etc/passwd**: there is a user `guest`, and neither `guest` nor `local` has a password (WEGA 3.1: `local` was locked); the home directory of `uucp` is `/usr/lib/uucp`, and its
+  password is another one.
+- (ZEUS only) The time zone is PST8PDT; `/etc/inittab` has `tty3`; there is a user zeus; the times in `crontab`, the holidays (of 1984), `L-devices` and the news item `zeus` are those of ZEUS.
+
+#### common/uts
+
+The kernel of WEGA is built from the sources of ZEUS 3.21 now; the devices of the P8000 (src/wega/uts) are as before.
+
+##### New Features
+
+- **kernel**: a process can have 40 files open (WEGA 3.1: 20).
+- **kernel**: the system calls 65 and 66, `sread` and `swrite`: two processes copy from one file to another in turns, for fast copies to a tape.
+- **kernel**: the computing time is shared between the process groups, which means between the terminals: a user who starts many programs no longer takes the time of the others. `nice` works mostly among the
+  programs of one terminal.
+- **kernel**: 100 timers of drivers can run at the same time (WEGA 3.1: 20).
+- **kernel debugger**: `m p` and `m s` read and write an I/O address and a special I/O address.
+- **kernel**: the system call 64, `ulimit`: a program can ask for its limit of the file size, set it (the kernel keeps the value, it does not refuse a longer file), and ask for the highest break. WEGA 3.1 had no such call.
+- **kernel**: the system call 67, `syscon` of libc: gives the size of the kernel, the memory for programs and the number of terminals. Bit 0 of the field `c_spare1` says that the clock module is there, bit 1 the
+  card of the second CPU. The fields for switches of the CPU board, FPP, cache and ECC memory are 0 (not on the P8000).
+
+##### Changed Behaviour
+
+- **kernel**: when a panic stops the system, the texts are those of ZEUS: "Kernel segmentation violation" (WEGA 3.1: "Kernel seg. violation"), "EPU instruction" ("EPU inst."), "Privileged instruction" ("Privileged
+  inst."), "Kernel system call" ("Kernel syscall"), "Nonvectored interrupt" ("NVI"), "Unexpected interrupt" ("Unexpected VI"). The WEGA-Systemhandbuch, 6.2, names the old ones.
+- **kernel**: the NMI key also tells whether a program or the kernel was interrupted.
+- **kernel**: the line with the system name at the start has no space behind `System:`.
+- **kernel**: a segmented program with code in a segment above 63 is not started: error 38 (WEGA 3.1 started it).
+- **kernel**: the floating point registers of a new program hold 0 (WEGA 3.1: 1.0).
+- **kernel**: when memory is short, the program is swapped out whose place gives the largest free block.
+- **kernel**: the data of a process and of an open file have more fields. A program of your own that reads them from the memory of the kernel must be compiled again; ps, pstat, killall and adb are.
+- **kernel**: a driver of your own gets the minor number of the device in its read and write routines (WEGA 3.1: major and minor number), and must be compiled again.
+
+##### Fixed Bugs
+
+- **kernel**: the accounting (`acctcom`) shows how long a command ran; in WEGA 3.1 it was always less than one second ([#727]).
+- **kernel**: idle time and the time of the kernel are no longer exchanged in the figures of `timex` ("cpu idle", "cpu sys") ([#739]).
+- **kernel**: a segmented program with several data segments gets all the memory it needs ([#730]).
+- **kernel**: a signal can no longer stop the system with "proc on q" ([#729]).
+- **kernel**: a full table of timers stops the system with a message; WEGA 3.1 could write behind it ([#738]).
+- **kernel**: a program whose stack grows by an access through a data segment goes on at the right place ([#737]).
+- **kernel**: in a program of the old format with 64 segments, the last one is no longer taken for the stack.
+- **kernel debugger**: `m m` writes the word as it was typed; WEGA 3.1 wrote its high byte twice ([#732]).
+
+##### Known Limitations
+
+- **include** `sys/param.h`, `sys/user.h`: a program that includes them without `sys/state.h` can stop the C compiler with "state undefined" ([#754]); with `#include <sys/state.h>` in front of `sys/user.h` it compiles.
+
+### zeus: src/zeus, the sources only ZEUS has
+
+All programs here are new. tar, dump, restor and sysgen of WEGA are programs of their own and stay in WEGA as they were in 3.1.
+
+#### zeus/cmd
+
+##### New Features
+
+- **crash** (new): looks at the tables of the running system or of a crash dump (`crash dump namelist`): processes, open files, i-nodes, buffers, terminals, mounted file systems, record locks, the stack and
+  the registers of a process, any address in many formats. `?` lists the commands.
+- **dump** (new): saves file systems to tape (`/dev/dumpdev`, else `/dev/rct0`; reels of 1/2 inch and cartridges are told apart). Keys: `b` blocks of a record (20), `n` and `h` a name and a comment
+  for the label of the tape, `a` ends when one tape is not enough, `w` waits until the tape is rewound. At the end of a tape it goes on with the next one or with another device.
+- **dumpdir** (new): only says that `/etc/restor -l` does its work.
+- **frec** (new): takes single files, by their i-numbers, from a tape written by `volcopy`, without copying the whole file system back. `-f` reads the list of the files from a file, `-p` names the
+  directory they go to, `-l` takes the listing of `ff` that `volcopy -i` has noted in the label of the tape.
+- **icpcntrl** (new, `/etc`): starts (`-start`) and stops (`-stop`) protocols on ports of an intelligent serial processor ICP 8/02; with the number alone it shows what runs on each port.
+- **icpload** (new, `/etc`): loads an intelligent serial processor ICP 8/02: `-k` its kernel, `-c 0,2-5:type` the use of its ports, then the protocols; with the number
+  alone it shows what is loaded.
+- **makenewfs**, **mkmt**, **package**, **reservrc**, **taperrc** (new, `/etc`): scripts for the administrator of a System 8000: makenewfs sets up `/z` and `/tmp` on a new disk
+  (it destroys what is on them), mkmt makes the devices of the 9-track tapes, package installs an optional package from the release tape, reservrc (taperrc is the same) prepares
+  the reservation of the tape drives.
+- **mktape** (new, `/etc`): makes the devices of the cartridge tape units (`mktape 0 1`; without a number unit 0): `ct`, `rct`, `nct` and `nrct`, for all tracks and for each of the four.
+- **model** (new, `/etc`): prints the model of the System 8000 (11, 11P, 21, 21P, 22, 31, 31P, 32), found by the switches of the CPU board and the type of the disk drive.
+- **reserv**, **taper** (new, one program): reserves a tape drive for a user: its devices belong to him until he frees it (`-f`) or has not used it for 5 minutes (`i N`: N minutes);
+  `-q` tells who has it, `-r` waits in a queue. The administrator turns it on with `/etc/reservrc -i`.
+- **restor** (new): reads the tapes of dump. Keys: `l` lists the names of the files of a dump (with `v` like `ls -l`), `w` asks before each file, `d` takes one of several dumps of a tape. `x` makes the files
+  under their names, with the directories, owners and modes; `t` prints the label too.
+- **tar** (new): archives on streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
+  `q` stops when the named files are found; names that are not in the archive are reported, with exit status 8.
+- **samkfs**, **sarestor**, **sawbz** (new, on the installation tape only): the programs that set up an empty disk of a System 8000 from the tape, without a running system: sawbz writes the layout of the
+  disk to its block 0, samkfs makes the file systems, sarestor fills the root and `/usr` from the tape.
+- **sysgen** (new): asks for the drives, tapes, printers and ICP protocols and for own drivers, then links the kernel;
+  `-d TYPE` (11, 11P, 21, 21P, 22, 31, 31P, 32) takes the usual set without a question, `-f NAME` names the kernel.
+- **voldump** (new, `/usr/pub`): script that saves the file systems `/z` and `/usr`, or one that is named, to tape with `volcopy`.
+- **volcopy** (new): copies a file system between disk and tape, with labels: name of the file system, name of the volume, number of the reel are checked against those of the source and the target, and
+  each copy is recorded in `/etc/log/filesave.log`. `-feet`, `-bpi`, `-reel`, `-buf`, `-a` as in the manual; `-l` makes the label of a new tape without a question. Streaming tapes (`/dev/f...`) are written by two processes.
+- **wbz** (new, `/etc`): asks for the layout of a disk drive and writes it to its block 0: where root, swap, pipes and the bootstrapper lie, and the virtual disks with offset, size and name.
+
+#### zeus/uts
+
+##### New Features
+
+- **boot** (`/usr/boot`, `/usr/stand/boot`): the boot program of ZEUS 3.21. An empty line starts `zeus` from the disk that the switches of the CPU board name (SMD, MD or ZD) and that its block 0 (`wbz`)
+  describes; it loads the microcode of a floating point board (`fpp.u.code`) and tries the board. `NAME|FILE` names the program and another microcode. It reads from cartridge and magnetic tapes too (`ct`, `mt`).
+
+### wega: src/wega, the sources only WEGA has
+
+#### wega/cmd
+
+##### Fixed Bugs
+
+- **sa.mkfs**: the count of free blocks of a new file system is right ([#757]): the first start after an installation no longer stops with "BOOT WEGA (NO SYNC!)" and need not be repeated.
+
+#### wega/man
+
+##### New Features
+
+- German manual pages for the programs that are new in WEGA (clear, last, leave, learn, which, uustat, uuto, the games in section 6, ff, killall ...) and for some that never had one
+  (echo, time, greek, dial, checklist, hier ...); `whatis` and `apropos` find them. 300 and 450 are shown with `man '~300'` and `man '~450'`.
+
+##### Changed Behaviour
+
+- The German pages of the programs that changed (uucp, cc, ed, cpio, df, xq, crypt(3) ...) describe them as they are now.
+
+#### wega/uts
+
+##### New Features
+
+- **kernel**: tells the programs that the zone has summer time (`DSTFLAG` 1), so the time is right in summer also when TZ is not set; WEGA 3.1 needed TZ=MEZ-1MES for it.
+
+##### Changed Behaviour
+
+- **kernel**: names itself Release 3.21, Version SYS III at the start and in `uname` (WEGA 3.1: Release 3.2, Version 3.1 4/5).
+
+## WEGA 3.1 (2026-12-22)
+
+WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
+
+[#4]: https://github.com/OlliL/ZEUS-WEGA/issues/4
+[#24]: https://github.com/OlliL/ZEUS-WEGA/issues/24
+[#25]: https://github.com/OlliL/ZEUS-WEGA/issues/25
+[#26]: https://github.com/OlliL/ZEUS-WEGA/issues/26
+[#32]: https://github.com/OlliL/ZEUS-WEGA/issues/32
+[#43]: https://github.com/OlliL/ZEUS-WEGA/issues/43
+[#64]: https://github.com/OlliL/ZEUS-WEGA/issues/64
+[#65]: https://github.com/OlliL/ZEUS-WEGA/issues/65
+[#78]: https://github.com/OlliL/ZEUS-WEGA/issues/78
+[#153]: https://github.com/OlliL/ZEUS-WEGA/issues/153
+[#178]: https://github.com/OlliL/ZEUS-WEGA/issues/178
+[#189]: https://github.com/OlliL/ZEUS-WEGA/issues/189
+[#190]: https://github.com/OlliL/ZEUS-WEGA/issues/190
+[#203]: https://github.com/OlliL/ZEUS-WEGA/issues/203
+[#223]: https://github.com/OlliL/ZEUS-WEGA/issues/223
+[#244]: https://github.com/OlliL/ZEUS-WEGA/issues/244
+[#284]: https://github.com/OlliL/ZEUS-WEGA/issues/284
+[#285]: https://github.com/OlliL/ZEUS-WEGA/issues/285
+[#305]: https://github.com/OlliL/ZEUS-WEGA/issues/305
+[#324]: https://github.com/OlliL/ZEUS-WEGA/issues/324
+[#326]: https://github.com/OlliL/ZEUS-WEGA/issues/326
+[#353]: https://github.com/OlliL/ZEUS-WEGA/issues/353
+[#355]: https://github.com/OlliL/ZEUS-WEGA/issues/355
+[#398]: https://github.com/OlliL/ZEUS-WEGA/issues/398
+[#403]: https://github.com/OlliL/ZEUS-WEGA/issues/403
+[#439]: https://github.com/OlliL/ZEUS-WEGA/issues/439
+[#446]: https://github.com/OlliL/ZEUS-WEGA/issues/446
+[#449]: https://github.com/OlliL/ZEUS-WEGA/issues/449
+[#513]: https://github.com/OlliL/ZEUS-WEGA/issues/513
+[#554]: https://github.com/OlliL/ZEUS-WEGA/issues/554
+[#560]: https://github.com/OlliL/ZEUS-WEGA/issues/560
+[#562]: https://github.com/OlliL/ZEUS-WEGA/issues/562
+[#563]: https://github.com/OlliL/ZEUS-WEGA/issues/563
+[#564]: https://github.com/OlliL/ZEUS-WEGA/issues/564
+[#586]: https://github.com/OlliL/ZEUS-WEGA/issues/586
+[#596]: https://github.com/OlliL/ZEUS-WEGA/issues/596
+[#601]: https://github.com/OlliL/ZEUS-WEGA/issues/601
+[#602]: https://github.com/OlliL/ZEUS-WEGA/issues/602
+[#603]: https://github.com/OlliL/ZEUS-WEGA/issues/603
+[#613]: https://github.com/OlliL/ZEUS-WEGA/issues/613
+[#617]: https://github.com/OlliL/ZEUS-WEGA/issues/617
+[#621]: https://github.com/OlliL/ZEUS-WEGA/issues/621
+[#627]: https://github.com/OlliL/ZEUS-WEGA/issues/627
+[#632]: https://github.com/OlliL/ZEUS-WEGA/issues/632
+[#640]: https://github.com/OlliL/ZEUS-WEGA/issues/640
+[#678]: https://github.com/OlliL/ZEUS-WEGA/issues/678
+[#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
+[#682]: https://github.com/OlliL/ZEUS-WEGA/issues/682
+[#727]: https://github.com/OlliL/ZEUS-WEGA/issues/727
+[#729]: https://github.com/OlliL/ZEUS-WEGA/issues/729
+[#730]: https://github.com/OlliL/ZEUS-WEGA/issues/730
+[#732]: https://github.com/OlliL/ZEUS-WEGA/issues/732
+[#737]: https://github.com/OlliL/ZEUS-WEGA/issues/737
+[#738]: https://github.com/OlliL/ZEUS-WEGA/issues/738
+[#739]: https://github.com/OlliL/ZEUS-WEGA/issues/739
+[#747]: https://github.com/OlliL/ZEUS-WEGA/issues/747
+[#754]: https://github.com/OlliL/ZEUS-WEGA/issues/754
+[#755]: https://github.com/OlliL/ZEUS-WEGA/issues/755
+[#757]: https://github.com/OlliL/ZEUS-WEGA/issues/757

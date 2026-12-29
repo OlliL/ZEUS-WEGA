@@ -11,7 +11,9 @@ NAME = 'objdu'
 ORIG = 'usr/bin/objdu'
 PROG = 'objdu'
 CANDIDATES = {'wega': 'src/common/cmd/objdu'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
+INPUT_FILES = ['bin/sync', 'bin/ld', 'bin/sld', 'bin/fsc']	# what the cases work on: the original's on both sides
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/objdu: the candidate lies there in the layer
 

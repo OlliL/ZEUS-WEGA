@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]t1.c\t2.4 11/18/83 14:45:07 - 87wega3.2";
+static char sccsid[] = "@[$]t1.c\t2.4 11/18/83 14:45:07 - Zilog Inc";
  /* t1.c: main control and input switching */
 
 char notusedVERS[] = "@(#)tbl.src	1.4";

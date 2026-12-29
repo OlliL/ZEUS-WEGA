@@ -2,7 +2,7 @@
  * wrtil2.c - gopt: the quads are made into trees again and written as the intermediate language. Written from /lib/gopt (no source
  * known); names guessed, the callees of other modules by the address (fnXXXX).
  */
-static char sccsid[] __attribute__((unused)) = "@[$]wrtil2.c\t1.7  03/04/83 16:06:00 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]wrtil2.c\t1.7  03/04/83 16:06:00 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 static int treeeq(NODE *p, NODE *q);
 static void wrtree(NODE *p);

@@ -1,5 +1,5 @@
 /* Copyright (c) 1979 Regents of the University of California */
-static char sccsid[] = "@[$]exrecover.c\t1.1  10/29/82 14:45:46 - 87wega3.2";
+static char sccsid[] = "@[$]exrecover.c\t1.1  10/29/82 14:45:46 - Zilog Inc";
 #include "ex.h"
 #include "ex_temp.h"
 #include "ex_tty.h"

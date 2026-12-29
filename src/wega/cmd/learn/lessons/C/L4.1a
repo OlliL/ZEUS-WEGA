@@ -1,0 +1,50 @@
+#print
+
+
+
+
+Lektion 4.1a (- entsprechend Kap. 1.4)
+Muss das '#' von einem '#define'-Befehl wirklich und unwiderruflich 
+unbedingt in die Spalte 1 geschrieben werden???????
+Ueberlegen Sie noch einmal ganz genau!!!!!!!
+Antworten Sie dann mit 'yes' oder 'no'!
+Wenn Sie die richtige Antwort herausgefunden haben,
+so haben Sie sich die folgende Ueberraschung redlich verdient!
+#copyin
+#user
+#uncopyin
+#match yes
+#fail
+Hahahahaha, Sie sind doch reingefallen!
+#succeed
+                           s
+         s        s        s          s               s
+s         s        s       s         s               s
+  s         s       s      s        s             s
+     s       s        s    s       s            s
+       s       s        s        s                                  s
+          s      s         ss  s          s                    s
+ss             s        ssssssss                         s   
+   s s s            ssssssssssssssss                s                         
+          s s   ssssssssssssssssssssssss        s
+              ssssssssssssssssssssssssssss   s                        s  s   s
+ s s s s s s ssssssssssssssssssssssssssssss                  s  s     
+            ssssssssssssssssssssssssssssssss s s   s   s        
+-------------------------------------------------------------------------------
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+/\/\/\/\/            /\/\/\/        /\/\/\/\/\                    /\/\/\/\/\/\
+     /\/\/\/\          /\/\/\/\             /\/\/\/\/\/\/\/\    
+    /\/\/\/\/\/\     /\/\/\/\/\/\/\/\               /\/\/\/\/\/\     /\/\
+ /\/\     /\/\/\/\      /\/\/\      /\/\/\/\/\           /\/\/\/\
+     /\/\        /\/\/\/\/\/      /\/\/\       /\/\/\/\/\/\         /\/\/\/\/\/
+-------------------------------------------------------------------------------
+Hurra, die Sonne ist soeben hinter dem Meer aufgegangen!
+Sieht sie nicht toll aus?  Sooo schoen rot und orangsch!  Wollen Sie nicht
+gleich einmal ein kleines Morgenbad nehmen??
+Sie koennen sich gleich dort hinten hinter dem zweiten Duenenhuegel umziehen.
+Na, sie brauchen sich nicht zu genieren, dort sieht sie wirklich niemand!!
+
+#log
+#next
+5.1b 10

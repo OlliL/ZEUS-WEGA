@@ -4,7 +4,7 @@
 #define DEFGLOBALS
 #include "z2.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]z20.c\t1.3  12/21/82 17:53:10 Copr.1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)z20.c\t1.2  8/27/84 - Zilog Inc";
 
 /* condition code -> opposite condition code */
 char revbr[] = { JNE, JEQ, JGT, JLT, JGE, JLE, JHIS, JLOS, JHI, JLO, JFNE, JFEQ, JFGE, JFGT, JFLE, JFLT };

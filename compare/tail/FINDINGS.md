@@ -6,7 +6,7 @@ This file holds only the coverage of the corpus.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 280 of 356 instructions of the own code (79 %). The branches of main for a character device and a pipe that ends early; -f is in case follow.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 280 of 356 instructions of the own code (79 %). The branches of main for a character device and a pipe that ends early; -f is in case follow.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

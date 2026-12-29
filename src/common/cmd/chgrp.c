@@ -8,7 +8,7 @@
 #include <sys/stat.h>
 #include <grp.h>
 
-static char sccsid[] = "@[$]chgrp.c\t1.1  03/11/83 17:02:21 - 87wega3.2";
+static char sccsid[] = "@[$]chgrp.c\t1.1  03/11/83 17:02:21 - Zilog Inc";
 
 struct	group	*gr,*getgrnam();
 struct	stat	stbuf;

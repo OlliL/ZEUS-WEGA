@@ -1,7 +1,7 @@
 /* chkwhat: print the @[$] identification strings of files (WEGA, no System III source; reconstructed from /bin/chkwhat) */
 #include <stdio.h>
 
-static char sccsid[] = "@[$]chkwhat.c\t1.4  02/10/83 16:53:20 - 87wega3.2";
+static char sccsid[] = "@[$]chkwhat.c\t1.4  02/10/83 16:53:20 - Zilog Inc";
 
 char pattern[] = "@[$]";
 int wflag = 0;

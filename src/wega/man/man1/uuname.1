@@ -6,17 +6,24 @@
 uuname \- Ausgabe aller Systemnamen in einem UUCP-Netz
 .SH SYNTAX
 .B uuname
+[
+.B \-l
+]
 .SH BESCHREIBUNG
 .PP
 .B Uuname
 listet die Namen der entfernten Systeme in einem UUCP-Netz,
 die dem lokalen System bekannt sind, auf.
+Namen, die mit xxx beginnen, werden nicht ausgegeben.
+.SH OPTIONEN
+.TP 6
+.B \-l
+Ausgabe des Namens des lokalen Systems.
 .SH DATEIEN
-/usr/lib/uucp/USERFILE
+/usr/lib/uucp/L.sys
 .SH SIEHE AUCH
 uucp(1),
 uulog(1),
-uuname(1),
 uuclean(M),
 uucico(M),
 uux(1).

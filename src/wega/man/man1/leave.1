@@ -1,0 +1,42 @@
+.TH LEAVE 1 WEGA
+.ad
+.fi
+.SH NAME
+leave \- Erinnerung an einen Zeitpunkt
+.SH SYNTAX
+.B leave
+[ \fIhhmm\fR | \fB+\fImm\fR ]
+.SH BESCHREIBUNG
+.B Leave
+arbeitet wie ein Wecker, der eine Nachricht auf das Terminal ausgibt.
+Angegeben wird der Zeitpunkt, zu dem der Nutzer gehen moechte.
+Die Nachricht erscheint 5 Minuten und 1 Minute vorher, zum
+angegebenen Zeitpunkt und danach jede Minute.
+.PP
+Die Zeit wird in der Form
+.I hhmm
+angegeben,
+.I hh
+sind die Stunden (12- oder 24-Stunden-Zaehlung),
+.I mm
+die Minuten. Die Zeit wird in die 12-Stunden-Zaehlung umgerechnet und
+auf die naechsten 12 Stunden bezogen.
+Mit
+.BI + mm
+wird die Anzahl der Minuten von jetzt an angegeben.
+.PP
+Ohne Argument fragt
+.B leave
+"When do you have to leave?". Wird darauf nur Return eingegeben, endet
+das Programm, sonst gilt die Antwort als Zeitangabe.
+Diese Form eignet sich fuer die Dateien .login und .profile.
+.PP
+.B Leave
+laeuft im Hintergrund weiter. Es endet, wenn sich der Nutzer abmeldet
+oder wenn der Prozess mit "kill -9 \fIprocess-id\fR" beendet wird.
+Die Signale Interrupt, Quit und Terminate werden ignoriert.
+.SH SIEHE AUCH
+calendar(1), kill(1).
+.SH EINSCHRAENKUNGEN
+Die Abmeldung wird erst bemerkt, wenn die naechste Pruefung
+(spaetestens nach 100 Sekunden) erfolgt.

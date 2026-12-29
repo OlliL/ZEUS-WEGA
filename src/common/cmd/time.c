@@ -6,7 +6,7 @@
  * The names of the functions are guesses.
  */
 
-static char sccsid[] = "@[$]time.c\t2.1  01/22/83 01:33:50 - 87wega3.2";
+static char sccsid[] = "@[$]time.c\t2.1  01/22/83 01:33:50 - Zilog Inc";
 
 #include <stdio.h>
 #include <signal.h>
