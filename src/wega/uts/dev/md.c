@@ -50,7 +50,8 @@ extern unsigned mmut;
 extern struct vd_size md_sizes[];
 extern int last_int_serv;
 extern md_flag;
-
+extern struct iostat hpstat[];
+extern char hpbusy[];
 struct iobuf mdtab;
 struct buf *mdnext = (struct buf *)&mdtab;
 struct buf rmdbuf;
@@ -121,6 +122,7 @@ mdstart()
 	register struct vd_size *vp;
 	register rw;
 	register n;
+	register struct iostat *hp;
 	static struct segd mdmmu = {0, 0xff, 0};
 
 	if ((bp = mdnext) == (struct buf *)&mdtab)
@@ -130,6 +132,11 @@ mdstart()
 	vp = &md_sizes[(unsigned char)bp->b_dev];
 	rw = bp->b_flags & B_READ;
 
+	/* one command, up to 8 blocks; its repetition moves no new ones */
+	hp = &hpstat[vp->vd_unit];
+	hp->io_ops++;
+	hpbusy[vp->vd_unit] = 1;
+
 	md_flag++;
 	if (bp->b_flags & B_PHYS) {
 		/* Programmierung MMU-Segment fuer Uebertragung */
@@ -137,12 +144,16 @@ mdstart()
 		loadsd(mmut, DISKSEG, &mdmmu);
 		n = min(bp->b_resid, MXSIZE);
 		mdcount = n;
+		if (mdtab.b_errcnt == 0)
+			hp->io_blks += (n + BSIZE-1) / BSIZE;
 		mdcmd(rw, vp->vd_unit, vp->vd_blkoff+bp->b_blkno, n);
 		if (rw == 0)
 			mdout(((int)bp->b_paddr)&0x00ff, DISKSEG <<8, n);
 	} else {
 		n = mdtest(bp, rw);
 		mdcount = n;
+		if (mdtab.b_errcnt == 0)
+			hp->io_blks += n;
 		mdcmd(rw, vp->vd_unit, vp->vd_blkoff+bp->b_blkno, n*BSIZE);
 		if (rw == 0)
 			while (n) {
@@ -172,6 +183,7 @@ register struct state *state;
 		return;
 	} 
 	bp = mdnext;
+	hpbusy[md_sizes[(unsigned char)bp->b_dev].vd_unit] = 0;
 
 	if (n = mdint2()) { /* Fehler */
 		if (mdtab.b_errcnt == 0)

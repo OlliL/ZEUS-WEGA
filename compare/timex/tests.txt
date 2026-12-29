@@ -16,6 +16,8 @@ step: timex /bin/echo hi
 expect: output contains 'hi'
 expect: output contains 'real'
 expect: output contains 'disk3 I/O'
+expect: output contains 'disk0 blocks'
+expect: output contains 'disk3 busy'
 expect: output contains 'chars written'
 expect: exit 0
 

@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `d1a5fab48`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `af6f4ff7e`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -239,6 +239,7 @@ Against the 3.21 update.
 - **strip**: takes any number of files, before it was at most 16 ([#70](https://github.com/OlliL/ZEUS-WEGA/issues/70)); without an option it never takes the header off ([#73](https://github.com/OlliL/ZEUS-WEGA/issues/73)). 8 bit objects are stripped as a.out(5) describes it: the pad bytes go, the code stays ([#390](https://github.com/OlliL/ZEUS-WEGA/issues/390)). A damaged file is left
   as it is, and the exit status is that of the worst file.
 - **su**: `su -` without TERM in the environment leaves TERM empty ([#546](https://github.com/OlliL/ZEUS-WEGA/issues/546)).
+- **timex**: `disk0 I/O` to `disk3 I/O` show the commands given to each disk; before, they were always 0. New lines show the blocks transferred (`disk0 blocks`) and the share of the time the disk was at work (`disk0 busy`), raw devices and swapping included ([#393](https://github.com/OlliL/ZEUS-WEGA/issues/393)).
 - (ZEUS only) **troff**: `-cm` works, also through `mmt` ([#682](https://github.com/OlliL/ZEUS-WEGA/issues/682)).
 - **uimage**: an address behind repeated longs is relocated at its place ([#830](https://github.com/OlliL/ZEUS-WEGA/issues/830)). A linkage section in a segmented module is addressed rightly ([#568](https://github.com/OlliL/ZEUS-WEGA/issues/568)). The symbol `_stkseg` holds no leftover byte, a long module name is printed without garbage, and messages end with one empty line less ([#455](https://github.com/OlliL/ZEUS-WEGA/issues/455)); "no input file specified" names the program ([#388](https://github.com/OlliL/ZEUS-WEGA/issues/388)). Nothing changes in use: [#576](https://github.com/OlliL/ZEUS-WEGA/issues/576).
 - **upkeep**: `-m` with `correct` no longer damages entries or sets the mode of the directory to 0 when the program is compiled anew on the system ([#541](https://github.com/OlliL/ZEUS-WEGA/issues/541)).
