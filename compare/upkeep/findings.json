@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "while (flags) switch (flags): two flags given as two arguments (-l -d) match no case and loop for ever (a bug of the original)."
+   "note": "while (flags) switch (flags): two flags given as two arguments (-l -d) match no case and loop for ever (a bug of the original). Mended in 3.3."
   },
   "list": {
    "file": "upkeep.c",
@@ -45,7 +45,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "close(fd) of a register variable never set (a bug: closes what the caller left in r14); qsort gets (last - ep) / sizeof(struct entry), the pointer difference divided twice: only a part of the entries is sorted."
+   "note": "close(fd) of a register variable never set (a bug: closes what the caller left in r14); qsort gets (last - ep) / sizeof(struct entry), the pointer difference divided twice: only a part of the entries is sorted. Mended in 3.3."
   },
   "init": {
    "file": "upkeep.c",
@@ -112,7 +112,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "`n = (int)st.st_size & 0377777L`: an odd form that gives the bytes (the int of the size, sign extended, the high word masked with 1); what was written is not known. The file is never closed.",
+   "note": "`n = (int)st.st_size & 0377777L`: an odd form that gives the bytes (the int of the size, sign extended, the high word masked with 1); what was written is not known. The file is never closed. Mended in 3.3.",
    "symptoms": [
     "S-ODD-FORM"
    ]

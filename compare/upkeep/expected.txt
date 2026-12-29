@@ -53,6 +53,31 @@ file 644 d/.contents
  000040  0000 01ed 0000 0000 7300 0000 0000 0000  ........s.......
  000050  0000 0000 0000 0000                      ........
 file 644 d/a empty
+== flags-two
+host 0: exit=0
+step 1 upkeep: exit=0
+step 2 upkeep: exit=0
+ 
+ name .contents
+ 	mode:  600	uid:   0	gid:   0
+ 
+ name a
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name b
+ 	mode:  644	uid:   0	gid:   0
+step 3 upkeep: exit=1
+ -- stderr
+ Unknown flag '-xl'
+d 755 d
+file 600 d/.contents
+ 000000  01a4 0000 0000 6100 0000 0000 0000 0000  ......a.........
+ 000010  0000 0000 0000 01a4 0000 0000 6200 0000  ............b...
+ 000020  0000 0000 0000 0000 0000 0000 0180 0000  ................
+ 000030  0000 2e63 6f6e 7465 6e74 7300 0000 0000  ...contents.....
+ 000040  0000                                     ..
+file 644 d/a empty
+file 644 d/b empty
 == init-list
 host 0: exit=0
 step 1 upkeep: exit=0
@@ -114,14 +139,14 @@ step 2 upkeep: exit=0
  enter file name:  Exit
 step 3 upkeep: exit=0
  
- name in
- 	mode:  644	uid:   0	gid:   0
- 
  name .contents
  	mode:  644	uid:   0	gid:   0
  
  name a
  	mode:  600	uid:   0	gid:   0
+ 
+ name in
+ 	mode:  644	uid:   0	gid:   0
 host 4: exit=0
  -rw-------
 file 644 .contents
@@ -177,13 +202,13 @@ step 3 upkeep: exit=0
  
 step 4 upkeep: exit=0
  
- name in
- 	mode:  644	uid:   0	gid:   0
- 
  name .contents
  	mode:  644	uid:   0	gid:   0
  
  name b
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name in
  	mode:  644	uid:   0	gid:   0
  
  name new
@@ -198,12 +223,30 @@ file 644 .contents
 file 644 b empty
 file 644 in as given
 file 644 new empty
+== modify-gid-fails
+host 0: exit=0
+step 1 upkeep: exit=0
+host 2: exit=0
+step 3 upkeep: exit=0
+ 
+ enter file name:  add, change, delete or correct ?  a: cannot stat
+ enter field(mode, uid, gid or done):  enter gid:  a: cannot chown
+ a: cannot stat
+ enter field(mode, uid, gid or done):  
+ enter file name:  Exit
+file 644 .contents
+ 000000  01a4 0000 0000 696e 0000 0000 0000 0000  ......in........
+ 000010  0000 0000 0000 01a4 0000 0000 2e63 6f6e  .............con
+ 000020  7465 6e74 7300 0000 0000 0000 01a4 0000  tents...........
+ 000030  0000 6100 0000 0000 0000 0000 0000 0000  ..a.............
+ 000040  0000                                     ..
+file 644 in as given
 == modify-relative
 host 0: exit=0
 step 1 upkeep: exit=0
-step 2 upkeep: exit=1
- -- stderr
- d/.contents: does not exist
+step 2 upkeep: exit=0
+ 
+ enter file name:  Exit
 d 755 d
 file 644 d/.contents
  000000  01a4 0000 0000 2e63 6f6e 7465 6e74 7300  .......contents.
@@ -266,6 +309,28 @@ file 644 d/.contents
  000000  01a4 0000 0000 2e63 6f6e 7465 6e74 7300  .......contents.
  000010  0000 0000 0000                           ......
 file 644 d/new1 empty
+== slow-no-answer
+host 0: exit=0
+step 1 upkeep: exit=0
+host 2: exit=0
+step 3 upkeep: exit=0
+ new1:	should not be in directory
+ Update directory (yes or no) ?  new1:	[not updated]
+ 
+ new2:	should not be in directory
+ Update directory (yes or no) ?  
+ new2:	[not updated]
+ 
+host 4: exit=0
+ new1
+ new2
+d 755 d
+file 644 in as given
+file 644 d/.contents
+ 000000  01a4 0000 0000 2e63 6f6e 7465 6e74 7300  .......contents.
+ 000010  0000 0000 0000                           ......
+file 644 d/new1 empty
+file 644 d/new2 empty
 == two-dirs
 host 0: exit=0
 step 1 upkeep: exit=1
