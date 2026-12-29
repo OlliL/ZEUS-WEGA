@@ -508,7 +508,8 @@ casefp(){
 		prstr("\n");
 		done(-1);
 	}
-	if(lseek(k,(long)(sizeof(hd) + sizeof(int)),0) < 0)goto c1;
+	if(read(k,&hd,sizeof(hd)) != sizeof(hd))goto c1;
+	if(lseek(k,(long)(sizeof(hd) + hd.s_segt),0) < 0)goto c1;
 	if(read(k,fontab[i],256-32) != 256-32){
 	c1:
 		prstr("Cannot read ");

@@ -178,7 +178,7 @@ rdferr()
 	lline[elpos] = 0;
 	wwrite(lline);		/* output line */
 	for (i=0; i<lpos; i++)
-	    if (lline[i] == '\t') wwrite(2, "\t", 1);
+	    if (lline[i] == '\t') wwrite("\t");
 		else wwrite(" ");
 	wwrite("^ format error\n");
 	exit(1);
@@ -356,12 +356,14 @@ stat_dist()	/* hash travel distance statistics */
 wrnum(n)
 int n;
 {	int i;
+	char d[2];
 
 	if (n < 0)	{
 	    wwrite("-");
 	    i = -n;	}
 	  else i = n;
 	if (i / 10) wrnum(i / 10);
-	*((char *)&i) = (i % 10) + '0';
-	wwrite(&i);
+	d[0] = (i % 10) + '0';
+	d[1] = 0;
+	wwrite(d);
 }

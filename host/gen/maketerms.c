@@ -58,7 +58,7 @@ char *putstr(char *pt, int cnt);	/* it's down below */	/* host: a prototype */
 
 
 struct termtable tbuf;	/* terminal structure output buffer */
-char sbuf[SSIZE+1];	/* structure string output buffer */	/* host: one more: at the overflow the original writes its 0 behind (issue #575) */
+char sbuf[SSIZE];	/* structure string output buffer */
 int sbp;		/* string buffer pointer */
 FILE *file;		/* file descriptor */
 
@@ -131,7 +131,7 @@ void puttab(FILE *fc, struct termtable *tab)
 
 	for (i=0; i<(256-32); i++)	/* do the same for codetab */
 
-		tbuf.codetab[i] = putstr(tab->codetab[i],2);
+		tbuf.codetab[i] = putstr(tab->codetab[i],1);	/* the width, which may be 0, and the string */
 
 	tbuf.zzz = tab->zzz;	/* ??? */
 
@@ -172,7 +172,7 @@ char *putstr(char *pt, int cnt)
 
 	i = sbp;
 
-	for (k=cnt,p=pt;  ((sbp<SSIZE) && ((k-->0) || *p)); p++)
+	for (k=cnt,p=pt;  ((sbp<SSIZE-1) && ((k-->0) || *p)); p++)
 
 		sbuf[sbp++] = *p;	/* put string */
 
@@ -180,7 +180,7 @@ char *putstr(char *pt, int cnt)
 
 	if (sbp >= SSIZE)	{
 
-		fputs("? string area overflow\n",stderr);	/* host: stderr (the original passes 23 for the FILE, issue #575) */
+		fputs("? string area overflow\n",stderr);
 		exit(-1);	}
 
 	return ((char *)(intptr_t)i);	/* host: the offset in a pointer (intptr_t) */

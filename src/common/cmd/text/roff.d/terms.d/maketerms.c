@@ -135,7 +135,7 @@ struct termtable *tab;
 
 	for (i=0; i<(256-32); i++)	/* do the same for codetab */
 
-		tbuf.codetab[i] = putstr(tab->codetab[i],2);
+		tbuf.codetab[i] = putstr(tab->codetab[i],1);	/* the width, which may be 0, and the string */
 
 	tbuf.zzz = tab->zzz;	/* ??? */
 
@@ -166,7 +166,7 @@ int cnt;
 
 	i = sbp;
 
-	for (k=cnt,p=pt;  ((sbp<SSIZE) && ((k-->0) || *p)); p++)
+	for (k=cnt,p=pt;  ((sbp<SSIZE-1) && ((k-->0) || *p)); p++)
 
 		sbuf[sbp++] = *p;	/* put string */
 
@@ -174,7 +174,7 @@ int cnt;
 
 	if (sbp >= SSIZE)	{
 
-		fputs("? string area overflow\n",23);
+		fputs("? string area overflow\n",stderr);
 		exit(-1);	}
 
 	return ((char *)i);

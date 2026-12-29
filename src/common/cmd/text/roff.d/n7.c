@@ -572,7 +572,9 @@ m1:
 		ne = adsp = adrem = 0;
 	}
 }
-getword(x)
+int inword = 0;		/* getword is at a word */
+
+getword(x)
 int x;
 {
 	register i, j, swp;
@@ -583,6 +585,7 @@ int x;
 		*pendw = 0;
 		goto rtn;
 	}
+	inword++;
 	if(wordp = pendw)goto g1;
 	hyp = hyptr;
 	wordp = word;
@@ -615,6 +618,7 @@ int x;
 g0:
 	if(j == CONT){
 		pendw = wordp;
+		inword = 0;
 		nflush = 0;
 		flushi();
 		return(1);
@@ -646,6 +650,7 @@ g1:
 	}
 	*wordp = 0;
 rtn:
+	inword = 0;
 	wdstart = 0;
 	wordp = word;
 	pendw = 0;
@@ -657,7 +662,7 @@ rtn:
 int c, w;
 {
 
-	if(wordp >= &word[WDSIZE - 1]){
+	if(wordp >= &word[WDSIZE - 2]){
 		if(over++) return;
 		prstrfl("Word overflow.\n");
 		c = 0343;

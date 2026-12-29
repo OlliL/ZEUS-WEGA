@@ -37,6 +37,27 @@ step 0 nroffv7: exit=0
  
  
 file 644 t.in as given
+== endless-names (wega)
+step 0 nroffv7: exit=64
+ before
+ 
+\ 64 lines more, as the 1 above over and over
+ ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABA-
+ 
+ BABABABABABABABABABABABABA-
+ 
+\ 62 lines more, as the 1 above over and over
+ -- stderr
+ Word overflow.
+ Core limit reached.
+step 1 nroffv7: exit=64
+ before
+ 
+\ 64 lines more, as the 1 above over and over
+ -- stderr
+ Core limit reached.
+file 644 m as given
+file 644 s as given
 == env (wega)
 step 0 nroffv7: exit=0
       In  environment  one  the
@@ -246,11 +267,19 @@ step 0 nroffv7: exit=0
 file 644 t.in as given
 == page-list-long (wega)
 step 0 nroffv7: exit=253
-the case directory has the mode 0
 file 644 t.in as given
+== pipe-no-program (wega)
+step 0 nroffv7: exit=0
+ text
+ 
+\ 64 lines more, as the 1 above over and over
+ -- stderr
+ Cannot exec: /bin/nosuch
+file 644 t as given
 == pm-loop (wega)
-step 0 nroffv7: exit=-999
- timeout
+step 0 nroffv7: exit=0
+ -- stderr
+ XX 1
 file 644 t.in as given
 == tabs (wega)
 step 0 nroffv7: exit=0
@@ -801,18 +830,16 @@ file 644 inc.in as given
 file 644 t.in as given
 == x-limits (wega)
 step 0 nroffv7: exit=0
- wordwordwordwordwordwordwordwordwordwordwordwordwordwordwordword-
- wordwordwordwordwordwordwordwordwordwordwordwordwordwordwordword-
- wordwordwordwordwordwordwordwordwordword<=
- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<=
+ wordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwor<=
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<=
 ~\{long line *67}long lin
- yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy<=
+ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy<=
  
 \ 7 lines more, as the 1 above over and over
  zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 \ 8 lines more, as the 1 above over and over
  
-\ 42 lines more, as the 1 above over and over
+\ 44 lines more, as the 1 above over and over
  -- stderr
  Word overflow.
  Word overflow.
@@ -1299,7 +1326,6 @@ step 16 nroffv7: exit=0
 \ 64 lines more, as the 1 above over and over
 \ 66 lines more, as the 66 above over and over
 step 17 nroffv7: exit=253
-the case directory has the mode 0
 step 18 nroffv7: exit=0
  0 0 x
  
