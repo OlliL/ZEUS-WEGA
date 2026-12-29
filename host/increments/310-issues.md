@@ -2,7 +2,7 @@
 
 ## Status
 
-in work since 2026-12-28: steps 1 to 7 done; step 8 mended, `checkall -b` and the corpora of the changed programs green (2026-12-29). Left: the decision on #871 and on a full run.
+in work since 2026-12-28: steps 1 to 7 done; step 8 mended, `checkall -b` and the corpora of the changed programs green (2026-12-29). #871 mended (a7c28555a). Left: the full run (released by the owner 2026-12-29), then the lists of the release and #871 closed.
 
 ## Goal
 
@@ -150,3 +150,5 @@ What counts for each issue is not only what a user notices: also odd forms in th
 - 2026-12-29: step 7: the 42 issues gone through with the owner, one by one in the groups A and C; the decisions are in the table and in the issues. New: #865 and #867 (318), #866 (step 8).
 - 2026-12-29: step 8: everything the table marks with it is mended (commits ee0fb2044 to b440d3d9d), with cases for #434, #457, #768, #831, #866, #869, #870. The passes of the host before and after the change: 8970 runs on 345 files, all the same; the corpora of cparse, scparse, codgen, scodgen, gopt as recorded.
   `checkall -b` green; the tape of ZEUS made and held against the tree. New: #871 (codgen, a missing symbol file), open. A change of `sh` reaches every script with a pipe: no corpus but those of sh, diffmk, sccsdiff and LOAD has run with it.
+- 2026-12-29: the open issues gone over: #758, #759, #834, #868 have `version:4.0`; #812, #818, #865, #867 are in 318; #247, #248, #262, #268 stay (owner); #585 stays open until the owner has a Mac (350); #871 is closed after the full run.
+  #822 (z8k-emu) is not in the changelog: a tool of the host (ISS-3, owner 2026-12-29).
