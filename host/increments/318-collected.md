@@ -15,6 +15,7 @@ The faults found in 310 that are too large to be mended on the way are taken up 
 ## The list
 
 0. [ ] **gopt: names for the operators, members instead of address arithmetic** (issue #865; owner 2026-12-29: before #818, whose cause is easier to find then). No other result: the corpora of the compiler stay as recorded.
+   With it: `tabavail` gives the true answer, the limit of 1000 temporaries looked at (issue #867; owner 2026-12-29).
 1. [ ] **gopt, `-O3`, `-O4`, `-O5`: wrong results in ordinary programs with nested loops** (issue #818). Measured 2026-12-28 with 40 random programs against gcc: without `-O`, `-O1` and `-O2` all right, `-O3` 0 of cc and 4 of scc, `-O4` 24 and
    25, `-O5` 1 and 1. The system is not built with these levels. Found so far: `propagate()` (reg2.c) leaves out the load of a register at the head of a loop. A pass over the edges between the blocks (load and save where the
    way in does not bring the variable) mends that cause; it is a comment of the issue, not in the tree: with it 4 to 9 of the 40 programs stop with "cannot recreate tree". `-O4` has causes of its own (loops).

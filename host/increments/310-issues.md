@@ -2,7 +2,7 @@
 
 ## Status
 
-in work since 2026-12-28: steps 1 to 6 done (2026-12-29, 6d1dfd139). Next: step 7, the 42 issues with the label `needs-decision`, one by one with the owner; the table "Step 7" below is the agenda.
+in work since 2026-12-28: steps 1 to 7 done (2026-12-29). Next: step 8, what the table in "Decisions" marks with "step 8".
 
 ## Goal
 
@@ -34,7 +34,7 @@ Order of the owner (2026-12-28): the compiler first, because a fix there can cha
    - [x] 6a, 6b, 6c, 6d, 6e, 6f (2026-12-29): the packages of the inventory, committed one by one; what waits has the label `needs-decision`
    - [x] 6g games, learn
    - [x] 6h the rest; the full checkall that was released: 9 corpora red, each by a change that was meant (od, regexp.h, getNAME), recorded again and green on that build (2026-12-29)
-7. [ ] The 42 issues with the label `needs-decision` gone through with the owner one by one ("Step 7" below): closed as they are, or mended in step 8.
+7. [x] The 42 issues with the label `needs-decision` gone through with the owner one by one ("Step 7" below): closed as they are, or mended in step 8.
 8. [ ] What step 7 decides to mend; then `checkall -b` (it also covers 6d1dfd139, the last change of the kernel, which is behind the full run) and the corpora concerned; a full run only when the owner releases it (CHECK-4, CHECK-14).
 
 For each fix: the case in the corpus that shows it (CORP-4), the host copy (CC-11), the changelog.
@@ -107,6 +107,7 @@ What counts for each issue is not only what a user notices: also odd forms in th
 | #339 | 2026-12-29 | mended with 923b8d19c; step 8: `mip/common`: the cases of `szty` that only give the 1 of its last line go, the comment of `tbytes` says that float and double are not for it; host copy; changelog, `version:3.3` |
 | #344 | 2026-12-29 | step 8: the text of the debug print becomes `// quads after aliasm`; host copy; changelog, `version:3.3`. New issue #865 for 318, before #818: bare operator numbers and address arithmetic in `gopt` |
 | #346 | 2026-12-29 | step 8: `x7142`, `xa0dc` and the old comment of `gdata.h` go, one case for the options -1 to -5 in `init2.c`; new issue #866, in step 8 too: a file that cannot be opened ends `gopt` with a message, not a memory fault, with a case; host copies; changelog, `version:3.3` |
+| #352 | 2026-12-29 | the 64 KB of a table stay, closed; step 8: a sentence in both pages cc(1): a very large function is compiled without optimization, with a message. New issue #867 for 318: `tabavail`, the limit of 1000 temporaries |
 
 - 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
   an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
@@ -143,3 +144,4 @@ What counts for each issue is not only what a user notices: also odd forms in th
   The second: nine corpora red, all by changes that were meant (#392, #376, #408), recorded again (ae3d0f0f2) and green on the same build.
 - 2026-12-29: #393 once more (owner's comment: counting costs too much): `clokint` looks once whether a disk is at work, no loop (6d1dfd139). Measured with `host/perf` of `zeus40` in MAME: its share in the test cpu 3.3 -> 1.8 % on WEGA, 2.3 -> 1.4 % on ZEUS.
   The corpora that read the kernel are as recorded. Not run: the drivers md and zd of ZEUS.
+- 2026-12-29: step 7: the 42 issues gone through with the owner, one by one in the groups A and C; the decisions are in the table and in the issues. New: #865 and #867 (318), #866 (step 8).
