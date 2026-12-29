@@ -43,7 +43,7 @@ Calculated and estimated, nothing measured. P8000 at 4 MHz, the planned card (16
 | TCP and IP, the copy to the program, changes of the process, system calls (estimate) | 10 ms | 10 ms |
 
 - **Checksum by the chip:** the driver lets the chip add up the packet in its own memory and hands on the result; for a packet to send it puts the sum in before it goes out. Only TCP and UDP; no change of the card, a few places in the part of BSD under `#ifdef`.
-  A fault on the way from the chip into memory is not seen then, so it must be possible to turn it off. First read the errata of the chip (revision B) for it.
+  A fault on the way from the chip into memory is not seen then, so it must be possible to turn it off. The errata of the chip (DS80000477B, 2019) name six faults, none in the checksum or in the DMA inside the chip that calculates it.
 - **DMA** brings 3 to 4 % for ftp with the disk, and only together with the checksum by the chip, as the CPU reads each byte otherwise. Patterns: the tape card of the P8000 (counters, a register for the segment), the WDC of the S8000 (Z80 DMA with a latch, bursts of 64 words; that way, without fly-by, saves only some 0.7 ms a packet).
 - **The disk** is about 60 % of the time: writing faster by a third saves some 7 ms a packet, more than twice as much as both together (446).
 
@@ -55,6 +55,12 @@ Calculated and estimated, nothing measured. P8000 at 4 MHz, the planned card (16
 4. [ ] The driver, `ifconfig`, `netstart`.
 5. [ ] The number of clusters (1514 bytes take one and about 5 mbufs).
 6. [ ] The real card.
+7. [ ] The checksum of TCP and UDP by the chip, only when the driver runs with our own checksum: that one also proves the way from the chip into memory.
+   - The chip does nothing by itself: the driver starts the calculation for each packet and reads the result.
+   - Receiving: the driver adds the addresses and the length from the head of IP, drops a wrong packet and counts it; `tcp_input` and `udp_input` do not calculate again. Sending: the driver puts the sum in before the packet goes out; `tcp_output` and `udp_output` leave it out when the packet goes over this interface.
+   - 2.11BSD has nothing for it, and its mbuf has no field for a mark at the packet (later BSDs have both). A flag of the interface may do; to be looked at then.
+   - A switch for each interface in `ifconfig`, as `rxcsum` and `txcsum` of the later BSDs.
+   - The CPU still calculates for SLIP, `lo0`, packets in fragments and the head of IP. Estimate: under 100 lines, most of them in the driver.
 
 ## Decisions
 
@@ -62,9 +68,10 @@ Calculated and estimated, nothing measured. P8000 at 4 MHz, the planned card (16
 - 2026-12-27 (owner): a card for the P8000 only, none for the S8000 for now. It is a project of its own in the repository P8000; from here come the requirements of the software.
 - 2026-12-27 (owner): not bound to the NE2000 any more, as its chips are hardly to be had or need BUS WAIT-; a driver of our own for the ENC624J600.
 - 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
+- 2026-12-29 (owner): no DMA for now. The checksum by the chip is wanted, as a step of its own after the driver (step 7).
 
 ## Not part of it
 
-Other cards.
+Other cards. DMA into the main memory.
 
 ## Log
