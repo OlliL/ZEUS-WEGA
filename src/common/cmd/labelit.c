@@ -51,7 +51,7 @@ main(argc, argv) char **argv; {
 	if(argc!=4 && argc!=2 && argc!=5 && argc!=6)
 		showusage();
 	if(argc==6)
-		strcpy(ffinode, argv[5]);
+		strncpy(ffinode, argv[5], sizeof ffinode - 1);
 	if(argc>=5) {
 		if(strcmp(argv[4], "-n")!=0)
 			showusage();
@@ -63,7 +63,7 @@ main(argc, argv) char **argv; {
 		label(argv);
 	}
 
-	if((fsi = open(argv[DEV],0)) < 1) {
+	if((fsi = open(argv[DEV],0)) < 0) {
 		fprintf(stderr, "labelit: cannot open device\n");
 		exit(2);
 	}
@@ -122,10 +122,10 @@ char **argv;
 	printf("NEW fsname = %.6s, NEW volname = %.6s, NEW ff inode = %.6s -- DEL if wrong!!\n",
 		argv[FSNAME], argv[VOLUME], ffinode);
 	sleep(10);
-	sprintf(super.fs.s_fname, "%.6s", argv[FSNAME]);
-	sprintf(super.fs.s_fpack, "%.6s", argv[VOLUME]);
-
-	close(fsi);
+	strncpy(super.fs.s_fname, argv[FSNAME], 6);
+	strncpy(super.fs.s_fpack, argv[VOLUME], 6);
+	if(fsi >= 0)
+		close(fsi);
 	fso = open(argv[DEV],1);
 	if(IFTAPE(argv[DEV])) {
 		strcpy(Tape_hdr.t_magic, "Volcopy");

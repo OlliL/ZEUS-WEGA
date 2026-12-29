@@ -29,8 +29,8 @@ static char Zid[] = "@[$]volcopy.c	1.9  08/22/84 13:06:39 - Zilog Inc";
 /* the bytes of the next transfer of fcopy: the whole buffer, or what is left in whole records */
 #define	PIECE(n)	(bufsiz/BLKSIZ < (n) ? bufsiz : ((n)/Nblocks)*Nblocks*BLKSIZ)
 
-/* the bytes of the last transfers of fcopy; the original takes the number of the blocks for the number of the bytes */
-#define	REST	Nblocks
+/* the bytes of the last transfers of fcopy */
+#define	REST	(Nblocks*BLKSIZ)
 
 struct Tphdr {
 	char	t_magic[8];
@@ -145,7 +145,7 @@ kilchld()
 	system(kilcmd);
 }
 char *tapeck();
-
+unsigned need();
 main(argc, argv) char **argv;
 {
 	int	fsi, fso;
@@ -153,12 +153,14 @@ main(argc, argv) char **argv;
 	long	tvec;
 	int	i, altflg = AFLG;
 	FILE	*fb, *popen();
-	char	vol[6], dev[12], c;
+	char	vol[21], dev[21], c;
+	long	from = 0;	/* the block a restart with -reel begins with */
+	int	n;
 	int	seg;
 
 	signal(SIGALRM, sigalrm);
 
-	while(argv[1][0] == '-') {
+	while(argc > 1 && argv[1][0] == '-') {
 		if(EQ(argv[1], "-bpi", 4))
 			if((c = argv[1][4]) >= '0' & c <= '9')
 				Bpi = getbpi(&argv[1][4]);
@@ -185,13 +187,13 @@ main(argc, argv) char **argv;
 			}
 		else if(EQ(argv[1],"-i",2)) {
 			if((c = argv[1][2]) >= '0' & c <= '9') {
-				strcpy(ff_inode, &argv[1][2]);
+				strncpy(ff_inode, &argv[1][2], sizeof ff_inode - 1);
 				iflag++;
 			}
 			else {
 				++argv;
 				--argc;
-				strcpy(ff_inode, &argv[1][0]);
+				strncpy(ff_inode, &argv[1][0], sizeof ff_inode - 1);
 				iflag++;
 			}
 		}
@@ -222,9 +224,9 @@ main(argc, argv) char **argv;
 		exit (9);
 	}
 
-	if((fsi = open(argv[DEV_FROM],0)) < 1)
+	if((fsi = open(argv[DEV_FROM],0)) < 0)
 		fprintf(stderr, "%s: ",argv[DEV_FROM]), err("cannot open");
-	if((fso = open(argv[DEV_TO],2)) < 1)
+	if((fso = open(argv[DEV_TO],2)) < 0)
 		fprintf(stderr, "%s: ",argv[DEV_TO]), err("cannot open");
 
 	if(fstat(fsi, &statb)<0 || (statb.st_mode&S_IFMT)!=S_IFCHR)
@@ -243,6 +245,11 @@ main(argc, argv) char **argv;
 
 	Nblocks = ((Totape||Fromtape)&&(Bpi!=6250))? 10:88;
 	if(Bpi == 6250) Nblocks = 50;
+	/* a reel holds whole transfers (frec counts on it); the label of a tape says how many blocks */
+	if(Fromtape && Tape_hdr.t_reelblks > 0)
+		Reelblks = (Tape_hdr.t_reelblks+Nblocks-1) / Nblocks * Nblocks;
+	else if(Totape && (Reelblks -= Reelblks % Nblocks) == 0)
+		Reelblks = Nblocks;
 	seg = (sgbrk(0L) >> 24) & 0xEFL;
 	Buf = ssgbrk(seg, BLKSIZ*Nblocks);
 	if(Buf == 0 && Nblocks == 88) {
@@ -256,7 +263,7 @@ main(argc, argv) char **argv;
 	Sptr = (struct filsys *)&Buf[BLKSIZ];
 	if(!Fromtape && !Totape) reel = 1;
 	if((reel == 1) || !Fromtape){
-		if(read(fsi, Buf, BLKSIZ*Nblocks) < BLKSIZ*Nblocks)
+		if((n = read(fsi, Buf, BLKSIZ*Nblocks)) == -1 || (unsigned)n < need())
 			err("read error on input");
 		strncpy(Superi.s_fname,  Sptr->s_fname,6);
 		strncpy(Superi.s_fpack,  Sptr->s_fpack,6);
@@ -268,7 +275,7 @@ main(argc, argv) char **argv;
 	}
 
 	if(!lflag) {
-		if(read(fso, Buf, BLKSIZ*Nblocks) < BLKSIZ*Nblocks){
+		if((n = read(fso, Buf, BLKSIZ*Nblocks)) == -1 || (unsigned)n < need()){
 			if(!lflag)
 				fprintf(stderr,"Read error on output\n");
 			if(!Totape | !altflg) ask();
@@ -303,7 +310,8 @@ main(argc, argv) char **argv;
 			/* output vol name was validated already */
 		strncpy(Tape_hdr.t_volume,argv[TO_VOL],6);
 		strncpy(Supero.s_fpack,argv[TO_VOL],6);
-		strncpy(vol,argv[TO_VOL],6);
+		strncpy(vol,argv[TO_VOL],sizeof vol - 1);
+		vol[sizeof vol - 1] = '\0';
 		strncpy(Supero.s_fname,argv[FILE_SYS],6);
 	}
 	if(Fromtape){
@@ -316,6 +324,7 @@ main(argc, argv) char **argv;
 			ask();
 		}
 		strncpy(vol,Tape_hdr.t_volume,6);
+		vol[6] = '\0';
 	}
 
 	if(!EQ(argv[FILE_SYS],Superi.s_fname, 6)) {
@@ -393,16 +402,18 @@ COPY:
 		if(iflag)
 			strcpy(Tape_hdr.t_inode, ff_inode);
 		write(fso, &Tape_hdr, sizeof Tape_hdr);
-		strcpy(vol,argv[TO_VOL]);
 	} else if(Fromtape) {
 		read(fsi, &Tape_hdr, sizeof Tape_hdr);
 	}
 	if(reel > 1) {
-		Fs = (reel -1) * Reelblks + Nblocks;
-		lseek(Totape ? fsi : fso,(unsigned)(Fs * BLKSIZ),0);
+		from = (reel-1) * Reelblks;
+		lseek(Totape ? fsi : fso, from * BLKSIZ, 0);
 		Sptr = Totape? &Superi: &Supero;
-		Fs = (Sptr->s_fsize * Fstype) - Fs;
+		Fs = (Sptr->s_fsize * Fstype) - from;
+		Block = reeloff = from;
 	}
+	saveFs = Fs;
+
 	rprt(vol);
 
 	signal(SIGINT, sigint);
@@ -422,11 +433,17 @@ COPY:
 				chgreel(Totape ? fso : fsi, dev,vol);
 	}
 	else
-		printf("Not tape dev!!!!\n");
-	printf("  END: %ld blocks.\n", Block);
+		copy(fsi,fso);
+	printf("  END: %ld blocks.\n", Block - from);
 
 	fslog(argv);
 	exit(0);
+}
+
+/* the bytes the first read has to give: a record of a tape, the super block of a disk */
+unsigned need()
+{
+	return(Totape || Fromtape ? BLKSIZ*Nblocks : 2*BLKSIZ);
 }
 
 err(s) char *s; {
@@ -451,7 +468,8 @@ int ct;
 ask() {
 	char ans[12];
 	printf("Type `y' to override:     ");
-	fgets(ans, 10, Devtty);
+	if(fgets(ans, 10, Devtty) == NULL)
+		exit(9);
 	if(EQ(ans,"y", 1))
 		return;
 	if(EQ(ans,"a",1))
@@ -463,9 +481,9 @@ char *s;
 {
 	char ans[12];
 	printf(s);
-	ans[0] = '\0';
-	fgets(ans, 10, Devtty);
 	for(;;){
+		if(fgets(ans, 10, Devtty) == NULL)	/* nobody answers any more */
+			return(0);
 		switch(ans[0]) {
 
 		case 'a':
@@ -481,7 +499,6 @@ char *s;
 			return(0);
 		default:
 			printf("\n(y or n)?");
-			fgets(ans, 10, Devtty);
 		}
 	}
 }
@@ -643,7 +660,7 @@ int fsi,fso;
 	int i, cnt, pos;
 	int p1[2], p2[2];
 	char buf[20];
-
+	unsigned u;
 	pid = -1;
 	if(bufflg && (Bpi >= 1600)) {
 		if( pipe(p1) | pipe(p2)) {
@@ -699,7 +716,8 @@ int fsi,fso;
 				printf("Read error: End of Tape\n");
 			else
 				printf("Read error %d block %ld...\n", sts, Block);
-			for(i=0; i != Nblocks * (BLKSIZ/2); ++i) Buf[i] = 0;
+			/* zeros for what is missing */
+			for(u = sts == -1 ? 0 : sts; u < BLKSIZ * Nblocks; ++u) Buf[u] = 0;
 			if(!Fromtape)
 				lseek(fsi,(long)((Block+Nblocks) * BLKSIZ), 0);
 		}
@@ -807,7 +825,7 @@ int fsi,fso;
 	struct filsys *sp;
 
 	if(pipe(p1) || pipe(p2) || pipe(p3) || pipe(p4) || pipe(p5)) {
-		printf(stderr, "Pipe open error\n");
+		fprintf(stderr, "Pipe open error\n");
 		exit(1);
 	}
 	tok = 1;
@@ -909,9 +927,12 @@ done:
 			ioctl(fsi, MTIOBLKF, 0);
 		while((Fs > 0) && (rblock < Reelblks)) {
 			Nblocks = Fs > Nblocks ? Nblocks : Fs;
-			if((rcnt = read(fsi, buf, REST)) != REST)
+			if((rcnt = read(fsi, buf, REST)) != REST) {
 				perror("Read Error");
-			if((wcnt = write(fso, buf, rcnt)) != rcnt)
+				for(size = rcnt == -1 ? 0 : rcnt; size < REST; ++size)
+					buf[size] = 0;
+			}
+			if((wcnt = write(fso, buf, REST)) != REST)
 				perror("Write Error");
 			Fs -= Nblocks;
 			Block += Nblocks;
@@ -950,24 +971,21 @@ again:
 		printf("\n ERR %d\n",errno);
 	 printf("Changing drives? (type RETURN for no, ");
 		printf("`/dev/????' for yes): ");
-	fgets(ctemp, 20, Devtty);
-	ctemp[strlen(ctemp) -1] = '\0';
-	if(ctemp[0] != '\0')
+	getans(ctemp, 20);
+	if(ctemp[0] != '\0') {
 		while(!IFTAPE(ctemp)){
 		  printf("\n'%s' is not a valid device",ctemp);
 		  printf("\nenter device name `/dev/????' : ");
-		  fgets(ctemp, 20, Devtty);
-		  ctemp[strlen(ctemp) -1] = '\0';
+		  getans(ctemp, 20);
 		}
 		strcpy(dev,ctemp);
+		Tape_nm = dev;
+	}
 	printf("Mount tape %d\nType volume-ID when ready (<cr> to use first ID):   ",
 		reel);
-	fgets(ctemp, 10, Devtty);
-	ctemp[strlen(ctemp) -1] = '\0';
+	getans(ctemp, 10);
 	if(ctemp[0] != '\0') /*if only <cr> - use old vol-id */
 		strcpy(vol,ctemp);
-	if(*dev)
-		Tape_nm = dev;
 	if(Totape) {
 		fs = open(Tape_nm, 2);
 		if(fs <= 0)
@@ -1000,6 +1018,16 @@ again:
 	}
 	rprt(vol);
 }
+/* an answer of the operator without its newline */
+getans(s, n)
+char *s;
+{
+	if(fgets(s, n, Devtty) == NULL)
+		err("no answer");
+	if(s[strlen(s)-1] == '\n')
+		s[strlen(s)-1] = '\0';
+}
+
 piperr(pbuff)
 char pbuff[];
 {
@@ -1013,7 +1041,7 @@ char pbuff[];
 		printf("\nvolcopy: pipe error = %d",errno);
 
 	printf(" pipe buffer: %.10s\n",pbuff);
-	printf(" reel %d, %d blocks\n",reel, Block);
+	printf(" reel %d, %ld blocks\n",reel, Block);
 	kilchld();
 /*	if(pbuff[0] == 'A') */
 		abort();
