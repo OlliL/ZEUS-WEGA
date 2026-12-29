@@ -1,0 +1,53 @@
+.TH 4014 1 WEGA
+.ad
+.fi
+.SH NAME
+4014 \- seitenweise Ausgabe auf dem Terminal Tektronix 4014
+.SH SYNTAX
+.B 4014
+[
+.B \-t
+] [
+.B \-n
+] [
+.BI \-c N
+] [
+.BI \-p L
+] [ datei ]
+.SH BESCHREIBUNG
+Die Ausgabe von
+.B 4014
+ist fuer ein Terminal Tektronix 4014 bestimmt.
+Auf den Bildschirm passen 66 Zeilen; er kann in
+.I N
+Spalten geteilt werden. Bei einer Spalte wird der Text um acht Zeichen
+eingerueckt.
+Die halben und rueckwaertigen Zeilenschritte des Terminals TELETYPE
+Modell 37 werden umgesetzt.
+Am Ende jeder Seite wartet
+.B 4014
+auf eine leere Zeile von der Tastatur.
+Mit
+.BI ! kommando
+wird stattdessen ein Kommando an die Shell gegeben.
+.TP
+.B \-t
+Zwischen den Seiten nicht warten (fuer die Ausgabe in eine Datei).
+.TP
+.B \-n
+An der Stelle des Cursors beginnen und den Bildschirm nie loeschen.
+.TP
+.BI \-c N
+Den Bildschirm in
+.I N
+Spalten teilen und erst nach der letzten warten.
+.TP
+.BI \-p L
+Die Seitenlaenge ist
+.IR L ,
+in Zeilen
+.RB ( l ,
+Voreinstellung) oder in Zoll
+.RB ( i ).
+.SH SIEHE AUCH
+greek(1), pr(1).

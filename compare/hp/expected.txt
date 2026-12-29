@@ -1,0 +1,74 @@
+== empty (zeus)
+step 0 hp: exit=0
+== greek (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ 0000000   a     016   A   B   W   V   E 017       b     016   +  \r  \n
+ 0000020 016   x 017       c  \r  \n  \0
+ 0000027
+file 644 t.in
+ 000000  6120 0e41 4244 5753 0f20 6220 0e47 0a78  a .ABDWS. b .G.x
+ 000010  0f20 630a                                . c.
+== long (zeus)
+host 0: exit=0
+step 1 hp: exit=2
+ -- stderr
+ hp: line too long
+file 644 t.in
+~\{x*1100}
+== motion (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ 0000000   x 033   &   d   B   u   p 033   &   d   @       y 033   &   d
+ 0000020   B   d   o   w   n 033   &   d   @  \r  \n   a 033   &   d   B
+ 0000040 033   S 033   &   d   @   b 033   &   d   B 033   T 033   &   d
+ 0000060   @  \r  \n 033   T 033   T 033   &   d   @   b   a   c   k  \r
+ 0000100  \n 033   )   A 033   &   d   B   z 033  \n  \0
+ 0000113
+step 2 sh: exit=0
+ 0000000   x 033   &   d   H   u   p 033   &   d   @       y 033   &   d
+ 0000020   L   d   o   w   n 033   &   d   @  \r  \n   a 033   &   d   L
+ 0000040 033   S 033   &   d   @   b 033   &   d   H 033   T 033   &   d
+ 0000060   @  \r  \n 033   T 033   T 033   &   d   @   b   a   c   k  \r
+ 0000100  \n 033   )   A 033   &   d   B   z 033  \n  \0
+ 0000113
+file 644 t.in
+~x\x1b8up\x1b9 y\x1b9down\x1b8
+~a\x1b9\x1b9b\x1b8\x1b8
+~\x1b7\x1b7back
+~\x1b)A\x1b&dBz\x1bq
+== plain (zeus)
+step 0 sh: exit=0
+ 0000000   o   n   e       l   i   n   e  \r  \n  \n  \n  \n   t   w   o
+ 0000020  \t   t   a   b   s  \t   h   e   r   e  \r  \n   t   h   e    
+ 0000040   e   n   d  \r  \n  \0
+ 0000045
+step 1 sh: exit=0
+ 0000000   o   n   e       l   i   n   e  \r  \n  \n   t   w   o  \t   t
+ 0000020   a   b   s  \t   h   e   r   e  \r  \n   t   h   e       e   n
+ 0000040   d  \r  \n  \0
+ 0000043
+step 2 sh: exit=0
+ 0000000   o   n   e       l   i   n   e  \r  \n  \n  \n  \n   t   w   o
+ 0000020  \t   t   a   b   s  \t   h   e   r   e  \r  \n   t   h   e    
+ 0000040   e   n   d  \r  \n  \0
+ 0000045
+file 644 t.in as given
+== underline (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ 0000000 033   &   d   B   a   b 033   &   d   @     033   &   d   B   c
+ 0000020 033   &   d   @     033   &   d   B   d 033   &   d   @  \r  \n
+ 0000040 033   &   d   B   a   b   c 033   &   d   @       x  \r  \n   _
+ 0000060       y  \r  \n
+ 0000064
+step 2 sh: exit=0
+ 0000000 033   &   d   D   a   b 033   &   d   @     033   &   d   D   c
+ 0000020 033   &   d   @     033   &   d   D   d 033   &   d   @  \r  \n
+ 0000040 033   &   d   D   a   b   c 033   &   d   @       x  \r  \n   _
+ 0000060       y  \r  \n
+ 0000064
+file 644 t.in
+~_\x08a_\x08b c\x08_ d\x08d
+~abc\x08\x08\x08___ x
+ _ y

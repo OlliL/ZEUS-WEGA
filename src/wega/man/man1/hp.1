@@ -1,0 +1,49 @@
+.TH HP 1 WEGA
+.ad
+.fi
+.SH NAME
+hp \- Behandlung der Sonderfunktionen der HP-Terminals 2640 und 2621
+.SH SYNTAX
+.B hp
+[
+.B \-e
+] [
+.B \-m
+]
+.SH BESCHREIBUNG
+.B Hp
+ist ein Filter fuer die Ausgabe von
+.BR nroff (1)
+auf Terminals der Reihen Hewlett-Packard 2640 und 2621, z.B.:
+.PP
+.RS
+nroff -h dateien | hp
+.RE
+.PP
+Unterstreichungen und rueckwaertige Zeilenschritte werden unabhaengig von
+der Ausstattung des Terminals umgesetzt; griechische Buchstaben und
+Sonderzeichen erscheinen, wenn es den mathematischen Zeichensatz hat.
+.TP
+.B \-e
+Das Terminal kann Zeichen hervorheben:
+Uebereinandergedruckte Zeichen werden unterstrichen,
+hochgestellte in halber Helligkeit,
+tiefgestellte in halber Helligkeit und unterstrichen dargestellt.
+Ohne diese Option werden sie alle invers dargestellt.
+.TP
+.B \-m
+Mehrere leere Zeilen hintereinander werden zu einer.
+.SH DIAGNOSE
+``line too long'', wenn eine Zeile mehr als 1024 Zeichen ergibt.
+.br
+Der Endestatus ist 0, im Fehlerfall 2.
+.SH SIEHE AUCH
+300(1), col(1), eqn(1), greek(1), nroff(1), tbl(1).
+.SH EINSCHRAENKUNGEN
+Von uebereinandergedruckten Zeichen, von denen keines ein Unterstrich ist,
+erscheint nur das erste.
+In Tabellen von
+.BR tbl (1)
+mit senkrechten Linien koennen Zeilen fehlen, wenn die Eingabe nicht vorher
+.BR col (1)
+durchlaeuft.

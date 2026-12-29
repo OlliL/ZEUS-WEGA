@@ -380,6 +380,8 @@ kern
 dfilter
 printenv
 450
+hp
+4014
 logname
 clear
 vtzset
