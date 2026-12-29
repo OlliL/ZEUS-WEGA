@@ -8,17 +8,16 @@ export PATH
 max=${1-1000}
 cd /usr/adm
 
-cp /dev/null cklock
-chmod 400 cklock
-ln cklock cklock1
-if test $? -ne 0 ; then
-	exit
-fi
-
 :	"dont run at 4am when daily accounting is running"
 d=`date +%H%M`
 if test $d -gt 0345 -a $d -lt 0415 ; then
 	rm -f cklock*
+	exit
+fi
+
+:	"ln removes an existing name: look first; adm cannot write a cklock that is there"
+test ! -f cklock1 && ( umask 0377 ; cp /dev/null cklock ) && ln cklock cklock1
+if test $? -ne 0 ; then
 	exit
 fi
 

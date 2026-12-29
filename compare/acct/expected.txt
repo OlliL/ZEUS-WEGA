@@ -167,7 +167,7 @@ host 10: exit=0
  644 57 ./active
  644 110 ./dead.letter
  664 29 ./fee
- 664 960 ./pacct
+ 664 928 ./pacct
  664 120 ./wtmp
 host 11: exit=0
  restarting acctg for 0105 at NOSTATE
@@ -198,7 +198,7 @@ file 644 /usr/adm/dead.letter
 file 664 /usr/adm/fee
  6 adm 0 0 0 0 0 0 0 0 0 0 17
 file 664 /usr/adm/pacct
- 30 records
+ 29 records
 \ no newline
 file 664 /usr/adm/wtmp
  000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
@@ -265,7 +265,7 @@ host 10: exit=0
  644 57 ./active
  644 110 ./dead.letter
  664 29 ./fee
- 664 960 ./pacct
+ 664 928 ./pacct
  664 120 ./wtmp
 host 11: exit=0
  restarting acctg for 0105 at NOSTATE
@@ -296,7 +296,7 @@ file 644 /usr/adm/dead.letter
 file 664 /usr/adm/fee
  6 adm 0 0 0 0 0 0 0 0 0 0 17
 file 664 /usr/adm/pacct
- 30 records
+ 29 records
 \ no newline
 file 664 /usr/adm/wtmp
  000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
@@ -481,7 +481,7 @@ file 664 /usr/adm/pacct
  7 records
 \ no newline
 file 664 /usr/adm/pacct1
- 18 records
+ 16 records
 \ no newline
 file 664 /usr/adm/wtmp empty
 file 644 /usr/lib/acct/holidays
@@ -514,7 +514,7 @@ file 664 /usr/adm/pacct
  7 records
 \ no newline
 file 664 /usr/adm/pacct1
- 18 records
+ 16 records
 \ no newline
 file 664 /usr/adm/wtmp empty
 file 644 /usr/lib/acct/holidays
@@ -535,6 +535,7 @@ host 3: exit=0
 step 4 /usr/lib/acct/ckpacct: exit=0
 host 5: exit=0
  acct
+ cklock1
  wtmp
 --- the tree (layer) ---
 file 644 /etc/passwd
@@ -546,6 +547,7 @@ file 644 /etc/passwd
  bert::21:10::/z/bert:/bin/csh
  doc::30:10::/usr/man:
  long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/cklock1 empty
 file 664 /usr/adm/wtmp empty
 file 644 /usr/lib/acct/holidays
  1989, 	/* this year */
@@ -558,6 +560,7 @@ host 3: exit=0
 step 4 /usr/lib/acct/ckpacct: exit=0
 host 5: exit=0
  acct
+ cklock1
  wtmp
 --- the tree (layer) ---
 file 644 /etc/passwd
@@ -569,6 +572,7 @@ file 644 /etc/passwd
  bert::21:10::/z/bert:/bin/csh
  doc::30:10::/usr/man:
  long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/cklock1 empty
 file 664 /usr/adm/wtmp empty
 file 644 /usr/lib/acct/holidays
  1989, 	/* this year */
@@ -602,7 +606,7 @@ file 644 /etc/passwd
  doc::30:10::/usr/man:
  long name in the list::22:11:Another:/z/long:
 file 664 /usr/adm/pacct
- 8 records
+ 5 records
 \ no newline
 file 664 /usr/adm/wtmp empty
 file 644 /usr/lib/acct/holidays
@@ -630,7 +634,7 @@ file 644 /etc/passwd
  doc::30:10::/usr/man:
  long name in the list::22:11:Another:/z/long:
 file 664 /usr/adm/pacct
- 8 records
+ 5 records
 \ no newline
 file 664 /usr/adm/wtmp empty
 file 644 /usr/lib/acct/holidays
@@ -680,7 +684,7 @@ host 11: exit=0
  664 0 ./acct/sum/cmsprev
  664 384 ./acct/sum/daycms
  664 136 ./acct/sum/loginlog
- 644 960 ./acct/sum/pacct.0105
+ 644 928 ./acct/sum/pacct.0105
  644 4258 ./acct/sum/rprt0105
  664 192 ./acct/sum/tacct
  644 192 ./acct/sum/tacct0105
@@ -712,8 +716,8 @@ host 12: exit=0
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	11	22	33	44	170	483	77	118	102	2	19
- 0	root	1	2	3	4	62	6	7	38	10	1	2
+ 0	TOTAL	11	22	33	44	170	483	77	117	102	2	19
+ 0	root	1	2	3	4	62	6	7	37	10	1	2
  2	bin	10	20	30	40	50	60	70	80	90	1	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
@@ -725,7 +729,7 @@ host 12: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -738,7 +742,7 @@ host 12: exit=0
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 45 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -747,7 +751,7 @@ host 12: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -760,7 +764,7 @@ host 12: exit=0
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 45 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -773,7 +777,7 @@ host 12: exit=0
 \ 57 lines more, as the 1 above over and over
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      928 DATE pacct
+ -rw-rw-r-- 1 root     system      896 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -808,7 +812,7 @@ file 664 /usr/adm/wtmp empty
 file 664 /usr/adm/acct/nite/active
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      928 DATE pacct
+ -rw-rw-r-- 1 root     system      896 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -827,7 +831,7 @@ file 644 /usr/adm/acct/nite/cms
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -840,7 +844,7 @@ file 644 /usr/adm/acct/nite/cms
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
 file 664 /usr/adm/acct/nite/ctmp
  2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
  2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
@@ -849,7 +853,7 @@ file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
 file 644 /usr/adm/acct/nite/daytacct
  000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
  000010  0000 4040 0000 4080 0000 4276 aaab 40c0  ..@@..@...Bv..@.
- 000020  0000 40e0 0000 0000 0026 000a 0001 0002  ..@......&......
+ 000020  0000 40e0 0000 0000 0025 000a 0001 0002  ..@......%......
  000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
  000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
  000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
@@ -909,7 +913,7 @@ file 664 /usr/adm/acct/sum/cms
  000130  0000 0000 0000 0000 0000 0016 0000 0000  ................
  000140  7368 0000 0000 0000 0000 0005 0000 0000  sh..............
  000150  0000 0000 0000 0000 0000 07b0 0000 0000  ................
- 000160  6368 6d6f 6400 0000 0000 0003 0000 0000  chmod...........
+ 000160  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
  000170  0000 0000 0000 0000 0000 0000 0000 0000  ................
 file 664 /usr/adm/acct/sum/cmsprev empty
 file 664 /usr/adm/acct/sum/daycms as /usr/adm/acct/sum/cms
@@ -923,7 +927,7 @@ file 664 /usr/adm/acct/sum/loginlog
  89-01-05  bin
  89-01-05  root
 file 644 /usr/adm/acct/sum/pacct.0105
- 30 records
+ 29 records
 \ no newline
 file 644 /usr/adm/acct/sum/rprt0105
  
@@ -948,8 +952,8 @@ file 644 /usr/adm/acct/sum/rprt0105
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	11	22	33	44	170	483	77	118	102	2	19
- 0	root	1	2	3	4	62	6	7	38	10	1	2
+ 0	TOTAL	11	22	33	44	170	483	77	117	102	2	19
+ 0	root	1	2	3	4	62	6	7	37	10	1	2
  2	bin	10	20	30	40	50	60	70	80	90	1	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
@@ -961,7 +965,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -974,7 +978,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 45 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -983,7 +987,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -996,7 +1000,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 45 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -1051,7 +1055,7 @@ host 11: exit=0
  664 0 ./acct/sum/cmsprev
  664 384 ./acct/sum/daycms
  664 136 ./acct/sum/loginlog
- 644 960 ./acct/sum/pacct.0105
+ 644 928 ./acct/sum/pacct.0105
  644 4258 ./acct/sum/rprt0105
  664 192 ./acct/sum/tacct
  644 192 ./acct/sum/tacct0105
@@ -1083,8 +1087,8 @@ host 12: exit=0
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	11	22	33	44	170	483	77	118	102	2	19
- 0	root	1	2	3	4	62	6	7	38	10	1	2
+ 0	TOTAL	11	22	33	44	170	483	77	117	102	2	19
+ 0	root	1	2	3	4	62	6	7	37	10	1	2
  2	bin	10	20	30	40	50	60	70	80	90	1	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
@@ -1096,7 +1100,7 @@ host 12: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1109,7 +1113,7 @@ host 12: exit=0
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 45 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -1118,7 +1122,7 @@ host 12: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1131,7 +1135,7 @@ host 12: exit=0
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 45 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -1144,7 +1148,7 @@ host 12: exit=0
 \ 57 lines more, as the 1 above over and over
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      928 DATE pacct
+ -rw-rw-r-- 1 root     system      896 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -1179,7 +1183,7 @@ file 664 /usr/adm/wtmp empty
 file 664 /usr/adm/acct/nite/active
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      928 DATE pacct
+ -rw-rw-r-- 1 root     system      896 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -1198,7 +1202,7 @@ file 644 /usr/adm/acct/nite/cms
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1211,7 +1215,7 @@ file 644 /usr/adm/acct/nite/cms
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
 file 664 /usr/adm/acct/nite/ctmp
  2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
  2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
@@ -1220,7 +1224,7 @@ file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
 file 644 /usr/adm/acct/nite/daytacct
  000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
  000010  0000 4040 0000 4080 0000 4276 aaab 40c0  ..@@..@...Bv..@.
- 000020  0000 40e0 0000 0000 0026 000a 0001 0002  ..@......&......
+ 000020  0000 40e0 0000 0000 0025 000a 0001 0002  ..@......%......
  000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
  000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
  000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
@@ -1280,7 +1284,7 @@ file 664 /usr/adm/acct/sum/cms
  000130  0000 0000 0000 0000 0000 0016 0000 0000  ................
  000140  7368 0000 0000 0000 0000 0005 0000 0000  sh..............
  000150  0000 0000 0000 0000 0000 07b0 0000 0000  ................
- 000160  6368 6d6f 6400 0000 0000 0003 0000 0000  chmod...........
+ 000160  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
  000170  0000 0000 0000 0000 0000 0000 0000 0000  ................
 file 664 /usr/adm/acct/sum/cmsprev empty
 file 664 /usr/adm/acct/sum/daycms as /usr/adm/acct/sum/cms
@@ -1294,7 +1298,7 @@ file 664 /usr/adm/acct/sum/loginlog
  89-01-05  bin
  89-01-05  root
 file 644 /usr/adm/acct/sum/pacct.0105
- 30 records
+ 29 records
 \ no newline
 file 644 /usr/adm/acct/sum/rprt0105
  
@@ -1319,8 +1323,8 @@ file 644 /usr/adm/acct/sum/rprt0105
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	11	22	33	44	170	483	77	118	102	2	19
- 0	root	1	2	3	4	62	6	7	38	10	1	2
+ 0	TOTAL	11	22	33	44	170	483	77	117	102	2	19
+ 0	root	1	2	3	4	62	6	7	37	10	1	2
  2	bin	10	20	30	40	50	60	70	80	90	1	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
@@ -1332,7 +1336,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1345,7 +1349,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 45 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -1354,7 +1358,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1367,7 +1371,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 45 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -1441,7 +1445,7 @@ host 11: exit=0
  664 0 ./acct/sum/cmsprev
  664 352 ./acct/sum/daycms
  664 136 ./acct/sum/loginlog
- 644 896 ./acct/sum/pacct.0105
+ 644 864 ./acct/sum/pacct.0105
  644 4013 ./acct/sum/rprt0105
  664 144 ./acct/sum/tacct
  644 144 ./acct/sum/tacct0105
@@ -1449,7 +1453,7 @@ host 11: exit=0
  664 140 ./acct/sum/wtmp.0105
  644 110 ./dead.letter
  664 0 ./fee
- 664 5152 ./pacct
+ 664 5120 ./pacct
  664 0 ./wtmp
 host 12: exit=0
  From root Thu Jan  5 05:40:00 1989
@@ -1484,13 +1488,13 @@ file 644 /usr/adm/dead.letter
  
 file 664 /usr/adm/fee empty
 file 664 /usr/adm/pacct
- 161 records
+ 160 records
 \ no newline
 file 664 /usr/adm/wtmp empty
 file 664 /usr/adm/acct/nite/active0105
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      864 DATE pacct
+ -rw-rw-r-- 1 root     system      832 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -1510,7 +1514,7 @@ file 644 /usr/adm/acct/nite/cms
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1522,7 +1526,7 @@ file 644 /usr/adm/acct/nite/cms
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
 file 664 /usr/adm/acct/nite/ctmp
  2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
  2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
@@ -1531,7 +1535,7 @@ file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
 file 644 /usr/adm/acct/nite/daytacct
  000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
  000010  0000 0000 0000 0000 0000 4262 aaab 0000  ..........Bb....
- 000020  0000 0000 0000 0000 001c 0001 0000 0000  ................
+ 000020  0000 0000 0000 0000 001b 0001 0000 0000  ................
  000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
  000040  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
  000050  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
@@ -1586,7 +1590,7 @@ file 664 /usr/adm/acct/sum/cms
  000110  0000 0000 0000 0000 0000 0016 0000 0000  ................
  000120  7368 0000 0000 0000 0000 0004 0000 0000  sh..............
  000130  0000 0000 0000 0000 0000 07b0 0000 0000  ................
- 000140  6368 6d6f 6400 0000 0000 0003 0000 0000  chmod...........
+ 000140  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
  000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
 file 664 /usr/adm/acct/sum/cmsprev empty
 file 664 /usr/adm/acct/sum/daycms as /usr/adm/acct/sum/cms
@@ -1600,7 +1604,7 @@ file 664 /usr/adm/acct/sum/loginlog
  89-01-05  bin
  89-01-05  root
 file 644 /usr/adm/acct/sum/pacct.0105
- 28 records
+ 27 records
 \ no newline
 file 644 /usr/adm/acct/sum/rprt0105
  
@@ -1625,8 +1629,8 @@ file 644 /usr/adm/acct/sum/rprt0105
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -1637,7 +1641,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1649,7 +1653,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -1658,7 +1662,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1670,7 +1674,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -1747,7 +1751,7 @@ host 11: exit=0
  664 0 ./acct/sum/cmsprev
  664 352 ./acct/sum/daycms
  664 136 ./acct/sum/loginlog
- 644 896 ./acct/sum/pacct.0105
+ 644 864 ./acct/sum/pacct.0105
  644 4013 ./acct/sum/rprt0105
  664 144 ./acct/sum/tacct
  644 144 ./acct/sum/tacct0105
@@ -1755,7 +1759,7 @@ host 11: exit=0
  664 140 ./acct/sum/wtmp.0105
  644 110 ./dead.letter
  664 0 ./fee
- 664 5152 ./pacct
+ 664 5120 ./pacct
  664 0 ./wtmp
 host 12: exit=0
  From root Thu Jan  5 05:40:00 1989
@@ -1790,13 +1794,13 @@ file 644 /usr/adm/dead.letter
  
 file 664 /usr/adm/fee empty
 file 664 /usr/adm/pacct
- 161 records
+ 160 records
 \ no newline
 file 664 /usr/adm/wtmp empty
 file 664 /usr/adm/acct/nite/active0105
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      864 DATE pacct
+ -rw-rw-r-- 1 root     system      832 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -1816,7 +1820,7 @@ file 644 /usr/adm/acct/nite/cms
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1828,7 +1832,7 @@ file 644 /usr/adm/acct/nite/cms
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
 file 664 /usr/adm/acct/nite/ctmp
  2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
  2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
@@ -1837,7 +1841,7 @@ file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
 file 644 /usr/adm/acct/nite/daytacct
  000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
  000010  0000 0000 0000 0000 0000 4262 aaab 0000  ..........Bb....
- 000020  0000 0000 0000 0000 001c 0001 0000 0000  ................
+ 000020  0000 0000 0000 0000 001b 0001 0000 0000  ................
  000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
  000040  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
  000050  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
@@ -1892,7 +1896,7 @@ file 664 /usr/adm/acct/sum/cms
  000110  0000 0000 0000 0000 0000 0016 0000 0000  ................
  000120  7368 0000 0000 0000 0000 0004 0000 0000  sh..............
  000130  0000 0000 0000 0000 0000 07b0 0000 0000  ................
- 000140  6368 6d6f 6400 0000 0000 0003 0000 0000  chmod...........
+ 000140  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
  000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
 file 664 /usr/adm/acct/sum/cmsprev empty
 file 664 /usr/adm/acct/sum/daycms as /usr/adm/acct/sum/cms
@@ -1906,7 +1910,7 @@ file 664 /usr/adm/acct/sum/loginlog
  89-01-05  bin
  89-01-05  root
 file 644 /usr/adm/acct/sum/pacct.0105
- 28 records
+ 27 records
 \ no newline
 file 644 /usr/adm/acct/sum/rprt0105
  
@@ -1931,8 +1935,8 @@ file 644 /usr/adm/acct/sum/rprt0105
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -1943,7 +1947,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1955,7 +1959,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -1964,7 +1968,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -1976,7 +1980,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -2170,61 +2174,26 @@ host 0: exit=0
 host 1: exit=0
 host 2: exit=0
 host 3: exit=0
-step 4 runacct: exit=0
+step 4 runacct: exit=1
+ Thu Jan  5 05:40:00 EST 1989
  
-\ 4 lines more, as the 1 above over and over
- **********  SYSTEM ACCOUNTING STARTED Thu Jan  5 05:40:00 EST 1989  **********
  
-\ 4 lines more, as the 1 above over and over
- ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
- -- stderr
- mv: cannot access pacct?: No such file or directory
- cat: cannot open Spacct?.0105
- acctmerg: can't open ptacct?.0105
- acctcms: cannot open /usr/adm/Spacct?.0105
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+ 
+ 
+ 
+ mail: can't send to wega
+ Mail saved in dead.letter
 host 5: exit=0
- 664 468 ./acct/nite/active
- 644 304 ./acct/nite/cms
- 664 0 ./acct/nite/ctmp
- 644 304 ./acct/nite/daycms
- 644 0 ./acct/nite/daytacct
- 644 5 ./acct/nite/lastdate
- 664 103 ./acct/nite/lineuse
- 664 0 ./acct/nite/log
- 664 20 ./acct/nite/owtmp
- 664 60 ./acct/nite/reboots
- 644 9 ./acct/nite/statefile
- 664 0 ./acct/nite/wtmperror
- 664 0 ./acct/sum/cms
- 664 0 ./acct/sum/cmsprev
- 664 0 ./acct/sum/daycms
- 664 136 ./acct/sum/loginlog
- 644 0 ./acct/sum/pacct.0105
- 644 1674 ./acct/sum/rprt0105
- 664 0 ./acct/sum/tacct
- 644 0 ./acct/sum/tacct0105
- 664 0 ./acct/sum/tacctprev
- 664 20 ./acct/sum/wtmp.0105
- 664 0 ./fee
- 664 4256 ./pacct
+ 644 32 ./acct/nite/active
+ 644 0 ./acct/nite/lock
+ 644 80 ./dead.letter
  664 0 ./wtmp
 host 6: exit=0
- Thu Jan  5 05:40:00 EST 1989
- fee not found
- pacct* not found
- -rw-rw-r-- 1 root     system        0 DATE wtmp
- files setups complete
- wtmp processing complete
- connect acctg complete
- all process actg complete for 0105
- tacct merge to create daytacct complete
- no fees
- no disk records
- WARNING: recreating /usr/adm/sum/tacct 
- updated sum/tacct
- WARNING: recreating /usr/adm/sum/cms 
- command summaries complete
- system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ ERROR: locks found, run aborted
 --- the tree (layer) ---
 file 644 /etc/passwd
  root::0:1::/:
@@ -2235,185 +2204,59 @@ file 644 /etc/passwd
  bert::21:10::/z/bert:/bin/csh
  doc::30:10::/usr/man:
  long name in the list::22:11:Another:/z/long:
-file 664 /usr/adm/fee empty
-file 664 /usr/adm/pacct
- 133 records
-\ no newline
+file 644 /usr/adm/dead.letter
+ To:  adm wega 
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+ 
+ 
+ 
 file 664 /usr/adm/wtmp empty
-file 664 /usr/adm/acct/nite/active
- Thu Jan  5 05:40:00 EST 1989
- fee not found
- pacct* not found
- -rw-rw-r-- 1 root     system        0 DATE wtmp
- files setups complete
- wtmp processing complete
- connect acctg complete
- all process actg complete for 0105
- tacct merge to create daytacct complete
- no fees
- no disk records
- WARNING: recreating /usr/adm/sum/tacct 
- updated sum/tacct
- WARNING: recreating /usr/adm/sum/cms 
- command summaries complete
- system accounting completed at Thu Jan  5 05:40:00 EST 1989
-file 644 /usr/adm/acct/nite/cms
- COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
- NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
- 
- TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
- 
-file 664 /usr/adm/acct/nite/ctmp empty
-file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
-file 644 /usr/adm/acct/nite/daytacct empty
-file 644 /usr/adm/acct/nite/lastdate
- 0105
-file 664 /usr/adm/acct/nite/lineuse
- TOTAL DURATION IS 0 MINUTES
- LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
- console	0	0	0	0	2
- TOTALS	0	--	0	0	2
-file 664 /usr/adm/acct/nite/log empty
-file 664 /usr/adm/acct/nite/owtmp
- 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
- 000010  23c3 4600                                #.F.
-file 664 /usr/adm/acct/nite/reboots
- from Thu Jan  5 05:40:00 1989
- to   Thu Jan  5 05:40:00 1989
-file 644 /usr/adm/acct/nite/statefile
- COMPLETE
-file 664 /usr/adm/acct/nite/wtmperror empty
-file 664 /usr/adm/acct/sum/cms empty
-file 664 /usr/adm/acct/sum/cmsprev empty
-file 664 /usr/adm/acct/sum/daycms empty
-file 664 /usr/adm/acct/sum/loginlog
- 00-00-00  adm
- 00-00-00  anna
- 00-00-00  bert
- 00-00-00  bin
- 00-00-00  daemon
- 00-00-00  doc
- 00-00-00  long name in the list
- 00-00-00  root
-file 644 /usr/adm/acct/sum/pacct.0105
- 0 records
-\ no newline
-file 644 /usr/adm/acct/sum/rprt0105
- 
- 
- Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
- 
- 
- from Thu Jan  5 05:40:00 1989
- to   Thu Jan  5 05:40:00 1989
- 
- TOTAL DURATION IS 0 MINUTES
- LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
- console	0	0	0	0	2
- TOTALS	0	--	0	0	2
- 
-\ 55 lines more, as the 1 above over and over
- Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
- 
- 
- 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
- UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	0	0	0	0	0	0	0
- 
-\ 59 lines more, as the 1 above over and over
- DATE  DAILY COMMAND SUMMARY Page 1
- 
- 
- COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
- NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
- 
- TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
- 
-\ 58 lines more, as the 1 above over and over
- DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
- 
- 
- COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
- NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
- 
- TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
- 
-\ 58 lines more, as the 1 above over and over
- DATE  LAST LOGIN Page 1
- 
- 
- 00-00-00  adm           00-00-00  bin           00-00-00  long name in
- 00-00-00  anna          00-00-00  daemon        00-00-00  root
- 00-00-00  bert          00-00-00  doc
- 
-\ 57 lines more, as the 1 above over and over
-file 664 /usr/adm/acct/sum/tacct empty
-file 644 /usr/adm/acct/sum/tacct0105 empty
-file 664 /usr/adm/acct/sum/tacctprev empty
-file 664 /usr/adm/acct/sum/wtmp.0105 as /usr/adm/acct/nite/owtmp
+file 644 /usr/adm/acct/nite/active
+ ERROR: locks found, run aborted
+file 644 /usr/adm/acct/nite/lock empty
 file 644 /usr/lib/acct/holidays
  1989, 	/* this year */
  -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  adm wega 
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+\ 4 lines more, as the 1 above over and over
 == locked (zeus)
 host 0: exit=0
 host 1: exit=0
 host 2: exit=0
 host 3: exit=0
-step 4 runacct: exit=0
+step 4 runacct: exit=1
+ Thu Jan  5 05:40:00 EST 1989
  
-\ 4 lines more, as the 1 above over and over
- **********  SYSTEM ACCOUNTING STARTED Thu Jan  5 05:40:00 EST 1989  **********
  
-\ 4 lines more, as the 1 above over and over
- ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
- -- stderr
- mv: cannot access pacct?: No such file or directory
- cat: cannot open Spacct?.0105
- acctmerg: can't open ptacct?.0105
- acctcms: cannot open /usr/adm/Spacct?.0105
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+ 
+ 
+ 
+ mail: can't send to zeus
+ Mail saved in dead.letter
 host 5: exit=0
- 664 468 ./acct/nite/active
- 644 304 ./acct/nite/cms
- 664 0 ./acct/nite/ctmp
- 644 304 ./acct/nite/daycms
- 644 0 ./acct/nite/daytacct
- 644 5 ./acct/nite/lastdate
- 664 103 ./acct/nite/lineuse
- 664 0 ./acct/nite/log
- 664 20 ./acct/nite/owtmp
- 664 60 ./acct/nite/reboots
- 644 9 ./acct/nite/statefile
- 664 0 ./acct/nite/wtmperror
- 664 0 ./acct/sum/cms
- 664 0 ./acct/sum/cmsprev
- 664 0 ./acct/sum/daycms
- 664 136 ./acct/sum/loginlog
- 644 0 ./acct/sum/pacct.0105
- 644 1674 ./acct/sum/rprt0105
- 664 0 ./acct/sum/tacct
- 644 0 ./acct/sum/tacct0105
- 664 0 ./acct/sum/tacctprev
- 664 20 ./acct/sum/wtmp.0105
- 664 0 ./fee
- 664 4256 ./pacct
+ 644 32 ./acct/nite/active
+ 644 0 ./acct/nite/lock
+ 644 80 ./dead.letter
  664 0 ./wtmp
 host 6: exit=0
- Thu Jan  5 05:40:00 EST 1989
- fee not found
- pacct* not found
- -rw-rw-r-- 1 root     system        0 DATE wtmp
- files setups complete
- wtmp processing complete
- connect acctg complete
- all process actg complete for 0105
- tacct merge to create daytacct complete
- no fees
- no disk records
- WARNING: recreating /usr/adm/sum/tacct 
- updated sum/tacct
- WARNING: recreating /usr/adm/sum/cms 
- command summaries complete
- system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ ERROR: locks found, run aborted
 --- the tree (layer) ---
 file 644 /etc/passwd
  root::0:1::/:
@@ -2424,122 +2267,21 @@ file 644 /etc/passwd
  bert::21:10::/z/bert:/bin/csh
  doc::30:10::/usr/man:
  long name in the list::22:11:Another:/z/long:
-file 664 /usr/adm/fee empty
-file 664 /usr/adm/pacct
- 133 records
-\ no newline
+file 644 /usr/adm/dead.letter
+ To:  adm zeus 
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+ 
+ 
+ 
 file 664 /usr/adm/wtmp empty
-file 664 /usr/adm/acct/nite/active
- Thu Jan  5 05:40:00 EST 1989
- fee not found
- pacct* not found
- -rw-rw-r-- 1 root     system        0 DATE wtmp
- files setups complete
- wtmp processing complete
- connect acctg complete
- all process actg complete for 0105
- tacct merge to create daytacct complete
- no fees
- no disk records
- WARNING: recreating /usr/adm/sum/tacct 
- updated sum/tacct
- WARNING: recreating /usr/adm/sum/cms 
- command summaries complete
- system accounting completed at Thu Jan  5 05:40:00 EST 1989
-file 644 /usr/adm/acct/nite/cms
- COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
- NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
- 
- TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
- 
-file 664 /usr/adm/acct/nite/ctmp empty
-file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
-file 644 /usr/adm/acct/nite/daytacct empty
-file 644 /usr/adm/acct/nite/lastdate
- 0105
-file 664 /usr/adm/acct/nite/lineuse
- TOTAL DURATION IS 0 MINUTES
- LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
- console	0	0	0	0	2
- TOTALS	0	--	0	0	2
-file 664 /usr/adm/acct/nite/log empty
-file 664 /usr/adm/acct/nite/owtmp
- 000000  636f 6e73 6f6c 6500 0000 0000 0000 0000  console.........
- 000010  23c3 4600                                #.F.
-file 664 /usr/adm/acct/nite/reboots
- from Thu Jan  5 05:40:00 1989
- to   Thu Jan  5 05:40:00 1989
-file 644 /usr/adm/acct/nite/statefile
- COMPLETE
-file 664 /usr/adm/acct/nite/wtmperror empty
-file 664 /usr/adm/acct/sum/cms empty
-file 664 /usr/adm/acct/sum/cmsprev empty
-file 664 /usr/adm/acct/sum/daycms empty
-file 664 /usr/adm/acct/sum/loginlog
- 00-00-00  adm
- 00-00-00  anna
- 00-00-00  bert
- 00-00-00  bin
- 00-00-00  daemon
- 00-00-00  doc
- 00-00-00  long name in the list
- 00-00-00  root
-file 644 /usr/adm/acct/sum/pacct.0105
- 0 records
-\ no newline
-file 644 /usr/adm/acct/sum/rprt0105
- 
- 
- Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
- 
- 
- from Thu Jan  5 05:40:00 1989
- to   Thu Jan  5 05:40:00 1989
- 
- TOTAL DURATION IS 0 MINUTES
- LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
- console	0	0	0	0	2
- TOTALS	0	--	0	0	2
- 
-\ 55 lines more, as the 1 above over and over
- Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
- 
- 
- 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
- UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	0	0	0	0	0	0	0
- 
-\ 59 lines more, as the 1 above over and over
- DATE  DAILY COMMAND SUMMARY Page 1
- 
- 
- COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
- NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
- 
- TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
- 
-\ 58 lines more, as the 1 above over and over
- DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
- 
- 
- COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
- NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
- 
- TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
- 
-\ 58 lines more, as the 1 above over and over
- DATE  LAST LOGIN Page 1
- 
- 
- 00-00-00  adm           00-00-00  bin           00-00-00  long name in
- 00-00-00  anna          00-00-00  daemon        00-00-00  root
- 00-00-00  bert          00-00-00  doc
- 
-\ 57 lines more, as the 1 above over and over
-file 664 /usr/adm/acct/sum/tacct empty
-file 644 /usr/adm/acct/sum/tacct0105 empty
-file 664 /usr/adm/acct/sum/tacctprev empty
-file 664 /usr/adm/acct/sum/wtmp.0105 as /usr/adm/acct/nite/owtmp
+file 644 /usr/adm/acct/nite/active
+ ERROR: locks found, run aborted
+file 644 /usr/adm/acct/nite/lock empty
 file 644 /usr/lib/acct/holidays
  1989, 	/* this year */
  52,	/* Washingtons Birthday, Feb. 21 */
@@ -2550,6 +2292,16 @@ file 644 /usr/lib/acct/holidays
  359,	/* Christmas Day, Dec. 25 */
  365,	/* New Year's Eve, Dec. 31 */
  -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  adm zeus 
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+\ 4 lines more, as the 1 above over and over
 == monacct (wega)
 host 0: exit=0
 host 1: exit=0
@@ -2998,14 +2750,14 @@ host 13: exit=0
  664 352 ./acct/sum/cmsprev
  664 0 ./acct/sum/daycms
  664 136 ./acct/sum/loginlog
- 644 896 ./acct/sum/pacct.0105
+ 644 864 ./acct/sum/pacct.0105
  644 9839 ./acct/sum/rprt0105
  664 144 ./acct/sum/tacct
  644 144 ./acct/sum/tacct0105
  664 144 ./acct/sum/tacctprev
  664 140 ./acct/sum/wtmp.0105
  664 0 ./fee
- 664 8352 ./pacct
+ 664 8288 ./pacct
  664 0 ./wtmp
 host 14: exit=0
  
@@ -3030,8 +2782,8 @@ host 14: exit=0
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -3042,7 +2794,7 @@ host 14: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3054,7 +2806,7 @@ host 14: exit=0
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -3063,7 +2815,7 @@ host 14: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3075,7 +2827,7 @@ host 14: exit=0
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -3106,8 +2858,8 @@ host 14: exit=0
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -3124,7 +2876,7 @@ host 14: exit=0
 \ 460 lines more, as the 330 above over and over
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      864 DATE pacct
+ -rw-rw-r-- 1 root     system      832 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -3159,13 +2911,13 @@ file 644 /etc/passwd
  long name in the list::22:11:Another:/z/long:
 file 664 /usr/adm/fee empty
 file 664 /usr/adm/pacct
- 261 records
+ 259 records
 \ no newline
 file 664 /usr/adm/wtmp empty
 file 664 /usr/adm/acct/nite/active
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      864 DATE pacct
+ -rw-rw-r-- 1 root     system      832 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -3191,7 +2943,7 @@ file 644 /usr/adm/acct/nite/cms
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3203,7 +2955,7 @@ file 644 /usr/adm/acct/nite/cms
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
 file 664 /usr/adm/acct/nite/ctmp
  2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
  2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
@@ -3217,7 +2969,7 @@ file 644 /usr/adm/acct/nite/daycms
 file 644 /usr/adm/acct/nite/daytacct
  000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
  000010  0000 0000 0000 0000 0000 4262 aaab 0000  ..........Bb....
- 000020  0000 0000 0000 0000 001c 0001 0000 0000  ................
+ 000020  0000 0000 0000 0000 001b 0001 0000 0000  ................
  000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
  000040  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
  000050  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
@@ -3272,7 +3024,7 @@ file 664 /usr/adm/acct/sum/cms
  000110  0000 0000 0000 0000 0000 0016 0000 0000  ................
  000120  7368 0000 0000 0000 0000 0004 0000 0000  sh..............
  000130  0000 0000 0000 0000 0000 07b0 0000 0000  ................
- 000140  6368 6d6f 6400 0000 0000 0003 0000 0000  chmod...........
+ 000140  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
  000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
 file 664 /usr/adm/acct/sum/cmsprev as /usr/adm/acct/sum/cms
 file 664 /usr/adm/acct/sum/daycms empty
@@ -3286,7 +3038,7 @@ file 664 /usr/adm/acct/sum/loginlog
  89-01-05  bin
  89-01-05  root
 file 644 /usr/adm/acct/sum/pacct.0105
- 28 records
+ 27 records
 \ no newline
 file 644 /usr/adm/acct/sum/rprt0105
  
@@ -3311,8 +3063,8 @@ file 644 /usr/adm/acct/sum/rprt0105
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -3323,7 +3075,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3335,7 +3087,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -3344,7 +3096,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3356,7 +3108,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -3387,8 +3139,8 @@ file 644 /usr/adm/acct/sum/rprt0105
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -3406,7 +3158,7 @@ file 644 /usr/adm/acct/sum/rprt0105
 file 664 /usr/adm/acct/sum/tacct
  000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
  000010  0000 0000 0000 0000 0000 42e2 aaab 0000  ..........B.....
- 000020  0000 0000 0000 0000 0038 0002 0000 0000  .........8......
+ 000020  0000 0000 0000 0000 0036 0002 0000 0000  .........6......
  000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
  000040  0000 0000 0000 0000 0000 42e9 5555 4319  ..........B.UUC.
  000050  5555 0000 0000 0000 0000 0002 0000 0000  UU..............
@@ -3476,14 +3228,14 @@ host 13: exit=0
  664 352 ./acct/sum/cmsprev
  664 0 ./acct/sum/daycms
  664 136 ./acct/sum/loginlog
- 644 896 ./acct/sum/pacct.0105
+ 644 864 ./acct/sum/pacct.0105
  644 9839 ./acct/sum/rprt0105
  664 144 ./acct/sum/tacct
  644 144 ./acct/sum/tacct0105
  664 144 ./acct/sum/tacctprev
  664 140 ./acct/sum/wtmp.0105
  664 0 ./fee
- 664 8352 ./pacct
+ 664 8288 ./pacct
  664 0 ./wtmp
 host 14: exit=0
  
@@ -3508,8 +3260,8 @@ host 14: exit=0
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -3520,7 +3272,7 @@ host 14: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3532,7 +3284,7 @@ host 14: exit=0
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -3541,7 +3293,7 @@ host 14: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3553,7 +3305,7 @@ host 14: exit=0
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -3584,8 +3336,8 @@ host 14: exit=0
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -3602,7 +3354,7 @@ host 14: exit=0
 \ 460 lines more, as the 330 above over and over
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      864 DATE pacct
+ -rw-rw-r-- 1 root     system      832 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -3637,13 +3389,13 @@ file 644 /etc/passwd
  long name in the list::22:11:Another:/z/long:
 file 664 /usr/adm/fee empty
 file 664 /usr/adm/pacct
- 261 records
+ 259 records
 \ no newline
 file 664 /usr/adm/wtmp empty
 file 664 /usr/adm/acct/nite/active
  Thu Jan  5 05:40:00 EST 1989
  -rw-rw-r-- 1 root     system       29 DATE fee
- -rw-rw-r-- 1 root     system      864 DATE pacct
+ -rw-rw-r-- 1 root     system      832 DATE pacct
  -rw-rw-r-- 1 root     system      120 DATE wtmp
  files setups complete
  wtmp processing complete
@@ -3669,7 +3421,7 @@ file 644 /usr/adm/acct/nite/cms
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3681,7 +3433,7 @@ file 644 /usr/adm/acct/nite/cms
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
 file 664 /usr/adm/acct/nite/ctmp
  2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
  2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
@@ -3695,7 +3447,7 @@ file 644 /usr/adm/acct/nite/daycms
 file 644 /usr/adm/acct/nite/daytacct
  000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
  000010  0000 0000 0000 0000 0000 4262 aaab 0000  ..........Bb....
- 000020  0000 0000 0000 0000 001c 0001 0000 0000  ................
+ 000020  0000 0000 0000 0000 001b 0001 0000 0000  ................
  000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
  000040  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
  000050  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
@@ -3750,7 +3502,7 @@ file 664 /usr/adm/acct/sum/cms
  000110  0000 0000 0000 0000 0000 0016 0000 0000  ................
  000120  7368 0000 0000 0000 0000 0004 0000 0000  sh..............
  000130  0000 0000 0000 0000 0000 07b0 0000 0000  ................
- 000140  6368 6d6f 6400 0000 0000 0003 0000 0000  chmod...........
+ 000140  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
  000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
 file 664 /usr/adm/acct/sum/cmsprev as /usr/adm/acct/sum/cms
 file 664 /usr/adm/acct/sum/daycms empty
@@ -3764,7 +3516,7 @@ file 664 /usr/adm/acct/sum/loginlog
  89-01-05  bin
  89-01-05  root
 file 644 /usr/adm/acct/sum/pacct.0105
- 28 records
+ 27 records
 \ no newline
 file 644 /usr/adm/acct/sum/rprt0105
  
@@ -3789,8 +3541,8 @@ file 644 /usr/adm/acct/sum/rprt0105
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -3801,7 +3553,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3813,7 +3565,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
@@ -3822,7 +3574,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
- TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
  
  accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
  grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
@@ -3834,7 +3586,7 @@ file 644 /usr/adm/acct/sum/rprt0105
  echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
  cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
  sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
- chmod          3        0.00       0.00         0.00   0.00    0.33     1.00           0           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
  
 \ 46 lines more, as the 1 above over and over
  DATE  LAST LOGIN Page 1
@@ -3865,8 +3617,8 @@ file 644 /usr/adm/acct/sum/rprt0105
  
  	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
  UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
- 0	TOTAL	0	0	0	0	115	417	0	28	3	0	17
- 0	root	0	0	0	0	57	0	0	28	1	0	0
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
  3	bin	0	0	0	0	58	77	0	0	1	0	0
  6	adm	0	0	0	0	0	340	0	0	1	0	17
  
@@ -3884,7 +3636,7 @@ file 644 /usr/adm/acct/sum/rprt0105
 file 664 /usr/adm/acct/sum/tacct
  000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
  000010  0000 0000 0000 0000 0000 42e2 aaab 0000  ..........B.....
- 000020  0000 0000 0000 0000 0038 0002 0000 0000  .........8......
+ 000020  0000 0000 0000 0000 0036 0002 0000 0000  .........6......
  000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
  000040  0000 0000 0000 0000 0000 42e9 5555 4319  ..........B.UUC.
  000050  5555 0000 0000 0000 0000 0002 0000 0000  UU..............
