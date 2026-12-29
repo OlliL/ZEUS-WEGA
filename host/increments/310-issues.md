@@ -83,6 +83,7 @@ Step 7 (owner; "step 8" = to be mended there):
 | #22 | 2026-12-29 | stays: screen(3) says that `scrolf`, `scrolb` and `pageback` are not implemented, no program of the tree calls them; closed |
 | #186 | 2026-12-29 | stays: at most the last of 53 bits, and a constant has the value `atof` gives for the same text; closed |
 | #208 | 2026-12-29 | stays: `bc` keeps its arrays in the registers from 0241 on, System III has the same limit; closed |
+| #434 | 2026-12-29 | step 8: `SEND`: the third argument is the end address, the file is N_MAGIC1 (send(1), COMM 5.2.1, the monitor MON16 of the P8000: `firmware/MON16/p.ldsd.s` of the repository P8000); what it does today (n-1, X_MAGIC1) stays under the name `U8SEND`, a link, the name decides; cases for both, a sentence in both pages send(1). 30 bytes and the check sum are right |
 
 - 2026-12-29 (owner, for step 6 without him): first the four issues with lost data, then 6a to 6h. The manual decides what is right, else the source it comes from; when neither helps, the label `needs-decision`. A small fault found on the way is mended with
   an issue of its own, a larger one goes to 318. `checkall -b` and the corpora concerned after each package; one full checkall at the end of 6h is released, a red corpus is then mended and run alone. `fse`: #262 and #268 (the copy protection) stay as they are, its other faults are mended.
