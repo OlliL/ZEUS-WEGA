@@ -44,7 +44,7 @@ ino_t	ino, maxi, curino;
 
 int	mt;
 char	*magtape = "tape";
-char	mbuf[] = "ct(0,5)";	/* the first dump of the tape */
+char	mbuf[20] = "ct(0,5)";	/* the first dump of the tape */
 char	place[30];
 int	eflag;
 
@@ -249,35 +249,29 @@ char *argv[];
 		exit(0);
 	if (root_flag) {
 		printf("Restoring the root filesystem onto\n");
-		printf("                           %s type disk: ", root_dev);
-		gets(place);
-		if (place[0])
-			strcpy(root_dev, place);
-		printf("                              disk unit %s: ", root_unit);
-		gets(place);
-		if (place[0])
-			strcpy(root_unit, place);
-		printf("                              offset %s: ", root_off);
-		gets(place);
-		if (place[0])
-			strcpy(root_off, place);
+		do
+			printf("                           %s type disk: ", root_dev);
+		while (change(root_dev, sizeof root_dev, 1) == 0);
+		do
+			printf("                              disk unit %s: ", root_unit);
+		while (change(root_unit, sizeof root_unit, 0) == 0);
+		do
+			printf("                              offset %s: ", root_off);
+		while (change(root_off, sizeof root_off, 0) == 0);
 	}
 	if (usr_flag) {
 		if (blk0flag)
 			find_usroff();
 		printf("Restoring the /usr filesystem onto\n");
-		printf("                           %s type disk: ", usr_dev);
-		gets(place);
-		if (place[0])
-			strcpy(usr_dev, place);
-		printf("                              disk unit %s: ", usr_unit);
-		gets(place);
-		if (place[0])
-			strcpy(usr_unit, place);
-		printf("                              offset %s: ", usr_off);
-		gets(place);
-		if (place[0])
-			strcpy(usr_off, place);
+		do
+			printf("                           %s type disk: ", usr_dev);
+		while (change(usr_dev, sizeof usr_dev, 1) == 0);
+		do
+			printf("                              disk unit %s: ", usr_unit);
+		while (change(usr_unit, sizeof usr_unit, 0) == 0);
+		do
+			printf("                              offset %s: ", usr_off);
+		while (change(usr_off, sizeof usr_off, 0) == 0);
 	}
 	strcat(root_disk, root_dev);
 	strcat(root_disk, "(");
@@ -294,8 +288,8 @@ char *argv[];
 	do {
 		do {
 			printf("Tape unit number? ");
-			gets(sysbuf);
-		} while (sysbuf[0] < '0' || sysbuf[0] > '8');
+			gets(sysbuf, sizeof sysbuf);
+		} while (sysbuf[0] < '0' || sysbuf[0] > '3');
 		mbuf[3] = sysbuf[0];
 	} while ((mt = open(mbuf, 0)) == -1);
 	unit[0] = mbuf[3];
@@ -397,10 +391,31 @@ register dev;
 	exit(-1);
 }
 
+/* an answer in the place of the value p of n bytes, nothing typed: it stays. 0: no type of a disk, no number */
+change(p, n, type)
+char *p;
+int n, type;
+{
+	register char *q;
+
+	gets(place, sizeof place);
+	if (place[0] == '\0')
+		return(1);
+	if (type) {
+		if (get_major(place) == -1)
+			return(0);
+	} else
+		for (q = place; *q; q++)
+			if (*q < '0' || *q > '9' || q - place >= n - 1)
+				return(0);
+	strcpy(p, place);
+	return(1);
+}
+
 /* 1: the answer in sysbuf is y or n */
 get_answer()
 {
-	gets(sysbuf);
+	gets(sysbuf, sizeof sysbuf);
 	if (YES || NO)
 		return(1);
 	return(0);
@@ -590,7 +605,7 @@ char *b;
 			((struct spcl *)&tbf[i*BSIZE])->c_magic = 0;
 		bct = 0;
 		i = read(mt, tbf, blockfactor*BSIZE);
-		if (first_time_read) {
+		if (first_time_read && i >= BSIZE) {
 			blockfactor = i/BSIZE;
 			first_time_read = 0;
 		}
@@ -1025,12 +1040,12 @@ custom()
 
 	do {
 		printf("Tape? ");
-		gets(mbuf);
+		gets(mbuf, sizeof mbuf);
 	} while ((mt = open(mbuf, 0)) == -1);
 	magtape = mbuf;
 	do {
 		printf("Disk? ");
-		gets(disk);
+		gets(disk, sizeof disk);
 	} while ((fi = open(disk, 2)) == -1);
 	printf("Last chance before scribbling on disk ");
 	while (getchar() != '\n');
@@ -1062,6 +1077,7 @@ char *type;
 		return(0);
 	if (strcmp(type, "smd") == 0)
 		return(8);
+	return(-1);
 }
 
 /* block 0 for the standard places: usr, swap, root, tmp, z behind each other */

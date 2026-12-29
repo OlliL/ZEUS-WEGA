@@ -60,7 +60,7 @@
   "samkfs main": {
    "file": "samkfs.c",
    "status": "exact",
-   "note": "the interleave is copied into string without a zero: issue #736. The tail of mkfs (argc >= 5) is dead: argc is 0",
+   "note": "The tail of mkfs (argc >= 5) is dead: argc is 0",
    "symptoms": []
   },
   "samkfs cfile": {
@@ -138,7 +138,7 @@
   "samkfs iput": {
    "file": "samkfs.c",
    "status": "exact",
-   "note": "utime is 0: issue #736",
+   "note": "utime is 0: no clock without the system",
    "symptoms": []
   },
   "samkfs badblk": {
@@ -150,7 +150,7 @@
   "sawbz main": {
    "file": "sawbz.c",
    "status": "exact",
-   "note": "numbers compared with strcmp: issue #740; two unused locals; an argument too much for the printf of the drive type",
+   "note": "two unused locals; an argument too much for the printf of the drive type",
    "symptoms": []
   },
   "sawbz get_bootdrv_info": {
@@ -168,7 +168,6 @@
   "sawbz change_disk_config": {
    "file": "sawbz.c",
    "status": "exact",
-   "note": "16 refused: issue #740",
    "symptoms": []
   },
   "sawbz calc_off": {
@@ -180,13 +179,11 @@
   "sawbz get_unit": {
    "file": "sawbz.c",
    "status": "exact",
-   "note": "gets to a pointer never set: issue #740",
    "symptoms": []
   },
   "sawbz get_minor": {
    "file": "sawbz.c",
    "status": "exact",
-   "note": "gets to a pointer never set: issue #740",
    "symptoms": []
   },
   "sawbz do_write": {
@@ -228,7 +225,7 @@
   "sawbz print_layout": {
    "file": "sawbz.c",
    "status": "exact",
-   "note": "vname[9]: issue #740; casts to unsigned long: vd_size of conf.h has long, the original was compiled with unsigned long there or has casts",
+   "note": "casts to unsigned long: vd_size of conf.h has long, the original was compiled with unsigned long there or has casts",
    "symptoms": []
   },
   "sawbz print_blkhead": {
@@ -240,7 +237,7 @@
   "sarestor main": {
    "file": "sarestor.c",
    "status": "exact",
-   "note": "five unused locals; one loop as a goto form (a for loop has its test at another place); the lengths of the answers: issue #742",
+   "note": "five unused locals; one loop as a goto form (a for loop has its test at another place)",
    "symptoms": [
     "S-ODD-FORM"
    ]
@@ -278,7 +275,7 @@
   "sarestor readtape": {
    "file": "sarestor.c",
    "status": "exact",
-   "note": "an unused local; the blocking factor after a read error: issue #742",
+   "note": "an unused local",
    "symptoms": []
   },
   "sarestor flsht": {
@@ -416,7 +413,6 @@
   "sarestor custom": {
    "file": "sarestor.c",
    "status": "exact",
-   "note": "gets into the 8 bytes of mbuf: issue #742",
    "symptoms": []
   },
   "sarestor find_usroff": {
@@ -428,7 +424,6 @@
   "sarestor get_major": {
    "file": "sarestor.c",
    "status": "exact",
-   "note": "no value for an unknown type: issue #742",
    "symptoms": []
   },
   "sarestor write_blk0": {

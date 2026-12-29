@@ -12,18 +12,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| samkfs iput |  | utime is 0: issue #736 |
-| samkfs main |  | the interleave is copied into string without a zero: issue #736. The tail of mkfs (argc >= 5) is dead: argc is 0 |
-| sarestor custom |  | gets into the 8 bytes of mbuf: issue #742 |
+| samkfs iput |  | utime is 0: no clock without the system |
+| samkfs main |  | The tail of mkfs (argc >= 5) is dead: argc is 0 |
 | sarestor doit |  | an unused local |
-| sarestor get_major |  | no value for an unknown type: issue #742 |
 | sarestor get_type |  | no return after exit |
-| sarestor main |  | five unused locals; one loop as a goto form (a for loop has its test at another place); the lengths of the answers: issue #742 |
-| sarestor readtape |  | an unused local; the blocking factor after a read error: issue #742 |
+| sarestor main |  | five unused locals; one loop as a goto form (a for loop has its test at another place) |
+| sarestor readtape |  | an unused local |
 | sarestor write_blk0 |  | three unused locals (guess: the frame has 6 bytes more than used) |
-| sawbz change_disk_config |  | 16 refused: issue #740 |
-| sawbz get_minor |  | gets to a pointer never set: issue #740 |
-| sawbz get_unit |  | gets to a pointer never set: issue #740 |
-| sawbz main |  | numbers compared with strcmp: issue #740; two unused locals; an argument too much for the printf of the drive type |
+| sawbz main |  | two unused locals; an argument too much for the printf of the drive type |
 | sawbz print_blkhead |  | an unused local |
-| sawbz print_layout |  | vname[9]: issue #740; casts to unsigned long: vd_size of conf.h has long, the original was compiled with unsigned long there or has casts |
+| sawbz print_layout |  | casts to unsigned long: vd_size of conf.h has long, the original was compiled with unsigned long there or has casts |
