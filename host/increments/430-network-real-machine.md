@@ -21,11 +21,14 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 ## Known
 
 - Measured in MAME (concept 8.4): what is left of the CPU at 9600 and 19200 baud, receiving and sending.
+- A value from the real P8000 to compare with: K5JB (TCP/IP as a program, not in the kernel) of the owner over SLIP sent the kernel `wega`, 98723 bytes, by ftp in 185 s: 534 bytes a second (2008-04-30, www.pofo.de/blog, "K5JB"; the source: repository P8000, `WEGA/contrib/K5JB`).
+  The line was `tty4`, most likely with 9600 baud: so say `config/startup.net` and `config/slip.sh` (committed 2009-02-14). That is 56 % of the 960 characters a second, 61 % of what SLIP with 512 bytes in a packet can carry (about 880).
+  The line was not full, so K5JB was the limit, not the baud rate; the reason was not looked for. Our network brings about 800 bytes a second there in MAME (SLIP, ZEUS; concept 8.4).
 
 ## Steps
 
 1. [ ] What the owner needs: disk or tape and floppies, a short list of the tests with their commands, the other end on Linux (`slattach`).
-2. [ ] The tests, by the owner.
+2. [ ] The tests, by the owner. Among them the transfer of K5JB again: about 100 KB from the P8000 by ftp, `tty4`, SLIP, 9600 baud.
 3. [ ] The ideas of 8.3, one after the other, each measured before and after: 19200 baud on `tty0` to `tty3` of WEGA (concept 8.4: does the Z80 of the real 8 bit board keep up?), two output queues, more output at once from the pseudo terminal.
 
 ## Decisions
