@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `a51a2a320`** (branch `zeus33`, 2026-12-29).
+**3.3 is in work: this changelog was written and checked up to commit `d2e4cbda0`** (branch `zeus33`, 2026-12-29).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -302,6 +302,7 @@ Against the 3.21 update.
 - **vls**, **vnews**: `h` moves as before with the libscreen of the update too, whose `getkey` gives it back as itself ([#767](https://github.com/OlliL/ZEUS-WEGA/issues/767)).
 - **wc**: a file that cannot be opened gives the exit status 1, and an unknown option prints the usage ([#366](https://github.com/OlliL/ZEUS-WEGA/issues/366)).
 - **whoami**: a user id without a name is reported as that, not as a damaged password file ([#410](https://github.com/OlliL/ZEUS-WEGA/issues/410)).
+- **whois**: `whois -m` names the wrong field in its messages, ends with its input and changes nothing then, puts a new entry into an empty data base once, and can work with an entry that has too few fields. A caller without a line in `/etc/passwd` is refused ([#435](https://github.com/OlliL/ZEUS-WEGA/issues/435)).
 - **write**: a line that begins with `!` is a command also when the input is a file. A terminal on the command line helps without `/etc/utmp` ([#274](https://github.com/OlliL/ZEUS-WEGA/issues/274)).
 - **wtmpfix**: the offset in its messages is written by a function made for it; nothing changes in use ([#33](https://github.com/OlliL/ZEUS-WEGA/issues/33)).
 - **wtmpfix**: its messages show the right place in the file ([#540](https://github.com/OlliL/ZEUS-WEGA/issues/540)).
