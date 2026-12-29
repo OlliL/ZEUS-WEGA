@@ -1,0 +1,16 @@
+# ramdisk: host/perf, for a kernel with the RAM disk (dev/rd.c) and more than 1 MB: the dd of www.pofo.de/P8000/wdcemu.php, to hold MAME against the
+# real machine: /dev/z by the buffers, /dev/rz without them, a file; the first two 3 MB, the file 2 MB
+P=`pwd`
+/etc/mknod /dev/rd0 b 5 0
+/etc/mknod /dev/rrd0 c 5 0
+sh t rrd dd if=/dev/rrd0 of=/dev/null bs=4k count=768
+sh t rd dd if=/dev/rd0 of=/dev/null bs=4k count=768
+/etc/mkfs /dev/rd0 6000
+mkdir /tmp/rd
+/etc/mount /dev/rd0 /tmp/rd
+dd if=/dev/rz of=/tmp/rd/f bs=4k count=512
+sh t rdfile dd if=/tmp/rd/f of=/dev/null bs=4k
+sh t rz dd if=/dev/rz of=/dev/null bs=4k count=768
+sh t z dd if=/dev/z of=/dev/null bs=4k count=768
+/etc/umount /dev/rd0
+echo "@@END"

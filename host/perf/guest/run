@@ -1,0 +1,27 @@
+# run: the row of tests of host/perf, on the machine, in the directory of the tests
+P=`pwd`
+export P
+cd /tmp
+# update writes the buffers every 30 seconds, cron wakes up every minute: they would come at another moment in each run
+kill `ps -e | egrep 'update|cron' | sed 's/^ *\([0-9]*\) .*/\1/'`
+sleep 2
+for i in $*
+do
+	case $i in
+	cpu)	sh $P/t cpu $P/cpu ;;
+	sysc)	sh $P/t sysc $P/sysc ;;
+	ping)	sh $P/t ping $P/ping ;;
+	fork)	sh $P/t fork $P/spawn 100 ;;
+	exec)	sh $P/t exec $P/spawn 100 $P/nul ;;
+	read)	sh $P/t read dd if=$P/big of=/dev/null bs=4k ;;
+	raw)	sh $P/t raw dd if=/dev/rz of=/dev/null bs=4k count=512 ;;
+	again)	sh $P/t again $P/again $P/big 60 ;;
+	write)	sh $P/t write dd if=/dev/rz of=$P/out bs=4k count=256; rm -f $P/out ;;
+	copy)	sh $P/t copy cp $P/big $P/out; rm -f $P/out ;;
+	find)	sh $P/t find find /usr -name nothing -print ;;
+	ls)	sh $P/t ls ls -lR /usr ;;
+	comp)	cp $P/comp.c c.c; sh $P/t comp cc -O -c c.c; rm -f c.c c.o ;;
+	comp3)	sh $P/t comp3 sh $P/cc3 ;;
+	esac
+done
+echo "@@END"

@@ -85,7 +85,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 430 | [ZEUS/WEGA 4.0: the network on the real machine](430-network-real-machine.md) | open (after 440, then waits for the machine) |
 | 440 | [ZEUS/WEGA 4.0: together with 3.3, and the release](440-network-merge-33.md) | open (first merge after 302, the last after 350), next on `zeus40` |
 | 445 | [ZEUS/WEGA 4.0: the corpora of the network against expectations](445-network-expectations.md) | open (waits for the kept results of 3.3) |
-| 446 | [ZEUS/WEGA 4.0: the speed of the whole system](446-performance.md) | open (after 440, when the owner says so) |
+| 446 | [ZEUS/WEGA 4.0: the speed of the whole system](446-performance.md) | the tool to measure is there (`host/perf`); the measures are open (after 440, when the owner says so) |
 | 450 | [ZEUS/WEGA 4.0: Ethernet](450-network-ethernet.md) | open (the real card after 440) |
 
 2026-12-28 (owner): 304, 306 and 308 one after the other, a full checkall released for each; then a pause before 310: the branch `zeus40` takes over the state of `zeus33` first.

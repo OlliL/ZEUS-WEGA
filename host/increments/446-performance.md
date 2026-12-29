@@ -2,7 +2,7 @@
 
 ## Status
 
-open; after 440, begins when the owner says so. On the branch `zeus40`. So far only talked over, and read in the sources: nothing measured by us, nothing changed.
+the tool and the row of tests are there (`host/perf`, 2026-12-29, brought forward by the owner), with the state to compare with; the measures of step 5 come after 440, when the owner says so. On the branch `zeus40`.
 
 ## Goal
 
@@ -64,10 +64,10 @@ Measured by the owner in WEGA on the real machine, `dd` with 4 KB; milliseconds 
 
 ## Steps
 
-1. [ ] **Is MAME right?** The `dd` with the RAM disk (`rd.c`) in MAME against the 93 and 128 KB/s of the real machine. Only when they agree are profiles from MAME worth anything. The times of a disk are not taken from MAME.
-2. [ ] **A profile of the kernel:** the program counter read at intervals by a script of MAME, summed up by function (`nm`); the kernel stays as it is. With the `dd`, and with the compilation of a program; WEGA and ZEUS.
+1. [x] (2026-12-29: within 2 to 6 % with the RAM disk; the table and what MAME counts wrong: `host/perf/README.md`) **Is MAME right?** The `dd` with the RAM disk (`rd.c`) in MAME against the 93 and 128 KB/s of the real machine. Only when they agree are profiles from MAME worth anything. The times of a disk are not taken from MAME.
+2. [x] (2026-12-29, `host/perf/perf.py top`) **A profile of the kernel:** the program counter read at intervals by a script of MAME, summed up by function (`nm`); the kernel stays as it is. With the `dd`, and with the compilation of a program; WEGA and ZEUS.
 3. [ ] **Count the disk:** the drivers count their commands, blocks and the ticks the disk is at work; `timex` shows them (#393).
-4. [ ] **A yardstick:** fixed tasks with `timex` (compile a program, start `ls` 100 times, copy a large file, `find` over /usr) and a part of the Ingres build of 10 to 20 minutes.
+4. [ ] (2026-12-29: the row of tests for MAME is there, `host/perf/guest/run`; the part of the Ingres build is not) **A yardstick:** fixed tasks with `timex` (compile a program, start `ls` 100 times, copy a large file, `find` over /usr) and a part of the Ingres build of 10 to 20 minutes.
 5. [ ] **The measures,** one at a time, each measured before and after:
    - the expensive places of the read path that step 2 shows
    - read several blocks ahead when a file is read in order
@@ -80,6 +80,19 @@ Measured by the owner in WEGA on the real machine, `dd` with 4 KB; milliseconds 
 
 Not planned: blocks of 1 KB (another format of the disks, `fsck`, `dump`, boot). Low: the order of the blocks on the disk, it helps only with the original WDC.
 
+## First results (2026-12-29, MAME, seconds; `host/perf/results`)
+
+| | WEGA, 4 MHz | ZEUS, 5.56 MHz | Where the kernel spends it |
+|---|---|---|---|
+| read a file of 1 MB | 16.5 | 8.6 | WEGA: 36 % `_mdin` (half of it is MAME's fault), then `_getblk` and `_incore`, the search for a buffer: 16 %, on ZEUS 26 %; copying to the program 9 and 13 % |
+| `ls -lR /usr` | 102 | 71 | `_namei` alone 21 % |
+| 100 programs started | 9.6 | 8.0 | spread over `_exece`, `_copyseg`, `_newproc`, `_exit`; ZEUS: 20 % in `_fubyte` and `_subyte`, the arguments byte by byte |
+| compile a program | 159 | 111 | the kernel has only 17 and 14 %: here the code of the passes counts |
+| the same three times at once | 493 | 331 | it swaps with 1 MB, the kernel stays below 20 % |
+
+- The disk of MAME answers at once, so nothing is idle here; on the real machine the waiting for the disk comes on top.
+- `getblk` and `incore` (called by `breada` for every block) go through the chain of the same hash value, 17 chains for 100 buffers (`NHBUF`). With more buffers the chains get longer: `NHBUF` must grow with them.
+
 ## Decisions
 
 - 2026-12-29 (owner): an increment of its own, 446; first measure, the changes after that.
@@ -87,3 +100,4 @@ Not planned: blocks of 1 KB (another format of the disks, `fsck`, `dump`, boot).
 ## Log
 
 - 2026-12-29: talked over with the owner; the measurements above are the owner's.
+- 2026-12-29: `host/perf` made and tried on both systems, two full runs each.

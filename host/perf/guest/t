@@ -1,0 +1,9 @@
+# t NAME COMMAND [ARG...]: one test of host/perf: the marks for perf.lua, the figures of the kernel by timex. The sleep lets the disk come to rest.
+N=$1
+shift
+sync
+sleep 3
+echo "@@B $N"
+timex $* > /dev/null 2> /tmp/perf.t
+echo "@@E $N"
+cat /tmp/perf.t

@@ -1,0 +1,7 @@
+# cc3: a test of host/perf: three compilations at the same time
+for i in 1 2 3
+do
+	(mkdir /tmp/perf$i; cd /tmp/perf$i; cp $P/comp.c c$i.c; cc -O -c c$i.c) &
+done
+wait
+rm -rf /tmp/perf1 /tmp/perf2 /tmp/perf3
