@@ -894,3 +894,47 @@ y:
 step: make y
 step: make x
 step: make -k y x
+
+== status-255
+# src: the exit status of a command is a byte: 255, not -1 (issue #317)
+all:
+	(exit 255)
+-- case
+step: make
+expect: output contains 'Error code 255'
+
+== shell-builtin
+# src: a comment and the commands only the shell has go to the shell, also without a special character (issues #317, #318)
+all:
+	# a comment behind a tab
+	cd /
+	umask 022
+	exit 3
+-- case
+step: make
+expect: output contains 'Error code 3'
+
+== no-newline-last
+# src: a last line without its newline counts (issue #519)
+-- case
+host: printf 'all: a\n\techo made\na:\n\techo a' > mk
+step: make -f mk
+expect: output contains 'echo a'
+
+== long-line
+# src: a line over 2499 characters, in the file or by its macros, is refused (issue #518)
+-- case
+host: awk 'BEGIN{printf "all:\n\techo "; for(i=0;i<3000;i++)printf "x"; print ""}' > m1; awk 'BEGIN{printf "all:\n\t@echo "; for(i=0;i<2400;i++)printf "x"; print ""}' > m2; awk 'BEGIN{printf "A="; for(i=0;i<1000;i++)printf "x"; print "\nall:\n\techo $(A) $(A) $(A)"}' > m3
+step: make -f m1
+expect: output contains 'line too long'
+step: make -f m2
+expect: output contains 'xxxxxxxxxx'
+step: make -f m3
+expect: output contains 'line too long'
+
+== many-directories
+# src: a directory is closed when it is read: 30 of them in one makefile (issue #319)
+-- case
+host: for i in 1 2 3; do for j in 1 2 3 4 5 6 7 8 9; do mkdir d$i$j; echo x > d$i$j/f.c; done; done; (echo all: `echo d??/f.c | sed 's/[.]c/.o/g'`; printf '\techo all\n.c.o:\n\techo $<\n') > mk
+step: make -f mk
+expect: output contains 'echo all'

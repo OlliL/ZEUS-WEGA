@@ -22,7 +22,7 @@ int nohalt;
 	if(IS_ON(NOEX) && Makecall == NO)
 		return(0);
 
-	if(metas(comstring))
+	if(metas(comstring) || isshcmd(comstring))
 		status = doshell(comstring,nohalt);
 	else
 		status = doexec(comstring);
@@ -42,6 +42,33 @@ register CHARSTAR s;
 	return(NO);
 }
 
+/*
+ *	Is it a comment or a command that only the shell itself has?
+ */
+CHARSTAR shcmds[] = {
+	".", "cd", "eval", "exec", "exit", "read", "set", "shift",
+	"times", "trap", "umask", "wait", 0
+};
+
+isshcmd(s)
+register CHARSTAR s;
+{
+	register CHARSTAR p, t;
+	register CHARSTAR *q;
+
+	while(*s==BLANK || *s==TAB)
+		++s;
+	if(*s == POUND)
+		return(YES);
+	for(q = shcmds; *q; ++q)
+	{
+		for(p = s, t = *q; *t && *p == *t; ++p, ++t);
+		if(*t==CNULL && (*p==CNULL || *p==BLANK || *p==TAB))
+			return(YES);
+	}
+	return(NO);
+}
+
 doshell(comstring,nohalt)
 register CHARSTAR comstring;
 register int nohalt;
@@ -52,7 +79,6 @@ register int nohalt;
 	if((waitpid = fork()) == 0)
 	{
 		enbint(0);
-		doclose();
 
 		setenv();
 		shell = varptr("SHELL")->varval;
@@ -86,29 +112,12 @@ await()
 }
 
 
-
-
-
-
-doclose()	/* Close open directory files before exec'ing */
-{
-	register OPENDIR od;
-
-	for (od = firstod; od != 0; od = od->nextopendir)
-		if (od->dirfc != NULL)
-			fclose(od->dirfc);
-}
-
-
-
-
-
 doexec(str)
 register CHARSTAR str;
 {
 	register CHARSTAR t;
 	register CHARSTAR *p;
-	CHARSTAR argv[200];
+	static CHARSTAR argv[OUTMAX/2+1];
 	int status;
 
 	while( *str==BLANK || *str==TAB )
@@ -131,7 +140,6 @@ register CHARSTAR str;
 	if((waitpid = fork()) == 0)
 	{
 		enbint(0);
-		doclose();
 		setenv();
 		execvp(str, argv);
 		fatal1("Cannot load %s",str);
