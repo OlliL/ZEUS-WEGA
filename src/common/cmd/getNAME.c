@@ -69,11 +69,12 @@ getpage(in)
 			return;
 		if (linbuf[0] != '.')
 			continue;
-		if (linbuf[1] == 'S' && linbuf[2] == 'H')
-			break;
-		if (linbuf[1] == 's' && linbuf[2] == 'h')
+		if (linbuf[1] == 'S' && linbuf[2] == 'H' ||
+		    linbuf[1] == 's' && linbuf[2] == 'h')
 			break;
 	}
+	if (!isname(&linbuf[3]))	/* the page has no NAME in front */
+		return;
 	trimln(headbuf);
 	printf("%s\t", headbuf);
 	for (;;) {
@@ -92,6 +93,19 @@ getpage(in)
 		printf("%s", linbuf);
 	}
 	printf("\n");
+}
+
+/*
+ * is it the heading NAME, also in quotes?
+ */
+isname(cp)
+	register char *cp;
+{
+
+	while (*cp == ' ' || *cp == '\t' || *cp == '"')
+		cp++;
+	return (strncmp(cp, "NAME", 4) == 0 && (cp[4] == '\n' ||
+	    cp[4] == '"' || cp[4] == ' ' || cp[4] == '\t' || cp[4] == 0));
 }
 
 trimln(cp)

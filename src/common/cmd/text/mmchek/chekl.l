@@ -341,7 +341,7 @@ SP [ ]
 	bs = 1 ;
 	}
 
-^{C}.BE	{if(!bs)
+^{C}BE	{if(!bs)
 	printf("   Missing .BS before .BE at line %d\n",yylineno) ;
 
 	if(ds || fs )

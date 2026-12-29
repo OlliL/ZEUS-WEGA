@@ -13,6 +13,7 @@ step 0 mmchek: exit=0
  t.in:
     .BS at line 2 within .BS
     Missing .BS before .BE at line 5
+    Missing .BS before .BE at line 6
     .BS at line 8 within .DS
     .BS at line 11 within .BS
     .BS at line 11 within .FS
@@ -103,11 +104,12 @@ step 0 mmchek: exit=0
 file 644 t.in as given
 == files
 host 0: exit=0
-step 1 mmchek: exit=0
+step 1 mmchek: exit=1
  t.in:
     Unfinished .DS
     1 lines done.
  
+ Can't open nichtda
  u:
     Missing .TE before .H at line 2
     2 lines done.
@@ -150,7 +152,7 @@ step 0 mmchek: exit=0
  
 file 644 t.in as given
 == missing
-step 0 mmchek: exit=19
+step 0 mmchek: exit=1
  Can't open nichtda
  t.in:
     Unfinished .TS

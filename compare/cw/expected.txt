@@ -19570,13 +19570,28 @@ file 644 p1243 as t.in given
 file 644 t.in as given
 == cut-in-dots-segv
 host 0: exit=0
-step 1 cw: exit=-11
- -- stderr
- UNGETC ERROR
+step 1 cw: exit=0
+ .fp 3 CW
+ .CW
+ .nr cW \n(.f
+ .ft P
+ .nr cE \n(.f
+ .br
+ .ft 3
+ .cs 3 24
+ abc
+ \&.
 \ no newline
-step 2 cw: exit=-11
- -- stderr
- UNGETC ERROR
+step 2 cw: exit=0
+ .fp 3 CW
+ .CW
+ .nr cW \n(.f
+ .ft P
+ .nr cE \n(.f
+ .br
+ .ft 3
+ .cs 3 24
+ \&. 
 \ no newline
 file 644 a
  .CW
@@ -29357,7 +29372,7 @@ step 2 cw: exit=0
  .ft \n(cW
  .PC a\
  a\
-~\xff.nr cW \\n(.f
+ .nr cW \n(.f
  .ft P 
  .nr cE \n(.f
  .ft 3
@@ -29391,7 +29406,7 @@ step 2 cw: exit=0
  .ft \n(cW
  .PC a\(
  a\(
-~\xff.nr cW \\n(.f
+ .nr cW \n(.f
  .ft P 
  .nr cE \n(.f
  .ft 3
@@ -29425,7 +29440,7 @@ step 2 cw: exit=0
  .ft \n(cW
  .PC a\(n
  a\(n
-~\xff.nr cW \\n(.f
+ .nr cW \n(.f
  .ft P 
  .nr cE \n(.f
  .ft 3
@@ -34415,7 +34430,7 @@ step 3 cw: exit=0
  .ft \n(cW
  .PC a\
  a\
-~\xff.nr cW \\n(.f
+ .nr cW \n(.f
  .ft P 
  .nr cE \n(.f
  .ft 3
@@ -34449,7 +34464,7 @@ step 3 cw: exit=0
  .ft \n(cW
  .PC a\(
  a\(
-~\xff.nr cW \\n(.f
+ .nr cW \n(.f
  .ft P 
  .nr cE \n(.f
  .ft 3
@@ -34483,7 +34498,7 @@ step 3 cw: exit=0
  .ft \n(cW
  .PC a\(n
  a\(n
-~\xff.nr cW \\n(.f
+ .nr cW \n(.f
  .ft P 
  .nr cE \n(.f
  .ft 3
@@ -41796,9 +41811,12 @@ host 1: exit=0
 host 2: exit=0
 step 3 cw: exit=0
  .fp 3 CW
-~.CP a b\xff\\&\\f3a\\fPb\xff
+~.CP a b\xff\\&\\f3a\\fPb
 \ no newline
-step 4 cw: exit=-11
+step 4 cw: exit=0
+ .fp 3 CW
+~.PC \\"a b\xff\\"a\\&\\f3b\\fP
+\ no newline
 step 5 cw: exit=0
  .fp 3 CW
  .CW
@@ -41810,7 +41828,7 @@ step 5 cw: exit=0
  .cs 3 24
  .ft \n(cE
  .ft \n(cW
-~.CP a b\xff\\&\\f3a\\fPb\xff.nr cW \\n(.f
+~.CP a b\xff\\&\\f3a\\fPb.nr cW \\n(.f
  .ft P 
  .nr cE \n(.f
  .ft 3

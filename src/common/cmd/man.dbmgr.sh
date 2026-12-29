@@ -34,6 +34,8 @@ while ($dbsize[1] > $maxdbsize)
 			rm -f $i
 		endif
 	end
+	# at -1 every file is gone; what is left are directories
+	if ($age < 0) break
 	if (`ls $database | wc -w` == 0) break
 	set dbsize = `du -s $database`
 	@ age--

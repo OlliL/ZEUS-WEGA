@@ -98,3 +98,11 @@ machine: user 100 10
 step: /etc/man.dbmgr
 expect: exit 1
 expect: output is '-- stderr\n/etc/man.dbmgr: /etc/man.dbmgr: cannot execute\n'
+
+== directories-left
+# src: over the limit with nothing but directories in the database: the loop ends (issue #323)
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format tmp.img 400 500000000; mkdir -p $Z8K_OVERLAY/tmp/man/d1 $Z8K_OVERLAY/tmp/man/d2
+step: /etc/man.dbmgr
+host: ls $Z8K_OVERLAY/tmp/man | tr '\n' ' '
+expect: output contains 'd1 d2'

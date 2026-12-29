@@ -10,6 +10,11 @@ file 644 a.1 as given
 step 0 getNAME: exit=1
  -- stderr
  nosuch: No such file or directory
+== no-name
+step 0 getNAME: exit=0
+ .TH Q 1 WEGA	q \- in quotes
+file 644 n.1 as given
+file 644 q.1 as given
 == no-sh
 step 0 getNAME: exit=0
 file 644 e.1 as given
