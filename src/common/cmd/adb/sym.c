@@ -96,14 +96,17 @@ nextsym()
 {
 }
 
-/* sequential search through file */
+/* sequential search through file; sympos: where the next part of the table begins (the data map may read the same file
+   between two parts) */
+static L_INT	sympos;
+
 symset()
 {
 	symnxt = symbuf;
 	IF symrqd
-	THEN	longseek(fsym, symoff);
+	THEN	sympos = symoff;
 		symread(); symrqd=FALSE;
-	ELSE	longseek(fsym, symoff+(symend-symbuf)*SYMTABSIZ);
+	ELSE	sympos = symoff+(symend-symbuf)*SYMTABSIZ;
 	FI
 }
 
@@ -129,9 +132,9 @@ symread()
 {
 	INT		symlen;
 	INT		i, n;
-	L_INT		off;
 	SYMPTR		last, p;
 
+	longseek(fsym, sympos);
 	IF (symlen=read(fsym,symbuf,sizeof symbuf))>=SYMTABSIZ
 	THEN	symnxt = symbuf;
 		FOR p = symbuf; p < &symbuf[symlen/SYMTABSIZ];
@@ -144,11 +147,9 @@ symread()
 			FI
 		OD
 		IF p > &symbuf[SYMSIZ]
-		THEN	off = ((long)((&symbuf[SYMSIZ]-last)*SYMTABSIZ))&0xffff;
-			off = -off;
-			lseek(fsym, off, 1);
-			p = last;
+		THEN	p = last;
 		FI
+		sympos += (long)(p-symbuf)*SYMTABSIZ;
 		symend = p;
 		return(TRUE);
 	ELSE	return(FALSE);

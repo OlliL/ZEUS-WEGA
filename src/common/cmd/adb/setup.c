@@ -27,7 +27,6 @@ setsym()
 
 	fsym=getfile(symfil,1);
 	txtmap.ufd=fsym;
-	findsym(&dot,ISYM);
 	IF read(fsym, &hdr, sizeof hdr)==sizeof hdr
 	THEN	curseg = (hdr.s_flag&SF_7FSTK ? 0x7f : 0x3f);
 		magic=hdr.s_magic;
@@ -248,7 +247,7 @@ CHAR	seg;
 		FI
 		IF magic==S_MAGIC1 ORF magic==N_MAGIC1
 		THEN datmap.e1 = txtsiz+datsiz;
-		ELSE datmap.e1 = segtab[j].st_bss+datsiz;
+		ELSE datmap.e1 = segtab[i].st_bss+datsiz;
 		FI
 	FI
 }

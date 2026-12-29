@@ -20,13 +20,9 @@ L_REAL		fpcvt();
 
 printtrace(modif)
 {
-	INT		narg, i, stat, name, limit, inst;
-	POS		dynam;
+	INT		i;
 	REG BKPTR	bkptr;
-	CHAR		hi;
-	INT		word;
 	STRING		comptr;
-	L_INT		argp, frame;
 	SYMPTR		symp;
 
 	IF cntflg==0 THEN cntval = -1; FI
@@ -140,14 +136,20 @@ printtrace(modif)
 		symset();
 		WHILE (symp=symget())
 		DO chkerr();
-		   IF (symp->symf)==043 ORF (symp->symf)==044
+		   i = symp->symf & ~N_SEG;
+		   IF i==N_EXT+N_DATA ORF i==N_EXT+N_BSS
 		   THEN {
 			ADDR	a;
 
 			itolws.L = symp->symv;
 			a.a_segno = (itolws.I[0]>>8)&0177;
 			a.a_offset = (POS)symp->symv;
-			printf("%.8s:%12t%%%04x\n", symname, get(&a,DSP));
+			i = get(&a,DSP);
+			IF errflg		/* no value: bss without a core file */
+			THEN	errflg = 0;
+				printf("%.8s:%12t?\n", symname);
+			ELSE	printf("%.8s:%12t%%%04x\n", symname, i);
+			FI
 			}
 		   FI
 		OD

@@ -331,23 +331,367 @@ step 0 adb: exit=0
 file 755 calc as given
 file 644 t.in as given
 == externals (wega)
-step 0 adb: exit=1
+step 0 adb: exit=0
  ADB: P8000 1.6
- ? _environ:   %0000
- data address not found
+ ? _environ:   ?
+ _vars:	    ?
+ _lp:	    ?
+ _errors:    ?
+ _trace:	    ?
+ _ops:	    %2b01
+ _optind:    %0001
+ _names:	    %0756
+ _zeros:	    ?
+ _opterr:    %0001
+ _optopt:    ?
+ _optarg:    ?
+ _tiob:	    %0001
+ __tcount:   ?
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
  ? 
 \ no newline
 file 755 calc as given
 file 644 t.in as given
 == externals (zeus)
-step 0 adb: exit=1
+step 0 adb: exit=0
  ADB: S8000 1.6
- ? _environ:   %0000
- data address not found
+ ? _environ:   ?
+ _vars:	    ?
+ _lp:	    ?
+ _errors:    ?
+ _trace:	    ?
+ _ops:	    %2b01
+ _optind:    %0001
+ _names:	    %0756
+ _zeros:	    ?
+ _opterr:    %0001
+ _optopt:    ?
+ _optarg:    ?
+ _tiob:	    %0001
+ __tcount:   ?
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
  ? 
 \ no newline
 file 755 calc as given
 file 644 t.in as given
+== externals-many (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+host 2: exit=0
+step 3 adb: exit=0
+ ADB: P8000 1.6
+ ? ? _environ:   %0064
+ _v000:	    %5f00
+ _v001:	    %0038
+ _v002:	    %7f01
+ _v003:	    %e804
+ _v004:	    %8322
+ _v005:	    %e800
+ _v006:	    %a9f1
+ _v007:	    %9e08
+ _v008:	    %abf1
+ _v009:	    %e8fa
+ _v010:	    %5f00
+ _v011:	    %003e
+ _v012:	    %9e08
+ _v013:	    %a178
+ _v014:	    %5f00
+ _v015:	    %0048
+ _v016:	    %a180
+ _v017:	    %7f01
+ _v018:	    %9e08
+ _v019:	    %0000
+ _v020:	    %0000
+ _v021:	    %0001
+ _v022:	    %0002
+ _v023:	    %0003
+ _v024:	    %0004
+ _v025:	    %0005
+ _v026:	    %0006
+ _v027:	    %0007
+ _v028:	    %0008
+ _v029:	    %0009
+ _v030:	    %000a
+ _v031:	    %000b
+ _v032:	    %000c
+ _v033:	    %000d
+ _v034:	    %000e
+ _v035:	    %000f
+ _v036:	    %0010
+ _v037:	    %0011
+ _v038:	    %0012
+ _v039:	    %0013
+ _v040:	    %0014
+ _v041:	    %0015
+ _v042:	    %0016
+ _v043:	    %0017
+ _v044:	    %0018
+ _v045:	    %0019
+ _v046:	    %001a
+ _v047:	    %001b
+ _v048:	    %001c
+ _v049:	    %001d
+ _v050:	    %001e
+ _v051:	    %001f
+ _v052:	    %0020
+ _v053:	    %0021
+ _v054:	    %0022
+ _v055:	    %0023
+ _v056:	    %0024
+ _v057:	    %0025
+ _v058:	    %0026
+ _v059:	    %0027
+ _v060:	    %0028
+ _v061:	    %0029
+ _v062:	    %002a
+ _v063:	    %002b
+ _v064:	    %002c
+ _v065:	    %002d
+ _v066:	    %002e
+ _v067:	    %002f
+ _v068:	    %0030
+ _v069:	    %0031
+ _v070:	    %0032
+ _v071:	    %0033
+ _v072:	    %0034
+ _v073:	    %0035
+ _v074:	    %0036
+ _v075:	    %0037
+ _v076:	    %0038
+ _v077:	    %0039
+ _v078:	    %003a
+ _v079:	    %003b
+ _v080:	    %003c
+ _v081:	    %003d
+ _v082:	    %003e
+ _v083:	    %003f
+ _v084:	    %0040
+ _v085:	    %0041
+ _v086:	    %0042
+ _v087:	    %0043
+ _v088:	    %0044
+ _v089:	    %0045
+ _v090:	    %0046
+ _v091:	    %0047
+ _v092:	    %0048
+ _v093:	    %0049
+ _v094:	    %004a
+ _v095:	    %004b
+ _v096:	    %004c
+ _v097:	    %004d
+ _v098:	    %004e
+ _v099:	    %004f
+ _v100:	    %0050
+ _v101:	    %0051
+ _v102:	    %0052
+ _v103:	    %0053
+ _v104:	    %0054
+ _v105:	    %0055
+ _v106:	    %0056
+ _v107:	    %0057
+ _v108:	    %0058
+ _v109:	    %0059
+ _v110:	    %005a
+ _v111:	    %005b
+ _v112:	    %005c
+ _v113:	    %005d
+ _v114:	    %005e
+ _v115:	    %005f
+ _v116:	    %0060
+ _v117:	    %0061
+ _v118:	    %0062
+ _v119:	    %0063
+ ? 
+\ no newline
+step 4 adb: exit=0
+ ADB: P8000 1.6
+ ? 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': symbol not found.  Truncated, searching....
+ symbol not found
+ ? 		%002a
+ ? 
+\ no newline
+host 5: exit=0
+file 644 t.in
+ /m 0 1000 0
+ $e
+file 644 u.in
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=x
+ main=x
+== externals-many (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+host 2: exit=0
+step 3 adb: exit=0
+ ADB: S8000 1.6
+ ? ? _environ:   %0064
+ _v000:	    %5f00
+ _v001:	    %0038
+ _v002:	    %7f01
+ _v003:	    %e804
+ _v004:	    %8322
+ _v005:	    %e800
+ _v006:	    %a9f1
+ _v007:	    %9e08
+ _v008:	    %abf1
+ _v009:	    %e8fa
+ _v010:	    %5f00
+ _v011:	    %003e
+ _v012:	    %9e08
+ _v013:	    %a178
+ _v014:	    %5f00
+ _v015:	    %0048
+ _v016:	    %a180
+ _v017:	    %7f01
+ _v018:	    %9e08
+ _v019:	    %0000
+ _v020:	    %0000
+ _v021:	    %0001
+ _v022:	    %0002
+ _v023:	    %0003
+ _v024:	    %0004
+ _v025:	    %0005
+ _v026:	    %0006
+ _v027:	    %0007
+ _v028:	    %0008
+ _v029:	    %0009
+ _v030:	    %000a
+ _v031:	    %000b
+ _v032:	    %000c
+ _v033:	    %000d
+ _v034:	    %000e
+ _v035:	    %000f
+ _v036:	    %0010
+ _v037:	    %0011
+ _v038:	    %0012
+ _v039:	    %0013
+ _v040:	    %0014
+ _v041:	    %0015
+ _v042:	    %0016
+ _v043:	    %0017
+ _v044:	    %0018
+ _v045:	    %0019
+ _v046:	    %001a
+ _v047:	    %001b
+ _v048:	    %001c
+ _v049:	    %001d
+ _v050:	    %001e
+ _v051:	    %001f
+ _v052:	    %0020
+ _v053:	    %0021
+ _v054:	    %0022
+ _v055:	    %0023
+ _v056:	    %0024
+ _v057:	    %0025
+ _v058:	    %0026
+ _v059:	    %0027
+ _v060:	    %0028
+ _v061:	    %0029
+ _v062:	    %002a
+ _v063:	    %002b
+ _v064:	    %002c
+ _v065:	    %002d
+ _v066:	    %002e
+ _v067:	    %002f
+ _v068:	    %0030
+ _v069:	    %0031
+ _v070:	    %0032
+ _v071:	    %0033
+ _v072:	    %0034
+ _v073:	    %0035
+ _v074:	    %0036
+ _v075:	    %0037
+ _v076:	    %0038
+ _v077:	    %0039
+ _v078:	    %003a
+ _v079:	    %003b
+ _v080:	    %003c
+ _v081:	    %003d
+ _v082:	    %003e
+ _v083:	    %003f
+ _v084:	    %0040
+ _v085:	    %0041
+ _v086:	    %0042
+ _v087:	    %0043
+ _v088:	    %0044
+ _v089:	    %0045
+ _v090:	    %0046
+ _v091:	    %0047
+ _v092:	    %0048
+ _v093:	    %0049
+ _v094:	    %004a
+ _v095:	    %004b
+ _v096:	    %004c
+ _v097:	    %004d
+ _v098:	    %004e
+ _v099:	    %004f
+ _v100:	    %0050
+ _v101:	    %0051
+ _v102:	    %0052
+ _v103:	    %0053
+ _v104:	    %0054
+ _v105:	    %0055
+ _v106:	    %0056
+ _v107:	    %0057
+ _v108:	    %0058
+ _v109:	    %0059
+ _v110:	    %005a
+ _v111:	    %005b
+ _v112:	    %005c
+ _v113:	    %005d
+ _v114:	    %005e
+ _v115:	    %005f
+ _v116:	    %0060
+ _v117:	    %0061
+ _v118:	    %0062
+ _v119:	    %0063
+ ? 
+\ no newline
+step 4 adb: exit=0
+ ADB: S8000 1.6
+ ? 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': symbol not found.  Truncated, searching....
+ symbol not found
+ ? 		%002a
+ ? 
+\ no newline
+host 5: exit=0
+file 644 t.in
+ /m 0 1000 0
+ $e
+file 644 u.in
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=x
+ main=x
+== externals-segmented (wega)
+step 0 /bin/scc: exit=0
+host 1: exit=0
+step 2 adb: exit=0
+ ADB: P8000 1.6
+ ? _environ:   ?
+ _aa:	    %0005
+ _bb:	    %0006
+ ? 
+\ no newline
+host 3: exit=0
+file 644 m.c as given
+file 644 t.in
+ $e
+== externals-segmented (zeus)
+step 0 /bin/scc: exit=0
+host 1: exit=0
+step 2 adb: exit=0
+ ADB: S8000 1.6
+ ? _environ:   ?
+ _aa:	    %0005
+ _bb:	    %0006
+ ? 
+\ no newline
+host 3: exit=0
+file 644 m.c as given
+file 644 t.in
+ $e
 == formats (wega)
 step 0 adb: exit=0
  ADB: P8000 1.6
@@ -5798,8 +6142,19 @@ file 644 t.in as given
 == x-expr (wega)
 step 0 adb: exit=1
  ADB: P8000 1.6
- ? _environ:   %0000
- data address not found
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %01c0
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
  ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 22:46:40
@@ -5968,8 +6323,19 @@ step 0 adb: exit=1
 \ no newline
 step 1 adb: exit=1
  ADB: P8000 1.6
- ? _environ:   %0000
- data address not found
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %01c0
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
  ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 22:46:40
@@ -6138,8 +6504,19 @@ step 1 adb: exit=1
 \ no newline
 step 2 adb: exit=1
  ADB: P8000 1.6
- ? _environ:   %0000
- data address not found
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %01c0
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
  ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 22:46:40
@@ -6311,8 +6688,19 @@ file 644 t.in as given
 == x-expr (zeus)
 step 0 adb: exit=1
  ADB: S8000 1.6
- ? _environ:   %0000
- data address not found
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %01c0
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
  ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 19:46:40
@@ -6481,8 +6869,19 @@ step 0 adb: exit=1
 \ no newline
 step 1 adb: exit=1
  ADB: S8000 1.6
- ? _environ:   %0000
- data address not found
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %01c0
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
  ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 19:46:40
@@ -6651,8 +7050,19 @@ step 1 adb: exit=1
 \ no newline
 step 2 adb: exit=1
  ADB: S8000 1.6
- ? _environ:   %0000
- data address not found
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %01c0
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
  ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 19:46:40
@@ -6824,7 +7234,20 @@ file 644 t.in as given
 == x-expr-seg (wega)
 step 0 adb: exit=1
  ADB: P8000 1.6
- ? ? _lo:		     100000
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %0000
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
+ ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 22:46:40
  ? _lo:		000000303240
@@ -6997,7 +7420,20 @@ step 0 adb: exit=1
 \ no newline
 step 1 adb: exit=1
  ADB: P8000 1.6
- ? ? _lo:		     100000
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %0000
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
+ ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 22:46:40
  ? _lo:		000000303240
@@ -7170,7 +7606,20 @@ step 1 adb: exit=1
 \ no newline
 step 2 adb: exit=1
  ADB: P8000 1.6
- ? ? _lo:		     100000
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %0000
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
+ ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 22:46:40
  ? _lo:		000000303240
@@ -7346,7 +7795,20 @@ file 644 t.in as given
 == x-expr-seg (zeus)
 step 0 adb: exit=1
  ADB: S8000 1.6
- ? ? _lo:		     100000
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %0000
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
+ ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 19:46:40
  ? _lo:		000000303240
@@ -7519,7 +7981,20 @@ step 0 adb: exit=1
 \ no newline
 step 1 adb: exit=1
  ADB: S8000 1.6
- ? ? _lo:		     100000
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %0000
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
+ ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 19:46:40
  ? _lo:		000000303240
@@ -7692,7 +8167,20 @@ step 1 adb: exit=1
 \ no newline
 step 2 adb: exit=1
  ADB: S8000 1.6
- ? ? _lo:		     100000
+ ? _environ:   ?
+ _tab:	    %0001
+ _lo:	    %0001
+ _dd:	    %3ff8
+ _ff:	    %c010
+ _str:	    %7465
+ _ptr:	    %0000
+ _zero:	    ?
+ __tcount:   ?
+ _tiob:	    %0001
+ __sobuf:    ?
+ _deverr:    %0000
+ _errno:	    %0000
+ ? _lo:		     100000
  ? _lo:		%000186a0
  ? _lo:		1970 Jan  1 19:46:40
  ? _lo:		000000303240

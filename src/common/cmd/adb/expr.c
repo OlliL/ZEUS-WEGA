@@ -238,8 +238,8 @@ readsym()
 	p = isymbol;
 	REP IF p < &isymbol[127]
 	    THEN *p++ = lastc;
-		 readchar();
 	    FI
+	    readchar();
 	PER symchar(1) DONE
 	*p = 0;
 }
