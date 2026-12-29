@@ -12,12 +12,9 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | r, R and t set the flag of l (issue #652). |
 | doit | 0x01ec | The rest of the loop body in `if (!found) { ... }`: the loops keep their tests on top; n and buf are locals of their blocks. |
 | longt | 0x0bc6 | `if (di_nlink == 0) return;`: sp is loaded again behind it. |
 | ishead | 0x1834 | `goto bad` into the block of the second if: buf is loaded again. |
-| checkw | 0x1c88 | Loops at the end of the input (issue #651). |
-| setfree | 0x1e6c | The blocks are counted from the sizes of the files (issue #653). |
 | indblks | 0x1f78 | The second l3tol has a fourth argument (used), which it does not take. |
 
 ## Not reached by the corpus

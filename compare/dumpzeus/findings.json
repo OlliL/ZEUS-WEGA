@@ -172,7 +172,6 @@
    "size_orig": 312,
    "status": "exact",
    "kind": "proven",
-   "note": "The entry found is counted before the compare: a second entry in /etc/ddate (issue #275); the bytes behind the name (issue #550).",
    "symptoms": [
     "S-QUIRK"
    ]

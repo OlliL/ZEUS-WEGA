@@ -22,7 +22,7 @@ step: restor lvf arch
 expect: exit 0
 
 == v-alone
-# src (issue #652): v without l: the message comes only with x; r, R and t set the flag of l
+# src: v without l has no use, and is told so (issue #652)
 -- one
 1
 -- case
@@ -188,4 +188,81 @@ step: restor x a dir/b big
   operator: at 'ready to continue: ' type '1\n'
   operator: at 'continue restor' insert ct0 t2.tap type '\n'
 host: wc -c < big; wc -c < dir/b
+expect: output contains '6000'
+
+== x-w-file
+# the answers to w in a file (issue #651); a yes without a name behind one with a name
+-- yes
+1
+y other
+y
+-- case
+step: restor xwf arch a big
+stdin: yes
+host: cat other; wc -c < big
+expect: output contains 'alpha'
+expect: output contains '6000'
+
+== r-no-answer
+# the last question at the end of the input: nothing is written (issue #651)
+-- case
+host: cp z.img old
+step: sh -c '/etc/restor rf arch /dev/rz < /dev/null'
+host: cmp z.img old && echo same
+expect: output contains 'same'
+
+== x-hole
+# a file with holes at its beginning and its end (its
+# addresses 0, 1, 8 and 9 are cleared)
+-- one
+1
+-- case
+host: python3 -c "open('h','wb').write(bytes(1024)+b'end'*1000+bytes(676))" && python3 $WEGA_HOST/tools/wegafs.py put z.img /hole h 644 3 3 500000000
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 8 * 64 + 12); f.write(bytes(6)); f.seek(18, 1); f.write(bytes(6))"
+step: /etc/dump 0f arch /dev/rz
+step: restor xf arch hole
+stdin: one
+host: cmp h hole && echo same
+expect: output contains 'same'
+
+== r-fsck
+# src (setfree): the restored file system is a good one, its counts too (issue #653); a file with holes at its beginning and its end (its
+# addresses 0, 1, 8 and 9 are cleared)
+-- go
+go
+-- case
+host: python3 -c "open('h','wb').write(bytes(1024)+b'end'*1000+bytes(676))" && python3 $WEGA_HOST/tools/wegafs.py put z.img /hole h 644 3 3 500000000
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 8 * 64 + 12); f.write(bytes(6)); f.seek(18, 1); f.write(bytes(6))"
+step: /etc/dump 0f arch /dev/rz
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000
+step: restor rf arch /dev/rz
+stdin: go
+step: /etc/fsck -n /dev/rz
+expect: output contains '9 files 30 blocks 352 free'
+host: python3 $WEGA_HOST/tools/wegafs.py cat z.img /hole | cmp - h && echo same; python3 $WEGA_HOST/tools/wegafs.py info z.img
+expect: output contains 'same'
+
+== no-key
+# src: no key that says what to do, r without a file system, f without a name
+-- case
+step: restor v
+step: restor r
+step: restor tf
+expect: exit 1
+expect: output contains 'Usage: restor'
+
+== new-source
+# src (readtape): a new name for the next volume, longer than the old one (issue #650)
+-- case
+machine: tape ct0 t.tap size=6000
+machine: console tty
+host: : > t.tap; : > t2.tap
+step: /etc/dump 0 /dev/rz
+  operator: at 'continue dumping of' insert ct0 t2.tap type '\n'
+step: restor x a dir/b big
+  operator: insert ct0 t.tap
+  operator: at 'ready to continue: ' type '1\n'
+  operator: at 'continue restor' insert ct0 t2.tap type '/dev/../dev/../dev/rct0\n'
+host: wc -c < big; wc -c < dir/b
+expect: output contains 'Restore continues on /dev/../dev/../dev/rct0'
 expect: output contains '6000'

@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x004e | Quirks of the original (issue #278, Bugs and quirks): open(...) < 1 takes descriptor 0 as a failure (System III); WEGA's IFTAPE tests equal(s,"rmt",3) twice (the second test is dead), and /dev/rct; with -n the label is written without fsi ever opened (close of an unset local). The names of the tapes of ZEUS, the header "Finc", ff inode; the writing in a function of its own; a third argument for a printf with two conversions (3.4 of ZEUS 3.21). |
+| main | 0x004e | The names of the tapes of ZEUS, the header "Finc", ff inode; the writing in a function of its own; a third argument for a printf with two conversions (3.4 of ZEUS 3.21). |
 | equal | 0x03aa | if(*s1 == *s2) {; as in System III: the empty statement costs nothing. |
 
 ## Differences from the base

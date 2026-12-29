@@ -10,7 +10,6 @@
    "size_orig": 530,
    "status": "exact",
    "kind": "proven",
-   "note": "filect has no value without -f (issue #667).",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -65,7 +64,6 @@
    "size_orig": 196,
    "status": "exact",
    "kind": "proven",
-   "note": "A long handed on as int (issue #667).",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -111,7 +109,7 @@
    "size_orig": 598,
    "status": "exact",
    "kind": "proven",
-   "note": "The size of a file is a long here. A hole is not counted (issue #663).",
+   "note": "The size of a file is a long here.",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -122,7 +120,6 @@
    "size_orig": 430,
    "status": "exact",
    "kind": "proven",
-   "note": "The device number is that of the owner (issue #664); fp without a value (issue #666).",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -133,7 +130,6 @@
    "size_orig": 136,
    "status": "exact",
    "kind": "proven",
-   "note": "`*np+1` for `*(np+1)`, as in System V (issue #665).",
    "symptoms": [
     "S-QUIRK"
    ]

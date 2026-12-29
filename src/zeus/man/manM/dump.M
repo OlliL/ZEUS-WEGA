@@ -42,7 +42,13 @@ will abort before any data has been dumped and print a message
 to this effect to the standard output device.
 .TP 5
 .B  b
-Allow specification of blocksize to make the tape.
+The next argument is the number of blocks of 512 bytes
+in a record of the tape, 1 to 20 (the default is 8).
+.TP 5
+.B  d
+The next argument is the density of a 1/2 inch tape in bits per inch
+(the default is 1600); it counts in the estimate of the tapes needed.
+It has no meaning for a cartridge tape.
 .TP 5
 .B  f
 Place the dump on the next 

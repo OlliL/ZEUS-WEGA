@@ -12,12 +12,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | filect has no value without -f (issue #667). |
 | Vrecover | 0x053c | The block is fetched by its number (g_random, g_blkno: names guessed); the loop of System V is gone, the HELP message can never come. |
-| datablk | 0x0708 | A long handed on as int (issue #667). |
-| saveblks | 0x0d6e | The size of a file is a long here. A hole is not counted (issue #663). |
-| make | 0x0fc4 | The device number is that of the owner (issue #664); fp without a value (issue #666). |
-| pave | 0x1172 | `*np+1` for `*(np+1)`, as in System V (issue #665). |
+| saveblks | 0x0d6e | The size of a file is a long here. |
 | getblk | 0x1306 | The part of Zilog in front (names guessed): the record of the block by CTIOSB when it lies behind the tape or more than 5 records before it, else by reading on. `g_bufn*g_bsize` there, `g_bsize*g_bufn` in the part of System V: the order gives the operand of mult. |
 
 ## Not reached by the corpus
