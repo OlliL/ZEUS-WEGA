@@ -170,14 +170,14 @@ step: rm d1 d2
 expect: exit 2
 
 == rmdir-status
-# src: rm -r adds the status of rmdir as wait() gives it (rmdir exits with 2: 512) to the count of errors: one error of
-# rm (the directory without write permission) and the failed rmdir give 513, of which exit keeps 1
+# src: a failed rmdir is one error, whatever its status (issue #222): one error of rm (the directory without write
+# permission) and one of rmdir
 -- d/sub/f
 -- case
 host: chmod 555 d/sub
 step: rm -r d
 host: chmod 755 d/sub
-expect: exit 1
+expect: exit 2
 expect: output contains 'rmdir: d not empty'
 
 == interactive-unlink-error
@@ -326,3 +326,12 @@ host: mkdir d && echo x > d/a && chmod 555 d
 step: rm -r d
 expect: missing d
 
+== rmdir-status-only
+# src: only rmdir fails, in the parent that cannot be written (issue #222: 512, of which exit kept 0)
+-- p/d/f
+-- case
+machine: user 50 7
+host: chmod 777 p/d; chmod 555 p
+step: rm -r p/d
+host: chmod 755 p
+expect: exit 1

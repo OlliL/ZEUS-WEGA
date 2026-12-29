@@ -7,7 +7,7 @@ then
 fi
 if [ $1 = . ]
 then
-	echo "mvdir: cannot move `.'"
+	echo "mvdir: cannot move \`.'"
 	exit 2
 fi
 f=`basename $1`

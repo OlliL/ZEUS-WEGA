@@ -55,7 +55,12 @@ d 755 d
 file 644 d/f as given
 == slash-dot
 host 0: exit=0
-step 1 rmdir: exit=0
+step 1 rmdir: exit=2
+ -- stderr
+ rmdir: cannot remove . or ..
+step 2 rmdir: exit=2
+ -- stderr
+ rmdir: cannot remove . or ..
 d 755 d
 == trailing-slash
 host 0: exit=0

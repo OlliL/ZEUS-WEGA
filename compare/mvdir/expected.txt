@@ -12,9 +12,7 @@ file 644 top/f
  f
 == dot
 step 0 /etc/mvdir: exit=2
- mvdir: cannot move 
- -- stderr
-~/etc/mvdir: .\xa2: not found
+ mvdir: cannot move `.'
 == exists-file
 host 0: exit=0
 step 1 /etc/mvdir: exit=1

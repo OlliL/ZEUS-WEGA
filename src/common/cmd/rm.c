@@ -61,7 +61,7 @@ char *argv[];
 		rm(*argv, fflg, rflg, iflg, 0);
 	}
 
-	exit(errcode);
+	exit(errcode > 255 ? 255 : errcode);	/* the low byte is all that arrives */
 }
 
 rm(arg, fflg, rflg, iflg, level)
@@ -161,7 +161,7 @@ char *f;
 		sleep(3);
 	if(i) {
 		wait(&status);
-		return(status);
+		return(status != 0);	/* one error, whatever rmdir says */
 	}
 	execl("/bin/rmdir", "rmdir", f, 0);
 	execl("/usr/bin/rmdir", "rmdir", f, 0);
