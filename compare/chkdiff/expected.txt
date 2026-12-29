@@ -316,10 +316,9 @@ step 1 /bin/chkout: exit=0
 host 2: exit=0
 step 3 /bin/chkin: exit=0
 host 4: exit=0
-step 5 chkdiff: exit=0
+step 5 chkdiff: exit=1
  -- stderr
  chkout: cannot open nofile+
- diff: cannot open nofile
 file 644 f
  one
  TWO
@@ -353,10 +352,9 @@ step 1 /bin/chkout: exit=0
 host 2: exit=0
 step 3 /bin/chkin: exit=0
 host 4: exit=0
-step 5 chkdiff: exit=0
+step 5 chkdiff: exit=1
  -- stderr
  chkout: cannot open nofile+
- diff: cannot open nofile
 file 644 f
  one
  TWO
@@ -460,9 +458,10 @@ step 2 chkdiff: exit=0
  > two
 d 755 d
 file 644 f
+ no
+file 644 d/f
  one
  two
-file 444 d/f as given
 file 644 d/f+
  &R
  &H wega at Thu Jan  5 05:40:00 1989
@@ -479,9 +478,10 @@ step 2 chkdiff: exit=0
  > two
 d 755 d
 file 644 f
+ no
+file 644 d/f
  one
  two
-file 444 d/f as given
 file 644 d/f+
  &R
  &H zeus at Thu Jan  5 02:40:00 1989
@@ -578,13 +578,7 @@ step 1 /bin/chkout: exit=0
 host 2: exit=0
 step 3 /bin/chkin: exit=0
 host 4: exit=0
-step 5 chkdiff: exit=0
- 0a1,5
- > one
- > TWO
- > three
- > four
- > five
+step 5 chkdiff: exit=1
  -- stderr
  chkout: f: version 9.9 not found
 file 644 f
@@ -620,13 +614,7 @@ step 1 /bin/chkout: exit=0
 host 2: exit=0
 step 3 /bin/chkin: exit=0
 host 4: exit=0
-step 5 chkdiff: exit=0
- 0a1,5
- > one
- > TWO
- > three
- > four
- > five
+step 5 chkdiff: exit=1
  -- stderr
  chkout: f: version 9.9 not found
 file 644 f

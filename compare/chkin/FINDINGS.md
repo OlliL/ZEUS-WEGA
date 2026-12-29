@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | names guessed (rflag, bflag, vflag, comment, currel, sigint...); the usage message is an initialised array usage[]. |
-| doit | 0x01bc | the temporary copy of the chkfile: tmpname gets the directory of the chkfile (dirname) and is then overwritten by sprintf(tmpname, "%.8s%d", ...): the copy is made in the current directory (quirks table). "cannot access file" does not count as an error (exit status 0). |
+| doit | 0x01bc | the temporary copy of the chkfile stands in the directory of the chkfile. |
 | header | 0x0624 | j, bad, n, s are locals of the block of the comment loop (they share the frame place of the temporaries of getpwuid(getuid()) and ctime() in front). first and clist are static with an initialiser (in the data). |
 | newfile | 0x07ea | the loop that ends a last line without a newline runs over all 512 bytes of line behind the NUL (it reads bytes fgets did not write; quirks table). |
 | copyfile | 0x0a42 | ferror(out) != 0 (the tcc of the original); also in wfprintf and fclosechk. |

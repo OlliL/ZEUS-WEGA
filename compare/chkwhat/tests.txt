@@ -68,17 +68,33 @@ expect: output contains 'a: a.c 1.1'
 @[$]a.c 1.1
 
 == src-restart
-# src: a character that breaks the pattern is not tested again as its first one: @@[$] is not found (a quirk)
+# src: a character that breaks the pattern may be its first one: @@[$] is found too (issue #315)
 @@[$]lost
 @[$]found
 -- expect
+lost
 found
 
 == src-dash-file
-# src: an argument starting with - in front is taken as -w (any letter)
+# src: another option than -w is refused
 -- case
 step: chkwhat -x a
+expect: exit 1
+expect: output contains 'Usage'
 -- a
 @[$]a.c 1.1
--- expect
-@[$] a.c 1.1
+
+
+== src-no-end
+# src: the string ends with the file: no newline behind it (issue #315)
+-- case
+host: printf '@[$]last' > a
+step: chkwhat a
+expect: exit 0
+expect: output is 'last\n'
+
+== src-no-arguments
+-- case
+step: chkwhat
+expect: exit 1
+expect: output contains 'Usage'

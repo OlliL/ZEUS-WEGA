@@ -31,7 +31,7 @@ int currel;
 int rel;
 int lev;
 char *comment;
-char tmpname[100];
+char tmpname[530];
 char tmpfile[18];
 char tmp1[14];
 char tmp2[14];
@@ -126,15 +126,13 @@ char *name;
 		return;
 	if (!*outname || access(outname, 0) == -1) {
 		fprintf(stderr, "%s: cannot access file %s\n", progname, name);
+		errors++;
 		return;
 	}
-	strcpy(tmpname, chkname);
-	dirname(tmpname);
-	if (strcmp(tmpname, "") == 0)
-		strcpy(tmpname, ".");
+	strcpy(tmpname, chkname);	/* the copy: in the directory of the chkfile */
 	pid = getpid();
 	b = basename(outname);
-	sprintf(tmpname, "%.8s%d", b, pid);
+	sprintf(basename(tmpname), "%.8s%d", b, pid);
 	ok = 1;
 	if (stat(chkname, &st) == 0) {
 		if (access(chkname, 2) == -1) {
@@ -182,8 +180,12 @@ char *name;
 		bad = delta(tmpfile);
 		setsigs();
 		unlink(tmpfile);
-		if (!bad)
-			unlink(lockname);
+		if (bad) {		/* the file and its lock stay as they are */
+			unlink(tmpname);
+			errors++;
+			return;
+		}
+		unlink(lockname);
 	} else {
 		if ((cf = fopen(tmpname, "w")) == NULL) {
 			fprintf(stderr, "%s: cannot open %s\n", progname, tmpname);
@@ -222,6 +224,7 @@ char *name;
 	setsigs();
 }
 
+/* the changes to the copy of the chkfile; 1: they are not there */
 delta(name)
 char *name;
 {
@@ -229,34 +232,39 @@ char *name;
 	FILE *in;
 	FILE *pp;
 	char line[512];
-	char cmd[512];
+	char cmd[600];
+	int st;
 
 	if ((out = fopen(tmpname, "a")) == NULL) {
 		fprintf(stderr, "%s: cannot append to %s\n", progname, tmpname);
-		errors++;
-		return (0);
+		return (1);
 	}
 	header(out);
 	fclosechk(out);
 	if ((in = fopen(outname, "r")) == NULL) {
 		fprintf(stderr, "%s: cannot open %s\n", progname, outname);
-		errors++;
-		return (0);
+		return (1);
 	}
 	sprintf(cmd, "/bin/diff -f %s - >> %s", name, tmpname);
-	pp = popen(cmd, "w");
+	if (access("/bin/diff", 1) == -1 || (pp = popen(cmd, "w")) == NULL) {
+		fprintf(stderr, "%s: cannot run /bin/diff\n", progname);
+		fclose(in);
+		return (1);
+	}
 	while (fgets(line, 512, in)) {
 		if (line[0] == '&' || line[0] == '.')
 			putc('&', pp);
 		fprintf(pp, "%s", line);
 	}
 	fclose(in);
-	if (pclose(pp) == 512)
+	st = pclose(pp);
+	if (st != 0 && st != 0400) {	/* 0, 1: the same, different */
+		fprintf(stderr, "%s: diff of %s failed\n", progname, outname);
 		return (1);
+	}
 	if ((out = fopen(tmpname, "a")) == NULL) {
 		fprintf(stderr, "%s: unable to append to %s\n", progname, tmpname);
-		errors++;
-		return (0);
+		return (1);
 	}
 	wfprintf(out, "&D\n");
 	fclosechk(out);
@@ -332,7 +340,7 @@ newfile(fp)
 FILE *fp;
 {
 	FILE *in;
-	char line[512];
+	char line[514];
 	int i;
 
 	currel = 1;
@@ -345,16 +353,12 @@ FILE *fp;
 	header(fp);
 	wfprintf(fp, "a0\n");
 	while (fgets(line, 512, in)) {
+		i = strlen(line);
+		if (i > 0 && line[i - 1] != '\n')
+			strcpy(&line[i], "\n");
 		if (line[0] == '.' || line[0] == '&')
-			wfprintf(fp, "&%s", line);
-		else {
-			for (i = 0; i < 512; i++)
-				if (line[i] == '\0' && line[i - 1] != '\n') {
-					line[i] = '\n';
-					line[i + 1] = '\0';
-				}
-			wfprintf(fp, "%s", line);
-		}
+			putc('&', fp);
+		wfprintf(fp, "%s", line);
 	}
 	wfprintf(fp, ".\n");
 	wfprintf(fp, "&D\n");
@@ -398,7 +402,7 @@ char *name;
 	}
 	while (fgets(line, 512, in))
 		keyword(out, r, l, line);
-	fclose(out);
+	fclosechk(out);
 	fclose(in);
 	link(name, tmp2);
 	unlink(name);
@@ -427,30 +431,25 @@ char *from, *to;
 	while ((c = getc(in)) != EOF) {
 		putc(c, out);
 		if (ferror(out) != 0) {
-			fprintf(stderr, "%s: %s: disk I/O error\n", progname, to);
-			unlink(to);
+			copyerr(from, to);
 			exit(1);
 		}
 	}
-	fclose(out);
-	if (ferror(out) != 0) {
-		fprintf(stderr, "%s: %s: disk I/O error\n", progname, to);
-		unlink(to);
+	if (ferror(in) != 0 || fclose(out) == EOF) {
+		copyerr(from, to);
 		exit(1);
 	}
 	fclose(in);
 }
 
-dirname(s)
-char *s;
+/* a copy is not complete */
+copyerr(from, to)
+char *from, *to;
 {
-	char *q;
-
-	q = s;
-	for (; *s; s++)
-		if (*s == '/')
-			q = s;
-	*q = '\0';
+	fprintf(stderr, "%s: %s: disk I/O error\n", progname, to);
+	unlink(to);
+	if (strcmp(to, chkname) == 0)
+		fprintf(stderr, "%s: the new chkfile is in %s\n", progname, from);
 }
 
 wfprintf(fp, fmt, a1, a2, a3, a4, a5, a6, a7)
@@ -465,8 +464,7 @@ char *fmt;
 fclosechk(fp)
 FILE *fp;
 {
-	fclose(fp);
-	if (ferror(fp) != 0)
+	if (fclose(fp) == EOF)
 		ioerror();
 }
 
