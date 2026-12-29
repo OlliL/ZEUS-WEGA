@@ -2780,7 +2780,7 @@
    "kind": "proven",
    "module": "init2.c",
    "file": "init2.c",
-   "note": "name guessed (the options of the pass; the case blocks in the address order of the original: y q d l p f e t a b r s Z E 5 4 3 2 1); the register variable t is unused; an unused pointer stands before buf (frame); argv[i - 1] in the messages is the original; the results of strcpy and strcat in fopen(strcat(strcpy(buf, ..), ..), ..) share one temporary (vc OLD_D14T)",
+   "note": "name guessed (the options of the pass). Ours (issue #866): openfile() stops when a file cannot be opened.",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-FRAME-TEMP",

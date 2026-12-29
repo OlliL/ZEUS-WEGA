@@ -20,3 +20,5 @@ HOST_KNOWN = {x: 'the debug output names the bytes of the tables, whose pointers
 def generate(g):
     yield from passes.generate(g, PROG, 'machine: segment0\n')
     yield from passes.generate(g, 'sgopt', 'machine: segment0\n')
+    # issue #866: a file that cannot be opened: a message with its name, exit status 1
+    yield g.case(None, None, "machine: segment0\nstep: gopt -2 -E nix\nexpect: exit 1\nexpect: output contains 'gopt: cannot open nix.S'\n", name='no-file', sources=[])

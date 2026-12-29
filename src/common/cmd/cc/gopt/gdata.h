@@ -1,9 +1,6 @@
 /*
- * gdata.h - gopt: the globals in the order of their places in the bss of the original (segment 8). reader2.c, the first
- * module linked, includes it and gives the commons their order; the other modules declare what they use (mfile2.h or their
- * own extern). Not in mfile2.h: in every module the list overflows the heap of the old scparse in lpinv2.c (its strings and
- * symbols, "malloc: Not enough core"). xNNNN: a place in the bss that no module of the rebuild uses, by its address.
- * environ (8:0000) is of the start-up code.
+ * gdata.h - gopt: the globals, commons. Only reader2.c includes it; the other modules declare what they use (mfile2.h or their own
+ * extern).
  */
 int nparm;
 long maxoff;
@@ -105,7 +102,6 @@ int *size;
 struct bl *pheaderlist;
 int *dom;
 int *bucket;
-int x7142;
 int dfwords;
 struct lv *lvtab;
 int nlv;
@@ -131,7 +127,6 @@ int ebbcalls;
 int nbeta;
 struct quad *phquad;
 int ivagain;
-long xa0dc;
 struct dl *lpdefs;
 int invset;
 int nqmoved;

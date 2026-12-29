@@ -316,7 +316,7 @@ static void passes(void)
 	if (aborted == 0) {
 		aliasm();
 		if (fdebug > 4) {
-			printf("// quads before aliasm\n");
+			printf("// quads after aliasm\n");
 			prquads();
 		}
 		if (aliasmat() && fdebug > 4)

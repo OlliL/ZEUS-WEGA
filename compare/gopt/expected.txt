@@ -44321,6 +44321,10 @@ step 6 gopt: exit=0
 \ no newline
 host 7: exit=0
 file 644 localstruct2.c as given
+== no-file
+step 0 gopt: exit=1
+ -- stderr
+ gopt: cannot open nix.S
 == r_00_c
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0

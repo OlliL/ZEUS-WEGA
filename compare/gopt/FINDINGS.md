@@ -123,7 +123,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | domspace | 4:c5a4 | b stays known in r3 over the stores to the other frame slots (vc spopt OLD_D64) |
 | prlstats | 4:c610 | name guessed (debug) |
 | domloops | 4:c65a | name guessed. Returns 1 (the original fell off its end at -O3). |
-| initopts | 4:c69e | name guessed (the options of the pass; the case blocks in the address order of the original: y q d l p f e t a b r s Z E 5 4 3 2 1); the register variable t is unused; an unused pointer stands before buf (frame); argv[i - 1] in the messages is the original; the results of strcpy and strcat in fopen(strcat(strcpy(buf, ..), ..), ..) share one temporary (vc OLD_D14T) |
+| initopts | 4:c69e | name guessed (the options of the pass). Ours (issue #866): openfile() stops when a file cannot be opened. |
 | prqflags | 4:c974 | name guessed (debug) |
 | prqall | 4:ca54 | name guessed (debug) |
 | islive | 4:ca88 | the pointer parameter comes back at a label without a frame home (vc OLD_D3JL) |
