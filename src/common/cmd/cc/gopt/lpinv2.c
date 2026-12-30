@@ -143,11 +143,11 @@ int ot;
 		i = q->c.w4;
 		t = q->c.b2;
 	}
-	if (t == 4)
+	if (t == OANAME)
 		symtab[i].sflags &= ~SFLPOPT;
-	else if (t == 6)
+	else if (t == OASTEMP)
 		*(int *)((char *)betatbl + (i * 10 + 8)) &= ~4096;
-	else if (t == 8) {
+	else if (t == OABTEMP) {
 		*(int *)((char *)betatbl + (i * 10 + 8)) &= ~4096;
 		if ((ot == 2 && q->op == QIDR) || (ot == 1 && q->op == QSTORE))
 			symtab[betatbl[i].x1].sflags &= ~SFLPOPT;
@@ -529,17 +529,17 @@ int ot;
 		t = q->b.b2;
 		i = q->b.w4;
 	}
-	if (t == 4) {
+	if (t == OANAME) {
 		if (pdebug > 3)
 			printf("isdefined(), symbol=%s, lpopt=%d\n", ascii + symtab[i].nameoff, SFISLPOPT(symtab[i].sflags));
 		return SFISLPOPT(symtab[i].sflags);
 	}
-	if (t == 6) {
+	if (t == OASTEMP) {
 		if (pdebug > 3)
 			printf("isdefined(), stmp=%s, lpopt=%d\n", ascii + symtab[betatbl[i].x1].nameoff, SFISLPOPT(symtab[betatbl[i].x1].sflags));
 		return BBIT(i, 12);
 	}
-	if (t == 8) {
+	if (t == OABTEMP) {
 		if (betatbl[i].f.b.fld)	/* a bit field is read again in the loop */
 			return 1;
 		if ((q->op == QIDR || q->op == QSTORE) && ot == 2) {
@@ -633,14 +633,14 @@ unsigned *vec;
 		prvec(vec, 3, 1);
 	}
 	if (q->c.b2 == OANAME)
-		k = bitpos(q, 1, 4);
+		k = bitpos(q, 1, OANAME);
 	else if (q->c.b2 == OASTEMP)
-		k = bitpos(q, 1, 6);
+		k = bitpos(q, 1, OASTEMP);
 	else if (q->c.b2 == OABTEMP) {
 		if (q->op == QSTORE)
-			k = bitpos(q, 1, 4);
+			k = bitpos(q, 1, OANAME);
 		else
-			k = bitpos(q, 1, 6);
+			k = bitpos(q, 1, OASTEMP);
 	} else
 		cerror("notlive(): illegal rslt opnd");
 	if (pdebug > 3)

@@ -19,7 +19,7 @@ void marklab();
 void addedge();
 int jmplabel();
 
-/* the basic blocks of the quads: a quad of the op 0x3b is inserted at the start of every block, the edges between the blocks are collected in its operands a.w4 (the predecessors) and b.w4 (the successors) */
+/* the basic blocks of the quads: a quad QBBLOCK is inserted at the start of every block, the edges between the blocks are collected in its operands a.w4 (the predecessors) and b.w4 (the successors) */
 int
 flow_graph()
 {
@@ -356,7 +356,7 @@ rmlabels(tab)
 	}
 }
 
-/* 1: the block of the header quad q contains no quad that does something (only the ops 6, 0xf and the labels); name guessed */
+/* 1: the block of the header quad q contains no quad that does something (only QBLOCK, QEBLOCK and the labels); name guessed */
 int
 blkempty(q)
 	struct quad *q;
@@ -511,7 +511,7 @@ joinblk(a, b, mode)
 			addedge(&blks[b]->a.w4, b);
 }
 
-/* the label of the jump (op 0x1a) the block of the header quad q consists of; 0 when it is something else (name guessed) */
+/* the label of the jump (QJP) the block of the header quad q consists of; 0 when it is something else (name guessed) */
 int
 jmplabel(q)
 	struct quad *q;

@@ -181,12 +181,12 @@ int insrtopstmp(struct quad *opqd, struct dl *p, struct dl *t, int kind, struct 
 	}
 	switch (opqd->op) {
 	case QADD:
-		op = 47;
+		op = QSTORE;
 		a = p->e14;
 		b = zero;
 		break;
 	case QSUB:
-		op = 48;
+		op = QSUB;
 		mkconstopnd(&a, 0L, 1, p->e14.w0);
 		b = p->e14;
 		break;
@@ -204,7 +204,7 @@ int insrtopstmp(struct quad *opqd, struct dl *p, struct dl *t, int kind, struct 
 			printf("insrtopstmp(), returning FALSE\n");
 		return 0;
 	}
-	if (op == 34) {
+	if (op == QMULT) {
 		c.w0 = LONG;
 		c.b2 = OATEMP;
 		c.w4 = nexttmp++;
@@ -530,7 +530,7 @@ struct quad *chklpdefs(struct quad *r, struct quad *q, int op, int x)
 lb:
 	if (0) {
 lt2:
-		if ((op == 2 ? q->a.b2 : q->b.b2) != 6)
+		if ((op == 2 ? q->a.b2 : q->b.b2) != OASTEMP)
 			goto ls;
 		goto so;
 	}

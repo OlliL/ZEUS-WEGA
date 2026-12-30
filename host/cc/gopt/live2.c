@@ -48,7 +48,7 @@ int islive(int v, int kind, int alias)
 	int i;
 
 	if (ldebug > 2)
-		printf("islive(%d,isvar=%s,isalias=%s)\n", v, kind == 1 ? "ISVAR" : kind == 8 ? "BETA" : "ISTMP", alias == 1 ? "ALIASED" : "UNALIASED");
+		printf("islive(%d,isvar=%s,isalias=%s)\n", v, kind == 1 ? "ISVAR" : kind == OABTEMP ? "BETA" : "ISTMP", alias == 1 ? "ALIASED" : "UNALIASED");
 	for (i = 0; i < nlv; i++)
 		if (lvtab[i].var == v && lvtab[i].kind == kind && lvtab[i].alias == alias)
 			goto found;
@@ -298,42 +298,42 @@ int issym(struct quad *q, int flag)
 		j = q->c.w4;
 		if (q->c.b2 == OANAME) {
 			if (symtab[j].sflags & SFOPT)
-				r = 4;
+				r = OANAME;
 		} else if (q->c.b2 == OASTEMP) {
 			if (bbit(j, 13))
-				r = 6;
+				r = OASTEMP;
 		} else if (q->c.b2 == OABTEMP) {
 			if (q->op == QSTORE) {
 				if (symtab[betatbl[j].x1].sflags & SFOPT)
-					r = 4;
+					r = OANAME;
 			} else if (bbit(j, 13))
-				r = 6;
+				r = OASTEMP;
 		}
 		break;
 	case 2:
 		j = q->a.w4;
 		if (q->a.b2 == OANAME) {
 			if (symtab[j].sflags & SFOPT)
-				r = 4;
+				r = OANAME;
 		} else if (q->a.b2 == OASTEMP) {
 			if (bbit(j, 13))
-				r = 6;
+				r = OASTEMP;
 		} else if (q->a.b2 == OABTEMP) {
 			if (q->op == QIDR || q->op == QLOAD) {
 				if (symtab[betatbl[j].x1].sflags & SFOPT)
-					r = 4;
+					r = OANAME;
 			} else if (bbit(j, 13))
-				r = 6;
+				r = OASTEMP;
 		}
 		break;
 	case 3:
 		j = q->b.w4;
 		if (q->b.b2 == OANAME) {
 			if (symtab[j].sflags & SFOPT)
-				r = 4;
+				r = OANAME;
 		} else if (q->b.b2 == OASTEMP || q->b.b2 == OABTEMP) {
 			if (bbit(j, 13))
-				r = 6;
+				r = OASTEMP;
 		}
 		break;
 	default:
@@ -497,25 +497,25 @@ int bitpos(struct quad *q, int which, int kind)
 		if (ldebug > 3)
 			printf("bitpos(RSLT)\n");
 		t = q->c.w4;
-		if (kind == 4 && q->c.b2 == OABTEMP)
+		if (kind == OANAME && q->c.b2 == OABTEMP)
 			t = betatbl[t].x1;
 		break;
 	case 2:
 		if (ldebug > 3)
 			printf("bitpos(OP1)\n");
 		t = q->a.w4;
-		if (kind == 4 && q->a.b2 == OABTEMP)
+		if (kind == OANAME && q->a.b2 == OABTEMP)
 			t = betatbl[t].x1;
 		break;
 	case 3:
 		if (ldebug > 3)
 			printf("bitpos(OP2)\n");
-		if (kind == 4 && q->b.b2 == OABTEMP)
+		if (kind == OANAME && q->b.b2 == OABTEMP)
 			t = betatbl[t].x1;
 		t = q->b.w4;
 		break;
 	}
-	if (kind == 4) {
+	if (kind == OANAME) {
 		pa = checkalias(q, which);
 		if (pa != 0) {
 			t = altab[pa->x0];
@@ -523,7 +523,7 @@ int bitpos(struct quad *q, int which, int kind)
 				cerror("live var not found");
 		} else if (!islive(t, 1, 0))
 			cerror("live var not found");
-	} else if (kind == 6) {
+	} else if (kind == OASTEMP) {
 		if (!islive(t, 0, 0))
 			cerror("live var not found");
 	} else
@@ -567,8 +567,8 @@ void initlive(void)
 				if (k) {
 					bp = bitpos(q, 2, k);
 					setlbit(p->f14, bp);
-					if (k == 4 && q->a.b2 == OABTEMP && bbit(q->a.w4, 13)) {
-						bp = bitpos(q, 2, 6);
+					if (k == OANAME && q->a.b2 == OABTEMP && bbit(q->a.w4, 13)) {
+						bp = bitpos(q, 2, OASTEMP);
 						setlbit(p->f14, bp);
 					}
 				}
@@ -585,8 +585,8 @@ void initlive(void)
 				if (k) {
 					bp = bitpos(q, 1, k);
 					setlbit(p->f10, bp);
-					if (k == 4 && q->c.b2 == OABTEMP && bbit(q->c.w4, 13)) {
-						bp = bitpos(q, 1, 6);
+					if (k == OANAME && q->c.b2 == OABTEMP && bbit(q->c.w4, 13)) {
+						bp = bitpos(q, 1, OASTEMP);
 						setlbit(p->f10, bp);
 					}
 				}

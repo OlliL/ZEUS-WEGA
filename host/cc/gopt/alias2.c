@@ -48,7 +48,7 @@ void setposition(int cls, struct qa *p, int *X, int *Y)
 		return;
 	if (symtab[p->w4].sclass == PARAM)
 		return;
-	if (symtab[p->w4].stype == 8 && symtab[p->w4].sx12 != -1) {
+	if (symtab[p->w4].stype == STRTY && symtab[p->w4].sx12 != -1) {
 		v = mapn(symtab[p->w4].sx12);
 		t.b2 = OANAME;
 		t.w4 = v - symtab;
@@ -88,7 +88,7 @@ void setposition(int cls, struct qa *p, int *X, int *Y)
 			if (X[i] == p->w4)
 				return;
 		X[nadr++] = p->w4;
-		if (p->b2 == OANAME && (symtab[p->w4].stype & 0x30) == 0x30 && (DECREF(symtab[p->w4].stype) & 0x30) == 0x10) {
+		if (p->b2 == OANAME && ISARY(symtab[p->w4].stype) && ISPTR(DECREF(symtab[p->w4].stype))) {
 			Y[nptr++] = p->w4;
 		}
 		return;
@@ -142,7 +142,7 @@ skh:
 		} else if (q->op == QPARV) {
 			if (q->a.b2 == OATEMP && fndparm(q))
 				setposition(QPARV, &opnd70c8, B, A);
-			else if (q->a.b2 == OANAME && (DECREF(q->a.w0) & 0x30) == 0x10)
+			else if (q->a.b2 == OANAME && ISPTR(DECREF(q->a.w0)))
 				setposition(QIDR, &q->a, B, A);
 		}
 	}
@@ -712,7 +712,7 @@ skh:
 		} else if (q->op == QPARV) {
 			if (q->a.b2 == OATEMP && fndparm(q))
 				addaffect(QPARV, &opnd70c8, 0, (struct qa *)0);
-			else if (q->a.b2 == OANAME && (DECREF(q->a.w0) & 0x30) == 0x10)
+			else if (q->a.b2 == OANAME && ISPTR(DECREF(q->a.w0)))
 				addaffect(QPARV, &q->a, QIDR, (struct qa *)0);
 		}
 	}

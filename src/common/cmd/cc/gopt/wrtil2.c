@@ -241,7 +241,7 @@ mktree(q)
 	p->in.rall = 0;
 	p->in.op = qdop[q->op];
 	fl = 0;
-	if (p->in.op == 0x7e) {
+	if (p->in.op == LDPLACE) {
 		p->in.op = UNARY MUL;
 		if (q->c.b2 == OABTEMP && q->a.b2 == OABTEMP)
 			fl = (betatbl[q->a.w4].f.w >> 10) & 1;
@@ -312,31 +312,31 @@ mktree(q)
 		break;
 	case LT:
 		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
-			p->in.op = 0x57;
+			p->in.op = ULT;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FLT;
 		break;
 	case LE:
 		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
-			p->in.op = 0x56;
+			p->in.op = ULE;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FLE;
 		break;
 	case GT:
 		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
-			p->in.op = 0x59;
+			p->in.op = UGT;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FGT;
 		break;
 	case GE:
 		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
-			p->in.op = 0x58;
+			p->in.op = UGE;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FGE;
 		break;
 	case MINUS:
 		if (q->a.b2 == OAICON && q->a.w4 == 0) {
-			p->in.op = 0xa;
+			p->in.op = UNARY MINUS;
 			p->in.left->in.op = FREE;
 			p->in.left = p->in.right;
 		}
@@ -433,7 +433,7 @@ addrof(p)
 {
 	NODE *q;
 
-	if (p->in.left->in.op == NAME && (p->in.left->in.type & 0x30) != 0x10) {
+	if (p->in.left->in.op == NAME && !ISPTR(p->in.left->in.type)) {
 		q = talloc();
 		q->in.rall = 0;
 		q->in.op = UNARY AND;
@@ -731,7 +731,7 @@ asgfold(pp)
 			op = MUL;
 		}
 	}
-	if (op == 6 || op == 8 || op == 0xb || op == 0x3c) {
+	if (op == PLUS || op == MINUS || op == MUL || op == DIV) {
 		rl = p->in.right->in.left;
 		if (treeeq(l, rl)) {
 			for (a = l, b = rl; a->in.op == UNARY MUL && b->in.op == UNARY MUL; a = a->in.left, b = b->in.left)

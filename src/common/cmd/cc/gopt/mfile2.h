@@ -126,7 +126,9 @@ struct pos { char *name; int line; };
 #define QBBLOCK	59
 #define QCOPY	60
 
-#define STLOAD	128	/* operator of a tree (fold2): 126, the load of the place of a store */
+/* operators of the trees that manifest does not have */
+#define LDPLACE	126	/* the load of a place (QLOAD) */
+#define STLOAD	128	/* LDPLACE of the place of a store (fold2) */
 
 struct quad {
 	struct quad *next;	/* 0 */

@@ -195,7 +195,7 @@ void genquads(NODE *p)
 		*p3 = *operand(p->in.right->in.right);
 		break;
 	case STLOAD:
-		p->in.op = 126;
+		p->in.op = LDPLACE;
 		if (p1->b2 == OATEMP && !isload(p1->w4)) {	/* *++q->p = v: the place is the value itself */
 			*p3 = *p1;
 			goto tail;
@@ -220,7 +220,7 @@ void genquads(NODE *p)
 				p3->w4 -= 1;
 		}
 	}
-	if (qop[p->in.op] == 7)
+	if (qop[p->in.op] == QCALL)
 		addquad(qop[p->in.op], p1, p3, p2);
 	else
 		addquad(qop[p->in.op], p1, p2, p3);
@@ -240,16 +240,16 @@ tail:
 			*p = rcopy;
 		else if (asgop(p->in.op) && p->in.op != INCR && p->in.op != DECR && p->in.op != RETURN && p->in.op != CAST && p->in.op != STASG) {
 			if (p1->b2 == OATEMP) {
-				p->in.op = 0x7d;
+				p->in.op = TMPS;
 				p->tn.rval = p1->w4;
 			} else
 				*p = lcopy;
 		} else {
-			p->in.op = 0x7d;
+			p->in.op = TMPS;
 			p->tn.rval = p3->w4;
 		}
 	} else if (asgop(p->in.op) || p->in.op == INCR || p->in.op == DECR) {
-		p->in.op = p3->b2 == OATEMP ? 0x79 : 2;
+		p->in.op = p3->b2 == OATEMP ? TEMP : NAME;
 		p->tn.rval = p3->w4;
 		p->in.type = p3->w0;
 		p->in.sname = symtab + p->tn.rval;
@@ -321,12 +321,12 @@ static void fold2(NODE *p)
 		return;
 	}
 	for (q = p->in.left; q->in.op == UNARY MUL; q = q->in.left)
-		q->in.op = 126;
+		q->in.op = LDPLACE;
 	if (q->in.op == SUBSR || q->in.op == STREF || q->in.op == PLUS || q->in.op == MINUS) {
 		q = p->in.left;
 		p->in.left = q->in.left;
 		q->in.op = FREE;
-	} else if (p->in.left->in.op == 126)
+	} else if (p->in.left->in.op == LDPLACE)
 		p->in.left->in.op = STLOAD;
 }
 
@@ -354,7 +354,7 @@ static void asgop2(NODE *p)
 	NODE *q;
 
 	op = p->in.op;
-	if (op == 7 || op == 9 || op == 0x12 || op == 0xf ||
+	if (op == ASG PLUS || op == ASG MINUS || op == ASG OR || op == ASG AND ||
 	    ((p->in.left->in.op == FLD || p->in.left->in.op == UNARY MUL) && asgop(op) && op != INCR && op != DECR && op != RETURN && op != CAST && op != STASG)) {
 		q = t = talloc();
 		ncopy(q, p);
@@ -650,7 +650,7 @@ struct quad *insertquad(int op, struct qa *a, struct qa *b, struct qa *c, struct
 		qfree = qfree->next;
 	} else
 		q = (struct quad *)tabzalloc((int)sizeof(struct quad), 30, 1);
-	if (op != 0x28 && op != 0x29 && op != 0x2b && op != 0x3b) {
+	if (op != QREGISTER && op != QRESTORE && op != QSAVE && op != QBBLOCK) {
 		normop(a);
 		normop(b);
 		normop(c);
@@ -727,7 +727,7 @@ struct quad *movequad(struct quad *a, struct quad *b)
 	return prev;
 }
 
-/* the quads up to the next 0x3b or 0x11 are taken out */
+/* the quads up to the next QBBLOCK or QEND are taken out */
 void delrun(struct quad *q)
 {
 	struct quad *r;
@@ -798,7 +798,7 @@ int map(NODE *p, int f, int t)
 	if (kind == LTYPE)
 		return 0;
 	if (kind == UTYPE) {
-		if (op == 0x4c) {
+		if (op == NOT) {
 			res = map(p->in.left, t, f);
 			if (p->in.left->in.op == FREE)
 				p->in.op = FREE;
@@ -827,30 +827,30 @@ int map(NODE *p, int f, int t)
 		NODE *c, *y;
 
 		if (f == 0) {
-			t1 = mktemp2(4);
+			t1 = mktemp2(INT);
 			t1->tn.lval = 3;
 			if (logop(p->in.left->in.op)) {
-				if (p->in.left->in.type == 4)
-					n = mknode(0x3a, t1, p->in.left, 4);
+				if (p->in.left->in.type == INT)
+					n = mknode(ASSIGN, t1, p->in.left, INT);
 				else {
-					n = mknode(0x6e, p->in.left, 0L, 4);
-					n = mknode(0x3a, t1, n, 4);
+					n = mknode(SCONV, p->in.left, 0L, INT);
+					n = mknode(ASSIGN, t1, n, INT);
 				}
 			} else {
 				c = bcon(0);
-				n = mknode(0x51, p->in.left, c, 4);
+				n = mknode(NE, p->in.left, c, INT);
 				n->in.right->in.type = n->in.left->in.type;
-				n = mknode(0x3a, t1, n, 4);
+				n = mknode(ASSIGN, t1, n, INT);
 			}
 			n2 = tcopy(t1);
 			dotree(n);
 			lab = newtmpno();
-			x = mknode(0x4c, 0L, 0L, 4);
+			x = mknode(NOT, 0L, 0L, INT);
 			c = bcon(lab);
-			n = mknode(0x73, x, c, 0L);
+			n = mknode(CBRANCH, x, c, 0L);
 			t1 = n2;
 			t1->tn.lval = 2;
-			if (op == 0x18) {
+			if (op == OROR) {
 				y = c = talloc();
 				ncopy(y, t1);
 				x->in.left = c;
@@ -860,19 +860,19 @@ int map(NODE *p, int f, int t)
 			dotree(n);
 			x = talloc();
 			if (logop(p->in.right->in.op)) {
-				if (p->in.right->in.type == 4)
-					n = mknode(0x3a, x, p->in.right, 4);
+				if (p->in.right->in.type == INT)
+					n = mknode(ASSIGN, x, p->in.right, INT);
 				else {
-					n = mknode(0x6e, p->in.right, 0L, 4);
-					n = mknode(0x3a, x, n, 4);
+					n = mknode(SCONV, p->in.right, 0L, INT);
+					n = mknode(ASSIGN, x, n, INT);
 				}
 			} else {
 				c = bcon(0);
-				n = mknode(0x51, p->in.right, c, 4);
+				n = mknode(NE, p->in.right, c, INT);
 				n->in.right->in.type = n->in.left->in.type;
-				n = mknode(0x3a, x, n, 4);
+				n = mknode(ASSIGN, x, n, INT);
 			}
-			if (op == 0x18)
+			if (op == OROR)
 				ncopy(x, n2->in.left);
 			else
 				ncopy(x, n2);
@@ -884,26 +884,26 @@ int map(NODE *p, int f, int t)
 			p->in.left = 0;
 			return 1;
 		}
-		if (op == 0x18) {
+		if (op == OROR) {
 			lab = (long)t == 0 ? newtmpno() : t;
 			if (p->in.left->in.op == NOT) {
 				x = p->in.left->in.left;
 				p->in.left->in.op = FREE;
 			} else
-				x = mknode(0x4c, p->in.left, 0L, 4);
+				x = mknode(NOT, p->in.left, 0L, INT);
 			c = bcon(lab);
-			n = mknode(0x73, x, c, 0L);
+			n = mknode(CBRANCH, x, c, 0L);
 			n->in.right->tn.rval = 0;
 			dotree(n);
 			if ((long)f == 0) {
-				x = mknode(0x4c, p->in.right, 0L, 4);
+				x = mknode(NOT, p->in.right, 0L, INT);
 				c = bcon(t);
-				n = mknode(0x73, x, c, 0L);
+				n = mknode(CBRANCH, x, c, 0L);
 				n->in.right->tn.rval = 0;
 				dotree(n);
 			} else if ((long)t == 0) {
 				c = bcon(f);
-				n = mknode(0x73, p->in.right, c, 0L);
+				n = mknode(CBRANCH, p->in.right, c, 0L);
 				n->in.right->tn.rval = 0;
 				dotree(n);
 				labquad(lab);
@@ -912,19 +912,19 @@ int map(NODE *p, int f, int t)
 		} else {
 			lab = (long)f == 0 ? newtmpno() : f;
 			c = bcon(lab);
-			n = mknode(0x73, p->in.left, c, 0L);
+			n = mknode(CBRANCH, p->in.left, c, 0L);
 			n->in.right->tn.rval = 0;
 			dotree(n);
 			if ((long)f == 0) {
-				x = mknode(0x4c, p->in.right, 0L, 4);
+				x = mknode(NOT, p->in.right, 0L, INT);
 				c = bcon(t);
-				n = mknode(0x73, x, c, 0L);
+				n = mknode(CBRANCH, x, c, 0L);
 				n->in.right->tn.rval = 0;
 				dotree(n);
 				labquad(lab);
 			} else if ((long)t == 0) {
 				c = bcon(f);
-				n = mknode(0x73, p->in.right, c, 0L);
+				n = mknode(CBRANCH, p->in.right, c, 0L);
 				n->in.right->tn.rval = 0;
 				dotree(n);
 			} else
@@ -940,17 +940,17 @@ int map(NODE *p, int f, int t)
 		x1 = newtmpno();
 		x2 = newtmpno();
 		c = bcon(x1);
-		n = mknode(0x73, p->in.left, c, 4);
+		n = mknode(CBRANCH, p->in.left, c, INT);
 		dotree(n);
 		n = mktemp2(p->in.right->in.left->in.type);
 		n->tn.lval = 2;
-		n = mknode(0x3a, n, p->in.right->in.left, p->in.right->in.left->in.type);
+		n = mknode(ASSIGN, n, p->in.right->in.left, p->in.right->in.left->in.type);
 		cp = tcopy(n->in.left);
 		dotree(n);
 		jmpquad(x2);
 		labquad(x1);
 		n = talloc();
-		n = mknode(0x3a, n, p->in.right->in.right, p->in.right->in.right->in.type);
+		n = mknode(ASSIGN, n, p->in.right->in.right, p->in.right->in.right->in.type);
 		ncopy(n->in.left, cp);
 		n->in.left->tn.lval = 1;
 		cp = tcopy(n->in.left);
@@ -992,7 +992,7 @@ NODE *bcon(int v)
 {
 	register NODE *p;
 
-	p = mknode(ICON, 0L, 0L, 4);
+	p = mknode(ICON, 0L, 0L, INT);
 	p->tn.lval = v;
 	p->tn.rval = 0;
 	return p;
@@ -1016,7 +1016,7 @@ int newtmpno(void)
 	return tmpno++;
 }
 
-/* the quad 0x1c (a label) for the number x */
+/* the quad QLABEL for the number x */
 struct quad *labquad(int x)
 {
 	struct qa s;
