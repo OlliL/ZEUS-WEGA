@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """corpusgap.py - the functions that no corpus runs, or only in part (increment 315).
 
-  corpusgap.py [-l] [-m N] [-o FILE] SYSTEM:BUILD:OUT ...
+  corpusgap.py [-l] [-m N] [-o FILE] [-p PERCENT] SYSTEM:BUILD:OUT ...
 
 OUT is a directory of corpuscov.py (NAME.cov: what each corpus runs), BUILD the tree it was measured on, SYSTEM zeus or wega. corpuscov.py
 measures one program by its own corpus; here all counts together: every program with symbols of BUILD, in every corpus that runs it, and a
@@ -12,6 +12,7 @@ systems counts in the first one that is given.
 Printed: the sum, then a line per function not complete, the largest gaps first: the instructions not reached, all, module, function, the programs
 that have it, "never" or the offsets not reached (from the start of the function). -l: with the functions of the libraries. -m: only from N
 instructions on (default 1). -o: the lines into FILE, the sum alone on the output.
+-p: the programs of which less than PERCENT is reached, counted in this way: percent, instructions reached and all, the functions never run.
 """
 import collections
 import concurrent.futures
@@ -54,13 +55,15 @@ def program(a):
 
 
 def main():
-    a, libs, least, to = sys.argv[1:], False, 1, None
+    a, libs, least, to, below = sys.argv[1:], False, 1, None, 0
     while a and a[0].startswith('-'):
         o = a.pop(0)
         if o == '-l':
             libs = True
         elif o == '-m':
             least = int(a.pop(0))
+        elif o == '-p':
+            below = float(a.pop(0))
         elif o == '-o':
             to = open(a.pop(0), 'w')
         else:
@@ -101,6 +104,15 @@ def main():
         print('%s: %d functions, %d instructions, %.1f %% reached; %d functions never, %d in part' % (
             'programs' if what else 'libraries', len(k), n, 100.0 * (n - m) / max(1, n), sum(len(miss[x]) == x[2] for x in k),
             sum(0 < len(miss[x]) < x[2] for x in k)))
+    progs = collections.defaultdict(lambda: [0, 0, 0])
+    for x in miss:
+        for n in has[x] if own[x] else ():
+            progs[n][0] += x[2] - len(miss[x])
+            progs[n][1] += x[2]
+            progs[n][2] += len(miss[x]) == x[2]
+    for n, (h, t, v) in sorted(progs.items(), key=lambda x: x[1][0] / x[1][1]):
+        if 100.0 * h / t < below:
+            print('%5.1f %%  %-14s %5d/%5d  never %d' % (100.0 * h / t, n, h, t, v))
     print('run by no corpus: ' + ' '.join(sorted(unrun - done)))
     for key in sorted(miss, key=lambda x: (-len(miss[x]), str(x))):
         if len(miss[key]) >= least and (libs or own[key]):

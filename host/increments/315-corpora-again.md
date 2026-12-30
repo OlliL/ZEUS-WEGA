@@ -24,6 +24,11 @@ When the faults are fixed (310), all corpora are gone over once more: what they 
    behind gopt).
 5. [ ] The new expectations recorded in the form of 301.
 
+## Decisions
+
+- 2026-12-30 (owner): it stays economical. A program is good at 85 % of its code, all corpora counted together (`corpusgap.py -p 85`); up to 90 % only where that is quite easy; where dead or unreachable places keep a program below, 85 % is not forced and the reason stands in
+  `findings.json`. The emulator gets no ICP board: icpload and icpcntrl stay as they are.
+
 ## Log
 
 - 2026-12-27: planned (owner).
