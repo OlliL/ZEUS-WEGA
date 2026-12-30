@@ -1,6 +1,6 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `bd4252a46`** (branch `zeus33`, 2026-12-30).
+**3.3 is in work: this changelog was written and checked up to commit `3796d1f7a`** (branch `zeus33`, 2026-12-30).
 
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
@@ -402,6 +402,7 @@ Against the 3.21 update.
 
 ##### Changed Behaviour
 
+- **kernel**: names itself Release 3.3 at the start and in `uname`, on both systems.
 - **kernel**: a user or group number of 60000 and more is refused by `setuid` and `setgid`; before, numbers from 32768 on were compared with their sign and let through ([#492](https://github.com/OlliL/ZEUS-WEGA/issues/492)).
 
 ##### Fixed Bugs
@@ -542,10 +543,11 @@ Against the 3.21 update.
 
 ##### New Features
 
-- **kernel**, **sa.timer**: the clock module with the RTC-72421 of Epson is supported beside the original one with the U130, whose calendar ended in 2019. The same kernel and the same `sa.timer` work with either and find out which one is there; the new one is good until 2037. `sa.timer`, loaded in place of the kernel, sets the clock. Without a module the system starts as before. How it works: [#899](https://github.com/OlliL/ZEUS-WEGA/issues/899); the board with its circuit diagram: https://www.pofo.de/P8000/rtc.php
+- **kernel**, **sa.timer**: the clock module with the RTC-72421 of Epson is supported beside the original one with the U130, whose calendar ended in 2019. The same kernel and the same `sa.timer` work with either and find out which one is there; the new one is good until 2037. `sa.timer`, loaded in place of the kernel, sets the clock. Without a module the system starts as before. How it works: [#899](https://github.com/OlliL/ZEUS-WEGA/issues/899); the board with its circuit diagram: https://www.pofo.de/P8000/rtc.php A clock without a battery is not taken for one that is set: a U130 at 1 January 2000, where it starts then, counts as not set.
 
 ##### Fixed Bugs
 
+- **boot**, **sa.format**, **sa.install**, **sa.mkfs**, **sa.timer**, **sa.verify**: the key Backspace deletes the last character also on a terminal that sends DEL for it; before, the whole line was lost ([#904](https://github.com/OlliL/ZEUS-WEGA/issues/904)).
 - **kernel**: `u.o` is made by `cas` alone, without a script that changes bytes in it; nothing changes in use ([#196](https://github.com/OlliL/ZEUS-WEGA/issues/196)).
 - **kernel**: the kernel installed has the same drivers as one made with `sysgen` ([#192](https://github.com/OlliL/ZEUS-WEGA/issues/192), [#193](https://github.com/OlliL/ZEUS-WEGA/issues/193)). `/dev/rlp` and `/dev/rlp2` are the raw printer that lp(4) describes ([#840](https://github.com/OlliL/ZEUS-WEGA/issues/840)).
 - **kernel**: `wpar.o` belongs to the `wpar.c` and the kernel beside it ([#195](https://github.com/OlliL/ZEUS-WEGA/issues/195)).

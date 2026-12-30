@@ -2023,7 +2023,7 @@ path,type,mode,uid,gid,links,major,minor,size,sha256
 /usr/sys/conf/event.icp.o,f,0644,3,0,1,,,2994,393d5d2c704915cfdf47932a1d3aa4fca822176155458b094284118eb8f79ecc
 /usr/sys/conf/event.nicp.o,f,0644,3,0,1,,,2994,0ab4dcdf7eaa0443f9883cf37f2c0a261e1f868e9f86d057312f795767cafdbd
 /usr/sys/conf/mch.o,f,0644,3,0,1,,,5980,0cafc9dda17b4445de958074617b416a2d87bc63a97f74b6101340716722b293
-/usr/sys/conf/ver.c+,f,0644,0,0,1,,,1687,84098ac8f7883ebd28bcdd5e1e6c7affc128d02afc68f259878dfb50b75f6210
+/usr/sys/conf/ver.c+,f,0644,0,0,1,,,1863,a56f97bf407823387292b91fca96c898f31eea3260f817025d629fb24e728c7d
 /usr/sys/conf/z.c,f,0644,0,0,1,,,2672,1b8aadf32bd6886a1b1917b73d599c585dc2bf66c929e83d815d24191534e6da
 /usr/sys/dev,d,0775,3,0,,,,,
 /usr/sys/dev/.contents,f,0664,3,0,1,,,462,9a8b8c3504082726ef2703de7156f3443f0d01f0b51b337b8bd4b50fc5da366c
@@ -2093,5 +2093,5 @@ path,type,mode,uid,gid,links,major,minor,size,sha256
 /usr/tmp/.contents,f,0664,3,0,1,,,22,d61fa2ad3da604d47b714c71be63320783c6cd3aebdf586ad62b4920c16cc8a6
 /z,d,0775,3,0,,,,,
 /z/.contents,f,0664,3,0,1,,,22,d61fa2ad3da604d47b714c71be63320783c6cd3aebdf586ad62b4920c16cc8a6
-/zeus,f,0755,0,0,2,,,136176,0d5f5b928b31645bda09044ae7ffec6f895ffcacc3e8691fedd0cbafa4e907ff
-/zeus2_3.21,f,0755,0,0,=/zeus,,,136176,0d5f5b928b31645bda09044ae7ffec6f895ffcacc3e8691fedd0cbafa4e907ff
+/zeus,f,0755,0,0,2,,,136176,760734befa28adf8c1e5abf74fdafc146f927de7891667c30ba53636b9d00e62
+/zeus2_3.21,f,0755,0,0,=/zeus,,,136176,760734befa28adf8c1e5abf74fdafc146f927de7891667c30ba53636b9d00e62
