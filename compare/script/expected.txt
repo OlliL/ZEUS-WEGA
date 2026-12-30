@@ -88,10 +88,9 @@ file 644 t
  quiet
 == session (wega)
 step 0 script: exit=0
+ Script started, file is t
  hello
- Script started, file is t
  Script done, file is t
- Script started, file is t
 host 1: exit=0
  Script started on Thu Jan  5 05:40:00 1989
  echo hello
@@ -107,10 +106,9 @@ file 644 t
  script done on Thu Jan  5 05:40:00 1989
 == session (zeus)
 step 0 script: exit=0
+ Script started, file is t
  hello
- Script started, file is t
  Script done, file is t
- Script started, file is t
 host 1: exit=0
  Script started on Thu Jan  5 02:40:00 1989
  echo hello

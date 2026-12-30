@@ -277,6 +277,7 @@ Against the 3.21 update.
 - **runacct**, **ckpacct**: a second run started while one is active stops, as the manual says ([#724](https://github.com/OlliL/ZEUS-WEGA/issues/724)).
 - **SCCS** (admin, delta, get, prs and the others): the years 2000 to 2037 are written and read; before, `get` could not read a file with a delta made after 1999 ([#765](https://github.com/OlliL/ZEUS-WEGA/issues/765)).
 - **sccsdiff**: when a file does not have one of the versions it ends with status 1 and no longer shows the differences of the file before ([#870](https://github.com/OlliL/ZEUS-WEGA/issues/870)).
+- **script**: "Script started" comes once, and first, when the output goes to a file or a pipe ([#885](https://github.com/OlliL/ZEUS-WEGA/issues/885)).
 - **script**: the shell of the user is started by its path of `/etc/passwd`. Without a terminal nothing is changed ([#415](https://github.com/OlliL/ZEUS-WEGA/issues/415)).
 - **sdiff**: `-o` ends at the end of the input ([#379](https://github.com/OlliL/ZEUS-WEGA/issues/379)). The first file may be `-`, and very long lines no longer confuse it ([#380](https://github.com/OlliL/ZEUS-WEGA/issues/380)).
 - **sed**: an empty expression as the first one, a `y` without its end and `-e` without a script give a message instead of a crash or an endless run; `l` writes bytes above 0177 in octal ([#516](https://github.com/OlliL/ZEUS-WEGA/issues/516)).

@@ -7,6 +7,8 @@ static char sccsid[] = "@[$]script.c\t1.2  07/24/82 02:58:25 - Zilog Inc";
   *
   */
 
+#include <stdio.h>
+
 #define DFNAME "typescript"
 
 #ifdef HOUXP
@@ -174,6 +176,7 @@ main(argc,argv) int argc; char **argv; {
 	pipe(inpipe);
 	pipe(outpipe);
 
+	fflush(stdout);		/* else each process writes the buffer at its end */
 	forkval = fork();
 	if (forkval < 0) {
 		printf("Fork failed - try again.\n");
