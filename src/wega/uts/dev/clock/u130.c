@@ -42,6 +42,8 @@ u130get()
 		outvalue(0x00);
 		if (clksec(year, month, i, 0, 0, 1) == 0)
 			return(0L);
+		if (year == 0 && month == 1 && i == 1)
+			return(0L);		/* 1.1.2000: here it starts without a battery, nobody has set it */
 
 		d1 = inb(U130D6) & 0x28;	/* Umschalten auf Zeit */
 		if (d1 == 0x08 || d1 == 0x20) {

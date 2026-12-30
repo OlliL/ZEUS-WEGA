@@ -177,6 +177,8 @@ main() {
 	still = 1; set(t, 59, 30, 12); num("a clock that stands", gettime(), 0L); still = 0;
 	set(d, 88, 10, 5); set(d2, 88, 11, 5); set(t, 58, 59, 23); set(t2, 1, 0, 0); midnight = 1; num("midnight between the date and the time", gettime(), 579312001L);
 	midnight = 0; set(d, 87, 29, 2); set(t, 0, 0, 0); num("29.2.1987", gettime(), 0L);
+	/* without a battery it starts at 1.1.2000, 0:00: not set (issue #899); any other day is taken */
+	set(d, 0, 1, 1); set(t, 10, 1, 0); num("1.1.2000", gettime(), 0L); set(d, 0, 2, 1); num("2.1.2000", gettime(), 946771270L); set(d, 89, 1, 1); num("1.1.1989", gettime(), 599616070L);
 	printf("result: %d wrong\n", bad);
 	return 0;
 }

@@ -42,6 +42,9 @@ step 1 sh: exit=0
  a clock that stands 0
  midnight between the date and the time 579312001
  29.2.1987 0
+ 1.1.2000 0
+ 2.1.2000 946771270
+ 1.1.1989 599616070
  result: 0 wrong
 host 2: exit=0
 file 644 t.c as given
