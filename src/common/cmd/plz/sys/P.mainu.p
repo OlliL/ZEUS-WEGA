@@ -101,6 +101,7 @@ INTERNAL
   txoption ARRAY [* BYTE] := 'plzsys: illegal option: '
   txnofile ARRAY [* BYTE] := 'plzsys: file not found: '
   txnoname ARRAY [* BYTE] := 'plzsys: no file name%R'
+  txlong ARRAY [* BYTE] := 'plzsys: file name too long%R'
   txabort ARRAY [* BYTE] := 'plzsys: abort%R'
   txu8000 ARRAY [* BYTE] := 'U8000'
   txsm4 ARRAY [* BYTE] := '-SM-4'
@@ -260,6 +261,13 @@ INTERNAL
     FI
   END targetopt
 
+  ! A name of the source that is too long. !
+  toolong PROCEDURE
+  ENTRY
+    put(lumsg, #txlong[0], %1B)
+    giveup
+  END toolong
+
   ! The name of the source (.p or .P is added) and its opening. !
   source PROCEDURE
   LOCAL
@@ -288,6 +296,7 @@ INTERNAL
       CASE %20 %0D 9 %3B THEN
         EXIT
       FI
+      IF n = %FF THEN toolong FI
       p^ := argptr^
       p := INC p
       argptr := INC argptr
@@ -314,6 +323,7 @@ INTERNAL
       p := DEC p
       n += 2
     FI
+    IF n > %0100 THEN toolong FI  ! OPEN takes 255 characters (NAMELEN of PLZ.IO.N.p) !
     nameend := p
     empty1
     iorc := OPEN(lusrc, #codebuf[0], 0)

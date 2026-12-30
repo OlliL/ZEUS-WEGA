@@ -1889,6 +1889,24 @@ step 1 plzsys: exit=1
  plzsys: file not found: nix.p
  plzsys: abort
 file 644 t.p as given
+== name-1010 (wega)
+step 0 plzsys: exit=1
+ plzsys: file name too long
+ plzsys: abort
+file 644 t.p as given
+== name-255 (wega)
+step 0 plzsys: exit=0
+file 644 t.p as given
+file 644 t.z
+ 000000  0203 0002 760c 078f 0100 0001 0a01 0406  ....v...........
+ 000010  0000 0276 5f64 0406 0000 0076 5f70 0d00  ...v_d.....v_p..
+ 000020  0f00 0a08 0000 0000 0000 2f76 0509 0000  ........../v....
+ 000030  0000 0000 025f 6210 0002 0f01 03         ....._b......
+== name-256 (wega)
+step 0 plzsys: exit=1
+ plzsys: file name too long
+ plzsys: abort
+file 644 t.p as given
 == names1100 (wega)
 step 0 plzsys: exit=1
 ~  55          v1010 v1011 v1012 v1013 v1014 v1015 v1016 v1017 v1018 v1019 v1020 v1021 v1022 v1023 v1024\{ *97}^
