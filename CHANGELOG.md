@@ -104,6 +104,9 @@ Against the 3.21 update.
 - **cc**, **scc** with `-O1` to `-O5`: large functions. A value used more than 127 times in a function keeps its value: programs printed wrong results ([#887](https://github.com/OlliL/ZEUS-WEGA/issues/887)). More than 163 variables whose address is taken no longer end the compiler with "Termination code : 13 in /lib/gopt" ([#886](https://github.com/OlliL/ZEUS-WEGA/issues/886)). A function may have 3000 intermediate results, no longer 1000; one that is
   too large for this or another table of the optimizer is compiled without it, as before ([#867](https://github.com/OlliL/ZEUS-WEGA/issues/867)).
 - **cc**, **scc** with `-O3` to `-O5`: some faults of loops and of variables in registers are mended: `for (...) a[i] = i + 1` and bit fields ([#794](https://github.com/OlliL/ZEUS-WEGA/issues/794)), two global variables taken for one ([#804](https://github.com/OlliL/ZEUS-WEGA/issues/804)), `a[i*2][n]` ([#805](https://github.com/OlliL/ZEUS-WEGA/issues/805)), loops that stopped the
+- **cc**, **scc** with `-O3` to `-O5`: programs with nested loops, `switch` and pointers no longer compute wrong results because of a value moved out of its loop or lost in a register, and the compiler no longer runs without end on some of them ([#818](https://github.com/OlliL/ZEUS-WEGA/issues/818)).
+- **cc**, **scc** with `-O1` to `-O5`: `a <= u` and the other comparisons of a signed left side with an unsigned right side (`int` with `unsigned`, `long` with `unsigned long`) no longer go with the sign ([#893](https://github.com/OlliL/ZEUS-WEGA/issues/893)).
+- **cc**, **scc**: `x ? u : i` with an `unsigned` and an `int` is unsigned, whichever of them is taken: `long l = x ? u : i;` gave a negative number for large values of `u` ([#894](https://github.com/OlliL/ZEUS-WEGA/issues/894)).
   compiler ([#807](https://github.com/OlliL/ZEUS-WEGA/issues/807)), `register` pointers as parameters ([#57](https://github.com/OlliL/ZEUS-WEGA/issues/57)), variables of type char ([#503](https://github.com/OlliL/ZEUS-WEGA/issues/503)) and unsigned long ([#817](https://github.com/OlliL/ZEUS-WEGA/issues/817)). These levels are still not to be relied on, see Known Limitations.
 - **cc**, **scc**: a member can have the name of a structure declared later (`struct a { int node; } v; struct node { ... };`), a pointer to that structure too (`struct a { struct node *node; };`): `v.node`, or what the pointer leads to, was refused ([#821](https://github.com/OlliL/ZEUS-WEGA/issues/821)), or the compiler did not end ([#761](https://github.com/OlliL/ZEUS-WEGA/issues/761)).
 - **cc**, **scc**: a pointer to a structure that is never declared is always accepted, no longer depending on the number of names before it ([#754](https://github.com/OlliL/ZEUS-WEGA/issues/754)). `*(int *) 0x4002`, a fixed address, compiles ([#705](https://github.com/OlliL/ZEUS-WEGA/issues/705)). `fortran` is a name like any other ([#184](https://github.com/OlliL/ZEUS-WEGA/issues/184)).
@@ -348,10 +351,6 @@ Against the 3.21 update.
   their own need to be made again.
 - **zmenu**: it ends at the end of the input. Variables that are not set, a `%` in a menu and a menu file that is not whole do no harm ([#425](https://github.com/OlliL/ZEUS-WEGA/issues/425)).
 - **zmenu**, **zmprint**: the hour with ZMTIME=AMPM ([#565](https://github.com/OlliL/ZEUS-WEGA/issues/565)).
-
-##### Known Limitations
-
-- **cc**, **scc** with `-O3`, `-O4` and `-O5`: programs with nested loops can give wrong results ([#818](https://github.com/OlliL/ZEUS-WEGA/issues/818)). Use `-O`, `-O1` or `-O2`. The system itself is not built with these levels.
 
 #### common/lib
 

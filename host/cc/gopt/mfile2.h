@@ -178,9 +178,6 @@ struct dl { int x0; struct quad *q; struct nd *l6; struct dl *l10; struct qa e14
 	unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };	/* definitions of the loops: 28 */
 struct hent { struct hent *next; int op; int v1; int v2; int val; unsigned cst:1, num:15; struct quad *q; };	/* htab: 18 */
 struct vn { struct vn *next; struct qa a; int val; int al; unsigned cst:1, dead:1, rest:14; };	/* value numbers: 16 */
-struct gedge { int k; struct gedge *next; };			/* the edges of the interference graph (reg2.c: edge): 6 */
-struct gn { int row; struct gn *link; struct gedge *edges; int degree; int color; int size; int cost; unsigned f15:1; };	/* 20 */
-struct gnn { int row; struct quad *q; int blk; int size; };	/* the table gnodes: 10 */
 
 /* host: the tables that the modules declare with an anonymous structure (the same layout in every module) */
 struct ctent { int a, b; };

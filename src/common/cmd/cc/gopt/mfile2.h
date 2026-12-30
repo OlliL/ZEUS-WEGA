@@ -289,9 +289,6 @@ struct dl { int x0; struct quad *q; struct nd *l6; struct dl *l10; struct qa e14
 	unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };	/* a definition in a loop: 28 */
 struct hent { struct hent *next; int op; int v1; int v2; int val; unsigned cst:1, num:15; struct quad *q; };	/* an entry of htab: 18 */
 struct vn { struct vn *next; struct qa a; int val; int al; unsigned cst:1, dead:1, rest:14; };	/* a value number: 16 */
-struct gedge { int k; struct gedge *next; };	/* an edge of the interference graph (reg2.c): 6 */
-struct gn { int row; struct gn *link; struct gedge *edges; int degree; int color; int size; int cost; unsigned f15:1; };	/* a node of it: 20 */
-struct gnn { int row; struct quad *q; int blk; int size; };	/* an entry of gnodes, a quad that wants a register (row: its node, size: in registers): 10 */
 struct fct { int rv; double d; };	/* an entry of fconsttbl: the label (or the register value) and the value (guessed) */
 struct ctent { int a, b; };	/* an entry of ctmp (guessed) */
 extern int numtab[];	/* the members of the structures: the numbers of their symbols, 0 behind the last one */

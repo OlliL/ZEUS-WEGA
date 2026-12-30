@@ -647,7 +647,7 @@ struct quad *insertquad(int op, struct qa *a, struct qa *b, struct qa *c, struct
 		qfree = qfree->next;
 	} else
 		q = (struct quad *)tabzalloc((int)sizeof(struct quad), 30, 1);
-	if (op != QREGISTER && op != QRESTORE && op != QSAVE && op != QBBLOCK) {
+	if (op != QREGISTER && op != QRESTORE && op != QSAVE && op != QFREE && op != QBBLOCK) {
 		normop(a);
 		normop(b);
 		normop(c);
@@ -939,15 +939,15 @@ int map(NODE *p, int f, int t)
 		c = bcon(x1);
 		n = mknode(CBRANCH, p->in.left, c, INT);
 		dotree(n);
-		n = mktemp2(p->in.right->in.left->in.type);
+		n = mktemp2(p->in.type);	/* that of the expression, not of a branch: int and unsigned */
 		n->tn.lval = 2;
-		n = mknode(ASSIGN, n, p->in.right->in.left, p->in.right->in.left->in.type);
+		n = mknode(ASSIGN, n, p->in.right->in.left, p->in.type);
 		cp = tcopy(n->in.left);
 		dotree(n);
 		jmpquad(x2);
 		labquad(x1);
 		n = talloc();
-		n = mknode(ASSIGN, n, p->in.right->in.right, p->in.right->in.right->in.type);
+		n = mknode(ASSIGN, n, p->in.right->in.right, p->in.type);
 		ncopy(n->in.left, cp);
 		n->in.left->tn.lval = 1;
 		cp = tcopy(n->in.left);

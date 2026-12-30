@@ -8,6 +8,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]lpinv2.c\t1.10  03/04/83 15:
 static int lblcnt = 15000;
 
 
+extern int nsyms;
 extern int invset;
 extern unsigned *exitlive;
 extern struct dnode *hdrdtree;
@@ -312,6 +313,65 @@ int isglobal(struct quad *q)
 	return 0;
 }
 
+char *priv;		/* for each symbol: a scalar of the function whose address is taken nowhere */
+static int lpcall, lpind, lpnon;	/* the loop has a call, a store through an address, a store to a variable that is not private */
+
+/* the private variables: no pointer and no called function reaches them */
+void findpriv(void)
+{
+	struct quad *q;
+	struct sym *v;
+	int i;
+
+	tabfree(9, (char *)0);
+	priv = tabzalloc(nsyms, nsyms, 9);
+	for (i = 0; i < nsyms; i++) {
+		v = &symtab[i];
+		if ((v->sclass == AUTO || v->sclass == PARAM || v->sclass == REGISTER) && !SFISGLOBAL(v->sflags) &&
+		    !ISARY(v->stype) && v->stype != STRTY && v->stype != UNIONTY)
+			priv[i] = 1;
+	}
+	for (q = qhead; q != 0; q = q->next)
+		if (q->op == QADDR && q->a.b2 == OANAME)
+			priv[q->a.w4] = 0;
+}
+
+/* what the loop lp does to the memory */
+static void findstores(struct loop *lp)
+{
+	struct bl *b;
+	struct quad *q;
+
+	lpcall = lpind = lpnon = 0;
+	for (b = lp->bls; b != 0; b = b->next)
+		for (q = blks[b->blk]->next; q != 0 && q->op != QBBLOCK; q = q->next) {
+			if (q->op == QCALL)
+				lpcall = 1;
+			else if (q->op == QMOVE || (q->op == QSTORE && q->c.b2 != OANAME))
+				lpind = 1;
+			else if (q->c.b2 == OANAME && !priv[q->c.w4])
+				lpnon = 1;
+		}
+}
+
+/* the memory the operand p names, or the quad q loads, may change in the loop */
+static int memchanges(struct quad *q, struct qa *p)
+{
+	if (p == &q->a && (q->op == QIDR || q->op == QLOAD) && (lpcall || lpind || lpnon))
+		return 1;
+	return p->b2 == OANAME && q->op != QADDR && !priv[p->w4] && (lpcall || lpind);
+}
+
+/* q, or a quad that defines a temporary of it, loads through a pointer */
+static int ptrload(struct quad *q, struct quad *firstq)
+{
+	if ((q->op == QIDR || q->op == QLOAD) && !(q->a.b2 == OABTEMP && betatbl[q->a.w4].isaddr))
+		return 1;
+	if (q->a.b2 == OATEMP && ptrload(tmpsearch(firstq, q->a.w4, (struct quad *)0), firstq))
+		return 1;
+	return q->b.b2 == OATEMP && q->op != QCALL && ptrload(tmpsearch(firstq, q->b.w4, (struct quad *)0), firstq);
+}
+
 /* the quads of the blocks of the loop lp are entered as definitions; the definitions that are register candidates are marked (name from the debug output) */
 void findlpdefs(struct loop *lp)
 {
@@ -324,6 +384,7 @@ void findlpdefs(struct loop *lp)
 	if (pdebug > 1)
 		printf("findlpdefs()\n");
 	callf = 0;
+	findstores(lp);
 	for (b = lp->bls; b != 0; b = b->next) {
 		n = blks[b->blk]->a.w0;
 		if (pdebug > 2)
@@ -359,6 +420,8 @@ void findlpdefs(struct loop *lp)
 				t->f15 = 0;	/* a bit field and the structure it lies in are memory: they stay in the loop */
 			else if (callf && isglobal(t->q))
 				t->f15 = 0;
+			else if (t->q->op == QMOVE || (t->q->op == QSTORE && t->q->c.b2 != OANAME) || (t->q->c.b2 == OANAME && !priv[t->q->c.w4]))
+				t->f15 = 0;	/* a store to memory stays where it is */
 			else {
 				t->q->f1 = 1;
 				if (t->q->c.b2 == OANAME && isglobal(t->q)) {
@@ -518,6 +581,8 @@ int invopnds(struct quad *q, struct quad *firstq)
 		printf("invopnds(firstq = %X), quad (%X) = \n", (unsigned)(uintptr_t)(firstq), (unsigned)(uintptr_t)(q));
 		prquad(q);
 	}
+	if (memchanges(q, &q->a) || memchanges(q, &q->b))
+		return 0;
 	if (q->a.b2 == OATEMP) {
 		p = tmpsearch(firstq, q->a.w4, (struct quad *)0);
 		if (!invopnds(p, firstq))
@@ -587,7 +652,7 @@ int domuse(struct loop *lp, int blk, struct quad *q)
 {
 	struct bl *b;
 	struct quad *x;
-	int v, k1, k2, i, s;
+	int v, k1, k2, i, s, first;
 
 	if (pdebug > 2) {
 		printf("domuse(hdr=%d,blk=%d,q=%X), quad=\n", lp->hdr, blk, (unsigned)(uintptr_t)(q));
@@ -597,6 +662,7 @@ int domuse(struct loop *lp, int blk, struct quad *q)
 	k1 = bitpos(q, 1, s);
 	for (b = lp->bls; b != 0; b = b->next) {
 		i = b->blk;
+		first = i == blk;	/* in its own block: what stands before q sees the old value */
 		for (x = blks[i]->next; x != 0; x = x->next) {
 			if (x->op == QBBLOCK)
 				break;
@@ -605,8 +671,10 @@ int domuse(struct loop *lp, int blk, struct quad *q)
 				k2 = bitpos(x, 2, v);
 			else if (x->f5 && (v = issym(x, 3)))
 				k2 = bitpos(x, 3, v);
-			if (v && k2 == k1 && !isdom(hdrdtree, blk, i))
+			if (v && k2 == k1 && (first || !isdom(hdrdtree, blk, i)))
 				return 0;
+			if (x == q)
+				first = 0;
 		}
 	}
 	return 1;
@@ -742,12 +810,12 @@ void lpinv(struct loop *lp)
 		h = skiphdrs(blks[t->x0]);
 		if (!invopnds(q, h))
 			goto L2;
-		if (!domexits(lp, t->x0) && !notlive(q, exitlive))
-			goto L2;
+		if (!domexits(lp, t->x0) && (!notlive(q, exitlive) || ptrload(q, h)))
+			goto L2;	/* it may never be reached */
 		if (q->c.b2 == OANAME && symtab[q->c.w4].sx6 > vafc)
-			goto L3;
+			goto L1;
 		if (q->c.b2 == OABTEMP && q->op == QSTORE && symtab[betatbl[q->c.w4].sym].sx6 > vafc)
-			goto L3;
+			goto L1;
 		if (pdebug > 3) {
 			printf("moving def to possible inv list\n");
 			prquad(q);
@@ -773,7 +841,7 @@ void lpinv(struct loop *lp)
 		continue;
 L2:		chkbscindvar(t);
 L1:		prev = t;
-L3:		t = t->next;
+		t = t->next;
 	}
 	if (pdebug > 2) {
 		printf("\nlpinvhdr\n");
@@ -798,15 +866,14 @@ L3:		t = t->next;
 		h = skiphdrs(blks[t->x0]);
 		marklpinv(t->q, h);
 	}
-	if (invagain) {
-		u = lpdefs;
-		if (u != 0) {
-			while (u->next != 0)
-				u = u->next;
-			u->next = invdefs;
-		} else
-			lpdefs = invdefs;
-	}
+	/* back to the definitions of the loop, also when none could be moved */
+	u = lpdefs;
+	if (u != 0) {
+		while (u->next != 0)
+			u = u->next;
+		u->next = invdefs;
+	} else
+		lpdefs = invdefs;
 }
 
 /* a node of the dominator tree for the block phblk (the new preheader) is put above the block hblk (name from the debug output) */
@@ -1191,6 +1258,7 @@ again:
 	if (!first)
 		tabfree(7, (char *)0);
 	livevars();
+	findpriv();
 	maxtmp = nbeta;
 	clearblocks();
 	lp = loops;

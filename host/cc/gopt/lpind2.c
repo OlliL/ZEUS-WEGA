@@ -271,6 +271,7 @@ struct quad *fillindvar(struct quad *qd, struct quad *opqd, int kind, struct dl 
 	if (freend != 0) {
 		n = freend;
 		freend = freend->link;
+		n->link = 0;	/* else freelist() below makes a ring of the free nodes */
 	} else
 		n = (struct nd *)tabzalloc((int)sizeof(struct nd), 22, 7);
 	t->f11 = 0;

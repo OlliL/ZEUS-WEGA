@@ -505,7 +505,7 @@
    "kind": "proven",
    "module": "quads2.c",
    "file": "quads2.c",
-   "note": "map(p, f, t): ?: && || and the comma are made into jumps (f, t: the labels of the context); written as 4 blocks with their own locals; `lab = (long)t == 0 ? newtmpno() : t`, `return map(l) || map(r)`, mknode(.., 0L) (a long 0 as the type), `ncopy(p, p->in.right)` before q is freed, `y = c = talloc(); ncopy(y, t1)`; the second talloc of case 0x17/0x18 goes to x (the original reuses the variable); case 0x15 declares no t1",
+   "note": "map(p, f, t): ?: && || and the comma are made into jumps (f, t: the labels of the context); written as 4 blocks with their own locals; `lab = (long)t == 0 ? newtmpno() : t`, `return map(l) || map(r)`, mknode(.., 0L) (a long 0 as the type), `ncopy(p, p->in.right)` before q is freed, `y = c = talloc(); ncopy(y, t1)`; the second talloc of case 0x17/0x18 goes to x (the original reuses the variable); case 0x15 declares no t1. Ours (issue #894): the temporary of ?: has the type of the expression",
    "symptoms": [
     "S-SWITCH",
     "S-IF-LAYOUT"
@@ -1520,7 +1520,7 @@
    "kind": "proven",
    "module": "wrtil2.c",
    "file": "wrtil2.c",
-   "note": "mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it); the label l7e no goto names: p is read again behind it. Ours (issues #795, #796, #798): the structure assignment has its own type, a STORE through a computed address is known by STLOAD, QGE makes FGE. Ours (issue #806): a pointer that lies in memory gets the second star of its structure.",
+   "note": "mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it); the label l7e no goto names: p is read again behind it. Ours (issues #795, #796, #798): the structure assignment has its own type, a STORE through a computed address is known by STLOAD, QGE makes FGE. Ours (issue #806): a pointer that lies in memory gets the second star of its structure.. Ours (issue #893): a comparison is unsigned when either side is",
    "symptoms": [
     "S-SWITCH",
     "S-ODD-FORM"
@@ -4160,7 +4160,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #818): only a private variable (findpriv) is a definition that may move, no store to a global or through a pointer, no structure"
   },
   "liveonexit": {
    "orig": "5:3248",
@@ -4213,7 +4214,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #818): an operand in memory the loop may change (memchanges) is not invariant"
   },
   "notlive": {
    "orig": "5:3b0c",
@@ -4229,7 +4231,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #818): also a use before the definition in its own block"
   },
   "marklpinv": {
    "orig": "5:3d62",
@@ -4278,7 +4281,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #818): the candidates that stay go back to lpdefs, else the loop looks as if it did not set them"
   },
   "insrtdomnode": {
    "orig": "5:4578",
@@ -4526,7 +4530,7 @@
    "kind": "proven",
    "module": "lpind2.c",
    "file": "lpind2.c",
-   "note": "the kind 2 code with p->f11 set stands at the end of the kind 3 branch as `if (0) { k2: ... }`, the kind 2 branch is `if (p->f11) goto k2; ok = copyopndstmp(...)`",
+   "note": "the kind 2 code with p->f11 set stands at the end of the kind 3 branch as `if (0) { k2: ... }`, the kind 2 branch is `if (p->f11) goto k2; ok = copyopndstmp(...)`. Ours (issue #818): link of a node from the free list is cleared, else freelist() makes a ring",
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
@@ -4625,316 +4629,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "marklps": {
-   "orig": "5:6f14",
-   "size_orig": 62,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "chkcalls": {
-   "orig": "5:6f52",
-   "size_orig": 280,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
    "file": "reg2.c",
-   "note": "two for loops, `goto found` out of the inner one to the code behind the return; `p = lp->bls;` in front of that return (a store nobody reads: a guess); x declared in front of q (frame order)",
-   "symptoms": [
-    "S-FRAME-ORDER",
-    "S-LOOP-LAYOUT"
-   ]
-  },
-  "symflags": {
-   "orig": "5:706a",
-   "size_orig": 122,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "assignreg": {
-   "orig": "5:70e4",
-   "size_orig": 748,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "include": {
-   "orig": "5:73d0",
-   "size_orig": 524,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "buildgraph": {
-   "orig": "5:75dc",
-   "size_orig": 636,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "both arms of the loop body end in `continue;` (as aliasm); the second test reads q->c.fl",
-   "symptoms": [
-    "S-IF-LAYOUT"
-   ]
-  },
-  "degrees": {
-   "orig": "5:7858",
-   "size_orig": 102,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "mergevectors": {
-   "orig": "5:78be",
-   "size_orig": 250,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "updatevector": {
-   "orig": "5:79b8",
-   "size_orig": 208,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "`for (p = srchdef(q, 1); *++p != -1; )`"
-  },
-  "setedges": {
-   "orig": "5:7a88",
-   "size_orig": 556,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "the int parameter is copied before the mult (ld r3,r7; mult rr2); j, k, c declared in front of the pointers (frame order)",
-   "symptoms": [
-    "S-FRAME-ORDER",
-    "S-REG-RELOAD"
-   ]
-  },
-  "colorgraph": {
-   "orig": "5:7cb4",
-   "size_orig": 504,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "restoredges": {
-   "orig": "5:7eac",
-   "size_orig": 130,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "pickcolor": {
-   "orig": "5:7f2e",
-   "size_orig": 258,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "findnode": {
-   "orig": "5:8030",
-   "size_orig": 98,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "rmnode": {
-   "orig": "5:8092",
-   "size_orig": 262,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "savecolors": {
-   "orig": "5:8198",
-   "size_orig": 872,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "12 unused bytes behind r (two struct qa: a guess), r2 declared last (frame); prints the flow graph (prgraph) before propagation",
-   "symptoms": [
-    "S-FRAME-ORDER"
-   ]
-  },
-  "addreg": {
-   "orig": "5:8500",
-   "size_orig": 320,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "addrestore": {
-   "orig": "5:8640",
-   "size_orig": 230,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "addsave": {
-   "orig": "5:8726",
-   "size_orig": 190,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "markreg": {
-   "orig": "5:87e4",
-   "size_orig": 84,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "addsavequads": {
-   "orig": "5:8838",
-   "size_orig": 402,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "rmrestorequad": {
-   "orig": "5:89ca",
-   "size_orig": 478,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "propagate": {
-   "orig": "5:8ba8",
-   "size_orig": 588,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "r_used": {
-   "orig": "5:8df4",
-   "size_orig": 360,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "rquad": {
-   "orig": "5:8f5c",
-   "size_orig": 196,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "findend": {
-   "orig": "5:9020",
-   "size_orig": 284,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "ebbtail": {
-   "orig": "5:913c",
-   "size_orig": 192,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "nodeno": {
-   "orig": "5:91fc",
-   "size_orig": 374,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "c = q + 6 does not go into the pair of the parameter (vc OLD_D2XP); i, j declared in front of c, c2 (frame order)",
-   "symptoms": [
-    "S-FRAME-ORDER",
-    "S-REG-SCRATCH",
-    "S-COMP-SWITCH"
-   ]
-  },
-  "insameebbo": {
-   "orig": "5:9372",
-   "size_orig": 256,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "canshare": {
-   "orig": "5:9472",
-   "size_orig": 474,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "the int parameter is copied before the mult (ld r3,r7; mult rr2)",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ]
-  },
-  "decdeg": {
-   "orig": "5:964c",
-   "size_orig": 76,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "getheader": {
-   "orig": "5:9892",
-   "size_orig": 156,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "usefirst": {
-   "orig": "5:992e",
-   "size_orig": 212,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "usedlater": {
-   "orig": "5:9a02",
-   "size_orig": 218,
-   "status": "exact",
-   "kind": "candidate",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "inreach": {
-   "orig": "5:9adc",
-   "size_orig": 96,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
+   "note": "Ours (issue #818): reg2.c is written new, the register allocation of the original lost loads and saves at the labels (its functions: git show 5a13b249b:src/common/cmd/cc/gopt/reg2.c). A variable has one register or none in a region, the quads from one label to the next; loads and saves stand at the ways between the regions."
   },
   "isebbend": {
    "orig": "5:9b3c",
@@ -5611,19 +5307,6 @@
    "note": "(long)(checkalias(p, pw) == a1) (the comparison tested as a long value: tcc, exts, testl); the switches over pw and qw in the order 2, 3, 1; name from the strings",
    "symptoms": [
     "S-EXPR-BIT"
-   ]
-  },
-  "prcgraph": {
-   "orig": "5:9698",
-   "size_orig": 506,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "a load through rr6(r3) goes into the pair of the odd index (vc OLD_D2Q)",
-   "symptoms": [
-    "S-REG-SCRATCH",
-    "S-COMP-SWITCH"
    ]
   },
   "prgraph": {

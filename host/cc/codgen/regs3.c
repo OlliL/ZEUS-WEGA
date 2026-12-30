@@ -694,6 +694,14 @@ oregfix(NODE *p)
 	p->in.sname = p->in.sname->sclass == PARAM && ((SFISPMEM(p->in.sname->sflags)) == 1) ? fpsym2 : fpsym1;
 }
 
+/* the entry of regvar of the variable s, as rcmd() made it */
+static int regvarno(struct sym *s)
+{
+	if (s->stype == FLOAT || s->stype == DOUBLE)
+		return s->sbyte5 - 19 + NREGVW;
+	return s->sbyte5 - 7;
+}
+
 /* command F: a register variable or a temporary is released */
 void
 fcmd(int n)
@@ -703,7 +711,7 @@ fcmd(int n)
 
 	if (n > 0) {
 		s = mapn(n);
-		i = s->sbyte5;
+		i = regvarno(s);
 	} else {
 		i = findtemp(-n);
 		if (i == -1)
@@ -820,7 +828,7 @@ scmd(int n)
 		t = s->stype;
 		off = s->soffset;
 		reg = s->sbyte5;
-		i = reg - 7;
+		i = regvarno(s);
 		if (regvar[i].rcls != STATIC)
 			off = off / SZCHAR;
 		tmp = s->sclass;

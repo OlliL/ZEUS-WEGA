@@ -14,6 +14,8 @@ static int place[MAXTEMP + 1];	/* the offset in the frame of each temporary; -1:
 static int tmpoff = 0;
 static int tmplive[NTMPTAB];	/* the temporaries in use (counttemp) */
 static int nlive, ndone;
+static void wrregvar();
+static int unscmp();
 
 static int treeeq();
 static void wrtree();
@@ -57,18 +59,15 @@ void
 writeil()
 {
 	struct quad *q;
-	NODE *p, *u, *v;
+	NODE *p, *v;
 	int i;
 	long pos = 0;
-	struct sym *regsym[12];
 
 	if (qflag > 1) {
 		printf("// writeil : quads to be converted to trees - \n");
 		prquads();
 		prtcounts();
 	}
-	for (i = 0; i <= 11; i++)
-		regsym[i] = 0;
 	tmpoff = 0;
 	nlive = 0;
 	for (i = 0; i <= MAXTEMP; i++)
@@ -84,9 +83,6 @@ writeil()
 			tfree(curproc);
 			continue;
 		case QEND:
-			for (i = 1; i <= 11; i++)
-				if (regsym[i] && ((SFISGLOBAL(regsym[i]->sflags)) || regsym[i]->sclass == STATIC))
-					printf("S%d\t\n", SFSYMNO(regsym[i]->sflags));
 			printf("}\n");
 			fseek(stdout, pos, 0);
 			printf("%04d", tmpoff);
@@ -173,58 +169,52 @@ writeil()
 				}
 			}
 			continue;
-		case QSAVE:
-			if (regsym[q->a.w4] == 0)
-				continue;
-			printf("S%d\t\n", SFSYMNO(regsym[q->a.w4]->sflags));
-			regsym[q->a.w4] = 0;
-			continue;
 		case QREGISTER:
-			if (q->a.w4 > 7)
-				q->a.w4 -= 7;
-			if (q->b.b2 == OANAME) {
-				printf("R%d\t%d\t\n", q->a.w4, SFSYMNO(symtab[q->b.w4].sflags));
-				regsym[q->a.w4] = symtab + q->b.w4;
-			} else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].offset < 0) {
-				if (qflag > 2)
-					printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
-				printf("R%d\t%d\t%d\t\n", q->a.w4, -tmpoff, q->b.w0);
-				betatbl[q->b.w4].offset = tmpoff;
-				tmpoff += tmpsize(q->b.w0);
-			} else if (q->b.b2 == OASTEMP)
-				printf("R%d\t%d\t%d\t\n", q->a.w4, -betatbl[q->b.w4].offset, q->b.w0);
-			else {
-				q->b.b2 = OATEMP;
-				q->b.w4 = betatbl[q->b.w4].tempno;
-				u = mkleaf(&q->b);
-				*(ctpos + q->b.w4) += 1;
-				printf("R%d\t%d\t%d\t\n", q->a.w4, -u->tn.temp, q->b.w0);
-			}
+			/* codgen counts the floating registers from 1 again */
+			printf("R%d\t", q->a.w4 > 7 ? q->a.w4 - 7 : q->a.w4);
+			wrregvar(&q->b);
+			if (q->b.b2 != OANAME)
+				printf("%d\t", q->b.w0);
+			printf("\n");
 			continue;
+		case QSAVE:
 		case QRESTORE:
-			if (q->b.b2 == OANAME)
-				printf("T%d\t\n", SFSYMNO(symtab[q->b.w4].sflags));
-			else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].offset < 0) {
-				if (qflag > 2)
-					printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
-				printf("T%d\t\n", -tmpoff);
-				betatbl[q->b.w4].offset = tmpoff;
-				tmpoff += tmpsize(q->b.w0);
-			} else if (q->b.b2 == OASTEMP)
-				printf("T%d\t\n", -betatbl[q->b.w4].offset);
-			else {
-				q->b.b2 = OATEMP;
-				q->b.w4 = betatbl[q->b.w4].tempno;
-				u = mkleaf(&q->b);
-				*(ctpos + q->b.w4) += 1;
-				printf("T%d\t\n", -u->tn.temp);
-			}
+		case QFREE:
+			if (q->op == QFREE)	/* the trees not written yet read the register */
+				freetemps();
+			putchar(q->op == QSAVE ? 'S' : q->op == QRESTORE ? 'T' : 'F');
+			wrregvar(&q->b);
+			printf("\n");
 			continue;
 		default:
 			mktree(q);
 			continue;
 		}
 	}
+}
+
+/* a comparison with an operand of the type t goes without the sign */
+static int
+unscmp(t)
+	unsigned t;
+{
+	return (t >= UCHAR && t <= ULONG) || ISPTR(t);
+}
+
+/* the name of a register variable: the number of its symbol, or its place in the frame, negative */
+static void
+wrregvar(p)
+	struct qa *p;
+{
+	if (p->b2 == OANAME) {
+		printf("%d\t", SFSYMNO(symtab[p->w4].sflags));
+		return;
+	}
+	if (betatbl[p->w4].offset < 0) {
+		betatbl[p->w4].offset = tmpoff;
+		tmpoff += tmpsize(p->w0);
+	}
+	printf("%d\t", -betatbl[p->w4].offset);
 }
 
 /* a quad is added to the tree (names guessed, written from /lib/gopt) */
@@ -314,25 +304,25 @@ mktree(q)
 			p->in.op = FNE;
 		break;
 	case LT:
-		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
+		if (unscmp(q->a.w0) || unscmp(q->b.w0))
 			p->in.op = ULT;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FLT;
 		break;
 	case LE:
-		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
+		if (unscmp(q->a.w0) || unscmp(q->b.w0))
 			p->in.op = ULE;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FLE;
 		break;
 	case GT:
-		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
+		if (unscmp(q->a.w0) || unscmp(q->b.w0))
 			p->in.op = UGT;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FGT;
 		break;
 	case GE:
-		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
+		if (unscmp(q->a.w0) || unscmp(q->b.w0))
 			p->in.op = UGE;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FGE;

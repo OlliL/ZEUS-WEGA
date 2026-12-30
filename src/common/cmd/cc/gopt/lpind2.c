@@ -309,6 +309,7 @@ struct dl *p, *t;
 	if (freend != 0) {
 		n = freend;
 		freend = freend->link;
+		n->link = 0;	/* else freelist() below makes a ring of the free nodes */
 	} else
 		n = (struct nd *)taballoc(22, 7);
 	t->f11 = 0;

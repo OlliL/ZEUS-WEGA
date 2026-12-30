@@ -360,12 +360,12 @@ p2compile(NODE *p)
 		if (p->in.left->in.op == TEMP) {
 			tag = p->in.left->tn.rval;
 			fixtemp(p->in.left);
-			if (p->in.left->in.op == REG)
+			if (p->in.left->in.op == REG && findtemp(tag) < 0)
 				tabclear(tag);
 		} else {
 			tag = p->in.left->in.left->tn.rval;
 			fixtemp(p->in.left->in.left);
-			if (p->in.left->in.left->in.op == REG)
+			if (p->in.left->in.left->in.op == REG && findtemp(tag) < 0)
 				tabclear(tag);
 		}
 		gswitch(p);
@@ -732,8 +732,7 @@ again:
 		p->in.op = REG;
 		p->tn.lval = 0;
 		p->tn.rval = p2->in.right->tn.rval;
-		p->in.type = p2->in.right->in.type;
-		tfree(p2->in.right);
+		tfree(p2->in.right);	/* the type stays that of the expression: u in x ? u : i, i int, is unsigned */
 		p2->in.op = FREE;
 		goto cleanup;
 	case ANDAND:

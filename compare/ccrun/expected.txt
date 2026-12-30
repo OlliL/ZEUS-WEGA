@@ -382,6 +382,102 @@ host 3: exit=0
 file 644 bitfield.c as given
 file 644 bitfield.out as given
 file 644 res as bitfield.out given
+== cmpuns_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
+== cmpuns_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cmpuns.c as given
+file 644 cmpuns.out as given
+file 644 res as cmpuns.out given
 == cond1_cc
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0
@@ -406,7 +502,23 @@ host 3: exit=0
 file 644 cond1.c as given
 file 644 cond1.out as given
 file 644 res as cond1.out given
+== cond1_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
 == cond1_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond1_cc[-O5]
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
@@ -438,7 +550,23 @@ host 3: exit=0
 file 644 cond1.c as given
 file 644 cond1.out as given
 file 644 res as cond1.out given
+== cond1_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
 == cond1_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond1.c as given
+file 644 cond1.out as given
+file 644 res as cond1.out given
+== cond1_scc[-O5]
 step 0 /bin/scc: exit=0
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
@@ -470,7 +598,23 @@ host 3: exit=0
 file 644 cond3.c as given
 file 644 cond3.out as given
 file 644 res as cond3.out given
+== cond3_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
 == cond3_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond3_cc[-O5]
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
@@ -502,7 +646,23 @@ host 3: exit=0
 file 644 cond3.c as given
 file 644 cond3.out as given
 file 644 res as cond3.out given
+== cond3_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
 == cond3_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 cond3.c as given
+file 644 cond3.out as given
+file 644 res as cond3.out given
+== cond3_scc[-O5]
 step 0 /bin/scc: exit=0
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
@@ -918,17 +1078,6 @@ host 3: exit=0
 file 644 frame.c as given
 file 644 frame.out as given
 file 644 res as frame.out given
-== frame_cc[-O3]
-step 0 /bin/cc: exit=0
- -- stderr
- "frame.c":64: compiler error: out of live var space
- Global optimizer error - no optimization performed
-step 1 /bin/sh: exit=0
-step 2 /bin/cmp: exit=0
-host 3: exit=0
-file 644 frame.c as given
-file 644 frame.out as given
-file 644 res as frame.out given
 == frame_cc[-O4]
 step 0 /bin/cc: exit=0
  -- stderr
@@ -977,9 +1126,6 @@ file 644 frame.out as given
 file 644 res as frame.out given
 == frame_scc[-O3]
 step 0 /bin/scc: exit=0
- -- stderr
- "frame.c":64: compiler error: out of live var space
- Global optimizer error - no optimization performed
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
 host 3: exit=0
@@ -1131,8 +1277,8 @@ file 644 res as limtemps.out given
 == limtemps_cc[-O3]
 step 0 /bin/cc: exit=0
  -- stderr
- "limtemps.c":15: compiler error: out of live var space
- Global optimizer error - no optimization performed
+ C Optimizer: out of space
+ Peephole optimizer error - no optimization performed
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
 host 3: exit=0
@@ -1191,8 +1337,8 @@ file 644 res as limtemps.out given
 == limtemps_scc[-O3]
 step 0 /bin/scc: exit=0
  -- stderr
- "limtemps.c":15: compiler error: out of live var space
- Global optimizer error - no optimization performed
+ C Optimizer: out of space
+ Peephole optimizer error - no optimization performed
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
 host 3: exit=0
@@ -1247,10 +1393,6 @@ file 644 limuses.out as given
 file 644 res as limuses.out given
 == limuses_cc[-O3]
 step 0 /bin/cc: exit=0
- -- stderr
- "limuses.c":16: compiler error: C Optimizer: out of space
- 
- Global optimizer error - no optimization performed
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
 host 3: exit=0
@@ -1267,10 +1409,6 @@ file 644 limuses.out as given
 file 644 res as limuses.out given
 == limuses_cc[-O5]
 step 0 /bin/cc: exit=0
- -- stderr
- "limuses.c":16: compiler error: C Optimizer: out of space
- 
- Global optimizer error - no optimization performed
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
 host 3: exit=0
@@ -1303,10 +1441,6 @@ file 644 limuses.out as given
 file 644 res as limuses.out given
 == limuses_scc[-O3]
 step 0 /bin/scc: exit=0
- -- stderr
- "limuses.c":16: compiler error: C Optimizer: out of space
- 
- Global optimizer error - no optimization performed
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
 host 3: exit=0
@@ -1323,10 +1457,6 @@ file 644 limuses.out as given
 file 644 res as limuses.out given
 == limuses_scc[-O5]
 step 0 /bin/scc: exit=0
- -- stderr
- "limuses.c":16: compiler error: C Optimizer: out of space
- 
- Global optimizer error - no optimization performed
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
 host 3: exit=0
@@ -1633,6 +1763,30 @@ host 3: exit=0
 file 644 memb.c as given
 file 644 memb.out as given
 file 644 res as memb.out given
+== memb_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 memb.c as given
+file 644 memb.out as given
+file 644 res as memb.out given
+== memb_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 memb.c as given
+file 644 memb.out as given
+file 644 res as memb.out given
+== memb_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 memb.c as given
+file 644 memb.out as given
+file 644 res as memb.out given
 == memb_scc
 step 0 /bin/scc: exit=0
 step 1 /bin/sh: exit=0
@@ -1650,6 +1804,30 @@ file 644 memb.c as given
 file 644 memb.out as given
 file 644 res as memb.out given
 == memb_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 memb.c as given
+file 644 memb.out as given
+file 644 res as memb.out given
+== memb_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 memb.c as given
+file 644 memb.out as given
+file 644 res as memb.out given
+== memb_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 memb.c as given
+file 644 memb.out as given
+file 644 res as memb.out given
+== memb_scc[-O5]
 step 0 /bin/scc: exit=0
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
@@ -1777,6 +1955,14 @@ host 3: exit=0
 file 644 nested.c as given
 file 644 nested.out as given
 file 644 res as nested.out given
+== nested_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 nested.c as given
+file 644 nested.out as given
+file 644 res as nested.out given
 == nested_cc[-O4]
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0
@@ -1810,6 +1996,14 @@ file 644 nested.c as given
 file 644 nested.out as given
 file 644 res as nested.out given
 == nested_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 nested.c as given
+file 644 nested.out as given
+file 644 res as nested.out given
+== nested_scc[-O3]
 step 0 /bin/scc: exit=0
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
@@ -1929,6 +2123,294 @@ host 3: exit=0
 file 644 opright.c as given
 file 644 opright.out as given
 file 644 res as opright.out given
+== optloop_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optloop_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optloop.c as given
+file 644 optloop.out as given
+file 644 res as optloop.out given
+== optmix_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optmix_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optmix.c as given
+file 644 optmix.out as given
+file 644 res as optmix.out given
+== optreg_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
+== optreg_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 optreg.c as given
+file 644 optreg.out as given
+file 644 res as optreg.out given
 == paraddr_cc
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0
@@ -2049,7 +2531,23 @@ host 3: exit=0
 file 644 popt.c as given
 file 644 popt.out as given
 file 644 res as popt.out given
+== popt_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 popt.c as given
+file 644 popt.out as given
+file 644 res as popt.out given
 == popt_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 popt.c as given
+file 644 popt.out as given
+file 644 res as popt.out given
+== popt_cc[-O5]
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
@@ -2081,7 +2579,23 @@ host 3: exit=0
 file 644 popt.c as given
 file 644 popt.out as given
 file 644 res as popt.out given
+== popt_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 popt.c as given
+file 644 popt.out as given
+file 644 res as popt.out given
 == popt_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 popt.c as given
+file 644 popt.out as given
+file 644 res as popt.out given
+== popt_scc[-O5]
 step 0 /bin/scc: exit=0
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
@@ -2113,7 +2627,23 @@ host 3: exit=0
 file 644 ptrs.c as given
 file 644 ptrs.out as given
 file 644 res as ptrs.out given
+== ptrs_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 ptrs.c as given
+file 644 ptrs.out as given
+file 644 res as ptrs.out given
 == ptrs_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 ptrs.c as given
+file 644 ptrs.out as given
+file 644 res as ptrs.out given
+== ptrs_cc[-O5]
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0
 step 2 /bin/cmp: exit=0
@@ -2145,6 +2675,14 @@ host 3: exit=0
 file 644 ptrs.c as given
 file 644 ptrs.out as given
 file 644 res as ptrs.out given
+== ptrs_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 ptrs.c as given
+file 644 ptrs.out as given
+file 644 res as ptrs.out given
 == ptrs_scc[-O4]
 step 0 /bin/scc: exit=0
 step 1 /bin/sh: exit=0
@@ -2153,6 +2691,110 @@ host 3: exit=0
 file 644 ptrs.c as given
 file 644 ptrs.out as given
 file 644 res as ptrs.out given
+== ptrs_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 ptrs.c as given
+file 644 ptrs.out as given
+file 644 res as ptrs.out given
+== questuns_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
+== questuns_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 questuns.c as given
+file 644 questuns.out as given
+file 644 res as questuns.out given
 == segs
 step 0 /bin/scc: exit=0
  -- stderr
