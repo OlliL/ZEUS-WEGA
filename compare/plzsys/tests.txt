@@ -1713,3 +1713,25 @@ END m
 step: plzsys t.p
 step: /bin/ls -s t.z
 expect: output contains "0 t.z"
+
+== dead-code
+# src P.GENP6.p addlong: a constant in code behind a RETURN, which is dropped: the jump of the RETURN stays (issue #876)
+-- t.p
+v MODULE
+GLOBAL
+  b BYTE
+  f PROCEDURE (x BYTE) RETURNS (r BYTE)
+  ENTRY
+    r := 1
+    DO
+      IF x = 3 THEN r := 5 RETURN FI
+      RETURN
+    OD
+    IF 80 - x > 4 THEN b := 7 FI
+  END f
+END v
+-- case
+step: plzsys -t u8000ns -l -e -o n.z t.p
+expect: exit 0
+step: plzsys -t u8000s -l -e -o s.z t.p
+expect: exit 0
