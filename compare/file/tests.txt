@@ -268,3 +268,10 @@ int a;
 .globl x
 -- case
 step: file a b /bin/ar /lib/libc.a /usr/lib/llib-lc /usr/man/man1/file.1 /usr/include/stdio.h /etc/rc /etc/passwd
+
+== c-comment-long
+# src refill: a comment longer than the buffer of 1024 characters, then C; one that never ends
+-- case
+host: python3 -c "open('a','w').write('/* '+'comment words\n'*90+' */\nint x;\n'); open('b','w').write('/* '+'comment words\n'*200)"
+step: file a b
+expect: output contains 'c program text'

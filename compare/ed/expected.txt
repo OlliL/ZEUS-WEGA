@@ -552,6 +552,47 @@ step 0 ed: exit=0
 file 644 f as given
 file 644 g as given
 file 644 t.in as given
+== fspec-standard
+step 0 ed: exit=2
+ 14
+ <:t-a:>
+ a	b	c
+ 15
+ <:t-c2:>
+ a	b	c
+ 27
+ <:t-c3 s20:>
+ a	b	c	d	e	f	g
+ ?
+ 12
+file 644 a as given
+file 644 c2 as given
+file 644 c3 as given
+file 644 t.in as given
+file 644 x as given
+== fspec-terminal
+step 0 sh: exit=0
+~line too long: lno = 3\x0d
+~74\x0d
+~1,$p\x0d
+~<:t5,10,20 s30:>\x00\x0d
+~a   b    c         d\x00\x0d
+~a line that is longer than the\x0d
+~too long\x0d
+~a\x0d
+~x       y\x0d
+~0123456789012345678901234567890123456789\x0d
+~.\x0d
+~1,$p\x0d
+~<:t5,10,20 s30:>\x00\x0d
+~a   b    c         d\x00\x0d
+~a line that is longer than the\x0d
+~too long\x0d
+~x   y\x00\x0d
+~012345678901234567890123456789\x0d
+~too long\x0d
+~Q\x0d
+file 644 f as given
 == full
 host 0: exit=0
 step 1 sh: exit=2

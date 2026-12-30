@@ -1119,3 +1119,46 @@ q
 step: ed f
 stdin: t.in
 step: sh -c 'ls -l f | cut -c1-10; wc -c f'
+
+== fspec-standard
+# src tstd, stdtab: a letter names a list of tabs; one that does not exist
+-- a
+<:t-a:>
+a	b	c
+-- c2
+<:t-c2:>
+a	b	c
+-- c3
+<:t-c3 s20:>
+a	b	c	d	e	f	g
+-- x
+<:t-x:>
+a	b
+-- t.in
+1,$p
+e c2
+1,$p
+e c3
+1,$p
+e x
+1,$p
+q
+-- case
+step: ed a
+stdin: t.in
+
+== fspec-terminal
+# src expnd, lenchk: on a terminal that expands tabs p follows the tabs of the file, and what is longer than s says is reported; the NUL behind a line is that of System V
+-- f
+<:t5,10,20 s30:>
+a	b	c	d
+a line that is longer than the thirty characters
+-- case
+machine: console tty
+machine: pids
+step: sh -c 'stty tab3; exec ed f'
+operator: type '1,$p\n'
+operator: at 'longer' type 'a\nx\ty\n0123456789012345678901234567890123456789\n.\n'
+operator: type '1,$p\n'
+operator: type 'Q\n'
+expect: output contains 'too long'

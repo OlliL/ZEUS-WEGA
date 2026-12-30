@@ -44,6 +44,21 @@ step 0 file: exit=0
 step 0 file: exit=0
  t.in:	c program text
 file 644 t.in as given
+== c-comment-long
+host 0: exit=0
+step 1 file: exit=0
+ a:	c program text
+ b:	English text
+file 644 a
+ /* comment words
+ comment words
+\ 88 lines more, as the 1 above over and over
+  */
+ int x;
+file 644 b
+ /* comment words
+ comment words
+\ 198 lines more, as the 1 above over and over
 == c-define
 step 0 file: exit=0
  t.in:	c program text
