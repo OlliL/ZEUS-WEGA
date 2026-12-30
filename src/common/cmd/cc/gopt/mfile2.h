@@ -254,12 +254,42 @@ extern long frame0;
 extern int *vertex;
 
 struct edge { int next; int blk; };	/* an entry of the edge lists of flow2.c: 4 bytes (guessed) */
-struct bt {	/* an entry of betatbl: 10 bytes (guessed names) */
-	int	x0;
-	int	x1;	/* the symbol, symtab[x1] */
-	union { int x[2]; struct { int x4; int x6; } s; } v;	/* beta2 and ebbo2 index it, quads2 and wrtil2 read the words */
-	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, fld:1, rest:9; } b; int w; } f;	/* beta2 sets the bits, wrtil2 the word */
+/* a quad QBBLOCK has the record of its block in the bytes of c */
+struct brec {	/* 28 bytes */
+	unsigned *liveout, *livein, *reachout;	/* the bit vectors of live2.c */
+	int	loopno;		/* the number of the loop the block is in, 0: none */
+	int	callfnd;	/* 1: a call in that loop */
+	unsigned *kill, *gen, *reachin;	/* kill and gen: of the analysis made last */
 };
+union crec { struct qa c; struct brec *rec; };
+#define BREC(q)	(((union crec *)&(q)->c)->rec)
+struct bt {	/* an entry of betatbl: 10 bytes (guessed names) */
+	int	alias;		/* the position of the alias class; struct aln begins with it */
+	int	sym;		/* the symbol, symtab[sym] */
+	int	tempno;		/* the temporary */
+	int	offset;		/* the place of an OASTEMP in the frame, < 0: none yet */
+	unsigned bopt:1,	/* in the table of the live variables */
+		lpopt:1,	/* set in the loop */
+		isaddr:1,	/* the address of a known place */
+		ptrcopy:1,	/* the copy of a pointer variable */
+		fld:1,		/* a bit field, or the place one is stored in */
+		rest:11;
+};
+struct bl { struct bl *next; int blk; };	/* a list of blocks: 6 bytes */
+struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int tail; int cnt;
+	unsigned b15:1, b14:1, b13:1, b12:1, b11:1, b10:1; };	/* a loop: the blocks, the header block, the next loop: 20 */
+struct dnode { struct dnode *next; struct dnode *down; int dblkno; };	/* the dominator tree: 10 */
+struct aln { int x0; struct aln *next; struct aln *link; };	/* a node of the alias lists (link: the list of the lists): 10 */
+struct rn { struct rn *next; int idx; };	/* a node of the reach map: 6 */
+struct lv { unsigned kind:1, alias:1, var:14; };	/* an entry of the table of the live variables: 2 */
+struct nd { struct qa c0; unsigned f15:1, f14:15; long v; struct qa c12; struct nd *link; };	/* a node of the induction variable lists: 22 */
+struct dl { int x0; struct quad *q; struct nd *l6; struct dl *l10; struct qa e14; int x20;
+	unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };	/* a definition in a loop: 28 */
+struct hent { struct hent *next; int op; int v1; int v2; int val; unsigned cst:1, num:15; struct quad *q; };	/* an entry of htab: 18 */
+struct vn { struct vn *next; struct qa a; int val; int al; unsigned cst:1, dead:1, rest:14; };	/* a value number: 16 */
+struct gedge { int k; struct gedge *next; };	/* an edge of the interference graph (reg2.c): 6 */
+struct gn { int row; struct gn *link; struct gedge *edges; int degree; int color; int size; int cost; unsigned f15:1; };	/* a node of it: 20 */
+struct gnn { int row; struct quad *q; int blk; int size; };	/* an entry of gnodes, a quad that wants a register (row: its node, size: in registers): 10 */
 struct fct { int rv; double d; };	/* an entry of fconsttbl: the label (or the register value) and the value (guessed) */
 struct ctent { int a, b; };	/* an entry of ctmp (guessed) */
 extern int numtab[];	/* the members of the structures: the numbers of their symbols, 0 behind the last one */

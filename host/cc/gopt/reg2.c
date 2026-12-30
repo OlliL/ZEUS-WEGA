@@ -23,9 +23,9 @@ static struct brec *norec(struct brec *r)
 		return r;
 	if (n >= words) {
 		words = n + 1;
-		none.f0 = none.f4 = none.f8 = none.fc = none.f10 = none.f14 = none.f18 = calloc(words, sizeof *none.f0);
+		none.liveout = none.livein = none.reachout = none.kill = none.gen = none.reachin = calloc(words, sizeof *none.gen);
 	}
-	none.w12 = none.callfnd = 0;
+	none.loopno = none.callfnd = 0;
 	return &none;
 }
 
@@ -90,7 +90,7 @@ nextp:
 	for (p = lp->bls; p != 0; p = p->next) {
 		if (rdebug > 4)
 			printf("// setting callfnd in block %d\n", p->blk);
-		norec((blks[p->blk])->rec)->callfnd = 1;
+		norec(blks[p->blk]->rec)->callfnd = 1;
 	}
 }
 
@@ -129,13 +129,13 @@ void assignreg(int flag)
 		if (q->op == QBBLOCK) {
 			bblockno = q->a.w0;
 			if (rdebug > 4) {
-				if (norec((blks[bblockno])->rec)->w12)
+				if (norec(blks[bblockno]->rec)->loopno)
 					printf("// block %d in loop\n", bblockno);
-				if (norec((blks[bblockno])->rec)->callfnd)
+				if (norec(blks[bblockno]->rec)->callfnd)
 					printf("// call in loop\n");
-				printf("// assignreg:dfptr = %X, bblockno = %d\n", (unsigned)(uintptr_t)((q)->rec), bblockno);
+				printf("// assignreg:dfptr = %X, bblockno = %d\n", (unsigned)(uintptr_t)(q->rec), bblockno);
 			}
-			dfptr = norec((q)->rec)->f0;
+			dfptr = norec(q->rec)->liveout;
 			if (rdebug > 4) {
 				printf("// assignreg : quad =");
 				prquad(q);
@@ -150,13 +150,13 @@ void assignreg(int flag)
 					include(flag, q, last);
 				break;
 			case OABTEMP:
-				if (bbit(q->c.w4, 13)) {
+				if (betatbl[q->c.w4].bopt) {
 					if ((notlive(q, dfptr) == 0 || q->op == QCOPY) && q->op != QSTORE)
 						include(flag, q, last);
 				}
 				break;
 			case OASTEMP:
-				if (bbit(q->c.w4, 13) && ctneg[q->c.w4] > 2 && q->op != QSTORE)
+				if (betatbl[q->c.w4].bopt && ctneg[q->c.w4] > 2 && q->op != QSTORE)
 					include(flag, q, last);
 				break;
 			}
@@ -187,7 +187,7 @@ void assignreg(int flag)
 void include(int flag, struct quad *q, struct quad *last)
 {
 	(void)last;
-	struct { int x0; struct quad *q; int blk; int kind; } *t;
+	struct gnn *t;
 
 	if (q->op == QCALL || q->op == QMOVE)
 		return;
@@ -203,7 +203,7 @@ void include(int flag, struct quad *q, struct quad *last)
 	/* only r0 to r7 have a byte part, and a structure is memory */
 	if (flag == 0 && (q->c.w0 == CHAR || q->c.w0 == UCHAR || q->c.w0 == STRTY || q->c.w0 == UNIONTY))
 		return;
-	if (norec((blks[bblockno])->rec)->w12 && norec((blks[bblockno])->rec)->callfnd && q->c.b2 == OANAME) {
+	if (norec(blks[bblockno]->rec)->loopno && norec(blks[bblockno]->rec)->callfnd && q->c.b2 == OANAME) {
 		if (SFISGLOBAL(symtab[q->c.w4].sflags))
 			return;
 		if (symtab[q->c.w4].sclass == PARAM)
@@ -214,14 +214,14 @@ void include(int flag, struct quad *q, struct quad *last)
 		propnd(&q->c);
 		printf("\n");
 	}
-	t = (void *)tabzalloc((int)sizeof(struct gnn), 10, 0);
+	t = (struct gnn *)tabzalloc((int)sizeof(struct gnn), 10, 0);
 	t->q = q;
-	t->x0 = 0;
+	t->row = 0;
 	t->blk = bblockno;
 	if (q->c.w0 == LONG || q->c.w0 == ULONG || (zflag && ISPTR(q->c.w0)))
-		t->kind = 2;
+		t->size = 2;
 	else
-		t->kind = 1;
+		t->size = 1;
 	nnodes++;
 }
 
@@ -247,9 +247,9 @@ l59:
 				printf("// buildgraph : processing quad -\n");
 				prquad(q);
 			}
-			dfp = norec((q)->rec)->f18;
+			dfp = norec(q->rec)->reachin;
 			prev = live;
-			live = norec((q)->rec)->f4;
+			live = norec(q->rec)->livein;
 			if (q->next->op != QLABEL && prev != 0)
 				orvec(live, prev, lvwords);
 			for (k = 0; k < dfwords; k++)
@@ -273,7 +273,7 @@ l59:
 				nd->cost = 700;
 			else
 				nd->cost = 0;
-			if (norec((blks[gnodes[i].blk])->rec)->w12)
+			if (norec(blks[gnodes[i].blk]->rec)->loopno)
 				++nd->cost;
 			i++;
 		}
@@ -289,7 +289,7 @@ void degrees(void)
 	for (p = cgraph; p != 0; p = p->link) {
 		for (j = 1; j < ncolors; j++)
 			if (testbit(adjmat, p->row, j, matwords))
-				++p->cnt;
+				++p->degree;
 	}
 }
 
@@ -362,10 +362,10 @@ struct gn *setedges(int i, unsigned *vec)
 		cgraph = p;
 		p->edges = 0;
 		p->row = c;
-		p->cnt = 0;
+		p->degree = 0;
 		p->f15 = 0;
-		p->x12 = -1;
-		p->x14 = gnodes[i].kind;
+		p->color = -1;
+		p->size = gnodes[i].size;
 	}
 	for (j = 0; j < ndefs; j++) {
 		k = nodeno(defs[j]);
@@ -412,8 +412,8 @@ void colorgraph(int flag)
 			spill = 0;
 			for (p = cgraph; p != 0; p = p->link) {
 				if (rdebug > 4)
-					printf("// colorgraph: inside for loop - node %d, degree %d\n", p->row, p->cnt);
-				if (p->cnt + p->x14 <= k && p->f15 == 0) {
+					printf("// colorgraph: inside for loop - node %d, degree %d\n", p->row, p->degree);
+				if (p->degree + p->size <= k && p->f15 == 0) {
 					p->f15 = 1;
 					stack[sp++] = p;
 					again = 1;
@@ -422,7 +422,7 @@ void colorgraph(int flag)
 							clrbit((int *)adjmat, j, p->row, matwords);
 							clrbit((int *)adjmat, p->row, j, matwords);
 							decdeg(j);
-							--p->cnt;
+							--p->degree;
 						}
 					}
 				} else if (!p->f15)
@@ -435,7 +435,7 @@ void colorgraph(int flag)
 				if (rdebug > 2)
 					printf("// picking color for node %d\n", p->row);
 				restoredges();
-				p->x12 = pickcolor(p, k);
+				p->color = pickcolor(p, k);
 			}
 			return;
 		}
@@ -463,7 +463,7 @@ int pickcolor(struct gn *p, int k)
 {
 	int again, j, x, c, hi;
 
-	if (p->x14 == 2)
+	if (p->size == 2)
 		k = 5;
 	if (k == 4) {
 		k = k + 7;
@@ -476,8 +476,8 @@ int pickcolor(struct gn *p, int k)
 		for (j = 1; j < ncolors; j++) {
 			if (testbit(adjmat, j, p->row, matwords)) {
 				c = findnode(j, &x);
-				if (k == c || (x == 2 && c + 1 == k) || (p->x14 == 2 && k + 1 == c)) {
-					k -= p->x14;
+				if (k == c || (x == 2 && c + 1 == k) || (p->size == 2 && k + 1 == c)) {
+					k -= p->size;
 					if (k < hi) {
 						if (rdebug)
 							printf("// coloring failed\n");
@@ -499,8 +499,8 @@ int findnode(int j, int *px)
 
 	for (p = cgraph; p != 0; p = p->link) {
 		if (p->row == j) {
-			*px = p->x14;
-			return p->x12;
+			*px = p->size;
+			return p->color;
 		}
 	}
 	cerror("cannot find node %d", j);
@@ -527,7 +527,7 @@ void rmnode(void)
 			clrbit((int *)adjmat, j, best->row, matwords);
 			clrbit((int *)adjmat, best->row, j, matwords);
 			decdeg(j);
-			--best->cnt;
+			--best->degree;
 		}
 	}
 }
@@ -544,14 +544,14 @@ void savecolors(void)
 
 	regused = (unsigned *)tabzalloc(maxblk * (int)sizeof(unsigned), maxblk * 2, 0);
 	for (n = cgraph; n != 0; n = n->link) {
-		if (n->x12 <= 0)
+		if (n->color <= 0)
 			continue;
 		for (i = 0; i < nnodes; i++) {
-			if (gnodes[i].x0 != n->row)
+			if (gnodes[i].row != n->row)
 				continue;
 			q = gnodes[i].q;
 			f = 0;
-			if (norec((blks[gnodes[i].blk])->rec)->w12) {
+			if (norec(blks[gnodes[i].blk]->rec)->loopno) {
 				if (rdebug > 2) {
 					prquad(q);
 					printf("before calling getheader, block = %d\n", gnodes[i].blk);
@@ -560,23 +560,23 @@ void savecolors(void)
 				blk = addpreheader(hdr, 1);
 				f = 1;
 			}
-			if (f && !notlive(q, norec((blks[blk])->rec)->f0)) {
+			if (f && !notlive(q, norec(blks[blk]->rec)->liveout)) {
 				if (rdebug > 4)
-					printf("// inloop = %x\n", norec((blks[gnodes[i].blk])->rec)->w12);
+					printf("// inloop = %x\n", norec(blks[gnodes[i].blk]->rec)->loopno);
 				r = findend(blk, &x1);
-				r = addreg(n->x12, q->c, x1, r);
+				r = addreg(n->color, q->c, x1, r);
 				r2 = findend(gnodes[i].blk, &x2);
 				if (!usefirst(&gnodes[i], r, r2))
 					continue;
-				addrestore(n->x12, q->c, blk, r);
+				addrestore(n->color, q->c, blk, r);
 			} else {
 				r = findend(gnodes[i].blk, &x1);
-				r = addreg(n->x12, q->c, x1, r);
+				r = addreg(n->color, q->c, x1, r);
 				if (f)
 					continue;
 				if (!usefirst(&gnodes[i], r, r))
 					continue;
-				addrestore(n->x12, q->c, x1, r);
+				addrestore(n->color, q->c, x1, r);
 			}
 		}
 	}
@@ -607,7 +607,7 @@ struct quad *addreg(int reg, struct qa c, int x, struct quad *p)
 		printf("\n");
 	}
 	qq = (struct quad *)findend(x, &out);
-	for (qq = *(struct quad **)qq; qq != 0; qq = qq->next) {
+	for (qq = qq->next; qq != 0; qq = qq->next) {
 		if (qq->op == QLABEL)
 			break;
 		if (qq->op != QREGISTER)
@@ -647,7 +647,7 @@ void addrestore(int reg, struct qa c, int x, struct quad *p)
 		printf("\n");
 	}
 	qq = (struct quad *)findend(x, &out);
-	for (qq = *(struct quad **)qq; qq != 0; qq = qq->next) {
+	for (qq = qq->next; qq != 0; qq = qq->next) {
 		if (qq->op == QLABEL)
 			break;
 		if (qq->op != QRESTORE)
@@ -670,7 +670,7 @@ struct quad *addsave(int reg, int blk)
 	struct quad *p;
 
 	qq = (struct quad *)findend(blk, &out);
-	for (qq = *(struct quad **)qq; qq != 0; qq = qq->next) {
+	for (qq = qq->next; qq != 0; qq = qq->next) {
 		if (qq->op == QLABEL)
 			break;
 		if (qq->op != QSAVE)
@@ -704,7 +704,7 @@ void addsavequads(void)
 	for (b = 0; b < blkno; b++) {
 		if (blks[b] == 0)
 			continue;
-		if (norec((blks[b])->rec)->w12)
+		if (norec(blks[b]->rec)->loopno)
 			continue;
 		for (r = 1; r <= 11; r++) {
 			if (regused[b] & (1 << r)) {
@@ -913,20 +913,20 @@ int nodeno(struct quad *q)
 		}
 	if (i == nnodes)
 		return -1;
-	if (gnodes[j].x0 > 0)
-		return gnodes[j].x0;
+	if (gnodes[j].row > 0)
+		return gnodes[j].row;
 	for (i = 0; i < nnodes; i++) {
 		c2 = &gnodes[i].q->c;
-		if (gnodes[i].x0 > 0 && c->b2 == c2->b2 && c->w4 == c2->w4 && i != j && canshare(j, i)) {
-			gnodes[j].x0 = gnodes[i].x0;
+		if (gnodes[i].row > 0 && c->b2 == c2->b2 && c->w4 == c2->w4 && i != j && canshare(j, i)) {
+			gnodes[j].row = gnodes[i].row;
 			break;
 		}
 	}
-	if (gnodes[j].x0 <= 0) {
-		gnodes[j].x0 = ncolors;
+	if (gnodes[j].row <= 0) {
+		gnodes[j].row = ncolors;
 		ncolors++;
 	}
-	return gnodes[j].x0;
+	return gnodes[j].row;
 }
 
 /* the quads p and q are in the same extended basic block (name from the message) */
@@ -965,12 +965,12 @@ int canshare(int a, int b)
 	q = gnodes[b].q;
 	ka = *srchdef(p, 2);
 	kb = *srchdef(q, 2);
-	if (tstlbit(norec((blks[gnodes[a].blk])->rec)->f18, kb) && !notlive(q, norec((blks[gnodes[a].blk])->rec)->f4))
+	if (tstlbit(norec(blks[gnodes[a].blk]->rec)->reachin, kb) && !notlive(q, norec(blks[gnodes[a].blk]->rec)->livein))
 		return 1;
-	if (tstlbit(norec((blks[gnodes[b].blk])->rec)->f18, ka) && !notlive(p, norec((blks[gnodes[b].blk])->rec)->f4))
+	if (tstlbit(norec(blks[gnodes[b].blk]->rec)->reachin, ka) && !notlive(p, norec(blks[gnodes[b].blk]->rec)->livein))
 		return 1;
 	for (k = 0; k < blkno; k++) {
-		if (blks[k] != 0 && !notlive(p, norec((blks[k])->rec)->f4) && !notlive(q, norec((blks[k])->rec)->f4))
+		if (blks[k] != 0 && !notlive(p, norec(blks[k]->rec)->livein) && !notlive(q, norec(blks[k]->rec)->livein))
 			return 1;
 	}
 	return 0;
@@ -983,7 +983,7 @@ void decdeg(int n)
 
 	for (p = cgraph; p != 0; p = p->link) {
 		if (n == p->row) {
-			--p->cnt;
+			--p->degree;
 			return;
 		}
 	}
@@ -998,13 +998,13 @@ void prcgraph(void)
 	int i, j;
 
 	for (i = 0; i < nnodes; i++) {
-		printf("// node number = %d, ", gnodes[i].x0);
+		printf("// node number = %d, ", gnodes[i].row);
 		propnd(&gnodes[i].q->c);
 		printf("line = %d,", gnodes[i].q->pos.line);
 		printf("\n");
 	}
 	for (p = cgraph; p != 0; p = p->link) {
-		printf("// node number = %d, color = %d, degree = %d, weight = %d\n", p->row, p->x12, p->cnt, p->cost);
+		printf("// node number = %d, color = %d, degree = %d, weight = %d\n", p->row, p->color, p->degree, p->cost);
 		for (e = p->edges; e != 0; e = e->next)
 			printf("//     edge = %d\n", e->k);
 	}

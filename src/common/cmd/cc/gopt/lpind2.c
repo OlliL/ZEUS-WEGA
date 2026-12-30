@@ -119,8 +119,6 @@ struct quad *q;
 	return q;
 }
 
-struct nd { struct qa c0; unsigned f15:1, f14:15; long v; struct qa c12; struct nd *link; };	/* a node of the induction variable lists: 22 bytes (guessed) */
-struct dl { int x0; struct quad *q; struct nd *l6; struct dl *l10; struct qa e14; int x20; unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };
 
 /* the quad opqd gets a new stemp as its result operand; the stemp is entered into the definition (name from the debug output) */
 struct quad *

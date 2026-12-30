@@ -17,28 +17,28 @@ extern struct dl *invdefs;
 void clearblocks(void)
 {
 	int i;
-	struct hrec *p;
+	struct brec *p;
 
 	if (pdebug > 3)
 		printf("clearblocks()\n");
 	for (i = 0; i < blkno; i++)
 		if (idfn[i] >= 0) {
-			p = (blks[i])->rec;
-			p->w12 = 0;
+			p = blks[i]->rec;
+			p->loopno = 0;
 		}
 }
 
 /* the blocks of the loop lp get the number n (name from the debug output) */
 void marklpblocks(struct loop *lp, int n)
 {
-	struct hrec *h;
+	struct brec *h;
 	struct bl *b;
 
 	if (pdebug > 3)
 		printf("marklpblocks(hdr=%d)\n", lp->hdr);
 	for (b = lp->bls; b != 0; b = b->next) {
-		h = (blks[b->blk])->rec;
-		h->w12 = n;
+		h = blks[b->blk]->rec;
+		h->loopno = n;
 	}
 }
 
@@ -83,7 +83,7 @@ struct dl *srchdflist(struct quad *q, int *flag)
 				return p;
 			*flag = 1;
 		}
-		if (isstore && x->c.b2 == OABTEMP && x->op == QSTORE && betatbl[x->c.w4].x1 == betatbl[q->c.w4].x1) {
+		if (isstore && x->c.b2 == OABTEMP && x->op == QSTORE && betatbl[x->c.w4].sym == betatbl[q->c.w4].sym) {
 			if (x->c.b2 == q->c.b2 && x->c.w4 == q->c.w4)
 				return p;
 			*flag = 1;
@@ -115,11 +115,11 @@ void clrsymflag(struct quad *q, int ot)
 	if (t == OANAME)
 		symtab[i].sflags &= ~SFLPOPT;
 	else if (t == OASTEMP)
-		betatbl[i].f.b.b12 = 0;
+		betatbl[i].lpopt = 0;
 	else if (t == OABTEMP) {
-		betatbl[i].f.b.b12 = 0;
+		betatbl[i].lpopt = 0;
 		if ((ot == 2 && q->op == QIDR) || (ot == 1 && q->op == QSTORE))
-			symtab[betatbl[i].x1].sflags &= ~SFLPOPT;
+			symtab[betatbl[i].sym].sflags &= ~SFLPOPT;
 	}
 }
 
@@ -179,17 +179,17 @@ void setopt(struct quad *q)
 		if (pdebug > 3)
 			printf("setopt(), rslt sym=%s, lpopt=%d\n", ascii + symtab[q->c.w4].nameoff, SFISLPOPT(symtab[q->c.w4].sflags));
 	} else if (q->c.b2 == OASTEMP || q->c.b2 == OABTEMP)
-		betatbl[q->c.w4].f.b.b12 = 1;
+		betatbl[q->c.w4].lpopt = 1;
 	if (q->c.b2 == OABTEMP && q->op == QSTORE) {
-		symtab[betatbl[q->c.w4].x1].sflags |= SFLPOPT;
+		symtab[betatbl[q->c.w4].sym].sflags |= SFLPOPT;
 		if (pdebug > 3)
-			printf("setopt(), rslt beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->c.w4].x1].nameoff, SFISLPOPT(symtab[betatbl[q->c.w4].x1].sflags));
+			printf("setopt(), rslt beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->c.w4].sym].nameoff, SFISLPOPT(symtab[betatbl[q->c.w4].sym].sflags));
 	}
 	if (q->op == QPARV && q->a.b2 == OABTEMP) {
-		betatbl[q->a.w4].f.b.b12 = 1;
-		symtab[betatbl[q->a.w4].x1].sflags |= SFLPOPT;
+		betatbl[q->a.w4].lpopt = 1;
+		symtab[betatbl[q->a.w4].sym].sflags |= SFLPOPT;
 		if (pdebug > 3)
-			printf("setopt(), qparv beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->a.w4].x1].nameoff, SFISLPOPT(symtab[betatbl[q->a.w4].x1].sflags));
+			printf("setopt(), qparv beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->a.w4].sym].nameoff, SFISLPOPT(symtab[betatbl[q->a.w4].sym].sflags));
 	}
 }
 
@@ -287,14 +287,14 @@ int isglobal(struct quad *q)
 
 	if (q->op == QADDR)
 		return 0;
-	if ((q->op == QINDEX || q->op == QADDFLD) && q->a.b2 == OABTEMP && bbit(q->a.w4, 11))
+	if ((q->op == QINDEX || q->op == QADDFLD) && q->a.b2 == OABTEMP && betatbl[q->a.w4].isaddr)
 		return 0;
 	if (pdebug > 2) {
 		printf("isglobal(),  quad:\n");
 		prquad(q);
 	}
 	if ((q->c.b2 == OANAME && (SFISGLOBAL(symtab[q->c.w4].sflags))) ||
-	    (q->c.b2 == OABTEMP && (SFISGLOBAL(symtab[betatbl[q->c.w4].x1].sflags)))) {
+	    (q->c.b2 == OABTEMP && (SFISGLOBAL(symtab[betatbl[q->c.w4].sym].sflags)))) {
 		if (pdebug > 3)
 			printf("isglobal(), returning TRUE\n");
 		return 1;
@@ -355,7 +355,7 @@ void findlpdefs(struct loop *lp)
 		if (t->f15) {
 			if (t->q->op == QPARV && t->q->a.b2 == OABTEMP)
 				t->f15 = 0;
-			else if ((t->q->c.b2 == OABTEMP && betatbl[t->q->c.w4].f.b.fld) || t->q->c.w0 == STRTY || t->q->c.w0 == UNIONTY)
+			else if ((t->q->c.b2 == OABTEMP && betatbl[t->q->c.w4].fld) || t->q->c.w0 == STRTY || t->q->c.w0 == UNIONTY)
 				t->f15 = 0;	/* a bit field and the structure it lies in are memory: they stay in the loop */
 			else if (callf && isglobal(t->q))
 				t->f15 = 0;
@@ -381,7 +381,7 @@ void findlpdefs(struct loop *lp)
 void liveonexit(struct loop *lp)
 {
 	struct bl *e;
-	struct hrec *y;
+	struct brec *y;
 	int i, s;
 
 	if (pdebug > 2) {
@@ -403,13 +403,13 @@ void liveonexit(struct loop *lp)
 			s = edges[i].blk;
 			if (pdebug > 3)
 				printf(" %d", s);
-			y = (blks[s])->rec;
-			if (y->w12 == 0) {
+			y = blks[s]->rec;
+			if (y->loopno == 0) {
 				if (pdebug > 3) {
-					printf("//calling vecunion(%X, %X, %d),q=%X\n", (unsigned)(uintptr_t)(exitlive), (unsigned)(uintptr_t)(y->f4), lvwords, (unsigned)(uintptr_t)(y));
+					printf("//calling vecunion(%X, %X, %d),q=%X\n", (unsigned)(uintptr_t)(exitlive), (unsigned)(uintptr_t)(y->livein), lvwords, (unsigned)(uintptr_t)(y));
 					prquad(blks[s]);
 				}
-				orvec(exitlive, y->f4, lvwords);
+				orvec(exitlive, y->livein, lvwords);
 			}
 			i = edges[i].next;
 		}
@@ -478,20 +478,20 @@ int isdefined(struct quad *q, int ot)
 	}
 	if (t == OASTEMP) {
 		if (pdebug > 3)
-			printf("isdefined(), stmp=%s, lpopt=%d\n", ascii + symtab[betatbl[i].x1].nameoff, SFISLPOPT(symtab[betatbl[i].x1].sflags));
-		return bbit(i, 12);
+			printf("isdefined(), stmp=%s, lpopt=%d\n", ascii + symtab[betatbl[i].sym].nameoff, SFISLPOPT(symtab[betatbl[i].sym].sflags));
+		return betatbl[i].lpopt;
 	}
 	if (t == OABTEMP) {
-		if (betatbl[i].f.b.fld)	/* a bit field is read again in the loop */
+		if (betatbl[i].fld)	/* a bit field is read again in the loop */
 			return 1;
 		if ((q->op == QIDR || q->op == QSTORE) && ot == 2) {
 			if (pdebug > 3)
-				printf("isdefined(), op1=%s, lpopt=%d\n", ascii + symtab[betatbl[i].x1].nameoff, SFISLPOPT(symtab[betatbl[i].x1].sflags));
-			return (SFISLPOPT(symtab[betatbl[i].x1].sflags)) || bbit(i, 12);
+				printf("isdefined(), op1=%s, lpopt=%d\n", ascii + symtab[betatbl[i].sym].nameoff, SFISLPOPT(symtab[betatbl[i].sym].sflags));
+			return (SFISLPOPT(symtab[betatbl[i].sym].sflags)) || betatbl[i].lpopt;
 		}
 		if (pdebug > 3)
-			printf("isdefined(), beta=%s, lpopt=%d\n", ascii + symtab[betatbl[i].x1].nameoff, SFISLPOPT(symtab[betatbl[i].x1].sflags));
-		return bbit(i, 12);
+			printf("isdefined(), beta=%s, lpopt=%d\n", ascii + symtab[betatbl[i].sym].nameoff, SFISLPOPT(symtab[betatbl[i].sym].sflags));
+		return betatbl[i].lpopt;
 	}
 	cerror("isdefined(): illegal opnd");
 }
@@ -525,7 +525,7 @@ int invopnds(struct quad *q, struct quad *firstq)
 		if (q->b.b2 == OANONE)
 			return 1;
 	} else if (q->a.b2 == OANAME || q->a.b2 == OASTEMP || q->a.b2 == OABTEMP) {
-		if (!(q->a.b2 == OABTEMP && bbit(q->a.w4, 11) && q->b.b2 != OANONE)) {
+		if (!(q->a.b2 == OABTEMP && betatbl[q->a.w4].isaddr && q->b.b2 != OANONE)) {
 			if (isdefined(q, 2))
 				return 0;
 			if (q->b.b2 == OANONE)
@@ -546,7 +546,7 @@ int invopnds(struct quad *q, struct quad *firstq)
 			return 0;
 		return 1;
 	} else if (q->b.b2 == OANAME || q->b.b2 == OASTEMP || q->b.b2 == OABTEMP) {
-		if (q->b.b2 == OABTEMP && bbit(q->b.w4, 11))
+		if (q->b.b2 == OABTEMP && betatbl[q->b.w4].isaddr)
 			return 1;
 		if (isdefined(q, 3))
 			return 0;
@@ -746,7 +746,7 @@ void lpinv(struct loop *lp)
 			goto L2;
 		if (q->c.b2 == OANAME && symtab[q->c.w4].sx6 > vafc)
 			goto L3;
-		if (q->c.b2 == OABTEMP && q->op == QSTORE && symtab[betatbl[q->c.w4].x1].sx6 > vafc)
+		if (q->c.b2 == OABTEMP && q->op == QSTORE && symtab[betatbl[q->c.w4].sym].sx6 > vafc)
 			goto L3;
 		if (pdebug > 3) {
 			printf("moving def to possible inv list\n");
@@ -1054,12 +1054,12 @@ found:
 	}
 	addedge(&nq->b.w4, hblk);
 	addedge(&hq->a.w4, blkno);
-	(nq)->rec = (struct hrec *)tabzalloc((int)sizeof(struct brec), 28, 2);
-	brecinit((nq)->rec);
-	(nq)->rec->f4 = (hq)->rec->f4;
+	nq->rec = (struct brec *)tabzalloc((int)sizeof(struct brec), 28, 2);
+	brecinit(nq->rec);
+	nq->rec->livein = hq->rec->livein;
 	if (flag == 1) {	/* buildgraph() and canshare() read f18: no definition reaches the new block */
-		(nq)->rec->f0 = (hq)->rec->f4;
-		(nq)->rec->f18 = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
+		nq->rec->liveout = hq->rec->livein;
+		nq->rec->reachin = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
 	}
 	blks[blkno] = nq;
 	blkno++;
@@ -1120,7 +1120,7 @@ void proceslp(struct loop *lp)
 		blk = b->blk;
 		if (pdebug > 1)
 			printf("proceslp(): looking at block=%d\n", blk);
-		if ((blks[blk])->rec->w12) {
+		if (blks[blk]->rec->loopno) {
 			if (pdebug > 2)
 				printf("proceslp(): looking at loop block=%d\n", blk);
 			for (q = blks[blk]->next; q != 0; q = q->next) {

@@ -10,13 +10,10 @@ extern struct stent stores[];
 extern int ebbcalls, nkill, nstores, vnnext, nuse;
 extern struct quad *qhead;
 extern char *vnlist;
-struct aln { int x0; struct aln *next; struct aln *link; };
-struct hent { struct hent *next; int op; int v1; int v2; int val; unsigned cst:1, num:15; struct quad *q; };	/* an entry of htab (guessed) */
 extern struct hent *htab[32];
 extern struct aln *usetbl[];
 extern struct aln *killtbl[];
 /* an entry of the value table (name guessed): 16 bytes */
-struct vn { struct vn *next; struct qa a; int val; int al; unsigned cst:1, dead:1, rest:14; };
 extern struct quad *checkalias();
 extern struct quad *vnumber();
 extern void ebbfix(), resetbb(), ebbclean();
@@ -311,7 +308,7 @@ struct qa *p;
 	e->val = vnnext++;
 	e->dead = 0;
 	if (p->b2 == OABTEMP)
-		e->al = betatbl[p->w4].x0;
+		e->al = betatbl[p->w4].alias;
 	else if (p->b2 == OATEMP)
 		e->al = -p->w4;
 	else if (p->b2 == OANAME)
@@ -763,7 +760,7 @@ int ot;
 	if (q->op == QSTORE || q->op == QMOVE) {
 		y = x = (struct aln *)checkalias(q, ot);
 		if (q->c.b2 == OABTEMP)
-			v1 = betatbl[q->c.w4].x1;
+			v1 = betatbl[q->c.w4].sym;
 		else
 			v1 = q->c.w4;
 		for (; x != 0; x = x->next) {
@@ -781,7 +778,7 @@ int ot;
 		if (y == 0) {
 			for (e = (struct vn *)vnlist; e != 0; e = e->next) {
 				if (e->a.b2 == OABTEMP)
-					v2 = betatbl[e->a.w4].x1;
+					v2 = betatbl[e->a.w4].sym;
 				else if (e->a.b2 == OANAME)
 					v2 = e->a.w4;
 				else
@@ -987,7 +984,7 @@ L1:				q = delquad(q);
 					goto L1;
 				break;
 			case OABTEMP:
-				if (ctpos[betatbl[q->c.w4].v.x[0]] <= 1)
+				if (ctpos[betatbl[q->c.w4].tempno] <= 1)
 					goto L1;
 				break;
 			}

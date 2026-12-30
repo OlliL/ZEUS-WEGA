@@ -1,6 +1,6 @@
 /*
 host2.c - gopt (host): the functions of the port that the original does not have (the words of the Z8000 formats, the
-bits of betatbl, the zero vectors of brecinit).
+zero vectors of brecinit).
 */
 #include "mfile2.h"
 
@@ -25,22 +25,6 @@ void fcput(int i, double x)
 	memcpy(&u, &x, sizeof u);
 	for (k = 3; k >= 0; k--, u >>= 16)
 		fconsttbl[i].d[k] = (int)(u & 0xffff);
-}
-
-/* host: bit n of the flag word of betatbl[j] (the original reads the word at 8 and shifts) */
-int bbit(int j, int n)
-{
-	struct bt *t = &betatbl[j];
-
-	switch (n) {
-	case 15: return t->f.b.f15;
-	case 14: return t->f.b.f14;
-	case 13: return t->f.b.bopt;
-	case 12: return t->f.b.b12;
-	case 11: return t->f.b.fl;
-	case 10: return t->f.b.b10;
-	}
-	return (t->f.b.rest >> n) & 1;
 }
 
 /* host: the words of the symbol table file, big endian (the original reads them with fread and getw) */
@@ -98,5 +82,5 @@ unsigned zseg0[32768];
 
 void brecinit(struct brec *r)
 {
-	r->f0 = r->f4 = r->f8 = r->fc = r->f10 = r->f14 = r->f18 = zseg0;
+	r->liveout = r->livein = r->reachout = r->kill = r->gen = r->reachin = zseg0;
 }

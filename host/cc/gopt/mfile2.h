@@ -154,19 +154,19 @@ struct bl { struct bl *next; int blk; };			/* a list of blocks: 6 */
 struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int tail; int cnt;
 	unsigned b15:1, b14:1, b13:1, b12:1, b11:1, b10:1; };	/* a loop: 20 */
 struct dnode { struct dnode *next; struct dnode *down; int dblkno; };	/* the dominator tree: 10 */
-struct brec { unsigned *f0, *f4, *f8, *fc, *f10, *f14, *f18; int w12; int callfnd; };
-	/* the record of a block that the BBLOCK quad points to (28 bytes): the bit vectors of live2.c (lrec), seen by
-	   lpinv2.c and reg2.c as hrec with two words at 12 (w12, callfnd) where lrec has fc, which nobody uses */
-#define lrec brec
-#define hrec brec
-struct bt {	/* betatbl: 10 */
-	int	x0;
-	int	x1;
-	union { int x[2]; struct { int x4; int x6; } s; } v;
-	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, fld:1, rest:9; } b; } f;	/* host: no word view (the bits
-									   are not in the places of the Z8000): bbit() */
+struct brec {	/* the record of a block, at c of its BBLOCK quad: 28 (the order: the offsets of the Z8000) */
+	unsigned *liveout, *livein, *reachout;
+	int	loopno, callfnd;
+	unsigned *kill, *gen, *reachin;
 };
-int bbit(int j, int n);						/* host: bit n of the flag word of betatbl[j] (15 = f15) */
+#define BREC(q)	((q)->rec)
+struct bt {	/* betatbl: 10 */
+	int	alias;		/* the position of the alias class; struct aln begins with it */
+	int	sym;		/* the symbol, symtab[sym] */
+	int	tempno;		/* the temporary */
+	int	offset;		/* the place of an OASTEMP in the frame, < 0: none yet */
+	unsigned bopt:1, lpopt:1, isaddr:1, ptrcopy:1, fld:1, rest:11;
+};
 struct aln { int x0; struct aln *next; struct aln *link; };	/* the alias lists: 10 */
 struct rn { struct rn *next; int idx; } __attribute__((packed, aligned(4)));	/* the reach map: 6; the numbers of the
 					   definitions follow idx in memory (*++pi), so no padding behind idx (host) */
@@ -177,8 +177,8 @@ struct dl { int x0; struct quad *q; struct nd *l6; struct dl *l10; struct qa e14
 struct hent { struct hent *next; int op; int v1; int v2; int val; unsigned cst:1, num:15; struct quad *q; };	/* htab: 18 */
 struct vn { struct vn *next; struct qa a; int val; int al; unsigned cst:1, dead:1, rest:14; };	/* value numbers: 16 */
 struct gedge { int k; struct gedge *next; };			/* the edges of the interference graph (reg2.c: edge): 6 */
-struct gn { int row; struct gn *link; struct gedge *edges; int cnt; int x12; int x14; int cost; unsigned f15:1; };	/* 20 */
-struct gnn { int x0; struct quad *q; int blk; int kind; };	/* the table gnodes: 10 */
+struct gn { int row; struct gn *link; struct gedge *edges; int degree; int color; int size; int cost; unsigned f15:1; };	/* 20 */
+struct gnn { int row; struct quad *q; int blk; int size; };	/* the table gnodes: 10 */
 
 /* host: the tables that the modules declare with an anonymous structure (the same layout in every module) */
 struct ctent { int a, b; };

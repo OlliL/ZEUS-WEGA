@@ -141,7 +141,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | clrlbit | 4:d806 | the parameter word i in r5 is given back for rr4 (vc OLD_D2PP) |
 | tstlbit | 4:d834 | dead code `i = 0;` behind `return 0;` (i is stored at the entry: a leftover of code popt deleted) |
 | prvec | 4:d868 | name guessed (debug print of a bit vector) |
-| allocvec | 4:d9ee | name from the string; struct lrec (7 pointers, 28 bytes) in the header quad at 6, guessed |
+| allocvec | 4:d9ee | name from the string; struct brec (28 bytes) in the header quad at 6, guessed |
 | alloclivevecs | 4:dba2 | name from the string |
 | bitpos | 4:dc6a | name from the strings. Ours (issue #803): case 3 sets t before it uses it. |
 | initlive | 4:de34 | name from the string; BOPT(j) = (*(int *)((char *)betatbl + (j * 10 + 8)) >> 13) & 1 (the offset is added to the index before the base) |
@@ -149,7 +149,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | sameopnd | 4:e1d0 | (long)(checkalias(p, pw) == a1) (the comparison tested as a long value: tcc, exts, testl); the switches over pw and qw in the order 2, 3, 1; name from the strings |
 | linkreachdefs | 4:e400 | q is found in its register only for a name matched alone (vc OLD_D2FA) |
 | srchdef | 4:e722 | `for (pi = &p->idx; *++pi != -1; ) { if (defs[*pi] != q) continue; break; }` |
-| killdefs | 4:e952 | name from the string; BBIT(j, 11) the address form of betatbl |
+| killdefs | 4:e952 | name from the string |
 | initreach | 4:ea4a | name guessed; an unused local j; q == defs[*pk] (operand order) |
 | setwords | 4:ec32 | name guessed |
 | clrvec | 4:ec68 | name guessed (placeholder fnec68 renamed) |
@@ -168,7 +168,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | livevars | 4:f504 | name guessed (the driver of the live variable analysis) |
 | reachdefs | 4:f592 | name guessed (the driver of the reaching definitions) |
 | betainit | 4:f5fe | flag declared in front of i (frame order) |
-| betaprint | 4:fb06 | BBIT(i, 13) form; if (!bit) FALSE else TRUE |
 | eqopnd | 4:fc06 | two nested if (`if (a->b2 == b->b2) if (a->w4 == b->w4) return 1;`), not && |
 | ebbopt | 5:0000 | name guessed (loop over the extended basic blocks: ebbinit, fn5_0114 finds the end, fn5_0b94 optimizes it) |
 | ebbinit | 5:00c0 | name guessed (the tables of the extended basic block are cleared: htab[32], flags) |

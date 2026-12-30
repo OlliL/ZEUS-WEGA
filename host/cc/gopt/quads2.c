@@ -755,7 +755,7 @@ void normop(struct qa *a)
 	else if (a->b2 == OASTEMP)
 		w = -a->w4;
 	else if (a->b2 == OABTEMP)
-		w = betatbl[a->w4].v.s.x4;
+		w = betatbl[a->w4].tempno;
 	else
 		return;
 	if (w > 1000 || w < -1000) {
@@ -773,7 +773,7 @@ void denorm(struct qa *a)
 	if (a->b2 == OATEMP)
 		*(ctpos + a->w4) -= 1;
 	else if (a->b2 == OABTEMP)
-		*(ctpos + betatbl[a->w4].v.s.x4) -= 1;
+		*(ctpos + betatbl[a->w4].tempno) -= 1;
 	else if (a->b2 == OASTEMP)
 		*(ctneg + a->w4) -= 1;
 }

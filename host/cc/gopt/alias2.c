@@ -886,7 +886,7 @@ struct aln *checkalias(struct quad *q, int ot)
 		printf("// checkalias opndtype = %d\n", ot);
 	if (ot == 2) {
 		if (q->a.b2 == OABTEMP)
-			pos = betatbl[q->a.w4].x0;
+			pos = betatbl[q->a.w4].alias;
 		else if (q->op == QADDR)
 			pos = almap(&q->a, QADDR);
 		else if (q->op == QIDR || q->op == QLOAD)
@@ -895,12 +895,12 @@ struct aln *checkalias(struct quad *q, int ot)
 			pos = almap(&q->a, QSTORE);
 	} else if (ot == 1) {
 		if (q->c.b2 == OABTEMP)
-			pos = betatbl[q->c.w4].x0;
+			pos = betatbl[q->c.w4].alias;
 		else
 			pos = almap(&q->c, QSTORE);
 	} else {
 		if (q->b.b2 == OABTEMP)
-			pos = betatbl[q->b.w4].x0;
+			pos = betatbl[q->b.w4].alias;
 		else
 			pos = almap(&q->b, QSTORE);
 	}
