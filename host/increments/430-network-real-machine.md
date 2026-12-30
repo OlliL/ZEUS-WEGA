@@ -2,7 +2,7 @@
 
 ## Status
 
-open; after 440 (owner 2026-12-27): the machine gets the real 4.0, with 3.3 in it. Then it waits for time of the owner at the machine. On the branch `zeus40`.
+begun 2026-12-30 by the owner, before 440 is done: the P8000 runs SLIP and CSLIP at 9600 baud with telnet and ftp (values under Known). The rest after 440 (owner 2026-12-27), with the real 4.0. On the branch `zeus40`.
 
 ## Goal
 
@@ -34,6 +34,22 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
   | `ping`, 84 bytes, there and back | | 223 ms | 200 to 220 ms |
 
   K5JB had 512 bytes in a packet, ours 256 (mtu 296): the most the line can carry is about 880 and 825 bytes a second. The CPU figure is that of `timex`, not that of the counting program of the concept, 8.4.
+- **Measured on the real P8000** (2026-12-30, by the owner; WEGA with the kernel of 21a285bc1, the disk of mkdisk.py (K5504), `tty4`, 9600 baud, mtu 296, ftp to and from Linux, one run each).
+  All values of ftp together, bytes a second; the real P8000 with 196328 bytes (`/wega`), K5JB of 2008 and MAME sending with 98723, MAME receiving with 30000:
+
+  | | K5JB, real, 2008 | K5JB, MAME | SLIP, MAME | SLIP, real | CSLIP, real |
+  |---|---|---|---|---|---|
+  | The P8000 sends (`get`) | 534 (185 s) | 640 (154 s) | 737 (134 s) | **730** (269 s) | **839** (234 s) |
+  | The P8000 receives (`put`) | | 485 (62 s) | 794 (38 s) | **818** (240 s) | not measured yet |
+  | The most the line carries (calculated) | 880 | 880 | 825 | 825 | about 930 |
+  | Sending, part of it | 61 % | 73 % | 89 % | 88 % | about 90 % |
+
+  - The real machine is as fast as MAME at the speed of the real machine: 1 % less sending, 3 % more receiving. Ours sends 37 % (SLIP) and 57 % (CSLIP) faster than K5JB of 2008; CSLIP 15 % faster than SLIP.
+  - The file sent out with `get` and back with `put` over SLIP is the same (`cmp`).
+  - `netstat -i`, `sl0`, SLIP: after the `get` Ipkts 848, Ierrs 0, Opkts 809, Oerrs 1; after the `put` Ipkts 1631, Ierrs 0, Opkts 1707, Oerrs 1. No packet was damaged on the line.
+    The one Oerrs is a packet the kernel dropped as the queue of `sl0` was full (`sloutput`, the only place that counts it). Most likely the reason: `IFQ_MAXLEN` is 15 (2.11BSD), `tcp_sendspace` of 4096 bytes is 16 packets of 256.
+  - `ping` to 127.0.0.1, 56 bytes: 16 to 33 ms, one or two ticks of the clock, no loss. telnet and ftp to 127.0.0.1 work; telnet to itself feels slow (both ends on one CPU, the owner at a serial line).
+  - Not measured: the load of the CPU, `ping` over the line, 19200 baud.
 
 ## Steps
 
