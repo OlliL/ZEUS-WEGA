@@ -1,11 +1,15 @@
-: "netstart: start the network (rc_csh calls it when the system goes multi-user); does nothing on a kernel without it"
+: "netstart: start the network; rc_csh calls it for multi-user"
+: "(on a kernel without the network it does nothing)"
 
-# ---- to be set for this machine --------------------------------------------------------------------------------------------
-# The serial line to the next machine: its terminal without /dev/, for example LINE=tty5; empty: no line.
-# The line must have no getty: put ko in place of the c of its line "2:..." in /etc/inittab (o: off).
+# ---- to be set for this machine --------------------------------------------
+# The serial line to the next machine: its terminal without /dev/, for example
+# LINE=tty5; empty: no line.
+# The line must have no getty: put ko in place of the c of its line "2:..." in
+# /etc/inittab (o: off).
 LINE=
 SPEED=9600
-# SLIP or CSLIP (CSLIP: compressed heads, for telnet much faster on a slow line); both ends must have the same
+# SLIP or CSLIP (CSLIP: compressed heads, for telnet much faster on a slow
+# line); both ends must have the same
 PROTOCOL=SLIP
 # The addresses, or their names in /etc/hosts: this machine, the other end
 LOCAL=192.168.8.2
@@ -14,13 +18,14 @@ REMOTE=192.168.8.1
 DEFAULTROUTE=YES
 # YES: start inetd, which waits for telnet and ftp (/etc/inetd.conf)
 SERVERS=YES
-# ------------------------------------------------------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------
 
 PATH=/bin:/usr/bin:/etc:/z/bin
 export PATH
 
 if test ! -x /z/bin/ifconfig
-then	echo 'netstart: no /z/bin/ifconfig (is /z mounted ?), the network is not started'
+then	echo 'netstart: no /z/bin/ifconfig (is /z mounted ?)'
+	echo 'netstart: the network is not started'
 	exit 0
 fi
 
