@@ -1054,6 +1054,19 @@ zurueckgegeben).
 \fBMIN\fR =0, \fBTIME\fR =0
 Es wird sofort zurueckgekehrt.
 Wurden Zeichen empfangen, werden sie an den Nutzer zurueckgegeben.
+.SH MELDUNGEN
+Ein Kern mit Netzwerk zaehlt verlorene und verfaelschte Zeichen je Leitung
+und meldet sie gesammelt auf der Konsole, drei Minuten nach dem ersten Fehler.
+Ohne Fehler erscheint nichts.
+.TP
+\fBtty\fIn\fB: \fIm\fB more silo overflows (total \fIt\fB)\fR
+Der Kern hat empfangene Zeichen zu spaet abgeholt, Zeichen gingen verloren.
+.TP
+\fBtty\fIn\fB: \fIm\fB more framing errors (total \fIt\fB)\fR
+Zeichen kamen verfaelscht an: Leitung oder Baudrate pruefen.
+.TP
+\fBslip: \fIm\fB characters lost, input queue full\fR
+Der Kern hat die Zeichen einer SLIP-Leitung nicht schnell genug verarbeitet.
 .SH DATEIEN
 /dev/tty
 .br

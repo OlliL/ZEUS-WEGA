@@ -54,6 +54,7 @@ The network is a package of its own: ZEUS has it on the tape (`/etc/package`, ne
 ##### New Features
 
 - A kernel can be made with TCP/IP (IP, ICMP, UDP, TCP of 2.11BSD), SLIP and CSLIP, 8 pseudo terminals, `select` and the signals of BSD. It needs a machine with 1 MB; a kernel made without the network is the same as before. A line for SLIP can run at 19200 baud; on WEGA take tty4 to tty7 for it: on tty0 to tty3 characters are lost at this speed and packets are sent again, 9600 baud is right there.
+- (WEGA only) A kernel with the network counts characters that were lost or came damaged on a serial line and tells them together on the console, three minutes after the first one (`tty4: 47 more silo overflows (total 47)`; tty(4)).
 
 ##### Fixed Bugs
 

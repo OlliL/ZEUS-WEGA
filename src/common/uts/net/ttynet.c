@@ -206,6 +206,7 @@ struct {
 	int	pad;		/* 8 bytes each, for slfast.s */
 } slq[NSLQ];			/* the characters for it that come meanwhile */
 int	slqin, slqout;
+int	slqlost;		/* no room in slq: told by sioerr of the driver */
 #else
 extern unsigned char hpcpu;
 #endif
@@ -303,7 +304,8 @@ long c;
 			slq[slqin].tp = tp;
 			slq[slqin].c = i;
 			slqin = (slqin + 1) & (NSLQ-1);
-		}
+		} else
+			slqlost++;
 		rvi(s);
 		return;
 	}
@@ -319,6 +321,8 @@ long c;
 		slqout = (slqout + 1) & (NSLQ-1);
 	}
 	slbusy = 0;
+	if (slqlost)
+		sioerrt();
 	rvi(s);
 #else
 	slinput((int)c, tp);

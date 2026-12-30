@@ -118,6 +118,8 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 2. [ ] The tests, by the owner. Among them the transfer of K5JB again: about 100 KB from the P8000 by ftp, `tty4`, SLIP, 9600 baud.
 3. [ ] The ideas of 8.3, one after the other, each measured before and after: 19200 baud on `tty0` to `tty3` of WEGA (concept 8.4: does the Z80 of the real 8 bit board keep up?), two output queues, more output at once from the pseudo terminal.
 4. [ ] Issue #906: the characters lost at 19200 baud on `tty4`: count overruns and framing errors of the SIO, then find the cause.
+   - [x] 2026-12-31: the counters (`siok.c`, `sioerr`; `slqlost`: no room in the queue of `slkinput`), told on the console 180 s after the first error. The kernel boots in MAME with `lo0` and `sl0`; no error was made there, so no message was seen yet.
+   - [ ] `put` at 19200 baud on the real P8000 with it (owner).
 
 ## Decisions
 

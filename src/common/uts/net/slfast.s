@@ -81,6 +81,7 @@ $IF WEGA $THEN
 	_slq		array [256 word]	! NSLQ times: the terminal (long), the character, a free word !
 	_slqin		word
 	_slqout		word
+	_slqlost	word		! characters lost because slq was full !
 $ELSE
 	_sio_inproc	word		! sio_procin is at work !
 	_ovrflag	long		! the next character has to carry an error !
@@ -282,6 +283,8 @@ keep:						! into slq; when it is full the character is lost !
 		ldl	_slq(r4), rr6
 		clrb	rh0
 		ld	_slq + 4(r4), r0
+	else
+		inc	_slqlost, #1
 	fi
 	resflg	z
 	ret

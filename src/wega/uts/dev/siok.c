@@ -43,6 +43,19 @@ extern char *panicstr;
 extern udos;
 #ifdef INET
 extern int slrgot;
+extern int slqlost;
+
+/*
+ * Characters lost or damaged on the lines (issue #906): counted in the interrupt, told on the console by sioerr, SIOERRT seconds after
+ * the first one, all of that time together.
+ */
+#define	SIOERRT	180
+struct sioerr {
+	unsigned se_ovr, se_frm;	/* overruns and framing errors since the last message */
+	long	se_ovrt, se_frmt;	/* before it, since the start of the system */
+} sioerrs[8];
+int	sioerron;			/* sioerr is waiting */
+sioerr();
 #endif
 
 sioproc();
@@ -294,6 +307,15 @@ register unsigned rdr1;
 	tp = &sio[d];
 	addr = sioaddrs[d].sio;
 	c = sioinb(addr);
+#ifdef INET
+	if ((tp->t_state & ISOPEN) && (rdr1 & (ovr_err|fram_err))) {
+		if (rdr1 & ovr_err)
+			sioerrs[d].se_ovr++;
+		if (rdr1 & fram_err)
+			sioerrs[d].se_frm++;
+		sioerrt();
+	}
+#endif
 	if (rdr1 & ovr_err)
 		c |= OVERRUN;
 	if (rdr1 & par_err)
@@ -307,6 +329,51 @@ register unsigned rdr1;
 		outb(addr, res_err);
 	}
 }
+
+#ifdef INET
+/*----------------------------------------------------------------*/
+/* sioerrt: starts the time after which sioerr is called;
+ * sioerr: tells the errors counted by sint on the console, called by timeout;
+ * slqlost: characters of a SLIP line for which slq had no room (slfast.s, ttynet.c)
+ */
+sioerrt()
+{
+	if (sioerron == 0) {
+		sioerron = 1;
+		timeout(sioerr, (caddr_t)0, SIOERRT*HZ);
+	}
+}
+
+sioerr()
+{
+	register struct sioerr *p;
+	register unsigned n, m;
+	register s;
+
+	sioerron = 0;
+	for (p = sioerrs; p < &sioerrs[8]; p++) {
+		s = dvi();
+		n = p->se_ovr;
+		m = p->se_frm;
+		p->se_ovr = p->se_frm = 0;
+		rvi(s);
+		if (n) {
+			p->se_ovrt += n;
+			printf("tty%d: %u more silo overflows (total %D)\n", p - sioerrs, n, p->se_ovrt);
+		}
+		if (m) {
+			p->se_frmt += m;
+			printf("tty%d: %u more framing errors (total %D)\n", p - sioerrs, m, p->se_frmt);
+		}
+	}
+	s = dvi();
+	n = slqlost;
+	slqlost = 0;
+	rvi(s);
+	if (n)
+		printf("slip: %u characters lost, input queue full\n", n);
+}
+#endif
 
 /*----------------------------------------------------------------*/
 /* ISR External/Status Interrupt fuer SIO auf 16-Bit-Teil
