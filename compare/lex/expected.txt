@@ -166,6 +166,10 @@ file 644 lex.yy.c
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
  				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
+ 				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
  		tryagain:
@@ -536,6 +540,10 @@ file 644 lex.yy.c
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
  				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
+ 				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
  		tryagain:
@@ -824,6 +832,10 @@ file 644 lex.yy.c
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
  				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
+ 				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
  		tryagain:
@@ -1103,6 +1115,10 @@ file 644 lex.yy.c
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
  				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
+ 				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
  		tryagain:
@@ -1365,6 +1381,10 @@ file 644 lex.yy.c
  				yyz = yystate->yyother;
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
  				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
@@ -2104,6 +2124,10 @@ file 644 lex.yy.c
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
  				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
+ 				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
  		tryagain:
@@ -2365,6 +2389,10 @@ step 0 lex: exit=0
  				yyz = yystate->yyother;
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
  				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
@@ -2664,6 +2692,10 @@ step 0 lex: exit=0
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
  				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
+ 				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
  		tryagain:
@@ -2957,6 +2989,10 @@ file 644 lex.yy.c
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
  				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
+ 				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
  		tryagain:
@@ -3220,6 +3256,10 @@ file 644 lex.yy.c
  				yyz = yystate->yyother;
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
  				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
@@ -3506,6 +3546,10 @@ file 644 lex.yy.c
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
  				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
+ 				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
  		tryagain:
@@ -3767,6 +3811,10 @@ step 0 lex: exit=0
  				yyz = yystate->yyother;
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
  				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
@@ -4083,6 +4131,10 @@ file 644 lex.yy.c
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
  				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
+ 				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
  		tryagain:
@@ -4368,6 +4420,10 @@ step 0 lex: exit=0
  				yyz = yystate->yyother;
  				if(yyz == 0)break;
  				if(yyz->yystoff == yycrank)break;
+ 				}
+ 			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+ 				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+ 				exit(1);
  				}
  			*yylastch++ = yych = input();
  			yyfirst=0;
