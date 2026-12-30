@@ -1137,31 +1137,6 @@ struct quad *r, *r3;
 	return 0;
 }
 
-/* the operands of the quad s are used again behind it in the block (name guessed) */
-int
-usedlater(n, u, s)
-int n, u;
-struct quad *s;
-{
-	struct quad *c;
-
-	for (c = s; c != 0; c = c->next) {
-		if (c->op == QLABEL)
-			return 0;
-		if (c->op == QJPC && c->b.w4 == n)
-			return 0;
-		if (c->op != QREGISTER && c->op != QRESTORE) {
-			if (eqopnd(&s->b, &c->a))
-				return 1;
-			if (eqopnd(&s->b, &c->b))
-				return 1;
-			if (eqopnd(&s->b, &c->c))
-				return 1;
-		}
-	}
-	return 0;
-}
-
 /* the quad q is in the set of the quads that reach (name from the debug output) */
 int
 inreach(q)
