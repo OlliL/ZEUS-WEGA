@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-30 (owner: before 320, for a test on the real P8000).
+done 2026-12-30: tested by the owner on the real P8000 with both clock modules and without one. The full run (CHECK-4) is not made; it comes at the latest with 350.
 
 ## Goal
 
@@ -23,8 +23,8 @@ Kernel and `sa.timer` support both clock modules, U130 and RTC-72421, and find o
 2. [x] `sa.timer`. No corpus: it runs without a system. Tried by hand, linked with the libc and a model of the chip: date, time, leap year, 2000, day of the week, empty battery, no clock, a clock that stands; for the U130 the same key strokes as before.
 3. [x] `checkall -b` (CHECK-1): green on 6d81b1d25; the 14 floppies and the start disk hold everything (`sa.timer` 4000 bytes, before 2682; the kernel 640 more).
 4. [x] `datem` does not ask when the time came from the clock module: `iinit` sets bit 4 of `hwopt` (c_spare1 of `syscon`), only for a valid time; the years from 2000 on (#901). Corpus `datem`, `machine: board` with SPARE.
-5. [ ] The real P8000 (owner): with the RTC-72421, with the U130, without a clock; start, set, start again. Then #899 is closed.
-6. [ ] Pull request #2 of OlliL/P8000 is closed, with the commit.
+5. [x] The real P8000 (owner): with the RTC-72421, with the U130, without a clock; start, set, start again. Then #899 is closed.
+6. [x] Pull request #2 of OlliL/P8000 is closed, with the commit.
 
 ## Log
 
@@ -33,3 +33,4 @@ Kernel and `sa.timer` support both clock modules, U130 and RTC-72421, and find o
 - 2026-12-30: `sa.timer` takes only a complete date and time (#903). Tried with the model of the chip.
 - 2026-12-30 (owner, on the real P8000): the loss of the time of the RTC-72421 was a loose pin of its battery holder: all registers were 0, the driver was right to refuse it. The U130 without a battery starts at 1.1.2000 0:00 (seen twice): counts as not set. Both kernels say 3.3.
 - 2026-12-30 (owner): DEL deletes the whole line at the prompt of the boot program and in the stand-alone programs, as in the original; a change of it was taken back (#904): a real terminal sends other keys.
+- 2026-12-30 (owner): all tests on the real P8000 as meant. #899 and the pull request closed. 320 is not begun: the owner says when.
