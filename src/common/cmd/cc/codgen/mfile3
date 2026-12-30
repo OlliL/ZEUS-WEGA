@@ -256,6 +256,8 @@ extern struct optab table[];
 
 struct rv { struct sym *sym; int rtag; int rreg; int rtype; int rcls; };
 struct hoptab { int op; char *str; int tword; };
+/* SEG: ~L1 + n fits into the 8 bits of a short offset (|...|); ~L1 is maxoff, rounded up at the end of the function */
+#define SHORTL1(n)	((unsigned long)(n) + (maxoff + ALSTACK - 1) / SZCHAR <= 0xFF)
 struct tmpent {
 	int	off;		/* +0: frame offset of the temporary, negative: end of the table */
 	char	done;		/* +2: not zero: the temporary is still needed */

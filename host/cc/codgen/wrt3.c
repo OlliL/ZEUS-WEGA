@@ -126,13 +126,13 @@ parminit(NODE *p, int down, int *down1, int *down2)
 		if (s->stype == STRTY) {
 			if (sz == 1)
 #ifdef SEG
-				printf("\tld\t|_stkseg+~L1+%ld|(fp),%s\n", s->soffset / SZCHAR, rnames[r]);
+				printf(SHORTL1(s->soffset / SZCHAR) ? "\tld\t|_stkseg+~L1+%ld|(fp),%s\n" : "\tld\t_stkseg+~L1+%ld(fp),%s\n", s->soffset / SZCHAR, rnames[r]);
 #else
 				printf("\tld\t~L1+%ld(fp),%s\n", s->soffset / SZCHAR, rnames[r]);
 #endif
 			else if (sz == 2)
 #ifdef SEG
-				printf("\tldl\t|_stkseg+~L1+%ld|(fp),r%s\n", s->soffset / SZCHAR, rnames[r]);
+				printf(SHORTL1(s->soffset / SZCHAR) ? "\tldl\t|_stkseg+~L1+%ld|(fp),r%s\n" : "\tldl\t_stkseg+~L1+%ld(fp),r%s\n", s->soffset / SZCHAR, rnames[r]);
 #else
 				printf("\tldl\t~L1+%ld(fp),r%s\n", s->soffset / SZCHAR, rnames[r]);
 #endif

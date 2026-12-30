@@ -362,7 +362,7 @@ regargs(tot)
 			else
 				mn = fldd;
 #ifdef SEG
-			printf("\t%s\t|_stkseg+~L1+%ld|(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
+			printf(SHORTL1(s->soffset / SZCHAR) ? "\t%s\t|_stkseg+~L1+%ld|(fp),%s\n" : "\t%s\t_stkseg+~L1+%ld(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
 #else
 			if (maxoff + s->soffset)
 				printf("\t%s\t~L1+%ld(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
@@ -375,11 +375,11 @@ regargs(tot)
 		return;
 #ifdef SEG
 	if (hi == lo)
-		printf("\tld\t|_stkseg+~L1+%u|(fp),r%d\n", t, lo);
+		printf(SHORTL1(t) ? "\tld\t|_stkseg+~L1+%u|(fp),r%d\n" : "\tld\t_stkseg+~L1+%u(fp),r%d\n", t, lo);
 	else if (!(lo & 1) && hi - lo == 1)
-		printf("\tldl\t|_stkseg+~L1+%u|(fp),rr%d\n", t, lo);
+		printf(SHORTL1(t) ? "\tldl\t|_stkseg+~L1+%u|(fp),rr%d\n" : "\tldl\t_stkseg+~L1+%u(fp),rr%d\n", t, lo);
 	else
-		printf("\tldm\t|_stkseg+~L1+%u|(fp),r%d,#%d\n", t, lo, hi - lo + 1);
+		printf(SHORTL1(t) ? "\tldm\t|_stkseg+~L1+%u|(fp),r%d,#%d\n" : "\tldm\t_stkseg+~L1+%u(fp),r%d,#%d\n", t, lo, hi - lo + 1);
 #else
 	if (hi == lo) {
 		if ((long)(unsigned)t + maxoff)
