@@ -35,37 +35,50 @@ tprint( t, fp )  TWORD t; FILE *fp; { /* output a nice description of the type o
 static char *arlim[NAREA] = { 0 };	/* end of the memory of the area */
 static char *arptr[NAREA] = { 0 };	/* the next free byte */
 
-/* n bytes of the area a, cleared; the memory grows by at least STEP bytes (names taballoc, tabfree, tabavail guessed) */
-char *
-taballoc(n, a)
-	register int n;
+/* 1: the area a has room for n bytes (even) behind arptr[a]; its memory grows by at least STEP bytes; 0: the system gives no more */
+static int
+tabroom(n, a)
+	unsigned n;
 	int a;
 {
-	int m, seg;
+	unsigned m;
+	char *p;
+
+	if (arptr[a] == 0) {
+		p = mkseg(0, STEP);
+		if ((long)p == -1L)
+			return 0;
+		arptr[a] = p;
+		arlim[a] = p + STEP;
+	}
+	/* the offsets as longs: a sum over 0xffff is no room */
+	if (((long)arptr[a] & 0xffffL) + n < ((long)arlim[a] & 0xffffL))
+		return 1;
+	m = n > STEP ? n : STEP;
+	if ((long)ssgbrk((int)((long)arptr[a] >> 24) & 0x7f, m) == -1L) {
+		if (a != 1)
+			return 0;
+		p = mkseg(0, m);
+		if ((long)p == -1L)
+			return 0;
+		arptr[a] = arlim[a] = p;
+	}
+	arlim[a] += m;
+	return 1;
+}
+
+/* n bytes of the area a, cleared (names taballoc, tabfree, tabavail guessed) */
+char *
+taballoc(n, a)
+	unsigned n;
+	int a;
+{
 	register char *p;
 	int *q;
 
-	if (arptr[a] == 0) {
-		arptr[a] = mkseg(0, STEP);
-		arlim[a] = arptr[a] + STEP;
-	}
-	n++;
-	n &= ~1;
-	if (arptr[a] + n >= arlim[a]) {
-		if (n > STEP)
-			m = n;
-		else
-			m = STEP;
-		seg = ((long)arptr[a] >> 24) & 0x7f;
-		if ((long)ssgbrk(seg, m) == -1L) {
-			if (a != 1)
-				cerror("C Optimizer: out of space\n");
-			arptr[a] = arlim[a] = mkseg(0, m);
-			if ((long)arptr[a] == -1L)
-				cerror("C Optimizer: out of space\n");
-		}
-		arlim[a] += m;
-	}
+	n = (n + 1) & ~1;
+	if (!tabroom(n, a))
+		cerror("C Optimizer: out of space\n");
 	p = arptr[a];
 	arptr[a] += n;
 	if (arptr[a] > arhigh[a])
@@ -103,20 +116,11 @@ tabfree(a, p)
 	arptr[a] = p;
 }
 
-/* is there room for n bytes in the area a (it is allocated and given back) */
+/* is there room for n bytes in the area a */
 int
 tabavail(n, a)
-	int n, a;
+	unsigned n;
+	int a;
 {
-	char *p, *q;
-	int r;
-
-	p = taballoc(0, a);
-	q = taballoc(n, a);
-	if (q == (char *)0x7F00FFFFL)
-		r = 0;
-	else
-		r = 1;
-	tabfree(a, p);
-	return r;
+	return tabroom((n + 1) & ~1, a);
 }

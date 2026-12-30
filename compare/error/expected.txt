@@ -1,6 +1,6 @@
 == cannot-touch
 host 0: exit=0
-step 1 error: exit=1
+step 1 error: exit=0
 ~3 files contain errors: "a.c" (1), "b.c" (1), "d/c.c" (1)\x0d
 ~\x0d
 ~File "a.c" has 1 total error messages.\x0d
@@ -28,7 +28,7 @@ file 644 b.c as given
 file 644 errs as given
 file 644 d/c.c as given
 == ccom
-step 0 error: exit=1
+step 0 error: exit=0
  Error 0, (non specific error) [unknown], text = ""x.c", line 1 no colon"
  Error 1, (non specific error) [unknown], text = ""x.c" line 1: no comma"
  Error 2, (non specific error) [unknown], text = ""x.c, line 1: no quote"
@@ -73,7 +73,7 @@ step 0 error: exit=0
 file 644 errs as given
 file 644 x.c as given
 == cpp-2
-step 0 error: exit=1
+step 0 error: exit=0
  Error 0, (true error) [cc], text = "x:y 3 two names"
  Error 1, (non specific error) [unknown], text = "x.c: a3: no number"
  Error 2, (non specific error) [unknown], text = "x.c: 3 no colon"
@@ -218,7 +218,7 @@ step 0 error: exit=0
 file 644 errs as given
 file 644 x.f as given
 == f77-make
-step 0 error: exit=1
+step 0 error: exit=0
  Error 0, (synchronization error) [make], text = "*** Error code 2"
  Error 1, (synchronization error) [make], text = "target not remade because of errors"
  Error 2, (non specific error) [unknown], text = "Error in line 4 of x.f: what"
@@ -293,7 +293,7 @@ step 0 error: exit=0
 ~You didn't touch any files.\x0d
 file 644 errs as given
 == interrupt
-step 0 error: exit=1
+step 0 error: exit=0
 ~x.c:1: a message\x0d
 ~\x0d
 ~Interrupt: Do you want to continue?y\x0d
@@ -330,7 +330,7 @@ file 644 errs as given
 file 644 x.c as given
 file 644 y.c as given
 == lint-2
-step 0 error: exit=1
+step 0 error: exit=0
  Error 0, (discarded error) [lint], text = "llib-lc 3 warning: y"
  Error 1, (discarded error) [lint], text = "/usr/lib/llib-port 3 warning: x"
  Error 2, (non specific error) [lint], text = "abc value is used, but none returned"
@@ -516,7 +516,7 @@ step 0 error: exit=4
  -- stderr
  error: nosuch: No such file or directory for reading errors.
 == numbers
-step 0 error: exit=1
+step 0 error: exit=0
  1 files contain errors: "x.c" (3)
  
  File "x.c" has 3 total error messages.
@@ -559,7 +559,7 @@ step 0 error: exit=0
 file 644 a.c as given
 file 644 errs as given
 == pascal
-step 0 error: exit=1
+step 0 error: exit=0
  Error 0, (non specific error) [unknown], text = "not known at all"
  Error 1, (true error) [pi], text = "t.p 8 Goto 3 from line 8 is into a structured statement"
  Error 2, (true error) [pi], text = "t.p 4 Mutiply defined label in case, line 3 and 4"
@@ -696,7 +696,7 @@ step 0 error: exit=0
 file 644 errs as given
 file 644 x.c as given
 == queries
-step 0 error: exit=1
+step 0 error: exit=0
 ~4 files contain errors: "w.c" (1), "x.c" (2), "y.c" (1), "z.c" (1)\x0d
 ~\x0d
 ~File "w.c" has 1 total error messages.\x0d
@@ -787,7 +787,7 @@ step 0 error: exit=0
 file 644 errs as given
 file 644 x.c as given
 == suffix
-step 0 error: exit=1
+step 0 error: exit=0
  2 files contain errors: "x.c" (1), "x.h" (1)
  
  File "x.c" has 1 total error messages.
@@ -803,7 +803,7 @@ file 644 x.h
  /*###1 [cc] in h%%%*/
  int b;
 == suffixes
-step 0 error: exit=1
+step 0 error: exit=0
  5 files contain errors: "a.c" (1), "a.cx" (1), "a.h" (1), "a.l" (1), "b" (1)
  
  File "a.c" has 1 total error messages.
@@ -823,7 +823,7 @@ step 0 error: exit=1
  	1 of these errors can be inserted into the file.
  [cc] b 1 4
  You touched file(s): "a.c", "a.cx", "a.h"
-step 1 error: exit=1
+step 1 error: exit=0
  5 files contain errors: "a.c" (1), "a.cx" (1), "a.h" (1), "a.l" (1), "b" (1)
  
  File "a.c" has 1 total error messages.
@@ -851,7 +851,7 @@ step 2 error: exit=3
 step 3 error: exit=0
  No errors.
  You didn't touch any files.
-step 4 error: exit=1
+step 4 error: exit=0
  5 files contain errors: "a.c" (1), "a.cx" (1), "a.h" (1), "a.l" (1), "b" (1)
  
  File "a.c" has 1 total error messages.
@@ -910,7 +910,7 @@ step 0 error: exit=3
  -- stderr
  error: Only takes 0 or 1 arguments
 == touch
-step 0 error: exit=1
+step 0 error: exit=0
  1 files contain errors: "x.c" (2)
  
  File "x.c" has 2 total error messages.

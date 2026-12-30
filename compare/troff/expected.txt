@@ -272,6 +272,16 @@ step 0 troff: exit=0
 ~\x80\x80\x80\xb0\x15``````````````````````````````````````````````````````````````````````````````````````````````````````a@IAAAAAAAA\x00
 \ no newline
 file 644 t.in as given
+== o-too-many (zeus)
+step 0 troff: exit=253
+ -- stderr
+ Too many page numbers
+file 644 t.in as given
+== o-unknown (zeus)
+step 0 troff: exit=1
+ -- stderr
+ Unknown option: -y
+file 644 t.in as given
 == options (zeus)
 step 0 troff: exit=0
 ~@\xef`Rg\x80\x80\x80\xdc\x11\xdf\x15\xe3%\xe1\x19F\xcd
@@ -606,6 +616,8 @@ step 16 troff: exit=0
 ~\xdf\x1b\xe1\x05\xeb	D\{``*25}`|H\x80\x98\x19\xe1\x19\xe8\x1d\xdc\x01\xeb\x02\{``*25}`|\x02G\xeb\x01\xdc\x1d\xe8\x19\xe1\x19\{`*103}h@IAAAAAAAA\x00
 \ no newline
 step 17 troff: exit=253
+ -- stderr
+ Too many page numbers
 step 18 troff: exit=0
 ~@\xef`FRg\x80\x80\x80\xdc\x08\xcb\x08E\xcb\x0b```````````````````````````````````````````````````|H\x97\x11G\xdf\x15\xe3%\xe1\x19\xcd\x02\xeb!\xd4\x1bC\xca
 ~\xdf\x1b\xe1\x05\xeb	DgH\x80\x94\x0bF\xcb\x08\xcb\x08E``````````````````````````````````````````````````u\x11G\xdf\x15\xe3%\xe1\x19\xcd\x02\xeb!\xd4\x1bC\xca
@@ -617,18 +629,32 @@ step 19 troff: exit=0
 ~\xdf\x1b\xe1\x05\xeb	D\{``*25}`|H\x80\x98\x19\xe1\x19\xe8\x1d\xdc\x01\xeb\x02\{``*25}`|\x02G\xeb\x01\xdc\x1d\xe8\x19\xe1\x19\{`*103}h@IAAAAAAAA\x00
 \ no newline
 step 20 troff: exit=1
+ -- stderr
+ Unknown option: -h
 step 21 troff: exit=0
 step 22 troff: exit=1
+ -- stderr
+ Unknown option: -e
 step 23 troff: exit=0
 ~@\xef`FRg\x80\x80\x80\xdc\x08\xeb\x08E\xeb\x0b```````````````````````````````````````````````````|H\xd7\x11G\xcf\x15\xdf%\xde\x19\xaf\x02\xd7!\xd2\x1bC\xb9
 ~\xe9\x1b\xd0\x05\xcf	DgH\x80\x80\x80\xd3\x0bF\xeb\x08\xeb\x08E``````````````````````````````````````````````````u\x11G\xcf\x15\xdf%\xde\x19\xaf\x02\xd7!\xd2\x1bC\xb9
 ~\xe9\x1b\xd0\x05\xcf	D\{``*25}`|H\x80\x80\xab\x19\xc3\x19\xe4\x1d\x01\xd7\x02\{``*25}`|\x02G\xd7\x01\x1d\xe4\x19\xc3\x19\{`*103}h@IAAAAAAAA\x00
 \ no newline
 step 24 troff: exit=255
+ -- stderr
+ Unknown output device
 step 25 troff: exit=255
+ -- stderr
+ Unknown output device
 step 26 troff: exit=255
+ -- stderr
+ Unknown output device
 step 27 troff: exit=1
+ -- stderr
+ Unknown option: -u
 step 28 troff: exit=1
+ -- stderr
+ Unknown option: -u2
 step 29 troff: exit=0
  0 0 x
  
@@ -698,6 +724,8 @@ step 43 troff: exit=0
 ~\xdf\x1b\xe1\x05\xeb	D\{``*25}`|H\x80\x98\x19\xe1\x19\xe8\x1d\xdc\x01\xeb\x02\{``*25}`|\x02G\xeb\x01\xdc\x1d\xe8\x19\xe1\x19\{`*103}h@IAAAAAAAA\x00
 \ no newline
 step 44 troff: exit=1
+ -- stderr
+ Unknown option: -y
 step 45 troff: exit=0
 ~@\xef`FRg\x80\x80\x80\xdc\x08\xcb\x08E\xcb\x0b```````````````````````````````````````````````````|H\x97\x11G\xdf\x15\xe3%\xe1\x19\xcd\x02\xeb!\xd4\x1bC\xca
 ~\xdf\x1b\xe1\x05\xeb	D\{``*25}`|H\x80\x98\x19\xe1\x19\xe8\x1d\xdc\x01\xeb\x02Fg\x08G\xcb\x08E\xcb\x0b\{``*25}uH\x97\x11G\xdf\x15\xe3%\xe1\x19\xcd\x02\xeb!\xd4\x1bC\xca
@@ -716,6 +744,8 @@ step 47 troff: exit=0
 ~\xdf\x1b\xe1\x05\xeb	D\{``*25}`|H\x80\x98\x19\xe1\x19\xe8\x1d\xdc\x01\xeb\x02\{``*25}`|\x02G\xeb\x01\xdc\x1d\xe8\x19\xe1\x19\{`*103}h@IAAAAAAAA\x00
 \ no newline
 step 48 troff: exit=1
+ -- stderr
+ Unknown option: -l
 step 49 troff: exit=0
 ~@\xef`FRg\x80\x80\x80\xdc\x08\xcb\x08E\xcb\x0b```````````````````````````````````````````````````|H\x97\x11G\xdf\x15\xe3%\xe1\x19\xcd\x02\xeb!\xd4\x1bC\xca
 ~\xdf\x1b\xe1\x05\xeb	DgH\x80\x94\x0bF\xcb\x08\xcb\x08E``````````````````````````````````````````````````u\x11G\xdf\x15\xe3%\xe1\x19\xcd\x02\xeb!\xd4\x1bC\xca

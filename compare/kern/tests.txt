@@ -149,7 +149,7 @@ host: rm -f t *.o
 -- t.c
 int bad;
 num(s, x, v) char *s; long x, v; { printf("%s %ld", s, x); if (x != v) { printf(" WRONG, not %ld", v); bad++; } printf("\n"); }
-/* the clock module: a digit (seven segments) at every port, the date or the time; -1 is a pattern that is no digit */
+/* the clock module U130: a digit (seven segments) at every port, the date or the time; -1 is a pattern that is no digit */
 int seg7[] = { 0x0f, 0x02, 0x17, 0x13, 0x1a, 0x19, 0x1d, 0x03, 0x1f, 0x1b };
 int date, midnight, still, reads;
 int d[6], t[6], d2[6], t2[6];
@@ -176,13 +176,79 @@ main() {
 	set(t, 59, 30, 12); num("it waits for the end of second 59", gettime(), 579270600L);
 	still = 1; set(t, 59, 30, 12); num("a clock that stands", gettime(), 0L); still = 0;
 	set(d, 88, 10, 5); set(d2, 88, 11, 5); set(t, 58, 59, 23); set(t2, 1, 0, 0); midnight = 1; num("midnight between the date and the time", gettime(), 579312001L);
+	midnight = 0; set(d, 87, 29, 2); set(t, 0, 0, 0); num("29.2.1987", gettime(), 0L);
+	/* without a battery it starts at 1.1.2000, 0:00: not set (issue #899); any other day is taken */
+	set(d, 0, 1, 1); set(t, 10, 1, 0); num("1.1.2000", gettime(), 0L); set(d, 0, 2, 1); num("2.1.2000", gettime(), 946771270L); set(d, 89, 1, 1); num("1.1.1989", gettime(), 599616070L);
 	printf("result: %d wrong\n", bad);
 	return 0;
 }
 -- case
 system: wega
-step: /bin/ar x /usr/sys/dev/LIB2 timer.o
-step: sh -c '/bin/scc -O -o t t.c timer.o 2>/dev/null; ./t'
+step: /bin/ar x /usr/sys/dev/LIB2 gettime.o u130.o rtc72421.o
+step: sh -c '/bin/scc -O -o t t.c gettime.o u130.o rtc72421.o 2>/dev/null; ./t'
+expect: exit 0
+expect: output contains 'result: 0 wrong'
+host: rm -f t *.o
+
+== rtc
+-- t.c
+int bad;
+num(s, x, v) char *s; long x, v; { printf("%s %ld", s, x); if (x != v) { printf(" WRONG, not %ld", v); bad++; } printf("\n"); }
+/* the clock module RTC-72421: 16 registers of 4 bits, the upper bits of the bus open. Without HOLD a second passes at every access (run) */
+int r[16], none, u130, busy, run, fwrites, writes, open = 0x30;
+int lim[] = { 60, 60, 24 };
+tick() {
+	int i, v;
+	for (i = 0; i < 3; i++) {
+		v = r[2*i] + 10*r[2*i+1] + 1; if (v == lim[i]) v = 0;
+		r[2*i] = v % 10; r[2*i+1] = v / 10;
+		if (v) return;
+	}
+	v = r[6] + 10*r[7] + 1; r[6] = v % 10; r[7] = v / 10;
+}
+inb(a) unsigned a; {
+	int n;
+	if (a == 0xfef1) return u130 ? 0xbf : 0x3c;
+	if (none || a < 0xfde1 || a > 0xfdff || (a & 1) == 0) return none;
+	n = (a - 0xfde1) >> 1;
+	if (run && (r[13] & 1) == 0) tick();
+	if (n == 13) { if (r[13] & 1) { if (busy > 0) busy--; return open | (r[13] & ~2) | (busy ? 2 : 0); } return open | r[13] | 2; }
+	return open | r[n];
+}
+outb(a, v) unsigned a; {
+	int n;
+	writes++;
+	if (none || a < 0xfde1 || a > 0xfdff) return;
+	n = (a - 0xfde1) >> 1;
+	if (n == 15) fwrites++;
+	r[n] = v & 15;
+}
+set(y, mo, d, h, mi, s) { int v[6], i; v[0] = s; v[1] = mi; v[2] = h; v[3] = d; v[4] = mo; v[5] = y; for (i = 0; i < 6; i++) { r[2*i] = v[i] % 10; r[2*i+1] = v[i] / 10; } r[13] = 0; r[15] = 4; busy = 0; }
+long gettime();
+main() {
+	long l;
+	set(88, 5, 10, 12, 30, 7); num("10.5.1988 12:30:07", gettime(), 579270607L);
+	open = 0xf0; num("other open bits", gettime(), 579270607L); open = 0x30;
+	set(0, 2, 29, 23, 59, 59); num("29.2.2000", gettime(), 951868799L); set(0, 3, 1, 0, 0, 0); num("1.3.2000", gettime(), 951868800L);
+	set(26, 12, 31, 8, 9, 10); num("31.12.2026", gettime(), 1798704550L); set(37, 12, 31, 0, 0, 0); num("31.12.2037", gettime(), 2145830400L);
+	set(24, 12, 31, 0, 0, 0); num("31.12.2024", gettime(), 1735603200L); set(26, 3, 1, 0, 0, 0); num("1.3.2026", gettime(), 1772323200L);
+	/* no valid time: 0, the time of the super block */
+	set(26, 2, 29, 0, 0, 0); num("29.2.2026", gettime(), 0L); set(26, 4, 31, 0, 0, 0); num("31.4.2026", gettime(), 0L); set(38, 1, 1, 0, 0, 0); num("1.1.2038", gettime(), 0L);
+	set(26, 0, 1, 0, 0, 0); num("month 0", gettime(), 0L); set(26, 1, 1, 24, 0, 0); num("24 o'clock", gettime(), 0L); set(26, 1, 1, 0, 0, 0); r[0] = 15; num("a digit 15", gettime(), 0L);
+	set(26, 1, 1, 0, 0, 0); r[15] = 0; num("12 hours", gettime(), 0L); r[15] = 7; num("stopped", gettime(), 0L);
+	set(88, 5, 10, 12, 30, 7); busy = 5; num("busy for a while", gettime(), 579270607L); busy = -1; num("busy for ever", gettime(), 0L); num("not held", (long)(r[13] & 1), 0L);
+	/* the digits belong together, also while the clock runs */
+	set(88, 5, 10, 23, 59, 50); run = 1; l = gettime(); num("midnight while it is read", (long)(l >= 579311990L && l <= 579312010L), 1L); run = 0;
+	num("the hour mode is not touched", (long)fwrites, 0L);
+	none = 0x3c; num("no clock", gettime(), 0L); none = 0x3f; num("no clock", gettime(), 0L); none = 0xff; num("no clock", gettime(), 0L); none = 0x31; num("no clock", gettime(), 0L);
+	none = 0; set(88, 5, 10, 12, 30, 7); num("there", (long)r421fnd(), 1L);
+	printf("result: %d wrong\n", bad);
+	return 0;
+}
+-- case
+system: wega
+step: /bin/ar x /usr/sys/dev/LIB2 gettime.o u130.o rtc72421.o
+step: sh -c '/bin/scc -O -o t t.c gettime.o u130.o rtc72421.o 2>/dev/null; ./t'
 expect: exit 0
 expect: output contains 'result: 0 wrong'
 host: rm -f t *.o

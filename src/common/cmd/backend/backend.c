@@ -201,14 +201,19 @@ char *arg, *next;
 static char	ff = '\f';
 static int	first = 1;
 
+#ifndef NF
 #define BSIZE 256
 
 char b1[BSIZE], b2[BSIZE];
 int size1, size2;
+#endif
 
 bsopt()
 {
-	int cp, c;
+#ifndef NF
+	int cp;
+#endif
+	int c;
 	struct Dstat dummy;
 
 	if (first)
@@ -225,11 +230,11 @@ bsopt()
 	setret(jb);
 	signal(SIGRES, restart);
 	signal(SIGBACK, backsp);
-	size1 = size2 = cp = 0;
 #ifdef NF
 	while ((c = getc(in)) != EOF)
 		putc(c, out);
 #else
+	size1 = size2 = cp = 0;
 	while ((c = getc(in)) != EOF) {
 		chars++;
 		if (isprint (c)) {
@@ -312,6 +317,7 @@ bsopt()
 #endif
 }
 
+#ifndef NF
 pr1()
 {
 	char *p, *lim;
@@ -337,6 +343,7 @@ pr2()
 	}
 	size2 = 0;
 }
+#endif
 
 #ifdef TEXT
 banner()

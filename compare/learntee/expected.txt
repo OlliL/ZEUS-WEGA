@@ -1,10 +1,10 @@
 == copy (zeus)
-step 0 /usr/lib/learn/tee: exit=undefined
+step 0 /usr/lib/learn/tee: exit=0
  $ ls
  a
  $ $ pwd
  no newline at the end
-step 1 od: exit=undefined
+step 1 od: exit=0
  0000000   l   s  \n   a  \n   p   w   d  \n   n   o       n   e   w   l
  0000020   i   n   e       a   t       t   h   e       e   n   d  \n  \0
  0000037
@@ -15,7 +15,7 @@ file 644 .ocopy
  no newline at the end
 file 644 in as given
 == count (zeus)
-step 0 /usr/lib/learn/ftuser/count: exit=undefined
+step 0 /usr/lib/learn/ftuser/count: exit=0
  10
   9
   8
@@ -27,7 +27,7 @@ step 0 /usr/lib/learn/ftuser/count: exit=undefined
   2
   1
    hello, world
-step 1 sh: exit=undefined
+step 1 sh: exit=0
  10
   9
   8
@@ -42,12 +42,12 @@ step 1 sh: exit=undefined
  
 file 644 name as given
 == empty (zeus)
-step 0 /usr/lib/learn/tee: exit=undefined
+step 0 /usr/lib/learn/tee: exit=0
 file 644 .ocopy empty
 file 644 in as given
 == fetch (zeus)
-step 0 /usr/lib/learn/ftuser/fetch: exit=undefined
-step 1 cat: exit=undefined
+step 0 /usr/lib/learn/ftuser/fetch: exit=0
+step 1 cat: exit=0
  main( )
  {
  	int	n;
@@ -58,14 +58,14 @@ step 1 cat: exit=undefined
  
  	printf("  hello, world\n");
  }
-step 2 cc: exit=undefined
-step 3 ./c: exit=undefined
+step 2 cc: exit=0
+step 3 ./c: exit=126
  -- stderr
  z8k-emu: /bin/./c: No such file or directory
 host 4: exit=0
 host 5: exit=0
-step 6 sh: exit=undefined
-step 7 cat: exit=undefined
+step 6 sh: exit=0
+step 7 cat: exit=0
  main( )
  {
  	int	n;
@@ -94,12 +94,12 @@ file 644 name
 \ no newline
 == fetch-readonly (zeus)
 host 0: exit=0
-step 1 /usr/lib/learn/ftuser/fetch: exit=undefined
+step 1 /usr/lib/learn/ftuser/fetch: exit=100
  fetch: can't create count.c
 d 755 count.c
 == long-line (zeus)
 host 0: exit=0
-step 1 /usr/lib/learn/tee: exit=undefined
+step 1 /usr/lib/learn/tee: exit=0
 ~\{x*500}
 file 644 .ocopy
 ~\{x*500}

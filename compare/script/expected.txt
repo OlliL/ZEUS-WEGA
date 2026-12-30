@@ -1,21 +1,15 @@
 == append
 step 0 script: exit=0
- $ more
- $ 
-\ no newline
+ more
 host 1: exit=0
  before
  echo more
- $ more
- $ 
-\ no newline
+ more
 file 644 in as given
 file 644 t
  before
  echo more
- $ more
- $ 
-\ no newline
+ more
 == bad-flag
 step 0 script: exit=0
  Bad flag -x - ignored
@@ -23,58 +17,48 @@ step 0 script: exit=0
 file 644 f as given
 == default-name
 step 0 script: exit=0
- $ x
- $ 
-\ no newline
+ x
 host 1: exit=0
  echo x
- $ x
- $ 
-\ no newline
+ x
 file 644 in as given
 file 644 typescript
  echo x
- $ x
- $ 
-\ no newline
+ x
 == environment (wega)
 step 0 script: exit=0
- $ HOME=/
+ HOME=/
  IGNOREEXIT=1
  PATH=/bin:/usr/bin
+ PS1=
  TZ=EST5EDT
- $ 
-\ no newline
 host 1: exit=0
  IGNOREEXIT=1
 file 644 in as given
 file 644 t
  env
- $ HOME=/
+ HOME=/
  IGNOREEXIT=1
  PATH=/bin:/usr/bin
+ PS1=
  TZ=EST5EDT
- $ 
-\ no newline
 == environment (zeus)
 step 0 script: exit=0
- $ HOME=/
+ HOME=/
  IGNOREEXIT=1
  PATH=/bin:/usr/bin
+ PS1=
  TZ=PST8PDT
- $ 
-\ no newline
 host 1: exit=0
  IGNOREEXIT=1
 file 644 in as given
 file 644 t
  env
- $ HOME=/
+ HOME=/
  IGNOREEXIT=1
  PATH=/bin:/usr/bin
+ PS1=
  TZ=PST8PDT
- $ 
-\ no newline
 == exists
 step 0 script: exit=0
  File f already exists.
@@ -94,55 +78,47 @@ host 1: exit=0
 file 644 in as given
 == quiet
 step 0 script: exit=0
- $ quiet
- $ 
-\ no newline
+ quiet
 host 1: exit=0
  echo quiet
- $ quiet
- $ 
-\ no newline
+ quiet
 file 644 in as given
 file 644 t
  echo quiet
- $ quiet
- $ 
-\ no newline
+ quiet
 == session (wega)
 step 0 script: exit=0
- $ hello
- $ Script started, file is t
- Script done, file is t
  Script started, file is t
+ hello
+ Script done, file is t
 host 1: exit=0
  Script started on Thu Jan  5 05:40:00 1989
  echo hello
- $ hello
- $ 
+ hello
+ 
  script done on Thu Jan  5 05:40:00 1989
 file 644 in as given
 file 644 t
  Script started on Thu Jan  5 05:40:00 1989
  echo hello
- $ hello
- $ 
+ hello
+ 
  script done on Thu Jan  5 05:40:00 1989
 == session (zeus)
 step 0 script: exit=0
- $ hello
- $ Script started, file is t
- Script done, file is t
  Script started, file is t
+ hello
+ Script done, file is t
 host 1: exit=0
  Script started on Thu Jan  5 02:40:00 1989
  echo hello
- $ hello
- $ 
+ hello
+ 
  script done on Thu Jan  5 02:40:00 1989
 file 644 in as given
 file 644 t
  Script started on Thu Jan  5 02:40:00 1989
  echo hello
- $ hello
- $ 
+ hello
+ 
  script done on Thu Jan  5 02:40:00 1989

@@ -182,7 +182,7 @@ casediv:
 		case 'Z':
 			p = pop();
 			EMPTY;
-			if(p->str){
+			if(p->str == 1){
 				n = length(p);
 				goto zlen;
 			}
@@ -411,12 +411,7 @@ zlen:
 			sp->next = sptr;
 			p = pop();
 			EMPTY;
-			if(c >= ARRAYST){
-				q = copy(p,PTRSZ);
-				for(n = 0;n < PTRSZ-1;n++)sputc(q,0);
-				release(p);
-				p = q;
-			}
+			if(c >= ARRAYST)p = array(p);
 			sp->val = p;
 			continue;
 sempty:
@@ -442,6 +437,7 @@ sempty:
 				sptr->next = 0;
 			}
 			p = pop();
+			if(c >= ARRAYST)p = array(p);
 			sptr->val = p;
 			continue;
 		case 'l':
@@ -463,6 +459,7 @@ sempty:
 					q = getwd(p);
 					if(q != 0)release(q);
 				}
+				create(p);
 			}
 			pushp(p);
 			continue;
@@ -548,7 +545,7 @@ sempty:
 execute:
 			p = pop();
 			EMPTY;
-			if(p->str == 0){	/* a number stands for itself */
+			if(p->str != 1){	/* a number stands for itself */
 				pushp(p);
 				continue;
 			}

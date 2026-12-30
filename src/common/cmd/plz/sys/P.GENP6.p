@@ -60,6 +60,7 @@ EXTERNAL
   opc2 BYTE
   rand1 WORD
   ptr1 PB
+  prev_jp BYTE
   machine BYTE
   noext BYTE
   tpointer POBJ
@@ -108,13 +109,14 @@ GLOBAL
   ! A constant planned as LONG into the queue; error 236 at 16. !
   addlong PROCEDURE (p PB)
   ENTRY
-    IF lqcnt = %10 THEN
+    IF prev_jp = 1 THEN  ! behind a jump there is no code: p is an older one !
+    ELSE IF lqcnt = %10 THEN
       error(236)
     ELSE
       lqput^ := p
       lqput := INC lqput
       lqcnt += 1
-    FI
+    FI FI
   END addlong
 
 INTERNAL

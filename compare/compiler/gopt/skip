@@ -6,10 +6,6 @@ g_ptr.c	gopt	-Z -3ddffttaa -E x
 g_ptr.c	gopt	-Z -4dddfffffftttaaa -E x
 g_ptr.c	gopt	-Z -5r -E x
 g_ptr.c	gopt	-Z -5s -E x
-g_ptr.c	gopt	-Z -3ddffttaa -E x
-g_ptr.c	gopt	-Z -4dddfffffftttaaa -E x
-g_ptr.c	gopt	-Z -5r -E x
-g_ptr.c	gopt	-Z -5s -E x
 g_ptr.c	gopt	-Z -Z -3ddffttaa -E x
 g_ptr.c	gopt	-Z -Z -4dddfffffftttaaa -E x
 g_ptr.c	gopt	-Z -Z -5r -E x
@@ -24,11 +20,6 @@ g_stmt.c	gopt	-Z -4dddfffffftttaaa -E x
 g_stmt.c	gopt	-Z -5b -E x
 g_stmt.c	gopt	-Z -5r -E x
 g_stmt.c	gopt	-Z -5s -E x
-g_stmt.c	gopt	-Z -3ddffttaa -E x
-g_stmt.c	gopt	-Z -4dddfffffftttaaa -E x
-g_stmt.c	gopt	-Z -5b -E x
-g_stmt.c	gopt	-Z -5r -E x
-g_stmt.c	gopt	-Z -5s -E x
 g_stmt.c	gopt	-Z -Z -3ddffttaa -E x
 g_stmt.c	gopt	-Z -Z -4dddfffffftttaaa -E x
 g_stmt.c	gopt	-Z -Z -5b -E x
@@ -38,8 +29,6 @@ z1_1.c	gopt	-3ddffttaa -E x
 z1_1.c	gopt	-4dddfffffftttaaa -E x
 z1_1.c	gopt	-Z -3ddffttaa -E x
 z1_1.c	gopt	-Z -4dddfffffftttaaa -E x
-z1_1.c	gopt	-Z -3ddffttaa -E x
-z1_1.c	gopt	-Z -4dddfffffftttaaa -E x
 z1_1.c	gopt	-Z -Z -3ddffttaa -E x
 z1_1.c	gopt	-Z -Z -4dddfffffftttaaa -E x
 z1_10.c	gopt	-3ddffttaa -E x
@@ -47,11 +36,6 @@ z1_10.c	gopt	-4dddfffffftttaaa -E x
 z1_10.c	gopt	-5b -E x
 z1_10.c	gopt	-5r -E x
 z1_10.c	gopt	-5s -E x
-z1_10.c	gopt	-Z -3ddffttaa -E x
-z1_10.c	gopt	-Z -4dddfffffftttaaa -E x
-z1_10.c	gopt	-Z -5b -E x
-z1_10.c	gopt	-Z -5r -E x
-z1_10.c	gopt	-Z -5s -E x
 z1_10.c	gopt	-Z -3ddffttaa -E x
 z1_10.c	gopt	-Z -4dddfffffftttaaa -E x
 z1_10.c	gopt	-Z -5b -E x
@@ -70,10 +54,6 @@ z1_11.c	gopt	-Z -3ddffttaa -E x
 z1_11.c	gopt	-Z -4dddfffffftttaaa -E x
 z1_11.c	gopt	-Z -5r -E x
 z1_11.c	gopt	-Z -5s -E x
-z1_11.c	gopt	-Z -3ddffttaa -E x
-z1_11.c	gopt	-Z -4dddfffffftttaaa -E x
-z1_11.c	gopt	-Z -5r -E x
-z1_11.c	gopt	-Z -5s -E x
 z1_11.c	gopt	-Z -Z -3ddffttaa -E x
 z1_11.c	gopt	-Z -Z -4dddfffffftttaaa -E x
 z1_11.c	gopt	-Z -Z -5r -E x
@@ -83,11 +63,6 @@ z1_115.c	gopt	-4dddfffffftttaaa -E x
 z1_115.c	gopt	-5b -E x
 z1_115.c	gopt	-5r -E x
 z1_115.c	gopt	-5s -E x
-z1_115.c	gopt	-Z -3ddffttaa -E x
-z1_115.c	gopt	-Z -4dddfffffftttaaa -E x
-z1_115.c	gopt	-Z -5b -E x
-z1_115.c	gopt	-Z -5r -E x
-z1_115.c	gopt	-Z -5s -E x
 z1_115.c	gopt	-Z -3ddffttaa -E x
 z1_115.c	gopt	-Z -4dddfffffftttaaa -E x
 z1_115.c	gopt	-Z -5b -E x
@@ -103,11 +78,6 @@ z1_121.c	gopt	-4dddfffffftttaaa -E x
 z1_121.c	gopt	-5b -E x
 z1_121.c	gopt	-5r -E x
 z1_121.c	gopt	-5s -E x
-z1_121.c	gopt	-Z -3ddffttaa -E x
-z1_121.c	gopt	-Z -4dddfffffftttaaa -E x
-z1_121.c	gopt	-Z -5b -E x
-z1_121.c	gopt	-Z -5r -E x
-z1_121.c	gopt	-Z -5s -E x
 z1_121.c	gopt	-Z -3ddffttaa -E x
 z1_121.c	gopt	-Z -4dddfffffftttaaa -E x
 z1_121.c	gopt	-Z -5b -E x

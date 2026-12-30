@@ -68,6 +68,27 @@ static void delay2();
 static int delay1();
 static void parmwalk();
 
+extern char *strcpy(), *strcat();
+
+/* the file base with the suffix; the pass cannot do without it */
+static FILE *
+openfile(base, suffix)
+	char *base, *suffix;
+{
+	char buf[256];
+	FILE *f;
+
+	if (strlen(base) > sizeof buf - 3)
+		cerror("file name too long");
+	strcat(strcpy(buf, base), suffix);
+	f = fopen(buf, "r");
+	if (f == 0) {
+		fprintf(stderr, "codgen: cannot open %s\n", buf);
+		exit(1);
+	}
+	return f;
+}
+
 /* the p2init: the number of the first argument that is no option, or 0 */
 int
 p2init(argc, argv)
@@ -76,9 +97,6 @@ p2init(argc, argv)
 {
 	register int i;
 	register char *cp;
-	char buf[256];
-	char *x;
-	extern char *strcpy(), *strcat();
 
 	for (i = 1; i < argc; i++) {
 		cp = argv[i];
@@ -102,23 +120,13 @@ p2init(argc, argv)
 					break;
 				case 'E':
 					setbuf(stdin, ibuf);
-					if (strlen(argv[++i]) > sizeof buf - 3)
-						cerror("file name too long");
-					x = strcpy(buf, argv[i]);
-					x = strcat(x, ".S");
-					stfile = fopen(x, "r");
-					if (!stfile)
-						printf("// error in opening symbol table file %s\n", argv[i - 1]);
+					i++;
+					stfile = openfile(argv[i], ".S");
 					setbuf(stfile, sbuf);
 					fread(&stg, 4, 1, stfile);
 					stpos = ftell(stfile);
-					x = strcpy(buf, argv[i]);
-					x = strcat(x, ".D");
-					dfile = fopen(x, "r");
-					if (!dfile)
-						printf("// error in opening data file %s\n", argv[i - 1]);
-					else
-						setbuf(dfile, dbuf);
+					dfile = openfile(argv[i], ".D");
+					setbuf(dfile, dbuf);
 					break;
 				case 'p':
 					pflag++;
@@ -380,12 +388,12 @@ p2compile(p)
 		if (p->in.left->in.op == TEMP) {
 			tag = p->in.left->tn.rval;
 			fixtemp(p->in.left);
-			if (p->in.left->in.op == REG)
+			if (p->in.left->in.op == REG && findtemp(tag) < 0)
 				tabclear(tag);
 		} else {
 			tag = p->in.left->in.left->tn.rval;
 			fixtemp(p->in.left->in.left);
-			if (p->in.left->in.left->in.op == REG)
+			if (p->in.left->in.left->in.op == REG && findtemp(tag) < 0)
 				tabclear(tag);
 		}
 		gswitch(p);
@@ -754,8 +762,7 @@ again:
 		p->in.op = REG;
 		p->tn.lval = 0;
 		p->tn.rval = p2->in.right->tn.rval;
-		p->in.type = p2->in.right->in.type;
-		tfree(p2->in.right);
+		tfree(p2->in.right);	/* the type stays that of the expression: u in x ? u : i, i int, is unsigned */
 		p2->in.op = FREE;
 		goto cleanup;
 	case ANDAND:

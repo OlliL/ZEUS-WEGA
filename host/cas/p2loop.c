@@ -48,7 +48,6 @@ p2tag(int tag)
 {
 	int x;
 	NODE *np;
-	int32_t l;
 
 	switch (tag) {
 	case 15:

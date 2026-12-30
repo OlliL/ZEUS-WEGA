@@ -109,7 +109,7 @@ Economy (what costs context is the output of the tools, not the thinking):
 
 ## 6 The compiler chain (CC)
 
-- **CC-11** The chain is `src/common/cmd/cc`, `cas`, `ld`, `sld`; its host copies are `host/cc`, `host/cas`, `host/ld`. A change of a source that has a host port (also ar, ranlib, yacc, ...) goes into the host copy in the same commit; the host build with gcc and
+- **CC-11** The chain is `src/common/cmd/cc`, `cas`, `ld`, `sld`; its host copies are `host/cc`, `host/cas`, `host/ld`; those of as, plzsys, plzcg are the submodule `host/PLZ` (a commit there on its branch `zeus33`, not pushed, and the new pointer here; owner 2026-12-30). A change of a source that has a host port (also ar, ranlib, yacc, ...) goes into the host copy in the same commit; the host build with gcc and
   clang (`make -B`, `make -B HOSTCC=clang`) without new warnings; then `host/tools/corpus.sh NAME`, which runs the native program against the recorded results and the host program against the native one.
 - **CC-12** The host programs against the native ones on the same cases (`compare/compiler`), the native ones against the recorded results, which show a fault both have; the native build (CHECK-11) before a release.
 - **CC-2** To see what a pass does: a temporary `printf("KDBG ...")` in a copy (codgen: rsuse in getreg and rsreturn, rbusy, a tree dump in order), never committed; popt with `-DTRACE` shows how it treats a function.
@@ -157,7 +157,7 @@ Economy (what costs context is the output of the tools, not the thinking):
   `area:lib|toolchain|kernel|cmd`, `prog:NAME`. Body: what the program does, what it should do, the evidence.
 - **ISS-2** What is learned later goes into the issue. A source, a corpus or a finding names it as "issue #N". A text on GitHub says only what stays true: the commit and the branch, never the state of the moment
   ("not pushed yet", "not merged"; owner 2026-12-28).
-- **ISS-3** Closed only when the source no longer has the fault, on both systems, in every program it names, its corpus shows it, and it is named in `CHANGELOG.md`: every issue closed with a release stands there, dead code too (then: nothing changes in use; owner 2026-12-28). Fixed for one system or some programs only: it stays open.
+- **ISS-3** Closed only when the source no longer has the fault, on both systems, in every program it names, its corpus shows it, and it is named in `CHANGELOG.md`: every issue closed with a release stands there, dead code too (then: nothing changes in use; owner 2026-12-28). Not there: what concerns only a tool of the host that is not part of the installed system (z8k-emu, the scripts of `host/`; owner 2026-12-29). Fixed for one system or some programs only: it stays open.
 - **ISS-10** An issue closed by a fix gets the label of its release, `version:3.3`; one left for ZEUS/WEGA 4.0 has `version:4.0` (owner 2026-12-28).
 - **ISS-5** What changes for a user: one short line in `CHANGELOG.md` under "New Features", "Changed Behaviour", "Fixed Bugs" (with its issue) or "Known Limitations".
 - **ISS-6** Its place: src/common, src/wega or src/zeus as its source ("(ZEUS only)", "(WEGA only)" in front for what an `#ifdef` makes); there cmd, lib, uts or etc; in the order of the alphabet. Issues as `#N`,

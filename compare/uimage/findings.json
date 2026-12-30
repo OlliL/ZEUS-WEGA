@@ -116,16 +116,6 @@
    "note": "",
    "symptoms": []
   },
-  "ungetw": {
-   "file": "ztoc.1.c",
-   "orig": "0x029e",
-   "size_orig": 32,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [],
-   "note": "",
-   "symptoms": []
-  },
   "putsym": {
    "file": "ztoc.1.c",
    "orig": "0x02be",
@@ -376,9 +366,6 @@
    },
    "ungetb": {
     "reached": "6/8"
-   },
-   "ungetw": {
-    "reached": "0/10"
    },
    "fatal": {
     "reached": "15/17"

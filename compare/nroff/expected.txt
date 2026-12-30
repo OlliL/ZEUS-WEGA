@@ -318,6 +318,16 @@ step 0 nroff: exit=0
  
 \ 63 lines more, as the 1 above over and over
 file 644 t.in as given
+== o-too-many
+step 0 nroff: exit=253
+ -- stderr
+ Too many page numbers
+file 644 t.in as given
+== o-unknown
+step 0 nroff: exit=1
+ -- stderr
+ Unknown option: -y
+file 644 t.in as given
 == options
 step 0 nroff: exit=0
  page 2 reg 0
@@ -1514,6 +1524,8 @@ step 16 nroff: exit=0
 \ 64 lines more, as the 1 above over and over
 \ 66 lines more, as the 66 above over and over
 step 17 nroff: exit=253
+ -- stderr
+ Too many page numbers
 step 18 nroff: exit=0
  0 0 x
  
@@ -1654,11 +1666,23 @@ step 28 nroff: exit=0
 \ 64 lines more, as the 1 above over and over
 \ 66 lines more, as the 66 above over and over
 step 29 nroff: exit=1
+ -- stderr
+ Unknown option: -a
 step 30 nroff: exit=1
+ -- stderr
+ Unknown option: -w
 step 31 nroff: exit=1
+ -- stderr
+ Unknown option: -f
 step 32 nroff: exit=1
+ -- stderr
+ Unknown option: -x
 step 33 nroff: exit=1
+ -- stderr
+ Unknown option: -b
 step 34 nroff: exit=1
+ -- stderr
+ Unknown option: -g
 step 35 nroff: exit=0
  0 0 x
  
@@ -1751,6 +1775,8 @@ step 45 nroff: exit=0
 \ 64 lines more, as the 1 above over and over
 \ 66 lines more, as the 66 above over and over
 step 46 nroff: exit=1
+ -- stderr
+ Unknown option: -y
 step 47 nroff: exit=0
  0 0 x
  
@@ -1801,6 +1827,8 @@ step 49 nroff: exit=0
 \ 64 lines more, as the 1 above over and over
 \ 66 lines more, as the 66 above over and over
 step 50 nroff: exit=1
+ -- stderr
+ Unknown option: -l
 step 51 nroff: exit=0
  0 0 x
  

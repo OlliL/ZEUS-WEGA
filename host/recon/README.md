@@ -11,7 +11,8 @@
 | `corpusref.py` | the corpora (through `host/tools/corpus.sh`): recorded results `compare/NAME/expected.txt`, record and check; the host program against the native one |
 | `corpusrun.py` | one run of a case (head comment: the case format, the fields of `corpus.py`) |
 | `casefile.py` | the cases of a `tests.txt` |
-| `corpusc.py`, `dospre.py`, `dumppre.py` | inputs of the corpora: the compiler passes, the dos programs, dump and its relatives |
+| `dospre.py`, `dumppre.py` | inputs of the corpora: the dos programs, dump and its relatives |
+| `corpusc.py` | runs a program of the root for the generators of `compare/objects` |
 | `findings.py PROG` | `FINDINGS.md` from `findings.json` |
 | `progcfg.py` | loads the settings of a program |
 | `basecmp.py rank/diff/merge` | every function against the function of the same name in System III, V7, BSD, Plexus, System V (increment 171) |

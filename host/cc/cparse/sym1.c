@@ -46,7 +46,7 @@ int oalloc(struct symtab *p, OFFSZ *poff)
 	al = talign( p->stype, p->sizoff );
 	noff = off = *poff;
 	tsz = tsize( p->stype, p->dimoff, p->sizoff );
-	if( (p->sclass == PARAM || p->sclass == REGISTER) && p->sfldc == 2 &&
+	if( (p->sclass == PARAM || p->sclass == REGISTER) && p->sparpos == 2 &&
 			(p->stype==CHAR||p->stype==UCHAR||p->stype==SHORT||p->stype==USHORT) ){
 	both:
 		upoff( (long)SZINT, ALINT, &noff );
@@ -54,7 +54,7 @@ int oalloc(struct symtab *p, OFFSZ *poff)
 		}
 	else if( (p->sclass == AUTO || p->sclass == PARAM || (regflag && p->sclass == REGISTER)) &&
 			(p->stype==CHAR||p->stype==UCHAR||p->stype==SHORT||p->stype==USHORT) ) goto both;
-	else if( p->sclass != REGISTER || p->sfldc == 2 || p->sfldc == 1 ) off = upoff( tsz, al, &noff );
+	else if( p->sclass != REGISTER || p->sparpos == 2 || p->sparpos == 1 ) off = upoff( tsz, al, &noff );
 	else off = 0;
 
 	if( p->sclass != REGISTER ){ /* in case we are allocating stack space for register arguments */
@@ -72,7 +72,7 @@ struct shdr shdr;
 long shdrpos;
 struct symtab *refsym[551];	/* the referenced symbols of a function */
 struct ref reftab[551];	/* the references of a function */
-int taglist[500];	/* the member lists */
+int taglist[NTAGLIST];	/* the member lists */
 int commflag;	/* the declaration is a common (nidcl, commdec) */
 struct symtab *hashtab[HASHSZ];	/* the hash chains */
 char ntabmem[NTABPRE + NTABSZ];	/* the names (ntab, mfile1) */
@@ -506,7 +506,7 @@ struct symtab *lookup(char *name, int s, int mk, int cls)
 		if( cls == 2 && (q->sclass == STNAME || q->sclass == UNAME || q->sclass == ENAME) ) continue;	/* a member */
 		if( (q->sflags & (SMOS|SHIDDEN)) != s ) continue;
 		if( strcmp( t, u ) ) continue;
-		if( mk && blevel && !q->slevel && q->sclass != PARAM ) refid( q );
+		if( (mk || cls == 2) && blevel && !q->slevel && q->sclass != PARAM ) refid( q );
 		return( q );
 		}
 	if( !mk ) return( 0 );
@@ -520,7 +520,7 @@ struct symtab *lookup(char *name, int s, int mk, int cls)
 	q->stype = UNDEF;
 	q->sclass = SNULL;
 	q->slevel = blevel;
-	q->sfld8 = q->sfldb = q->sfldc = 0;
+	q->sblkno = q->sregno = q->sparpos = 0;
 	q->offset = 0;
 	q->dimoff = q->sizoff = q->symno = 0;
 	if( blevel ){
@@ -743,8 +743,8 @@ void putsym(struct symtab *p)
 		int s_name;
 		TWORD s_type;
 		char s_class;
-		char s_b;
-		int s_8;
+		char s_regno;
+		int s_blkno;
 		long s_offset;
 		long s_size;
 		unsigned s_no:12, s_f0:1, s_f1:1, s_f2:1, s_f3:1;	/* s_no in bits 4..15, s_f0 in bit 3 */
@@ -760,9 +760,9 @@ void putsym(struct symtab *p)
 	x.s_type = p->stype;
 	x.s_class = p->sclass;
 	x.s_offset = p->offset;
-	x.s_b = p->sfldb;
+	x.s_regno = p->sregno;
 	x.s_size = dimtab[p->sizoff];
-	x.s_8 = p->sfld8;
+	x.s_blkno = p->sblkno;
 	x.s_no = p->symno;
 	x.s_f0 = 0;
 	x.s_f1 = 0;
@@ -779,18 +779,17 @@ void putsym(struct symtab *p)
 		if( (i = dimtab[p->sizoff+1]) >= 0 ){
 		x.s_tag = ntaglist;
 		while( dimtab[i] ){
-			if( ntaglist >= 499 ) cerror( "too many structure members" );
+			if( ntaglist >= NTAGLIST-1 ) cerror( "too many structure members" );
 			taglist[ntaglist++] = ((struct symtab *) dimtab[i++])->symno;
 			}
 		taglist[ntaglist++] = dimtab[i];
 		}
 		}
-	else x.s_tag = 0;
 	put16( sfile, x.s_name );
 	put16( sfile, x.s_type );
 	putc( x.s_class, sfile );
-	putc( x.s_b, sfile );
-	put16( sfile, x.s_8 );
+	putc( x.s_regno, sfile );
+	put16( sfile, x.s_blkno );
 	put32( sfile, x.s_offset );
 	put32( sfile, x.s_size );
 	put16( sfile, (x.s_no << 4) | (x.s_f0 << 3) | (x.s_f1 << 2) | (x.s_f2 << 1) | x.s_f3 );

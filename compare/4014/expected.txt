@@ -472,3 +472,93 @@ step 2 sh: exit=0
  0000120   d 035       `   `   !   ^ 037 033   ; 037  \0
  0000133
 file 644 t.in as given
+== terminal (zeus)
+host 0: exit=0
+step 1 4014: exit=0
+~\x1b\x0c\x1b;\x1d7l\x7f!^\x1d^\x1fline\x1do\x7f#D\x1f1\x1d`t!^\x1fline\x1dct#D\x1f2\x1ddh!^\x1fline\x1dgh#D\x1f3\x1d6h|!^\x1fline\x1dk|#D\x1f4\x1dlp!^\x1fline\x1dop#D\x1f5\x1d`e!^\x1fline\x1dce#D\x1f6\x1d5dy!^\x1fline\x1dgy#D\x1f7\x1dhm!^\x1fline\x1dkm#D\x1f8\x1dla!^\x1fline\x1doa#D\x1f9\x1d4`v!^\x1fline\x1dcv#D\x1f10\x1ddj!^\x1fline\x1dgj#D\x1f11\x1d3h~!^\x1fline\x1dk~#D\x1f12\x1dlr!^\x1fline\x1dor#D\x1f13\x1d`g!^\x1fline\x1dcg#D\x1f14\x1d2d{!^\x1fline\x1dg{#D\x1f15\x1dho!^\x1fline\x1dko#D\x1f16\x1dlc!^\x1fline\x1doc#D\x1f17\x1d1`x!^\x1fline\x1dcx#D\x1f18\x1ddl!^\x1fline\x1dgl#D\x1f19\x1dh`!^\x1fline\x1dk`#D\x1f20\x1d0lt!^\x1fline\x1dot#D\x1f21\x1d`i!^\x1fline\x1dci#D\x1f22\x1d/d}!^\x1fline\x1dg}#D\x1f23\x1dhq!^\x1fline\x1dkq#D\x1f24\x1dle!^\x1fline\x1doe#D\x1f25\x1d.`z!^\x1fline\x1dcz#D\x1f26\x1ddn!^\x1fline\x1dgn#D\x1f27\x1dhb!^\x1fline\x1dkb#D\x1f28\x1d-lv!^\x1fline\x1dov#D\x1f29\x1d`k!^\x1fline\x1dck#D\x1f30\x1d,d\x7f!^\x1fline\x1dg\x7f#D\x1f31\x1dhs!^\x1fline\x1dks#D\x1f32\x1dlg!^\x1fline\x1dog#D\x1f33\x1d+`|!^\x1fline\x1dc|#D\x1f34\x1ddp!^\x1fline\x1dgp#D\x1f35\x1dhd!^\x1fline\x1dkd#D\x1f36\x1d*lx!^\x1fline\x1dox#D\x1f37\x1d`m!^\x1fline\x1dcm#D\x1f38\x1dda!^\x1fline\x1dga#D\x1f39\x1d)hu!^\x1fline\x1dku#D\x1f40\x1dli!^\x1fline\x1doi#D\x1f41\x1d(`~!^\x1fline\x1dc~#D\x1f42\x1ddr!^\x1fline\x1dgr#D\x1f43\x1dhf!^\x1fline\x1dkf#D\x1f44\x1d'lz!^\x1fline\x1doz#D\x1f45\x1d`o!^\x1fline\x1dco#D\x1f46\x1ddc!^\x1fline\x1dgc#D\x1f47\x1d&hw!^\x1fline\x1dkw#D\x1f48\x1dlk!^\x1fline\x1dok#D\x1f49\x1d``!^\x1fline\x1dc`#D\x1f50\x1d%dt!^\x1fline\x1dgt#D\x1f51\x1dhh!^\x1fline\x1dkh#D\x1f52\x1d$l|!^\x1fline\x1do|#D\x1f53\x1d`q!^\x1fline\x1dcq#D\x1f54\x1dde!^\x1fline\x1dge#D\x1f55\x1d#hy!^\x1fline\x1dky#D\x1f56\x1dlm!^\x1fline\x1dom#D\x1f57\x1d`b!^\x1fline\x1dcb#D\x1f58\x1d"dv!^\x1fline\x1dgv#D\x1f59\x1dhj!^\x1fline\x1dkj#D\x1f60\x1d!l~!^\x1fline\x1do~#D\x1f61\x1d`s!^\x1fline\x1dcs#D\x1f62\x1ddg!^\x1fline\x1dgg#D\x1f63\x1d h{!^\x1fline\x1dk{#D\x1f64\x1dlo!^\x1fline\x1doo#D\x1f65\x1d`d!^\x1fline\x1dcd#D\x1f66\x1d``!^\x1f!echo from the shell\x0d
+~from the shell\x0d
+~!\x0d
+~\x0d
+~\x1b\x0c\x1b;\x1d7l\x7f!^\x1d^\x1fline\x1do\x7f#D\x1f67\x1d`t!^\x1fline\x1dct#D\x1f68\x1ddh!^\x1fline\x1dgh#D\x1f69\x1d6h|!^\x1fline\x1dk|#D\x1f70\x1dlp!^\x1fline\x1dop#D\x1f71\x1d`e!^\x1fline\x1dce#D\x1f72\x1d5dy!^\x1fline\x1dgy#D\x1f73\x1dhm!^\x1fline\x1dkm#D\x1f74\x1d ``!^\x1f\x0d
+~\x1b;\x1f
+\ no newline
+file 644 t.in
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+ line 41
+ line 42
+ line 43
+ line 44
+ line 45
+ line 46
+ line 47
+ line 48
+ line 49
+ line 50
+ line 51
+ line 52
+ line 53
+ line 54
+ line 55
+ line 56
+ line 57
+ line 58
+ line 59
+ line 60
+ line 61
+ line 62
+ line 63
+ line 64
+ line 65
+ line 66
+ line 67
+ line 68
+ line 69
+ line 70
+ line 71
+ line 72
+ line 73
+ line 74
+== terminal-no-erase (zeus)
+step 0 4014: exit=0
+~\x1b\x05\x1d!``!@\x1fone\x1d dt^\x1ftwo\x1d``^\x1f\x1b;\x1f
+\ no newline
+file 644 t.in as given

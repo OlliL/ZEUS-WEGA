@@ -1,18 +1,18 @@
 == bad-line
-step 0 acctdisk: exit=undefined
+step 0 acctdisk: exit=0
 ~\x00\x01adm\{\x00\x00*20}\x01\x00\x00\x00\x05not\{\x00\x00*20}\x01\x00\x00\x00\x00a\{\x00\x00*21}\x01\x00\x00\x00\x00number\{\x00\x00*18}\x00\x01\x00\x00
 \ no newline
 file 644 in as given
 == empty
-step 0 acctdisk: exit=undefined
+step 0 acctdisk: exit=0
 file 644 in as given
 == long-name
-step 0 acctdisk: exit=undefined
+step 0 acctdisk: exit=0
 ~\x00\x05averylon\{\x00\x00*17}\x00\x01\x00\x00\x00\x01averylon\{\x00\x00*17}\x00\x01\x00\x00
 \ no newline
 file 644 in as given
 == records
-step 0 acctdisk: exit=undefined
+step 0 acctdisk: exit=0
 ~\x00\x00root\{\x00\x00*19}\x00\x01\x00\x00\x00x2\{\x00\x00*21}\x01\x00\x00\x00\x00bin\{\x00\x00*20}\x01\x00\x00\x0dH.5\{\x00\x00*20}\x00\x01\x00\x00\x00doliver\{\x00\x00*18}\x00\x01\x00\x00\x00\x07oliver\{\x00\x00*18}\x00\x01\x00\x00
 \ no newline
 file 644 in as given

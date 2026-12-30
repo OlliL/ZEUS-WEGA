@@ -213,13 +213,6 @@ ungetb()
 	inpos--;
 }
 
-ungetw()
-{
-	if (inpos == 0 || inpos == 1)
-		fatal("internal error - UW on empty buffer");
-	inpos -= 2;
-}
-
 putsym(len, name, type, val, segno)
 char *name;
 char type;

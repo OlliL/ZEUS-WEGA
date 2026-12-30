@@ -241,6 +241,68 @@ file 644 .contents
  000030  0000 6100 0000 0000 0000 0000 0000 0000  ..a.............
  000040  0000                                     ..
 file 644 in as given
+== modify-owner
+host 0: exit=0
+step 1 upkeep: exit=0
+step 2 upkeep: exit=0
+ 
+ enter file name:  add, change, delete or correct ?  name a
+ Directory:	mode:  644	uid:   0	gid:   0
+ .contents:	mode:  644	uid:   0	gid:   0
+ enter field(mode, uid, gid or done):  enter uid:  Please re-enter
+ name a
+ Directory:	mode:  644	uid:   0	gid:   0
+ .contents:	mode:  644	uid:   0	gid:   0
+ enter field(mode, uid, gid or done):  enter uid:  -5: illegal uid
+ name a
+ Directory:	mode:  644	uid:   0	gid:   0
+ .contents:	mode:  644	uid:   0	gid:   0
+ enter field(mode, uid, gid or done):  enter uid:  name a
+ Directory:	mode:  644	uid:   7	gid:   0
+ .contents:	mode:  644	uid:   7	gid:   0
+ enter field(mode, uid, gid or done):  enter gid:  Please re-enter
+ name a
+ Directory:	mode:  644	uid:   7	gid:   0
+ .contents:	mode:  644	uid:   7	gid:   0
+ enter field(mode, uid, gid or done):  enter gid:  -5: illegal gid
+ name a
+ Directory:	mode:  644	uid:   7	gid:   0
+ .contents:	mode:  644	uid:   7	gid:   0
+ enter field(mode, uid, gid or done):  enter gid:  name a
+ Directory:	mode:  644	uid:   7	gid:   8
+ .contents:	mode:  644	uid:   7	gid:   8
+ enter field(mode, uid, gid or done):  enter mode:  Please re-enter
+ name a
+ Directory:	mode:  644	uid:   7	gid:   8
+ .contents:	mode:  644	uid:   7	gid:   8
+ enter field(mode, uid, gid or done):  
+ enter file name:  add, change, delete or correct ?  Please enter the first two characters 
+ add, change, delete or correct ?  nosuch does not exist in the .contents file
+ 
+ enter file name:  add, change, delete or correct ?  Exit
+step 3 upkeep: exit=0
+ 
+ name .contents
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name a
+ 	mode:  644	uid:   7	gid:   8
+ 
+ name b
+ 	mode:  644	uid:   0	gid:   0
+ 
+ name in
+ 	mode:  644	uid:   0	gid:   0
+file 644 .contents
+ 000000  01a4 0000 0000 696e 0000 0000 0000 0000  ......in........
+ 000010  0000 0000 0000 01a4 0000 0000 2e63 6f6e  .............con
+ 000020  7465 6e74 7300 0000 0000 0000 01a4 0007  tents...........
+ 000030  0008 6100 0000 0000 0000 0000 0000 0000  ..a.............
+ 000040  0000 01a4 0000 0000 6200 0000 0000 0000  ........b.......
+ 000050  0000 0000 0000 0000                      ........
+file 644 a empty
+file 644 b empty
+file 644 in as given
 == modify-relative
 host 0: exit=0
 step 1 upkeep: exit=0
@@ -331,6 +393,39 @@ file 644 d/.contents
  000010  0000 0000 0000                           ......
 file 644 d/new1 empty
 file 644 d/new2 empty
+== slow-owner
+host 0: exit=0
+step 1 upkeep: exit=0
+step 2 chown: exit=0
+step 3 chgrp: exit=0
+host 4: exit=0
+step 5 upkeep: exit=0
+ a:	mode is: 0600,  should be: 0644
+ Update directory (yes or no) ?  a:	uid  is:    7,  should be:    0
+ Update directory (yes or no) ?  a:	gid  is:    8,  should be:    0
+ Update directory (yes or no) ?  a:	[updated]
+ 
+ x:	should not be in directory
+ Update directory (yes or no) ?  x:	[removed]
+ 
+step 6 chown: exit=0
+step 7 chgrp: exit=0
+host 8: exit=0
+step 9 upkeep: exit=0
+ a:	uid  is:    7,  should be:    0
+ a:	gid  is:    8,  should be:    0
+ a:	[updated]
+ 
+ x:	should not be in directory
+ x:	[removed]
+ 
+d 755 d
+file 644 in as given
+file 644 d/.contents
+ 000000  01a4 0000 0000 2e63 6f6e 7465 6e74 7300  .......contents.
+ 000010  0000 0000 0000 01a4 0000 0000 6100 0000  ............a...
+ 000020  0000 0000 0000 0000 0000 0000            ............
+file 644 d/a empty
 == two-dirs
 host 0: exit=0
 step 1 upkeep: exit=1

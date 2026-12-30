@@ -211,6 +211,8 @@ char **argv;
 
   if (chmod(tty, 0622) == -1)		/* un-write protect */
     printf ("\nputfile: unable to un-write protect the terminal\n");
+
+  exit(0);
 }
 
 time_out()

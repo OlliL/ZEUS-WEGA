@@ -51,3 +51,22 @@ stdin: w
 # src main: no record
 -- case
 step: acctcon1 -t
+
+== v6-record
+# src fixup: a record that is not valid: the message, exit status 1
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('747479310000000001726f6f74000000187392007474793100000000726f6f740000000018739264747479310000000000000000000000001873a588'))"
+step: acctcon1 -t
+stdin: w
+expect: output contains 'bad wtmp'
+step: acctcon1 -p
+stdin: w
+expect: output contains 'bad wtmp'
+
+== many-systems
+# src bootshut: the names of the reboot records are counted; there is room for 10 (issue #880)
+-- case
+host: python3 -c "open('w','wb').write(b''.join(b'~'+bytes(7)+(b'sys%d'%i).ljust(8,b'\0')+(410227200+i).to_bytes(4,'big') for i in list(range(1,14))+[1,2,13]))"
+step: acctcon1 -t -o o
+stdin: w
+expect: file o contains sys10

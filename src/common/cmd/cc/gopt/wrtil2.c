@@ -10,8 +10,12 @@ static char sccsid[] = "@[$]wrtil2.c\t1.7  03/04/83 16:06:00 Copr. 1981 Zilog In
 
 static NODE *pend = 0;
 static int flab = 9000;
-static int place[1001];	/* the offset in the frame of each temporary; -1: none yet */
+static int place[MAXTEMP + 1];	/* the offset in the frame of each temporary; -1: none yet */
 static int tmpoff = 0;
+static int tmplive[NTMPTAB];	/* the temporaries in use (counttemp) */
+static int nlive, ndone;
+static void wrregvar();
+static int unscmp();
 
 static int treeeq();
 static void wrtree();
@@ -55,20 +59,18 @@ void
 writeil()
 {
 	struct quad *q;
-	NODE *p, *u, *v;
+	NODE *p, *v;
 	int i;
 	long pos = 0;
-	struct sym *regsym[12];
 
 	if (qflag > 1) {
 		printf("// writeil : quads to be converted to trees - \n");
 		prquads();
 		prtcounts();
 	}
-	for (i = 0; i <= 11; i++)
-		regsym[i] = 0;
 	tmpoff = 0;
-	for (i = 0; i <= 1000; i++)
+	nlive = 0;
+	for (i = 0; i <= MAXTEMP; i++)
 		place[i] = -1;
 	for (q = qhead; q; q = q->next) {
 		lineno = q->pos.line;
@@ -81,9 +83,6 @@ writeil()
 			tfree(curproc);
 			continue;
 		case QEND:
-			for (i = 1; i <= 11; i++)
-				if (regsym[i] && ((SFISGLOBAL(regsym[i]->sflags)) || regsym[i]->sclass == STATIC))
-					printf("S%d\t\n", SFSYMNO(regsym[i]->sflags));
 			printf("}\n");
 			fseek(stdout, pos, 0);
 			printf("%04d", tmpoff);
@@ -104,7 +103,7 @@ writeil()
 				deledge(&q->b.w4, edges[i].blk);
 			}
 			for (i = q->a.w4; i >= 0; i = edges[i].next)
-				if (*(int *)((char *)blks[edges[i].blk] + 0x16) < 0)
+				if (blks[edges[i].blk]->b.w4 < 0)
 					printf("%d\t", edges[i].blk);
 			printf("\n");
 			continue;
@@ -133,7 +132,7 @@ writeil()
 				else {
 					if (q->a.b2 == OABTEMP) {
 						q->a.b2 = OATEMP;
-						q->a.w4 = betatbl[q->a.w4].v.s.x4;
+						q->a.w4 = betatbl[q->a.w4].tempno;
 					}
 					if (pend) {
 						p = talloc();
@@ -170,58 +169,52 @@ writeil()
 				}
 			}
 			continue;
-		case QSAVE:
-			if (regsym[q->a.w4] == 0)
-				continue;
-			printf("S%d\t\n", SFSYMNO(regsym[q->a.w4]->sflags));
-			regsym[q->a.w4] = 0;
-			continue;
 		case QREGISTER:
-			if (q->a.w4 > 7)
-				q->a.w4 -= 7;
-			if (q->b.b2 == OANAME) {
-				printf("R%d\t%d\t\n", q->a.w4, SFSYMNO(symtab[q->b.w4].sflags));
-				regsym[q->a.w4] = symtab + q->b.w4;
-			} else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].v.s.x6 < 0) {
-				if (qflag > 2)
-					printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
-				printf("R%d\t%d\t%d\t\n", q->a.w4, -tmpoff, q->b.w0);
-				betatbl[q->b.w4].v.s.x6 = tmpoff;
-				tmpoff += tmpsize(q->b.w0);
-			} else if (q->b.b2 == OASTEMP)
-				printf("R%d\t%d\t%d\t\n", q->a.w4, -betatbl[q->b.w4].v.s.x6, q->b.w0);
-			else {
-				q->b.b2 = OATEMP;
-				q->b.w4 = betatbl[q->b.w4].v.s.x4;
-				u = mkleaf(&q->b);
-				*(ctpos + q->b.w4) += 1;
-				printf("R%d\t%d\t%d\t\n", q->a.w4, -u->tn.temp, q->b.w0);
-			}
+			/* codgen counts the floating registers from 1 again */
+			printf("R%d\t", q->a.w4 > 7 ? q->a.w4 - 7 : q->a.w4);
+			wrregvar(&q->b);
+			if (q->b.b2 != OANAME)
+				printf("%d\t", q->b.w0);
+			printf("\n");
 			continue;
+		case QSAVE:
 		case QRESTORE:
-			if (q->b.b2 == OANAME)
-				printf("T%d\t\n", SFSYMNO(symtab[q->b.w4].sflags));
-			else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].v.s.x6 < 0) {
-				if (qflag > 2)
-					printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
-				printf("T%d\t\n", -tmpoff);
-				betatbl[q->b.w4].v.s.x6 = tmpoff;
-				tmpoff += tmpsize(q->b.w0);
-			} else if (q->b.b2 == OASTEMP)
-				printf("T%d\t\n", -betatbl[q->b.w4].v.s.x6);
-			else {
-				q->b.b2 = OATEMP;
-				q->b.w4 = betatbl[q->b.w4].v.s.x4;
-				u = mkleaf(&q->b);
-				*(ctpos + q->b.w4) += 1;
-				printf("T%d\t\n", -u->tn.temp);
-			}
+		case QFREE:
+			if (q->op == QFREE)	/* the trees not written yet read the register */
+				freetemps();
+			putchar(q->op == QSAVE ? 'S' : q->op == QRESTORE ? 'T' : 'F');
+			wrregvar(&q->b);
+			printf("\n");
 			continue;
 		default:
 			mktree(q);
 			continue;
 		}
 	}
+}
+
+/* a comparison with an operand of the type t goes without the sign */
+static int
+unscmp(t)
+	unsigned t;
+{
+	return (t >= UCHAR && t <= ULONG) || ISPTR(t);
+}
+
+/* the name of a register variable: the number of its symbol, or its place in the frame, negative */
+static void
+wrregvar(p)
+	struct qa *p;
+{
+	if (p->b2 == OANAME) {
+		printf("%d\t", SFSYMNO(symtab[p->w4].sflags));
+		return;
+	}
+	if (betatbl[p->w4].offset < 0) {
+		betatbl[p->w4].offset = tmpoff;
+		tmpoff += tmpsize(p->w0);
+	}
+	printf("%d\t", -betatbl[p->w4].offset);
 }
 
 /* a quad is added to the tree (names guessed, written from /lib/gopt) */
@@ -241,44 +234,44 @@ mktree(q)
 	p->in.rall = 0;
 	p->in.op = qdop[q->op];
 	fl = 0;
-	if (p->in.op == 0x7e) {
+	if (p->in.op == LDPLACE) {
 		p->in.op = UNARY MUL;
 		if (q->c.b2 == OABTEMP && q->a.b2 == OABTEMP)
-			fl = (betatbl[q->a.w4].f.w >> 10) & 1;
+			fl = betatbl[q->a.w4].ptrcopy;
 		if (q->a.b2 == OASTEMP)		/* holds a value, as a variable: *(x ? p : q) = v */
 			fl = 1;
 	}
 	if (q->op == QCOPY && q->a.b2 == OANAME && q->c.b2 == OABTEMP && ISPTR(q->a.w0))
-		betatbl[q->c.w4].f.w |= 1 << 10;
+		betatbl[q->c.w4].ptrcopy = 1;
 	if (q->op == QCALL) {
 		q->c = q->b;
 		q->b.b2 = OANONE;
 	}
 	if (q->a.b2 == OABTEMP) {
 		q->a.b2 = OATEMP;
-		q->a.w4 = betatbl[q->a.w4].v.s.x4;
-	} else if (q->a.b2 == OASTEMP && betatbl[q->a.w4].v.s.x6 < 0) {
+		q->a.w4 = betatbl[q->a.w4].tempno;
+	} else if (q->a.b2 == OASTEMP && betatbl[q->a.w4].offset < 0) {
 		if (qflag > 2)
 			printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
-		betatbl[q->a.w4].v.s.x6 = tmpoff;
+		betatbl[q->a.w4].offset = tmpoff;
 		tmpoff += tmpsize(q->a.w0);
 	}
 	if (q->b.b2 == OABTEMP) {
 		q->b.b2 = OATEMP;
-		q->b.w4 = betatbl[q->b.w4].v.s.x4;
-	} else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].v.s.x6 < 0) {
+		q->b.w4 = betatbl[q->b.w4].tempno;
+	} else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].offset < 0) {
 		if (qflag > 2)
 			printf("// assigning S%d to offset %d\n", q->b.w4, tmpoff);
-		betatbl[q->b.w4].v.s.x6 = tmpoff;
+		betatbl[q->b.w4].offset = tmpoff;
 		tmpoff += tmpsize(q->b.w0);
 	}
 	if (q->c.b2 == OABTEMP) {
 		q->c.b2 = OATEMP;
-		q->c.w4 = betatbl[q->c.w4].v.s.x4;
-	} else if (q->c.b2 == OASTEMP && betatbl[q->c.w4].v.s.x6 < 0) {
+		q->c.w4 = betatbl[q->c.w4].tempno;
+	} else if (q->c.b2 == OASTEMP && betatbl[q->c.w4].offset < 0) {
 		if (qflag > 2)
 			printf("// assigning S%d to offset %d\n", q->c.w4, tmpoff);
-		betatbl[q->c.w4].v.s.x6 = tmpoff;
+		betatbl[q->c.w4].offset = tmpoff;
 		tmpoff += tmpsize(q->c.w0);
 	}
 	if (p->in.op != DESC) {
@@ -311,32 +304,32 @@ mktree(q)
 			p->in.op = FNE;
 		break;
 	case LT:
-		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
-			p->in.op = 0x57;
+		if (unscmp(q->a.w0) || unscmp(q->b.w0))
+			p->in.op = ULT;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FLT;
 		break;
 	case LE:
-		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
-			p->in.op = 0x56;
+		if (unscmp(q->a.w0) || unscmp(q->b.w0))
+			p->in.op = ULE;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FLE;
 		break;
 	case GT:
-		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
-			p->in.op = 0x59;
+		if (unscmp(q->a.w0) || unscmp(q->b.w0))
+			p->in.op = UGT;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FGT;
 		break;
 	case GE:
-		if ((q->a.w0 <= ULONG && q->a.w0 >= UCHAR) || ISPTR(q->a.w0) || ISPTR(q->b.w0))
-			p->in.op = 0x58;
+		if (unscmp(q->a.w0) || unscmp(q->b.w0))
+			p->in.op = UGE;
 		else if (BTYPE(q->a.w0) == FLOAT || BTYPE(q->a.w0) == DOUBLE)
 			p->in.op = FGE;
 		break;
 	case MINUS:
 		if (q->a.b2 == OAICON && q->a.w4 == 0) {
-			p->in.op = 0xa;
+			p->in.op = UNARY MINUS;
 			p->in.left->in.op = FREE;
 			p->in.left = p->in.right;
 		}
@@ -433,7 +426,7 @@ addrof(p)
 {
 	NODE *q;
 
-	if (p->in.left->in.op == NAME && (p->in.left->in.type & 0x30) != 0x10) {
+	if (p->in.left->in.op == NAME && !ISPTR(p->in.left->in.type)) {
 		q = talloc();
 		q->in.rall = 0;
 		q->in.op = UNARY AND;
@@ -539,7 +532,7 @@ mkleaf(a)
 		q->tn.lval = --ctneg[a->w4];
 		if (tlfind(a))
 			q->tn.lval = -q->tn.lval;
-		q->tn.temp = betatbl[a->w4].v.s.x6;
+		q->tn.temp = betatbl[a->w4].offset;
 		break;
 	case OATEMP:
 		for (r = node; r <= &node[TREESZ - 1]; ++r) {
@@ -628,6 +621,27 @@ freetemps()
 			p->in.op = FREE;
 }
 
+/* the temporary at the place key of the frame is written, last: with no more uses. codgen keeps the ones in use in a table of NTMPTAB entries, a finished one up to the
+   end of the line, and has no way back when it is full; this pass has one: cc goes on without it */
+static void
+counttemp(key, last)
+	int key, last;
+{
+	register int i;
+
+	for (i = 0; i < nlive && tmplive[i] != key; i++)
+		;
+	if (i == nlive) {
+		if (nlive + ndone >= NTMPTAB - 1)
+			cerror("too many temporaries in use");
+		tmplive[nlive++] = key;
+	}
+	if (last) {
+		tmplive[i] = tmplive[--nlive];
+		ndone++;
+	}
+}
+
 /* the line and the tree */
 void
 wrline(p)
@@ -636,6 +650,7 @@ wrline(p)
 	if (p->in.op != FREE) {
 		putchar('.');
 		printf("%d\t%s\n", lineno, ftitle);
+		ndone = 0;
 		wrtree(p);
 	}
 }
@@ -667,8 +682,10 @@ wrtree(p)
 		else
 			printf("%d\t", p->tn.rval);
 	}
-	if (p->in.op == TEMP)
+	if (p->in.op == TEMP) {
 		printf("%d\t", p->tn.temp);
+		counttemp(p->tn.temp, p->tn.lval == 0);
+	}
 	printf("%0.2o\t", p->in.type);
 	switch (p->in.op) {
 	case STCALL:
@@ -731,7 +748,7 @@ asgfold(pp)
 			op = MUL;
 		}
 	}
-	if (op == 6 || op == 8 || op == 0xb || op == 0x3c) {
+	if (op == PLUS || op == MINUS || op == MUL || op == DIV) {
 		rl = p->in.right->in.left;
 		if (treeeq(l, rl)) {
 			for (a = l, b = rl; a->in.op == UNARY MUL && b->in.op == UNARY MUL; a = a->in.left, b = b->in.left)
@@ -755,7 +772,7 @@ prtcounts()
 	int i;
 
 	printf("// TEMP COUNTS: temp number, temp count, stmp count\n\n");
-	for (i = 0; i < 1000; i++)
+	for (i = 0; i <= MAXTEMP; i++)
 		if (ctpos[i] || ctneg[i])
 			printf("// (%d)\t%d\t%d\n", i, ctpos[i], ctneg[i]);
 }

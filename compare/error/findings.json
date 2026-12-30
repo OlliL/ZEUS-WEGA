@@ -467,14 +467,6 @@
     "0x09b8"
    ]
   },
-  "qpersperdexplode": {
-   "file": "errorsubr.c",
-   "orig": "0x1ae2",
-   "size_orig": 170,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
   "printerrors": {
    "file": "errorsubr.c",
    "orig": "0x1b8c",
@@ -707,9 +699,6 @@
    },
    "next_lastchar": {
     "reached": "14/15"
-   },
-   "qpersperdexplode": {
-    "reached": "0/58"
    },
    "wordvbuild": {
     "reached": "85/87"

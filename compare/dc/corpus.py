@@ -3,8 +3,7 @@ compare/dc/tests.txt (host/recon/casefile.py: the format; the default file is t.
 the diagnostics) and what the source has besides (Y, Q, K, !< !> !=, the registers of 0241 and above, the limits of the
 stack, the nesting and the symbol table, the syntax of numbers, the line continuation). Every case has an expectation on
 the original, written from the man page or the source, not taken from a run.
-Not in the corpus: an interrupt (SIGINT: onintr restarts the command loop; the emulator does not run guest signal handlers),
-"out of space" (it needs the whole data space and ends in abort()), Y on an empty stack (it dumps whatever lies at the
+Not in the corpus: "out of space" (it needs the whole data space and ends in abort()), Y on an empty stack (it dumps whatever lies at the
 address 0 of the data: different in every binary)."""
 import os
 import re

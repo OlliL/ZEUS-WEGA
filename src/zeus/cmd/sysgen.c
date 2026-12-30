@@ -123,6 +123,7 @@ usage:
 		exit(1);
 	}
 	configure();
+	exit(0);
 }
 
 /* the next line of the input */

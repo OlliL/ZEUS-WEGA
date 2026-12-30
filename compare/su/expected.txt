@@ -104,6 +104,32 @@ step 1 su: exit=0
 --- the tree (layer) ---
 file 644 /usr/adm/sulog
  SU 1/5 2:40 + tty?? zeus-bin
+== root-own-environment (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 su: exit=0
+ AAA=1
+ HOME=/
+ PATH=/bin:/etc:/usr/bin
+ TZ=EST5EDT
+--- the tree (layer) ---
+file 644 /etc/passwd
+ zero::0:0::/:
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 + tty?? zero-zero
+== root-own-environment (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 su: exit=0
+ AAA=1
+ HOME=/
+ PATH=/bin:/etc:/usr/bin
+ TZ=PST8PDT
+--- the tree (layer) ---
+file 644 /etc/passwd
+ zero::0:0::/:
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 + tty?? zero-zero
 == unknown
 host 0: exit=0
 step 1 su: exit=1

@@ -159,7 +159,6 @@ static char *subst(char *p, struct symtab *sp);
 static char *trmdir(char *s);
 static char *copy(char *s);
 static char *strdex(char *s, int c);
-int yywrap(void);
 int yylex(void);
 int yyparse(void);
 
@@ -1021,9 +1020,6 @@ strdex(char *s, int c) {
 	while (*s) if (*s++==c) {--s; return(s);}
 	return(0);
 }
-
-int
-yywrap(void){ return(1); }
 
 int
 main(int argc, char **argv)

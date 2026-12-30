@@ -162,37 +162,6 @@ boolean persperdexplode(string, r_perd, r_pers)
 	}
 	return(FALSE);
 }
-/*
- *	parse a quoted string that is the result of a format \"%s\"(%d)
- *	return TRUE if this is of the proper format
- */
-boolean qpersperdexplode(string, r_perd, r_pers)
-	char	*string;
-	char	**r_perd, **r_pers;
-{
-	register	char	*cp;
-	int		length;
-
-	length = strlen(string);
-	if (   (length >= 4)
-	    && (string[length - 1] == ')' ) ){
-		for (cp = &string[length - 2];
-		     (isdigit(*cp)) && (*cp != '(');
-		     --cp)
-			continue;
-		if (*cp == '(' && *(cp - 1) == '"'){
-			string[length - 1] = '\0';
-			*r_perd = strsave(cp+1);
-			string[length - 1] = ')';
-			*(cp - 1) = '\0';		/* clobber the " */
-			*r_pers = strsave(string + 1);
-			*(cp - 1) = '"';
-			return(TRUE);
-		} 
-	}
-	return(FALSE);
-}
-
 static	char	cincomment[] = CINCOMMENT;
 static	char	coutcomment[] = COUTCOMMENT;
 static	char	fincomment[] = FINCOMMENT;

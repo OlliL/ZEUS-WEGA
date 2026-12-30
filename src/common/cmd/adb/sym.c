@@ -18,25 +18,6 @@ L_INT a;
 	return(lseek(f,a,0) != -1);
 }
 
-valpr(ap,type)
-ADDR	*ap;
-{
-	ADDR		*dp;
-
-	dp = findsym(ap,type);
-	IF leng(maxoff) > dp->a_offset
-	THEN	printf("%s", symname);
-		IF dp->a_offset
-		THEN	printf("+%%%x", (INT)dp->a_offset);
-		FI
-	FI
-}
-
-localsym()
-{
-	return(0);
-}
-
 psymoff(ap,type,s)
 ADDR	*ap; int type; char *s;
 {
@@ -90,10 +71,6 @@ ADDR	*ap;
 	     FI
 	FI
 	return(&fnd);
-}
-
-nextsym()
-{
 }
 
 /* sequential search through file; sympos: where the next part of the table begins (the data map may read the same file

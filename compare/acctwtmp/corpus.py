@@ -1,5 +1,5 @@
 """Corpus of acctwtmp (host/recon/corpusrun.py): /usr/lib/acct/acctwtmp (src/common/cmd/acct/acctwtmp.c:
-System III's with the WEGA sccsid). main ends without exit: the exit status is not compared), on the cases of compare/acctwtmp/tests.txt (host/recon/casefile.py):
+System III's with the WEGA sccsid), on the cases of compare/acctwtmp/tests.txt (host/recon/casefile.py):
 acctwtmp [name [line]]: one utmp record (line, name, the current time) to stdout; the clock of the machine is fixed."""
 import os
 import sys
@@ -13,7 +13,6 @@ ORIG = 'usr/lib/acct/acctwtmp'
 PROG = 'acctwtmp'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

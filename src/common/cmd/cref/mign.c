@@ -79,7 +79,7 @@ main(argc,argv)	char **argv;
 	auto	ofile,i,error,val;
 	char t[20];
 
-	if(argc != 3)exit();
+	if(argc != 3)exit(1);
 
 	if((ibuf = fopen(argv[1],"r")) == NULL)err("open",argv[1]);
 
@@ -130,7 +130,7 @@ err(a,b)
 	char	*a,*b;
 {
 	printf("%s %s\n",a,b);
-	exit();
+	exit(1);
 }
 
 gen()

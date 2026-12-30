@@ -601,7 +601,7 @@
    "file": "service.c",
    "orig": "0x320e",
    "size_orig": 384,
-   "note": "service.c is built by ccvm (the stale sfldc of OLD_D1S): the frame words of await, mactrim, scan and gsort come from the symbol entries made before them. The file includes <sgtty.h> (17 entries, unused) and declares prp and prn (both first called in await) after defs.h: a guess; measured equivalent: any two of blank, prn, prp, wait declared there, with 17 further entries in front of the first function (or 54, the period of 1 KB).",
+   "note": "Ours (issue #768): the status of a pipeline is that of its last command; System III takes the first that is not 0. service.c is built by ccvm (the stale sfldc of OLD_D1S): the frame words of await, mactrim, scan and gsort come from the symbol entries made before them. The file includes <sgtty.h> (17 entries, unused) and declares prp and prn (both first called in await) after defs.h: a guess; measured equivalent: any two of blank, prn, prp, wait declared there, with 17 further entries in front of the first function (or 54, the period of 1 KB).",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-COMP-SWITCH",

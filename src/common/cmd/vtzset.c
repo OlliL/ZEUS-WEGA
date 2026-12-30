@@ -79,6 +79,7 @@ char **argv;
 	} else
 		fclose(out);
 	unlink(tmpname);
+	exit(0);
 }
 
 /* the lines of the file: a key, blanks, the sequence */

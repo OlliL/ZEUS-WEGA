@@ -40,3 +40,27 @@ expect: output contains 'illegal scale factor'
 step: 4014 -t nofile
 expect: exit 1
 expect: output contains '4014: cannot open nofile'
+
+== terminal
+# src init, kwait, execom, ex: the screen is erased, at its end a newline goes on and !command runs a command; the end of the input
+-- case
+host: python3 -c "print('\n'.join('line %d' % i for i in range(1, 75)))" > t.in
+machine: console tty
+machine: pids
+step: 4014 t.in
+operator: type '!echo from the shell\n'
+operator: at 'from the shell' type '\n'
+operator: type '\n'
+expect: output contains 'from the shell'
+
+== terminal-no-erase
+# src init: -n: the place of the cursor is asked from the terminal with ESC ENQ (the operator waits for the ENQ itself), it answers with five characters
+-- t.in
+one
+two
+-- case
+machine: console tty
+machine: pids
+step: 4014 -n t.in
+operator: at '' type '4!`!`\r\n\n'
+expect: output contains 'two'

@@ -14,7 +14,6 @@ SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
 INSTALLED = True   # whatis reads /usr/lib/whatis of the tree
-RC_UNDEFINED = True   # main of the original ends without exit: the status is what main leaves in r2
 
 
 def generate(g):

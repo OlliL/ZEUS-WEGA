@@ -86,6 +86,7 @@ main()
 	puttab(sufy);
 
 	fclose(fp);
+	exit(0);
 }
 
 error(spt)

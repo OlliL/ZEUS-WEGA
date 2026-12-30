@@ -393,6 +393,134 @@ file 444 s.a
  three
 ~\x01E 2
 ~\x01E 1
+== version-missing (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 3: exit=0
+step 4 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 5: exit=0
+step 6 /usr/bin/delta: exit=0
+ 1.2
+ 1 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 7 /usr/bin/sccsdiff: exit=1
+ 2c2
+ < two
+ ---
+ > TWO
+ -- stderr
+ ERROR [s.b]: nonexistent sid (ge5)
+file 444 s.a
+~\x01h12792
+~\x01s 00001/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01E 2
+~\x01E 1
+file 444 s.b
+~\x01h07988
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ three
+~\x01E 1
+== version-missing (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 3: exit=0
+step 4 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 5: exit=0
+step 6 /usr/bin/delta: exit=0
+ 1.2
+ 1 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 7 /usr/bin/sccsdiff: exit=1
+ 2c2
+ < two
+ ---
+ > TWO
+ -- stderr
+ ERROR [s.b]: nonexistent sid (ge5)
+file 444 s.a
+~\x01h12888
+~\x01s 00001/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01E 2
+~\x01E 1
+file 444 s.b
+~\x01h08052
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ three
+~\x01E 1
 == versions (wega)
 host 0: exit=0
 step 1 /usr/bin/admin: exit=0

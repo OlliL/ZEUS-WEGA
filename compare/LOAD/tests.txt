@@ -2,10 +2,10 @@
 # comes from: man = load.1 of the WEGA root, comm = WEGA-Dienstprogramme A ch. 4 (COMM), src = src/common/cmd/comm.d/LOAD.c
 # (written from the binary). LOAD FILE: 0 and the records "/AAAA LL SS data CC" on the standard output, each answered
 # on the standard input by 0 (ack), 7 (nak: again, at most 10 times) or 9 (abort), each with a newline or \r; a
-# message is 9 and a line //.... The test files are made by SEND (X_MAGIC1) or copied from the tree.
+# message is 9 and a line //.... The test files are made by SEND (N_MAGIC1), U8SEND (X_MAGIC1) or copied from the tree.
 
 == send-load
-# comm: a module of SEND (X_MAGIC1) back to the emulator: the text in records of 30 bytes, then the end record with the entry
+# comm: a module of SEND (N_MAGIC1) back to the emulator: the text in records of 30 bytes, then the end record with the entry
 /80001009202122232425262728292A2B2C2D2E2F98
 /8010100A303132333435363738393A3B3C3D3E3FA8
 /8020000A
@@ -51,7 +51,7 @@
 0
 0
 -- case
-step: sh -c 'SEND m 8000 1F 8004 < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+step: sh -c 'SEND m 8000 801F 8004 < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
 
 == n-magic1
 # man: an N_MAGIC1 program (/bin/sync of the tree): text, data and bss (the bss as records of zeros)
@@ -110,7 +110,7 @@ step: sh -c 'cp tiny s; LOAD s < acks; echo " status $?"; exit 0'
 0
 0
 -- case
-step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+step: sh -c 'U8SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
 
 == nak-eleven
 # comm: after the 10th repetition the transfer is aborted (src: //ABORT -7-)
@@ -130,7 +130,7 @@ step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?";
 7
 7
 -- case
-step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+step: sh -c 'SEND m 8000 800F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
 
 == abort
 # comm: 9 from the emulator aborts (//ABORT -9-)
@@ -139,7 +139,7 @@ step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?";
 -- acks
 9
 -- case
-step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+step: sh -c 'SEND m 8000 800F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
 
 == other-ack
 # comm: an answer other than 0 or 7 (//ABORT -x-)
@@ -148,7 +148,7 @@ step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?";
 -- acks
 x
 -- case
-step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+step: sh -c 'SEND m 8000 800F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
 
 == bad-ack-sequence
 # comm: more than one character before the end of the line (//bad ack sequence)
@@ -157,7 +157,7 @@ step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?";
 -- acks
 00
 -- case
-step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+step: sh -c 'SEND m 8000 800F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
 
 == ack-cr
 # src: an answer may end with \r
@@ -166,7 +166,7 @@ step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?";
 -- a
 0\0150\0150\015
 -- case
-step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < a; echo " status $?"; exit 0'
+step: sh -c 'SEND m 8000 800F < t.in > /dev/null; LOAD m < a; echo " status $?"; exit 0'
 
 == entry-too-low
 # comm: //entry point too low
@@ -214,7 +214,7 @@ step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < a; echo " status $?"; ex
 0
 0
 -- case
-step: sh -c 'SEND m 8000 F 7000 < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+step: sh -c 'SEND m 8000 800F 7000 < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
 
 == no-file
 # without an argument: the usage (issue #433)

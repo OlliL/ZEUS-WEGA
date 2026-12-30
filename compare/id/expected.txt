@@ -1,9 +1,9 @@
 == arguments-ignored
-step 0 id: exit=undefined
+step 0 id: exit=0
  uid=1000 gid=1000
 == gid
-step 0 id: exit=undefined
+step 0 id: exit=0
  uid=1000 gid=1000
 == plain
-step 0 id: exit=undefined
+step 0 id: exit=0
  uid=1000 gid=1000

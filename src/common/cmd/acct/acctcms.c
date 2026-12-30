@@ -75,6 +75,7 @@ char **argv;
 		outputa();
 	else
 		outputc();
+	exit(0);
 }
 
 dofile(fname)

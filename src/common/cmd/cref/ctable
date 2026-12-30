@@ -2,7 +2,7 @@ skip
 collect save
 skip2 sk
 
-cont coll save out asym agobl csym cgobl incl decl sk2 sk tab semi
+cont coll save out csym cgobl incl decl sk2 sk tab semi
 
 collect/\;/semi;
 collect/_/cont;

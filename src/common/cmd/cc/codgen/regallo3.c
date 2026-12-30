@@ -16,14 +16,6 @@ static char rcname[][8] = {
 	"TBYTE", "TWORD", "TLONG", "TFLOAT", "GBYTE", "GWORD", "GLONG", "GFLOAT", "RANY", "NULL"
 };
 
-
-/* the order of the word registers when a node is put on the free list: r1 .. r7, then r0 */
-
-#define D2PK(t)	((t)->kind != RKTEMP)
-#define D2PN(t)	(!((t)->sym && (t)->sym->sclass == PARAM && (t)->reg >= 4))	/* v0, vc: not the words of a parameter in r4..r7 (gopt testbit) */
-
-#define D2LPN(t)	1
-
 void
 rsinit()
 {
@@ -89,8 +81,6 @@ rsbuild()
 	rspool = n;
 }
 
-/* debug: print a list of register nodes */
-
 /*
  * Split the node n into two nodes of class k: a long node into two words, a word node into two bytes,
  * a long variable node into two word variable nodes. The new node gets the lower register.
@@ -126,7 +116,8 @@ newnode(n, k)
 	}
 }
 
-static int rweight[16] = { 8, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+/* the order of the word registers when a node is put on the free list: r1 .. r7, then r0; only the classes RCWORD and RCPAIR look here */
+static char rweight[8] = { 8, 1, 2, 3, 4, 5, 6, 7 };
 
 
 /*

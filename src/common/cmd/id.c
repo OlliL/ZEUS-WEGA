@@ -22,6 +22,7 @@ main()
 	if (gid != egid)
 		pgid (" egid", egid);
 	putchar ('\n');
+	exit(0);
 }
 
 puid (s, id)

@@ -341,6 +341,7 @@ char *argv[];
 	}
 	else
 		unlink(tcfile);
+	exit(0);
 }
 
 /***

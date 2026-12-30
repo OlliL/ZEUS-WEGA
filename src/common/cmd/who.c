@@ -76,6 +76,7 @@ char **argv;
 			continue;
 		putline();
 	}
+	exit(0);
 }
 
 putline()

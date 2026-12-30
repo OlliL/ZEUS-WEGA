@@ -990,3 +990,38 @@ host: mkdir d; echo hello > g; touch -d '2020-01-02 03:04:05 UTC' g; echo g > l
 step: sh -c "cpio -oc <l | (cd d; cpio -icdm)"
 host: cat d/g
 expect: file d/g contains 'hello'
+
+== hard-links
+# src postml: files with several names: linked again on -i and -p, in a directory that has to be made too
+-- a
+alpha
+-- names
+a
+b
+d/c
+-- case
+host: mkdir d p; ln a b; ln a d/c
+step: sh -c 'cpio -o < names > ar'
+step: sh -c '(cd /tmp; cpio -idv) < ar; ls -l /tmp/a /tmp/b /tmp/d/c | cut -c1-12'
+expect: output contains '-rw-r--r-- 3'
+step: sh -c 'cpio -pdv p < names'
+host: test p/a -ef p/b && test p/a -ef p/d/c && echo linked; rm ar
+expect: output contains 'linked'
+
+== patterns-ranges
+# src gmatch: [..] with a range, ? and no match
+-- a1
+one
+-- b2
+two
+-- c3
+three
+-- names
+a1
+b2
+c3
+-- case
+step: sh -c 'cpio -o < names > ar; rm a1 b2 c3'
+step: sh -c 'cpio -it "[a-b]?" < ar'
+step: sh -c 'cpio -it "[x]?" "?3" "[" "c[3" < ar'
+host: rm ar

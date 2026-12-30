@@ -7652,3 +7652,9 @@ Y
 -- case
 step: dc t.dc
 expect: output contains 'empty stack'
+
+== array-saved
+# src array: S and s with the register of an array (0241 and on): the loaded array with all its elements, a number: an empty one (issue #881)
+-- case
+host: printf '7 0:\241 8 1:\241 9 2:\241 l\241 S\242 1;\242 p 2;\242 p 5 1:\242 1;\241 p 1;\242 p L\242 s. 12 S\242 0;\242 p l\241 s\242 2;\242 p 3 s\242 1;\242 p\n' > t.in
+step: dc t.in

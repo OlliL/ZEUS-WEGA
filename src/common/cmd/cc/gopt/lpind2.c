@@ -119,8 +119,6 @@ struct quad *q;
 	return q;
 }
 
-struct nd { struct qa c0; unsigned f15:1, f14:15; long v; struct qa c12; struct nd *link; };	/* a node of the induction variable lists: 22 bytes (guessed) */
-struct dl { int x0; struct quad *q; struct nd *l6; struct dl *l10; struct qa e14; int x20; unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };
 
 /* the quad opqd gets a new stemp as its result operand; the stemp is entered into the definition (name from the debug output) */
 struct quad *
@@ -212,12 +210,12 @@ struct quad *outq;
 	}
 	switch (opqd->op) {
 	case QADD:
-		op = 47;
+		op = QSTORE;
 		a = p->e14;
 		b = zero;
 		break;
 	case QSUB:
-		op = 48;
+		op = QSUB;
 		mkconstopnd(&a, 0L, 1, p->e14.w0);
 		b = p->e14;
 		break;
@@ -235,7 +233,7 @@ struct quad *outq;
 			printf("insrtopstmp(), returning FALSE\n");
 		return 0;
 	}
-	if (op == 34) {
+	if (op == QMULT) {
 		c.w0 = LONG;
 		c.b2 = OATEMP;
 		c.w4 = nexttmp++;
@@ -311,6 +309,7 @@ struct dl *p, *t;
 	if (freend != 0) {
 		n = freend;
 		freend = freend->link;
+		n->link = 0;	/* else freelist() below makes a ring of the free nodes */
 	} else
 		n = (struct nd *)taballoc(22, 7);
 	t->f11 = 0;
@@ -589,7 +588,7 @@ int op, x;
 lb:
 	if (0) {
 lt2:
-		if ((op == 2 ? q->a.b2 : q->b.b2) != 6)
+		if ((op == 2 ? q->a.b2 : q->b.b2) != OASTEMP)
 			goto ls;
 		goto so;
 	}

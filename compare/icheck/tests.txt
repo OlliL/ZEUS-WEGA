@@ -103,3 +103,13 @@ expect: output contains ',p=1)'
 -- case
 step: icheck -b
 expect: exit 0
+
+== large
+# src pass1: files with single and double indirect blocks, a device
+-- f
+hi
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; head -c 100000 /dev/zero | tr '\0' x > big; python3 $W format z.img 600 500000000; python3 $W put z.img /b big 644 0 0 500000000; python3 $W put z.img /g f 644 0 0 500000000; python3 $W put z.img /h f 644 0 0 500000000; rm big
+host: python3 -c "f = open('z.img', 'r+b'); [(f.seek(1024 + (i - 1) * 64), f.write(m.to_bytes(2, 'big')), f.seek(1024 + (i - 1) * 64 + 8), f.write(bytes(43))) for i, m in ((4, 0x21a4), (5, 0x61a4))]"
+step: icheck z.img
+host: rm z.img

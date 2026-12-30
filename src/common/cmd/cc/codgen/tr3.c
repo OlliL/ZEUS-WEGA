@@ -115,7 +115,7 @@ bcon(bits)
 {
 	register NODE *n;
 
-	n = makeblock(ICON, 0, 0, 4);
+	n = makeblock(ICON, 0, 0, INT);
 	n->in.sname = 0;
 	n->tn.lval = bits / SZCHAR;
 	return n;
@@ -152,7 +152,7 @@ member(p)
 	p->in.op = FREE;
 	p = clocal(makeblock(PLUS, l, off, nt));
 	if (!ISPTR(p->in.type))
-		p->in.type = p->in.type + 16;
+		p->in.type += PTR;
 	p = buildstar(UNARY MUL, p, 0);
 	return p;
 }

@@ -9,7 +9,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]flow2.c\t1.6  03/04/83 15:55
 
 extern int nedge;
 
-/* the basic blocks of the quads: a quad of the op 0x3b is inserted at the start of every block, the edges between the blocks are collected in its operands a.w4 (the predecessors) and b.w4 (the successors) */
+/* the basic blocks of the quads: a quad QBBLOCK is inserted at the start of every block, the edges between the blocks are collected in its operands a.w4 (the predecessors) and b.w4 (the successors) */
 int flow_graph(void)
 {
 	struct quad *q, *r;
@@ -329,7 +329,7 @@ void rmlabels(int *tab)
 	}
 }
 
-/* 1: the block of the header quad q contains no quad that does something (only the ops 6, 0xf and the labels); name guessed */
+/* 1: the block of the header quad q contains no quad that does something (only QBLOCK, QEBLOCK and the labels); name guessed */
 int blkempty(struct quad *q)
 {
 	for (q = q->next; q != 0; q = q->next) {
@@ -477,7 +477,7 @@ void joinblk(int a, int b, int mode)
 			addedge(&blks[b]->a.w4, b);
 }
 
-/* the label of the jump (op 0x1a) the block of the header quad q consists of; 0 when it is something else (name guessed) */
+/* the label of the jump (QJP) the block of the header quad q consists of; 0 when it is something else (name guessed) */
 int jmplabel(struct quad *q)
 {
 	for (q = q->next; q != 0; q = q->next) {

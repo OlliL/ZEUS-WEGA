@@ -267,7 +267,3 @@ ADDR	*inkdot(incr)
 	IF (dot.a_offset NEQ newdot.a_offset) >> 24 THEN error(ADWRAP); FI
 	return(&newdot);
 }
-
-nullfn()
-{
-}

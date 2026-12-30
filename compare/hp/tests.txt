@@ -49,3 +49,12 @@ expect: output contains 'hp: line too long'
 step: hp
 stdin: /dev/null
 expect: exit 0
+
+== terminal
+# src fixtty, restore: the modes of the terminal are changed and given back
+-- case
+host: printf 'x\0338up\n\0339y\n' > t.in
+machine: console tty
+step: hp
+stdin: t.in
+expect: output contains 'up'

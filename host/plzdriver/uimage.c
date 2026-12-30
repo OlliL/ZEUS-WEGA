@@ -30,7 +30,6 @@ int getw_(void);
 void putw_(int fd, int w);
 void putb(int fd, char c);
 void ungetb(void);
-void ungetw(void);
 void putsym(int len, char *name, char type, long val, char segno);
 void init(void);
 void cleanup(void);
@@ -260,13 +259,6 @@ void ungetb(void)
 	if (inpos == 0)
 		fatal("internal error - UB on empty buffer");
 	inpos--;
-}
-
-void ungetw(void)
-{
-	if (inpos == 0 || inpos == 1)
-		fatal("internal error - UW on empty buffer");
-	inpos -= 2;
 }
 
 void putsym(int len, char *name, char type, long val, char segno)

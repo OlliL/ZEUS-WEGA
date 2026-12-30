@@ -29,7 +29,7 @@ expect: output is '\n'
 step: users
 
 == cannot-open
-# src: the file cannot be opened (the message of who; exit(1), not checked: RC_UNDEFINED of corpus.py)
+# src: the file cannot be opened (the message of who; exit(1))
 -- case
 step: users nosuch
 expect: output contains 'who: cannot open utmp'

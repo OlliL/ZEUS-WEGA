@@ -174,7 +174,7 @@ struct blk *hptr;
 	register struct blk *p,*q,*dec;
 	int dig,dout,ct;
 
-	if(hptr->str){
+	if(hptr->str == 1){
 		rewind(hptr);
 		while(sfeof(hptr) == 0)
 			printf("%c",sgetc(hptr));
@@ -639,6 +639,7 @@ load(){
 					putwd(q,t);
 				}
 			}
+			q->str = ARRAY;
 			pushp(q);
 		}
 		else{
@@ -652,6 +653,22 @@ load(){
 		pushp(q);
 	}
 	return;
+}
+
+/* the value p for the register of an array: a loaded array with all its elements (V8), or an empty one for a number, as
+   0 for the arrays in auto of bc; behind the last element is one that is not set */
+struct blk *
+array(p)
+struct blk *p;
+{
+	register struct blk *q;
+	register int n;
+
+	if(p->str != ARRAY)create(p);
+	q = copy(p,length(p)+PTRSZ);
+	for(n = 0;n < PTRSZ;n++)sputc(q,0);
+	release(p);
+	return(q);
 }
 log2(n)
 long n;

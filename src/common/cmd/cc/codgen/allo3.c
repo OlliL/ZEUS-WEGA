@@ -82,6 +82,8 @@ allo(p, q)
 		resc[k].in.op = REG;
 		resc[k].in.type = p->in.type;
 		resc[k].tn.rval = allocreg(p, need & NAMASK);
+		if (resc[k].tn.rval == -1)
+			return 0;
 		resc[k].tn.lval = 0;
 		resc[k].in.sname = 0;
 		need -= NAREG;
@@ -231,12 +233,58 @@ allocreg(p, cookie)
 		cls = rclass(p->in.type, want);
 	r = getreg(cls, want, RJAM, p->in.sname);
 	if (r == -1) {
+		/* & | ^ of longs: the entry behind this one needs no register (issue #897) */
+		if (asgop(p->in.op) && (dope[p->in.op] & BITFLG) && szty(p->in.type) == 2)
+			return -1;
 		r = freereg(p, want, cookie);
 		if (r == -1)
 			cerror("register jam");
 	}
 	return r;
 }
+
+#ifndef SEG
+/*
+ * a pair for a long operand that is read from memory: one half is its base or index register, the other one is free. The load
+ * reads the address before it writes the pair (issue #812: words are free, but no pair)
+ */
+static int
+pairshare(p, side, sym)
+	NODE *p;
+	int side;
+	struct sym *sym;
+{
+	register NODE *q;
+	register struct rs *n, *m;
+	int i, rv, w[2];
+
+	q = getlr(p, side);
+	if (q->in.op == UNARY MUL)
+		q = q->in.left;
+	if (q->in.op != OREG)
+		return -1;
+	rv = q->tn.rval;
+	w[0] = rv;
+	w[1] = -1;
+	if (R2TEST(rv)) {
+		w[0] = R2UPK1(rv);
+		w[1] = R2UPK2(rv);
+	}
+	for (i = 0; i < 2; i++) {
+		if (w[i] < R0 || w[i] > R7)
+			continue;
+		n = rfind(w[i], RCWORD);
+		m = rfind(w[i] ^ 1, RCWORD);
+		if (n == 0 || n->busy != 1 || n->kind == RKTEMP || (m && (m->busy > 0 || m->kind == RKTEMP)))
+			continue;
+		n->busy = 0;
+		if ((rv = getreg(RCPAIR, w[i] & ~1, RJAM, sym)) != -1)
+			return rv;
+		n->busy = 1;	/* the other half is part of something else */
+	}
+	return -1;
+}
+#endif
 
 /* a register that the operand of the result can reuse */
 int
@@ -258,6 +306,10 @@ freereg(p, r, cookie)
 		return -1;
 	ty = p->in.type;
 	sym = p->in.sname;
+#ifndef SEG
+	if (szty(ty) == 2 && optype(p->in.op) == LTYPE && (cookie & (NASL|NASR)) && (reg = pairshare(p, side, sym)) != -1)
+		return reg;
+#endif
 	if (r == -1) {
 		if (cookie & (NASL|NASR)) {
 			for (reg = R0; reg <= R7; reg++)
@@ -382,7 +434,7 @@ reclaim(p, rw, cookie)
 	register NODE *c;
 	register NODE **ap;
 	register int o;
-	NODE *a[5];
+	NODE *a[6];	/* five results and the end */
 	register struct respref *r;	/* in the frame: no register is left */
 
 	o = p->in.op;
@@ -390,7 +442,6 @@ reclaim(p, rw, cookie)
 		goto done;
 	if (o == FREE && rw == RNULL)
 		goto done;
-	want = o;
 	walkf(p, recl2);
 	if (rw == RNULL || (cookie & FOREFF)) {
 		tfree(p);
@@ -399,7 +450,7 @@ reclaim(p, rw, cookie)
 	if ((cookie & FORCC) && (rw & RESCC)) {	/* the condition codes */
 		tfree(p);
 		p->in.op = CCODES;
-		p->tn.lval = want;
+		p->tn.lval = o;
 		p->tn.rval = 0;
 		goto done;
 	}
@@ -436,8 +487,7 @@ found:
 	if (c->in.op == OREG)
 		p->stn.stsize = c->stn.stsize;
 	c->in.op = FREE;
-	switch (p->in.op) {
-	case REG:
+	if (p->in.op == REG) {
 		if (!rtyflg) {
 			if (p->in.type == SHORT)
 				p->in.type = INT;
@@ -496,14 +546,10 @@ found:
 		}
 		rmove(want, p->tn.rval, p->in.type);
 		p->tn.rval = want;
-		break;
-	case OREG:
-		break;
 	}
 done:
 	tmpcleanup();
 	rfreeall(0);
-	return;
 }
 
 /* is the register reg with a value of the type used by more than n operands (tcopy() counts too); then no operand may change it */

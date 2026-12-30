@@ -1,5 +1,5 @@
 == again (wega)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x15\x15\x15\x06
@@ -17,7 +17,7 @@ file 644 f
  one
 file 644 in as given
 == again (zeus)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x15\x15\x15\x06
@@ -35,7 +35,7 @@ file 644 f
  one
 file 644 in as given
 == binary (wega)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x01\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x06
@@ -57,7 +57,7 @@ file 644 g
  one
 file 644 in as given
 == binary (zeus)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x01\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x06
@@ -79,7 +79,7 @@ file 644 g
  one
 file 644 in as given
 == binary-all (wega)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x0d\x02f\x03f\x06\x01\x1bS\x0d\x02g\x03g\x06
@@ -101,7 +101,7 @@ file 644 f
 file 644 g as f
 file 644 in as given
 == binary-all (zeus)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x0d\x02f\x03f\x06\x01\x1bS\x0d\x02g\x03g\x06
@@ -123,7 +123,7 @@ file 644 f
 file 644 g as f
 file 644 in as given
 == full (wega)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x18disk write error
@@ -140,7 +140,7 @@ step 3 cat: exit=0
 file 644 f empty
 file 644 in as given
 == full (zeus)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x18disk write error
@@ -157,7 +157,7 @@ step 3 cat: exit=0
 file 644 f empty
 file 644 in as given
 == name-again (wega)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x02f\x03f\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x18
@@ -175,7 +175,7 @@ file 644 f
  one
 file 644 in as given
 == name-again (zeus)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x02f\x03f\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x18
@@ -194,7 +194,7 @@ file 644 f
 file 644 in as given
 == no-file (wega)
 host 0: exit=0
-step 1 getfile: exit=50
+step 1 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02dir\x03\x7f\x18
@@ -215,7 +215,7 @@ d 755 dir
 file 644 in as given
 == no-file (zeus)
 host 0: exit=0
-step 1 getfile: exit=50
+step 1 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02dir\x03\x7f\x18
@@ -235,7 +235,7 @@ step 4 cat: exit=0
 d 755 dir
 file 644 in as given
 == none
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
  
@@ -243,7 +243,7 @@ step 0 getfile: exit=50
  
  getfile: unable to un-write protect the terminal
 == one-file (wega)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x06\x06
@@ -263,7 +263,7 @@ file 644 f
  two
 file 644 in as given
 == one-file (zeus)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x06\x06
@@ -283,7 +283,7 @@ file 644 f
  two
 file 644 in as given
 == options-only
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
  
@@ -291,7 +291,7 @@ step 0 getfile: exit=50
  
  getfile: unable to un-write protect the terminal
 == query-no
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~replace t.in (y/n)?n\x0d
@@ -302,7 +302,7 @@ step 0 getfile: exit=50
 file 644 in as given
 file 644 t.in as given
 == query-yes (wega)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~replace f (y/n)?y\x0d
@@ -321,7 +321,7 @@ file 644 f
  one
 file 644 in as given
 == query-yes (zeus)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~replace f (y/n)?y\x0d
@@ -340,7 +340,7 @@ file 644 f
  one
 file 644 in as given
 == refused
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x18
@@ -349,7 +349,7 @@ step 0 getfile: exit=50
  getfile: unable to un-write protect the terminal
 file 644 t.in as given
 == stopped (wega)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x06
@@ -370,7 +370,7 @@ file 644 f
 file 644 g as f
 file 644 in as given
 == stopped (zeus)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x06
@@ -391,7 +391,7 @@ file 644 f
 file 644 g as f
 file 644 in as given
 == ten-times (wega)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x15\x15\x15\x15\x15\x15\x15\x15\x15\x18
@@ -407,7 +407,7 @@ step 3 cat: exit=0
 file 644 f empty
 file 644 in as given
 == ten-times (zeus)
-step 0 getfile: exit=50
+step 0 getfile: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x15\x15\x15\x15\x15\x15\x15\x15\x15\x18
@@ -423,7 +423,7 @@ step 3 cat: exit=0
 file 644 f empty
 file 644 in as given
 == timeout
-step 0 sh: exit=50
+step 0 sh: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x15\x06
@@ -441,7 +441,7 @@ file 644 b as given
 file 644 f
  one
 == timeout-etx
-step 0 sh: exit=50
+step 0 sh: exit=0
  
  getfile: unable to write protect the terminal
 ~\x01\x1bS\x00\x02f\x03f\x15\x06

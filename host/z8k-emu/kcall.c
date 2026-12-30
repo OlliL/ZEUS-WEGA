@@ -116,7 +116,7 @@ void kc_exit(int st)
 	char f[1200];
 	uint8_t r[32] = { 0 };
 	int fd, tty = run_console() ? 8 << 8 | 1 : 0xFFFF;	/* console: c 8 1; NODEV */
-	unsigned uid = um_on ? um_ruid : getuid(), gid = um_on ? um_rgid : getgid(), io = compress_(kc_io);
+	unsigned uid = um_on ? um_ruid : (int)getuid(), gid = um_on ? um_rgid : (int)getgid(), io = compress_(kc_io);
 	if (line_ctty() >= 0) tty = 8 << 8 | line_ctty();
 	if (!state_get("acct", f, sizeof f)) {
 		if (run_active() || !*own_acct) return;

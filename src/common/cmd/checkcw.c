@@ -131,6 +131,7 @@ char **argv;
 	}
 	if(cwno != 0)
 		printf("Missing CN at EOF, CW in %s :%d\n",cwname,cwno);
+	exit(0);
 }
 
 error(s1,s2)

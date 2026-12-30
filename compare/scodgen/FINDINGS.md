@@ -12,6 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
+| p2init | 0x002a | ZEUS 3.21: rr4 of a long remainder is taken without a symbol. Ours (issue #809): rr0 when rr2 is not free for a long factor or divisor; a remainder that zzzcode() moved to rr6 stays there. |
 | mkhash | 0x240e | symtab0, fpsym1 and fpsym2 are one array (fpsyms): the store to fpsym1 forgets that r2 holds symtab0, so only the first statement has r3; symtab and symtab0 set in two statements |
 | regargs | 0x2bec | as codgen: three calls of rclass in nested ifs, merged by popt; the parameters of an entry (issue #589) |
 | zzzcode | 0x2ee6 | as codgen; an OREG at offset 0 gets the inc of the register, everything else lval++ |

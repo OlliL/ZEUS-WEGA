@@ -91,3 +91,12 @@ step: dumpdir f none
 step: dumpdir f /dev/rfd0
 expect: exit 1
 expect: output is 'Not a dump-archiv\n'
+
+== read-error
+# src readarchiv: a medium that ends inside of the dump: the message, status 1
+-- case
+step: /etc/dump 0
+host: head -c 4096 d1 > d1.new; cat d1.new > d1; rm d1.new
+step: dumpdir
+host: rm -f d0 d1 z.img rst*
+expect: output contains 'read error on /dev/dumpdev'

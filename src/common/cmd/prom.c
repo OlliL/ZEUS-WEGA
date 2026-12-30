@@ -206,6 +206,7 @@ char **argv;
 	}
 	fclose(in);
 	close(tfd);
+	exit(0);
 }
 
 /* the next part of the length of the PROM */

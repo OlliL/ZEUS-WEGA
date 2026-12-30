@@ -287,6 +287,8 @@ iinit ()
 	register struct filsys 	*fp;
 #ifdef WEGA
 	extern long gettime();
+	extern int hwopt;
+#define	HWTIME	04		/* of hwopt (hwprobe.c): datem need not ask for the time */
 #endif
 
 	(*bdevsw[major(rootdev)].d_open)(rootdev,1);
@@ -308,7 +310,9 @@ iinit ()
 	fp->s_ilock = 0;
 	fp->s_ronly = 0;
 #ifdef WEGA
-	if ((time = gettime()) == 0)	/* the clock module */
+	if ((time = gettime()) != 0)	/* the clock module */
+		hwopt |= HWTIME;
+	else
 #endif
 	time = fp->s_time;
 }

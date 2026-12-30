@@ -3511,7 +3511,8 @@ step 19 /usr/bin/xq: exit=0
  12   wega     fifo           /usr/spo READY               1  1 05:40 
  11   wega     fifo           /usr/spo READY               1  1 05:40 
 step 20 /usr/bin/xq: exit=0
-step 21 /usr/bin/xq: exit=0
+host 21: exit=0
+step 22 /usr/bin/xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 7
  
@@ -3532,8 +3533,9 @@ step 21 /usr/bin/xq: exit=0
  10   wega     fifo           /usr/spo READY               2  1 05:40 
  12   wega     fifo           /usr/spo READY               1  1 05:40 
  11   wega     fifo           /usr/spo READY               1  1 05:40 
-step 22 /usr/bin/xq: exit=0
 step 23 /usr/bin/xq: exit=0
+host 24: exit=0
+step 25 /usr/bin/xq: exit=0
  
  Wega Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -3548,8 +3550,8 @@ step 23 /usr/bin/xq: exit=0
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  6    wega     size           /usr/spo READY               1  1 05:40 
-step 24 /etc/dqueuer: exit=0
-step 25 /bin/cat: exit=0
+step 26 /etc/dqueuer: exit=0
+step 27 /bin/cat: exit=0
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
  eins
  zwei
@@ -3576,7 +3578,7 @@ step 25 /bin/cat: exit=0
 ~\{x*600}
  [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
  drei
-step 26 /bin/cat: exit=0
+step 28 /bin/cat: exit=0
  01/05/89 05:40 24051 026 dqueuer started 
  01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
@@ -3698,7 +3700,8 @@ step 19 /usr/bin/xq: exit=0
  12   zeus     fifo           /usr/spo READY               1  1 02:40 
  11   zeus     fifo           /usr/spo READY               1  1 02:40 
 step 20 /usr/bin/xq: exit=0
-step 21 /usr/bin/xq: exit=0
+host 21: exit=0
+step 22 /usr/bin/xq: exit=0
  
  Zeus Printer Spooler: (ACTIVE) Number of entries: 7
  
@@ -3719,8 +3722,9 @@ step 21 /usr/bin/xq: exit=0
  10   zeus     fifo           /usr/spo READY               2  1 02:40 
  12   zeus     fifo           /usr/spo READY               1  1 02:40 
  11   zeus     fifo           /usr/spo READY               1  1 02:40 
-step 22 /usr/bin/xq: exit=0
 step 23 /usr/bin/xq: exit=0
+host 24: exit=0
+step 25 /usr/bin/xq: exit=0
  
  Zeus Printer Spooler: (ACTIVE) Number of entries: 1
  
@@ -3735,8 +3739,8 @@ step 23 /usr/bin/xq: exit=0
  
  SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
  6    zeus     size           /usr/spo READY               1  1 02:40 
-step 24 /etc/dqueuer: exit=0
-step 25 /bin/cat: exit=0
+step 26 /etc/dqueuer: exit=0
+step 27 /bin/cat: exit=0
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
  eins
  zwei
@@ -3763,7 +3767,7 @@ step 25 /bin/cat: exit=0
 ~\{x*600}
  [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
  drei
-step 26 /bin/cat: exit=0
+step 28 /bin/cat: exit=0
  01/05/89 02:40 24051 026 dqueuer started 
  01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
  01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 

@@ -252,12 +252,6 @@
     "S-LOOP-LAYOUT"
    ]
   },
-  "casechk": {
-   "file": "pst.c",
-   "orig": "0x3cd6",
-   "status": "exact",
-   "note": "Source: `if (upper ? islower(s[i]) : isupper(s[i])) return(-1);`."
-  },
   "xtol": {
    "file": "pst.c",
    "orig": "0x3d88",
@@ -993,9 +987,6 @@
    },
    "yyparse": {
     "reached": "1536/1641"
-   },
-   "casechk": {
-    "reached": "0/58"
    },
    "defsym": {
     "reached": "204/210"

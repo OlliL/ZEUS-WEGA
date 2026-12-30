@@ -7,22 +7,15 @@ static char sccsid[] = "@[$]lpinv2.c\t1.10  03/04/83 15:58:16 Copr. 1981 Zilog I
 
 static int lblcnt = 15000;
 
-struct bl { struct bl *next; int blk; };	/* a list of blocks */
-struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int tail; int cnt; unsigned b15:1, b14:1, b13:1, b12:1, b11:1, b10:1; };
-struct aln { int x0; struct aln *next; struct aln *link; };
-struct hrec { unsigned *f0; unsigned *f4; unsigned *f8; int w12; };	/* the record of a block that the header quad points to at 6 (guessed) */
-#define QHREC(q)	(*(struct hrec **)((char *)(q) + 6))
 
-struct dl { int x0; struct quad *q; long l6; long l10; struct qa e14; int x20; unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };	/* a node of the list of the definitions (28 bytes, guessed) */
+extern int nsyms;
 extern int invset;
 extern struct quad *tmpsearch();
 extern void addlpdef(), setopt();
 extern void clrsymflag(), cerror();
 extern struct dl *srchdflist();
-#define BBIT(j, n)	((*(int *)((char *)betatbl + ((j) * 10 + 8)) >> (n)) & 1)
 extern struct aln *checkalias();
 extern unsigned *exitlive;
-struct dnode { struct dnode *next; struct dnode *down; int dblkno; };	/* the dominator tree (see dom2.c) */
 extern struct dnode *hdrdtree;
 extern int invagain, invfound;
 extern struct dl *invdefs;
@@ -39,14 +32,14 @@ void
 clearblocks()
 {
 	int i;
-	struct hrec *p;
+	struct brec *p;
 
 	if (pdebug > 3)
 		printf("clearblocks()\n");
 	for (i = 0; i < blkno; i++)
 		if (idfn[i] >= 0) {
-			p = QHREC(blks[i]);
-			p->w12 = 0;
+			p = BREC(blks[i]);
+			p->loopno = 0;
 		}
 }
 
@@ -56,14 +49,14 @@ marklpblocks(lp, n)
 struct loop *lp;
 int n;
 {
-	struct hrec *h;
+	struct brec *h;
 	struct bl *b;
 
 	if (pdebug > 3)
 		printf("marklpblocks(hdr=%d)\n", lp->hdr);
 	for (b = lp->bls; b != 0; b = b->next) {
-		h = QHREC(blks[b->blk]);
-		h->w12 = n;
+		h = BREC(blks[b->blk]);
+		h->loopno = n;
 	}
 }
 
@@ -111,7 +104,7 @@ int *flag;
 				return p;
 			*flag = 1;
 		}
-		if (isstore && x->c.b2 == OABTEMP && x->op == QSTORE && betatbl[x->c.w4].x1 == betatbl[q->c.w4].x1) {
+		if (isstore && x->c.b2 == OABTEMP && x->op == QSTORE && betatbl[x->c.w4].sym == betatbl[q->c.w4].sym) {
 			if (x->c.b2 == q->c.b2 && x->c.w4 == q->c.w4)
 				return p;
 			*flag = 1;
@@ -143,14 +136,14 @@ int ot;
 		i = q->c.w4;
 		t = q->c.b2;
 	}
-	if (t == 4)
+	if (t == OANAME)
 		symtab[i].sflags &= ~SFLPOPT;
-	else if (t == 6)
-		*(int *)((char *)betatbl + (i * 10 + 8)) &= ~4096;
-	else if (t == 8) {
-		*(int *)((char *)betatbl + (i * 10 + 8)) &= ~4096;
+	else if (t == OASTEMP)
+		betatbl[i].lpopt = 0;
+	else if (t == OABTEMP) {
+		betatbl[i].lpopt = 0;
 		if ((ot == 2 && q->op == QIDR) || (ot == 1 && q->op == QSTORE))
-			symtab[betatbl[i].x1].sflags &= ~SFLPOPT;
+			symtab[betatbl[i].sym].sflags &= ~SFLPOPT;
 	}
 }
 
@@ -214,17 +207,17 @@ struct quad *q;
 		if (pdebug > 3)
 			printf("setopt(), rslt sym=%s, lpopt=%d\n", ascii + symtab[q->c.w4].nameoff, SFISLPOPT(symtab[q->c.w4].sflags));
 	} else if (q->c.b2 == OASTEMP || q->c.b2 == OABTEMP)
-		*(int *)((char *)betatbl + (q->c.w4 * 10 + 8)) |= 4096;
+		betatbl[q->c.w4].lpopt = 1;
 	if (q->c.b2 == OABTEMP && q->op == QSTORE) {
-		symtab[betatbl[q->c.w4].x1].sflags |= SFLPOPT;
+		symtab[betatbl[q->c.w4].sym].sflags |= SFLPOPT;
 		if (pdebug > 3)
-			printf("setopt(), rslt beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->c.w4].x1].nameoff, SFISLPOPT(symtab[betatbl[q->c.w4].x1].sflags));
+			printf("setopt(), rslt beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->c.w4].sym].nameoff, SFISLPOPT(symtab[betatbl[q->c.w4].sym].sflags));
 	}
 	if (q->op == QPARV && q->a.b2 == OABTEMP) {
-		*(int *)((char *)betatbl + (q->a.w4 * 10 + 8)) |= 4096;
-		symtab[betatbl[q->a.w4].x1].sflags |= SFLPOPT;
+		betatbl[q->a.w4].lpopt = 1;
+		symtab[betatbl[q->a.w4].sym].sflags |= SFLPOPT;
 		if (pdebug > 3)
-			printf("setopt(), qparv beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->a.w4].x1].nameoff, SFISLPOPT(symtab[betatbl[q->a.w4].x1].sflags));
+			printf("setopt(), qparv beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->a.w4].sym].nameoff, SFISLPOPT(symtab[betatbl[q->a.w4].sym].sflags));
 	}
 }
 
@@ -332,14 +325,14 @@ struct quad *q;
 
 	if (q->op == QADDR)
 		return 0;
-	if ((q->op == QINDEX || q->op == QADDFLD) && q->a.b2 == OABTEMP && BBIT(q->a.w4, 11))
+	if ((q->op == QINDEX || q->op == QADDFLD) && q->a.b2 == OABTEMP && betatbl[q->a.w4].isaddr)
 		return 0;
 	if (pdebug > 2) {
 		printf("isglobal(),  quad:\n");
 		prquad(q);
 	}
 	if ((q->c.b2 == OANAME && (SFISGLOBAL(symtab[q->c.w4].sflags))) ||
-	    (q->c.b2 == OABTEMP && (SFISGLOBAL(symtab[betatbl[q->c.w4].x1].sflags)))) {
+	    (q->c.b2 == OABTEMP && (SFISGLOBAL(symtab[betatbl[q->c.w4].sym].sflags)))) {
 		if (pdebug > 3)
 			printf("isglobal(), returning TRUE\n");
 		return 1;
@@ -357,6 +350,73 @@ struct quad *q;
 	return 0;
 }
 
+char *priv;		/* for each symbol: a scalar of the function whose address is taken nowhere */
+static int lpcall, lpind, lpnon;	/* the loop has a call, a store through an address, a store to a variable that is not private */
+
+/* the private variables: no pointer and no called function reaches them */
+void
+findpriv()
+{
+	struct quad *q;
+	struct sym *v;
+	int i;
+
+	tabfree(9, (char *)0);
+	priv = taballoc(nsyms, 9);
+	for (i = 0; i < nsyms; i++) {
+		v = &symtab[i];
+		if ((v->sclass == AUTO || v->sclass == PARAM || v->sclass == REGISTER) && !SFISGLOBAL(v->sflags) &&
+		    !ISARY(v->stype) && v->stype != STRTY && v->stype != UNIONTY)
+			priv[i] = 1;
+	}
+	for (q = qhead; q != 0; q = q->next)
+		if (q->op == QADDR && q->a.b2 == OANAME)
+			priv[q->a.w4] = 0;
+}
+
+/* what the loop lp does to the memory */
+static void
+findstores(lp)
+struct loop *lp;
+{
+	struct bl *b;
+	struct quad *q;
+
+	lpcall = lpind = lpnon = 0;
+	for (b = lp->bls; b != 0; b = b->next)
+		for (q = blks[b->blk]->next; q != 0 && q->op != QBBLOCK; q = q->next) {
+			if (q->op == QCALL)
+				lpcall = 1;
+			else if (q->op == QMOVE || (q->op == QSTORE && q->c.b2 != OANAME))
+				lpind = 1;
+			else if (q->c.b2 == OANAME && !priv[q->c.w4])
+				lpnon = 1;
+		}
+}
+
+/* the memory the operand p names, or the quad q loads, may change in the loop */
+static int
+memchanges(q, p)
+struct quad *q;
+struct qa *p;
+{
+	if (p == &q->a && (q->op == QIDR || q->op == QLOAD) && (lpcall || lpind || lpnon))
+		return 1;
+	return p->b2 == OANAME && q->op != QADDR && !priv[p->w4] && (lpcall || lpind);
+}
+
+/* q, or a quad that defines a temporary of it, loads through a pointer */
+static int
+ptrload(q, firstq)
+struct quad *q, *firstq;
+{
+	if ((q->op == QIDR || q->op == QLOAD) && !(q->a.b2 == OABTEMP && betatbl[q->a.w4].isaddr))
+		return 1;
+	if (q->a.b2 == OATEMP && ptrload(tmpsearch(firstq, q->a.w4, (struct quad *)0), firstq))
+		return 1;
+	return q->b.b2 == OATEMP && q->op != QCALL && ptrload(tmpsearch(firstq, q->b.w4, (struct quad *)0), firstq);
+}
+
 /* the quads of the blocks of the loop lp are entered as definitions; the definitions that are register candidates are marked (name from the debug output) */
 void
 findlpdefs(lp)
@@ -371,6 +431,7 @@ struct loop *lp;
 	if (pdebug > 1)
 		printf("findlpdefs()\n");
 	callf = 0;
+	findstores(lp);
 	for (b = lp->bls; b != 0; b = b->next) {
 		n = blks[b->blk]->a.w0;
 		if (pdebug > 2)
@@ -402,10 +463,12 @@ struct loop *lp;
 		if (t->f15) {
 			if (t->q->op == QPARV && t->q->a.b2 == OABTEMP)
 				t->f15 = 0;
-			else if ((t->q->c.b2 == OABTEMP && betatbl[t->q->c.w4].f.b.fld) || t->q->c.w0 == STRTY || t->q->c.w0 == UNIONTY)
+			else if ((t->q->c.b2 == OABTEMP && betatbl[t->q->c.w4].fld) || t->q->c.w0 == STRTY || t->q->c.w0 == UNIONTY)
 				t->f15 = 0;	/* a bit field and the structure it lies in are memory: they stay in the loop */
 			else if (callf && isglobal(t->q))
 				t->f15 = 0;
+			else if (t->q->op == QMOVE || (t->q->op == QSTORE && t->q->c.b2 != OANAME) || (t->q->c.b2 == OANAME && !priv[t->q->c.w4]))
+				t->f15 = 0;	/* a store to memory stays where it is */
 			else {
 				t->q->f1 = 1;
 				if (t->q->c.b2 == OANAME && isglobal(t->q)) {
@@ -430,7 +493,7 @@ liveonexit(lp)
 struct loop *lp;
 {
 	struct bl *e;
-	struct hrec *y;
+	struct brec *y;
 	int i, s;
 
 	if (pdebug > 2) {
@@ -452,13 +515,13 @@ struct loop *lp;
 			s = edges[i].blk;
 			if (pdebug > 3)
 				printf(" %d", s);
-			y = QHREC(blks[s]);
-			if (y->w12 == 0) {
+			y = BREC(blks[s]);
+			if (y->loopno == 0) {
 				if (pdebug > 3) {
-					printf("//calling vecunion(%X, %X, %d),q=%X\n", exitlive, y->f4, lvwords, y);
+					printf("//calling vecunion(%X, %X, %d),q=%X\n", exitlive, y->livein, lvwords, y);
 					prquad(blks[s]);
 				}
-				orvec(exitlive, y->f4, lvwords);
+				orvec(exitlive, y->livein, lvwords);
 			}
 			i = edges[i].next;
 		}
@@ -529,27 +592,27 @@ int ot;
 		t = q->b.b2;
 		i = q->b.w4;
 	}
-	if (t == 4) {
+	if (t == OANAME) {
 		if (pdebug > 3)
 			printf("isdefined(), symbol=%s, lpopt=%d\n", ascii + symtab[i].nameoff, SFISLPOPT(symtab[i].sflags));
 		return SFISLPOPT(symtab[i].sflags);
 	}
-	if (t == 6) {
+	if (t == OASTEMP) {
 		if (pdebug > 3)
-			printf("isdefined(), stmp=%s, lpopt=%d\n", ascii + symtab[betatbl[i].x1].nameoff, SFISLPOPT(symtab[betatbl[i].x1].sflags));
-		return BBIT(i, 12);
+			printf("isdefined(), stmp=%s, lpopt=%d\n", ascii + symtab[betatbl[i].sym].nameoff, SFISLPOPT(symtab[betatbl[i].sym].sflags));
+		return betatbl[i].lpopt;
 	}
-	if (t == 8) {
-		if (betatbl[i].f.b.fld)	/* a bit field is read again in the loop */
+	if (t == OABTEMP) {
+		if (betatbl[i].fld)	/* a bit field is read again in the loop */
 			return 1;
 		if ((q->op == QIDR || q->op == QSTORE) && ot == 2) {
 			if (pdebug > 3)
-				printf("isdefined(), op1=%s, lpopt=%d\n", ascii + symtab[betatbl[i].x1].nameoff, SFISLPOPT(symtab[betatbl[i].x1].sflags));
-			return (SFISLPOPT(symtab[betatbl[i].x1].sflags)) || BBIT(i, 12);
+				printf("isdefined(), op1=%s, lpopt=%d\n", ascii + symtab[betatbl[i].sym].nameoff, SFISLPOPT(symtab[betatbl[i].sym].sflags));
+			return (SFISLPOPT(symtab[betatbl[i].sym].sflags)) || betatbl[i].lpopt;
 		}
 		if (pdebug > 3)
-			printf("isdefined(), beta=%s, lpopt=%d\n", ascii + symtab[betatbl[i].x1].nameoff, SFISLPOPT(symtab[betatbl[i].x1].sflags));
-		return BBIT(i, 12);
+			printf("isdefined(), beta=%s, lpopt=%d\n", ascii + symtab[betatbl[i].sym].nameoff, SFISLPOPT(symtab[betatbl[i].sym].sflags));
+		return betatbl[i].lpopt;
 	}
 	cerror("isdefined(): illegal opnd");
 }
@@ -581,6 +644,8 @@ struct quad *q, *firstq;
 		printf("invopnds(firstq = %X), quad (%X) = \n", firstq, q);
 		prquad(q);
 	}
+	if (memchanges(q, &q->a) || memchanges(q, &q->b))
+		return 0;
 	if (q->a.b2 == OATEMP) {
 		p = tmpsearch(firstq, q->a.w4, (struct quad *)0);
 		if (!invopnds(p, firstq))
@@ -588,7 +653,7 @@ struct quad *q, *firstq;
 		if (q->b.b2 == OANONE)
 			return 1;
 	} else if (q->a.b2 == OANAME || q->a.b2 == OASTEMP || q->a.b2 == OABTEMP) {
-		if (!(q->a.b2 == OABTEMP && BBIT(q->a.w4, 11) && q->b.b2 != OANONE)) {
+		if (!(q->a.b2 == OABTEMP && betatbl[q->a.w4].isaddr && q->b.b2 != OANONE)) {
 			if (isdefined(q, 2))
 				return 0;
 			if (q->b.b2 == OANONE)
@@ -609,7 +674,7 @@ struct quad *q, *firstq;
 			return 0;
 		return 1;
 	} else if (q->b.b2 == OANAME || q->b.b2 == OASTEMP || q->b.b2 == OABTEMP) {
-		if (q->b.b2 == OABTEMP && BBIT(q->b.w4, 11))
+		if (q->b.b2 == OABTEMP && betatbl[q->b.w4].isaddr)
 			return 1;
 		if (isdefined(q, 3))
 			return 0;
@@ -633,14 +698,14 @@ unsigned *vec;
 		prvec(vec, 3, 1);
 	}
 	if (q->c.b2 == OANAME)
-		k = bitpos(q, 1, 4);
+		k = bitpos(q, 1, OANAME);
 	else if (q->c.b2 == OASTEMP)
-		k = bitpos(q, 1, 6);
+		k = bitpos(q, 1, OASTEMP);
 	else if (q->c.b2 == OABTEMP) {
 		if (q->op == QSTORE)
-			k = bitpos(q, 1, 4);
+			k = bitpos(q, 1, OANAME);
 		else
-			k = bitpos(q, 1, 6);
+			k = bitpos(q, 1, OASTEMP);
 	} else
 		cerror("notlive(): illegal rslt opnd");
 	if (pdebug > 3)
@@ -657,7 +722,7 @@ struct quad *q;
 {
 	struct bl *b;
 	struct quad *x;
-	int v, k1, k2, i, s;
+	int v, k1, k2, i, s, first;
 
 	if (pdebug > 2) {
 		printf("domuse(hdr=%d,blk=%d,q=%X), quad=\n", lp->hdr, blk, q);
@@ -667,6 +732,7 @@ struct quad *q;
 	k1 = bitpos(q, 1, s);
 	for (b = lp->bls; b != 0; b = b->next) {
 		i = b->blk;
+		first = i == blk;	/* in its own block: what stands before q sees the old value */
 		for (x = blks[i]->next; x != 0; x = x->next) {
 			if (x->op == QBBLOCK)
 				break;
@@ -675,8 +741,10 @@ struct quad *q;
 				k2 = bitpos(x, 2, v);
 			else if (x->f5 && (v = issym(x, 3)))
 				k2 = bitpos(x, 3, v);
-			if (v && k2 == k1 && !isdom(hdrdtree, blk, i))
+			if (v && k2 == k1 && (first || !isdom(hdrdtree, blk, i)))
 				return 0;
+			if (x == q)
+				first = 0;
 		}
 	}
 	return 1;
@@ -824,12 +892,12 @@ struct loop *lp;
 		h = skiphdrs(blks[t->x0]);
 		if (!invopnds(q, h))
 			goto L2;
-		if (!domexits(lp, t->x0) && !notlive(q, exitlive))
-			goto L2;
+		if (!domexits(lp, t->x0) && (!notlive(q, exitlive) || ptrload(q, h)))
+			goto L2;	/* it may never be reached */
 		if (q->c.b2 == OANAME && symtab[q->c.w4].sx6 > vafc)
-			goto L3;
-		if (q->c.b2 == OABTEMP && q->op == QSTORE && symtab[betatbl[q->c.w4].x1].sx6 > vafc)
-			goto L3;
+			goto L1;
+		if (q->c.b2 == OABTEMP && q->op == QSTORE && symtab[betatbl[q->c.w4].sym].sx6 > vafc)
+			goto L1;
 		if (pdebug > 3) {
 			printf("moving def to possible inv list\n");
 			prquad(q);
@@ -855,7 +923,7 @@ struct loop *lp;
 		continue;
 L2:		chkbscindvar(t);
 L1:		prev = t;
-L3:		t = t->next;
+		t = t->next;
 	}
 	if (pdebug > 2) {
 		printf("\nlpinvhdr\n");
@@ -880,15 +948,14 @@ L3:		t = t->next;
 		h = skiphdrs(blks[t->x0]);
 		marklpinv(t->q, h);
 	}
-	if (invagain) {
-		u = lpdefs;
-		if (u != 0) {
-			while (u->next != 0)
-				u = u->next;
-			u->next = invdefs;
-		} else
-			lpdefs = invdefs;
-	}
+	/* back to the definitions of the loop, also when none could be moved */
+	u = lpdefs;
+	if (u != 0) {
+		while (u->next != 0)
+			u = u->next;
+		u->next = invdefs;
+	} else
+		lpdefs = invdefs;
 }
 
 /* a node of the dominator tree for the block phblk (the new preheader) is put above the block hblk (name from the debug output) */
@@ -1148,10 +1215,12 @@ found:
 	}
 	addedge(&nq->b.w4, hblk);
 	addedge(&hq->a.w4, blkno);
-	QHREC(nq) = (struct hrec *)taballoc(28, 2);
-	QHREC(nq)->f4 = QHREC(hq)->f4;
-	if (flag == 1)
-		QHREC(nq)->f0 = QHREC(hq)->f4;
+	BREC(nq) = (struct brec *)taballoc(28, 2);
+	BREC(nq)->livein = BREC(hq)->livein;
+	if (flag == 1) {	/* buildgraph() and canshare() read f18: no definition reaches the new block */
+		BREC(nq)->liveout = BREC(hq)->livein;
+		BREC(nq)->reachin = (unsigned *)taballoc(dfwords * 2, 3);
+	}
 	blks[blkno] = nq;
 	blkno++;
 	if (blkno > maxblk) {
@@ -1218,7 +1287,7 @@ struct loop *lp;
 		blk = b->blk;
 		if (pdebug > 1)
 			printf("proceslp(): looking at block=%d\n", blk);
-		if (QHREC(blks[blk])->w12) {
+		if (BREC(blks[blk])->loopno) {
 			if (pdebug > 2)
 				printf("proceslp(): looking at loop block=%d\n", blk);
 			for (q = blks[blk]->next; q != 0; q = q->next) {
@@ -1292,6 +1361,7 @@ again:
 	if (!first)
 		tabfree(7, (char *)0);
 	livevars();
+	findpriv();
 	maxtmp = nbeta;
 	clearblocks();
 	lp = loops;

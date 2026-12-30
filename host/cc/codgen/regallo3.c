@@ -14,11 +14,6 @@ static char rcname[][8] __attribute__((unused)) = {
 };
 
 
-/* the order of the word registers when a node is put on the free list: r1 .. r7, then r0 */
-
-#define D2PK(t)	((t)->kind != RKTEMP)
-
-
 void
 rsinit(void)
 {
@@ -84,8 +79,6 @@ rsbuild(void)
 	rspool = n;
 }
 
-/* debug: print a list of register nodes */
-
 /*
  * Split the node n into two nodes of class k: a long node into two words, a word node into two bytes,
  * a long variable node into two word variable nodes. The new node gets the lower register.
@@ -119,7 +112,8 @@ newnode(struct rs *n, int k)
 	}
 }
 
-static int rweight[16] = { 8, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+/* the order of the word registers when a node is put on the free list: r1 .. r7, then r0; only the classes RCWORD and RCPAIR look here */
+static char rweight[8] = { 8, 1, 2, 3, 4, 5, 6, 7 };
 
 /*
  * Put the node n at its place in the free list again. mode 1: the node was just freed or changed, its

@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28 on `zeus40`; five merges of `zeus33` are made (302; 304, 308 and 306 in two; step 2 of 310 in two), the next one comes after step 3 of 310; ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
+active since 2026-12-28 on `zeus40`; twelve merges of `zeus33` are made (the log); ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
 
 ## Goal
 
@@ -103,3 +103,6 @@ New functions of the network.
 - 2026-12-29: the tenth merge (`zeus33` at `1f307b93e`: step 6 of 310, all other commands). Conflicts in `su.c` (`/z/bin` in the PATH), `killall.c` (the long entries of the process table), `sysgen.c` of ZEUS (the network), the corpus sysgenzeus and the lists. The question of `sysgen` for the network ends at the end of the input too (#720), `killall` reports a read error also with the network. checkall -b: only files of the network differ from the build of 3.3 (67 WEGA, 82 ZEUS); the stack test and 17 corpora hold, sysgenzeus and one case of su recorded again. Not run in MAME: the kernel is that of the ninth merge.
 - 2026-12-29: the eleventh merge (`zeus33` at `d47877d4f`: #393 mended, `clokint` looks once whether a disk is at work). No conflict. checkall -b: ALL OK; only the kernels, the drivers of the disks and `sys/iobuf.h` changed. Against the full build of `zeus33` only the files of the network
   and those of this change differ; the stack test and 17 corpora hold, the case `user` of `sysgen` recorded again: `md.o` in its result has changed. The lists of the release written anew.
+- 2026-12-30: the twelfth merge (`zeus33` at `8bf485009`: 310 to 319, the clock modules). Conflicts only in the recorded results of `sysgen` and the two lists of the release. `uts/inet/Makefile` of WEGA follows 3.3: the drivers of `dev/clock`
+  in place of `timer.c`, `u.o` by `cas`. WEGA is built and a disk made of it for the real P8000 (owner: no checks, 430 begins early); its list is written anew. **Still to do:** build ZEUS (and write its list), `checkall -b`, the stack test and the corpora,
+  record `sysgen` again (its result is that of 3.3 where both had changed), a boot in MAME. `host/PLZ` is at `d5e69425`.

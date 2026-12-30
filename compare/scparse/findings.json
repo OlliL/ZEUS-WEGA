@@ -493,22 +493,6 @@
     }
    ]
   },
-  "argdebug": {
-   "file": "pftn1.c",
-   "orig": "0x4a1e",
-   "size_orig": 22,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
-    }
-   ],
-   "note": "Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess.",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ]
-  },
   "buildtree": {
    "file": "trees1.c",
    "orig": "0x4a34",
@@ -1769,7 +1753,7 @@
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "the parameters in registers (sfldc 1, 2), register variables get no place; BACKAUTO, RTOLBYTES gone"
+     "reason": "the parameters in registers (sparpos 1, 2), register variables get no place; BACKAUTO, RTOLBYTES gone"
     }
    ]
   },

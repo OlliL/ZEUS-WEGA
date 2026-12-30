@@ -869,29 +869,6 @@ readenv()
 	}
 }
 
-
-sccstrip(pstr)
-register CHARSTAR pstr;
-{
-	register CHARSTAR p2;
-	register CHARSTAR sstr;
-
-	sstr = pstr;
-	for(; *pstr ; pstr++)
-		if(*pstr == RCURLY)
-		{
-			if(isdigit(pstr[1]))
-			if(pstr != sstr)
-			if(pstr[-1] != DOLLAR)
-			{
-				for(p2 = pstr; *p2 && (*p2 != LCURLY); p2++);
-				if(*p2 == CNULL)
-					break;
-				strshift(pstr, -(int)(p2-pstr+1) );
-			}
-		}
-}
-
 /*
  *	Shift a string `pstr' count places. negative is left, pos is right
  *	Negative shifts cause char's at front to be lost.
@@ -924,7 +901,6 @@ register int count;
 
 
 /*
- *	execlp(name, arg,...,0)	(like execl, but does path search)
  *	execvp(name, argv)	(like execv, but does path search)
  */
 #include <errno.h>
@@ -932,12 +908,6 @@ register int count;
 
 CHARSTAR execat();
 extern	errno;
-
-execlp(name, argv)
-CHARSTAR name, argv;
-{
-	return(execvp(name, &argv));
-}
 
 execvp(name, argv)
 CHARSTAR name, *argv;

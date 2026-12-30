@@ -1096,7 +1096,6 @@ step 1 make: exit=0
  	nosuchprogram
  *** Error code 1
  	nosuch | cat
- *** Error code 1
  	exit 3
  *** Error code 3
  	./script arg
@@ -1119,7 +1118,6 @@ step 2 make: exit=0
  	nosuchprogram
  *** Error code 1 (ignored)
  	nosuch | cat
- *** Error code 1 (ignored)
  	exit 3
  *** Error code 3 (ignored)
  	./script arg

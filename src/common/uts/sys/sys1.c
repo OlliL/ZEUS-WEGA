@@ -256,6 +256,7 @@ register unsigned nargc;
 	int scn, nseg, cseg;
 	int segment;
 	int stackno;
+	int atr;
 	char segno[NUSEGS];
 	int j;
 	unsigned int segmts[NUSEGS];
@@ -316,8 +317,13 @@ register unsigned nargc;
 						break;
 				} else
 					break;
+				atr = u.u_exdata.segtable[j].sg_atr & (SG_CODE|SG_DATA|SG_BSS|SG_STACK);
+				if (atr == SG_STACK)	/* sld -Ms: the stack is no segment of the list, u_stakseg names it */
+					continue;
 				segno[++scn] = segment;
 				segmts[scn] = 0;
+				if (atr == 0)		/* nothing in it: not the size the program before had there */
+					sestabur(0, segno[scn], scn, 1);
 				if (u.u_exdata.segtable[j].sg_atr & SG_CODE){
 					if (segment > 0x3f){
 						u.u_error = ETSN2BIG;
@@ -376,6 +382,7 @@ register unsigned nargc;
 			readi(ip);
 			u.u_segflg = 0;
 		}
+		nseg = scn + 1;
 		if (code_size != 0 && (ip->i_flag & ITEXT) == 0 && ip->i_count != 1){
 			u.u_error = ETXTBSY;
 			goto out;

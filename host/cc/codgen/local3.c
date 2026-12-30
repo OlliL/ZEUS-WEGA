@@ -336,7 +336,7 @@ regargs(int tot)
 			else
 				mn = fldd;
 #ifdef SEG
-			printf("\t%s\t|_stkseg+~L1+%ld|(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
+			printf(SHORTL1(s->soffset / SZCHAR) ? "\t%s\t|_stkseg+~L1+%ld|(fp),%s\n" : "\t%s\t_stkseg+~L1+%ld(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
 #else
 			if (maxoff + s->soffset)
 				printf("\t%s\t~L1+%ld(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
@@ -349,11 +349,11 @@ regargs(int tot)
 		return;
 #ifdef SEG
 	if (hi == lo)
-		printf("\tld\t|_stkseg+~L1+%u|(fp),r%d\n", t, lo);
+		printf(SHORTL1(t) ? "\tld\t|_stkseg+~L1+%u|(fp),r%d\n" : "\tld\t_stkseg+~L1+%u(fp),r%d\n", t, lo);
 	else if (!(lo & 1) && hi - lo == 1)
-		printf("\tldl\t|_stkseg+~L1+%u|(fp),rr%d\n", t, lo);
+		printf(SHORTL1(t) ? "\tldl\t|_stkseg+~L1+%u|(fp),rr%d\n" : "\tldl\t_stkseg+~L1+%u(fp),rr%d\n", t, lo);
 	else
-		printf("\tldm\t|_stkseg+~L1+%u|(fp),r%d,#%d\n", t, lo, hi - lo + 1);
+		printf(SHORTL1(t) ? "\tldm\t|_stkseg+~L1+%u|(fp),r%d,#%d\n" : "\tldm\t_stkseg+~L1+%u(fp),r%d,#%d\n", t, lo, hi - lo + 1);
 #else
 	if (hi == lo) {
 		if ((long)(unsigned)t + maxoff)
@@ -927,13 +927,19 @@ zzzcode(NODE *p, char c)
 			m3 = p->in.rall & 0xEFFF;
 			printf("%s,", rnames[m3]);
 			expand(p, FOREFF, "AL\n");
+			/* the base is read: the argument may lie in its register (issue #896) */
+			recl2(u);
+			if (u->in.op == OREG) {
+				u->in.op = ICON;
+				u->in.sname = 0;
+				u->tn.lval = 0;
+			}
 			k3 = getreg(n3 == 4 ? RCPAIR : RCWORD, m3, RJAM, p->in.sname);
 			if (m3 == k3) {
 				rbusy(m3, n3 == 4 ? LONG : INT, p->in.sname, p->tn.lval);
 				return;
 			}
-			rfree(k3, n3 == 4 ? LONG : INT);
-			rsreturn(n3 == 4 ? RCPAIR : RCWORD, k3);
+			cerror("structure argument: register %d not free", m3);
 			return;
 		}
 		if (!tshape(u, STAREG))

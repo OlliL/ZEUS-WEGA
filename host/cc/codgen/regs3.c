@@ -112,7 +112,7 @@ tabfind(int key)
 	for (i = 0; ; ) {
 		if (tmptab[i].off < 0 || key == tmptab[i].off)
 			break;
-		if (++i > 0x4f)
+		if (++i >= NTMPTAB)
 			break;
 	}
 	return i;
@@ -148,7 +148,7 @@ fixtemp(NODE *p)
 	}
 	i = tabfind(p->tn.rval);
 	if (tmptab[i].off != p->tn.rval) {
-		if (i == 0x50)
+		if (i == NTMPTAB)
 			cerror("TEMP table overflow\n");
 		tmptab[i].off = p->tn.rval;
 		if (p->tn.lval == -1) {
@@ -163,10 +163,10 @@ fixtemp(NODE *p)
 			tmptab[i].inreg = 0;
 			tmptab[i].reg = (int)((long)(unsigned)p->stn.stsize + frame0);
 		}
-		if (i + 1 != 0x50)
+		if (i + 1 != NTMPTAB)
 			tmptab[i + 1].off = -1;
 	}
-	tmptab[i].done = p->tn.lval;
+	tmptab[i].done = p->tn.lval != 0;
 	if (tmptab[i].inreg == 1) {
 		p->in.op = REG;
 		p->tn.lval = 0;
@@ -192,7 +192,7 @@ tmpcleanup(void)
 	int j;
 	struct rs *n;
 
-	for (i = 0; i <= 0x4f && tmptab[i].off >= 0; i++) {
+	for (i = 0; i < NTMPTAB && tmptab[i].off >= 0; i++) {
 		if (tmptab[i].done)
 			continue;
 		if (tmptab[i].inreg == 1) {
@@ -202,7 +202,7 @@ tmpcleanup(void)
 				n->busy = 0;
 			}
 		}
-		for (j = i + 1; j <= 0x4f; j++) {
+		for (j = i + 1; j < NTMPTAB; j++) {
 			if (tmptab[j].off < 0) {
 				if (i + 1 == j) {
 					tmptab[i].off = -1;
@@ -286,6 +286,9 @@ mapregs(NODE *p)
 		break;
 	case UNARY AND:
 		m = p->in.left;
+		/* a store through the pointer changes the parameter in the frame: the register it came in is no copy from here on */
+		if (m->in.op == NAME && m->in.sname && m->in.sname->sclass == PARAM)
+			symuse(m->in.sname);
 		if ((m->in.op == NAME && m->in.sname != 0 && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0) ||
 		    (m->in.op == OREG && m->tn.lval >= 0)) {
 			m = clocal(m);
@@ -587,6 +590,15 @@ nxwork(NODE *p, int nx)
 		SAVEREGS("A4UL");
 		rnnullcall();
 		break;
+	case 36:		/* a bit field: the value was shifted in its own register */
+		rnnullw(getlr(p, '1')->tn.rval);
+		rnnullw(getlr(p, '2')->tn.rval);
+		rnnullp(getlr(p, 'R'));
+		break;
+	case 37:		/* a pointer in memory: the sum was made in the register of the right side */
+		rnnullt(getlr(p, 'L'), 5);
+		rnnullp(getlr(p, 'R'));
+		break;
 	default:
 		cerror("regfile: illegal register update case\n");
 	}
@@ -682,6 +694,14 @@ oregfix(NODE *p)
 	p->in.sname = p->in.sname->sclass == PARAM && ((SFISPMEM(p->in.sname->sflags)) == 1) ? fpsym2 : fpsym1;
 }
 
+/* the entry of regvar of the variable s, as rcmd() made it */
+static int regvarno(struct sym *s)
+{
+	if (s->stype == FLOAT || s->stype == DOUBLE)
+		return s->sbyte5 - 19 + NREGVW;
+	return s->sbyte5 - 7;
+}
+
 /* command F: a register variable or a temporary is released */
 void
 fcmd(int n)
@@ -691,7 +711,7 @@ fcmd(int n)
 
 	if (n > 0) {
 		s = mapn(n);
-		i = s->sbyte5;
+		i = regvarno(s);
 	} else {
 		i = findtemp(-n);
 		if (i == -1)
@@ -808,7 +828,7 @@ scmd(int n)
 		t = s->stype;
 		off = s->soffset;
 		reg = s->sbyte5;
-		i = reg - 7;
+		i = regvarno(s);
 		if (regvar[i].rcls != STATIC)
 			off = off / SZCHAR;
 		tmp = s->sclass;

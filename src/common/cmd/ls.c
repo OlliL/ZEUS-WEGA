@@ -354,6 +354,7 @@ char *argv[];
 	if (outcol)
 		putc('\n', stdout);
 	fflush(stdout);
+	exit(0);
 }
 
 /*

@@ -1,6 +1,6 @@
 """Corpus of calprog (host/recon/corpusrun.py): /usr/lib/calprog (src/common/cmd/calprog.c: System
 III's), on the cases of compare/calprog/tests.txt (host/recon/casefile.py): the egrep pattern of calendar for
-the clock of the machine. main ends without exit: the exit status is not compared."""
+the clock of the machine."""
 import os
 import sys
 
@@ -13,7 +13,6 @@ ORIG = 'usr/lib/calprog'
 PROG = 'calprog'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

@@ -298,7 +298,7 @@ efcode(){
 	if( strftn ){  /* a static area for the returned structure */
 		p = curftn;
 		i = getlab();
-		curftn->sfld8 = i;
+		curftn->sblkno = i;
 		size = tsize( DECREF(p->stype), p->dimoff, p->sizoff ) / SZCHAR;
 		n = sectsize[ADATA] & 1;	/* a byte to skip */
 		if( sectfull( ADATA, size + n ) ) newsect( ADATA );
@@ -323,10 +323,9 @@ bfcode( a, n ) struct symtab *a[]; {
 		the entries of the arguments; n is the number */
 	register i;
 	register temp;
-	register r;
 	register struct symtab *p;
 	OFFSZ off;
-	int words, flags, lab;
+	int words, lab;
 
 	lineid();
 	locctr( PROG );
@@ -351,11 +350,9 @@ bfcode( a, n ) struct symtab *a[]; {
 	for( i=0; i<n; ++i ){
 		p = a[i];
 		words = (tsize( p->stype, p->dimoff, p->sizoff ) + 15) / 16;
-		flags = p->sfldb;
 		if( p->sclass == REGISTER ){
 			temp = p->offset;  /* save register number */
-			r = p->stype == DOUBLE ? temp - 16 : temp;
-			if( p->sfldc == 2 ){
+			if( p->sparpos == 2 ){
 				p->sclass = PARAM;  /* forget that it is a register */
 				p->offset = NOOFFSET;
 				oalloc( p, &off );
@@ -363,8 +360,8 @@ bfcode( a, n ) struct symtab *a[]; {
 				p->sclass = REGISTER;   /* remember that it is a register */
 				}
 			}
-		else if( p->sfldc != 1 && oalloc( p, &off ) ) cerror( "bad argument" );
-		else if( p->sfldc == 1 ) p->sclass = PARAM;
+		else if( p->sparpos != 1 && oalloc( p, &off ) ) cerror( "bad argument" );
+		else if( p->sparpos == 1 ) p->sclass = PARAM;
 		}
 	}
 

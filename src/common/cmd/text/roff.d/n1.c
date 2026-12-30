@@ -536,6 +536,9 @@ char a;
 	register char *p;
 	register i;
 
+#ifdef unix
+	ttyod = 2;	/* before the options: their messages go there too */
+#endif
 #ifndef NROFF
 #ifndef SMALL
 	acctg();/*open troff actg file while mode 4755*/
@@ -565,7 +568,6 @@ char a;
 	register i,j;
 
 #ifdef unix
-	ttyod = 2;
 	if(((ttyp=ttyname(j=0)) != (char *)0) ||
 	   ((ttyp=ttyname(j=1)) != (char *)0) ||
 	   ((ttyp=ttyname(j=2)) != (char *)0)

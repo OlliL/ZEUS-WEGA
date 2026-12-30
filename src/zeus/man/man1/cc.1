@@ -238,6 +238,10 @@ cas(1), ld(1).
 The diagnostics produced by the compiler, 
 assembler, or linker 
 are self-explanatory.
+.PP
+A very large function can be too much for an optimizer.
+It says so, and the program is compiled without that optimization
+("no optimization performed").
 .SH IMPLEMENTATION
 .PP
 The 

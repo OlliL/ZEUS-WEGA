@@ -112,6 +112,7 @@ char **argv;
 	}
 	create = TRUE;
 	to_line(LAST);
+	exit(0);
 }
 
 /*

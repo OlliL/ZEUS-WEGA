@@ -531,14 +531,6 @@ shift(v)
 	lshift(argv->vec, 1);
 }
 
-deletev(cp)
-	register char *cp;
-{
-
-	if (adrof(cp))
-		unsetv(cp);
-}
-
 #ifndef V6
 exportpath(val)
 char **val;

@@ -272,3 +272,56 @@ host: rm a
 step: upkeep -m .
 stdin: in
 expect: output contains 'a: cannot chown'
+
+== modify-owner
+# man: -m change of uid and gid; src change: empty and negative answers, a file marked DELETE, one that is not there
+-- in
+a
+ch
+uid
+
+uid
+-5
+uid
+7
+gid
+
+gid
+-5
+gid
+8
+mode
+
+done
+nosuch
+b
+de
+yes
+-- case
+machine: user 0 0
+host: : > .contents && : > a && : > b && chmod 644 a b in
+step: upkeep -i .
+step: upkeep -m .
+stdin: in
+step: upkeep -l .
+
+== slow-owner
+# src update: the owner and the group are put back, a directory that does not belong there is removed; -s asks, -f does not
+-- in
+yes
+yes
+yes
+yes
+-- case
+machine: user 0 0
+host: mkdir d; : > d/.contents; : > d/a; chmod 644 d/a
+step: upkeep -i d
+step: chown 7 d/a
+step: chgrp 8 d/a
+host: chmod 600 d/a; mkdir d/x
+step: upkeep -s d
+stdin: in
+step: chown 7 d/a
+step: chgrp 8 d/a
+host: mkdir d/x; : > d/x/f
+step: upkeep -f d

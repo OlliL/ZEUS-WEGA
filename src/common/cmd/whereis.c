@@ -108,6 +108,7 @@ usage:
 		} else
 			lookup(*argv++);
 	while (--argc > 0);
+	exit(0);
 }
 
 getlist(argcp, argvp, flagp, cntp)

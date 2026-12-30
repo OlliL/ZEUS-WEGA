@@ -33,4 +33,5 @@ char **argv;
 		tb.ta_con[1] = MINS(cb.ct_con[1]);
 		fwrite(&tb, sizeof(tb), 1, stdout);
 	}
+	exit(0);
 }

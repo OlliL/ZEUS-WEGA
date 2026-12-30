@@ -55,7 +55,7 @@ static struct dopest qtab[] = {
 	{ QLE, "LE", FLE },
 	{ QLE, "LE", ULE },
 	{ QLE, "LE", LE },
-	{ QLOAD, "LOAD", 126 },
+	{ QLOAD, "LOAD", LDPLACE },
 	{ QLOOP, "LOOP", 0 },
 	{ QLT, "LT", FLT },
 	{ QLT, "LT", ULT },

@@ -44,7 +44,7 @@ oalloc( p, poff ) register struct symtab *p; register OFFSZ *poff; {
 	al = talign( p->stype, p->sizoff );
 	noff = off = *poff;
 	tsz = tsize( p->stype, p->dimoff, p->sizoff );
-	if( (p->sclass == PARAM || p->sclass == REGISTER) && p->sfldc == 2 &&
+	if( (p->sclass == PARAM || p->sclass == REGISTER) && p->sparpos == 2 &&
 			(p->stype==CHAR||p->stype==UCHAR||p->stype==SHORT||p->stype==USHORT) ){
 		off = upoff( (long)SZINT, ALINT, &noff );
 		off = noff - tsz;
@@ -54,7 +54,7 @@ oalloc( p, poff ) register struct symtab *p; register OFFSZ *poff; {
 		off = upoff( (long)SZINT, ALINT, &noff );
 		off = noff - tsz;
 		}
-	else if( p->sclass != REGISTER || p->sfldc == 2 || p->sfldc == 1 ) off = upoff( tsz, al, &noff );
+	else if( p->sclass != REGISTER || p->sparpos == 2 || p->sparpos == 1 ) off = upoff( tsz, al, &noff );
 	else off = 0;
 
 	if( p->sclass != REGISTER ){ /* in case we are allocating stack space for register arguments */
@@ -72,7 +72,6 @@ struct shdr shdr;
 long shdrpos;
 struct symtab *refsym[551];	/* the referenced symbols of a function */
 struct ref reftab[551];	/* the references of a function */
-int taglist[500];	/* the member lists */
 int commflag;	/* the declaration is a common (nidcl, commdec) */
 struct symtab *hashtab[HASHSZ];	/* the hash chains */
 char ntab[NTABSZ];	/* the names */
@@ -500,7 +499,7 @@ lookup( name, s, mk, cls ) char *name; {
 		if( cls == 2 && (q->sclass == STNAME || q->sclass == UNAME || q->sclass == ENAME) ) continue;	/* a member */
 		if( (q->sflags & (SMOS|SHIDDEN)) != s ) continue;
 		if( strcmp( t, u ) ) continue;
-		if( mk && blevel && !q->slevel && q->sclass != PARAM ) refid( q );
+		if( (mk || cls == 2) && blevel && !q->slevel && q->sclass != PARAM ) refid( q );
 		return( q );
 		}
 	if( !mk ) return( 0 );
@@ -514,7 +513,7 @@ lookup( name, s, mk, cls ) char *name; {
 	q->stype = UNDEF;
 	q->sclass = SNULL;
 	q->slevel = blevel;
-	q->sfld8 = q->sfldb = q->sfldc = 0;
+	q->sblkno = q->sregno = q->sparpos = 0;
 	q->offset = 0;
 	q->dimoff = q->sizoff = q->symno = 0;
 	if( blevel ){
@@ -720,8 +719,8 @@ putsym( p ) register struct symtab *p; { /* a symbol into the .S file */
 		int s_name;
 		TWORD s_type;
 		char s_class;
-		char s_b;
-		int s_8;
+		char s_regno;
+		int s_blkno;
 		long s_offset;
 		long s_size;
 		unsigned s_no:12, s_f0:1, s_f1:1, s_f2:1, s_f3:1;	/* s_no in bits 4..15, s_f0 in bit 3 */
@@ -737,9 +736,9 @@ putsym( p ) register struct symtab *p; { /* a symbol into the .S file */
 	x.s_type = p->stype;
 	x.s_class = p->sclass;
 	x.s_offset = p->offset;
-	x.s_b = p->sfldb;
+	x.s_regno = p->sregno;
 	x.s_size = dimtab[p->sizoff];
-	x.s_8 = p->sfld8;
+	x.s_blkno = p->sblkno;
 	x.s_no = p->symno;
 	x.s_f0 = 0;
 	x.s_f1 = 0;
@@ -756,15 +755,14 @@ putsym( p ) register struct symtab *p; { /* a symbol into the .S file */
 		if( (i = dimtab[p->sizoff+1]) >= 0 ){
 		x.s_tag = ntaglist;
 		while( dimtab[i] ){
-			if( ntaglist >= 499 ) cerror( "too many structure members" );
+			if( ntaglist >= NTAGLIST-1 ) cerror( "too many structure members" );
 			taglist[ntaglist++] = ((struct symtab *) dimtab[i++])->symno;
 			}
 		taglist[ntaglist++] = dimtab[i];
 		}
 		}
-	else x.s_tag = 0;
-	fwrite( &x, 22, 1, sfile );
-	shdr.h_syms += 22;
+	fwrite( &x, sizeof x, 1, sfile );
+	shdr.h_syms += sizeof x;
 	}
 
 putnames(){ /* the names into the .S file */

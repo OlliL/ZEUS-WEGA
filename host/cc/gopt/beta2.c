@@ -35,7 +35,7 @@ void betainit(void)
 			flag = 1;
 		/* fall through */
 		case QINDEX:
-			if (q->a.b2 == OABTEMP && bbit(q->a.w4, 11)) {
+			if (q->a.b2 == OABTEMP && betatbl[q->a.w4].isaddr) {
 				if (q->b.b2 == OAICON || q->b.b2 == OALCON)
 					flag = 1;
 			}
@@ -46,8 +46,8 @@ void betainit(void)
 				x = almap(&q->a, q->op == QINDEX ? 3 : q->op);
 				y = q->a.w4;
 			} else if (q->a.b2 == OABTEMP) {
-				x = betatbl[q->a.w4].x0;
-				y = betatbl[q->a.w4].x1;
+				x = betatbl[q->a.w4].alias;
+				y = betatbl[q->a.w4].sym;
 			} else
 				continue;
 			goto alloc;
@@ -57,11 +57,11 @@ void betainit(void)
 				x = almap(&q->a, q->op);
 				y = q->a.w4;
 			} else if (q->a.b2 == OABTEMP) {
-				x = betatbl[q->a.w4].x0;
-				y = betatbl[q->a.w4].x1;
+				x = betatbl[q->a.w4].alias;
+				y = betatbl[q->a.w4].sym;
 			} else
 				continue;
-			if (q->a.b2 == OABTEMP && bbit(q->a.w4, 11))
+			if (q->a.b2 == OABTEMP && betatbl[q->a.w4].isaddr)
 				flag = 1;
 			goto alloc;
 		case QCOPY:
@@ -72,28 +72,26 @@ void betainit(void)
 			goto alloc;
 		default:
 			if (q->a.b2 == OABTEMP && q->c.b2 == OATEMP) {
-				x = betatbl[q->a.w4].x0;
-				y = betatbl[q->a.w4].x1;
+				x = betatbl[q->a.w4].alias;
+				y = betatbl[q->a.w4].sym;
 				goto alloc;
 			}
 			if (q->b.b2 != OABTEMP || q->c.b2 != OATEMP)
 				continue;
-			x = betatbl[q->b.w4].x0;
-			y = betatbl[q->b.w4].x1;
+			x = betatbl[q->b.w4].alias;
+			y = betatbl[q->b.w4].sym;
 		}
 	alloc:
 		t = (struct bt *)tabzalloc((int)sizeof(struct bt), 10, 5);
-		t->x0 = x;
-		t->x1 = y;
-		t->v.x[0] = q->c.w4;
-		t->v.x[1] = -1;
-		t->f.b.bopt = 0;
-		t->f.b.b12 = 0;
-		t->f.b.f15 = 0;
-		t->f.b.fl = flag;
-		t->f.b.f14 = 0;
-		t->f.b.b10 = 0;
-		t->f.b.fld = q->op == QFIELD;	/* also the place a bit field is stored in */
+		t->alias = x;
+		t->sym = y;
+		t->tempno = q->c.w4;
+		t->offset = -1;
+		t->bopt = 0;
+		t->lpopt = 0;
+		t->isaddr = flag;
+		t->ptrcopy = 0;
+		t->fld = q->op == QFIELD;	/* also the place a bit field is stored in */
 		q->c.b2 = OABTEMP;
 		q->c.w4 = nbeta;
 		nbeta++;
@@ -108,7 +106,7 @@ void betaset(struct qa *a)
 	int i;
 
 	for (i = maxtmp; i < nbeta; i++)
-		if (betatbl[i].v.x[0] == a->w4) {
+		if (betatbl[i].tempno == a->w4) {
 			a->b2 = OABTEMP;
 			a->w4 = i;
 			break;
@@ -120,16 +118,14 @@ int betanew(int n)
 	struct bt *t;
 
 	t = (struct bt *)tabzalloc((int)sizeof(struct bt), 10, 5);
-	t->f.b.f14 = 1;
-	t->f.b.f15 = 0;
-	t->f.b.bopt = 0;
-	t->f.b.b12 = 0;
-	t->f.b.b10 = 0;
-	t->f.b.fld = 0;
-	t->v.x[0] = n;
-	t->v.x[1] = -1;
-	t->x0 = 0;
-	t->x1 = 0;
+	t->bopt = 0;
+	t->lpopt = 0;
+	t->ptrcopy = 0;
+	t->fld = 0;
+	t->tempno = n;
+	t->offset = -1;
+	t->alias = 0;
+	t->sym = 0;
 	return 1;
 }
 
@@ -140,10 +136,10 @@ void betaprint(void)
 	printf("BETA TABLE\n");
 	for (i = 0; i < nbeta; i++) {
 		printf("// (%d)", i);
-		printf("variable = %s, ", ascii + symtab[betatbl[i].x1].nameoff);
-		printf("aliaspos = %d, ", betatbl[i].x0);
-		printf("tempno = %d, ", betatbl[i].v.x[0]);
-		if (!bbit(i, 13))
+		printf("variable = %s, ", ascii + symtab[betatbl[i].sym].nameoff);
+		printf("aliaspos = %d, ", betatbl[i].alias);
+		printf("tempno = %d, ", betatbl[i].tempno);
+		if (!betatbl[i].bopt)
 			printf("boptimize = FALSE\n");
 		else
 			printf("boptimize = TRUE\n");

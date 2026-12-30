@@ -8,6 +8,7 @@
 #define TBLSZ 256
 #define ARRAYST 0241
 #define MAXIND 2048
+#define ARRAY 2
 #define NL 1
 #define NG 2
 #define NE 3
@@ -48,13 +49,14 @@ struct blk {
 	char	*wt;
 	char	*beg;
 	char	*last;
-	int	str;	/* a string, not a number */
+	int	str;	/* 0 a number, 1 a string, ARRAY an array (load) */
 };
 struct	blk *hfree;
 struct	blk *getwd();
 struct	blk *lookwd();
 struct	blk *getdec();
 struct	blk *morehd();
+struct	blk *array();
 
 struct	blk *arg1, *arg2;
 int	svargc;

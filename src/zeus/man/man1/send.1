@@ -9,6 +9,9 @@ SEND \- Uploader from the Zilog Z8000 Development Module
 .SH SYNOPSIS
 .B SEND
 \fIfile start end [entry]\fR
+.sp
+.B U8SEND
+\fIfile start length [entry]\fR
 .SH DESCRIPTION
 .B SEND
 is invoked from the monitor and
@@ -39,9 +42,14 @@ the file is marked executable.
 An existing file with the same name is overwritten.
 The file is of type N_MAGIC1 (Z8000 executable) and is suitable 
 input to the download program
-.BR LOAD .
+.BR LOAD (1).
 Therefore, the downloaded program can be run or
 changed, uploaded to ZEUS, and then later downloaded again.
+.PP
+.B U8SEND
+is the same program for a monitor that gives, in place of the end
+address, the length of the memory less 1.
+The file it creates is of type X_MAGIC1 (8-bit).
 .SH FILES
 load module	(in DM memory)
 .SH SEE ALSO

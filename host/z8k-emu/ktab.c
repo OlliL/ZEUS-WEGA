@@ -25,9 +25,10 @@ static int kt_on = -1, kt_fd = -1, kt_slot = -1, kt_pgrp, kt_first;
 static long s_proc, s_nproc, s_sio, s_info, live_click, live_size;
 static int z_proc, z_user, z_tty;
 static struct { const char *name; int off, size; } mem[] = {
-	{ "p_stat" }, { "p_flag" }, { "p_pri" }, { "p_nice" }, { "p_uid" }, { "p_pgrp" }, { "p_pid" }, { "p_ppid" }, { "p_addr" },
-	{ "p_size" }, { "p_wchan" }, { "u_comm" }, { "u_ttyd" }, { "u_ttyp" }, { "u_start" }, { "u_utime" }, { "u_procp" },
-	{ "u_uid" }, { "u_gid" }, { "u_ruid" }, { "u_rgid" }, { NULL }
+	{ "p_stat", 0, 0 }, { "p_flag", 0, 0 }, { "p_pri", 0, 0 }, { "p_nice", 0, 0 }, { "p_uid", 0, 0 }, { "p_pgrp", 0, 0 },
+	{ "p_pid", 0, 0 }, { "p_ppid", 0, 0 }, { "p_addr", 0, 0 }, { "p_size", 0, 0 }, { "p_wchan", 0, 0 }, { "u_comm", 0, 0 },
+	{ "u_ttyd", 0, 0 }, { "u_ttyp", 0, 0 }, { "u_start", 0, 0 }, { "u_utime", 0, 0 }, { "u_procp", 0, 0 }, { "u_uid", 0, 0 },
+	{ "u_gid", 0, 0 }, { "u_ruid", 0, 0 }, { "u_rgid", 0, 0 }, { NULL, 0, 0 }
 };
 enum { K_STAT, K_FLAG, K_PRI, K_NICE, K_UID, K_PGRP, K_PID, K_PPID, K_ADDR, K_SIZE, K_WCHAN, U_COMM, U_TTYD, U_TTYP, U_START,
        U_UTIME, U_PROCP, U_UID, U_GID, U_RUID, U_RGID };
@@ -116,7 +117,7 @@ static void kt_write(int stat, const char *comm, char *const *argv)
 	put(p, K_STAT, stat);
 	put(p, K_FLAG, 1);		/* SLOAD */
 	put(p, K_NICE, 20);		/* NZERO */
-	put(p, K_UID, um_on ? um_euid : geteuid());
+	put(p, K_UID, um_on ? um_euid : (int)geteuid());
 	put(p, K_PGRP, kt_pgrp);
 	put(p, K_PID, gpid(getpid()));
 	put(p, K_PPID, kt_first ? 1 : gpid(getppid()));	/* the first of a step: started by no guest process, init's */
@@ -143,10 +144,10 @@ static void kt_write(int stat, const char *comm, char *const *argv)
 	put(u, U_START, (unsigned long)guest_time());
 	put(u, U_UTIME, kt_ticks());
 	put(u, U_PROCP, kt_entry(kt_slot));
-	put(u, U_UID, um_on ? um_euid : geteuid());
-	put(u, U_GID, um_on ? um_egid : getegid());
-	put(u, U_RUID, um_on ? um_ruid : getuid());
-	put(u, U_RGID, um_on ? um_rgid : getgid());
+	put(u, U_UID, um_on ? um_euid : (int)geteuid());
+	put(u, U_GID, um_on ? um_egid : (int)getegid());
+	put(u, U_RUID, um_on ? um_ruid : (int)getuid());
+	put(u, U_RGID, um_on ? um_rgid : (int)getgid());
 	if (argv && live_size >= 2) {	/* the arguments: a zero word, the words, a NUL and E= at the end of the last block */
 		uint8_t *blk = u + (live_size << 8) - 512, body[512];
 		int n = 0, at;

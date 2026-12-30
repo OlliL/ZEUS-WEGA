@@ -75,3 +75,12 @@ c4
 char utsrelease[UTS_LENGTH]	= "$R$";
 .
 &D
+&H zeus at Wed Dec 30 21:00:00 2026
+&C Release 3.3
+c2
+char version[] = "$Z$Zilog Zeus Kernel -- Release 3.3 -- Generated $D$\n";
+.
+c4
+char utsrelease[UTS_LENGTH]	= "3.3";
+.
+&D

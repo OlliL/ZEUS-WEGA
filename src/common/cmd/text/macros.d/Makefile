@@ -1,6 +1,6 @@
-# macros.d: the nroff macro packages of ZEUS 3.21. /usr/lib/tmac (tmac.an, tmac.e, ...): copied; tmac.m, tmac.v, tmac.org, tmac.osd and
+# macros.d: the nroff macro packages of ZEUS 3.21. /usr/lib/tmac (tmac.an, tmac.e, ...): copied; tmac.m, tmac.v, tmac.osd and
 # tmac.ptx are those of System V too, tmac.an has the name of the system (../../../etc/sys.sh); tmac.e, tmac.s and the tmac.s* files have no
-# System III source; tmac.z (Zilog Systems Publications, on top of tmac.e) is only in ZEUS.
+# System III source.
 # /usr/lib/macros (mmn, mmt, vmca, osdd, ptx, ucmp.n.m, ucmp.t.m): made from NAME.src by macrunch and ntar.c, all of System V, with the calls
 # of its macros.mk (-n m mmn, -t m mmt, NAME). cmp.[nt].[dt].m, what nroff and troff -k write for their option -cm, are made by
 # ../roff.d: they belong to the nroff and troff of ZEUS 3.21. WEGA does not install them and ucmp.* (../roff.d/Makefile).
@@ -21,7 +21,7 @@ PREFIX = /
 MACROS = mmn mmt vmca
 MACROS4 = osdd ptx
 UCMP = ucmp.n.m ucmp.t.m
-TMAC = tmac.e tmac.m tmac.org tmac.osd tmac.ptx tmac.s tmac.scover tmac.sdisp tmac.skeep tmac.srefs tmac.v tmac.z
+TMAC = tmac.e tmac.m tmac.osd tmac.ptx tmac.s tmac.scover tmac.sdisp tmac.skeep tmac.srefs tmac.v
 
 all: mmn mmt vmca osdd ptx
 

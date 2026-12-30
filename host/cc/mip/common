@@ -311,10 +311,6 @@ int szty(TWORD t)
 		return( SZLONG/SZINT );
 	case DOUBLE:
 		return( SZDOUBLE/SZINT );
-	case INT:
-	case ENUMTY:
-	case UNSIGNED:
-		return( 1 );
 	default:
 		if( ISPTR(t) ) return( SZPOINT/SZINT );
 		}
@@ -328,7 +324,7 @@ void where(int c)
 	}
 
 int tbytes(TWORD t)
-{ /* the size of a scalar type in bytes, at most 4 */
+{ /* the size of a scalar type in bytes; not for float and double, the callers sort them out */
 	switch( t ){
 	case LONG:
 	case ULONG:

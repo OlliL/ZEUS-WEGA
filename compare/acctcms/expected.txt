@@ -1,6 +1,6 @@
 == ascii
 host 0: exit=0
-step 1 acctcms: exit=undefined
+step 1 acctcms: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
@@ -20,7 +20,7 @@ file 644 p
  000070  0258 0028 0400 0008 7368 0000 0000 0000  .X.(....sh......
 == binary
 host 0: exit=0
-step 1 acctcms: exit=undefined
+step 1 acctcms: exit=0
 ~cc\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01>\xaa\xaa\xab>*\xaa\xab=\x0e8\xe4\x00\x00\x04\x00\x00\x00\x00\x08ls\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02=zO\xa6>\xaa\xaa\xab;\xb6\x0ba\x00\x00\x08\x00\x00\x00\x00\x10sh\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01<\xcc\xcc\xcd>*\xaa\xab;6\x0ba\x00\x00\x04\x00\x00\x00\x00\x08
 \ no newline
 file 644 p
@@ -34,7 +34,7 @@ file 644 p
  000070  0258 0028 0400 0008 7368 0000 0000 0000  .X.(....sh......
 == count
 host 0: exit=0
-step 1 acctcms: exit=undefined
+step 1 acctcms: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
@@ -54,7 +54,7 @@ file 644 p
  000070  0258 0028 0400 0008 7368 0000 0000 0000  .X.(....sh......
 == kcore
 host 0: exit=0
-step 1 acctcms: exit=undefined
+step 1 acctcms: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
@@ -73,7 +73,7 @@ file 644 p
  000070  0258 0028 0400 0008 7368 0000 0000 0000  .X.(....sh......
 == n
 host 0: exit=0
-step 1 acctcms: exit=undefined
+step 1 acctcms: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  
@@ -93,7 +93,7 @@ file 644 p
  000070  0258 0028 0400 0008 7368 0000 0000 0000  .X.(....sh......
 == stdin
 host 0: exit=0
-step 1 acctcms: exit=undefined
+step 1 acctcms: exit=0
  COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
  NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
  

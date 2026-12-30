@@ -1,6 +1,6 @@
 """Corpus of acctdisk (host/recon/corpusrun.py): /usr/lib/acct/acctdisk (src/common/cmd/acct/acctdisk.c:
 System III's), on the cases of compare/acctdisk/tests.txt (host/recon/casefile.py): lines "uid<TAB>login<TAB>
-blocks" on stdin become tacct records (binary) on stdout. main ends without exit: the exit status is not compared."""
+blocks" on stdin become tacct records (binary) on stdout."""
 import os
 import sys
 
@@ -13,7 +13,6 @@ ORIG = 'usr/lib/acct/acctdisk'
 PROG = 'acctdisk'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

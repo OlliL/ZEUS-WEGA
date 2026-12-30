@@ -151,8 +151,9 @@ sucomp(p)
 					p->in.su = nr;
 				else
 					p->in.su = max(sul, nr);
-			} else if (sul <= sur && sul + nr > fregs)
-				p->in.su = fregs + nr;
+			} else if ((sul <= sur && sul + nr > fregs) ||
+			    (sul >= fregs && sur >= fregs - 1))	/* a call on the left, a long / or % on the right (issue #812) */
+				p->in.su = fregs + max(nr, 1);
 			else if (sul == 0)
 				p->in.su = max(sur, nr + nr);
 			else
@@ -188,6 +189,10 @@ sucomp(p)
 		}
 		else {
 		p->in.su = max(nr + nr, min(max(sul, nr + sur), max(sur, nr + sul)));
+		/* a comparison: the side that waits is a long, the result is not (issue #812) */
+		t = p->in.left->in.type;
+		if (nr == 1 && (t == LONG || t == ULONG) && (t = min(max(sul, 2 + sur), max(sur, 2 + sul))) > fregs)
+			p->in.su = t;
 		if (sur == sul)
 			p->in.fsu = max(nf + nf, min(max(fl, nf + fr), max(fr, nf + fl)));
 		else

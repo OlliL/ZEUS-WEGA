@@ -8,8 +8,6 @@ int	(*acts[])() =	{0,
 			coll,
 			save,
 			out,
-			asym,
-			asw,
 			csym,
 			csw,
 			incl,
@@ -158,7 +156,7 @@ init()
 {
 	short	b[3];
 	auto	fi,i;
-	extern	coll(),save(),out(),asym(),asw(),csym(),csw();
+	extern	coll(),save(),out(),csym(),csw();
 	extern	incl(),decl(),sk(),sk2();
 	extern	dexit();
 
@@ -370,7 +368,7 @@ flags(argv)
 
 compile()
 {
-	char	buf[40],*b;
+	char	buf[41],*b;
 	int	i,v;
 
 	ibuf1 = fopen(ignonl,"r");
@@ -398,6 +396,6 @@ compile()
 			}
 		}
 	}
-	close(ibuf1);
+	fclose(ibuf1);
 	return;
 }

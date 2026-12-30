@@ -165,6 +165,8 @@ class Session:
         with open(self.ctl, 'w') as f:
             f.write(cmd + '\n')
         while os.path.exists(self.ctl):
+            if self.proc.poll() is not None:	# MAME has ended (-seconds_to_run): nobody reads the file any more
+                break
             time.sleep(0.05)
             self._pump()
 

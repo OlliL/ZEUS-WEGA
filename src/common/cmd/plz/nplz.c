@@ -25,7 +25,7 @@ int	np = 0;
 int	ns = 0;
 int	nz = 0;
 int	nt = 0;
-int	nobj = 0;
+int	nuser = 0;	/* object files of the command line */
 int	nfiles = 0;
 
 char	*cppargs[MAXARG];
@@ -161,8 +161,9 @@ register char **argv;
 				addarg(tfiles, argv[i]);
 				addobj(argv[i]);
 				break;
-			case 'a':
 			case 'o':
+				nuser++;
+			case 'a':
 				addobj(argv[i]);
 				break;
 			case 'x':
@@ -400,9 +401,16 @@ doload()
 	int n;
 	int err;
 	char ***v;
+	char *made;	/* the object of the only source file, as in cc: it goes after the link */
+	int upper;
 
 	if (zflag || tflag || cflag || cpponly)
 		return;
+	made = 0;
+	if (nfiles == 1 && nuser == 0)
+		for (n = 0; objs[n] != 0; n++)
+			if (suffix(objs[n], &upper) == 'o')
+				made = objs[n];
 	addobj("/usr/lib/libp.a");
 	addobj("/lib/libc.a");
 	if (vflag) {
@@ -420,8 +428,8 @@ doload()
 	err = run(v);
 	if (err)
 		done(err);
-	if (nobj == 1)
-		rm(objs[0]);
+	if (made)
+		rm(made);
 }
 
 cpp(in, out)
@@ -552,7 +560,6 @@ char *name;
 			return(0);
 		}
 	addarg(objs, o);
-	nobj++;
 	return(1);
 }
 

@@ -25344,6 +25344,31 @@ step 2 cas: exit=255
 file 644 a.s as given
 file 644 b.s as given
 file 644 c.s as given
+== z26_1296_s
+step 0 cas: exit=255
+ -- stderr
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 2: Expecting carriage return or linefeed
+ Syntax error: line 5: Expecting carriage return or linefeed
+ Fatal error: line 6: Invalid constant
+ Syntax error: line 8: Expecting carriage return or linefeed
+ Fatal error: line 10: Invalid token
+ Syntax error: line 10: Expecting expression to subtract
+ Syntax error: line 11: Expecting address expression after comma in .addr statement
+ Syntax error: line 12: Expecting address expression after comma in .addr statement
+ Syntax error: line 14: Expecting address expression after comma in .addr statement
+ Syntax error: line 15: Expecting address expression after comma in .addr statement
+ Syntax error: line 16: Expecting address expression after comma in .addr statement
+ Syntax error: line 17: Expecting address expression after comma in .addr statement
+ Fatal error: line 18: Symbol redefined
+ Syntax error: line 21: Expecting numeric expression after left parenthesis
+ Syntax error: line 22: Expecting right parenthesis in expression
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z26_1296.s as given
 == z2_1091_s
 step 0 cas: exit=0
  -- stderr
@@ -25609,6 +25634,506 @@ step 0 cas: exit=255
  Assembler Abort
 host 1: exit=0
 file 644 z2_733.s as given
+== z31515_1371_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 3: Repeat count must be constant
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_1371.s as given
+== z31515_1973_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 222: Token too long
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 222: Expecting beginning of line
+ Immediately fatal error: line 316: End of file encountered within string
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_1973.s as given
+== z31515_1977_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 23: Relative address outside of the section
+ Abort because of semantic errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_1977.s as given
+== z31515_2104_s
+step 0 cas: exit=255
+ -- stderr
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 2: Expecting beginning of line
+ Fatal error: line 7: Segment overflow
+ Fatal error: line 8: Symbol redefined
+ Fatal error: line 13: Symbol redefined
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_2104.s as given
+== z31515_22_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 8: Symbol redefined
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 10: Expecting carriage return or linefeed
+ Syntax error: line 12: Expecting carriage return or linefeed
+ Syntax error: line 15: Expecting address expression after comma in .long statement
+ Syntax error: line 16: Expecting carriage return or linefeed
+ Syntax error: line 19: Expecting carriage return or linefeed
+ Fatal error: line 22: Symbol redefined
+ Syntax error: line 23: Expecting carriage return or linefeed
+ Fatal error: line 25: Symbol redefined
+ Fatal error: line 26: Symbol redefined
+ Syntax error: line 29: Expecting address expression after comma in .long statement
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_22.s as given
+== z31515_2528_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 4: Unknown keyword
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 4: Expecting beginning of line
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_2528.s as given
+== z31515_254_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 5: Symbol redefined
+ Fatal error: line 6: Segment overflow
+ Fatal error: line 8: Symbol redefined
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_254.s as given
+== z31515_3163_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 4: Unknown keyword
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 4: Expecting beginning of line
+ Fatal error: line 7: Unknown keyword
+ Syntax error: line 7: Expecting beginning of line
+ Fatal error: line 8: Invalid operand combination
+ Syntax error: line 8: Expecting carriage return or linefeed
+ Syntax error: line 9: Expecting register number after left parenthesis in indexed operand
+ Syntax error: line 10: Expecting register or register pair after @ (indirect) operator
+ Fatal error: line 13: Both sides of ^X must be constants
+ Syntax error: line 13: Expecting carriage return or linefeed
+ Syntax error: line 14: Expecting address expression or reserved word in local assignment statement
+ Syntax error: line 15: Expecting segment number after <<
+ Syntax error: line 16: Expecting beginning of line
+ Fatal error: line 17: Invalid assignment
+ Fatal error: line 18: Unknown keyword
+ Syntax error: line 18: Expecting beginning of line
+ Fatal error: line 21: Invalid token
+ Syntax error: line 21: Expecting numeric expression after left parenthesis
+ Fatal error: line 23: Invalid operand combination
+ Syntax error: line 24: Expecting line number in .line statement
+ Syntax error: line 25: Expecting carriage return or linefeed
+ Fatal error: line 26: Unknown keyword
+ Syntax error: line 26: Expecting beginning of line
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_3163.s as given
+== z31515_3904_s
+step 0 cas: exit=0
+ -- stderr
+ Warning: line 9: Operand too large
+ Warning: line 14: Operand too large
+ Warning: line 19: Operand too large
+ Warning: line 24: Operand too large
+ Warning: line 29: Operand too large
+ Warning: line 34: Operand too large
+ Warning: line 39: Operand too large
+ Warning: line 44: Operand too large
+ Warning: line 49: Operand too large
+ Warning: line 54: Operand too large
+ Warning: line 57: Operand too large
+ Warning: line 60: Operand too large
+ Warning: line 63: Operand too large
+ Warning: line 66: Operand too large
+ Warning: line 71: Operand too large
+ Warning: line 76: Operand too large
+ Warning: line 79: Operand too large
+ Warning: line 82: Operand too large
+ Warning: line 85: Operand too large
+ Warning: line 88: Operand too large
+ Warning: line 93: Operand too large
+ Warning: line 98: Operand too large
+ Warning: line 101: Operand too large
+ Warning: line 104: Operand too large
+ Warning: line 107: Operand too large
+ Warning: line 111: Operand too large
+ Warning: line 116: Operand too large
+ Warning: line 121: Operand too large
+ Warning: line 124: Operand too large
+ Warning: line 127: Operand too large
+ Warning: line 130: Operand too large
+ Warning: line 133: Operand too large
+ Warning: line 138: Operand too large
+ Warning: line 139: Operand too large
+ Warning: line 144: Operand too large
+ Warning: line 147: Operand too large
+ Warning: line 150: Operand too large
+ Warning: line 153: Operand too large
+ Warning: line 156: Operand too large
+ Warning: line 161: Operand too large
+ Warning: line 166: Operand too large
+ Warning: line 169: Operand too large
+ Warning: line 172: Operand too large
+ Warning: line 175: Operand too large
+ Warning: line 178: Operand too large
+ Warning: line 183: Operand too large
+ Warning: line 188: Operand too large
+ Warning: line 191: Operand too large
+ Warning: line 194: Operand too large
+ Warning: line 197: Operand too large
+ Warning: line 200: Operand too large
+ Warning: line 205: Operand too large
+ Warning: line 210: Operand too large
+ Warning: line 213: Operand too large
+ Warning: line 216: Operand too large
+ Warning: line 219: Operand too large
+ Warning: line 222: Operand too large
+ Warning: line 227: Operand too large
+host 1: exit=0
+file 644 00.x.o
+ 000000  e711 0000 02de 0000 0000 0010 0000 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 02de 0000  ................
+ 000020  0000 0001 0000 0000 abf0 abf1 abf2 abf3  ................
+ 000030  abf4 abf5 abf6 b2b9 1234 b2ba b2bc b2be  .........4......
+ 000040  b2c0 b2c1 1234 b2c2 b2c4 b2c6 b2c8 b2c9  .....4..........
+ 000050  1234 b2ca b2cc b2ce b2d0 b2d1 1234 b2d2  .4...........4..
+ 000060  b2d4 b2d6 b2d8 b2d9 1234 b2da b2dc b2de  .........4......
+ 000070  b2e0 b2e1 1234 b2e2 b2e4 b2e6 b2e8 b2e9  .....4..........
+ 000080  1234 b2ea b2ec b2ee b2f0 b2f1 1234 b2f2  .4...........4..
+ 000090  b2f4 b2f6 b2f8 b2f9 1234 b2fa b2fc b2fe  .........4......
+ 0000a0  b300 b301 1234 b302 b304 b305 1234 b306  .....4.......4..
+ 0000b0  b308 b309 1234 b30a b30c b30d 1234 b30e  .....4.......4..
+ 0000c0  b310 b311 1234 b312 b314 b316 b318 b319  .....4..........
+ 0000d0  1234 b31a b31c b31e b320 b321 1234 b322  .4....... .!.4."
+ 0000e0  b324 b325 1234 b326 b328 b329 1234 b32a  .$.%.4.&.(.).4.*
+ 0000f0  b32c b32d 1234 b32e b330 b331 1234 b332  .,.-.4...0.1.4.2
+ 000100  b334 b336 b338 b339 1234 b33a b33c b33e  .4.6.8.9.4.:.<.>
+ 000110  b340 b341 1234 b342 b344 b345 1234 b346  .@.A.4.B.D.E.4.F
+ 000120  b348 b349 1234 b34a b34c b34d 1234 b34e  .H.I.4.J.L.M.4.N
+ 000130  b350 b350 b351 1234 b352 b354 b356 b358  .P.P.Q.4.R.T.V.X
+ 000140  b359 1234 b35a b35c b35e b360 b361 1234  .Y.4.Z.\.^.`.a.4
+ 000150  b362 b364 b365 1234 b366 b368 b369 1234  .b.d.e.4.f.h.i.4
+ 000160  b36a b36c b36d 1234 b36e b370 b371 1234  .j.l.m.4.n.p.q.4
+ 000170  b372 b374 b376 b378 b379 1234 b379 1234  .r.t.v.x.y.4.y.4
+ 000180  b37a b37c b37e b380 b381 1234 b382 b384  .z.|.~.....4....
+ 000190  b385 1234 b386 b388 b389 1234 b38a b38c  ...4.......4....
+ 0001a0  b38d 1234 b38e b390 b391 1234 b392 b394  ...4.......4....
+ 0001b0  b396 b398 b399 1234 b39a b39c b39e b3a0  .......4........
+ 0001c0  b3a1 1234 b3a2 b3a4 b3a5 1234 b3a6 b3a8  ...4.......4....
+ 0001d0  b3a9 1234 b3aa b3ac b3ad 1234 b3ae b3b0  ...4.......4....
+ 0001e0  b3b1 1234 b3b2 b3b4 b3b6 b3b8 b3b9 1234  ...4...........4
+ 0001f0  b3ba b3bc b3be b3c0 b3c1 1234 b3c2 b3c4  ...........4....
+ 000200  b3c5 1234 b3c6 b3c8 b3c9 1234 b3ca b3cc  ...4.......4....
+ 000210  b3cd 1234 b3ce b3d0 b3d1 1234 b3d2 b3d4  ...4.......4....
+ 000220  b3d6 b3d8 b3d9 1234 b3da b3dc b3de b3e0  .......4........
+ 000230  b3e1 1234 b3e2 b3e4 b3e5 1234 b3e6 b3e8  ...4.......4....
+ 000240  b3e9 1234 b3ea b3ec b3ed 1234 b3ee b3f0  ...4.......4....
+ 000250  b3f1 1234 b3f2 b3f4 b3f6 b3f8 b3f9 1234  ...4...........4
+ 000260  b3fa b3fc b3fe b400 b401 b402 b403 b404  ................
+ 000270  b405 b406 b407 b408 b409 b40a b40b b40c  ................
+ 000280  b40d b40e b40f b410 b411 b412 b413 b414  ................
+ 000290  b415 b416 b417 b418 b419 b41a b41b b41c  ................
+ 0002a0  b41d b41e b41f b420 b421 b422 b423 b424  ....... .!.".#.$
+ 0002b0  b425 b426 b427 b428 b429 b42a b42b b42c  .%.&.'.(.).*.+.,
+ 0002c0  b42d b42e b42f b430 b431 b432 b433 b434  .-.../.0.1.2.3.4
+ 0002d0  b435 b436 b437 b438 b439 b43a b43b b43c  .5.6.7.8.9.:.;.<
+ 0002e0  b43d b43e b43f b440 b441 b442 b443 b444  .=.>.?.@.A.B.C.D
+ 0002f0  b445 b446 b447 b448 b449 b44a b44b b44c  .E.F.G.H.I.J.K.L
+ 000300  b44d b44e b44f 0000 0000 0000 0000 0000  .M.N.O..........
+ 000310  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0005e0  0000 0000                                ....
+file 644 z31515_3904.s as given
+== z31515_3915_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 2: Unknown keyword
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 2: Expecting := , ::= , :: or : after identifier
+ Fatal error: line 4: Unknown keyword
+ Syntax error: line 4: Expecting beginning of line
+ Fatal error: line 7: Unknown keyword
+ Syntax error: line 7: Expecting beginning of line
+ Syntax error: line 8: Expecting beginning of line
+ Syntax error: line 10: Expecting := , ::= , :: or : after identifier
+ Syntax error: line 12: Expecting >> after segment number
+ Syntax error: line 13: Expecting register number after left parenthesis in indexed operand
+ Fatal error: line 14: Invalid token
+ Syntax error: line 14: Expecting register or register pair after @ (indirect) operator
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_3915.s as given
+== z31515_4032_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 4: Unknown keyword
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 4: Expecting beginning of line
+ Fatal error: line 7: Invalid token
+ Syntax error: line 7: Expecting beginning of line
+ Syntax error: line 8: Expecting register or register pair after @ (indirect) operator
+ Syntax error: line 9: Expecting comma after numeric expression in .comm statement
+ Syntax error: line 11: Expecting register number after left parenthesis in indexed operand
+ Syntax error: line 14: Expecting segment number after <<
+ Fatal error: line 15: Invalid token
+ Syntax error: line 15: Expecting address expression or reserved word in local assignment statement
+ Fatal error: line 16: Invalid token
+ Syntax error: line 16: Expecting multiplier expression
+ Fatal error: line 17: Invalid token
+ Syntax error: line 17: Expecting numeric expression after short segmented address operator
+ Syntax error: line 20: Expecting beginning of line
+ Syntax error: line 21: Expecting numeric expression after short segmented address operator
+ Syntax error: line 22: Expecting := , ::= , :: or : after identifier
+ Fatal error: line 23: Invalid expression type for |  | operator
+ Fatal error: line 24: Invalid operand combination
+ Syntax error: line 25: Expecting register number after left parenthesis in indexed operand
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_4032.s as given
+== z31515_51_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 4: Unknown keyword
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 4: Expecting beginning of line
+ Syntax error: line 7: Expecting numeric expression after left parenthesis
+ Syntax error: line 8: Expecting carriage return or linefeed
+ Fatal error: line 10: Invalid token
+ Syntax error: line 10: Expecting numeric expression after left parenthesis
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_51.s as given
+== z31515_5565_s
+step 0 cas: exit=0
+host 1: exit=0
+file 644 00.x.o
+ 000000  e607 0000 026a 0000 0000 0010 000e 0000  .....j..........
+ 000010  0000 0000 0000 0000 0000 0000 026a 0000  .............j..
+ 000020  0000 0001 0000 0000 88b1 88b2 88b3 88b4  ................
+ 000030  88b5 88b6 8db3 8db4 8db5 8db6 8db8 8dc0  ................
+ 000040  8dc1 8dc2 8dc3 8dc4 8dc5 8dc6 8dc8 8dd0  ................
+ 000050  8dd1 8dd2 8dd3 8dd4 8dd5 8dd6 8dd8 8de0  ................
+ 000060  8de1 4d02 8000 0000 8de3 8de4 8de5 8de6  ..M.............
+ 000070  8de8 8df0 8df1 8df2 8df3 8df4 8df5 8df6  ................
+ 000080  8df8 9000 9002 9004 9006 9008 900a 900c  ................
+ 000090  900e 9020 9022 9024 9026 9028 902a 902c  ... .".$.&.(.*.,
+ 0000a0  902e 9040 9042 9044 9046 9048 904a 904c  ...@.B.D.F.H.J.L
+ 0000b0  904e 9060 9062 9064 9066 9068 906a 906c  .N.`.b.d.f.h.j.l
+ 0000c0  906e 9080 9082 9084 9086 9088 908a 908c  .n..............
+ 0000d0  908e 90a0 90a2 90a4 90a6 90a8 90aa 90ac  ................
+ 0000e0  90ae 90c0 90c2 90c4 90c6 90c8 90ca 90cc  ................
+ 0000f0  90ce 90e0 90e2 90e4 90e6 90e8 90ea 90ec  ................
+ 000100  90ee 9120 9122 9124 9126 9128 912a 912c  ... .".$.&.(.*.,
+ 000110  912e 9140 9142 9144 9146 9148 914a 914c  ...@.B.D.F.H.J.L
+ 000120  914e 9160 9162 9164 9166 9168 916a 916c  .N.`.b.d.f.h.j.l
+ 000130  916e 9180 9182 9184 9186 9188 918a 918c  .n..............
+ 000140  918e 91a0 91a2 91a4 91a6 91a8 91aa 91ac  ................
+ 000150  91ae 91c0 91c2 91c4 91c6 91c8 91ca 91cc  ................
+ 000160  91ce 91e0 91e2 91e4 91e6 91e8 91ea 91ec  ................
+ 000170  91ee 9200 9202 9204 9206 9208 920a 920c  ................
+ 000180  920e 9220 9222 9224 9226 9228 922a 922c  ... .".$.&.(.*.,
+ 000190  922e 9240 9242 9244 9244 9246 9248 924a  ...@.B.D.D.F.H.J
+ 0001a0  924c 924e 9260 9262 9264 9266 9268 926a  .L.N.`.b.d.f.h.j
+ 0001b0  926c 926e 9280 9282 9284 9286 9288 928a  .l.n............
+ 0001c0  928c 928e 92a0 92a2 92a4 92a6 92a8 92aa  ................
+ 0001d0  92ac 92ae 92c0 92c2 92c4 92c6 92c8 92ca  ................
+ 0001e0  92cc 92ce 92e0 92e2 92e4 92e6 92e8 92ea  ................
+ 0001f0  92ec 92ee 9320 9321 9322 9323 9324 9325  ..... .!.".#.$.%
+ 000200  9326 9327 9328 9329 932a 932b 932c 932d  .&.'.(.).*.+.,.-
+ 000210  932e 932f 9340 9341 9342 9343 9344 9345  .../.@.A.B.C.D.E
+ 000220  9346 9347 9348 9349 934a 934b 934c 934d  .F.G.H.I.J.K.L.M
+ 000230  934e 934f 9360 9361 9362 9363 9364 9365  .N.O.`.a.b.c.d.e
+ 000240  9366 9367 9368 9369 936a 936b 936c 936d  .f.g.h.i.j.k.l.m
+ 000250  936e 936f 9380 9381 9382 9383 9384 9385  .n.o............
+ 000260  9386 9387 9388 9389 938a 938b 938c 938d  ................
+ 000270  938e 938f 93a0 93a1 93a2 93a3 93a4 93a5  ................
+ 000280  93a6 93a7 93a8 93a9 93aa 93ab 93ac 93ad  ................
+ 000290  93ae 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0002c0  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 0002d0  0008 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000500  2000 7232 3536 0000 0000                  .r256....
+file 644 z31515_5565.s as given
+== z31515_99_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 4: Unknown keyword
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 4: Expecting beginning of line
+ Fatal error: line 7: Invalid token
+ Syntax error: line 7: Expecting beginning of line
+ Fatal error: line 8: Invalid operand combination
+ Syntax error: line 8: Expecting carriage return or linefeed
+ Fatal error: line 9: Unknown keyword
+ Syntax error: line 9: Expecting beginning of line
+ Syntax error: line 10: Expecting beginning of line
+ Fatal error: line 11: Unknown keyword
+ Syntax error: line 11: Expecting beginning of line
+ Fatal error: line 12: Unknown keyword
+ Syntax error: line 12: Expecting beginning of line
+ Syntax error: line 13: Expecting register or register pair after @ (indirect) operator
+ Syntax error: line 14: Expecting carriage return or linefeed
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31515_99.s as given
+== z31516_144_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 14: Mixed relocatable and absolute
+ Fatal error: line 31: Mixed relocatable and absolute
+ Fatal error: line 35: Bss cannot be initialized
+ Fatal error: line 36: Bss cannot be initialized
+ Fatal error: line 37: Bss cannot be initialized
+ Fatal error: line 39: Bss cannot be initialized
+ Fatal error: line 54: Mixed relocatable and absolute
+ Abort because of semantic errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31516_144.s as given
+== z31516_267_s
+step 0 cas: exit=0
+host 1: exit=0
+file 644 00.x.o
+ 000000  e711 0000 001c 0000 0000 0010 001c 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 0000 001c  ................
+ 000020  0000 0002 0000 0000 4f04 c401 0000 4f04  ........O.....O.
+ 000030  c401 0000 8f48 c201 4c05 ffff 0404 4c05  .....H..L.....L.
+ 000040  ffff 0404 0000 0000 0008 0000 0000 0008  ................
+ 000050  0000 0000 0000 0018 0000 0000 0018 0000  ................
+ 000060  0000 0000 2000 7232 3536 0000 0000 0000  .... .r256......
+ 000070  0000 2000 7268 0000 0000 0000            .. .rh......
+file 644 z31516_267.s as given
+== z31516_2825_s
+step 0 cas: exit=255
+ -- stderr
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 2: Expecting beginning of line
+ Syntax error: line 4: Expecting carriage return or linefeed
+ Syntax error: line 5: Expecting numeric expression after ^S operator
+ Syntax error: line 7: Expecting numeric expression after left parenthesis
+ Syntax error: line 9: Expecting numeric expression after left parenthesis
+ Syntax error: line 12: Expecting right parenthesis in expression
+ Syntax error: line 13: Expecting expression to add
+ Syntax error: line 13: Expecting right parenthesis in expression
+ Syntax error: line 14: Expecting expression to add
+ Syntax error: line 14: Expecting right parenthesis in expression
+ Syntax error: line 15: Expecting right parenthesis in expression
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31516_2825.s as given
+== z31516_556_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 4: Unknown keyword
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 4: Expecting beginning of line
+ Syntax error: line 9: Expecting right parenthesis in expression
+ Syntax error: line 9: Expecting right parenthesis in expression
+ Syntax error: line 9: Expecting right parenthesis in base addressed operand
+ Fatal error: line 10: Invalid operand combination
+ Fatal error: line 11: Unknown keyword
+ Syntax error: line 11: Expecting beginning of line
+ Syntax error: line 12: Expecting right parenthesis in base addressed operand
+ Syntax error: line 18: Expecting identifier after comma in .comm statement
+ Syntax error: line 19: Expecting address expression after # (immediate) operator
+ Syntax error: line 21: Expecting beginning of line
+ Fatal error: line 22: Unknown keyword
+ Syntax error: line 22: Expecting beginning of line
+ Syntax error: line 23: Expecting carriage return or linefeed
+ Fatal error: line 24: Invalid operand combination
+ Fatal error: line 25: Invalid operand combination
+ Fatal error: line 29: Unknown keyword
+ Syntax error: line 29: Expecting beginning of line
+ Fatal error: line 30: Invalid token
+ Syntax error: line 30: Expecting address expression or reserved word in local assignment statement
+ Syntax error: line 31: Expecting beginning of line
+ Fatal error: line 34: Unknown keyword
+ Syntax error: line 34: Expecting beginning of line
+ Fatal error: line 37: Symbol redefined
+ Syntax error: line 39: Expecting numeric expression after left parenthesis
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31516_556.s as given
+== z31516_630_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 4: Unknown keyword
+ Syntax error(s) found
+ Syntax checking will continue
+ No object file will be created
+ Syntax error: line 4: Expecting beginning of line
+ Syntax error: line 7: Expecting numeric expression after ^C operator
+ Syntax error: line 7: Expecting right parenthesis in expression
+ Syntax error: line 7: Expecting right parenthesis in expression
+ Syntax error: line 8: Expecting := , ::= , :: or : after identifier
+ Fatal error: line 10: Unknown keyword
+ Syntax error: line 10: Expecting beginning of line
+ Syntax error: line 11: Expecting register number after left parenthesis in indexed operand
+ Syntax error: line 12: Expecting segment number after <<
+ Syntax error: line 13: Expecting numeric expression after ^X (exclusive-or)
+ Syntax error: line 13: Expecting comma after first argument in .stabn statement
+ Abort because of syntax errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31516_630.s as given
+== z31516_791_s
+step 0 cas: exit=255
+ -- stderr
+ Fatal error: line 2: Bss cannot be initialized
+ Fatal error: line 3: Bss cannot be initialized
+ Fatal error: line 5: Bss cannot be initialized
+ Fatal error: line 6: Bss cannot be initialized
+ Fatal error: line 7: Bss cannot be initialized
+ Fatal error: line 8: Bss cannot be initialized
+ Abort because of semantic errors
+ Assembler Abort
+host 1: exit=0
+file 644 z31516_791.s as given
 == z3_1796_s
 step 0 cas: exit=255
  -- stderr

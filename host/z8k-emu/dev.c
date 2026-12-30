@@ -28,7 +28,7 @@ static void devtab_line(const char *s, int *last)
 	    ndevent < NDEV && ndevname < NDEV) {
 		mo = strtoul(t + 4, NULL, 8);
 		*last = ndevent++;
-		devent[*last] = (DevEnt){ t[0], mo, u, g, ma, mi, 100 + *last, 1, "", 0, 0, 0 };
+		devent[*last] = (DevEnt){ t[0], mo, u, g, ma, mi, 100 + *last, 1, "", 0, 0, 0, 0 };
 		snprintf(devname[ndevname].name, sizeof devname[0].name, "%s", n);
 		devname[ndevname++].ent = *last;
 	}

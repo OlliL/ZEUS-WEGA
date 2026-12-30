@@ -1,59 +1,59 @@
 == balanced
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
 file 644 t.in as given
 == cannot-open
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=1
  -- stderr
  checkcw: Cannot open nosuch
 == cw-cn-pair
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
 file 644 t.in as given
 == cw-delims
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
  a (x b
 file 644 t.in as given
 == illegal-argument
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=1
  -- stderr
  checkcw: Illegal argument :x
 file 644 t.in as given
 == missing-cn
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
  Missing CN CW1 = t.in: 1 CW2 = t.in: 3
 file 644 t.in as given
 == missing-cn-eof
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
  Missing CN at EOF, CW in t.in :1
 file 644 t.in as given
 == missing-cw
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
  Missing CW  CN = t.in:1
 file 644 t.in as given
 == multichar
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
  a \\fBx b
 file 644 t.in as given
 == no-delims
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
 file 644 t.in as given
 == same-delims
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
  a "x b
 file 644 t.in as given
 == separate-args
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
  a [x b
 file 644 t.in as given
 == two-files
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
 file 644 b.in as given
 file 644 t.in as given
 == unbalanced
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=0
  a <x b
 file 644 t.in as given
 == usage
-step 0 checkcw: exit=undefined
+step 0 checkcw: exit=1
  Usage: checkcw -lx -ry file ...
  prints lines with unbalanced delimiters  x  y
  and line numbers of unmatched .CW .CN pairs

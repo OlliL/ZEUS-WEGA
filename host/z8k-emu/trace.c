@@ -107,8 +107,8 @@ static void user_block(Z8K *c, uint8_t *u)
 	unsigned top = brkend && !c->segmode ? brkend : segsz[0];
 	int i;
 	memset(u, 0, U_SIZE);
-	p2(u + UL_UID, um_on ? um_euid : geteuid()); p2(u + UL_GID, um_on ? um_egid : getegid());
-	p2(u + UL_RUID, um_on ? um_ruid : getuid()); p2(u + UL_RGID, um_on ? um_rgid : getgid());
+	p2(u + UL_UID, um_on ? um_euid : (int)geteuid()); p2(u + UL_GID, um_on ? um_egid : (int)getegid());
+	p2(u + UL_RUID, um_on ? um_ruid : (int)getuid()); p2(u + UL_RGID, um_on ? um_rgid : (int)getgid());
 	if (!c->segmode) {		/* u_tsize, u_dsize, u_ssize: clicks of 256 bytes */
 		p2(u + UL_TSIZE - back, (segcode[0] + 255) >> 8);
 		p2(u + UL_DSIZE - back, ((top + 255) >> 8) - (c->sepid ? 0 : (segcode[0] + 255) >> 8));

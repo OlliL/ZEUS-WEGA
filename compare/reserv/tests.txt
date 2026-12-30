@@ -1,5 +1,5 @@
 # The cases of the corpus of reserv (compare/reserv/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/reserv.c, man =
-# /usr/man/man1/reserv.1 of ZEUS. Mode 0 is a free drive (reservrc sets it). No case for -f on a drive never reserved: it kills -1 (issue #696).
+# /usr/man/man1/reserv.1 of ZEUS. Mode 0 is a free drive (reservrc sets it).
 # A drive that is reserved has a process that watches it (it holds the output: a file, redirected by a subshell, else sh leaves it a copy of the old one); every case ends with -f.
 
 == query-free

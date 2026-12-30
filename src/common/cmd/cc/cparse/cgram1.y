@@ -128,7 +128,7 @@ static char sccsid[] = "@(#)cgram1.y\t1.2  8/28/84 - Zilog Inc";
 
 %{
 	CONSZ lcons();
-	NODE *tempnode(), *argdebug();
+	NODE *tempnode();
 	static int fake = 0;
 	static char fakename[128];	/* WEGA: 128 bytes of data (0x3e of /lib/cparse) */
 %}
@@ -252,7 +252,9 @@ struct_dcl:	   str_head LC type_dcl_list optsemi RC
 str_head:	   STRUCT
 			={  $$ = bstruct(NIL,$1);  stwart=0; }
 		|  STRUCT NAME
-			={  $$ = bstruct($2,$1);  stwart=0;  }
+			={  if( STP($2)->stype != UNDEF && STP($2)->sclass != STNAME && STP($2)->sclass != UNAME )	/* a member of this name */
+				$2 = (long) lookup( &ntab[STP($2)->sname], SMOS, 1, 1 );
+			    $$ = bstruct($2,$1);  stwart=0;  }
 		;
 
 type_dcl_list:	   type_declaration
@@ -654,9 +656,9 @@ lcon_e:		   { $<intval>$=instruct; stwart=instruct=0; } e
 		;
 elist:		   e
 			%prec CM
-			={  $$ = argdebug( $1 ); }
+			={  $$ = $1; }
 		|  elist  CM  e
-			={  $$ = buildtree( $2, $1, argdebug( $3 ) ); }
+			={  $$ = buildtree( $2, $1, $3 ); }
 		;
 
 e:		   e RELOP e

@@ -254,6 +254,7 @@ int argc;
 		else if (strcmp(u.user, User) == SAME)
 			jout(&u);
 	}
+	exit(0);
 }
  
 sout(s)		/* print a record of us_ssf in L_stat file */
@@ -314,5 +315,6 @@ main(argc, argv)
 char **argv;
 {
 	fprintf(stderr,"Uustat command does not exist on your system\n");
+	exit(1);
 }
 #endif

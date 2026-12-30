@@ -61,10 +61,10 @@ struct symtab {	/* WEGA: 26 bytes from malloc, in hash chains linked by the xor 
 
 	char sclass;  /* storage class */
 	char slevel;  /* scope level */
-	int sfld8;	/* (use open) */
+	int sblkno;	/* number of the block or function; for a function that returns a structure the label of its area */
 	char sflags;  /* flags for set, use, hidden, mos, etc. */
-	char sfldb;	/* (use open) */
-	char sfldc;	/* (use open) */
+	char sregno;	/* register of a register variable */
+	char sparpos;	/* a parameter: 1 in a register, 2 on the stack; else 0 */
 	OFFSZ offset;  /* offset or value */
 	short dimoff; /* offset into the dimension table */
 	short sizoff; /* offset into the size table */
@@ -184,7 +184,6 @@ extern int crslab;	/* the next label */
 extern int Fflag;	/* WEGA: -F */
 extern FILE *Ffile;
 extern long maxoff;	/* WEGA: the most stack words of the arguments of a call in the function (prtree) */
-extern int brkflag;
 extern char yytext[];
 
 extern int strflg;
@@ -201,7 +200,7 @@ extern int ncharsig;	/* significant characters of a name */
 extern NODE node[];
 extern NODE *lastfree;
 
-extern int cflag, hflag, pflag;
+extern int pflag;
 
 /* various labels */
 extern int brklab;
@@ -252,6 +251,7 @@ extern int asavbc[], *psavbc;
 # define BCSZ 150 /* size of the table to save break and continue labels */
 # define SYMTSZ 500 /* WEGA: only the limit of chkstr */
 # define DIMTABSZ 5000 /* size of the dimension/size table (WEGA: the bss of /lib/cparse) */
+# define NTAGLIST 500 /* size of the table of the structure members */
 # define PARAMSZ 175 /* size of the parameter stack */
 # define SWITSZ 300 /* size of switch table (WEGA: the bss of /lib/cparse) */
 
@@ -368,7 +368,7 @@ extern struct ref reftab[551];
 extern int commflag;
 extern struct shdr shdr;
 extern struct symtab *refsym[551];
-extern int taglist[500];
+extern int taglist[NTAGLIST];
 
 
 /* the original has these functions twice (comm1.c) */

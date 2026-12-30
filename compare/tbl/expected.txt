@@ -3964,6 +3964,55 @@ step 0 tbl: exit=0
  .TE
  .if \n-(b.=0 .nr c. \n(.c-\n(d.-8
 file 644 t.in as given
+== option-parenthesis
+step 0 tbl: exit=1
+ .ds f. a
+ .TS
+ .if \n+(b.=1 .nr d. \n(.c-\n(c.-1
+ .de 35
+ .ps \n(.s
+ .vs \n(.vu
+ .in \n(.iu
+ .if \n(.u .fi
+ .if \n(.j .ad
+ .if \n(.j=0 .na
+ ..
+ .nf
+ .nr #~ 0
+ .if \n(.T .if n .nr #~ 0.6n
+ .ds #d .d
+ .if \(ts\n(.z\(ts\(ts .ds #d nl
+ .fc
+ .nr 33 \n(.s
+ -- stderr
+ 
+ a: line 3: Global option: ) missing
+ tbl quits
+step 1 tbl: exit=1
+ .ds f. b
+ .TS
+ .if \n+(b.=1 .nr d. \n(.c-\n(c.-1
+ .de 35
+ .ps \n(.s
+ .vs \n(.vu
+ .in \n(.iu
+ .if \n(.u .fi
+ .if \n(.j .ad
+ .if \n(.j=0 .na
+ ..
+ .nf
+ .nr #~ 0
+ .if \n(.T .if n .nr #~ 0.6n
+ .ds #d .d
+ .if \(ts\n(.z\(ts\(ts .ds #d nl
+ .fc
+ .nr 33 \n(.s
+ -- stderr
+ 
+ b: line 3: Global option: ) missing
+ tbl quits
+file 644 a as given
+file 644 b as given
 == options
 step 0 tbl: exit=0
  .ds f. t.in
@@ -8852,7 +8901,29 @@ step 28 tbl: exit=0
  .35
  .TE
  .if \n-(b.=0 .nr c. \n(.c-\n(d.-3
-step 29 tbl: exit=-11
+step 29 tbl: exit=1
+ .ds f. b29
+ .TS
+ .if \n+(b.=1 .nr d. \n(.c-\n(c.-1
+ .de 35
+ .ps \n(.s
+ .vs \n(.vu
+ .in \n(.iu
+ .if \n(.u .fi
+ .if \n(.j .ad
+ .if \n(.j=0 .na
+ ..
+ .nf
+ .nr #~ 0
+ .if \n(.T .if n .nr #~ 0.6n
+ .ds #d .d
+ .if \(ts\n(.z\(ts\(ts .ds #d nl
+ .fc
+ .nr 33 \n(.s
+ -- stderr
+ 
+ b29: line 3: Global option: ) missing
+ tbl quits
 file 644 b00 as given
 file 644 b01 as given
 file 644 b02 as given

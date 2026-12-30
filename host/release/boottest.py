@@ -20,7 +20,7 @@ from mamerun import Session  # noqa: E402
 
 # a command and a text its output must hold (fsck: the scratch file of a large file system, as rc_csh)
 COMMANDS = [
-    ('uname -a', 'P8000 WEGA 3.21 SYS III'),
+    ('uname -a', 'P8000 WEGA 3.3 SYS III'),
     ('/etc/fsck -n -t /tmp/scratch /dev/rmd0', '** Phase 5 - Check Free List'),
     ('/etc/fsck -n -t /tmp/scratch /dev/rmd2', '** Phase 5 - Check Free List'),
     ('/etc/fsck -n -t /tmp/scratch /dev/rmd3', '** Phase 5 - Check Free List'),

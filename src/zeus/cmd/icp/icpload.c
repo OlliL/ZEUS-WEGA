@@ -75,6 +75,7 @@ char **argv;
 	if (flags)
 		putglob();
 	close(fd);
+	exit(0);
 }
 
 getglob()

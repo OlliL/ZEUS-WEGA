@@ -1,0 +1,28 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-30",
+  "reached": 652,
+  "of": 737,
+  "functions": {
+   "main": {
+    "reached": "265/284"
+   },
+   "init": {
+    "reached": "136/166"
+   },
+   "ex": {
+    "reached": "9/10"
+   },
+   "kwait": {
+    "reached": "30/40"
+   },
+   "execom": {
+    "reached": "39/43"
+   },
+   "sendpt": {
+    "reached": "126/147"
+   }
+  }
+ }
+}

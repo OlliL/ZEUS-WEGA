@@ -45,8 +45,12 @@ step 0 troffv7: exit=254
 file 644 t.in as given
 == device-cat-state (wega)
 step 0 troffv7: exit=0
+ -- stderr
+ Busy.
 step 1 /etc/mknod: exit=0
 step 2 troffv7: exit=0
+ -- stderr
+ Available.
 file 644 cat as given
 == divert (wega)
 step 0 troffv7: exit=0
@@ -139,6 +143,11 @@ step 0 troffv7: exit=0
 ~\xcb\x0f\xdf\x08\xdf\x08E\xb95\xd56\xe96\xd29\xda\x06\xee\x06\xde\x1fF\xcb\x0f\xcb\x11\xcb\x0f\xcb\x0dE\xca	\xe1\x19\xde	\xdc\x03\xe1\x19\xdf\x11\xdf\x11\xe3\x15F\xcb	\xc3 E\xdc\x03F\xaf \xdf
 ~E\xe1%\xe8\x1d\xe3\x15\xca\x0bF\xc3 \xdf	E\xe1%\xe8\x1d\xe3\x15``````````````````````````````````````````````````````````````````````````````````````````````````````````````````m@IAAAAAAAA\x00
 \ no newline
+file 644 t.in as given
+== o-too-many (wega)
+step 0 troffv7: exit=253
+ -- stderr
+ Too many page numbers
 file 644 t.in as given
 == options (wega)
 step 0 troffv7: exit=0
@@ -465,6 +474,8 @@ step 16 troffv7: exit=0
 ~\xdf\x1b\xe1\x05\xeb	D\{``*25}`|H\x80\x98\x19\xe1\x19\xe8\x1d\xdc\x01\xeb\x02\{``*25}`|\x02G\xeb\x01\xdc\x1d\xe8\x19\xe1\x19\{`*115}t@IAAAAAAAA\x00
 \ no newline
 step 17 troffv7: exit=253
+ -- stderr
+ Too many page numbers
 step 18 troffv7: exit=0
 ~@\xef`FRg\x80\x80\x80\xdc\x08\xcb\x08E\xcb\x0b```````````````````````````````````````````````````|H\x97\x11G\xdf\x15\xe3%\xe1\x19\xcd\x02\xeb!\xd4\x1bC\xca
 ~\xdf\x1b\xe1\x05\xeb	DgH\x80\x94\x0bF\xcb\x08\xcb\x08E``````````````````````````````````````````````````u\x11G\xdf\x15\xe3%\xe1\x19\xcd\x02\xeb!\xd4\x1bC\xca

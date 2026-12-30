@@ -48,7 +48,7 @@ int islive(int v, int kind, int alias)
 	int i;
 
 	if (ldebug > 2)
-		printf("islive(%d,isvar=%s,isalias=%s)\n", v, kind == 1 ? "ISVAR" : kind == 8 ? "BETA" : "ISTMP", alias == 1 ? "ALIASED" : "UNALIASED");
+		printf("islive(%d,isvar=%s,isalias=%s)\n", v, kind == 1 ? "ISVAR" : kind == OABTEMP ? "BETA" : "ISTMP", alias == 1 ? "ALIASED" : "UNALIASED");
 	for (i = 0; i < nlv; i++)
 		if (lvtab[i].var == v && lvtab[i].kind == kind && lvtab[i].alias == alias)
 			goto found;
@@ -95,9 +95,9 @@ int settmptable(struct quad *q, int which)
 		break;
 	}
 	if (ldebug > 3)
-		printf("settmptable(), i=%d, betatbl[i].f.b.bopt=%d\n", t, bbit(t, 13));
-	if (!bbit(t, 13)) {
-		betatbl[t].f.b.bopt = 1;
+		printf("settmptable(), i=%d, betatbl[i].bopt=%d\n", t, betatbl[t].bopt);
+	if (!betatbl[t].bopt) {
+		betatbl[t].bopt = 1;
 		if (!islive(t, 0, 0) && nlv > 480)
 			return 0;
 	}
@@ -136,7 +136,7 @@ int setsymtable(struct quad *q, int which)
 			printf("setsymtable(RSLT)\n");
 		t = q->c.w4;
 		if (q->c.b2 == OABTEMP)
-			tq.a.w4 = (t = betatbl[q->c.w4].x1, t);
+			tq.a.w4 = (t = betatbl[q->c.w4].sym, t);
 		else
 			tq.a = q->c;
 		break;
@@ -145,7 +145,7 @@ int setsymtable(struct quad *q, int which)
 			printf("setsymtable(OP1)\n");
 		t = q->a.w4;
 		if (q->a.b2 == OABTEMP)
-			tq.a.w4 = (t = betatbl[q->a.w4].x1, t);
+			tq.a.w4 = (t = betatbl[q->a.w4].sym, t);
 		else
 			tq.a = q->a;
 		break;
@@ -154,7 +154,7 @@ int setsymtable(struct quad *q, int which)
 			printf("setsymtable(OP2)\n");
 		t = q->b.w4;
 		if (q->b.b2 == OABTEMP)
-			tq.a.w4 = (t = betatbl[q->b.w4].x1, t);
+			tq.a.w4 = (t = betatbl[q->b.w4].sym, t);
 		else
 			tq.a = q->b;
 		break;
@@ -298,42 +298,42 @@ int issym(struct quad *q, int flag)
 		j = q->c.w4;
 		if (q->c.b2 == OANAME) {
 			if (symtab[j].sflags & SFOPT)
-				r = 4;
+				r = OANAME;
 		} else if (q->c.b2 == OASTEMP) {
-			if (bbit(j, 13))
-				r = 6;
+			if (betatbl[j].bopt)
+				r = OASTEMP;
 		} else if (q->c.b2 == OABTEMP) {
 			if (q->op == QSTORE) {
-				if (symtab[betatbl[j].x1].sflags & SFOPT)
-					r = 4;
-			} else if (bbit(j, 13))
-				r = 6;
+				if (symtab[betatbl[j].sym].sflags & SFOPT)
+					r = OANAME;
+			} else if (betatbl[j].bopt)
+				r = OASTEMP;
 		}
 		break;
 	case 2:
 		j = q->a.w4;
 		if (q->a.b2 == OANAME) {
 			if (symtab[j].sflags & SFOPT)
-				r = 4;
+				r = OANAME;
 		} else if (q->a.b2 == OASTEMP) {
-			if (bbit(j, 13))
-				r = 6;
+			if (betatbl[j].bopt)
+				r = OASTEMP;
 		} else if (q->a.b2 == OABTEMP) {
 			if (q->op == QIDR || q->op == QLOAD) {
-				if (symtab[betatbl[j].x1].sflags & SFOPT)
-					r = 4;
-			} else if (bbit(j, 13))
-				r = 6;
+				if (symtab[betatbl[j].sym].sflags & SFOPT)
+					r = OANAME;
+			} else if (betatbl[j].bopt)
+				r = OASTEMP;
 		}
 		break;
 	case 3:
 		j = q->b.w4;
 		if (q->b.b2 == OANAME) {
 			if (symtab[j].sflags & SFOPT)
-				r = 4;
+				r = OANAME;
 		} else if (q->b.b2 == OASTEMP || q->b.b2 == OABTEMP) {
-			if (bbit(j, 13))
-				r = 6;
+			if (betatbl[j].bopt)
+				r = OASTEMP;
 		}
 		break;
 	default:
@@ -431,36 +431,36 @@ void prvec(unsigned *v, int which, int what)
 /* the bit vectors of the header quad q: kind 1 the live vectors (field 5 or 7), kind 2 the reach vectors (field 6 or 7); name from the string */
 void allocvec(struct quad *q, int kind, int field)
 {
-	struct lrec *p;
+	struct brec *p;
 
 	if (kind == 1) {
 		if (ldebug > 2)
 			printf("allocvec(LIVE,field=%d)\n", field);
 		if (field == 5) {
-			p = (struct lrec *)tabzalloc((int)sizeof(struct brec), 28, 2);
+			p = (struct brec *)tabzalloc((int)sizeof(struct brec), 28, 2);
 			brecinit(p);
 			q->rec = p;
-			p->f0 = (unsigned *)tabzalloc(lvwords * (int)sizeof(unsigned), lvwords * 2, 2);
-			p->f4 = (unsigned *)tabzalloc(lvwords * (int)sizeof(unsigned), lvwords * 2, 2);
+			p->liveout = (unsigned *)tabzalloc(lvwords * (int)sizeof(unsigned), lvwords * 2, 2);
+			p->livein = (unsigned *)tabzalloc(lvwords * (int)sizeof(unsigned), lvwords * 2, 2);
 			if (pdebug) {
-				printf("//inlive set, p = %X, inlive = %X\n", (unsigned)(uintptr_t)(p), (unsigned)(uintptr_t)(p->f4));
+				printf("//inlive set, p = %X, inlive = %X\n", (unsigned)(uintptr_t)(p), (unsigned)(uintptr_t)(p->livein));
 				prquad(q);
 			}
 		} else if (field == 7) {
 			p = q->rec;
-			p->f14 = (unsigned *)tabzalloc(lvwords * (int)sizeof(unsigned), lvwords * 2, 2);
-			p->f10 = (unsigned *)tabzalloc(lvwords * (int)sizeof(unsigned), lvwords * 2, 2);
+			p->gen = (unsigned *)tabzalloc(lvwords * (int)sizeof(unsigned), lvwords * 2, 2);
+			p->kill = (unsigned *)tabzalloc(lvwords * (int)sizeof(unsigned), lvwords * 2, 2);
 		}
 	} else if (kind == 2) {
 		p = q->rec;
 		if (field == 6)
-			p->f8 = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
+			p->reachout = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
 		else if (field == 7) {
-			p->f14 = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
-			p->f10 = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
-			p->f18 = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
-			clrvec(p->f14, dfwords);
-			clrvec(p->f10, dfwords);
+			p->gen = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
+			p->kill = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
+			p->reachin = (unsigned *)tabzalloc(dfwords * (int)sizeof(unsigned), dfwords * 2, 3);
+			clrvec(p->gen, dfwords);
+			clrvec(p->kill, dfwords);
 		}
 	}
 }
@@ -497,25 +497,25 @@ int bitpos(struct quad *q, int which, int kind)
 		if (ldebug > 3)
 			printf("bitpos(RSLT)\n");
 		t = q->c.w4;
-		if (kind == 4 && q->c.b2 == OABTEMP)
-			t = betatbl[t].x1;
+		if (kind == OANAME && q->c.b2 == OABTEMP)
+			t = betatbl[t].sym;
 		break;
 	case 2:
 		if (ldebug > 3)
 			printf("bitpos(OP1)\n");
 		t = q->a.w4;
-		if (kind == 4 && q->a.b2 == OABTEMP)
-			t = betatbl[t].x1;
+		if (kind == OANAME && q->a.b2 == OABTEMP)
+			t = betatbl[t].sym;
 		break;
 	case 3:
 		if (ldebug > 3)
 			printf("bitpos(OP2)\n");
-		if (kind == 4 && q->b.b2 == OABTEMP)
-			t = betatbl[t].x1;
+		if (kind == OANAME && q->b.b2 == OABTEMP)
+			t = betatbl[t].sym;
 		t = q->b.w4;
 		break;
 	}
-	if (kind == 4) {
+	if (kind == OANAME) {
 		pa = checkalias(q, which);
 		if (pa != 0) {
 			t = altab[pa->x0];
@@ -523,7 +523,7 @@ int bitpos(struct quad *q, int which, int kind)
 				cerror("live var not found");
 		} else if (!islive(t, 1, 0))
 			cerror("live var not found");
-	} else if (kind == 6) {
+	} else if (kind == OASTEMP) {
 		if (!islive(t, 0, 0))
 			cerror("live var not found");
 	} else
@@ -538,7 +538,7 @@ void initlive(void)
 {
 	struct quad *q;
 	int i, k;
-	struct lrec *p;
+	struct brec *p;
 	int bp;
 
 	if (ldebug > 2)
@@ -566,10 +566,10 @@ void initlive(void)
 				k = issym(q, 2);
 				if (k) {
 					bp = bitpos(q, 2, k);
-					setlbit(p->f14, bp);
-					if (k == 4 && q->a.b2 == OABTEMP && bbit(q->a.w4, 13)) {
-						bp = bitpos(q, 2, 6);
-						setlbit(p->f14, bp);
+					setlbit(p->gen, bp);
+					if (k == OANAME && q->a.b2 == OABTEMP && betatbl[q->a.w4].bopt) {
+						bp = bitpos(q, 2, OASTEMP);
+						setlbit(p->gen, bp);
 					}
 				}
 			}
@@ -577,25 +577,25 @@ void initlive(void)
 				k = issym(q, 3);
 				if (k) {
 					bp = bitpos(q, 3, k);
-					setlbit(p->f14, bp);
+					setlbit(p->gen, bp);
 				}
 			}
 			if (q->f7) {
 				k = issym(q, 4);
 				if (k) {
 					bp = bitpos(q, 1, k);
-					setlbit(p->f10, bp);
-					if (k == 4 && q->c.b2 == OABTEMP && bbit(q->c.w4, 13)) {
-						bp = bitpos(q, 1, 6);
-						setlbit(p->f10, bp);
+					setlbit(p->kill, bp);
+					if (k == OANAME && q->c.b2 == OABTEMP && betatbl[q->c.w4].bopt) {
+						bp = bitpos(q, 1, OASTEMP);
+						setlbit(p->kill, bp);
 					}
 				}
 			}
 		}
 		if (ldebug > 1) {
 			printf("block=%d\n", i);
-			prvec(p->f10, 1, 1);
-			prvec(p->f14, 2, 1);
+			prvec(p->kill, 1, 1);
+			prvec(p->gen, 2, 1);
 			printf("\n");
 		}
 	}
@@ -811,7 +811,7 @@ int *srchdef(struct quad *q, int mode)
 }
 
 /* the kill vector (field 0x10) of the block r: the definitions of the symbols that are marked (name from the string) */
-void killdefs(struct lrec *r)
+void killdefs(struct brec *r)
 {
 	int i;
 	struct quad *q;
@@ -819,8 +819,8 @@ void killdefs(struct lrec *r)
 	for (i = 0; i < ndefs; i++) {
 		q = defs[i];
 		if ((q->c.b2 == OANAME && (SFISGLOBAL(symtab[q->c.w4].sflags))) ||
-		    (q->c.b2 == OABTEMP && !bbit(q->c.w4, 11) && (SFISGLOBAL(symtab[betatbl[q->c.w4].x1].sflags)))) {
-			setlbit(r->f10, i);
+		    (q->c.b2 == OABTEMP && !betatbl[q->c.w4].isaddr && (SFISGLOBAL(symtab[betatbl[q->c.w4].sym].sflags)))) {
+			setlbit(r->kill, i);
 			if (ldebug)
 				printf("kill, i=%d\n", i);
 		}
@@ -833,7 +833,7 @@ void initreach(void)
 	struct quad *q;
 	int i;
 	int *pk;
-	struct lrec *r;
+	struct brec *r;
 
 	linkreachdefs();
 	allocreachvecs();
@@ -851,7 +851,7 @@ void initreach(void)
 			}
 			if (q->f4 && issym(q, 1)) {
 				pk = srchdef(q, 2);
-				setlbit(r->f14, *pk);
+				setlbit(r->gen, *pk);
 				if (ldebug > 3)
 					printf("gen, *pk =%d\n", *pk);
 			}
@@ -860,7 +860,7 @@ void initreach(void)
 				while (*++pk != -1) {
 					if (q == defs[*pk])
 						continue;
-					setlbit(r->f10, *pk);
+					setlbit(r->kill, *pk);
 					if (ldebug > 3)
 						printf("kill, *pk =%d\n", *pk);
 				}
@@ -868,8 +868,8 @@ void initreach(void)
 		}
 		if (ldebug > 1) {
 			printf("block=%d\n", i);
-			prvec(r->f14, 2, 2);
-			prvec(r->f10, 1, 2);
+			prvec(r->gen, 2, 2);
+			prvec(r->kill, 1, 2);
 			printf("\n");
 		}
 	}
@@ -935,7 +935,7 @@ void orvec(unsigned *a, unsigned *b, int n)
 void initvecs(int kind)
 {
 	struct quad *q;
-	struct lrec *r;
+	struct brec *r;
 	int i;
 
 	if (kind == 2) {
@@ -945,8 +945,8 @@ void initvecs(int kind)
 			q = blks[i];
 			if (idfn[i] >= 0) {
 				r = q->rec;
-				clrvec(r->f18, dfwords);
-				copyvec(r->f8, r->f14, dfwords);
+				clrvec(r->reachin, dfwords);
+				copyvec(r->reachout, r->gen, dfwords);
 			}
 			i++;
 		}
@@ -956,7 +956,7 @@ void initvecs(int kind)
 			q = blks[i];
 			if (idfn[i] >= 0) {
 				r = q->rec;
-				copyvec(r->f4, r->f14, lvwords);
+				copyvec(r->livein, r->gen, lvwords);
 			}
 		}
 	}
@@ -965,7 +965,7 @@ void initvecs(int kind)
 /* the confluence: tmpv is the or of the vectors of the predecessors (kind 2: reach) or of the successors (kind 1: live) of the block b; name from the string */
 void confluence(int kind, int b)
 {
-	struct lrec *r;
+	struct brec *r;
 	int e, pb;
 
 	if (ldebug > 2)
@@ -981,7 +981,7 @@ void confluence(int kind, int b)
 				printf(" %d", pb);
 			r = blks[pb]->rec;
 			if (r != 0)	/* a block that nothing reaches: the original reads through the null pointer */
-				orvec(tmpv, r->f8, dfwords);
+				orvec(tmpv, r->reachout, dfwords);
 			e = edges[e].next;
 		}
 	} else if (kind == 1) {
@@ -995,7 +995,7 @@ void confluence(int kind, int b)
 				printf(" %d", pb);
 			r = blks[pb]->rec;
 			if (r != 0)
-				orvec(tmpv, r->f4, lvwords);
+				orvec(tmpv, r->livein, lvwords);
 		}
 	}
 	if (ldebug > 1)
@@ -1003,14 +1003,14 @@ void confluence(int kind, int b)
 }
 
 /* the transfer function of the block r: out = gen or (in and not kill) for the reach vectors (kind 2), in = use or (out and not def) for the live vectors (kind 1); name guessed */
-void transfer(int kind, struct lrec *r)
+void transfer(int kind, struct brec *r)
 {
 	if (kind == 2) {
-		andnotvec(r->f8, r->f18, r->f10, dfwords);
-		orvec(r->f8, r->f14, dfwords);
+		andnotvec(r->reachout, r->reachin, r->kill, dfwords);
+		orvec(r->reachout, r->gen, dfwords);
 	} else if (kind == 1) {
-		andnotvec(r->f4, r->f0, r->f10, lvwords);
-		orvec(r->f4, r->f14, lvwords);
+		andnotvec(r->livein, r->liveout, r->kill, lvwords);
+		orvec(r->livein, r->gen, lvwords);
 	}
 }
 
@@ -1018,7 +1018,7 @@ void transfer(int kind, struct lrec *r)
 void solvereach(void)
 {
 	struct quad *q;
-	struct lrec *r;
+	struct brec *r;
 	int i, change;
 
 	initvecs(2);
@@ -1029,17 +1029,17 @@ void solvereach(void)
 			if (idfn[i] < 0)
 				continue;
 			q = blks[i];
-			r = (q)->rec;
+			r = q->rec;
 			confluence(2, i);
-			if (!eqvec(tmpv, r->f18, dfwords)) {
-				copyvec(r->f18, tmpv, dfwords);
+			if (!eqvec(tmpv, r->reachin, dfwords)) {
+				copyvec(r->reachin, tmpv, dfwords);
 				transfer(2, r);
 				change = 1;
 			}
 			if (ldebug > 1) {
 				printf("block=%d, change=%s\n", i, change == 1 ? "true" : "false");
-				prvec(r->f18, 3, 2);
-				prvec(r->f8, 4, 2);
+				prvec(r->reachin, 3, 2);
+				prvec(r->reachout, 4, 2);
 				printf("\n");
 			}
 		}
@@ -1050,7 +1050,7 @@ void solvereach(void)
 void solvelive(void)
 {
 	struct quad *q;
-	struct lrec *r;
+	struct brec *r;
 	int i, change;
 
 	initvecs(1);
@@ -1061,17 +1061,17 @@ void solvelive(void)
 			if (idfn[i] < 0)
 				continue;
 			q = blks[i];
-			r = (q)->rec;
+			r = q->rec;
 			confluence(1, i);
-			if (!eqvec(tmpv, r->f0, lvwords)) {
-				copyvec(r->f0, tmpv, lvwords);
+			if (!eqvec(tmpv, r->liveout, lvwords)) {
+				copyvec(r->liveout, tmpv, lvwords);
 				transfer(1, r);
 				change = 1;
 			}
 			if (ldebug > 1) {
 				printf("block=%d, change=%s\n", i, change == 1 ? "true" : "false");
-				prvec(r->f4, 3, 1);
-				prvec(r->f0, 4, 1);
+				prvec(r->livein, 3, 1);
+				prvec(r->liveout, 4, 1);
 				printf("\n");
 			}
 		}
@@ -1092,9 +1092,9 @@ void clearflags(void)
 			symtab[lvtab[i].var].sflags &= ~SFOPT;
 		} else {
 			if (ldebug > 1)
-				printf("clearing flag for beta sym %s\n", ascii + symtab[betatbl[lvtab[i].var].x1].nameoff);
-			symtab[betatbl[lvtab[i].var].x1].sflags &= ~SFOPT;
-			betatbl[lvtab[i].var].f.b.bopt = 0;
+				printf("clearing flag for beta sym %s\n", ascii + symtab[betatbl[lvtab[i].var].sym].nameoff);
+			symtab[betatbl[lvtab[i].var].sym].sflags &= ~SFOPT;
+			betatbl[lvtab[i].var].bopt = 0;
 		}
 	}
 }

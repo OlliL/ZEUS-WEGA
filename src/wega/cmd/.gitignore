@@ -47,7 +47,7 @@
 /standalone/sa.install
 /standalone/sa.mkfs
 /standalone/sa.shipdisk
-/standalone/sa.timer
+/standalone/sa.timer/sa.timer
 /standalone/sa.verify
 /standalone/sd41.c
 /standalone/vf41.c

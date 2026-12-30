@@ -53,6 +53,7 @@ receives no reply in 5 minutes, it times out and exits.
 is normally invoked by including it in 
 .I /etc/rc_csh,
 the ZEUS startup file.
+The years 1970 to 2037 are accepted (70 to 99 and 00 to 37).
 .SH FILES
 /etc/datem 	the program
 .SH SEE ALSO

@@ -8,9 +8,6 @@ static char sccsid[] = "@[$]dom2.c\t1.2  01/07/83 13:38:58 Copr. 1981 Zilog Inc.
 
 extern int *dfn, *label, *ancest, *child, *size, *parent, *dom;
 extern int ndfs;
-struct dnode { struct dnode *next; struct dnode *down; int dblkno; };	/* the dominator tree: 10 bytes (guessed) */
-struct bl { struct bl *next; int blk; };		/* a list of blocks */
-struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int tail; int cnt; unsigned b15:1, b14:1, b13:1, b12:1, b11:1; };	/* a loop: the blocks, the header block, the next loop (6 bytes at 6: guessed) */
 extern struct dnode **darr;
 extern struct bl *pheaderlist, *looplist, *freebl;
 extern int nbl, nbl2, tailblk, nloops;

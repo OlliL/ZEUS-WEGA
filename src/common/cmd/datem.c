@@ -12,6 +12,14 @@ char *months[] = {
 char dbuf[11];		/* the argument of date(1): mmddhhmmyy */
 int year;
 
+struct {			/* syscon: getsw in subr.c of the kernel */
+	int c_switch;
+	long c_kernel, c_memory;
+	char c_numterm, c_flags;
+	int c_spare1, c_spare2;
+} con;
+#define CLKTIME	04		/* c_spare1: the time at the start came from the clock module (WEGA; 0 on ZEUS) */
+
 struct tm *localtime();
 char *ctime();
 long time();
@@ -30,6 +38,11 @@ main()
 	struct tm *tm;
 	char *s;
 
+	if (syscon(&con) == 0 && (con.c_spare1 & CLKTIME)) {
+		time(&now);
+		printf("Date and time from the clock module: %s", ctime(&now));
+		exit(0);
+	}
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
 	dbuf[10] = 0;
@@ -79,7 +92,7 @@ main()
 		ok = tim(line);
 	}
 	alarm(0);
-	sprintf(&dbuf[8], "%02d", year);
+	sprintf(&dbuf[8], "%02d", year % 100);
 	execl("/bin/date", "/bin/date", dbuf, 0);
 	perror("date");
 	exit(0);
@@ -155,11 +168,12 @@ char *str;
 		printf("Invalid year specified; Try again\n\n");
 		return (0);
 	}
-	if (atoi(f[2]) < 70 || atoi(f[2]) > 99) {
+	n = atoi(f[2]);
+	if (n > 37 && n < 70) {		/* 1970 to 2037, as date */
 		printf("Invalid year specified; Try again\n\n");
 		return (0);
 	}
-	year = atoi(f[2]);
+	year = n;
 	return (1);
 }
 

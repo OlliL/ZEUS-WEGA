@@ -237,6 +237,7 @@
 
 # ifndef FORT
 # define TREESZ 350 /* space for building parse tree */
+# define NTMPTAB 200 /* the temporaries of gopt in use at one time (tmptab of codgen) */
 # else
 # define TREESZ 1000
 # endif

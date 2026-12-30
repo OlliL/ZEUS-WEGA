@@ -8,7 +8,10 @@
   covset.py min PASS               drop the files of PASS/ the others make superfluous
 
 A directory of a pass holds .c (or .s for cas) files; PASS/runs: more runs of a file, `FILE PASS ARGS`. A .c file goes through cpp,
-cparse, gopt -1 to -5, codgen, popt, both segmented and not. The passes are those of host/, built with --coverage in ../build."""
+cparse, gopt -1 to -5, codgen, popt, both segmented and not. The passes are those of host/, built with --coverage in ../build: copies of
+host/cc, host/cas, host/PLZ, host/tools/lib and host/tools/paths.sh (as tools/) there, every one made with CFLAGS='-O0 --coverage -w
+-std=gnu99' (cas: -funsigned-char, the passes of cc: -fsigned-char) and LDFLAGS=--coverage. Work on a copy of compare/compiler: fuzz and min
+change the directories of the passes; seeds 1 to 26, 31515 and 31516 are used."""
 import shlex, collections, glob, gzip, json, os, pickle, re, shutil, struct, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,7 +23,7 @@ INC = os.environ.get('COV_INC') or TOP + '/include'
 SHM = tempfile.mkdtemp(prefix='covset', dir='/dev/shm')
 BIN = {'cpp': 'cc/cpp/cpp', 'cparse': 'cc/cparse/cparse', 'scparse': 'cc/cparse/scparse', 'codgen': 'cc/codgen/codgen', 'scodgen': 'cc/codgen/scodgen',
        'popt': 'cc/popt/popt', 'spopt': 'cc/popt/spopt', 'gopt': 'cc/gopt/gopt', 'cas': 'cas/cas',
-       'as': 'cc/as/as', 'plzsys': 'cc/plzsys/plzsys', 'plzcg': 'cc/plzcg/plzcg'}
+       'as': 'PLZ/z8000/plzasm/plzasmz8000', 'plzsys': 'PLZ/sys/plzsys', 'plzcg': 'PLZ/z8000/plzcg/plzcgz8000'}
 
 
 GRAPH = {}
@@ -113,6 +116,8 @@ def features(prefix, only=None):
 
 def passof(k):
     p = k.split('/')
+    if p[0] == 'PLZ':
+        return {'plzasm': 'as', 'sys': 'plzsys'}.get(p[-2], p[-2])
     return 'cas' if p[0] == 'cas' else p[1]
 
 
@@ -343,7 +348,7 @@ def measure(p):
             shutil.copy(B + '/' + k + '.gcno', g[:-5] + '.gcno')
             todo.append((k, g))
     res = {}
-    src = B + ('/cas' if p == 'cas' else '/cc/' + p)
+    src = B + '/' + os.path.dirname(BIN[p])
 
     def gc(t):
         return t[0], subprocess.run(['gcov', '-b', '-j', '-t', t[1]], capture_output=True, cwd=src).stdout
@@ -396,7 +401,7 @@ def cmd_missing(p, fn=None, n=40):
         return
     v = vs[0] if not fn.startswith('s:') else vs[-1]
     fn = fn[2:] if fn.startswith('s:') else fn
-    src = B + ('/cas' if p == 'cas' else '/cc/' + p)
+    src = B + '/' + os.path.dirname(BIN[p])
     for (w, f, l), (k, b, g) in sorted(r.items()):
         if w == v and g == fn and (not k or any(not x for x in b)):
             t = open(os.path.join(src, f), encoding='latin-1').read().split('\n')[l - 1].strip()

@@ -50,6 +50,7 @@ char **argv;
 	}
 	doargs(&argv[2]);
 	close(fd);
+	exit(0);
 }
 
 /* the options: -start and -stop, each alone (the icp) or with protocols */

@@ -183,7 +183,7 @@ step 1 login: exit=7
 ~Password:\x0d
 ~motd\x0d
 ~No shell\x0d
-step 2 login: exit=10
+step 2 login: exit=0
 ~Password:\x0d
 ~motd\x0d
 ~$ id\x0d
@@ -205,7 +205,7 @@ file 644 /usr/adm/wtmp
 file 644 /usr/hans/x as L/usr/hans/x given
 == no-utmp
 host 0: exit=0
-step 1 login: exit=10
+step 1 login: exit=0
 ~WEGA login: hans\x0d
 ~Password:\x0d
 ~motd\x0d
@@ -222,7 +222,7 @@ w /usr/adm/wtmp
 file 644 /usr/hans/x as L/usr/hans/x given
 == not-expired
 host 0: exit=0
-step 1 login: exit=10
+step 1 login: exit=0
 ~WEGA login: hans\x0d
 ~Password:\x0d
 ~motd\x0d
@@ -230,7 +230,7 @@ step 1 login: exit=10
 ~uid=50(hans) gid=7\x0d
  $ 
 \ no newline
-step 2 login: exit=10
+step 2 login: exit=0
 ~Password:\x0d
 ~motd\x0d
 ~$ id\x0d
@@ -261,7 +261,7 @@ step 0 login: exit=0
 file 644 t.in as given
 == root
 host 0: exit=0
-step 1 login: exit=10
+step 1 login: exit=0
 ~Password:\x0d
 ~motd\x0d
 ~# id\x0d
@@ -327,7 +327,7 @@ file 644 /usr/adm/wtmp
 file 644 /usr/hans/x as L/usr/hans/x given
 == session (wega)
 host 0: exit=0
-step 1 login: exit=10
+step 1 login: exit=0
 ~WEGA login: hans\x0d
 ~Password:\x0d
 ~Message of the day\x0d
@@ -354,7 +354,7 @@ file 644 /usr/adm/wtmp
 file 644 /usr/hans/x as L/usr/hans/x given
 == session (zeus)
 host 0: exit=0
-step 1 login: exit=10
+step 1 login: exit=0
 ~WEGA login: hans\x0d
 ~Password:\x0d
 ~Message of the day\x0d

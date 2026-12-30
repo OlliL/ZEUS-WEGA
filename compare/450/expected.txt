@@ -57,6 +57,28 @@ step 0 sh: exit=0
  0001220 033   4
  0001222
 file 644 t.in as given
+== handshake (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+~\x03line 1 of the text that fills more than one block\x0d
+~line 2 of the text that fill\x03s more than one block\x0d
+~line 3 of the text that fills more than one block\x0d
+~line\x03 4 of the text that fills more than one block\x0d
+~line 5 of the text that fills m\x03ore than one block\x0d
+~line 6 of the text that fills more than one block\x0d
+~line 7 \x03of the text that fills more than one block\x0d
+~line 8 of the text that fills more\x03 than one block\x0d
+~\x03\x1b4
+\ no newline
+file 644 t.in
+ line 1 of the text that fills more than one block
+ line 2 of the text that fills more than one block
+ line 3 of the text that fills more than one block
+ line 4 of the text that fills more than one block
+ line 5 of the text that fills more than one block
+ line 6 of the text that fills more than one block
+ line 7 of the text that fills more than one block
+ line 8 of the text that fills more than one block
 == motion (zeus)
 step 0 sh: exit=0
  0000000   x 033   D 033   D 033   U   u   p 033   U   d   o   w   n  \r

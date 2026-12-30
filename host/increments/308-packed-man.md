@@ -2,7 +2,7 @@
 
 ## Status
 
-done 2026-12-28 but for the time of the first call, to be measured in MAME (310 or 350; no MAME was to be started then).
+done 2026-12-28; the time of the first call measured in MAME 2026-12-29 (Log).
 
 ## Goal
 
@@ -15,7 +15,7 @@ The manual pages stay packed on the disk, `man` unpacks them itself.
 
 ## Steps
 
-1. [x] (2026-12-28, not yet the time in MAME) The manual pages stay packed on the disk (owner 2026-12-25): `new.install` unpacks them no more, `man` unpacks a page itself before it formats it (`.z`, as `pcat` does). It saves about 1060 blocks in /usr
+1. [x] (2026-12-28) The manual pages stay packed on the disk (owner 2026-12-25): `new.install` unpacks them no more, `man` unpacks a page itself before it formats it (`.z`, as `pcat` does). It saves about 1060 blocks in /usr
    (measured with 3.21; the partitions stay as they are). Measure how much longer the first call of a page takes (short, middle, long page; on the P8000 in MAME, not only in the emulator); later calls take the formatted page in
    `/tmp/man`. See who else reads `/usr/man`: makewhatis, whereis, the script `text`. ZEUS too (owner 2026-12-28; until then its pages were delivered plain).
 
@@ -41,3 +41,4 @@ The manual pages stay packed on the disk, `man` unpacks them itself.
 - 2026-12-28: ZEUS packed as well: `zeus-images.sh` packs a copy of the install tree by `src/packman.sh`, `mktape.py --changed` (from `zeus40`, without its package net) puts the pages into the places of the plain ones: 390 of 548 pages, 2940 blocks before, 2057 now.
   New: `mkexpected.py --zeus holds TAPE TREE` restores the tape and holds it against the packed tree (1942 files, all as there). `expected-zeus321.csv` describes the install tree, so its pages stay plain; the checksum of the tape is new.
   No program changed: no full run (CHECK-14), a release run.
+- 2026-12-29: the first call in MAME, packed against unpacked: WEGA `ls` 28 to 30 s against 26, `ed` 73 against 67; ZEUS `ls` 18 to 19 against 17, `ed` 78 to 79 against 73. A later call 1 to 2 s. A short page (`pwd`) is not packed: `pack` saves no block there.

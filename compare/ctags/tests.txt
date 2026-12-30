@@ -138,3 +138,22 @@ host: cat tags
 expect: output contains 'mixed'
 expect: output contains 'fmix'
 expect: output contains 'last'
+
+== odd-c
+# src C_funcs: comments with stars, quotes, backslashes, names with digits, braces in strings, functions on one line (issue #883)
+-- o.c
+/*** a comment ** with stars ***/
+char *s = "a \" { ( ";
+char c = '{', d = '\\';
+int a1b2() { return 0x1f; }
+\
+f_3(x) int x; { if (x) { g(); } }
+static
+h (a, b)
+{
+}
+12abc() { }
+i()/* c */{ }
+-- case
+step: ctags o.c
+host: cat tags

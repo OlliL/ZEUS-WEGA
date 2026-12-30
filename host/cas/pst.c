@@ -4,8 +4,7 @@
  * (pbuckets, pstab.c).
  *
  * The array of the 403 entries and the names (pstdata.h) are generated from the
- * original by host/tools/casgen.py. The original also has casechk(), a function
- * that nobody calls; it is left out.
+ * original by host/tools/casgen.py.
  */
 #include <ctype.h>
 #include "cas.h"

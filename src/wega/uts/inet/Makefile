@@ -16,6 +16,7 @@ INC = -DINET $(HEAD)
 SHELL = /bin/sh
 
 AS = as
+CAS = cas
 SCC = scc
 AR = ar
 SLD = sld
@@ -25,7 +26,9 @@ IDIR = $(PREFIX)/z/net
 
 # compiled again: they know the terminal, the user structure or a process
 DEVZ = mem.o sys.o tty.o tt0.o partab.o
-DEVW = bio.o siok.o cpu2.o dump.o fd.o lp.o md.o ud.o timer.o hwprobe.o
+DEVW = bio.o siok.o cpu2.o dump.o fd.o lp.o md.o ud.o hwprobe.o
+# the clock modules, sources in ../dev/clock
+DEVC = gettime.o u130.o rtc72421.o
 # assembler: the objects of ../dev
 DEVO = koppel.o ../dev/disk.o ../dev/rd.o ../dev/mt.o ../dev/udev1.o ../dev/udev2.o ../dev/udev3.o ../dev/udev4.o \
 	../dev/udev5.o ../dev/udev6.o ../dev/clist.o
@@ -45,15 +48,18 @@ wega.net: wpar.o $(CONF) LIB1 LIB2 netinet.o netmbuf.o netsock.o
 		-Md18 + netinet.o netmbuf.o netsock.o + -Mb19 + netmbuf.o + \
 		wpar.o event.o mch.o u.o ../conf/ver.o ../conf/fpe.o conf.o LIB1 LIB2 netinet.o netmbuf.o netsock.o
 
-LIB2: $(DEVZ) $(DEVW) koppel.o
+LIB2: $(DEVZ) $(DEVW) $(DEVC) koppel.o
 	rm -f LIB2
-	$(AR) rc LIB2 $(DEVZ) $(DEVW) $(DEVO)
+	$(AR) rc LIB2 $(DEVZ) $(DEVW) $(DEVC) $(DEVO)
 
 $(DEVZ):
 	sh $(NET)/kcc.sh $(SCC) ../dev/`basename $@ .o`.c "$(CFLAGS) $(INC)"
 
 $(DEVW):
 	sh $(NET)/kcc.sh $(SCC) ../dev/`basename $@ .o`.c "$(CFLAGS) $(INC)"
+
+$(DEVC):
+	sh $(NET)/kcc.sh $(SCC) ../dev/clock/`basename $@ .o`.c "$(CFLAGS) $(INC) -I../dev/clock"
 
 conf.o:
 	sh $(NET)/kcc.sh $(SCC) ../conf/conf.c "$(CFLAGS) $(INC)"
@@ -74,10 +80,9 @@ mch.o:
 	rm -f mchk.s
 
 u.o:
-	sed 's/%f400/%f200/' ../conf/u.s > uk.s
-	$(AS) -u -o u1.o uk.s
-	sh ../conf/mku.sh u1.o u.o
-	rm -f u1.o uk.s
+	sed 's/%F400/%F200/' ../conf/u.s > uk.s
+	$(CAS) -u -o u.o uk.s
+	rm -f uk.s
 
 # receiver and transmitter of the SIOs go to slfast.s first, whose ways back are _siorin1 and _sioxin1
 event.o:

@@ -11,7 +11,6 @@ ORIG = 'bin/whereis'
 PROG = 'whereis'
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True	# main ends without exit (2.9BSD whereis.c)
 TIMEOUT = 60
 
 

@@ -254,7 +254,7 @@ step 2 sh: exit=0
  crw-rw-rw- 1 zeus     system    1, 18 /dev/rct2c
  crw-rw-rw- 1 zeus     system    1, 19 /dev/rct2d
 == unit-0 (zeus)
-step 0 mktape: exit=33
+step 0 mktape: exit=0
  mktape: file exists: /dev/ct0
  mktape: file exists: /dev/ct0a
  mktape: file exists: /dev/ct0b

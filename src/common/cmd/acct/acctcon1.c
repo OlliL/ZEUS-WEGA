@@ -246,8 +246,9 @@ bootshut()
 	for (i = 0; i < nsys && !EQN(wb.ut_name, sy[i].sname); i++)
 		;
 	if (i >= nsys) {
-		if (++nsys > NSYS)
+		if (nsys >= NSYS)
 			return;
+		nsys++;
 		CPYN(sy[i].sname, wb.ut_name);
 	}
 	sy[i].snum++;

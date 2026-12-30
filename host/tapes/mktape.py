@@ -128,6 +128,7 @@ class Update:
         free = (i for i in range(2, 65536) if i not in allocated)
         self.new[fs] = {p: next(free) for p in dirs + sorted(mine)}
         self.gone[fs] = {int(r['ino']) for r in table(fs + '0') if r['path'] in self.link}
+        self.gone[fs] |= {int(r['ino']) for x in '01' for r in table(fs + x) if r['path'] in DROPPED}
         for p in dirs:
             rows.append(self.row(fs, p, 0o40755, 0, 0, self.last, 2))
         for p in sorted(mine):
@@ -145,7 +146,7 @@ class Update:
 
     def change(self, rows):
         """mode, owner and date of the files that are there already; the link"""
-        rows[:] = [r for r in rows if r['path'] not in self.link]
+        rows[:] = [r for r in rows if r['path'] not in self.link and r['path'] not in DROPPED]
         for r in rows:
             p = r['path']
             if r['source'] or p not in self.files and p not in self.date:
@@ -181,16 +182,27 @@ class Update:
         for p, to in self.link.items():
             if os.path.dirname(p) == path and to in inos:
                 b = os.path.basename(p)
+                if b not in [n for i, n in names]:	# a new name
+                    cur += struct.pack('>H14s', inos[to], b.encode())
+                    names.append((inos[to], b))
                 for o in range(0, len(cur), 16):
                     if cur[o + 2:o + 16].rstrip(b'\0') == b.encode():
                         struct.pack_into('>H', cur, o, inos[to])
                 names[:] = [(inos[to] if n == b else i, n) for i, n in names]
+        for p in DROPPED:
+            if os.path.dirname(p) == path:
+                b = os.path.basename(p)
+                for o in range(0, len(cur), 16):
+                    if cur[o + 2:o + 16].rstrip(b'\0') == b.encode():
+                        struct.pack_into('>H', cur, o, 0)
+                names[:] = [(i, n) for i, n in names if n != b]
         return sub
 
 
 PACKAGE = {'usr/bin/delta', 'usr/bin/get', 'usr/bin/prs', 'usr/bin/val'}	# in the package sccs, not in the dumps
 NEWPACK = {'usr/lib/learn/lcount': ('learn', 'usr/lib/learn/tee')}	# new in a package since 3.3: the package, the file it stands behind
 PACKAGE |= set(NEWPACK)
+DROPPED = {'usr/lib/tmac/tmac.org', 'usr/lib/tmac/tmac.z'}	# not in 3.3 any more (issues #638, #708)
 
 
 def dump(files, t, known, upd=None):

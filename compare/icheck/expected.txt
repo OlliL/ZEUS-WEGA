@@ -421,6 +421,17 @@ file 644 z.img
  0064d0  0000 0000 0000 0000 0000 0000 0000 0000  ................
  *
  0065f0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+== large
+host 0: exit=0
+host 1: exit=0
+step 2 icheck: exit=0
+ z.img:
+ files      5 (r=2,d=1,b=1,c=1)
+ used     200 (i=2,ii=1,iii=0,d=197)
+ free     372
+ missing    2
+host 3: exit=0
+file 644 f as given
 == missing
 host 0: exit=0
 host 1: exit=0
