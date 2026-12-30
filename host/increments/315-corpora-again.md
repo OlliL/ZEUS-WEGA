@@ -22,7 +22,7 @@ When the faults are fixed (310), all corpora are gone over once more: what they 
 3. [x] (2026-12-30, Log) The weak corpora extended, the ones with the largest gaps first.
 4. [x] (2026-12-30, Log) The second round for the compiler passes. A fault keeps branches out of reach until 310, as what follows it is undefined and not the same on both sides: #62 (about 170 branches of cas), #503 and #504 (codgen
    behind gopt).
-5. [ ] The new expectations recorded in the form of 301.
+5. [x] (2026-12-30, with each case) The new expectations recorded in the form of 301.
 
 ## Decisions
 
