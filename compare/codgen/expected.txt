@@ -230798,27 +230798,27 @@ step 3 codgen: exit=0
  /* 024 */
  	sla	r2,#1
  /* 032 */
- 	ldb	rl6,~L1+6(fp)
- 	extsb	r6
+ 	ldb	rl4,~L1+6(fp)
+ 	extsb	r4
  /* 086 */
- 	add	r6,r2
+ 	add	r4,r2
  /* 086 */
- 	add	r6,r3
+ 	add	r4,r3
  /* 041 */
  /* 060 */
- 	ld	r2,~L2+4(fp)
+ 	ld	r5,~L2+4(fp)
  /* 024 */
- 	sla	r2,#2
+ 	sla	r5,#2
  /* 086 */
- 	add	r6,r2
+ 	add	r4,r5
  /* 094 */
  	ld	r3,~L2+8(fp)
  	mult	rr2,#5
  /* 041 */
  /* 086 */
- 	add	r6,r3
+ 	add	r4,r3
  /* rmove */
- 	ld	r2,r6
+ 	ld	r2,r4
  	jpr	L19
  L19:
  L10005:
@@ -231631,27 +231631,27 @@ step 7 codgen: exit=0
  /* 024 */
  	sla	r2,#1
  /* 032 */
- 	ldb	rl6,~L1+6(fp)
- 	extsb	r6
+ 	ldb	rl4,~L1+6(fp)
+ 	extsb	r4
  /* 086 */
- 	add	r6,r2
+ 	add	r4,r2
  /* 086 */
- 	add	r6,r3
+ 	add	r4,r3
  /* 041 */
  /* 060 */
- 	ld	r2,~L2+4(fp)
+ 	ld	r5,~L2+4(fp)
  /* 024 */
- 	sla	r2,#2
+ 	sla	r5,#2
  /* 086 */
- 	add	r6,r2
+ 	add	r4,r5
  /* 094 */
  	ld	r3,~L2+8(fp)
  	mult	rr2,#5
  /* 041 */
  /* 086 */
- 	add	r6,r3
+ 	add	r4,r3
  /* rmove */
- 	ld	r2,r6
+ 	ld	r2,r4
  	jpr	L19
  L19:
  L10005:
@@ -232478,51 +232478,51 @@ step 11 codgen: exit=0
  /* 007 */
  	ld	@fp,r6
  /* 091 */
- 	lda	r2,~L2+2(fp)
+ 	lda	r7,~L2+2(fp)
  /* 007 */
- 	ld	2(fp),r2
+ 	ld	2(fp),r7
  /* 041 */
  /* 094 */
- 	ld	r1,r5
- 	mult	rr0,#3
+ 	ld	r3,r5
+ 	mult	rr2,#3
  /* 041 */
- /* 060 */
- 	ld	r3,@fp
- /* 060 */
- 	ldb	rl0,1(r3)
- /* 031 */
- 	extsb	r0
- /* 024 */
- 	sla	r0,#1
  /* 060 */
  	ld	r2,@fp
  /* 060 */
- 	ldb	rl3,@r2
+ 	ldb	rl4,1(r2)
  /* 031 */
- 	extsb	r3
- /* 086 */
- 	add	r3,r0
- /* 086 */
- 	add	r3,r1
+ 	extsb	r4
+ /* 024 */
+ 	sla	r4,#1
  /* 060 */
- 	ld	r2,2(fp)
+ 	ld	r2,@fp
  /* 060 */
- 	ldl	rr4,@r2
+ 	ldb	rl5,@r2
+ /* 031 */
+ 	extsb	r5
+ /* 086 */
+ 	add	r5,r4
+ /* 086 */
+ 	add	r5,r3
+ /* 060 */
+ 	ld	r4,2(fp)
+ /* 060 */
+ 	ldl	rr2,@r4
  /* 041 */
  /* 024 */
- 	sla	r5,#2
+ 	sla	r3,#2
  /* 086 */
- 	add	r3,r5
+ 	add	r5,r3
  /* 060 */
- 	ld	r2,2(fp)
+ 	ld	r4,2(fp)
  /* 094 */
- 	ld	r5,6(r2)
- 	mult	rr4,#5
+ 	ld	r3,6(r4)
+ 	mult	rr2,#5
  /* 041 */
  /* 086 */
- 	add	r3,r5
+ 	add	r5,r3
  /* rmove */
- 	ld	r2,r3
+ 	ld	r2,r5
  	jpr	L19
  L19:
  L10005:
@@ -233399,51 +233399,51 @@ step 15 codgen: exit=0
  /* 007 */
  	ld	@fp,r6
  /* 091 */
- 	lda	r2,~L2+2(fp)
+ 	lda	r7,~L2+2(fp)
  /* 007 */
- 	ld	2(fp),r2
+ 	ld	2(fp),r7
  /* 041 */
  /* 094 */
- 	ld	r1,r5
- 	mult	rr0,#3
+ 	ld	r3,r5
+ 	mult	rr2,#3
  /* 041 */
- /* 060 */
- 	ld	r3,@fp
- /* 060 */
- 	ldb	rl0,1(r3)
- /* 031 */
- 	extsb	r0
- /* 024 */
- 	sla	r0,#1
  /* 060 */
  	ld	r2,@fp
  /* 060 */
- 	ldb	rl3,@r2
+ 	ldb	rl4,1(r2)
  /* 031 */
- 	extsb	r3
- /* 086 */
- 	add	r3,r0
- /* 086 */
- 	add	r3,r1
+ 	extsb	r4
+ /* 024 */
+ 	sla	r4,#1
  /* 060 */
- 	ld	r2,2(fp)
+ 	ld	r2,@fp
  /* 060 */
- 	ldl	rr4,@r2
+ 	ldb	rl5,@r2
+ /* 031 */
+ 	extsb	r5
+ /* 086 */
+ 	add	r5,r4
+ /* 086 */
+ 	add	r5,r3
+ /* 060 */
+ 	ld	r4,2(fp)
+ /* 060 */
+ 	ldl	rr2,@r4
  /* 041 */
  /* 024 */
- 	sla	r5,#2
+ 	sla	r3,#2
  /* 086 */
- 	add	r3,r5
+ 	add	r5,r3
  /* 060 */
- 	ld	r2,2(fp)
+ 	ld	r4,2(fp)
  /* 094 */
- 	ld	r5,6(r2)
- 	mult	rr4,#5
+ 	ld	r3,6(r4)
+ 	mult	rr2,#5
  /* 041 */
  /* 086 */
- 	add	r3,r5
+ 	add	r5,r3
  /* rmove */
- 	ld	r2,r3
+ 	ld	r2,r5
  	jpr	L19
  L19:
  L10005:

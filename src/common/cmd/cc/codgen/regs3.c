@@ -284,6 +284,9 @@ mapregs(p)
 		break;
 	case UNARY AND:
 		m = p->in.left;
+		/* a store through the pointer changes the parameter in the frame: the register it came in is no copy from here on */
+		if (m->in.op == NAME && m->in.sname && m->in.sname->sclass == PARAM)
+			symuse(m->in.sname);
 		if (m->in.op == NAME && m->in.sname && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0 ||
 		    m->in.op == OREG && m->tn.lval >= 0) {
 			m = clocal(m);

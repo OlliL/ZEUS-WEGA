@@ -246752,27 +246752,27 @@ step 3 scodgen: exit=0
  /* 019 */
  	sla	r2,#1
  /* 028 */
- 	ldb	rl6,|_stkseg+~L1+6|(fp)
- 	extsb	r6
+ 	ldb	rl4,|_stkseg+~L1+6|(fp)
+ 	extsb	r4
  /* 085a*/
- 	add	r6,r2
+ 	add	r4,r2
  /* 085a*/
- 	add	r6,r3
+ 	add	r4,r3
  /* 039 */
  /* 054a*/
- 	ld	r2,_stkseg+~L2+6(fp)
+ 	ld	r5,_stkseg+~L2+6(fp)
  /* 019 */
- 	sla	r2,#2
+ 	sla	r5,#2
  /* 085a*/
- 	add	r6,r2
+ 	add	r4,r5
  /* 090 */
  	ld	r3,_stkseg+~L2+10(fp)
  	mult	rr2,#5
  /* 039 */
  /* 085a*/
- 	add	r6,r3
+ 	add	r4,r3
  /* rmove */
- 	ld	r2,r6
+ 	ld	r2,r4
  	jpr	L19
  L19:
  L10005:
@@ -247689,27 +247689,27 @@ step 7 scodgen: exit=0
  /* 019 */
  	sla	r2,#1
  /* 028 */
- 	ldb	rl6,|_stkseg+~L1+6|(fp)
- 	extsb	r6
+ 	ldb	rl4,|_stkseg+~L1+6|(fp)
+ 	extsb	r4
  /* 085a*/
- 	add	r6,r2
+ 	add	r4,r2
  /* 085a*/
- 	add	r6,r3
+ 	add	r4,r3
  /* 039 */
  /* 054a*/
- 	ld	r2,_stkseg+~L2+6(fp)
+ 	ld	r5,_stkseg+~L2+6(fp)
  /* 019 */
- 	sla	r2,#2
+ 	sla	r5,#2
  /* 085a*/
- 	add	r6,r2
+ 	add	r4,r5
  /* 090 */
  	ld	r3,_stkseg+~L2+10(fp)
  	mult	rr2,#5
  /* 039 */
  /* 085a*/
- 	add	r6,r3
+ 	add	r4,r3
  /* rmove */
- 	ld	r2,r6
+ 	ld	r2,r4
  	jpr	L19
  L19:
  L10005:
@@ -248654,18 +248654,18 @@ step 11 scodgen: exit=0
  /* 054a*/
  	ldl	rr2,|_stkseg|(fp)
  /* 054a*/
- 	ldb	rl0,@rr2
+ 	ldb	rl7,@rr2
  /* 027 */
- 	extsb	r0
+ 	extsb	r7
  /* 085a*/
- 	add	r0,r6
+ 	add	r7,r6
  /* 039 */
  /* 090 */
- 	ld	r3,r5
- 	mult	rr2,#3
+ 	ld	r1,r5
+ 	mult	rr0,#3
  /* 039 */
  /* 085a*/
- 	add	r0,r3
+ 	add	r7,r1
  /* 054a*/
  	ldl	rr2,|_stkseg+4|(fp)
  /* 054a*/
@@ -248674,19 +248674,19 @@ step 11 scodgen: exit=0
  /* 019 */
  	sla	r5,#2
  /* 085a*/
- 	add	r0,r5
+ 	add	r7,r5
  /* 054a*/
  	ldl	rr2,|_stkseg+4|(fp)
  /* 054a*/
- 	ld	r1,rr2(#6)
+ 	ld	r6,rr2(#6)
  /* 090 */
- 	ld	r5,r1
+ 	ld	r5,r6
  	mult	rr4,#5
  /* 039 */
  /* 085a*/
- 	add	r0,r5
+ 	add	r7,r5
  /* rmove */
- 	ld	r2,r0
+ 	ld	r2,r7
  	jpr	L19
  L19:
  L10005:
@@ -249655,18 +249655,18 @@ step 15 scodgen: exit=0
  /* 054a*/
  	ldl	rr2,|_stkseg|(fp)
  /* 054a*/
- 	ldb	rl0,@rr2
+ 	ldb	rl7,@rr2
  /* 027 */
- 	extsb	r0
+ 	extsb	r7
  /* 085a*/
- 	add	r0,r6
+ 	add	r7,r6
  /* 039 */
  /* 090 */
- 	ld	r3,r5
- 	mult	rr2,#3
+ 	ld	r1,r5
+ 	mult	rr0,#3
  /* 039 */
  /* 085a*/
- 	add	r0,r3
+ 	add	r7,r1
  /* 054a*/
  	ldl	rr2,|_stkseg+4|(fp)
  /* 054a*/
@@ -249675,19 +249675,19 @@ step 15 scodgen: exit=0
  /* 019 */
  	sla	r5,#2
  /* 085a*/
- 	add	r0,r5
+ 	add	r7,r5
  /* 054a*/
  	ldl	rr2,|_stkseg+4|(fp)
  /* 054a*/
- 	ld	r1,rr2(#6)
+ 	ld	r6,rr2(#6)
  /* 090 */
- 	ld	r5,r1
+ 	ld	r5,r6
  	mult	rr4,#5
  /* 039 */
  /* 085a*/
- 	add	r0,r5
+ 	add	r7,r5
  /* rmove */
- 	ld	r2,r0
+ 	ld	r2,r7
  	jpr	L19
  L19:
  L10005:
