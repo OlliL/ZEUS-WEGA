@@ -204,7 +204,7 @@ chkdict()
 		return (-1);
 	}
 	size = lseek(filep->f_idxfd, 0L, 2) / (filep->f_nodsiz + 1);
-	if ((nidx = ldlong(dictp + 37)) > size) {
+	if ((nidx = ldlong(dictp + 37)) > size || nidx < 0) {
 		bcerr("warning: bad index file size");
 		nidx = size;
 		if (ask("Fix size ? ")) {
@@ -214,7 +214,7 @@ chkdict()
 	}
 	idxsize = (nidx >> 3) + 1;
 	size = lseek(filep->f_datfd, 0L, 2) / (filep->f_recsize + 1);
-	if ((ndat = ldlong(dictp + 33)) > size) {
+	if ((ndat = ldlong(dictp + 33)) > size || ndat < 0) {
 		bcerr("warning: bad data file size");
 		ndat = size;
 		if (ask("Fix size ? ")) {
@@ -247,8 +247,13 @@ chkdict()
 	clrbits(idxtmp, idxsize);
 	clrbits(dattmp, datsize);
 	setbit(idxmap, 1L);
-	if (blk = ldlong(dictp + DI_AUDIT) & 0x7FFFFFFFL)
+	if (blk = ldlong(dictp + DI_AUDIT) & 0x7FFFFFFFL) {
+		if (blk > nidx) {
+			bcerr("bad index node of the audit trail");
+			return (-1);
+		}
 		setbit(idxmap, blk);
+	}
 	for (blk = ldlong(dictp + 15); blk != 0; ) {
 		if (blk <= 0 || blk > nidx) {
 			bcerr("bad index node in key descriptors");

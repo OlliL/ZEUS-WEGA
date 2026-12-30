@@ -1,3 +1,983 @@
+== damaged
+host 0: exit=0
+step 1 sh: exit=0
+ ## 6.0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 6.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad data record free list format
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 6.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad data record free list format
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 6.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 99 free
+ 
+ ## 8.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 8.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ 
+ ERROR: bad number of indexes
+ Fix number ? no
+ 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 8.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ 
+ ERROR: bad number of indexes
+ Fix number ? yes
+ 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 8.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 13.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 13.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad data file size
+ Fix size ? no
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 98 bad data record(s)
+ Fix data record free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 2 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 13.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad data file size
+ Fix size ? yes
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 98 bad data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 2 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 13.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 1 free
+ 
+ ## 18.0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 18.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ 
+ ERROR: bad number of indexes
+ Fix number ? no
+ 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 3 missing index node(s)
+ Fix index node free list ? no
+ 
+ 9 index node(s) used, 3 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 18.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ 
+ ERROR: bad number of indexes
+ Fix number ? yes
+ 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 3 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 2 index node(s) used, 10 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 18.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 25.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 25.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? no
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? no
+ 
+ 11 index node(s) used, 1 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 25.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 25.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 99 free
+ 
+ ## 28.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 28.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: duplicate index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? no
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? no
+ 
+ 11 index node(s) used, 1 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 28.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: duplicate index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 28.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 99 free
+ 
+ ## 30.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 30.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 bad index node(s)
+ 
+ ERROR: 7 missing index node(s)
+ Fix index node free list ? no
+ 
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 30.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 bad index node(s)
+ 
+ ERROR: 7 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 30.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 32.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 32.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 duplicate index node(s)
+ 
+ ERROR: 7 missing index node(s)
+ Fix index node free list ? no
+ 
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 32.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 duplicate index node(s)
+ 
+ ERROR: 7 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 32.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 33.255
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 33.255
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad data file size
+ Fix size ? no
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 missing data record(s)
+ Fix data record free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 101 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 33.255
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad data file size
+ Fix size ? yes
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 missing data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 101 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 33.255
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+step 2 sh: exit=0
+ ## 36.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 36.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 97 bad data record(s)
+ Fix data record free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 3 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 36.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 97 bad data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 3 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 36.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 2 free
+ 
+ ## 37.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 37.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad index file size
+ Fix size ? no
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 37.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad index file size
+ Fix size ? yes
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 37.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 49.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 49.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad index node of the audit trail
+ 
+ 
+\ 23 lines more, as the 12 above over and over
+ ## 51.255
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 51.255
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad index node of the audit trail
+ 
+ 
+\ 23 lines more, as the 12 above over and over
+ ## 5121.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5121.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index free list format
+ 
+ ERROR: 6 missing index node(s)
+ Fix index node free list ? no
+ 
+ 6 index node(s) used, 6 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5121.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index free list format
+ 
+ ERROR: 6 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5121.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 5122.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5122.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 bad index node(s)
+ Fix index node free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5122.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 bad index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5122.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 5125.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5125.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 duplicate index node(s)
+ Fix index node free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5125.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 duplicate index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5125.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+step 3 sh: exit=0
+ ## 6.255
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 6.255
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad index record size
+ 
+ ## 14.0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 14.0
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad data record size
+ 
+ ## 14.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 14.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ 
+ ERROR: bad key description format
+ 
+ ## 15.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 15.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad index node in key descriptors
+ 
+host 4: exit=0
 == good
 host 0: exit=0
 step 1 bcheck: exit=0
