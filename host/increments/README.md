@@ -76,7 +76,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 308 | [ZEUS/WEGA 3.3: the manual pages stay packed](308-packed-man.md) | done 2026-12-28 |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | done 2026-12-29 |
 | 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | done 2026-12-30 |
-| 318 | [ZEUS/WEGA 3.3: what 310 put off](318-collected.md) | active |
+| 318 | [ZEUS/WEGA 3.3: what 310 put off](318-collected.md) | done 2026-12-30 |
 | 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 318) |
 | 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | open (the last one) |
 
