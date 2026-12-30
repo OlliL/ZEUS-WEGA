@@ -529,6 +529,7 @@ Against the 3.21 update.
 - **pburn**: DEL while the card works waits for the end of the request ([#245](https://github.com/OlliL/ZEUS-WEGA/issues/245)). A byte you type in is read into a variable of the right size ([#238](https://github.com/OlliL/ZEUS-WEGA/issues/238)).
 - **putud**, **getud**: names longer than the 32 characters of UDOS are refused ([#236](https://github.com/OlliL/ZEUS-WEGA/issues/236)). `-f` changes no byte of a procedure file ([#237](https://github.com/OlliL/ZEUS-WEGA/issues/237)).
 - **restor**: `x` finds the files; before, every name was "not on the archiv" ([#337](https://github.com/OlliL/ZEUS-WEGA/issues/337)). An archive in a file can be read, and the numbers of free blocks and i-nodes are right after `r` ([#855](https://github.com/OlliL/ZEUS-WEGA/issues/855)). `r` no longer leaves bytes of its memory in the super block ([#336](https://github.com/OlliL/ZEUS-WEGA/issues/336)).
+- **sa.timer**: 31 December of a leap year is shown as such, no longer as 1 January ([#900](https://github.com/OlliL/ZEUS-WEGA/issues/900)).
 - **tar**: a directory that is not there is reported; before, a file of the same name in the working directory was archived in its place ([#846](https://github.com/OlliL/ZEUS-WEGA/issues/846)). As a user who is not root, `x` puts the files into the directories it makes, also when they belong to somebody else in the archive ([#847](https://github.com/OlliL/ZEUS-WEGA/issues/847)), and sets their time ([#242](https://github.com/OlliL/ZEUS-WEGA/issues/242)). SIGTERM leaves a complete archive, as an interrupt does ([#241](https://github.com/OlliL/ZEUS-WEGA/issues/241)). A long name of the working directory does no harm ([#233](https://github.com/OlliL/ZEUS-WEGA/issues/233)). An archive that was cut off is reported, before tar never ended; a full medium is noticed at the last block too ([#849](https://github.com/OlliL/ZEUS-WEGA/issues/849)).
 - **tar**: the end of the last block of a file is filled with zeros, not with leftovers of the memory ([#553](https://github.com/OlliL/ZEUS-WEGA/issues/553)).
 - **uuclear**: nothing changes in use: it always removed the old files ([#311](https://github.com/OlliL/ZEUS-WEGA/issues/311)).
@@ -537,6 +538,10 @@ Against the 3.21 update.
 - **verify**: for a device that is no floppy it prints its message; it ended with a memory fault ([#239](https://github.com/OlliL/ZEUS-WEGA/issues/239)).
 
 #### wega/uts
+
+##### New Features
+
+- **kernel**, **sa.timer**: the clock module with the RTC-72421 of Epson is supported beside the original one with the U130, whose calendar ended in 2019. The same kernel and the same `sa.timer` work with either and find out which one is there; the new one is good until 2037. `sa.timer`, loaded in place of the kernel, sets the clock. Without a module the system starts as before. How it works: [#899](https://github.com/OlliL/ZEUS-WEGA/issues/899); the board with its circuit diagram: https://www.pofo.de/P8000/rtc.php
 
 ##### Fixed Bugs
 

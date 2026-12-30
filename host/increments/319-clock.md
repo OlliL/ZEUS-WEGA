@@ -1,0 +1,30 @@
+# 319 ZEUS/WEGA 3.3: the clock module with the Epson RTC-72421
+
+## Status
+
+active since 2026-12-30 (owner: before 320, for a test on the real P8000).
+
+## Goal
+
+Kernel and `sa.timer` support both clock modules, U130 and RTC-72421, and find out which one is there (issue #899). Until now the driver of 2009 lay in `contrib/wega/standalone/sa.timer` and was put into the kernel by hand.
+
+## Decisions
+
+- Subdirectories (owner): `src/wega/uts/dev/clock` finds and reads (kernel, `sa.timer`), `src/wega/cmd/standalone/sa.timer` holds the dialogue and what sets the clocks. No copy of a source; the kernel holds nothing that sets a clock.
+- `contrib/wega/standalone` is deleted (owner): its `make instkern` puts old modules into `LIB1`. The BSD licence of 2009 stays in the sources that come from it (owner).
+- Of pull request #2 of OlliL/P8000 all is taken over but the write test of register F: a change of its 24/12 bit can destroy hour, day, month and year (Epson, RTC-72421/72423 Application Manual, page 15). Register E is tested. The upper four bits
+  of a byte read are open, they are not looked at.
+- The U130 is read by the code of 3.3 (#735), not by that of the pull request.
+- No MAME (owner).
+
+## Steps
+
+1. [x] The driver; `compare/kern`: the cases `clock` (U130) and `rtc`.
+2. [x] `sa.timer`. No corpus: it runs without a system. Tried by hand, linked with the libc and a model of the chip: date, time, leap year, 2000, day of the week, empty battery, no clock, a clock that stands; for the U130 the same key strokes as before.
+3. [ ] `checkall -b` (CHECK-1): the build, and the room on the floppy.
+4. [ ] The real P8000 (owner): with the RTC-72421, with the U130, without a clock; start, set, start again. Then #899 is closed.
+5. [ ] Pull request #2 of OlliL/P8000 is closed, with the commit.
+
+## Log
+
+- 2026-12-30: begun. Found in `sa.timer` and mended, as its output was written new: #900.

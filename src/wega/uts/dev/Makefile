@@ -28,7 +28,8 @@ IDIR = $(PREFIX)/usr/sys/dev
 # the order of the members is the order of the shipped LIB2
 OBJ = bio.o siok.o koppel.o ud.o fd.o mem.o sys.o tty.o tt0.o partab.o md.o \
 	disk.o lp.o rd.o mt.o cpu2.o udev1.o udev2.o udev3.o udev4.o udev5.o \
-	udev6.o clist.o dump.o timer.o hwprobe.o
+	udev6.o clist.o dump.o gettime.o u130.o rtc72421.o \
+	hwprobe.o
 
 IFILES = blockdev.c chardev.c lp.c ttydev.c udev1.c udev2.c udev3.c udev4.c \
 	udev5.c udev6.c LIB2
@@ -67,9 +68,15 @@ siok.o: siok.c
 ud.o: ud.c
 	$(CC) $(CFLAGS) -c $(INC) ud.c
 
-# the clock module, and what hardware is there: called by main.c of ../../../common/uts/sys
-timer.o: timer.c
-	$(CC) $(CFLAGS) -c $(INC) timer.c
+# the clock modules, and what hardware is there: called by main.c of ../../../common/uts/sys
+gettime.o: clock/gettime.c clock/clock.h
+	$(CC) $(CFLAGS) -c $(INC) clock/gettime.c
+
+u130.o: clock/u130.c clock/clock.h
+	$(CC) $(CFLAGS) -c $(INC) clock/u130.c
+
+rtc72421.o: clock/rtc72421.c clock/clock.h
+	$(CC) $(CFLAGS) -c $(INC) clock/rtc72421.c
 
 hwprobe.o: hwprobe.c
 	$(CC) $(CFLAGS) -c $(INC) hwprobe.c

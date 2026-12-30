@@ -1,7 +1,7 @@
 # standalone: the stand-alone programs sa.* with their library libb.a.
 # Compiled with the WEGA cc and cas, archived with ar, linked with ld
 # (no crt0, no libc: these run without the operating system).
-# sa.diags has its own Makefile (sa.diags/Makefile), "all" and "install" call it.
+# sa.diags and sa.timer have their own Makefiles, "all" and "install" call them.
 #
 #   make                       build the sa.* programs
 #   make install PREFIX=dir    install below dir (default /)
@@ -25,11 +25,11 @@ AR = ar
 PREFIX = /
 STRIP = strip
 
-FILES = sa.cat sa.format sa.verify sa.mkfs sa.install sa.timer sa.shipdisk
-STRIPPED = sa.cat sa.mkfs sa.install sa.timer
+FILES = sa.cat sa.format sa.verify sa.mkfs sa.install sa.shipdisk
+STRIPPED = sa.cat sa.mkfs sa.install
 BMISC_C = ../../uts/conf/bmisc.c
 
-SUBDIRS=	sa.diags
+SUBDIRS=	sa.diags sa.timer
 
 all: $(FILES) subdirs
 
@@ -61,15 +61,6 @@ sa.cat.o: sa.cat.c
 
 sa.cat: sa.cat.o libb.a
 	$(LD) -o $@ sa.cat.o libb.a
-
-sa.inout.o: sa.inout.s
-	$(AS) -o $@ $<
-
-sa.timer.o: sa.timer.c
-	$(CC) $(CFLAGS) -c $(INC) $<
-
-sa.timer: sa.timer.o sa.function.o sa.inout.o bmisc.o
-	$(LD) -o $@ sa.timer.o sa.function.o sa.inout.o bmisc.o
 
 sa.install.o: sa.install.c
 	$(CC) $(CFLAGS) -c $(INC) $<
@@ -106,7 +97,7 @@ install: $(FILES)
 	for d in $(SUBDIRS); do cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) ; cd .. ; done
 
 clean:
-	rm -f $(FILES) sd41.c ft41.c vf41.c libb.a bmisc.o  ft41.o  sa.cat.o  sa.function.o  sa.inout.o  sa.install.o  sa.mkfs.o  sa.timer.o  sd41.o  vf41.o  wdc.o
+	rm -f $(FILES) sd41.c ft41.c vf41.c libb.a bmisc.o  ft41.o  sa.cat.o  sa.function.o  sa.install.o  sa.mkfs.o  sd41.o  vf41.o  wdc.o
 	for d in $(SUBDIRS); do cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean ; cd .. ; done
 
 .PHONY: all subdirs install clean

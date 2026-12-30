@@ -3,7 +3,7 @@
  
 	W E G A - Quelle	(C) ZFT/KEAW Abt. Basissoftware - 1988
  
-	KERN 3.2	Modul:	timer.c
+	KERN 3.2	Modul:	u130.c
  
 	Bearbeiter:	P. Hoge
 	Datum:		10.5.88
@@ -11,60 +11,54 @@
  
 *******************************************************************************
 
-	Datum/Zeit des Uhrmoduls
+	Datum/Zeit des Uhrmoduls U130
 	Gueltig: 1.1.70 - 31.12.2037
 
 *******************************************************************************
 ******************************************************************************/
  
 
-static	int  dmsize[] =		/* Tage/Monat (kumulierend) */
-	{ 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365 };
+#include "clock.h"
+
+int
+u130fnd()
+{
+	return(inb(U130BASE) == U130ID);
+}
 
 long
-gettime()
+u130get()
 {
-	register long time;
 	register d1, d2, d3;
 	register i, n;
+	int year, month;
+	long time;
 
-	if (inb(0xfef1) != 0xbf)	/* Uhrmodul vorhanden ? */
-		return(0L);
 	for (n = 0; n < 3; n++) {
 		outvalue(0x02);			/* Umschalten auf Datum */
-		d1 = rdvalue(0xfef5);		/* Jahr */
-		d2 = rdvalue(0xfef9);		/* Tag */
-		d3 = rdvalue(0xfefd);		/* Monat */
+		year = rdvalue(U130D1);
+		i = rdvalue(U130D3);		/* Tag */
+		month = rdvalue(U130D5);
 		outvalue(0x00);
-		if (d1 < 0 || d2 < 1 || d2 > 31 || d3 < 1 || d3 > 12)
+		if (clksec(year, month, i, 0, 0, 1) == 0)
 			return(0L);
-		i = dmsize[d3-1];
-		if (d1%4 == 0 && d3 > 2) i++;
-		if (d1 < 70) d1 += 100;
-		if (d1 > 137) return(0L);
-		time = (d1-69)/4;
-		time += 365*(d1-70)+i;
-		time += d2 - 1;
 
-		d1 = inb(0xfeff) & 0x28;	/* Umschalten auf Zeit */
+		d1 = inb(U130D6) & 0x28;	/* Umschalten auf Zeit */
 		if (d1 == 0x08 || d1 == 0x20) {
 			outvalue(0x02);
 			outvalue(0x00);
 		}
-		for (i = 30000; (d1 = rdvalue(0xfef5)) == 59; i--)	/* Sekunden */
-			if (i == 0)
+		for (d3 = 30000; (d1 = rdvalue(U130D1)) == 59; d3--)	/* Sekunden */
+			if (d3 == 0)
 				return(0L);		/* die Uhr steht */
-		i = d2;
-		d2 = rdvalue(0xfef9);		/* Minuten */
-		d3 = rdvalue(0xfefd);		/* Stunden */
-		if (d1 < 0 || d2 < 0 || d2 > 59 || d3 < 0 || d3 > 23)
+		d2 = rdvalue(U130D3);		/* Minuten */
+		d3 = rdvalue(U130D5);		/* Stunden */
+		time = clksec(year, month, i, d3, d2, d1);
+		if (time == 0)
 			return(0L);
-		time = 24*time + d3;
-		time = 60*time + d2;
-		time = 60*time + d1;
 
 		outvalue(0x02);			/* Mitternacht dazwischen: noch einmal */
-		d2 = rdvalue(0xfef9);
+		d2 = rdvalue(U130D3);
 		outvalue(0x00);
 		if (d2 == i)
 			break;
@@ -72,10 +66,11 @@ gettime()
 	return(time);
 }
 
+/* die Tasten: Bit 0 VT, Bit 1 HT */
 outvalue(t)
 register t;
 {
-	outb(0xfef1, t);
+	outb(U130BASE, t);
 	t = 10000;
 	while (t--)
 		;
@@ -86,27 +81,32 @@ unsigned addr;
 {
 	register d1, d2;
 
-	d1 = invalue(addr);
-	d2 = invalue(addr+2);
-	if (d1 < 0 || d2 < 0)		/* unlesbar */
+	d1 = invalue(addr, 0);
+	d2 = invalue(addr+2, 0);
+	if (d1 > 9 || d2 > 9)		/* unlesbar */
 		return(-1);
 	return(d1 + d2*10);
 }
 
-invalue(addr)
+/* eine Stelle; 0xff: unlesbar. flag: beim Stellen blinkt die Stelle, dunkel ist sie keine 0 */
+invalue(addr, flag)
 register addr;
+register flag;
 {
-	register seg7;
-	
+	register seg7, takt;
+
 	seg7 = inb(addr);
 	if (seg7 != inb(addr))
 		seg7 = inb(addr);
+	takt = seg7 & 0x80;		/* nur gueltig bei 6. Stelle */
 	if (seg7 & 0x20)
 		seg7 = ~seg7;
-	if (addr == 0xfeff)		/* 6.Stelle */
+	if (addr == U130D6)
 		seg7 &= 0x07;
 	seg7 &= 0x1f;
-	if (seg7 == 0x0f || seg7 == 0x00) /* case ist wesentlich laenger */
+	if (seg7 == 0x0f)		/* case ist wesentlich laenger */
+		return(0);
+	if (seg7 == 0x00 && (flag == 0 || (addr == U130D6 && takt)))
 		return(0);
 	if (seg7 == 0x02)
 		return(1);
@@ -126,5 +126,5 @@ register addr;
 		return(8);
 	if (seg7 == 0x1b)
 		return(9);
-	return(-1);
+	return(0xff);
 }

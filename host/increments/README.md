@@ -77,7 +77,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | done 2026-12-29 |
 | 315 | [ZEUS/WEGA 3.3: the corpora once more](315-corpora-again.md) | done 2026-12-30 |
 | 318 | [ZEUS/WEGA 3.3: what 310 put off](318-collected.md) | done 2026-12-30 |
-| 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 318) |
+| 319 | [ZEUS/WEGA 3.3: the clock module with the Epson RTC-72421](319-clock.md) | active |
+| 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | open (after 319) |
 | 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | open (the last one) |
 
 2026-12-28 (owner): 304, 306 and 308 one after the other, a full checkall released for each; then a pause before 310: the branch `zeus40` takes over the state of `zeus33` first.
