@@ -356814,7 +356814,7 @@ step 5 gopt: exit=0
  // table no. = 1, space used = 2820
  // table no. = 2, space used = 476
  // table no. = 3, space used = 408
- // table no. = 4, space used = 896
+ // table no. = 4, space used = 556
  // table no. = 5, space used = 120
  // table no. = 6, space used = 78
  // table no. = 7, space used = 336
@@ -358051,7 +358051,7 @@ step 10 gopt: exit=0
  // table no. = 1, space used = 2520
  // table no. = 2, space used = 476
  // table no. = 3, space used = 408
- // table no. = 4, space used = 896
+ // table no. = 4, space used = 520
  // table no. = 5, space used = 120
  // table no. = 6, space used = 78
  // table no. = 7, space used = 336
@@ -359882,7 +359882,7 @@ step 5 gopt: exit=0
  // table no. = 1, space used = 2520
  // table no. = 2, space used = 476
  // table no. = 3, space used = 408
- // table no. = 4, space used = 896
+ // table no. = 4, space used = 520
  // table no. = 5, space used = 120
  // table no. = 6, space used = 78
  // table no. = 7, space used = 336
@@ -361119,7 +361119,7 @@ step 10 gopt: exit=0
  // table no. = 1, space used = 2520
  // table no. = 2, space used = 476
  // table no. = 3, space used = 408
- // table no. = 4, space used = 896
+ // table no. = 4, space used = 520
  // table no. = 5, space used = 120
  // table no. = 6, space used = 78
  // table no. = 7, space used = 336

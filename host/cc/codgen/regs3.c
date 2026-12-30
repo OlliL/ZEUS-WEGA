@@ -112,7 +112,7 @@ tabfind(int key)
 	for (i = 0; ; ) {
 		if (tmptab[i].off < 0 || key == tmptab[i].off)
 			break;
-		if (++i > 0x4f)
+		if (++i >= NTMPTAB)
 			break;
 	}
 	return i;
@@ -148,7 +148,7 @@ fixtemp(NODE *p)
 	}
 	i = tabfind(p->tn.rval);
 	if (tmptab[i].off != p->tn.rval) {
-		if (i == 0x50)
+		if (i == NTMPTAB)
 			cerror("TEMP table overflow\n");
 		tmptab[i].off = p->tn.rval;
 		if (p->tn.lval == -1) {
@@ -163,10 +163,10 @@ fixtemp(NODE *p)
 			tmptab[i].inreg = 0;
 			tmptab[i].reg = (int)((long)(unsigned)p->stn.stsize + frame0);
 		}
-		if (i + 1 != 0x50)
+		if (i + 1 != NTMPTAB)
 			tmptab[i + 1].off = -1;
 	}
-	tmptab[i].done = p->tn.lval;
+	tmptab[i].done = p->tn.lval != 0;
 	if (tmptab[i].inreg == 1) {
 		p->in.op = REG;
 		p->tn.lval = 0;
@@ -192,7 +192,7 @@ tmpcleanup(void)
 	int j;
 	struct rs *n;
 
-	for (i = 0; i <= 0x4f && tmptab[i].off >= 0; i++) {
+	for (i = 0; i < NTMPTAB && tmptab[i].off >= 0; i++) {
 		if (tmptab[i].done)
 			continue;
 		if (tmptab[i].inreg == 1) {
@@ -202,7 +202,7 @@ tmpcleanup(void)
 				n->busy = 0;
 			}
 		}
-		for (j = i + 1; j <= 0x4f; j++) {
+		for (j = i + 1; j < NTMPTAB; j++) {
 			if (tmptab[j].off < 0) {
 				if (i + 1 == j) {
 					tmptab[i].off = -1;

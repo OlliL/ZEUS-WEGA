@@ -100,4 +100,4 @@ int rsflag1;	/* only cleared (rsdepth, rsflag2 too): their functions are gone in
 int mcountlab;
 int structlab;
 unsigned structsz;
-struct tmpent tmptab[80];
+struct tmpent tmptab[NTMPTAB];

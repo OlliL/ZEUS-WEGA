@@ -5,6 +5,8 @@
 static char sccsid[] = "@[$]alias2.c\t1.5  02/07/83 15:50:16 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
+#define NADR	512	/* the variables whose address is taken, and the pointers, of a function */
+
 
 extern int *affect, *modval;
 extern int matw, affdim;
@@ -89,17 +91,18 @@ setposition(cls, p, X, Y)
 		for (i = 0; i < nptr; i++)
 			if (Y[i] == p->w4)
 				return;
-		Y[nptr++] = p->w4;
+		if (nptr < NADR)	/* more: aliasmat() finds more than MAXAL variables */
+			Y[nptr++] = p->w4;
 		return;
 	case QADDR:
 	case QPARV:
 		for (i = 0; i < nadr; i++)
 			if (X[i] == p->w4)
 				return;
-		X[nadr++] = p->w4;
-		if (p->b2 == OANAME && ISARY(symtab[p->w4].stype) && ISPTR(DECREF(symtab[p->w4].stype))) {
+		if (nadr < NADR)
+			X[nadr++] = p->w4;
+		if (p->b2 == OANAME && ISARY(symtab[p->w4].stype) && ISPTR(DECREF(symtab[p->w4].stype)) && nptr < NADR)
 			Y[nptr++] = p->w4;
-		}
 		return;
 	case QCALL:
 		return;
@@ -115,8 +118,8 @@ aliasm()
 	struct quad *q;
 	struct qa s;
 	int cls;
-	int A[512];
-	int B[512];
+	int A[NADR];
+	int B[NADR];
 	int i, n;
 
 	nptr = 1;
@@ -988,14 +991,14 @@ checkalias(q, ot)
 	return n->next;
 }
 
-/* the size of the affect matrix (affdim bits per row, matw words) from the number of the aliased variables; the table area is made available (name guessed) */
+/* the size of the affect matrix (affdim bits per row, matw words) from the number of the aliased variables; 0: too many, or no room in the table area (name guessed) */
 int
 affsize()
 {
 	affdim = nal;
 	matw = affdim / 16 + 1;
-	if (affdim > 225)
-		cerror("affect matrix overflow");
+	if (affdim > MAXAL)
+		return 0;
 	return tabavail(affdim * 4 * matw + affdim * 3, 6);
 }
 
@@ -1013,7 +1016,7 @@ praldim()
 int
 aliasmat()
 {
-	int tmp[1800];
+	int tmp[MAXAL * (MAXAL / 16 + 1)];
 
 	if (!affsize())
 		return 0;

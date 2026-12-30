@@ -44,20 +44,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | tprint | 4:43e8 | parameters (t, fp): t in r7, fp in rr4; the fprintf call of FTN is shared by PTR and ARY |
 | bsize | 4:448a | pointer: returns 16 also in the segmented program (comm3.c: 32 with SEG); the tails 4:44a8, 4:44b2, 4:44b8 are its returns; dead tests: `(t & 060) == 020` before a return with the same value in szty and tbytes |
 | ispow2 | 4:46c4 | the shift by one of a register variable goes through a register (ld r2,#1; neg r2; sdal) |
-| taballoc | 4:4738 | name guessed (an area allocator: ssgbrk/mkseg, areas 0..10) |
+| taballoc | 4:4738 | name guessed (an area allocator: ssgbrk/mkseg, areas 0..10). Ours (issue #867): the room is made by tabroom(), used by tabavail() too. |
 | tabfree | 4:4934 | the pointer parameter p cast to long is taken from its register (ldl rr2,rr4) |
-| tabavail | 4:4a48 | name guessed (an area allocator: ssgbrk/mkseg, areas 0..10) |
+| tabavail | 4:4a48 | name guessed (an area allocator: ssgbrk/mkseg, areas 0..10). Ours (issue #867): the original called taballoc, which ends the pass when there is no room, and compared with 0x7F00FFFF, which nothing returns; tabroom() answers, taballoc() stops. |
 | writeil | 4:4a8e | writeil(): the quads are written (12 cases of the quad op: 0x2e start of the function, 0x11 its end with the S lines and the temp size, 6 and 0x3b tables, 0x1a 0x1c labels, 9 and 0x32 the call arguments (pend), 0x28 0x29 0x2b the registers and the symbols); the local array regsym (name guessed); the STARG block uses v (u elsewhere); both "assigning S%d" prints show q->a.w4 |
 | mktree | 4:53f0 | mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it); the label l7e no goto names: p is read again behind it. Ours (issues #795, #796, #798): the structure assignment has its own type, a STORE through a computed address is known by STLOAD, QGE makes FGE. Ours (issue #806): a pointer that lies in memory gets the second star of its structure. |
 | needustar | 4:5fd2 | `if (p->in.left->in.op == TEMP) return 1;` first, then the loop, and the end as one condition `if (q->in.op == TEMP && q->tn.w6 == 0 \|\| optype(q->in.op) != LTYPE && q->in.op != FLD) return 1; return 0;` |
 | mkleaf | 4:6050 | the cases in the order 4 5 1 7 2 6 3; `for (r = node; ...; ++r)`, `*(ctpos + a->w4) -= 1` as a statement; the FCON case sets lval = 0 (its tail is that of case 5); the constants of the float table go to the data file. Ours (issues #793, #800): a floating constant is written in the form of cas; the place of a temporary in the frame comes from tplace(), also when it is used before its value is computed. |
 | cleartrees | 4:65e4 | the temporaries are numbered by tmpoff. Ours (issue #802): the original ended with `p->in.op == FREE;` (a compare for =) and never gave the nodes of a temporary back; freetemps() does it at the end of a block. |
+| wrline | 4:6818 | Ours (issue #867): wrtree() counts the temporaries in use (counttemp): codgen has a table of NTMPTAB for them and cannot go back when it is full. |
 | wrtree | 4:687e | two unused register variables (r10, r11) as in eread; the cases STCALL/USTCALL stand in front of STASG/STARG |
 | treeeq | 4:6a36 | the cases BITYPE (falls into UTYPE) LTYPE in that order; LTYPE returns the && expression |
 | asgfold | 4:6abe | the frame place of an automatic pointer is found in the pair an assignment named (vc OLD_D2FA) |
 | prtcounts | 4:6b66 | prints ctpos[i], ctneg[i] of the 1000 temporaries (debug) |
 | itfind | 4:6bc6 | names guessed (a table at the pointer 0x70da, 0x70de entries); the first function of alias2.c (setposition calls it with calr: same file) |
-| setposition | 4:6c0a | setposition(cls, p, X, Y): enters an operand in the list of the addresses X (nadr) and of the pointers Y (nptr), with its structure members (recursive); name from the debug text; an unused local pointer before i (frame); the array-of-pointer case appends to Y without the search (shared with the cases 0x18 0x1e 0x2f) |
+| setposition | 4:6c0a | setposition(cls, p, X, Y): enters an operand in the list of the addresses X (nadr) and of the pointers Y (nptr), with its structure members (recursive); name from the debug text; an unused local pointer before i (frame); the array-of-pointer case appends to Y without the search (shared with the cases 0x18 0x1e 0x2f). Ours (issue #886): X and Y end at NADR; a name stands once in X and at most twice in Y, so a full list means more than MAXAL aliases, and affsize() refuses them. |
 | aliasm | 4:7088 | every arm of the loop body ends in `continue;` (an if ... else if chain without it leaves the skiphdrs code behind its test, 12 lines apart); taballoc((unsigned)nadr * 2, 6) |
 | ind | 4:7368 | gotos neg/done inside the p < nadr block (the sx14 block and p >= nptr stand behind the return); symtab[altab[p]].stype is read through altab[p] again, not v; name from the strings |
 | clrbit | 4:7464 | clears bit j of row i of a bit matrix (rows of dim words); debug text says setbit (kept) |
@@ -83,9 +84,9 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | pralvars | 4:8d16 | an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA) |
 | mkallist | 4:8e36 | name guessed (the alias lists from the rows of the affect matrix) |
 | checkalias | 4:8ed4 | checkalias(q, ot): the first parameter is the pointer (rr6, ot in r5); rtab (0xb9c) is a pointer to 10 byte entries (guessed) |
-| affsize | 4:9062 | name guessed (the affect matrix: rows affdim <= 225, matw words per row); `matw = affdim / 16 + 1` (affdim, not nal) |
+| affsize | 4:9062 | name guessed (the affect matrix: rows affdim <= MAXAL, matw words per row); `matw = affdim / 16 + 1` (affdim, not nal). Ours (issue #886): more than MAXAL aliases return 0, the function is written without the further optimization (the original: cerror). |
 | praldim | 4:90be | name guessed |
-| aliasmat | 4:9108 | name guessed (the driver of the alias analysis: matrix, closure, product, alias lists); tmp 1800 words; sdebug the statistics flag |
+| aliasmat | 4:9108 | name guessed (the driver of the alias analysis: matrix, closure, product, alias lists); sdebug the statistics flag. Ours (issue #886): tmp has room for MAXAL rows; the original had 1800 words, overrun from 164 aliases on. |
 | flow_graph | 4:927e | the name from the string; blocks: quads of the op 0x3b with a.w4 = the predecessor list, b.w4 = the successor list (edges); the loops are for (q = blks[i]->next; ...); jmp: the previous block ended in a jump; 0xa: r->c.w0 = 1 of the first label of the target block |
 | optflow | 4:98a6 | name guessed (the optimizations of the flow graph with the debug output); an unused local j (the pad before q) |
 | blkof | 4:9a5c | name guessed: the number of the basic block of a label (table of the labels per block) |

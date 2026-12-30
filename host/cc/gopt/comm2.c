@@ -46,37 +46,46 @@ static long nzlog[NAREA], mzlog[NAREA];
 
 #define R256(n)	(((long)(n) + 255) & ~255L)
 
-/* n bytes of the area a, cleared; zn: the bytes of the original (names taballoc, tabfree, tabavail guessed) */
-char *tabzalloc(int n, int zn, int a)
+/* 1: the area a has room for zn bytes (even) of the original; its segment grows by at least STEP bytes; 0: it cannot */
+static int tabroom(long zn, int a)
 {
-	char *p;
-	int *q;
 	long m;
 
 	if (arptr[a] == 0) {
 		arbase[a] = arptr[a] = malloc(ARSIZE);
 		if (arptr[a] == 0)
-			cerror("C Optimizer: out of space\n");
+			return 0;
 		arlim[a] = arptr[a] + ARSIZE;
 		zptr[a] = 0;			/* mkseg(0, STEP) */
 		zlim[a] = STEP;
 		zsize[a] = R256(STEP);
 	}
+	if (zptr[a] + zn < zlim[a])
+		return 1;
+	m = zn > STEP ? zn : STEP;
+	if (zsize[a] + R256(m) > 0x10000) {	/* ssgbrk() refuses */
+		if (a != 1)
+			return 0;
+		zptr[a] = zlim[a] = 0;		/* mkseg(0, m): a new segment */
+		zsize[a] = R256(m);
+	} else
+		zsize[a] += R256(m);
+	zlim[a] += m;
+	return 1;
+}
+
+/* n bytes of the area a, cleared; zn: the bytes of the original (names taballoc, tabfree, tabavail guessed) */
+char *tabzalloc(int n, int zn, int a)
+{
+	char *p;
+	int *q;
+
 	n++;
 	n &= ~1;
 	zn++;
 	zn &= ~1;
-	if (zptr[a] + zn >= zlim[a]) {
-		m = zn > STEP ? zn : STEP;
-		if (zsize[a] + R256(m) > 0x10000) {	/* ssgbrk() refuses */
-			if (a != 1)
-				cerror("C Optimizer: out of space\n");
-			zptr[a] = zlim[a] = 0;		/* mkseg(0, m): a new segment */
-			zsize[a] = R256(m);
-		} else
-			zsize[a] += R256(m);
-		zlim[a] += m;
-	}
+	if (!tabroom(zn, a))
+		cerror("C Optimizer: out of space\n");
 	if (n % 8 == 0)	/* host: a structure with pointers (and the start of a table) on 8 bytes; other sizes stay
 			   packed, as the arrays of ints that the original overruns into the next one (dominators()) */
 		arptr[a] = arbase[a] + ((arptr[a] - arbase[a] + 7) & ~7L);
@@ -138,20 +147,10 @@ void tabfree(int a, char *p)
 	arptr[a] = p;
 }
 
-/* is there room for n bytes in the area a (it is allocated and given back) */
+/* is there room for n bytes (of the original) in the area a */
 int tabavail(int n, int a)
 {
-	char *p, *q;
-	int r;
-
-	p = tabzalloc(0, 0, a);
-	q = tabzalloc(n, n, a);	/* host: n bytes of the original */
-	if (q == 0)	/* the original: 0x7F00FFFF, the -1 of mkseg(); taballoc() stops before */
-		r = 0;
-	else
-		r = 1;
-	tabfree(a, p);
-	return r;
+	return tabroom((n + 1) & ~1, a);
 }
 
 /* host: the start of the area a (the space used: arhigh[a] - tabbase(a); the original prints the offset of arhigh) */

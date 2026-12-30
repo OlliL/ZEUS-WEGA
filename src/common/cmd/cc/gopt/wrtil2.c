@@ -10,8 +10,10 @@ static char sccsid[] = "@[$]wrtil2.c\t1.7  03/04/83 16:06:00 Copr. 1981 Zilog In
 
 static NODE *pend = 0;
 static int flab = 9000;
-static int place[1001];	/* the offset in the frame of each temporary; -1: none yet */
+static int place[MAXTEMP + 1];	/* the offset in the frame of each temporary; -1: none yet */
 static int tmpoff = 0;
+static int tmplive[NTMPTAB];	/* the temporaries in use (counttemp) */
+static int nlive, ndone;
 
 static int treeeq();
 static void wrtree();
@@ -68,7 +70,8 @@ writeil()
 	for (i = 0; i <= 11; i++)
 		regsym[i] = 0;
 	tmpoff = 0;
-	for (i = 0; i <= 1000; i++)
+	nlive = 0;
+	for (i = 0; i <= MAXTEMP; i++)
 		place[i] = -1;
 	for (q = qhead; q; q = q->next) {
 		lineno = q->pos.line;
@@ -628,6 +631,27 @@ freetemps()
 			p->in.op = FREE;
 }
 
+/* the temporary at the place key of the frame is written, last: with no more uses. codgen keeps the ones in use in a table of NTMPTAB entries, a finished one up to the
+   end of the line, and has no way back when it is full; this pass has one: cc goes on without it */
+static void
+counttemp(key, last)
+	int key, last;
+{
+	register int i;
+
+	for (i = 0; i < nlive && tmplive[i] != key; i++)
+		;
+	if (i == nlive) {
+		if (nlive + ndone >= NTMPTAB - 1)
+			cerror("too many temporaries in use");
+		tmplive[nlive++] = key;
+	}
+	if (last) {
+		tmplive[i] = tmplive[--nlive];
+		ndone++;
+	}
+}
+
 /* the line and the tree */
 void
 wrline(p)
@@ -636,6 +660,7 @@ wrline(p)
 	if (p->in.op != FREE) {
 		putchar('.');
 		printf("%d\t%s\n", lineno, ftitle);
+		ndone = 0;
 		wrtree(p);
 	}
 }
@@ -667,8 +692,10 @@ wrtree(p)
 		else
 			printf("%d\t", p->tn.rval);
 	}
-	if (p->in.op == TEMP)
+	if (p->in.op == TEMP) {
 		printf("%d\t", p->tn.temp);
+		counttemp(p->tn.temp, p->tn.lval == 0);
+	}
 	printf("%0.2o\t", p->in.type);
 	switch (p->in.op) {
 	case STCALL:
@@ -755,7 +782,7 @@ prtcounts()
 	int i;
 
 	printf("// TEMP COUNTS: temp number, temp count, stmp count\n\n");
-	for (i = 0; i < 1000; i++)
+	for (i = 0; i <= MAXTEMP; i++)
 		if (ctpos[i] || ctneg[i])
 			printf("// (%d)\t%d\t%d\n", i, ctpos[i], ctneg[i]);
 }

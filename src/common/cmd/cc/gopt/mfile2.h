@@ -51,6 +51,8 @@ union ndu {
 };
 
 struct qa { unsigned w0; char b2; unsigned fl:1; int w4; };	/* an operand of a quad: 6 bytes (names guessed) */
+#define MAXTEMP	3000	/* the temporaries of a function: ctpos, ctneg (quads2), place (wrtil2) */
+#define MAXAL	225	/* the aliased variables of a function (alias2) */
 /* the kind of an operand (b2; the names are guessed, the meaning from propnd, which prints "badatt" for another) */
 #define OANONE	0	/* no operand */
 #define OAICON	1	/* an int constant, w4 */
@@ -165,8 +167,8 @@ extern void clearflags();
 extern void clrvec();
 extern long constbl[];
 extern int ctmpoff;
-extern char ctneg[];
-extern char ctpos[];
+extern int ctneg[];
+extern int ctpos[];
 extern struct pos curpos;
 extern NODE *curproc;
 extern struct quad **defs;

@@ -626,11 +626,8 @@ addquad(op, a, b, c)
 	if (qfree) {
 		q = qfree;
 		qfree = qfree->next;
-	} else {
+	} else
 		q = (struct quad *)taballoc(30, 1);
-		if (q == (struct quad *)0x7F00FFFFL)
-			return 0;
-	}
 	normop(a);
 	normop(b);
 	normop(c);
@@ -800,7 +797,7 @@ normop(a)
 		w = betatbl[a->w4].tempno;
 	else
 		return;
-	if (w > 1000 || w < -1000) {
+	if (w > MAXTEMP || w < -MAXTEMP) {
 		cerror("compiler error - out of space in temp_cnt");
 		return;
 	}

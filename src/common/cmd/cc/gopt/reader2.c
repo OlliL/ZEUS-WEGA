@@ -67,7 +67,7 @@ main(argc, argv)
 			ctmpoff = 0;
 			nctmp = 0;
 			nctmpuses = 0;
-			for (i = 0; i <= 1000; i++) {
+			for (i = 0; i <= MAXTEMP; i++) {
 				ctneg[i] = 0;
 				ctpos[i] = 0;
 			}
@@ -327,18 +327,21 @@ passes()
 			printf("// quads after aliasm\n");
 			prquads();
 		}
-		if (aliasmat() && fdebug > 4)
+		if (!aliasmat())
+			goto write;	/* what a store changes is not known: the function stays as it is */
+		if (fdebug > 4)
 			prquads();
 		if (flow_graph()) {
 			betainit();
 			if (olevel > 1)
 				ebbopt();
 			if (olevel >= 3 && domloops() == 0)
-				;
+				goto write;	/* the registers need the loops */
 			if (olevel == 3 || olevel > 4)
 				optimize();
 		}
 	}
+write:
 	if (tflag == 0)
 		writeil();
 	if (sdebug)

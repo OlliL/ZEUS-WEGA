@@ -487,5 +487,5 @@ NODE *lastfree;
 int mcountlab;
 int structlab;
 unsigned structsz;
-struct tmpent tmptab[80];
+struct tmpent tmptab[NTMPTAB];
 #endif

@@ -596,11 +596,8 @@ struct quad *addquad(int op, struct qa *a, struct qa *b, struct qa *c)
 	if (qfree) {
 		q = qfree;
 		qfree = qfree->next;
-	} else {
+	} else
 		q = (struct quad *)tabzalloc((int)sizeof(struct quad), 30, 1);
-		if (q == 0)	/* the original: 0x7F00FFFF, the -1 of the segment calls */
-			return 0;
-	}
 	normop(a);
 	normop(b);
 	normop(c);
@@ -758,7 +755,7 @@ void normop(struct qa *a)
 		w = betatbl[a->w4].tempno;
 	else
 		return;
-	if (w > 1000 || w < -1000) {
+	if (w > MAXTEMP || w < -MAXTEMP) {
 		cerror("compiler error - out of space in temp_cnt");
 		return;
 	}
