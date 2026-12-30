@@ -1,5 +1,3 @@
-static char sccsid[] = "@[$]/as/as/table2.c\t1.1 07/31/84 11:52:34 - Zilog Inc";
-
 /*
  * table2 - operand templates and the lengths of the instructions
  */

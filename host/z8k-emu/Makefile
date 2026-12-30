@@ -1,6 +1,6 @@
 # z8k-emu: user-mode Z8000 emulator that runs original WEGA binaries on Linux.
 CC     ?= cc
-CFLAGS ?= -O2 -Wall
+CFLAGS ?= -O2 -Wall -Wextra
 
 all: z8k-emu
 

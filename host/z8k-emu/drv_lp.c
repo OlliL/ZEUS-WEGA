@@ -11,15 +11,16 @@
 
 typedef struct { int lines, cols, indent, curline, curcol, raw, indflg; } Prt;
 typedef struct { Prt p[2]; int lpout, minor; pid_t pids[32]; } Lp;
+#define START { .p = { { .lines = 66, .cols = 128 }, { .lines = 66, .cols = 128 } } }
 
-static Lp s = { { { 66, 128 }, { 66, 128 } } };
+static Lp s = START;
 static int lockfd = -1, nopen;	/* the descriptors of this process */
 static uint8_t out[8192];
 static int nout, outfd;
 
 static void lock(void)
 {
-	static const Lp first = { { { 66, 128 }, { 66, 128 } } };
+	static const Lp first = START;
 	char f[1300];
 	Lp t;
 	if (!run_file("lp", f, sizeof f) || (lockfd = open(f, O_RDWR | O_CREAT | O_CLOEXEC, 0644)) < 0) return;

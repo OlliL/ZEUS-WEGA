@@ -580,7 +580,8 @@ int tty_ioctl(Z8K *c, int l, unsigned cmd, Ad p)	/* ttiocom; 0 or -errno */
 	int e = 0, arg = c->segmode ? p.off : p.off;
 	lock(l);
 	switch (cmd) {
-	case 'T' << 8 | 4: flush_in();	/* TCSETAF; fall through */
+	case 'T' << 8 | 4: flush_in();	/* TCSETAF */
+		/* fall through */
 	case 'T' << 8 | 2: case 'T' << 8 | 3:	/* TCSETA, TCSETAW */
 		gread(c, p, b, 18);
 		if (b[8]) { e = EINVAL; break; }	/* one line discipline */
@@ -601,7 +602,8 @@ int tty_ioctl(Z8K *c, int l, unsigned cmd, Ad p)	/* ttiocom; 0 or -errno */
 		break;
 	case 't' << 8 | 16: flush_in(); break;	/* TIOCFLUSH */
 	case 't' << 8 | 2: t.cflag |= C_HUPCL; break;	/* TIOCHPCL */
-	case 't' << 8 | 9: flush_in();	/* TIOCSETP; fall through */
+	case 't' << 8 | 9: flush_in();	/* TIOCSETP */
+		/* fall through */
 	case 't' << 8 | 10:	/* TIOCSETN: the V7 modes as termio */
 		gread(c, p, b, 6);
 		f = g2(b + 4);

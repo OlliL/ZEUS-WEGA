@@ -1,5 +1,3 @@
-static char sccsid[] = "@[$]/as/as/table1.c\t1.1 07/31/84 11:52:19 - Zilog Inc";
-
 /*
  * table1 - the forms of the instructions: base opcode, offset of the operand
  * template in opcls[] (table2.c), index into instlen[], one more byte
