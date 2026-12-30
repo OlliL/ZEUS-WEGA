@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-30 (owner); after 310, before 318.
+done 2026-12-30 (begun the same day, owner); after 310, before 318.
 
 ## Goal
 
@@ -58,3 +58,5 @@ When the faults are fixed (310), all corpora are gone over once more: what they 
 
   codgen: what is missing are branches its table does not use (`clocal` SCONV, some letters of `zzzcode`, byte registers in `roverlap`) and conversions cparse folds before; plzcg: operators plzsys does not write (`expand4` ZJMV). Three more minutes of generated programs gave 0.4 % and 0.1 %. The lists `skip.cas` and `skip.cparse` are gone.
   `z1_91.p` of plzcg recorded again: since #876 plzsys writes other intermediate code, and plzcg says 151 (too many operations) in place of the internal error 28.
+- 2026-12-30: the full run at the end (released by the owner, on 2133ebc92): both systems as expected, all corpora as recorded but one case of one system, `environment` of script on zeus: the prompt of the shell stood before the first input in place of behind it, as the load
+  had it. The case was at fault, not the program: the cases of script run without a prompt now (`PS1=`), recorded again, 15 times green beside 12 busy processes. No installed file changed since the run, so no second one (CHECK-14). Found there, open: #885 (script: "Script started" twice).
