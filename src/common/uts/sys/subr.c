@@ -385,7 +385,7 @@ getsw()
 #ifdef ZEUS
 	c.c_spare1 = 0;
 #else
-	c.c_spare1 = hwopt;	/* 1: clock module, 2: card of the second CPU */
+	c.c_spare1 = hwopt;	/* 1: clock module, 2: card of the second CPU, 4: the time came from the clock module */
 #endif
 	c.c_spare2 = 0;
 	if (copyout((caddr_t)&c, uap->cp, sizeof(c)) < 0)

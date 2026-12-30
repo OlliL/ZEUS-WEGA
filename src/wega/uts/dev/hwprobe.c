@@ -2,6 +2,7 @@
 
 #define	HWCLOCK	01		/* a clock module: clock/ */
 #define	HWCPU2	02		/* the card of the second CPU */
+/*	HWTIME	04		   the time at the start came from the clock module: iinit in main.c */
 #define	CPU2RAM	0x700000L	/* its memory, physical (RAMSTART in cpu2.c) */
 
 int	hwopt = 0;

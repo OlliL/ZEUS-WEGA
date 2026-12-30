@@ -750,7 +750,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		gputl(c, p, 172288); p.off += 4;	/* c_kernel */
 		gputl(c, p, 876288); p.off += 4;	/* c_memory */
 		gputw(c, p, 8 << 8 | (run_board(1) & 255)); p.off += 2;	/* c_numterm, c_flags */
-		gputl(c, p, 0);				/* c_spare */
+		gputw(c, p, run_board(3)); p.off += 2;	/* c_spare1: 1 clock module, 2 card of the second CPU, 4 the time is that of the clock module */
+		gputw(c, p, 0);				/* c_spare2 */
 		return sc_ok(c, 0);
 	}
 	fprintf(stderr, "z8k: unimplemented system call %u at %02x:%04x\n", n, c->cur_seg, c->cur_pc);
