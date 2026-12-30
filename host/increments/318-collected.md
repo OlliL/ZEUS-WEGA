@@ -22,7 +22,9 @@ The faults found in 310 that are too large to be mended on the way are taken up 
    The generator is `compare/ccrun/mkrandom.py`. `NOLEVEL` in `compare/ccrun/corpus.py` names what is left out until then.
 2. [ ] **codgen: an expression with two indexed operands and a long value runs out of registers** (issue #812), without `-O` and with `-O1`: "register jam" or "reclaim dest reg not free". Two of the 271 inputs of `compare/compiler` still show it (r_17.c line 169 with cc;
    z4_80.c line 33). The compiler stops with the line, no wrong code; splitting the expression helps.
+3. [ ] **script: "Script started" comes twice when the output is no terminal** (issue #885; owner 2026-12-30): `fflush(stdout)` before the first `fork` in `src/common/cmd/script.c`; the case `session` of its corpus shows it and is recorded again.
 
 ## Log
 
 - 2026-12-28: planned (owner), with #818 as the first entry.
+- 2026-12-30: #885 taken in (owner). 315 is done; the owner starts this increment in the morning of 2026-12-31, not before.
