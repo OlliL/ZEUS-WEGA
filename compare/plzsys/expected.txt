@@ -2174,6 +2174,27 @@ file 644 t.z
  0000e0  0006 81d0 070c 0041 0720 046c 0276 08f8  .......A. .l.v..
  0000f0  040c 000c 0100 4104 207a 0076 080c 0100  ......A. z.v....
  000100  4102 2054 0803                           A. T..
+== opt-e-long (wega)
+step 0 plzsys: exit=0
+step 1 /bin/ls: exit=0
+ t.p
+ t.z
+d 755 directory1
+file 644 t.p as given
+d 755 directory1/directory2
+d 755 directory1/directory2/directory3
+d 755 directory1/directory2/directory3/directory4
+d 755 directory1/directory2/directory3/directory4/directory5
+d 755 directory1/directory2/directory3/directory4/directory5/directory6
+file 644 directory1/directory2/directory3/directory4/directory5/directory6/t.p as given
+file 644 directory1/directory2/directory3/directory4/directory5/directory6/t.z
+ 000000  0203 000a 760c 078f 0100 0201 0a01 0406  ....v...........
+ 000010  0000 0276 5f64 0406 0000 0876 5f70 0d00  ...v_d.....v_p..
+ 000020  0f00 0a08 0000 0000 0000 2f76 0509 0000  ........../v....
+ 000030  0000 0000 025f 6205 0900 0100 0100 c000  ....._b.........
+ 000040  5f66 0a0d 0001 0000 6200 0100 0000 0400  _f......b.......
+ 000050  0010 0002 0f01 4101 2100 000c 0200 0041  ......A.!......A
+ 000060  0520 3381 7500 3420 3903                 . 3.u.4 9.
 == opt-l (wega)
 step 0 plzsys: exit=0
 step 1 plzsys: exit=1

@@ -1735,3 +1735,20 @@ step: plzsys -t u8000ns -l -e -o n.z t.p
 expect: exit 0
 step: plzsys -t u8000s -l -e -o s.z t.p
 expect: exit 0
+
+== opt-e-long
+# src P.mainu.p keepname: the option -e with a name of more than 64 characters, whose error file goes when there is no error (issue #832)
+-- directory1/directory2/directory3/directory4/directory5/directory6/t.p
+v MODULE
+GLOBAL
+  b BYTE
+  f PROCEDURE
+  ENTRY
+    b := 1
+  END f
+END v
+-- case
+step: plzsys -e directory1/directory2/directory3/directory4/directory5/directory6/t.p
+expect: exit 0
+step: /bin/ls directory1/directory2/directory3/directory4/directory5/directory6
+expect: exit 0
