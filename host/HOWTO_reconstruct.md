@@ -109,7 +109,7 @@ Economy (what costs context is the output of the tools, not the thinking):
 
 ## 6 The compiler chain (CC)
 
-- **CC-11** The chain is `src/common/cmd/cc`, `cas`, `ld`, `sld`; its host copies are `host/cc`, `host/cas`, `host/ld`. A change of a source that has a host port (also ar, ranlib, yacc, ...) goes into the host copy in the same commit; the host build with gcc and
+- **CC-11** The chain is `src/common/cmd/cc`, `cas`, `ld`, `sld`; its host copies are `host/cc`, `host/cas`, `host/ld`; those of as, plzsys, plzcg are the submodule `host/PLZ` (a commit there on its branch `zeus33`, not pushed, and the new pointer here; owner 2026-12-30). A change of a source that has a host port (also ar, ranlib, yacc, ...) goes into the host copy in the same commit; the host build with gcc and
   clang (`make -B`, `make -B HOSTCC=clang`) without new warnings; then `host/tools/corpus.sh NAME`, which runs the native program against the recorded results and the host program against the native one.
 - **CC-12** The host programs against the native ones on the same cases (`compare/compiler`), the native ones against the recorded results, which show a fault both have; the native build (CHECK-11) before a release.
 - **CC-2** To see what a pass does: a temporary `printf("KDBG ...")` in a copy (codgen: rsuse in getreg and rsreturn, rbusy, a tree dump in order), never committed; popt with `-DTRACE` shows how it treats a function.
