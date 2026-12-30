@@ -95,7 +95,15 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
                 0 connections dropped by keepalive
 
     54 packets came damaged. How many of them at 19200 baud is not known, as the counter was not read between the transfers; most of them, going by the time and the 834 packets. In MAME `tty4` lost nothing at 19200 baud.
-    Next: `put` at 19200 baud into a file and to `/dev/null`, the counter before and after each: does the disk cost the characters?
+    Then the same `put` at 19200 baud, CSLIP, twice more, the counter read before and after each (one run each):
+
+    | `put`, 196328 bytes | Time | Bytes/s | Bad checksums |
+    |---|---|---|---|
+    | into a file on `/z` | 127 s | 1546 | 47 (54 to 101) |
+    | to `/dev/null` | 117 s | 1678 | 28 (101 to 129) |
+
+    So the disk is only a part of it: without writing the file more than half of the losses stay. At 9600 baud hardly any (at most a few of the first 54). The SIO holds 3 characters, about 1.5 ms at 19200 baud.
+    Open: what else keeps the interrupts off that long on the real machine, or whether it is the line (cable, levels); MAME shows none of it.
   - The file sent out with `get` and back with `put` over SLIP is the same (`cmp`).
   - `netstat -i`, `sl0`, SLIP: after the `get` Ipkts 848, Ierrs 0, Opkts 809, Oerrs 1; after the `put` Ipkts 1631, Ierrs 0, Opkts 1707, Oerrs 1. Ierrs does not count a packet with a lost character (only broken frames and heads of CSLIP): TCP and IP throw it away by its checksum, `netstat -s` counts it; that was not read at 9600 baud.
     The one Oerrs is a packet the kernel dropped as the queue of `sl0` was full (`sloutput`, the only place that counts it). Most likely the reason: `IFQ_MAXLEN` is 15 (2.11BSD), `tcp_sendspace` of 4096 bytes is 16 packets of 256.
