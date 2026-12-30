@@ -1833,6 +1833,102 @@ host 3: exit=0
 file 644 nested.c as given
 file 644 nested.out as given
 file 644 res as nested.out given
+== opright_cc
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_cc[-O1]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_cc[-O2]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_cc[-O3]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_cc[-O4]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_cc[-O5]
+step 0 /bin/cc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_scc
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_scc[-O1]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_scc[-O2]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_scc[-O3]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_scc[-O4]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
+== opright_scc[-O5]
+step 0 /bin/scc: exit=0
+step 1 /bin/sh: exit=0
+step 2 /bin/cmp: exit=0
+host 3: exit=0
+file 644 opright.c as given
+file 644 opright.out as given
+file 644 res as opright.out given
 == paraddr_cc
 step 0 /bin/cc: exit=0
 step 1 /bin/sh: exit=0

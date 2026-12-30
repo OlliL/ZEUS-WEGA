@@ -602,6 +602,15 @@ nxwork(p, nx)
 		SAVEREGS("A4UL");
 		rnnullcall();
 		break;
+	case 36:		/* a bit field: the value was shifted in its own register */
+		rnnullw(getlr(p, '1')->tn.rval);
+		rnnullw(getlr(p, '2')->tn.rval);
+		rnnullp(getlr(p, 'R'));
+		break;
+	case 37:		/* a pointer in memory: the sum was made in the register of the right side */
+		rnnullt(getlr(p, 'L'), 5);
+		rnnullp(getlr(p, 'R'));
+		break;
 	default:
 		cerror("regfile: illegal register update case\n");
 	}

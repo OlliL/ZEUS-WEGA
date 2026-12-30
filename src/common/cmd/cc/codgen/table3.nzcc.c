@@ -85,7 +85,7 @@ struct optab table[] = {
 	{ ASSIGN,	FOREFF|INAREG|INTAREG,		/* 16 */
 		SFLD,	TANY,
 		STAREG,	TANY,
-		2*NAREG,	0x15,	RRIGHT,
+		2*NAREG,	0x24,	RRIGHT,
 		"/* 015 */\nF\tld\tA2,AR\n\tsla\tAR,#H\n\tand\tAR,#M\n\tld\tA1,AL\n\tand\tA1,#N\n\tor\tA1,AR\n\tld\tAL,A1\nF\tld\tAR,A2\n" },
 	{ ASSIGN,	FOREFF|INAREG,		/* 17 */
 		SFLD,	TANY,
@@ -485,7 +485,7 @@ struct optab table[] = {
 	{ OPCOMM,	FOREFF|INAREG|INTAREG|FORCC,		/* 94 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TCHAR|TINT|TPOINT|TUCHAR|TUNSIGNED,
 		STAREG,	TFIT,
-		0,	0x1a,	RRIGHT|RESCC,
+		0,	0x1b,	RRIGHT|RESCC,
 		"/* 090 */\n\tOIZB\tAR,AL\n" },
 	{ PLUS,	FOREFF|INAREG|INTAREG,		/* 95 */
 		SAREG|STAREG,	TINT|TPOINT|TUNSIGNED,
