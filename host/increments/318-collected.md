@@ -35,5 +35,5 @@ The faults found in 310 that are too large to be mended on the way are taken up 
   read from its register; cc and scc without any option). For #818: behind `gopt -3` and `-5` codgen reads and writes register variables at `~L1+-1275(fp)`, the mark "no place in the frame" (comment of the issue).
 - 2026-12-30: entry 1 done: #818 (838a5df6c), with it #893, #894; found on the way and mended: #890 (5a13b249b), #891, #892. From here on a new fault is only written down as an issue (owner). Open, not in this increment: #889 (plzsys),
   #895 (scc: "expression causes compiler loop"), #896 (codgen, cc -O3: a structure argument overwritten). Next: entry 2 (#812).
-- 2026-12-30: entry 2 done: #812, with it #896 (cc -O3: a structure argument overwritten). Open, not in this increment: #897 (very large expressions, still "register jam"), #889, #895. All entries are done; for the end of the
+- 2026-12-30: entry 2 done: #812 (612b4bc32), with it #896 (cc -O3: a structure argument overwritten). Open, not in this increment: #897 (very large expressions, still "register jam"), #889, #895. All entries are done; for the end of the
   increment (END-3) checkall (CHECK-1) and the full run (CHECK-4, the owner releases it) are missing.
