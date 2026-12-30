@@ -48,8 +48,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | freeparm | 0x681e | ZEUS 3.21: both values long (%ld, %ld) |
 | allo | 0x6878 | cls declared in the block of each of the two loops (one frame word less than a local of the function); ZEUS 3.21: TEMPWORDS divides the size of a structure with sign (PARMWORDS as before); p and q register parameters |
 | rclass | 0x6c0e | type and reg register parameters |
-| allocreg | 0x6c64 | p a register parameter |
-| freereg | 0x6d40 | ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter. Ours (issue #812): pairshare(), a pair whose one half is the base or index of the long operand that is loaded; for & \| ^ (entry 115) only when the base is the high word, the low one is overwritten before the base is read again (the rest: issue #897) |
+| allocreg | 0x6c64 | p a register parameter. Ours (issue #897): & \| ^ of longs without a free pair: -1, allo() gives 0 and match() takes the entry behind ("116b"), which needs no register |
+| freereg | 0x6d40 | ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter. Ours (issue #812): pairshare(), a pair whose one half is the base or index of the long operand that is loaded, by one load only (a leaf) |
 | rfree | 0x6f3a | no prev |
 | rwprint | 0x6f8e | rw a register parameter |
 | reclaim | 0x7014 | ZEUS 3.21: rr4 of a long remainder is taken without a symbol. Ours (issue #809): rr0 when rr2 is not free for a long factor or divisor; a remainder that zzzcode() moved to rr6 stays there. |

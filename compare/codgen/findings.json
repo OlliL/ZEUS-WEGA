@@ -731,7 +731,7 @@
   "allocreg": {
    "file": "allo3.c",
    "status": "exact",
-   "note": "p a register parameter",
+   "note": "p a register parameter. Ours (issue #897): & | ^ of longs without a free pair: -1, allo() gives 0 and match() takes the entry behind (\"116b\"), which needs no register",
    "symptoms": [
     "S-REG-VARS"
    ],
@@ -741,7 +741,7 @@
   "freereg": {
    "file": "allo3.c",
    "status": "exact",
-   "note": "ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter. Ours (issue #812): pairshare(), a pair whose one half is the base or index of the long operand that is loaded; for & | ^ (entry 115) only when the base is the high word, the low one is overwritten before the base is read again (the rest: issue #897)",
+   "note": "ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter. Ours (issue #812): pairshare(), a pair whose one half is the base or index of the long operand that is loaded, by one load only (a leaf)",
    "symptoms": [
     "S-REG-VARS",
     "S-FRAME-TEMP"

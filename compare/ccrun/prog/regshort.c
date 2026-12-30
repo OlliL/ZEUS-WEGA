@@ -1,4 +1,5 @@
-/* registers run short: two indexed operands and a long value, a long remainder behind a call (issue #812); structures as arguments (issue #896) */
+/* registers run short: two indexed operands and a long value, a long remainder behind a call (issue #812); structures as arguments (issue #896);
+   | and ^ of longs without a free pair (issue #897) */
 struct s { int a; long b; char c; } gsa[3];
 struct s2 { char a, b; };
 struct s4 { int a, b; };
@@ -33,6 +34,16 @@ md(q, c, da)
 	da[fi(2)] *= (q[c] %= u);
 }
 
+bi(lp, p, i, j, y, sp)
+	long *lp, y;
+	int *p;
+	struct s *sp;
+{
+	if (((sp->b + y) | (lq[i + 1] ^ lp[j])) == (gsa[p[i]].b ^ (y / u)))
+		return 1;
+	return 0;
+}
+
 st(x, y, i)
 	struct s4 x;
 	struct s2 y;
@@ -63,6 +74,15 @@ main()
 	lq[5] = 100009;
 	md(lq, 5, dd);
 	printf("%d %ld\n", (int) (dd[2] * 2), lq[5]);
+	/* 140010 | (74565 ^ 70004) = 144123 = 143431 ^ 70010 / 100 */
+	lq[2] = 74565;
+	lq[4] = 70004;
+	id[1] = 0;
+	gsa[0].b = 143431L;
+	gsa[2].b = 70000;
+	i = bi(lq, id, 1, 4, 70010L, &gsa[2]);
+	lq[2] = 74564;
+	printf("%d %d\n", i, bi(lq, id, 1, 4, 70010L, &gsa[2]));
 	for (i = 0; i < 4; i++) {
 		x.a = i;
 		x.b = 9 - i;

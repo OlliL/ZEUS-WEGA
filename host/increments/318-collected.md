@@ -22,7 +22,7 @@ The faults found in 310 that are too large to be mended on the way are taken up 
    Done (838a5df6c): the loops mended, the register allocation (reg2.c) written new. The generator is `compare/ccrun/mkrandom.py`.
 2. [x] **codgen: an expression with two indexed operands and a long value runs out of registers** (issue #812), without `-O` and with `-O1`: "register jam" or "reclaim dest reg not free". Two of the 271 inputs of `compare/compiler` still show it (r_17.c line 169 with cc;
    z4_80.c line 33). The compiler stops with the line, no wrong code; splitting the expression helps.
-   Done, with #896 (owner 2026-12-30: both together). What is left (9 of 3000 generated statements, before it 57) is issue #897.
+   Done, with #896 (owner 2026-12-30: both together). What is left (4 of 3000 generated statements, before it 57) is issue #898, for 4.0.
 3. [x] **script: "Script started" comes twice when the output is no terminal** (issue #885; owner 2026-12-30): `fflush(stdout)` before the first `fork` in `src/common/cmd/script.c`; the case `session` of its corpus shows it and is recorded again.
 
 ## Log
@@ -37,3 +37,4 @@ The faults found in 310 that are too large to be mended on the way are taken up 
   #895 (scc: "expression causes compiler loop"), #896 (codgen, cc -O3: a structure argument overwritten). Next: entry 2 (#812).
 - 2026-12-30: entry 2 done: #812 (612b4bc32), with it #896 (cc -O3: a structure argument overwritten). Open, not in this increment: #897 (very large expressions, still "register jam"), #889, #895. All entries are done; for the end of the
   increment (END-3) checkall (CHECK-1) and the full run (CHECK-4, the owner releases it) are missing.
+- 2026-12-30: taken in too (owner) and done: #889 (91223da5d) and the first part of #897 (`&`, `|`, `^`); its rest is #898. #898 and #895 are for 4.0 (owner).

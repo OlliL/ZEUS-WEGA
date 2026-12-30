@@ -82,6 +82,8 @@ allo(p, q)
 		resc[k].in.op = REG;
 		resc[k].in.type = p->in.type;
 		resc[k].tn.rval = allocreg(p, need & NAMASK);
+		if (resc[k].tn.rval == -1)
+			return 0;
 		resc[k].tn.lval = 0;
 		resc[k].in.sname = 0;
 		need -= NAREG;
@@ -231,6 +233,9 @@ allocreg(p, cookie)
 		cls = rclass(p->in.type, want);
 	r = getreg(cls, want, RJAM, p->in.sname);
 	if (r == -1) {
+		/* & | ^ of longs: the entry behind this one needs no register (issue #897) */
+		if (asgop(p->in.op) && (dope[p->in.op] & BITFLG) && szty(p->in.type) == 2)
+			return -1;
 		r = freereg(p, want, cookie);
 		if (r == -1)
 			cerror("register jam");
@@ -268,9 +273,6 @@ pairshare(p, side, sym)
 	for (i = 0; i < 2; i++) {
 		if (w[i] < R0 || w[i] > R7)
 			continue;
-		/* the entries of &, |, ^ load the low word first and read through the base again: it must be the high word */
-		if (optype(p->in.op) != LTYPE && (!asgop(p->in.op) || !(dope[p->in.op] & BITFLG) || (w[i] & 1)))
-			continue;
 		n = rfind(w[i], RCWORD);
 		m = rfind(w[i] ^ 1, RCWORD);
 		if (n == 0 || n->busy != 1 || n->kind == RKTEMP || (m && (m->busy > 0 || m->kind == RKTEMP)))
@@ -305,7 +307,7 @@ freereg(p, r, cookie)
 	ty = p->in.type;
 	sym = p->in.sname;
 #ifndef SEG
-	if (szty(ty) == 2 && (cookie & (NASL|NASR)) && (reg = pairshare(p, side, sym)) != -1)
+	if (szty(ty) == 2 && optype(p->in.op) == LTYPE && (cookie & (NASL|NASR)) && (reg = pairshare(p, side, sym)) != -1)
 		return reg;
 #endif
 	if (r == -1) {
