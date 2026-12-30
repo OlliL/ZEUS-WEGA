@@ -103,7 +103,7 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
     | to `/dev/null` | 117 s | 1678 | 28 (101 to 129) |
 
     So the disk is only a part of it: without writing the file more than half of the losses stay. At 9600 baud hardly any (at most a few of the first 54). The SIO holds 3 characters, about 1.5 ms at 19200 baud.
-    Open: what else keeps the interrupts off that long on the real machine, or whether it is the line (cable, levels); MAME shows none of it.
+    Open: what else keeps the interrupts off that long on the real machine, or whether it is the line (cable, levels); MAME shows none of it. Issue #906.
   - The file sent out with `get` and back with `put` over SLIP is the same (`cmp`).
   - `netstat -i`, `sl0`, SLIP: after the `get` Ipkts 848, Ierrs 0, Opkts 809, Oerrs 1; after the `put` Ipkts 1631, Ierrs 0, Opkts 1707, Oerrs 1. Ierrs does not count a packet with a lost character (only broken frames and heads of CSLIP): TCP and IP throw it away by its checksum, `netstat -s` counts it; that was not read at 9600 baud.
     The one Oerrs is a packet the kernel dropped as the queue of `sl0` was full (`sloutput`, the only place that counts it). Most likely the reason: `IFQ_MAXLEN` is 15 (2.11BSD), `tcp_sendspace` of 4096 bytes is 16 packets of 256.
@@ -115,6 +115,7 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 1. [ ] What the owner needs: disk or tape and floppies, a short list of the tests with their commands, the other end on Linux (`slattach`).
 2. [ ] The tests, by the owner. Among them the transfer of K5JB again: about 100 KB from the P8000 by ftp, `tty4`, SLIP, 9600 baud.
 3. [ ] The ideas of 8.3, one after the other, each measured before and after: 19200 baud on `tty0` to `tty3` of WEGA (concept 8.4: does the Z80 of the real 8 bit board keep up?), two output queues, more output at once from the pseudo terminal.
+4. [ ] Issue #906: the characters lost at 19200 baud on `tty4`: count overruns and framing errors of the SIO, then find the cause.
 
 ## Decisions
 
