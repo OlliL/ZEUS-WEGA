@@ -247,6 +247,10 @@ register unsigned buflen;
 		case '\r':
 			*lp = '\0';
 			return(buf);
+		case 0x7f:		/* DEL: the key Backspace of many terminals; its echo does not move the cursor */
+			if (lp == buf)
+				continue;
+			putchar('\b');
 		case '\b':
 			putchar(' ');
 			putchar('\b');
@@ -255,7 +259,6 @@ register unsigned buflen;
 				lp = buf;
 			continue;
 		case 0x18:
-		case 0x7f:
 			lp = buf;
 			putchar('\n');
 			continue;
