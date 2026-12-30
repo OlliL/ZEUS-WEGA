@@ -119,7 +119,15 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 3. [ ] The ideas of 8.3, one after the other, each measured before and after: 19200 baud on `tty0` to `tty3` of WEGA (concept 8.4: does the Z80 of the real 8 bit board keep up?), two output queues, more output at once from the pseudo terminal.
 4. [ ] Issue #906: the characters lost at 19200 baud on `tty4`: count overruns and framing errors of the SIO, then find the cause.
    - [x] 2026-12-31: the counters (`siok.c`, `sioerr`; `slqlost`: no room in the queue of `slkinput`), told on the console 180 s after the first error. The kernel boots in MAME with `lo0` and `sl0`; no error was made there, so no message was seen yet.
-   - [ ] `put` at 19200 baud on the real P8000 with it (owner).
+   - [x] 2026-12-31 (owner, real P8000, the kernel of 3519148d9, CSLIP, 19200 baud, `put` of 197052 bytes to `/dev/null`): the message comes. No framing error and no full queue of SLIP, so it is not the cable: the kernel fetches characters too late.
+
+     | | Silo overflows of `tty4` | Bad checksums | Time |
+     |---|---|---|---|
+     | `netstat` called meanwhile (file or `/dev/null`: not noted) | 15 | about 65 (since the start) | |
+     | nothing else at work | 6 | 36 (65 to 101) | 116 s, 1699 bytes/s |
+
+     One overflow costs 4 to 6 packets. Most likely CSLIP: the sequence number of a compressed head is counted on from the length of the packet before, so after one short packet the next ones are wrong too, until a full head comes.
+   - [ ] The same with SLIP (does one overflow cost one packet there?) and without `/etc/update` (its `sync`); then what keeps the interrupts off.
 
 ## Decisions
 
