@@ -40,11 +40,11 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
   | | K5JB, real, 2008 | K5JB, MAME | SLIP, MAME | SLIP, real | CSLIP, real |
   |---|---|---|---|---|---|
   | The P8000 sends (`get`) | 534 (185 s) | 640 (154 s) | 737 (134 s) | **730** (269 s) | **839** (234 s) |
-  | The P8000 receives (`put`) | | 485 (62 s) | 794 (38 s) | **818** (240 s) | not measured yet |
+  | The P8000 receives (`put`) | | 485 (62 s) | 794 (38 s) | **818** (240 s) | **930** (211 s) |
   | The most the line carries (calculated) | 880 | 880 | 825 | 825 | about 930 |
   | Sending, part of it | 61 % | 73 % | 89 % | 88 % | about 90 % |
 
-  - The real machine is as fast as MAME at the speed of the real machine: 1 % less sending, 3 % more receiving. Ours sends 37 % (SLIP) and 57 % (CSLIP) faster than K5JB of 2008; CSLIP 15 % faster than SLIP.
+  - The real machine is as fast as MAME at the speed of the real machine: 1 % less sending, 3 % more receiving. Ours sends 37 % (SLIP) and 57 % (CSLIP) faster than K5JB of 2008; CSLIP 15 % faster than SLIP sending, 14 % receiving. Receiving, both fill the line.
   - The file sent out with `get` and back with `put` over SLIP is the same (`cmp`).
   - `netstat -i`, `sl0`, SLIP: after the `get` Ipkts 848, Ierrs 0, Opkts 809, Oerrs 1; after the `put` Ipkts 1631, Ierrs 0, Opkts 1707, Oerrs 1. No packet was damaged on the line.
     The one Oerrs is a packet the kernel dropped as the queue of `sl0` was full (`sloutput`, the only place that counts it). Most likely the reason: `IFQ_MAXLEN` is 15 (2.11BSD), `tcp_sendspace` of 4096 bytes is 16 packets of 256.
