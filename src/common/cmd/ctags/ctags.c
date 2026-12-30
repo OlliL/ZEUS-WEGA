@@ -303,7 +303,7 @@ C_funcs()
 			 * We do, however, turn escaped newlines
 			 * into spaces.
 			 */
-			if (c = '\n')
+			if (c == '\n')
 				c = ' ';
 		}
 		else if (incom) {

@@ -81,6 +81,21 @@ file 644 a.f as given
 file 644 tags
  longname	a.f	?^      subroutine longname(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)$?
  mixed	a.f	?^      Subroutine mixed$?
+== odd-c
+step 0 ctags: exit=0
+host 1: exit=0
+ a1b2	o.c	?^int a1b2() { return 0x1f; }$?
+ abc	o.c	?^12abc() { }$?
+ f_3	o.c	?^\$?
+ h	o.c	?^h (a, b)$?
+ i	o.c	?^i()/* c */{ }$?
+file 644 o.c as given
+file 644 tags
+ a1b2	o.c	?^int a1b2() { return 0x1f; }$?
+ abc	o.c	?^12abc() { }$?
+ f_3	o.c	?^\$?
+ h	o.c	?^h (a, b)$?
+ i	o.c	?^i()/* c */{ }$?
 == ratfor
 step 0 ctags: exit=0
 host 1: exit=0
