@@ -156,6 +156,344 @@ step 2 cref: exit=0
  
 file 644 a.c as given
 file 644 b.c as given
+== own-ignore
+host 0: exit=0
+step 1 cref: exit=0
+ 
+ alpha	a.c	_	int alpha, beta, gamma;
+ 			main() { alpha = beta + gamma; alpha(beta); gamma = alpha; }
+ 	b.c	f	name0 = other0 + alpha;
+ 			name1 = other1 + alpha;
+ 			name2 = other2 + alpha;
+ 			name3 = other3 + alpha;
+ 			name4 = other4 + alpha;
+ 			name5 = other5 + alpha;
+ 			name6 = other6 + alpha;
+ 			name7 = other0 + alpha;
+ 			name8 = other1 + alpha;
+ 			name9 = other2 + alpha;
+ 			name10 = other3 + alpha;
+ 			name11 = other4 + alpha;
+ 			name12 = other5 + alpha;
+ 			name13 = other6 + alpha;
+ 			name14 = other0 + alpha;
+ 			name15 = other1 + alpha;
+ 			name16 = other2 + alpha;
+ 			name17 = other3 + alpha;
+ 			name18 = other4 + alpha;
+ 			name19 = other5 + alpha;
+ 			name20 = other6 + alpha;
+ 			name21 = other0 + alpha;
+ 			name22 = other1 + alpha;
+ 			name23 = other2 + alpha;
+ 			name24 = other3 + alpha;
+ 			name25 = other4 + alpha;
+ 			name26 = other5 + alpha;
+ 			name27 = other6 + alpha;
+ 			name28 = other0 + alpha;
+ 			name29 = other1 + alpha;
+ 			name30 = other2 + alpha;
+ 			name31 = other3 + alpha;
+ 			name32 = other4 + alpha;
+ 			name33 = other5 + alpha;
+ 			name34 = other6 + alpha;
+ 			name35 = other0 + alpha;
+ 			name36 = other1 + alpha;
+ 			name37 = other2 + alpha;
+ 			name38 = other3 + alpha;
+ 			name39 = other4 + alpha;
+ 			name40 = other5 + alpha;
+ 			name41 = other6 + alpha;
+ 			name42 = other0 + alpha;
+ 			name43 = other1 + alpha;
+ 			name44 = other2 + alpha;
+ 			name45 = other3 + alpha;
+ 			name46 = other4 + alpha;
+ 			name47 = other5 + alpha;
+ 			name48 = other6 + alpha;
+ 			name49 = other0 + alpha;
+ 			name50 = other1 + alpha;
+ 			name51 = other2 + alpha;
+ 			name52 = other3 + alpha;
+ 			name53 = other4 + alpha;
+ 			name54 = other5 + alpha;
+ 			name55 = other6 + alpha;
+ 			name56 = other0 + alpha;
+ 			name57 = other1 + alpha;
+ 			name58 = other2 + alpha;
+ 			name59 = other3 + alpha;
+ 
+ f	b.c	f	f()
+ 
+ int	a.c	_	int alpha, beta, gamma;
+ 
+ main	a.c	_	main() { alpha = beta + gamma; alpha(beta); gamma = alpha; }
+ 
+ name0	b.c	f	name0 = other0 + alpha;
+ 
+ name1	b.c	f	name1 = other1 + alpha;
+ 
+ name10	b.c	f	name10 = other3 + alpha;
+ 
+ name11	b.c	f	name11 = other4 + alpha;
+ 
+ name12	b.c	f	name12 = other5 + alpha;
+ 
+ name13	b.c	f	name13 = other6 + alpha;
+ 
+ name14	b.c	f	name14 = other0 + alpha;
+ 
+ name15	b.c	f	name15 = other1 + alpha;
+ 
+ name16	b.c	f	name16 = other2 + alpha;
+ 
+ name17	b.c	f	name17 = other3 + alpha;
+ 
+ name18	b.c	f	name18 = other4 + alpha;
+ 
+ name19	b.c	f	name19 = other5 + alpha;
+ 
+ name2	b.c	f	name2 = other2 + alpha;
+ 
+ name20	b.c	f	name20 = other6 + alpha;
+ 
+ name21	b.c	f	name21 = other0 + alpha;
+ 
+ name22	b.c	f	name22 = other1 + alpha;
+ 
+ name23	b.c	f	name23 = other2 + alpha;
+ 
+ name24	b.c	f	name24 = other3 + alpha;
+ 
+ name25	b.c	f	name25 = other4 + alpha;
+ 
+ name26	b.c	f	name26 = other5 + alpha;
+ 
+ name27	b.c	f	name27 = other6 + alpha;
+ 
+ name28	b.c	f	name28 = other0 + alpha;
+ 
+ name29	b.c	f	name29 = other1 + alpha;
+ 
+ name3	b.c	f	name3 = other3 + alpha;
+ 
+ name30	b.c	f	name30 = other2 + alpha;
+ 
+ name31	b.c	f	name31 = other3 + alpha;
+ 
+ name32	b.c	f	name32 = other4 + alpha;
+ 
+ name33	b.c	f	name33 = other5 + alpha;
+ 
+ name34	b.c	f	name34 = other6 + alpha;
+ 
+ name35	b.c	f	name35 = other0 + alpha;
+ 
+ name36	b.c	f	name36 = other1 + alpha;
+ 
+ name37	b.c	f	name37 = other2 + alpha;
+ 
+ name38	b.c	f	name38 = other3 + alpha;
+ 
+ name39	b.c	f	name39 = other4 + alpha;
+ 
+ name4	b.c	f	name4 = other4 + alpha;
+ 
+ name40	b.c	f	name40 = other5 + alpha;
+ 
+ name41	b.c	f	name41 = other6 + alpha;
+ 
+ name42	b.c	f	name42 = other0 + alpha;
+ 
+ name43	b.c	f	name43 = other1 + alpha;
+ 
+ name44	b.c	f	name44 = other2 + alpha;
+ 
+ name45	b.c	f	name45 = other3 + alpha;
+ 
+ name46	b.c	f	name46 = other4 + alpha;
+ 
+ name47	b.c	f	name47 = other5 + alpha;
+ 
+ name48	b.c	f	name48 = other6 + alpha;
+ 
+ name49	b.c	f	name49 = other0 + alpha;
+ 
+ name5	b.c	f	name5 = other5 + alpha;
+ 
+ name50	b.c	f	name50 = other1 + alpha;
+ 
+ name51	b.c	f	name51 = other2 + alpha;
+ 
+ name52	b.c	f	name52 = other3 + alpha;
+ 
+ name53	b.c	f	name53 = other4 + alpha;
+ 
+ name54	b.c	f	name54 = other5 + alpha;
+ 
+ name55	b.c	f	name55 = other6 + alpha;
+ 
+ name56	b.c	f	name56 = other0 + alpha;
+ 
+ name57	b.c	f	name57 = other1 + alpha;
+ 
+ name58	b.c	f	name58 = other2 + alpha;
+ 
+ name59	b.c	f	name59 = other3 + alpha;
+ 
+ name6	b.c	f	name6 = other6 + alpha;
+ 
+ name7	b.c	f	name7 = other0 + alpha;
+ 
+ name8	b.c	f	name8 = other1 + alpha;
+ 
+ name9	b.c	f	name9 = other2 + alpha;
+ 
+ other0	b.c	f	name0 = other0 + alpha;
+ 			name7 = other0 + alpha;
+ 			name14 = other0 + alpha;
+ 			name21 = other0 + alpha;
+ 			name28 = other0 + alpha;
+ 			name35 = other0 + alpha;
+ 			name42 = other0 + alpha;
+ 			name49 = other0 + alpha;
+ 			name56 = other0 + alpha;
+ 
+ other1	b.c	f	name1 = other1 + alpha;
+ 			name8 = other1 + alpha;
+ 			name15 = other1 + alpha;
+ 			name22 = other1 + alpha;
+ 			name29 = other1 + alpha;
+ 			name36 = other1 + alpha;
+ 			name43 = other1 + alpha;
+ 			name50 = other1 + alpha;
+ 			name57 = other1 + alpha;
+ 
+ other2	b.c	f	name2 = other2 + alpha;
+ 			name9 = other2 + alpha;
+ 			name16 = other2 + alpha;
+ 			name23 = other2 + alpha;
+ 			name30 = other2 + alpha;
+ 			name37 = other2 + alpha;
+ 			name44 = other2 + alpha;
+ 			name51 = other2 + alpha;
+ 			name58 = other2 + alpha;
+ 
+ other3	b.c	f	name3 = other3 + alpha;
+ 			name10 = other3 + alpha;
+ 			name17 = other3 + alpha;
+ 			name24 = other3 + alpha;
+ 			name31 = other3 + alpha;
+ 			name38 = other3 + alpha;
+ 			name45 = other3 + alpha;
+ 			name52 = other3 + alpha;
+ 			name59 = other3 + alpha;
+ 
+ other4	b.c	f	name4 = other4 + alpha;
+ 			name11 = other4 + alpha;
+ 			name18 = other4 + alpha;
+ 			name25 = other4 + alpha;
+ 			name32 = other4 + alpha;
+ 			name39 = other4 + alpha;
+ 			name46 = other4 + alpha;
+ 			name53 = other4 + alpha;
+ 
+ other5	b.c	f	name5 = other5 + alpha;
+ 			name12 = other5 + alpha;
+ 			name19 = other5 + alpha;
+ 			name26 = other5 + alpha;
+ 			name33 = other5 + alpha;
+ 			name40 = other5 + alpha;
+ 			name47 = other5 + alpha;
+ 			name54 = other5 + alpha;
+ 
+ other6	b.c	f	name6 = other6 + alpha;
+ 			name13 = other6 + alpha;
+ 			name20 = other6 + alpha;
+ 			name27 = other6 + alpha;
+ 			name34 = other6 + alpha;
+ 			name41 = other6 + alpha;
+ 			name48 = other6 + alpha;
+ 			name55 = other6 + alpha;
+ 
+step 2 cref: exit=0
+ 
+ beta	a.c	_	int alpha, beta, gamma;
+ 			main() { alpha = beta + gamma; alpha(beta); gamma = alpha; }
+ 
+ gamma	a.c	_	int alpha, beta, gamma;
+ 			main() { alpha = beta + gamma; alpha(beta); gamma = alpha; }
+ 
+step 3 cref: exit=1
+ Ignore/only symbol too long
+\ no newline
+file 644 a.c as given
+file 644 b.c
+ f()
+ {
+ 	name0 = other0 + alpha;
+ 	name1 = other1 + alpha;
+ 	name2 = other2 + alpha;
+ 	name3 = other3 + alpha;
+ 	name4 = other4 + alpha;
+ 	name5 = other5 + alpha;
+ 	name6 = other6 + alpha;
+ 	name7 = other0 + alpha;
+ 	name8 = other1 + alpha;
+ 	name9 = other2 + alpha;
+ 	name10 = other3 + alpha;
+ 	name11 = other4 + alpha;
+ 	name12 = other5 + alpha;
+ 	name13 = other6 + alpha;
+ 	name14 = other0 + alpha;
+ 	name15 = other1 + alpha;
+ 	name16 = other2 + alpha;
+ 	name17 = other3 + alpha;
+ 	name18 = other4 + alpha;
+ 	name19 = other5 + alpha;
+ 	name20 = other6 + alpha;
+ 	name21 = other0 + alpha;
+ 	name22 = other1 + alpha;
+ 	name23 = other2 + alpha;
+ 	name24 = other3 + alpha;
+ 	name25 = other4 + alpha;
+ 	name26 = other5 + alpha;
+ 	name27 = other6 + alpha;
+ 	name28 = other0 + alpha;
+ 	name29 = other1 + alpha;
+ 	name30 = other2 + alpha;
+ 	name31 = other3 + alpha;
+ 	name32 = other4 + alpha;
+ 	name33 = other5 + alpha;
+ 	name34 = other6 + alpha;
+ 	name35 = other0 + alpha;
+ 	name36 = other1 + alpha;
+ 	name37 = other2 + alpha;
+ 	name38 = other3 + alpha;
+ 	name39 = other4 + alpha;
+ 	name40 = other5 + alpha;
+ 	name41 = other6 + alpha;
+ 	name42 = other0 + alpha;
+ 	name43 = other1 + alpha;
+ 	name44 = other2 + alpha;
+ 	name45 = other3 + alpha;
+ 	name46 = other4 + alpha;
+ 	name47 = other5 + alpha;
+ 	name48 = other6 + alpha;
+ 	name49 = other0 + alpha;
+ 	name50 = other1 + alpha;
+ 	name51 = other2 + alpha;
+ 	name52 = other3 + alpha;
+ 	name53 = other4 + alpha;
+ 	name54 = other5 + alpha;
+ 	name55 = other6 + alpha;
+ 	name56 = other0 + alpha;
+ 	name57 = other1 + alpha;
+ 	name58 = other2 + alpha;
+ 	name59 = other3 + alpha;
+ }
+file 644 list as given
+file 644 toolong as given
 == preprocessor
 step 0 cref: exit=0
  
