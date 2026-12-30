@@ -37,4 +37,4 @@ The faults found in 310 that are too large to be mended on the way are taken up 
   #895 (scc: "expression causes compiler loop"), #896 (codgen, cc -O3: a structure argument overwritten). Next: entry 2 (#812).
 - 2026-12-30: entry 2 done: #812 (612b4bc32), with it #896 (cc -O3: a structure argument overwritten). Open, not in this increment: #897 (very large expressions, still "register jam"), #889, #895. All entries are done; for the end of the
   increment (END-3) checkall (CHECK-1) and the full run (CHECK-4, the owner releases it) are missing.
-- 2026-12-30: taken in too (owner) and done: #889 (91223da5d) and the first part of #897 (`&`, `|`, `^`); its rest is #898. #898 and #895 are for 4.0 (owner).
+- 2026-12-30: taken in too (owner) and done: #889 (91223da5d) and the first part of #897 (f56b0e68d: `&`, `|`, `^`); its rest is #898. #898 and #895 are for 4.0 (owner).
