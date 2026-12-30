@@ -16,10 +16,10 @@ The faults found in 310 that are too large to be mended on the way are taken up 
 
 0. [x] **gopt: names for the operators, members instead of address arithmetic** (issue #865; owner 2026-12-29: before #818, whose cause is easier to find then). No other result: the corpora of the compiler stay as recorded.
    With it: `tabavail` gives the true answer, the limit of 1000 temporaries looked at (issue #867; owner 2026-12-29).
-1. [ ] **gopt, `-O3`, `-O4`, `-O5`: wrong results in ordinary programs with nested loops** (issue #818). Measured 2026-12-28 with 40 random programs against gcc: without `-O`, `-O1` and `-O2` all right, `-O3` 0 of cc and 4 of scc, `-O4` 24 and
+1. [x] **gopt, `-O3`, `-O4`, `-O5`: wrong results in ordinary programs with nested loops** (issue #818). Measured 2026-12-28 with 40 random programs against gcc: without `-O`, `-O1` and `-O2` all right, `-O3` 0 of cc and 4 of scc, `-O4` 24 and
    25, `-O5` 1 and 1. The system is not built with these levels. Found so far: `propagate()` (reg2.c) leaves out the load of a register at the head of a loop. A pass over the edges between the blocks (load and save where the
    way in does not bring the variable) mends that cause; it is a comment of the issue, not in the tree: with it 4 to 9 of the 40 programs stop with "cannot recreate tree". `-O4` has causes of its own (loops).
-   The generator is `compare/ccrun/mkrandom.py`. `NOLEVEL` in `compare/ccrun/corpus.py` names what is left out until then.
+   Done (838a5df6c): the loops mended, the register allocation (reg2.c) written new. The generator is `compare/ccrun/mkrandom.py`.
 2. [ ] **codgen: an expression with two indexed operands and a long value runs out of registers** (issue #812), without `-O` and with `-O1`: "register jam" or "reclaim dest reg not free". Two of the 271 inputs of `compare/compiler` still show it (r_17.c line 169 with cc;
    z4_80.c line 33). The compiler stops with the line, no wrong code; splitting the expression helps.
 3. [x] **script: "Script started" comes twice when the output is no terminal** (issue #885; owner 2026-12-30): `fflush(stdout)` before the first `fork` in `src/common/cmd/script.c`; the case `session` of its corpus shows it and is recorded again.
@@ -32,3 +32,5 @@ The faults found in 310 that are too large to be mended on the way are taken up 
 - 2026-12-30: entry 3 done (#885, f00df6a28).
 - 2026-12-30: entry 0 done: #865 (b9bf44cd3, 40a5714d6), #867 (f8cccd091). Found with it and mended: #886, #887 (f8cccd091), #888 (a6fac5a32). Found and open: #889 (plzsys, a long source name), #890 (codgen: a parameter changed through a pointer is
   read from its register; cc and scc without any option). For #818: behind `gopt -3` and `-5` codgen reads and writes register variables at `~L1+-1275(fp)`, the mark "no place in the frame" (comment of the issue).
+- 2026-12-30: entry 1 done: #818 (838a5df6c), with it #893, #894; found on the way and mended: #890 (5a13b249b), #891, #892. From here on a new fault is only written down as an issue (owner). Open, not in this increment: #889 (plzsys),
+  #895 (scc: "expression causes compiler loop"), #896 (codgen, cc -O3: a structure argument overwritten). Next: entry 2 (#812).
