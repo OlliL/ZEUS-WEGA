@@ -927,13 +927,19 @@ zzzcode(NODE *p, char c)
 			m3 = p->in.rall & 0xEFFF;
 			printf("%s,", rnames[m3]);
 			expand(p, FOREFF, "AL\n");
+			/* the base is read: the argument may lie in its register (issue #896) */
+			recl2(u);
+			if (u->in.op == OREG) {
+				u->in.op = ICON;
+				u->in.sname = 0;
+				u->tn.lval = 0;
+			}
 			k3 = getreg(n3 == 4 ? RCPAIR : RCWORD, m3, RJAM, p->in.sname);
 			if (m3 == k3) {
 				rbusy(m3, n3 == 4 ? LONG : INT, p->in.sname, p->tn.lval);
 				return;
 			}
-			rfree(k3, n3 == 4 ? LONG : INT);
-			rsreturn(n3 == 4 ? RCPAIR : RCWORD, k3);
+			cerror("structure argument: register %d not free", m3);
 			return;
 		}
 		if (!tshape(u, STAREG))

@@ -179708,11 +179708,13 @@ step 3 scodgen: exit=0
  	add	r5,fp
  /* 077 */
  	add	r5,r2
+ /* 055 */
+ 	ldl	|_stkseg+~L1+144|(fp),rr4
  /* 037 */
  	ldk	r2,#0
  	ld	r3,_stkseg+~L2+6(fp)
  /* 055 */
- 	ldl	|_stkseg+~L1+144|(fp),rr2
+ 	ldl	|_stkseg+~L1+148|(fp),rr2
  /* 028 */
  	ldb	rl1,_stkseg+~L2+5(fp)
  	extsb	r1
@@ -179724,24 +179726,21 @@ step 3 scodgen: exit=0
  	add	r3,r1
  /* 054a*/
  	ldl	rr6,@rr2
- /* rmove */
- 	ldl	rr0,rr4
  /* 099 */
  	extsl	rq4
- 	divl	rq4,|_stkseg+~L1+144|(fp)
- 	ldl	rr6,rr4/* rmove */
- 	ldl	rr4,rr0
- 
+ 	divl	rq4,|_stkseg+~L1+148|(fp)
  /* 006b*/
- 	ldl	@rr2,rr6
+ 	ldl	@rr2,rr4
  /* 040c*/
- 	fldil	f0,rr6
+ 	fldil	f0,rr4
+ /* 054a*/
+ 	ldl	rr2,|_stkseg+~L1+144|(fp)
  /* 054b*/
- 	fldd	f1,@rr4
+ 	fldd	f1,@rr2
  /* 114b*/
  	fmul	f1,f0
  /* 006c*/
- 	fldd	@rr4,f1
+ 	fldd	@rr2,f1
  /* 004 */
  	ldk	r12,#0
  L117:
@@ -218476,6 +218475,8 @@ step 3 scodgen: exit=0
  	add	r5,fp
  /* 077 */
  	add	r5,r2
+ /* 055 */
+ 	ldl	|_stkseg+~L1+148|(fp),rr4
  /* 054a*/
  	ldl	rr6,_stkseg+~L2+16(fp)
  /* 054a*/
@@ -218484,62 +218485,60 @@ step 3 scodgen: exit=0
  	ldb	rl7,rl2
  	extsb	r7
  	exts	rr6
- /* rmove */
- 	ldl	rr2,rr4
  /* 097 */
- 	multl	rq4,|_stkseg+~L1+16|(fp)/* rmove */
- 	ldl	rr4,rr2
- 
+ 	multl	rq4,|_stkseg+~L1+16|(fp)
  /* 017 */
  	com	r6
  	com	r7
  /* 034 */
+ /* 054a*/
+ 	ldl	rr2,|_stkseg+~L1+148|(fp)
  /* 113 */
- 	andb	rl7,@rr4
- 	ldb	@rr4,rl7
+ 	andb	rl7,@rr2
+ 	ldb	@rr2,rl7
  /* 054a*/
- 	ld	r2,r13
+ 	ld	r4,r13
  /* 019 */
- 	sla	r2,#1
+ 	sla	r4,#1
  /* 054a*/
- 	ldl	rr4,_stkseg+~L2+16(fp)
+ 	ldl	rr6,_stkseg+~L2+16(fp)
  /* 075 */
- 	inc	r5,#10
+ 	inc	r7,#10
  /* 054a*/
- 	ld	r3,rr4(r2)
+ 	ld	r5,rr6(r4)
  /* 087 */
- 	xor	r3,#16
+ 	xor	r5,#16
  /* 054a*/
- 	ldl	rr4,#_stkseg+~L1+92
+ 	ldl	rr6,#_stkseg+~L1+92
  /* 077 */
- 	add	r5,fp
+ 	add	r7,fp
  /* 075 */
- 	inc	r5,#8
+ 	inc	r7,#8
  /* 054a*/
- 	ld	r2,@rr4
+ 	ld	r4,@rr6
  /* 019 */
- 	sra	r2,#7
+ 	sra	r4,#7
  /* 087 */
- 	and	r2,#511
+ 	and	r4,#511
  /* 112 */
- 	or	r2,r3
+ 	or	r4,r5
  /* 012 */
- 	sla	r2,#7
- 	and	r2,#65408
- 	ld	r3,@rr4
- 	and	r3,#-65409
- 	or	r3,r2
- 	ld	@rr4,r3
+ 	sla	r4,#7
+ 	and	r4,#65408
+ 	ld	r5,@rr6
+ 	and	r5,#-65409
+ 	or	r5,r4
+ 	ld	@rr6,r5
  /* 054a*/
- 	ld	r2,_stkseg+~L2+6(fp)
+ 	ld	r4,_stkseg+~L2+6(fp)
  /* 054a*/
- 	ldl	rr4,#_stkseg+~L1+82
+ 	ldl	rr6,#_stkseg+~L1+82
  /* 077 */
- 	add	r5,fp
+ 	add	r7,fp
  /* 054a*/
- 	ldb	rl3,rr4(r2)
+ 	ldb	rl5,rr6(r4)
  /* 056a*/
- 	cpb	rl3,#0
+ 	cpb	rl5,#0
  	jpr	eq,L10050
  /* 018 */
  	ldk	r2,#1
@@ -337498,12 +337497,12 @@ step 3 scodgen: exit=0
  	fld sgl,	f0,f0
  	fcpxd	f0,L61
  	fldctlb	cmpflg
- 	jpr	fge,L10027
+ 	jpr	fge,L10026
  /* 036 */
  	ld	r3,r9
  	exts	rr2
- 	jpr	L10028
- L10027:
+ 	jpr	L10027
+ L10026:
  /* 054a*/
  	ldl	rr6,#_stkseg+~L1+86
  /* 077 */
@@ -337512,25 +337511,25 @@ step 3 scodgen: exit=0
  	ld	r2,rr6(#2)
  /* 056a*/
  	cp	r2,#0
- 	jpr	eq,L10029
+ 	jpr	eq,L10028
  /* 052 */
  	ldl	rr6,#8
- 	jpr	L10030
- L10029:
+ 	jpr	L10029
+ L10028:
  /* 054a*/
  	ldl	rr6,_g1+10
- L10030:
+ L10029:
  /* 056a*/
  	cp	|_stkseg+~L1+84|(fp),#0
- 	jpr	eq,L10031
+ 	jpr	eq,L10030
  /* 054a*/
  	ldl	rr2,#_stkseg+~L1+86
  /* 077 */
  	add	r3,fp
  /* 054a*/
  	ld	r4,rr2(#4)
- 	jpr	L10032
- L10031:
+ 	jpr	L10031
+ L10030:
  /* 054a*/
  	ldl	rr4,_g2
  /* 054a*/
@@ -337539,7 +337538,7 @@ step 3 scodgen: exit=0
  	and	r2,#1023
  /* rmove */
  	ld	r4,r2
- L10032:
+ L10031:
  /* 036 */
  	ld	r3,r4
  	exts	rr2
@@ -337548,26 +337547,26 @@ step 3 scodgen: exit=0
  	divl	rq4,rr2
  /* rmove */
  	ldl	rr2,rr4
- L10028:
+ L10027:
+ /* 055 */
+ 	ldl	|_stkseg+~L1+110|(fp),rr2
  /* 054a*/
- 	ldl	rr4,_lp
+ 	ldl	rr2,_lp
  /* 054a*/
- 	ldl	rr6,@rr4
+ 	ldl	rr4,@rr2
  /* 015b*/
- 	subl	rr0,rr0
- 	subl	rr0,rr6
- /* rmove */
- 	ldl	rr0,rr0
+ 	subl	rr2,rr2
+ 	subl	rr2,rr4
  /* 054a*/
  	ldl	rr6,|_stkseg+~L1+106|(fp)
  /* 098 */
  	extsl	rq4
- 	divl	rq4,rr0
+ 	divl	rq4,rr2
  /* 046a*/
- 	cpl	rr2,rr6
- 	jpr	ne,L10026
+ 	cpl	rr6,|_stkseg+~L1+110|(fp)
+ 	jpr	ne,L10032
  /* 018 */
- L10026:
+ L10032:
  	ldk	r2,#0
  	tcc	eq,r2
  /* 036 */
@@ -337588,19 +337587,19 @@ step 3 scodgen: exit=0
  	jpr	L60
  L60:
  L10021:
- 	ldm	r8,_stkseg+110(fp),#6
- 	fldd	f7,_stkseg+122(fp)
+ 	ldm	r8,_stkseg+114(fp),#6
+ 	fldd	f7,_stkseg+126(fp)
  	add	fp,#~L2
  	ret
  L10019:
  	sub	fp,#~L2
- 	ldm	_stkseg+110(fp),r8,#6
- 	fldd	_stkseg+122(fp),f7
+ 	ldm	_stkseg+114(fp),r8,#6
+ 	fldd	_stkseg+126(fp),f7
  	jpr	L10020
  
  	.extern	__fltuse
  	~L1 := 0
- 	~L2 := 130
+ 	~L2 := 134
  
  	}	/* _h2 */
  
@@ -357725,7 +357724,7 @@ step 3 scodgen: exit=0
  	com	r7
  /* 046a*/
  	cpl	rr2,rr6
- 	jpr	ugt,L10004
+ 	jpr	ugt,L10003
  /* 029 */
  	ldb	rl3,|_stkseg+~L1+11|(fp)
  	extsb	r3
@@ -357735,8 +357734,8 @@ step 3 scodgen: exit=0
  /* 015b*/
  	subl	rr4,rr4
  	subl	rr4,rr2
- 	jpr	L10005
- L10004:
+ 	jpr	L10004
+ L10003:
  /* 036 */
  	ld	r3,r11
  	exts	rr2
@@ -357746,7 +357745,7 @@ step 3 scodgen: exit=0
  	fldd	f1,_stkseg+~L1+358(fp)
  /* 046b*/
  	fcpfx	f1,f0
- 	jpr	fle,L10006
+ 	jpr	fle,L10005
  /* 037 */
  	ldk	r4,#0
  	ld	r5,_u1
@@ -357754,8 +357753,8 @@ step 3 scodgen: exit=0
  	ld	r2,_stkseg+~L1+366(fp)
  	neg	r2
  	sdll	rr4,r2
- 	jpr	L10007
- L10006:
+ 	jpr	L10006
+ L10005:
  /* 029 */
  	ldb	rl5,|_stkseg+~L1+11|(fp)
  	extsb	r5
@@ -357763,8 +357762,10 @@ step 3 scodgen: exit=0
  /* 017 */
  	com	r4
  	com	r5
- L10007:
- L10005:
+ L10006:
+ L10004:
+ /* 055 */
+ 	ldl	_stkseg+~L1+388(fp),rr4
  /* 056a*/
  	cp	_stkseg+~L1+366(fp),#0
  	jpr	eq,L10008
@@ -357781,28 +357782,23 @@ step 3 scodgen: exit=0
  	fldtl	rr2,f1
  /* 039 */
  /* 036 */
- 	ld	r1,r3
- 	exts	rr0
+ 	ld	r5,r3
+ 	exts	rr4
  /* rmove */
- 	ldl	rr2,rr0
- /* rmove */
- 	ldl	rr0,rr4
+ 	ldl	rr2,rr4
  /* 099 */
  	subl	rr4,rr4
  	divl	rq4,rr2
- 	ldl	rr6,rr4/* rmove */
- 	ldl	rr4,rr0
- 
  /* rmove */
- 	ldl	rr2,rr6
+ 	ldl	rr2,rr4
  L10009:
  /* 046a*/
- 	cpl	rr4,rr2
- 	jpr	ult,L10003
+ 	cpl	rr2,_stkseg+~L1+388(fp)
+ 	jpr	ugt,L10007
  /* 018 */
- L10003:
+ L10007:
  	ldk	r2,#0
- 	tcc	uge,r2
+ 	tcc	ule,r2
  /* 054a*/
  	ldl	rr4,_g2
  /* 075 */
@@ -361859,24 +361855,24 @@ step 3 scodgen: exit=0
  	ld	r5,r9
  /* 120a*/
  	callr	_fl
+ /* 055 */
+ 	ldl	|_stkseg+~L1+96|(fp),rr2
  /* 037 */
- 	ldk	r4,#0
- 	ld	r5,_u1
+ 	ldk	r2,#0
+ 	ld	r3,_u1
  /* 017 */
- 	com	r4
- 	com	r5
+ 	com	r2
+ 	com	r3
  /* 085a*/
- 	addl	rr4,#10
- /* rmove */
- 	ldl	rr0,rr4
+ 	addl	rr2,#10
  /* 052 */
  	ldl	rr6,#100000
  /* 098 */
  	subl	rr4,rr4
- 	divl	rq4,rr0
+ 	divl	rq4,rr2
  /* 046a*/
- 	cpl	rr2,rr6
- 	jpr	ult,L66
+ 	cpl	rr6,|_stkseg+~L1+96|(fp)
+ 	jpr	ugt,L66
  	jpr	L65
  L66:
  	jpr	L64
@@ -362539,24 +362535,24 @@ step 7 scodgen: exit=0
  	ld	r5,r9
  /* 120a*/
  	callr	_fl
+ /* 055 */
+ 	ldl	|_stkseg+~L1+96|(fp),rr2
  /* 037 */
- 	ldk	r4,#0
- 	ld	r5,_u1
+ 	ldk	r2,#0
+ 	ld	r3,_u1
  /* 017 */
- 	com	r4
- 	com	r5
+ 	com	r2
+ 	com	r3
  /* 085a*/
- 	addl	rr4,#10
- /* rmove */
- 	ldl	rr0,rr4
+ 	addl	rr2,#10
  /* 052 */
  	ldl	rr6,#100000
  /* 098 */
  	subl	rr4,rr4
- 	divl	rq4,rr0
+ 	divl	rq4,rr2
  /* 046a*/
- 	cpl	rr2,rr6
- 	jpr	ult,L64
+ 	cpl	rr6,|_stkseg+~L1+96|(fp)
+ 	jpr	ugt,L64
  	jpr	L67
  L67:
  /* 056a*/
@@ -363244,24 +363240,24 @@ step 11 scodgen: exit=0
  	ld	r5,r10
  /* 120a*/
  	callr	_fl
+ /* 055 */
+ 	ldl	|_stkseg+~L1+96|(fp),rr2
  /* 037 */
- 	ldk	r4,#0
- 	ld	r5,_u1
+ 	ldk	r2,#0
+ 	ld	r3,_u1
  /* 017 */
- 	com	r4
- 	com	r5
+ 	com	r2
+ 	com	r3
  /* 085a*/
- 	addl	rr4,#10
- /* rmove */
- 	ldl	rr0,rr4
+ 	addl	rr2,#10
  /* 052 */
  	ldl	rr6,#100000
  /* 098 */
  	subl	rr4,rr4
- 	divl	rq4,rr0
+ 	divl	rq4,rr2
  /* 046a*/
- 	cpl	rr2,rr6
- 	jpr	ult,L64
+ 	cpl	rr6,|_stkseg+~L1+96|(fp)
+ 	jpr	ugt,L64
  	jpr	L67
  L67:
  /* 056a*/
@@ -363978,24 +363974,24 @@ step 15 scodgen: exit=0
  	ld	r5,r10
  /* 120a*/
  	callr	_fl
+ /* 055 */
+ 	ldl	|_stkseg+~L1+96|(fp),rr2
  /* 037 */
- 	ldk	r4,#0
- 	ld	r5,_u1
+ 	ldk	r2,#0
+ 	ld	r3,_u1
  /* 017 */
- 	com	r4
- 	com	r5
+ 	com	r2
+ 	com	r3
  /* 085a*/
- 	addl	rr4,#10
- /* rmove */
- 	ldl	rr0,rr4
+ 	addl	rr2,#10
  /* 052 */
  	ldl	rr6,#100000
  /* 098 */
  	subl	rr4,rr4
- 	divl	rq4,rr0
+ 	divl	rq4,rr2
  /* 046a*/
- 	cpl	rr2,rr6
- 	jpr	ult,L64
+ 	cpl	rr6,|_stkseg+~L1+96|(fp)
+ 	jpr	ugt,L64
  	jpr	L15000
  L15000:
  /* 003 */
@@ -380120,6 +380116,8 @@ step 3 scodgen: exit=0
  	ld	r2,_stkseg+~L1+364(fp)
  	sdal	rr4,r2
  L10004:
+ /* 055 */
+ 	ldl	_stkseg+~L1+386(fp),rr4
  /* 106 */
  	dec	_stkseg+~L1+364(fp),#1
  	jpr	eq,L10005
@@ -380131,20 +380129,16 @@ step 3 scodgen: exit=0
  L10005:
  /* 054a*/
  	ldl	rr6,_g1+10
- /* rmove */
- 	ldl	rr2,rr4
  /* 098 */
  	extsl	rq4
- 	divl	rq4,#3/* rmove */
- 	ldl	rr4,rr2
- 
+ 	divl	rq4,#3
  /* rmove */
  	ldl	rr2,rr6
  L10006:
  /* 085a*/
  	subl	rr2,_ul1
  /* 046a*/
- 	cpl	rr4,rr2
+ 	cpl	rr2,_stkseg+~L1+386(fp)
  	jpr	eq,L54
  /* 004 */
  	ldk	r9,#1
@@ -481822,6 +481816,8 @@ step 3 scodgen: exit=0
  /* 116b*/
  	or	r4,_ul2
  	or	r5,_ul2+2
+ /* 055 */
+ 	ldl	|_stkseg+~L1+92|(fp),rr4
  /* 054a*/
  	ldl	rr2,#_stkseg+~L1+72
  /* 077 */
@@ -481845,15 +481841,11 @@ step 3 scodgen: exit=0
  /* 116b*/
  	xor	r6,_g1+10
  	xor	r7,_g1+12
- /* rmove */
- 	ldl	rr0,rr4
  /* 098 */
  	extsl	rq4
- 	divl	rq4,rr2/* rmove */
- 	ldl	rr4,rr0
- 
+ 	divl	rq4,rr2
  /* 046a*/
- 	cpl	rr4,rr6
+ 	cpl	rr6,|_stkseg+~L1+92|(fp)
  	jpr	ne,L10021
  /* 056a*/
  	cp	_e1,#0
@@ -481887,19 +481879,19 @@ step 3 scodgen: exit=0
  	jpr	L58
  L58:
  L10020:
- 	ldm	r8,_stkseg+92(fp),#6
- 	fldd	f7,_stkseg+104(fp)
+ 	ldm	r8,_stkseg+96(fp),#6
+ 	fldd	f7,_stkseg+108(fp)
  	add	fp,#~L2
  	ret
  L10018:
  	sub	fp,#~L2
- 	ldm	_stkseg+92(fp),r8,#6
- 	fldd	_stkseg+104(fp),f7
+ 	ldm	_stkseg+96(fp),r8,#6
+ 	fldd	_stkseg+108(fp),f7
  	jpr	L10019
  
  	.extern	__fltuse
  	~L1 := 0
- 	~L2 := 112
+ 	~L2 := 116
  
  	}	/* _h1 */
  
@@ -482537,6 +482529,8 @@ step 7 scodgen: exit=0
  /* 116b*/
  	or	r4,_ul2
  	or	r5,_ul2+2
+ /* 055 */
+ 	ldl	_stkseg+~L1+92(fp),rr4
  /* 029 */
  	ldb	rl7,|_stkseg+~L1+23|(fp)
  	extsb	r7
@@ -482544,15 +482538,11 @@ step 7 scodgen: exit=0
  /* 116b*/
  	xor	r6,_g1+10
  	xor	r7,_g1+12
- /* rmove */
- 	ldl	rr2,rr4
  /* 098 */
  	extsl	rq4
- 	divl	rq4,|_stkseg+8|(fp)/* rmove */
- 	ldl	rr4,rr2
- 
+ 	divl	rq4,|_stkseg+8|(fp)
  /* 046a*/
- 	cpl	rr4,rr6
+ 	cpl	rr6,_stkseg+~L1+92(fp)
  	jpr	ne,L25012
  /* 056a*/
  	cp	_e1,#0
@@ -482598,19 +482588,19 @@ step 7 scodgen: exit=0
  	jpr	L58
  L58:
  L10008:
- 	ldm	r8,_stkseg+120(fp),#6
- 	fldd	f7,_stkseg+132(fp)
+ 	ldm	r8,_stkseg+124(fp),#6
+ 	fldd	f7,_stkseg+136(fp)
  	add	fp,#~L2
  	ret
  L10006:
  	sub	fp,#~L2
- 	ldm	_stkseg+120(fp),r8,#6
- 	fldd	_stkseg+132(fp),f7
+ 	ldm	_stkseg+124(fp),r8,#6
+ 	fldd	_stkseg+136(fp),f7
  	jpr	L10007
  
  	.extern	__fltuse
  	~L1 := 28
- 	~L2 := 140
+ 	~L2 := 144
  
  	}	/* _h1 */
  
@@ -483278,6 +483268,8 @@ step 11 scodgen: exit=0
  /* 116b*/
  	or	r4,_ul2
  	or	r5,_ul2+2
+ /* 055 */
+ 	ldl	_stkseg+~L1+92(fp),rr4
  /* 029 */
  	ldb	rl7,|_stkseg+~L1+23|(fp)
  	extsb	r7
@@ -483285,15 +483277,11 @@ step 11 scodgen: exit=0
  /* 116b*/
  	xor	r6,_g1+10
  	xor	r7,_g1+12
- /* rmove */
- 	ldl	rr2,rr4
  /* 098 */
  	extsl	rq4
- 	divl	rq4,|_stkseg+8|(fp)/* rmove */
- 	ldl	rr4,rr2
- 
+ 	divl	rq4,|_stkseg+8|(fp)
  /* 046a*/
- 	cpl	rr4,rr6
+ 	cpl	rr6,_stkseg+~L1+92(fp)
  	jpr	ne,L25012
  /* 056a*/
  	cp	_e1,#0
@@ -483347,7 +483335,7 @@ step 11 scodgen: exit=0
  
  	.extern	__fltuse
  	~L1 := 28
- 	~L2 := 120
+ 	~L2 := 124
  
  	}	/* _h1 */
  
@@ -484006,6 +483994,8 @@ step 15 scodgen: exit=0
  /* 116b*/
  	or	r4,_ul2
  	or	r5,_ul2+2
+ /* 055 */
+ 	ldl	_stkseg+~L1+92(fp),rr4
  /* 029 */
  	ldb	rl7,|_stkseg+~L1+23|(fp)
  	extsb	r7
@@ -484013,15 +484003,11 @@ step 15 scodgen: exit=0
  /* 116b*/
  	xor	r6,_g1+10
  	xor	r7,_g1+12
- /* rmove */
- 	ldl	rr2,rr4
  /* 098 */
  	extsl	rq4
- 	divl	rq4,|_stkseg+8|(fp)/* rmove */
- 	ldl	rr4,rr2
- 
+ 	divl	rq4,|_stkseg+8|(fp)
  /* 046a*/
- 	cpl	rr4,rr6
+ 	cpl	rr6,_stkseg+~L1+92(fp)
  	jpr	ne,L25012
  /* 056a*/
  	cp	_e1,#0
@@ -484075,7 +484061,7 @@ step 15 scodgen: exit=0
  
  	.extern	__fltuse
  	~L1 := 28
- 	~L2 := 120
+ 	~L2 := 124
  
  	}	/* _h1 */
  
@@ -485745,14 +485731,16 @@ step 11 scodgen: exit=0
  	ldl	rr6,rr0
  	ldl	rr6,@rr6
  /* 054a*/
- 	ldl	rr6,|_stkseg|(fp)
+ 	ldl	rr0,|_stkseg|(fp)
  /* 054a*/
- 	ld	r2,@rr6
+ 	ldl	rr4,rr0
+ /* 054a*/
+ 	ld	r2,@rr4
  /* 036 */
- 	ld	r1,r2
- 	exts	rr0
+ 	ld	r5,r2
+ 	exts	rr4
  /* 040c*/
- 	fldil	f0,rr0
+ 	fldil	f0,rr4
  /* 015a*/
  	fnegd	f1,_d2
  /* 085b*/
@@ -485763,16 +485751,16 @@ step 11 scodgen: exit=0
  	fldd	f3,f0
  /* 124 */
  /* 054a*/
- 	ldl	rr0,_stkseg+~L2+-1275(fp)
+ 	ldl	rr4,_stkseg+~L2+-1275(fp)
+ 	ldl	rr4,@rr4
  /* 054a*/
- 	ldl	rr6,rr0
- 	ldl	rr4,@rr6
+ 	ldl	rr0,|_stkseg|(fp)
  /* 054a*/
- 	ldl	rr2,|_stkseg|(fp)
+ 	ldl	rr2,rr0
  /* 054a*/
- 	ld	r6,@rr2
+ 	ld	r1,@rr2
  /* rmove */
- 	ld	r3,r6
+ 	ld	r3,r1
  /* 040b*/
  	fldil	f2,_stkseg+~L1+-1275(fp)
  /* 120b*/
@@ -486338,14 +486326,16 @@ step 15 scodgen: exit=0
  	ldl	rr6,rr0
  	ldl	rr6,@rr6
  /* 054a*/
- 	ldl	rr6,|_stkseg|(fp)
+ 	ldl	rr0,|_stkseg|(fp)
  /* 054a*/
- 	ld	r2,@rr6
+ 	ldl	rr4,rr0
+ /* 054a*/
+ 	ld	r2,@rr4
  /* 036 */
- 	ld	r1,r2
- 	exts	rr0
+ 	ld	r5,r2
+ 	exts	rr4
  /* 040c*/
- 	fldil	f0,rr0
+ 	fldil	f0,rr4
  /* 015a*/
  	fnegd	f1,_d2
  /* 085b*/
@@ -486356,16 +486346,16 @@ step 15 scodgen: exit=0
  	fldd	f3,f0
  /* 124 */
  /* 054a*/
- 	ldl	rr0,_stkseg+~L2+-1275(fp)
+ 	ldl	rr4,_stkseg+~L2+-1275(fp)
+ 	ldl	rr4,@rr4
  /* 054a*/
- 	ldl	rr6,rr0
- 	ldl	rr4,@rr6
+ 	ldl	rr0,|_stkseg|(fp)
  /* 054a*/
- 	ldl	rr2,|_stkseg|(fp)
+ 	ldl	rr2,rr0
  /* 054a*/
- 	ld	r6,@rr2
+ 	ld	r1,@rr2
  /* rmove */
- 	ld	r3,r6
+ 	ld	r3,r1
  /* 040b*/
  	fldil	f2,_stkseg+~L1+-1275(fp)
  /* 120b*/
@@ -496539,7 +496529,7 @@ step 3 scodgen: exit=0
  	inc	r9,#1
  /* 056a*/
  	cp	r2,#0
- 	jpr	eq,L10014
+ 	jpr	eq,L10013
  /* 054a*/
  	ldl	rr6,|_stkseg+~L1+26|(fp)
  /* 120a*/
@@ -496550,8 +496540,8 @@ step 3 scodgen: exit=0
  /* 015b*/
  	subl	rr4,rr4
  	subl	rr4,rr2
- 	jpr	L10015
- L10014:
+ 	jpr	L10014
+ L10013:
  /* 029 */
  	ldb	rl5,|_stkseg+~L1+25|(fp)
  	extsb	r5
@@ -496565,7 +496555,9 @@ step 3 scodgen: exit=0
  	or	r5,r3
  /* 024 */
  	sdal	rr4,r9
- L10015:
+ L10014:
+ /* 055 */
+ 	ldl	|_stkseg+~L1+94|(fp),rr4
  /* 062 */
  	ldl	rr2,_cp
  	inc	_cp+2,#1
@@ -496586,13 +496578,9 @@ step 3 scodgen: exit=0
  	ldl	rr0,@rr2
  /* rmove */
  	ldl	rr2,rr0
- /* rmove */
- 	ldl	rr0,rr4
  /* 098 */
  	extsl	rq4
- 	divl	rq4,rr2/* rmove */
- 	ldl	rr4,rr0
- 
+ 	divl	rq4,rr2
  	jpr	L10017
  L10016:
  /* 054a*/
@@ -496602,10 +496590,10 @@ step 3 scodgen: exit=0
  	com	r6
  	com	r7
  /* 046a*/
- 	cpl	rr4,rr6
- 	jpr	eq,L10013
+ 	cpl	rr6,|_stkseg+~L1+94|(fp)
+ 	jpr	eq,L10015
  /* 018 */
- L10013:
+ L10015:
  	ldk	r2,#0
  	tcc	ne,r2
  /* 034 */
@@ -504704,6 +504692,8 @@ step 3 scodgen: exit=0
  	exts	rr4
  /* 086 */
  	addl	rr4,|_stkseg+~L1+28|(fp)
+ /* 055 */
+ 	ldl	|_stkseg+~L1+62|(fp),rr4
  /* 054a*/
  	ldl	rr2,_lp
  /* 054a*/
@@ -504716,14 +504706,10 @@ step 3 scodgen: exit=0
  	subl	rr0,rr6
  /* rmove */
  	ldl	rr6,rr0
- /* rmove */
- 	ldl	rr0,rr4
  /* 097 */
- 	multl	rq4,#3/* rmove */
- 	ldl	rr4,rr0
- 
+ 	multl	rq4,#3
  /* 046a*/
- 	cpl	rr4,rr6
+ 	cpl	rr6,|_stkseg+~L1+62|(fp)
  	jpr	eq,L10018
  /* 018 */
  L10018:
@@ -504865,22 +504851,22 @@ step 3 scodgen: exit=0
  	jpr	L53
  L53:
  L10002:
- 	ldm	r8,_stkseg+62(fp),#6
- 	fldd	f6,_stkseg+74(fp)
- 	fldd	f7,_stkseg+82(fp)
+ 	ldm	r8,_stkseg+66(fp),#6
+ 	fldd	f6,_stkseg+78(fp)
+ 	fldd	f7,_stkseg+86(fp)
  	add	fp,#~L2
  	ret
  L10000:
  	sub	fp,#~L2
- 	ldm	_stkseg+62(fp),r8,#6
- 	fldd	_stkseg+74(fp),f6
- 	fldd	_stkseg+82(fp),f7
+ 	ldm	_stkseg+66(fp),r8,#6
+ 	fldd	_stkseg+78(fp),f6
+ 	fldd	_stkseg+86(fp),f7
  	ldm	|_stkseg+~L1+0|(fp),r5,#3
  	jpr	L10001
  
  	.extern	__fltuse
  	~L1 := 0
- 	~L2 := 90
+ 	~L2 := 94
  
  	}	/* _h0 */
  
@@ -505167,6 +505153,8 @@ step 7 scodgen: exit=0
  	exts	rr4
  /* 086 */
  	addl	rr4,_stkseg+~L1+28(fp)
+ /* 055 */
+ 	ldl	_stkseg+~L1+62(fp),rr4
  /* 054a*/
  	ldl	rr2,_lp
  /* 054a*/
@@ -505179,14 +505167,10 @@ step 7 scodgen: exit=0
  	subl	rr0,rr6
  /* rmove */
  	ldl	rr6,rr0
- /* rmove */
- 	ldl	rr0,rr4
  /* 097 */
- 	multl	rq4,#3/* rmove */
- 	ldl	rr4,rr0
- 
+ 	multl	rq4,#3
  /* 046a*/
- 	cpl	rr4,rr6
+ 	cpl	rr6,_stkseg+~L1+62(fp)
  	jpr	eq,L10006
  /* 018 */
  L10006:
@@ -505341,22 +505325,22 @@ step 7 scodgen: exit=0
  	jpr	L53
  L53:
  L10002:
- 	ldm	r8,_stkseg+114(fp),#6
- 	fldd	f6,_stkseg+126(fp)
- 	fldd	f7,_stkseg+134(fp)
+ 	ldm	r8,_stkseg+118(fp),#6
+ 	fldd	f6,_stkseg+130(fp)
+ 	fldd	f7,_stkseg+138(fp)
  	add	fp,#~L2
  	ret
  L10000:
  	sub	fp,#~L2
- 	ldm	_stkseg+114(fp),r8,#6
- 	fldd	_stkseg+126(fp),f6
- 	fldd	_stkseg+134(fp),f7
+ 	ldm	_stkseg+118(fp),r8,#6
+ 	fldd	_stkseg+130(fp),f6
+ 	fldd	_stkseg+138(fp),f7
  	ldm	|_stkseg+~L1+0|(fp),r5,#3
  	jpr	L10001
  
  	.extern	__fltuse
  	~L1 := 52
- 	~L2 := 142
+ 	~L2 := 146
  
  	}	/* _h0 */
  
@@ -505645,6 +505629,8 @@ step 11 scodgen: exit=0
  	exts	rr4
  /* 086 */
  	addl	rr4,_stkseg+~L1+28(fp)
+ /* 055 */
+ 	ldl	_stkseg+~L1+62(fp),rr4
  /* 054a*/
  	ldl	rr2,_lp
  /* 054a*/
@@ -505657,14 +505643,10 @@ step 11 scodgen: exit=0
  	subl	rr0,rr6
  /* rmove */
  	ldl	rr6,rr0
- /* rmove */
- 	ldl	rr0,rr4
  /* 097 */
- 	multl	rq4,#3/* rmove */
- 	ldl	rr4,rr0
- 
+ 	multl	rq4,#3
  /* 046a*/
- 	cpl	rr4,rr6
+ 	cpl	rr6,_stkseg+~L1+62(fp)
  	jpr	eq,L10006
  /* 018 */
  L10006:
@@ -505820,22 +505802,22 @@ step 11 scodgen: exit=0
  	jpr	L53
  L53:
  L10002:
- 	ldm	r8,_stkseg+122(fp),#6
- 	fldd	f6,_stkseg+134(fp)
- 	fldd	f7,_stkseg+142(fp)
+ 	ldm	r8,_stkseg+126(fp),#6
+ 	fldd	f6,_stkseg+138(fp)
+ 	fldd	f7,_stkseg+146(fp)
  	add	fp,#~L2
  	ret
  L10000:
  	sub	fp,#~L2
- 	ldm	_stkseg+122(fp),r8,#6
- 	fldd	_stkseg+134(fp),f6
- 	fldd	_stkseg+142(fp),f7
+ 	ldm	_stkseg+126(fp),r8,#6
+ 	fldd	_stkseg+138(fp),f6
+ 	fldd	_stkseg+146(fp),f7
  	ldm	|_stkseg+~L1+0|(fp),r5,#3
  	jpr	L10001
  
  	.extern	__fltuse
  	~L1 := 60
- 	~L2 := 150
+ 	~L2 := 154
  
  	}	/* _h0 */
  
@@ -506147,6 +506129,8 @@ step 15 scodgen: exit=0
  	exts	rr4
  /* 086 */
  	addl	rr4,_stkseg+~L1+28(fp)
+ /* 055 */
+ 	ldl	_stkseg+~L1+62(fp),rr4
  /* 054a*/
  	ldl	rr2,_lp
  /* 054a*/
@@ -506159,14 +506143,10 @@ step 15 scodgen: exit=0
  	subl	rr0,rr6
  /* rmove */
  	ldl	rr6,rr0
- /* rmove */
- 	ldl	rr0,rr4
  /* 097 */
- 	multl	rq4,#3/* rmove */
- 	ldl	rr4,rr0
- 
+ 	multl	rq4,#3
  /* 046a*/
- 	cpl	rr4,rr6
+ 	cpl	rr6,_stkseg+~L1+62(fp)
  	jpr	eq,L10006
  /* 018 */
  L10006:
@@ -506322,22 +506302,22 @@ step 15 scodgen: exit=0
  	jpr	L53
  L53:
  L10002:
- 	ldm	r8,_stkseg+142(fp),#6
- 	fldd	f6,_stkseg+154(fp)
- 	fldd	f7,_stkseg+162(fp)
+ 	ldm	r8,_stkseg+146(fp),#6
+ 	fldd	f6,_stkseg+158(fp)
+ 	fldd	f7,_stkseg+166(fp)
  	add	fp,#~L2
  	ret
  L10000:
  	sub	fp,#~L2
- 	ldm	_stkseg+142(fp),r8,#6
- 	fldd	_stkseg+154(fp),f6
- 	fldd	_stkseg+162(fp),f7
+ 	ldm	_stkseg+146(fp),r8,#6
+ 	fldd	_stkseg+158(fp),f6
+ 	fldd	_stkseg+166(fp),f7
  	ldm	|_stkseg+~L1+0|(fp),r5,#3
  	jpr	L10001
  
  	.extern	__fltuse
  	~L1 := 80
- 	~L2 := 170
+ 	~L2 := 174
  
  	}	/* _h0 */
  

@@ -317,7 +317,7 @@
   "zzzcode": {
    "file": "local3.c",
    "status": "exact",
-   "note": "case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away). Ours (issue #789): case 'u', the counter of the block move is a register of its own class, given back as it was taken. Ours (issue #809): Z0 moves the long remainder to rr6 before rr4 gets its value back.",
+   "note": "case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away). Ours (issue #789): case 'u', the counter of the block move is a register of its own class, given back as it was taken. Ours (issue #809): Z0 moves the long remainder to rr6 before rr4 gets its value back.. Ours (issue #896): case 'A' releases the base before the register of the argument is taken",
    "symptoms": [
     "S-ODD-FORM"
    ],
@@ -543,7 +543,7 @@
   "sucomp": {
    "file": "order3.c",
    "status": "exact",
-   "note": "fl a register variable (r8), fr, nf, t in the frame",
+   "note": "fl a register variable (r8), fr, nf, t in the frame. Ours (issue #812): an assignment with a call on the left and a long remainder on the right, and a comparison of longs, count the registers the waiting side holds",
    "symptoms": [
     "S-REG-VARS"
    ],
@@ -741,7 +741,7 @@
   "freereg": {
    "file": "allo3.c",
    "status": "exact",
-   "note": "ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter",
+   "note": "ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter. Ours (issue #812): pairshare(), a pair whose one half is the base or index of the long operand that is loaded; for & | ^ (entry 115) only when the base is the high word, the low one is overwritten before the base is read again (the rest: issue #897)",
    "symptoms": [
     "S-REG-VARS",
     "S-FRAME-TEMP"

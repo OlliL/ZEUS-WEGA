@@ -222,6 +222,49 @@ allocreg(NODE *p, int cookie)
 	return r;
 }
 
+#ifndef SEG
+/*
+ * a pair for a long operand that is read from memory: one half is its base or index register, the other one is free. The load
+ * reads the address before it writes the pair (issue #812: words are free, but no pair)
+ */
+static int
+pairshare(NODE *p, int side, struct sym *sym)
+{
+	register NODE *q;
+	register struct rs *n, *m;
+	int i, rv, w[2];
+
+	q = getlr(p, side);
+	if (q->in.op == UNARY MUL)
+		q = q->in.left;
+	if (q->in.op != OREG)
+		return -1;
+	rv = q->tn.rval;
+	w[0] = rv;
+	w[1] = -1;
+	if (R2TEST(rv)) {
+		w[0] = R2UPK1(rv);
+		w[1] = R2UPK2(rv);
+	}
+	for (i = 0; i < 2; i++) {
+		if (w[i] < R0 || w[i] > R7)
+			continue;
+		/* the entries of &, |, ^ load the low word first and read through the base again: it must be the high word */
+		if (optype(p->in.op) != LTYPE && (!asgop(p->in.op) || !(dope[p->in.op] & BITFLG) || (w[i] & 1)))
+			continue;
+		n = rfind(w[i], RCWORD);
+		m = rfind(w[i] ^ 1, RCWORD);
+		if (n == 0 || n->busy != 1 || n->kind == RKTEMP || (m && (m->busy > 0 || m->kind == RKTEMP)))
+			continue;
+		n->busy = 0;
+		if ((rv = getreg(RCPAIR, w[i] & ~1, RJAM, sym)) != -1)
+			return rv;
+		n->busy = 1;	/* the other half is part of something else */
+	}
+	return -1;
+}
+#endif
+
 /* a register that the operand of the result can reuse */
 int
 freereg(NODE *p, int r, int cookie)
@@ -239,6 +282,10 @@ freereg(NODE *p, int r, int cookie)
 		return -1;
 	ty = p->in.type;
 	sym = p->in.sname;
+#ifndef SEG
+	if (szty(ty) == 2 && (cookie & (NASL|NASR)) && (reg = pairshare(p, side, sym)) != -1)
+		return reg;
+#endif
 	if (r == -1) {
 		if (cookie & (NASL|NASR)) {
 			for (reg = R0; reg <= R7; reg++)

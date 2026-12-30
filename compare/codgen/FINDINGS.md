@@ -32,12 +32,12 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | prolog | 0x2aae | ZEUS 3.21: with -F one entry per element of ftab, chosen by r0 (`cp r0,#i; jpr ne`), each with regargs and a jump to its label |
 | regsave | 0x2ba4 | k and off register variables |
 | regargs | 0x2c5c | ZEUS 3.21: the parameters of the entry fi of ftab (-F); `first = 0` behind the if overwrites ftab[fi].a (the original's code, issue #589); a structure of up to 4 bytes is passed in a register, as nested ifs with three calls of rclass: popt merges the calls and that puts `k = 1` behind the first of them |
-| zzzcode | 0x2fb2 | case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away). Ours (issue #789): case 'u', the counter of the block move is a register of its own class, given back as it was taken. Ours (issue #809): Z0 moves the long remainder to rr6 before rr4 gets its value back. |
+| zzzcode | 0x2fb2 | case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away). Ours (issue #789): case 'u', the counter of the block move is a register of its own class, given back as it was taken. Ours (issue #809): Z0 moves the long remainder to rr6 before rr4 gets its value back.. Ours (issue #896): case 'A' releases the base before the register of the argument is taken |
 | adrput | 0x42b6 | r declared before save, both register; case REG reads `r = p->tn.rval` first |
 | acon | 0x445a | fpsym2 and fpsym1 are elements of one array (fpsyms): the load of the second takes r3, which held the first |
 | gencall | 0x460e | cookie is a register parameter; the call through a register clears sname and stsize of f |
 | mycanon | 0x48e2 | the body stands inside the case of the switch: the switch value stays busy in r2, the tests take r3 |
-| sucomp | 0x4ac6 | fl a register variable (r8), fr, nf, t in the frame |
+| sucomp | 0x4ac6 | fl a register variable (r8), fr, nf, t in the frame. Ours (issue #812): an assignment with a call on the left and a long remainder on the right, and a comparison of longs, count the registers the waiting side holds |
 | orderadd | 0x5350 | ZEUS 3.21: the side that needs all registers (su >= fregs or fsu >= ffregs) goes first, not the call |
 | setasop | 0x57e8 | Ours (issue #809): the divisor goes to the frame when the left side has a call; a value of an assignment first to a register. |
 | argscan | 0x5a90 | ZEUS 3.21: the way out of the float arm and the switch are reached by goto (`else goto sw;`), `def`, `retp` and `stop` stand in front of `sw:`, case 4 and the end of the switch have their own copy of `argstop = 1; argreg = R1;`, case 2 goes to `def`: popt merges the copies (xjump), turns the switch head round and moves `stop` in front of it. Several orders of the three blocks give the same code; no form without goto was found |
@@ -49,7 +49,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | allo | 0x6878 | cls declared in the block of each of the two loops (one frame word less than a local of the function); ZEUS 3.21: TEMPWORDS divides the size of a structure with sign (PARMWORDS as before); p and q register parameters |
 | rclass | 0x6c0e | type and reg register parameters |
 | allocreg | 0x6c64 | p a register parameter |
-| freereg | 0x6d40 | ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter |
+| freereg | 0x6d40 | ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter. Ours (issue #812): pairshare(), a pair whose one half is the base or index of the long operand that is loaded; for & \| ^ (entry 115) only when the base is the high word, the low one is overwritten before the base is read again (the rest: issue #897) |
 | rfree | 0x6f3a | no prev |
 | rwprint | 0x6f8e | rw a register parameter |
 | reclaim | 0x7014 | ZEUS 3.21: rr4 of a long remainder is taken without a symbol. Ours (issue #809): rr0 when rr2 is not free for a long factor or divisor; a remainder that zzzcode() moved to rr6 stays there. |
