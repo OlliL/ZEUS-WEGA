@@ -56743,6 +56743,2974 @@ file 644 01.p.s
  .data
  
 file 644 z2_734.c as given
+== z31515_1236_c
+step 0 /bin/sh: exit=0
+step 1 /bin/sh: exit=0
+host 2: exit=0
+step 3 /bin/sh: exit=0
+step 4 spopt: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /bin/sh: exit=0
+host 8: exit=0
+step 9 /bin/sh: exit=0
+step 10 spopt: exit=0
+host 11: exit=0
+host 12: exit=0
+host 13: exit=0
+file 644 00.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .comm	4,	_rv4230;
+ .psec modul_b
+ .bss
+ L48:
+ .=.+2
+ .data
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+164(fp),r12,#2
+ 	fldd	_stkseg+168(fp),f7
+ 	ldm	|_stkseg+~L1+0|(fp),r2,#6
+ 	ld	r13,_stkseg+~L2+4(fp)
+ 	fldd	f7,f3
+ 	ld	r6,r13
+ 	inc	r6,#1
+ 	sla	r6,#2
+ 	ldl	rr0,#_gla
+ 	add	r1,r6
+ 	ldl	rr4,rr0
+ 	ldl	rr0,@rr4
+ 	subl	rr0,#1
+ 	ldl	@rr4,rr0
+ 	ldl	rr2,|_stkseg+~L1+20|(fp)
+ 	neg	r1
+ 	sdal	rr2,r1
+ 	ldl	|_stkseg+~L1+20|(fp),rr2
+ 	ldl	|_stkseg+~L1+160|(fp),rr2
+ 	ldl	rr2,|_stkseg+~L1+32|(fp)
+ 	ld	r6,rr2(#131080)
+ 	ld	r3,r6
+ 	mult	rr2,#30
+ 	ld	r2,r3
+ 	ldl	rr4,#_gsa+2
+ 	add	r5,r3
+ 	ldl	rr2,rr4
+ 	ldl	rr6,@rr2
+ 	extsl	rq4
+ 	divl	rq4,|_stkseg+~L1+160|(fp)
+ 	ldl	@rr2,rr4
+ 	ldk	r13,#0
+ 	jpr	L52
+ L20001:
+ 	ld	r2,r13
+ 	add	r2,_stkseg+~L2+6(fp)
+ 	sla	r2,#3
+ 	ldl	rr4,#_gda
+ 	add	r5,r2
+ 	ld	r3,_gi
+ 	mult	rr2,_stkseg+~L2+6(fp)
+ 	ld	r7,r3
+ 	exts	rr6
+ 	fldil	f0,rr6
+ 	fldd	f1,@rr4
+ 	fadd	f1,f0
+ 	fldd	@rr4,f1
+ 	ld	r2,_stkseg+~L2+6(fp)
+ 	sub	r2,r13
+ 	add	r2,r2
+ 	ldl	rr4,|_stkseg+~L1|(fp)
+ 	add	r5,r2
+ 	ld	r3,r13
+ 	mult	rr2,#7
+ 	ld	r7,@rr4
+ 	mult	rr6,r3
+ 	ld	@rr4,r7
+ 	ld	r2,|_stkseg+~L1+38|(fp)
+ 	add	r2,r2
+ 	ldl	rr4,|_stkseg+~L1+32|(fp)
+ 	inc	r5,#10
+ 	ld	r3,rr4(r2)
+ 	add	r3,r3
+ 	ldl	rr4,#_stkseg+~L1+62
+ 	add	r5,fp
+ 	add	r5,r3
+ 	dec	@rr4,#1
+ 	ld	r2,@rr4
+ 	and	r2,|_stkseg+~L1+122|(fp)
+ 	ld	|_stkseg+~L1+122|(fp),r2
+ 	ld	r2,r13
+ 	neg	r2
+ 	add	r2,r2
+ 	ldl	rr4,#_ga
+ 	add	r5,r2
+ 	ld	r3,_gi
+ 	mult	rr2,_stkseg+~L2+6(fp)
+ 	add	r3,@rr4
+ 	ld	@rr4,r3
+ 	dec	r13,#1
+ L52:
+ 	cp	r13,_stkseg+~L2+6(fp)
+ 	jpr	le,L20001
+ 	ldl	rr2,#-65536
+ 	ldm	r12,_stkseg+164(fp),#2
+ 	fldd	f7,_stkseg+168(fp)
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 176
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+ .even
+ L57:
+ .word	%3
+ .even
+ L60:
+ 
+ .word	%3ff8
+ .word	%0
+ .word	%0
+ .word	%0
+ /*~~t1:*/
+ .psec
+ .code
+ _t1::
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+122(fp),r8,#3
+ 	fldd	_stkseg+134(fp),f7
+ 	ldm	|_stkseg+~L1+2|(fp),r4,#4
+ 	ld	r6,_stkseg+~L2+10(fp)
+ 	ld	r1,r3
+ 	ld	r2,|_stkseg+~L1+4|(fp)
+ 	ldb	rl3,_gs+1(r2)
+ 	testb	rl3
+ 	jpr	eq,L10006
+ 	ldl	rr4,#256
+ 	jpr	L10007
+ L10006:
+ 	ldl	rr4,#_stkseg+~L1+82
+ 	add	r5,fp
+ 	ld	r2,rr4(#6)
+ 	sra	r2,#5
+ 	and	r2,#7
+ 	ld	r5,r2
+ 	exts	rr4
+ L10007:
+ 	cpl	rr4,#0
+ 	jpr	le,L62
+ 	fldd	f0,L60
+ 	fcpz	f0
+ L62:
+ 	sub	r2,r2
+ 	ldm	r8,_stkseg+122(fp),#3
+ 	fldd	f7,_stkseg+134(fp)
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 142
+ 	}	/* _t1 */
+ 
+ .psec data
+ .data
+ 
+file 644 01.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .comm	4,	_rv4230;
+ .psec modul_b
+ .bss
+ L48:
+ .=.+2
+ .data
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	sub	fp,#~L2
+ 	ld	_stkseg+208(fp),r13
+ 	fldd	|_stkseg+~L1+-1275|(fp),f3
+ 	ldm	|_stkseg+~L1+0|(fp),r2,#6
+ 	ld	r13,_stkseg+~L1+-1275(fp)
+ 	ldl	rr0,#_gsa
+ 	ldl	|_stkseg|(fp),rr0
+ 	ldl	rr0,_stkseg+~L1+32(fp)
+ 	add	r1,#131080
+ 	ldl	|_stkseg+4|(fp),rr0
+ 	ld	r6,r13
+ 	inc	r6,#1
+ 	sla	r6,#2
+ 	ldl	rr0,#_gla
+ 	add	r1,r6
+ 	ldl	|_stkseg+8|(fp),rr0
+ 	ldl	rr4,rr0
+ 	ldl	rr0,@rr4
+ 	subl	rr0,#1
+ 	ldl	|_stkseg+12|(fp),rr0
+ 	ldl	@rr4,rr0
+ 	ldl	rr0,_stkseg+~L1+20(fp)
+ 	ld	r4,|_stkseg+14|(fp)
+ 	neg	r4
+ 	sdal	rr0,r4
+ 	ldl	_stkseg+~L1+20(fp),rr0
+ 	ldl	rr4,|_stkseg+4|(fp)
+ 	ld	r1,@rr4
+ 	mult	rr0,#30
+ 	inc	r1,#2
+ 	ldl	rr6,|_stkseg|(fp)
+ 	ldl	rr4,rr6(r1)
+ 	ldl	rr6,rr4
+ 	extsl	rq4
+ 	divl	rq4,_stkseg+~L1+20(fp)
+ 	ldl	rr6,|_stkseg+4|(fp)
+ 	ld	r1,@rr6
+ 	mult	rr0,#30
+ 	inc	r1,#2
+ 	ldl	rr6,|_stkseg|(fp)
+ 	add	r7,r1
+ 	ldl	@rr6,rr4
+ 	ldk	r13,#0
+ 	jpr	L52
+ L20001:
+ 	ld	r2,r13
+ 	add	r2,_stkseg+~L2+6(fp)
+ 	sla	r2,#3
+ 	ldl	rr4,#_gda
+ 	add	r5,r2
+ 	ldl	|_stkseg+16|(fp),rr4
+ 	ld	r3,_gi
+ 	mult	rr2,_stkseg+~L2+6(fp)
+ 	ld	|_stkseg+20|(fp),r3
+ 	ldl	rr2,rr4
+ 	fldd	f3,@rr2
+ 	ld	r5,|_stkseg+20|(fp)
+ 	exts	rr4
+ 	fldil	f0,rr4
+ 	fadd	f3,f0
+ 	ldl	rr2,|_stkseg+16|(fp)
+ 	fldd	@rr2,f3
+ 	ld	r4,_stkseg+~L2+6(fp)
+ 	sub	r4,r13
+ 	add	r4,r4
+ 	ldl	rr6,_stkseg+~L1(fp)
+ 	add	r7,r4
+ 	ldl	|_stkseg+22|(fp),rr6
+ 	ldl	rr2,rr6
+ 	ld	r5,r13
+ 	mult	rr4,#7
+ 	ld	r7,@rr2
+ 	mult	rr6,r5
+ 	ld	@rr2,r7
+ 	ldl	rr4,#_stkseg+~L1+122
+ 	add	r5,fp
+ 	ldl	|_stkseg+26|(fp),rr4
+ 	ldl	rr4,#_stkseg+~L1+62
+ 	add	r5,fp
+ 	ldl	|_stkseg+30|(fp),rr4
+ 	ldl	rr4,_stkseg+~L1+32(fp)
+ 	inc	r5,#10
+ 	ld	r6,_stkseg+~L1+38(fp)
+ 	add	r6,r6
+ 	add	r5,r6
+ 	ldl	|_stkseg+34|(fp),rr4
+ 	ldl	rr2,rr4
+ 	ld	r4,@rr2
+ 	add	r4,r4
+ 	ldl	rr2,|_stkseg+30|(fp)
+ 	ld	r5,rr2(r4)
+ 	dec	r5,#1
+ 	ld	|_stkseg+38|(fp),r5
+ 	ldl	rr2,|_stkseg+34|(fp)
+ 	ld	r4,@rr2
+ 	add	r4,r4
+ 	ldl	rr2,|_stkseg+30|(fp)
+ 	add	r3,r4
+ 	ld	@rr2,r5
+ 	ldl	rr2,|_stkseg+26|(fp)
+ 	ld	r4,@rr2
+ 	and	r4,|_stkseg+38|(fp)
+ 	ld	@rr2,r4
+ 	ld	r4,r13
+ 	neg	r4
+ 	add	r4,r4
+ 	ldl	rr6,#_ga
+ 	add	r7,r4
+ 	ldl	|_stkseg+40|(fp),rr6
+ 	ldl	rr2,rr6
+ 	ld	r4,@rr2
+ 	add	r4,|_stkseg+20|(fp)
+ 	ld	@rr2,r4
+ 	dec	r13,#1
+ L52:
+ 	cp	r13,_stkseg+~L2+6(fp)
+ 	jpr	le,L20001
+ 	ldl	rr2,#-65536
+ 	ld	r13,_stkseg+208(fp)
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 44
+ 	~L2 := 210
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+ .even
+ L57:
+ .word	%3
+ .even
+ L60:
+ 
+ .word	%3ff8
+ .word	%0
+ .word	%0
+ .word	%0
+ /*~~t1:*/
+ .psec
+ .code
+ _t1::
+ {
+ 	sub	fp,#~L2
+ 	ldm	|_stkseg+~L1+2|(fp),r3,#5
+ 	ld	r2,|_stkseg+~L1+4|(fp)
+ 	ldb	rl3,_gs+1(r2)
+ 	testb	rl3
+ 	jpr	eq,L25000
+ 	ldl	rr4,#256
+ 	ldl	|_stkseg|(fp),rr4
+ 	jpr	L25001
+ L25000:
+ 	ldl	rr2,#_stkseg+~L1+82
+ 	add	r3,fp
+ 	ld	r4,rr2(#6)
+ 	sra	r4,#5
+ 	and	r4,#7
+ 	ld	r3,r4
+ 	exts	rr2
+ 	ldl	|_stkseg|(fp),rr2
+ L25001:
+ 	ldl	rr2,|_stkseg|(fp)
+ 	cpl	rr2,#0
+ 	ldk	r4,#0
+ 	tcc	le,r4
+ 	ld	|_stkseg+4|(fp),r4
+ 	test	r4
+ 	jpr	ne,L25002
+ 	ld	|_stkseg+6|(fp),#1
+ 	clr	|_stkseg+6|(fp)
+ 	ld	r2,|_stkseg+6|(fp)
+ 	ld	|_stkseg+4|(fp),r2
+ L25002:
+ 	cp	|_stkseg+4|(fp),#0
+ 	sub	r2,r2
+ 	add	fp,#~L2
+ 	ret
+ 	~L1 := 8
+ 	~L2 := 130
+ 	}	/* _t1 */
+ 
+ .psec data
+ .data
+ 
+file 644 z31515_1236.c as given
+== z31515_1895_c
+step 0 /bin/sh: exit=0
+step 1 /bin/sh: exit=0
+host 2: exit=0
+step 3 /bin/sh: exit=0
+step 4 spopt: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /bin/sh: exit=0
+host 8: exit=0
+step 9 /bin/sh: exit=0
+step 10 spopt: exit=0
+host 11: exit=0
+host 12: exit=0
+host 13: exit=0
+file 644 00.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .even
+ _v9166::
+ .word	%1
+ .long	%2
+ .byte	%63
+ .byte	24576
+ .word	12800
+ .word	%1
+ .word	%2
+ .=.+4
+ .word	%3ff8
+ .word	%0
+ .word	%0
+ .word	%0
+ .addr	_gss
+ .even
+ .even
+ _v8228v::
+ .word	%5
+ .even
+ .psec modul_b
+ .bss
+ L49:
+ .=.+2
+ .data
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+188(fp),r8,#6
+ 	fldd	_stkseg+200(fp),f7
+ 	fldd	|_stkseg+~L1+16|(fp),f3
+ 	fldd	|_stkseg+~L1+8|(fp),f2
+ 	ldm	|_stkseg+~L1+0|(fp),r4,#4
+ 	ld	r2,_su
+ 	ld	_gu,r2
+ 	ld	r9,_gi
+ 	jpr	L53
+ L20001:
+ 	ld	r3,r9
+ 	mult	rr2,_stkseg+~L1(fp)
+ 	add	r3,r3
+ 	ldl	rr4,_stkseg+~L1+24(fp)
+ 	add	r5,r3
+ 	ld	r2,r9
+ 	sla	r2,#2
+ 	inc	r2,#1
+ 	add	r2,r2
+ 	ldl	rr6,_stkseg+~L1+28(fp)
+ 	inc	r7,#10
+ 	ld	r3,rr6(r2)
+ 	cp	r3,@rr4
+ 	jpr	eq,L54
+ 	dec	_stkseg+~L1+26(fp),#2
+ 	ldl	rr2,_stkseg+~L1+24(fp)
+ 	ld	r4,@rr2
+ 	and	r4,#127
+ 	ld	r7,L49
+ 	exts	rr6
+ 	div	rr6,r4
+ 	ld	L49,r6
+ L54:
+ 	ld	r2,r9
+ 	add	r2,r9
+ 	ld	r5,r2
+ 	mult	rr4,#30
+ 	ldl	rr2,#_gsa+2
+ 	add	r3,r5
+ 	ld	r5,r9
+ 	mult	rr4,#3
+ 	ld	r7,r5
+ 	exts	rr6
+ 	ldl	rr4,@rr2
+ 	subl	rr4,rr6
+ 	ldl	@rr2,rr4
+ 	ldl	rr2,_stkseg+~L1+32(fp)
+ 	ldl	_stkseg+~L1+142(fp),rr2
+ 	ldl	rr4,#_stkseg+~L1+104
+ 	add	r5,fp
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr2,@rr4,r6
+ 	sub	r5,#30
+ 	ldl	rr2,_stkseg+~L1+4(fp)
+ 	ldl	|_stkseg+30|(fp),rr2
+ 	ldl	rr4,#2
+ 	ldl	|_stkseg+34|(fp),rr4
+ 	ldl	_stkseg+~L1+146(fp),rr8
+ 	ldl	rr8,_stkseg+~L1+142(fp)
+ 	call	@rr8
+ 	ldl	rr8,_stkseg+~L1+146(fp)
+ 	add	r2,r2
+ 	ldl	rr4,_stkseg+~L1+24(fp)
+ 	add	r5,r2
+ 	ld	r3,@rr4
+ 	exts	rr2
+ 	div	rr2,r12
+ 	ld	@rr4,r3
+ 	ld	r2,r9
+ 	sla	r2,#2
+ 	ldl	rr4,#_sta+2
+ 	add	r5,r2
+ 	ld	r3,r9
+ 	mult	rr2,#30
+ 	ldl	rr6,_stkseg+~L1+28(fp)
+ 	ld	r2,rr6(r3)
+ 	cp	r2,@rr4
+ 	jpr	eq,L10002
+ 	inc	r9,#1
+ L53:
+ 	cp	r9,_stkseg+~L1+2(fp)
+ 	jpr	uge,L20001
+ L10002:
+ 	ldm	r8,_stkseg+188(fp),#6
+ 	fldd	f7,_stkseg+200(fp)
+ 	add	fp,#~L2
+ 	ret
+ 	~L1 := 38
+ 	~L2 := 208
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+ .even
+ L60:
+ .word	%3
+ .even
+ .psec
+ .code
+ _t1:
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+160(fp),r8,#5
+ 	clr	|_stkseg+~L1+34|(fp)
+ 	jpr	L63
+ L20003:
+ 	ldb	rl3,|_stkseg+~L1+35|(fp)
+ 	extsb	r3
+ 	add	r3,r3
+ 	ldl	rr4,#_ga
+ 	add	r5,r3
+ 	ld	r7,|_stkseg+~L1+34|(fp)
+ 	mult	rr6,#12
+ 	ld	r3,@rr4
+ 	sub	r3,r7
+ 	ld	@rr4,r3
+ 	ld	r2,|_stkseg+~L1+34|(fp)
+ 	dec	r2,#1
+ 	add	r2,r2
+ 	ldl	rr4,|_stkseg+~L1|(fp)
+ 	add	r5,r2
+ 	ld	r3,_gi
+ 	mult	rr2,|_stkseg+~L1+10|(fp)
+ 	ld	r2,@rr4
+ 	sub	r2,r3
+ 	ld	@rr4,r2
+ 	ld	r2,|_stkseg+~L1+34|(fp)
+ 	add	r2,r2
+ 	add	r2,r2
+ 	ldl	rr4,#_stkseg+~L1+60
+ 	add	r5,fp
+ 	add	r5,r2
+ 	ld	r3,|_stkseg+~L1+34|(fp)
+ 	mult	rr2,#3
+ 	ld	r7,@rr4
+ 	mult	rr6,r3
+ 	ld	@rr4,r7
+ 	dec	|_stkseg+~L1+34|(fp),#3
+ L63:
+ 	ld	r2,|_stkseg+~L1+34|(fp)
+ 	cp	r2,|_stkseg+~L1+10|(fp)
+ 	jpr	gt,L20003
+ 	dec	|_stkseg+~L1+2|(fp),#2
+ 	ldl	rr2,|_stkseg+~L1|(fp)
+ 	ld	@rr2,#4
+ 	ld	r3,_sa+6
+ 	mult	rr2,r3
+ 	neg	r3
+ 	ld	r2,r3
+ 	ldm	r8,_stkseg+160(fp),#5
+ 	add	fp,#~L2
+ 	ret
+ 	~L1 := 0
+ 	~L2 := 172
+ 	}	/* _t1 */
+ 
+ .psec data
+ .data
+ 
+file 644 01.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .even
+ _v9166::
+ .word	%1
+ .long	%2
+ .byte	%63
+ .byte	24576
+ .word	12800
+ .word	%1
+ .word	%2
+ .=.+4
+ .word	%3ff8
+ .word	%0
+ .word	%0
+ .word	%0
+ .addr	_gss
+ .even
+ .even
+ _v8228v::
+ .word	%5
+ .even
+ .psec modul_b
+ .bss
+ L49:
+ .=.+2
+ .data
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+208(fp),r10,#4
+ 	fldd	|_stkseg+~L1+16|(fp),f3
+ 	fldd	|_stkseg+~L1+8|(fp),f2
+ 	ldm	|_stkseg+~L1+0|(fp),r4,#4
+ 	ld	r13,_stkseg+~L1+-1275(fp)
+ 	ldl	rr10,_stkseg+~L1+24(fp)
+ 	ld	r12,_stkseg+~L1+6(fp)
+ 	ld	r2,_su
+ 	ld	_gu,r2
+ 	ld	r3,_gi
+ 	ld	_stkseg+~L1+-1275(fp),r3
+ 	jpr	L53
+ L20001:
+ 	ld	r3,r13
+ 	mult	rr2,_stkseg+~L1(fp)
+ 	add	r3,r3
+ 	ldl	rr4,rr10
+ 	add	r5,r3
+ 	ld	r2,r13
+ 	sla	r2,#2
+ 	inc	r2,#1
+ 	add	r2,r2
+ 	ldl	rr6,_stkseg+~L1+28(fp)
+ 	inc	r7,#10
+ 	ld	r3,rr6(r2)
+ 	cp	r3,@rr4
+ 	jpr	eq,L54
+ 	dec	r11,#2
+ 	ld	r2,@rr10
+ 	and	r2,#127
+ 	ld	r5,r12
+ 	exts	rr4
+ 	div	rr4,r2
+ 	ld	r12,r4
+ L54:
+ 	ld	r2,r13
+ 	add	r2,r13
+ 	ld	r5,r2
+ 	mult	rr4,#30
+ 	ldl	rr2,#_gsa+2
+ 	add	r3,r5
+ 	ldl	|_stkseg+38|(fp),rr2
+ 	ld	r5,r13
+ 	mult	rr4,#3
+ 	ld	r7,r5
+ 	exts	rr6
+ 	ldl	rr4,@rr2
+ 	subl	rr4,rr6
+ 	ldl	@rr2,rr4
+ 	ldl	rr4,#_stkseg+~L1+104
+ 	add	r5,fp
+ 	ldl	|_stkseg+42|(fp),rr4
+ 	ldl	rr4,_stkseg+~L1+32(fp)
+ 	ldl	_stkseg+~L1+142(fp),rr4
+ 	ldl	rr2,|_stkseg+42|(fp)
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr4,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr4,@rr2,r6
+ 	sub	r3,#30
+ 	ldl	rr2,_stkseg+~L1+4(fp)
+ 	ldl	|_stkseg+30|(fp),rr2
+ 	ldl	rr4,#2
+ 	ldl	|_stkseg+34|(fp),rr4
+ 	ldl	_stkseg+~L1+146(fp),rr8
+ 	ldl	rr8,_stkseg+~L1+142(fp)
+ 	call	@rr8
+ 	ldl	rr8,_stkseg+~L1+146(fp)
+ 	add	r2,r2
+ 	ldl	rr4,rr10
+ 	add	r5,r2
+ 	ldl	_stkseg+~L1+150(fp),rr4
+ 	ldl	rr2,_stkseg+~L1+32(fp)
+ 	ldl	_stkseg+~L1+154(fp),rr2
+ 	ldl	rr0,|_stkseg+42|(fp)
+ 	ldl	rr2,rr0
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr4,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr4,@rr2,r6
+ 	sub	r3,#30
+ 	ldl	rr2,_stkseg+~L1+4(fp)
+ 	ldl	|_stkseg+30|(fp),rr2
+ 	ldl	rr4,#2
+ 	ldl	|_stkseg+34|(fp),rr4
+ 	ldl	_stkseg+~L1+158(fp),rr8
+ 	ldl	rr8,_stkseg+~L1+154(fp)
+ 	call	@rr8
+ 	ldl	rr8,_stkseg+~L1+158(fp)
+ 	add	r2,r2
+ 	ld	r3,rr10(r2)
+ 	ld	r5,r3
+ 	exts	rr4
+ 	div	rr4,L-10201
+ 	ldl	rr2,_stkseg+~L1+150(fp)
+ 	ld	@rr2,r5
+ 	ld	r4,r13
+ 	sla	r4,#2
+ 	ldl	rr6,#_sta+2
+ 	add	r7,r4
+ 	ld	r5,r13
+ 	mult	rr4,#30
+ 	ldl	rr0,_stkseg+~L1+28(fp)
+ 	add	r1,r5
+ 	ldl	rr4,rr0
+ 	ld	r0,@rr4
+ 	cp	r0,@rr6
+ 	jpr	eq,L48
+ 	inc	r13,#1
+ L53:
+ 	cp	r13,_stkseg+~L1+2(fp)
+ 	jpr	ge,L20001
+ L48:
+ 	ld	L49,r12
+ 	ldm	r10,_stkseg+208(fp),#4
+ 	add	fp,#~L2
+ 	ret
+ 	~L1 := 46
+ 	~L2 := 216
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+ .even
+ L60:
+ .word	%3
+ .even
+ .psec
+ .code
+ _t1:
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+176(fp),r12,#2
+ 	ldk	r13,#0
+ 	jpr	L63
+ L20003:
+ 	ld	r2,r13
+ 	extsb	r2
+ 	add	r2,r2
+ 	ldl	rr4,#_ga
+ 	add	r5,r2
+ 	ldl	|_stkseg|(fp),rr4
+ 	ldl	rr2,rr4
+ 	ld	r5,r13
+ 	mult	rr4,#12
+ 	ld	r4,@rr2
+ 	sub	r4,r5
+ 	ld	@rr2,r4
+ 	ld	r4,r13
+ 	dec	r4,#1
+ 	add	r4,r4
+ 	ldl	rr6,|_stkseg+~L1|(fp)
+ 	add	r7,r4
+ 	ldl	|_stkseg+4|(fp),rr6
+ 	ldl	rr2,rr6
+ 	ld	r5,_gi
+ 	mult	rr4,|_stkseg+~L1+10|(fp)
+ 	ld	r4,@rr2
+ 	sub	r4,r5
+ 	ld	@rr2,r4
+ 	ldl	rr4,#_stkseg+~L1+60
+ 	add	r5,fp
+ 	ld	r6,r13
+ 	add	r6,r13
+ 	add	r6,r6
+ 	add	r5,r6
+ 	ldl	|_stkseg+8|(fp),rr4
+ 	ldl	rr2,rr4
+ 	ld	r5,r13
+ 	mult	rr4,#3
+ 	ld	r7,@rr2
+ 	mult	rr6,r5
+ 	ld	@rr2,r7
+ 	dec	r13,#3
+ L63:
+ 	cp	r13,|_stkseg+~L1+10|(fp)
+ 	jpr	gt,L20003
+ 	ldl	rr12,_stkseg+~L1+0(fp)
+ 	push	@rr12,#4
+ 	ldl	rr2,#_sa+6
+ 	ldl	|_stkseg+12|(fp),rr2
+ 	ldl	rr4,rr2
+ 	ld	r7,@rr2
+ 	mult	rr6,@rr4
+ 	neg	r7
+ 	ld	r2,r7
+ 	ldm	r12,_stkseg+176(fp),#2
+ 	add	fp,#~L2
+ 	ret
+ 	~L1 := 16
+ 	~L2 := 180
+ 	}	/* _t1 */
+ 
+ .psec data
+ .data
+ 
+file 644 z31515_1895.c as given
+== z31515_2011_c
+step 0 /bin/sh: exit=0
+step 1 /bin/sh: exit=0
+ -- stderr
+ "z31515_2011.c":22: warning: statement not reached
+host 2: exit=0
+step 3 /bin/sh: exit=0
+step 4 spopt: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /bin/sh: exit=0
+host 8: exit=0
+step 9 /bin/sh: exit=0
+step 10 spopt: exit=0
+host 11: exit=0
+host 12: exit=0
+host 13: exit=0
+file 644 00.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .even
+ L47:
+ .word	%3
+ .even
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+142(fp),r8,#6
+ 	ldm	|_stkseg+~L1+6|(fp),r5,#3
+ 	ldl	rr8,_stkseg+~L2+22(fp)
+ 	ld	r11,_stkseg+~L2+4(fp)
+ 	ldl	rr12,rr2
+ 	ld	r4,_guu
+ 	add	r4,r4
+ 	ldl	rr2,_stkseg+~L2+10(fp)
+ 	ld	r0,rr2(r4)
+ 	ld	r3,r0
+ 	exts	rr2
+ 	fldil	f0,rr2
+ 	jpr	L10002
+ 	ldir	@rr4,@rr6,r2
+ 	sub	r7,#6
+ 	ldl	rr2,|_stkseg+~L1+26|(fp)
+ 	ldl	rr4,rr2(#-68)
+ 	fldil	f0,rr4
+ 	ldl	rr4,#_stkseg+~L1+80
+ 	add	r5,fp
+ 	add	r5,#1024
+ 	fldd	@rr4,f0
+ 	fld dbl,	f0,f0
+ 	fcpxs	f0,_gf
+ 	fldctlb	cmpflg
+ L10002:
+ 	ldm	r8,_stkseg+142(fp),#6
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 154
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+ .psec modul_b
+ .bss
+ L54:
+ .=.+2
+ .data
+ L60:
+ 
+ .word	%0
+ .word	%0
+ .word	%0
+ .word	%0
+ .psec modul_b
+ .bss
+ L61:
+ .=.+4
+ .data
+ L62:
+ 
+ .word	%3ff0
+ .word	%0
+ .word	%0
+ .word	%0
+ /*~~t1:*/
+ .psec
+ .code
+ _t1::
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+186(fp),r8,#6
+ 	ldl	|_stkseg+~L1+8|(fp),rr6
+ 	ld	r12,_stkseg+~L2+28(fp)
+ 	ldl	rr8,_stkseg+~L2+4(fp)
+ 	ldl	rr10,rr2
+ 	ld	r13,r5
+ 	ld	r2,_gss+8
+ 	sra	r2,#7
+ 	and	r2,#511
+ 	subb	rh2,rh2
+ 	cp	r2,#7
+ 	jpr	ult,L55
+ 	subl	rr2,rr2
+ 	ldb	rl3,_stkseg+~L1+27(fp)
+ 	ldl	rr4,_gl
+ 	addl	rr4,rr4
+ 	ldl	_gl,rr4
+ 	addl	rr2,rr4
+ 	jpr	ne,L57
+ L58:
+ 	ldl	rr2,#_stkseg+~L1+98
+ 	add	r3,fp
+ 	lda	rr6,|_stkseg|(fp)
+ 	and	r6,#%7f00
+ 	ldk	r4,#15
+ 	ldir	@rr6,@rr2,r4
+ 	sub	r3,#30
+ 	ldl	rr2,#_stkseg+~L1+98
+ 	add	r3,fp
+ 	ldl	|_stkseg+30|(fp),rr2
+ 	ldl	rr4,#_gb
+ 	lda	rr6,|_stkseg+34|(fp)
+ 	and	r6,#%7f00
+ 	ldk	r2,#3
+ 	ldir	@rr6,@rr4,r2
+ 	sub	r5,#6
+ 	ldl	rr6,#_stkseg+~L1+98
+ 	add	r7,fp
+ 	callr	_fd
+ 	fld dbl,	f0,f0
+ 	fcpxd	f0,L60
+ 	fldctlb	cmpflg
+ 	jpr	flt,L10005
+ 	ld	_stkseg+~L1+136(fp),#32
+ 	ldl	rr2,#_gs
+ 	ldl	_stkseg+~L1+138(fp),rr2
+ 	ldl	rr2,L61
+ 	ldl	_stkseg+~L1+142(fp),rr2
+ 	ldl	rr4,_stkseg+~L1+138(fp)
+ 	ldb	rl6,_stkseg+~L1+137(fp)
+ 	ldb	@rr4,rl6
+ 	inc	_stkseg+~L1+140(fp),#1
+ 	fldd	f0,_stkseg+~L2+8(fp)
+ 	faddd	f0,L62
+ 	fldd	_stkseg+~L2+8(fp),f0
+ 	test	_gu
+ 	jpr	ne,L10006
+ 	ldl	rr6,_stkseg+~L1+100(fp)
+ 	cpl	rr6,#2
+ 	ldk	r0,#0
+ 	tcc	le,r0
+ 	jpr	L10008
+ L10006:
+ 	ldl	rr0,_stkseg+~L1+8(fp)
+ 	ldl	rr2,rr0
+ 	ld	r0,@rr2
+ L10008:
+ 	ld	L54,r0
+ 	jpr	L58
+ L55:
+ 	ld	r2,_su
+ 	add	r2,r2
+ 	ld	r5,_stkseg+~L1+10(fp)
+ 	add	r5,r2
+ 	ld	_stkseg+~L1+10(fp),r5
+ 	ldl	rr2,#_stkseg+~L1+108
+ 	add	r3,fp
+ 	ld	r4,rr2(#4)
+ 	add	r4,r4
+ 	ld	r3,r5
+ 	add	r3,r4
+ 	ld	_stkseg+~L1+10(fp),r3
+ 	ldb	_stkseg+~L1+104(fp),#3
+ 	ldb	rl2,#3
+ 	jpr	L57
+ L20001:
+ 	ld	r4,_stkseg+~L1+12(fp)
+ 	add	r4,r4
+ 	ldl	rr6,#_stkseg+~L1+38
+ 	add	r7,fp
+ 	add	r7,r4
+ 	ld	@rr6,#-98
+ 	ldl	rr4,_gl
+ 	addl	rr4,_stkseg+~L1+16(fp)
+ 	fldil	f0,rr4
+ 	ld	r4,_stkseg+~L1+12(fp)
+ 	sla	r4,#3
+ 	ldl	rr6,#_gda
+ 	add	r7,r4
+ 	fldd	f1,@rr6
+ 	fadd	f1,f0
+ 	fldd	@rr6,f1
+ 	ld	r4,r13
+ 	sub	r4,_stkseg+~L1+12(fp)
+ 	add	r4,r4
+ 	ldl	rr2,_stkseg+~L1+8(fp)
+ 	add	r3,r4
+ 	ld	r5,_gi
+ 	mult	rr4,r13
+ 	ld	@rr2,r5
+ 	ldl	rr2,_gl
+ 	addl	rr2,_stkseg+~L1+16(fp)
+ 	ld	r5,_stkseg+~L1+12(fp)
+ 	mult	rr4,#30
+ 	ldl	rr6,#_gsa
+ 	add	r7,r5
+ 	add	r3,@rr6
+ 	ld	@rr6,r3
+ 	inc	_stkseg+~L1+10(fp),#2
+ 	ldl	rr2,_stkseg+~L1+8(fp)
+ 	cpl	rr2,#_sa+20
+ 	jpr	ult,L20001
+ 	ldl	rr6,#_gs
+ 	ldl	rr4,rr6
+ 	callr	_f0
+ 	ld	r12,r2
+ L57:
+ 	inc	r12,#1
+ 	ldl	rr4,#_stkseg+~L1+98
+ 	add	r5,fp
+ 	ldl	rr6,rr8
+ 	callr	_f0
+ 	ld	r12,r2
+ 	ld	r2,_stkseg+~L1+14(fp)
+ 	inc	r2,#2
+ 	ldl	rr4,#_stkseg+~L1+64
+ 	add	r5,fp
+ 	ldb	rl3,rr4(r2)
+ 	cpb	rl3,#0
+ 	ldk	r2,#0
+ 	tcc	gt,r2
+ 	and	r2,_stkseg+~L1+24(fp)
+ 	cp	r2,#31
+ 	subb	rl2,rl2
+ L10005:
+ 	ldm	r8,_stkseg+186(fp),#6
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 40
+ 	~L2 := 198
+ 	}	/* _t1 */
+ 
+ .psec data
+ .data
+ 
+file 644 01.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .even
+ L47:
+ .word	%3
+ .even
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	sub	fp,#~L2
+ 	ldm	|_stkseg+~L1+6|(fp),r2,#6
+ 	ld	r4,_guu
+ 	add	r4,r4
+ 	ldl	rr0,_stkseg+~L2+10(fp)
+ 	add	r1,r4
+ 	ldl	rr6,rr0
+ 	ld	r4,@rr6
+ 	ld	r7,r4
+ 	exts	rr6
+ 	fldil	f0,rr6
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 142
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+ .psec modul_b
+ .bss
+ L54:
+ .=.+2
+ .data
+ L60:
+ 
+ .word	%0
+ .word	%0
+ .word	%0
+ .word	%0
+ .psec modul_b
+ .bss
+ L61:
+ .=.+4
+ .data
+ L62:
+ 
+ .word	%3ff0
+ .word	%0
+ .word	%0
+ .word	%0
+ /*~~t1:*/
+ .psec
+ .code
+ _t1::
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+204(fp),r8,#6
+ 	ldm	|_stkseg+~L1+8|(fp),r2,#6
+ 	ld	r4,_gss+8
+ 	sra	r4,#7
+ 	and	r4,#511
+ 	subb	rh4,rh4
+ 	cp	r4,#7
+ 	jpr	ult,L55
+ 	ldl	rr0,_gl
+ 	addl	rr0,rr0
+ 	ldl	_gl,rr0
+ 	subl	rr0,rr0
+ 	ldb	rl1,_stkseg+~L1+27(fp)
+ 	addl	rr0,_gl
+ 	jpr	ne,L57
+ L58:
+ 	ldl	rr2,#_stkseg+~L1+98
+ 	add	r3,fp
+ 	ldl	|_stkseg+40|(fp),rr2
+ 	ldl	rr4,rr2
+ 	lda	rr6,|_stkseg|(fp)
+ 	and	r6,#%7f00
+ 	ldk	r2,#15
+ 	ldir	@rr6,@rr4,r2
+ 	sub	r5,#30
+ 	ldl	rr2,|_stkseg+40|(fp)
+ 	ldl	|_stkseg+30|(fp),rr2
+ 	ldl	rr6,#_gb
+ 	lda	rr2,|_stkseg+34|(fp)
+ 	and	r2,#%7f00
+ 	ldk	r4,#3
+ 	ldir	@rr2,@rr6,r4
+ 	sub	r7,#6
+ 	ldl	rr6,|_stkseg+40|(fp)
+ 	callr	_fd
+ 	fld dbl,	f0,f0
+ 	fcpxd	f0,L60
+ 	fldctlb	cmpflg
+ 	jpr	flt,L10005
+ 	ld	r13,#32
+ 	ldl	rr10,#_gs
+ 	ldl	rr8,L61
+ 	ld	r2,r13
+ 	ldb	@rr10,rl2
+ 	inc	r11,#1
+ 	fldd	f0,_stkseg+~L2+8(fp)
+ 	faddd	f0,L62
+ 	fldd	_stkseg+~L2+8(fp),f0
+ 	test	_gu
+ 	jpr	ne,L25000
+ 	ldl	rr2,_stkseg+~L1+100(fp)
+ 	cpl	rr2,#2
+ 	ldk	r4,#0
+ 	tcc	le,r4
+ 	jpr	L20000
+ L25000:
+ 	ldl	rr2,_stkseg+~L1+8(fp)
+ 	ld	r4,@rr2
+ L20000:
+ 	ld	|_stkseg+44|(fp),r4
+ 	ld	r13,r4
+ 	jpr	L58
+ L55:
+ 	ldl	rr12,_stkseg+~L1+8(fp)
+ 	ld	r2,_su
+ 	add	r2,r2
+ 	add	r2,r13
+ 	ld	r13,r2
+ 	ldl	rr2,#_stkseg+~L1+108
+ 	add	r3,fp
+ 	ld	r4,rr2(#4)
+ 	add	r4,r4
+ 	add	r4,r13
+ 	ld	r13,r4
+ 	ldb	_stkseg+~L1+104(fp),#3
+ 	jpr	L57
+ L66:
+ 	cpl	rr12,#_sa+20
+ 	jpr	uge,L65
+ 	ld	r2,_stkseg+~L1+12(fp)
+ 	add	r2,r2
+ 	ldl	rr4,#_stkseg+~L1+38
+ 	add	r5,fp
+ 	add	r5,r2
+ 	ld	@rr4,#-98
+ 	ld	r2,_stkseg+~L1+12(fp)
+ 	sla	r2,#3
+ 	ldl	rr4,#_gda
+ 	add	r5,r2
+ 	ldl	|_stkseg+46|(fp),rr4
+ 	ldl	rr2,_gl
+ 	addl	rr2,_stkseg+~L1+16(fp)
+ 	fldil	f0,rr2
+ 	ldl	rr2,|_stkseg+46|(fp)
+ 	fldd	f1,@rr2
+ 	fadd	f1,f0
+ 	ldl	rr2,|_stkseg+46|(fp)
+ 	fldd	@rr2,f1
+ 	ld	r4,_stkseg+~L1+-1275(fp)
+ 	sub	r4,_stkseg+~L1+12(fp)
+ 	add	r4,r4
+ 	ldl	rr6,rr12
+ 	add	r7,r4
+ 	ld	r5,_gi
+ 	mult	rr4,_stkseg+~L1+-1275(fp)
+ 	ld	@rr6,r5
+ 	ld	r5,_stkseg+~L1+12(fp)
+ 	mult	rr4,#30
+ 	ldl	rr6,#_gsa
+ 	add	r7,r5
+ 	ldl	|_stkseg+50|(fp),rr6
+ 	ldl	rr4,_gl
+ 	addl	rr4,_stkseg+~L1+16(fp)
+ 	ldl	rr2,rr6
+ 	add	r5,@rr2
+ 	ld	@rr2,r5
+ 	inc	r13,#2
+ 	jpr	L66
+ L65:
+ 	ldl	rr2,#_gs
+ 	ldl	|_stkseg+54|(fp),rr2
+ 	ldl	rr6,rr2
+ 	ldl	rr4,rr2
+ 	callr	_f0
+ 	ld	_stkseg+~L2+-1275(fp),r2
+ L57:
+ 	inc	_stkseg+~L2+-1275(fp),#1
+ 	ldl	rr4,#_stkseg+~L1+98
+ 	add	r5,fp
+ 	ldl	rr6,_stkseg+~L2+-1275(fp)
+ 	callr	_f0
+ 	ld	_stkseg+~L2+-1275(fp),r2
+ 	ld	r2,_stkseg+~L1+14(fp)
+ 	inc	r2,#2
+ 	ldl	rr4,#_stkseg+~L1+64
+ 	add	r5,fp
+ 	ldb	rl3,rr4(r2)
+ 	cpb	rl3,#0
+ 	ldk	r2,#0
+ 	tcc	gt,r2
+ 	and	r2,_stkseg+~L1+24(fp)
+ 	cp	r2,#31
+ 	subb	rl2,rl2
+ L10005:
+ 	ldm	r8,_stkseg+204(fp),#6
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 58
+ 	~L2 := 216
+ 	}	/* _t1 */
+ 
+ .psec data
+ .data
+ 
+file 644 z31515_2011.c as given
+== z31515_2469_c
+step 0 /bin/sh: exit=0
+step 1 /bin/sh: exit=0
+ -- stderr
+ "z31515_2469.c":64: warning: switch expression converted to integer
+host 2: exit=0
+step 3 /bin/sh: exit=0
+step 4 spopt: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /bin/sh: exit=0
+host 8: exit=0
+step 9 /bin/sh: exit=0
+step 10 spopt: exit=0
+host 11: exit=0
+host 12: exit=0
+host 13: exit=0
+file 644 00.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .even
+ _v4267::
+ .word	%1
+ .long	%2
+ .byte	%63
+ .byte	24576
+ .word	12800
+ .word	%1
+ .word	%2
+ .=.+4
+ .word	%3ff8
+ .word	%0
+ .word	%0
+ .word	%0
+ .addr	_gss
+ .even
+ .even
+ _v2015::
+ .word	%20
+ .even
+ _v6577::
+ .byte	%7f
+ .byte	0
+ .even
+ _v6577b::
+ .byte	%1
+ .byte	%2
+ .byte	%3
+ .byte	0
+ .even
+ .even
+ _v6577s::
+ .word	%fffb
+ .even
+ .even
+ _v1907::
+ .long	%11
+ .long	%61
+ .long	%ff
+ .long	%20
+ .even
+ .even
+ L53:
+ .word	%3
+ .even
+ L66:
+ 
+ .word	%0
+ .word	%0
+ .word	%0
+ .word	%0
+ .even
+ L94:
+ .word	3
+ .word	11
+ .word	13
+ .word	15
+ .word	17
+ .word	21
+ .word	23
+ .word	29
+ .word	31
+ .word	39
+ .even
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	.psec	data
+ 	.data
+ 	.even
+ L95:
+ 	.addr	L64
+ 	.addr	L62
+ 	.addr	L82
+ 	.addr	L80
+ 	.addr	L85
+ 	.addr	L85
+ 	.addr	L72
+ 	.addr	L86
+ 	.addr	L71
+ 	.addr	L87
+ 	.psec
+ 	.code
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+508(fp),r8,#6
+ 	fldd	_stkseg+520(fp),f6
+ 	fldd	_stkseg+528(fp),f7
+ 	ldl	|_stkseg+~L1+2|(fp),rr6
+ 	ld	r13,r5
+ 	ldb	rl2,_gc
+ 	extsb	r2
+ 	sla	r2,#31
+ 	cp	r2,_su
+ 	jpr	ne,L54
+ 	ldl	rr2,_stkseg+~L1+2(fp)
+ 	ldl	_stkseg+~L1+434(fp),rr2
+ 	ldl	rr6,#_gb
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r4,#3
+ 	ldir	@rr2,@rr6,r4
+ 	sub	r7,#6
+ 	ldl	rr2,#_stkseg+~L1+396
+ 	add	r3,fp
+ 	lda	rr6,|_stkseg+6|(fp)
+ 	and	r6,#%7f00
+ 	ldk	r4,#15
+ 	ldir	@rr6,@rr2,r4
+ 	sub	r3,#30
+ 	ldl	rr2,#_gs
+ 	ldl	|_stkseg+36|(fp),rr2
+ 	ldl	rr2,#_gs
+ 	ldl	|_stkseg+40|(fp),rr2
+ 	ldl	_stkseg+~L1+438(fp),rr8
+ 	ldl	rr8,_stkseg+~L1+434(fp)
+ 	call	@rr8
+ 	ldl	rr8,_stkseg+~L1+438(fp)
+ 	ld	r3,_stkseg+~L1+426(fp)
+ 	sda	r3,r2
+ 	ld	_stkseg+~L1+426(fp),r3
+ 	jpr	L58
+ L54:
+ 	ldl	rr2,_stkseg+~L1+38(fp)
+ 	ldl	rr4,@rr2
+ 	inc	r5,#4
+ 	cp	r5,#0
+ 	jpr	ge,L56
+ 	decb	_stkseg+~L1+19(fp),#1
+ 	jpr	L58
+ L56:
+ 	ld	r2,r13
+ 	dec	r2,#1
+ 	add	r2,r2
+ 	ld	r3,_sa(r2)
+ 	ldl	rr4,#_stkseg+~L1+426
+ 	add	r5,fp
+ 	add	r5,#128
+ 	ldb	@rr4,rl3
+ L58:
+ 	ld	r2,_stkseg+~L1+32(fp)
+ 	inc	r2,#2
+ 	sla	r2,#2
+ 	ld	r3,_sta+2(r2)
+ 	ld	r2,_stkseg+~L1+30(fp)
+ 	ldl	rr4,#_stkseg+~L1+72
+ 	add	r5,fp
+ 	ldb	rl6,rr4(r2)
+ 	extsb	r6
+ 	and	r3,r6
+ 	or	r3,_stkseg+~L1+428(fp)
+ 	add	r3,r3
+ 	add	r3,r9
+ 	ld	r9,r3
+ 	ld	r2,_stkseg+~L1+30(fp)
+ 	ldl	rr4,#L94
+ 	ld	r6,#10
+ 	cpir	r2,@rr4,r6,eq
+ 	jpr	ne,L82
+ 	sll	r6,#2
+ 	neg	r6
+ 	ldl	rr4,L95+36(r6)
+ 	jp	@rr4
+ L62:
+ 	ldl	rr4,#_stkseg+~L1+406
+ 	add	r5,fp
+ 	inc	r5,#2
+ 	ld	r3,@rr4
+ 	and	r3,_guu
+ 	ld	@rr4,r3
+ L64:
+ 	ldl	rr4,#_stkseg+~L1+396
+ 	add	r5,fp
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr2,@rr4,r6
+ 	sub	r5,#30
+ 	ldl	rr2,#_stkseg+~L1+396
+ 	add	r3,fp
+ 	lda	rr6,|_stkseg+30|(fp)
+ 	and	r6,#%7f00
+ 	ldk	r4,#15
+ 	ldir	@rr6,@rr2,r4
+ 	sub	r3,#30
+ 	ldl	rr2,_stkseg+~L1+34(fp)
+ 	ldl	|_stkseg+60|(fp),rr2
+ 	ldk	r4,#3
+ 	ld	|_stkseg+64|(fp),r4
+ 	callr	_fd
+ 	fld dbl,	f0,f0
+ 	fcpxd	f0,L66
+ 	fldctlb	cmpflg
+ 	jpr	fgt,L82
+ 	dec	r9,#2
+ 	ld	r2,@rr8
+ 	ld	r3,_gss+8
+ 	sra	r3,#7
+ 	and	r3,#511
+ 	sub	r2,r3
+ 	jpr	eq,L82
+ 	inc	r9,#2
+ 	ldl	rr2,#_stkseg+~L1+46
+ 	add	r3,fp
+ 	ld	r4,r13
+ 	add	r4,r13
+ 	add	r3,r4
+ 	ld	r2,r13
+ 	add	r2,r13
+ 	ldl	rr4,#_stkseg+~L1+46
+ 	add	r5,fp
+ 	add	r5,r2
+ 	inc	@rr4,#1
+ 	ldl	rr2,_stkseg+~L1+26(fp)
+ 	ldb	rl4,rr2(#1)
+ 	testb	rl4
+ 	jpr	eq,L67
+ 	ld	r5,_gb+2
+ 	mult	rr4,#10
+ 	ld	_gb+2,r5
+ 	jpr	L68
+ L67:
+ 	cp	r12,_stkseg+~L1+16(fp)
+ 	jpr	ugt,L10004
+ 	ld	r2,rr10(#8)
+ 	sra	r2,#7
+ 	and	r2,#511
+ 	jpr	L10005
+ L10004:
+ 	ld	r2,_guu
+ 	ld	r3,_gi
+ 	sda	r2,r3
+ 	ld	_guu,r2
+ L10005:
+ 	test	r2
+ 	jpr	ne,L69
+ 	dec	_stkseg+~L1+396(fp),#1
+ 	jpr	L68
+ L69:
+ 	ldl	rr2,rr10
+ 	inc	r3,#8
+ 	ld	r4,@rr2
+ 	sra	r4,#7
+ 	and	r4,#511
+ 	and	r4,_stkseg+~L1+16(fp)
+ 	sla	r4,#7
+ 	and	r4,#65408
+ 	ld	r5,@rr2
+ 	and	r5,#-65409
+ 	or	r5,r4
+ 	ld	@rr2,r5
+ L68:
+ 	ld	r2,rr10(#8)
+ 	sra	r2,#7
+ 	and	r2,#511
+ 	ld	r5,r2
+ 	ldk	r4,#0
+ 	div	rr4,#97
+ 	add	r4,r4
+ 	add	r4,r9
+ 	ld	r9,r4
+ 	jpr	L64
+ L71:
+ 	ldl	rr2,#_stkseg+~L1+396
+ 	add	r3,fp
+ 	ld	r4,rr2(#6)
+ 	sra	r4,#5
+ 	and	r4,#7
+ 	ldl	rr2,#_stkseg+~L1+396
+ 	add	r3,fp
+ 	inc	r3,#6
+ 	ld	r4,@rr2
+ 	sra	r4,#5
+ 	and	r4,#7
+ 	dec	r4,#1
+ 	sla	r4,#5
+ 	and	r4,#224
+ 	ld	r5,@rr2
+ 	and	r5,#-225
+ 	or	r5,r4
+ 	ld	@rr2,r5
+ L82:
+ 	ldl	rr2,_stkseg+~L1+34(fp)
+ 	cpl	rr2,_stkseg+~L1+12(fp)
+ 	ldk	r4,#0
+ 	tcc	le,r4
+ 	ld	r7,r4
+ 	exts	rr6
+ 	ldl	rr2,_stkseg+~L1+34(fp)
+ 	and	r2,r6
+ 	and	r3,r7
+ 	ldk	r2,#0
+ 	and	r3,#2
+ 	cpl	rr2,#0
+ 	ldk	r2,#0
+ 	tcc	ne,r2
+ 	ld	r5,r2
+ 	exts	rr4
+ 	ldl	rr2,rr4
+ 	jpr	L10002
+ L72:
+ 	cpb	_stkseg+~L1+19(fp),#10
+ 	jpr	lt,L82
+ 	ld	r2,_stkseg+~L1+400(fp)
+ 	cp	r2,#10
+ 	jpr	eq,L76
+ 	cp	r2,#20
+ 	jpr	eq,L77
+ 	jpr	L79
+ L76:
+ 	inc	_stkseg+~L1+6(fp),#1
+ L74:
+ 	ld	r2,r9
+ 	ldl	rr4,_gp
+ 	sub	r2,r5
+ 	sra	r2,#1
+ 	dec	r9,#2
+ 	or	r2,@rr8
+ 	ld	@rr8,r2
+ 	ldl	rr2,_stkseg+~L1+2(fp)
+ 	ldl	_stkseg+~L1+434(fp),rr2
+ 	ldl	rr4,#_stkseg+~L1+396
+ 	add	r5,fp
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr2,@rr4,r6
+ 	sub	r5,#30
+ 	ldl	rr2,_stkseg+~L1+26(fp)
+ 	ldl	|_stkseg+30|(fp),rr2
+ 	ldl	rr6,#2
+ 	ldl	_stkseg+~L1+438(fp),rr8
+ 	ldl	rr8,_stkseg+~L1+434(fp)
+ 	call	@rr8
+ 	ldl	rr8,_stkseg+~L1+438(fp)
+ 	jpr	L82
+ L77:
+ 	ldl	rr4,_gl
+ 	ldl	rr6,rr4
+ 	addl	rr4,#1
+ 	ldl	_gl,rr4
+ 	ldl	rr4,#-2147483648
+ 	subl	rr4,rr6
+ 	testl	rr4
+ 	jpr	eq,L79
+ 	dec	r9,#4
+ 	ld	r3,r13
+ 	add	r3,r13
+ 	ldl	rr4,rr10
+ 	inc	r5,#10
+ 	add	r5,r3
+ 	ld	r3,_stkseg+~L1+30(fp)
+ 	ld	@rr4,r3
+ L79:
+ 	ld	r3,_gss+8
+ 	sra	r3,#7
+ 	and	r3,#511
+ 	ldl	rr4,#_stkseg+~L1+396
+ 	add	r5,fp
+ 	inc	r5,#6
+ 	ld	r6,@rr4
+ 	sra	r6,#5
+ 	and	r6,#7
+ 	ld	r1,r6
+ 	mult	rr0,r3
+ 	ld	r0,r1
+ 	sla	r1,#5
+ 	and	r1,#224
+ 	ld	r3,@rr4
+ 	and	r3,#-225
+ 	or	r3,r1
+ 	ld	@rr4,r3
+ 	ld	r1,r0
+ 	or	r1,#31
+ 	add	r1,r1
+ 	add	r1,r9
+ 	ld	r9,r1
+ 	jpr	L74
+ L80:
+ 	test	r13
+ 	jpr	ne,L82
+ 	jpr	L82
+ L85:
+ 	inc	r9,#2
+ 	jpr	L82
+ L86:
+ 	dec	r9,#2
+ 	jpr	L82
+ L87:
+ 	ld	r3,rr10(#8)
+ 	sra	r3,#7
+ 	and	r3,#511
+ 	ld	r2,r3
+ 	cp	r3,#1
+ 	jpr	eq,L91
+ 	cp	r3,#3
+ 	jpr	ne,L92
+ L91:
+ 	ldb	rl3,_stkseg+~L1+19(fp)
+ 	extsb	r3
+ 	add	r3,r3
+ 	ld	r4,_gm(r3)
+ 	ldl	rr6,_gsp
+ 	ldl	rr0,rr6(#26)
+ 	ldl	rr6,rr0
+ 	ld	r3,@rr6
+ 	neg	r4
+ 	sda	r3,r4
+ 	ld	@rr6,r3
+ 	jpr	L82
+ L92:
+ 	ld	r3,_gi
+ 	ld	r4,@rr10
+ 	neg	r4
+ 	sda	r3,r4
+ 	ld	_gi,r3
+ 	jpr	L82
+ L10002:
+ 	ldm	r8,_stkseg+508(fp),#6
+ 	fldd	f6,_stkseg+520(fp)
+ 	fldd	f7,_stkseg+528(fp)
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 66
+ 	~L2 := 536
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+file 644 01.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .even
+ _v4267::
+ .word	%1
+ .long	%2
+ .byte	%63
+ .byte	24576
+ .word	12800
+ .word	%1
+ .word	%2
+ .=.+4
+ .word	%3ff8
+ .word	%0
+ .word	%0
+ .word	%0
+ .addr	_gss
+ .even
+ .even
+ _v2015::
+ .word	%20
+ .even
+ _v6577::
+ .byte	%7f
+ .byte	0
+ .even
+ _v6577b::
+ .byte	%1
+ .byte	%2
+ .byte	%3
+ .byte	0
+ .even
+ .even
+ _v6577s::
+ .word	%fffb
+ .even
+ .even
+ _v1907::
+ .long	%11
+ .long	%61
+ .long	%ff
+ .long	%20
+ .even
+ .even
+ L53:
+ .word	%3
+ .even
+ L66:
+ 
+ .word	%0
+ .word	%0
+ .word	%0
+ .word	%0
+ .even
+ L94:
+ .word	3
+ .word	11
+ .word	13
+ .word	15
+ .word	17
+ .word	21
+ .word	23
+ .word	29
+ .word	31
+ .word	39
+ .even
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	.psec	data
+ 	.data
+ 	.even
+ L95:
+ 	.addr	L63
+ 	.addr	L62
+ 	.addr	L82
+ 	.addr	L80
+ 	.addr	L85
+ 	.addr	L85
+ 	.addr	L72
+ 	.addr	L86
+ 	.addr	L71
+ 	.addr	L87
+ 	.psec
+ 	.code
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+562(fp),r12,#2
+ 	ldm	|_stkseg+~L1+2|(fp),r5,#3
+ 	ldb	rl4,_gc
+ 	extsb	r4
+ 	sla	r4,#31
+ 	cp	r4,_su
+ 	ldk	r4,#0
+ 	tcc	ne,r4
+ 	ld	|_stkseg+66|(fp),r4
+ 	test	r4
+ 	jpr	eq,L25000
+ 	ld	|_stkseg+66|(fp),#1
+ L25000:
+ 	test	|_stkseg+66|(fp)
+ 	jpr	ne,L54
+ 	ldl	rr2,#_stkseg+~L1+426
+ 	add	r3,fp
+ 	ldl	|_stkseg+68|(fp),rr2
+ 	ldl	rr2,#_gs
+ 	ldl	|_stkseg+72|(fp),rr2
+ 	ldl	rr2,_stkseg+~L1+2(fp)
+ 	ldl	_stkseg+~L1+434(fp),rr2
+ 	ldl	rr6,#_gb
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r4,#3
+ 	ldir	@rr2,@rr6,r4
+ 	sub	r7,#6
+ 	ldl	rr2,#_stkseg+~L1+396
+ 	add	r3,fp
+ 	lda	rr6,|_stkseg+6|(fp)
+ 	and	r6,#%7f00
+ 	ldk	r4,#15
+ 	ldir	@rr6,@rr2,r4
+ 	sub	r3,#30
+ 	ldl	rr2,|_stkseg+72|(fp)
+ 	ldl	|_stkseg+36|(fp),rr2
+ 	ldl	rr2,|_stkseg+72|(fp)
+ 	ldl	|_stkseg+40|(fp),rr2
+ 	ldl	_stkseg+~L1+438(fp),rr8
+ 	ldl	rr8,_stkseg+~L1+434(fp)
+ 	call	@rr8
+ 	ldl	rr8,_stkseg+~L1+438(fp)
+ 	ldl	rr4,|_stkseg+68|(fp)
+ 	ld	r3,@rr4
+ 	sda	r3,r2
+ 	ld	@rr4,r3
+ 	jpr	L58
+ L54:
+ 	ldl	rr2,_stkseg+~L1+38(fp)
+ 	ldl	rr4,@rr2
+ 	inc	r5,#4
+ 	cp	r5,#0
+ 	jpr	ge,L56
+ 	decb	_stkseg+~L1+19(fp),#1
+ 	jpr	L58
+ L56:
+ 	ld	r2,_stkseg+~L1+-1275(fp)
+ 	dec	r2,#1
+ 	add	r2,r2
+ 	ld	r3,_sa(r2)
+ 	ldl	rr4,#_stkseg+~L1+426
+ 	add	r5,fp
+ 	add	r5,#128
+ 	ldb	@rr4,rl3
+ L58:
+ 	ldl	rr12,_stkseg+~L1+-1275(fp)
+ 	ld	r2,_stkseg+~L1+32(fp)
+ 	inc	r2,#2
+ 	sla	r2,#2
+ 	ld	r3,_sta+2(r2)
+ 	ld	r2,_stkseg+~L1+30(fp)
+ 	ldl	rr4,#_stkseg+~L1+72
+ 	add	r5,fp
+ 	ldb	rl6,rr4(r2)
+ 	extsb	r6
+ 	and	r3,r6
+ 	or	r3,_stkseg+~L1+428(fp)
+ 	add	r3,r3
+ 	add	r3,r13
+ 	ld	r13,r3
+ 	ld	r3,_stkseg+~L1+30(fp)
+ 	ldl	rr4,#L94
+ 	ld	r6,#10
+ 	cpir	r3,@rr4,r6,eq
+ 	jpr	ne,L82
+ 	sll	r6,#2
+ 	neg	r6
+ 	ldl	rr4,L95+36(r6)
+ 	jp	@rr4
+ L62:
+ 	ldl	rr4,#_stkseg+~L1+406
+ 	add	r5,fp
+ 	inc	r5,#2
+ 	ldl	|_stkseg+78|(fp),rr4
+ 	ld	r2,@rr4
+ 	and	r2,_guu
+ 	ld	@rr4,r2
+ L63:
+ 	ldl	rr4,#_stkseg+~L1+396
+ 	add	r5,fp
+ 	ldl	|_stkseg+82|(fp),rr4
+ 	ldl	rr6,rr4
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r4,#15
+ 	ldir	@rr2,@rr6,r4
+ 	sub	r7,#30
+ 	ldl	rr4,|_stkseg+82|(fp)
+ 	lda	rr6,|_stkseg+30|(fp)
+ 	and	r6,#%7f00
+ 	ldk	r2,#15
+ 	ldir	@rr6,@rr4,r2
+ 	sub	r5,#30
+ 	ldl	rr2,_stkseg+~L1+34(fp)
+ 	ldl	|_stkseg+60|(fp),rr2
+ 	ldk	r4,#3
+ 	ld	|_stkseg+64|(fp),r4
+ 	callr	_fd
+ 	fld dbl,	f0,f0
+ 	fcpxd	f0,L66
+ 	fldctlb	cmpflg
+ 	jpr	fgt,L82
+ 	dec	r13,#2
+ 	ld	r2,_gss+8
+ 	sra	r2,#7
+ 	and	r2,#511
+ 	ld	r3,@rr12
+ 	sub	r3,r2
+ 	jpr	eq,L82
+ 	inc	r13,#2
+ 	ldl	rr2,#_stkseg+~L1+46
+ 	add	r3,fp
+ 	ld	r4,_stkseg+~L1+-1275(fp)
+ 	add	r4,r4
+ 	add	r3,r4
+ 	ldl	|_stkseg+86|(fp),rr2
+ 	ld	r4,@rr2
+ 	inc	r4,#1
+ 	ldl	rr2,|_stkseg+86|(fp)
+ 	ld	@rr2,r4
+ 	ldl	rr4,_stkseg+~L1+26(fp)
+ 	ldb	rl6,rr4(#1)
+ 	testb	rl6
+ 	jpr	eq,L67
+ 	ldl	rr6,#_gb+2
+ 	ldl	|_stkseg+90|(fp),rr6
+ 	ldl	rr2,rr6
+ 	ld	r7,@rr2
+ 	mult	rr6,#10
+ 	ld	@rr2,r7
+ 	jpr	L68
+ L67:
+ 	ld	r2,_stkseg+~L1+-1275(fp)
+ 	cp	r2,_stkseg+~L1+16(fp)
+ 	jpr	ugt,L25001
+ 	ldl	rr4,_stkseg+~L1+-1275(fp)
+ 	ld	r3,rr4(#8)
+ 	sra	r3,#7
+ 	and	r3,#511
+ 	ld	|_stkseg+94|(fp),r3
+ 	jpr	L25002
+ L25001:
+ 	ldl	rr2,#_guu
+ 	ldl	|_stkseg+96|(fp),rr2
+ 	ld	r4,@rr2
+ 	ld	r5,_gi
+ 	sda	r4,r5
+ 	ld	|_stkseg+100|(fp),r4
+ 	ld	@rr2,r4
+ 	ld	r4,|_stkseg+100|(fp)
+ 	ld	|_stkseg+94|(fp),r4
+ L25002:
+ 	test	|_stkseg+94|(fp)
+ 	jpr	ne,L69
+ 	ldl	rr2,#_stkseg+~L1+396
+ 	add	r3,fp
+ 	ldl	|_stkseg+102|(fp),rr2
+ 	ld	r4,@rr2
+ 	dec	r4,#1
+ 	ldl	rr2,|_stkseg+102|(fp)
+ 	ld	@rr2,r4
+ 	jpr	L68
+ L69:
+ 	ldl	rr2,_stkseg+~L1+-1275(fp)
+ 	ld	r4,rr2(#8)
+ 	sra	r4,#7
+ 	and	r4,#511
+ 	and	r4,_stkseg+~L1+16(fp)
+ 	inc	r3,#8
+ 	sla	r4,#7
+ 	and	r4,#65408
+ 	ld	r5,@rr2
+ 	and	r5,#-65409
+ 	or	r5,r4
+ 	ld	@rr2,r5
+ L68:
+ 	ldl	rr2,_stkseg+~L1+-1275(fp)
+ 	ld	r4,rr2(#8)
+ 	sra	r4,#7
+ 	and	r4,#511
+ 	ld	r7,r4
+ 	ldk	r6,#0
+ 	div	rr6,#97
+ 	add	r6,r6
+ 	add	r6,r13
+ 	ld	r13,r6
+ 	jpr	L63
+ L71:
+ 	ldl	rr2,#_stkseg+~L1+396
+ 	add	r3,fp
+ 	inc	r3,#6
+ 	ld	r4,@rr2
+ 	sra	r4,#5
+ 	and	r4,#7
+ 	dec	r4,#1
+ 	sla	r4,#5
+ 	and	r4,#224
+ 	ld	r5,@rr2
+ 	and	r5,#-225
+ 	or	r5,r4
+ 	ld	@rr2,r5
+ L82:
+ 	ldl	rr2,_stkseg+~L1+34(fp)
+ 	cpl	rr2,_stkseg+~L1+12(fp)
+ 	ldk	r4,#0
+ 	tcc	le,r4
+ 	ld	r7,r4
+ 	exts	rr6
+ 	ldl	rr2,_stkseg+~L1+34(fp)
+ 	and	r2,r6
+ 	and	r3,r7
+ 	ldk	r2,#0
+ 	and	r3,#2
+ 	cpl	rr2,#0
+ 	ldk	r2,#0
+ 	tcc	ne,r2
+ 	ld	r5,r2
+ 	exts	rr4
+ 	ldl	rr2,rr4
+ 	jpr	L10002
+ L72:
+ 	cpb	_stkseg+~L1+19(fp),#10
+ 	jpr	lt,L82
+ 	ld	r2,_stkseg+~L1+400(fp)
+ 	ld	|_stkseg+106|(fp),r2
+ 	cp	r2,#10
+ 	jpr	eq,L76
+ 	cp	r2,#20
+ 	jpr	eq,L77
+ 	jpr	L79
+ L76:
+ 	inc	_stkseg+~L1+6(fp),#1
+ L74:
+ 	dec	r13,#2
+ 	ld	r2,r13
+ 	ldl	rr4,_gp
+ 	sub	r2,r5
+ 	sra	r2,#1
+ 	or	r2,@rr12
+ 	ld	@rr12,r2
+ 	ldl	rr2,_stkseg+~L1+2(fp)
+ 	ldl	_stkseg+~L1+434(fp),rr2
+ 	ldl	rr4,#_stkseg+~L1+396
+ 	add	r5,fp
+ 	lda	rr0,|_stkseg|(fp)
+ 	and	r0,#%7f00
+ 	ldl	rr2,rr0
+ 	ldk	r6,#15
+ 	ldir	@rr2,@rr4,r6
+ 	sub	r5,#30
+ 	ldl	rr2,_stkseg+~L1+26(fp)
+ 	ldl	|_stkseg+30|(fp),rr2
+ 	ldl	rr6,#2
+ 	ldl	_stkseg+~L1+438(fp),rr8
+ 	ldl	rr8,_stkseg+~L1+434(fp)
+ 	call	@rr8
+ 	ldl	rr8,_stkseg+~L1+438(fp)
+ 	jpr	L82
+ L77:
+ 	ldl	rr2,_gl
+ 	ldl	|_stkseg+108|(fp),rr2
+ 	ldl	rr4,_gl
+ 	addl	rr4,#1
+ 	ldl	_gl,rr4
+ 	ldl	rr4,#-2147483648
+ 	subl	rr4,rr2
+ 	testl	rr4
+ 	jpr	eq,L79
+ 	dec	r13,#4
+ 	ld	r4,_stkseg+~L1+-1275(fp)
+ 	add	r4,r4
+ 	ldl	rr6,_stkseg+~L1+-1275(fp)
+ 	inc	r7,#10
+ 	add	r7,r4
+ 	ld	r4,_stkseg+~L1+30(fp)
+ 	ld	@rr6,r4
+ L79:
+ 	ldl	rr2,#_stkseg+~L1+396
+ 	add	r3,fp
+ 	ld	r4,rr2(#6)
+ 	sra	r4,#5
+ 	and	r4,#7
+ 	ld	r5,_gss+8
+ 	sra	r5,#7
+ 	and	r5,#511
+ 	ld	r3,r4
+ 	mult	rr2,r5
+ 	ld	|_stkseg+112|(fp),r3
+ 	ldl	rr2,#_stkseg+~L1+396
+ 	add	r3,fp
+ 	inc	r3,#6
+ 	ld	r4,|_stkseg+112|(fp)
+ 	sla	r4,#5
+ 	and	r4,#224
+ 	ld	r5,@rr2
+ 	and	r5,#-225
+ 	or	r5,r4
+ 	ld	@rr2,r5
+ 	ld	r2,|_stkseg+112|(fp)
+ 	or	r2,#31
+ 	add	r2,r2
+ 	add	r2,r13
+ 	ld	r13,r2
+ 	jpr	L74
+ L80:
+ 	test	_stkseg+~L1+-1275(fp)
+ 	jpr	ne,L82
+ 	jpr	L82
+ L85:
+ 	inc	r13,#2
+ 	jpr	L82
+ L86:
+ 	dec	r13,#2
+ 	jpr	L82
+ L87:
+ 	ldl	rr2,_stkseg+~L1+-1275(fp)
+ 	ld	r4,rr2(#8)
+ 	sra	r4,#7
+ 	and	r4,#511
+ 	ld	|_stkseg+114|(fp),r4
+ 	cp	r4,#1
+ 	jpr	eq,L91
+ 	cp	r4,#3
+ 	jpr	ne,L92
+ L91:
+ 	ldl	rr2,_gsp
+ 	add	r3,#26
+ 	ldl	|_stkseg+116|(fp),rr2
+ 	ldb	rl2,_stkseg+~L1+19(fp)
+ 	extsb	r2
+ 	add	r2,r2
+ 	ldl	rr4,#_gm
+ 	add	r5,r2
+ 	ldl	rr2,|_stkseg+116|(fp)
+ 	ldl	rr6,@rr2
+ 	ld	r0,@rr6
+ 	ld	r1,@rr4
+ 	neg	r1
+ 	sda	r0,r1
+ 	ldl	rr4,@rr2
+ 	ld	@rr4,r0
+ 	jpr	L82
+ L92:
+ 	ldl	rr2,_stkseg+~L1+-1275(fp)
+ 	ld	r4,_gi
+ 	ld	r5,@rr2
+ 	neg	r5
+ 	sda	r4,r5
+ 	ld	_gi,r4
+ 	jpr	L82
+ L10002:
+ 	ldm	r12,_stkseg+562(fp),#2
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 120
+ 	~L2 := 566
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+file 644 z31515_2469.c as given
+== z31515_3290_c
+step 0 /bin/sh: exit=0
+step 1 /bin/sh: exit=0
+host 2: exit=0
+step 3 /bin/sh: exit=0
+step 4 spopt: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /bin/sh: exit=0
+host 8: exit=0
+step 9 /bin/sh: exit=0
+step 10 spopt: exit=0
+host 11: exit=0
+host 12: exit=0
+host 13: exit=0
+file 644 00.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .even
+ _v3492::
+ .addr	L46
+ .addr	L47
+ .long	%0
+ .addr	_gs
+ .addr	_gs+3
+ .addr	_gs+2
+ L46:
+ .byte	%6f,%6e,%65,%0
+ L47:
+ .byte	%74,%77,%6f,%0
+ .even
+ .psec modul_b
+ .bss
+ L50:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ L52:
+ .=.+4
+ .data
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+146(fp),r8,#6
+ 	fldd	_stkseg+158(fp),f7
+ 	fldd	|_stkseg+~L1+18|(fp),f3
+ 	fldd	|_stkseg+~L1+10|(fp),f2
+ 	ldm	|_stkseg+~L1+0|(fp),r3,#5
+ 	ldl	rr8,_stkseg+~L2+16(fp)
+ 	ldl	rr10,_stkseg+~L2+4(fp)
+ 	ldl	rr12,rr4
+ 	ldl	rr4,#_stkseg+~L1+98
+ 	add	r5,fp
+ 	ld	r2,rr4(#6)
+ 	sra	r2,#5
+ 	and	r2,#7
+ 	ld	|_stkseg+~L1+136|(fp),r2
+ 	ldl	rr4,#_gs
+ 	ldl	|_stkseg+~L1+138|(fp),rr4
+ 	ldl	rr4,L52
+ 	ldl	|_stkseg+~L1+142|(fp),rr4
+ 	ldl	rr0,L52
+ 	addl	rr0,#1
+ 	ldl	L52,rr0
+ 	ldl	rr2,#_stkseg+~L1+98
+ 	add	r3,fp
+ 	ld	r4,rr2(#6)
+ 	sra	r4,#5
+ 	and	r4,#7
+ 	ldl	rr2,#_stkseg+~L1+98
+ 	add	r3,fp
+ 	inc	r3,#6
+ 	ld	r4,@rr2
+ 	sra	r4,#5
+ 	and	r4,#7
+ 	dec	r4,#1
+ 	sla	r4,#5
+ 	and	r4,#224
+ 	ld	r5,@rr2
+ 	and	r5,#-225
+ 	or	r5,r4
+ 	ld	@rr2,r5
+ 	fldil	f2,rr8
+ 	fldd	|_stkseg+~L1+74|(fp),f2
+ 	ld	r2,_gi
+ L20000:
+ 	ld	|_stkseg+~L1+28|(fp),r2
+ 	jpr	L56
+ L20002:
+ 	ldl	rr6,rr8
+ 	multl	rq4,#3
+ 	ld	r5,|_stkseg+~L1+28|(fp)
+ 	mult	rr4,#5
+ 	add	r5,|_stkseg+~L1+6|(fp)
+ 	sla	r5,#2
+ 	ldl	rr0,#_stkseg+~L1+54
+ 	add	r1,fp
+ 	add	r1,r5
+ 	ldl	rr4,rr0
+ 	ldl	@rr4,rr6
+ 	cpl	rr12,_gp
+ 	jpr	ult,L10003
+ 	ldk	r4,#1
+ 	jpr	L10004
+ L10003:
+ 	ldk	r4,#0
+ L10004:
+ 	ld	r7,r4
+ 	exts	rr6
+ 	ldl	rr4,rr6
+ 	ldl	rr6,rr8
+ 	multl	rq4,rr4
+ 	ldl	rr8,rr6
+ 	ld	r3,|_stkseg+~L1+6|(fp)
+ 	sla	r3,#3
+ 	ldl	rr4,#_stkseg+~L1+74
+ 	add	r5,fp
+ 	add	r5,r3
+ 	fldd	f2,@rr4
+ 	fneg	f2,f2
+ 	ld	r2,|_stkseg+~L1+28|(fp)
+ 	sla	r2,#3
+ 	ldl	rr4,#_gda
+ 	add	r5,r2
+ 	fldd	@rr4,f2
+ 	ld	r2,@rr12
+ 	ld	|_stkseg+~L1+28|(fp),r2
+ 	inc	r13,#2
+ 	add	r2,_stkseg+~L2+8(fp)
+ 	jpr	L20000
+ L56:
+ 	ld	r2,|_stkseg+~L1+28|(fp)
+ 	cp	r2,_stkseg+~L2+8(fp)
+ 	jpr	lt,L20002
+ 	ldm	r8,_stkseg+146(fp),#6
+ 	fldd	f7,_stkseg+158(fp)
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 166
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+file 644 01.p.s
+ .seg
+ 
+ sp		:= rr14;
+ fp		:= r15;
+ 
+ .psec data
+ .data
+ 
+ .comm	4,	_gpf;
+ .psec modul_b
+ .bss
+ _si:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sa:
+ .=.+16
+ .data
+ .psec modul_b
+ .bss
+ _sl:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sc:
+ .=.+12
+ .data
+ .psec modul_b
+ .bss
+ _su:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ _sd:
+ .=.+8
+ .data
+ .psec modul_b
+ .bss
+ _st1:
+ .=.+4
+ .data
+ .psec modul_b
+ .bss
+ _sta:
+ .=.+20
+ .data
+ .even
+ _v3492::
+ .addr	L46
+ .addr	L47
+ .long	%0
+ .addr	_gs
+ .addr	_gs+3
+ .addr	_gs+2
+ L46:
+ .byte	%6f,%6e,%65,%0
+ L47:
+ .byte	%74,%77,%6f,%0
+ .even
+ .psec modul_b
+ .bss
+ L50:
+ .=.+2
+ .data
+ .psec modul_b
+ .bss
+ L52:
+ .=.+4
+ .data
+ /*~~t0:*/
+ .psec
+ .code
+ _t0::
+ {
+ 	sub	fp,#~L2
+ 	ldm	_stkseg+146(fp),r8,#6
+ 	fldd	|_stkseg+~L1+18|(fp),f3
+ 	fldd	|_stkseg+~L1+10|(fp),f2
+ 	ldm	|_stkseg+~L1+0|(fp),r3,#5
+ 	ldl	rr10,_stkseg+~L1+-1275(fp)
+ 	ldl	rr8,rr10
+ 	ldl	rr0,#_stkseg+~L1+98
+ 	add	r1,fp
+ 	inc	r1,#6
+ 	ldl	rr4,rr0
+ 	ld	r2,@rr4
+ 	sra	r2,#5
+ 	and	r2,#7
+ 	ld	|_stkseg+~L1+136|(fp),r2
+ 	ldl	rr4,#_gs
+ 	ldl	|_stkseg+~L1+138|(fp),rr4
+ 	ldl	rr4,L52
+ 	ldl	|_stkseg+~L1+142|(fp),rr4
+ 	ldl	rr0,L52
+ 	addl	rr0,#1
+ 	ldl	L52,rr0
+ 	ldl	rr0,#_stkseg+~L1+98
+ 	add	r1,fp
+ 	inc	r1,#6
+ 	ldl	rr4,rr0
+ 	ld	r2,@rr4
+ 	sra	r2,#5
+ 	and	r2,#7
+ 	dec	r2,#1
+ 	sla	r2,#5
+ 	and	r2,#224
+ 	ld	r0,@rr4
+ 	and	r0,#-225
+ 	or	r0,r2
+ 	ld	@rr4,r0
+ 	fldil	f0,rr10
+ 	fldd	|_stkseg+~L1+74|(fp),f0
+ 	ld	r13,_gi
+ 	jpr	L56
+ L20001:
+ 	ldl	rr6,rr10
+ 	multl	rq4,#3
+ 	ld	r3,r13
+ 	mult	rr2,#5
+ 	add	r3,|_stkseg+~L1+6|(fp)
+ 	sla	r3,#2
+ 	ldl	rr4,#_stkseg+~L1+54
+ 	add	r5,fp
+ 	add	r5,r3
+ 	ldl	@rr4,rr6
+ 	cpl	rr8,_gp
+ 	jpr	ult,L10003
+ 	ldk	r4,#1
+ 	jpr	L10004
+ L10003:
+ 	ldk	r4,#0
+ L10004:
+ 	ld	r3,r4
+ 	exts	rr2
+ 	ldl	rr6,rr10
+ 	multl	rq4,rr2
+ 	ldl	rr10,rr6
+ 	ld	r2,|_stkseg+~L1+6|(fp)
+ 	sla	r2,#3
+ 	ldl	rr4,#_stkseg+~L1+74
+ 	add	r5,fp
+ 	add	r5,r2
+ 	fldd	f2,@rr4
+ 	fneg	f2,f2
+ 	ld	r2,r13
+ 	sla	r2,#3
+ 	ldl	rr4,#_gda
+ 	add	r5,r2
+ 	fldd	@rr4,f2
+ 	pop	r13,@rr8
+ 	add	r13,_stkseg+~L2+8(fp)
+ L56:
+ 	cp	r13,_stkseg+~L2+8(fp)
+ 	jpr	lt,L20001
+ 	ldm	r8,_stkseg+146(fp),#6
+ 	add	fp,#~L2
+ 	ret
+ 	.extern	__fltuse
+ 	~L1 := 0
+ 	~L2 := 158
+ 	}	/* _t0 */
+ 
+ .psec data
+ .data
+ 
+file 644 z31515_3290.c as given
 == z31_1363_c
 step 0 /bin/sh: exit=0
 step 1 /bin/sh: exit=0
