@@ -21,7 +21,7 @@ Kernel and `sa.timer` support both clock modules, U130 and RTC-72421, and find o
 
 1. [x] The driver; `compare/kern`: the cases `clock` (U130) and `rtc`.
 2. [x] `sa.timer`. No corpus: it runs without a system. Tried by hand, linked with the libc and a model of the chip: date, time, leap year, 2000, day of the week, empty battery, no clock, a clock that stands; for the U130 the same key strokes as before.
-3. [ ] `checkall -b` (CHECK-1): the build, and the room on the floppy.
+3. [x] `checkall -b` (CHECK-1): green on 6d81b1d25; the 14 floppies and the start disk hold everything (`sa.timer` 4000 bytes, before 2682; the kernel 640 more).
 4. [ ] The real P8000 (owner): with the RTC-72421, with the U130, without a clock; start, set, start again. Then #899 is closed.
 5. [ ] Pull request #2 of OlliL/P8000 is closed, with the commit.
 
