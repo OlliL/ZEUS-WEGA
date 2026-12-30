@@ -681,28 +681,12 @@
     "0x0042"
    ]
   },
-  "sccstrip": {
-   "file": "misc.c",
-   "orig": "0x21c4",
-   "size_orig": 96,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
   "strshift": {
    "file": "misc.c",
    "orig": "0x2224",
    "size_orig": 90,
    "status": "exact",
    "kind": "proven",
-   "callers": []
-  },
-  "execlp": {
-   "file": "misc.c",
-   "orig": "0x227e",
-   "size_orig": 16,
-   "status": "exact",
-   "kind": "candidate",
    "callers": []
   },
   "execvp": {
@@ -1169,14 +1153,8 @@
    "setenv": {
     "reached": "73/82"
    },
-   "sccstrip": {
-    "reached": "0/38"
-   },
    "strshift": {
     "reached": "0/44"
-   },
-   "execlp": {
-    "reached": "0/7"
    },
    "execvp": {
     "reached": "66/75"

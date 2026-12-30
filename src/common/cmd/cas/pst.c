@@ -47,29 +47,6 @@ char *t, *s;
 	return(-1);
 }
 
-/* -1 when the letters of the name are not all in the same case */
-casechk(s)
-char *s;
-{
-	register i, upper;
-
-	i = 0;
-	upper = 0;
-	while (!isalpha(s[i])) {
-		if (s[i] == 0)
-			break;
-		i++;
-	}
-	upper = isupper(s[i]);
-	for (; s[i]; i++) {
-		if (!isalpha(s[i]))
-			continue;
-		if (upper ? islower(s[i]) : isupper(s[i]))
-			return(-1);
-	}
-	return(0);
-}
-
 /* the number in the digits of s of the base */
 long
 xtol(s, base)

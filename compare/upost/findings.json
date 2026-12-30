@@ -48,14 +48,6 @@
     "0x0042"
    ]
   },
-  "gfld": {
-   "file": "upost.c",
-   "orig": "0x020c",
-   "size_orig": 72,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
   "copy": {
    "file": "upost.c",
    "orig": "0x0254",
@@ -120,9 +112,6 @@
    },
    "edl": {
     "reached": "79/83"
-   },
-   "gfld": {
-    "reached": "0/25"
    },
    "flsh": {
     "reached": "31/33"

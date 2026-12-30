@@ -295,11 +295,6 @@ CHAR	name;
 	return(-1);
 }
 
-chkloc()
-{
-	error("in chkloc");
-}
-
 eqsym(s1, s2, c)
 REG STRING	s1, s2;
 CHAR		c;

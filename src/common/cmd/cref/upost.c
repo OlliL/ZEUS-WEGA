@@ -89,26 +89,6 @@ done:
 
 }
 
-
-
-gfld(file, buf)
-	char	*buf;
-{
-	char	c;
-
-	buf--;
-	while(*++buf  = get(file)) {
-		if((*buf == '\t') || (*buf == '\n')) {
-			c = *buf;
-			*buf = '\0';
-			return(c);
-		} else {
-			continue;
-		}
-	}
-	return('\0');
-}
-
 copy(a, b)
 	char	*a,*b;
 {

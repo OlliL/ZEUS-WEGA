@@ -4,19 +4,6 @@ static	char	Zid[] = "@[$]misc.c	1.1  05/27/84 11:30:38 - Zilog Inc";
 extern	struct	s_nlist	*stbl;
 extern	unsigned  symcnt;
 
-strcpy8(to, from)
-	register  char  *to, *from;
-{
-	register  int  i;
-
-	for(i=0; i<8; i++) {
-		if((*to++ = *from++) == '\0') {
-			while(++i < 8)
-				*to++ = '\0';
-		}
-	}
-}
-
 fatal(str)
 	char	*str;
 {

@@ -123,13 +123,6 @@
    "status": "exact",
    "kind": "proven"
   },
-  "strcpy8": {
-   "file": "misc.c",
-   "orig": "0x2414",
-   "size_orig": 70,
-   "status": "exact",
-   "kind": "proven"
-  },
   "fatal": {
    "file": "misc.c",
    "orig": "0x245a",
@@ -364,9 +357,6 @@
    "sigint": {
     "reached": "0/16"
    },
-   "strcpy8": {
-    "reached": "0/25"
-   },
    "fatal": {
     "reached": "7/9"
    },
@@ -416,6 +406,6 @@
     "reached": "0/8"
    }
   },
-  "reason": "Dead: hextol, strcpy8 (nothing calls them). No case: sigint (a signal); the rest: flags and states of the tables that the small dump of the corpus (mkdump.py) does not hold, errors of the dump."
+  "reason": "No case: sigint (a signal); the rest: flags and states of the tables that the small dump of the corpus (mkdump.py) does not hold, errors of the dump."
  }
 }

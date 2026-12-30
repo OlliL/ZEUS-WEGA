@@ -955,8 +955,6 @@ strdex(s,c) char *s,c; {
 	return(0);
 }
 
-yywrap(){ return(1); }
-
 main(argc,argv)
 	char *argv[];
 {

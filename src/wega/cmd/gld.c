@@ -1085,32 +1085,6 @@ middle()
 	nsym =  0;
 }
 
-fixspec(sym,offset)
-	struct nlist *sym;
-	long offset;
-{
-
-	if(symx(sym) < symx(addsym) && sym!=0)
-		sym->n_value += offset;
-}
-
-ldrsym(sp, val, type)
-	register struct nlist *sp;
-	long val;
-{
-
-	if (sp == 0)
-		return;
-	if (((sp->n_type&0x3f) != N_EXT+N_UNDF || sp->n_value)) {
-		printf("%s: ", sp->n_un.n_name);
-		error(0, "user attempt to redfine loader-defined symbol");
-		return;
-	}
-	sp->n_type = type;
-	sp->n_value = val;
-}
-
-
 load2arg(acp)
 char *acp;
 {
@@ -2184,51 +2158,5 @@ bflushc(bp, c)
 
 	bflush1(bp);
 	bputc(c, bp);
-}
-
-bseek(bp, off)
-	register struct biobuf *bp;
-	register off_t off;
-{
-	bflush1(bp);
-	
-	bp->b_nleft = bp->b_bufsize - (off % bp->b_bufsize);
-	bp->b_off = off;
-}
-
-struct tynames {
-	int	ty_value;
-	char	*ty_name;
-} tynames[] = {
-	N_UNDF,	"undefined",
-	N_ABS,	"absolute",
-	N_CODE,	"text",
-	N_DATA,	"data",
-	N_BSS,	"bss",
-	0,	0,
-};
-
-tracesym()
-{
-	register struct tynames *tp;
-
-	printf("%s", filname);
-	if (archdr.ar_name[0])
-		printf("(%s)", archdr.ar_name);
-	printf(": ");
-	if ((cursym.n_type&N_TYPE) == N_UNDF && cursym.n_value) {
-		printf("definition of common %s size %d\n",
-		    cursym.n_un.n_name, cursym.n_value);
-		return;
-	}
-	for (tp = tynames; tp->ty_name; tp++)
-		if (tp->ty_value == (cursym.n_type&N_TYPE))
-			break;
-	printf((cursym.n_type&N_TYPE) ? "definition of" : "reference to");
-	if (cursym.n_type&N_EXT)
-		printf(" external");
-	if (tp->ty_name)
-		printf(" %s", tp->ty_name);
-	printf(" %s\n", cursym.n_un.n_name);
 }
 
