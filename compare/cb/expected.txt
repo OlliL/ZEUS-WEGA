@@ -25,6 +25,36 @@ file 644 t.in as given
 == empty
 step 0 cb: exit=0
 file 644 t.in as given
+== end-inside
+host 0: exit=0
+step 1 cb: exit=1
+ a = "b
+ -- stderr
+ cb: end of file in a string, a comment or a for
+step 2 cb: exit=1
+ a; /* b
+  c
+ -- stderr
+ cb: end of file in a string, a comment or a for
+step 3 cb: exit=1
+ for(i = 0; i
+ -- stderr
+ cb: end of file in a string, a comment or a for
+step 4 cb: exit=0
+ #define A
+file 644 a
+ a = "b
+\ no newline
+file 644 b
+ a; /* b
+  c
+\ no newline
+file 644 c
+ for(i = 0; i
+\ no newline
+file 644 d
+ #define A
+\ no newline
 == file-argument
 step 0 cb: exit=0
  main() { 
@@ -37,6 +67,114 @@ step 0 cb: exit=0
  	for(i=0;i<n;i++)a();
  }
 file 644 t.in as given
+== limits
+host 0: exit=0
+step 1 cb: exit=0
+~a =\{ b +*100} c;
+step 2 cb: exit=0
+ f(){
+ 	f(){
+ 		f(){
+ 			f(){
+ 				f(){
+ 					f(){
+ 						f(){
+ 							f(){
+ 								f(){
+ 									f(){
+ 										f(){
+ 											f(){
+ 												f(){
+ 													f(){
+ 														a;
+ 													}
+ 												}
+ 											}
+ 										}
+ 									}
+ 								}
+ 							}
+ 						}
+ 					}
+ 				}
+ 			}
+ 		}
+ 	}
+ }
+step 3 cb: exit=1
+ {
+ 	{
+ 		{
+ 			{
+ 				{
+ 					{
+ 						{
+ 							{
+ 								{
+ 									{
+ 										{
+ 											{
+ 												{
+ 													{
+ 														{
+ 															{
+ 																{
+ 																	{
+ 																		{
+ 																			{
+ 																				{
+ 																					{
+ 																						{
+ 																							{
+ 																								{
+ 																									{
+ 																										{
+ 																											{
+ 																												{
+ 																													{
+ 																														{
+ 																															{
+ 																																{
+ 																																	{
+ 																																		{
+ 																																			{
+ 																																				{
+ 																																					{
+ 																																						{
+ 
+ -- stderr
+ cb: too many levels of {
+step 4 cb: exit=1
+ if(a)
+\ 18 lines more, as the 1 above over and over
+ if(
+ -- stderr
+ cb: too many levels of if
+step 5 cb: exit=0
+ f(){ 
+ 	a; 
+ }
+ }
+ }
+ b;
+step 6 cb: exit=0
+ x = 1
+file 644 deep
+ f(){f(){f(){f(){f(){f(){f(){f(){f(){f(){f(){f(){f(){f(){a;}}}}}}}}}}}}}}
+file 644 deeper
+ {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{
+\ no newline
+file 644 ifs
+ if(a)
+\ 24 lines more, as the 1 above over and over
+file 644 last
+ x = 1
+\ no newline
+file 644 long
+~a =\{ b +*100} c;
+file 644 more
+ f(){ a; }}}
+ b;
 == man-example
 step 0 cb: exit=0
  main() { 
@@ -78,6 +216,58 @@ file 644 t.in as given
 step 0 cb: exit=0
  int a[] = {
  	1,2,3};
+file 644 t.in as given
+== style-mixed
+step 0 cb: exit=0
+ f(a) int a; 
+ { 
+ 	if(a) { 
+ 		b(); 
+ 	} 
+ 	else { 
+ 		c(); 
+ 	}
+ 	if(a) b(); 
+ 	else c();
+ 	if(a)	/* why */
+ 		b();
+ 	else	/* or */
+ 		c();
+ 	for(i = '(' ;
+  i < g("a\"b;)", (1+2)) ; i++) b(); /* loop */
+ 	    for(;;)
+ 		if(a) while(b) c(); /* c */
+ 	x = a / b; 
+ 	y = a /* d */ / b;
+ 	do { 
+ 		b(); 
+ 	} 
+ 	while(a) ;
+ 	switch(a){ 
+ 	case 1:; 
+ 	case 2: 
+ 		b(); /* two */
+ 	default: 
+ 		; 
+ 	}
+ lab: 
+ 	;
+ lab2:	
+ 	c();
+ }
+ struct s { 
+ 	int a; 
+ } 
+ s = { 
+ 	1, 2 } 
+ , t[] = { 
+ 	{ 
+ 		1 	}
+ 	, { 
+ 		2 	} 
+ };
+ char *p = "a string \
+ over two lines", q = '\'';
 file 644 t.in as given
 == switch-case
 step 0 cb: exit=0

@@ -1,26 +1,26 @@
 static char sccsid[] = "@[$]cb.c\t2.1  07/23/82 22:19:41 - Zilog Inc";
 
 #include <stdio.h>
-int	slevel[10];
+#define LEVELS	40	/* { in one another */
+#define IFS	20	/* if in one another */
+int	slevel[LEVELS];
 int	clevel	= 0;
-int	spflg[20][10];
-int	sind[20][10];
-int	siflev[10];
-int	sifflg[10];
+int	spflg[LEVELS][IFS];
+int	sind[LEVELS][IFS];
+int	siflev[LEVELS];
+int	sifflg[LEVELS];
 int	iflev	= 0;
 int	ifflg	= -1;
 int	level	= 0;
-int	ind[10]	= {
-	0,0,0,0,0,0,0,0,0,0 };
+int	ind[LEVELS];
 int	eflg	= 0;
 int	paren	= 0;
-int	pflg[10] = {
-	0,0,0,0,0,0,0,0,0,0 };
+int	pflg[LEVELS];
 char	lchar;
 char	pchar;
 int	aflg	= 0;
 int	ct;
-int	stabs[20][10];
+int	stabs[LEVELS][IFS];
 int	qflg	= 0;
 char	*wif[] = {
 	"if",0};
@@ -59,7 +59,7 @@ char **argv;
 		case '\t':
 			if(lookup(welse) == 1){
 				gotelse();
-				if(sflg == 0 || j > 0)string[j++] = c;
+				if(sflg == 0 || j > 0)add(c);
 				puts();
 				sflg = 0;
 				if(getnl() == 1){
@@ -71,7 +71,7 @@ char **argv;
 				}
 				continue;
 			}
-			if(sflg == 0 || j > 0)string[j++] = c;
+			if(sflg == 0 || j > 0)add(c);
 			continue;
 		case '\n':
 			if((eflg = lookup(welse)) == 1)gotelse();
@@ -91,12 +91,12 @@ char **argv;
 			siflev[clevel] = iflev;
 			sifflg[clevel] = ifflg;
 			iflev = ifflg = 0;
-			clevel++;
+			if(++clevel >= LEVELS)quit("too many levels of {");
 			if(sflg == 1 && pflg[level] != 0){
 				pflg[level]--;
 				tabs--;
 			}
-			string[j++] = c;
+			add(c);
 			puts();
 			getnl();
 			puts();
@@ -110,7 +110,7 @@ char **argv;
 			}
 			continue;
 		case '}':
-			clevel--;
+			if(clevel > 0)clevel--;
 			if((iflev = siflev[clevel]-1) < 0)iflev = 0;
 			ifflg = sifflg[clevel];
 			if(pflg[level] >0 && ind[level] == 0){
@@ -138,25 +138,25 @@ char **argv;
 			continue;
 		case '"':
 		case '\'':
-			string[j++] = c;
+			add(c);
 			while((cc = getch()) != c){
-				string[j++] = cc;
+				add(cc);
 				if(cc == '\\'){
-					string[j++] = getch();
+					add(getch());
 				}
 				if(cc == '\n'){
 					puts();
 					sflg = 1;
 				}
 			}
-			string[j++] = cc;
+			add(cc);
 			if(getnl() == 1){
 				lchar = cc;
 				peek = '\n';
 			}
 			continue;
 		case ';':
-			string[j++] = c;
+			add(c);
 			puts();
 			if(pflg[level] > 0 && ind[level] == 0){
 				tabs -= pflg[level];
@@ -173,15 +173,15 @@ char **argv;
 				else iflev = 0;
 			continue;
 		case '\\':
-			string[j++] = c;
-			string[j++] = getch();
+			add(c);
+			add(getch());
 			continue;
 		case '?':
 			qflg = 1;
-			string[j++] = c;
+			add(c);
 			continue;
 		case ':':
-			string[j++] = c;
+			add(c);
 			if(qflg == 1){
 				qflg = 0;
 				continue;
@@ -205,15 +205,15 @@ char **argv;
 			sflg = 1;
 			continue;
 		case '/':
-			string[j++] = c;
+			add(c);
 			if((peek = getch()) != '*')continue;
-			string[j++] = peek;
+			add(peek);
 			peek = -1;
 			comment();
 			continue;
 		case ')':
 			paren--;
-			string[j++] = c;
+			add(c);
 			puts();
 			if(getnl() == 1){
 				peek = '\n';
@@ -226,15 +226,15 @@ char **argv;
 			}
 			continue;
 		case '#':
-			string[j++] = c;
-			while((cc = getch()) != '\n')string[j++] = cc;
-			string[j++] = cc;
+			add(c);
+			while((cc = getch()) != '\n' && cc != EOF)add(cc);
+			add('\n');
 			sflg = 0;
 			puts();
 			sflg = 1;
 			continue;
 		case '(':
-			string[j++] = c;
+			add(c);
 			paren++;
 			if(lookup(wfor) == 1){
 				while((c = mygets()) != ';');
@@ -262,20 +262,41 @@ cont:
 				stabs[clevel][iflev] = tabs;
 				spflg[clevel][iflev] = pflg[level];
 				sind[clevel][iflev] = ind[level];
-				iflev++;
+				if(++iflev >= IFS)quit("too many levels of if");
 				ifflg = 1;
 			}
 			continue;
 		default:
-			string[j++] = c;
+			add(c);
 			if(c != ',')lchar = c;
 		}
+	}
+	if(j > 0){		/* no newline at the end of the file */
+		puts();
+		printf("\n");
 	}
 	exit(0);
 }
 ptabs(){
 	int i;
 	for(i=0; i < tabs; i++)printf("\t");
+}
+/* c behind what waits in string; a full one is printed */
+add(c)
+int c;
+{
+	if(c == EOF)quit("end of file in a string, a comment or a for");
+	if(j >= sizeof(string)-1)puts();
+	return(string[j++] = c);
+}
+quit(s)
+char *s;
+{
+	puts();
+	printf("\n");
+	fflush(stdout);
+	fprintf(stderr, "cb: %s\n", s);
+	exit(1);
 }
 getch(){
 	if(peek < 0 && lastchar != ' ' && lastchar != '\t')pchar = lastchar;
@@ -322,12 +343,12 @@ char *tab[];
 mygets(){
 	char ch;
 beg:
-	if((ch = string[j++] = getch()) == '\\'){
-		string[j++] = getch();
+	if((ch = add(getch())) == '\\'){
+		add(getch());
 		goto beg;
 	}
 	if(ch == '\'' || ch == '"'){
-		while((cc = string[j++] = getch()) != ch)if(cc == '\\')string[j++] = getch();
+		while((cc = add(getch())) != ch)if(cc == '\\')add(getch());
 		goto beg;
 	}
 	if(ch == '\n'){
@@ -345,18 +366,18 @@ gotelse(){
 }
 getnl(){
 	while((peek = getch()) == '\t' || peek == ' '){
-		string[j++] = peek;
+		add(peek);
 		peek = -1;
 	}
 	if((peek = getch()) == '/'){
 		peek = -1;
 		if((peek = getch()) == '*'){
-			string[j++] = '/';
-			string[j++] = '*';
+			add('/');
+			add('*');
 			peek = -1;
 			comment();
 		}
-		else string[j++] = '/';
+		else add('/');
 	}
 	if((peek = getch()) == '\n'){
 		peek = -1;
@@ -366,13 +387,13 @@ getnl(){
 }
 comment(){
 rep:
-	while((c = string[j++] = getch()) != '*')
+	while((c = add(getch())) != '*')
 		if(c == '\n'){
 			puts();
 			sflg = 1;
 		}
 gotstar:
-	if((c = string[j++] = getch()) != '/'){
+	if((c = add(getch())) != '/'){
 		if(c == '*')goto gotstar;
 		goto rep;
 	}

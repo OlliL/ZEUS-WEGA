@@ -115,3 +115,54 @@ expect: output is ''
 -- case
 step: cb nosuch
 expect: output contains 'cb: cannot open nosuch'
+
+== style-mixed
+# src main, getnl, mygets: else and braces on one line, comments behind a line, for over lines with strings, labels, ;; , an initialized structure
+f(a) int a; { if(a) { b(); } else { c(); }
+if(a) b(); else c();
+if(a)	/* why */
+b();
+else	/* or */
+c();
+for(i = '(' ;
+ i < g("a\"b;)", (1+2)) ; i++) b(); /* loop */
+for(;;)
+if(a) while(b) c(); /* c */
+x = a / b; y = a /* d */ / b;
+do { b(); } while(a) ;
+switch(a){ case 1:; case 2: b(); /* two */
+default: ; }
+lab: ;
+lab2:	c();
+}
+struct s { int a; } s = { 1, 2 } , t[] = { { 1 }, { 2 } };
+char *p = "a string \
+over two lines", q = '\'';
+-- case
+step: cb
+stdin: t.in
+
+== limits
+# src add, quit: a statement longer than the buffer, many levels, too many levels, one brace too many, no newline at the end (issue #882)
+-- case
+host: python3 -c "open('long','w').write('a = '+'b + '*100+'c;\n'); open('deep','w').write('f(){'*14+'a;'+'}'*14+'\n'); open('deeper','w').write('{'*45); open('ifs','w').write('if(a)\n'*25); open('more','w').write('f(){ a; }}}\nb;\n'); open('last','w').write('x = 1')"
+step: cb long
+step: cb deep
+step: cb deeper
+expect: output contains 'too many levels of {'
+step: cb ifs
+expect: output contains 'too many levels of if'
+step: cb more
+step: cb last
+expect: output contains 'x = 1'
+
+== end-inside
+# src add: the file ends in a string, a comment, a for, a preprocessor line (issue #882)
+-- case
+host: printf 'a = "b' > a; printf 'a; /* b\n c' > b; printf 'for(i = 0; i' > c; printf '#define A' > d
+step: cb a
+expect: output contains 'end of file'
+step: cb b
+step: cb c
+step: cb d
+expect: exit 0
