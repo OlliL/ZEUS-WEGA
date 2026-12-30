@@ -31,6 +31,40 @@ step 0 cpio: exit=2
         cpio -i[cdmrstuvB6] [pattern ...] <collection
         cpio -p[adlmuv] directory <name-list
 file 644 t.in as given
+== hard-links
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ 1 blocks
+step 2 sh: exit=0
+ a
+ a linked to b
+ b
+ a linked to d/c
+ d/c
+ -rw-r--r-- 3
+ -rw-r--r-- 3
+ -rw-r--r-- 3
+ -- stderr
+ 1 blocks
+step 3 sh: exit=0
+ p/a
+ p/a linked to p/b
+ p/a linked to p/d/c
+ -- stderr
+ 1 blocks
+host 4: exit=0
+ linked
+d 755 d
+d 755 p
+file 644 a links=3 as given
+file 644 b links=3 as a given
+file 644 names as given
+file 644 d/c links=3 as a given
+d 777 p/d
+file 644 p/a links=3 as a given
+file 644 p/b links=3 as a given
+file 644 p/d/c links=3 as a given
 == in_6
 step 0 cpio: exit=0
  -- stderr
@@ -937,6 +971,21 @@ file 644 out/f1 as f1
 file 644 out/f2 as f2
 file 644 sub/s
  x
+== patterns-ranges
+step 0 sh: exit=0
+ -- stderr
+ 1 blocks
+step 1 sh: exit=0
+ a1
+ b2
+ -- stderr
+ 1 blocks
+step 2 sh: exit=0
+ c3
+ -- stderr
+ 1 blocks
+host 3: exit=0
+file 644 names as given
 == pipe-big-block
 host 0: exit=0
 step 1 sh: exit=0

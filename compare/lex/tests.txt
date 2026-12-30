@@ -143,3 +143,70 @@ step: lex t.in
 [0-9]+	{ n = n + 1 }
 -- case
 step: lex -r t.in
+
+== tables-and-code
+# man: %p %n %e %a %k %o set the sizes of the tables, %T a character set of its own, %S start conditions, a line with a blank is code
+%p 3000
+%n 600
+%e 1200
+%a 2500
+%k 1100
+%o 3500
+%T
+1	Aa
+2	Bb
+3	0123456789
+4	\n
+5	\t\040
+%T
+	int own;
+%S one two
+EMPTY
+D	[0-9]
+%q
+%%
+<one>a	{ BEGIN two; }
+<two>b	|
+<two>c	{ if (own == '}') { /* } */ own = '\\'; } printf("}\""); }
+{D}+	;
+%%
+-- case
+step: lex t.in
+
+== operators
+# man: x? x+ x{2,4} (a|b) . [^a] $ ^ and the escapes; an action over lines
+%%
+ab{2,4}c	return(1);
+(ab|cd)?e+	return(2);
+[^a-c\]\n]x	return(3);
+^"a.b"$	return(4);
+\101\t\b\f\r	return(5);
+x/y	return(6);
+a.c	{
+	if (1) {
+		return(7);
+	}
+}
+%%
+-- case
+step: lex t.in
+
+== bad-actions
+# src cpyact: an action that never ends, a string over the end of the line, a comment without its end
+-- a
+%%
+a	{ b
+-- b
+%%
+a	{ "b
+; }
+-- c
+%%
+a	{ /* b
+-- case
+step: lex a
+expect: exit 1
+step: lex b
+expect: exit 1
+step: lex c
+expect: exit 1

@@ -589,7 +589,7 @@ operator: at '<>' type 'exit\n'
 expect: output contains '<>exit'
 
 == tty-mail
-# src mailchk, the prompt: mail in one and in several files, the time between the looks, ! in the prompt, ignoreeof
+# src mailchk, the prompt: mail in one and in several files, the time between the looks (the sleeps: no look may hang on the second it falls into), ! in the prompt, ignoreeof
 -- case
 machine: console tty
 machine: pids
@@ -600,12 +600,12 @@ operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
 operator: at '<>' type 'set history = 5\n'
 operator: at '<>' type 'echo a\n'
 operator: at '<>' type 'set mail = (0 box box2)\n'
-operator: at '<>' type 'echo letter > box\n'
+operator: at '<>' type 'sleep 2; echo letter > box; sleep 2\n'
 operator: at '<>' type 'echo x\n'
-operator: at '<>' type 'echo letter > box2\n'
+operator: at '<>' type 'sleep 2; echo letter > box2; sleep 2\n'
 operator: at '<>' type 'echo y\n'
 operator: at '<>' type 'set mail = box\n'
-operator: at '<>' type 'echo more >> box\n'
+operator: at '<>' type 'sleep 2; echo more >> box; sleep 2\n'
 operator: at '<>' type 'echo z\n'
 operator: at '<>' type 'set mail = nobox\n'
 operator: at '<>' type 'echo\n'

@@ -58,3 +58,12 @@ step: sh -c '$P < t.in | od -c'
 one
 -- case
 step: sh -c '$P -f < t.in > out; echo $?; od -c out'
+
+== handshake
+# src getack: -f: the terminal answers each block with ACK
+-- case
+host: python3 -c "print('\n'.join('line %d of the text that fills more than one block' % i for i in range(1, 9)))" > t.in
+machine: console tty
+step: sh -c '$P -f < t.in'
+operator: type '\006\006\006\006\006\006\006\006\006\006\006\006\n'
+expect: output contains 'line 1'

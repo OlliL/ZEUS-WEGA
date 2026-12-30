@@ -2582,14 +2582,16 @@ step 0 csh: exit=0
 ~<>echo a\x0d
 ~a\x0d
 ~<>set mail = (0 box box2)\x0d
-~<>echo letter > box\x0d
+~<>sleep 2; echo letter > box; sleep 2\x0d
+~New mail in box.\x0d
 ~<>echo x\x0d
 ~x\x0d
-~<>echo letter > box2\x0d
+~<>sleep 2; echo letter > box2; sleep 2\x0d
+~New mail in box2.\x0d
 ~<>echo y\x0d
 ~y\x0d
 ~<>set mail = box\x0d
-~<>echo more >> box\x0d
+~<>sleep 2; echo more >> box; sleep 2\x0d
 ~<>echo z\x0d
 ~z\x0d
 ~<>set mail = nobox\x0d
