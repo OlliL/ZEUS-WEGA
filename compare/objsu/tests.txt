@@ -64,3 +64,12 @@ expect: exit 1
 host: cmp crt0.o f.o && echo same
 expect: output contains "Can't write on f.o"
 expect: output contains 'same'
+
+== lengths
+# src longsym: names that get one entry of the table less without their underscore: 9 and 22 characters; one of 23
+-- a.c
+int n23456789;
+a234567890123456789012() { return(n23456789); }
+a2345678901234567890123() { return(1); }
+-- case
+step: sh -c 'cc -c a.c; nm a.o; objsu a.o; echo " status $?"; nm a.o; exit 0'

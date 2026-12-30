@@ -52,3 +52,15 @@ operator: type '!echo from the shell\n'
 operator: at 'from the shell' type '\n'
 operator: type '\n'
 expect: output contains 'from the shell'
+
+== terminal-no-erase
+# src init: -n: the place of the cursor is asked from the terminal with ESC ENQ (the operator waits for the ENQ itself), it answers with five characters
+-- t.in
+one
+two
+-- case
+machine: console tty
+machine: pids
+step: 4014 -n t.in
+operator: at '' type '4!`!`\r\n\n'
+expect: output contains 'two'

@@ -557,3 +557,8 @@ file 644 t.in
  line 72
  line 73
  line 74
+== terminal-no-erase (zeus)
+step 0 4014: exit=0
+~\x1b\x05\x1d!``!@\x1fone\x1d dt^\x1ftwo\x1d``^\x1f\x1b;\x1f
+\ no newline
+file 644 t.in as given
