@@ -17,7 +17,7 @@ When the faults are fixed (310), all corpora are gone over once more: what they 
 ## Steps
 
 1. [x] (2026-12-30, Log) What is left out today: `NATIVE_NA`, `EXCLUDE`, `PASS_UNDEF`, `GOPT_ENDS`, the marks `differs.SYSTEM.json`, the notes "no cases" of the issues; each one held against the issues closed in 310, and the case taken in.
-2. [ ] Measured what the corpora reach of their programs, to find the weak ones. The compiler passes have host ports (gcov); how it is measured for a program that runs in the emulator only is open
+2. [x] (2026-12-30, Log) Measured what the corpora reach of their programs, to find the weak ones. The compiler passes have host ports (gcov); how it is measured for a program that runs in the emulator only is open
    (a guess: the addresses z8k-emu runs through, held against the symbols of the program).
 3. [ ] The weak corpora extended, the ones with the largest gaps first.
 4. [ ] The second round for the compiler passes. A fault keeps branches out of reach until 310, as what follows it is undefined and not the same on both sides: #62 (about 170 branches of cas), #503 and #504 (codgen
@@ -35,3 +35,6 @@ When the faults are fixed (310), all corpora are gone over once more: what they 
   z8k-emu and the host cas are built with `-Wextra` too, no host program gives a warning with gcc or clang (owner). The host copy of plzsys is mended in the submodule PLZ, branch `zeus33`; the next `checkall -b` is the first one that builds with it.
 - 2026-12-30: step 2, measured on ZEUS: 314 corpora, own code reached below 90 % in 137, below 80 % in 45. The largest gaps in bytes: gopt, scodgen, codgen, ex, dqueuer, uucico, as, csh, icpload, lex, troff. The corpora of the libraries
   (libc, libm, ...), kern and ccrun are measured at the driver cc there, so their numbers say nothing about the library.
+- 2026-12-30: step 2 done. `host/tools/corpusgap.py` counts all corpora together: ed and edcrypt test one program, dqueuer and xq, the programs of uucp, cparse and scparse share their units, the driver cc runs in many. 90.2 % of the instructions of the programs are reached (453044),
+  77.8 % of those of the libraries; 284 functions of the programs are never run, 3090 only in part. That list, not the table per corpus, leads step 3: first the functions never run (without a caller: dead code, an issue), then the largest gaps.
+  No corpus can run the kernels and the standalone programs. Not measured: what has no symbols (fsc, fse). `checkall -b` with the new host tools and PLZ: every installed file as before.
