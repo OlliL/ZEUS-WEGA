@@ -29,3 +29,5 @@ Kernel and `sa.timer` support both clock modules, U130 and RTC-72421, and find o
 ## Log
 
 - 2026-12-30: begun. Found in `sa.timer` and mended, as its output was written new: #900.
+- 2026-12-30 (owner, on the real P8000): with the RTC-72421: `sa.timer`, the start of the kernel, `datem` without a question; the time is kept while the machine is off (registers read with `PR` of the monitor). Without a clock: `sa.timer` and `datem` as meant. Once the RTC had no valid time after the card had been taken out, with a battery of 2.9 V; the cause is open.
+- 2026-12-30: `sa.timer` takes only a complete date and time (#903). Tried with the model of the chip.

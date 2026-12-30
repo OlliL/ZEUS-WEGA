@@ -38,6 +38,7 @@ static	int  dmsize[] =		/* Tage/Monat (kumulierend) */
 	{ 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365 };
 
 char	estring[20];
+int	num[3];
 long	gettime();
 
 main()
@@ -61,21 +62,26 @@ main()
 	exit(0);
 }
 
-getdat(k)
-register k;
+/* the numbers of estring, one or two digits each with '/' or ':' between them, into num: 1 if there are just n */
+numbers(n)
+register n;
 {
-	register i, c, n;
+	register char *p;
+	register i;
 
-	n = 0;
-	for (i = 0; c = estring[i]; i++) {
-		if (k-1 == 0) {
-			if (c == '/' || c== ':') return(n);
-			if (c < '0' || c > '9') return(-1);
-			n = n*10 + (c-'0');
-		} else
-			if (c == '/' || c == ':') k--;
+	p = estring;
+	for (i = 0; i < n; i++) {
+		if (i > 0 && *p != '/' && *p != ':')
+			return(0);
+		if (i > 0)
+			p++;
+		if (*p < '0' || *p > '9')
+			return(0);
+		num[i] = *p++ - '0';
+		if (*p >= '0' && *p <= '9')
+			num[i] = num[i]*10 + (*p++ - '0');
 	}
-	return(n);
+	return(*p == 0);
 }
 
 outtime(time)
@@ -121,9 +127,11 @@ loop1:
 	gets(estring, sizeof estring);
 	if (estring[0] == 0)
 		goto loop2;
-	month = getdat(1);
-	day = getdat(2);
-	year = getdat(3);
+	if (numbers(3) == 0)
+		goto loop1;
+	month = num[0];
+	day = num[1];
+	year = num[2];
 	if (clksec(year, month, day, 0, 0, 1) == 0)
 		goto loop1;
 	mins = year < 70 ? year + 100 : year;
@@ -137,9 +145,11 @@ loop2:
 	gets(estring, sizeof estring);
 	if (estring[0] == 0)
 		return(1);
-	hour = getdat(1);
-	mins = getdat(2);
-	if (mins<0 || mins>59 || hour<0 || hour>23)
+	if (numbers(2) == 0)
+		goto loop2;
+	hour = num[0];
+	mins = num[1];
+	if (mins > 59 || hour > 23)
 		goto loop2;
 	if ((*m->settime)(hour, mins) == 0)
 		return(0);
