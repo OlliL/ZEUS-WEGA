@@ -547,7 +547,6 @@ Against the 3.21 update.
 
 ##### Fixed Bugs
 
-- **boot**, **sa.format**, **sa.install**, **sa.mkfs**, **sa.timer**, **sa.verify**: the key Backspace deletes the last character also on a terminal that sends DEL for it; before, the whole line was lost ([#904](https://github.com/OlliL/ZEUS-WEGA/issues/904)).
 - **kernel**: `u.o` is made by `cas` alone, without a script that changes bytes in it; nothing changes in use ([#196](https://github.com/OlliL/ZEUS-WEGA/issues/196)).
 - **kernel**: the kernel installed has the same drivers as one made with `sysgen` ([#192](https://github.com/OlliL/ZEUS-WEGA/issues/192), [#193](https://github.com/OlliL/ZEUS-WEGA/issues/193)). `/dev/rlp` and `/dev/rlp2` are the raw printer that lp(4) describes ([#840](https://github.com/OlliL/ZEUS-WEGA/issues/840)).
 - **kernel**: `wpar.o` belongs to the `wpar.c` and the kernel beside it ([#195](https://github.com/OlliL/ZEUS-WEGA/issues/195)).
