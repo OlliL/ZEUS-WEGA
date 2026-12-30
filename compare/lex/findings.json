@@ -662,88 +662,94 @@
  },
  "note": "System III lex (tmp/sys3/usr/src/cmd/lex; main.c as lmain.c, as the SCCS lines name it), byte-identical with ccv1l, the compiler of lex (old/OLDCC.md, v1l: v1q with OLD_D14L, OLD_D3O, OLD_D67, OLD_D67S and the popt of v1r), the stdio.h of the time (head/oldv7), liby, libc-v3 (with atoi 0_3 of ccv1q and calloc 0_2), linked with -i as lex.mk says. The edits of WEGA: the SCCS lines; the option -f (optim = FALSE, between -v and -n); myalloc without the branch for -1 and with the message \"OOPS - calloc returns NULL\"; the tables written as \"={\" (yyvstop, yycrank, yysvec, yymatch, yyextra, yyin).",
  "coverage": {
-  "measured": "2026-12-25",
-  "reached": 3970,
-  "of": 4618,
+  "measured": "2026-12-30",
+  "reached": 5330,
+  "of": 5909,
   "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
-    "reached": "192/199"
+    "reached": "179/186"
    },
    "get1core": {
-    "reached": "75/77"
+    "reached": "49/51"
    },
    "get2core": {
-    "reached": "128/130"
+    "reached": "78/80"
    },
    "get3core": {
-    "reached": "32/34"
+    "reached": "24/26"
    },
    "myalloc": {
     "reached": "13/15"
    },
+   "yylex": {
+    "reached": "882/1009"
+   },
+   "yyparse": {
+    "reached": "437/552"
+   },
    "error": {
-    "reached": "38/41"
+    "reached": "32/39"
    },
    "warning": {
-    "reached": "38/42"
+    "reached": "36/40"
    },
    "lgate": {
-    "reached": "29/32"
+    "reached": "28/31"
    },
    "siconv": {
-    "reached": "47/62"
+    "reached": "34/44"
    },
    "ctrans": {
-    "reached": "0/59"
+    "reached": "34/60"
    },
    "usescape": {
-    "reached": "18/54"
+    "reached": "24/46"
    },
    "cpyact": {
-    "reached": "173/312"
+    "reached": "233/279"
    },
    "gch": {
-    "reached": "87/95"
+    "reached": "76/82"
    },
    "mn2": {
-    "reached": "99/111"
+    "reached": "99/106"
    },
    "mn1": {
-    "reached": "68/76"
+    "reached": "68/75"
    },
    "mn0": {
-    "reached": "26/42"
+    "reached": "26/41"
    },
    "munput": {
     "reached": "41/44"
    },
    "dupl": {
-    "reached": "15/81"
+    "reached": "40/81"
    },
    "cfoll": {
     "reached": "133/135"
    },
    "add": {
-    "reached": "33/41"
+    "reached": "33/40"
    },
    "cgoto": {
-    "reached": "222/235"
+    "reached": "222/234"
    },
    "notin": {
     "reached": "39/41"
    },
    "packtrans": {
-    "reached": "539/551"
+    "reached": "520/531"
    },
    "acompute": {
-    "reached": "223/263"
+    "reached": "221/261"
    },
    "layout": {
-    "reached": "437/610"
+    "reached": "557/597"
    },
    "bprint": {
-    "reached": "75/79"
+    "reached": "73/77"
    },
    "padd": {
     "reached": "60/64"

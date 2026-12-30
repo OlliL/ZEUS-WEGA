@@ -124,28 +124,34 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-25",
-  "reached": 484,
-  "of": 645,
+  "measured": "2026-12-30",
+  "reached": 599,
+  "of": 741,
   "reason": "longsym and the branches for long symbol tables and relocation kinds of object kinds no tool of WEGA writes.",
   "functions": {
    "main": {
-    "reached": "43/56"
+    "reached": "71/78"
+   },
+   "cleanup": {
+    "reached": "0/7"
+   },
+   "lost": {
+    "reached": "0/10"
    },
    "objsu": {
-    "reached": "178/213"
+    "reached": "227/266"
    },
    "shortsym": {
     "reached": "45/49"
    },
    "longsym": {
-    "reached": "91/177"
+    "reached": "125/177"
    },
    "updhdr": {
     "reached": "35/43"
    },
    "updrel": {
-    "reached": "62/70"
+    "reached": "66/74"
    },
    "copy": {
     "reached": "30/37"

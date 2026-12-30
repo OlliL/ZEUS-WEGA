@@ -295,22 +295,22 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-25",
-  "reached": 1378,
-  "of": 1776,
+  "measured": "2026-12-30",
+  "reached": 1441,
+  "of": 1635,
   "reason": "onintr (an interrupt during an update), cmp and warn of a damaged contents file, the editing of change and update by typed input.",
   "functions": {
    "main": {
-    "reached": "162/168"
+    "reached": "147/156"
    },
    "init": {
-    "reached": "67/81"
+    "reached": "62/73"
    },
    "modify": {
-    "reached": "84/97"
+    "reached": "81/86"
    },
    "cmp": {
-    "reached": "0/22"
+    "reached": "17/23"
    },
    "usage": {
     "reached": "16/17"
@@ -322,49 +322,40 @@
     "reached": "0/16"
    },
    "readc": {
-    "reached": "37/45"
+    "reached": "52/63"
    },
    "diff": {
-    "reached": "114/137"
+    "reached": "109/128"
    },
    "show": {
-    "reached": "55/62"
+    "reached": "56/63"
    },
    "mktmps": {
     "reached": "33/35"
    },
    "getline": {
-    "reached": "72/131"
-   },
-   "do_input": {
-    "reached": "42/51"
+    "reached": "69/79"
    },
    "lower": {
     "reached": "11/12"
    },
    "finish": {
-    "reached": "71/98"
+    "reached": "76/100"
    },
    "add": {
     "reached": "47/53"
    },
    "change": {
-    "reached": "85/155"
+    "reached": "144/151"
    },
    "correct": {
-    "reached": "89/111"
-   },
-   "pentry": {
-    "reached": "26/29"
+    "reached": "89/108"
    },
    "setup": {
-    "reached": "18/20"
+    "reached": "15/17"
    },
    "update": {
-    "reached": "128/196"
-   },
-   "ask": {
-    "reached": "28/34"
+    "reached": "162/187"
    },
    "onintr": {
     "reached": "0/11"

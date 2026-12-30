@@ -15,5 +15,16 @@
     "S-QUIRK"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-30",
+  "reached": 124,
+  "of": 183,
+  "functions": {
+   "main": {
+    "reached": "124/183"
+   }
+  },
+  "reason": "The errors of open, lseek and read on /dev/kmem and of nlist and malloc, which the emulator does not make."
  }
 }
