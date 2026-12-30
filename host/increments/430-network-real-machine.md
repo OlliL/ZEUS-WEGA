@@ -107,7 +107,8 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
   - The file sent out with `get` and back with `put` over SLIP is the same (`cmp`).
   - `netstat -i`, `sl0`, SLIP: after the `get` Ipkts 848, Ierrs 0, Opkts 809, Oerrs 1; after the `put` Ipkts 1631, Ierrs 0, Opkts 1707, Oerrs 1. Ierrs does not count a packet with a lost character (only broken frames and heads of CSLIP): TCP and IP throw it away by its checksum, `netstat -s` counts it; that was not read at 9600 baud.
     The one Oerrs is a packet the kernel dropped as the queue of `sl0` was full (`sloutput`, the only place that counts it). Most likely the reason: `IFQ_MAXLEN` is 15 (2.11BSD), `tcp_sendspace` of 4096 bytes is 16 packets of 256.
-  - `ping` from Linux over the line (SLIP, 9600 baud, 84 bytes there and back): 206 to 207 ms, no loss of 4 (MAME: 200 to 220 ms).
+  - `ping` from Linux over the line (SLIP, 9600 baud, 84 bytes there and back): 206 to 207 ms, no loss of 4 (MAME: 200 to 220 ms). With CSLIP at 19200 baud: 111 to 113 ms, no loss of 4.
+    The line alone takes about 179 and 90 ms of it (2 times 86 characters; CSLIP does not compress ICMP), so 20 to 30 ms are left for both machines.
   - `ping` to 127.0.0.1, 56 bytes: 16 to 33 ms, one or two ticks of the clock, no loss. telnet and ftp to 127.0.0.1 work; telnet to itself feels slow (both ends on one CPU, the owner at a serial line).
   - Not measured: the load of the CPU.
 
