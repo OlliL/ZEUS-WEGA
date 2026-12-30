@@ -19,8 +19,8 @@ When the faults are fixed (310), all corpora are gone over once more: what they 
 1. [x] (2026-12-30, Log) What is left out today: `NATIVE_NA`, `EXCLUDE`, `PASS_UNDEF`, `GOPT_ENDS`, the marks `differs.SYSTEM.json`, the notes "no cases" of the issues; each one held against the issues closed in 310, and the case taken in.
 2. [x] (2026-12-30, Log) Measured what the corpora reach of their programs, to find the weak ones. The compiler passes have host ports (gcov); how it is measured for a program that runs in the emulator only is open
    (a guess: the addresses z8k-emu runs through, held against the symbols of the program).
-3. [ ] The weak corpora extended, the ones with the largest gaps first.
-4. [ ] The second round for the compiler passes. A fault keeps branches out of reach until 310, as what follows it is undefined and not the same on both sides: #62 (about 170 branches of cas), #503 and #504 (codgen
+3. [x] (2026-12-30, Log) The weak corpora extended, the ones with the largest gaps first.
+4. [x] (2026-12-30, Log) The second round for the compiler passes. A fault keeps branches out of reach until 310, as what follows it is undefined and not the same on both sides: #62 (about 170 branches of cas), #503 and #504 (codgen
    behind gopt).
 5. [ ] The new expectations recorded in the form of 301.
 
@@ -46,3 +46,15 @@ When the faults are fixed (310), all corpora are gone over once more: what they 
 - 2026-12-30: step 3 begun with the functions never run. Without a caller: taken out (#879; a caller can stand in a file of any ending: `errbsa` is called by a macro of `tdef.hd`). With a caller, a case now: su (envalt), ed (tstd, stdtab, expnd, lenchk), 4014 (execom), acctcon1 (fixup, bootshut:
   #880), hp (fixtty), file (refill). Next: dc (garbage, redef), cpio (postml), awk (msgfiles), cas (sgetexpr), lex (ctrans), yacc, reserv (waitplace), spell (skipv, ncy), uusend (makedir), text_nf and lp_nf (pr1, pr2), val (chkix), cparse (newsect, rmconv), the queuer (summary with requests), bcheck.
   icpload and icpcntrl need the ICP board, which the emulator does not have. The NUL that ed writes behind an expanded line on a terminal is that of System III to System V Release 4: it stays.
+- 2026-12-30: step 3 done. New cases for bc, dc, cb, quot, icheck, upkeep, csh, lex, cpio, 450, ctags, bcheck, cref, objsu, dumpdir, 4014; the faults they found are mended: #881 (dc: an array as the argument of a bc function), #882 (cb: long statements, the end of the
+  file in a string), #883 (ctags), #884 (bcheck: the audit trail, negative numbers); more dead code out (#879: cref, lp_nf, text_nf, gopt). Programs: 90.8 % of the instructions reached. Below 85 % stay, the reason in `findings.json`: icpload, icpcntrl (no ICP board), killall, volcopy, kdb,
+  frec, ex2.13recover, UGETTY, objsu, text_nf, mmchek, dumpdir, ctags. Known and left: `bcheck -y` that mends the list of free records leaves one index node missing, a second run mends it.
+- 2026-12-30: step 4 done: 136 generated programs more in `compare/compiler`, the host pass and the native one agree on each. Branches of the host passes reached (gcov), behind it without what no input reaches or need not reach
+  (the macros SCAN, ADD, UNGET, SAVEREGS, debug output, `cerror` and other internal errors):
+
+  | cpp | cparse | scparse | gopt | codgen | scodgen | popt | spopt | cas | as | plzsys | plzcg |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | 90.2 / 91.0 | 84.4 / 87.6 | 84.1 | 79.2 / 86.3 | 78.1 / 82.5 | 76.9 | 80.3 / 85.3 | 80.1 | 81.2 / 85.3 | 85.6 | 89.4 | 82.4 / 83.7 |
+
+  codgen: what is missing are branches its table does not use (`clocal` SCONV, some letters of `zzzcode`, byte registers in `roverlap`) and conversions cparse folds before; plzcg: operators plzsys does not write (`expand4` ZJMV). Three more minutes of generated programs gave 0.4 % and 0.1 %. The lists `skip.cas` and `skip.cparse` are gone.
+  `z1_91.p` of plzcg recorded again: since #876 plzsys writes other intermediate code, and plzcg says 151 (too many operations) in place of the internal error 28.
