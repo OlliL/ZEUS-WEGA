@@ -55,6 +55,47 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
     | The P8000 receives (`put`) | 135 s | 1454 | 78 % | 0 / 0 | 834 / 664 (the file is 767 packets) |
 
     Sending is twice as fast as at 9600. Receiving does not fill the line any more; with SLIP at 9600 the same file took 783 packets, here 834: a guess is lost characters, so packets sent again.
+  - `netstat -s -p tcp` after all of these (read from two photos; counted since the start of the system, so with the transfers at 9600 baud and with those to 127.0.0.1):
+
+        tcp:
+            5193 packets sent
+                2597 data packets (595802 bytes)
+                8 data packets (816 bytes) retransmitted
+                1864 ack-only packets (1830 delayed)
+                1 URG only packet
+                4 window probe packets
+                710 window update packets
+                12 control packets
+            5167 packets received
+                2620 acks (for 595818 bytes)
+                12 duplicate acks
+                0 acks for unsent data
+                1329 packets (294357 bytes) received in-sequence
+                5 completely duplicate packets (1280 bytes)
+                0 packets with some dup. data (0 bytes duped)
+                1169 out-of-order packets (297168 bytes)
+                0 packets (0 bytes) of data after window
+                0 window probes
+                0 window update packets
+                0 packets received after close
+                54 discarded for bad checksums
+                0 discarded for bad header offset fields
+                0 discarded because packet too short
+            2 connection requests
+            13 connection accepts
+            15 connections established (including accepts)
+            22 connections closed (including 0 drops)
+            1 embryonic connection dropped
+            456 segments updated rtt (of 464 attempts)
+            8 retransmit timeouts
+                0 connections dropped by rexmit timeout
+            0 persist timeouts
+            0 keepalive timeouts
+                0 keepalive probes sent
+                0 connections dropped by keepalive
+
+    54 packets came damaged. How many of them at 19200 baud is not known, as the counter was not read between the transfers; most of them, going by the time and the 834 packets. In MAME `tty4` lost nothing at 19200 baud.
+    Next: `put` at 19200 baud into a file and to `/dev/null`, the counter before and after each: does the disk cost the characters?
   - The file sent out with `get` and back with `put` over SLIP is the same (`cmp`).
   - `netstat -i`, `sl0`, SLIP: after the `get` Ipkts 848, Ierrs 0, Opkts 809, Oerrs 1; after the `put` Ipkts 1631, Ierrs 0, Opkts 1707, Oerrs 1. Ierrs does not count a packet with a lost character (only broken frames and heads of CSLIP): TCP and IP throw it away by its checksum, `netstat -s` counts it; that was not read at 9600 baud.
     The one Oerrs is a packet the kernel dropped as the queue of `sl0` was full (`sloutput`, the only place that counts it). Most likely the reason: `IFQ_MAXLEN` is 15 (2.11BSD), `tcp_sendspace` of 4096 bytes is 16 packets of 256.
