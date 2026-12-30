@@ -130,6 +130,28 @@ step 0 bc: exit=0
  1
  2
 file 644 t.in as given
+== src-array-arguments
+step 0 bc: exit=0
+ 7
+ 0
+ 0
+ 7
+ 2
+ 0
+ 1.5
+file 644 t.in as given
+== src-arrays-all
+step 0 bc: exit=0
+ 5
+ 7
+ 7
+ 5
+ 1
+ 7
+ 10
+ 5
+ 3
+file 644 t.in as given
 == src-backslash
 step 0 bc: exit=0
  3
@@ -137,6 +159,23 @@ file 644 t.in as given
 == src-bad-option
 step 0 bc: exit=1
  unrecognizable argument
+== src-base-incdec
+step 0 bc: exit=0
+ 3
+ 5
+ 5
+ 3
+ 2
+ 3
+ 10
+ 11
+ 11
+ 10
+ A
+ 11
+ 10
+\ 5 lines more, as the 1 above over and over
+file 644 t.in as given
 == src-bundle-many
 step 0 bc: exit=0
  30
