@@ -47,7 +47,10 @@ active since 2026-12-28 on `zeus40`; twelve merges of `zeus33` are made (the log
 2. [x] (2026-12-28; the `sed` for `mch.s` stays: the assemblers know no `#ifdef`) After the first merge: the compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
 3. [ ] Issue #758.
 4. [ ] The release scripts; the disks md and zd.
-5. [ ] A `checkall` with a name of its own, then the full run.
+5. [ ] After the last merge of 3.3: the changes against lost characters of the serial lines also for the kernels without the network, their `#ifdef INET` goes (they help every fast line, not only SLIP; #906, #759):
+   `clokint` (`uts/sys/trap.c`), `mdstrategy` and `mdint` (`md.c`), `bqflush` (`bio.c`, with the `bflush` of ZEUS), the counters and messages of `siok.c` (without `slqlost`, which is of SLIP; tty(4) and the changelog say "a kernel with the network").
+   The kernels without the network then differ from 3.3; their corpora and a boot in MAME.
+6. [ ] A `checkall` with a name of its own, then the full run.
 
 ## Decisions
 
@@ -56,6 +59,7 @@ active since 2026-12-28 on `zeus40`; twelve merges of `zeus33` are made (the log
 - 2026-12-27 (owner): after 3.3 everything is built with the shipped compiler, linker and libc only. A fault of `ld` or `sld` that shows then is mended there, not gone around in the network.
 - 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
 - 2026-12-28 (owner): the parent of `zeus40` becomes `zeus33`, with the first merge after 302: not before, as 302 changes the same Makefiles and scripts; not only after 3.3, as 306 and 310 change many sources and a fault of the tools found by the network can still be mended in 3.3. `zeus33` holds all of `zeus321update`, which is merged directly no more.
+- 2026-12-31 (owner): the changes of #906 become common to all kernels only after the last merge of 3.3 (step 5); 3.3 itself does not get them.
 
 ## Not part of it
 
