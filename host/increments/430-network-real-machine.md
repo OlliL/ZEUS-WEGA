@@ -157,6 +157,7 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
      5 of the 6 are still the search of `mdstrategy`, when a block belongs far in front of the end of the queue. Left as it is: it costs next to nothing.
    - [x] 2026-12-31 (owner), both once more with one kernel, the final one without the notes of addresses (sources of 2fd0ffa50), the same start of the system: `/dev/null` 0 bad checksums, 109 s, 1808 bytes/s (97 %); into a file 17 bad checksums, 116 s, 1699 bytes/s (91 %).
      Into a file it varies from run to run: 111 and 116 s, 10 and 17 bad checksums. The number of overflows of this run was not noted.
+     All values of 2026-12-30 and 2026-12-31 are with the WDC emulator of the owner in place of WDC and drive: no seeks. With a real drive the queue of the kernel gets longer, so more may be lost; not measured.
    - [ ] For ZEUS: build it with the change of `clokint`; whether its disk drivers have such a search too.
 
 ## Decisions
