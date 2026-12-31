@@ -659,6 +659,9 @@ register struct state *state;
  
 out:
 	inclock = 0;
+#ifdef INET
+	evi();		/* the rest is only of this interrupt; with the interrupts off a line at 19200 baud lost characters (issue #906) */
+#endif
 	if (SYSMODE(ps) == 0) {
 		u.u_utime++;
 		a = CPU_USER;

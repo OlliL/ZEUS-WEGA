@@ -141,8 +141,10 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 
      All 7 come 1.2 to 1.5 ms after a tick, the clock (i1) was the interrupt before, the places are different ones: **the interrupt of the clock is the cause without the disk.** `clokint` (`uts/sys/trap.c`) works with the interrupts off, the calls of `timeout` too;
      it lets them in (`evi`) only in the part that comes once a second. That is nearly as long as the 3 characters the SIO holds.
-   - [ ] The same kernel with a `put` into a file: which place is it with the disk?
-   - [ ] Then mend both: `clokint` lets the interrupts in before its accounting (`#ifdef INET`); the disk as its addresses tell.
+   - [x] 2026-12-31 (owner): the same kernel with a `put` into a file: 139 overflows, 81 bad checksums (26 to 107), 142 s. Of the 12 noted places six are the same, `evi` called at the end of `mdstrategy` (0000:094E from 0200:5C64), several in a row without another interrupt between them;
+     the others are the clock again. `mdstrategy` looks for the place of a block in the queue of the disk from its front, with the interrupts off: with a long queue (a `sync`) that takes milliseconds.
+   - [x] 2026-12-31: both changed (`#ifdef INET`): `clokint` lets the interrupts in before its accounting, `mdstrategy` looks from the end of the queue, where most blocks belong. In MAME: boot, files copied side by side and compared, `fsck` without a fault. ZEUS has the change of `clokint` too, not built yet.
+   - [ ] Measure again on the real P8000, `/dev/null` and a file (owner).
 
 ## Decisions
 

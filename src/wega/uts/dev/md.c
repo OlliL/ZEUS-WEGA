@@ -96,10 +96,20 @@ register struct buf *bp;
 
 	/* Einordnen des Auftrags */
 	dvi();
+#ifdef INET
+	/* the same place, looked for from the end, where most blocks belong: with a long queue the interrupts
+	   were off too long for a line at 19200 baud (issue #906) */
+	for (ptr = mdtab.b_actl; ptr != (struct buf *)&mdtab; ptr = ptr->av_back)
+		if (bp->b_dev > ptr->b_dev ||
+		    (bp->b_dev == ptr->b_dev && bp->b_blkno >= ptr->b_blkno))
+			break;
+	ptr = ptr->av_forw;
+#else
 	for (ptr = mdtab.b_actf; ptr != (struct buf *)&mdtab;ptr = ptr->av_forw)
 		if (bp->b_dev < ptr->b_dev ||
 		    (bp->b_dev == ptr->b_dev && bp->b_blkno < ptr->b_blkno))
 			break;
+#endif
 	bp->av_forw = ptr;
 	bp->av_back = ptr->av_back;
 	ptr->av_back->av_forw = bp;
