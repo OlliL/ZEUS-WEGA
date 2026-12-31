@@ -43,7 +43,7 @@ The paths of a machine are set in one place, `host/tools/paths.sh` (every variab
     make -C host/z8k-emu            # the emulator
     make -C host all                # the cross tools of host/
     make -C host release            # the release of WEGA and ZEUS: the install trees, checked, and the images in build/out/release
-    make -C host release-test       # the disks booted in MAME, the installation from the floppies and from the tape (about 30 minutes)
+    make -C host release-test       # the disks booted in MAME, the installation from the floppies and from the tape
 
 `make release` (`host/release/release.sh`) checks the tools first, copies the files of git to `build/wega/tree`, builds the
 system there (`make all`, `make install`), compares the installed tree with `host/release/expected-wega.csv` and writes
