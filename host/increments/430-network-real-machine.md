@@ -155,6 +155,8 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
    - [x] 2026-12-31: `mdint` lets the interrupts in before it gives back its buffers (up to 8), `bqflush` before `bwrite`; the queue of SLIP (`slq`) holds 256 characters instead of 64. In MAME as before: files compared, `fsck` without a fault.
    - [x] 2026-12-31 (owner), the same `put` into a file with 2fd0ffa50: 6 overflows (first: 139), none lost in the queue of SLIP, 10 bad checksums (first: 81), 111 s, 1775 bytes/s, 95 % of the line (first: 142 s, 1388 bytes/s).
      5 of the 6 are still the search of `mdstrategy`, when a block belongs far in front of the end of the queue. Left as it is: it costs next to nothing.
+   - [x] 2026-12-31 (owner), both once more with one kernel, the final one without the notes of addresses (sources of 2fd0ffa50), the same start of the system: `/dev/null` 0 bad checksums, 109 s, 1808 bytes/s (97 %); into a file 17 bad checksums, 116 s, 1699 bytes/s (91 %).
+     Into a file it varies from run to run: 111 and 116 s, 10 and 17 bad checksums. The number of overflows of this run was not noted.
    - [ ] For ZEUS: build it with the change of `clokint`; whether its disk drivers have such a search too.
 
 ## Decisions
