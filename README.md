@@ -43,7 +43,7 @@ The paths of a machine are set in one place, `host/tools/paths.sh` (every variab
     make -C host/z8k-emu            # the emulator
     make -C host all                # the cross tools of host/
     make -C host release            # the release of WEGA and ZEUS: the install trees, checked, and the images in build/out/release
-    make -C host release-test       # the disks booted in MAME, the installation from the floppies (about 20 minutes)
+    make -C host release-test       # the disks booted in MAME, the installation from the floppies and from the tape (about 30 minutes)
 
 `make release` (`host/release/release.sh`) checks the tools first, copies the files of git to `build/wega/tree`, builds the
 system there (`make all`, `make install`), compares the installed tree with `host/release/expected-wega.csv` and writes
@@ -78,16 +78,21 @@ Each host tool is checked against the native program by its corpus (`host/tools/
 ## Building under WEGA and ZEUS
 
 The Makefiles of `src/` are written for the make of WEGA too (no `?=`, `cd dir ; $(MAKE)`, no line of more than
-511 characters). Disk 2 of the release holds `src` on `/z`; booted in MAME (`host/mame/wega_boot.lua` logs in and
-types a command):
+511 characters). Disk 2 of each system in the release holds `src` on `/z`. The clock must be later than the files of the disk, which have the date of
+the release (`src/RELEASE_DATE`), else `make` builds the same things again and again; WEGA takes the time from a clock module without asking.
+On WEGA (`host/mame/wega_boot.lua` boots it in MAME, logs in and types a command):
 
     set path=(/bin /usr/bin /etc)
     setenv PATH "/bin:/usr/bin:/etc"
     cd /z/src
     make PREFIX=/z/install all install
 
-On ZEUS (disk 2 of ZEUS) `make -e SHELL=/bin/sh VARIANT=zeus VDEF=-DZEUS PREFIX=/z/install all install`; set the clock first (`date 0601120089`), it must be
-later than the sources.
+On ZEUS:
+
+    cd /z/src
+    make -e SHELL=/bin/sh VARIANT=zeus VDEF=-DZEUS PREFIX=/z/install all install
+
+The clock is set with `date mmddhhmmyy`, for example `date 0104120027`.
 
 This takes about 12 hours in MAME without throttle. The installed tree can be read from the disk image with
-`host/tools/wegafs.py extract` and compared with the same list as on the host.
+`host/tools/wegafs.py extract` and compared with the build of the host (`host/release/nativecmp.py`).
