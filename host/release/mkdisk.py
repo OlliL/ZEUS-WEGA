@@ -3,7 +3,7 @@
 
   mkdisk.py --tree PREFIX --pack PACK --out IMAGE [--drive K5504|MAME151] [--kernel FILE] [--z DIR] [--zgit] [--time SECONDS]
 
-  --tree    the install tree (make install PREFIX=...): every entry of host/release/expected-wega321.csv is taken from it
+  --tree    the install tree (make install PREFIX=...): every entry of host/release/expected-wega.csv is taken from it
             (mode, owner, devices and links from the list; a file must have the size and checksum of the list)
   --pack    the host pack (host/pack/pack): the manual pages the floppies hold packed (NAME.z in host/floppies/manifest.csv) are packed on the disk too
   --kernel  the kernel of the disk, /wega (default: PREFIX/wega). Its table md_sizes gives the partitions of the drive 0:
@@ -39,7 +39,7 @@ import mkzfs  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, '..', 'floppies'))
 import mkfloppies  # noqa: E402
 
-LIST = os.path.join(HERE, 'expected-wega321.csv')
+LIST = os.path.join(HERE, 'expected-wega.csv')
 BS = W.BSIZE
 # drive types: name (12), cylinders, heads, sectors, precompensation, ramp, z0 z1 n0 x0 n1 x1 (sa.format.c typ[]; MAME151 as
 # measured in sector 0 of the owner's formatted disk)

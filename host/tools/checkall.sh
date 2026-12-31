@@ -6,7 +6,7 @@
 # enough and leaves the working tree alone. Each system is built once, nothing is compared with an original:
 #   1. the C99 tools of host/ (selfbuild.sh tools, as make release), then for wega and zeus, side by side, in a tree of its own: the root of the build
 #      (selfbuild.sh boot: headers, make lib), make cmds, make uts, make install into an empty root: tree/WEGA -> install, tree.zeus/WEGA -> install.zeus;
-#   2. what is installed: every file and directory of host/release/expected-SYSTEM321.csv and no other (mkexpected.py names: only the names);
+#   2. what is installed: every file and directory of host/release/expected-SYSTEM.csv and no other (mkexpected.py names: only the names);
 #      the layouts of the kernel's structures (mklayout.py), the cases of the corpora (casecheck.py), the roots the corpora run in (mkroot.py: root.wega, root.zeus);
 #   3. the own tests of the emulator, then the corpora of compare/CORPORA (host/recon/corpusref.py, side by side): the programs of the build of 1 against the recorded
 #      results compare/NAME/expected.txt, and the host programs of 1 against the native ones. No original is read (GEN-15), nothing kept from an earlier run.

@@ -1443,7 +1443,7 @@ path,type,mode,uid,gid,links,major,minor,size,sha256
 /usr/sys/sys,d,0775,3,0,,,,,
 /usr/sys/sys/LIB1,f,0644,3,0,1,,,145786,a68e8e54df28b2962f49a6ae32a0f188a5236fcf3b0582772926d3fd9bd373ea
 /usr/tmp,d,0777,3,0,,,,,
-/wega,f,0444,0,0,1,,,103692,f45e306c761ddf441b6aa2275fcb11929c36d5f0722f10242cf4fd4cfbbf7840
+/wega,f,0444,0,0,1,,,103692,b7f5dcd51e567f477b482e182eab462e99ad5ce7950facdfe42dd6d2f448fbb5
 /z,d,0775,3,0,,,,,
 /z/bin,d,0755,0,0,,,,,
 /z/bin/learn,f,0755,0,0,1,,,24716,5515406a2d51727cf503e35f5ddb05090a331a05d5b536a184b445aa5aa22c2b

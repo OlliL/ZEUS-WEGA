@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """nativecmp.py wega|zeus INSTALL TREE: the install tree of a native build (host/tools/nativebuild.sh, or /z/install out of the image of a disk,
-275 step 12) against the list expected-*321.csv; what differs from the list is held against TREE, the install tree of a checkall. No fault is
+275 step 12) against the list expected-*.csv; what differs from the list is held against TREE, the install tree of a checkall. No fault is
 what a native build cannot have alike:
   - the archives of ar: the dates, owners and modes in the heads of the members (on the host ar writes fixed ones); every member must be the same
-  - /wega: the date "Generated" (its length may differ: the year 2026 is 126)
   - lib/adventure of the games: it saves its memory with the buffers of stdio; the size must be the same and at most 400 bytes differ
   - cmp.n.d.m, cmp.t.d.m of ZEUS: nroff and troff save their registers with the date (4 bytes)
 Exit status 1 when anything else differs, is missing or too many."""
 import contextlib
 import io
 import os
-import re
 import struct
 import sys
 
@@ -30,19 +28,10 @@ def members(d):
     return r if o in (len(d), len(d) + 1) else None
 
 
-def date(d):
-    return re.sub(rb'Generated \d+/\d+/\d+ \d+:\d+:\d+', b'Generated', d)
-
-
 def why(p, a, b):
     """the reason a difference is none, or None"""
     if a[:2] == b[:2] and members(a) and members(a) == members(b):
         return '%d members the same, only their heads differ' % len(members(a))
-    if p == '/wega':
-        x, y = (re.search(rb'Generated \d+/\d+/\d+ \d+:\d+:\d+', d) for d in (a, b))
-        if x and y and len(a) - len(b) in range(len(x[0]) - len(y[0]), len(x[0]) - len(y[0]) + 2):
-            return 'the date of the build; the rest is not compared, the addresses move with it' if len(x[0]) != len(y[0]) else \
-                ('the date of the build' if date(a) == date(b) else None)
     if p.endswith('/lib/adventure') and len(a) == len(b) and sum(x != y for x, y in zip(a, b)) <= 400:
         return 'the saved memory: the buffers of stdio'
     if p in ('/usr/lib/macros/cmp.n.d.m', '/usr/lib/macros/cmp.t.d.m') and len(a) == len(b):

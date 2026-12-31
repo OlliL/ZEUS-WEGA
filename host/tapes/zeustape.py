@@ -1,8 +1,4 @@
-"""zeustape.py: the formats of the installation tape of ZEUS (increment 270): SIMH .tap, dump(M), tar(1) as they write them.
-
-What dump and tar leave in the unused parts of a record is the content of their buffer before: Dump and Tar keep the same
-buffer, so that their output is byte for byte that of the programs (measured on zeus-3.21-install.tap).
-"""
+"""zeustape.py: the formats of the installation tape of ZEUS (increment 270): SIMH .tap, dump(M), tar(1) as they write them."""
 import struct
 
 TBLOCK = 512
@@ -66,21 +62,6 @@ def map_inodes(m):
     return {k * 8 + b + 1 for k in range(0, len(m), 2) for b in range(16) if struct.unpack_from('>H', m, k)[0] >> b & 1}
 
 
-def ranges(inos):
-    """'1 3-122' for a set of inodes"""
-    out = []
-    for i in sorted(inos):
-        if out and out[-1][1] == i - 1:
-            out[-1][1] = i
-        else:
-            out.append([i, i])
-    return ' '.join('%d' % a if a == b else '%d-%d' % (a, b) for a, b in out)
-
-
-def from_ranges(s):
-    return {i for w in s.split() for a, _, b in (w.partition('-'),) for i in range(int(a), int(b or a) + 1)}
-
-
 def dump_read(d):
     """the output of dump: ({date, ddate, label, clri, bits}, {type of the map: inodes}, [(inode, dinode of 64 bytes, blocks)])"""
     n, i, par, maps, inodes = len(d) // TBLOCK, 0, {}, {}, []
@@ -106,16 +87,9 @@ def dump_read(d):
     return par, maps, inodes
 
 
-def contents(entries):
-    """a list .contents as upkeep -i writes it (src/common/cmd/upkeep.c): name, mode, uid, gid of every entry of a directory"""
-    return b''.join(struct.pack('>HHH16s', mode & 0o7777, uid, gid, name.encode()) for name, mode, uid, gid in entries)
-
-
-def blocks(data, slack=b''):
-    """data filled up to whole blocks: slack is what stood behind it in the last one of the tape of 3.21; zeros when empty, or when the file has another size
-    now (300: a slack of the wrong length moved everything behind it, the packages could not be read beyond that file)"""
-    n = -len(data) % TBLOCK
-    return data + (slack if len(slack) == n else b'\0' * n)
+def blocks(data):
+    """data filled up to whole blocks"""
+    return data + b'\0' * (-len(data) % TBLOCK)
 
 
 class Dump:
@@ -192,7 +166,7 @@ class Tar:
             self.out += self.buf
             self.n = 0
 
-    def file(self, name, mode, uid, gid, mtime, link, data, slack=b''):
+    def file(self, name, mode, uid, gid, mtime, link, data):
         h = bytearray(TBLOCK)
         f = '%6o ' % mode, '%6o ' % uid, '%6o ' % gid, '%11o ' % (self.sizes[link] if link else len(data)), '%11o ' % mtime	# a link: the size of its file
         h[0:len(name)] = name.encode()
@@ -206,7 +180,7 @@ class Tar:
         self.put(bytes(h))
         if not link:
             self.sizes[name] = len(data)
-            d = blocks(data, slack)
+            d = blocks(data)
             for o in range(0, len(d), TBLOCK):
                 self.put(d[o:o + TBLOCK])
 

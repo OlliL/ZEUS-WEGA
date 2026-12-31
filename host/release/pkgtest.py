@@ -6,7 +6,7 @@ WEGA that installtest.py has installed; then learn and the games are started (in
 
 IMAGES: the images of make release (build/wega/images); DISK.chd: the disk of installtest.py (copied into WORK: MAME writes into it).
 The system starts with the start disk in the first drive (it loads the coupling software: without it the floppies cannot be reached), NMI at the
-16-bit monitor: multi-user, login wega. Then every file of the packages is looked for on the disk (expected-wega321.csv: type, mode, owner,
+16-bit monitor: multi-user, login wega. Then every file of the packages is looked for on the disk (expected-wega.csv: type, mode, owner,
 data). The console goes to WORK/console.log. Exit status 0: all as expected."""
 import csv
 import os

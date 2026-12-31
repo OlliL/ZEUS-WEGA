@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """installtest.py - the installation of WEGA in MAME from the start disk and the 14 installation floppies, as the
-manual does it (increment 180, step 3); the disk is compared with host/release/expected-wega321.csv afterwards.
+manual does it (increment 180, step 3); the disk is compared with host/release/expected-wega.csv afterwards.
 
   installtest.py IMAGES WORK [TREE]
 

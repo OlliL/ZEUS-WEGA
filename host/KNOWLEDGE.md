@@ -1783,7 +1783,7 @@ the originals come out byte for byte.
   directory test (`st_mode & 040000`), the percentage `%.1f`.
 
 The manual pages (308): `man`, `getNAME` (for `makewhatis`) and `whereis` read a page packed as `NAME.z` through `/usr/bin/pcat`; a plain one of the same name comes first. A page that another one takes in by `.so` must stay plain: nroff opens it itself.
-Both systems are delivered with them packed: WEGA on the floppies and the disk (`host/floppies/manifest.csv`), ZEUS on the tape and the disks (`zeus-images.sh`, `mktape.py --changed`); `make install` installs plain ones, `make packman PREFIX=DIR` (`src/packman.sh`) packs them.
+Both systems are delivered with them packed: WEGA on the floppies and the disk (`host/floppies/manifest.csv`), ZEUS on the tape and the disks (`zeus-images.sh`, `host/tapes/mktape.py`); `make install` installs plain ones, `make packman PREFIX=DIR` (`src/packman.sh`) packs them.
 
 ## The PLZ files of the root (increment 170, step 0.1, measured 2026-12-12)
 

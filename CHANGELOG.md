@@ -402,7 +402,7 @@ Against the 3.21 update.
 
 ##### Changed Behaviour
 
-- **kernel**: names itself Release 3.3 at the start and in `uname`, on both systems.
+- **kernel**: names itself Release 3.3 at the start and in `uname`, on both systems, with the date of the release behind "Generated" (before: 1989 or 1984). A kernel made with sysgen still shows the time at which it was made ([#905](https://github.com/OlliL/ZEUS-WEGA/issues/905)).
 - **kernel**: a user or group number of 60000 and more is refused by `setuid` and `setgid`; before, numbers from 32768 on were compared with their sign and let through ([#492](https://github.com/OlliL/ZEUS-WEGA/issues/492)).
 
 ##### Fixed Bugs
@@ -474,6 +474,8 @@ Against the 3.21 update.
 
 ##### Changed Behaviour
 
+- **installation tape**: the files are in the order of 3.21 and the installation goes the same way, but the first of the two dumps for `/` and for `/usr` has the whole system now, the second is empty. Every file has the date of the release.
+- **kernel**: the second name of `/zeus` is `/zeus2_3.3` now; before, `/zeus2_3.21`.
 - **kernel**: `/usr/sys/sys/sys1.o` is no longer installed: it is in the library `LIB1` of the same directory.
 
 ##### Fixed Bugs

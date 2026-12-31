@@ -46,9 +46,9 @@ The paths of a machine are set in one place, `host/tools/paths.sh` (every variab
     make -C host release-test       # the disks booted in MAME, the installation from the floppies (about 20 minutes)
 
 `make release` (`host/release/release.sh`) checks the tools first, copies the files of git to `build/wega/tree`, builds the
-system there (`make all`, `make install`), compares the installed tree with `host/release/expected-wega321.csv` and writes
+system there (`make all`, `make install`), compares the installed tree with `host/release/expected-wega.csv` and writes
 the 14 installation floppies, those of the packages, the start disk and two hard disks (raw, `.cqm`, `.td0`, `.chd`), then the same for ZEUS
-(`expected-zeus321.csv`; the installation tape with the update in it, two hard disks), each kind as a ZIP in `build/out/release`, with `SHA256SUMS`. It needs
+(`expected-zeus.csv`; the installation tape, two hard disks), each kind as a ZIP in `build/out/release`, with `SHA256SUMS`. It needs
 nothing of `tmp/`: the files of the system that the build reads (the headers, the libraries)
 are made from `src` first (`build/wega/boot.wega`, `boot.zeus`).
 

@@ -56,20 +56,20 @@ plzdriver:
 	$(MAKE) -C PLZ all
 	$(MAKE) -C plzdriver all
 
-# the release 3.21 of WEGA and ZEUS (increments 180, 270): the install trees against release/expected-*.csv, the images; build/out/release
+# the release of WEGA and ZEUS (increments 180, 270): the install trees against release/expected-*.csv, the images; build/out/release
 release:
 	sh release/release.sh
 
-# the installation tape with the update and the disks of ZEUS 3.21 (increments 270, 292) from an install tree of the ZEUS build (install.zeus of checkall.sh -b):
+# the installation tape and the disks of ZEUS (increments 270, 320) from an install tree of the ZEUS build (install.zeus of checkall.sh -b):
 # make -C host zeus-images TREE=/abs/install.zeus; build/out/zeus: .tap, .img (raw), .chd
 zeus-images:
 	sh release/zeus-images.sh "$(TREE)"
 
 # the installation of ZEUS from that tape in MAME (host/mame/README.md; MAME_ZEUS), and the disk of zeus-images checked and booted; the comparison of the
 # two disks is only a report
-ZTAP = ../build/out/zeus/zeus-3.21-update-install.tap
-ZRAW = ../build/out/zeus/zeus-3.21.img
-ZCHD = ../build/out/zeus/zeus-3.21.chd
+ZTAP = ../build/out/zeus/zeus-3.3-install.tap
+ZRAW = ../build/out/zeus/zeus-3.3.img
+ZCHD = ../build/out/zeus/zeus-3.3.chd
 zeus-images-test:
 	python3 mame/zeus_install.py -w ../build/zeus/installtest $(ZTAP)
 	python3 release/zeusdiskcmp.py $(ZRAW)
@@ -84,10 +84,10 @@ release-test:
 	python3 release/boottest.py ../build/wega/images/disk2/disk2.chd ../build/wega/boottest2
 	python3 release/installtest.py ../build/wega/images ../build/wega/installtest
 	python3 release/pkgtest.py ../build/wega/images ../build/wega/installtest/disk.chd ../build/wega/pkgtest
-	$(MAKE) zeus-images-test ZTAP=$(ZI)/zeus-tape/zeus-3.21-update-install.tap ZRAW=$(ZI)/zeus-disk1/zeus-3.21.raw ZCHD=$(ZI)/zeus-disk1/zeus-3.21.chd
-	python3 mame/zeus_boot.py -d $(ZI)/zeus-disk2/zeus-3.21-src.chd -w ../build/zeus/boottest2 'uname -a' 'df' 'ls /z/src'
+	$(MAKE) zeus-images-test ZTAP=$(ZI)/zeus-tape/zeus-3.3-install.tap ZRAW=$(ZI)/zeus-disk1/zeus-3.3.raw ZCHD=$(ZI)/zeus-disk1/zeus-3.3.chd
+	python3 mame/zeus_boot.py -d $(ZI)/zeus-disk2/zeus-3.3-src.chd -w ../build/zeus/boottest2 'uname -a' 'df' 'ls /z/src'
 
-# the native build of 3.21 under the emulator (increment 275): the make and sh of the install tree SYS=wega|zeus of the checkall NAME=n (it keeps
+# the native build under the emulator (increment 275): the make and sh of the install tree SYS=wega|zeus of the checkall NAME=n (it keeps
 # its trees with CHECK_KEEP=1) build src as on the machine, twice; about an hour per system. Before a release and after larger changes of Makefiles.
 nativebuild:
 	i=install ; [ "$(SYS)" = zeus ] && i=install.zeus ; sh tools/nativebuild.sh "$(SYS)" /tmp/wega_check$(if $(NAME),.$(NAME))/$$i
