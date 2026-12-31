@@ -7,7 +7,7 @@ software for WEGA was delivered (owner 2026-12-25).
 packages.csv: floppy, the name in the tar, the file or directory below PREFIX (make install). First in each tar lie README and INSTALL of
 src/wega/pkg/FLOPPY; in INSTALL @Z@ and @USR@ become the blocks the files need below /z and /usr (with their indirect blocks).
 The tar is that of WEGA (src/wega/cmd/tar.c: the header of V7, no entries for directories), owner 0/0, modes of the tree without the right to write for others than the owner (a tree has them by the umask), all with the
-time SOURCE_DATE_EPOCH (default 600000000, as mkfloppies.py). Exit status 1 when a file is missing or a floppy is too small."""
+time of the release (as mkfloppies.py). Exit status 1 when a file is missing or a floppy is too small."""
 import argparse
 import csv
 import os
@@ -19,7 +19,7 @@ import mkfloppies  # noqa: E402
 
 PKG = os.path.join(HERE, '..', '..', 'src', 'wega', 'pkg')
 SIZE = 1440 * 512
-TIME = int(os.environ.get('SOURCE_DATE_EPOCH', '600000000'))
+TIME = mkfloppies.reldate.seconds()
 
 
 def blocks(n):

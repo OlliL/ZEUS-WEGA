@@ -51,7 +51,7 @@ entries); free blocks are 0xE5.
 
 ### Times
 
-Everything has the time `$SOURCE_DATE_EPOCH`, default 600000000 (01/05/89), as on the disks (`host/release/mkdisk.py`): two runs give the same image.
+Everything has the time of the release (`src/RELEASE_DATE`, `host/tools/reldate.py`), as on the disks (`host/release/mkdisk.py`): two runs give the same image.
 
 ## Options of mkfloppies.py
 

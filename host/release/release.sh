@@ -13,7 +13,7 @@
 #      installation tape, the two disks (disk1 as released, disk2 with the sources on /z) in build/wega/images/zeus
 #   8. build/out/release: a ZIP per kind (wega33-floppies-raw.zip, -cqm, -td0; -packages and -start likewise; wega33-disk1-raw.zip,
 #      -chd; wega33-disk2-raw.zip, -chd; zeus33-tape.zip, zeus33-disk1-raw.zip, -chd, zeus33-disk2-raw.zip, -chd), the times of the
-#      files fixed (SOURCE_DATE_EPOCH, default 600000000), so that two runs give the same ZIP; SHA256SUMS of them
+#      files that of the release (host/tools/reldate.py), so that two runs give the same ZIP; SHA256SUMS of them
 # The boot test of the disks in MAME: make -C host release-test (boottest.py; after this).
 # The logs: build/wega/make.SYSTEM.log. macOS: build/ is a link to the case-sensitive volume (getty and GETTY).
 # Environment: as paths.sh; MAKEJOBS (default -jNPROC).
@@ -135,7 +135,7 @@ echo "release: `grep 'as expected' $B/zeus-images.log | tr '\n' ';'` 2 disks of 
 O=$REPO/build/out/release
 rm -rf $O
 mkdir -p $O
-T=`python3 -c "import time; print(time.strftime('%Y%m%d%H%M.%S', time.gmtime(${SOURCE_DATE_EPOCH:-600000000})))"`
+T=`python3 $REPO/host/tools/reldate.py touch`
 for k in floppies:raw floppies:cqm floppies:td0 packages:raw packages:cqm packages:td0 start:raw start:cqm start:td0 disk1:raw disk1:chd disk2:raw disk2:chd; do
 	e=${k#*:} k=${k%%:*}
 	(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega33-$k-$e.zip `ls *.$e | LC_ALL=C sort`) || exit 1	# C: the same order on every host

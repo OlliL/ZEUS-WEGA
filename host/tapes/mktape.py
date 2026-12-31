@@ -20,6 +20,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 import zeusfiles as F  # noqa: E402
+import reldate  # noqa: E402  (host/tools)
 import zeustape as Z  # noqa: E402
 from zeusfiles import W  # noqa: E402
 
@@ -92,7 +93,7 @@ def main():
     ap.add_argument('--built', required=True, help='the directory of "make tape" (src/zeus/cmd): the programs that are only on the tape')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
-    files, t = F.load(os.path.normpath(a.tree)), F.release_time()
+    files, t = F.load(os.path.normpath(a.tree)), reldate.seconds()
 
     def built(name):
         with open(os.path.join(a.built, name), 'rb') as f:

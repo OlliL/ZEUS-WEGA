@@ -36,7 +36,7 @@ from mamerun import Session  # noqa: E402
 import mkdisk  # noqa: E402
 
 GEO = (1024, 5, 18)
-DATE = '01/05/89'
+DATE = time.strftime('%m/%d/%y', time.gmtime(mkdisk.reldate.seconds()))
 RUNTIME = ('/etc/mnttab', '/etc/utmp')	# written by mount (/etc/mfs of new.install) and by init (3.21 delivers an empty utmp)
 
 

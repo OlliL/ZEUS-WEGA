@@ -5,7 +5,6 @@ manifest.csv: a line per name. package: root, usr (the two file systems of the i
 type f d b c; mode, uid, gid; link: the first name of its i-node, for every further one; major, minor. A manual page packed in the tree (NAME.z,
 src/packman.sh) is taken packed. The lists .contents of upkeep(M) are made here: every entry of the directory, in a package those of the package."""
 import csv
-import datetime
 import os
 import struct
 import sys
@@ -14,19 +13,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', 'tools')]
 import wegafs as W  # noqa: E402
 
-SRC = os.path.join(HERE, '..', '..', 'src')
 INTERLEAVE, CYLINDER = 16, 256		# as samkfs is told: (m n) 16 256
 SLOTS = 318				# the free entries of lost+found, as makenewfs makes them
 TYPES = {'f': W.IFREG, 'd': W.IFDIR, 'b': W.IFBLK, 'c': W.IFCHR}
 SYSTEM = {'root': 6000, 'usr': 12000}	# the file systems of the installation: blocks
 PACKAGES = 'acct gopt learn sccs zmenu voldump plzasm games crash'.split()	# files 9 to 17 of the tape
-
-
-def release_time():
-    """the date of the release (src/RELEASE_DATE) in seconds: that of every file of the tape and the disks"""
-    with open(os.path.join(SRC, 'RELEASE_DATE')) as f:
-        d = datetime.datetime.strptime(f.readline().strip(), '%m/%d/%y %H:%M:%S')
-    return int(d.replace(tzinfo=datetime.timezone.utc).timestamp())
 
 
 class Entry:

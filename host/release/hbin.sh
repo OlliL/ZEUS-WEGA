@@ -11,9 +11,12 @@ mkdir -p "$1"
 put() {
 	ln -sf $1 "$2"
 }
-# ar: a member gets a fixed date, owner and mode (AR_TIME of host/ar; else LIB1, LIB2, BOOTLIB, libc.a, slibc.a of WEGA differ from build to build)
+# the time of the release (src/RELEASE_DATE): of the members of an archive and the clock of chkout
+T=`python3 $H/tools/reldate.py`
+[ -n "$T" ] || exit 1
+# ar: a member gets this date, a fixed owner and mode (AR_TIME of host/ar; else LIB1, LIB2, BOOTLIB, libc.a, slibc.a of WEGA differ from build to build)
 [ -x $H/ar/ar ] || { echo "hbin.sh: $H/ar/ar is missing (make -C host all)" >&2; exit 1; }
-printf '#!/bin/sh\nAR_TIME=${AR_TIME:-${SOURCE_DATE_EPOCH:-600000000}}; export AR_TIME\nexec %s "$@"\n' $H/ar/ar > "$1/ar"
+printf '#!/bin/sh\nAR_TIME=${AR_TIME:-%s}; export AR_TIME\nexec %s "$@"\n' $T $H/ar/ar > "$1/ar"
 chmod +x "$1/ar"
 for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas binutils/ranlib binutils/strip binutils/size yacc/yacc lex/lex; do
 	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }
@@ -24,10 +27,10 @@ for t in plzdriver/plz:plz plzdriver/uimage:uimage PLZ/z8000/plzasm/plzasmz8000:
 	[ -x $H/${t%%:*} ] || { echo "hbin.sh: $H/${t%%:*} is missing (make -C host all)" >&2; exit 1; }
 	put $H/${t%%:*} "$1/${t#*:}"
 done
-# chkout: with a fixed clock (605545021: 10.03.1989 09:57:01, the date of the kernel of WEGA 3.1; CHKOUT_TIME another one; no TZ in the
+# chkout: with a fixed clock (CHKOUT_TIME another one; no TZ in the
 # guest: EST of the libc of WEGA)
 [ -x $H/chkout/chkout ] || { echo "hbin.sh: $H/chkout/chkout is missing (make -C host all)" >&2; exit 1; }
-printf '#!/bin/sh\nunset TZ\nCHKOUT_TIME=${CHKOUT_TIME:-605545021} exec %s "$@"\n' $H/chkout/chkout > "$1/chkout"
+printf '#!/bin/sh\nunset TZ\nCHKOUT_TIME=${CHKOUT_TIME:-%s} exec %s "$@"\n' $T $H/chkout/chkout > "$1/chkout"
 chmod +x "$1/chkout"
 # hrun PROGRAM [ARG ...]: the $(RUN) of the Makefiles (a program of the WEGA system that a Makefile runs itself) on the host
 # tools: /lib/cpp the cpp of host/cc/cpp, /usr/lib/lint1 the lint1 of host/lint1, /bin/cp the cp of the host with the

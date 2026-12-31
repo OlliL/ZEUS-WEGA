@@ -27,6 +27,7 @@ sys.path[:0] = [os.path.join(HERE, '..', 'tools'), os.path.join(HERE, '..', 'tap
 import mkzfs  # noqa: E402
 import wegafs as W  # noqa: E402
 import zeusfiles as F  # noqa: E402
+import reldate  # noqa: E402  (host/tools)
 
 BLOCKS = 262144
 PARTS = (('usr', 0, 12000), ('swap', 12000, 3200), ('root', 15200, 6000), ('tmp', 21200, 6000), ('z', 27200, 234944))	# smd0 to smd4
@@ -144,7 +145,7 @@ def main():
     ap.add_argument('--src', action='store_true')
     ap.add_argument('--plz')
     a = ap.parse_args()
-    files, t = F.load(os.path.normpath(a.tree)), F.release_time()
+    files, t = F.load(os.path.normpath(a.tree)), reldate.seconds()
     with tempfile.TemporaryDirectory() as tmp, open(a.out, 'wb') as out:
         out.truncate(BLOCKS * W.BSIZE)
         for name, off, size in PARTS:

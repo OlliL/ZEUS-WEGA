@@ -474,7 +474,7 @@ Against the 3.21 update.
 
 ##### Changed Behaviour
 
-- **installation tape**: the files are in the order of 3.21 and the installation goes the same way, but the first of the two dumps for `/` and for `/usr` has the whole system now, the second is empty. Every file has the date of the release.
+- **installation tape**: the files are in the order of 3.21 and the installation goes the same way, but the first of the two dumps for `/` and for `/usr` has the whole system now, the second is empty. Every file on the tape and the disks has the date of the release.
 - **kernel**: the second name of `/zeus` is `/zeus2_3.3` now; before, `/zeus2_3.21`.
 - **kernel**: `/usr/sys/sys/sys1.o` is no longer installed: it is in the library `LIB1` of the same directory.
 
@@ -546,6 +546,10 @@ Against the 3.21 update.
 ##### New Features
 
 - **kernel**, **sa.timer**: the clock module with the RTC-72421 of Epson is supported beside the original one with the U130, whose calendar ended in 2019. The same kernel and the same `sa.timer` work with either and find out which one is there; the new one is good until 2037. `sa.timer`, loaded in place of the kernel, sets the clock. Without a module the system starts as before. How it works: [#899](https://github.com/OlliL/ZEUS-WEGA/issues/899); the board with its circuit diagram: https://www.pofo.de/P8000/rtc.php A clock without a battery is not taken for one that is set: a U130 at 1 January 2000, where it starts then, counts as not set.
+
+##### Changed Behaviour
+
+- **floppies**, **disks**: every file has the date of the release; before, 5 January 1989.
 
 ##### Fixed Bugs
 
