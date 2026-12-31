@@ -153,7 +153,9 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 
      The clock is mended. With the disk 9 of the 12 noted places are `mdstart`, called at the end of `mdint` (8200:6916 from 8200:5DBA, i11), the other 3 still `mdstrategy`.
    - [x] 2026-12-31: `mdint` lets the interrupts in before it gives back its buffers (up to 8), `bqflush` before `bwrite`; the queue of SLIP (`slq`) holds 256 characters instead of 64. In MAME as before: files compared, `fsck` without a fault.
-   - [ ] Measure again with the disk (owner).
+   - [x] 2026-12-31 (owner), the same `put` into a file with 2fd0ffa50: 6 overflows (first: 139), none lost in the queue of SLIP, 10 bad checksums (first: 81), 111 s, 1775 bytes/s, 95 % of the line (first: 142 s, 1388 bytes/s).
+     5 of the 6 are still the search of `mdstrategy`, when a block belongs far in front of the end of the queue. Left as it is: it costs next to nothing.
+   - [ ] For ZEUS: build it with the change of `clokint`; whether its disk drivers have such a search too.
 
 ## Decisions
 
