@@ -128,7 +128,21 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
      | the same, `/etc/update` killed | 8 | 39 (101 to 140) | 119 s, 1656 bytes/s |
 
      So `/etc/update` (its `sync`) is not the cause. One overflow costs about 5 to 6 packets. Most likely CSLIP: the sequence number of a compressed head is counted on from the length of the packet before, so after one short packet the next ones are wrong too, until a full head comes.
-   - [ ] The same with SLIP (does one overflow cost one packet there?); then what keeps the interrupts off. Idea: `siosint` notes the address the interrupt came back to (`s_pc` of its state): it comes at once when the interrupts are let in again, so the address names the place.
+   - [x] 2026-12-31 (owner): a `put` of 197362 bytes into a file on `/z`, the same line: 128 overflows, 29 characters lost as the queue of SLIP was full, 79 bad checksums (140 to 219), 141 s, 1400 bytes/s. So writing to the disk is a cause of its own, and the larger one.
+   - [x] 2026-12-31 (owner): a kernel for the search only (not in git): `siosint` notes the address it came back to, the interrupt served before and the counter of the clock (CTC1, channel 3: 80 down to 1 in a tick, 0.21 ms each). `put` to `/dev/null`: 7 overflows, 26 bad checksums, 118 s:
+
+         8000:2E7C 8000:241A D860 i1 c73
+         8000:2354 0200:6400 D800 i1 c74
+         8000:555E 0300:E4B4 D840 i1 c73
+         8000:0910 8000:54D2 D808 i1 c73
+         8000:2354 0200:6400 D800 i1 c73
+         8000:2354 3E00:FFD6 D800 i1 c74
+         8000:C474 0039:D820 D808 i1 c74
+
+     All 7 come 1.2 to 1.5 ms after a tick, the clock (i1) was the interrupt before, the places are different ones: **the interrupt of the clock is the cause without the disk.** `clokint` (`uts/sys/trap.c`) works with the interrupts off, the calls of `timeout` too;
+     it lets them in (`evi`) only in the part that comes once a second. That is nearly as long as the 3 characters the SIO holds.
+   - [ ] The same kernel with a `put` into a file: which place is it with the disk?
+   - [ ] Then mend both: `clokint` lets the interrupts in before its accounting (`#ifdef INET`); the disk as its addresses tell.
 
 ## Decisions
 
