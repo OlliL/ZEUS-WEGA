@@ -125,9 +125,10 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
      |---|---|---|---|
      | `netstat` called meanwhile (file or `/dev/null`: not noted) | 15 | about 65 (since the start) | |
      | nothing else at work | 6 | 36 (65 to 101) | 116 s, 1699 bytes/s |
+     | the same, `/etc/update` killed | 8 | 39 (101 to 140) | 119 s, 1656 bytes/s |
 
-     One overflow costs 4 to 6 packets. Most likely CSLIP: the sequence number of a compressed head is counted on from the length of the packet before, so after one short packet the next ones are wrong too, until a full head comes.
-   - [ ] The same with SLIP (does one overflow cost one packet there?) and without `/etc/update` (its `sync`); then what keeps the interrupts off.
+     So `/etc/update` (its `sync`) is not the cause. One overflow costs about 5 to 6 packets. Most likely CSLIP: the sequence number of a compressed head is counted on from the length of the packet before, so after one short packet the next ones are wrong too, until a full head comes.
+   - [ ] The same with SLIP (does one overflow cost one packet there?); then what keeps the interrupts off. Idea: `siosint` notes the address the interrupt came back to (`s_pc` of its state): it comes at once when the interrupts are let in again, so the address names the place.
 
 ## Decisions
 
