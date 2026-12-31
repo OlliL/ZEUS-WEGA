@@ -115,9 +115,14 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 ## Steps
 
 1. [ ] What the owner needs: disk or tape and floppies, a short list of the tests with their commands, the other end on Linux (`slattach`).
-2. [ ] The tests, by the owner. Among them the transfer of K5JB again: about 100 KB from the P8000 by ftp, `tty4`, SLIP, 9600 baud.
-3. [ ] The ideas of 8.3, one after the other, each measured before and after: 19200 baud on `tty0` to `tty3` of WEGA (concept 8.4: does the Z80 of the real 8 bit board keep up?), two output queues, more output at once from the pseudo terminal.
-4. [ ] Issue #906: the characters lost at 19200 baud on `tty4`: count overruns and framing errors of the SIO, then find the cause.
+   - [x] P8000 (2026-12-30): disk image, `/etc/netstart`, the commands of both ends.
+   - [ ] S8000.
+2. [ ] The tests, by the owner.
+   - [x] P8000 (2026-12-30, 2026-12-31), `tty4`: SLIP at 9600 baud, CSLIP at 9600 and 19200, `ping`, telnet and ftp, the transfer of K5JB again (values under Known).
+   - [ ] P8000: the load of the CPU at 9600 and 19200 baud, the time of a key in telnet; sending (`get`) at 19200 baud with the final kernel of step 4 (before it: 1664 bytes/s).
+   - [ ] S8000: the same tests.
+3. [ ] The ideas of 8.3 that are open, each measured before and after, or the reason why not: two output queues, more output at once from the pseudo terminal. And 19200 baud on `tty0` to `tty3` of WEGA (concept 8.4: does the Z80 of the real 8 bit board keep up?).
+4. [ ] Issue #906: the characters lost at 19200 baud on `tty4`: done for WEGA, open for ZEUS (last point).
    - [x] 2026-12-31: the counters (`siok.c`, `sioerr`; `slqlost`: no room in the queue of `slkinput`), told on the console 180 s after the first error. The kernel boots in MAME with `lo0` and `sl0`; no error was made there, so no message was seen yet.
    - [x] 2026-12-31 (owner, real P8000, the kernel of 3519148d9, CSLIP, 19200 baud, `put` of 197052 bytes to `/dev/null`): the message comes. No framing error and no full queue of SLIP, so it is not the cable: the kernel fetches characters too late.
 
@@ -159,6 +164,7 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
      Into a file it varies from run to run: 111 and 116 s, 10 and 17 bad checksums. The run into a file had 10 overflows and no message of a full queue of SLIP was seen.
      All values of 2026-12-30 and 2026-12-31 are with the WDC emulator of the owner in place of WDC and drive: no seeks. With a real drive the queue of the kernel gets longer, so more may be lost; not measured.
    - [ ] For ZEUS: build it with the change of `clokint`; whether its disk drivers have such a search too.
+5. [ ] The values into `concepts/network.md`: 8.4, and the places that still say "not yet on a real machine" (head, table of the parts, 8.4: no loss on `tty4` at 19200 baud, `slq` with 64 characters).
 
 ## Decisions
 
