@@ -94,7 +94,7 @@ def main():
     tree = os.path.join(os.path.dirname(images), 'root')
     kernel = os.path.join(tree, 'wega')
     try:
-        mkdisk.check(back, rows, mkdisk.md_sizes(kernel), GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0}, tree)
+        mkdisk.check(back, rows, mkdisk.md_sizes(kernel), GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0}, tree, {})	# no page is packed on these floppies
     except SystemExit as e:
         print(e)
         bad += 1
