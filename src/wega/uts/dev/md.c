@@ -235,6 +235,10 @@ register struct state *state;
 		}
 	}
 
+#ifdef INET
+	evi();	/* up to 8 buffers: too long for a line at 19200 baud (issue #906). No new md interrupt comes (mdint2), and b_active
+		   is still set, so nobody else starts a transfer */
+#endif
 	/* Puffer aus Auftrags-Warteschlange streichen */
 	while (n) {
 		bp->b_resid = 0;

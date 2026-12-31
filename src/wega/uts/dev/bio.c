@@ -449,6 +449,9 @@ loop:
 #endif
 		(bp->av_back->av_forw = bp->av_forw)->av_back = bp->av_back;
 		bp->b_flags |=  B_ASYNC|B_BUSY;
+#ifdef INET
+		evi();
+#endif
 		bwrite(bp);
 		goto loop;
 	    }

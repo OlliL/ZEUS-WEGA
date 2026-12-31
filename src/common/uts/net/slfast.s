@@ -47,7 +47,7 @@ constant
 	C_DATA	:= 6
 
 	FASTMAX	:= 880			! so many fit, whatever head stands before them (if_sl.c: SLMTU, SLHEAD, CLBYTES) !
-	NSLQ	:= 64			! as in ttynet.c !
+	NSLQ	:= 256			! as in ttynet.c !
 
 ! the characters of SLIP !
 	FEND	:= %C0			! end of the packet !
@@ -78,7 +78,7 @@ $IF WEGA $THEN
 	_koutb		procedure
 	_slfast8	array [4 long]	! struct slfast *, the lines of the 8 bit board !
 	_slbusy		word		! slinput is at work !
-	_slq		array [256 word]	! NSLQ times: the terminal (long), the character, a free word !
+	_slq		array [1024 word]	! NSLQ times: the terminal (long), the character, a free word !
 	_slqin		word
 	_slqout		word
 	_slqlost	word		! characters lost because slq was full !

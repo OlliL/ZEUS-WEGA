@@ -144,7 +144,16 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
    - [x] 2026-12-31 (owner): the same kernel with a `put` into a file: 139 overflows, 81 bad checksums (26 to 107), 142 s. Of the 12 noted places six are the same, `evi` called at the end of `mdstrategy` (0000:094E from 0200:5C64), several in a row without another interrupt between them;
      the others are the clock again. `mdstrategy` looks for the place of a block in the queue of the disk from its front, with the interrupts off: with a long queue (a `sync`) that takes milliseconds.
    - [x] 2026-12-31: both changed (`#ifdef INET`): `clokint` lets the interrupts in before its accounting, `mdstrategy` looks from the end of the queue, where most blocks belong. In MAME: boot, files copied side by side and compared, `fsck` without a fault. ZEUS has the change of `clokint` too, not built yet.
-   - [ ] Measure again on the real P8000, `/dev/null` and a file (owner).
+   - [x] 2026-12-31 (owner), 197052 bytes, CSLIP, 19200 baud, with a9e9cda27:
+
+     | `put` | Overflows | Characters lost, queue of SLIP full | Bad checksums | Time |
+     |---|---|---|---|---|
+     | to `/dev/null` | 0 (before: 7) | 0 | 0 (before: 26) | 109 s, 1808 bytes/s, 97 % of the line (before: 118 s) |
+     | into a file | 35 (before: 139) | 112 | 13 (before: 81) | 126 s, 1564 bytes/s (before: 142 s) |
+
+     The clock is mended. With the disk 9 of the 12 noted places are `mdstart`, called at the end of `mdint` (8200:6916 from 8200:5DBA, i11), the other 3 still `mdstrategy`.
+   - [x] 2026-12-31: `mdint` lets the interrupts in before it gives back its buffers (up to 8), `bqflush` before `bwrite`; the queue of SLIP (`slq`) holds 256 characters instead of 64. In MAME as before: files compared, `fsck` without a fault.
+   - [ ] Measure again with the disk (owner).
 
 ## Decisions
 

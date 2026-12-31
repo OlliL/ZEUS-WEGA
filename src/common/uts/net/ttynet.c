@@ -199,7 +199,7 @@ int	slrgot;			/* a character slfast.s has fetched for siorint, + 0x100 */
 #ifdef WEGA
 struct slfast *slfast8[4];	/* the lines of the 8 bit board */
 int	slbusy;			/* slinput is at work */
-#define	NSLQ	64
+#define	NSLQ	256		/* 130 ms at 19200 baud: the interrupt of the disk may last long */
 struct {
 	struct	tty *tp;
 	int	c;
