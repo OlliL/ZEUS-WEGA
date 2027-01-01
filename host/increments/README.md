@@ -85,5 +85,5 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 ## For the next session (written 2026-12-31)
 
-Only 350 is left: its steps 3 to 6. No change in `src/` while the owner's native builds run or before they are compared.
+Only step 6 of 350 is left: the merge into `master`, the tag, the release (owner).
 Which check when: `../HOWTO_reconstruct.md`, chapter 8.

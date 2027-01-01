@@ -1,7 +1,5 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `0253f125d`** (branch `zeus33`, 2027-01-01).
-
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
 - New Features: what a user can do now. Changed Behaviour: what works differently. Fixed Bugs: what went wrong in the release before.

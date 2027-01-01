@@ -1,6 +1,6 @@
 # ZEUS-WEGA
 
-The sources of WEGA and ZEUS, release 3.3 (in work), together with a cross tool chain that builds both systems on Linux and macOS.
+The sources of WEGA and ZEUS, release 3.3, together with a cross tool chain that builds both systems on Linux and macOS.
 They were rebuilt so that they gave the shipped systems again byte for byte: WEGA 3.1 (tag `v3.1-wega`) and ZEUS 3.21 (tag `v3.21`).
 Since 3.3 the systems are built by their own compiler, libraries and headers, and tested by the corpora (`compare/`).
 
