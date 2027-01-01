@@ -34,12 +34,12 @@ def dumps(fs, top, t):
     last = (fs.isize - 2) * W.INOPB
     inodes = [x for x in (fs.inode(i) for i in range(1, last + 1)) if x.mode]
     every = {x.num for x in inodes}
-    d.maps(every, every, last, 2)
+    d.maps(every, every)
     for x in sorted(inodes, key=lambda x: x.kind() != W.IFDIR):		# the directories first, as dump
         n, o = 2 + (x.num - 1) // W.INOPB, (x.num - 1) % W.INOPB * W.ISIZE
         d.inode(x.num, bytes(fs.block(n)[o:o + W.ISIZE]), Z.blocks(fs.read(x)) if x.kind() in (W.IFDIR, W.IFREG) else b'')
     e = Z.Dump(t + 1, t, 'ZEUS %s, level 1' % top)
-    e.maps(every, set(), last, 2)
+    e.maps(every, set())
     return d.end(), e.end()
 
 

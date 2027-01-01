@@ -42,7 +42,7 @@ ILIST_FIRST = 2
 ILIST_BLOCKS = 57
 NINODES = ILIST_BLOCKS * 8
 ROOT_BLOCK = 59
-S_ISIZE = 59            # as written by the original release (not the size of the i-list)
+S_ISIZE = ILIST_FIRST + ILIST_BLOCKS	# the first block behind the i-list
 NDIRECT = 10
 PPB = BS // 4
 FILL = bytes([0xE5]) * BS
@@ -101,7 +101,7 @@ def counts(nbytes):
 
 
 def alloc(nd, take):
-    """Blocks in the order the first release has them: data 0..9, the indirect block, data 10..137, the double indirect
+    """Blocks in the order in which the kernel would take them: data 0..9, the indirect block, data 10..137, the double indirect
     block, then an indirect block before each 128 data blocks.  -> (data, indirect list [single, double, children])"""
     data, ind = [], []
     for i in range(nd):

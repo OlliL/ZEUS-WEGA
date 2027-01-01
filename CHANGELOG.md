@@ -547,7 +547,7 @@ Against the 3.21 update.
 
 ##### Changed Behaviour
 
-- **floppies**, **disks**: every file has the date of the release; before, 5 January 1989.
+- **floppies**, **disks**: every file has the date of the release; before, 5 January 1989. On the start disk the programs of UDOS and the firmware keep their own dates.
 
 ##### Fixed Bugs
 

@@ -68,7 +68,7 @@ export WEGA_ROOT
 rm -rf $B/tree $B/tree.zeus $B/root $B/root.zeus $B/hbin $B/boot.*
 mkdir -p $B/tree $B/root
 (cd $REPO && git ls-files -co --exclude-standard -- src host | tar cf - -T - 2>/dev/null) | (cd $B/tree && tar xf -) || exit 1
-# the submodule PLZ from the commit the repository pins (tag v3.1-wega of PLZ), not its working tree (objects of a host build)
+# the submodule PLZ from the commit the repository pins, not its working tree (objects of a host build)
 PLZC=`cd $REPO && git ls-tree HEAD host/PLZ | awk '{print $3}'`
 rm -rf $B/tree/host/PLZ && mkdir -p $B/tree/host/PLZ || exit 1
 (cd $REPO/host/PLZ && git archive --format=tar $PLZC) | (cd $B/tree/host/PLZ && tar xf -)

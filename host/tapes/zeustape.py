@@ -96,75 +96,56 @@ class Dump:
     """the output of dump(M)"""
 
     def __init__(self, date, ddate, label):
-        self.s = bytearray(TBLOCK)	# spcl, never cleared
-        self.out = []
-        struct.pack_into('>iih', self.s, 2, date, ddate, 1)
-        self.s[LABEL:LABEL + len(label)] = label.encode()	# later headers write over it
-        self.header(TS_TAPE)
+        self.date, self.ddate, self.out = date, ddate, []
+        self.header(TS_TAPE, more={LABEL: label.encode()})
 
-    def header(self, typ, ino=None, count=None, cmap=b''):
-        s = self.s
-        struct.pack_into('>h', s, 0, typ)
-        struct.pack_into('>i', s, 12, len(self.out))
-        if ino is not None:
-            struct.pack_into('>H', s, 16, ino)
-        struct.pack_into('>H', s, 18, MAGIC)
-        if count is not None:
-            struct.pack_into('>h', s, 86, count)
-            s[88:88 + len(cmap)] = cmap
-        s[20:22] = b'\0\0'
+    def header(self, typ, ino=0, count=0, more={}):
+        """a header block; more: offset -> bytes"""
+        s = bytearray(TBLOCK)
+        struct.pack_into('>hiihiHH', s, 0, typ, self.date, self.ddate, 1, len(self.out), ino, MAGIC)
+        struct.pack_into('>h', s, 86, count)
+        for o, v in more.items():
+            s[o:o + len(v)] = v
         struct.pack_into('>H', s, 20, CHECKSUM - sum(struct.unpack('>256H', s)) & 0xffff)
         self.out.append(bytes(s))
 
     def data(self, d):
         self.out += [d[o:o + TBLOCK] for o in range(0, len(d), TBLOCK)]
 
-    def maps(self, allocated, dumped, clri, bits):
-        """clri, bits: what c_inumber holds then"""
-        self.last = clri	# the loop over all inodes ends there
-        for typ, ino, m in ((TS_CLRI, clri, allocated), (TS_BITS, bits, dumped)):
-            self.header(typ, ino, 1)
+    def maps(self, allocated, dumped):
+        for typ, m in ((TS_CLRI, allocated), (TS_BITS, dumped)):
+            self.header(typ, count=1)
             self.data(inode_map(m))
 
     def inode(self, ino, dinode, data):
         """dinode: 64 bytes; data: whole blocks"""
-        self.s[22:86] = dinode
         mode, = struct.unpack_from('>H', dinode)
         n = len(data) // TBLOCK
         if mode & IFMT not in (IFDIR, IFREG):
-            self.header(TS_INODE, ino, 0)
+            self.header(TS_INODE, ino, 0, {22: dinode})
             return
         k = min(n, NADDR)
-        self.header(TS_INODE, ino, NADDR, b'\1' * k + b'\0' * (NADDR - k))
+        self.header(TS_INODE, ino, NADDR, {22: dinode, 88: b'\1' * k})
         self.data(data[:k * TBLOCK])
         while k < n:
             m = min(n - k, NINDIR)
-            self.header(TS_ADDR, ino, NINDIR, b'\1' * m + b'\0' * (NINDIR - m))
+            self.header(TS_ADDR, ino, NINDIR, {22: dinode, 88: b'\1' * m})
             self.data(data[k * TBLOCK:(k + m) * TBLOCK])
             k += m
 
     def end(self):
-        struct.pack_into('>i', self.s, 6, 0)		# no c_ddate any more
-        while True:
-            self.header(TS_END, self.last)
-            if len(self.out) % NTREC == 0:
-                return b''.join(self.out)
+        """headers of the end up to the end of the record"""
+        self.header(TS_END)
+        while len(self.out) % NTREC:
+            self.header(TS_END)
+        return b''.join(self.out)
 
 
 class Tar:
-    """the output of tar(1), ntrec blocks in a record"""
+    """the output of tar(1)"""
 
-    def __init__(self, ntrec=NTREC):
-        self.buf = [b'\0' * TBLOCK] * ntrec
-        self.n, self.out = 0, []
-        self.sizes = {}
-
-    def put(self, b):
-        self.buf[self.n] = b
-        self.n += 1
-        if self.n == len(self.buf):
-            self.out += self.buf
-            self.n = 0
+    def __init__(self):
+        self.out, self.sizes = [], {}
 
     def file(self, name, mode, uid, gid, mtime, link, data):
         h = bytearray(TBLOCK)
@@ -177,16 +158,12 @@ class Tar:
             h[156:157] = b'1'
             h[157:157 + len(link)] = link.encode()
         h[148:155] = b'%6o\0' % sum(h)
-        self.put(bytes(h))
+        self.out.append(bytes(h))
         if not link:
             self.sizes[name] = len(data)
-            d = blocks(data)
-            for o in range(0, len(d), TBLOCK):
-                self.put(d[o:o + TBLOCK])
+            self.out.append(blocks(data))
 
     def end(self):
-        self.put(b'\0' * TBLOCK)
-        self.put(b'\0' * TBLOCK)
-        while self.n:
-            self.put(self.buf[self.n])
-        return b''.join(self.out)
+        """two blocks of zeros, and zeros up to the end of the record"""
+        d = b''.join(self.out) + bytes(2 * TBLOCK)
+        return d + bytes(-len(d) % (NTREC * TBLOCK))
