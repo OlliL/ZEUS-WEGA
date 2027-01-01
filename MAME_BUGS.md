@@ -1,6 +1,6 @@
 # Bugs of MAME
 
-Bugs of MAME found while working with WEGA and ZEUS, one chapter each, kept for a later pull request. None of them is a bug of this repository.
+Bugs of MAME found while working with WEGA and ZEUS, one chapter each, kept for a later pull request. None of them is a bug of this repository; for chapter 2 that is still to be shown.
 
 ## 1. A hunk of zeros is lost when a hard disk has a `.dif`
 
@@ -88,3 +88,52 @@ Use an uncompressed CHD: MAME writes into the CHD itself and makes no `.dif`.
     chdman copy -i NAME.dif -ip NAME.chd -o NEW.chd -c none          # a CHD together with its .dif
 
 The last one keeps the damage that is already there. The disks of the release are made uncompressed (`host/release/release.sh`, `host/release/zeus-images.sh`).
+
+## 2. System 8000: the single step of `adb` (`:s`) stays where it is
+
+**State:** seen 2027-01-01, not investigated yet. Whether it is a bug of MAME at all is open: that is to be found out with this chapter, then where and how to mend it. Not reported.
+
+**Where:** not known. Seen on the machine `s8000` (CPU board `cpu_a`), with both MAMEs used here: `MAME_BIN` (branch `p8k-clean`) and `MAME_ZEUS` (branch `s8000-development`).
+
+### What happens
+
+A program stands at a breakpoint in `adb`. `:s` should carry out one instruction and stop behind it. On ZEUS it stops again at the same address, the instruction is not carried out; `adb` reports the same breakpoint once more. A second `:s` does the same.
+
+    sub:b
+    :r          breakpoint      _sub:   jr _sub+%12
+    $r          fcw %18aa   pc %002a
+    :s          breakpoint      _sub:   jr _sub+%12
+    $r          fcw %18a8   pc %002a        (expected: pc %003c, the target of the jr)
+
+Only bit 1 of the FCW has changed; the registers are the same.
+
+### What is known
+
+| System | Machine of MAME | Kernel | Program | `:s` |
+|---|---|---|---|---|
+| ZEUS 3.21, the original | `s8000`, `MAME_BIN` | as delivered | nonsegmented | stays at %002a |
+| ZEUS 4.0 | `s8000`, `MAME_BIN` | without the network | nonsegmented | stays at %002a |
+| ZEUS 4.0 | `s8000`, `MAME_ZEUS` | without the network | nonsegmented | stays at %002a |
+| ZEUS 4.0 | `s8000`, `MAME_BIN` | with the network | nonsegmented, segmented | stays at %002a, <<%0>>%0042 |
+| WEGA 4.0 | `p8000_16`, `MAME_BIN` | with the network | nonsegmented, segmented | right: %002a to %003c, <<%0>>%0042 to <<%0>>%0056 |
+
+- So it is not of 4.0, nor of the sources here: the original binaries of 3.21 do the same.
+- `adb`, `stepint` and `resctc` (`src/common/uts/sys/trap.c`) come from the same sources for both systems; each system has its own `event.s` and its own CTC for the step: channel 3 at port %FFA7 on ZEUS, %FFAF on WEGA.
+- The step is a matter of time. On its way back to a traced program the kernel starts channel 3 of the CTC, which is to interrupt behind the next instruction of the program (`GO_INT` in `src/zeus/uts/conf/event.s`): control word %C7, time constant %11 (17),
+  then the registers are loaded and `iret`. An interrupt that comes too early finds the program where it was.
+- Everything else tried with `adb` on ZEUS is right: breakpoints, `$r`, `$c`, changing a register, core files.
+
+### Guess
+
+The interrupt of the CTC comes before the first instruction of the program: the time from the start of the channel to the end of `iret` is longer in MAME than on the machine, by the clock of the channel or by the cycles of the CPU. Not measured.
+It could also be a fault of ZEUS that a real System 8000 shows too; no run on a real one is known here.
+
+### How to repeat it
+
+`t.c`, compiled by `cc -o t t.c`:
+
+    int tab[3] = { 1, 2, 3 };
+    sub(n) { register int k; k = n + 1; return(k); }
+    main() { tab[1] = sub(5); abort(); }
+
+Then `adb t` with `sub:b`, `:r`, `$r`, `:s`, `$r`, `$q`. Without picture: `host/mame/zeus_boot.py -d DISK.chd` with these commands, those of `adb` from a file (`adb t < FILE`).
