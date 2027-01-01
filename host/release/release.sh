@@ -7,7 +7,8 @@
 #   4. the install tree against host/release/expected-wega.csv (mkexpected.py check): stops on a difference
 #   5. the 14 installation floppies and the start disk (host/floppies: mkfloppies.py, mkstart.py) and those of the packages for /z (mkpkg.py), raw, .cqm, .td0; stops when a file is missing or does not fit
 #   6. the two hard disks (mkdisk.py): disk1 (ROB K5504.50, the kernel and the tree as released, /z empty), disk2 (1024/16/18,
-#      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src on /z), raw and .chd (chdman createhd)
+#      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src on /z), raw and .chd (chdman createhd); the files are
+#      wega-3.3 and wega-3.3-src, as zeus-3.3 and zeus-3.3-src
 #   7. ZEUS: the same in a tree of its own (tree.zeus), PREFIX=build/wega/root.zeus; zeus-images.sh:
 #      the install tree against expected-zeus.csv, the
 #      installation tape, the two disks (disk1 as released, disk2 with the sources on /z) in build/wega/images/zeus
@@ -112,11 +113,11 @@ if (cd $B/tree/src/wega/uts/conf && PATH=$P:$PATH make disk2/wega) > $B/disks.lo
 	exit 1
 fi
 mkdir -p $B/images/disk1 $B/images/disk2
-python3 $HERE/mkdisk.py --tree $B/root --pack $B/tree/host/pack/pack --drive K5504 --out $B/images/disk1/disk1.raw >> $B/disks.log 2>&1 &&
+python3 $HERE/mkdisk.py --tree $B/root --pack $B/tree/host/pack/pack --drive K5504 --out $B/images/disk1/wega-3.3.raw >> $B/disks.log 2>&1 &&
 python3 $HERE/mkdisk.py --tree $B/root --pack $B/tree/host/pack/pack --drive MAME151 --kernel $B/tree/src/wega/uts/conf/disk2/wega --zgit \
-	--out $B/images/disk2/disk2.raw >> $B/disks.log 2>&1 || { echo "release: the disks, see $B/disks.log" >&2; exit 1; }
-for d in disk1:1024,5,18 disk2:1024,16,18; do
-	"$CHDMAN" createhd -i $B/images/${d%%:*}/${d%%:*}.raw -o $B/images/${d%%:*}/${d%%:*}.chd -chs ${d#*:} -ss 512 -c none -f >> $B/disks.log 2>&1 ||
+	--out $B/images/disk2/wega-3.3-src.raw >> $B/disks.log 2>&1 || { echo "release: the disks, see $B/disks.log" >&2; exit 1; }
+for d in disk1/wega-3.3:1024,5,18 disk2/wega-3.3-src:1024,16,18; do
+	"$CHDMAN" createhd -i $B/images/${d%%:*}.raw -o $B/images/${d%%:*}.chd -chs ${d#*:} -ss 512 -c none -f >> $B/disks.log 2>&1 ||
 		{ echo "release: chdman, see $B/disks.log" >&2; exit 1; }
 done
 echo "release: `grep -c '^check:' $B/disks.log` disks, every entry of the list on them"

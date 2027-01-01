@@ -80,8 +80,8 @@ zeus-images-test:
 # floppies onto an empty disk (about 20 minutes), the package floppies on that disk; ZEUS: the installation from the tape, both disks booted
 ZI = ../build/wega/images/zeus
 release-test:
-	python3 release/boottest.py ../build/wega/images/disk1/disk1.chd ../build/wega/boottest1
-	python3 release/boottest.py ../build/wega/images/disk2/disk2.chd ../build/wega/boottest2
+	python3 release/boottest.py ../build/wega/images/disk1/wega-3.3.chd ../build/wega/boottest1
+	python3 release/boottest.py ../build/wega/images/disk2/wega-3.3-src.chd ../build/wega/boottest2
 	python3 release/installtest.py ../build/wega/images ../build/wega/installtest
 	python3 release/pkgtest.py ../build/wega/images ../build/wega/installtest/disk.chd ../build/wega/pkgtest
 	$(MAKE) zeus-images-test ZTAP=$(ZI)/zeus-tape/zeus-3.3-install.tap ZRAW=$(ZI)/zeus-disk1/zeus-3.3.raw ZCHD=$(ZI)/zeus-disk1/zeus-3.3.chd

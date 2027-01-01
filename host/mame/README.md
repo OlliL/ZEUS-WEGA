@@ -7,7 +7,7 @@ The P8000 in the MAME of the owner (machine `p8000_16`, the console is the termi
 | `wega_boot.lua` | boots WEGA from the hard disk to multi-user and logs in as `wega`; with `WEGA_CMD` set it also types that command. For the native build of increment 180 (disk 2 of `make -C host release`, `src` on `/z`). |
 
     WEGA_CMD='cd /z/src ; make PREFIX=/z/install all install' \
-        mame p8000_16 -window -nothrottle -hard build/wega/images/disk2/disk2.chd -autoboot_script host/mame/wega_boot.lua
+        mame p8000_16 -window -nothrottle -hard build/wega/images/disk2/wega-3.3-src.chd -autoboot_script host/mame/wega_boot.lua
 
 MAME writes into the disk: start it on a copy. Drive 0 must be empty (a floppy there is booted by the 8-bit monitor). The
 script types through the natural keyboard of MAME and reads the screen of the terminal from its refresh memory (data memory
