@@ -82,7 +82,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | done 2027-01-01 |
 | 400 | [ZEUS/WEGA 4.0: the network of 2.11BSD](400-network.md) | done 2026-12-26 (branch `zeus40`: the concept, and the network itself; it has run in MAME) |
 | 410 | [ZEUS/WEGA 4.0: the network measured and tried hard in MAME](410-network-measure.md) | done 2026-12-26 (branch `zeus40`) |
-| 415 | [ZEUS/WEGA 4.0: together with 3.3, and the release scripts](415-network-merge-33.md) | active: all merges of 3.3 are made, the release scripts are next |
+| 415 | [ZEUS/WEGA 4.0: together with 3.3, and the release scripts](415-network-merge-33.md) | done 2027-01-01 (branch `zeus40`; the full run is green) |
 | 420 | [ZEUS/WEGA 4.0: corpora of the network programs](420-network-corpora.md) | open (after 415), with the expectations in git |
 | 425 | [ZEUS/WEGA 4.0: the issues that belong to no other increment](425-collected.md) | open (after 420) |
 | 430 | [ZEUS/WEGA 4.0: the network on the real machine](430-network-real-machine.md) | begun: P8000 measured, #906 mended for WEGA; the rest after 425 |
@@ -94,5 +94,5 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 ## For the next session (written 2027-01-01)
 
-3.3 is released (tag `v3.3`); `zeus40` is based on it. The order for 4.0 (owner 2027-01-01): 415 (active), 420, 425, 430, 435, 440 (the release). 450 is for 4.1. No increment begins without the word of the owner.
+3.3 is released (tag `v3.3`); `zeus40` is based on it. The order for 4.0 (owner 2027-01-01): 415 (done), 420 (next), 425, 430, 435, 440 (the release). 450 is for 4.1. No increment begins without the word of the owner.
 Which check when: `../HOWTO_reconstruct.md`, chapter 8.

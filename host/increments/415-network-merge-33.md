@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last with the released 3.3; the parent of `zeus40` is `master` (`v3.3`) since 2027-01-01. Next: steps 3 to 6. 420, 425, 430, 435 and the release (440) come after it; the card (450) is for 4.1 (owner 2027-01-01).
+done 2027-01-01 on `zeus40` (begun 2026-12-28); all merges of `zeus33` are made, the last with the released 3.3; the parent of `zeus40` is `master` (`v3.3`) since 2027-01-01. 420, 425, 430, 435 and the release (440) come after it; the card (450) is for 4.1 (owner 2027-01-01).
 
 ## Goal
 
@@ -14,7 +14,7 @@ active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last w
 - The local help is gone: `netcpp` (done 2026-12-28), the `sed` for `mch.s`; the two places of issue #760 under `#ifdef Z8000` (`in.c`, `tcp_subr.c`; done 2026-12-28).
 - The names of 2.11BSD stand in the sources again (the list under Known), except where our kernel has another function of that name.
 - `make release` makes tape, disks and floppies of 4.0 with their expected lists and checksums.
-- The issues with the label `version:4.0` are closed (`gh issue list --label version:4.0`).
+- The issues #758, #759 and #909 are closed. The others with the label `version:4.0` belong to 425 and 430, all are closed with the release (440).
 
 ## Read first
 
@@ -49,7 +49,7 @@ active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last w
 5. [x] (2027-01-01, `d8e8e2552`) After the last merge of 3.3: the changes against lost characters of the serial lines also for the kernels without the network, their `#ifdef INET` goes (they help every fast line, not only SLIP; #906, #759):
    `clokint` (`uts/sys/trap.c`), `mdstrategy` and `mdint` (`md.c`), `bqflush` (`bio.c`, with the `bflush` of ZEUS), the counters and messages of `siok.c` (without `slqlost`, which is of SLIP; tty(4) and the changelog say "a kernel with the network").
    The kernels without the network then differ from 3.3; their corpora and a boot in MAME.
-6. [ ] A `checkall` with a name of its own (`-b` done 2027-01-01), then the full run.
+6. [x] (2027-01-01) A `checkall` with a name of its own, then the full run.
 
 ## Decisions
 
@@ -121,3 +121,4 @@ New functions of the network.
   `adb` on a core file and on a running program with a breakpoint, `$r` and `>r5`, nonsegmented and segmented, right on both kernels with the network. Not tried in MAME: 19200 baud with the new kernels.
   `:s` of `adb` on ZEUS stays at the breakpoint, in both MAMEs, with and without the network, and the same with the original 3.21 (`MAME_S8000`); on WEGA it goes on. What is known stands in `MAME_BUGS.md`, chapter 2.
   The disk zd: `zeus_install.py -d zd` installs ZEUS from the tape of 4.0 in MAME (605/4/24, model 21); it boots with the layout of 4.0 (free: / 2350, /usr 1435, /z 29171 blocks), copies equal, `fsck` without a fault.
+- 2027-01-01: the full run (owner; `96b2c4190`, NAME=z40): ALL OK, 399 corpora, 16426 of 16426 cases as recorded, 15 minutes. With it `zeus40` is the green state the next change is held against (CHECK-14).
