@@ -5,9 +5,9 @@
 &C 1.Version
 a0
 #define UTS_LENGTH 9
-char version[] = "@[$]WEGA Kernel -- Release 3.3 -- Generated $D$\n";
+char version[] = "@[$]WEGA Kernel -- Release 4.0 -- Generated $D$\n";
 char copyrit[] = "Copyright  1986  ZFT/KEAW-WAE\n";
-char utsrelease[UTS_LENGTH]	= "3.3";
+char utsrelease[UTS_LENGTH]	= "4.0";
 .
 &D
 &H wega at Tue Oct 28 14:31:34 1986

@@ -45,7 +45,7 @@ for p, (ex, data) in mkzfs.sources(True).items():
     open(f, 'wb').write(data)
     os.chmod(f, 0o755 if ex else 0o644)
 P
-if [ $sys = zeus ]; then	# plz, plzcg, plzsys, which ZEUS does not have, as on the disk zeus-3.3-src (mkzeusdisk.py --plz): from the ZEUS build beside TREE
+if [ $sys = zeus ]; then	# plz, plzcg, plzsys, which ZEUS does not have, as on the disk zeus-4.0-src (mkzeusdisk.py --plz): from the ZEUS build beside TREE
 	for f in plz cg/build/plzcg sys/build/plzsys; do
 		x=${f##*/}
 		rm -f "$R/usr/bin/$x" ; cp "$tree/../tree.zeus/WEGA/src/common/cmd/plz/$f" "$R/usr/bin/$x" && "$d/emu" -r "$R" /usr/bin/strip "/usr/bin/$x" && chmod 751 "$R/usr/bin/$x" || exit 1

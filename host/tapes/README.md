@@ -1,6 +1,6 @@
 # The installation tape of ZEUS (increments 270, 320)
 
-    python3 mktape.py --tree INSTALL.zeus --built DIR --out zeus-3.3-install.tap
+    python3 mktape.py --tree INSTALL.zeus --built DIR --out zeus-4.0-install.tap
 
 `INSTALL.zeus`: the install tree of the ZEUS build (`install.zeus` of `host/tools/checkall.sh -b`), the manual pages packed (`src/packman.sh`) or plain.
 `DIR`: the programs that are only on the tape (`boot0`, `sawbz`, `samkfs`, `sarestor`), built by `make tape TAPE=DIR` in `src/zeus/cmd`. `host/release/zeus-images.sh` does all of it.

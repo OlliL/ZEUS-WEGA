@@ -67,9 +67,9 @@ zeus-images:
 
 # the installation of ZEUS from that tape in MAME (host/mame/README.md; MAME_ZEUS), and the disk of zeus-images checked and booted; the comparison of the
 # two disks is only a report
-ZTAP = ../build/out/zeus/zeus-3.3-install.tap
-ZRAW = ../build/out/zeus/zeus-3.3.img
-ZCHD = ../build/out/zeus/zeus-3.3.chd
+ZTAP = ../build/out/zeus/zeus-4.0-install.tap
+ZRAW = ../build/out/zeus/zeus-4.0.img
+ZCHD = ../build/out/zeus/zeus-4.0.chd
 zeus-images-test:
 	python3 mame/zeus_install.py -w ../build/zeus/installtest $(ZTAP)
 	python3 release/zeusdiskcmp.py $(ZRAW)
@@ -80,12 +80,12 @@ zeus-images-test:
 # floppies onto an empty disk (about 20 minutes), the package floppies on that disk; ZEUS: the installation from the tape, both disks booted
 ZI = ../build/wega/images/zeus
 release-test:
-	python3 release/boottest.py ../build/wega/images/disk1/wega-3.3.chd ../build/wega/boottest1
-	python3 release/boottest.py ../build/wega/images/disk2/wega-3.3-src.chd ../build/wega/boottest2
+	python3 release/boottest.py ../build/wega/images/disk1/wega-4.0.chd ../build/wega/boottest1
+	python3 release/boottest.py ../build/wega/images/disk2/wega-4.0-src.chd ../build/wega/boottest2
 	python3 release/installtest.py ../build/wega/images ../build/wega/installtest
 	python3 release/pkgtest.py ../build/wega/images ../build/wega/installtest/disk.chd ../build/wega/pkgtest
-	$(MAKE) zeus-images-test ZTAP=$(ZI)/zeus-tape/zeus-3.3-install.tap ZRAW=$(ZI)/zeus-disk1/zeus-3.3.raw ZCHD=$(ZI)/zeus-disk1/zeus-3.3.chd
-	python3 mame/zeus_boot.py -d $(ZI)/zeus-disk2/zeus-3.3-src.chd -w ../build/zeus/boottest2 'uname -a' 'df' 'ls /z/src'
+	$(MAKE) zeus-images-test ZTAP=$(ZI)/zeus-tape/zeus-4.0-install.tap ZRAW=$(ZI)/zeus-disk1/zeus-4.0.raw ZCHD=$(ZI)/zeus-disk1/zeus-4.0.chd
+	python3 mame/zeus_boot.py -d $(ZI)/zeus-disk2/zeus-4.0-src.chd -w ../build/zeus/boottest2 'uname -a' 'df' 'ls /z/src'
 
 # the native build under the emulator (increment 275): the make and sh of the install tree SYS=wega|zeus of the checkall NAME=n (it keeps
 # its trees with CHECK_KEEP=1) build src as on the machine, twice; about an hour per system. Before a release and after larger changes of Makefiles.

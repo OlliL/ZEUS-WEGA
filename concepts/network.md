@@ -203,7 +203,7 @@ BSD finds the functions for a kind of file in a table (`Fops`). Here the few fun
 
 | Block | 2.11BSD | Ours | Why different |
 |---|---|---|---|
-| System calls: `socket`, `connect` ... | Entries in the one table `sysent`; `uipc_syscalls.c` belongs to the kernel and calls the network through `KScall` | A second table from number 128 on (`netsys.c`); one argument, the address of the argument list. `uipc_syscalls.c` stays | Our calls take at most 6 words, `sendto` needs 9. The old numbers stay free for ZEUS |
+| System calls: `socket`, `connect` ... | Entries in the one table `sysent`; `uipc_syscall.c` belongs to the kernel and calls the network through `KScall` | A second table from number 128 on (`netsys.c`); one argument, the address of the argument list. `uipc_syscall.c` stays | Our calls take at most 6 words, `sendto` needs 9. The old numbers stay free for ZEUS |
 | System calls: files | `Fops`, a table of functions for each kind of file | A field `f_type` in `struct file`, and a test at the few places that use a file | See 3.5 |
 | System calls: `select` | Asks files through `Fops`, devices through `cdevsw` | After the code of BSD (`select.c`); asks sockets directly, devices through a new column in `cdevsw` | ZEUS has no `select` |
 | Services of the kernel | Macros in `net_mac.h` make a `SKcall` of each | The same macros, now a direct call | One address space. As the macros keep their names, the BSD files do not change |
@@ -485,7 +485,7 @@ Socket, inpcb, tcpcb and the ways are not in tables of a fixed size: each takes 
 | | |
 |---|---|
 | Task | What all protocols have in common: making and closing a connection, the two buffers, waiting |
-| Files | `uipc_syscalls.c` (system calls), `uipc_socket.c` (work for the program), `uipc_socket2.c` (buffers, waking), `sys_socket.c` (the socket as a file), `uipc_domain.c` (list of the protocols) |
+| Files | `uipc_syscall.c` (system calls), `uipc_socket.c` (work for the program), `uipc_socket2.c` (buffers, waking), `sys_socket.c` (the socket as a file), `uipc_domain.c` (list of the protocols) |
 | Called by | The system calls; TCP and UDP when something has come |
 
 **The buffers.** Each socket has one for sending and one for receiving:
@@ -798,7 +798,7 @@ Both ways exist side by side, also in one program: what counts is how the handle
 | | |
 |---|---|
 | Task | The door for the programs to the new functions |
-| Files | `trap.c`, `machdep.c`; `netsys.c` with the table; behind it `uipc_syscalls.c`; in the library `netcalls.c`, `ioctl.c` |
+| Files | `trap.c`, `machdep.c`; `netsys.c` with the table; behind it `uipc_syscall.c`; in the library `netcalls.c`, `ioctl.c` |
 | Called by | All programs of the network, through the library |
 
 | | Calls of today, 0 to 67 | New calls, from 128 on |

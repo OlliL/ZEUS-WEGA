@@ -33,10 +33,10 @@ install:
 	cd $(SYS) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) $(SYSV)
 	for d in $(SUBDIRS); do cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) || exit 1 ; cd .. ; done
 	$(MAKE) $(MAKEARGS) zeus
-	rm -f $(PREFIX)/zeus $(PREFIX)/zeus2_3.3
+	rm -f $(PREFIX)/zeus $(PREFIX)/zeus2_4.0
 	cp zeus $(PREFIX)/zeus
 	chmod 755 $(PREFIX)/zeus
-	ln $(PREFIX)/zeus $(PREFIX)/zeus2_3.3
+	ln $(PREFIX)/zeus $(PREFIX)/zeus2_4.0
 
 clean:
 	cd $(SYS) ; $(MAKE) clean

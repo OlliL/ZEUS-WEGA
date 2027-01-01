@@ -44,7 +44,7 @@ SYS2 = sys4.o sys2.o acct.o text.o ureg.o lock.o break.o mkseg.o debug.o srdwr.o
 NET1 = i_if_ether.o i_in.o i_in_pcb.o i_in_proto.o i_ip_icmp.o i_ip_input.o i_ip_output.o i_raw_ip.o i_tcp_debug.o \
 	i_tcp_input.o i_tcp_output.o i_tcp_subr.o i_tcp_timer.o i_tcp_usrreq.o i_udp_usrreq.o
 NETN = n_af.o n_if.o n_if_loop.o n_if_sl.o n_raw_cb.o n_raw_usrreq.o n_route.o n_slcompress.o
-NETU = s_domain.o s_socket.o s_socket2.o s_syscalls.o
+NETU = s_domain.o s_socket.o s_socket2.o s_syscall.o
 NET2 = $(NETN) $(NETU) s_sys_socket.o z_netasm.o z_netsub.o
 
 all: LIB1 netinet.o netmbuf.o netsock.o
