@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""perf.py: how fast is the system, and where does the kernel spend its time (increment 441)? A fixed row of tests in MAME; README.md beside it.
+"""perf.py: how fast is the system, and where does the kernel spend its time (increment 435)? A fixed row of tests in MAME; README.md beside it.
 
   perf.py disk SYSTEM --built DIR --out WORK [--kernel FILE] [--tape TAPE]
                                                                 the disk of the tests from a build of checkall (DIR: /tmp/wega_check.NAME); ZEUS from its tape

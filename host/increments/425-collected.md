@@ -19,13 +19,13 @@ The issues with the label `version:4.0` that no other increment of 4.0 takes are
 
 ## Known
 
-- #758, #759, #906 and #909 belong to 440 (#906 also to 430).
+- #758, #759, #906 and #909 belong to 415 (#906 also to 430).
 
 ## Steps
 
 1. [ ] #895: `scodgen`, "expression causes compiler loop" for `?:` in an operand of `&`.
 2. [ ] #898: `codgen`, `cc` runs out of registers for a few very large expressions with longs.
-3. [ ] #868: `ls -l` reads `/etc/passwd` anew for every file (it shows in the times of 441).
+3. [ ] #868: `ls -l` reads `/etc/passwd` anew for every file (it shows in the times of 435).
 4. [ ] #902: `model` to `src/common`; it tells what the machine has.
 5. [ ] #834: names of the kernel that agree in their first 8 characters. Done for the kernels with the network, which are linked without `-Ns`; to be looked at: the others.
 6. [ ] #908: `host/tools/wegafs.py` makes one free block too many in the super block; corpora depend on it.
@@ -39,6 +39,6 @@ The compiler comes first: what it builds changes with it. A new issue for 4.0 th
 
 ## Not part of it
 
-The speed (441), the network (420, 430, 440).
+The speed (435), the network (415, 420, 430).
 
 ## Log

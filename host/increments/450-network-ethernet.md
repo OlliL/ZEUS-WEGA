@@ -2,7 +2,7 @@
 
 ## Status
 
-open, for the release 4.1, after 445 (owner 2027-01-01). What needs the real P8000: steps 2 and 6.
+open, for the release 4.1, after 440 (owner 2027-01-01). What needs the real P8000: steps 2 and 6.
 
 ## Goal
 
@@ -45,7 +45,7 @@ Calculated and estimated, nothing measured. P8000 at 4 MHz, the planned card (16
 - **Checksum by the chip:** the driver lets the chip add up the packet in its own memory and hands on the result; for a packet to send it puts the sum in before it goes out. Only TCP and UDP; no change of the card, a few places in the part of BSD under `#ifdef`.
   A fault on the way from the chip into memory is not seen then, so it must be possible to turn it off. The errata of the chip (DS80000477B, 2019) name six faults, none in the checksum or in the DMA inside the chip that calculates it.
 - **DMA** brings 3 to 4 % for ftp with the disk, and only together with the checksum by the chip, as the CPU reads each byte otherwise. Patterns: the tape card of the P8000 (counters, a register for the segment), the WDC of the S8000 (Z80 DMA with a latch, bursts of 64 words; that way, without fly-by, saves only some 0.7 ms a packet).
-- **The disk** is about 60 % of the time: writing faster by a third saves some 7 ms a packet, more than twice as much as both together (441).
+- **The disk** is about 60 % of the time: writing faster by a third saves some 7 ms a packet, more than twice as much as both together (435).
 
 ## Steps
 
@@ -67,7 +67,7 @@ Calculated and estimated, nothing measured. P8000 at 4 MHz, the planned card (16
 - 2026-12-26 (owner): the aim is a card of their own, compatible with the NE2000.
 - 2026-12-27 (owner): a card for the P8000 only, none for the S8000 for now. It is a project of its own in the repository P8000; from here come the requirements of the software.
 - 2026-12-27 (owner): not bound to the NE2000 any more, as its chips are hardly to be had or need BUS WAIT-; a driver of our own for the ENC624J600.
-- 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
+- 2026-12-27 (owner): first 3.3, then 415, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
 - 2027-01-01 (owner): not in 4.0 but in the release after it, as the card takes one or two months more. The number stays.
 - 2026-12-29 (owner): no DMA for now. The checksum by the chip is wanted, as a step of its own after the driver (step 7).
 

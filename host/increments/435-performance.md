@@ -1,8 +1,8 @@
-# 441 ZEUS/WEGA 4.0: the speed of the whole system
+# 435 ZEUS/WEGA 4.0: the speed of the whole system
 
 ## Status
 
-the tool and the row of tests are there (`host/perf`, 2026-12-29, brought forward by the owner), with the state to compare with; the measures of step 5 come after 440, when the owner says so. On the branch `zeus40`.
+the tool and the row of tests are there (`host/perf`, 2026-12-29, brought forward by the owner), with the state to compare with; the measures of step 5 come after 415, when the owner says so. On the branch `zeus40`.
 
 ## Goal
 
@@ -116,7 +116,7 @@ From the theory of operation of the WDC of the S8000 (github.com/OlliL/S8000, `C
 
 ## Decisions
 
-- 2027-01-01 (owner): the number is 441 now (was 446), as the release 4.0 takes 445.
+- 2027-01-01 (owner): the number is 435 now (was 446).
 - 2026-12-29 (owner): an increment of its own; first measure, the changes after that.
 
 ## Log

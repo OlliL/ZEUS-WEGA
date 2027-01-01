@@ -2,7 +2,7 @@
 
 ## Status
 
-begun 2026-12-30 by the owner, before 440 is done: the P8000 runs SLIP and CSLIP at 9600 baud with telnet and ftp (values under Known). The rest after 440 (owner 2026-12-27), with the real 4.0. On the branch `zeus40`.
+begun 2026-12-30 by the owner, before 415 is done: the P8000 runs SLIP and CSLIP at 9600 baud with telnet and ftp (values under Known). The rest after 415 (owner 2026-12-27), with the real 4.0. On the branch `zeus40`.
 
 ## Goal
 
@@ -169,7 +169,7 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 ## Decisions
 
 - 2026-12-26 (owner): the terminal driver stays in C.
-- 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
+- 2026-12-27 (owner): first 3.3, then 415, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
 
 ## Not part of it
 

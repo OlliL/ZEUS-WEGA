@@ -2,7 +2,7 @@
 
 ## Status
 
-open; after 440 (owner 2026-12-27), on the branch `zeus40`.
+open; after 415 (owner 2026-12-27), on the branch `zeus40`.
 
 ## Goal
 
@@ -36,7 +36,7 @@ A change of the network, its library or its programs is checked by a run that ne
 
 - 2027-01-01 (owner): the expectations in git are part of this increment, as 3.3 has the way for them; the increment for them (the old 445) is deleted. Before (2026-12-27) the first version was to compare ZEUS with WEGA only.
 - 2026-12-27 (owner): begun only when `checkall.sh -b` has passed on the merge of `zeus321update`.
-- 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
+- 2026-12-27 (owner): first 3.3, then 415, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
 
 ## Not part of it
 

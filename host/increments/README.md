@@ -82,17 +82,17 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | done 2027-01-01 |
 | 400 | [ZEUS/WEGA 4.0: the network of 2.11BSD](400-network.md) | done 2026-12-26 (branch `zeus40`: the concept, and the network itself; it has run in MAME) |
 | 410 | [ZEUS/WEGA 4.0: the network measured and tried hard in MAME](410-network-measure.md) | done 2026-12-26 (branch `zeus40`) |
-| 420 | [ZEUS/WEGA 4.0: corpora of the network programs](420-network-corpora.md) | open (after 440), with the expectations in git |
+| 415 | [ZEUS/WEGA 4.0: together with 3.3, and the release scripts](415-network-merge-33.md) | active: all merges of 3.3 are made, the release scripts are next |
+| 420 | [ZEUS/WEGA 4.0: corpora of the network programs](420-network-corpora.md) | open (after 415), with the expectations in git |
 | 425 | [ZEUS/WEGA 4.0: the issues that belong to no other increment](425-collected.md) | open (after 420) |
 | 430 | [ZEUS/WEGA 4.0: the network on the real machine](430-network-real-machine.md) | begun: P8000 measured, #906 mended for WEGA; the rest after 425 |
-| 440 | [ZEUS/WEGA 4.0: together with 3.3, and the release](440-network-merge-33.md) | active: all merges of 3.3 are made, the release scripts are next |
-| 441 | [ZEUS/WEGA 4.0: the speed of the whole system](441-performance.md) | begun: the tool to measure is there (`host/perf`); the measures are open (after 430, when the owner says so) |
-| 445 | [ZEUS/WEGA 4.0: the release and the tag](445-tag.md) | open (the last one of 4.0) |
+| 435 | [ZEUS/WEGA 4.0: the speed of the whole system](435-performance.md) | begun: the tool to measure is there (`host/perf`); the measures are open (after 430, when the owner says so) |
+| 440 | [ZEUS/WEGA 4.0: the release and the tag](440-tag.md) | open (the last one of 4.0) |
 | 450 | [ZEUS/WEGA 4.1: Ethernet](450-network-ethernet.md) | open, for 4.1 (owner 2027-01-01) |
 
 2026-12-28 (owner): 304, 306 and 308 one after the other, a full checkall released for each; then a pause before 310: the branch `zeus40` takes over the state of `zeus33` first.
 
 ## For the next session (written 2027-01-01)
 
-3.3 is released (tag `v3.3`); `zeus40` is based on it. The order for 4.0 (owner 2027-01-01): 440 (active), 420, 425, 430, 441, 445 (the release). 450 is for 4.1. No increment begins without the word of the owner.
+3.3 is released (tag `v3.3`); `zeus40` is based on it. The order for 4.0 (owner 2027-01-01): 415 (active), 420, 425, 430, 435, 440 (the release). 450 is for 4.1. No increment begins without the word of the owner.
 Which check when: `../HOWTO_reconstruct.md`, chapter 8.

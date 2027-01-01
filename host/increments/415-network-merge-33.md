@@ -1,8 +1,8 @@
-# 440 ZEUS/WEGA 4.0: together with 3.3, and the release
+# 415 ZEUS/WEGA 4.0: together with 3.3, and the release scripts
 
 ## Status
 
-active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last with the released 3.3; the parent of `zeus40` is `master` (`v3.3`) since 2027-01-01. Next: steps 3 to 6. 420, 425, 430, 441 and the release (445) come after it; the card (450) is for 4.1 (owner 2027-01-01).
+active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last with the released 3.3; the parent of `zeus40` is `master` (`v3.3`) since 2027-01-01. Next: steps 3 to 6. 420, 425, 430, 435 and the release (440) come after it; the card (450) is for 4.1 (owner 2027-01-01).
 
 ## Goal
 
@@ -59,8 +59,9 @@ active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last w
 - 2026-12-26 (owner): the release scripts wait, as 3.21 and 3.3 still change them. `adb` is mended only with 4.0.
 - 2026-12-27 (owner): the names shortened for the network are taken back, when the compiler of the update is there; not now.
 - 2026-12-27 (owner): after 3.3 everything is built with the shipped compiler, linker and libc only. A fault of `ld` or `sld` that shows then is mended there, not gone around in the network.
-- 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
+- 2026-12-27 (owner): first 3.3, then 415, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
 - 2026-12-28 (owner): the parent of `zeus40` becomes `zeus33`, with the first merge after 302: not before, as 302 changes the same Makefiles and scripts; not only after 3.3, as 306 and 310 change many sources and a fault of the tools found by the network can still be mended in 3.3. `zeus33` holds all of `zeus321update`, which is merged directly no more.
+- 2027-01-01 (owner): the number is 415 now (was 440), so that the numbers follow the order.
 - 2027-01-01 (owner): with 3.3 released the parent of `zeus40` becomes `master`, so that the squashed merge of 4.0 into it has no conflicts.
 - 2026-12-31 (owner): the changes of #906 become common to all kernels only after the last merge of 3.3 (step 5); 3.3 itself does not get them.
 
