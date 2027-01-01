@@ -34,7 +34,7 @@ disk() {	# NAME [OPTION]
 	n=$1; shift
 	python3 $REPO/host/release/mkzeusdisk.py --tree $K --out $O/$n.img --package plzasm "$@" &&
 	python3 $REPO/host/release/zeusdiskcmp.py $O/$n.img &&
-	"$CHDMAN" createhd -f -i $O/$n.img -o $O/$n.chd -chs 1024,8,32 -ss 512 > /dev/null 2>&1 ||
+	"$CHDMAN" createhd -f -i $O/$n.img -o $O/$n.chd -chs 1024,8,32 -ss 512 -c none > /dev/null 2>&1 ||
 		{ echo "zeus-images: the disk $n" >&2; return 1; }
 }
 disk zeus-3.3 & p=$!

@@ -42,5 +42,7 @@ By hand, in a window (MAME writes into the disk: take a copy):
 
     mame s8000 -window -rompath $MAME_S8000/roms -cfg_directory $MAME_S8000 -hard1 COPY.chd
 
+The CHD must be uncompressed (`chdman info`: Compression: none; else `chdman copy -i OLD.chd -o COPY.chd -c none`): for a compressed one MAME writes into a `.dif` and loses blocks of zeros there, files are damaged without a message.
+
 The way: "Press START to Load System": the button START (`+` of the number pad); the monitor tests the hardware and loads `stand/boot`, that `smd(0,15200)zeus`; fsck; the date (RETURN takes the last one, that of the release on a new disk), the
 time (HH:MM, must be given), `login:` zeus, password jupiter.
