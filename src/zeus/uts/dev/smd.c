@@ -235,9 +235,11 @@ bad:
 		&((int *)&bp->b_pblkno)[1], &((int *)&bp->b_pblkno)[0], &bp->b_smdsec);
 
 	dvi();
-	for (ptr = smdtab[unit].b_actf; ptr != (struct buf *)&smdtab[unit]; ptr = ptr->av_forw)
-		if (((unsigned *)&bp->b_pblkno)[1] < ((unsigned *)&ptr->b_pblkno)[1])
+	/* from the end, where most blocks belong: with a long queue the interrupts were off too long for a line at 19200 baud (issue #906) */
+	for (ptr = smdtab[unit].b_actl; ptr != (struct buf *)&smdtab[unit]; ptr = ptr->av_back)
+		if (((unsigned *)&bp->b_pblkno)[1] >= ((unsigned *)&ptr->b_pblkno)[1])
 			break;
+	ptr = ptr->av_forw;
 	bp->av_forw = ptr;
 	(bp->av_back = ptr->av_back)->av_forw = bp;
 	ptr->av_back = bp;

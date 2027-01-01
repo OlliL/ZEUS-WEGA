@@ -1055,7 +1055,7 @@ zurueckgegeben).
 Es wird sofort zurueckgekehrt.
 Wurden Zeichen empfangen, werden sie an den Nutzer zurueckgegeben.
 .SH MELDUNGEN
-Ein Kern mit Netzwerk zaehlt verlorene und verfaelschte Zeichen je Leitung
+Der Kern zaehlt verlorene und verfaelschte Zeichen je Leitung (tty4 bis tty7)
 und meldet sie gesammelt auf der Konsole, drei Minuten nach dem ersten Fehler.
 Ohne Fehler erscheint nichts.
 .TP
@@ -1066,7 +1066,8 @@ Der Kern hat empfangene Zeichen zu spaet abgeholt, Zeichen gingen verloren.
 Zeichen kamen verfaelscht an: Leitung oder Baudrate pruefen.
 .TP
 \fBslip: \fIm\fB characters lost, input queue full\fR
-Der Kern hat die Zeichen einer SLIP-Leitung nicht schnell genug verarbeitet.
+Nur im Kern mit Netzwerk: er hat die Zeichen einer SLIP-Leitung nicht
+schnell genug verarbeitet.
 .SH DATEIEN
 /dev/tty
 .br

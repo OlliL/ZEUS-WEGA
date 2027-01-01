@@ -52,11 +52,12 @@ The network is a package of its own: ZEUS has it on the tape (`/etc/package`, ne
 
 ##### New Features
 
-- A kernel can be made with TCP/IP (IP, ICMP, UDP, TCP of 2.11BSD), SLIP and CSLIP, 8 pseudo terminals, `select` and the signals of BSD. It needs a machine with 1 MB; a kernel made without the network is the same as before. A line for SLIP can run at 19200 baud; on WEGA take tty4 to tty7 for it: on tty0 to tty3 characters are lost at this speed and packets are sent again, 9600 baud is right there.
-- (WEGA only) A kernel with the network counts characters that were lost or came damaged on a serial line and tells them together on the console, three minutes after the first one (`tty4: 47 more silo overflows (total 47)`; tty(4)).
+- A kernel can be made with TCP/IP (IP, ICMP, UDP, TCP of 2.11BSD), SLIP and CSLIP, 8 pseudo terminals, `select` and the signals of BSD. It needs a machine with 1 MB. A line for SLIP can run at 19200 baud; on WEGA take tty4 to tty7 for it: on tty0 to tty3 characters are lost at this speed and packets are sent again, 9600 baud is right there.
+- (WEGA only) The kernel counts characters that were lost or came damaged on tty4 to tty7 and tells them together on the console, three minutes after the first one (`tty4: 47 more silo overflows (total 47)`; tty(4)).
 
 ##### Fixed Bugs
 
+- **kernel**: receiving at 19200 baud loses no characters any more while the disk is not written, and far fewer while it is: the clock, `sync` and the queue of the disk no longer keep the interrupts off for long ([#759](https://github.com/OlliL/ZEUS-WEGA/issues/759), [#906](https://github.com/OlliL/ZEUS-WEGA/issues/906)).
 - **kernel**: variables and driver functions have the same name in all modules (`numterms`, `fdstrategy`, `usr1strategy` and others); nothing changes in use ([#834](https://github.com/OlliL/ZEUS-WEGA/issues/834)).
 
 ### zeus: src/zeus, the sources only ZEUS has

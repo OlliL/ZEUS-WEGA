@@ -304,9 +304,11 @@ register struct buf *bp;
 	bp->b_resid = bp->b_bcount;
 
 	dvi();
-	for (ptr = mdutab[unit].b_actf; ptr != (struct buf *)&mdutab[unit]; ptr = ptr->av_forw)
-		if (blk < (long)ptr->b_pblkno)
+	/* from the end, where most blocks belong: with a long queue the interrupts were off too long for a line at 19200 baud (issue #906) */
+	for (ptr = mdutab[unit].b_actl; ptr != (struct buf *)&mdutab[unit]; ptr = ptr->av_back)
+		if (blk >= (long)ptr->b_pblkno)
 			break;
+	ptr = ptr->av_forw;
 	bp->av_forw = ptr;
 	bp->av_back = ptr->av_back;
 	ptr->av_back->av_forw = bp;

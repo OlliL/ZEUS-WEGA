@@ -2,14 +2,14 @@
 step 0 pstat: exit=0
  5 active inodes
         LOC  FLAGS  CNT   DEVICE   INO   MODE   NLK  UID  SIZE/DEV
-    10025da           3    0,  2     2  40755    12    0       432
-    100262c      T    2    0,  2   417 100755     1    2     10240
-    100267e  UA       1    0,  0    77 100644     1  100       123
-    10026d0           2    0,  2   300  20622     2    0     8,  1
-    1002722 L  M      1    0,  3     5  40777     2    0        64
+    100262e           3    0,  2     2  40755    12    0       432
+    1002680      T    2    0,  2   417 100755     1    2     10240
+    10026d2  UA       1    0,  0    77 100644     1  100       123
+    1002724           2    0,  2   300  20622     2    0     8,  1
+    1002776 L  M      1    0,  3     5  40777     2    0        64
  1 text segments
         LOC FLAGS DADDR   CADDR  SIZE    IPTR  CNT CCNT
-    300f12e   L     100     500    32 100262c    2    1
+    300f12e   L     100     500    32 1002680    2    1
  8 sio lines
   # RAW CAN OUT  IMODE   OMODE   CMODE  LDMODE  DEL COL  STATE  PGRP
   0   0   0   0      0       0       0       0    0   0            0
@@ -31,9 +31,9 @@ step 0 pstat: exit=0
   300e1be 3  1   0  0 232   0   0 20   100   100     1  560  20        0       0       0     0
  3 open files
    LOC   FLG CNT   IPTR   OFFS
-  d882    RW  3    26d0   0
-  d88e    R   1    267e   96
-  d89a    R   1    25da   0
+  d882    RW  3    2724   0
+  d88e    R   1    26d2   96
+  d89a    R   1    262e   0
 file 644 core
  the memory, 1049600 bytes
 \ no newline
@@ -127,15 +127,15 @@ step 0 pstat: exit=1
 step 0 pstat: exit=0
  3 open files
    LOC   FLG CNT   IPTR   OFFS
-  d882    RW  3    26d0   0
-  d88e    R   1    267e   96
-  d89a    R   1    25da   0
+  d882    RW  3    2724   0
+  d88e    R   1    26d2   96
+  d89a    R   1    262e   0
 step 1 pstat: exit=0
  3 open files
    LOC   FLG CNT   IPTR   OFFS
-  d882    RW  3    26d0   0
-  d88e    R   1    267e   96
-  d89a    R   1    25da   0
+  d882    RW  3    2724   0
+  d88e    R   1    26d2   96
+  d89a    R   1    262e   0
 file 644 core
  the memory, 1049600 bytes
 \ no newline
@@ -159,19 +159,19 @@ file 644 core
 step 0 pstat: exit=0
  5 active inodes
         LOC  FLAGS  CNT   DEVICE   INO   MODE   NLK  UID  SIZE/DEV
-    10025da           3    0,  2     2  40755    12    0       432
-    100262c      T    2    0,  2   417 100755     1    2     10240
-    100267e  UA       1    0,  0    77 100644     1  100       123
-    10026d0           2    0,  2   300  20622     2    0     8,  1
-    1002722 L  M      1    0,  3     5  40777     2    0        64
+    100262e           3    0,  2     2  40755    12    0       432
+    1002680      T    2    0,  2   417 100755     1    2     10240
+    10026d2  UA       1    0,  0    77 100644     1  100       123
+    1002724           2    0,  2   300  20622     2    0     8,  1
+    1002776 L  M      1    0,  3     5  40777     2    0        64
 step 1 pstat: exit=0
  5 active inodes
         LOC  FLAGS  CNT   DEVICE   INO   MODE   NLK  UID  SIZE/DEV
-    10025da           3    0,  2     2  40755    12    0       432
-    100262c      T    2    0,  2   417 100755     1    2     10240
-    100267e  UA       1    0,  0    77 100644     1  100       123
-    10026d0           2    0,  2   300  20622     2    0     8,  1
-    1002722 L  M      1    0,  3     5  40777     2    0        64
+    100262e           3    0,  2     2  40755    12    0       432
+    1002680      T    2    0,  2   417 100755     1    2     10240
+    10026d2  UA       1    0,  0    77 100644     1  100       123
+    1002724           2    0,  2   300  20622     2    0     8,  1
+    1002776 L  M      1    0,  3     5  40777     2    0        64
 file 644 core
  the memory, 1049600 bytes
 \ no newline
@@ -285,11 +285,11 @@ file 644 core
 step 0 pstat: exit=0
  1 text segments
         LOC FLAGS DADDR   CADDR  SIZE    IPTR  CNT CCNT
-    300f12e   L     100     500    32 100262c    2    1
+    300f12e   L     100     500    32 1002680    2    1
 step 1 pstat: exit=0
  1 text segments
         LOC FLAGS DADDR   CADDR  SIZE    IPTR  CNT CCNT
-    300f12e   L     100     500    32 100262c    2    1
+    300f12e   L     100     500    32 1002680    2    1
 file 644 core
  the memory, 1049600 bytes
 \ no newline

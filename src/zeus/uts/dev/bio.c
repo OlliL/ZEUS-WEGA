@@ -413,19 +413,14 @@ dev_t dev;
 	register struct buf *bp;
 
 loop:
-#ifdef INET
 	evi();			/* an interrupt only puts buffers into the list, so the search needs no lock: it took too long for a line at 19200 baud */
-#else
-	dvi();
-#endif
 	for (bp = bfreelist.av_forw; bp != &bfreelist; bp = bp->av_forw)
 	    if ((bp->b_flags & B_DELWRI) && (dev==NODEV || dev==bp->b_dev)) {
-#ifdef INET
 		dvi();
-#endif
 		bp->b_flags |= B_ASYNC;
 		(bp->av_back->av_forw = bp->av_forw)->av_back = bp->av_back;
 		bp->b_flags |= B_BUSY;
+		evi();
 		bwrite(bp);
 		goto loop;
 	    }

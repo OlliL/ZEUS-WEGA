@@ -144,9 +144,11 @@ register struct buf *bp;
 	bp->b_resid = bp->b_bcount;
 
 	dvi();
-	for (ptr = zdtab.b_actf; ptr != (struct buf *)&zdtab; ptr = ptr->av_forw)
-		if (cyl < ptr->b_error)
+	/* from the end, where most blocks belong: with a long queue the interrupts were off too long for a line at 19200 baud (issue #906) */
+	for (ptr = zdtab.b_actl; ptr != (struct buf *)&zdtab; ptr = ptr->av_back)
+		if (cyl >= ptr->b_error)
 			break;
+	ptr = ptr->av_forw;
 	bp->av_forw = ptr;
 	(bp->av_back = ptr->av_back)->av_forw = bp;
 	ptr->av_back = bp;

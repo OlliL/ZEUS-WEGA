@@ -44,6 +44,7 @@ extern udos;
 #ifdef INET
 extern int slrgot;
 extern int slqlost;
+#endif
 
 /*
  * Characters lost or damaged on the lines (issue #906): counted in the interrupt, told on the console by sioerr, SIOERRT seconds after
@@ -56,7 +57,6 @@ struct sioerr {
 } sioerrs[8];
 int	sioerron;			/* sioerr is waiting */
 sioerr();
-#endif
 
 sioproc();
 mdmchk();
@@ -307,7 +307,6 @@ register unsigned rdr1;
 	tp = &sio[d];
 	addr = sioaddrs[d].sio;
 	c = sioinb(addr);
-#ifdef INET
 	if ((tp->t_state & ISOPEN) && (rdr1 & (ovr_err|fram_err))) {
 		if (rdr1 & ovr_err)
 			sioerrs[d].se_ovr++;
@@ -315,7 +314,6 @@ register unsigned rdr1;
 			sioerrs[d].se_frm++;
 		sioerrt();
 	}
-#endif
 	if (rdr1 & ovr_err)
 		c |= OVERRUN;
 	if (rdr1 & par_err)
@@ -330,7 +328,6 @@ register unsigned rdr1;
 	}
 }
 
-#ifdef INET
 /*----------------------------------------------------------------*/
 /* sioerrt: starts the time after which sioerr is called;
  * sioerr: tells the errors counted by sint on the console, called by timeout;
@@ -366,14 +363,15 @@ sioerr()
 			printf("tty%d: %u more framing errors (total %D)\n", p - sioerrs, m, p->se_frmt);
 		}
 	}
+#ifdef INET
 	s = dvi();
 	n = slqlost;
 	slqlost = 0;
 	rvi(s);
 	if (n)
 		printf("slip: %u characters lost, input queue full\n", n);
-}
 #endif
+}
 
 /*----------------------------------------------------------------*/
 /* ISR External/Status Interrupt fuer SIO auf 16-Bit-Teil
