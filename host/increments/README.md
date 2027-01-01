@@ -79,11 +79,11 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 318 | [ZEUS/WEGA 3.3: what 310 put off](318-collected.md) | done 2026-12-30 |
 | 319 | [ZEUS/WEGA 3.3: the clock module with the Epson RTC-72421](319-clock.md) | done |
 | 320 | [ZEUS/WEGA 3.3: how the tapes are handled](320-tapes.md) | done 2026-12-31 |
-| 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | active (the last one) |
+| 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | done 2027-01-01 |
 
 2026-12-28 (owner): 304, 306 and 308 one after the other, a full checkall released for each; then a pause before 310: the branch `zeus40` takes over the state of `zeus33` first.
 
 ## For the next session (written 2026-12-31)
 
-Only step 6 of 350 is left: the merge into `master`, the tag, the release (owner).
+3.3 is released (2027-01-01, tag `v3.3`). No increment is active; what is left for 4.0 are the issues with the label `version:4.0`.
 Which check when: `../HOWTO_reconstruct.md`, chapter 8.
