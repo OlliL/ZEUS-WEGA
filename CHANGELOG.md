@@ -58,6 +58,7 @@ The network is a package of its own: ZEUS has it on the tape (`/etc/package`, ne
 ##### Fixed Bugs
 
 - **kernel**: receiving at 19200 baud loses no characters any more while the disk is not written, and far fewer while it is: the clock, `sync` and the queue of the disk no longer keep the interrupts off for long ([#759](https://github.com/OlliL/ZEUS-WEGA/issues/759), [#906](https://github.com/OlliL/ZEUS-WEGA/issues/906)).
+- **kernel**: the source `uipc_syscall.c` of the network has a name that fits on a disk (14 characters); nothing changes in use ([#909](https://github.com/OlliL/ZEUS-WEGA/issues/909)).
 - **kernel**: variables and driver functions have the same name in all modules (`numterms`, `fdstrategy`, `usr1strategy` and others); nothing changes in use ([#834](https://github.com/OlliL/ZEUS-WEGA/issues/834)).
 
 ### zeus: src/zeus, the sources only ZEUS has

@@ -37,13 +37,20 @@ end)
 
 
 class Zeus:
-    def __init__(self, work, disk, mame=paths.MAME_BIN, roms=os.path.join(paths.MAME_S8000, 'roms'), options=(), seconds=3000):
-        """options: more of the command line of MAME (zeus_install.py: the tape)"""
+    def __init__(self, work, disk, mame=paths.MAME_BIN, roms=os.path.join(paths.MAME_S8000, 'roms'), options=(), seconds=3000, switch=0x40):
+        """options: more of the command line of MAME (zeus_install.py: the tape); switch: the boot device on the CPU board (0x40 smd, 0x80 md, 0xC0 zd)"""
         self.work, self.quiet = work, QUIET
         os.makedirs(os.path.join(work, 'cfg'), exist_ok=True)
         shutil.rmtree(os.path.join(work, 'diff'), ignore_errors=True)	# of a run before: MAME would lay it over the new disk
         shutil.copyfile(disk, os.path.join(work, 'disk.chd'))
         shutil.copyfile(os.path.join(paths.MAME_S8000, 's8000.cfg'), os.path.join(work, 'cfg', 's8000.cfg'))
+        if switch != 0x40:
+            cfg = os.path.join(work, 'cfg', 's8000.cfg')
+            with open(cfg, encoding='utf-8-sig') as f:
+                s = f.read()
+            port = '<port tag=":slot_cpu:cpu_a:DIPSW" type="DIPSWITCH" mask="192" defvalue="64" value="%d" />' % switch
+            with open(cfg, 'w') as f:
+                f.write(s.replace('<input>', '<input>' + port))
         with open(os.path.join(work, 'ctl.lua'), 'w') as f:
             f.write(LUA)
         srv = socket.socket()

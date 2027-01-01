@@ -22,15 +22,12 @@ active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last w
 
 ## Known
 
-- The release scripts still name everything 3.3 (`zeus-images.sh`, `release.sh`, the link `/zeus2_3.3`, `src/RELEASE_DATE`, the version of the kernels); the floppies net1 and net2 in the release are not tried. The tape and the disks of ZEUS know the package net (`host/tapes/manifest.csv`).
-- `adb` reads core files and registers at the wrong place on a kernel with the network: issue #758.
 - Names shortened for the tools that see only 8 characters (the linker 7 and the underscore), taken back 2026-12-28:
   `uts/bsd/machine/names.h`, second part (22 names; the first part, `copyin`, `copyout`, `bcopy`, `bzero`, `mfree`, `time`, stays: our kernel has its own),
   `head/bsd/netnames.h`, `inetd.c` (`chargen_dg` ...), `telnetd.c` (`getterminaltype`, `terminalname`), `uts/net/tty_pty.c` (`PK_DATA` ... for `TIOCPKT_DATA` ...).
   `tcp_kdle`, `tcp_kntv` (`tcp_timer.h`) are of 2.11BSD and stay.
 - Measured 2026-12-27 with the original binaries: `cc` and `scc` of 3.21 and of its update keep `gethostbyname` and `gethostbyaddr` apart, in the object, in the link and as locals.
   What still holds the kernel back is `sld -Ns` (names of 8 characters) and the old compilers of its edge; these are gone since the merge of 302.
-- `src/common/uts/bsd/sys/uipc_syscalls.c` has 15 characters, a name on the disk 14: the disks with the sources (`mkzeusdisk.py --src`, disk 2 of WEGA) cannot be made until it has a shorter name (step 4, issue #909).
 
 ## Steps
 
@@ -47,12 +44,12 @@ active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last w
    - [x] (2026-12-30, `8bf485009`) 310 to 319
    - [x] (2027-01-01, `6851f551f`) after 350, the last one; behind it `master` (`e3b52a284`, `v3.3`) as a parent
 2. [x] (2026-12-28; the `sed` for `mch.s` stays: the assemblers know no `#ifdef`) After the first merge: the compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
-3. [ ] Issue #758.
-4. [ ] The release scripts; the disks md and zd.
-5. [ ] After the last merge of 3.3: the changes against lost characters of the serial lines also for the kernels without the network, their `#ifdef INET` goes (they help every fast line, not only SLIP; #906, #759):
+3. [x] (2027-01-01, `f7dc07b44`) Issue #758.
+4. [x] (2027-01-01, `b8798296d`) The release scripts; the disks md and zd (md not tried: MAME lacks the ROMs of its controller).
+5. [x] (2027-01-01, `d8e8e2552`) After the last merge of 3.3: the changes against lost characters of the serial lines also for the kernels without the network, their `#ifdef INET` goes (they help every fast line, not only SLIP; #906, #759):
    `clokint` (`uts/sys/trap.c`), `mdstrategy` and `mdint` (`md.c`), `bqflush` (`bio.c`, with the `bflush` of ZEUS), the counters and messages of `siok.c` (without `slqlost`, which is of SLIP; tty(4) and the changelog say "a kernel with the network").
    The kernels without the network then differ from 3.3; their corpora and a boot in MAME.
-6. [ ] A `checkall` with a name of its own, then the full run.
+6. [ ] A `checkall` with a name of its own (`-b` done 2027-01-01), then the full run.
 
 ## Decisions
 
@@ -118,3 +115,9 @@ New functions of the network.
   file 18 of the tape, and a root of 8000 blocks. `checkall.sh -b` (z40): both systems built; what differs from the lists of the released 3.3 is of the network only, with the same modes, owners and links; the lists written anew. The stack test is ok on both systems (it lacked `sioerrt` of `siok.c`);
   17 corpora as recorded, `su` (the case of 3.3 with the PATH) and `sysgen` recorded again. The tape of ZEUS with the package net read back without a fault, two disks of ZEUS (one with net) checked by `zeusdiskcmp.py`. That also does what the twelfth merge had left open, but for MAME:
   the kernels of ZEUS have not run there since `clokint` was changed (#906).
+- 2027-01-01: steps 3, 5 and 4. `adb` (`f7dc07b44`) finds the registers by `u_ap`, for both kernels. What keeps the interrupts on (#906, #759) is in all kernels (`d8e8e2552`); `md`, `smd` and `zd` of ZEUS look from the end of the queue too.
+  The release is 4.0 (`b8798296d`; `uipc_syscall.c`, #909): `make -C host release` makes all 18 ZIPs (1 minute), net1 and net2 and the disks with the sources among them. `checkall.sh -b` (z40): all files as in the lists, written anew; the stack test and 17 corpora as recorded
+  (`sysgen` and four cases of `pstat` recorded again: the version, tables of WEGA 84 bytes higher). In MAME, one after the other, WEGA and ZEUS, each with and without the network: multi-user, files copied side by side and compared, `fsck` without a fault, `ping` to lo0;
+  `adb` on a core file and on a running program with a breakpoint, `$r` and `>r5`, nonsegmented and segmented, right on both kernels with the network. Not tried in MAME: 19200 baud with the new kernels.
+  `:s` of `adb` on ZEUS stays at the breakpoint, in both MAMEs, with and without the network, and the same with the original 3.21 (`MAME_S8000`); on WEGA it goes on. Most likely the time of the step interrupt (CTC) in MAME, a guess; a real S8000 would tell.
+  The disk zd: `zeus_install.py -d zd` installs ZEUS from the tape of 4.0 in MAME (605/4/24, model 21); it boots with the layout of 4.0 (free: / 2350, /usr 1435, /z 29171 blocks), copies equal, `fsck` without a fault.
