@@ -1,4 +1,4 @@
-# 446 ZEUS/WEGA 4.0: the speed of the whole system
+# 441 ZEUS/WEGA 4.0: the speed of the whole system
 
 ## Status
 
@@ -116,7 +116,8 @@ From the theory of operation of the WDC of the S8000 (github.com/OlliL/S8000, `C
 
 ## Decisions
 
-- 2026-12-29 (owner): an increment of its own, 446; first measure, the changes after that.
+- 2027-01-01 (owner): the number is 441 now (was 446), as the release 4.0 takes 445.
+- 2026-12-29 (owner): an increment of its own; first measure, the changes after that.
 
 ## Log
 

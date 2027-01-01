@@ -2,7 +2,7 @@
 
 ## Status
 
-open, active (270 is done). Planned 2026-12-25 (owner; until then part of 270).
+done 2026-12-29: 3.21 is released (the tag `v3.21` on `master`, b54d8a636; the release on GitHub). Planned 2026-12-25 (owner; until then part of 270).
 
 ## Goal
 
@@ -69,9 +69,9 @@ their passes they find themselves): `set path=(/bin /usr/bin /etc /z/oldroot/bin
 
 The end:
 
-13. [ ] The one squashed merge of `zeus321` into `master` (`git merge --squash`, one commit); `git diff zeus321 master` is empty. `zeus321` stays as it is, with the whole history.
-14. [ ] The tag `v3.21` on that commit of `master`.
-15. [ ] The push (`master`, `zeus321`, the tag) and the release on GitHub with the ZIPs and `SHA256SUMS` (the push: the owner).
+13. [x] The one squashed merge of `zeus321` into `master` (`git merge --squash`, one commit); `git diff zeus321 master` is empty. `zeus321` stays as it is, with the whole history.
+14. [x] The tag `v3.21` on that commit of `master`.
+15. [x] The push (`master`, `zeus321`, the tag) and the release on GitHub with the ZIPs and `SHA256SUMS` (the push: the owner).
 
 ## Known: the floppies of WEGA 3.21
 

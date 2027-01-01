@@ -2,7 +2,7 @@
 
 ## Status
 
-everything of it done 2026-12-29 but the merge into `master` and the tag (the owner). Planned 2026-12-26 (owner).
+done 2026-12-29: released (the tag `v3.21-update` on `master`, 486775f4d; the release on GitHub). Planned 2026-12-26 (owner).
 
 ## Goal
 

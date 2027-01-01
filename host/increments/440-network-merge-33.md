@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last with the released 3.3; the parent of `zeus40` is `master` (`v3.3`) since 2027-01-01. Next: steps 3 to 6. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
+active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last with the released 3.3; the parent of `zeus40` is `master` (`v3.3`) since 2027-01-01. Next: steps 3 to 6. 420, 425, 430, 441 and the release (445) come after it; the card (450) is for 4.1 (owner 2027-01-01).
 
 ## Goal
 

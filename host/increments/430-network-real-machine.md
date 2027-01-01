@@ -173,6 +173,6 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 
 ## Not part of it
 
-The network card (450).
+The network card (450, release 4.1).
 
 ## Log

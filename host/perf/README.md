@@ -1,6 +1,6 @@
 # host/perf: how fast is the system, and where does the time go?
 
-A fixed row of tests, run in MAME on the kernel and the programs of a build (increment 446). It shows whether a change made something slower, and which function of the kernel is the reason. The kernel is not changed for it.
+A fixed row of tests, run in MAME on the kernel and the programs of a build (increment 441). It shows whether a change made something slower, and which function of the kernel is the reason. The kernel is not changed for it.
 
     P=/tmp/wega_check.z40                                                   # a build of checkall.sh -b, kept
     python3 host/perf/perf.py disk wega --built $P --out WORK               # the disk; ZEUS: --tape TAPE.tap (host/tapes/mktape.py)

@@ -60,14 +60,14 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 265 | [The build without the originals: checkall and the release by one way](265-build-without-originals.md) | done 2026-12-26 |
 | 270 | [ZEUS and WEGA 3.21: `make release` (the tape, the disks, the expected lists)](270-zeus-release.md) | done 2026-12-26 |
 | 272 | [ZEUS 3.21: the sources of what the tape still takes from the original](272-zeus-tape-sources.md) | done |
-| 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open, active; steps 1 to 9 done |
+| 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | done 2026-12-29 |
 | 280 | [ZEUS 3.21 UPDATE: the frame, and the plan of its increments](280-zeus-update.md) | done (branch `zeus321update`) |
 | 282 | [The tool chain of ZEUS 3.21 as an old version (vx)](282-zeus321-toolchain-old.md) | done (branch `zeus321update`) |
 | 284 | [ZEUS 3.21 UPDATE: the libraries](284-update-libraries.md) | done (branch `zeus321update`) |
 | 286 | [ZEUS 3.21 UPDATE: the compiler, cas and sld](286-update-compiler.md) | done (branch `zeus321update`) |
 | 288 | [ZEUS 3.21 UPDATE: SCCS, the backends, -me](288-update-programs.md) | done (branch `zeus321update`) |
 | 290 | [ZEUS 3.21 UPDATE: the kernel](290-update-kernel.md) | done (branch `zeus321update`) |
-| 292 | [ZEUS 3.21 UPDATE: the tapes, the full release, the tag](292-update-release.md) | active (branch `zeus321update`) |
+| 292 | [ZEUS 3.21 UPDATE: the tapes, the full release, the tag](292-update-release.md) | done 2026-12-29 |
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers](300-shipped-toolchain.md) | done 2026-12-28 (branch `zeus33`) |
 | 301 | [ZEUS/WEGA 3.3: the expectations of the corpora in git](301-corpus-references.md) | done 2026-12-28 |
 | 302 | [ZEUS/WEGA 3.3: `old/` is deleted](302-delete-old.md) | done 2026-12-28 |
@@ -82,16 +82,17 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 350 | [ZEUS/WEGA 3.3: the release and the tag](350-tag.md) | done 2027-01-01 |
 | 400 | [ZEUS/WEGA 4.0: the network of 2.11BSD](400-network.md) | done 2026-12-26 (branch `zeus40`: the concept, and the network itself; it has run in MAME) |
 | 410 | [ZEUS/WEGA 4.0: the network measured and tried hard in MAME](410-network-measure.md) | done 2026-12-26 (branch `zeus40`) |
-| 420 | [ZEUS/WEGA 4.0: corpora of the network programs](420-network-corpora.md) | open (after 440) |
-| 430 | [ZEUS/WEGA 4.0: the network on the real machine](430-network-real-machine.md) | begun: P8000 measured, #906 mended for WEGA; the rest after 440 |
+| 420 | [ZEUS/WEGA 4.0: corpora of the network programs](420-network-corpora.md) | open (after 440), with the expectations in git |
+| 425 | [ZEUS/WEGA 4.0: the issues that belong to no other increment](425-collected.md) | open (after 420) |
+| 430 | [ZEUS/WEGA 4.0: the network on the real machine](430-network-real-machine.md) | begun: P8000 measured, #906 mended for WEGA; the rest after 425 |
 | 440 | [ZEUS/WEGA 4.0: together with 3.3, and the release](440-network-merge-33.md) | active: all merges of 3.3 are made, the release scripts are next |
-| 445 | [ZEUS/WEGA 4.0: the corpora of the network against expectations](445-network-expectations.md) | open (waits for the kept results of 3.3) |
-| 446 | [ZEUS/WEGA 4.0: the speed of the whole system](446-performance.md) | the tool to measure is there (`host/perf`); the measures are open (after 440, when the owner says so) |
-| 450 | [ZEUS/WEGA 4.0: Ethernet](450-network-ethernet.md) | open (the real card after 440) |
+| 441 | [ZEUS/WEGA 4.0: the speed of the whole system](441-performance.md) | begun: the tool to measure is there (`host/perf`); the measures are open (after 430, when the owner says so) |
+| 445 | [ZEUS/WEGA 4.0: the release and the tag](445-tag.md) | open (the last one of 4.0) |
+| 450 | [ZEUS/WEGA 4.1: Ethernet](450-network-ethernet.md) | open, for 4.1 (owner 2027-01-01) |
 
 2026-12-28 (owner): 304, 306 and 308 one after the other, a full checkall released for each; then a pause before 310: the branch `zeus40` takes over the state of `zeus33` first.
 
-## For the next session (written 2026-12-31)
+## For the next session (written 2027-01-01)
 
-3.3 is released (2027-01-01, tag `v3.3`). No increment is active; what is left for 4.0 are the issues with the label `version:4.0`.
+3.3 is released (tag `v3.3`); `zeus40` is based on it. The order for 4.0 (owner 2027-01-01): 440 (active), 420, 425, 430, 441, 445 (the release). 450 is for 4.1. No increment begins without the word of the owner.
 Which check when: `../HOWTO_reconstruct.md`, chapter 8.
