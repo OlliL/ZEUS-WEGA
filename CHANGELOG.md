@@ -9,7 +9,7 @@ What has changed from one release to the next, nothing else. The entries stand b
   all known faults are in the [issues](https://github.com/OlliL/ZEUS-WEGA/issues).
 - "(ZEUS only)" or "(WEGA only)": concerns the build for this system.
 
-## 3.3
+## 3.3 (2027-01-01)
 
 Against the 3.21 update.
 
